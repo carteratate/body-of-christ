@@ -19,7 +19,7 @@ opens a numbered section. The headings of the senses ("HISTORICAL INTERPRETATION
 
 Each page's text runs from its title line ("THE EPISTLE, Wherein he explains...", "BOOK
 I.") to the link to the next page ("BOOK II") or the translator's notes ("[a] Leander, who
-is honoured..."), whichever comes first.
+is honoured..."; "____ Note from §. 74 above:"), whichever comes first.
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ from pathlib import Path
 
 _TITLE = re.compile(r"^(BOOK [IVXL]+\.|THE (EPISTLE|PREFACE),)")
 _NEXT = re.compile(r"^BOOK [IVXL ]+$")
-_NOTE = re.compile(r"^\[[a-z]\] (?!\[)")
+_NOTE = re.compile(r"^\[[a-z]\] (?!\[)|^_+ Note from ")
 _NUMERAL = re.compile(r"^\[[ivxlc]+\]$")
 _LEADING_NUMERAL = re.compile(r"^\[[ivxlc]+\]\s+(?=\[)")
 # The site's spellings vary ("INTEPRETATION", "INTERPRETATON").

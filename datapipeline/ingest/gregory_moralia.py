@@ -12,8 +12,9 @@ numbered section. The printed titles ("THE EPISTLE, Wherein he explains...", "BO
 are carried by the labels and left out of the text, and so is the summary printed under
 each book's title ("The first verses of the first chapter of the Book of Job are explained
 first historically..."), the editors' argument of the book (rule G; provisional, 14 Dec
-2026). Book IV's own "THE PREFACE." heading is left out too; its text stays at the head of
-the book. Volume II (1845) holds Books XI–XXII. Paragraphs pack into passages up to `MAX_CHARS`, as Cyril's do.
+2026). The headings of Book IV's and Book XXVIII's own prefaces are left out too; their text
+stays at the head of the book. Volume II (1845) holds Books XI–XXII, and the first part of
+volume III (1847) Books XXIII–XXIX. Paragraphs pack into passages up to `MAX_CHARS`, as Cyril's do.
 """
 from __future__ import annotations
 
@@ -35,7 +36,8 @@ from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
 
 # The volumes built so far, each an OCR work and its scan; a later volume's PR adds its own.
 VOLUMES = (("lf-gregory-moralia-1", "moralsonbookofj01greg"),
-           ("lf-gregory-moralia-2", "moralsonbookofj02greg"))
+           ("lf-gregory-moralia-2", "moralsonbookofj02greg"),
+           ("lf-gregory-moralia-3", "p1moralsonbookof03greguoft"))
 WORK, SCAN = VOLUMES[0]
 SOURCE = "church-fathers"
 SLUG = "morals-on-the-book-of-job"
@@ -44,11 +46,12 @@ AUTHOR = "Gregory the Great"
 YEAR = None    # as for his other works: a Doctor, whom rule A passes whatever the date
 # The books each volume holds; the build refuses a text that differs.
 BOOKS = {"lf-gregory-moralia-1": tuple(range(1, 11)),
-         "lf-gregory-moralia-2": tuple(range(11, 23))}
+         "lf-gregory-moralia-2": tuple(range(11, 23)),
+         "lf-gregory-moralia-3": tuple(range(23, 30))}
 _ROMAN = re.compile(r"^BOOK ([IVXL]+)\.$")
 _EPISTLE = re.compile(r"^THE EPISTLE,")
 _PREFACE = re.compile(r"^THE PREFACE,")
-_INNER_PREFACE = "THE PREFACE."
+_INNER_PREFACES = ("THE PREFACE.", "PREFACE.")
 _SECTION = re.compile(r"^\d+\.")
 _FIRST_SECTION = re.compile(r"^1\.")
 # Books whose opening paragraph the print leaves unnumbered: VI ("SAVING the historical
@@ -96,7 +99,7 @@ def sections(data: dict, work: str = WORK) -> list[tuple[str, str, list[str], li
             skip_summary = False
             if not _SECTION.match(text):
                 continue                          # the editors' argument of the book
-        if text == _INNER_PREFACE:
+        if text in _INNER_PREFACES:
             prefaced.add(out[-1][0])
             continue
         out[-1][2].append(text)

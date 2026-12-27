@@ -44,6 +44,13 @@ def test_a_numeral_before_a_numbered_section_does_not_join_it(tmp_path):
         "BOOK II.", "1. The end of one.", "2. The next one."]
 
 
+def test_a_note_printed_after_the_last_book_is_left_out(tmp_path):
+    path = tmp_path / "Book29.html"
+    path.write_bytes(_page("BOOK XXIX.", "1. The text.", "____________ Note from §. 74 above:",
+                           "The translator's note."))
+    assert [t for t, _ in read_lectionary(path)] == ["BOOK XXIX.", "1. The text."]
+
+
 def test_pages_come_from_the_ocr_words_each_paragraph_matches():
     ocr = [(w, "1") for w in "front matter here".split()] + \
           [(w, "2") for w in "there was a man in the land".split()] + \
