@@ -427,6 +427,10 @@ FATHERS_DATES = {
     **{_CF + f"epistlesofscypri00cypruoft-{slug}": (
         392, "before 392", "III (Spanish), Pacian of Barcelona, p. 156")
        for slug in ("letters-to-sympronian", "exhortation-to-penance", "on-baptism")},
+    # 5.6a: Ephrem's Prose Refutations (Mitchell, 1912 and 1921): Brock dates them to his
+    # years at Edessa, 363 to 373. The discourse On Virginity is not dated.
+    _CF + "proserefutations01ephruoft-prose-refutations": (
+        363, "363 to 373", "GEDSH, Ephrem (Brock)"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -528,6 +532,8 @@ FATHERS_GENRES = {
     _CF + "epistlesofscypri00cypruoft-letters-to-sympronian": "letter",   # 5.6a
     _CF + "epistlesofscypri00cypruoft-exhortation-to-penance": "treatise",
     _CF + "epistlesofscypri00cypruoft-on-baptism": "sermon",
+    _CF + "proserefutations01ephruoft-prose-refutations": "treatise",   # 5.6a
+    _CF + "cu31924092341670-on-virginity": "sermon",
     **{_CF + f"fivetomesagainst47cyri-{k}": "treatise"
        for k in ("five-tomes-against-nestorius", "scholia-on-the-incarnation",
                  "that-christ-is-one", "against-diodore-and-theodore")},

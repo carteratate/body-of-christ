@@ -519,6 +519,9 @@ for _div in ("iii.iv", "iii.v", "iii.vii", "iii.viii"):
 DOCUMENTS["church-fathers/npnf213/iii.ix"] = {
     "certainty": "genuine", "basis": f"S. P. Brock, \"Aphrahat\", Gorgias Encyclopedic "
                                      f"Dictionary of the Syriac Heritage (2011); {R1_EPHREM}"}
+# Mitchell's Prose Refutations (1912, 1921): Brock counts both volumes among Ephrem's works.
+for _slug in ("proserefutations01ephruoft-prose-refutations", "cu31924092341670-on-virginity"):
+    DOCUMENTS[f"church-fathers/{_slug}"] = {"certainty": "genuine", "basis": _GEDSH}
 WORKS.update({
     ("church-fathers/npnf213/iii.vi", "iii.vi.ii"): {
         "author": "Ephrem the Syrian", "certainty": "disputed",

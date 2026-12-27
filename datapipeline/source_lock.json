@@ -12713,5 +12713,159 @@
   "hashed_on": "2026-12-09",
   "role": "vendored-unregistered",
   "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/proserefutations01ephruoft/proserefutations01ephruoft_djvu.xml",
+  "sha256": "fd8ef0d3911655ee523d0d0b508618c0444d25fdff018d8b96a059d3012aea8e",
+  "bytes": 6714055,
+  "url": "https://archive.org/download/proserefutations01ephruoft/proserefutations01ephruoft_djvu.xml",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Mitchell's S. Ephraim's Prose Refutations, vol. 1): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ephrem/ephraim1_1_hypatius1.htm",
+  "sha256": "940b2769ca46ec269656341a8b504c355d9b8c19a6f0aff9c3e0f4d0e3e7e2fc",
+  "bytes": 79527,
+  "url": "https://www.tertullian.org/fathers/ephraim1_1_hypatius1.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Mitchell's S. Ephraim's Prose Refutations (1912, 1921), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ephrem/ephraim1_2_hypatius2.htm",
+  "sha256": "888290492d7e38d08423e9bea4ce9c4855931e1209e2d812904a1d2ba1785443",
+  "bytes": 64036,
+  "url": "https://www.tertullian.org/fathers/ephraim1_2_hypatius2.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Mitchell's S. Ephraim's Prose Refutations (1912, 1921), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ephrem/ephraim1_3_hypatius3.htm",
+  "sha256": "73d6b223b13ebdb385f6beb27873bba8689b2fe5a747a85b056d90e094ed9c5b",
+  "bytes": 64228,
+  "url": "https://www.tertullian.org/fathers/ephraim1_3_hypatius3.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Mitchell's S. Ephraim's Prose Refutations (1912, 1921), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ephrem/ephraim1_4_hypatius4.htm",
+  "sha256": "b83b6302f5059b4f51f65f7335fcd882275fc0014d9e97f8aa40b9ef29a6d7c0",
+  "bytes": 51806,
+  "url": "https://www.tertullian.org/fathers/ephraim1_4_hypatius4.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Mitchell's S. Ephraim's Prose Refutations (1912, 1921), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ephrem/ephraim1_5_hypatius5.htm",
+  "sha256": "6d9338d77247a8e6082b4cb469eface4797a79ede3821b56148efe1ef02ca1f6",
+  "bytes": 85268,
+  "url": "https://www.tertullian.org/fathers/ephraim1_5_hypatius5.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Mitchell's S. Ephraim's Prose Refutations (1912, 1921), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/cu31924092341670/cu31924092341670_djvu.xml",
+  "sha256": "0d180ffa8980851e9861f39c303a56e33bc55a61f3096f990445527a491c20ac",
+  "bytes": 8579341,
+  "url": "https://archive.org/download/cu31924092341670/cu31924092341670_djvu.xml",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Mitchell's S. Ephraim's Prose Refutations, vol. 2): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ephrem/ephraim2_1_bardesan.htm",
+  "sha256": "cb5320c4473208726eed72a3cc0af1777bae887bcd74f4b74143794249e7292d",
+  "bytes": 60326,
+  "url": "https://www.tertullian.org/fathers/ephraim2_1_bardesan.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Mitchell's S. Ephraim's Prose Refutations (1912, 1921), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ephrem/ephraim2_2_marcion1.htm",
+  "sha256": "28c32db8dd0773abc8db75b609512518198d7a77a6b410fb1d653e3368b72c96",
+  "bytes": 62863,
+  "url": "https://www.tertullian.org/fathers/ephraim2_2_marcion1.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Mitchell's S. Ephraim's Prose Refutations (1912, 1921), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ephrem/ephraim2_3_marcion2.htm",
+  "sha256": "a9e36fb586451d46530ffa7b76ec6ac7212a3a60cb2b5fcc0ec6def834511325",
+  "bytes": 20555,
+  "url": "https://www.tertullian.org/fathers/ephraim2_3_marcion2.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Mitchell's S. Ephraim's Prose Refutations (1912, 1921), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ephrem/ephraim2_4_marcion3.htm",
+  "sha256": "9374288d533a91d0978f6fc0bf91384ffaeec5a532aadf2bd4bc63ee07041f50",
+  "bytes": 33363,
+  "url": "https://www.tertullian.org/fathers/ephraim2_4_marcion3.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Mitchell's S. Ephraim's Prose Refutations (1912, 1921), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ephrem/ephraim2_5_bardaisan.htm",
+  "sha256": "763a6bf216b56859831ab00794cdaaeca60886fbb59b0ca740e55a27b3c0ab05",
+  "bytes": 40232,
+  "url": "https://www.tertullian.org/fathers/ephraim2_5_bardaisan.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Mitchell's S. Ephraim's Prose Refutations (1912, 1921), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ephrem/ephraim2_6_virginity.htm",
+  "sha256": "60bcfd9c5bd054441ae8d26742b6300b4bf27611e7f0918c14ead0c938c55731",
+  "bytes": 30217,
+  "url": "https://www.tertullian.org/fathers/ephraim2_6_virginity.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Mitchell's S. Ephraim's Prose Refutations (1912, 1921), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ephrem/ephraim2_7_mani.htm",
+  "sha256": "3daccbb37d6f5e2a693973461f029981341c063ce3a3add6ae62e3374fdf548e",
+  "bytes": 49649,
+  "url": "https://www.tertullian.org/fathers/ephraim2_7_mani.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Mitchell's S. Ephraim's Prose Refutations (1912, 1921), public domain: the typed text (ocr/typed.py)"
  }
 ]

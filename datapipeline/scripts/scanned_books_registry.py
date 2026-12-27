@@ -56,7 +56,7 @@ ADAPTERS = (
     "john_of_the_cross", "liguori_scans", "montfort_scans", "preuss_scans", "teresa_scans",
     # Church Fathers (`sources/church-fathers/`)
     "ambrose_letters", "chrysostom_lazarus", "cyril_luke", "cyril_scans", "cyril_vol47",
-    "gregory_moralia", "pacian", "palladius_lausiac", "salvian_government",
+    "ephrem_refutations", "gregory_moralia", "pacian", "palladius_lausiac", "salvian_government",
 )
 BY_PATH_ALONE = ("alphonsus_scans", "preuss_scans")
 
