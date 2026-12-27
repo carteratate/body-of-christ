@@ -23,15 +23,16 @@ def test_the_draft_is_thirty_questions_with_every_passage_in_the_library():
 
 
 @pytest.mark.parametrize("scores", [{"a": .9, "b": .02, "c": .0199}, {"a": .01, "b": .005}, {f"p{i}": 1 - i / 100 for i in range(40)}])
-def test_what_is_passed_on_is_the_sites_own_rule(scores):
+def test_what_is_passed_on_is_the_sites_own_rule(scores, monkeypatch):
     from app.rag.pipeline import _PRODUCTION_PIPELINE
     from app.rag.pipelines.registry import PIPELINES
 
     chunks = [RankedChunk(chunk_id=i, content="", reference="", collection="bible", document_id="d", document_title="", author=None, reranker_score=x, include=True,
                           anchor=None, chapter_key=None, position=0) for i, x in sorted(scores.items(), key=lambda t: -t[1])]
-    site = rerank._llm_pool_from({"bible": chunks}, 5, None, PIPELINES[_PRODUCTION_PIPELINE].rerank)
-    assert study.passed_on(scores, settings.cohere_keep_score_floor, 25) == [c.chunk_id for c in site]
-    assert study.CUTS["pro"] == settings.cohere_keep_score_floor
+    for cut in study.CUTS.values():  # the site has used both; which one is live does not matter here
+        monkeypatch.setattr(settings, "cohere_keep_score_floor", cut)
+        site = rerank._llm_pool_from({"bible": chunks}, 5, None, PIPELINES[_PRODUCTION_PIPELINE].rerank)
+        assert study.passed_on(scores, cut, 25) == [c.chunk_id for c in site]
 
 
 def test_either_half_counts_and_a_passage_never_found_is_told_apart():
