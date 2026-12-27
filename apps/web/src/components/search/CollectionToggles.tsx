@@ -118,7 +118,7 @@ export function CollectionToggles({
             key={col.key}
             onClick={() => onToggle(col.key)}
             aria-pressed={isActive}
-            className="rounded-full px-3 py-1 text-xs font-medium transition-colors"
+            className="rounded-full px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
             style={pillStyle}
           >
             {col.label}

@@ -94,6 +94,8 @@ interface Props {
   collections: string[];
   isQueryDone: boolean;
   retrievalStarted: boolean;
+  /** Only changes what a screen reader is told; the picture times itself. */
+  ranking?: boolean;
   onFiltersReady: () => void;
   onReadyToShow: () => void;
   onFadeComplete: () => void;
@@ -104,7 +106,7 @@ interface Props {
   reservedTopRight?: { width: number; height: number } | null;
 }
 
-export function LoadingAnimation({ collections, isQueryDone, retrievalStarted, onFiltersReady, onReadyToShow, onFadeComplete, reservedTopRight }: Props) {
+export function LoadingAnimation({ collections, isQueryDone, retrievalStarted, ranking = false, onFiltersReady, onReadyToShow, onFadeComplete, reservedTopRight }: Props) {
   const active = collections.filter(k => k in INITIALS);
   const [theme, setTheme] = useState<Theme>(readTheme);
 
@@ -122,10 +124,14 @@ export function LoadingAnimation({ collections, isQueryDone, retrievalStarted, o
   const [dims, setDims] = useState<{ w: number; h: number } | null>(null);
 
   useLayoutEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    const { width, height } = el.getBoundingClientRect();
-    if (width > 0 && height > 0) setDims({ w: width, h: height });
+    function measure() {
+      const { width, height } = containerRef.current!.getBoundingClientRect();
+      if (width > 0 && height > 0) setDims({ w: width, h: height });
+    }
+    measure();
+    // A rotated phone or a resized window; the page's own changes keep the first size.
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
   }, []);
 
   // ── Adaptive layout ─────────────────────────────────────────────────────
@@ -371,6 +377,11 @@ export function LoadingAnimation({ collections, isQueryDone, retrievalStarted, o
         pointerEvents: fading ? "none" : undefined,
       }}
     >
+      {/* The animation has no text of its own. */}
+      <p role="status" className="sr-only">
+        {fading ? "" : `${ranking ? "Refining the top matches" : "Searching"} in ${
+          active.map((key) => getCollectionMeta(key)?.label ?? key).join(", ")}…`}
+      </p>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         style={{ position: "absolute", top: 0, left: 0, width: W, height: H }}
@@ -383,8 +394,8 @@ export function LoadingAnimation({ collections, isQueryDone, retrievalStarted, o
         </defs>
 
         {/* ── Gold search→BoC line ─────────────────────────────────────────
-            Starts at SVG bottom (= BottomBar top edge), draws upward over 3s,
-            then fades when searchGone fires at 3.2s.                          */}
+            Starts at SVG bottom (= BottomBar top edge), draws upward over
+            1.25s, then fades when searchGone fires at 1.45s.                  */}
         <line
           x1={BOC_X} y1={H} x2={BOC_X} y2={SL_Y2}
           stroke={ACCENT} strokeWidth={1.5} strokeLinecap="round"

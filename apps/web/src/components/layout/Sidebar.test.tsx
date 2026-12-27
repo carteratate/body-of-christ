@@ -346,6 +346,16 @@ describe("Sidebar mobile accessibility", () => {
     expect(requestSignup).not.toHaveBeenCalled();
   });
 
+  it.each([[true, "/reader/guest/doc-1"], [false, "/reader/doc-1"]])("marks Library while a document is open (guest: %s)", (guest, pathname) => {
+    stubMatchMedia(false);
+    navigationState.pathname = pathname;
+    navigationState.guestGate = guest ? guestGate({ requestSignup: vi.fn(), searchCount: 0 }) : null;
+    vi.mocked(useAppContext).mockReturnValue({ newSearch: vi.fn(), token: guest ? null : "token" } as unknown as ReturnType<typeof useAppContext>);
+    render(<Sidebar isMobileOpen={false} onCloseMobile={vi.fn()} />);
+
+    expect(screen.getByRole("link", { name: "Library" }).className).toContain("text-brand-accent");
+  });
+
   it("keeps default prefetch and the signed-in hrefs for signed-in users", async () => {
     stubMatchMedia(false);
     vi.mocked(useAppContext).mockReturnValue({ newSearch: vi.fn(), token: "token" } as unknown as ReturnType<typeof useAppContext>);

@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 
 from app.db import get_pool
 from app.deps.auth import get_optional_current_user
-from app.guest_identity import hash_ip, trusted_proxy_ip
+from app.guest_identity import client_ip, hash_ip
 from app.models.auth import AuthUser
 from app.models.product_feedback import ProductFeedbackCreate, ProductFeedbackResponse
 from app.routes.common import parse_uuid, require_pool
@@ -53,8 +53,7 @@ def _browser_family(user_agent: str) -> str:
 
 
 def _anonymous_rate_key(request: Request) -> str:
-    ip = trusted_proxy_ip(request) or request.client.host or "unknown"  # pyright: ignore[reportOptionalMemberAccess]
-    return f"anonymous:{hash_ip(ip)}"
+    return f"anonymous:{hash_ip(client_ip(request))}"
 
 
 @router.post("/product-feedback", response_model=ProductFeedbackResponse, status_code=201)

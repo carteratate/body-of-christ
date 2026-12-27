@@ -1,7 +1,7 @@
 """Resolve a submitted search into one validated execution plan."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Iterable, Mapping
 
 from app.config import settings
@@ -55,10 +55,19 @@ class SearchPlan:
 
     def __post_init__(self) -> None:
         if self.quota is not None and self.quota not in ALLOWED_QUOTAS:
-            raise SearchPlanError("invalid_quota", "Search plan has an invalid quota.")
+            raise SearchPlanError(
+                "invalid_quota", f"Quota must be one of {sorted(ALLOWED_QUOTAS)}.",
+            )
+        # Before the empty check: quota 10 with no collection is a focused search asked
+        # for wrongly (422), not an empty selection (400).
+        if self.focused and len(self.collections) != 1:
+            raise SearchPlanError(
+                "focused_collection_count", "Quota 10 requires exactly one collection.",
+            )
         if not self.collections:
             raise SearchPlanError(
-                "no_valid_collections", "Search plan requires at least one collection."
+                "no_valid_collections",
+                f"No valid collections specified. Valid values: {sorted(VALID_COLLECTIONS)}",
             )
         if len(set(self.collections)) != len(self.collections):
             raise SearchPlanError(
@@ -67,11 +76,6 @@ class SearchPlan:
         if set(self.collections) - VALID_COLLECTIONS:
             raise SearchPlanError(
                 "invalid_collections", "Search plan contains an invalid collection."
-            )
-        if self.focused and len(self.collections) != 1:
-            raise SearchPlanError(
-                "focused_collection_count",
-                "Quota 10 requires exactly one collection.",
             )
         scoped = [scope.collection for scope in self.scopes]
         if len(set(scoped)) != len(scoped) or set(scoped) - set(self.collections):
@@ -192,29 +196,11 @@ def resolve_search_plan(
     quota: int | None,
     scope_filters: Mapping[str, Mapping[str, Iterable[str] | None]] | None = None,
 ) -> SearchPlan:
-    """Normalize collections and enforce the focused-search invariant once."""
-    if quota is not None and quota not in ALLOWED_QUOTAS:
-        raise SearchPlanError(
-            "invalid_quota",
-            f"Quota must be one of {sorted(ALLOWED_QUOTAS)}.",
-        )
-
+    """Normalize collections and build the validated plan."""
     normalized = tuple(dict.fromkeys(
         collection for collection in collections if collection in VALID_COLLECTIONS
     ))
-    focused = quota == FOCUSED_QUOTA
-    if focused and len(normalized) != 1:
-        raise SearchPlanError(
-            "focused_collection_count",
-            "Quota 10 requires exactly one collection.",
-        )
-    if not normalized:
-        raise SearchPlanError(
-            "no_valid_collections",
-            f"No valid collections specified. Valid values: {sorted(VALID_COLLECTIONS)}",
-        )
-
-    return SearchPlan(
-        collections=normalized, quota=quota,
-        scopes=resolve_scopes(normalized, scope_filters),
-    )
+    # Without its scopes first, so a wrong quota or collection count is reported before a
+    # wrong genre.
+    plan = SearchPlan(collections=normalized, quota=quota)
+    return replace(plan, scopes=resolve_scopes(normalized, scope_filters))
