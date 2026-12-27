@@ -425,3 +425,18 @@ def test_william_golden_epistle():
     assert text.startswith("The Preface\n\nBrother William to his masters and brethren")
     assert text.endswith("My secret is to myself, my secret is to myself.")
     assert not re.search(r"[*†‡|^\[\]\u0400-\u04ff]|[A-Za-z.,;:!?”)]\d", text)
+
+
+def test_a_long_label_ends_with_a_clause_or_an_ellipsis():
+    clip = M.clip_label
+    assert clip("Chapter 1. Short") == "Chapter 1. Short"
+    clause = "Part V, Chapter 2. Of the happy death of St. Mechtilde, and her reward in heaven"
+    assert clip(f"{clause} — Of the merits and intercession of the saints and how we may obtain "
+                "their help") == clause
+    # Neither "St." nor an initial ends a clause.
+    long = "Chapter 3. Of the death of Sisters M. and L. and of St. " + "word " * 30
+    assert clip(long).endswith(" word…") and len(clip(long)) <= 140
+    # A comma does not finish the title's sense.
+    title = ("Chapter 113. That the Rational Creature Is Directed to Its Action by God Not Only "
+             "in Its Relation to the Species")
+    assert clip(f"{title}, but Also in Its Relation to the Individual") == f"{title}…"
