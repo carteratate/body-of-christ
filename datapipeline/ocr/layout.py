@@ -224,7 +224,8 @@ class TwoColumnNotes(TwoColumn):
                  if not (ln.bottom <= text_top and ln.top < self.HEAD_TOP * page.height)]
         height = statistics.median(ln.bottom - ln.top for ln in text) if text else 0
         order = super().reading_order(replace(page, lines=lines))
-        return [ln for ln in order if id(ln) not in self._notes(order, page, height)]
+        notes = self._notes(order, page, height)
+        return [ln for ln in order if id(ln) not in notes]
 
     def _notes(self, order: list[Line], page: Page, height: float) -> set[int]:
         """The ids of the footnote lines: each column's trailing run of small lines, the

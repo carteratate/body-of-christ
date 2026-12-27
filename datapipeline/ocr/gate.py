@@ -116,7 +116,9 @@ def record(workdir: WorkDir, passage_id: str, result: str, by: str,
     entry = next((e for e in check["sample"] if e["id"] == passage_id), None)
     if entry is None:
         raise ValueError(f"{passage_id} is not in the sample")
-    text = next(p.text for p in workdir.passages() if p.id == passage_id)
+    text = next((p.text for p in workdir.passages() if p.id == passage_id), None)
+    if text is None:
+        raise ValueError(f"{passage_id} no longer exists: draw the sample again")
     if shown_sha256 is not None and shown_sha256 != text_hash(text):
         raise ValueError(f"{passage_id} changed since this page was loaded: reload and "
                          "check it again")

@@ -190,3 +190,12 @@ def test_after_heading_keeps_a_first_paragraph_set_before_any_page_marker(tmp_pa
     assert [p.text for p in paras] == ["1. Have you seen the rich man?", "And again he says."]
     # The default rule starts one block before the first marker and loses it.
     assert "1. Have you seen the rich man?" not in [p.text for p in read_pearse(path)[0]]
+
+
+def test_a_disagreement_names_the_page_its_paragraph_opens_on():
+    first, second = "The Lord gave light to all.", "He that heareth is mortal as we are."
+    passage = _passage(f"{first}\n\n{second}", f"{first}\n\n{second}".replace("mortal", "immortal"))
+    passage.pages = ["12", "13"]
+    assert [d.page for d in disagreements(passage)] == ["12"]      # pages not recorded
+    passage.paragraph_pages = ["12", "13"]
+    assert [d.page for d in disagreements(passage)] == ["13"]

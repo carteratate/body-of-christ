@@ -1867,3 +1867,44 @@ def test_a_note_running_on_from_the_page_before_is_left_out_by_its_closer_lines(
     # An introduction is set as close, under its psalm's title.
     title = Line("PSALM III., WHICH IS PSALM XX. OF THE PSALTER.", 500, 2020, 1500, 2060)
     assert _read(*text[:19], title, *rest) == [ln.text for ln in [*text[:19], title, *rest]]
+
+
+def test_a_failed_redo_keeps_the_correction_already_paid_for(tmp_path):
+    w = WorkDir(make_config(), root=tmp_path)
+    words = "tbe " + " ".join(f"word{k}" for k in range(60))
+    w.save_passages([OcrPassage("0001", [0], ["10"], words, words)])
+    run_correction(w, StubCorrector({"tbe": "the"}), ceiling_usd=1.0)
+    corrected = w.passages()[0]
+    assert corrected.correction.status == "accepted"
+
+    class Failing(StubCorrector):
+        def correct(self, text):
+            raise ConnectionError("lost")
+    run_correction(w, Failing(), ceiling_usd=1.0, redo=True)
+    assert w.passages()[0] == corrected
+
+
+def test_a_sampled_passage_that_is_gone_is_reported_not_a_crash(workdir, sources, monkeypatch):
+    from ocr.serve import render
+    baseline = baseline_text(workdir.config.baseline, sources=sources)
+    monkeypatch.setattr("ocr.serve.evaluate", lambda w: evaluate(w, baseline))
+    gone = start_check(workdir, seed=7)["sample"][0]["id"]
+    workdir.save_passages([p for p in workdir.passages() if p.id != gone])
+    with pytest.raises(ValueError, match=f"{gone} no longer exists: draw the sample again"):
+        record(workdir, gone, "matches", by="Carter")
+    assert f"{gone} <span class=diff>No longer exists" in render([workdir])
+
+
+def test_the_check_server_reads_each_sample_once(workdir, monkeypatch):
+    from ocr import serve
+    drawn = []
+    monkeypatch.setattr(serve, "start_check", lambda w: drawn.append(1) or start_check(w, seed=7))
+    fetched = []
+    monkeypatch.setattr(serve, "cached_image", lambda config, leaf: fetched.append(leaf))
+    monkeypatch.setattr(serve, "ThreadingHTTPServer",
+                        lambda *a: SimpleNamespace(serve_forever=lambda: None))
+    serve.serve([workdir], "Carter", 0)
+    sampled = {e["id"] for e in start_check(workdir)["sample"]}
+    assert len(drawn) == 1 and len(workdir.passages()) > 1
+    assert sorted(fetched) == sorted({x for p in workdir.passages() if p.id in sampled
+                                      for x in p.leaves})

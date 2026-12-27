@@ -253,8 +253,6 @@ def run_correction(workdir: WorkDir, corrector: Corrector, ceiling_usd: float,
                               f"with ${spent_before + run['cost_usd']:.4f} of "
                               f"${ceiling_usd:.2f} spent")
             break
-        passage.correction.status = "pending"
-        passage.corrected = None
         try:
             reply = corrector.correct(passage.cleaned)
         except Exception as exc:  # recorded, then the run stops
@@ -263,6 +261,8 @@ def run_correction(workdir: WorkDir, corrector: Corrector, ceiling_usd: float,
             run["stopped"] = (f"error on passage {passage.id}: {type(exc).__name__}: {exc}; "
                               f"its worst case, ${worst:.4f}, is counted as spent")
             break
+        # Only now: a call that fails keeps the correction already paid for.
+        passage.corrected = None
         run["calls"] += 1
         run["input_tokens"] += reply.input_tokens
         run["output_tokens"] += reply.output_tokens
