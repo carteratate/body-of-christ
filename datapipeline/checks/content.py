@@ -534,9 +534,12 @@ def roman_case(collection: str, documents: list[Document]) -> Failures:
     return out
 
 
-# Documents with passages that still share a citation: the Roman Catechism prints two
-# headings more than once in its chapter on the Eucharist ("Proof from Scripture").
-UNIQUE_REFERENCE_PENDING = ("catechism/roman-catechism",)
+# References known to be shared, by source key, with how many passages carry each: the Roman
+# Catechism prints two headings more than once in its chapter on the Eucharist.
+SHARED_REFERENCES = {"catechism/roman-catechism": {
+    "Roman Catechism, Sacraments, The Eucharist, Proof from Scripture": 3,
+    "Roman Catechism, Sacraments, The Eucharist, Proof from the Teaching of the Church": 2,
+}}
 
 
 # A law's closing holding an article: a numbered paragraph, or this much text.
@@ -575,7 +578,9 @@ def law_closings(collection: str, documents: list[Document]) -> Failures:
 def unique_references(collection: str, documents: list[Document]) -> Failures:
     out: Failures = {}
     for d in documents:
-        shared = sorted(r for r, n in Counter(p.reference for p in d.passages).items() if n > 1)
+        known = SHARED_REFERENCES.get(_source_key(d), {})
+        shared = sorted(r for r, n in Counter(p.reference for p in d.passages).items()
+                        if n > known.get(r, 1))
         if shared:
             out[f"labels.unique_reference:{collection}/{d.id}"] = shared
     return out
@@ -637,8 +642,7 @@ def run(collection: str, documents: list[Document], *, corrections: dict | None 
     if collection == "church-law":
         out.update(law_closings(collection, documents))
     out.update(roman_case(collection, documents))
-    out.update(unique_references(collection, [
-        d for d in documents if _source_key(d) not in UNIQUE_REFERENCE_PENDING]))
+    out.update(unique_references(collection, documents))
     out.update(unique_titles(collection, documents))
     out.update(rejected_voice(collection, documents, ranges))
     works = load_works() if works is None else works
