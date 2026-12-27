@@ -1,0 +1,242 @@
+[
+ {
+  "passage": "0131",
+  "find": "the benefit, II. Suppose",
+  "replace": "the benefit. 11. Suppose",
+  "why": "the page prints 'the benefit. 11. Suppose'; the transcription had 'the benefit, II. Suppose'"
+ },
+ {
+  "passage": "0155",
+  "find": "freely give as",
+  "replace": "freely give us",
+  "why": "the page prints 'freely give us'; the transcription had 'freely give as'"
+ },
+ {
+  "passage": "0223",
+  "find": "and, My ears",
+  "replace": "and, My tears",
+  "why": "the page prints 'and, My tears'; the transcription had 'and, My ears'"
+ },
+ {
+  "passage": "0231",
+  "find": "adopt he narrow",
+  "replace": "adopt the narrow",
+  "why": "the page prints 'adopt the narrow'; the transcription had 'adopt he narrow'"
+ },
+ {
+  "passage": "0263",
+  "find": "therpfore",
+  "replace": "therefore",
+  "why": "the page prints 'therefore'; the transcription had 'therpfore'"
+ },
+ {
+  "passage": "0323",
+  "find": "stropg",
+  "replace": "strong",
+  "why": "the page prints 'strong'; the transcription had 'stropg'"
+ },
+ {
+  "passage": "0360",
+  "find": "berieve",
+  "replace": "believe",
+  "why": "the page prints 'believe'; the transcription had 'berieve'"
+ },
+ {
+  "passage": "0155",
+  "find": "many Coming",
+  "replace": "many coming",
+  "why": "the page prints 'many coming'; the transcription had 'many Coming'"
+ },
+ {
+  "passage": "0299",
+  "find": "the Other a",
+  "replace": "the other a",
+  "why": "the page prints 'the other a'; the transcription had 'the Other a'"
+ },
+ {
+  "passage": "0020",
+  "find": "is, praying",
+  "replace": "is praying",
+  "why": "the page prints 'is praying'; the transcription had 'is, praying'"
+ },
+ {
+  "passage": "0103",
+  "find": "from, God",
+  "replace": "from God",
+  "why": "the page prints 'from God'; the transcription had 'from, God'"
+ },
+ {
+  "passage": "0123",
+  "find": "to, His",
+  "replace": "to His",
+  "why": "the page prints 'to His'; the transcription had 'to, His'"
+ },
+ {
+  "passage": "0128",
+  "find": "a. different",
+  "replace": "a different",
+  "why": "the page prints 'a different'; the transcription had 'a. different'"
+ },
+ {
+  "passage": "0131",
+  "find": "members, are",
+  "replace": "members are",
+  "why": "the page prints 'members are'; the transcription had 'members, are'"
+ },
+ {
+  "passage": "0162",
+  "find": "lay, his",
+  "replace": "lay his",
+  "why": "the page prints 'lay his'; the transcription had 'lay, his'"
+ },
+ {
+  "passage": "0284",
+  "find": "are, many",
+  "replace": "are many",
+  "why": "the page prints 'are many'; the transcription had 'are, many'"
+ },
+ {
+  "passage": "0362",
+  "find": "God, has",
+  "replace": "God has",
+  "why": "the page prints 'God has'; the transcription had 'God, has'"
+ },
+ {
+  "passage": "0032",
+  "find": "life, He embodies",
+  "replace": "life. He embodies",
+  "why": "the page prints 'life. He embodies'; the transcription had 'life, He embodies'"
+ },
+ {
+  "passage": "0221",
+  "find": "people. forasmuch",
+  "replace": "people, forasmuch",
+  "why": "the page prints 'people, forasmuch'; the transcription had 'people. forasmuch'"
+ },
+ {
+  "passage": "0224",
+  "find": "Paul; enlightening",
+  "replace": "Paul, enlightening",
+  "why": "the page prints 'Paul, enlightening'; the transcription had 'Paul; enlightening'"
+ },
+ {
+  "passage": "0224",
+  "find": "that light It",
+  "replace": "that light. It",
+  "why": "the page prints 'that light. It'; the transcription had 'that light It'"
+ },
+ {
+  "passage": "0276",
+  "find": "Spirit: Or as",
+  "replace": "Spirit. Or as",
+  "why": "the page prints 'Spirit. Or as'; the transcription had 'Spirit: Or as'"
+ },
+ {
+  "passage": "0298",
+  "find": "God, He is",
+  "replace": "God. He is",
+  "why": "the page prints 'God. He is'; the transcription had 'God, He is'"
+ },
+ {
+  "passage": "0220",
+  "find": "glory.1 ",
+  "replace": "glory. ",
+  "why": "a footnote's number left in the transcription; removed"
+ },
+ {
+  "passage": "0220",
+  "find": "truth,1 ",
+  "replace": "truth, ",
+  "why": "a footnote's number left in the transcription; removed"
+ },
+ {
+  "passage": "0220",
+  "find": "body.1 ",
+  "replace": "body. ",
+  "why": "a footnote's number left in the transcription; removed"
+ },
+ {
+  "passage": "0220",
+  "find": "incorruptible,1 ",
+  "replace": "incorruptible, ",
+  "why": "a footnote's number left in the transcription; removed"
+ },
+ {
+  "passage": "0220",
+  "find": "night.1 ",
+  "replace": "night. ",
+  "why": "a footnote's number left in the transcription; removed"
+ },
+ {
+  "passage": "0220",
+  "find": "light,1 ",
+  "replace": "light, ",
+  "why": "a footnote's number left in the transcription; removed"
+ },
+ {
+  "passage": "0220",
+  "find": "world1 ",
+  "replace": "world ",
+  "why": "a footnote's number left in the transcription; removed"
+ },
+ {
+  "passage": "0220",
+  "find": "mind.1 ",
+  "replace": "mind. ",
+  "why": "a footnote's number left in the transcription; removed"
+ },
+ {
+  "passage": "0220",
+  "find": "Him.1 ",
+  "replace": "Him. ",
+  "why": "a footnote's number left in the transcription; removed"
+ },
+ {
+  "passage": "0220",
+  "find": "Him,1 ",
+  "replace": "Him, ",
+  "why": "a footnote's number left in the transcription; removed"
+ },
+ {
+  "passage": "0220",
+  "find": "flesh.2 ",
+  "replace": "flesh. ",
+  "why": "a footnote's number left in the transcription; removed"
+ },
+ {
+  "passage": "0222",
+  "find": "land?1 ",
+  "replace": "land? ",
+  "why": "a footnote's number left in the transcription; removed"
+ },
+ {
+  "passage": "0245",
+  "find": "devil, and i corrupted",
+  "replace": "devil, and is corrupted",
+  "why": "the page prints 'devil, and is corrupted'; the transcription had 'devil, and i corrupted'"
+ },
+ {
+  "passage": "0042",
+  "find": "their evi purpose",
+  "replace": "their evil purpose",
+  "why": "the page prints \"evi\", its last letter lost at the line end; put right"
+ },
+ {
+  "passage": "0161",
+  "find": "eceive the",
+  "replace": "receive the",
+  "why": "the page prints 'receive the'; the transcription had 'eceive the'"
+ },
+ {
+  "passage": "0240",
+  "find": "becauses He",
+  "replace": "because He",
+  "why": "the page prints 'because He'; the transcription had 'becauses He'"
+ },
+ {
+  "passage": "0130",
+  "find": "whole. It a man",
+  "replace": "whole. If a man",
+  "why": "the page prints 'whole. If a man'; the transcription had 'whole. It a man'"
+ }
+]
