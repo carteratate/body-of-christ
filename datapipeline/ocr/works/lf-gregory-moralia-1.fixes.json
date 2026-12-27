@@ -2404,5 +2404,347 @@
   "find": "thereof;... if I have",
   "replace": "thereof;... If I have",
   "why": "a capital (typed text's stray mark, read on a crop of the page image; punctuation check of 27 Dec 2026)"
+ },
+ {
+  "passage": "0040",
+  "find": "person",
+  "replace": "Person",
+  "why": "the page prints 'Person'; the transcription had 'person'"
+ },
+ {
+  "passage": "0050",
+  "find": "behalf, he dispelled",
+  "replace": "behalf, He dispelled",
+  "why": "the page prints 'behalf, He dispelled'; the transcription had 'behalf, he dispelled'"
+ },
+ {
+  "passage": "0060",
+  "find": "Spirits,",
+  "replace": "spirits,",
+  "why": "the page prints 'spirits,'; the transcription had 'Spirits,'"
+ },
+ {
+  "passage": "0083",
+  "find": "Judgment,",
+  "replace": "judgment,",
+  "why": "the page prints 'judgment,'; the transcription had 'Judgment,'"
+ },
+ {
+  "passage": "0088",
+  "find": "Spirit;",
+  "replace": "spirit;",
+  "why": "the page prints 'spirit;'; the transcription had 'Spirit;'"
+ },
+ {
+  "passage": "0109",
+  "find": "angels",
+  "replace": "Angels",
+  "why": "the page prints 'Angels'; the transcription had 'angels'"
+ },
+ {
+  "passage": "0126",
+  "find": "that he took",
+  "replace": "that He took",
+  "why": "the page prints 'that He took'; the transcription had 'that he took'"
+ },
+ {
+  "passage": "0142",
+  "find": "whom",
+  "replace": "Whom",
+  "why": "the page prints 'Whom'; the transcription had 'whom'"
+ },
+ {
+  "passage": "0154",
+  "find": "considered my servant",
+  "replace": "considered My servant",
+  "why": "the page prints 'considered My servant'; the transcription had 'considered my servant'"
+ },
+ {
+  "passage": "0160",
+  "find": "does the Lord",
+  "replace": "does The Lord",
+  "why": "the page prints 'does The Lord'; the transcription had 'does the Lord'"
+ },
+ {
+  "passage": "0163",
+  "find": "Spirit",
+  "replace": "spirit",
+  "why": "the page prints 'spirit'; the transcription had 'Spirit'"
+ },
+ {
+  "passage": "0180",
+  "find": "Joined",
+  "replace": "joined",
+  "why": "the page prints 'joined'; the transcription had 'Joined'"
+ },
+ {
+  "passage": "0186",
+  "find": "curse",
+  "replace": "Curse",
+  "why": "the page prints 'Curse'; the transcription had 'curse'"
+ },
+ {
+  "passage": "0224",
+  "find": "Pride",
+  "replace": "pride",
+  "why": "the page prints 'pride'; the transcription had 'Pride'"
+ },
+ {
+  "passage": "0225",
+  "find": "Pride;",
+  "replace": "pride;",
+  "why": "the page prints 'pride;'; the transcription had 'Pride;'"
+ },
+ {
+  "passage": "0226",
+  "find": "Pride",
+  "replace": "pride",
+  "why": "the page prints 'pride'; the transcription had 'Pride'"
+ },
+ {
+  "passage": "0232",
+  "find": "angel,",
+  "replace": "Angel,",
+  "why": "the page prints 'Angel,'; the transcription had 'angel,'"
+ },
+ {
+  "passage": "0250",
+  "find": "Crown",
+  "replace": "crown",
+  "why": "the page prints 'crown'; the transcription had 'Crown'"
+ },
+ {
+  "passage": "0254",
+  "find": "unshaken, but",
+  "replace": "unshaken. But",
+  "why": "the page prints 'unshaken. But'; the transcription had 'unshaken, but'"
+ },
+ {
+  "passage": "0265",
+  "find": "parents,",
+  "replace": "Parents,",
+  "why": "the page prints 'Parents,'; the transcription had 'parents,'"
+ },
+ {
+  "passage": "0266",
+  "find": "another angel went",
+  "replace": "another Angel went",
+  "why": "the page prints 'another Angel went'; the transcription had 'another angel went'"
+ },
+ {
+  "passage": "0271",
+  "find": "counsellors,’ which built",
+  "replace": "counsellors,’ Which built",
+  "why": "the page prints 'counsellors,’ Which built'; the transcription had 'counsellors,’ which built'"
+ },
+ {
+  "passage": "0276",
+  "find": "spirit",
+  "replace": "Spirit",
+  "why": "the page prints 'Spirit'; the transcription had 'spirit'"
+ },
+ {
+  "passage": "0277",
+  "find": "take My yoke upon You",
+  "replace": "Take My yoke upon you",
+  "why": "the page prints 'Take My yoke upon you'; the transcription had 'take My yoke upon You'"
+ },
+ {
+  "passage": "0277",
+  "find": "Your",
+  "replace": "your",
+  "why": "the page prints 'your'; the transcription had 'Your'"
+ },
+ {
+  "passage": "0299",
+  "find": "Pride",
+  "replace": "pride",
+  "why": "the page prints 'pride'; the transcription had 'Pride'"
+ },
+ {
+  "passage": "0300",
+  "find": "Pride,",
+  "replace": "pride,",
+  "why": "the page prints 'pride,'; the transcription had 'Pride,'"
+ },
+ {
+  "passage": "0304",
+  "find": "Judgment",
+  "replace": "judgment",
+  "why": "the page prints 'judgment'; the transcription had 'Judgment'"
+ },
+ {
+  "passage": "0325",
+  "find": "saying, the Lord",
+  "replace": "saying, The Lord",
+  "why": "the page prints 'saying, The Lord'; the transcription had 'saying, the Lord'"
+ },
+ {
+  "passage": "0336",
+  "find": "Principle",
+  "replace": "principle",
+  "why": "the page prints 'principle'; the transcription had 'Principle'"
+ },
+ {
+  "passage": "0336",
+  "find": "Masters.",
+  "replace": "masters.",
+  "why": "the page prints 'masters.'; the transcription had 'Masters.'"
+ },
+ {
+  "passage": "0339",
+  "find": "Spirit",
+  "replace": "spirit",
+  "why": "the page prints 'spirit'; the transcription had 'Spirit'"
+ },
+ {
+  "passage": "0345",
+  "find": "yet it shakes",
+  "replace": "yet It shakes",
+  "why": "the page prints 'yet It shakes'; the transcription had 'yet it shakes'"
+ },
+ {
+  "passage": "0358",
+  "find": "Spirit",
+  "replace": "spirit",
+  "why": "the page prints 'spirit'; the transcription had 'Spirit'"
+ },
+ {
+  "passage": "0380",
+  "find": "Spring",
+  "replace": "spring",
+  "why": "the page prints 'spring'; the transcription had 'Spring'"
+ },
+ {
+  "passage": "0410",
+  "find": "them, the",
+  "replace": "them. The",
+  "why": "the page prints 'them. The'; the transcription had 'them, the'"
+ },
+ {
+  "passage": "0438",
+  "find": "Or",
+  "replace": "or",
+  "why": "the page prints 'or'; the transcription had 'Or'"
+ },
+ {
+  "passage": "0468",
+  "find": "life? it is",
+  "replace": "life? It is",
+  "why": "the page prints 'life? It is'; the transcription had 'life? it is'"
+ },
+ {
+  "passage": "0476",
+  "find": "Pride?",
+  "replace": "pride?",
+  "why": "the page prints 'pride?'; the transcription had 'Pride?'"
+ },
+ {
+  "passage": "0476",
+  "find": "of Pride that",
+  "replace": "of pride that",
+  "why": "the page prints 'of pride that'; the transcription had 'of Pride that'"
+ },
+ {
+  "passage": "0476",
+  "find": "of the man of God,",
+  "replace": "of the Man of God,",
+  "why": "the page prints 'of the Man of God,'; the transcription had 'of the man of God,'"
+ },
+ {
+  "passage": "0476",
+  "find": "And the man of God",
+  "replace": "And the Man of God",
+  "why": "the page prints 'And the Man of God'; the transcription had 'And the man of God'"
+ },
+ {
+  "passage": "0476",
+  "find": "Spirit",
+  "replace": "spirit",
+  "why": "the page prints 'spirit'; the transcription had 'Spirit'"
+ },
+ {
+  "passage": "0521",
+  "find": "Mysteries",
+  "replace": "mysteries",
+  "why": "the page prints 'mysteries'; the transcription had 'Mysteries'"
+ },
+ {
+  "passage": "0536",
+  "find": "Sons",
+  "replace": "sons",
+  "why": "the page prints 'sons'; the transcription had 'Sons'"
+ },
+ {
+  "passage": "0585",
+  "find": "He that brings",
+  "replace": "He That brings",
+  "why": "the page prints 'He That brings'; the transcription had 'He that brings'"
+ },
+ {
+  "passage": "0593",
+  "find": "perceive him not.",
+  "replace": "perceive Him not.",
+  "why": "the page prints 'perceive Him not.'; the transcription had 'perceive him not.'"
+ },
+ {
+  "passage": "0616",
+  "find": "Him, who chastens",
+  "replace": "Him, Who chastens",
+  "why": "the page prints 'Him, Who chastens'; the transcription had 'Him, who chastens'"
+ },
+ {
+  "passage": "0681",
+  "find": "that wisdom, when",
+  "replace": "that Wisdom, when",
+  "why": "the page prints 'that Wisdom, when'; the transcription had 'that wisdom, when'"
+ },
+ {
+  "passage": "0681",
+  "find": "Judgments,",
+  "replace": "judgments,",
+  "why": "the page prints 'judgments,'; the transcription had 'Judgments,'"
+ },
+ {
+  "passage": "0681",
+  "find": "the most High,",
+  "replace": "the Most High,",
+  "why": "the page prints 'the Most High,'; the transcription had 'the most High,'"
+ },
+ {
+  "passage": "0686",
+  "find": "comes, whence",
+  "replace": "comes. Whence",
+  "why": "the page prints 'comes. Whence'; the transcription had 'comes, whence'"
+ },
+ {
+  "passage": "0688",
+  "find": "that he every",
+  "replace": "that He every",
+  "why": "the page prints 'that He every'; the transcription had 'that he every'"
+ },
+ {
+  "passage": "0689",
+  "find": "Himself",
+  "replace": "himself",
+  "why": "the page prints 'himself'; the transcription had 'Himself'"
+ },
+ {
+  "passage": "0700",
+  "find": "whom",
+  "replace": "Whom",
+  "why": "the page prints 'Whom'; the transcription had 'whom'"
+ },
+ {
+  "passage": "0720",
+  "find": "judge",
+  "replace": "Judge",
+  "why": "the page prints 'Judge'; the transcription had 'judge'"
+ },
+ {
+  "passage": "0725",
+  "find": "come, who for",
+  "replace": "come, Who for",
+  "why": "the page prints 'come, Who for'; the transcription had 'come, who for'"
  }
 ]
