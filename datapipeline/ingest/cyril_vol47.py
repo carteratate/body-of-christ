@@ -125,9 +125,7 @@ class _Section:
 
 
 def read_paragraphs(data: dict) -> list[_Para]:
-    """The work's paragraphs in order; a passage that opens inside the paragraph before it
-    (`continues`) is joined to it."""
-    out: list[_Para] = []
+    out = []
     for p in data["passages"]:
         spans = [tuple(span) for span in p.get("italics", [])]
         settings = p.get("settings") or []
@@ -142,14 +140,9 @@ def read_paragraphs(data: dict) -> list[_Para]:
                 continue
             mine = [(max(s, start) - start, min(e, start + len(body)) - start)
                     for s, e in spans if s < start + len(body) and e > start]
-            mine = [m for m in mine if m[1] > m[0]]
-            if k == 0 and p.get("continues") and out:
-                shift = len(out[-1].text) + 1
-                out[-1].text += " " + body
-                out[-1].italics += [(s + shift, e + shift) for s, e in mine]
-                continue
             out.append(_Para(body, opens[k] if k < len(opens) else p["pages"][0],
-                             settings[k] if k < len(settings) else "", mine, p.get("id", "")))
+                             settings[k] if k < len(settings) else "",
+                             [m for m in mine if m[1] > m[0]], p.get("id", "")))
     return out
 
 

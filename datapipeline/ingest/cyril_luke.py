@@ -161,6 +161,20 @@ def _quote_marks(text: str) -> str:
     return re.sub(r'(^|[\s(—])" (?=[\w\'])', r'\1"', text)
 
 
+def paragraphs_of(data: dict) -> list:
+    """The volume's paragraphs in order; a passage that opens inside the paragraph before it
+    (`continues`) is joined to it. `read_paragraphs` leaves the join to each adapter."""
+    opens = {p["id"] for p in data["passages"] if p.get("continues")}
+    out: list = []
+    for para in read_paragraphs(data):
+        if para.source in opens and out:
+            opens.discard(para.source)            # only its first paragraph
+            out[-1].text += " " + para.text
+        else:
+            out.append(para)
+    return out
+
+
 def sections(texts: list[dict] | None = None) -> list[_Section]:
     texts = texts if texts is not None else [read_text(w) for w in WORKS]
     out = [_Section("luke-1", "", fragments=True)]
@@ -172,7 +186,7 @@ def sections(texts: list[dict] | None = None) -> list[_Section]:
 
     here = out[0]
     for volume, data in enumerate(texts, 1):
-        for para in read_paragraphs(data):
+        for para in paragraphs_of(data):
             text = re.sub(r"^\(6:24\) ", "", para.text.strip())
             page = f"{to_roman(volume)}.{para.page}"
             if _DROPPED.match(text):

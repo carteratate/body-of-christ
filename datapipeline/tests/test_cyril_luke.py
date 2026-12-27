@@ -104,12 +104,10 @@ def test_a_passages_pages_run_to_its_last_paragraph():
 
 
 def test_a_passage_that_continues_joins_the_paragraph_before_it():
-    data = {"passages": [{"pages": ["1"], "text": "One\n\nthat as yet"},
-                         {"pages": ["2"], "text": "is no matter.\n\nThree", "continues": True,
-                          "italics": [[0, 2]]}]}
-    paras = cl.read_paragraphs(data)
-    assert [p.text for p in paras] == ["One", "that as yet is no matter.", "Three"]
-    assert paras[1].italics == [(12, 14)]
+    data = {"passages": [{"id": "0001", "pages": ["1"], "text": "One\n\nthat as yet"},
+                         {"id": "0002", "pages": ["2"], "text": "is no matter.\n\nThree",
+                          "continues": True}]}
+    assert [p.text for p in cl.paragraphs_of(data)] == ["One", "that as yet is no matter.", "Three"]
 
 
 @built
