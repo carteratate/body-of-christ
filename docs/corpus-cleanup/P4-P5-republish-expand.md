@@ -2318,9 +2318,9 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Edition (R6's row): Paschal Robinson, O.F.M. (Philadelphia: The Dolphin Press, 1906, copyright 1905), Internet Archive `writingsofsaintf00fran_0`, pp. 5–176. Rights row `pd-us-pre-1931`, credited "Translated by Paschal Robinson (1905)". Genre `other`, as the *Little Flowers*; year 1226, the year of his death, shown as "by 1226".
   - What it holds: only St. Francis's own text. The 28 Admonitions, the Salutation of the Virtues, On Reverence for the Lord's Body, the First Rule (its opening and 23 chapters), the Second Rule (12 chapters), the two pieces for St. Clare, the Testament, the hermitage rule, six letters, the prayers and praises, the Blessing of Brother Leo, the Canticle of the Sun, and the Office of the Passion in three sections (Holy Week; Easter, Sundays and Advent; Christmas Day): 85 sections. Left out: Robinson's introduction, his introductions to each piece, the doubtful and lost writings, the appendix and all page-foot notes (rule G).
   - Provisional: page numbers in the Office's "as above, p. 159" are dropped, since the reader does not see the printed pages; the name printed with St. Francis's thau sign through it ("LeTo") is given as "Leo".
-  - OCR work `dolphin-francis-writings`: AI proofreaders (Opus) read every page against its image in 5 parts: 429 tracked fixes, no model-correction step.
-  - Adapter `ingest/scanned_books.py`, a twenty-second entry (`FRANCIS_WRITINGS`) and its outline. 100 passages, 139,073 characters.
-  - Checks: blind scan check of 40 passages, and 3 more that held 9 planted errors, all found; no error of ours.
+  - OCR work `dolphin-francis-writings`: AI proofreaders (Opus) read every page against its image in 5 parts: 430 tracked fixes (1 after the review), no model-correction step.
+  - Adapter `ingest/scanned_books.py`, a twenty-second entry (`FRANCIS_WRITINGS`) and its outline. 100 passages, 139,074 characters.
+  - Checks: blind scan check of 40 passages, and 3 more that held 9 planted errors, all found; no error of ours. An independent review read all 136 pages the text is taken from and compared the whole text with the raw scan by script: no error.
   - At merge: the scan file the lock names under `theologians/writingsofsaintf00fran_0/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 

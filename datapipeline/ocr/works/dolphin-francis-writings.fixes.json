@@ -2555,5 +2555,11 @@
   "find": "justice' sake",
   "replace": "justice’ sake",
   "why": "The apostrophe set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0056",
+  "find": "is master protector, and",
+  "replace": "is master, protector, and",
+  "why": "p. 85: the comma the print leaves out; p. 73 has the same list with it (“governor, protector, and corrector”)."
  }
 ]
