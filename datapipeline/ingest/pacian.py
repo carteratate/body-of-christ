@@ -12,7 +12,8 @@ scripture references in the margin. Where the print's numbers skip or repeat (Le
 5s, Letter II no 4 or 6), they stay as printed.
 
 Scripture set in italics is quoted, as in Cyril on S. John (`cyril_scans.quoted`); inside a
-speech the print already quotes, with single marks.
+speech the print already quotes, with single marks. A run the transcription begins or ends a word
+away from the print's is put right (`_runs`).
 """
 from __future__ import annotations
 
@@ -48,7 +49,7 @@ class Work:
 
 WORKS = (
     Work("letters-to-sympronian", "Letters to Sympronian", "letter", (
-        ("letter-1", "Letter I, On the Catholic Name", 15),
+        ("letter-1", "Letter I, Of the Catholic Name", 15),
         ("letter-2", "Letter II, Concerning Novatian's Letter", 17),
         ("letter-3", "Letter III, Against the Treatise of the Novatians", 56))),
     Work("exhortation-to-penance", "Exhortation to Penance", "treatise", (
@@ -60,14 +61,51 @@ _GREETING = re.compile(r"^Pacian (?:the Bishop )?to Sympronian his brother, gree
 _NUMBER = re.compile(r"^(\d+)\. ")
 
 
+# Words the transcription's italics take in and the print sets in roman (pp. 358, 384).
+_ROMAN = re.compile(r"(?<=carried about of winds)\s+we$|^us,\s+(?=forgiving us)|(?<=all sins,)\s+as$")
+# The names given to Cyprian's people, in italics but no quotation.
+_NAMES = "Apostaticum, Capitolinum"
+# What stands between the two halves of a quotation: ", says the Apostle,".
+_SPEAKER = re.compile(r"[\s,]*(?:as )?(?:he|it|the Apostle|says)\b[\w\s]*,?\s*", re.I)
+
+
+def _runs(text: str, italics: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """The paragraph's Scripture as the print sets it."""
+    runs: list[tuple[int, int]] = []
+    for s, e in italics:
+        if runs and not re.search(r"\w", text[runs[-1][1]:s]):
+            runs[-1] = (runs[-1][0], e)      # only a note's call parted them
+            continue
+        if text[s:e].strip().startswith(_NAMES):
+            continue
+        while m := _ROMAN.search(text[s:e]):
+            s, e = (s + m.end(), e) if not m.start() else (s, s + m.start())
+        if re.search(r"[,;] I $", text[:s]):  # its first word, left in roman
+            s -= 2
+        runs.append((s, e))
+    return runs
+
+
+def _halves(text: str, runs: list[tuple[int, int]]) -> set[tuple[int, int]]:
+    """The one-word halves of quotations their speaker's name interrupts ("We," says the
+    Apostle, "have no such custom")."""
+    out = set()
+    for a, b in zip(runs, runs[1:]):
+        if _SPEAKER.fullmatch(text[a[1]:b[0]]) and re.search(r"sa[iy]|written", text[a[1]:b[0]]):
+            out |= {x for x in (a, b) if len(text[x[0]:x[1]].split()) == 1}
+    return out
+
+
 def scripture(text: str, italics: list[tuple[int, int]]) -> str:
     """The paragraph with its Scripture quoted, the print's marks and spacing set as one."""
-    runs: list[tuple[int, int]] = []
-    for s, e in italics:                      # one run where only a note's call parted them
-        if runs and not re.search(r"\w", text[runs[-1][1]:s]):
-            runs[-1] = (runs[-1][0], e)
-        else:
-            runs.append((s, e))
+    runs = _runs(text, italics)
+    # `quoted` passes over a single word and a run that ends the speech it stands in.
+    for s, e in reversed(runs):
+        ends = re.match(r"\.?\"", text[e:]) and text[:s].count('"') % 2 and text[s - 1] == " "
+        if ends or (s, e) in _halves(text, runs):
+            trail = "" if ends else re.search(r"[\s,;]*$", text[s:e])[0]
+            text = f"{text[:s]}“{text[s:e - len(trail)]}”{trail}{text[e:]}"
+            runs = [(a + 2 * (a > s), b + 2 * (a > s)) for a, b in runs if (a, b) != (s, e)]
     out, speech = [], False
     for ch in quoted(text, runs):
         if ch == '"':
@@ -75,13 +113,16 @@ def scripture(text: str, italics: list[tuple[int, int]]) -> str:
         out.append(("'" if speech else '"') if ch in "“”" else ch)
     text = re.sub(r"\s*-{2,}\s*", "—", "".join(out))
     # The transcription leaves a space where a note's call stood.
-    text = re.sub(r"(?<!\.)\s+([,;:?!]|\.(?! \.))(?=[\s'\"]|$)", r"\1", text)
+    text = re.sub(r"(?<!\.)\s+([,;:?!)]|\.(?! \.))(?=[\s'\"]|$)", r"\1", text)
+    text = re.sub(r"(\([^()\"]*\"[^()\"]*)\)\"", r'\1")', text)   # closed inside its bracket
     return re.sub(r" {2,}", " ", text).strip()
 
 
 def pieces(data: dict) -> list[tuple[list[str], list[int]]]:
     """Each piece's paragraphs, with the page each opens on and the page the last ends on."""
     ends = {p["id"]: int(p["pages"][-1]) for p in data["passages"]}
+    # The works after the first, by their place among the pieces: each opens a fresh page.
+    fresh = {sum(len(w.pieces) for w in WORKS[:i]) for i in range(1, len(WORKS))}
     out: list[tuple[list[str], list[int]]] = []
     greeting, end = None, 0
     for para in read_paragraphs(data):
@@ -93,7 +134,7 @@ def pieces(data: dict) -> list[tuple[list[str], list[int]]]:
         m = _NUMBER.match(para.text)
         if m and m[1] == "1":
             if out:
-                out[-1][1].append(min(end, int((greeting or para).page)))
+                out[-1][1].append(min(end, int((greeting or para).page) - (len(out) in fresh)))
             out.append(([], []))
             if greeting:
                 out[-1][0].append(greeting.text)
