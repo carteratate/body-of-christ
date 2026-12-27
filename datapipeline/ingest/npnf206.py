@@ -11,10 +11,10 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from xml.etree.ElementTree import Element
 
 from ingest.common import direct_blocks
-from ingest.quoted_documents import Head, chapter_div, holder, runs_by_holder, text as _text
+from ingest.quoted_documents import (Head, chapter_div, holder, runs_by_holder, split_run,
+                                     text as _text)
 from normalize.roman import to_roman
 
 FILE = "npnf206.xml"
@@ -200,21 +200,10 @@ def _cut_quote(q: Quote, divs, parent_map) -> None:
     # the chapter itself the quoted work, under its number.
     opens = not any(_text(b) for b in blocks[:start]
                     if b not in head.lines and b not in head.notes)
-    piece = container if opens else Element(container.tag, {"id": f"{cid}/q-{q.first}"})
-    rest = Element(container.tag, {"id": f"{cid}/after-{q.last}"})
-    if not opens:
-        for b in blocks[start:end + 1]:
-            container.remove(b)
-            piece.append(b)
-    for b in blocks[end + 1:]:
-        container.remove(b)
-        rest.append(b)
     parent = parent_map[container]
-    at = list(parent).index(container)
+    piece, rest, at = split_run(container, start, end, opens, f"{cid}/q-{q.first}",
+                                f"{cid}/after-{q.last}", parent_map)
     if not opens:
-        parent.insert(at + 1, piece)
-        parent_map[piece] = parent
-        at += 1
         HEADS[piece.get("id")] = Head(None, q.title)
     PARTS[piece.get("id")] = q
     CONTINUES[piece.get("id")] = CONTINUES.get(cid, cid)

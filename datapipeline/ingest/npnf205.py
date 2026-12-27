@@ -21,7 +21,7 @@ import re
 from dataclasses import dataclass
 
 from ingest.common import direct_blocks
-from ingest.quoted_documents import Head, attr_title as _attr_title, text as _text
+from ingest.quoted_documents import Head, attr_title as _attr_title, split_run, text as _text
 
 FILE = "npnf205.xml"
 
@@ -172,7 +172,6 @@ def _split_greeting(divs, parent_map) -> None:
 
 
 def _cut_quote(q: Quote, divs, parent_map) -> None:
-    from xml.etree.ElementTree import Element
     container = divs[q.div]
     blocks = list(container)
     ids = [b.get("id") for b in blocks]
@@ -182,21 +181,9 @@ def _cut_quote(q: Quote, divs, parent_map) -> None:
     # itself the quoted work, under its number.
     opens = not any(_text(b) for b in blocks[:start]
                     if b not in own.lines and b not in own.notes)
-    piece = container if opens else Element(container.tag, {"id": f"{q.div}/q-{q.first}"})
-    rest = Element(container.tag, {"id": f"{q.div}/after-{q.last}"})
-    if not opens:
-        for b in blocks[start:end + 1]:
-            container.remove(b)
-            piece.append(b)
-    for b in blocks[end + 1:]:
-        container.remove(b)
-        rest.append(b)
     parent = parent_map[container]
-    at = list(parent).index(container)
-    if not opens:
-        parent.insert(at + 1, piece)
-        parent_map[piece] = parent
-        at += 1
+    piece, rest, at = split_run(container, start, end, opens, f"{q.div}/q-{q.first}",
+                                f"{q.div}/after-{q.last}", parent_map)
     PARTS[piece.get("id")] = q
     CONTINUES[piece.get("id")] = q.div
     HEADS[piece.get("id")] = Head(own.number, q.title, own.lines if opens else [],

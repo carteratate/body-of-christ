@@ -10,11 +10,12 @@ editors' introductions and Lequien's prologue are separate divs and are not read
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from xml.etree.ElementTree import Element
 
 from ingest.common import direct_blocks
-from ingest.quoted_documents import chapter_div, holder, runs_by_holder, text as _text
+from ingest.quoted_documents import (Head, chapter_div, holder, runs_by_holder, split_run,
+                                     text as _text)
 
 FILE = "npnf209.xml"
 
@@ -31,15 +32,6 @@ _LINE = re.compile(r"^(?:Book [IVXL]+\.|Psalm [IVXLC]+\.|Chapter [IVXLC]+\.?\s*â
 _LINE_CLASSES = frozenset({"c2", "c5", "c17", "c26", "c33", "c36", "c38"})
 _NUMBERED = re.compile(r"^(\d+)\.\s?")
 _CHAPTER = re.compile(r"^Chapter ([IVXLC]+)\.?\s*â€”\s*(.*?)\.?$")
-
-
-@dataclass
-class Head:
-    number: str | None
-    title: str
-    lines: list = field(default_factory=list)
-    notes: list = field(default_factory=list)
-    headings: list = field(default_factory=list)    # (paragraph, level), kept and marked
 
 
 HEADS: dict[str, Head] = {}
@@ -152,15 +144,9 @@ def _cut_quote(q: "Quote", divs, parent_map, run: str | None = None) -> str:
         caption = divs[holder(divs, f"{q.div}-{q.caption}")]
         caption = next(b for b in caption if b.get("id") == f"{q.div}-{q.caption}")
     opens = not any(_text(b) for b in blocks[:start] if b not in head.lines)
-    piece = container if opens else Element(container.tag, {"id": f"{cid}/q-{q.first}"})
-    rest = Element(container.tag, {"id": f"{cid}/after-{q.last}"})
-    if not opens:
-        for b in blocks[start:end + 1]:
-            container.remove(b)
-            piece.append(b)
-    for b in blocks[end + 1:]:
-        container.remove(b)
-        rest.append(b)
+    parent = parent_map[container]
+    piece, rest, at = split_run(container, start, end, opens, f"{cid}/q-{q.first}",
+                                f"{cid}/after-{q.last}", parent_map)
     if caption is not None:
         for e in divs.values():
             if caption in list(e):
@@ -170,12 +156,6 @@ def _cut_quote(q: "Quote", divs, parent_map, run: str | None = None) -> str:
             if caption in h.lines:
                 h.lines.remove(caption)
         piece.insert(0, caption)
-    parent = parent_map[container]
-    at = list(parent).index(container)
-    if not opens:
-        parent.insert(at + 1, piece)
-        parent_map[piece] = parent
-        at += 1
     HEADS[piece.get("id")] = Head(head.number if opens else None, q.title,
                                   headings=[(caption, 3)] if caption is not None else [])
     PARTS[piece.get("id")] = q
