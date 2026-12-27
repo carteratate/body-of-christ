@@ -1,12 +1,5 @@
 [
  {
-  "passage": "0002",
-  "typed": "",
-  "ocr": "Who",
-  "before": "the Son at nought,",
-  "why": "another scan of the same edition reads as the text; this scan's OCR misreads it or runs the margin in"
- },
- {
   "passage": "0007",
   "typed": "sign shall",
   "ocr": "s n s ian",
@@ -1008,13 +1001,6 @@
   "why": "read in context against the three scans: a heading, a verse number or source note the print sets in the margin, or a word the OCR garbles"
  },
  {
-  "passage": "0002",
-  "typed": "",
-  "ocr": "Who",
-  "before": "the Son at nought,",
-  "why": "another scan of the same edition reads as the text; this scan's OCR misreads it or runs the margin in"
- },
- {
   "passage": "0007",
   "typed": "sign shall",
   "ocr": "s n s ian",
@@ -1652,13 +1638,6 @@
   "why": "read in context against the three scans: a heading, a verse number or source note the print sets in the margin, or a word the OCR garbles"
  },
  {
-  "passage": "0002",
-  "typed": "",
-  "ocr": "Who",
-  "before": "the Son at nought,",
-  "why": "another scan of the same edition reads as the text; this scan's OCR misreads it or runs the margin in"
- },
- {
   "passage": "0007",
   "typed": "sign shall",
   "ocr": "s n s ian",
@@ -2287,5 +2266,12 @@
   "ocr": "Mat",
   "before": "place which were done",
   "why": "another scan of the same edition reads as the text; this scan's OCR misreads it or runs the margin in"
+ },
+ {
+  "passage": "0459",
+  "typed": "As",
+  "ocr": "Ask",
+  "before": "",
+  "why": "the scan's OCR misreads 'As'"
  }
 ]

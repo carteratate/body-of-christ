@@ -5926,5 +5926,322 @@
   "find": "objections, saying, Every valley",
   "replace": "objections, saying, \"Every valley",
   "why": "Opening quotation mark in the print; the transcription dropped it."
+ },
+ {
+  "passage": "0036",
+  "find": "foreshowing",
+  "replace": "foreshewing",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0060",
+  "find": "when he tempts. be",
+  "replace": "when he tempts, be",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0106",
+  "find": "most suitably.",
+  "replace": "most suitably,",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0131",
+  "find": "striketh thee. He",
+  "replace": "striketh thee, He",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0133",
+  "find": "condemn him. having",
+  "replace": "condemn him, having",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0137",
+  "find": "pharisces",
+  "replace": "pharisees",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0156",
+  "find": "unto thee. Arise",
+  "replace": "unto thee, Arise",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0207",
+  "find": "and majesty. He",
+  "replace": "and majesty, He",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0225",
+  "find": "and. as it were",
+  "replace": "and, as it were",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0259",
+  "find": "correct faith. ",
+  "replace": "correct faith, ",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0287",
+  "find": "the mountain. He",
+  "replace": "the mountain, He",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0309",
+  "find": "mind immovable",
+  "replace": "mind unmovable",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0365",
+  "find": "delivered to Me",
+  "replace": "delivered unto Me",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0377",
+  "find": "And see, a certain",
+  "replace": "And behold, a certain",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0417",
+  "find": "indebted unto us",
+  "replace": "indebted unto us.",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0424",
+  "find": "\"4. Shew",
+  "replace": "\"Shew",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0055",
+  "find": "for having off the",
+  "replace": "for having put off the",
+  "why": "checked on the print and two other scans (review)"
+ },
+ {
+  "passage": "0249",
+  "find": "argument that serve before",
+  "replace": "argument that can serve before",
+  "why": "checked on the print and two other scans (review)"
+ },
+ {
+  "passage": "0118",
+  "find": "Those are the Saviour's",
+  "replace": "These are the Saviour's",
+  "why": "checked on the print and two other scans (review)"
+ },
+ {
+  "passage": "0416",
+  "find": "promiseth to men",
+  "replace": "promiseth unto men",
+  "why": "checked on the print and two other scans (review)"
+ },
+ {
+  "passage": "0414",
+  "find": "ἐπιούσις",
+  "replace": "ἐπιούσιος",
+  "why": "checked on the print and two other scans (review)"
+ },
+ {
+  "passage": "0149",
+  "find": "and when He had ended all his",
+  "replace": "And when He had ended all His",
+  "why": "checked on the print and two other scans (review)"
+ },
+ {
+  "passage": "0215",
+  "find": "as therefore the Psalmist",
+  "replace": "As therefore the Psalmist",
+  "why": "checked on the print and two other scans (review)"
+ },
+ {
+  "passage": "0233",
+  "find": "commands us to\n\nmake use",
+  "replace": "commands us to make use",
+  "why": "one paragraph on the print"
+ },
+ {
+  "passage": "0445",
+  "continues": true,
+  "why": "one paragraph on the print"
+ },
+ {
+  "passage": "0117",
+  "find": "observingthe",
+  "replace": "observing the",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0349",
+  "find": "asScripture",
+  "replace": "as Scripture",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0175",
+  "find": "abominable.Our",
+  "replace": "abominable. Our",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0199",
+  "find": "doer,he",
+  "replace": "doer, he",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0348",
+  "find": "Me.\"He",
+  "replace": "Me.\" He",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0360",
+  "find": "Name.\"And",
+  "replace": "Name.\" And",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0404",
+  "find": "yet.\"And",
+  "replace": "yet.\" And",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0439",
+  "find": "spirit'He",
+  "replace": "spirit\" He",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0265",
+  "find": "apostle-ship",
+  "replace": "apostleship",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0116",
+  "find": "frank-incense and",
+  "replace": "frankincense and",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0095",
+  "find": "first fruits of",
+  "replace": "firstfruits of",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0024",
+  "find": "sakes. as",
+  "replace": "sakes, as",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0087",
+  "find": "and, were washing",
+  "replace": "and were washing",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0173",
+  "find": "as this \"For",
+  "replace": "as this; \"For",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0382",
+  "find": "Moses\". For",
+  "replace": "Moses. For",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0382",
+  "find": "saith, Thou hast answered",
+  "replace": "saith, \"Thou hast answered",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0419",
+  "find": "themselves,\"",
+  "replace": "themselves.\"",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0427",
+  "find": "love Him,\"",
+  "replace": "love Him.\"",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0400",
+  "find": "Me.'\"",
+  "replace": "Me.\"",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0421",
+  "find": "iniquity.'\"",
+  "replace": "iniquity.\"",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0213",
+  "find": "not.'\"",
+  "replace": "not.\"",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0206",
+  "find": "faith.\"'",
+  "replace": "faith.\"",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0182",
+  "find": "'Who is he",
+  "replace": "Who is he",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0158",
+  "find": "\"'He hath",
+  "replace": "\"He hath",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0351",
+  "find": "the the",
+  "replace": "the",
+  "why": "the printer doubled the word"
+ },
+ {
+  "passage": "0106",
+  "find": " a a ",
+  "replace": " a ",
+  "why": "the printer doubled the word"
+ },
+ {
+  "passage": "0289",
+  "find": "for for",
+  "replace": "for",
+  "why": "the printer doubled the word"
+ },
+ {
+  "passage": "0079",
+  "find": "for for",
+  "replace": "for",
+  "why": "the printer doubled the word"
  }
 ]

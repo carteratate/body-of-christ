@@ -285,7 +285,8 @@ def build_document(texts: list[dict] | None = None) -> Document:
                 anchor=anchor, chapter_key=chapter_key, chapter_label=section.label,
                 position=len(passages), unit_label=None,
                 metadata=with_headings({"pages": _pages(
-                    section, first, pieces[n][0] if n < len(pieces) else first)}, marks))
+                    section, first,
+                    pieces[n][0] if n < len(pieces) else len(section.paragraphs) - 1)}, marks))
             passages.append(label_passage(
                 passage, texts[section.volumes[first] - 1]["metadata"]["scan_id"]))
     return Document(

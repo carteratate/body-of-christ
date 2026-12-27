@@ -4051,5 +4051,33 @@
   "ocr": "",
   "before": "Luke, Sermon the First.\"",
   "why": "read in context against the three scans: a heading, a verse number or source note the print sets in the margin, or a word the OCR garbles"
+ },
+ {
+  "passage": "0079",
+  "typed": "",
+  "ocr": "for",
+  "before": "as refusing to suffer,----",
+  "why": "the printer doubled the word"
+ },
+ {
+  "passage": "0118",
+  "typed": "From the Syriac",
+  "ocr": "",
+  "before": "kingdom of God. [",
+  "why": "the print's own bracketed note of its source, kept as the transcription has it"
+ },
+ {
+  "passage": "0289",
+  "typed": "",
+  "ocr": "for",
+  "before": "of the Mosaic Scriptures:",
+  "why": "the printer doubled the word"
+ },
+ {
+  "passage": "0351",
+  "typed": "",
+  "ocr": "the",
+  "before": "the freeness of the",
+  "why": "the printer doubled the word"
  }
 ]
