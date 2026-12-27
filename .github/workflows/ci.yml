@@ -29,6 +29,7 @@ jobs:
       tests: ${{ steps.areas.outputs.tests }}
       image: ${{ steps.areas.outputs.image }}
       evaldash: ${{ steps.areas.outputs.evaldash }}
+      pydeps: ${{ steps.areas.outputs.pydeps }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -40,7 +41,7 @@ jobs:
           if [ "$EVENT" = pull_request ]; then
             git diff --name-only HEAD^1 HEAD | scripts/ci_changes.sh | tee -a "$GITHUB_OUTPUT"
           else
-            printf 'web=true\ntests=true\nimage=true\nevaldash=true\n' | tee -a "$GITHUB_OUTPUT"
+            printf 'web=true\ntests=true\nimage=true\nevaldash=true\npydeps=false\n' | tee -a "$GITHUB_OUTPUT"
           fi
 
   web:
@@ -155,18 +156,12 @@ jobs:
         working-directory: services/api
         env:
           REQUIRE_LOCAL_POSTGRES: "1"
-      # Known vulnerabilities in what the API image and the datapipeline install. Any
-      # finding blocks: upgrade it (scripts/lock_python_deps.sh --upgrade-package NAME),
-      # or, if it cannot apply to us, add `--ignore-vuln ID` to both lines with a comment
-      # saying why. After the tests, so a new advisory does not hide their results.
-      # CVE-2026-137940 (Pillow 13.0.0): a crash in ImageMath's integer divide and modulo.
-      # Nothing here uses ImageMath, and 13.0.0 is the newest release. Remove this and
-      # upgrade once 13.1.0 is on PyPI.
+      # Only when this PR changes a Python lock (or if the filter failed): an advisory
+      # published today must not fail unrelated PRs. audit.yml checks master every day.
+      # After the tests, so a finding does not hide their results.
       - name: pip-audit (lock files)
-        if: ${{ !cancelled() }}
-        run: |
-          pip-audit -r services/api/requirements.lock --require-hashes --disable-pip --progress-spinner off --ignore-vuln CVE-2026-137940
-          pip-audit -r datapipeline/requirements.lock --require-hashes --disable-pip --progress-spinner off --ignore-vuln CVE-2026-137940
+        if: ${{ !cancelled() && needs.changes.outputs.pydeps != 'false' }}
+        run: scripts/pip_audit.sh
 
   # Builds the image Railway deploys, so a broken Dockerfile or lock fails the PR rather
   # than the deploy. Nothing is pushed. Layers are kept in the GitHub Actions cache, so

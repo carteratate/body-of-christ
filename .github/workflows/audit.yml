@@ -1,0 +1,25 @@
+# Audits the Python locks every day, so a new advisory is reported here rather than by
+# failing whichever PR runs next. ci.yml runs the same script on PRs that change a lock.
+# GitHub emails the owner when a scheduled run fails.
+name: Dependency audit
+
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pip-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"  # matches services/api/Dockerfile
+      - run: pip install uv==0.13.9  # see ci.yml's api job
+      - run: uv pip install --system --require-hashes -r services/api/requirements-dev.lock
+      - run: scripts/pip_audit.sh
