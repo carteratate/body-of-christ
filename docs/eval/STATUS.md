@@ -4,9 +4,17 @@ Start here. This page says which experiments exist, what each one found, and wha
 Carter. Update it whenever a stage finishes. Setup and commands: [`runbook.md`](runbook.md).
 Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.md`](eval-platform-contracts.md).
 
-**Now (25 Dec 2026): Experiment 010 is done, and Carter moved production's final ranking to GPT-6 Luna with medium reasoning.** What to test
-next is his choice. Experiments 006 to 010 call "production" the model before it, GPT-5.6 Luna with medium reasoning.
+**Now (27 Dec 2026): Experiment 011 is done and recommends switching the site to two calls. Whether to switch is waiting on Carter.** Since 26 Dec the site also picks how many
+passages to show, up to 20, with no quota buttons ([`site-choice.md`](site-choice.md)). Production ranks with GPT-6 Luna at medium reasoning since 25 Dec;
+Experiments 006 to 010 call "production" the model before it, GPT-5.6 Luna with medium reasoning.
 
+- **011 part 2, the same on 75 other searches** ($5.63, 45 questions): the judge preferred two calls (Luna rates, Terra arranges) 35 to 6 on wide searches and 19 to 6 on narrow ones.
+  Passage grades are level (−0.4 of 75, −1.4 to +0.6). Ranking a wide search takes 7 s instead of 18 and costs 2.6 cents instead of 0.6. Terra in one call is not clearly better or worse to the judge,
+  scores higher on grades, and costs twice as much. Carter skipped the blind reading, so no person has compared the lists. [`experiment-011.md`](experiment-011.md).
+- **011 part 1, a second call that arranges the list** ($0.77, 30 familiar questions): Luna rates, then GPT-6.1 Terra picks and orders. The judge preferred it to the live
+  site 21 to 4, and it scores +1.9 of 75 (+0.3 to +3.6), for about 1.8 cents more a search. With Luna in the second call the lists are far too short
+  (−5.1). Terra ranking in one call, from saved answers, scores about the same or better (+2.8) at twice the price, so the gain may be the model rather than the
+  second call. A reason for part 2, not proof. [`experiment-011.md`](experiment-011.md).
 - **010, GPT-6 Luna's reasoning settings** ($1.62, 30 new questions): medium is clearly better than GPT-5.6 Luna (+2.1 of 100) at about half the
   ranking cost, but takes about 4 seconds longer. By the rule fixed beforehand it could not replace production, being slower; Carter chose it
   knowing that. Low and none are faster and about level. [`experiment-010.md`](experiment-010.md).
@@ -65,6 +73,8 @@ Runs live under `~/.local/share/theoeval/runs/` on the Lenovo and open in the da
 | 24 Dec | `exp007-stage-2` | The same on 30 questions, with the judge comparing lists side by side | Terra +2.9 (1.5 to 4.3). GPT-6 Luna (none) −0.5 (−2.4 to 1.2); the judge preferred production 17 to 9. Haiku −1.8 (−3.6 to −0.1); 17 to 8 |
 | 24 Dec | `exp007-repeats-two`, `-three` | Do more answers to ten of the questions change that? | Terra's lead holds on all ten (+2.8 of 75). The fast two show no clear difference on these ten |
 | 25 Dec | `exp007-stage-2` (replayed), `exp008-luna-cutoffs` | Is Luna held back by the 0.30 threshold? | No. At 0.10 its lists score −1.3 (−2.1 to −0.6); at 0.45, +0.7 (0.2 to 1.2) on the questions it was picked on, while the judge preferred 0.30 by 10 to 6 |
+| 27 Dec | `exp011-part-1` | Does a second call that arranges the list beat the live site? | With Terra arranging, yes on familiar questions: +1.9 of 75 (0.3 to 3.6), judge 21 to 4. With Luna arranging, points fall: −5.1 (−7.3 to −3.0). Terra in one call, from saved answers: +2.8 (1.2 to 4.6) |
+| 27 Dec | `exp011-part-2-fresh`, `-new`, `-narrow` | Does that hold on other questions, and on narrow searches? | To the judge, yes: 35 to 6 wide, 19 to 6 narrow. On passage grades, level: −0.4 of 75 (−1.4 to +0.6). Against Terra in one call: judge 25 to 18, not clear; grades −1.7 (−2.8 to −0.6) |
 
 ## Known limits of the measures
 

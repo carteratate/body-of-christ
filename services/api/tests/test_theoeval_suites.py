@@ -273,6 +273,8 @@ def test_every_scenario_resolves_to_a_search_the_api_accepts():
                 assert spec.quota == 10 and len(spec.collections) == 1
             elif sc.mode == "scoped":
                 assert spec.collections == defaults.collections and spec.scopes
+            elif sc.mode == "narrow":
+                assert spec.collections == tuple(sc.cases[case.case_id]["collections"]) and spec.focused == (len(spec.collections) == 1)
             else:
                 assert spec.collections == defaults.collections and spec.scopes is None
                 assert spec.quota == (sc.quota or defaults.quota)
@@ -394,11 +396,11 @@ def test_registry_arms_are_resolved_and_bad_ones_reported():
     assert keys["prod"] != keys["noise"]  # its own HyDE draw is its own capture
 
 
-def test_every_per_case_scenario_has_a_case_in_development_30():
-    dev = load_suite("development-30")
+def test_every_per_case_scenario_has_a_case_in_development_75():
+    dev = load_suite("development-75")
     for sid in load_scenarios():
         plan = _plan(suite=dev, scenario_id=sid, arms=EIGHT[-1:], repetitions=1)
-        assert plan.items, f"{sid} plans nothing in development-30"
+        assert plan.items, f"{sid} plans nothing in development-75"
 
 
 def test_per_case_scenarios_plan_only_their_cases():

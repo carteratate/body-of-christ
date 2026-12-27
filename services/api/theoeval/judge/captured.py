@@ -119,7 +119,7 @@ def prepare_captured_run(
     suite_cases: dict[str, Case] | None = None,
     pool_name: str | None = None, scope: Scope = "all", preferences: Sequence[tuple[str, str]] = (),
     budget: Budget = Budget(), repetitions: int = 1, created_at: datetime | None = None,
-    sets: bool = True, both_orders: bool = False, skip_requests: Collection[str] = frozenset(),
+    sets: bool = True, both_orders: bool = False, skip_requests: Collection[str] = frozenset(), passages: bool = True,
 ) -> PreparedJudging:
     """Plan the judging of ``source_run`` into run ``run_id`` (created, or resumed when it
     exists). ``preferences`` names arm pairs (runner's first, second) to compare on every
@@ -129,7 +129,8 @@ def prepare_captured_run(
     lists' own judgments out: scores need them, the variability study does not.
     ``both_orders`` plans each preference twice, once each way round, so a leaning toward the
     first list shown cancels out. ``skip_requests`` are request hashes of set and preference
-    judgments already held elsewhere: those are not planned again."""
+    judgments already held elsewhere: those are not planned again. ``passages=False`` asks for no
+    grade of a passage: only the lists are read."""
     if scope not in ("displayed", "all"):
         raise ValueError(f"scope is displayed or all, not {scope!r}")
     src = Source.load(source_run, home)
@@ -216,6 +217,8 @@ def prepare_captured_run(
                 jobs.append(j)
 
     def passages_for(case_id: str, subjects: set[str], group: str) -> None:
+        if not passages:
+            return
         for r in range(repetitions):
             only = {h for h in subjects if (case_id, h, r) not in own_at}
             if only:

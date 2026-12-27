@@ -12,7 +12,7 @@ of their own (``--set exp010-searches``), with its own folder, its own cap and r
 from __future__ import annotations
 
 import dataclasses
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -31,16 +31,17 @@ def unfrozen(suite: str, home: Path | None = None, *, experiment: str | None = N
     return [c for c in load_suite(suite).case_ids if c not in have]
 
 
-def search_plan(suite: str, corpus: Any, home: Path | None = None, *, experiment: str | None = None) -> Any:
-    """The paid plan for ``suite``'s questions that are not frozen yet."""
+def search_plan(suite: str, corpus: Any, home: Path | None = None, *, experiment: str | None = None, scenario: str = "fresh-visitor",
+                only: Collection[str] | None = None) -> Any:
+    """The paid plan for ``suite``'s questions that are not frozen yet, or for ``only`` these of them."""
     from theoeval.suites.__main__ import EIGHT_ARMS
     from theoeval.suites.plan import build_plan
 
     refuse_holdout(load_suite(suite).case_ids)
     todo = set(unfrozen(suite, home, experiment=experiment))
     whole = load_suite(suite)
-    part = dataclasses.replace(whole, cases=tuple(c for c in whole.cases if c.case_id in todo))
-    return build_plan(part, "fresh-visitor", [a for a in EIGHT_ARMS if a.code == "110"], corpus=corpus)
+    part = dataclasses.replace(whole, cases=tuple(c for c in whole.cases if c.case_id in todo and (only is None or c.case_id in only)))
+    return build_plan(part, scenario, [a for a in EIGHT_ARMS if a.code == "110"], corpus=corpus)
 
 
 def check_corpus(now: dict[str, str], home: Path | None = None, *, experiment: str | None = None) -> None:
@@ -70,7 +71,7 @@ def search_cap(run_id: str, cap_usd: Decimal, home: Path | None = None, *, exper
 
 
 def search(suite: str, run_id: str, *, cap_usd: Decimal, authorized_by: str, home: Path | None = None,
-           experiment: str | None = None) -> Any:
+           experiment: str | None = None, scenario: str = "fresh-visitor", only: Collection[str] | None = None) -> Any:
     from theoeval import corpus_identity
     from theoeval.forecast import MAX_CARD_TOKENS
     from theoeval.live import run_live
@@ -79,7 +80,7 @@ def search(suite: str, run_id: str, *, cap_usd: Decimal, authorized_by: str, hom
     with spending(home):
         corpus = corpus_identity.resolve_now()
         check_corpus(corpus.to_json(), home, experiment=experiment)
-        return run_live(search_plan(suite, corpus, home, experiment=experiment),
+        return run_live(search_plan(suite, corpus, home, experiment=experiment, scenario=scenario, only=only),
                         cap_usd=search_cap(run_id, cap_usd, home, experiment=experiment),
                         authorized_by=authorized_by, run_id=run_id, home=home, cache=StageCache(home),
                         max_card_tokens=MAX_CARD_TOKENS)

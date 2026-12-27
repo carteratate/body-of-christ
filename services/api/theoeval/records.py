@@ -91,6 +91,10 @@ STAGES: tuple[str, ...] = (
     "citations", "citation_inject",
     # Experiment 006, evaluation only: a list held to the question's matched length.
     "display_budget",
+    # The site's own choice of how many passages to show (`rag/steps/site_choice.py`).
+    "site_choice",
+    # Experiment 011, evaluation only: a second model call that picks and orders a shortlist.
+    "second_call",
 )
 
 
