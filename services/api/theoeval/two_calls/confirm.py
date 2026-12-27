@@ -372,10 +372,11 @@ def by_question(results: Mapping[str, str], want: str = B, other: str = A) -> di
 
 
 def decide(results: Mapping[str, str], points: Mapping[str, float], weak: Mapping[str, float], failed: int,
-           blind: Mapping[str, int] | None) -> dict[str, Any]:
+           blind: Mapping[str, int] | None, skipped: bool = False) -> dict[str, Any]:
     """The five conditions. ``results``: search -> the judge's choice; ``points`` and ``weak``: B less A on each
     of fresh-30's wide searches; ``failed``: B's fallbacks, not counting those where Terra chose nothing;
-    ``blind``: Carter's choices, None until he has made them."""
+    ``blind``: Carter's choices, None until he has made them; ``skipped``: he left the reading out (27 Dec),
+    so that condition is untested and the other four decide."""
     scores = by_question(results)
     chance, lean = sign_flip(list(scores.values())), mean(scores.values())
     narrow = Counter(value(r) for k, r in results.items() if k.endswith(".narrow"))
@@ -389,8 +390,8 @@ def decide(results: Mapping[str, str], points: Mapping[str, float], weak: Mappin
         "blind": None if blind is None else blind.get(B, 0) >= blind.get(A, 0),
     }
     lost = [k for k, ok in checks.items() if ok is False]
-    verdict = "keep" if lost else "waiting for Carter's reading" if checks["blind"] is None else "switch"
-    if lost == ["narrow"] and checks["blind"]:
+    verdict = "keep" if lost else "waiting for Carter's reading" if checks["blind"] is None and not skipped else "switch"
+    if lost == ["narrow"] and (checks["blind"] or skipped):
         verdict = "Carter's decision: only the narrow searches failed"
     return {"verdict": verdict, "checks": checks, "chance": chance, "lean": lean, "questions": len(scores), "narrow": dict(narrow), "points": span}
 
@@ -438,7 +439,7 @@ async def steadiness(plan: Plan) -> dict[str, dict[str, float]]:
     return out
 
 
-async def read_all(plan: Plan, blind: Mapping[str, int] | None = None) -> dict[str, Any]:
+async def read_all(plan: Plan, blind: Mapping[str, int] | None = None, skipped: bool = False) -> dict[str, Any]:
     """Everything the lists, the saved grades and the judge say, and the rule."""
     searches: dict[str, Any] = {}
     for g in SETS:
@@ -467,7 +468,7 @@ async def read_all(plan: Plan, blind: Mapping[str, int] | None = None) -> dict[s
     fresh = {k: x["graded"] for k, x in searches.items() if x["graded"]}
     out["rule"] = decide(results, {k: g[B]["points"] - g[A]["points"] for k, g in fresh.items()},
                          {k: g[B]["weak"] - g[A]["weak"] for k, g in fresh.items()},
-                         sum(x["fell_back"] is not None and why_fell_back(x["fell_back"]) == "failed" for x in searches.values()), blind)
+                         sum(x["fell_back"] is not None and why_fell_back(x["fell_back"]) == "failed" for x in searches.values()), blind, skipped)
     against = {k: x["judged"][f"{D}>{B}"]["result"] for k, x in searches.items() if x["group"] != NARROWED}
     if "not_judged" not in against.values():
         v = by_question(against, B, D)

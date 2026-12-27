@@ -1,7 +1,8 @@
 # Experiment 011: does a second model call that arranges the list beat the live site?
 
-**Status, 27 Dec 2026: part 1 is done, and by the rule fixed beforehand it says go on to part 2, with Terra arranging.**
-The judge preferred the new lists on 21 of 28 questions and the live ones on 4. Part 2 is not built or bought, and waits for Carter. Nothing changed on the site.
+**Status, 27 Dec 2026: both parts are done. By the rule fixed beforehand, the recommendation is to switch the site to two calls: Luna rates, then Terra arranges.**
+On 45 other questions and 75 searches the judge preferred the new lists clearly, 54 searches to 12, and ranking took less than half the time. But the passage grades call the two level, a wide search costs about
+2 cents more, and Terra in one call may be as good. Carter skipped his blind reading. Nothing changed on the site; switching waits for his yes. [Results of part 2](#results-of-part-2-27-dec).
 
 One model call rates every candidate; a second reads the best together and decides which to show and in what order.
 Part 1 is a quick look on `development-30`, questions we already know. Part 2, on other questions, happens only if part 1 says so.
@@ -189,6 +190,254 @@ Carter approved all of part 2 on 27 Dec: up to $8 of provider spending, searches
 Two readings of (4) settled beforehand: a search where Terra chose nothing, and one where the first call passed fewer than two passages so there was nothing to arrange, are listed and not counted as failures.
 
 Code: `theoeval/two_calls/confirm.py`, `blind.py`; commands: `python -m theoeval.two_calls.part2 --help`.
+
+## Results of part 2 (27 Dec)
+
+**By the rule: switch to B.** Four of its five conditions hold. The fifth, Carter's blind reading, he chose to skip, before he was shown any result; so it is untested, and no person
+has compared these lists. `read --skip-blind` records that. Nothing on the site has changed: switching is Carter's decision.
+
+Runs `exp011-part-2-fresh`, `-new`, `-narrow`. Bought: 330 requests, all usable, $5.63 of the $8 (answers $5.06, searches $0.57). Judging: 240 comparisons, 6.17M of the 7M tokens.
+An independent reviewer recomputed the numbers, and the live site's own code rebuilt A's list exactly on all 75 searches.
+
+| Condition | Result | |
+|---|---|---|
+| 1. The judge prefers B, each question once | average +0.59 on a scale of −1 to +1; luck alone: about 1 in 5 million | holds |
+| 2. Narrow searches: at least as many wins as losses | 19 to 6 | holds |
+| 3. Points of 75 not clearly lower; no more weak passages | −0.4 (−1.4 to +0.6); weak 0.13 against 0.40 | holds |
+| 4. Falls back in under 2% | 0 of 75, which cannot itself prove a rate under 2% | holds |
+| 5. Carter's blind choices | skipped | untested |
+
+### The judge's choices, B against A
+
+| Searches | B | A | Undecided |
+|---|---|---|---|
+| All nine collections (45) | 35 | 6 | 4 |
+| One collection (15) | 10 | 3 | 2 |
+| Three collections (15) | 9 | 3 | 3 |
+
+Undecided means a tie or a choice that changed with which list came first. Fifteen narrow searches of each kind are too few to prove much: apart, luck would do as well about 1 time in 11 (one collection)
+and 1 in 7 (three); together, 1 in 65. The list shown first won 115 of 238 decided comparisons, so order did not matter overall.
+
+### Passage grades: `fresh-30`, all nine collections
+
+| | A. Live site | B. Two calls | D. Terra, one call | B − A | B − D |
+|---|---|---|---|---|---|
+| Points of 75 | 67.5 | 67.1 | 68.8 | −0.4 (−1.4 to +0.6) | −1.7 (−2.8 to −0.6) |
+| Exceptional in the first 3 | 1.90 | 2.13 | 2.20 | +0.23 (−0.03 to +0.47) | −0.07 (−0.30 to +0.17) |
+| Exceptional in the first 5 | 2.93 | 2.90 | 3.27 | −0.03 (−0.47 to +0.40) | −0.37 (−0.70 to −0.03) |
+| Order of the first 5, of 100 | 87.8 | 87.9 | 92.0 | +0.1 (−4.1 to +4.2) | −4.2 (−7.9 to −0.4) |
+| Order of the first 10, of 100 | 87.9 | 88.0 | 90.7 | +0.0 (−2.8 to +3.0) | −2.8 (−5.9 to +0.5) |
+| Strong or exceptional | 15.0 | 12.7 | 15.7 | −2.3 (−3.1 to −1.5) | −3.0 (−3.7 to −2.3) |
+| Exceptional | 6.1 | 5.4 | 6.6 | −0.7 (−1.2 to −0.2) | −1.1 (−1.8 to −0.6) |
+| Weak | 0.40 | 0.13 | 0.23 | −0.27 (−0.50 to −0.07) | −0.10 (−0.23 to 0.00) |
+
+D scores clearly above the live site too: +1.3 (+0.2 to +2.6). The new wide questions and the narrow searches have no passage grades.
+
+### Length, collections, time and ranking cost
+
+| | Wide: A | Wide: B | Wide: D | One: A | One: B | Three: A | Three: B |
+|---|---|---|---|---|---|---|---|
+| Passages shown | 19.1 | 16.0 | 19.7 | 7.6 | 8.6 | 13.1 | 13.2 |
+| Collections shown | 7.7 | 6.4 | 8.0 | 1.0 | 1.0 | 2.7 | 2.6 |
+| Chosen collections showing nothing, per search | 1.3 | 2.6 | 1.0 | 0 | 0 | 0.3 | 0.4 |
+| Typical ranking time | 18.1 s | 7.2 s | 10.7 s | 7.8 s | 3.9 s | 14.9 s | 6.1 s |
+| Slow case (95 of 100 are faster) | 23.2 s | 9.1 s | 11.5 s | 11.8 s | 4.3 s | 23.5 s | 7.1 s |
+| Ranking cost | $0.0060 | $0.0260 | $0.0526 | $0.0018 | $0.0119 | $0.0045 | $0.0221 |
+
+**A whole wide search, estimated** by adding the other steps as Experiment 007 measured them (7.6 s and about 3.0 cents): A about 26 s and 3.6 cents, B 15 s and 5.6 cents, D 18 s and 8.2 cents.
+No whole search was timed. The times come from one evening, one request at a time.
+
+### One author taking over
+
+24 of the 30 narrow searches have more than one author to choose from.
+
+| | A | A cut to B's length | B |
+|---|---|---|---|
+| Biggest author's share of the list | 49.5% | 51.8% | 47.4% |
+| Authors shown | 4.0 | 3.8 | 4.4 |
+
+B − A is −2.2 points of share (−5.5 to +1.3), not clear; against A cut to B's length, −4.4 (−7.9 to −1.0). A small improvement at best: one author still fills nearly half the list.
+
+### B against Terra in one call
+
+The judge chose B on 25 of the 45 wide questions and D on 18, two undecided: not clear (luck: about 1 in 3). The passage grades favour D (−1.7 for B). By the rule, B is preferred: it costs half as much
+to rank and is 3.5 seconds quicker. **Two calls are still not shown to make better lists than Terra alone.**
+
+### Steadiness
+
+Ten wide searches, three answers each, cards reshuffled. Two answers share 62% of the list for A and 59% for B, and 68% and 73% of the first five.
+
+## What to make of part 2
+
+- **The judge and the passage grades disagree.** Part 1's gain in points did not repeat, and B scores lower on points in 12 of the 23 graded questions the judge gave it. The judge's reasons
+  mostly praise order and little repetition, which grading passages one at a time hardly sees. Which to trust is a judgement, and no person's reading was there to settle it.
+- **B gives something up on wide searches:** 2.3 strong or exceptional passages, and 1.3 more chosen collections with nothing shown.
+- **Length is mixed in.** B is shorter in 41 of 45 wide searches. Length is not the whole story: in the 15 narrow searches where B's list is the longer, it wins 9 to 3.
+- One AI judge, a Claude model, made every grade and choice. `fresh-30` helped choose A's model and cut-offs, which favours A if anything. D's 0.60 cut-off was never chosen for Terra.
+- The 45 questions are 44 separate subjects (two concern civil disobedience), and one shares its subject with a question of part 1.
+- Rebuilding A on the narrow searches gives the site's own lists, but `legacy-015`'s is only two off-topic passages in either order.
+
+**Small choices.** Three runs, because the library moved on between searches. A one-collection search is recorded as quota 10, the same retrieval the site uses. No search had a failed try, a fallback, or a
+case where Terra chose nothing. The narrow run's manifest is labelled `fresh-visitor`; its searches are `narrow-30`'s.
+
+**Narrow searches.** The one or three collections given to each question:
+
+
+| Question | Collections |
+|---|---|
+| `legacy-015` Is it wrong to want to be wealthy? What do I actually owe the poor? | Church law |
+| `legacy-025` What does 'the resurrection of the body' mean? Do Christians become embodied again after death? | Roman Curia |
+| `legacy-028` What does it mean to say the Church is one, holy, catholic, and apostolic? | Catechism |
+| `legacy-029` What is providence? Does God actively govern everything that happens? | Councils |
+| `legacy-032` How is the Trinity different from saying that God appears in three different modes? | Papal documents, Theology & Spirituality, Roman Curia |
+| `legacy-033` What is the difference between mortal and venial sin? | Church Fathers |
+| `legacy-035` How are contrition, confession, penance, and absolution different? | Church Fathers |
+| `legacy-036` What is the difference between worship, veneration, and honor? | Catechism, Papal documents, Roman Curia |
+| `legacy-037` How is papal infallibility different from saying the pope cannot make mistakes? | Catechism |
+| `legacy-039` How can Jesus be fully God and fully human without being two persons? | Bible, Church Fathers, Church law |
+| `legacy-041` Can an action with a good effect and a bad effect ever be morally permitted? | Catechism, Summa Theologiae, Councils |
+| `legacy-044` When does anger become sinful? Is anger at injustice ever good? | Bible |
+| `legacy-046` Is civil disobedience ever justified? | Catechism, Councils, Roman Curia |
+| `legacy-051` What does Jesus mean when he says to turn the other cheek? | Theology & Spirituality |
+| `legacy-054` How should Catholics understand James saying that a person is justified by works and not by faith alone? | Summa Theologiae, Papal documents, Church Fathers |
+| `legacy-055` Why does Jesus call Peter the rock, and what does that passage establish? | Papal documents |
+| `legacy-064` If salvation is a gift of grace, in what sense can Christians merit anything before God? | Catechism, Church Fathers, Church law |
+| `legacy-065` Does God predestine some people to salvation? Does he also predestine anyone to damnation? | Summa Theologiae |
+| `legacy-066` Can someone lose salvation after truly believing and being baptized? | Bible, Papal documents, Church Fathers |
+| `legacy-069` Why can someone be excommunicated? Does excommunication mean the Church believes that person is damned? | Summa Theologiae, Papal documents, Councils |
+| `legacy-070` Why does the Church have binding rules about fasting and abstinence? Can an external practice actually help someone spiritually? | Summa Theologiae |
+| `legacy-071` I keep confessing the same sins. Does that mean my repentance is not real or that confession is not working? | Bible, Church law, Roman Curia |
+| `legacy-072` How can I tell the difference between a guilty conscience and scrupulosity? | Councils, Theology & Spirituality, Church law |
+| `legacy-074` Is contemplative prayer only for monks and mystics, or is every Christian called to it? | Catechism, Theology & Spirituality, Church law |
+| `legacy-076` The Bible and Christian societies tolerated slavery. How can the Church claim moral authority after that? | Summa Theologiae, Councils, Theology & Spirituality |
+| `new-004` What does Francis de Sales teach about holiness for people with ordinary jobs and families? | Bible, Summa Theologiae, Church Fathers |
+| `new-006` In On the Incarnation, why does Athanasius say only the Word of God could restore humanity? | Bible, Theology & Spirituality, Roman Curia |
+| `new-010` What were the Council of Nicaea and the Council of Chalcedon each settling about Christ, and how do their answers differ? | Papal documents |
+| `new-016` is it a sin to skip mass on sunday if im realy busy | Theology & Spirituality |
+| `new-018` Why did the Catholic Church invent purgatory in the Middle Ages? | Bible |
+
+## Part 2: five lists
+
+The number in brackets is the passage's grade from the AI judge (4 exceptional, 3 strong, 2 supporting, 1 weak), where it has one; * marks a passage only that list shows. The biggest gain and loss are by points
+among the graded questions. The narrow win and loss and the random one are picked by seed (`exp011:narrow win`, `exp011:narrow loss`, `exp011:part 2:one at random`).
+
+### Biggest wide gain: "The Bible and Christian societies tolerated slavery. How can the Church claim moral authority after that?"
+
++4.4 of 75; the judge prefers B both ways round: Philemon and Leo XIII come early, while the live list spends places on repeats and an unexplained Genesis 47.
+
+| | Live site | Two calls, Terra |
+|---|---|---|
+| 1 | Pope Leo XIV, Magnifica Humanitas, §176 (4) | Isaiah 58:1–14 (2) * |
+| 2 | Pope John Paul II, Veritatis Splendor, §80 (2) | Pope Leo XIV, Magnifica Humanitas, §176 (4) |
+| 3 | Catholic Church, CCC §2419–2425 (1) * | Congregation for the Doctrine of the Faith, Libertatis Nuntius, IV, 13 (3) |
+| 4 | Catholic Church, CCC §1929–1933 (2) | Pope John Paul II, Veritatis Splendor, §80 (2) |
+| 5 | Second Vatican Council, Gaudium et Spes, §27 (2) * | Pope Leo XIII, In Plurimis, §9 (3) * |
+| 6 | Thomas Aquinas, Summa Theologiae II-II, q. 10, a. 10, co.: Whether unbelievers may have authority or domini … (2) | Pope Leo XIII, In Plurimis, §7 (3) * |
+| 7 | Augustine, City of God, Book XIX · Chapter 15 (part 2 of 2) (3) | Thomas Aquinas, Summa Theologiae II-II, q. 10, a. 10, co.: Whether unbelievers may have authority or domini … (2) |
+| 8 | Second Vatican Council, Gaudium et Spes, §29 (2) | Jaime Balmes, Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe, Chapte … (3) * |
+| 9 | John Chrysostom, Homilies on the Epistle to Philemon, Argument (part 2 of 2) (3) | Jaime Balmes, Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe, Notes … (3) |
+| 10 | John Chrysostom, Homilies on the Epistle to the Ephesians, Homily XXII · Ephesians vi. 5–8 (part 3 of 10) (3) | Augustine, City of God, Book XIX · Chapter 15 (part 2 of 2) (3) |
+| 11 | John Chrysostom, Homilies on the Epistle to the Ephesians, Homily XXII · Ephesians vi. 5–8 (part 1 of 10) (2) * | Jaime Balmes, Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe, Chapte … (3) * |
+| 12 | Gregory the Great, Register of Letters, Books I to VIII, Book IV, Letter IX · To Januarius, Bishop (part 1 … (2) * | Catholic Church, CCC §1929–1933 (2) |
+| 13 | Jaime Balmes, Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe, Chapte … (3) * | John Chrysostom, Homilies on the Epistle to the Ephesians, Homily XXII · Ephesians vi. 5–8 (part 3 of 10) (3) |
+| 14 | Jaime Balmes, Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe, Notes … (3) | John Chrysostom, Homilies on the Epistle to Philemon, Argument (part 2 of 2) (3) |
+| 15 | Jaime Balmes, Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe, Chapte … (3) * | Dicastery for the Doctrine of the Faith, Dignitas Infinita, §32 (2) * |
+| 16 | Jaime Balmes, Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe, Notes … (3) * | Jaime Balmes, Protestantism and Catholicity Compared in Their Effects on the Civilization of Europe, Chapte … (3) * |
+| 17 | Pope Gregory XVI, In Supremo Apostolatus, §2 (3) * | Pope Leo XIII, In Plurimis, §14 (3) * |
+| 18 | Congregation for the Doctrine of the Faith, Libertatis Nuntius, IV, 13 (3) | Second Vatican Council, Gaudium et Spes, §29 (2) |
+| 19 | John Chrysostom, Homilies on the First Epistle to the Corinthians, Homily XIX · 1 Cor. vii. 1, 2 (part 7 of 9) (2) * |  |
+| 20 | Genesis 47:1–22 (1) * |  |
+
+### Biggest wide loss: "What does Francis de Sales teach about holiness for people with ordinary jobs and families?"
+
+−5.1 of 75, yet the judge prefers B both ways round: nine cards of Francis de Sales himself come before any pope. The live list has more relevant cards.
+
+| | Live site | Two calls, Terra |
+|---|---|---|
+| 1 | Francis de Sales, Introduction to the Devout Life, Part I · Chapter III. Devotion is suitable to every Voca … (4) | Francis de Sales, Introduction to the Devout Life, Part I · Chapter III. Devotion is suitable to every Voca … (4) |
+| 2 | Francis de Sales, Introduction to the Devout Life, Preface (part 1 of 3) (4) | Francis de Sales, Introduction to the Devout Life, Part III · Chapter XXXV. We must be Faithful in Things G … (4) |
+| 3 | Francis de Sales, Introduction to the Devout Life, Part III · Chapter XXXV. We must be Faithful in Things G … (4) | Francis de Sales, Treatise on the Love of God, Book XII · Chapter IV. That Our Lawful Occupations Do Not Hi … (3) |
+| 4 | Pope Francis, Totum Amoris Est, True devotion (part 4 of 5) (4) | Francis de Sales, Introduction to the Devout Life, Part III · Chapter X. We must attend to the Business of … (3) |
+| 5 | Pope John Paul II, Christifideles Laici, §56 (4) * | Francis de Sales, Introduction to the Devout Life, Part III · Chapter X. We must attend to the Business of … (3) |
+| 6 | Pope Pius XI, Rerum Omnium Perturbationem, §13 (3) * | Francis de Sales, Introduction to the Devout Life, Part III · Chapter II. The same Subject continued (part … (3) * |
+| 7 | Pope Pius XI, Rerum Omnium Perturbationem, §14 (3) | Francis de Sales, Introduction to the Devout Life, Part III · Chapter XXXVIII. Counsels to Married People ( … (3) |
+| 8 | Francis de Sales, Treatise on the Love of God, Book XII · Chapter IV. That Our Lawful Occupations Do Not Hi … (3) | Francis de Sales, Introduction to the Devout Life, Preface (part 1 of 3) (4) |
+| 9 | Pope Francis, Dilexit Nos, §178 (3) | Maxims and Counsels of St. Francis de Sales, Maxims and Counsels (part 20 of 24) (3) |
+| 10 | Francis de Sales, Introduction to the Devout Life, Part III · Chapter XXXVIII. Counsels to Married People ( … (3) | Pope Francis, Dilexit Nos, §178 (3) |
+| 11 | Pope Pius XI, Rerum Omnium Perturbationem, §4 (3) * | Pope Francis, Totum Amoris Est, The criterion of love (part 2 of 2) (3) |
+| 12 | Francis de Sales, Introduction to the Devout Life, Part III · Chapter X. We must attend to the Business of … (3) | Pope Pius XI, Rerum Omnium Perturbationem, §14 (3) |
+| 13 | Pope Francis, Totum Amoris Est, The criterion of love (part 2 of 2) (3) | Pope Francis, Totum Amoris Est, True devotion (part 4 of 5) (4) |
+| 14 | Maxims and Counsels of St. Francis de Sales, Maxims and Counsels (part 20 of 24) (3) |  |
+| 15 | Francis de Sales, Introduction to the Devout Life, Part III · Chapter X. We must attend to the Business of … (3) |  |
+
+### A narrow win: "In On the Incarnation, why does Athanasius say only the Word of God could restore humanity?"
+
+The judge prefers B both ways round. The chosen collections do not hold the book asked about; B adds Anselm and Pohle on why only God could redeem. Collections: Bible, Theology & Spirituality, Roman Curia.
+
+| | Live site | Two calls, Terra |
+|---|---|---|
+| 1 | Joseph Pohle, adapted by Arthur Preuss, Soteriology, Part I, Chapter I, Section 2 (part 2 of 5) | Joseph Pohle, adapted by Arthur Preuss, Soteriology, Part I, Chapter I, Section 2 (part 2 of 5) |
+| 2 | Joseph Pohle, adapted by Arthur Preuss, Christology, Part I, Chapter II, Section 1, Article 2 (part 4 of 6) * | Columba Marmion, Christ in His Mysteries, Part I, III (part 10 of 14) * |
+| 3 | Congregation for the Doctrine of the Faith, Placuit Deo, §9 * | Columba Marmion, Christ in His Mysteries, Part II, VII (part 5 of 12) * |
+| 4 | Anselm, Cur Deus Homo, Book Second · Chapter VI | Columba Marmion, Christ the Life of the Soul, Part I, IV (part 3 of 13) * |
+| 5 | Congregation for the Doctrine of the Faith, Dominus Iesus, §10 (part 1 of 2) * | Anselm, Cur Deus Homo, Book First · Chapter V * |
+| 6 | John 1:1–5 | Columba Marmion, Christ the Life of the Soul, Part I, III (part 3 of 13) * |
+| 7 |  | Joseph Pohle, adapted by Arthur Preuss, Soteriology, Part I, Chapter I, Section 2 (part 4 of 5) * |
+| 8 |  | John 1:1–5 |
+| 9 |  | John 1:14–18 * |
+| 10 |  | Congregation for the Doctrine of the Faith, Placuit Deo, §10 * |
+| 11 |  | Anselm, Cur Deus Homo, Book Second · Chapter VI |
+| 12 |  | Anselm, Cur Deus Homo, Book Second · Chapter IX * |
+
+### A narrow loss: "If salvation is a gift of grace, in what sense can Christians merit anything before God?"
+
+The judge prefers the live site both ways round: B spends places on Cassian and on baptism, which do not explain merit. Collections: Catechism, Church Fathers, Church law.
+
+| | Live site | Two calls, Terra |
+|---|---|---|
+| 1 | Catholic Church, CCC §2006–2011 | Catholic Church, CCC §2006–2011 |
+| 2 | Catholic Church, CCC §2017–2029 * | Augustine, On Grace and Free Will, Chapter 20. The Question Answered. Justification is Grace Simply and Ent … |
+| 3 | Roman Catechism, Sacraments, Penance, Source of the Efficacy of Satisfactory Works | Roman Catechism, Sacraments, Penance, Source of the Efficacy of Satisfactory Works |
+| 4 | Compendium of the Catechism, Q. 426 * | Augustine, On Grace and Free Will, Chapter 12. He Proves Out of St. Paul that Grace is Not Given According … |
+| 5 | Augustine, On Grace and Free Will, Chapter 20. The Question Answered. Justification is Grace Simply and Ent … | Augustine, On Grace and Free Will, Chapter 15. The Pelagians Profess that the Only Grace Which is Not Given … |
+| 6 | Compendium of the Catechism, Q. 427 * | Augustine, On the Predestination of the Saints, Chapter 22. God’s Promise is Sure * |
+| 7 | Augustine, The Enchiridion, Chapter 107: Eternal Life, Though the Reward of Good Works, is Itself the Gift … * | John Cassian, The Conferences, Conference III, Chapter XV. That the understanding, by means of which we can … * |
+| 8 | Augustine, On Grace and Free Will, Chapter 15. The Pelagians Profess that the Only Grace Which is Not Given … | Catholic Church, CCC §1987–1993 * |
+| 9 | Augustine, On Grace and Free Will, Chapter 13. The Grace of God is Not Given According to Merit, But Itself … | Augustine, On Rebuke and Grace, Chapter 41. Even in Judgment God’s Mercy Will Be Necessary to Us |
+| 10 | Augustine, On the Proceedings of Pelagius, Chapter 35. The Same Continued * | John Cassian, The Institutes, Book XII, Chapter XI. The case of the thief and of David, and of our call in … * |
+| 11 | Augustine, On Grace and Free Will, Chapter 14. Paul First Received Grace that He Might Win the Crown * | Roman Catechism, Sacraments, Baptism, Baptism Does Not Free Us from the Miseries of Life * |
+| 12 | Augustine, On the Grace of Christ, and on Original Sin, Book I, On the Grace of Christ · Chapter 34. Pelagi … * | Catholic Church, CCC §1996–2003 * |
+| 13 | Augustine, On Patience, Section 17 * | Augustine, On Grace and Free Will, Chapter 13. The Grace of God is Not Given According to Merit, But Itself … |
+| 14 | Catholic Church, CCC §2012–2016 * |  |
+| 15 | Augustine, On Rebuke and Grace, Chapter 41. Even in Judgment God’s Mercy Will Be Necessary to Us |  |
+| 16 | Augustine, On Grace and Free Will, Chapter 12. He Proves Out of St. Paul that Grace is Not Given According … |  |
+
+### One at random: "What were the Council of Nicaea and the Council of Chalcedon each settling about Christ, and how do their answers differ?"
+
++3.7 of 75; the judge prefers B both ways round: it opens with the two councils' own texts, which the live list has 7th and 11th, with the Nicene Creed three times in a row.
+
+| | Live site | Two calls, Terra |
+|---|---|---|
+| 1 | Catholic Church, CCC §464–467 (4) | Council of Nicaea, The Creed (4) |
+| 2 | Congregation for the Doctrine of the Faith, Dominus Iesus, §10 (part 1 of 2) (3) | Council of Chalcedon, The Definition of Faith (part 3 of 3) (4) |
+| 3 | Letters of Leo the Great, Letter CLVI · To Leo Augustus (part 1 of 3) (4) | Letters of Leo the Great, Letter CLVI · To Leo Augustus (part 1 of 3) (4) |
+| 4 | Sacred Congregation for the Doctrine of the Faith, Mysterium Filii Dei, §2 (3) | Council of Chalcedon, The Definition of Faith (part 2 of 3) (4) |
+| 5 | Letters of Leo the Great, Letter CLXII · To Leo Augustus (part 1 of 3) (3) * | Catholic Church, CCC §464–467 (4) |
+| 6 | Pope Leo XIV, In Unitate Fidei, §5 (3) | Pope Leo XIV, In Unitate Fidei, §5 (3) |
+| 7 | Council of Chalcedon, The Definition of Faith (part 3 of 3) (4) | Congregation for the Doctrine of the Faith, Dominus Iesus, §10 (part 1 of 2) (3) |
+| 8 | Pope Francis, Spes Non Confundit, §17 (2) * | Sacred Congregation for the Doctrine of the Faith, Mysterium Filii Dei, §2 (3) |
+| 9 | Pope Pius XII, Sempiternus Rex Christus, §23 (3) * | Council of Chalcedon, The Tome of Leo (part 4 of 7) (3) |
+| 10 | Pope Pius XII, Sempiternus Rex Christus, §44 (3) * | Athanasius, Circular to the Bishops of Egypt and Libya, Section 13 (3) * |
+| 11 | Council of Nicaea (325), De Synodis, Section 84 · The Creed of Nicaea (4) * | John of Damascus, An Exact Exposition of the Orthodox Faith, Book III, Chapter III. Concerning Christ’s two … (3) * |
+| 12 | The Ecclesiastical History of Socrates Scholasticus, Book I, Chapter VIII · Creed of the Council of Nicaea … (4) * | Pope Pius XII, Sempiternus Rex Christus, §24 (2) * |
+| 13 | Council of Nicaea, The Creed (4) | Pope Leo XIV, In Unitate Fidei, §7 (part 2 of 2) (3) |
+| 14 | Pope Leo XIV, In Unitate Fidei, §7 (part 2 of 2) (3) | Thomas Aquinas, Summa Theologiae III, q. 2, a. 6, co.: Whether the human nature was united to the Word of G … (2) * |
+| 15 | Council of Chalcedon, The Tome of Leo (part 4 of 7) (3) |  |
+| 16 | Catholic Church, CCC §479–483 (2) * |  |
+| 17 | Council of Chalcedon, The Definition of Faith (part 2 of 3) (4) |  |
+| 18 | Council of Chalcedon, The Tome of Leo (part 3 of 7) (3) * |  |
+| 19 | Thomas Aquinas, Summa Theologiae III, q. 2, a. 1, sed contra: Whether the Union of the Incarnate Word took … (3) * |  |
+| 20 | Joseph Pohle, adapted by Arthur Preuss, Christology, Part II, Chapter I, Section 1, Article 1 (part 3 of 13) (2) * |  |
 
 ## Commands
 

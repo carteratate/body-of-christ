@@ -72,8 +72,8 @@ def results(wide: str, narrow: str) -> dict[str, str]:
     return {**{f"q{i}": name[x] for i, x in enumerate(wide)}, **{f"q{i}.narrow": name[x] for i, x in enumerate(narrow)}}
 
 
-def rule(r, *, points=0.5, weak=0.0, failed=0, blind=None):
-    return confirm.decide(r, {f"q{i}": points + i / 100 for i in range(5)}, {f"q{i}": weak for i in range(5)}, failed, blind)
+def rule(r, *, points=0.5, weak=0.0, failed=0, blind=None, skipped=False):
+    return confirm.decide(r, {f"q{i}": points + i / 100 for i in range(5)}, {f"q{i}": weak for i in range(5)}, failed, blind, skipped)
 
 
 def test_each_question_counts_once():
@@ -96,6 +96,12 @@ def test_losing_only_the_narrow_searches_is_carters_decision_and_nothing_is_fina
     r = results("+" * 20, "+---")
     assert rule(r, blind={B: 7, A: 5})["verdict"].startswith("Carter's decision")
     assert rule(GOOD)["verdict"] == "waiting for Carter's reading"
+
+
+def test_a_skipped_reading_leaves_the_other_four_conditions_to_decide():
+    got = rule(GOOD, skipped=True)
+    assert got["verdict"] == "switch" and got["checks"]["blind"] is None
+    assert rule(GOOD, skipped=True, points=-1.0)["verdict"] == "keep"
 
 
 def test_terra_choosing_nothing_is_not_counted_as_a_failure():

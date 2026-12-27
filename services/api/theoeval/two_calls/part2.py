@@ -8,7 +8,7 @@
     python -m theoeval.two_calls.part2 build        the three runs of lists, from saved answers
     python -m theoeval.two_calls.part2 judge-plan --pair live|one-call   sends nothing; judging is the ordinary queue
     python -m theoeval.two_calls.part2 blind --port N    Carter's reading page; shows no result
-    python -m theoeval.two_calls.part2 read --json FILE  everything, and the rule
+    python -m theoeval.two_calls.part2 read --json FILE  everything, and the rule (--skip-blind: Carter left his reading out)
 """
 
 from __future__ import annotations
@@ -95,6 +95,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.choices["judge-plan"].add_argument("--pair", required=True, choices=("live", "one-call"))
     sub.choices["blind"].add_argument("--port", type=int, required=True)
     sub.choices["read"].add_argument("--json", type=Path, required=True)
+    sub.choices["read"].add_argument("--skip-blind", action="store_true")
     a = ap.parse_args(argv)
 
     from theoeval import offline_settings
@@ -155,7 +156,7 @@ def main(argv: list[str] | None = None) -> int:
             blind.server(plan, _lists(plan, a.home), a.port).serve_forever()
         else:
             plan = confirm.Plan(a.home)
-            d = asyncio.run(confirm.read_all(plan, blind.tally(a.home, blind.chosen(_lists(plan, a.home)))))
+            d = asyncio.run(confirm.read_all(plan, blind.tally(a.home, blind.chosen(_lists(plan, a.home))), a.skip_blind))
             d["steadiness"] = asyncio.run(confirm.steadiness(plan))
             a.json.write_text(json.dumps(d, ensure_ascii=False, indent=1), "utf-8")
             print(json.dumps(d.get("rule", "not judged yet"), indent=1))
