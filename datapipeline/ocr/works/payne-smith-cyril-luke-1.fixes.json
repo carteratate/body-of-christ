@@ -5686,5 +5686,233 @@
   "find": "incline His car.",
   "replace": "incline His ear.",
   "why": "the page prints 'incline His ear.'; the transcription had 'incline His car.'"
+ },
+ {
+  "passage": "0076",
+  "find": "4:11. And all bare",
+  "replace": "4:22. And all bare",
+  "why": "Luke 4:22, which these words are; the transcription had 4:11"
+ },
+ {
+  "passage": "0028",
+  "find": "burn as a torch. But the",
+  "replace": "burn as a torch.\" But the",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0045",
+  "find": "stoop down \"and loose",
+  "replace": "stoop down and loose",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0049",
+  "find": "retains that \"which He was",
+  "replace": "retains that which He was",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0049",
+  "find": "guile found \"in His mouth",
+  "replace": "guile found in His mouth",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0080",
+  "find": "unto heaven, \"shalt be",
+  "replace": "unto heaven, shalt be",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0081",
+  "find": "He says, \"that I have",
+  "replace": "He says, that I have",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0092",
+  "find": "redness of \"His garments",
+  "replace": "redness of His garments",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0101",
+  "find": "said unto him, Follow Me: and",
+  "replace": "said unto him, \"Follow Me: and",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0107",
+  "find": "commanded also to put off",
+  "replace": "commanded also \"to put off",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0115",
+  "find": "he is a vessel of election",
+  "replace": "he is \"a vessel of election",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0116",
+  "find": "to be ranked as loaves.\"",
+  "replace": "to be ranked as loaves.",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0118",
+  "find": "\"the supplanting \"of the",
+  "replace": "\"the supplanting of the",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0142",
+  "find": "old time; A son honoureth",
+  "replace": "old time; \"A son honoureth",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0207",
+  "find": "Son of man \"is?\"",
+  "replace": "Son of man is?\"",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0213",
+  "find": "Son of God Most High? Thou knowest",
+  "replace": "Son of God Most High?\" Thou knowest",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0236",
+  "find": "last trump,\"\"",
+  "replace": "last trump,\"",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0246",
+  "find": "bodily things? \"So the Lord",
+  "replace": "bodily things? So the Lord",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0254",
+  "find": "table for His people? Thou wast",
+  "replace": "table for His people?\" Thou wast",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0258",
+  "find": "say of Me that I am? Now",
+  "replace": "say of Me that I am?\" Now",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0259",
+  "find": "correct faith, \"Whom, therefore, He asks, do the multitudes say that I am?",
+  "replace": "correct faith. \"Whom, therefore, He asks, do the multitudes say that I am?\"",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0260",
+  "find": "say that I am? but refers",
+  "replace": "say that I am?\" but refers",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0265",
+  "find": "third day \"He shall",
+  "replace": "third day He shall",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0296",
+  "find": "by Him;\"\"",
+  "replace": "by Him;\"",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0299",
+  "find": "he saith; for he followeth not",
+  "replace": "he saith; \"for he followeth not",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0350",
+  "find": "not yea and nay? For how",
+  "replace": "not yea and nay?\" For how",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0356",
+  "find": "make Thyself God? And yet",
+  "replace": "make Thyself God?\" And yet",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0357",
+  "find": "inhabitants? \"Not without",
+  "replace": "inhabitants? Not without",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0358",
+  "find": "written in heaven. 'Dost",
+  "replace": "written in heaven.\" 'Dost",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0365",
+  "find": "that love Him. And among",
+  "replace": "that love Him.\" And among",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0366",
+  "find": "cometh unto the \"Father",
+  "replace": "cometh unto the Father",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0371",
+  "find": "10:23-34.",
+  "replace": "10:23, 24.",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0376",
+  "find": "with Thy people. And who",
+  "replace": "with Thy people.\" And who",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0395",
+  "find": "abiding Word of God,' as",
+  "replace": "abiding Word of God,\" as",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0402",
+  "find": "not received? When",
+  "replace": "not received?\" When",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0428",
+  "find": "And again, For let no one",
+  "replace": "And again, \"For let no one",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0446",
+  "find": "his kingdom stand? For He",
+  "replace": "his kingdom stand?\" For He",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0402",
+  "find": "holiness.'' And",
+  "replace": "holiness.' And",
+  "why": "a single quotation mark opens it"
  }
 ]

@@ -100,6 +100,13 @@ DOCUMENTS: dict[str, dict] = {
                             "20 to 22) with his own.",
         "basis": f"{MEMO} §8, Victorinus of Pettau; the text's chapter 20 is the "
                  "non-millenarian reading Jerome substituted"},
+    # The Commentary on S. Luke (5.6a): the sermons marked "(fragments)".
+    "church-fathers/commentaryluke01cyriuoft-commentary-on-luke": {
+        "certainty": "genuine",
+        "attribution_note": "Where the Syriac is lost, the text comes from extracts in medieval "
+                            "Greek commentaries, some of which may not be Cyril's.",
+        "basis": "Quasten II (Spanish), Cyril of Alexandria, pp. 133-134 (Rücker's examination of "
+                 "the catena fragments); Payne Smith's preface (1859), pp. xvii-xix"},
     # On Loving God: the translation credit is 1.9's and 2.3's (R5); 3.2's table marks
     # the attribution genuine.
     "medieval/on-loving-god": {

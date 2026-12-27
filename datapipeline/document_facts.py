@@ -331,6 +331,10 @@ FATHERS_DATES = {
     # in 425 and finished in 428.
     _CF + "commentaryongosp01cyri-commentary-on-john": (
         425, "425 to 428", "II (Spanish), Cyril of Alexandria, pp. 132-133"),
+    # 5.6a: Cyril on S. Luke (Payne Smith, 1859): the sermons argue with Nestorius, and one
+    # alludes to the anathemas, so Quasten dates them from the last months of 430 on.
+    _CF + "commentaryluke01cyriuoft-commentary-on-luke": (
+        430, "from late 430", "II (Spanish), Cyril of Alexandria, p. 133"),
     # 5.6c: Cyril, LFC 47. Quasten does not date That Christ is One ("one of the last").
     _CF + "fivetomesagainst47cyri-five-tomes-against-nestorius": (
         430, "spring 430", "II (Spanish), Cyril of Alexandria, p. 136"),
@@ -514,6 +518,7 @@ FATHERS_GENRES = {
     _CF + "ongovernmentofgo00salv-on-the-government-of-god": "treatise",
     _CF + "lausiachistoryof00palluoft-the-lausiac-history": "other",   # 5.6a
     _CF + "moralsonbookofj01greg-morals-on-the-book-of-job": "commentary",   # 5.6a
+    _CF + "commentaryluke01cyriuoft-commentary-on-luke": "commentary",   # 5.6a
     **{_CF + f"fivetomesagainst47cyri-{k}": "treatise"
        for k in ("five-tomes-against-nestorius", "scholia-on-the-incarnation",
                  "that-christ-is-one", "against-diodore-and-theodore")},

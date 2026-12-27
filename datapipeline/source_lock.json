@@ -2728,6 +2728,17 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/commentaryluke01cyriuoft/commentaryluke01cyriuoft_djvu.xml",
+  "sha256": "99c72a49f96756d0b3547381dfc70a33a3bba3e74292685493567a95f7dcfb7e",
+  "bytes": 12495606,
+  "url": "https://archive.org/download/commentaryluke01cyriuoft/commentaryluke01cyriuoft_djvu.xml",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Cyril on S. Luke, Payne Smith 1859, part I): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/commentaryongosp01cyri/commentaryongosp01cyri_djvu.xml",
   "sha256": "a5f7b0fe857f72eaa26ee3b0ef43dc16c9d5a1dc56c910948e4bf84561660bba",
   "bytes": 22732696,
@@ -2769,6 +2780,17 @@
   "hashed_on": "2026-12-05",
   "role": "vendored-unregistered",
   "note": "a 5.6c scan (Cyril on S. John): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/commentaryuponth02cyriuoft/commentaryuponth02cyriuoft_djvu.xml",
+  "sha256": "bd59e4412b420a5ca0c45e7d8b19299592bbb82dc0568ef5e4f2ad2d21b98876",
+  "bytes": 12322807,
+  "url": "https://archive.org/download/commentaryuponth02cyriuoft/commentaryuponth02cyriuoft_djvu.xml",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Cyril on S. Luke, Payne Smith 1859, part II): the OCR the typed transcription is checked against (ocr/typed.py)"
  },
  {
   "collection": "church-fathers",
@@ -3301,6 +3323,182 @@
   "hashed_on": "2026-12-07",
   "role": "vendored-unregistered",
   "note": "Roger Pearse's transcription of Chrysostom's Four Discourses (Allen, 1869), public domain; the text of ocr/texts/chrysostom-lazarus.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril-luke/cyril_on_luke_00_eintro.htm",
+  "sha256": "90bed0317c27cedbe4dc99f3cc01fa3794aebcf0c5f6cd014db5948b840f98e5",
+  "bytes": 4863,
+  "url": "https://www.tertullian.org/fathers/cyril_on_luke_00_eintro.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Payne Smith's Cyril on S. Luke (1859): the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril-luke/cyril_on_luke_00_intro.htm",
+  "sha256": "d9bc8960a09ff36583b1cd6b7b292b4644a17ca034ba8388397e48ae69c6102f",
+  "bytes": 33982,
+  "url": "https://www.tertullian.org/fathers/cyril_on_luke_00_intro.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Payne Smith's Cyril on S. Luke (1859): the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril-luke/cyril_on_luke_01_sermons_01_11.htm",
+  "sha256": "36441dbd2cbfb18d594f60b50af911ea7b5f7fe9146e99a14a8aa53ee1efb2ef",
+  "bytes": 122017,
+  "url": "https://www.tertullian.org/fathers/cyril_on_luke_01_sermons_01_11.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Payne Smith's Cyril on S. Luke (1859): the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril-luke/cyril_on_luke_02_sermons_12_25.htm",
+  "sha256": "01eecdb0842cba9041d06a84538d2b9d106ca656ac2432bbcf9d06ee0cfa9248",
+  "bytes": 125546,
+  "url": "https://www.tertullian.org/fathers/cyril_on_luke_02_sermons_12_25.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Payne Smith's Cyril on S. Luke (1859): the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril-luke/cyril_on_luke_03_sermons_26_38.htm",
+  "sha256": "116f61abbc85d2dc505217f0e7103dea975d79cdccfc1b55798b770ab4319d8e",
+  "bytes": 110999,
+  "url": "https://www.tertullian.org/fathers/cyril_on_luke_03_sermons_26_38.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Payne Smith's Cyril on S. Luke (1859): the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril-luke/cyril_on_luke_04_sermons_39_46.htm",
+  "sha256": "a4dd68bd7d3e04e962baffc88d0c4ddcf20d55ba9bacda0a45689c4794733cfa",
+  "bytes": 116079,
+  "url": "https://www.tertullian.org/fathers/cyril_on_luke_04_sermons_39_46.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Payne Smith's Cyril on S. Luke (1859): the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril-luke/cyril_on_luke_05_sermons_47_56.htm",
+  "sha256": "a73d1b69d5cd7a4838c9ebe376dfa3af05f00f6b9c82a7a8a44167ac465c9fcc",
+  "bytes": 139284,
+  "url": "https://www.tertullian.org/fathers/cyril_on_luke_05_sermons_47_56.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Payne Smith's Cyril on S. Luke (1859): the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril-luke/cyril_on_luke_06_sermons_57_65.htm",
+  "sha256": "1f4d62e376cd11100b912726ad3a70546cbf8d976bc35056fc10223780d82cc0",
+  "bytes": 102591,
+  "url": "https://www.tertullian.org/fathers/cyril_on_luke_06_sermons_57_65.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Payne Smith's Cyril on S. Luke (1859): the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril-luke/cyril_on_luke_07_sermons_66_80.htm",
+  "sha256": "6cd0001688a956bf152a2983e5a4862e700bf4f8006ce15bd645954bffdd186d",
+  "bytes": 136542,
+  "url": "https://www.tertullian.org/fathers/cyril_on_luke_07_sermons_66_80.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Payne Smith's Cyril on S. Luke (1859): the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril-luke/cyril_on_luke_08_sermons_81_88.htm",
+  "sha256": "4a60a2fe039765e4cdf443b4bb0244ab35e646f93ecb8bdb1213223e363501e9",
+  "bytes": 83930,
+  "url": "https://www.tertullian.org/fathers/cyril_on_luke_08_sermons_81_88.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Payne Smith's Cyril on S. Luke (1859): the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril-luke/cyril_on_luke_09_sermons_89_98.htm",
+  "sha256": "84708090aa26c4c154c85f0e7c98133464ee06c42cb2439fea78831c15186e6a",
+  "bytes": 109434,
+  "url": "https://www.tertullian.org/fathers/cyril_on_luke_09_sermons_89_98.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Payne Smith's Cyril on S. Luke (1859): the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril-luke/cyril_on_luke_10_sermons_99_109.htm",
+  "sha256": "f545b0826c49bb6f37235724a04fe88ad2af84edbd1a3338b5b8f9fdd873bef8",
+  "bytes": 121616,
+  "url": "https://www.tertullian.org/fathers/cyril_on_luke_10_sermons_99_109.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Payne Smith's Cyril on S. Luke (1859): the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril-luke/cyril_on_luke_11_sermons_110_123.htm",
+  "sha256": "fd078c7955b2f24af37b940612f68ca28b746f3f698e5e52715d814b1566a5e0",
+  "bytes": 123616,
+  "url": "https://www.tertullian.org/fathers/cyril_on_luke_11_sermons_110_123.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Payne Smith's Cyril on S. Luke (1859): the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril-luke/cyril_on_luke_12_sermons_124_134.htm",
+  "sha256": "10c527def33ea4232e53e5c729f5d44624e6b6432f908f5c3686ec3f15aa58fd",
+  "bytes": 117669,
+  "url": "https://www.tertullian.org/fathers/cyril_on_luke_12_sermons_124_134.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Payne Smith's Cyril on S. Luke (1859): the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril-luke/cyril_on_luke_13_sermons_135_145.htm",
+  "sha256": "9939da72a432db6203ec4be21308eb1c5c210a9aaaffc67af6d98e1525fd8ab2",
+  "bytes": 117007,
+  "url": "https://www.tertullian.org/fathers/cyril_on_luke_13_sermons_135_145.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Payne Smith's Cyril on S. Luke (1859): the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-cyril-luke/cyril_on_luke_14_sermons_146_156.htm",
+  "sha256": "0020ea5b7ca8602d2abf6fb781cc9822930ef1879210d62d80bfa0d23df6649d",
+  "bytes": 103352,
+  "url": "https://www.tertullian.org/fathers/cyril_on_luke_14_sermons_146_156.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Payne Smith's Cyril on S. Luke (1859): the typed text (ocr/typed.py)"
  },
  {
   "collection": "church-fathers",

@@ -7236,6 +7236,48 @@
   "card_translator": "Nicene and Post-Nicene Fathers, Series I"
  },
  {
+  "work_id": "church-fathers/commentaryluke01cyriuoft-commentary-on-luke",
+  "document_id": "f647b66a-156b-5129-ac1c-d9701890bfe5",
+  "collection": "church-fathers",
+  "source_key": "church-fathers/commentaryluke01cyriuoft/commentary-on-luke",
+  "title": "Commentary upon the Gospel according to S. Luke",
+  "author": "Cyril of Alexandria",
+  "frozen_on": "2026-12-27",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": "genuine",
+   "clavis": null,
+   "basis": "Quasten II (Spanish), Cyril of Alexandria, pp. 133-134 (Rücker's examination of the catena fragments); Payne Smith's preface (1859), pp. xvii-xix",
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "commentary",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 430,
+  "date_display": "from late 430",
+  "translation": "",
+  "source_credit": "Translated by R. Payne Smith (1859)",
+  "attribution_note": "Where the Syriac is lost, the text comes from extracts in medieval Greek commentaries, some of which may not be Cyril's.",
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by R. Payne Smith (1859)"
+ },
+ {
   "work_id": "church-fathers/commentaryongosp01cyri-commentary-on-john",
   "document_id": "5dc3b00f-d6d9-589e-904d-67c505017444",
   "collection": "church-fathers",

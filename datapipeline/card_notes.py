@@ -353,6 +353,10 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "Its attribution to Lactantius is doubtful.": (),
     "Its attribution to Basil is doubtful.": (),
     "Not by Gregory Thaumaturgus.": (),
+    # The Commentary on S. Luke (5.6a): only its "(fragments)" sections.
+    **_fact_as_is("overview", None,
+        "Where the Syriac is lost, the text comes from extracts in medieval Greek "
+        "commentaries, some of which may not be Cyril's."),
     "Written by Hegemonius; Archelaus is the bishop who debates Mani in it.": (
         overview("Archelaus is the bishop who debates Mani in it."),),
     "This is Jerome's revision of the commentary: he replaced Victorinus's comments on the "
