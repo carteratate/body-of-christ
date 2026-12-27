@@ -124,5 +124,17 @@
   "find": "wories,",
   "replace": "works,",
   "why": "p. 314 prints 'works'; the transcription had 'wories' (OCR 'ivories')"
+ },
+ {
+  "passage": "0041",
+  "find": "Father?,,",
+  "replace": "Father?\"",
+  "why": "the page closes the quotation here (its marks are ',,'); the transcription kept them as commas"
+ },
+ {
+  "passage": "0073",
+  "find": "blemish,, Christ",
+  "replace": "blemish, Christ",
+  "why": "the page prints 'blemish, Christ'; the transcription had 'blemish,, Christ'"
  }
 ]

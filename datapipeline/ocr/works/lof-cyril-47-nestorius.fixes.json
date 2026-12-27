@@ -508,5 +508,11 @@
   "find": "iudicates",
   "replace": "indicates",
   "why": "p. 182 prints 'indicates'; the transcription had 'iudicates' (OCR 'indicates')"
+ },
+ {
+  "passage": "0065",
+  "find": "flesh:for",
+  "replace": "flesh: for",
+  "why": "the page separates the two words; the space was lost in the transcription"
  }
 ]

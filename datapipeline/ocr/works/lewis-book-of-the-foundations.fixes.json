@@ -10885,5 +10885,11 @@
   "find": "fbnndation",
   "replace": "foundation",
   "why": "p. 255: the page prints \"foundation\""
+ },
+ {
+  "passage": "0018",
+  "find": "Incarnation,i a",
+  "replace": "Incarnation, a",
+  "why": "the page prints 'Incarnation,' and a footnote number, which the OCR read as a letter; the number is left out"
  }
 ]

@@ -922,5 +922,71 @@
   "find": "him, in the sepulchre",
   "replace": "him in the sepulchre",
   "why": "p. 508 prints 'him in the sepulchre'; the transcription had 'him, in the sepulchre'"
+ },
+ {
+  "passage": "0024",
+  "find": "Son,, and",
+  "replace": "Son, and",
+  "why": "the page prints 'Son, and'; the transcription had 'Son,, and'"
+ },
+ {
+  "passage": "0145",
+  "find": "Adam,, giving",
+  "replace": "Adam, giving",
+  "why": "the page prints 'Adam, giving'; the transcription had 'Adam,, giving'"
+ },
+ {
+  "passage": "0145",
+  "find": "Father,as",
+  "replace": "Father, as",
+  "why": "the page separates the two words; the space was lost in the transcription"
+ },
+ {
+  "passage": "0150",
+  "find": "Flesh,. He",
+  "replace": "Flesh, He",
+  "why": "the page prints 'Flesh, He'; the transcription had 'Flesh,. He'"
+ },
+ {
+  "passage": "0302",
+  "find": "him,, yet",
+  "replace": "him, yet",
+  "why": "the page prints 'him, yet'; the transcription had 'him,, yet'"
+ },
+ {
+  "passage": "0543",
+  "find": "Life,. For",
+  "replace": "Life. For",
+  "why": "the page prints 'Life. For'; the transcription had 'Life,. For'"
+ },
+ {
+  "passage": "0570",
+  "find": "rather,the",
+  "replace": "rather, the",
+  "why": "the page separates the two words; the space was lost in the transcription"
+ },
+ {
+  "passage": "0584",
+  "find": "brutish,, and",
+  "replace": "brutish, and",
+  "why": "the page prints 'brutish, and'; the transcription had 'brutish,, and'"
+ },
+ {
+  "passage": "0587",
+  "find": "reading,for",
+  "replace": "reading, for",
+  "why": "the page separates the two words; the space was lost in the transcription"
+ },
+ {
+  "passage": "0691",
+  "find": "reverse:must",
+  "replace": "reverse must",
+  "why": "the page prints 'reverse must'; the transcription had 'reverse:must'"
+ },
+ {
+  "passage": "0702",
+  "find": "view,we",
+  "replace": "view, we",
+  "why": "the page separates the two words; the space was lost in the transcription"
  }
 ]

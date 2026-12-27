@@ -460,5 +460,23 @@
   "find": "shall hill Him,",
   "replace": "shall kill Him,",
   "why": "p. 576 prints 'shall kill Him'; the transcription had 'shall hill Him'"
+ },
+ {
+  "passage": "0584",
+  "find": "straightway,after",
+  "replace": "straightway, after",
+  "why": "the page separates the two words; the space was lost in the transcription"
+ },
+ {
+  "passage": "0595",
+  "find": "honours,and",
+  "replace": "honours, and",
+  "why": "the page separates the two words; the space was lost in the transcription"
+ },
+ {
+  "passage": "0737",
+  "find": "however,, have",
+  "replace": "however, have",
+  "why": "the page prints 'however, have'; the transcription had 'however,, have'"
  }
 ]

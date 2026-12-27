@@ -9031,5 +9031,11 @@
   "find": "pray for him.'' He has",
   "replace": "pray for him. He has",
   "why": "p. 327: note call 7 read as quotation marks."
+ },
+ {
+  "passage": "0001",
+  "find": "Hernandez,the",
+  "replace": "Hernandez, the",
+  "why": "the page separates the two words; the space was lost in the transcription"
  }
 ]
