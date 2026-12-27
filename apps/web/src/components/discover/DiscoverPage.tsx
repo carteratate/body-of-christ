@@ -156,7 +156,7 @@ export function DiscoverPage() {
         )}
 
         {error && (
-          <div className="text-sm text-red-400 mb-4">{error}</div>
+          <div className="text-sm text-brand-danger mb-4">{error}</div>
         )}
 
         {/* Loading skeleton — mirrors RelevanceChart layout exactly */}
