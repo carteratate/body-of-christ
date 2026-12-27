@@ -3406,5 +3406,742 @@
   "find": "‘not",
   "replace": "not",
   "why": "the page prints 'not'; the transcription had '‘not'"
+ },
+ {
+  "passage": "0302",
+  "find": "felt by the sword",
+  "replace": "fell by the sword",
+  "why": "the page prints 'fell by the sword'; the transcription had 'felt by the sword'"
+ },
+ {
+  "passage": "0185",
+  "find": "by itself hears record",
+  "replace": "by itself bears record",
+  "why": "the page prints 'by itself bears record'; the transcription had 'by itself hears record'"
+ },
+ {
+  "passage": "0068",
+  "find": "the water that shall give him",
+  "replace": "the water that I shall give him",
+  "why": "the page prints 'the water that I shall give him'; the transcription had 'the water that shall give him'"
+ },
+ {
+  "passage": "0339",
+  "find": "Neither have gone back",
+  "replace": "Neither have I gone back",
+  "why": "the page prints 'Neither have I gone back'; the transcription had 'Neither have gone back'"
+ },
+ {
+  "passage": "0038",
+  "find": "because; hear by",
+  "replace": "because I hear by",
+  "why": "the page prints 'because I hear by'; the transcription had 'because; hear by'"
+ },
+ {
+  "passage": "0035",
+  "find": "And there become, who when",
+  "replace": "And there be some, who when",
+  "why": "the page prints 'And there be some, who when'; the transcription had 'And there become, who when'"
+ },
+ {
+  "passage": "0161",
+  "find": "this world once from",
+  "replace": "this world at once from",
+  "why": "the page prints 'this world at once from'; the transcription had 'this world once from'"
+ },
+ {
+  "passage": "0133",
+  "find": "when it said, in vessels",
+  "replace": "when it is said, in vessels",
+  "why": "the page prints 'when it is said, in vessels'; the transcription had 'when it said, in vessels'"
+ },
+ {
+  "passage": "0502",
+  "find": "each one marked his",
+  "replace": "each one is marked his",
+  "why": "the page prints 'each one is marked his'; the transcription had 'each one marked his'"
+ },
+ {
+  "passage": "0395",
+  "find": "but, to, Michael",
+  "replace": "but, lo, Michael",
+  "why": "the page prints 'but, lo, Michael'; the transcription had 'but, to, Michael'"
+ },
+ {
+  "passage": "0560",
+  "find": "and yet Lo one",
+  "replace": "and yet to one",
+  "why": "the page prints 'and yet to one'; the transcription had 'and yet Lo one'"
+ },
+ {
+  "passage": "0078",
+  "find": "not as I wilt",
+  "replace": "not as I will",
+  "why": "the page prints 'not as I will'; the transcription had 'not as I wilt'"
+ },
+ {
+  "passage": "0084",
+  "find": "Thou causes; ‘the mountain",
+  "replace": "Thou causest ‘the mountain",
+  "why": "the page prints 'Thou causest ‘the mountain'; the transcription had 'Thou causes; ‘the mountain'"
+ },
+ {
+  "passage": "0739",
+  "find": "proportionally goes off",
+  "replace": "proportionably goes off",
+  "why": "the page prints 'proportionably goes off'; the transcription had 'proportionally goes off'"
+ },
+ {
+  "passage": "0531",
+  "find": "C. xxix. l.",
+  "replace": "C. xxix. 1.",
+  "why": "the page prints 'C. xxix. 1.'; the transcription had 'C. xxix. l.'"
+ },
+ {
+  "passage": "0476",
+  "find": "that-what",
+  "replace": "that what",
+  "why": "the page prints 'that what'; the transcription had 'that-what'"
+ },
+ {
+  "passage": "0387",
+  "find": "thereby-seek",
+  "replace": "thereby seek",
+  "why": "the page prints 'thereby seek'; the transcription had 'thereby-seek'"
+ },
+ {
+  "passage": "0121",
+  "find": "at least-win",
+  "replace": "at least win",
+  "why": "the page prints 'at least win'; the transcription had 'at least-win'"
+ },
+ {
+  "passage": "0490",
+  "find": "but even able to see, gives me delight.’ So then, this is the bitterness the remembrance only of my Maker, Whom as yet I am not of the wise",
+  "replace": "but even the remembrance only of my Maker, Whom as yet I am not able to see, gives me delight.’ So then, this is the bitterness of the wise",
+  "why": "a misprint of the book put right: the printer set the ends of two lines (p. 367) in each other's place"
+ },
+ {
+  "passage": "0075",
+  "find": "both the\n\nrighteous",
+  "replace": "both the righteous",
+  "why": "the page runs the sentence on (pp. 53-54); the transcription broke the paragraph here"
+ },
+ {
+  "passage": "0305",
+  "continues": true,
+  "why": "the page runs the sentence on; the transcription broke the paragraph here"
+ },
+ {
+  "passage": "0613",
+  "find": "affairs. 40. The",
+  "replace": "affairs.\n\n40. The",
+  "why": "the page opens a new paragraph at 40"
+ },
+ {
+  "passage": "0041",
+  "find": "punishment, So",
+  "replace": "punishment. So",
+  "why": "the page prints 'punishment. So'; the transcription had 'punishment, So'"
+ },
+ {
+  "passage": "0095",
+  "find": "heart, Nor",
+  "replace": "heart. Nor",
+  "why": "the page prints 'heart. Nor'; the transcription had 'heart, Nor'"
+ },
+ {
+  "passage": "0106",
+  "find": "happiness, Of whom",
+  "replace": "happiness. Of whom",
+  "why": "the page prints 'happiness. Of whom'; the transcription had 'happiness, Of whom'"
+ },
+ {
+  "passage": "0192",
+  "find": "doings, It goes",
+  "replace": "doings. It goes",
+  "why": "the page prints 'doings. It goes'; the transcription had 'doings, It goes'"
+ },
+ {
+  "passage": "0194",
+  "find": "destroyed, The",
+  "replace": "destroyed. The",
+  "why": "the page prints 'destroyed. The'; the transcription had 'destroyed, The'"
+ },
+ {
+  "passage": "0208",
+  "find": "Redeemer, It goes",
+  "replace": "Redeemer. It goes",
+  "why": "the page prints 'Redeemer. It goes'; the transcription had 'Redeemer, It goes'"
+ },
+ {
+  "passage": "0237",
+  "find": "judgment, Thus",
+  "replace": "judgment. Thus",
+  "why": "the page prints 'judgment. Thus'; the transcription had 'judgment, Thus'"
+ },
+ {
+  "passage": "0303",
+  "find": "lamentations, It goes",
+  "replace": "lamentations. It goes",
+  "why": "the page prints 'lamentations. It goes'; the transcription had 'lamentations, It goes'"
+ },
+ {
+  "passage": "0352",
+  "find": "measure, Thus",
+  "replace": "measure. Thus",
+  "why": "the page prints 'measure. Thus'; the transcription had 'measure, Thus'"
+ },
+ {
+  "passage": "0379",
+  "find": "future, The",
+  "replace": "future. The",
+  "why": "the page prints 'future. The'; the transcription had 'future, The'"
+ },
+ {
+  "passage": "0429",
+  "find": "both, For",
+  "replace": "both. For",
+  "why": "the page prints 'both. For'; the transcription had 'both, For'"
+ },
+ {
+  "passage": "0446",
+  "find": "wise, On which",
+  "replace": "wise. On which",
+  "why": "the page prints 'wise. On which'; the transcription had 'wise, On which'"
+ },
+ {
+  "passage": "0446",
+  "find": "sin, Concerning",
+  "replace": "sin. Concerning",
+  "why": "the page prints 'sin. Concerning'; the transcription had 'sin, Concerning'"
+ },
+ {
+  "passage": "0446",
+  "find": "come, Whence",
+  "replace": "come. Whence",
+  "why": "the page prints 'come. Whence'; the transcription had 'come, Whence'"
+ },
+ {
+  "passage": "0449",
+  "find": "themselves, He",
+  "replace": "themselves. He",
+  "why": "the page prints 'themselves. He'; the transcription had 'themselves, He'"
+ },
+ {
+  "passage": "0459",
+  "find": "sin, For the rod",
+  "replace": "sin. For the rod",
+  "why": "the page prints 'sin. For the rod'; the transcription had 'sin, For the rod'"
+ },
+ {
+  "passage": "0459",
+  "find": "practices, But",
+  "replace": "practices. But",
+  "why": "the page prints 'practices. But'; the transcription had 'practices, But'"
+ },
+ {
+  "passage": "0459",
+  "find": "smiting, Whence",
+  "replace": "smiting. Whence",
+  "why": "the page prints 'smiting. Whence'; the transcription had 'smiting, Whence'"
+ },
+ {
+  "passage": "0460",
+  "find": "uprightness, Whence",
+  "replace": "uprightness. Whence",
+  "why": "the page prints 'uprightness. Whence'; the transcription had 'uprightness, Whence'"
+ },
+ {
+  "passage": "0460",
+  "find": "torments, And so",
+  "replace": "torments. And so",
+  "why": "the page prints 'torments. And so'; the transcription had 'torments, And so'"
+ },
+ {
+  "passage": "0471",
+  "find": "derived, And who",
+  "replace": "derived. And who",
+  "why": "the page prints 'derived. And who'; the transcription had 'derived, And who'"
+ },
+ {
+  "passage": "0476",
+  "find": "afterwards, Her",
+  "replace": "afterwards. Her",
+  "why": "the page prints 'afterwards. Her'; the transcription had 'afterwards, Her'"
+ },
+ {
+  "passage": "0476",
+  "find": "gold, What",
+  "replace": "gold. What",
+  "why": "the page prints 'gold. What'; the transcription had 'gold, What'"
+ },
+ {
+  "passage": "0476",
+  "find": "good, For when",
+  "replace": "good. For when",
+  "why": "the page prints 'good. For when'; the transcription had 'good, For when'"
+ },
+ {
+  "passage": "0476",
+  "find": "unbelief, And by",
+  "replace": "unbelief. And by",
+  "why": "the page prints 'unbelief. And by'; the transcription had 'unbelief, And by'"
+ },
+ {
+  "passage": "0476",
+  "find": "merits, He",
+  "replace": "merits. He",
+  "why": "the page prints 'merits. He'; the transcription had 'merits, He'"
+ },
+ {
+  "passage": "0476",
+  "find": "into her, Who",
+  "replace": "into her. Who",
+  "why": "the page prints 'into her. Who'; the transcription had 'into her, Who'"
+ },
+ {
+  "passage": "0535",
+  "find": "strong, Whence",
+  "replace": "strong. Whence",
+  "why": "the page prints 'strong. Whence'; the transcription had 'strong, Whence'"
+ },
+ {
+  "passage": "0540",
+  "find": "receive, For",
+  "replace": "receive. For",
+  "why": "the page prints 'receive. For'; the transcription had 'receive, For'"
+ },
+ {
+  "passage": "0540",
+  "find": "utterance, Moreover",
+  "replace": "utterance. Moreover",
+  "why": "the page prints 'utterance. Moreover'; the transcription had 'utterance, Moreover'"
+ },
+ {
+  "passage": "0547",
+  "find": "happen, For",
+  "replace": "happen. For",
+  "why": "the page prints 'happen. For'; the transcription had 'happen, For'"
+ },
+ {
+  "passage": "0582",
+  "find": "bitternesses, Hence",
+  "replace": "bitternesses. Hence",
+  "why": "the page prints 'bitternesses. Hence'; the transcription had 'bitternesses, Hence'"
+ },
+ {
+  "passage": "0073",
+  "find": "it is written:",
+  "replace": "it is written,",
+  "why": "the page prints 'it is written,'; the transcription had 'it is written:'"
+ },
+ {
+  "passage": "0141",
+  "find": "His hand;",
+  "replace": "His hand,",
+  "why": "the page prints 'His hand,'; the transcription had 'His hand;'"
+ },
+ {
+  "passage": "0209",
+  "find": "rightly said:",
+  "replace": "rightly said,",
+  "why": "the page prints 'rightly said,'; the transcription had 'rightly said:'"
+ },
+ {
+  "passage": "0209",
+  "find": "For the Jews;",
+  "replace": "For the Jews,",
+  "why": "the page prints 'For the Jews,'; the transcription had 'For the Jews;'"
+ },
+ {
+  "passage": "0230",
+  "find": "therefrom;",
+  "replace": "therefrom,",
+  "why": "the page prints 'therefrom,'; the transcription had 'therefrom;'"
+ },
+ {
+  "passage": "0236",
+  "find": "for myself;",
+  "replace": "for myself,",
+  "why": "the page prints 'for myself,'; the transcription had 'for myself;'"
+ },
+ {
+  "passage": "0271",
+  "find": "condemnation;",
+  "replace": "condemnation,",
+  "why": "the page prints 'condemnation,'; the transcription had 'condemnation;'"
+ },
+ {
+  "passage": "0289",
+  "find": "has added;",
+  "replace": "has added,",
+  "why": "the page prints 'has added,'; the transcription had 'has added;'"
+ },
+ {
+  "passage": "0299",
+  "find": "saying;",
+  "replace": "saying,",
+  "why": "the page prints 'saying,'; the transcription had 'saying;'"
+ },
+ {
+  "passage": "0365",
+  "find": "saying;",
+  "replace": "saying,",
+  "why": "the page prints 'saying,'; the transcription had 'saying;'"
+ },
+ {
+  "passage": "0369",
+  "find": "his face;’",
+  "replace": "his face,’",
+  "why": "the page prints 'his face,’'; the transcription had 'his face;’'"
+ },
+ {
+  "passage": "0375",
+  "find": "mysteries of God;",
+  "replace": "mysteries of God,",
+  "why": "the page prints 'mysteries of God,'; the transcription had 'mysteries of God;'"
+ },
+ {
+  "passage": "0460",
+  "find": "too saith;",
+  "replace": "too saith,",
+  "why": "the page prints 'too saith,'; the transcription had 'too saith;'"
+ },
+ {
+  "passage": "0475",
+  "find": "our Redeemer;",
+  "replace": "our Redeemer,",
+  "why": "the page prints 'our Redeemer,'; the transcription had 'our Redeemer;'"
+ },
+ {
+  "passage": "0509",
+  "find": "Holy Spirit;)",
+  "replace": "Holy Spirit,)",
+  "why": "the page prints 'Holy Spirit,)'; the transcription had 'Holy Spirit;)'"
+ },
+ {
+  "passage": "0516",
+  "find": "carnal;",
+  "replace": "carnal,",
+  "why": "the page prints 'carnal,'; the transcription had 'carnal;'"
+ },
+ {
+  "passage": "0521",
+  "find": "way thereof;",
+  "replace": "way thereof,",
+  "why": "the page prints 'way thereof,'; the transcription had 'way thereof;'"
+ },
+ {
+  "passage": "0587",
+  "find": "she says; Why criest",
+  "replace": "she says, Why criest",
+  "why": "the page prints 'she says, Why criest'; the transcription had 'she says; Why criest'"
+ },
+ {
+  "passage": "0591",
+  "find": "Arius;",
+  "replace": "Arius,",
+  "why": "the page prints 'Arius,'; the transcription had 'Arius;'"
+ },
+ {
+  "passage": "0649",
+  "find": "by honours;",
+  "replace": "by honours,",
+  "why": "the page prints 'by honours,'; the transcription had 'by honours;'"
+ },
+ {
+  "passage": "0653",
+  "find": "chaff;",
+  "replace": "chaff,",
+  "why": "the page prints 'chaff,'; the transcription had 'chaff;'"
+ },
+ {
+  "passage": "0653",
+  "find": "Abraham had;",
+  "replace": "Abraham had,",
+  "why": "the page prints 'Abraham had,'; the transcription had 'Abraham had;'"
+ },
+ {
+  "passage": "0705",
+  "find": "he added;",
+  "replace": "he added,",
+  "why": "the page prints 'he added,'; the transcription had 'he added;'"
+ },
+ {
+  "passage": "0029",
+  "find": "now thither:",
+  "replace": "now thither.",
+  "why": "the page prints 'now thither.'; the transcription had 'now thither:'"
+ },
+ {
+  "passage": "0166",
+  "find": "Himself sound:",
+  "replace": "Himself sound.",
+  "why": "the page prints 'Himself sound.'; the transcription had 'Himself sound:'"
+ },
+ {
+  "passage": "0279",
+  "find": "her calf:",
+  "replace": "her calf.",
+  "why": "the page prints 'her calf.'; the transcription had 'her calf:'"
+ },
+ {
+  "passage": "0484",
+  "find": "weighed for the price thereof:",
+  "replace": "weighed for the price thereof.",
+  "why": "the page prints 'weighed for the price thereof.'; the transcription had 'weighed for the price thereof:'"
+ },
+ {
+  "passage": "0615",
+  "find": "they execute:",
+  "replace": "they execute.",
+  "why": "the page prints 'they execute.'; the transcription had 'they execute:'"
+ },
+ {
+  "passage": "0032",
+  "find": "It goes on, Ver",
+  "replace": "It goes on; Ver",
+  "why": "the page prints 'It goes on; Ver'; the transcription had 'It goes on, Ver'"
+ },
+ {
+  "passage": "0144",
+  "find": "on earth:",
+  "replace": "on earth;",
+  "why": "the page prints 'on earth;'; the transcription had 'on earth:'"
+ },
+ {
+  "passage": "0158",
+  "find": "fitly added,",
+  "replace": "fitly added;",
+  "why": "the page prints 'fitly added;'; the transcription had 'fitly added,'"
+ },
+ {
+  "passage": "0366",
+  "find": "represented. as",
+  "replace": "represented; as",
+  "why": "the page prints 'represented; as'; the transcription had 'represented. as'"
+ },
+ {
+  "passage": "0505",
+  "find": "are called:",
+  "replace": "are called;",
+  "why": "the page prints 'are called;'; the transcription had 'are called:'"
+ },
+ {
+  "passage": "0701",
+  "find": "surface,",
+  "replace": "surface;",
+  "why": "the page prints 'surface;'; the transcription had 'surface,'"
+ },
+ {
+  "passage": "0261",
+  "find": "bestow my fruits.",
+  "replace": "bestow my fruits?",
+  "why": "the page prints 'bestow my fruits?'; the transcription had 'bestow my fruits.'"
+ },
+ {
+  "passage": "0696",
+  "find": "hast provided.",
+  "replace": "hast provided?",
+  "why": "the page prints 'hast provided?'; the transcription had 'hast provided.'"
+ },
+ {
+  "passage": "0593",
+  "find": "with, glory",
+  "replace": "with glory",
+  "why": "the page prints 'with glory'; the transcription had 'with, glory'"
+ },
+ {
+  "passage": "0594",
+  "find": "burn, with fire",
+  "replace": "burn with fire",
+  "why": "the page prints 'burn with fire'; the transcription had 'burn, with fire'"
+ },
+ {
+  "passage": "0613",
+  "find": "drunken with; wormwood",
+  "replace": "drunken with wormwood",
+  "why": "the page prints 'drunken with wormwood'; the transcription had 'drunken with; wormwood'"
+ },
+ {
+  "passage": "0029",
+  "find": "xiii 1.",
+  "replace": "xiii. 1.",
+  "why": "the page prints 'xiii. 1.'; the transcription had 'xiii 1.'"
+ },
+ {
+  "passage": "0030",
+  "find": "Ver 3.",
+  "replace": "Ver. 3.",
+  "why": "the page prints 'Ver. 3.'; the transcription had 'Ver 3.'"
+ },
+ {
+  "passage": "0173",
+  "find": "Ver. 7 The",
+  "replace": "Ver. 7. The",
+  "why": "the page prints 'Ver. 7. The'; the transcription had 'Ver. 7 The'"
+ },
+ {
+  "passage": "0306",
+  "find": "Ver. 3 Is",
+  "replace": "Ver. 3. Is",
+  "why": "the page prints 'Ver. 3. Is'; the transcription had 'Ver. 3 Is'"
+ },
+ {
+  "passage": "0095",
+  "find": "Eliphaz saying,",
+  "replace": "Eliphaz, saying,",
+  "why": "the page prints 'Eliphaz, saying,'; the transcription had 'Eliphaz saying,'"
+ },
+ {
+  "passage": "0373",
+  "find": "singular because",
+  "replace": "singular, because",
+  "why": "the page prints 'singular, because'; the transcription had 'singular because'"
+ },
+ {
+  "passage": "0326",
+  "find": "To ‘lift up the face to God,’ is",
+  "replace": "To lift up the face to God, is",
+  "why": "the page prints 'To lift up the face to God, is'; the transcription had 'To ‘lift up the face to God,’ is'"
+ },
+ {
+  "passage": "0446",
+  "find": "‘they shall’ be in the sword,’",
+  "replace": "they shall ‘be in the sword,’",
+  "why": "the page prints 'they shall ‘be in the sword,’'; the transcription had '‘they shall’ be in the sword,’'"
+ },
+ {
+  "passage": "0451",
+  "find": "the’ ten lepers,’",
+  "replace": "the ‘ten lepers,’",
+  "why": "the page prints 'the ‘ten lepers,’'; the transcription had 'the’ ten lepers,’'"
+ },
+ {
+  "passage": "0452",
+  "find": "For’ the booth",
+  "replace": "For ‘the booth",
+  "why": "the page prints 'For ‘the booth'; the transcription had 'For’ the booth'"
+ },
+ {
+  "passage": "0504",
+  "find": "a great vessel of gold’ Jeremiah",
+  "replace": "a great ‘vessel of gold’ Jeremiah",
+  "why": "the page prints 'a great ‘vessel of gold’ Jeremiah'; the transcription had 'a great vessel of gold’ Jeremiah'"
+ },
+ {
+  "passage": "0707",
+  "find": "uplift ‘him, he never’ regarded",
+  "replace": "uplift him, he never ‘regarded",
+  "why": "the page prints 'uplift him, he never ‘regarded'; the transcription had 'uplift ‘him, he never’ regarded'"
+ },
+ {
+  "passage": "0439",
+  "find": "so ‘great, as",
+  "replace": "so great, as",
+  "why": "the page prints 'so great, as'; the transcription had 'so ‘great, as'"
+ },
+ {
+  "passage": "0272",
+  "find": ", )",
+  "replace": ",)",
+  "why": "the page prints ',)'; the transcription had ', )'"
+ },
+ {
+  "passage": "0409",
+  "find": ", )",
+  "replace": ",)",
+  "why": "the page prints ',)'; the transcription had ', )'"
+ },
+ {
+  "passage": "0415",
+  "find": ", )",
+  "replace": ",)",
+  "why": "the page prints ',)'; the transcription had ', )'"
+ },
+ {
+  "passage": "0508",
+  "find": ", )",
+  "replace": ",)",
+  "why": "the page prints ',)'; the transcription had ', )'"
+ },
+ {
+  "passage": "0023",
+  "find": "Ver.21",
+  "replace": "Ver. 21",
+  "why": "the page prints 'Ver. 21'; the transcription had 'Ver.21'"
+ },
+ {
+  "passage": "0033",
+  "find": "Ver.9",
+  "replace": "Ver. 9",
+  "why": "the page prints 'Ver. 9'; the transcription had 'Ver.9'"
+ },
+ {
+  "passage": "0050",
+  "find": "Ver.24",
+  "replace": "Ver. 24",
+  "why": "the page prints 'Ver. 24'; the transcription had 'Ver.24'"
+ },
+ {
+  "passage": "0122",
+  "find": "Ver.3",
+  "replace": "Ver. 3",
+  "why": "the page prints 'Ver. 3'; the transcription had 'Ver.3'"
+ },
+ {
+  "passage": "0144",
+  "find": "Ver.21",
+  "replace": "Ver. 21",
+  "why": "the page prints 'Ver. 21'; the transcription had 'Ver.21'"
+ },
+ {
+  "passage": "0145",
+  "find": "Ver.22",
+  "replace": "Ver. 22",
+  "why": "the page prints 'Ver. 22'; the transcription had 'Ver.22'"
+ },
+ {
+  "passage": "0152",
+  "find": "Ver.6",
+  "replace": "Ver. 6",
+  "why": "the page prints 'Ver. 6'; the transcription had 'Ver.6'"
+ },
+ {
+  "passage": "0253",
+  "find": "Ver.16",
+  "replace": "Ver. 16",
+  "why": "the page prints 'Ver. 16'; the transcription had 'Ver.16'"
+ },
+ {
+  "passage": "0520",
+  "find": "Ver.22",
+  "replace": "Ver. 22",
+  "why": "the page prints 'Ver. 22'; the transcription had 'Ver.22'"
+ },
+ {
+  "passage": "0535",
+  "find": "Ver.4",
+  "replace": "Ver. 4",
+  "why": "the page prints 'Ver. 4'; the transcription had 'Ver.4'"
+ },
+ {
+  "passage": "0542",
+  "find": "Ver.7",
+  "replace": "Ver. 7",
+  "why": "the page prints 'Ver. 7'; the transcription had 'Ver.7'"
+ },
+ {
+  "passage": "0558",
+  "find": "Ver.16",
+  "replace": "Ver. 16",
+  "why": "the page prints 'Ver. 16'; the transcription had 'Ver.16'"
+ },
+ {
+  "passage": "0242",
+  "find": "dung of oxen’ And",
+  "replace": "dung of oxen?’ And",
+  "why": "the page prints 'dung of oxen?’ And'; the transcription had 'dung of oxen’ And'"
  }
 ]

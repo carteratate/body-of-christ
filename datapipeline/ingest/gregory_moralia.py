@@ -68,8 +68,14 @@ def sections(data: dict, work: str = WORK) -> list[tuple[str, str, list[str], li
     out: list[tuple[str, str, list[str], list[str]]] = []
     skip_summary = False
     prefaced: set[str] = set()      # books that open with a preface of their own (IV)
+    # Checked passages whose first paragraph runs on from the passage before.
+    runs_on = {p["id"] for p in data["passages"] if p.get("continues")}
     for para in read_paragraphs(data):
         text = para.text
+        if para.source in runs_on:
+            runs_on.remove(para.source)
+            out[-1][2][-1] += " " + text
+            continue
         if _EPISTLE.match(text):
             out.append(("epistle", "The Epistle to Leander", [], []))
             continue
