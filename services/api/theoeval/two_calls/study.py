@@ -1,6 +1,7 @@
 """Experiment 011, part 1: the live site against two calls, on ``development-30``.
 
-Every saved answer that can be used is used: the first call of B and C, and ten of A's, are
+Every saved answer that can be used is used: the first call of B and C is Experiment 009's
+(``direct-v1``, which only rates; arranging is the second call's job), and ten of A's are
 Experiment 007's. Nothing here asks a model except through ``answers.buy``, which needs a cap
 and a name.
 """
@@ -24,7 +25,7 @@ from theoeval.final_selection import analysis, judging
 from theoeval.final_selection import build as runs
 from theoeval.final_selection.arms import COHERE, LISTED, SITE, Arm, Design, declare
 from theoeval.final_selection.freeze import Frozen
-from theoeval.final_selection.prompts import PRODUCTION
+from theoeval.final_selection.prompts import DIRECT, PRODUCTION
 from theoeval.final_selection.select import _FrozenVectors, merged
 from theoeval.final_selection.weights import paired
 from theoeval.model_comparison.answers import Item, Saved, Store, ask_for, ranking, settings_id, worst_case
@@ -33,13 +34,15 @@ from theoeval.model_comparison.spec import Entry, Plan, Spec
 from theoeval.records import ModelSnapshot
 from theoeval.two_calls import arrange
 
-EXPERIMENT, EARLIER = "exp011", "exp007"
+EXPERIMENT = "exp011"
 SUITE = "development-30"
 A, B, C = "live-site", "two-calls-terra", "two-calls-luna"
 CAP = Decimal("2")
 
 LIVE = Entry(provider="openai", model="gpt-6-luna", reasoning="medium", max_output_tokens=arrange.MAX_OUTPUT, name=A)
-FIRST = Entry(provider="openai", model="gpt-6-luna", reasoning="none", max_output_tokens=arrange.MAX_OUTPUT, name="first-call")
+FIRST = Entry(provider="openai", model="gpt-6-luna", reasoning="none", max_output_tokens=arrange.MAX_OUTPUT, name="first-call", prompt=DIRECT)
+# Whose saved answers serve: the live site's ranking (ten questions) and the first call (all thirty).
+EARLIER = {A: "exp007", "first-call": "exp009"}
 
 
 def second(arm: str, prompt: str) -> Entry:
@@ -59,10 +62,10 @@ def plan_for(home: Path | None = None, questions: str | Sequence[str] = SUITE) -
 
 
 async def _rating(plan: Plan, store: Store, case_id: str, e: Entry) -> Item:
-    """A rating of every candidate with production's instructions, from Experiment 007 when it holds one."""
+    """A rating of every candidate, from the earlier experiment that asked for the same when one holds it."""
     f = plan.frozen[case_id]
-    ask = await ask_for(f, PRODUCTION, e)
-    old = [t for t in Store(EARLIER, plan.home).tries(case_id, e, 0, ask, f) if t.valid]
+    ask = await ask_for(f, e.prompt or PRODUCTION, e)
+    old = [t for t in Store(EARLIER[e.key], plan.home).tries(case_id, e, 0, ask, f) if t.valid]
     return Item(case_id, e, 0, ask, old or store.tries(case_id, e, 0, ask, f))
 
 
@@ -84,8 +87,8 @@ async def cases(plan: Plan, prompt: str = arrange.CURRENT, store: Store | None =
         f = plan.frozen[c]
         live, first = await _rating(plan, store, c, LIVE), await _rating(plan, store, c, FIRST)
         if first.answer is None:
-            raise ArtifactError(f"{c}: {EARLIER} holds no first call for this question")
-        rated = await ranking(f, PRODUCTION, first.answer.text)
+            raise ArtifactError(f"{c}: there is no first call for this question")
+        rated = await ranking(f, FIRST.prompt or PRODUCTION, first.answer.text)
         short = await arrange.shortlist(f, rated)
         cards = arrange.laid_out(c, short)
         asks = {}
@@ -165,7 +168,7 @@ async def second_list(plan: Plan, x: Case, arm: str) -> Listed:
 def design(prompt: str = arrange.CURRENT) -> Design:
     arms = [
         Arm(A, "A", "Live site", "GPT-6 Luna (medium) scores every candidate; the site's code shows the best, up to 20.", A, SITE),
-        Arm(B, "B", "Two calls, Terra arranges", f"GPT-6 Luna without reasoning rates every candidate; GPT-6.1 Terra (low) reads the best 30 "
+        Arm(B, "B", "Two calls, Terra arranges", f"GPT-6 Luna without reasoning rates every candidate ({FIRST.prompt}); GPT-6.1 Terra (low) reads the best 30 "
             f"or so together and picks and orders the list ({prompt}).", B, LISTED),
         Arm(C, "C", "Two calls, Luna arranges", f"The same first call and shortlist as B; GPT-6 Luna (medium) picks and orders ({prompt}).", C, LISTED)]
     return declare(EXPERIMENT, arms, A, [(A, B, "Two calls with Terra instead of the live site"), (A, C, "Two calls with Luna instead of the live site")],
@@ -200,7 +203,7 @@ async def build(plan: Plan, run_id: str, prompt: str = arrange.CURRENT) -> RunDi
               for e in (LIVE, FIRST, second(B, prompt), second(C, prompt))}
     return await runs.build_run(run_id, SUITE, list(plan.frozen.values()), home=plan.home, rankings=rankings, uncut=True, design=design(prompt),
                                 models=models, note="Experiment 011, part 1",
-                                scope={"candidates": plan.spec.candidates, "prompt": prompt, "fallbacks": said})
+                                scope={"candidates": plan.spec.candidates, "prompt": prompt, "first_prompt": FIRST.prompt, "fallbacks": said})
 
 
 def _said(a: Saved | None, seconds: float | None, usd: float, tries: Sequence[Saved] = ()) -> dict[str, Any]:
@@ -282,6 +285,27 @@ def text(d: Mapping[str, Any]) -> str:
     out.append(f"\nfell back: {({a: len(x) for a, x in d['fallbacks'].items()})}. For the judge: {d['pick']}")
     out.append(f"judge: {d['judged'][d['pick']]}" + (f" -> {d['verdict']}" if "verdict" in d else ""))
     return "\n".join(out)
+
+
+# --- the free checks --------------------------------------------------------------------------
+
+
+async def kept(plan: Plan, prompt: str) -> dict[str, float]:
+    """How much of the exceptional passages the shortlist keeps when the first call has ``prompt``: of all of
+    them together, and averaged over the open questions that have any."""
+    ev = analysis._Evidence("exp007-stage-2", plan.home)
+    whose = "exp007" if prompt == PRODUCTION else "exp009"
+    e = FIRST.model_copy(update={"prompt": None if prompt == PRODUCTION else prompt})
+    got: list[tuple[int, int, int]] = []
+    for c in plan.case_ids:
+        f = plan.frozen[c]
+        a = next(t for t in Store(whose, plan.home).tries(c, e, 0, await ask_for(f, prompt, e), f) if t.valid)
+        short = await arrange.shortlist(f, await ranking(f, prompt, a.text))
+        best = {i for i, g in ev.grades[c].items() if g == 4}
+        if ev.cases[c].profile == "open":
+            got.append((len(best & {x.chunk_id for x in short}), len(best), len(short)))
+    return {"kept": sum(k for k, _, _ in got), "exceptional": sum(n for _, n, _ in got), "share": 100 * sum(k for k, _, _ in got) / sum(n for _, n, _ in got),
+            "by_question": mean(100 * k / n for k, n, _ in got if n), "shortlist": mean(s for _, _, s in got)}
 
 
 # --- the check on A ---------------------------------------------------------------------------

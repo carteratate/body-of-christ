@@ -2,6 +2,7 @@
 
     python -m theoeval.two_calls rehearse                every step on invented data, in a throwaway folder
     python -m theoeval.two_calls check-live              the live rule, rebuilt, against docs/eval/site-choice.md
+    python -m theoeval.two_calls check-shortlist         exceptional passages the shortlist keeps, by the first call's prompt
     python -m theoeval.two_calls prompt                  the second call's instructions
     python -m theoeval.two_calls plan                    what is saved, what would be bought and its cost
     python -m theoeval.two_calls ask --paid --cap USD --authorized-by NAME
@@ -54,7 +55,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m theoeval.two_calls", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--home", type=Path)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("rehearse", "check-live", "prompt", "plan", "ask", "build", "read", "judge-plan"):
+    for name in ("rehearse", "check-live", "check-shortlist", "prompt", "plan", "ask", "build", "read", "judge-plan"):
         p = sub.add_parser(name)
         p.add_argument("--prompt", default=arrange.CURRENT, choices=sorted(arrange.PROMPTS))
         if name in ("build", "read", "judge-plan"):
@@ -92,6 +93,11 @@ def main(argv: list[str] | None = None) -> int:
         elif a.cmd == "check-live":
             rows = [r for s, arm in (("exp006-dev-30", "B-production"), ("exp010-fresh-30", "gpt-6-luna-medium")) for r in asyncio.run(study.replay(s, arm, a.home))]
             print(f"{len(rows)} open questions: " + ", ".join(f"{k} {mean(r[k] for r in rows):.1f}" for k in rows[0]))
+        elif a.cmd == "check-shortlist":
+            for p in ("production", "direct-v1"):
+                k = asyncio.run(study.kept(study.plan_for(a.home), p))
+                print(f"{p:11} keeps {k['kept']} of {k['exceptional']} exceptional passages, {k['share']:.1f}%; "
+                      f"averaged by question {k['by_question']:.1f}%; shortlists of {k['shortlist']:.1f}")
         elif a.cmd == "plan":
             e = asyncio.run(study.estimate(study.plan_for(a.home), a.prompt))
             for k, r in e["rows"].items():

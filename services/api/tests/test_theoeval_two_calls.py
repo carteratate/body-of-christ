@@ -134,3 +134,9 @@ def test_the_cheaper_setup_is_judged_when_points_are_close():
     assert study.pick({study.B: 60.5, study.C: 60.0}) == study.C
     assert study.pick({study.B: 60.6, study.C: 60.0}) == study.B
     assert study.pick({study.B: 59.0, study.C: 60.0}) == study.C
+
+
+def test_the_prompt_carter_approved_is_never_edited():
+    from theoeval.hashing import sha256
+
+    assert sha256(arrange.system_for("arrange-v1", ())) == "f9f6a0bc7a5d4c5fe46ea4a6805b5d1f8e028835bf0bc4822a3aee581570101e"

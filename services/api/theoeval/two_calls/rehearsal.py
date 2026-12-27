@@ -49,7 +49,7 @@ async def rehearse(home: Path, case_ids: Sequence[str] | None = None) -> dict[st
 
     async def no_wait(_: float) -> None: ...
 
-    with mock.patch.object(study, "EARLIER", study.EXPERIMENT):  # nothing was saved before a rehearsal
+    with mock.patch.object(study, "EARLIER", dict.fromkeys(study.EARLIER, study.EXPERIMENT)):  # nothing was saved before a rehearsal
         plan = study.plan_for(home, ids)
 
         async def first(store: Store) -> list[Item]:

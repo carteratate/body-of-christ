@@ -22,7 +22,7 @@ MAX_OUTPUT = 16_384
 
 _V1_HEAD = """You are arranging passages for a person who wants to investigate a question for themselves by reading Catholic sources. Choose which passages to show and in what order. Return only positions, not an answer to the question.
 
-Each card gives a position, the collection, the source, sometimes a role label, and the full passage. A first check found every passage at least somewhat relevant; some help only a little. Card order is arbitrary. Read every passage in full before choosing: the useful part may be in the middle or at the end.
+Each card gives a position, the collection, the source, sometimes a role label, and the full passage. A first check found every passage at least somewhat relevant; some might help only a little. Card order is arbitrary. Read every passage in full before choosing: the useful part may be in the middle or at the end.
 
 Put first the passages most worth this person's time: those that meet the heart of the question with substance, including ones they would be unlikely to find alone. Passages that explain, argue or answer come before general background and before plain statements on the topic, unless the question simply asks what is taught. Someone who reads only the first three should be well served.
 
