@@ -1478,7 +1478,7 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Left out: the editors' preface, the page headings the transcription gathers over Letters I and II, the notes and margin references. The print's paragraph numbers stay where they skip or repeat (two 5s in Letter I; no 4 or 6 in Letter II). Scripture the print sets in italics is quoted, as in Cyril on S. John. Four speeches the print never closes are closed where their end is certain.
   - Adapter `ingest/pacian.py`, in the church-fathers build; the build refuses a piece cut short. Registered by `scripts/scanned_books_registry.py pacian`.
   - Dating (Quasten III, Spanish, p. 156): "before 392", when Jerome reports him dead. Quasten (pp. 156–158) counts all three works as his.
-  - Checks: a blind reader compared 35 of the 89 checked passages with the page images: all 9 planted errors caught; two spellings of the print put back ("Phenicians", "any how"), no other difference of ours.
+  - Checks: a blind reader compared 35 of the 89 checked passages with the page images: all 9 planted errors caught; two spellings of the print put back ("Phenicians", "any how"), no other difference of ours. Six of the 35 did not get the reader's last line-by-line pass and are read again in the review.
   - Provisional, for Carter: three documents rather than one. No person has checked the sample; the gate reads `pending`.
   - At merge: `pearse-pacian/` and `epistlesofscypri00cypruoft/` are already in the shared `sources/church-fathers/`, where the lock names them.
 - **Acceptance checks:**
