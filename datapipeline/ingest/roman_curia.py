@@ -463,7 +463,9 @@ def tokens(soup, start_after: str | None = None, start_at: str | None = None,
             continue
         m = _NUM.match(t)
         rest = m.group(2).strip() if m else ""
-        heading_like = m is not None and (_numbered_heading(rest) or _is_shouting(rest))
+        # Straight after an answer heading, a numbered line is the answer ("1. Negative").
+        heading_like = (m is not None and not answer_next
+                        and (_numbered_heading(rest) or _is_shouting(rest)))
         # Numbering that starts over under a new section (Donum Vitae's Part II).
         restart = (m is not None and int(m.group(1)) == 1 and section_since_number
                    and following[i] in (2, None))

@@ -583,3 +583,10 @@ def test_a_numbered_answer_is_the_one_labelled():
 def test_an_answer_heading_with_no_answer_labels_nothing_in_the_next_question():
     toks = _toks(LONG, "FIRST QUESTION", "RESPONSE", "SECOND QUESTION", LONG)
     assert not any("Response:" in t for _, _, t in toks)
+
+
+def test_a_short_numbered_answer_is_the_answer_not_a_heading():
+    toks = _toks(LONG, "FIRST QUESTION", "Did the Council change the doctrine on the Church?",
+                 "RESPONSE", "1. Negative", LONG)
+    paras = [t for k, _, t in toks if k == "para"]
+    assert paras[-2] == "Response: Negative" and not paras[-1].startswith("Response:")
