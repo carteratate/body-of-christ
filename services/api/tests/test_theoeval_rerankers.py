@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import dataclasses
 import json
 from decimal import Decimal
 from unittest import mock
@@ -222,3 +223,25 @@ def test_both_parts_from_the_searches_to_the_rules(tmp_path):
     assert two["searches"]["legacy-028.narrow"]["passed_on"]["new"] == 7
     fell = [x["fell_back"]["new"] for x in two["searches"].values() if x["fell_back"]["new"]]
     assert fell == ["a passage is listed twice"]
+
+
+def test_a_passage_keeps_one_version_when_the_library_changed_between_searches():
+
+    from app.rag.steps.types import RankedChunk
+    from theoeval.rerankers import lists
+
+    def chunk(author, include):
+        return RankedChunk("p", "words", "ref", "church-fathers", "d", "Letters", author, 1.0, include)
+
+    @dataclasses.dataclass
+    class F:
+        case_id: str
+        scored: list
+        summa: list = dataclasses.field(default_factory=list)
+
+    a, b = chunk("Theodoret", False), chunk("Athanasius", True)
+    ready = {"a": ({"cohere": [a], "today": [a], "new": [a]}, {}), "b": ({"cohere": [b], "today": [b], "new": [b]}, {})}
+    got = lists.one_version([F("a", [dataclasses.asdict(a)]), F("b", [dataclasses.asdict(b)])], ready)
+    assert {f.scored[0]["author"] for f in got} == {"Athanasius"}  # the search that shows it
+    assert {c.author for ranked, _ in ready.values() for cs in ranked.values() for c in cs} == {"Athanasius"}
+    assert [ready[k][0]["new"][0].include for k in "ab"] == [False, True]  # lists untouched

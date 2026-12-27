@@ -45,7 +45,7 @@ from theoeval.two_calls.confirm import FRESH, SETS, by_question, keys, sign_flip
 
 TODAY, NEW = "today", "new"
 SIDES = (TODAY, NEW)
-PLACES = {9: 83, 3: 61, 1: 22}   # "best overall": today's averages for so many collections
+PLACES = {9: 83, 3: 61, 1: 22}   # "best overall": Carter's figures, about today's averages (82.3, 60.5 and 21.5)
 SEATS = budget.TerminalSeats(minimum=10, total=80, maximum=25)  # "by collection": production's rule, without the 0.30 floor
 MAX_OUTPUT = 8_192               # what production allows an answer (``settings.llm_rerank_max_tokens``)
 JUDGE_EACH = 26_500              # what one side-by-side comparison took in Experiment 011
@@ -102,12 +102,20 @@ async def from_the_library(s: Search, chosen: list[Any]) -> Live:
     points = await client.retrieve(collection_name=read_collection(), ids=close, with_vectors=True, with_payload=["embed_sha256"]) if close else []
     vectors: dict[str, Any] = {i: s.frozen.vectors[i] for i in close if i in s.frozen.vectors}
     vectors |= {str(p.id): list(p.vector) for p in points if p.vector is not None and str(p.id) not in vectors}
-    articles = await fetch_context.articles(stitch.articles_needed(chosen))
+    if missing := set(close) - set(vectors):
+        raise ArtifactError(f"{s.frozen.case_id}: the library has no vector for {len(missing)} passages the near-duplicate check may need: {sorted(missing)[:3]}")
+    needed = stitch.articles_needed(chosen)
+    articles = await fetch_context.articles(needed)
+    if missing := needed - {k for _, k in articles}:
+        raise ArtifactError(f"{s.frozen.case_id}: the library has no Summa passages for {sorted(missing)[:3]}")
     documents = sorted({c.document_id for c in chosen})
     known = {d: s.frozen.access[d] for d in documents if d in s.frozen.access}
+    known |= dict(await documents_access([d for d in documents if d not in known]))
+    if missing := set(documents) - set(known):
+        raise ArtifactError(f"{s.frozen.case_id}: {len(missing)} documents are no longer in the library")
     return Live(vectors, sorted({i for i in s.frozen.prefixed if i in close} | {str(p.id) for p in points if (p.payload or {}).get("embed_sha256")}),
                 [{"document_id": d, "chapter_key": k, "parts": [dataclasses.asdict(c) for c in parts]} for (d, k), parts in sorted(articles.items())],
-                known | dict(await documents_access([d for d in documents if d not in known])), gone)
+                known, gone)
 
 
 async def freeze_new(s: Search, got: Scored, way: str, look_up: LookUp, group: str, home: Path | None = None) -> tuple[Frozen, list[str]]:
@@ -232,6 +240,28 @@ def union(today: Frozen, new: Frozen) -> Frozen:
                                access={**new.access, **today.access})
 
 
+FACTS = ("content", "reference", "collection", "document_id", "document_title", "author", "anchor", "chapter_key", "position", "annotation", "unit_label", "voice")
+
+
+def one_version(inputs: list[Frozen], ready: dict[str, tuple[dict[str, list[Any]], Any]]) -> list[Frozen]:
+    """A run holds one version of each passage, but the library changed between some searches (a passage credited to
+    Theodoret in one is Athanasius's in the next). Each passage takes one version throughout, that of the first search
+    showing it, so both lists of a comparison name it alike. Changes what the judge reads of it, never a list."""
+    version: dict[str, dict[str, Any]] = {}
+    chunks = [c for f in inputs for s in SIDES for c in ready[f.case_id][0][s]]
+    for c in sorted(chunks, key=lambda c: not c.include):  # stable: the shown ones first
+        version.setdefault(c.chunk_id, {k: getattr(c, k) for k in FACTS})
+    for f in inputs:
+        ranked = ready[f.case_id][0]
+        for name, cs in ranked.items():
+            ranked[name] = [dataclasses.replace(c, **version[c.chunk_id]) for c in cs]
+
+    def same(row: dict[str, Any]) -> dict[str, Any]:
+        return {**row, **{k: v for k, v in version.get(row["chunk_id"], {}).items() if k in row}}
+
+    return [dataclasses.replace(f, scored=[same(x) for x in f.scored], summa=[{**a, "parts": [same(x) for x in a["parts"]]} for a in f.summa]) for f in inputs]
+
+
 async def build(plan: Plan, group: str) -> RunDir:
     """An ordinary run of a set's lists as readers would see them. Asks nothing."""
     store, ready, fell, inputs = Store(EXPERIMENT, plan.home), {}, {s: {} for s in SIDES}, []
@@ -248,6 +278,7 @@ async def build(plan: Plan, group: str) -> RunDir:
                 fell[s][both.case_id] = got.fell_back
         ready[both.case_id] = (ranked, took)
         inputs.append(both)
+    inputs = one_version(inputs, ready)
 
     async def rankings(f: Frozen) -> Any:
         return ready[f.case_id]
@@ -301,19 +332,22 @@ def decide(results: Mapping[str, str], points: Mapping[str, float], cheaper: boo
 
 
 def other_steps(group: str, home: Path | None) -> dict[str, dict[str, float]]:
-    """From the live searches that found the candidates: the reranker's own time and money, and everything before it."""
+    """From the live searches that found the candidates: the reranker's own time and money, and everything before it, from
+    the first request to a provider until the reranker's. (An attempt's own length includes the harness writing it down.)"""
     rd = RunDir.open(confirm.SEARCHED[group], home)
     spans: dict[str, list[ProviderSpan]] = {}
     for x in rd.iter(ProviderSpan):
-        if x.stage == "cohere" and x.attempt_id:
+        if x.attempt_id:
             spans.setdefault(x.attempt_id, []).append(x)
     out = {}
     for a in latest_attempts(rd.iter(Attempt)):
-        if a.completion != "completed" or a.finished_at is None or not (mine := spans.get(a.attempt_id)):
+        every = spans.get(a.attempt_id, [])
+        if a.completion != "completed" or not (mine := [x for x in every if x.stage == "cohere"]):
             continue
-        rerank = (max(x.end_ns for x in mine) - min(x.start_ns for x in mine)) / 1e9
+        began = min(x.start_ns for x in mine)
+        rerank = (max(x.end_ns for x in mine) - began) / 1e9
         usd = sum(float(x.cost_usd or 0) for x in mine)
-        out[a.case_id] = {"rerank_seconds": rerank, "rerank_usd": usd, "seconds": (a.finished_at - a.started_at).total_seconds() - rerank,
+        out[a.case_id] = {"rerank_seconds": rerank, "rerank_usd": usd, "seconds": (began - min(x.start_ns for x in every)) / 1e9,
                           "usd": float(a.spend_usd or 0) - usd}
     return out
 
