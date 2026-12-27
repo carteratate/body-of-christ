@@ -7112,5 +7112,467 @@
   "find": "punish-\n\n* Tit. i 16. t Job xv 16.\n\nTC2:€0ro 15. $ Ps. xciii I. ments",
   "replace": "punishments",
   "why": "p. 310: page-foot note run into the text, removed and the text rejoined over the page turn. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "LET us come",
+  "replace": "Let us come",
+  "why": "p. 6: small-capital opening of the chapter set in ordinary case. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "kindly prophet",
+  "replace": "kingly prophet",
+  "why": "p. 56: the print has 'kindly', a slip for 'kingly' (David; pp. 4 and 119 print 'kingly prophet'). Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "engrafting in stone",
+  "replace": "engraving in stone",
+  "why": "p. 147: the print has 'engrafting', a slip for 'engraving' (p. 146: 'painting and engraving'). Checked against the page image."
+ },
+ {
+  "passage": "0187",
+  "find": "ignorance of the Cross",
+  "replace": "ignominy of the Cross",
+  "why": "p. 248: the print has 'ignorance', a slip for 'ignominy' (the same chapter: 'full of pain and ignominy'). Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "give care what the law",
+  "replace": "give ear what the law",
+  "why": "p. 13: the print has 'care', a slip for 'ear' ('be deaf unto them all' follows). Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "of man's who",
+  "replace": "of man’s who",
+  "why": "p. 3: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0007",
+  "find": "in man's bod",
+  "replace": "in man’s bod",
+  "why": "p. 3: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0009",
+  "find": "y body's als",
+  "replace": "y body’s als",
+  "why": "p. 5: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0012",
+  "find": "is God's Ima",
+  "replace": "is God’s Ima",
+  "why": "p. 9: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0018",
+  "find": "of God's fri",
+  "replace": "of God’s fri",
+  "why": "p. 16: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0020",
+  "find": "d to God's glory",
+  "replace": "d to God’s glory",
+  "why": "p. 19: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0020",
+  "find": "e to God's glory",
+  "replace": "e to God’s glory",
+  "why": "p. 19: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0052",
+  "find": "master's goo",
+  "replace": "master’s goo",
+  "why": "p. 62: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0065",
+  "find": "by God's ord",
+  "replace": "by God’s ord",
+  "why": "p. 78: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0068",
+  "find": "of God's Spi",
+  "replace": "of God’s Spi",
+  "why": "p. 81: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0076",
+  "find": "of God's gra",
+  "replace": "of God’s gra",
+  "why": "p. 90: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0079",
+  "find": "of God's jud",
+  "replace": "of God’s jud",
+  "why": "p. 96: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0079",
+  "find": "is God's wra",
+  "replace": "is God’s wra",
+  "why": "p. 96: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0079",
+  "find": "of God's cre",
+  "replace": "of God’s cre",
+  "why": "p. 96: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0092",
+  "find": "re God's mer",
+  "replace": "re God’s mer",
+  "why": "p. 112: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0096",
+  "find": "is God's tab",
+  "replace": "is God’s tab",
+  "why": "p. 119: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0106",
+  "find": "by God's gra",
+  "replace": "by God’s gra",
+  "why": "p. 131: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0118",
+  "find": "custom's sak",
+  "replace": "custom’s sak",
+  "why": "p. 149: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0119",
+  "find": "y, man's sou",
+  "replace": "y, man’s sou",
+  "why": "p. 150: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0120",
+  "find": "of God's exi",
+  "replace": "of God’s exi",
+  "why": "p. 152: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0125",
+  "find": "e body's for",
+  "replace": "e body’s for",
+  "why": "p. 159: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0127",
+  "find": "or man's sou",
+  "replace": "or man’s sou",
+  "why": "p. 162: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0129",
+  "find": "nd man's sou",
+  "replace": "nd man’s sou",
+  "why": "p. 165: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0130",
+  "find": "Father's hou",
+  "replace": "Father’s hou",
+  "why": "p. 166: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0132",
+  "find": "et God's mer",
+  "replace": "et God’s mer",
+  "why": "p. 168: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0138",
+  "find": "ty God's wra",
+  "replace": "ty God’s wra",
+  "why": "p. 177: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0138",
+  "find": "OF GOD'S ESS",
+  "replace": "OF GOD’S ESS",
+  "why": "p. 177: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0143",
+  "find": "ll God's wor",
+  "replace": "ll God’s wor",
+  "why": "p. 185: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0144",
+  "find": "ll God's wor",
+  "replace": "ll God’s wor",
+  "why": "p. 185: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0146",
+  "find": "re God's ete",
+  "replace": "re God’s ete",
+  "why": "p. 189: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0146",
+  "find": "an man's bec",
+  "replace": "an man’s bec",
+  "why": "p. 189: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0146",
+  "find": "se man's und",
+  "replace": "se man’s und",
+  "why": "p. 189: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0152",
+  "find": "h. God's mos",
+  "replace": "h. God’s mos",
+  "why": "p. 196: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0153",
+  "find": "of God's ess",
+  "replace": "of God’s ess",
+  "why": "p. 198: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0156",
+  "find": "of God's pow",
+  "replace": "of God’s pow",
+  "why": "p. 203: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0157",
+  "find": "of God's pow",
+  "replace": "of God’s pow",
+  "why": "p. 205: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0159",
+  "find": "of God's pow",
+  "replace": "of God’s pow",
+  "why": "p. 207: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0166",
+  "find": "of God's mer",
+  "replace": "of God’s mer",
+  "why": "p. 217: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0166",
+  "find": "ut God's ass",
+  "replace": "ut God’s ass",
+  "why": "p. 217: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0168",
+  "find": "OF GOD'S WIS",
+  "replace": "OF GOD’S WIS",
+  "why": "p. 220: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0168",
+  "find": "of God's wis",
+  "replace": "of God’s wis",
+  "why": "p. 220: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0168",
+  "find": "h: God's wis",
+  "replace": "h: God’s wis",
+  "why": "p. 220: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0174",
+  "find": "of God's ang",
+  "replace": "of God’s ang",
+  "why": "p. 229: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0182",
+  "find": "at God's wis",
+  "replace": "at God’s wis",
+  "why": "p. 240: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0183",
+  "find": "th God's wis",
+  "replace": "th God’s wis",
+  "why": "p. 242: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0183",
+  "find": "of man's lif",
+  "replace": "of man’s lif",
+  "why": "p. 242: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0183",
+  "find": "re God's wis",
+  "replace": "re God’s wis",
+  "why": "p. 242: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0184",
+  "find": "it God's wis",
+  "replace": "it God’s wis",
+  "why": "p. 243: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0187",
+  "find": "of God's pra",
+  "replace": "of God’s pra",
+  "why": "p. 247: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0191",
+  "find": "aw God's jus",
+  "replace": "aw God’s jus",
+  "why": "p. 252: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0191",
+  "find": "nother's goo",
+  "replace": "nother’s goo",
+  "why": "p. 252: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0194",
+  "find": "fy God's jus",
+  "replace": "fy God’s jus",
+  "why": "p. 255: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0195",
+  "find": "n, God's pro",
+  "replace": "n, God’s pro",
+  "why": "p. 256: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0196",
+  "find": "at God's pro",
+  "replace": "at God’s pro",
+  "why": "p. 258: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0197",
+  "find": "of God's pro",
+  "replace": "of God’s pro",
+  "why": "p. 258: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0199",
+  "find": "of God's pro",
+  "replace": "of God’s pro",
+  "why": "p. 261: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0202",
+  "find": "of God's ele",
+  "replace": "of God’s ele",
+  "why": "p. 265: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0202",
+  "find": "N OF GOD'S MERCY",
+  "replace": "N OF GOD’S MERCY",
+  "why": "p. 265: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0202",
+  "find": "H OF GOD'S MERCY",
+  "replace": "H OF GOD’S MERCY",
+  "why": "p. 265: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0203",
+  "find": "of God's ben",
+  "replace": "of God’s ben",
+  "why": "p. 268: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0207",
+  "find": "se God's mer",
+  "replace": "se God’s mer",
+  "why": "p. 273: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0210",
+  "find": "to God's ima",
+  "replace": "to God’s ima",
+  "why": "p. 277: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0211",
+  "find": "OF GOD'S MER",
+  "replace": "OF GOD’S MER",
+  "why": "p. 278: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0211",
+  "find": "of God's mer",
+  "replace": "of God’s mer",
+  "why": "p. 278: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0214",
+  "find": "y, God's mer",
+  "replace": "y, God’s mer",
+  "why": "p. 282: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0214",
+  "find": "of God's mer",
+  "replace": "of God’s mer",
+  "why": "p. 282: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0217",
+  "find": "OF GOD'S JUS",
+  "replace": "OF GOD’S JUS",
+  "why": "p. 285: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0217",
+  "find": "of God's jus",
+  "replace": "of God’s jus",
+  "why": "p. 285: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0219",
+  "find": "th God's lov",
+  "replace": "th God’s lov",
+  "why": "p. 289: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0220",
+  "find": "of God's jus",
+  "replace": "of God’s jus",
+  "why": "p. 290: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0227",
+  "find": "Christ's ser",
+  "replace": "Christ’s ser",
+  "why": "p. 299: straight apostrophe made curly, as in the rest of the text."
+ },
+ {
+  "passage": "0230",
+  "find": " judge's sen",
+  "replace": " judge’s sen",
+  "why": "p. 302: straight apostrophe made curly, as in the rest of the text."
  }
 ]
