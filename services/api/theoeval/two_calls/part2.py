@@ -48,6 +48,17 @@ async def _ask(cap: Decimal, name: str, home: Path | None) -> int:
     return 1 if got.stopped else 0
 
 
+def _searched(run_id: str, want: set[str], home: Path | None) -> bool:
+    from theoeval.artifacts import ArtifactError, RunDir, latest_attempts
+    from theoeval.records import Attempt
+
+    try:
+        done = latest_attempts(RunDir.open(run_id, home).iter(Attempt))
+    except ArtifactError:
+        return False
+    return want <= {a.case_id for a in done if a.completion == "completed" and a.quality_eligible}
+
+
 def _search(group: str, cap: Decimal, name: str, home: Path | None) -> int:
     from theoeval.final_selection import freeze_live, live_steps
     from theoeval.two_calls import confirm
@@ -59,8 +70,9 @@ def _search(group: str, cap: Decimal, name: str, home: Path | None) -> int:
     folder, run_id = confirm.SETS[group], confirm.SEARCHED[group]
     want = {k.removesuffix(".narrow") for k in confirm.keys(group)}
     suite = "fresh-30" if group == confirm.NARROWED else confirm.SUITE
-    live_steps.search(suite, run_id, cap_usd=cap, authorized_by=name, home=home, experiment=folder, only=want,
-                      scenario=confirm.NARROW if group == confirm.NARROWED else "fresh-visitor")
+    if not _searched(run_id, want, home):  # a run already whole is only saved: its plan was for searches not saved yet
+        live_steps.search(suite, run_id, cap_usd=cap, authorized_by=name, home=home, experiment=folder, only=want,
+                          scenario=confirm.NARROW if group == confirm.NARROWED else "fresh-visitor")
     found = [f for f in freeze_live.find([run_id], home) if f.attempt.case_id in want]
     picked = freeze_live.choose(found, {}, home, experiment=folder)
     saved = asyncio.run(freeze_live.freeze_all([(f, "frozen") for f in picked], home, experiment=folder))
