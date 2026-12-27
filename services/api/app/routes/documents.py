@@ -41,12 +41,6 @@ def _outline_columns(visible: str) -> str:
                     (SELECT count(*) FROM chunks c WHERE c.document_id = d.id{visible})) AS cnt"""
 
 
-# The same columns on a database without 0037, so the API can deploy before it is applied.
-def _pre_outline_columns(visible: str) -> str:
-    return f"""false AS outline_ready,
-           (SELECT count(*) FROM chunks c WHERE c.document_id = d.id{visible}) AS cnt"""
-
-
 # Document facts (0042), for DocumentResponse.facts, and the form where 0044 has added it
 # (issue #330), so the API deploys before that migration is applied.
 def _fact_columns(form: bool) -> str:
@@ -57,16 +51,13 @@ def _fact_columns(form: bool) -> str:
            {"d.form" if form else "NULL::text AS form"}"""
 
 
-def _document_sql(*, access: bool, outline: bool,
-                  schema: CorpusSchema = corpus_schema.LEGACY) -> str:
-    """The document row. Without 0041 (`access` false) every document reads as full,
-    so the API can deploy before that migration is applied (issue #265). Without 0042
-    nothing is retired and there are no facts."""
+def _document_sql(schema: CorpusSchema = corpus_schema.LEGACY) -> str:
+    """The document row. Without 0042 nothing is retired and there are no facts."""
     visible = schema.visible("c")
     return f"""
     SELECT d.id, d.collection, d.title, d.author, d.year, d.translation, d.metadata,
-           {"d.reader_access" if access else "'full'"} AS reader_access,
-           {_outline_columns(visible) if outline else _pre_outline_columns(visible)},
+           d.reader_access,
+           {_outline_columns(visible)},
            {"d.retired_at IS NOT NULL" if schema.retired else "false"} AS retired{_fact_columns(schema.form) if schema.facts else ""}
     FROM documents d WHERE d.id = $1
 """
@@ -176,11 +167,8 @@ async def _open_reader_document(doc_id: str) -> bool:
     pool = require_pool(get_pool())
     try:
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
-            try:
-                access = await conn.fetchval(
-                    "SELECT reader_access FROM documents WHERE id = $1", doc_uuid)
-            except asyncpg.UndefinedColumnError:
-                access = "full"   # a database without 0041 reads every document as full
+            access = await conn.fetchval(
+                "SELECT reader_access FROM documents WHERE id = $1", doc_uuid)
     except Exception as exc:
         logger.error("curated example access check failed (%s)", exc.__class__.__name__)
         raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
@@ -229,26 +217,8 @@ async def _fetch_document(conn: asyncpg.Connection, doc_uuid: uuid.UUID,
         # The example exception reads without an account; without the retirement columns
         # (a failed schema probe answers LEGACY) it could serve withdrawn text.
         raise HTTPException(status_code=503, detail="Service temporarily unavailable")
-    # Fall back one migration at a time, and only for the column actually missing:
-    # a missing outline must never also switch off the reader_access check. A missing
-    # 0042 column reaches `run_with_fallback`, which retries the request without 0042.
-    access = outline = True
-    while True:
-        try:
-            doc_row = await conn.fetchrow(
-                _document_sql(access=access, outline=outline, schema=schema), doc_uuid)
-            break
-        except asyncpg.UndefinedColumnError as exc:
-            if access and "reader_access" in str(exc):
-                # Migration 0041 is not applied: no document is excerpt-only yet.
-                logger.warning("documents.reader_access is missing; reading every document as full")
-                access = False
-            elif outline and "chunk_count" in str(exc):
-                # Migration 0037 is not applied: outline_ready is false, so every later
-                # query of the request takes the chunks-derived path too.
-                outline = False
-            else:
-                raise
+    # A missing 0042 column reaches `run_with_fallback`, which retries the request without 0042.
+    doc_row = await conn.fetchrow(_document_sql(schema), doc_uuid)
     if doc_row is None or doc_row.get("retired"):
         resolution = await corpus_lifecycle.resolve_document(conn, doc_uuid, schema)
         if (resolution is not None and example_documents is not None
@@ -405,15 +375,6 @@ async def get_document(
     return _document_response(doc_row, works)
 
 
-async def _fetch_contents_rows(conn: asyncpg.Connection, doc_uuid: uuid.UUID,
-                               schema: CorpusSchema = corpus_schema.LEGACY) -> list:
-    try:
-        return await conn.fetch(_with_visible(_CONTENTS_SQL, schema), doc_uuid)
-    except asyncpg.UndefinedTableError:
-        # Migration 0040 is not applied: no document has a contents tree yet.
-        return []
-
-
 def _contents_tree(doc_uuid: uuid.UUID, rows: list, chapter_keys: list[str],
                    ) -> list[ContentsNode] | None:
     """Assemble the contents tree from its pre-order rows, or None if it is not current.
@@ -484,7 +445,8 @@ async def get_document_toc(
                 toc_sql = (_OUTLINE_TOC_SQL if doc_row["outline_ready"]
                            else _with_visible(_LEGACY_TOC_SQL, schema))
                 chapter_rows = await conn.fetch(toc_sql, doc_uuid)
-                contents_rows = await _fetch_contents_rows(conn, doc_uuid, schema)
+                contents_rows = await conn.fetch(
+                    _with_visible(_CONTENTS_SQL, schema), doc_uuid)
                 works = await _fetch_works(conn, doc_uuid, schema)
                 anchors = held_texts.anchors_to_check(doc_row["metadata"])
                 held_rows = (await conn.fetch(_with_visible(_HELD_ANCHORS_SQL, schema),

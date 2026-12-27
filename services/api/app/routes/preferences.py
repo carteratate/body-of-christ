@@ -1,8 +1,6 @@
 import logging
-import time
 from typing import Any, Mapping
 
-import asyncpg
 from fastapi import APIRouter, Depends, HTTPException
 
 from app.db import get_pool
@@ -30,26 +28,8 @@ _DEFAULT_PREFERENCES = PreferencesResponse(
     result_card_style=DEFAULT_RESULT_CARD_STYLE,
 )
 
-# `user_preferences.result_card_style` comes from 0047, which the API deploys before.
-# A query that finds the column missing switches to the SQL without it, and the column
-# is tried again after this long, so applying 0047 needs no restart.
-_RECHECK_SECONDS = 300.0
-_card_style_missing_until = 0.0
-
-
-def _card_style_column() -> bool:
-    return time.monotonic() >= _card_style_missing_until
-
-
-def _card_style_missing() -> None:
-    global _card_style_missing_until
-    _card_style_missing_until = time.monotonic() + _RECHECK_SECONDS
-    logger.warning("preferences: user_preferences.result_card_style is missing (0047 not applied)")
-
-
-def _columns(with_card_style: bool) -> str:
-    columns = "preferred_translation, default_collections, default_quota, last_standard_quota, theme"
-    return columns + (", result_card_style" if with_card_style else "")
+_COLUMNS = ("preferred_translation, default_collections, default_quota, last_standard_quota, "
+            "theme, result_card_style")
 
 
 def _merge_preferences(body: PreferencesUpdate, current_row: Mapping[str, Any] | None) -> PreferencesResponse:
@@ -89,40 +69,18 @@ async def get_preferences(
 ) -> PreferencesResponse:
     """Return user preferences, falling back to defaults if none are set."""
     pool = require_pool(get_pool())
-    return await _read_preferences(pool, user.user_id)
-
-
-async def _read_preferences(pool, user_id: str, with_card_style: bool | None = None) -> PreferencesResponse:
-    # A PUT passes the answer it already acted on, so a recheck falling due in between
-    # cannot report a style that PUT did not save.
-    if with_card_style is None:
-        with_card_style = _card_style_column()
     try:
-        try:
-            row = await pool.fetchrow(
-                f"SELECT {_columns(with_card_style)} FROM user_preferences WHERE user_id = $1",
-                user_id,
-            )
-        except asyncpg.UndefinedColumnError:
-            if not with_card_style:
-                raise
-            _card_style_missing()
-            with_card_style = False
-            row = await pool.fetchrow(
-                f"SELECT {_columns(False)} FROM user_preferences WHERE user_id = $1",
-                user_id,
-            )
+        row = await pool.fetchrow(
+            f"SELECT {_COLUMNS} FROM user_preferences WHERE user_id = $1",
+            user.user_id,
+        )
     except Exception as exc:
         logger.error("get_preferences query failed (%s)", exc.__class__.__name__)
         raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
-
-    preferences = _DEFAULT_PREFERENCES if row is None else PreferencesResponse.from_stored(row)
-    if not with_card_style:
-        preferences = preferences.model_copy(update={"result_card_style": None})
-    return preferences
+    return _DEFAULT_PREFERENCES if row is None else PreferencesResponse.from_stored(row)
 
 
-async def _upsert_preferences(pool, user_id: str, body: PreferencesUpdate, with_card_style: bool):
+async def _upsert_preferences(pool, user_id: str, body: PreferencesUpdate):
     async with pool.acquire() as conn:
         async with conn.transaction():
             await conn.execute(
@@ -130,37 +88,31 @@ async def _upsert_preferences(pool, user_id: str, body: PreferencesUpdate, with_
                 f"user-preferences:{user_id}",
             )
             current_row = await conn.fetchrow(
-                f"SELECT {_columns(with_card_style)} FROM user_preferences WHERE user_id = $1",
+                f"SELECT {_COLUMNS} FROM user_preferences WHERE user_id = $1",
                 user_id,
             )
             merged = _merge_preferences(body, current_row)
-            values = [
-                user_id,
-                merged.preferred_translation,
-                merged.default_collections,
-                merged.default_quota,
-                merged.last_standard_quota,
-                merged.theme,
-            ]
-            if with_card_style:
-                values.append(merged.result_card_style)
-            placeholders = ", ".join(f"${n}" for n in range(2, len(values) + 1))
-            set_card_style = "result_card_style = EXCLUDED.result_card_style," if with_card_style else ""
             return await conn.fetchrow(
                 f"""
-                INSERT INTO user_preferences (user_id, {_columns(with_card_style)})
-                VALUES ($1, {placeholders})
+                INSERT INTO user_preferences (user_id, {_COLUMNS})
+                VALUES ($1, $2, $3, $4, $5, $6, $7)
                 ON CONFLICT (user_id) DO UPDATE SET
                     preferred_translation = EXCLUDED.preferred_translation,
                     default_collections = EXCLUDED.default_collections,
                     default_quota = EXCLUDED.default_quota,
                     last_standard_quota = EXCLUDED.last_standard_quota,
                     theme = EXCLUDED.theme,
-                    {set_card_style}
+                    result_card_style = EXCLUDED.result_card_style,
                     updated_at = now()
-                RETURNING {_columns(with_card_style)}
+                RETURNING {_COLUMNS}
                 """,
-                *values,
+                user_id,
+                merged.preferred_translation,
+                merged.default_collections,
+                merged.default_quota,
+                merged.last_standard_quota,
+                merged.theme,
+                merged.result_card_style,
             )
 
 
@@ -172,23 +124,8 @@ async def update_preferences(
     """Upsert user preferences, merging with existing values."""
     pool = require_pool(get_pool())
 
-    with_card_style = _card_style_column()
     try:
-        row = None
-        if with_card_style:
-            try:
-                row = await _upsert_preferences(pool, user.user_id, body, True)
-            except asyncpg.UndefinedColumnError:
-                # The failed statement aborted its transaction; any retry is a new one.
-                _card_style_missing()
-                with_card_style = False
-        if not with_card_style:
-            # Without 0047 a PUT of the card style alone has nothing to store: answer as
-            # a read rather than rewrite the other preferences (or create a row).
-            if body.result_card_style is not None and not body.model_dump(
-                    exclude_none=True, exclude={"result_card_style"}):
-                return await _read_preferences(pool, user.user_id, with_card_style=False)
-            row = await _upsert_preferences(pool, user.user_id, body, False)
+        row = await _upsert_preferences(pool, user.user_id, body)
     except HTTPException:
         raise
     except Exception as exc:
@@ -201,5 +138,5 @@ async def update_preferences(
         default_quota=row["default_quota"],
         last_standard_quota=row["last_standard_quota"],
         theme=row["theme"],
-        result_card_style=row["result_card_style"] if with_card_style else None,
+        result_card_style=row["result_card_style"],
     )

@@ -7,8 +7,10 @@ before changing the behaviour.
 ## Schema that may not be applied yet
 
 The API deploys before and after a migration is applied, so a read or write of a new column
-or table must keep today's behaviour without it (`routes/preferences.py` retries its `PUT`
-without `result_card_style`, for example). Corpus-cleanup objects go through `app/corpus_schema.py`
+or table must keep today's behaviour without it. Once production has the migration, take the
+fallback out: the reader outline (0037), contents tree (0040), `reader_access` (0041) and
+`result_card_style` (0047) have none any more, and a document whose `reader_access` cannot be
+read is refused (503), never opened. Corpus-cleanup objects go through `app/corpus_schema.py`
 (`current()`, `run_with_fallback`); a search without the new object must send the SQL it sent
 before. `CORPUS_READ_SCHEMA=staging` makes an in-process run read the staging schema; the
 server refuses to start with anything but `public`. A staged search also needs Qdrant pointed
