@@ -756,6 +756,7 @@ async def test_claim_keeps_an_existing_accounts_saved_preferences():
         "default_quota": 5,
         "last_standard_quota": 5,
         "theme": "light",
+        "result_card_style": "plain",
     }
     conn = AsyncMock()
     conn.fetchval.side_effect = [False, None]
@@ -782,6 +783,8 @@ async def test_claim_keeps_an_existing_accounts_saved_preferences():
     assert result.preferences.default_quota == 5
     insert, select = conn.fetchrow.await_args_list
     assert "ON CONFLICT (user_id) DO NOTHING" in insert.args[0]
+    assert result.preferences.result_card_style == "plain"
+    assert "result_card_style" in select.args[0]
     assert select.args[0].startswith("SELECT") and select.args[1:] == (uuid.UUID(current_user),)
 
 

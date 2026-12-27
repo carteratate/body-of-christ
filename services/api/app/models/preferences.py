@@ -60,8 +60,8 @@ class PreferenceValues(BaseModel):
 
 
 class PreferencesResponse(PreferenceValues):
-    # An account setting, not a guest draft's. None from a guest claim, which does not
-    # read it: the client keeps its own choice.
+    # An account setting, not a guest draft's. None from a guest claim that created
+    # the account's settings: the client keeps its own choice.
     result_card_style: Optional[ResultCardStyle] = None
 
     @classmethod

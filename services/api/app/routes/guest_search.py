@@ -487,8 +487,10 @@ _CLAIM_PREFERENCES_SQL = f"""INSERT INTO user_preferences
        VALUES ($1,$2,$3,$4,$5)
        ON CONFLICT (user_id) DO NOTHING
        RETURNING {_PREFERENCE_COLUMNS}"""
+# An account that already has settings also reports its card style; one the claim has just
+# created holds only the default, so the browser keeps the style it shows.
 _ACCOUNT_PREFERENCES_SQL = (
-    f"SELECT {_PREFERENCE_COLUMNS} FROM user_preferences WHERE user_id=$1")
+    f"SELECT {_PREFERENCE_COLUMNS}, result_card_style FROM user_preferences WHERE user_id=$1")
 
 
 @router.post("/guest/claim", response_model=ClaimGuestSessionResponse)
