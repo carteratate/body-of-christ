@@ -204,6 +204,10 @@ def test_removed_units_logged_with_judgment(built, monkeypatch):
     assert next(r for r in updated.passages if r["passage_id"] == pid)["status"] == "retired"
     assert {e["id"] for e in updated.removals if e["added_by"] == "1.8a"} == {
         f"rm-{n:04d}" for n in range(2, 2 + len(entries))}
+    # A rerun on a later day keeps the date each entry was first added.
+    later = [{**e, "added_on": "2026-12-27"} for e in entries]
+    again, _ = editorial_removals.plan(updated, later, found)
+    assert {e["added_on"] for e in again.removals if e["added_by"] == "1.8a"} == {"2026-11-10"}
     # Given two blocks, an item's IDs fill the first and go on in the second (5.6a's).
     blocked, _ = editorial_removals.plan(reg, entries, found, id_block=((10, 11), (20, 99)))
     assert sorted(e["id"] for e in blocked.removals if e["added_by"] == "1.8a") == [

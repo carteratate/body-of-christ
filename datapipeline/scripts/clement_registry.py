@@ -110,7 +110,6 @@ def plan(reg: registry.WorkRegistry, today: str):
     staged, unreviewed = er.plan(base, entries, found, item=ITEM, id_block=IDS)
     if staged is None:
         return None, entries, [f"unreviewed judgment: {u}" for u in unreviewed]
-    er.keep_dates(reg, staged.removals, ITEM)
     er.sync_note_counts(staged.removals, documents, today, item=ITEM)
     staged = dataclasses.replace(staged, works=facts(staged, document))
     problems += registry.validate(staged)

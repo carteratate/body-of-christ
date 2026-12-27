@@ -718,7 +718,7 @@ def plan(reg: registry.WorkRegistry, entries: list[dict], found: list, item: str
     for r in redirects:
         if (r.get("closed_by") or item) != item or r["new_passage_id"] not in retiring:
             continue
-        r["closed_by"], r["closed_on"] = item, entries[0]["added_on"]
+        r["closed_by"], r["closed_on"] = item, r.get("closed_on") or entries[0]["added_on"]
         old = rows[r["old_passage_id"]]
         if old["passage_id"] not in retiring:
             e = {**next(x for x in entries if x.get("passage_id") == r["new_passage_id"]),
@@ -734,6 +734,7 @@ def plan(reg: registry.WorkRegistry, entries: list[dict], found: list, item: str
             r["status"] = "retired"
     removals = sorted(kept + entries,
                       key=lambda e: (e["collection"], e["document_id"], e.get("anchor") or ""))
+    keep_dates(reg, removals, item)
 
     works = [dict(w) for w in reg.works]
     index = {w["source_key"]: w for w in works}

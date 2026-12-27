@@ -329,7 +329,7 @@ def sync_note_counts(reg: registry.WorkRegistry, entries: list[dict], documents,
                      today: str) -> None:
     """Keep 1.10b's note counts in step: a removed document's count closes (`closed_by`
     3.1), and a document that loses passages counts the notes its built passages still
-    hold. `documents`: the Church Fathers build, with these entries applied."""
+    hold, its entry closing when none is left. `documents`: the Church Fathers build, with these entries applied."""
     removed = {e["document_id"] for e in entries if e["scope"] == "document"}
     touched = {e["document_id"] for e in entries if e["scope"] == "passage"}
     counts = {d.id: sum((p.metadata or {}).get("editor_note_count", 0) for p in d.passages)
@@ -340,7 +340,10 @@ def sync_note_counts(reg: registry.WorkRegistry, entries: list[dict], documents,
         if e["document_id"] in removed and e.get("closed_by") in (None, ITEM):
             e["closed_by"], e["closed_on"] = ITEM, e.get("closed_on") or today
         elif e["document_id"] in counts and not e.get("closed_by"):
-            e["span"]["count"] = counts[e["document_id"]]
+            if counts[e["document_id"]]:
+                e["span"]["count"] = counts[e["document_id"]]
+            else:
+                e["closed_by"], e["closed_on"] = ITEM, today
 
 
 def main() -> None:

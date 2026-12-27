@@ -235,3 +235,28 @@ def test_the_build_is_english():
     with build_cache.active():
         docs = [d for c in ("church-fathers", "encyclicals") for d in SOURCE_BUILDS[c]()]
     assert [(d.title, p.anchor, x) for d, p, x in english_only(docs)] == []
+
+
+@pytest.mark.parametrize("script", ["language_removals", "rule_removals"])
+def test_a_note_count_that_falls_to_none_closes_its_entry(script, monkeypatch):
+    """An open entry of 0 would say the document still loses notes."""
+    from importlib import import_module
+    from registry import NOTE_RULE
+
+    module = import_module(f"scripts.{script}")
+    entries = [{"id": f"rm-{d}", "scope": "class", "document_id": d, "added_by": "1.10b",
+                "span": {"rule": NOTE_RULE, "count": 4}} for d in ("none", "some")]
+    reg = WorkRegistry([], [], [], entries, [])
+    docs = [Document(id=d, collection="church-fathers", title=d, passages=[
+        replace(_doc("Text.").passages[0], metadata={"editor_note_count": n})])
+        for d, n in (("none", 0), ("some", 3))]
+    if script == "language_removals":
+        monkeypatch.setattr(module, "NON_ENGLISH_OMITTED", {"none", "some"})
+        module.sync_note_counts(reg, docs, "2026-12-27")
+    else:
+        touched = [{"scope": "passage", "document_id": d} for d in ("none", "some")]
+        module.sync_note_counts(reg, touched, docs, "2026-12-27")
+    closed, kept = reg.removals
+    assert (closed["closed_by"], closed["closed_on"]) == (module.ITEM, "2026-12-27")
+    assert closed["span"]["count"] == 4            # the record of what it counted
+    assert "closed_by" not in kept and kept["span"]["count"] == 3
