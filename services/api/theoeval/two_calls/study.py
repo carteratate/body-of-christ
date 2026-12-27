@@ -158,7 +158,8 @@ async def second_list(plan: Plan, x: Case, arm: str) -> Listed:
         show = arrange.chosen(i.answer.text, x.cards)
     else:
         fit = await merged(x.rated, _FrozenVectors(x.frozen), per_source_cap=max(1, len(x.rated)))
-        show = site_choice.run(fit, list(x.frozen.collections)) or min_floor.run(x.rated, _SITE_STEP_QUOTA)
+        show = site_choice.run(fit, list(x.frozen.collections)) or min_floor.run(
+            x.rated, _SITE_STEP_QUOTA, focused=len(x.frozen.collections) == 1)
     ids = {c.chunk_id for c in show}
     ranked = [replace(c, include=True) for c in show] + [replace(c, include=False) for c in x.rated if c.chunk_id not in ids]
     return Listed(ranked, why, first.seconds + sum(t.seconds for t in tries),

@@ -166,6 +166,30 @@ The random one is Python's `random.Random("exp011:one at random")` choosing amon
 | 19 | Congregation for the Doctrine of the Faith, Orationis Formas, §30 (2) |  |
 | 20 | Pope Benedict XVI, Spe Salvi, §34 (3) * |  |
 
+## Part 2: plan and rule, committed on 27 Dec before anything was bought
+
+Carter approved all of part 2 on 27 Dec: up to $8 of provider spending, searches included, and up to 7M Claude subscription tokens.
+
+**Setups.** A and B exactly as in part 1. **D** is GPT-6.1 Terra (low) scoring every candidate in one call with production's prompt, then the site's own choice. C is dropped.
+
+**Searches: 75, on 45 questions** (`confirm-45`: the questions of `development-75` that are not in `development-30`).
+
+- 45 over all nine collections: A, B and D. `fresh-30`'s use the candidates saved on 25 Dec (`exp010-searches`, library version `batch-16-2026-12`). The other 15 are searched now.
+- 30 over some of them, one for each `fresh-30` question: A and B. All are searched now; none is cut out of a wide search. 15 have one collection, 15 have three (scenario `narrow-30`, paired by seed).
+- The live library has moved on since 25 Dec (`bible-fix-2026-12`), so new and saved searches never share a run. A and B always read the same candidates.
+
+**Asking.** One request at a time, searches and setups in seeded orders, every answer new. A setup's time and cost include any failed try. Ten wide searches, by seed, get two more answers from A and B with the cards reshuffled.
+
+**Main measure:** the judge's side-by-side choices, B against A. Each question counts once: the average of its searches (win +1, undecided 0, loss −1), then an exact two-sided sign-flip test.
+
+**Recommend switching to B only if all hold:** (1) B wins the main measure, with under a 1 in 20 chance of luck; (2) on the narrow searches it wins at least as often as it loses;
+(3) on `fresh-30`'s wide searches its points of 75 are not clearly lower (95% range not wholly below zero) and it shows no more weak passages on average; (4) it falls back in under 2% of its searches;
+(5) Carter's own blind choices, twelve searches, do not lean against it. If only (2) fails, it is his decision. B against D decides nothing by itself.
+
+Two readings of (4) settled beforehand: a search where Terra chose nothing, and one where the first call passed fewer than two passages so there was nothing to arrange, are listed and not counted as failures.
+
+Code: `theoeval/two_calls/confirm.py`, `blind.py`; commands: `python -m theoeval.two_calls.part2 --help`.
+
 ## Commands
 
 `python -m theoeval.two_calls --help` from `services/api`. The second call's text is in `theoeval/two_calls/arrange.py`.

@@ -54,12 +54,12 @@ class Found:
                 if e.stage == "cohere" and e.raw_score is not None and e.score_source == "cohere"}
 
 
-def _captures(home: Path | None) -> dict[str, list[tuple[str, dict[str, Any]]]]:
-    out: dict[str, list[tuple[str, dict[str, Any]]]] = defaultdict(list)
+def _captures(home: Path | None) -> dict[tuple[str, tuple[str, ...]], list[tuple[str, dict[str, Any]]]]:
+    out: dict[tuple[str, tuple[str, ...]], list[tuple[str, dict[str, Any]]]] = defaultdict(list)
     base = StageCache(home).root / "retrieval"
     for path in sorted(base.glob("*/*.json")):
         entry = json.loads(path.read_text("utf-8"))
-        out[entry["inputs"]["question"]].append((path.stem, entry["value"]))
+        out[(entry["inputs"]["question"], tuple(entry["inputs"]["search"]["collections"]))].append((path.stem, entry["value"]))
     return out
 
 
@@ -78,7 +78,7 @@ def find(runs: Sequence[str], home: Path | None = None) -> list[Found]:
             if a.completion != "completed" or a.degradations or corpus_doubtful(a) or a.case_id not in questions:
                 continue
             scored = {e.passage_id for e in events[a.attempt_id] if e.stage == "cohere"}
-            fits = [(k, v) for k, v in stored[questions[a.case_id]]
+            fits = [(k, v) for k, v in stored[(questions[a.case_id], tuple(a.collections or ()))]
                     if scored and {c["chunk_id"] for cs in v["merged"].values() for c in cs} >= scored]
             if len(fits) == 1:
                 out.append(Found(run_id, a, rd.manifest(), tuple(events[a.attempt_id]), *fits[0]))

@@ -142,7 +142,7 @@ async def _shape(frozen: Frozen, ranked: list[RankedChunk], policy: Policy,
         deduped = await merged(ranked, vectors, per_source_cap=max(1, len(ranked)))
         final = chosen = site_choice.run(deduped, list(frozen.collections))
         if not final and ranked:
-            final = min_floor.run(ranked, _SITE_STEP_QUOTA)
+            final = min_floor.run(ranked, _SITE_STEP_QUOTA, focused=len(frozen.collections) == 1)
         runner._trace_result_shaping(ranked, deduped, chosen, chosen, final, None)
         return final, bool(final) and final is not chosen
     # Ten passages is production's focused search: one collection, and 4 per work instead of 2.
