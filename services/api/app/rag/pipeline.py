@@ -230,49 +230,55 @@ async def _facts_for(results, pipeline_result: PipelineResult,
     return facts
 
 
-async def _persist_empty_search(
+async def _persist_search(
     *,
-    search_id: str,
     user_id: str | None,
     query: str,
-    collections: list[str],
     translation: str,
-    quota: int | None,
-    collection_outcomes: dict[str, CollectionOutcome],
-    delivery_outcome: str | None = None,
-    scopes: dict[str, dict[str, list[str]]] | None = None,
-) -> bool:
+    plan: SearchPlan,
+    result: PipelineResult,
+) -> str | None:
+    """Save the search and its passages; the saved search's id, or None when it was not
+    saved. Best-effort: the results are already with the client, so a database failure
+    here must not surface as a failed search."""
     if user_id is None:
-        return False
+        return None
     pool = get_pool()
     if pool is None:
-        logger.warning("empty search not persisted: DB pool unavailable")
-        return False
+        logger.error("DB pool not available; returning results without saving search")
+        return None
+    search_id = uuid.uuid4()
     try:
-        persisted_collection_outcomes = {
-            collection: CollectionOutcome(value)
-            for collection, value in collection_outcomes.items()
-        }
+        # Inside the try: an outcome the enums do not know must not end the search either.
+        filters = _saved_search_filters(
+            list(plan.collections), translation, plan.quota, result.delivery_outcome,
+            PersistedSearchOutcome(result.outcome),
+            {collection: CollectionOutcome(value)
+             for collection, value in result.collection_outcomes.items()},
+            plan.saved_scopes(),
+        )
         async with asyncio.timeout(_PERSIST_TIMEOUT_SECONDS):
-            await pool.execute(
-                "INSERT INTO searches (id, user_id, query, filters, result_count) VALUES ($1,$2,$3,$4::jsonb,0)",
-                uuid.UUID(search_id),
-                uuid.UUID(user_id),
-                query,
-                _saved_search_filters(
-                    collections,
-                    translation,
-                    quota,
-                    delivery_outcome,
-                    PersistedSearchOutcome.NO_CANDIDATES,
-                    persisted_collection_outcomes,
-                    scopes,
-                ),
-            )
-        return True
+            async with pool.acquire() as conn, conn.transaction():
+                await conn.execute(
+                    "INSERT INTO searches (id, user_id, query, filters, result_count) VALUES ($1,$2,$3,$4::jsonb,$5)",
+                    search_id, uuid.UUID(user_id), query, filters, len(result.chunks),
+                )
+                if result.chunks:
+                    await conn.executemany(
+                        "INSERT INTO retrievals (id, search_id, chunk_id, rank, reranker_score) VALUES ($1,$2,$3,$4,$5)",
+                        [
+                            (
+                                uuid.uuid4(), search_id, uuid.UUID(chunk.chunk_id), rank,
+                                None if chunk.score_source == "rrf_fallback"
+                                else chunk.reranker_score,
+                            )
+                            for rank, chunk in enumerate(result.chunks, start=1)
+                        ],
+                    )
+        return str(search_id)
     except Exception:
-        logger.exception("empty search persistence failed")
-        return False
+        logger.exception("persist failed; returning results without saving search history")
+        return None
 
 
 async def run_search_pipeline(
@@ -353,6 +359,7 @@ async def run_search_pipeline(
                 with contextlib.suppress(asyncio.CancelledError):
                     await pipeline_task
 
+        assert pipeline_result is not None  # for the type checker: awaited just above
         final_results = pipeline_result.chunks
         delivered = len(final_results)
 
@@ -392,23 +399,14 @@ async def run_search_pipeline(
             return
 
         if not final_results:
-            empty_search_id = str(uuid.uuid4())
-            persisted = await _persist_empty_search(
-                search_id=empty_search_id,
-                user_id=user_id,
-                query=query,
-                collections=collections,
-                translation=translation,
-                quota=quota,
-                collection_outcomes=pipeline_result.collection_outcomes,
-                delivery_outcome=pipeline_result.delivery_outcome,
-                scopes=plan.saved_scopes(),
+            cost_search_id = await _persist_search(
+                user_id=user_id, query=query, translation=translation, plan=plan,
+                result=pipeline_result,
             )
-            cost_search_id = empty_search_id if persisted else None
             yield {
                 "type": "done",
-                "search_id": empty_search_id if persisted else None,
-                "persisted": persisted,
+                "search_id": cost_search_id,
+                "persisted": cost_search_id is not None,
                 "result_count": 0,
                 "outcome": "no_candidates",
                 "collection_outcomes": pipeline_result.collection_outcomes,
@@ -481,64 +479,22 @@ async def run_search_pipeline(
                 **({"headings": marks[chunk.chunk_id]} if marks.get(chunk.chunk_id) else {}),
             }
 
-        search_id = str(uuid.uuid4())
-        persisted = False
-        if user_id is not None:
-            pool = get_pool()
-            if pool is None:
-                logger.error("DB pool not available; returning results without saving search")
-            else:
-                # Persistence is best-effort: results are already streamed to the client,
-                # so a DB failure here must NOT surface as a failed search. Log and move on.
-                try:
-                    async with asyncio.timeout(_PERSIST_TIMEOUT_SECONDS):
-                        async with pool.acquire() as conn:
-                            async with conn.transaction():
-                                await conn.execute(
-                                    "INSERT INTO searches (id, user_id, query, filters, result_count) VALUES ($1,$2,$3,$4::jsonb,$5)",
-                                    uuid.UUID(search_id),
-                                    uuid.UUID(user_id),
-                                    query,
-                                    _saved_search_filters(
-                                        collections, translation, quota,
-                                        pipeline_result.delivery_outcome,
-                                        PersistedSearchOutcome(pipeline_result.outcome),
-                                        {
-                                            collection: CollectionOutcome(value)
-                                            for collection, value
-                                            in pipeline_result.collection_outcomes.items()
-                                        },
-                                        plan.saved_scopes(),
-                                    ),
-                                    len(final_results),
-                                )
-                                if final_results:
-                                    await conn.executemany(
-                                        "INSERT INTO retrievals (id, search_id, chunk_id, rank, reranker_score) VALUES ($1,$2,$3,$4,$5)",
-                                        [
-                                            (
-                                                uuid.uuid4(), uuid.UUID(search_id),
-                                                uuid.UUID(chunk.chunk_id), rank,
-                                                None if chunk.score_source == "rrf_fallback"
-                                                else chunk.reranker_score,
-                                            )
-                                            for rank, chunk in enumerate(final_results, start=1)
-                                        ],
-                                    )
-                    _t7 = time.perf_counter()
-                    logger.info(
-                        "pipeline timing: step7(db)=%.2fs total=%.2fs results=%d",
-                        _t7 - _t_pipeline, _t7 - _t0, len(final_results),
-                    )
-                    persisted = True
-                    cost_search_id = search_id
-                except Exception:
-                    logger.exception("persist failed; returning results without saving search history")
+        search_id = await _persist_search(
+            user_id=user_id, query=query, translation=translation, plan=plan,
+            result=pipeline_result,
+        )
+        if search_id is not None:
+            cost_search_id = search_id
+            _t7 = time.perf_counter()
+            logger.info(
+                "pipeline timing: step7(db)=%.2fs total=%.2fs results=%d",
+                _t7 - _t_pipeline, _t7 - _t0, len(final_results),
+            )
 
         yield {
             "type": "done",
-            "search_id": search_id if persisted else None,
-            "persisted": persisted,
+            "search_id": search_id,
+            "persisted": search_id is not None,
             "result_count": len(final_results),
             "outcome": pipeline_result.outcome,
             "collection_outcomes": pipeline_result.collection_outcomes,
@@ -575,7 +531,7 @@ async def run_search_pipeline(
             except Exception as exc:
                 logger.warning("explanation error for chunk %s: %s", chunk.chunk_id, exc)
 
-            if persisted and user_id is not None:
+            if search_id is not None:
                 pool = get_pool()
                 if pool is not None:
                     # Best-effort: a failed explanation write must not abort the

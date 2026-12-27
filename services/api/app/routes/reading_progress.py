@@ -1,6 +1,5 @@
 import logging
 
-import asyncpg
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app import corpus_lifecycle, corpus_schema
@@ -65,20 +64,11 @@ def _select(schema: corpus_schema.CorpusSchema, *, hide_retired: bool) -> str:
 
 
 async def _fetch_readable(fetch, where: str, *args, hide_retired: bool = True):
-    """Run `_SELECT_BASE + where` with excerpt-only documents filtered out, and with
-    retired passages and documents left out unless `hide_retired` is false. On a
-    database without 0041 there is no excerpt filter, and without 0042 nothing is
-    retired, so the query runs without them."""
+    """Run `_SELECT_BASE + where`, leaving out retired passages and documents unless
+    `hide_retired` is false. Without 0042 nothing is retired, so it runs without that."""
     async def run(schema: corpus_schema.CorpusSchema):
         where_ = where.replace("{visible}", schema.visible("d") if hide_retired else "")
-        try:
-            return await fetch(_select(schema, hide_retired=hide_retired)
-                               + where_.replace("{readable}", _READABLE), *args)
-        except asyncpg.UndefinedColumnError as exc:
-            if "reader_access" not in str(exc):
-                raise
-            return await fetch(_select(schema, hide_retired=hide_retired)
-                               + where_.replace("{readable}", ""), *args)
+        return await fetch(_select(schema, hide_retired=hide_retired) + where_, *args)
 
     return await corpus_schema.run_with_fallback(run, get_pool())
 
@@ -110,7 +100,7 @@ async def list_reading_progress(
     try:
         rows = await _fetch_readable(
             pool.fetch,
-            " WHERE rp.user_id = $1{readable}{visible} ORDER BY rp.updated_at DESC LIMIT $2",
+            f" WHERE rp.user_id = $1{_READABLE}{{visible}} ORDER BY rp.updated_at DESC LIMIT $2",
             user.user_id,
             limit,
         )
@@ -130,7 +120,7 @@ async def get_reading_progress(
     try:
         row = await _fetch_readable(
             pool.fetchrow,
-            " WHERE rp.user_id = $1 AND rp.document_id = $2{readable}",
+            f" WHERE rp.user_id = $1 AND rp.document_id = $2{_READABLE}",
             user.user_id,
             doc_uuid,
             hide_retired=False,

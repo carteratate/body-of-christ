@@ -288,6 +288,31 @@ describe("DocumentReader request ordering", () => {
 
     expect(await screen.findByText("doc-a chapter-b")).toBeTruthy();
   });
+
+  it("leaves a chapter that failed to append to its Retry button", async () => {
+    let online = false;
+    api.getReaderChapter.mockImplementation(async (_token: string, docId: string, options: { chapter?: string }) => {
+      if (options.chapter !== "chapter-b") return { ...chapter(docId, "chapter-a"), next_chapter_key: "chapter-b" };
+      if (!online) throw new Error("offline");
+      return chapter(docId, "chapter-b");
+    });
+    render(<DocumentReader docId="doc-a" />);
+    await screen.findByText("doc-a chapter-a");
+    const scroller = document.querySelector(".reader-content") as HTMLDivElement;
+    nearBottom(scroller);
+    fireEvent.scroll(scroller);
+    await screen.findByText("Chapter couldn't be loaded.");
+    const requests = chapterCalls("chapter-b").length;
+
+    fireEvent.scroll(scroller);
+    await act(async () => { await Promise.resolve(); });
+    expect(chapterCalls("chapter-b")).toHaveLength(requests);
+    expect(screen.getByText("Chapter couldn't be loaded.")).toBeTruthy();
+
+    online = true;
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(await screen.findByText("doc-a chapter-b")).toBeTruthy();
+  });
 });
 
 describe("DocumentReader caching", () => {

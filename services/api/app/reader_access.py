@@ -5,8 +5,6 @@ not cleared. Its passages stay in search, but the API refuses its reader and con
 (403 `reader_restricted`) and every surface links to the official source instead. The
 column is derived from the rights inventory by the datapipeline (`reader_access.py`
 there); the API only reads it.
-
-The API runs on a database without 0041: every document then reads as `full`.
 """
 from __future__ import annotations
 
@@ -16,7 +14,6 @@ from dataclasses import dataclass
 from typing import Literal
 from urllib.parse import urlparse
 
-import asyncpg
 from fastapi import HTTPException
 
 from app import catechism_pages, source_links
@@ -103,14 +100,11 @@ _ACCESS_SQL = """
 
 async def document_access(conn, document_ids) -> dict[str, DocumentAccess]:
     """Reader access for each id, keyed by the id as a string. `conn` is a connection
-    or pool. Ids not found, and every id on a database without 0041, read as full."""
+    or pool. Ids not found read as full."""
     ids = sorted({str(i) for i in document_ids if i is not None})
     if not ids:
         return {}
-    try:
-        rows = await conn.fetch(_ACCESS_SQL, [uuid.UUID(i) for i in ids])
-    except asyncpg.UndefinedColumnError:
-        return {}
+    rows = await conn.fetch(_ACCESS_SQL, [uuid.UUID(i) for i in ids])
     access: dict[str, DocumentAccess] = {}
     for r in rows:
         if r["reader_access"] != "excerpt":

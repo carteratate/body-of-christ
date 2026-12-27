@@ -280,8 +280,7 @@ export interface Preferences {
   default_quota?: number;
   last_standard_quota?: number;
   theme: "dark" | "light";
-  /** Null or absent when the API cannot store it yet (0047 unapplied, or an older API):
-   *  this browser's own choice stands (lib/result-card-style.ts). */
+  /** Null after a guest claim that created the account's settings: this browser's own choice stands (lib/result-card-style.ts). */
   result_card_style?: ResultCardStyle | null;
 }
 

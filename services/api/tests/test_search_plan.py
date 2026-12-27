@@ -61,3 +61,18 @@ def test_search_plan_cannot_be_constructed_with_focused_multi_collection_state()
         SearchPlan(collections=("bible", "catechism"), quota=10)
 
     assert exc_info.value.code == "focused_collection_count"
+
+
+@pytest.mark.parametrize(
+    ("collections", "quota", "expected_code"),
+    [([], 4, "no_valid_collections"), (["papal", "bible"], 10, "focused_collection_count")],
+)
+def test_a_wrong_selection_is_reported_before_a_wrong_genre(
+    collections: list[str], quota: int, expected_code: str,
+):
+    # The routes answer these differently: a scope error is a 422 with a {code, message}
+    # detail, an empty selection a 400.
+    with pytest.raises(SearchPlanError) as exc_info:
+        resolve_search_plan(collections, quota, {"papal": {"genres": ["no-such-genre"]}})
+
+    assert exc_info.value.code == expected_code

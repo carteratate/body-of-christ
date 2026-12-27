@@ -39,6 +39,21 @@ describe("LoadingAnimation presentation milestones", () => {
     expect(view.queryByText("TC")).toBeNull();
   });
 
+  it("tells a screen reader what is running until the results appear", () => {
+    const props = { ...baseProps, collections: ["bible", "papal"], retrievalStarted: true };
+    const view = render(<LoadingAnimation {...props} isQueryDone={false} />);
+    const status = view.getByRole("status");
+    expect(status.textContent).toBe("Searching in Bible, Papal documents…");
+
+    view.rerender(<LoadingAnimation {...props} ranking isQueryDone={false} />);
+    expect(status.textContent).toBe("Refining the top matches in Bible, Papal documents…");
+
+    act(() => vi.advanceTimersByTime(30_000));
+    view.rerender(<LoadingAnimation {...props} isQueryDone />);
+    act(() => vi.advanceTimersByTime(200));
+    expect(status.textContent).toBe("");
+  });
+
   it("keeps its distinct winners through the result-reveal choreography", () => {
     const view = render(
       <LoadingAnimation
@@ -98,6 +113,19 @@ describe("LoadingAnimation presentation milestones", () => {
     });
 
     expect(logo?.getAttribute("href")).toBe("/query-logo-classical-serif-light.png");
+  });
+
+  it("follows its container when the window is resized", () => {
+    const size = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect");
+    size.mockReturnValue({ width: 390, height: 700 } as DOMRect);
+    const view = render(<LoadingAnimation {...baseProps} retrievalStarted={false} isQueryDone={false} />);
+    const svg = view.container.querySelector("svg")!;
+    expect(svg.getAttribute("viewBox")).toBe("0 0 390 700");
+
+    size.mockReturnValue({ width: 800, height: 300 } as DOMRect);
+    act(() => { window.dispatchEvent(new Event("resize")); });
+    expect(svg.getAttribute("viewBox")).toBe("0 0 800 300");
+    size.mockRestore();
   });
 
   it("announces filters-ready at exactly 3.2 seconds", () => {

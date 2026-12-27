@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BookmarkCard } from "./BookmarkCard";
@@ -274,6 +274,39 @@ describe("BookmarkCard footnotes (issue #279)", () => {
     const notes = copied.indexOf("Notes:\n68. Francis, Address.");
     expect(notes).toBeGreaterThan(0);
     expect(copied.endsWith(CREDIT)).toBe(true);
+  });
+});
+
+it("says the copy failed when the browser has no clipboard", async () => {
+  const showToast = vi.fn();
+  renderCard(BOOKMARK, { showToast });
+  const button = screen.getByRole("button", { name: "Copy passage" });
+  Object.defineProperty(navigator, "clipboard", { value: undefined, configurable: true, writable: true });
+  fireEvent.click(button);
+  await waitFor(() => expect(showToast).toHaveBeenCalledWith("Copy failed", "error"));
+});
+
+describe("BookmarkCard Summa role", () => {
+  function renderSumma(content: string, unit_label: string) {
+    renderCard({ ...BOOKMARK, chunk: { content, source: {
+      ...BOOKMARK.chunk.source, collection: "summa", document_title: "Summa Theologiae",
+      reference: "Summa Theologiae I, q. 2, a. 3", unit_label,
+    } } });
+  }
+
+  it("names an objection above its text and in the copied citation", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+    renderSumma("It would seem that God does not exist.", "Objection 1");
+
+    expect(screen.getByText("Objection 1").className).toContain("text-brand-muted");
+    await userEvent.click(screen.getByRole("button", { name: "Copy passage" }));
+    expect(writeText.mock.calls[0][0]).toContain("Summa Theologiae I, q. 2, a. 3, Objection 1");
+  });
+
+  it("adds no caption to an answer that opens with its own name", () => {
+    renderSumma("I answer that, the existence of God can be proved.", "I answer that");
+    expect(screen.queryByText("I answer that")).toBeNull();
   });
 });
 

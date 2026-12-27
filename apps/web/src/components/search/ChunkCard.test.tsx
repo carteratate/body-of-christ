@@ -38,13 +38,22 @@ const RESULT = {
   explanation: "Relevant",
 };
 
-beforeEach(() => mocks.submitLabel.mockResolvedValue({ label_id: "label" }));
+// Braces: a mock returned from beforeEach is called again as its cleanup.
+beforeEach(() => { mocks.submitLabel.mockResolvedValue({ label_id: "label" }); });
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
   vi.useRealTimers();
   navigations.length = 0;
   sessionStorage.clear();
+});
+
+it("says the copy failed when the browser has no clipboard", async () => {
+  render(<ChunkCard result={RESULT} index={0} searchId={null} token="token" />);
+  await userEvent.click(screen.getByRole("button", { expanded: false }));
+  Object.defineProperty(navigator, "clipboard", { value: undefined, configurable: true, writable: true });
+  fireEvent.click(screen.getByRole("button", { name: "Copy passage" }));
+  expect(await screen.findByText("Copy failed")).toBeTruthy();
 });
 
 describe("ChunkCard feedback", () => {
@@ -65,6 +74,14 @@ describe("ChunkCard feedback", () => {
     await waitFor(() => expect(screen.queryByText("Is there a specific problem with this result?", { exact: false })).toBeNull());
     expect(mocks.submitLabel).toHaveBeenNthCalledWith(1, "token", expect.any(String), "down", expect.any(String));
     expect(mocks.submitLabel).toHaveBeenNthCalledWith(2, "token", expect.any(String), "up", expect.any(String));
+  });
+
+  it.each([[null, true], ["00000000-0000-0000-0000-000000000003", false]])("takes a label only for a saved search (%s)", async (searchId, disabled) => {
+    render(<ChunkCard result={RESULT} index={0} searchId={searchId} token="token" />);
+    await userEvent.click(screen.getByRole("button", { expanded: false }));
+    for (const name of ["Mark as relevant", "Mark as not relevant"]) {
+      expect((screen.getByRole("button", { name }) as HTMLButtonElement).disabled).toBe(disabled);
+    }
   });
 
   it("provides themed descriptions for result actions without native title tooltips", async () => {

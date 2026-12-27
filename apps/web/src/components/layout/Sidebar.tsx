@@ -167,7 +167,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }: SidebarProps) {
                   {...item}
                   active={
                     pathname === item.href
-                    || (item.href === "/sources" && pathname.startsWith("/reader/"))
+                    || (item.label === "Library" && pathname.startsWith("/reader/"))
                   }
                   onClick={handleNavClick}
                   prefetch={guestGate && item.href !== GUEST_LIBRARY_PATH ? false : undefined}

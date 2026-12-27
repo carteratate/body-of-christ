@@ -3,14 +3,13 @@ import inventory from "./__fixtures__/library-inventory.json";
 import { buildLibraryIndex, searchLibrary, tokenize } from "./library-search";
 import { LIBRARY_ALIASES } from "./library-aliases";
 import { libraryOrder } from "@/components/sources/SourcesPage";
-import { canonicalDocuments } from "./collections";
 import type { SourceDocument } from "./api";
 
 // The fixture is the live Library as /v1/sources listed it on 16 Dec 2026 (1,016
 // documents, in the API's order; ids replaced, only the fields the search reads). The
 // index is built as the page builds it. The cases below are the regression benchmark:
 // what people type, and what they should find.
-const docs = libraryOrder(canonicalDocuments(inventory as unknown as SourceDocument[]));
+const docs = libraryOrder(inventory as unknown as SourceDocument[]);
 const index = buildLibraryIndex(docs);
 const titles = (query: string, collection = "all") => searchLibrary(index, query, collection).map((d) => d.title);
 

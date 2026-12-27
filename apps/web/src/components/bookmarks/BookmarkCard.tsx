@@ -19,8 +19,8 @@ import { parsePassageCard } from "@/lib/card-notes";
 import { certaintyTag, formatAttribution, formatDate, sourceCreditOf, withoutAuthorPrefix } from "@/lib/attribution";
 import { parseTombstone } from "@/lib/corpus-lifecycle";
 import { PassageNotes, PassageText } from "@/components/common/PassageText";
-import { RejectedVoice } from "@/components/common/RejectedVoice";
-import { voiceCaption } from "@/lib/passageRole";
+import { RejectedVoice, RoleCaption } from "@/components/common/RejectedVoice";
+import { displayRole, opensWithRole, voiceCaption } from "@/lib/passageRole";
 
 const NOTE_MAX = 3000;
 
@@ -85,6 +85,8 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
     : null;
   // A position the document rejects (2.4d): labelled above the text and in the copy.
   const voice = voiceCaption(source);
+  // A Summa passage's part in its article ("Objection 1"), as on a result card.
+  const role = displayRole(collection, source.unit_label);
   // A removed passage shows why, and no text; the user's note stays (2.4a, 2.4b).
   const tombstone = bookmark.status === "removed" ? parseTombstone(bookmark.tombstone) : null;
 
@@ -95,21 +97,24 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
     setRemoving(false);
   }
 
-  function handleCopy() {
+  async function handleCopy() {
     const text = passageCopyText({
       content,
       footnotes,
       citation: copiedAttribution ? `${displayReference} (${copiedAttribution})` : displayReference,
+      role,
       voice,
       author: source.author,
       collectionLabel: collectionMeta?.label ?? collection,
       card,
       sourceCredit,
     });
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(text)
-        .then(() => showToast("Copied"))
-        .catch(() => showToast("Copy failed", "error"));
+    try {
+      // Undefined on an insecure page or in some in-app browsers, which also lands below.
+      await navigator.clipboard.writeText(text);
+      showToast("Copied");
+    } catch {
+      showToast("Copy failed", "error");
     }
   }
 
@@ -232,6 +237,7 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
       ) : (
         <>
           {bookmark.status === "moved" && <MovedNote kind={bookmark.redirect?.kind} />}
+          {!voice && role && !opensWithRole(content, role) && <RoleCaption role={role} />}
           <RejectedVoice caption={voice} recordedBy={source.author}><PassageText content={content} footnotes={footnotes} headings={headings} /></RejectedVoice>
           <PassageNotes footnotes={footnotes} />
           <PassageFacts

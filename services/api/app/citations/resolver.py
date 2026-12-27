@@ -448,10 +448,22 @@ def _bible(work: Work, citation: Citation, locator: str) -> _Found:
             target = loc.BiblePlace(ps, ps_end, v, v_end)
             mapped = tuple(dict.fromkeys((ps, ps_end)))
         hits = _bible_hits(work, target)
+        if not hits and target.verse is not None and mapped == (target.chapter,):
+            # The Vulgate counts a title as one or two verses, so its last verses run past
+            # the end of the psalm here.
+            for title in (1, 2):
+                shifted = loc.BiblePlace(target.chapter, target.chapter, target.verse - title,
+                                         (target.verse_end or target.verse) - title)
+                if hits := _bible_hits(work, shifted):
+                    target = shifted
+                    break
         if hits:
             return _Found(hits, "edition_mismatch",
                           f"Psalm {place.chapter} in the Greek and Latin numbering is Psalm "
                           f"{'-'.join(map(str, mapped))} in this Bible", locator_norm=f"Psalms {target.text()}")
+        # Never the same number in this Bible's own numbering: that is another psalm.
+        return _Found((), "not_found", f"no Psalm {target.text()} in this Bible, for {place.text()} in the "
+                                       "Greek and Latin numbering", locator_norm=f"Psalms {target.text()}")
     hits = _bible_hits(work, place)
     if hits:
         return _Found(hits, reason=norm, locator_norm=norm)

@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import asyncio
-import ipaddress
 import json
 import logging
 import time
@@ -15,7 +14,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from app.db import get_pool
 from app.deps.auth import get_current_user
-from app.guest_identity import hash_ip, hash_session_token, trusted_proxy_ip
+from app.guest_identity import client_ip, hash_ip, hash_session_token
 from app.models.auth import AuthUser
 from app.models.preferences import PreferenceValues, PreferencesResponse
 from app.models.search import SearchFilters, SearchQuota
@@ -85,15 +84,6 @@ class ClaimGuestSessionResponse(BaseModel):
     preferences: PreferencesResponse | None = None
 
 
-def _get_client_ip(request: Request) -> str:
-    if proxy_ip := trusted_proxy_ip(request):
-        try:
-            return str(ipaddress.ip_address(proxy_ip.strip()))
-        except ValueError:
-            logger.warning("trusted proxy supplied invalid client IP")
-    return request.client.host or "unknown"
-
-
 async def cleanup_expired_guest_trials() -> None:
     """Physically remove expired guest research and its cascaded retrievals."""
     pool = get_pool()
@@ -105,6 +95,12 @@ async def cleanup_expired_guest_trials() -> None:
         )
     except Exception as exc:
         logger.warning("expired guest trial cleanup failed (%s)", exc.__class__.__name__)
+
+
+def _ip_lock_key(ip_hash: str) -> str:
+    """Taken by a reservation and by a refund, so a reservation counts a network's
+    searches either before or after a refund, never during one."""
+    return f"guest-ip:{ip_hash}"
 
 
 async def _try_record_trial(ip_hash: str, session_token_hash: str) -> TrialClaim:
@@ -120,7 +116,7 @@ async def _try_record_trial(ip_hash: str, session_token_hash: str) -> TrialClaim
                 await conn.execute("DELETE FROM guest_trials WHERE created_at < now() - interval '30 days'")
                 # Lock both counters in a deterministic order. Locking only the IP
                 # lets the same session race through multiple proxy addresses.
-                for lock_key in sorted((f"guest-ip:{ip_hash}", f"guest-session:{session_token_hash}")):
+                for lock_key in sorted((_ip_lock_key(ip_hash), f"guest-session:{session_token_hash}")):
                     await conn.execute("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))", lock_key)
                 row = await conn.fetchrow(
                     f"""
@@ -181,7 +177,8 @@ async def _refund_trial(ip_hash: str, claim_id: uuid.UUID) -> None:
     try:
         async with pool.acquire() as conn:
             async with conn.transaction():
-                await conn.execute("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))", ip_hash)
+                await conn.execute("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))",
+                                   _ip_lock_key(ip_hash))
                 await conn.execute("DELETE FROM guest_trials WHERE id = $1 AND ip_hash = $2", claim_id, ip_hash)
     except Exception:
         logger.warning("guest trial refund failed")
@@ -449,7 +446,7 @@ async def guest_search(body: GuestSearchRequest, request: Request) -> StreamingR
         logger.info("guest search refused: code=%s", exc.code)
         raise HTTPException(status_code=422, detail=http_detail(exc)) from exc
 
-    ip_hash = hash_ip(_get_client_ip(request))
+    ip_hash = hash_ip(client_ip(request))
     token_hash = hash_session_token(body.session_token)
     try:
         claim = await _try_record_trial(ip_hash, token_hash)
@@ -490,8 +487,10 @@ _CLAIM_PREFERENCES_SQL = f"""INSERT INTO user_preferences
        VALUES ($1,$2,$3,$4,$5)
        ON CONFLICT (user_id) DO NOTHING
        RETURNING {_PREFERENCE_COLUMNS}"""
+# An account that already has settings also reports its card style; one the claim has just
+# created holds only the default, so the browser keeps the style it shows.
 _ACCOUNT_PREFERENCES_SQL = (
-    f"SELECT {_PREFERENCE_COLUMNS} FROM user_preferences WHERE user_id=$1")
+    f"SELECT {_PREFERENCE_COLUMNS}, result_card_style FROM user_preferences WHERE user_id=$1")
 
 
 @router.post("/guest/claim", response_model=ClaimGuestSessionResponse)

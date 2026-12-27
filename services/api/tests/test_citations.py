@@ -388,6 +388,11 @@ def test_only_a_numbering_named_for_the_cited_number_renumbers_a_psalm(index):
         res = r(index, "Psalms", loc_)
         assert res.outcome == "edition_mismatch" and res.passage_ids == ("ps-51",), loc_
     assert r(index, "Psalms", "9:25 (Vulgate)").passage_ids == ("ps-10",)  # Vulgate 9:22-39 is Hebrew 10
+    # Psalms 115 and 147, numbered from 1 and (Douay-Rheims) from where the last one ended.
+    assert [bib.vulgate_psalm_verse(115, v) for v in (1, 9, 10, 12, 19)] == [
+        (116, 10), (116, 18), (116, 10), (116, 12), (116, 19)]
+    assert [bib.vulgate_psalm_verse(147, v) for v in (1, 9, 12, 20)] == [
+        (147, 12), (147, 20), (147, 12), (147, 20)]
     assert bib.vulgate_psalm_verse(9, 25) == (10, 4) and bib.vulgate_psalm_verse(113, 10) == (115, 2)
 
 
@@ -612,3 +617,28 @@ def test_a_dead_exact_match_gives_way_only_to_a_passage_holding_the_whole_place(
             row("catechism", "Catechism of the Catholic Church", "CCC §2814–2815", passage_id="ccc-2814")]
     res = resolve(Citation(1, "ccc", "2807-2814"), CitationIndex.from_rows(rows))
     assert res.outcome == "ineligible" and not res.passage_ids
+
+
+@pytest.mark.parametrize("locator, section", [
+    ("III, q. 85, a. 1 (contrition)", None),
+    ("I-II, Question 14 - Of Counsel, Which Precedes Choice, Article 1", None),
+    ("I q2 a3 respect", None),
+    ("I, q. 2, a. 3, co.", "co"), ("I q. 2 a. 3 corpus", "co"), ("I q. 2 a. 3 resp.", "co"),
+    ("I q. 2 a. 3 respondeo", "co"), ("I q. 2 a. 3 response", "co"), ("I q. 2 prol.", "prologue"),
+    ("I-II q.90 a.4 corp.", "co"), ("I-II q.90 a.4 corp. art.", "co"), ("I q. 2 a. 3 cor.", "co"),
+    ("I q. 2 a. 3 respond.", "co"), ("I q. 2 prologus", "prologue"), ("I q. 2 prolog.", "prologue"),
+])
+def test_only_a_whole_word_names_a_section_of_an_article(locator, section):
+    assert summa(locator).section == section
+
+
+def test_a_vulgate_verse_past_the_end_of_its_psalm_never_falls_back_to_another_psalm():
+    index = CitationIndex.from_rows([
+        row("bible", "Psalms", f"Psalms {verses}", passage_id=f"psalm-{verses.split(':')[0]}")
+        for verses in ("50:1–23", "51:1–19", "52:1–9")])
+    for locator, passage in [("50:3", "psalm-51"), ("50:20", "psalm-51"), ("50:21", "psalm-51"),
+                             ("51:11", "psalm-52")]:
+        res = r(index, "Psalms", f"{locator} (Vulgate)")
+        assert (res.outcome, res.passage_ids) == ("edition_mismatch", (passage,)), locator
+    res = r(index, "Psalms", "50:23 (Vulgate)")  # the Vulgate psalm ends at 21
+    assert res.outcome == "not_found" and not res.passage_ids
