@@ -8,6 +8,7 @@ import pytest
 
 from card_notes import card_translator
 from ingest import gregory_moralia as gm
+from normalize.roman import to_roman
 
 
 def _text(*paragraphs: str) -> dict:
@@ -68,7 +69,7 @@ def test_the_work_builds():
         "Gregory the Great", "church-fathers", "Morals on the Book of Job")
     labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
     assert labels == ["The Epistle to Leander", "Preface"] + [
-        f"Book {r}" for r in _ROMANS]
+        f"Book {to_roman(n)}" for n in range(1, 23)]
     assert len({p.anchor for p in doc.passages}) == len(doc.passages)
     text = "\n\n".join(p.content for p in doc.passages)
     assert "INTERPRETATION" not in text

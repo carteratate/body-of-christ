@@ -13,7 +13,7 @@ are carried by the labels and left out of the text, and so is the summary printe
 each book's title ("The first verses of the first chapter of the Book of Job are explained
 first historically..."), the editors' argument of the book (rule G; provisional, 14 Dec
 2026). Book IV's own "THE PREFACE." heading is left out too; its text stays at the head of
-the book. Paragraphs pack into passages up to `MAX_CHARS`, as Cyril's do.
+the book. Volume II (1845) holds Books XI–XXII. Paragraphs pack into passages up to `MAX_CHARS`, as Cyril's do.
 """
 from __future__ import annotations
 
@@ -34,7 +34,8 @@ from ocr.label import label_passage  # noqa: E402
 from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
 
 # The volumes built so far, each an OCR work and its scan; a later volume's PR adds its own.
-VOLUMES = (("lf-gregory-moralia-1", "moralsonbookofj01greg"),)
+VOLUMES = (("lf-gregory-moralia-1", "moralsonbookofj01greg"),
+           ("lf-gregory-moralia-2", "moralsonbookofj02greg"))
 WORK, SCAN = VOLUMES[0]
 SOURCE = "church-fathers"
 SLUG = "morals-on-the-book-of-job"
