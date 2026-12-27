@@ -4,10 +4,13 @@ Start here. This page says which experiments exist, what each one found, and wha
 Carter. Update it whenever a stage finishes. Setup and commands: [`runbook.md`](runbook.md).
 Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.md`](eval-platform-contracts.md).
 
-**Now (27 Dec 2026): Experiment 011 is done and Carter chose to switch the site to its two calls: GPT-6 Luna rates, then GPT-6.1 Terra picks and orders (`rag/steps/arrange.py`).** Since 26 Dec the site also picks how many
+**Now (27 Dec 2026): Experiment 012 (a newer reranker) is done and waits for Carter; keeping today's is recommended. Experiment 011 is done and Carter chose to switch the site to its two calls: GPT-6 Luna rates, then GPT-6.1 Terra picks and orders (`rag/steps/arrange.py`).** Since 26 Dec the site also picks how many
 passages to show, up to 20, with no quota buttons ([`site-choice.md`](site-choice.md)). From 25 Dec until this switch production ranked in one call, GPT-6 Luna at medium reasoning;
 Experiments 006 to 010 call "production" the model before it, GPT-5.6 Luna with medium reasoning.
 
+- **012, a newer reranker** ($4.92, 45 questions; waiting for Carter): Voyage `rerank-3`, taking the best candidates across collections, passes on 2 more exceptional passages a question than Rerank 4 Pro, but the
+  finished lists are level (judge 35 to 30, 10 undecided). It saves 0.7 cents on a wide search. By the rule it is his decision, for cost; the recommendation is to keep Rerank 4 Pro. Most of the candidates' gain comes from
+  sharing places across collections, not from the model. [`experiment-012.md`](experiment-012.md).
 - **011 part 2, the same on 75 other searches** ($5.63, 45 questions): the judge preferred two calls (Luna rates, Terra arranges) 35 to 6 on wide searches and 19 to 6 on narrow ones.
   Passage grades are level (−0.4 of 75, −1.4 to +0.6). Ranking a wide search takes 7 s instead of 18 and costs 2.6 cents instead of 0.6. Terra in one call is not clearly better or worse to the judge,
   scores higher on grades, and costs twice as much. Carter skipped the blind reading, so no person has compared the lists. [`experiment-011.md`](experiment-011.md).
@@ -75,6 +78,7 @@ Runs live under `~/.local/share/theoeval/runs/` on the Lenovo and open in the da
 | 25 Dec | `exp007-stage-2` (replayed), `exp008-luna-cutoffs` | Is Luna held back by the 0.30 threshold? | No. At 0.10 its lists score −1.3 (−2.1 to −0.6); at 0.45, +0.7 (0.2 to 1.2) on the questions it was picked on, while the judge preferred 0.30 by 10 to 6 |
 | 27 Dec | `exp011-part-1` | Does a second call that arranges the list beat the live site? | With Terra arranging, yes on familiar questions: +1.9 of 75 (0.3 to 3.6), judge 21 to 4. With Luna arranging, points fall: −5.1 (−7.3 to −3.0). Terra in one call, from saved answers: +2.8 (1.2 to 4.6) |
 | 27 Dec | `exp011-part-2-fresh`, `-new`, `-narrow` | Does that hold on other questions, and on narrow searches? | To the judge, yes: 35 to 6 wide, 19 to 6 narrow. On passage grades, level: −0.4 of 75 (−1.4 to +0.6). Against Terra in one call: judge 25 to 18, not clear; grades −1.7 (−2.8 to −0.6) |
+| 27 Dec | `exp012-part-1`, `exp012-part-2-lists-fresh`, `-new`, `-narrow` | Would a newer reranker give readers better lists? | Voyage passes on 2.0 more exceptional passages a question (0.9 to 3.4), but the lists are level: judge 35 to 30, 10 undecided; points +1.0 of 75 (0.1 to 2.0) |
 
 ## Known limits of the measures
 
