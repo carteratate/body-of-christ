@@ -172,10 +172,17 @@ LALLEMANT_DOCTRINE = Book(
     "page images (1.2f)", date_display="first published 1694", notes=LALLEMANT_NOTE,
     translation="Anonymous translation (Burns & Lambert, 1855)")
 
+WILLIAM_GOLDEN_EPISTLE = Book(
+    "sheed-william-golden-epistle", "goldenepistleofa0000domj", "golden-epistle",
+    "The Golden Epistle", "William of St Thierry", 1145, "letter",
+    "The Golden Epistle of Abbot William of St. Thierry to the Carthusians of Mont Dieu, translated "
+    "by Walter Shewring and edited by Dom Justin McCann (London: Sheed and Ward, 1930), Internet "
+    "Archive scan, OCR checked against the page images (1.2f)", date_display="about 1145")
+
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
                            CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH, FABER_ALL_FOR_JESUS,
                            SCHEEBEN_GLORIES, GERTRUDE_REVELATIONS, GERTRUDE_EXERCISES,
-                           LALLEMANT_DOCTRINE)
+                           LALLEMANT_DOCTRINE, WILLIAM_GOLDEN_EPISTLE)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close

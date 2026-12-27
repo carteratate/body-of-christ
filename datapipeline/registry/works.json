@@ -81819,6 +81819,48 @@
   "card_translator": "Authorized English version by Arthur Preuss (1916)"
  },
  {
+  "work_id": "medieval/theologians-goldenepistleofa0000domj-golden-epistle",
+  "document_id": "5082bdb8-2b8a-5313-a408-d88feb3d69e4",
+  "collection": "medieval",
+  "source_key": "theologians/goldenepistleofa0000domj/golden-epistle",
+  "title": "The Golden Epistle",
+  "author": "William of St Thierry",
+  "frozen_on": "2026-12-27",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "letter",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1145,
+  "date_display": "about 1145",
+  "translation": "",
+  "source_credit": "Translated by Walter Shewring, edited by Justin McCann (1930)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by Walter Shewring, edited by Justin McCann (1930)"
+ },
+ {
   "work_id": "medieval/theologians-graceactualhabit07pohl-grace-actual-habitual",
   "document_id": "bf78a3b8-5381-5ad6-b64a-f4331dd8077d",
   "collection": "medieval",

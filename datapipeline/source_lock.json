@@ -935,6 +935,17 @@
   "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
  },
  {
+  "collection": "_incoming",
+  "path": "theologians/goldenepistleofa0000domj/goldenepistleofa0000domj_djvu.xml",
+  "sha256": "ea15b800ecd4b35f8251455e6040f265b4fffa081628d805a9be3efad96d9173",
+  "bytes": 3913899,
+  "url": "https://archive.org/download/goldenepistleofa0000domj/goldenepistleofa0000domj_djvu.xml",
+  "acquired": "2026-12-26",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
+ },
+ {
   "collection": "apostolic-exhortations",
   "path": "apostolic-exhortations/a-new-hope-for-lebanon.html",
   "sha256": "f81d357f1ccd2cce4dd10e9cd7b232f369efaf5056d3c80efba441b7de6447be",

@@ -407,3 +407,21 @@ def test_lallemant_spiritual_doctrine():
     assert doc.notes == M.LALLEMANT_NOTE and doc.date_display == "first published 1694"
     assert text.endswith("take away all scandals from Thy kingdom.”")
     assert not re.search(r"[*†‡|^]|[A-Za-z.,;:!?”)]\d", text)
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.WILLIAM_GOLDEN_EPISTLE.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_william_golden_epistle():
+    doc = M.build_document(M.WILLIAM_GOLDEN_EPISTLE)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    assert keys == ["preface"] + [f"chapter-{n}" for n in range(1, 17)]
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The preface numbers its own sections; the letter's 71 then run on through the chapters.
+    sections = [int(n) for n in re.findall(r"(?m)^(\d+)\. ", text)]
+    assert sections == [*range(1, 8), *range(1, 72)]
+    # Pages 46 and 91 are blurred in the scan: read from the page images.
+    assert "25. Now the cell, and steadfast endurance in the cell, are as it were the shop" in text
+    assert "it may and ought to cleave unto Him whose image it is. And therefore although on" in text
+    assert text.startswith("The Preface\n\nBrother William to his masters and brethren")
+    assert text.endswith("My secret is to myself, my secret is to myself.")
+    assert not re.search(r"[*†‡|^\[\]\u0400-\u04ff]|[A-Za-z.,;:!?”)]\d", text)

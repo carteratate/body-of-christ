@@ -2241,6 +2241,14 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Adapter `ingest/scanned_books.py`, a twelfth entry (`LALLEMANT_DOCTRINE`) and its outline. 185 passages, 515,762 characters. Three short Latin quotations, each beside its English, are approved in `language_approved.json` (rule E).
   - Checks: blind scan check of 43 passages, 9 of 9 planted errors found, no error of ours. An independent review of 58 pages, and of the raw scan against the whole text, asked for no change to the words.
   - At merge: the scan file the lock names under `theologians/SpiritualDoctrineOfFrLouisLallemant/` is already in the shared `sources/theologians/`.
+- **As built (*The Golden Epistle*, PR, 27 Dec 2026; held for a batch; stacked on *The Spiritual Doctrine of Father Louis Lallemant*):**
+  - Edition: translated by Walter Shewring, edited by Dom Justin McCann (London: Sheed and Ward, 1930), Internet Archive `goldenepistleofa0000domj`, pp. 3–120. Rights row `pd-us-pre-1931`. Author William of St Thierry; genre `letter`; "about 1145" (year 1145).
+  - What it holds: the preface and sixteen chapters, one section each; the letter's 71 numbered paragraphs keep their numbers.
+  - Left out: the editor's introduction and analytical contents, "The End" and the page-foot notes.
+  - OCR work `sheed-william-golden-epistle`: an AI proofreader (Opus) read every page against its image in 3 parts: 474 tracked fixes, no model-correction step. The scan is blurred on pp. 46, 91 and 103; the OCR lost about 21 lines there, which were read from the full-size page images.
+  - Adapter `ingest/scanned_books.py`, a thirteenth entry (`WILLIAM_GOLDEN_EPISTLE`) and its outline. 69 passages, 157,610 characters.
+  - Checks: CHECKSGOLDEN
+  - At merge: the scan file the lock names under `theologians/goldenepistleofa0000domj/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"
