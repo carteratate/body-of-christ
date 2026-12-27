@@ -1434,7 +1434,7 @@
    "pipeline": "hyde_cohere",
    "quality_eligible": true,
    "recovery_events": [],
-   "rerank_contract_version": "cohere-doc-v4-condemned-voice",
+   "rerank_contract_version": "cohere-doc-v5-rerank-5-pro",
    "step_timings": [
     "embed",
     "hyde",

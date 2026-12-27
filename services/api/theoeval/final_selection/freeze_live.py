@@ -7,6 +7,9 @@ near-duplicates (Qdrant), the Summa articles and reader access (Postgres).
 
 The corpus must still be the one the search read. ``freeze_cases`` compares its identity
 before and after, and saves nothing if it moved.
+
+Searches ranked before the switch to Rerank 5 (27 Dec 2026) need the code from before it:
+production's keep floor and what one Cohere call reads both changed.
 """
 
 from __future__ import annotations

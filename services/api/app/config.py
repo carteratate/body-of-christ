@@ -162,9 +162,10 @@ class Settings(BaseSettings):
     # Bounded retry on 429 only. Other errors fail fast to the RRF fallback.
     cohere_max_retries_429: int = Field(default=4, validation_alias="COHERE_MAX_RETRIES_429")
     # Synthetic score band for a collection whose Cohere call failed. Above the
-    # include floors (0.02) for its first 14 passages so the collection is still represented, but below
-    # what a genuinely strong Cohere match earns so an UNRERANKED collection cannot
-    # outrank reranked ones: 0.15 is about the middle of Rerank 5's scores. These values reach the UI and retrievals.reranker_score.
+    # include floors (0.02) for its first 13 passages, so the collection is still
+    # represented, but below what a genuinely strong Cohere match earns (a collection's
+    # best scores about 0.58 on Rerank 5), so an UNRERANKED collection cannot outrank
+    # reranked ones. Saved and sent to the web as null, not as a score.
     cohere_fallback_score_base: float = Field(
         default=0.15, validation_alias="COHERE_FALLBACK_SCORE_BASE",
     )

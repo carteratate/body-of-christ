@@ -254,6 +254,7 @@ def _fingerprint(pipelines: list[str], quota: int, collections: list[str] | None
 
     collections = resolve_collections(None) if collections is None else collections
     from app.rag.pipelines.registry import PIPELINES as REGISTRY
+    from app.rag.steps import rerank_cohere
     from app.rag.steps.cost_tracker import pricing_snapshot
 
     implementation_files = [
@@ -298,6 +299,7 @@ def _fingerprint(pipelines: list[str], quota: int, collections: list[str] | None
                 else settings.hyde_model
             ),
             "hyde_genre_provider": settings.hyde_genre_provider,
+            "rerank_cohere": rerank_cohere.COHERE_RERANK_MODEL,
             "rerank_luna": settings.rerank_luna_model,
         },
         "pricing": pricing_snapshot(),
