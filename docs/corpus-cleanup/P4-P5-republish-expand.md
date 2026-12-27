@@ -2292,6 +2292,14 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Adapter `ingest/scanned_books.py`, an eighteenth entry (`KNOX_BELIEF`) and its outline. 141 passages, 394,545 characters. The build's note-call rule now leaves alone the "t" of a contraction ("don’t") and the figure of a grade ("C3 men"); no other book changes.
   - Checks: blind scan check of 37 passages, and 3 more that held 9 planted errors, all found; no error of ours. An independent review read 81 pages and compared the whole text with the raw scan by script; it found the four places the note-call rule had damaged, now fixed and tested.
   - At merge: the scan file the lock names under `theologians/beliefofcatholic0000knox_h2r4/` is already in the shared `sources/theologians/`.
+- **As built (*The Thing: Why I Am a Catholic*, G. K. Chesterton, PR, 27 Dec 2026; held for a batch; stacked on *The Belief of Catholics*):**
+  - Edition: New York: Dodd, Mead & Company, 1930, Internet Archive `thingwhyiamcatho00ches_0`, pp. v–viii and 1–255, written in English. Rights row `pd-us-pre-1931`, credited "Sourced via Internet Archive"; it now records the first publication (London, 1929). Genre `other`, as *The Everlasting Man*; year 1929.
+  - What it holds: the introduction and thirty-four essays, one section each, labelled by title. Left out: the contents and two page-foot notes naming articles in *The Forum* (pp. 2, 10; rule G).
+  - OCR work `dodd-chesterton-the-thing`: AI proofreaders (Opus) read every page against its image in 9 parts: 255 tracked fixes, no model-correction step.
+  - Adapter `ingest/scanned_books.py`, a nineteenth entry (`CHESTERTON_THING`) and its outline. 165 passages, 423,132 characters. One line of a French poem (in *The Protestant Superstitions*) is approved in `language_approved.json` (rule E).
+  - Period language is kept as printed (listed in the PR).
+  - Checks: blind scan check of 36 passages, and 3 more that held 9 planted errors, all found; no error of ours.
+  - At merge: the scan file the lock names under `theologians/thingwhyiamcatho00ches_0/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"

@@ -227,12 +227,18 @@ KNOX_BELIEF = Book(
     "The Belief of Catholics, by Ronald Knox (New York and London: Harper & Brothers, 1927), "
     "Internet Archive scan, OCR checked against the page images (1.2f)")
 
+CHESTERTON_THING = Book(
+    "dodd-chesterton-the-thing", "thingwhyiamcatho00ches_0", "the-thing",
+    "The Thing: Why I Am a Catholic", "G. K. Chesterton", 1929, "other",
+    "The Thing: Why I Am a Catholic, by G. K. Chesterton (New York: Dodd, Mead & Company, 1930), "
+    "Internet Archive scan, OCR checked against the page images (1.2f)")
+
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
                            CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH, FABER_ALL_FOR_JESUS,
                            SCHEEBEN_GLORIES, GERTRUDE_REVELATIONS, GERTRUDE_EXERCISES,
                            LALLEMANT_DOCTRINE, WILLIAM_GOLDEN_EPISTLE, AVILA_LETTERS,
                            ELIZABETH_PRAISE, VIANNEY_THOUGHTS, VIANNEY_SPIRIT,
-                           KNOX_BELIEF)
+                           KNOX_BELIEF, CHESTERTON_THING)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close

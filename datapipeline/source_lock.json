@@ -837,6 +837,17 @@
  },
  {
   "collection": "_incoming",
+  "path": "theologians/thingwhyiamcatho00ches_0/thingwhyiamcatho00ches_0_djvu.xml",
+  "sha256": "cd8176096420f9147d9b410632c09a9dc827461876f20ca3a508ead12b037fd0",
+  "bytes": 5991407,
+  "url": "https://archive.org/download/thingwhyiamcatho00ches_0/thingwhyiamcatho00ches_0_djvu.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "vendored-unregistered",
+  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
+ },
+ {
+  "collection": "_incoming",
   "path": "_incoming/theologians/thoughtsofcurofa00vian/thoughtsofcurofa00vian_djvu.txt",
   "sha256": "703e4755782255044174e18818956c15b0acb6e95528a197bcb09e58ab1799be",
   "bytes": 47322,

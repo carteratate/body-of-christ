@@ -553,3 +553,21 @@ def test_belief_of_catholics():
 ])
 def test_a_contraction_and_a_grade_are_not_note_calls(printed, read):
     assert M.strip_calls(printed) == read
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.CHESTERTON_THING.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_the_thing():
+    doc = M.build_document(M.CHESTERTON_THING)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    assert keys == ["introduction", *(f"chapter-{n}" for n in range(2, 36))]
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert labels[1] == "The Sceptic as a Critic" and labels[-1] == "The Spirit of Christmas"
+    assert {"Why I Am a Catholic", "Logic—and Lawn Tennis"} <= set(labels)
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The last line of p. 44, which the clean-up filed with the page-foot notes.
+    assert "but because it is sense." in text
+    assert text.endswith("the spirit of liberty.")
+    assert "The Forum for" not in text and "THE THING" not in text
+    assert "The mediaeval mystic" in text and "medieval" not in text
+    assert not re.search(r"[*†‡|^\"']|“ | ”", text)

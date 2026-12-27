@@ -877,6 +877,7 @@ WRITTEN_IN_ENGLISH = frozenset({
     "210db2cb-b9b9-5550-be1b-4ca40934e0a8",   # Principle in Art
     "9c2ad2a0-0e2a-53d9-8065-d50cc4eb9541",   # Growth in Holiness
     "42198974-41b9-52eb-bbc6-9327113e931a",   # The Belief of Catholics
+    "0e895033-8789-5e24-b476-65b6cfba52b7",   # The Thing: Why I Am a Catholic
     "43f97e9a-4002-51a9-ac6c-740be8eaf6a2",   # All for Jesus
 })
 
