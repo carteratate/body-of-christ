@@ -957,6 +957,17 @@
   "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
  },
  {
+  "collection": "_incoming",
+  "path": "theologians/thepraiseofglory00elizuoft/thepraiseofglory00elizuoft_djvu.xml",
+  "sha256": "646f85d947710c3f936745dadf70fc7a7d4a3cead0ba8a936c48c7227b4cb576",
+  "bytes": 7829639,
+  "url": "https://archive.org/download/thepraiseofglory00elizuoft/thepraiseofglory00elizuoft_djvu.xml",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
+ },
+ {
   "collection": "apostolic-exhortations",
   "path": "apostolic-exhortations/a-new-hope-for-lebanon.html",
   "sha256": "f81d357f1ccd2cce4dd10e9cd7b232f369efaf5056d3c80efba441b7de6447be",

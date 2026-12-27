@@ -261,6 +261,12 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "Stanbrook.": (
         overview("Twenty-five of his letters, chosen from the whole collection by the "
                  "Benedictines of Stanbrook.", "incomplete"),),
+    # 5.6c's Praise of Glory (`ingest.scanned_books.ELIZABETH_NOTE`).
+    "Her own writings only: two retreats, her prayer to the Trinity, and letters. The book prints "
+    "them after her prioress's life of her, which is not included here.": (
+        overview("Her own writings only: two retreats, her prayer to the Trinity, and letters. "
+                 "The book prints them after her prioress's life of her, which is not included "
+                 "here.", "incomplete"),),
     "First published in 1877; this is the third edition (1890), to which Patmore added "
     "Amelia and his other poems in the same verse.": (
         overview("First published in 1877; this is the third edition (1890), to which "

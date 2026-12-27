@@ -10300,6 +10300,36 @@
   "sha1": "7a5aea3598c4d46293c45f2144d69cb1f948b3d0"
  },
  {
+  "document_id": "4eed3d71-2e49-5a19-ab0b-2442a19fc368",
+  "anchor": "praise-of-glory/heaven-on-earth/3",
+  "collection": "medieval",
+  "title": "The Praise of Glory",
+  "language": "fr",
+  "words": 26,
+  "starts": "magdalen ne demandez plus le maître",
+  "sha1": "0d061ce3fac02c253f3bf98f20099ddd9fe7b0a7"
+ },
+ {
+  "document_id": "4eed3d71-2e49-5a19-ab0b-2442a19fc368",
+  "anchor": "praise-of-glory/heaven-on-earth/9",
+  "collection": "medieval",
+  "title": "The Praise of Glory",
+  "language": "it",
+  "words": 8,
+  "starts": "ninth day si scires donum dei",
+  "sha1": "6343f1555c56d070689846b2744b63e757d96fd3"
+ },
+ {
+  "document_id": "4eed3d71-2e49-5a19-ab0b-2442a19fc368",
+  "anchor": "praise-of-glory/last-retreat/14",
+  "collection": "medieval",
+  "title": "The Praise of Glory",
+  "language": "la",
+  "words": 12,
+  "starts": "secret mihi vivere christus est vivo",
+  "sha1": "39fb8b3aaad44883e6f90a7c266d1952c93a5434"
+ },
+ {
   "document_id": "506ebe31-239c-509c-ba5e-b6c822d002df",
   "anchor": "iii.iv.ii.v.vi",
   "collection": "church-fathers",

@@ -85396,6 +85396,48 @@
   "card_translator": "Translated by E. Gurney Salter (1904)"
  },
  {
+  "work_id": "medieval/theologians-thepraiseofglory00elizuoft-praise-of-glory",
+  "document_id": "4eed3d71-2e49-5a19-ab0b-2442a19fc368",
+  "collection": "medieval",
+  "source_key": "theologians/thepraiseofglory00elizuoft/praise-of-glory",
+  "title": "The Praise of Glory",
+  "author": "Elizabeth of the Trinity",
+  "frozen_on": "2026-12-27",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1906,
+  "date_display": "1901 to 1906",
+  "translation": "",
+  "source_credit": "Translated by the Benedictines of Stanbrook (1914)",
+  "attribution_note": null,
+  "notes": "Her own writings only: two retreats, her prayer to the Trinity, and letters. The book prints them after her prioress's life of her, which is not included here.",
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by the Benedictines of Stanbrook (1914)"
+ },
+ {
   "work_id": "medieval/theologians-therese-autobio",
   "document_id": "8dec91d5-0b9f-5121-9b5e-b921e2f1eabe",
   "collection": "medieval",

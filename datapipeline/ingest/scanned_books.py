@@ -189,10 +189,22 @@ AVILA_LETTERS = Book(
     "1904), Internet Archive scan, OCR checked against the page images (1.2f)",
     date_display="by 1569", notes=AVILA_NOTE)
 
+ELIZABETH_NOTE = ("Her own writings only: two retreats, her prayer to the Trinity, and letters. The "
+                  "book prints them after her prioress's life of her, which is not included here.")
+ELIZABETH_PRAISE = Book(
+    "washbourne-elizabeth-praise-of-glory", "thepraiseofglory00elizuoft", "praise-of-glory",
+    "The Praise of Glory", "Elizabeth of the Trinity", 1906, "treatise",
+    "The Praise of Glory: Reminiscences of Sister Elizabeth of the Trinity, a Carmelite Nun of "
+    "Dijon, authorized translation by the Benedictines of Stanbrook, Second English Edition "
+    "(London: R. & T. Washbourne, 1914), her own writings, pp. 227–285 and 291–303, Internet "
+    "Archive scan, OCR checked against the page images (1.2f)",
+    date_display="1901 to 1906", notes=ELIZABETH_NOTE)
+
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
                            CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH, FABER_ALL_FOR_JESUS,
                            SCHEEBEN_GLORIES, GERTRUDE_REVELATIONS, GERTRUDE_EXERCISES,
-                           LALLEMANT_DOCTRINE, WILLIAM_GOLDEN_EPISTLE, AVILA_LETTERS)
+                           LALLEMANT_DOCTRINE, WILLIAM_GOLDEN_EPISTLE, AVILA_LETTERS,
+                           ELIZABETH_PRAISE)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close

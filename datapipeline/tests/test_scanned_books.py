@@ -461,3 +461,23 @@ def test_a_long_label_ends_with_a_clause_or_an_ellipsis():
     title = ("Chapter 113. That the Rational Creature Is Directed to Its Action by God Not Only "
              "in Its Relation to the Species")
     assert clip(f"{title}, but Also in Its Relation to the Individual") == f"{title}…"
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.ELIZABETH_PRAISE.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_elizabeth_praise_of_glory():
+    doc = M.build_document(M.ELIZABETH_PRAISE)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    counts = {"letters/friend": 4, "letters/canon": 6, "letters/madame": 7, "letters/carmelite": 2}
+    assert keys == [
+        *(f"last-retreat/{n}" for n in range(1, 17)), "prayer",
+        *(f"{part}/{n}" for part, last in counts.items() for n in range(1, last + 1)),
+        "letters/fragments", *(f"heaven-on-earth/{n}" for n in range(1, 11))]
+    text = "\n\n".join(p.content for p in doc.passages)
+    # Only her own writings: not the prioress's note, nor the priest's letter about her (p. 285).
+    assert text.startswith("The Last Retreat of “Laudem Gloriae”\n\nFirst Day\n\n“Nescivi!”")
+    assert "We have kept the titles" not in text and "CATEZ" not in text.upper()
+    assert "easier to perceive the divine action" not in text
+    assert "O my God, Trinity Whom I a" in text
+    assert doc.notes == M.ELIZABETH_NOTE and doc.date_display == "1901 to 1906"
+    assert not re.search(r"[*†‡§|^]|[.,;:!?”][ftJT%\d](?![\w’'])", text)

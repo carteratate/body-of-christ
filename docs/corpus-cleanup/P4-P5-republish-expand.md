@@ -2257,6 +2257,15 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Adapter `ingest/scanned_books.py`, a fourteenth entry (`AVILA_LETTERS`) and its outline. 82 passages, 196,333 characters. Two short Latin quotations, each beside its English, are approved in `language_approved.json` (rule E).
   - Checks: blind scan check of 40 passages, 9 of 9 planted errors found, and no error of ours.
   - At merge: the scan file the lock names under `theologians/lettersofblessed00johnuoft/` is already in the shared `sources/theologians/`.
+- **As built (*The Praise of Glory*, Elizabeth of the Trinity's own writings, PR, 27 Dec 2026; held for a batch; stacked on *Letters of Blessed John of Avila*):**
+  - Edition: translated by the Benedictines of Stanbrook, second English edition (London: R. & T. Washbourne, 1914), Internet Archive `thepraiseofglory00elizuoft`, pp. 227–285 and 291–303. Rights row `pd-us-pre-1931`, whose work is now titled *The Praise of Glory*. Author Elizabeth of the Trinity; genre `treatise`; "1901 to 1906" (year 1906).
+  - What it holds: the Last Retreat (16 days), her prayer to the Trinity, 19 letters and the fragments of letters, and *Heaven on Earth* (10 days); one section per day and per letter. A note on the overview says these are her own writings only.
+  - Left out: her prioress's life of her (pp. 3–224), though it quotes more of her letters, a priest's letter about her (pp. 285–288), the prioress's comments and the page-foot notes (rule G).
+  - One sentence of Lacordaire's stays in French, as the translators left it on purpose (p. 294; their note on p. 128 says why). It is approved in `language_approved.json` with two short Latin quotations (provisional).
+  - OCR work `washbourne-elizabeth-praise-of-glory`: an AI proofreader (Opus) read every page against its image in 2 parts: 337 tracked fixes, no model-correction step.
+  - Adapter `ingest/scanned_books.py`, a fifteenth entry (`ELIZABETH_PRAISE`) and its outline. 49 passages, 101,711 characters.
+  - Checks: CHECKSELIZ
+  - At merge: the scan file the lock names under `theologians/thepraiseofglory00elizuoft/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"
