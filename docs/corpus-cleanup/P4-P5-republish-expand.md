@@ -2300,6 +2300,13 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Period language is kept as printed (listed in the PR).
   - Checks: blind scan check of 36 passages, and 3 more that held 9 planted errors, all found; no error of ours.
   - At merge: the scan file the lock names under `theologians/thingwhyiamcatho00ches_0/` is already in the shared `sources/theologians/`.
+- **As built (*The Ascent of the Mind to God*, Robert Bellarmine, PR, 27 Dec 2026; held for a batch; stacked on *The Thing*):**
+  - Edition (R6's planned row): the first English translation, by T. B., Gent. (Douay, 1616), as reprinted in modern spelling (London: Burns Oates and Washbourne, 1928), Internet Archive `ascentofmindtogo0000unse`, pp. xvii–xxii and 1–311. Rights row `pd-us-pre-1931`, credited "Translated by T. B. (1616)"; it now records the Latin's first publication (1615). Genre `treatise`.
+  - What it holds: the author's preface and fifteen Steps in 87 chapters, one section each, labelled "Step I, Chapter 2. God Our Creator"; each Step's heading opens its first chapter. Left out: James Brodrick's introduction, the translator's note to the reader, the contents and the page-foot notes, nearly all Scripture references (rule G).
+  - OCR work `burns-bellarmine-ascent`: AI proofreaders (Opus) read every page against its image in 9 parts: 1,194 tracked fixes, no model-correction step. The clean-up had filed the opening paragraphs of the Second, Sixth, Eighth and Tenth Steps as page-foot notes; the fixes restore them.
+  - Adapter `ingest/scanned_books.py`, a twentieth entry (`BELLARMINE_ASCENT`) and its outline. 151 passages, 356,377 characters.
+  - Checks: blind scan check of 40 passages, and 3 more that held 9 planted errors, all found; no error of ours.
+  - At merge: the scan file the lock names under `theologians/ascentofmindtogo0000unse/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"

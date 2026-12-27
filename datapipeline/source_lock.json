@@ -837,12 +837,23 @@
  },
  {
   "collection": "_incoming",
+  "path": "theologians/ascentofmindtogo0000unse/ascentofmindtogo0000unse_djvu.xml",
+  "sha256": "f2d89cd9ea0649d8dc79dd72bbf3135d53e14263c143aec1bae002721693d6f0",
+  "bytes": 6013090,
+  "url": "https://archive.org/download/ascentofmindtogo0000unse/ascentofmindtogo0000unse_djvu.xml",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
+ },
+ {
+  "collection": "_incoming",
   "path": "theologians/thingwhyiamcatho00ches_0/thingwhyiamcatho00ches_0_djvu.xml",
   "sha256": "cd8176096420f9147d9b410632c09a9dc827461876f20ca3a508ead12b037fd0",
   "bytes": 5991407,
   "url": "https://archive.org/download/thingwhyiamcatho00ches_0/thingwhyiamcatho00ches_0_djvu.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
   "role": "vendored-unregistered",
   "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
  },
@@ -940,8 +951,8 @@
   "sha256": "73c01725337faf05bce5c5c592587e4655e3480d52302d9e34e43cc91f77f7a6",
   "bytes": 5545406,
   "url": "https://archive.org/download/TheSpiritOfTheCureOfArs/TheSpiritOfTheCureOfArs_djvu.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
   "role": "vendored-unregistered",
   "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
  },
@@ -951,8 +962,8 @@
   "sha256": "e72610167bc04ff34bb6171ee144a6e7770746c0dd94f5703cedc6e2b5d96404",
   "bytes": 5527308,
   "url": "https://archive.org/download/beliefofcatholic0000knox_h2r4/beliefofcatholic0000knox_h2r4_djvu.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
   "role": "vendored-unregistered",
   "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
  },
@@ -1006,8 +1017,8 @@
   "sha256": "06f16d82fa3ea52e3fc025b6f4a6b61e27219f72db590b111eab93954e7598eb",
   "bytes": 625111,
   "url": "https://archive.org/download/thoughtsofcurofa00vian/thoughtsofcurofa00vian_djvu.xml",
-  "acquired": "2026-10-05",
-  "hashed_on": "2026-10-05",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
   "role": "vendored-unregistered",
   "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
  },

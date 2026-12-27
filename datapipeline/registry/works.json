@@ -79791,6 +79791,48 @@
   "card_translator": "Oxford translation, edited by John Henry Newman (1842)"
  },
  {
+  "work_id": "medieval/theologians-ascentofmindtogo0000unse-ascent-of-the-mind-to-god",
+  "document_id": "d9c7197c-f766-50cb-8b8b-17827330c5f6",
+  "collection": "medieval",
+  "source_key": "theologians/ascentofmindtogo0000unse/ascent-of-the-mind-to-god",
+  "title": "The Ascent of the Mind to God",
+  "author": "Robert Bellarmine",
+  "frozen_on": "2026-12-27",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1615,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Translated by T. B. (1616)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by T. B. (1616)"
+ },
+ {
   "work_id": "medieval/theologians-beliefofcatholic0000knox-h2r4-belief-of-catholics",
   "document_id": "42198974-41b9-52eb-bbc6-9327113e931a",
   "collection": "medieval",

@@ -233,12 +233,19 @@ CHESTERTON_THING = Book(
     "The Thing: Why I Am a Catholic, by G. K. Chesterton (New York: Dodd, Mead & Company, 1930), "
     "Internet Archive scan, OCR checked against the page images (1.2f)")
 
+BELLARMINE_ASCENT = Book(
+    "burns-bellarmine-ascent", "ascentofmindtogo0000unse", "ascent-of-the-mind-to-god",
+    "The Ascent of the Mind to God", "Robert Bellarmine", 1615, "treatise",
+    "The Ascent of the Mind to God by a Ladder of Things Created, by Robert Bellarmine, S.J., "
+    "translated by T. B., Gent. (Douay, 1616; London: Burns Oates and Washbourne, 1928), Internet "
+    "Archive scan, OCR checked against the page images (1.2f)")
+
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
                            CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH, FABER_ALL_FOR_JESUS,
                            SCHEEBEN_GLORIES, GERTRUDE_REVELATIONS, GERTRUDE_EXERCISES,
                            LALLEMANT_DOCTRINE, WILLIAM_GOLDEN_EPISTLE, AVILA_LETTERS,
                            ELIZABETH_PRAISE, VIANNEY_THOUGHTS, VIANNEY_SPIRIT,
-                           KNOX_BELIEF, CHESTERTON_THING)
+                           KNOX_BELIEF, CHESTERTON_THING, BELLARMINE_ASCENT)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close

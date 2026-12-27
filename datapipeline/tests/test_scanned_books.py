@@ -571,3 +571,29 @@ def test_the_thing():
     assert "The Forum for" not in text and "THE THING" not in text
     assert "The mediaeval mystic" in text and "medieval" not in text
     assert not re.search(r"[*†‡|^\"']|“ | ”", text)
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.BELLARMINE_ASCENT.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_bellarmine_ascent():
+    doc = M.build_document(M.BELLARMINE_ASCENT)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    chapters = [6, 5, 4, 8, 4, 6, 6, 10, 6, 8, 5, 5, 5, 4, 5]
+    assert keys == ["preface", *(f"{step}/{c}" for step, n in enumerate(chapters, 1)
+                                 for c in range(1, n + 1))]
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert labels[0] == "The Author’s Preface"
+    assert labels[2] == "Step I, Chapter 2. God Our Creator"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The openings the clean-up had filed with the page-foot notes, each under its headings.
+    opening = {}
+    for p in doc.passages:
+        opening.setdefault(p.chapter_key.split("/", 1)[1], p.content)
+    for step, name, title in ((2, "Second", "the Greater World"), (6, "Sixth", "Fire"),
+                              (8, "Eighth", "the Reasonable Soul"), (10, "Tenth", "God’s Essence")):
+        assert opening[f"{step}/1"].startswith(
+            f"The {name} Step\n\nFrom the Consideration of {title}")
+        assert len(opening[f"{step}/1"].split("\n\n")[4]) > 200
+    assert text.endswith("Laus Deo qui dedit velle et perficere.")
+    assert "THE MIND TO GOD" not in text and "Brodrick" not in text
+    assert not re.search(r"[*†‡|^§¶\"\d]", text.replace("cap. 30", ""))
