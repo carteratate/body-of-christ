@@ -779,6 +779,8 @@ _TRANSLATIONS = {
         "Anonymous translation (Burns Oates & Washbourne, about 1910)",
     "Anonymous translation (Burns & Oates, about 1870)":
         "Anonymous translation (Burns & Oates, about 1870)",
+    "Anonymous translation (Burns and Lambert, 1863)":
+        "Anonymous translation (Burns and Lambert, 1863)",
     "Anonymous translation (Christian Press Association, 1907)":
         "Anonymous translation (Christian Press Association, 1907)",
     # The Catena Aurea's Oxford translation names no single translator (5.6b; R6).

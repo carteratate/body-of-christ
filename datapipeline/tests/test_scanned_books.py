@@ -350,3 +350,28 @@ def test_no_stray_signs_in_the_frozen_text(book):
     """The adapter strips such a sign as a mark, which would hide a broken word ("b}'" for "by")."""
     for passage in json.loads((TEXTS_DIR / f"{book.work}.json").read_text())["passages"]:
         assert not re.search(r"[{}~<>\\_^]", passage["text"]), passage["id"]
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.GERTRUDE_EXERCISES.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_gertrude_exercises():
+    doc = M.build_document(M.GERTRUDE_EXERCISES)
+    assert list(dict.fromkeys(p.chapter_label for p in doc.passages)) == [
+        "First Exercise. The Renewal of Baptismal Innocence",
+        "Second Exercise. Spiritual Conversion",
+        "Third Exercise. The Espousals and Consecration",
+        "Fourth Exercise. Renewal of the Religious Profession",
+        "Fifth Exercise. To Enkindle in the Soul the Love of God",
+        "Sixth Exercise. Praise and Thanksgiving",
+        "Seventh Exercise. Reparation. Preparation for Death"]
+    text = "\n\n".join(p.content for p in doc.passages)
+    # Dom Guéranger's introduction before each Exercise is left out (rule G).
+    assert "\n\nSixth Exercise\n\nPraise and Thanksgiving\n\n" in text
+    assert "Guéranger" not in text and "Gueranger" not in text
+    # The canonical hours of the Fifth and the Seventh Exercise are headings.
+    for hour in ("Matins", "Prime", "Tierce", "Sext", "None", "Vespers", "Compline"):
+        assert text.count(f"\n\nAt {hour}\n\n") == 2, hour
+    # The page's two narrow columns are read one after the other (p. 16).
+    assert "Now renew within your soul the grace of Confirmation.\n\nO Jesus, King most" in text
+    assert doc.translation == "Anonymous translation (Burns and Lambert, 1863)"
+    assert not re.search(r"[*†‡|^]|[A-Za-z.,;:!?”)]\d", text)

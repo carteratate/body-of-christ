@@ -1148,6 +1148,27 @@ def test_bounded_text_keeps_its_quotes_when_asked():
     assert '"' not in dropped and kept == 'He wrote: "Mirari vos" is cited.'
 
 
+def test_narrow_columns_cuts_the_lines_the_ocr_ran_across_the_gutter():
+    from ocr.layout import NarrowColumns
+
+    def line(top, *words):
+        """A line of (text, left, right) words, 45 pixels high."""
+        return Line(" ".join(w for w, _, _ in words), words[0][1], top, words[-1][2], top + 45,
+                    edges=tuple((a, b) for _, a, b in words),
+                    spans=tuple((top, top + 45) for _ in words))
+
+    lines = [line(266, ("v.]", 319, 410), ("ACTS", 592, 940), ("109", 1450, 1530)),
+             # A heading centred on the page: a word stands on the gutter.
+             line(340, ("SIXTH", 700, 850), ("EXERCISE.", 870, 1130))]
+    for k in range(4):
+        left, right = ("left", 317, 780), (f"{k}", 803, 915)
+        lines.append(line(420 + 60 * k, left, right, ("right", 964, 1148), (f"{k}", 1422, 1578)))
+    lines += [line(660, ("left", 317, 780), ("4", 803, 915)), line(662, ("right", 964, 1300))]
+    kept = [ln.text for ln in NarrowColumns().reading_order(Page(0, 1813, 2840, lines))]
+    assert kept == ["v.] ACTS 109", "SIXTH EXERCISE.", *(f"left {k}" for k in range(5)),
+                    *(f"right {k}" for k in range(4)), "right"]
+
+
 def test_two_column_reads_the_head_then_left_then_right_by_row():
     from ocr.layout import TwoColumn
 

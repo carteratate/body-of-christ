@@ -151,9 +151,18 @@ GERTRUDE_REVELATIONS = Book(
     date_display="begun 1289", notes=GERTRUDE_NOTE,
     translation="Anonymous translation (Burns & Oates, about 1870)")
 
+GERTRUDE_EXERCISES = Book(
+    "burns-gertrude-exercises", "exercisessaintg00gertgoog", "exercises-of-saint-gertrude",
+    "The Exercises of Saint Gertrude", "Gertrude the Great", 1281, "treatise",
+    "The Exercises of Saint Gertrude, Virgin and Abbess, of the Order of St. Benedict, translated "
+    "from Dom Guéranger's edition (London: Burns and Lambert, 1863), Internet Archive scan, OCR "
+    "checked against the page images (1.2f)",
+    date_display="between 1281 and 1302",
+    translation="Anonymous translation (Burns and Lambert, 1863)")
+
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
                            CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH, FABER_ALL_FOR_JESUS,
-                           SCHEEBEN_GLORIES, GERTRUDE_REVELATIONS)
+                           SCHEEBEN_GLORIES, GERTRUDE_REVELATIONS, GERTRUDE_EXERCISES)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
