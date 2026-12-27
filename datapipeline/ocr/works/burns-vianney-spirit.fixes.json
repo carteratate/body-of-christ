@@ -4120,5 +4120,77 @@
   "find": "eternal life.\n\nLOUDON: LVTXT AND 00., PBIMTBB8, OBKAT MBW STBBBT,\n\nFBTTBB LANE, B.C.",
   "replace": "eternal life.",
   "why": "p. 276: the printer's imprint at the foot of the last page removed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "purity —the",
+  "replace": "purity — the",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0013",
+  "find": "‘ yes,’ and to get",
+  "replace": "‘yes,’ and to get",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0013",
+  "find": "‘ yes,’ and to let",
+  "replace": "‘yes,’ and to let",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0016",
+  "find": "commandment— to",
+  "replace": "commandment — to",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0018",
+  "find": "religion?— The",
+  "replace": "religion? — The",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0018",
+  "find": "heaven?— Instructions.",
+  "replace": "heaven? — Instructions.",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0018",
+  "find": "parents?— Instructions.",
+  "replace": "parents? — Instructions.",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0049",
+  "find": "eternity— of",
+  "replace": "eternity — of",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0053",
+  "find": "attached— an",
+  "replace": "attached — an",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0060",
+  "find": "heaven— they",
+  "replace": "heaven — they",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0123",
+  "find": "dispositions,— you",
+  "replace": "dispositions, — you",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0126",
+  "find": "God,— oh,",
+  "replace": "God, — oh,",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
  }
 ]

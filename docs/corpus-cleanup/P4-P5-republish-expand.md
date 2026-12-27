@@ -2280,9 +2280,10 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - What it holds: 21 catechisms, 5 homilies and 17 exhortations, one section each. The exhortations come from another book, *Ars, ou Le Jeune Philosophe redevenu chrétien* (1856), as Bowden's preface says; a note on the overview gives both sources.
   - Only his own words (provisional). Left out: Monnin's introductions, his comment closing the second homily (p. 133), and Part III, his portrait of the saint, though these quote more of the Curé's sayings. Monnin's one-line stage note closing the first homily (p. 130) stays, in its square brackets.
   - The heading of Part IV ("Seventeen Exhortations of the Curé of Ars") is dropped, since Parts I and II stand on pages left out; the labels say Catechism, Homily or Exhortation.
-  - OCR work `burns-vianney-spirit`: AI proofreaders (Opus) read every page against its image in 5 parts: 687 tracked fixes, no model-correction step.
-  - Adapter `ingest/scanned_books.py`, a seventeenth entry (`VIANNEY_SPIRIT`) and its outline. 82 passages, 199,607 characters. One short Latin quotation, beside its English, is approved in `language_approved.json` (rule E).
-  - Checks: blind scan check of 38 passages, 9 of 9 planted errors found, and no error of ours.
+  - OCR work `burns-vianney-spirit`: AI proofreaders (Opus) read every page against its image in 5 parts: 699 tracked fixes, no model-correction step.
+  - Adapter `ingest/scanned_books.py`, a seventeenth entry (`VIANNEY_SPIRIT`) and its outline. 82 passages, 199,615 characters. One short Latin quotation, beside its English, is approved in `language_approved.json` (rule E).
+  - Left out with the page-foot notes (rule G): "St. John vi. 27" (p. 58), "Gloria ejus in te videbitur" (Isaias lx. 2; p. 80), and "Preached on Sunday, 28th May 1848", of Exhortation 16 (p. 263). A printed row of asterisks before Catechism 19 (p. 106), a sign that its opening is missing, is not shown.
+  - Checks: blind scan check of 38 passages, and 3 more that held 9 planted errors, all found; no error of ours. An independent review read 89 pages and compared the whole text with the raw scan by script: no wrong or lost word.
   - At merge: the scan file the lock names under `theologians/TheSpiritOfTheCureOfArs/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 

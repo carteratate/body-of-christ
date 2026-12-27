@@ -215,10 +215,10 @@ VIANNEY_SPIRIT_NOTE = ("His words as others recorded them: the catechisms and ho
 VIANNEY_SPIRIT = Book(
     "burns-vianney-spirit", "TheSpiritOfTheCureOfArs", "spirit-of-the-cure-of-ars",
     "The Spirit of the Curé of Ars", "John Vianney", 1859, "sermon",
-    "The Spirit of the Curé of Ars, translated from the French of M. l'Abbé Monnin, edited by "
-    "John Edward Bowden, of the Oratory (London: Burns, Lambert, and Oates, 1865), the saint's own "
-    "words, pp. 36–122, 129–150 and 215–276, Internet Archive scan, OCR checked against the page "
-    "images (1.2f)", date_display="by 1859", notes=VIANNEY_SPIRIT_NOTE,
+    "The Spirit of the Curé of Ars, translated from the French of M. l'Abbé Monnin, with "
+    "seventeen additional exhortations, edited by John Edward Bowden, of the Oratory (London: "
+    "Burns, Lambert, and Oates, 1865), the saint's own words, pp. 36–122, 129–150 and 215–276, "
+    "Internet Archive scan, OCR checked against the page images (1.2f)", date_display="by 1859", notes=VIANNEY_SPIRIT_NOTE,
     translation="Anonymous translation (Burns, Lambert, and Oates, 1865)")
 
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
