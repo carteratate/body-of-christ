@@ -154,7 +154,7 @@ jobs:
         run: scripts/ci_postgres_tools.sh
       # loadscope keeps a module's tests on one worker, so its fixtures are built once.
       # The evaluation platform's tests are the api-eval job.
-      - run: python -m pytest -q -rs -n auto --dist loadscope --ignore-glob='tests/test_theoeval_*.py'
+      - run: python -m pytest -q -rfEs -n auto --dist loadscope --ignore-glob='tests/test_theoeval_*.py'
         working-directory: services/api
         env:
           REQUIRE_LOCAL_POSTGRES: "1"
@@ -165,13 +165,18 @@ jobs:
         if: ${{ !cancelled() && needs.changes.outputs.pydeps != 'false' }}
         run: scripts/pip_audit.sh
 
-  # The evaluation platform's tests (theoeval), about half of the API suite's time and
-  # needed only when the API, the platform or a file they read changes.
+  # The evaluation platform's tests (theoeval), most of the API suite's time and needed
+  # only when the API, the platform or a file they read changes. Split over three runners:
+  # each takes every third file of the sorted list, so a new file always lands in one.
   api-eval:
     needs: changes
     if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.evaltests == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -183,10 +188,13 @@ jobs:
       - name: PostgreSQL tools
         run: scripts/ci_postgres_tools.sh
       # The shell expands the glob: -k or a marker would still import every other test file.
-      - run: python -m pytest -q -rs -n auto --dist loadscope tests/test_theoeval_*.py
+      - run: |
+          printf '%s\n' tests/test_theoeval_*.py | LC_ALL=C sort | awk "NR % 3 == $SHARD" \
+            | xargs python -m pytest -q -rfEs -n auto --dist loadscope
         working-directory: services/api
         env:
           REQUIRE_LOCAL_POSTGRES: "1"
+          SHARD: ${{ matrix.shard }}
 
   # The check master's ruleset requires, under the name it has always had: green only when
   # both API jobs passed or were not needed. always(): if it were skipped after a failure,
@@ -225,11 +233,16 @@ jobs:
           cache-from: type=gha,scope=api-image
           cache-to: type=gha,scope=api-image,mode=max
 
-  datapipeline:
+  # Split over two runners like api-eval: each takes every second test file.
+  datapipeline-tests:
     needs: changes
     if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.tests == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
     env:
       # enrichment/validation.py downloads the cl100k_base tokenizer at import.
       TIKTOKEN_CACHE_DIR: ${{ github.workspace }}/.tiktoken-cache
@@ -253,7 +266,24 @@ jobs:
         run: scripts/ci_postgres_tools.sh
       # -n auto sizes workers by free memory (tests/conftest.py); loadscope builds each
       # module's fixtures once.
-      - run: python -m pytest -q -rs -m "not smoke" -n auto --dist loadscope
+      - run: |
+          find tests -name 'test_*.py' | LC_ALL=C sort | awk "NR % 2 == $SHARD" \
+            | xargs python -m pytest -q -rfEs -m "not smoke" -n auto --dist loadscope
         working-directory: datapipeline
         env:
           REQUIRE_LOCAL_POSTGRES: "1"
+          SHARD: ${{ matrix.shard }}
+
+  # The required check, under the name it has always had (see the api job).
+  datapipeline:
+    needs: datapipeline-tests
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Both halves passed or were not needed
+        env:
+          TESTS: ${{ needs.datapipeline-tests.result }}
+        run: |
+          echo "datapipeline-tests: $TESTS"
+          case "$TESTS" in success|skipped) ;; *) exit 1 ;; esac
