@@ -2,11 +2,18 @@
 
 Every pool size in the rerank path is computed here rather than hardcoded, so the
 number of documents adapts to the strategy actually being run: how many retrieval
-paths are active, how many collections the user selected, and their quota.
+paths are active, how many collections the user selected, their quota, and — for
+Cohere — how large the documents themselves are.
 
-Cohere reads every candidate retrieval offers, up to `cohere_max_pool` a call: Rerank 5
-bills by the token, so there is no billing unit to pack (Rerank 4 had one, and about a
-quarter of a wide search's candidates were never read to stay inside it).
+The Cohere sizing is the interesting one. Cohere bills one *search unit* per query
+plus up to 100 documents, and splits any document longer than 500 tokens (the query
+length counts toward that) into chunks which each count toward the 100. So the
+number of documents that fits inside a single billing unit depends on document size:
+measured against real corpus chunks, plain content packs ~71 documents per unit,
+while annotation+content packs ~50. Rather than pick one conservative constant and
+overpay for unenriched collections, `cohere_pool` packs greedily up to the unit
+boundary — cost per collection stays pinned at one search unit and the document
+count floats to fill it.
 """
 from __future__ import annotations
 
@@ -18,20 +25,69 @@ from app.config import settings
 
 logger = logging.getLogger(__name__)
 
+# Cohere splits a document into billing chunks of this many tokens, with the query
+# length counted against each document.
+_COHERE_CHUNK_TOKENS = 500
+# Documents (post-split chunks) that fit in one billed search unit.
+_COHERE_CHUNKS_PER_UNIT = 100
+
 
 def estimate_tokens(text: str) -> int:
     """Rough token count for budgeting only.
 
-    Deliberately a heuristic: `tiktoken` is not an API-service dependency and Cohere's
-    tokenizer is not `cl100k` anyway. It prices a rerank call only when the response does
-    not say what it billed.
+    Deliberately a heuristic: `tiktoken` is not an API-service dependency and
+    Cohere's tokenizer is not `cl100k` anyway, so an exact count is not available at
+    this layer. Consumers apply `cohere_pool_safety` so the estimate errs toward
+    sending fewer documents.
+
+    ⚠️ UNVALIDATED against real traffic. chars/4 is optimistic for dense theological
+    English (closer to 3.5), so the estimate can run low and push a call past the
+    100-chunk boundary, doubling that collection's Cohere spend. The authority is
+    `meta.billed_units.search_units` on the response, which `rerank_cohere` records
+    and logs per collection — compare it against `cohere_max_pool` after a real run
+    and lower `cohere_pool_safety` if calls are billing more than one unit.
     """
     return max(1, len(text) // 4)
 
 
-def cohere_pool(candidates: int) -> int:
-    """How many of a collection's candidates, best first, one Cohere call reads."""
-    return min(candidates, settings.cohere_max_pool)
+def billing_chunks(doc_tokens: int, query_tokens: int) -> int:
+    """Billing chunks one document costs, per Cohere's 500-token split rule.
+
+    `doc_tokens` is clamped to `cohere_max_tokens_per_doc` because the API call
+    passes that as `max_tokens_per_doc` and Cohere truncates before billing. Without
+    the clamp a 4000-token Summa article was budgeted at 8 chunks but billed ~4, so
+    the greedy packer stopped at roughly half the documents it could afford —
+    silently halving how much of the RRF pool got reranked for exactly the
+    long-document collections where pool depth matters most.
+    """
+    effective = min(doc_tokens, settings.cohere_max_tokens_per_doc)
+    return max(1, math.ceil((effective + query_tokens) / _COHERE_CHUNK_TOKENS))
+
+
+def cohere_pool(doc_token_sizes: list[int], query_tokens: int) -> int:
+    """How many documents to send in one Cohere call.
+
+    Greedily accumulates documents while the estimated billing-chunk total stays
+    inside one search unit (scaled by `cohere_pool_safety`), capped by
+    `cohere_max_pool`. Returns at least 1 whenever any document was offered — a
+    single oversized document is still worth reranking, and returning 0 would
+    silently drop the collection.
+    """
+    if not doc_token_sizes:
+        return 0
+
+    budget = _COHERE_CHUNKS_PER_UNIT * settings.cohere_pool_safety
+    used = 0.0
+    count = 0
+    for doc_tokens in doc_token_sizes:
+        cost = billing_chunks(doc_tokens, query_tokens)
+        if count > 0 and used + cost > budget:
+            break
+        used += cost
+        count += 1
+        if count >= settings.cohere_max_pool:
+            break
+    return count
 
 
 def retrieval_k(pool_target: int, n_paths: int) -> int:

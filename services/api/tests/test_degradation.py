@@ -33,7 +33,7 @@ class _Res:
 class _Resp:
     def __init__(self, n):
         self.results = [_Res(i, 0.9 - i * 0.01) for i in range(n)]
-        self.meta = type("M", (), {"billed_units": type("B", (), {"input_tokens": 28_000})()})()
+        self.meta = type("M", (), {"billed_units": type("B", (), {"search_units": 1})()})()
 
 
 def test_accounting_starts_empty():

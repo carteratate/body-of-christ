@@ -1286,7 +1286,7 @@
      "grade": 3,
      "new_vs_production": true,
      "passage_id": "syn-03-11",
-     "reason": "cohere_max_pool",
+     "reason": "cohere_unit_budget",
      "reference": "Synthetic theologians §3.11",
      "stage": "collection_trim"
     }

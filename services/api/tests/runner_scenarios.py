@@ -74,10 +74,10 @@ def healthy() -> PortScript:
         },
         fts={"summa": ["s5", "s1"], "church-fathers": ["f3"], "bible": ["b4", "b1"]},
         cohere={
-            "summa": {"s1": 0.81, "s2": 0.40, "s3": 0.81, "s4": 0.55, "s5": 0.01},
+            "summa": {"s1": 0.81, "s2": 0.40, "s3": 0.81, "s4": 0.55, "s5": 0.20},
             "church-fathers": {"f1": 0.77, "f2": 0.76, "f3": 0.70, "f4": 0.66,
-                               "f5": 0.35, "f6": 0.01},
-            "bible": {"b1": 0.60, "b2": 0.60, "b3": 0.31, "b4": 0.01},
+                               "f5": 0.35, "f6": 0.10},
+            "bible": {"b1": 0.60, "b2": 0.60, "b3": 0.31, "b4": 0.29},
         },
         listwise={"s1": 0.9, "s2": 0.2, "s3": 0.9, "s4": 0.5, "s5": 0.1,
                   "f1": 0.85, "f2": 0.84, "f3": 0.7, "f4": 0.7, "f5": 0.4, "f6": 0.05,
@@ -146,7 +146,8 @@ def one_collection_below() -> PortScript:
 
 
 def long_documents() -> PortScript:
-    """Thirty 6,000-character Fathers passages: Cohere reads them all."""
+    """Thirty 6,000-character Fathers passages: Cohere's one-unit packing sends only a
+    prefix, and the rest never reach a reranker."""
     passages = [P(f"L{i}", "church-fathers", f"doc-l{i}", f"Long {i}", "x" * 6000,
                   position=i, chapter_key=f"l.{i}") for i in range(30)]
     ids = [p.chunk_id for p in passages]

@@ -107,7 +107,7 @@ class _Cohere:
         return types.SimpleNamespace(
             results=[types.SimpleNamespace(index=i, relevance_score=0.9)
                      for i in range(len(kwargs["documents"]))],
-            meta=types.SimpleNamespace(billed_units=types.SimpleNamespace(input_tokens=1)),
+            meta=types.SimpleNamespace(billed_units=types.SimpleNamespace(search_units=1)),
         )
 
 

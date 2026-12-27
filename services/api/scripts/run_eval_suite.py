@@ -154,7 +154,7 @@ async def _preflight_dependencies() -> None:
             "Return only [].", "Return [].", 16,
         ),
         "Cohere": lambda: rerank_cohere._client.rerank(
-            model=rerank_cohere.COHERE_RERANK_MODEL,
+            model="rerank-v4.0-pro",
             query="evaluation preflight",
             documents=["evaluation preflight"],
             top_n=1,
@@ -254,7 +254,6 @@ def _fingerprint(pipelines: list[str], quota: int, collections: list[str] | None
 
     collections = resolve_collections(None) if collections is None else collections
     from app.rag.pipelines.registry import PIPELINES as REGISTRY
-    from app.rag.steps import rerank_cohere
     from app.rag.steps.cost_tracker import pricing_snapshot
 
     implementation_files = [
@@ -299,7 +298,6 @@ def _fingerprint(pipelines: list[str], quota: int, collections: list[str] | None
                 else settings.hyde_model
             ),
             "hyde_genre_provider": settings.hyde_genre_provider,
-            "rerank_cohere": rerank_cohere.COHERE_RERANK_MODEL,
             "rerank_luna": settings.rerank_luna_model,
         },
         "pricing": pricing_snapshot(),
@@ -309,6 +307,7 @@ def _fingerprint(pipelines: list[str], quota: int, collections: list[str] | None
             "listwise_include_floor": settings.listwise_include_floor,
             "guarantee_min_score": settings.guarantee_min_score,
             "llm_pool_global_cap": settings.llm_pool_global_cap,
+            "cohere_pool_safety": settings.cohere_pool_safety,
             "cohere_max_pool": settings.cohere_max_pool,
             "cohere_max_tokens_per_doc": settings.cohere_max_tokens_per_doc,
             "retrieval_k_min": settings.retrieval_k_min,

@@ -99,7 +99,7 @@ Strong or exceptional passages for each collection are under part 1. Cohere's ow
 
 ### The decision
 
-Carter chose Rerank 5 Pro on 27 Dec 2026, for cost. The rule for sharing places stays as it was: 10 to 25 for each collection.
+**Reversed later the same day: the site is back on Rerank 4 Pro** (see [`experiment-013.md`](experiment-013.md)). Carter chose Rerank 5 Pro on 27 Dec 2026, for cost. The rule for sharing places stays as it was: 10 to 25 for each collection.
 
 **The switch had to move a cut-off.** The site drops passages the reranker scores under 0.30. Rerank 5's scores run lower, so the same number would have dropped good passages. From the saved scores, for a nine-collection search:
 

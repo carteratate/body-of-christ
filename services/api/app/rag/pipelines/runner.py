@@ -174,7 +174,7 @@ def _classify_outcomes(
 def _pool_sizes(config: PipelineConfig, quota: int) -> tuple[int, int]:
     """(per-strategy retrieval k, RRF top_n) for this pipeline.
 
-    The pool is what one Cohere call reads. The per-path retrieval depth
+    The pool is sized to fill one Cohere search unit. The per-path retrieval depth
     stays at the standard 50 even for all eight Bible genres; RRF still limits the
     pool before Cohere.
     """

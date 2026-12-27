@@ -62,8 +62,7 @@ LLM_RERANK_CONTRACT_VERSION = "structured-positional-v4-condemned-voice"
 # independent — a future prompt-only edit must not imply Cohere's input moved.
 # v3 (2026-11-12): the rejected-voice line joins the document, as on the listwise card.
 # v4 (2026-12-09): the condemned-voice line joins the document likewise (5.6a).
-# v5 (2026-12-27): Rerank 5 Pro reads every candidate, up to 4,096 tokens each.
-COHERE_RERANK_CONTRACT_VERSION = "cohere-doc-v5-rerank-5-pro"
+COHERE_RERANK_CONTRACT_VERSION = "cohere-doc-v4-condemned-voice"
 # A Fastlane arm that ends at fusion (`FastlaneRerankConfig`, evaluation only): results
 # in RRF order, nothing scored. v1 (2026-12-20).
 FUSION_ORDER_CONTRACT_VERSION = "rrf-order-v1"
