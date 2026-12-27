@@ -231,12 +231,14 @@ def test_the_fresh_visitor_search_matches_the_api():
     assert set(spec.collections) == VALID_COLLECTIONS and len(spec.collections) == 9
     # The API's own default order for a user with no preferences is the web's order too.
     assert list(spec.collections) == DEFAULT_COLLECTIONS
-    assert GuestSearchRequest.model_fields["quota"].default == spec.quota == 3
+    # A visitor sends no quota: the site picks the amount. The benchmark keeps its own 3.
+    assert GuestSearchRequest.model_fields["quota"].default is None
+    assert spec.quota == defaults_mod.BENCHMARK_QUOTA == 3
     assert spec.scopes is None
     from app.routes.preferences import _DEFAULT_PREFERENCES
 
     signed_in = defaults_mod.recorded()["signed_in_without_preferences"]
-    assert signed_in["quota"] == _DEFAULT_PREFERENCES.default_quota
+    assert signed_in["quota"] == _DEFAULT_PREFERENCES.default_quota  # stored, no longer read by a search
     assert _DEFAULT_PREFERENCES.default_collections == list(spec.collections)
 
 

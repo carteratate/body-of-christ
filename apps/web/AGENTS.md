@@ -22,7 +22,7 @@ concern, and duplicating it in a component is the usual way this codebase regres
 |---|---|---|
 | SSE decoding | `src/lib/search-stream.ts` | Add a second decoder, or parse events in a component. Add a new event field here **once**. |
 | Search + restore lifecycle | `src/lib/search-experience/` | Put AbortControllers, run generations, stream buffers, terminal flags, or animation timers in `SearchPage.tsx`. |
-| Draft quota/collection rules, and genre/issuer (5.1a) and work selections | `src/lib/search-draft.ts` | Re-derive focused eligibility from a raw quota int. |
+| Draft collection rules, and genre/issuer (5.1a) and work selections | `src/lib/search-draft.ts` | Send a number of passages: the site picks it (root §6). |
 | Collection keys, old and new (5.1b) | `src/lib/collections.ts` (`canonicalCollectionKey`, `getCollectionMeta`), `src/lib/collection-scopes.ts` (`canonicalSearchFilters`) | Send an old key (`encyclicals`, `canon-law`, `medieval`) to the API, which ignores it since 5.1b.4. A key read from the browser's own storage can still be old: translate it first. |
 
 `src/lib/collection-scopes.json`, the genres, issuers and works each narrowable collection
@@ -63,8 +63,8 @@ routing and React stay outside the runtime.
 - Explanations (`explanation_delta`) arrive after `done` for a signed-in search and before
   it for a guest one, after `results_ready` (root §5); both are normal.
 - `onDone`'s `persisted: false` means the results are usable but not saved to history.
-  `deliveryOutcome` matters only for focused searches. A restored standard search has none
-  ("not applicable"); a restored focused search may lack it too (an older or a claimed guest
+  `deliveryOutcome` says when a list holds only the closest matches (`minimum_floor`). A search
+  restored from when readers chose 3, 4 or 5 per collection has none; a restored search for 10 may lack it too (an older or a claimed guest
   search), which the runtime marks `historicalOutcomeUnknown`. Neither is a failure.
 - Pass an `AbortController.signal` and abort when the owning runtime is disposed: page
   unmount for the guest runtime, `AppShell` (sign-out, unmount, New Search) for the signed-in

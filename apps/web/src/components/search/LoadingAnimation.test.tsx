@@ -6,7 +6,6 @@ import { LoadingAnimation } from "./LoadingAnimation";
 
 const baseProps = {
   collections: ["bible"],
-  quota: 3,
   onFiltersReady: vi.fn(),
   onReadyToShow: vi.fn(),
   onFadeComplete: vi.fn(),
@@ -40,11 +39,10 @@ describe("LoadingAnimation presentation milestones", () => {
     expect(view.queryByText("TC")).toBeNull();
   });
 
-  it("keeps ten distinct winners through the result-reveal choreography", () => {
+  it("keeps its distinct winners through the result-reveal choreography", () => {
     const view = render(
       <LoadingAnimation
         {...baseProps}
-        quota={10}
         retrievalStarted
         isQueryDone={false}
       />,
@@ -54,7 +52,6 @@ describe("LoadingAnimation presentation milestones", () => {
     view.rerender(
       <LoadingAnimation
         {...baseProps}
-        quota={10}
         retrievalStarted
         isQueryDone
       />,
@@ -63,8 +60,8 @@ describe("LoadingAnimation presentation milestones", () => {
     expect(baseProps.onReadyToShow).toHaveBeenCalledOnce();
 
     const winners = [...view.container.querySelectorAll("circle[data-winner='true']")];
-    expect(winners).toHaveLength(10);
-    expect(new Set(winners.map((winner) => winner.getAttribute("data-chunk-id"))).size).toBe(10);
+    expect(winners).toHaveLength(5);
+    expect(new Set(winners.map((winner) => winner.getAttribute("data-chunk-id"))).size).toBe(5);
   });
 
   it("shows the light Classical Serif cathedral in the center node", () => {

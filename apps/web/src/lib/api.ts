@@ -276,8 +276,9 @@ export interface Bookmark {
 export interface Preferences {
   preferred_translation: string;
   default_collections: string[];
-  default_quota: number;
-  last_standard_quota: 3 | 4 | 5;
+  /** Stored from when readers chose an amount per collection; nothing here reads them. */
+  default_quota?: number;
+  last_standard_quota?: number;
   theme: "dark" | "light";
   /** Null or absent when the API cannot store it yet (0047 unapplied, or an older API):
    *  this browser's own choice stands (lib/result-card-style.ts). */
@@ -286,7 +287,7 @@ export interface Preferences {
 
 export type SearchPreferenceDraft = Pick<
   Preferences,
-  "preferred_translation" | "default_collections" | "default_quota" | "last_standard_quota"
+  "preferred_translation" | "default_collections"
 >;
 export type GuestPreferenceDraft = SearchPreferenceDraft;
 
@@ -294,7 +295,6 @@ export async function streamSearch(
   token: string,
   query: string,
   filters: SearchFilters,
-  quota: number,
   callbacks: SearchStreamCallbacks,
   signal?: AbortSignal,
 ): Promise<void> {
@@ -306,7 +306,7 @@ export async function streamSearch(
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify({ query, filters, quota }),
+      body: JSON.stringify({ query, filters }),
       signal,
     });
   } catch (err) {
@@ -334,7 +334,6 @@ export async function streamGuestSearch(
   sessionToken: string,
   query: string,
   filters: SearchFilters,
-  quota: number,
   callbacks: SearchStreamCallbacks,
   signal?: AbortSignal,
 ): Promise<void> {
@@ -343,7 +342,7 @@ export async function streamGuestSearch(
     res = await fetch(`${API_URL}/v1/search/guest`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ query, filters, quota, session_token: sessionToken }),
+      body: JSON.stringify({ query, filters, session_token: sessionToken }),
       signal,
     });
   } catch (err) {
@@ -388,7 +387,12 @@ export async function claimGuestSession(
   const res = await fetch(`${API_URL}/v1/guest/claim`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ session_token: sessionToken, saved_chunk_ids: savedChunkIds, preferences }),
+    body: JSON.stringify({
+      session_token: sessionToken,
+      saved_chunk_ids: savedChunkIds,
+      // An API from before the amount selector went refuses preferences without these two.
+      preferences: preferences && { ...preferences, default_quota: 3, last_standard_quota: 3 },
+    }),
     signal,
   });
   if (!res.ok) {

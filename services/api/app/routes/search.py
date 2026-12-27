@@ -460,7 +460,7 @@ async def get_search_results(
 
     delivery_outcome = (
         filters.get("delivery_outcome")
-        if filters.get("quota") == 10
+        if filters.get("quota") in (None, 10)
         and filters.get("delivery_outcome") in {"complete", "underfilled", "minimum_floor"}
         else None
     )

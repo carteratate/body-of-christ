@@ -20,35 +20,29 @@ describe("guest preference draft", () => {
     });
   });
 
-  it("starts with every collection and quota 3", () => {
+  it("starts with every collection", () => {
     expect(getGuestPreferenceDraft()).toEqual({
       preferred_translation: "WEB-C",
       default_collections: [
         "bible", "catechism", "summa", "papal", "councils", "church-fathers",
         "theologians", "church-law", "roman-curia",
       ],
-      default_quota: 3,
-      last_standard_quota: 3,
     });
   });
 
-  it("stores and clears all four transferable fields", () => {
+  it("stores and clears the transferable fields", () => {
     saveGuestPreferenceDraft({
       preferred_translation: "douay-rheims",
       default_collections: ["bible"],
-      default_quota: 10,
-      last_standard_quota: 5,
     });
 
     // A draft saved with an old translation label reads back as WEB-C.
     expect(getGuestPreferenceDraft()).toEqual({
       preferred_translation: "WEB-C",
       default_collections: ["bible"],
-      default_quota: 10,
-      last_standard_quota: 5,
     });
 
     clearGuestPreferenceDraft();
-    expect(getGuestPreferenceDraft().default_quota).toBe(3);
+    expect(getGuestPreferenceDraft().default_collections).toHaveLength(9);
   });
 });

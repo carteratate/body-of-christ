@@ -149,7 +149,7 @@ async def _write_search_cost(
                 outcome,
                 completed,
                 len(plan.collections),
-                plan.quota,
+                plan.quota or 0,  # 0: the site picked the amount (the column is NOT NULL)
                 plan.focused,
                 delivered,
                 runner_total,
@@ -168,7 +168,7 @@ async def _write_search_cost(
 def _saved_search_filters(
     collections: list[str],
     translation: str,
-    quota: int,
+    quota: int | None,
     delivery_outcome: str | None,
     outcome: PersistedSearchOutcome,
     collection_outcomes: dict[str, str],
@@ -185,7 +185,7 @@ def _saved_search_filters(
     # search without one saves the same object as before. The restore returns it as is.
     if scopes:
         filters["scopes"] = scopes
-    if quota == 10 and delivery_outcome in {"complete", "underfilled", "minimum_floor"}:
+    if quota in (None, 10) and delivery_outcome in {"complete", "underfilled", "minimum_floor"}:
         filters["delivery_outcome"] = delivery_outcome
     return filters
 
@@ -237,7 +237,7 @@ async def _persist_empty_search(
     query: str,
     collections: list[str],
     translation: str,
-    quota: int,
+    quota: int | None,
     collection_outcomes: dict[str, CollectionOutcome],
     delivery_outcome: str | None = None,
     scopes: dict[str, dict[str, list[str]]] | None = None,
@@ -279,7 +279,7 @@ async def run_search_pipeline(
     query: str,
     collections: list[str],
     translation: str,
-    quota: int,
+    quota: int | None,
     user_id: str | None,
     search_plan: SearchPlan | None = None,
 ):
@@ -593,7 +593,7 @@ async def run_search_pipeline(
 
         completed = True
         logger.info(
-            "search delivery: focused=%s requested=%d delivered=%d delivery_outcome=%s "
+            "search delivery: focused=%s requested=%s delivered=%d delivery_outcome=%s "
             "runner_seconds=%.2f explanation_tail_seconds=%.2f "
             "runner_cost=$%.6f explanation_cost=$%.6f explanation_cost_eligible=%s",
             plan.focused,

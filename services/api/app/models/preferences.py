@@ -46,8 +46,10 @@ Collections = Annotated[list[str], AfterValidator(_known_collections)]
 class PreferenceValues(BaseModel):
     preferred_translation: Translation
     default_collections: Collections
-    default_quota: PreferenceQuota
-    last_standard_quota: StandardQuota
+    # Kept for pages loaded before the amount selector went (Dec 2026) and for the stored
+    # columns; nothing reads them to run a search.
+    default_quota: PreferenceQuota = 3
+    last_standard_quota: StandardQuota = 3
     theme: Theme = "dark"
 
     @model_validator(mode="after")

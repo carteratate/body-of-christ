@@ -34,6 +34,10 @@ function sourceHex(key: string): string {
   return getCollectionMeta(key)?.hex ?? ACCENT;
 }
 const N_CHUNKS: number = 15;
+// How many of a source's passages light up. Only a picture: the site decides how many it
+// shows after the search, and one collection alone usually shows more of its own.
+const WINNERS = 3;
+const WINNERS_ALONE = 5;
 
 type Theme = "dark" | "light";
 
@@ -88,7 +92,6 @@ function getChunkPos(
 
 interface Props {
   collections: string[];
-  quota: number;
   isQueryDone: boolean;
   retrievalStarted: boolean;
   onFiltersReady: () => void;
@@ -101,7 +104,7 @@ interface Props {
   reservedTopRight?: { width: number; height: number } | null;
 }
 
-export function LoadingAnimation({ collections, quota, isQueryDone, retrievalStarted, onFiltersReady, onReadyToShow, onFadeComplete, reservedTopRight }: Props) {
+export function LoadingAnimation({ collections, isQueryDone, retrievalStarted, onFiltersReady, onReadyToShow, onFadeComplete, reservedTopRight }: Props) {
   const active = collections.filter(k => k in INITIALS);
   const [theme, setTheme] = useState<Theme>(readTheme);
 
@@ -176,10 +179,11 @@ export function LoadingAnimation({ collections, quota, isQueryDone, retrievalSta
   const [phase, setPhase]     = useState(0);
   const searchLineDone = phase >= 1;
   const sourcesReady   = phase >= 2;
-  // One winner per requested passage (quota), including ten in focused mode.
   const [winners] = useState(() => {
     const w: Record<string, number[]> = {};
-    for (const key of activeOrDefault(active)) w[key] = pickDistinct(quota, N_CHUNKS);
+    const sources = activeOrDefault(active);
+    const count = sources.length === 1 ? WINNERS_ALONE : WINNERS;
+    for (const key of sources) w[key] = pickDistinct(count, N_CHUNKS);
     return w;
   });
 

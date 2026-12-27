@@ -26,7 +26,6 @@ from app.routes.common import require_pool
 logger = logging.getLogger(__name__)
 router = APIRouter()
 
-_GUEST_DEFAULT_QUOTA = 3
 # Searches one guest session may run (pre-outreach sprint, workstream 3: was 2). The
 # same number caps one IP address a day, so a fresh browser token cannot buy more.
 _GUEST_SEARCH_LIMIT = 3
@@ -62,7 +61,7 @@ class GuestTransferOwnershipLost(RuntimeError):
 class GuestSearchRequest(BaseModel):
     query: str = Field(..., min_length=1, max_length=1000)
     filters: SearchFilters
-    quota: SearchQuota = _GUEST_DEFAULT_QUOTA
+    quota: SearchQuota | None = None  # None: the site picks the amount
     session_token: str = Field(..., min_length=32, max_length=128)
 
     @field_validator("query")
@@ -202,7 +201,7 @@ async def _persist_guest_results(
     query: str,
     collections: list[str],
     translation: str,
-    quota: int,
+    quota: int | None,
     chunks: list[dict],
     explanations: dict[str, str],
     scopes: dict | None = None,
@@ -331,7 +330,7 @@ async def _produce_guest_events(
     query: str,
     collections: list[str],
     translation: str,
-    quota: int,
+    quota: int | None,
     ip_hash: str,
     session_token_hash: str,
     claim: TrialClaim,

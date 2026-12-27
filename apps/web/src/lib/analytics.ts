@@ -20,7 +20,7 @@ export { analyticsPath, campaignSlug, readLinkMarkers } from "@/lib/analytics-ru
  * - Never `identify`. Events stay on PostHog's anonymous browser ID and are never
  *   linked to an account; signups and guest claims are events on that ID.
  * - Every event and every property is declared in `EVENTS` below. A property is a
- *   value from a closed set (collection keys, quotas, outcome codes, surfaces), a
+ *   value from a closed set (collection keys, outcome codes, surfaces), a
  *   flag, or a bounded count. Anything else is dropped before it is sent, so query
  *   text, passage text, notes, document IDs, emails, tokens and URLs cannot leave.
  * - Analytics never block or break the app: capture is synchronous, never awaited,
@@ -45,7 +45,6 @@ const collection = { kind: "collection" } as const;
 const collections = { kind: "collections" } as const;
 
 const AUDIENCE = oneOf(["guest", "signed_in"]);
-const QUOTA = oneOf([3, 4, 5, 10]);
 const RANK = count(100);
 const DURATION_MS = count(10 * 60 * 1000);
 const SEARCH_NUMBER = count(1000);
@@ -59,12 +58,12 @@ const EXAMPLE_SLUG = oneOf(EXAMPLE_SLUGS);
 export const EVENTS = {
   // Search funnel. "Started" is a submitted search, never a restored one.
   search_started: {
-    audience: AUDIENCE, collections, collection_count: count(20), quota: QUOTA,
-    focused: flag, narrowed: flag, guest_search_number: SEARCH_NUMBER,
+    audience: AUDIENCE, collections, collection_count: count(20),
+    narrowed: flag, guest_search_number: SEARCH_NUMBER,
   },
   search_completed: {
     audience: AUDIENCE, outcome: oneOf(["success", "degraded_success", "no_candidates"]),
-    result_count: RANK, quota: QUOTA, focused: flag, collection_count: count(20),
+    result_count: RANK, collection_count: count(20),
     wait_ms: DURATION_MS, guest_search_number: SEARCH_NUMBER,
   },
   search_failed: {
@@ -105,8 +104,7 @@ export const EVENTS = {
   guest_claim_failed: { reason: oneOf(["auth_required", "ownership_conflict", "failed"]) },
 
   // Controls and navigation.
-  collection_toggled: { collection, enabled: flag, focused_eligible: flag, focused_selected: flag },
-  quota_changed: { from: QUOTA, to: QUOTA, focused_eligible: flag, focused_selected: flag },
+  collection_toggled: { collection, enabled: flag },
   navigation_selected: {
     destination: oneOf([
       "/search", "/sources", "/bookmarks", "/history", "/settings", "/about", "/feedback", "/discover",
@@ -499,30 +497,10 @@ export function trackExternalSourceOpened(params: { surface: "result_card" | "re
 export function trackCollectionToggled(params: {
   collection: string;
   enabled: boolean;
-  focusedEligible: boolean;
-  focusedSelected: boolean;
 }) {
   capture("collection_toggled", {
     collection: params.collection,
     enabled: params.enabled,
-    focused_eligible: params.focusedEligible,
-    focused_selected: params.focusedSelected,
-  });
-}
-
-type Quota = EventProperties<"quota_changed">["from"];
-
-export function trackQuotaChanged(params: {
-  from: number;
-  to: number;
-  focusedEligible: boolean;
-  focusedSelected: boolean;
-}) {
-  capture("quota_changed", {
-    from: params.from as Quota,
-    to: params.to as Quota,
-    focused_eligible: params.focusedEligible,
-    focused_selected: params.focusedSelected,
   });
 }
 

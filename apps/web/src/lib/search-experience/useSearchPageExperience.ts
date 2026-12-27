@@ -62,7 +62,7 @@ interface GuestContinuityStorage {
   searchId: string | null;
   collections: string[];
   translation: string;
-  quota: number;
+  quota?: number;
   visibleCollections: string[];
   outcome: SearchOutcome | null;
   collectionOutcomes: Record<string, CollectionOutcome>;
@@ -107,7 +107,7 @@ function parseGuestSearch(raw: unknown, maxSavedAgeMs?: number): GuestContinuity
     if (maxSavedAgeMs !== undefined && Date.now() - value.savedAt > maxSavedAgeMs) return null;
     if (typeof value.query !== "string" || !passages
       || !Array.isArray(value.collections)) return null;
-    if (typeof value.translation !== "string" || typeof value.quota !== "number"
+    if (typeof value.translation !== "string"
       || !Array.isArray(value.visibleCollections)) return null;
     const snapshot = value as unknown as Omit<GuestContinuityStorage, "passages">;
     // A search saved by the page before 5.1b.2 carries old collection keys.
@@ -131,7 +131,7 @@ function parseGuestSearch(raw: unknown, maxSavedAgeMs?: number): GuestContinuity
         query: snapshot.query,
         collections,
         translation: canonicalTranslation(snapshot.translation) ?? BIBLE_TRANSLATION,
-        quota: snapshot.quota,
+        ...(typeof snapshot.quota === "number" ? { quota: snapshot.quota } : {}),
         ...(scopes ? { scopes } : {}),
       },
       searchId: snapshot.searchId,
@@ -358,12 +358,13 @@ export function filtersFor(request: SearchRequest): SearchFilters {
 
 /**
  * The request a saved search was made with, read from its stored filters: the
- * collections, translation, quota and genre and issuer selection it asked for, with
- * today's settings where a field is missing or invalid.
+ * collections, translation and genre and issuer selection it asked for, with
+ * today's settings where a field is missing or invalid, and the amount per collection when
+ * it dates from the time readers chose one.
  */
 export function savedSearchRequest(
   data: Pick<SearchResultsResponse, "query" | "filters" | "results">,
-  fallback: { readonly storedCollections?: unknown; readonly quota: number },
+  fallback: { readonly storedCollections?: unknown },
 ): SearchRequest {
   const responseCollections = data.filters?.collections;
   const storedCollections = Array.isArray(responseCollections)
@@ -382,13 +383,13 @@ export function savedSearchRequest(
   const quota = typeof savedQuota === "number"
     && ([3, 4, 5].includes(savedQuota) || (savedQuota === 10 && collections.length === 1))
     ? savedQuota
-    : fallback.quota;
+    : undefined;
   const scopes = parseScopeSelections(filters.scopes, collections);
   return {
     query: data.query,
     collections,
     translation,
-    quota,
+    ...(quota === undefined ? {} : { quota }),
     ...(scopes ? { scopes } : {}),
   };
 }
@@ -471,7 +472,6 @@ interface SearchPageExperienceOptions {
   readonly token: string | null;
   readonly userId: string | null;
   readonly searches: readonly SearchSummary[];
-  readonly quota: number;
   readonly restoredGuestSearch: GuestContinuitySnapshot | null;
   readonly guestGate: GuestGate | null;
   readonly pendingHistory: PagePendingHistory;
@@ -536,7 +536,6 @@ function createSearchPageExperience(options: SearchPageExperienceOptions): Searc
             getGuestSessionToken(),
             request.query,
             filtersFor(request),
-            request.quota,
             callbacks,
             signal,
           ),
@@ -578,7 +577,6 @@ function createSearchPageExperience(options: SearchPageExperienceOptions): Searc
           credential,
           request.query,
           filtersFor(request),
-          request.quota,
           callbacks,
           signal,
         ),
@@ -595,10 +593,9 @@ function createSearchPageExperience(options: SearchPageExperienceOptions): Searc
           }
           const request = savedSearchRequest(data, {
             storedCollections: current.searches.find((search) => search.id === searchId)?.filters?.collections,
-            quota: current.quota,
           });
           const { collections, quota } = request;
-          const deliveryOutcome = quota === 10 && isDeliveryOutcome(data.delivery_outcome)
+          const deliveryOutcome = (quota === undefined || quota === 10) && isDeliveryOutcome(data.delivery_outcome)
             ? data.delivery_outcome : null;
           const outcome = isSearchOutcome(data.outcome) ? data.outcome : null;
           const parsedCollectionOutcomes = canonicalOutcomes(

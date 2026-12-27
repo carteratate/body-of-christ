@@ -62,11 +62,12 @@ describe("search default save status", () => {
     appMocks.preferencesLoaded = false;
     render(<SearchPage />);
 
-    fireEvent.click(screen.getByRole("button", { name: "5 passages per source" }));
+    expect(screen.getByRole("button", { name: "Catechism" }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Catechism" }));
     await act(async () => { await Promise.resolve(); });
 
     // The choice still applies to this search.
-    expect(screen.getByRole("button", { name: "5 passages per source" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("button", { name: "Catechism" }).getAttribute("aria-pressed")).toBe("false");
     expect(apiMocks.updatePreferences).not.toHaveBeenCalled();
   });
 
@@ -77,7 +78,7 @@ describe("search default save status", () => {
     }));
     render(<SearchPage />);
 
-    fireEvent.click(screen.getByRole("button", { name: "10 passages per source" }));
+    fireEvent.click(screen.getByRole("button", { name: "Catechism" }));
 
     expect(screen.queryByText("Saving default…")).toBeNull();
     expect(await screen.findByText("Saving default…")).toBeTruthy();
@@ -85,25 +86,25 @@ describe("search default save status", () => {
     expect(await screen.findByText("Default saved")).toBeTruthy();
   });
 
-  it("briefly confirms a saved focused default beneath the selector", async () => {
+  it("briefly confirms a saved default beside the pills", async () => {
     apiMocks.updatePreferences.mockImplementation(async (_token, value) => ({ ...value, theme: "dark" }));
     render(<SearchPage />);
 
-    fireEvent.click(screen.getByRole("button", { name: "10 passages per source" }));
+    fireEvent.click(screen.getByRole("button", { name: "Catechism" }));
 
     expect(await screen.findByText("Default saved")).toBeTruthy();
     await waitFor(() => expect(screen.queryByText("Default saved")).toBeNull(), { timeout: 2500 });
   });
 
-  it("shows a failed default save beneath the quota selector without a popup or retry prompt", async () => {
+  it("shows a failed default save after the pills without a popup or retry prompt", async () => {
     apiMocks.updatePreferences.mockRejectedValue(new Error("Preferences request failed"));
     render(<SearchPage />);
 
-    fireEvent.click(screen.getByRole("button", { name: "10 passages per source" }));
+    fireEvent.click(screen.getByRole("button", { name: "Catechism" }));
 
     const status = await screen.findByText("Default not saved");
-    const selector = screen.getByRole("group", { name: "Results per source" });
-    expect(selector.compareDocumentPosition(status) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const pill = screen.getByRole("button", { name: "Catechism" });
+    expect(pill.compareDocumentPosition(status) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.queryByText(/retry/i)).toBeNull();
   });
 });

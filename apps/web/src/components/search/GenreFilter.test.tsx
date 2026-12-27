@@ -10,7 +10,7 @@ import { CollectionToggles } from "./CollectionToggles";
 
 function Harness({ collections }: { collections: string[] }) {
   const [draft, setDraft] = useState(() => createSearchDraft({
-    preferred_translation: "CPDV", default_collections: collections, default_quota: 4, last_standard_quota: 4,
+    preferred_translation: "CPDV", default_collections: collections,
   }));
   return (
     <>

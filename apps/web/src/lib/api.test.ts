@@ -150,7 +150,6 @@ describe("streamSearch", () => {
       "jwt-token",
       "grace",
       { collections: ["bible"], translation: "CPDV" },
-      3,
       cb,
       controller.signal,
     );
@@ -164,7 +163,6 @@ describe("streamSearch", () => {
       body: JSON.stringify({
         query: "grace",
         filters: { collections: ["bible"], translation: "CPDV" },
-        quota: 3,
       }),
       signal: controller.signal,
     });
@@ -174,7 +172,7 @@ describe("streamSearch", () => {
     const cb = callbacks();
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 200 })));
 
-    await expect(streamSearch("token", "grace", { collections: ["bible"] }, 3, cb))
+    await expect(streamSearch("token", "grace", { collections: ["bible"] }, cb))
       .rejects.toThrow();
   });
 
@@ -189,7 +187,7 @@ describe("streamSearch", () => {
     const cb = callbacks();
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(body, { status })));
 
-    await search("token", "grace", { collections: ["bible"] }, 3, cb);
+    await search("token", "grace", { collections: ["bible"] }, cb);
 
     expect(cb.onError).toHaveBeenCalledWith(
       "We couldn't complete this search. Try again.",
@@ -216,7 +214,6 @@ describe("streamSearch", () => {
       "token",
       "x".repeat(2990),
       { collections: ["medieval"] },
-      3,
       cb,
     )).resolves.toBeUndefined();
 
@@ -237,7 +234,7 @@ describe("streamSearch", () => {
       },
     )));
 
-    await streamSearch("token", "grace", { collections: ["bible"] }, 3, cb);
+    await streamSearch("token", "grace", { collections: ["bible"] }, cb);
 
     expect(cb.onRateLimit).toHaveBeenCalledWith(7200, "daily");
   });
@@ -249,7 +246,7 @@ describe("streamSearch", () => {
       { status: 429, headers: { "Content-Type": "application/json" } },
     )));
 
-    await streamSearch("token", "grace", { collections: ["bible"] }, 3, cb);
+    await streamSearch("token", "grace", { collections: ["bible"] }, cb);
 
     expect(cb.onRateLimit).toHaveBeenCalledWith(null, "per_minute");
   });
@@ -258,7 +255,7 @@ describe("streamSearch", () => {
     const cb = callbacks();
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new DOMException("Aborted", "AbortError")));
 
-    await expect(streamSearch("token", "grace", { collections: ["bible"] }, 3, cb))
+    await expect(streamSearch("token", "grace", { collections: ["bible"] }, cb))
       .resolves.toBeUndefined();
 
     expect(cb.onError).not.toHaveBeenCalled();
@@ -281,7 +278,6 @@ describe("streamGuestSearch", () => {
       "guest-session-token-with-at-least-32-chars",
       "grace",
       { collections: ["bible"], translation: "CPDV" },
-      3,
       cb,
       controller.signal,
     );
@@ -292,7 +288,6 @@ describe("streamGuestSearch", () => {
       body: JSON.stringify({
         query: "grace",
         filters: { collections: ["bible"], translation: "CPDV" },
-        quota: 3,
         session_token: "guest-session-token-with-at-least-32-chars",
       }),
       signal: controller.signal,
@@ -304,7 +299,7 @@ describe("streamGuestSearch", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 200 })));
 
     await expect(
-      streamGuestSearch("guest-session-token-with-at-least-32-chars", "grace", { collections: ["bible"] }, 3, cb),
+      streamGuestSearch("guest-session-token-with-at-least-32-chars", "grace", { collections: ["bible"] }, cb),
     ).rejects.toThrow();
   });
 
@@ -315,7 +310,7 @@ describe("streamGuestSearch", () => {
       { status: 429, headers: { "Content-Type": "application/json" } },
     )));
 
-    await streamGuestSearch("guest-session-token-with-at-least-32-chars", "grace", { collections: ["bible"] }, 3, cb);
+    await streamGuestSearch("guest-session-token-with-at-least-32-chars", "grace", { collections: ["bible"] }, cb);
 
     expect(cb.onError).toHaveBeenCalledWith("trial_exhausted");
     expect(cb.onRateLimit).not.toHaveBeenCalled();
@@ -331,7 +326,7 @@ describe("streamGuestSearch", () => {
       { status: 429, headers: { "Content-Type": "application/json" } },
     )));
 
-    await streamGuestSearch("guest-session-token-with-at-least-32-chars", "grace", { collections: ["bible"] }, 3, cb);
+    await streamGuestSearch("guest-session-token-with-at-least-32-chars", "grace", { collections: ["bible"] }, cb);
 
     expect(cb.onError).not.toHaveBeenCalled();
     expect(cb.onRateLimit).toHaveBeenCalledWith(null, type);
@@ -344,7 +339,7 @@ describe("streamGuestSearch", () => {
       { status: 429, headers: { "Content-Type": "application/json", "Retry-After": "120" } },
     )));
 
-    await streamGuestSearch("guest-session-token-with-at-least-32-chars", "grace", { collections: ["bible"] }, 3, cb);
+    await streamGuestSearch("guest-session-token-with-at-least-32-chars", "grace", { collections: ["bible"] }, cb);
 
     expect(cb.onRateLimit).toHaveBeenCalledWith(null, "per_minute");
   });
@@ -357,7 +352,6 @@ describe("streamGuestSearch", () => {
       "guest-session-token-with-at-least-32-chars",
       "grace",
       { collections: ["bible"] },
-      3,
       cb,
     )).resolves.toBeUndefined();
 
@@ -384,8 +378,6 @@ describe("claimGuestSession", () => {
     const draft = {
       preferred_translation: "CPDV",
       default_collections: ["bible"],
-      default_quota: 10,
-      last_standard_quota: 5 as const,
     };
     const confirmed = {
       ...draft,
@@ -408,7 +400,8 @@ describe("claimGuestSession", () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
       session_token: "guest-session-token-with-at-least-32-chars",
       saved_chunk_ids: [],
-      preferences: draft,
+      // Two fields an older API still requires; nothing reads them.
+      preferences: { ...draft, default_quota: 3, last_standard_quota: 3 },
     });
   });
 });

@@ -29,8 +29,6 @@ interface CurrentRun {
   readonly runId: number;
   readonly startedAt: number;
   readonly guestSearchNumber: number | undefined;
-  readonly quota: 3 | 4 | 5 | 10;
-  readonly focused: boolean;
   readonly collectionCount: number;
   ended: boolean;
   revealed: boolean;
@@ -59,16 +57,12 @@ export function observeSearchAnalytics(
       runId,
       startedAt: now(),
       guestSearchNumber: audience === "guest" ? options.guestSearchNumber?.() ?? undefined : undefined,
-      quota: request.quota as CurrentRun["quota"],
-      focused: request.quota === 10,
       collectionCount: request.collections.length,
       ended: false,
       revealed: false,
     };
     capture("search_started", {
       audience,
-      quota: run.quota,
-      focused: run.focused,
       collection_count: run.collectionCount,
       collections: request.collections,
       narrowed: Object.keys(request.scopes ?? {}).length > 0,
@@ -104,8 +98,6 @@ export function observeSearchAnalytics(
         run.ended = true;
         capture("search_completed", {
           audience,
-          quota: run.quota,
-          focused: run.focused,
           collection_count: run.collectionCount,
           outcome: transport.outcome,
           result_count: transport.resultCount,

@@ -50,7 +50,7 @@ function freezeRequest(request: SearchRequest): SearchRequest {
     query: request.query.trim(),
     collections: Object.freeze([...request.collections]),
     translation: request.translation,
-    quota: request.quota,
+    ...(request.quota === undefined ? {} : { quota: request.quota }),
     ...(request.scopes ? { scopes: deepFreeze(structuredClone(request.scopes)) } : {}),
   });
 }
@@ -61,9 +61,7 @@ const copyPassage = (passage: Passage): Passage => structuredClone(passage);
 function isValidRequest(request: SearchRequest): boolean {
   return request.query.trim().length > 0
     && request.collections.length > 0
-    && request.translation.length > 0
-    && Number.isInteger(request.quota)
-    && request.quota > 0;
+    && request.translation.length > 0;
 }
 
 export function createSearchExperience(ports: SearchExperiencePorts): SearchExperience {

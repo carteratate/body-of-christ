@@ -12,7 +12,6 @@ const REQUEST: SearchRequest = {
   query: "Why does God allow suffering?",
   collections: ["summa", "catechism"],
   translation: "rsvce",
-  quota: 4,
 };
 
 function fakeExperience(initial: SearchExperienceSnapshot) {
@@ -78,7 +77,7 @@ describe("search funnel events", () => {
 
     expect(events()).toEqual(["search_started", "search_completed", "search_results_revealed"]);
     expect(capture).toHaveBeenNthCalledWith(1, "search_started", {
-      audience: "guest", quota: 4, focused: false, collection_count: 2,
+      audience: "guest", collection_count: 2,
       collections: ["summa", "catechism"], narrowed: false, guest_search_number: 2,
     });
     expect(capture).toHaveBeenNthCalledWith(2, "search_completed", expect.objectContaining({
