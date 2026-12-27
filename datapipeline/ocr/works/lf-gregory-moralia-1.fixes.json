@@ -2746,5 +2746,269 @@
   "find": "come, who for",
   "replace": "come, Who for",
   "why": "the page prints 'come, Who for'; the transcription had 'come, who for'"
+ },
+ {
+  "passage": "0010",
+  "find": "to obey, Examples",
+  "replace": "to obey. Examples",
+  "why": "the page prints 'to obey. Examples'; the transcription had 'to obey, Examples'"
+ },
+ {
+  "passage": "0010",
+  "find": "by law, The",
+  "replace": "by law. The",
+  "why": "the page prints 'by law. The'; the transcription had 'by law, The'"
+ },
+ {
+  "passage": "0018",
+  "find": "had endured, In",
+  "replace": "had endured. In",
+  "why": "the page prints 'had endured. In'; the transcription had 'had endured, In'"
+ },
+ {
+  "passage": "0069",
+  "find": "to deceive, And",
+  "replace": "to deceive. And",
+  "why": "the page prints 'to deceive. And'; the transcription had 'to deceive, And'"
+ },
+ {
+  "passage": "0074",
+  "find": "at eventide, Therefore",
+  "replace": "at eventide. Therefore",
+  "why": "the page prints 'at eventide. Therefore'; the transcription had 'at eventide, Therefore'"
+ },
+ {
+  "passage": "0078",
+  "find": "be damned, Accordingly",
+  "replace": "be damned. Accordingly",
+  "why": "the page prints 'be damned. Accordingly'; the transcription had 'be damned, Accordingly'"
+ },
+ {
+  "passage": "0079",
+  "find": "circuitous motion, Accordingly",
+  "replace": "circuitous motion. Accordingly",
+  "why": "the page prints 'circuitous motion. Accordingly'; the transcription had 'circuitous motion, Accordingly'"
+ },
+ {
+  "passage": "0092",
+  "find": "wickedness aimed, It",
+  "replace": "wickedness aimed. It",
+  "why": "the page prints 'wickedness aimed. It'; the transcription had 'wickedness aimed, It'"
+ },
+ {
+  "passage": "0098",
+  "find": "the blows, It",
+  "replace": "the blows. It",
+  "why": "the page prints 'the blows. It'; the transcription had 'the blows, It'"
+ },
+ {
+  "passage": "0115",
+  "find": "tempting him, He",
+  "replace": "tempting him. He",
+  "why": "the page prints 'tempting him. He'; the transcription had 'tempting him, He'"
+ },
+ {
+  "passage": "0116",
+  "find": "the Cross, He",
+  "replace": "the Cross. He",
+  "why": "the page prints 'the Cross. He'; the transcription had 'the Cross, He'"
+ },
+ {
+  "passage": "0168",
+  "find": "to us, Nor",
+  "replace": "to us. Nor",
+  "why": "the page prints 'to us. Nor'; the transcription had 'to us, Nor'"
+ },
+ {
+  "passage": "0178",
+  "find": "of torment, He",
+  "replace": "of torment. He",
+  "why": "the page prints 'of torment. He'; the transcription had 'of torment, He'"
+ },
+ {
+  "passage": "0182",
+  "find": "his power, And",
+  "replace": "his power. And",
+  "why": "the page prints 'his power. And'; the transcription had 'his power, And'"
+ },
+ {
+  "passage": "0190",
+  "find": "either sort, He",
+  "replace": "either sort. He",
+  "why": "the page prints 'either sort. He'; the transcription had 'either sort, He'"
+ },
+ {
+  "passage": "0197",
+  "find": "their venom, ‘To",
+  "replace": "their venom. ‘To",
+  "why": "the page prints 'their venom. ‘To'; the transcription had 'their venom, ‘To'"
+ },
+ {
+  "passage": "0231",
+  "find": "were possible, But",
+  "replace": "were possible. But",
+  "why": "the page prints 'were possible. But'; the transcription had 'were possible, But'"
+ },
+ {
+  "passage": "0240",
+  "find": "being dragged, And",
+  "replace": "being dragged. And",
+  "why": "the page prints 'being dragged. And'; the transcription had 'being dragged, And'"
+ },
+ {
+  "passage": "0262",
+  "find": "in secret, Thus",
+  "replace": "in secret. Thus",
+  "why": "the page prints 'in secret. Thus'; the transcription had 'in secret, Thus'"
+ },
+ {
+  "passage": "0262",
+  "find": "it not, Why",
+  "replace": "it not. Why",
+  "why": "the page prints 'it not. Why'; the transcription had 'it not, Why'"
+ },
+ {
+  "passage": "0262",
+  "find": "it fast, Whence",
+  "replace": "it fast. Whence",
+  "why": "the page prints 'it fast. Whence'; the transcription had 'it fast, Whence'"
+ },
+ {
+  "passage": "0262",
+  "find": "of praise, Hence",
+  "replace": "of praise. Hence",
+  "why": "the page prints 'of praise. Hence'; the transcription had 'of praise, Hence'"
+ },
+ {
+  "passage": "0300",
+  "find": "earthly desires, For",
+  "replace": "earthly desires. For",
+  "why": "the page prints 'earthly desires. For'; the transcription had 'earthly desires, For'"
+ },
+ {
+  "passage": "0310",
+  "find": "they spake, The",
+  "replace": "they spake. The",
+  "why": "the page prints 'they spake. The'; the transcription had 'they spake, The'"
+ },
+ {
+  "passage": "0311",
+  "find": "they pierce, It",
+  "replace": "they pierce. It",
+  "why": "the page prints 'they pierce. It'; the transcription had 'they pierce, It'"
+ },
+ {
+  "passage": "0325",
+  "find": "of light, Now",
+  "replace": "of light. Now",
+  "why": "the page prints 'of light. Now'; the transcription had 'of light, Now'"
+ },
+ {
+  "passage": "0343",
+  "find": "be detained, He",
+  "replace": "be detained. He",
+  "why": "the page prints 'be detained. He'; the transcription had 'be detained, He'"
+ },
+ {
+  "passage": "0344",
+  "find": "His Son, And",
+  "replace": "His Son. And",
+  "why": "the page prints 'His Son. And'; the transcription had 'His Son, And'"
+ },
+ {
+  "passage": "0447",
+  "find": "of desire, Hence",
+  "replace": "of desire. Hence",
+  "why": "the page prints 'of desire. Hence'; the transcription had 'of desire, Hence'"
+ },
+ {
+  "passage": "0484",
+  "find": "love entire, For",
+  "replace": "love entire. For",
+  "why": "the page prints 'love entire. For'; the transcription had 'love entire, For'"
+ },
+ {
+  "passage": "0502",
+  "find": "sense also, For",
+  "replace": "sense also. For",
+  "why": "the page prints 'sense also. For'; the transcription had 'sense also, For'"
+ },
+ {
+  "passage": "0543",
+  "find": "erring way, Hence",
+  "replace": "erring way. Hence",
+  "why": "the page prints 'erring way. Hence'; the transcription had 'erring way, Hence'"
+ },
+ {
+  "passage": "0647",
+  "find": "to earth, Thus",
+  "replace": "to earth. Thus",
+  "why": "the page prints 'to earth. Thus'; the transcription had 'to earth, Thus'"
+ },
+ {
+  "passage": "0684",
+  "find": "bounteous hand, She",
+  "replace": "bounteous hand. She",
+  "why": "the page prints 'bounteous hand. She'; the transcription had 'bounteous hand, She'"
+ },
+ {
+  "passage": "0684",
+  "find": "to others, ‘She",
+  "replace": "to others. ‘She",
+  "why": "the page prints 'to others. ‘She'; the transcription had 'to others, ‘She'"
+ },
+ {
+  "passage": "0688",
+  "find": "ever thought, He",
+  "replace": "ever thought. He",
+  "why": "the page prints 'ever thought. He'; the transcription had 'ever thought, He'"
+ },
+ {
+  "passage": "0689",
+  "find": "of temptations, He",
+  "replace": "of temptations. He",
+  "why": "the page prints 'of temptations. He'; the transcription had 'of temptations, He'"
+ },
+ {
+  "passage": "0703",
+  "find": "the wound, Hence",
+  "replace": "the wound. Hence",
+  "why": "the page prints 'the wound. Hence'; the transcription had 'the wound, Hence'"
+ },
+ {
+  "passage": "0722",
+  "find": "Prophet Samuel, He",
+  "replace": "Prophet Samuel. He",
+  "why": "the page prints 'Prophet Samuel. He'; the transcription had 'Prophet Samuel, He'"
+ },
+ {
+  "passage": "0725",
+  "find": "inmost parts, He",
+  "replace": "inmost parts. He",
+  "why": "the page prints 'inmost parts. He'; the transcription had 'inmost parts, He'"
+ },
+ {
+  "passage": "0629",
+  "find": "imitate it, And hence",
+  "replace": "imitate it. And hence",
+  "why": "the page prints 'imitate it. And hence'; the transcription had 'imitate it, And hence'"
+ },
+ {
+  "passage": "0220",
+  "find": "perish wherein was born",
+  "replace": "perish wherein I was born",
+  "why": "the page prints 'perish wherein I was born'; the transcription had 'perish wherein was born'"
+ },
+ {
+  "passage": "0641",
+  "find": "that cannot tell",
+  "replace": "that I cannot tell",
+  "why": "the page prints 'that I cannot tell'; the transcription had 'that cannot tell'"
+ },
+ {
+  "passage": "0585",
+  "find": "own rank Hence",
+  "replace": "own rank. Hence",
+  "why": "the page prints 'own rank. Hence'; the transcription had 'own rank Hence'"
  }
 ]
