@@ -691,7 +691,9 @@ def test_bridget_revelations():
     assert sum(para in speakers for para in text.split("\n\n")) == 10
     assert "in its preordained time. — Lib. vi., c. 55." in text
     assert text.count("\n\nOur Father. Hail Mary.") == 15   # one after each prayer on the Passion
-    # The reader is told that these are extracts, and that the prayers are probably not hers.
+    assert {p.chapter_key.split("/", 1)[1] for p in doc.passages if p.note} == {"25"}
+    assert all(p.note == M.BRIDGET_PRAYERS_NOTE for p in doc.passages if p.note)
+    # The reader is told what these extracts are, and that the prayers are probably not hers.
     assert doc.notes == M.BRIDGET_NOTE and doc.translation.startswith("Anonymous translation")
     assert "Digitized" not in text and "Neligan" not in text
     assert not re.search(r"[*†‡|^\"']", text)

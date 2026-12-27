@@ -67,6 +67,8 @@ class Book:
     translation: str = ""     # where the credit line cannot name the translator
     notes: str | None = None   # a fact about the whole document, worded in `card_notes.FACT_NOTES`
     whole: str | None = None   # a pattern no passage may be cut inside
+    # A caution on every passage of one section: (its key, the note in `card_notes.PASSAGE_NOTES`).
+    section_notes: tuple[tuple[str, str], ...] = ()
 
 
 MARMION_LIFE = Book(
@@ -271,8 +273,11 @@ CATHERINE_DIALOGUE = Book(
 # Its preface says how the extracts were chosen. The fifteen prayers ("the Fifteen Oes") are held
 # today to be the work of another hand, in England.
 BRIDGET_NOTE = ("Extracts, chosen from her collected revelations for what they say of the life and "
-                "Passion of Christ and the life of his Mother. The fifteen prayers of the last "
-                "chapter have long gone under her name, but are probably not hers.")
+                "Passion of Christ and the life of his Mother. They are private revelations: the "
+                "Church permits them to be read but does not require anyone to believe them. Where "
+                "no speaker is named, it is usually the Blessed Virgin.")
+BRIDGET_PRAYERS_NOTE = ("The fifteen prayers of this chapter have long gone under the saint's name, but "
+                        "are probably not hers.")
 BRIDGET_REVELATIONS = Book(
     "sadlier-bridget-revelations", "RevelationsOfStBridget", "revelations-of-saint-bridget",
     "Revelations of St. Bridget on the Life and Passion of Our Lord", "Bridget of Sweden", 1373,
@@ -280,7 +285,8 @@ BRIDGET_REVELATIONS = Book(
     "Revelations of St. Bridget, on the Life and Passion of Our Lord, and the Life of His Blessed "
     "Mother, translated from the Latin (New York: D. & J. Sadlier, 1862), Internet Archive scan, "
     "OCR checked against the page images (1.2f)", date_display="by 1373", notes=BRIDGET_NOTE,
-    translation="Anonymous translation (D. & J. Sadlier, 1862)")
+    translation="Anonymous translation (D. & J. Sadlier, 1862)",
+    section_notes=(("25", BRIDGET_PRAYERS_NOTE),))
 
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
                            CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH, FABER_ALL_FOR_JESUS,
@@ -531,7 +537,8 @@ def build_document(book: Book, data: dict | None = None,
                                           None, None, n, len(pieces)),
                 anchor=anchor, chapter_key=chapter_key, chapter_label=label,
                 position=len(passages), unit_label=None,
-                metadata=with_headings({"pages": section.pages}, marks))
+                metadata=with_headings({"pages": section.pages}, marks),
+                note=dict(book.section_notes).get(section.key))
             passages.append(label_passage(
                 passage, section.scans[first] or data["metadata"]["scan_id"]))
     return Document(

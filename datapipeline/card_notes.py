@@ -94,6 +94,10 @@ LATIN_OMITTED = overview(
 # build carries must be here: the check refuses one
 # that is not, so a new note is given its kind before it ships.
 PASSAGE_NOTES: dict[str, Note | None] = {
+    # 5.6c: the prayers on the Passion in St. Bridget's Revelations.
+    "The fifteen prayers of this chapter have long gone under the saint's name, but are "
+    "probably not hers.": caution(
+        "authorship", "Long published under the saint's name, but probably not by her."),
     # 5.6b: Campion's Tenth Reason, one sentence of which Rickaby paraphrased.
     "The translator paraphrases one sentence of this chapter.": caution(
         "wording", "The translator paraphrases one sentence of this chapter."),
@@ -287,12 +291,14 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                  "154 to 167.", "incomplete"),),
     # 5.6c's Revelations of St. Bridget (`ingest.scanned_books.BRIDGET_NOTE`).
     "Extracts, chosen from her collected revelations for what they say of the life and Passion "
-    "of Christ and the life of his Mother. The fifteen prayers of the last chapter have long gone "
-    "under her name, but are probably not hers.": (
+    "of Christ and the life of his Mother. They are private revelations: the Church permits them "
+    "to be read but does not require anyone to believe them. Where no speaker is named, it is "
+    "usually the Blessed Virgin.": (
         overview("Extracts, chosen from her collected revelations for what they say of the life "
-                 "and Passion of Christ and the life of his Mother. The fifteen prayers of the "
-                 "last chapter have long gone under her name, but are probably not hers.",
-                 "incomplete"),),
+                 "and Passion of Christ and the life of his Mother.", "incomplete"),
+        overview("They are private revelations: the Church permits them to be read but does not "
+                 "require anyone to believe them. Where no speaker is named, it is usually the "
+                 "Blessed Virgin.", "authority")),
     "First published in 1877; this is the third edition (1890), to which Patmore added "
     "Amelia and his other poems in the same verse.": (
         overview("First published in 1877; this is the third edition (1890), to which "
@@ -831,6 +837,8 @@ _TRANSLATIONS = {
         "Anonymous translation (Burns, Lambert, and Oates, 1865)",
     "Anonymous translation (Christian Press Association, 1907)":
         "Anonymous translation (Christian Press Association, 1907)",
+    "Anonymous translation (D. & J. Sadlier, 1862)":
+        "Anonymous translation (D. & J. Sadlier, 1862)",
     # The Catena Aurea's Oxford translation names no single translator (5.6b; R6).
     "Oxford translation, edited by John Henry Newman (1842)":
         "Oxford translation, edited by John Henry Newman (1842)",
