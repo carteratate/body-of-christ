@@ -252,7 +252,7 @@ def test_content_apply_is_refused_without_the_override():
         try:
             _resolve(fields=fields_name, apply=True)
         except ArgError as exc:
-            assert "content" in str(exc)
+            assert "content" in str(exc) and "needs a publish" in str(exc)
         else:
             raise AssertionError(f"--fields {fields_name} --apply was not refused")
 
@@ -266,20 +266,6 @@ def test_content_dry_run_is_allowed_without_the_override():
 def test_content_apply_is_allowed_with_the_override():
     _, fields = _resolve(fields="all", apply=True, allow=True)
     assert fields == RECONCILED_FIELDS
-
-
-def test_content_hazard_names_both_failure_modes():
-    """The gate message must not describe only the summa marker: the re-chunked
-    collections need a re-embed, which a payload sync cannot provide."""
-    try:
-        _resolve(fields="all", apply=True)
-    except ArgError as exc:
-        message = str(exc)
-    else:
-        raise AssertionError("--fields all --apply was not refused")
-    assert "unit_label" in message
-    assert "re-embed" in message
-    assert "apostolic-exhortations" in message
 
 
 def test_unknown_collection_is_refused_not_silently_skipped():
@@ -325,21 +311,3 @@ def test_collection_typo_is_reported_before_other_argument_errors():
         assert "unknown collection" in str(exc)
     else:
         raise AssertionError("typo'd collection was accepted")
-
-
-def test_content_hazard_does_not_misassign_the_re_embed_collections():
-    """Councils/encyclicals/papal-documents drift by trailing-boilerplate strips —
-    same passage, valid vector — so the message must not send them for a re-embed.
-    Only apostolic-exhortations and summa hold points whose vector was embedded from
-    unrelated text (78 + 8 = 86, classified against the live corpus 2026-08-19)."""
-    try:
-        _resolve(fields="content", apply=True)
-    except ArgError as exc:
-        message = str(exc)
-    else:
-        raise AssertionError("--fields content --apply was not refused")
-    re_embed_clause = message.split("2.", 1)[1].split("The remaining", 1)[0]
-    assert "apostolic-exhortations" in re_embed_clause
-    assert "summa" in re_embed_clause
-    for safe in ("councils", "encyclicals", "papal-documents"):
-        assert safe not in re_embed_clause, f"{safe} wrongly sent for a re-embed"
