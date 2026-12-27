@@ -436,5 +436,17 @@
   "find": "not by sight. 8. This",
   "replace": "not by sight.\n\n8. This",
   "why": "the scan opens a paragraph here"
+ },
+ {
+  "passage": "0055",
+  "find": "Phoenicians",
+  "replace": "Phenicians",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0050",
+  "find": "have anyhow proved",
+  "replace": "have any how proved",
+  "why": "the scan reads so; a slip of the transcription"
  }
 ]
