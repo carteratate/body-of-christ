@@ -277,6 +277,30 @@ describe("BookmarkCard footnotes (issue #279)", () => {
   });
 });
 
+describe("BookmarkCard Summa role", () => {
+  function renderSumma(content: string, unit_label: string) {
+    renderCard({ ...BOOKMARK, chunk: { content, source: {
+      ...BOOKMARK.chunk.source, collection: "summa", document_title: "Summa Theologiae",
+      reference: "Summa Theologiae I, q. 2, a. 3", unit_label,
+    } } });
+  }
+
+  it("names an objection above its text and in the copied citation", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+    renderSumma("It would seem that God does not exist.", "Objection 1");
+
+    expect(screen.getByText("Objection 1").className).toContain("text-brand-muted");
+    await userEvent.click(screen.getByRole("button", { name: "Copy passage" }));
+    expect(writeText.mock.calls[0][0]).toContain("Summa Theologiae I, q. 2, a. 3, Objection 1");
+  });
+
+  it("adds no caption to an answer that opens with its own name", () => {
+    renderSumma("I answer that, the existence of God can be proved.", "I answer that");
+    expect(screen.queryByText("I answer that")).toBeNull();
+  });
+});
+
 describe("BookmarkCard corpus cleanup fields (2.4b)", () => {
   const source = {
     collection: "church-fathers",
