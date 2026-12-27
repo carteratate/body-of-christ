@@ -12867,5 +12867,27 @@
   "hashed_on": "2026-12-27",
   "role": "vendored-unregistered",
   "note": "Roger Pearse's transcription of Mitchell's S. Ephraim's Prose Refutations (1912, 1921), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/essaysonstudyuse00plutrich/essaysonstudyuse00plutrich_djvu.xml",
+  "sha256": "e0374831ffa1748803a7fe1d9465207ea244f3acb6992256c95d95d551cb245d",
+  "bytes": 3509575,
+  "url": "https://archive.org/download/essaysonstudyuse00plutrich/essaysonstudyuse00plutrich_djvu.xml",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Padelford's Essays on the Study and Use of Poetry, 1902): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-basil/basil_litterature01.htm",
+  "sha256": "367a2bf9665593c74a9a1d937c11a6ffbb42fe9357de94b4ebb7030d5e75c853",
+  "bytes": 55126,
+  "url": "https://www.tertullian.org/fathers/basil_litterature01.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Padelford's Basil, Address to Young Men (1902), public domain: the typed text (ocr/typed.py)"
  }
 ]

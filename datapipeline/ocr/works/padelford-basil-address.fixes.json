@@ -1,0 +1,14 @@
+[
+ {
+  "passage": "0011",
+  "find": "without plan or purpose,",
+  "replace": "without plan or purpose.",
+  "why": "the scan prints the full stop"
+ },
+ {
+  "passage": "0001",
+  "find": "under the sun,'",
+  "replace": "under the sun.'",
+  "why": "the scan prints the full stop"
+ }
+]

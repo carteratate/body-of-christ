@@ -3352,6 +3352,24 @@
   "planned_for": null
  },
  {
+  "work": "Address to Young Men on the Right Use of Greek Literature",
+  "author": "Basil",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/essaysonstudyuse00plutrich/",
+  "document_id": null,
+  "edition": "Essays on the Study and Use of Poetry by Plutarch and Basil the Great, translated from the Greek with an introduction by Frederick Morgan Padelford, Yale Studies in English 15 (New York: Henry Holt and Company, 1902), pp. 97–120; Internet Archive scan essaysonstudyuse00plutrich. Text from Roger Pearse's transcription (tertullian.org, public domain), checked against the scan",
+  "translator": "F. M. Padelford",
+  "first_published": 1902,
+  "source_url": "https://archive.org/details/essaysonstudyuse00plutrich",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by F. M. Padelford (1902)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": "5.6a"
+ },
+ {
   "work": "On Virginity",
   "author": "Ephrem the Syrian",
   "collection": "church-fathers",

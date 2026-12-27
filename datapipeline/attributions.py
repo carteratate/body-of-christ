@@ -270,6 +270,9 @@ for _work_id, _clavis in (("church-fathers/npnf208/vii", "CPG 2839"),
                           (_BASIL_LETTERS, "CPG 2900")):
     DOCUMENTS[_work_id] = {"certainty": "genuine", "clavis": _clavis, "basis": R1_BASIL}
 SILVAS = "A. M. Silvas, Gregory of Nyssa: The Letters (Brill, 2007), Letters 26 to 28"
+# The Address to Young Men (Padelford, 1902).
+DOCUMENTS["church-fathers/essaysonstudyuse00plutrich-address-to-young-men"] = {
+    "certainty": "genuine", "basis": "Quasten, Patrología II (BAC 1978), p. 236"}
 QUASTEN_BASIL_NYSSA = "Quasten, Patrología II (BAC 1978), p. 315"
 _NOT_BASIL = "Transmitted among Basil's letters, but not his."
 _NYSSA = "Transmitted among Basil's letters; scholars now assign it to Gregory of Nyssa."
