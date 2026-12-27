@@ -8,7 +8,9 @@ import asyncio
 
 from unittest.mock import AsyncMock, MagicMock, patch
 
-from app.rag.pipeline import _persist_empty_search, run_search_pipeline
+import pytest
+
+from app.rag.pipeline import run_search_pipeline
 from app.rag.pipelines.runner import PipelineExecutionError
 from app.rag.search_plan import resolve_search_plan
 from app.rag.steps.types import RankedChunk
@@ -134,7 +136,12 @@ async def test_pool_unavailable_still_returns_results():
     assert done["search_id"] is None
 
 
-async def test_hung_persistence_is_bounded_and_results_still_complete():
+@pytest.mark.parametrize("run", [
+    _runner(),
+    _runner(0, outcome="no_candidates", collection_outcomes={"bible": "no_candidates"},
+            delivery_outcome="complete"),
+], ids=["with results", "empty"])
+async def test_hung_persistence_is_bounded_and_the_search_still_completes(run):
     class HangingAcquire:
         async def __aenter__(self):
             await asyncio.Future()
@@ -145,33 +152,11 @@ async def test_hung_persistence_is_bounded_and_results_still_complete():
     pool = MagicMock()
     pool.acquire.return_value = HangingAcquire()
     with patch("app.rag.pipeline._PERSIST_TIMEOUT_SECONDS", 0.01):
-        events = await _events(_runner(), pool)
+        events = await _events(run, pool)
 
     done = next(event for event in events if event["type"] == "done")
     assert done["persisted"] is False
     assert done["search_id"] is None
-
-
-async def test_hung_empty_persistence_is_bounded():
-    pool = MagicMock()
-
-    async def hang(*args, **kwargs):
-        await asyncio.Future()
-
-    pool.execute = hang
-    with patch("app.rag.pipeline.get_pool", return_value=pool), \
-         patch("app.rag.pipeline._PERSIST_TIMEOUT_SECONDS", 0.01):
-        persisted = await _persist_empty_search(
-            search_id="00000000-0000-0000-0000-000000000004",
-            user_id=_USER,
-            query="grace",
-            collections=["bible"],
-            translation="CPDV",
-            quota=3,
-            collection_outcomes={"bible": "no_candidates"},
-        )
-
-    assert persisted is False
 
 
 async def test_slow_runner_emits_heartbeat_before_results():
@@ -195,15 +180,18 @@ async def test_slow_runner_emits_heartbeat_before_results():
 
 
 async def test_empty_search_outcomes_are_saved_for_history():
-    pool = MagicMock()
-    pool.execute = AsyncMock()
+    pool = _pool()
     events = await _events(
         _runner(0, outcome="no_candidates", delivery_outcome="complete",
                 collection_outcomes={"bible": "no_candidates", "catechism": "below_threshold"}),
         pool, collections=["bible", "catechism"])
 
     assert events[-1]["outcome"] == "no_candidates"
-    saved_filters = pool.execute.await_args.args[4]
+    assert events[-1]["persisted"] is True
+    conn = pool.acquire.return_value.__aenter__.return_value
+    assert conn.execute.await_args.args[5] == 0
+    conn.executemany.assert_not_awaited()
+    saved_filters = _saved_filters(pool)
     assert saved_filters["outcome"] == "no_candidates"
     assert saved_filters["collection_outcomes"] == {
         "bible": "no_candidates",
@@ -212,8 +200,7 @@ async def test_empty_search_outcomes_are_saved_for_history():
 
 
 async def test_unexpected_empty_outcome_cannot_break_search_completion():
-    pool = MagicMock()
-    pool.execute = AsyncMock()
+    pool = _pool()
     events = await _events(
         _runner(0, outcome="no_candidates", delivery_outcome="complete",
                 collection_outcomes={"bible": "future_outcome"}),
@@ -222,7 +209,8 @@ async def test_unexpected_empty_outcome_cannot_break_search_completion():
     assert events[-1]["type"] == "done"
     assert events[-1]["outcome"] == "no_candidates"
     assert events[-1]["persisted"] is False
-    pool.execute.assert_not_awaited()
+    conn = pool.acquire.return_value.__aenter__.return_value
+    conn.execute.assert_not_awaited()
 
 
 async def test_empty_degraded_pipeline_emits_error_not_done():

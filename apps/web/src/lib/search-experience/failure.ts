@@ -4,6 +4,7 @@ export function classifySearchErrorCode(message: string): string {
   if (lower.includes("unauthorized") || lower.includes("401") || lower.includes("403")) {
     return "auth_error";
   }
-  if (lower.includes("network") || lower.includes("fetch")) return "network_error";
+  // "Load failed" is Safari's message for a request that never got through.
+  if (lower.includes("network") || lower.includes("fetch") || lower === "load failed") return "network_error";
   return "server_error";
 }

@@ -65,25 +65,6 @@ export function getCollectionMeta(key: string): CollectionMeta | undefined {
     ?? UNRELEASED_COLLECTIONS.find((c) => c.key === canonical);
 }
 
-/**
- * Documents in today's collection vocabulary: until 5.1b.3 rewrites them, documents
- * carry old keys, so the three papal collections arrive as three runs. Sorted as the
- * API orders them (collection, then year with undated last, then title), so a merged
- * collection lists its documents by date.
- */
-export function canonicalDocuments<T extends {
-  readonly collection: string; readonly year: number | null; readonly title: string;
-}>(documents: readonly T[]): T[] {
-  return documents
-    .map((doc) => {
-      const collection = canonicalCollectionKey(doc.collection);
-      return collection === doc.collection ? doc : { ...doc, collection };
-    })
-    .sort((a, b) => a.collection.localeCompare(b.collection)
-      || (a.year ?? Number.MAX_SAFE_INTEGER) - (b.year ?? Number.MAX_SAFE_INTEGER)
-      || a.title.localeCompare(b.title));
-}
-
 export function hexToRgb(hex: string): string {
   if (!hex.startsWith("#") || hex.length < 7) return "196,151,42";
   const r = parseInt(hex.slice(1, 3), 16);

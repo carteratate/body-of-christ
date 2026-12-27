@@ -70,7 +70,7 @@ export function RateLimitModal({ limitType, retryAfter, onDismiss, isGuest = fal
           </p>
         ) : (
           <p className="text-brand-muted text-sm mb-5">
-            Your daily limit of 30 searches has been reached. Resets at midnight.
+            Your daily limit of 30 searches has been reached. Resets at midnight UTC.
           </p>
         )}
 

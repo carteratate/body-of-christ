@@ -1,5 +1,6 @@
 """Tests for the evaluate endpoint models and helpers."""
 from datetime import timedelta
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 from fastapi import HTTPException
@@ -30,7 +31,7 @@ def test_extract_scores_from_clean_json():
     text = '[{"collection":"bible","score":0.9,"explanation":"test"}]'
     result = _extract_scores(text)
     assert len(result) == 1
-    assert result[0]["collection"] == "bible"
+    assert result[0].collection == "bible"
 
 
 def test_extract_scores_from_markdown_fenced():
@@ -42,6 +43,25 @@ def test_extract_scores_from_markdown_fenced():
 def test_extract_scores_raises_on_no_array():
     with pytest.raises(ValueError, match="No JSON array"):
         _extract_scores("No valid JSON here")
+
+
+@pytest.mark.parametrize("answer", [
+    '[{"collection": "bible", "score": null}]',
+    '["bible"]',
+    '[{"collection": "bible", "score": NaN}]',
+], ids=["null", "bare-string", "nan"])
+async def test_a_malformed_score_is_a_failed_evaluation(monkeypatch, answer):
+    from app.models.auth import AuthUser
+    from app.routes import evaluate
+
+    client = MagicMock()
+    client.messages.create = AsyncMock(return_value=MagicMock(content=[MagicMock(text=answer)]))
+    monkeypatch.setattr(evaluate._rerank_mod, "_client", client)
+    monkeypatch.setattr(evaluate, "_check_evaluate_rate_limit", AsyncMock(return_value=1))
+
+    with pytest.raises(HTTPException) as caught:
+        await evaluate.evaluate_collections(EvaluateRequest(query="grace"), AuthUser(user_id="u"))
+    assert caught.value.detail == "Evaluation failed. Please try again."
 
 
 def test_the_prompt_names_the_song_of_songs_by_both_titles():

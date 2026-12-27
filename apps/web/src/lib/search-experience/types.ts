@@ -244,11 +244,10 @@ export type SearchExperiencePorts =
   | GuestSearchExperiencePorts;
 
 export interface GuestContinuitySnapshot {
-  /** Names one guest search across saves, so a browser can keep several. Absent in a
-   *  snapshot saved before guests had three searches. */
-  readonly key?: string;
-  /** When the search was submitted; absent in older snapshots. */
-  readonly startedAt?: number;
+  /** Names one guest search across saves, so a browser can keep several. */
+  readonly key: string;
+  /** When the search was submitted. */
+  readonly startedAt: number;
   /** The guest session that ran it (`guestContinuity.session`); saves for another
    *  session are dropped. */
   readonly session?: string;

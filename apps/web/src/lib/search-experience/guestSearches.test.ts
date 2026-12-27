@@ -191,17 +191,10 @@ describe("guest searches kept in this browser", () => {
     expect(keptKeys()).toEqual([`${PREFIX}new-run`]);
   });
 
-  it("includes a complete search saved before the list existed, and finds it by its derived key", () => {
-    const savedAt = Date.now();
-    sessionStorage.setItem(CURRENT, JSON.stringify({
-      savedAt, query: "legacy", passages: search("x", "doc-legacy").passages, searchId: null,
-      collections: ["bible"], translation: "WEB-C", quota: 3, visibleCollections: ["bible"],
-      outcome: "success", collectionOutcomes: {},
-    }));
-    expect(guestSearchSummaries()).toEqual([{ key: `guest-${savedAt}`, query: "legacy", startedAt: savedAt }]);
-    const found = findGuestSearch(`guest-${savedAt}`);
-    // An explanation that never arrived shows as absent, not as still streaming.
-    expect(found?.passages[0].explanation).toBe("");
+  it("finds a search by its key, showing an explanation that never arrived as absent", () => {
+    saveGuestSearch(search("a", "doc-a"));
+    expect(readGuestSearch()?.passages[0].explanation).toBeNull();
+    expect(findGuestSearch("a")?.passages[0].explanation).toBe("");  // not as still streaming
     expect(findGuestSearch("missing")).toBeNull();
   });
 

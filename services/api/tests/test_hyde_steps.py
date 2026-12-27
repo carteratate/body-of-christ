@@ -93,6 +93,29 @@ async def test_luna_hyde_rejects_truncated_passage():
             await hyde_luna.generate("system", "query", 300)
 
 
+@pytest.mark.parametrize("answer", [
+    luna_completion("An unfinished passage", 1000, 1000, finish_reason="length"),
+    luna_completion("", 1000, 1000),
+], ids=["cut-off", "empty"])
+async def test_an_unusable_luna_answer_still_counts_its_cost(answer):
+    client = MagicMock()
+    client.chat.completions.create = AsyncMock(return_value=answer)
+    tracker = CostTracker()
+
+    with (
+        patch.object(hyde_luna, "_client", client),
+        patch.object(hyde_luna, "_semaphore", asyncio.Semaphore(8)),
+    ):
+        assert await hyde_s25._generate_single(
+            MagicMock(), "system", "query", 300, tracker, passage_provider="luna") is None
+        with patch.object(hyde_s25.settings, "hyde_genre_provider", "luna"):
+            genres = await hyde_s25.choose_bible_hyde_genres("query", MagicMock(), tracker)
+
+    assert genres == hyde_s25._BIBLE_DEFAULT_GENRES
+    cost = tracker.breakdown()
+    assert cost["hyde"] == cost["hyde_genre_select"] > 0
+
+
 async def test_luna_hyde_limits_concurrent_openai_calls():
     active = 0
     peak = 0

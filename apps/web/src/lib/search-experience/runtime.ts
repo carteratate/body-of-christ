@@ -110,10 +110,9 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
     guestVisibleCollections = Object.freeze([
       ...(continuity.visibleCollections ?? continuity.request.collections),
     ]);
-    const startedAt = continuity.startedAt ?? continuity.savedAt;
     guestSearch = {
-      key: continuity.key ?? `guest-${startedAt}`,
-      startedAt,
+      key: continuity.key,
+      startedAt: continuity.startedAt,
       ...(continuity.session ? { session: continuity.session } : {}),
     };
     return {

@@ -9,6 +9,7 @@ it.each([
   ["API error 403", "auth_error"],
   ["Failed to fetch", "network_error"],
   ["NetworkError when attempting to fetch resource.", "network_error"],
+  ["Load failed", "network_error"],
   ["API error 500", "server_error"],
 ])("classifies %j as %s", (message, code) => {
   expect(classifySearchErrorCode(message)).toBe(code);

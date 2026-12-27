@@ -14,10 +14,12 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
+from app.rag import pipeline
 from app.rag.steps import explain, fetch_positions, retrieve_fts, rrf
 from app.rag.steps.rerank_cohere import _as_ranked
 from app.rag.steps.types import ChunkCandidate
 from tests.fake_pool import FakePool
+from tests.helpers import ranked_chunk
 
 
 def _fts_row(**over):
@@ -154,32 +156,31 @@ def test_retrieve_vector_maps_unit_label_from_the_payload():
     assert out["summa"][0].rows[0]["unit_label"] == "Objection 1"
 
 
-# --- final hop: the live SSE stream the user actually sees ---
+# --- final hop: the live SSE stream the user actually sees, and the explanation, the only
+# place attributed prose is generated ---
 
-def test_live_chunk_event_carries_unit_label():
-    """The restore endpoint had a test; the PRIMARY path did not — a mutation that
-    dropped this field from the live stream passed the whole suite."""
-    import inspect
-
-    from app.rag import pipeline
-
-    source = inspect.getsource(pipeline.run_search_pipeline)
-    chunk_event = source[source.index('"type": "chunk"'):source.index('"reranker_score"')]
-    assert '"unit_label": chunk.unit_label' in chunk_event
-
-
-# --- the explanation path: the only place attributed prose is generated ---
-
-def test_explanation_receives_the_unit_label():
+async def test_a_live_search_sends_the_unit_label_to_the_card_and_the_explanation():
     """`retrievals.explanation` is persisted and re-served forever, so an explanation
     written as though an objection were Aquinas' teaching is durable, not transient."""
-    import inspect
+    explained = []
 
-    from app.rag import pipeline
+    async def stream_explanation(*args, **kwargs):
+        explained.append(kwargs["unit_label"])
+        yield "Because."
 
-    source = inspect.getsource(pipeline.run_search_pipeline)
-    call = source[source.index("stream_explanation("):]
-    assert "unit_label=chunk.unit_label" in call[:250]
+    result = MagicMock(
+        chunks=[ranked_chunk(chunk_id="00000000-0000-0000-0000-000000000001",
+                             collection="summa", unit_label="Objection 1")],
+        outcome="success", collection_outcomes={"summa": "results"}, context={}, total_cost=0.0)
+    with patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=result)), \
+         patch("app.rag.pipeline.get_pool", return_value=None), \
+         patch("app.rag.pipeline.stream_explanation", stream_explanation):
+        events = [event async for event in pipeline.run_search_pipeline(
+            query="grace", collections=["summa"], translation="WEB-C", quota=3, user_id=None)]
+
+    [chunk] = [event for event in events if event["type"] == "chunk"]
+    assert chunk["source"]["unit_label"] == "Objection 1"
+    assert explained == ["Objection 1"]
 
 
 def test_explain_prompt_explains_the_inversion_and_the_locator_exception():

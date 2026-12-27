@@ -251,7 +251,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   );
   const compactReference = mobileCitation(collection, document_title, reference, author);
 
-  const { toast, showToast, dismissToast } = useToast();
+  const { toast, showToast } = useToast();
   const { bookmarkIds, setBookmarkForChunk } = useAppContext();
   const guestGate = useGuestGate();
 
@@ -305,7 +305,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   }
 
   // ── Copy action ───────────────────────────────────────────────────────────
-  function handleCopy() {
+  async function handleCopy() {
     // The attributed author, so a copied Pseudo-Justin passage is not credited to Justin.
     // Not when the reference already starts with them (a papal one can: "Pope Leo X — ").
     const citation = includeAuthorInCopy && !primaryReference.startsWith(attribution ?? "")
@@ -315,12 +315,14 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
       collectionLabel: collectionMeta?.label ?? collection,
       card, sourceCredit,
     });
-    navigator.clipboard.writeText(text)
-      .then(() => {
-        trackPassageCopied({ collection, isGuest, example });
-        showToast("Copied");
-      })
-      .catch(() => showToast("Copy failed", "error"));
+    try {
+      // Undefined on an insecure page or in some in-app browsers, which also lands below.
+      await navigator.clipboard.writeText(text);
+      trackPassageCopied({ collection, isGuest, example });
+      showToast("Copied");
+    } catch {
+      showToast("Copy failed", "error");
+    }
   }
 
   // ── Open in Context ───────────────────────────────────────────────────────
@@ -504,12 +506,13 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
             </div>
 
             <div className="flex max-w-full flex-wrap items-center justify-end gap-1.5">
+              {/* A label needs the saved search, so a search that was not saved cannot take one. */}
               {!isGuest && <>
                 <ThemedTooltip label="Tell TheoCorpus this result helped answer your question.">
-                  <button onClick={() => handleFeedback("up")} aria-label="Mark as relevant" disabled={feedbackPending || feedback === "up"} className={`p-1.5 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${feedback === "up" ? "text-brand-accent" : "text-brand-muted hover:text-brand-primary disabled:opacity-50"}`}><ThumbsUp size={15} /></button>
+                  <button onClick={() => handleFeedback("up")} aria-label="Mark as relevant" disabled={!searchId || feedbackPending || feedback === "up"} className={`p-1.5 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${feedback === "up" ? "text-brand-accent" : "text-brand-muted hover:text-brand-primary disabled:opacity-50"}`}><ThumbsUp size={15} /></button>
                 </ThemedTooltip>
                 <ThemedTooltip label="Tell TheoCorpus this result was not useful.">
-                  <button onClick={() => handleFeedback("down")} aria-label="Mark as not relevant" disabled={feedbackPending || feedback === "down"} className={`p-1.5 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${feedback === "down" ? "text-brand-danger" : "text-brand-muted hover:text-brand-primary disabled:opacity-50"}`}><ThumbsDown size={15} /></button>
+                  <button onClick={() => handleFeedback("down")} aria-label="Mark as not relevant" disabled={!searchId || feedbackPending || feedback === "down"} className={`p-1.5 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${feedback === "down" ? "text-brand-danger" : "text-brand-muted hover:text-brand-primary disabled:opacity-50"}`}><ThumbsDown size={15} /></button>
                 </ThemedTooltip>
               </>}
               <div className="relative">
@@ -547,7 +550,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
 
       {toast.visible && typeof document !== "undefined" &&
         ReactDOM.createPortal(
-          <Toast message={toast.message} type={toast.type} onDismiss={dismissToast} />,
+          <Toast message={toast.message} type={toast.type} />,
           document.body
         )}
     </div>

@@ -68,38 +68,15 @@ def test_document_metadata_names_the_access_and_the_source():
     assert resp.source_url == URL
 
 
-def test_without_migration_0041_every_document_reads_as_full():
+@pytest.mark.parametrize("column", ["reader_access", "chunk_count", "metadata"])
+@pytest.mark.parametrize("route", [get_document, get_document_toc])
+def test_a_missing_column_never_opens_a_document(route, column):
+    """Least of all reader_access: a document whose access cannot be read is not served."""
     pool = FakePool()
-    pool.conn.fetchrow.side_effect = [
-        asyncpg.UndefinedColumnError('column d.reader_access does not exist'), _doc_row("full")]
-    with patch("app.routes.documents.get_pool", return_value=pool):
-        resp = asyncio.run(get_document(DOC, user=USER))
-    assert resp.reader_access == "full"
-    first, second = [c.args[0] for c in pool.conn.fetchrow.await_args_list]
-    assert "d.reader_access" in first
-    assert "'full' AS reader_access" in second and "d.chunk_count" in second
-
-
-def test_a_missing_outline_never_switches_off_the_access_check():
-    """Without 0037 the row falls back for the outline only, so an excerpt-only
-    document stays refused."""
-    pool = FakePool()
-    pool.conn.fetchrow.side_effect = [
-        asyncpg.UndefinedColumnError('column d.chunk_count does not exist'), _doc_row("excerpt")]
+    pool.conn.fetchrow.side_effect = asyncpg.UndefinedColumnError(f"column d.{column} does not exist")
     with patch("app.routes.documents.get_pool", return_value=pool):
         with pytest.raises(HTTPException) as caught:
-            asyncio.run(get_document_toc(DOC, user=USER))
-    assert caught.value.status_code == 403
-    second = pool.conn.fetchrow.await_args_list[1].args[0]
-    assert "d.reader_access" in second and "d.chunk_count" not in second
-
-
-def test_an_unrelated_missing_column_is_not_swallowed():
-    pool = FakePool()
-    pool.conn.fetchrow.side_effect = asyncpg.UndefinedColumnError('column d.metadata does not exist')
-    with patch("app.routes.documents.get_pool", return_value=pool):
-        with pytest.raises(HTTPException) as caught:
-            asyncio.run(get_document(DOC, user=USER))
+            asyncio.run(route(DOC, user=USER))
     assert caught.value.status_code == 503
     assert pool.conn.fetchrow.await_count == 1
 
@@ -146,7 +123,7 @@ def test_a_full_document_carries_no_credit():
         "reader_access": "full", "source_url": None, "source_credit": None}
 
 
-def test_document_access_maps_each_id_and_tolerates_a_missing_column():
+def test_document_access_maps_each_id():
     excerpt = uuid.UUID(DOC)
     pool = AsyncMock()
     pool.fetch.return_value = [
@@ -159,9 +136,6 @@ def test_document_access_maps_each_id_and_tolerates_a_missing_column():
     assert access[DOC].source_credit == reader_access.CATECHISM_NOTICE
     assert reader_access.access_fields(access, "unknown-id") == {
         "reader_access": "full", "source_url": None, "source_credit": None}
-
-    pool.fetch.side_effect = asyncpg.UndefinedColumnError("reader_access")
-    assert asyncio.run(reader_access.document_access(pool, [DOC])) == {}
 
 
 def _source(doc_id, title):
@@ -187,14 +161,15 @@ def test_sources_marks_excerpt_documents_from_a_fresh_read_past_the_cache():
     assert pool.conn.fetch.await_count == 3
 
 
-def test_sources_without_migration_0041_reads_as_full():
+def test_the_signed_in_library_still_lists_when_reader_access_cannot_be_read():
+    # The reader refuses an excerpt-only document itself; the public list refuses (503).
     pool = FakePool()
     pool.conn.fetch.side_effect = [[_source("a", "Libertas")],
                                    asyncpg.UndefinedColumnError("reader_access")]
     with (patch("app.routes.sources.get_pool", return_value=pool),
           patch.object(sources, "_sources_cache", None)):
         resp = asyncio.run(sources.get_sources(user=USER))
-    assert resp.sources[0].reader_access == "full"
+    assert [s.id for s in resp.sources] == ["a"]
 
 
 # ── Passage sources: every surface learns which documents are excerpt-only ──────
@@ -295,23 +270,6 @@ def test_reading_progress_filters_excerpt_documents_before_the_limit():
     assert limit == 3
     assert "reader_access <> 'excerpt'" in pool.fetchrow.await_args.args[0]
     assert single.status_code == 404
-
-
-def test_reading_progress_without_migration_0041_lists_everything():
-    from datetime import datetime, timezone
-
-    from app.routes.reading_progress import router
-
-    row = {"document_id": DOC, "chapter_key": "c1", "chapter_label": "C1", "anchor": None,
-           "updated_at": datetime(2026, 10, 16, tzinfo=timezone.utc),
-           "collection": "papal", "document_title": "T", "author": None}
-    pool = AsyncMock()
-    pool.fetch.side_effect = [
-        asyncpg.UndefinedColumnError("column d.reader_access does not exist"), [row]]
-    with patch("app.routes.reading_progress.get_pool", return_value=pool):
-        items = route_client(router).get("/v1/reading-progress").json()["items"]
-    assert [i["document_id"] for i in items] == [DOC]
-    assert "reader_access" not in pool.fetch.await_args_list[1].args[0]
 
 
 def test_a_part_links_to_its_own_page():

@@ -1,7 +1,7 @@
 """Migration 0040 (document_contents) and the contents tree /toc serves from it.
 
-Runs the real /toc route against a throwaway PostgreSQL cluster with 0037 and 0040
-applied. The tree is written the way the datapipeline writes it: pre-order rows,
+Runs the real /toc route against a throwaway PostgreSQL cluster with 0037, 0040
+and 0041 applied. The tree is written the way the datapipeline writes it: pre-order rows,
 replaced whole with the document's chunks.
 """
 
@@ -35,7 +35,8 @@ async def db():
     with local_cluster("tc-contents-") as cluster:
         cluster.sql(CORPUS_SCHEMA)
         cluster.sql("CREATE UNIQUE INDEX ON chunks (document_id, anchor) WHERE anchor IS NOT NULL")
-        cluster.migrate("0037_document_outline.sql", "0040_document_contents.sql")
+        cluster.migrate("0037_document_outline.sql", "0040_document_contents.sql",
+                        "0041_document_reader_access.sql")
         cluster.sql(SEED)
         cluster.sql(f"SELECT refresh_document_outline('{DOC}')")
         async with _routes_on(cluster):
@@ -104,17 +105,6 @@ async def test_a_heading_whose_passage_moved_to_another_chapter_withdraws_the_tr
     db.sql(TREE)
     db.sql(f"UPDATE chunks SET chapter_key = 'q4' WHERE document_id = '{DOC}' AND anchor = 'q1/a2'")
     assert (await get_document_toc(DOC, user=USER)).contents is None
-
-
-async def test_a_database_without_0040_serves_chapters_only():
-    with local_cluster("tc-no-contents-") as cluster:
-        cluster.sql(CORPUS_SCHEMA)
-        cluster.migrate("0037_document_outline.sql")
-        cluster.sql(SEED)
-        async with _routes_on(cluster):
-            toc = await get_document_toc(DOC, user=USER)
-    assert toc.contents is None
-    assert [c.chapter_key for c in toc.chapters] == ["q1", "q2", "q3", "q4"]
 
 
 def _rejects(db, values: str) -> bool:

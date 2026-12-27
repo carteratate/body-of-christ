@@ -387,7 +387,9 @@ function Inner({ docId, isGuest = false }: { docId: string; isGuest?: boolean })
     const element = event.currentTarget;
     if (!replacePendingRef.current && element.scrollHeight - element.scrollTop - element.clientHeight < 600) {
       const last = chapters[chapters.length - 1];
-      if (last?.next_chapter_key && !chapters.some((chapter) => chapter.chapter_key === last.next_chapter_key)) {
+      // A chapter that failed to append waits for its Retry button, not the next scroll.
+      const failed = chapterError?.mode === "append" && chapterError.key === last?.next_chapter_key;
+      if (last?.next_chapter_key && !failed && !chapters.some((chapter) => chapter.chapter_key === last.next_chapter_key)) {
         void loadChapter(last.next_chapter_key, "append");
       }
     }

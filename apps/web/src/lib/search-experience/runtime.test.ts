@@ -867,6 +867,8 @@ describe("search-experience runtime", () => {
       audience: { kind: "guest", async search() {} },
       guestContinuity: {
         restore: () => ({
+          key: "guest-1",
+          startedAt: 1234,
           savedAt: 1234,
           request: REQUEST,
           searchId: "guest-search",

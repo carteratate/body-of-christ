@@ -2,7 +2,6 @@ import logging
 import time
 from typing import Literal, Optional
 
-import asyncpg
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
@@ -30,14 +29,6 @@ _SOURCES_SQL = """
            NULLIF(d.translation, '') AS translation, d.metadata,
            COALESCE(d.chunk_count,
                     (SELECT count(*) FROM chunks c WHERE c.document_id = d.id{visible_c}))::int AS chunk_count
-    FROM documents d WHERE true{visible_d}
-    ORDER BY d.collection, d.year NULLS LAST, d.title
-"""
-# The same on a database without 0037, so the API can deploy before it is applied.
-_PRE_OUTLINE_SOURCES_SQL = """
-    SELECT d.id::text AS id, d.collection, d.title, d.author, d.year,
-           NULLIF(d.translation, '') AS translation, d.metadata,
-           (SELECT count(*) FROM chunks c WHERE c.document_id = d.id{visible_c})::int AS chunk_count
     FROM documents d WHERE true{visible_d}
     ORDER BY d.collection, d.year NULLS LAST, d.title
 """
@@ -172,12 +163,7 @@ async def _excerpt_ids(conn, public: bool) -> set[str]:
     recent = _recent_excerpt_ids(public)
     if recent is not None:
         return recent
-    try:
-        ids = {r["id"] for r in await conn.fetch(_EXCERPT_SQL)}
-    except asyncpg.UndefinedColumnError:
-        if public:  # the public list never guesses reader access
-            raise HTTPException(status_code=503, detail="Service temporarily unavailable")
-        ids = set()  # 0041 not applied: every document reads as full
+    ids = {r["id"] for r in await conn.fetch(_EXCERPT_SQL)}
     if public:
         _public_excerpt_ids, _public_excerpt_ts = ids, time.monotonic()
     return ids
@@ -243,12 +229,7 @@ async def _load_corpus(conn, require_retired: bool = False) -> SourcesResponse:
 
     async def load(schema: corpus_schema.CorpusSchema):
         used.append(schema)
-        try:
-            return await conn.fetch(_visible(_SOURCES_SQL, schema))
-        except asyncpg.UndefinedColumnError as exc:
-            if "chunk_count" not in str(exc):
-                raise
-            return await conn.fetch(_visible(_PRE_OUTLINE_SOURCES_SQL, schema))
+        return await conn.fetch(_visible(_SOURCES_SQL, schema))
 
     rows = await corpus_schema.run_with_fallback(load, conn)
     # Read without the retirement filter (a failed schema probe, or a database before

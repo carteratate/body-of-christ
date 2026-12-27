@@ -363,14 +363,22 @@ async def _run_from_candidates(
     _trace_result_shaping(ranked, deduped, guaranteed, capped, final, quota)
     _trace_display(final)
 
-    total_duration = time.perf_counter() - t_total
+    return _result(config, final, timings, tracker, time.perf_counter() - t_total)
+
+
+def _result(
+    config: PipelineConfig, chunks: list[RankedChunk], timings: list[StepTiming],
+    tracker: CostTracker, total_duration_s: float,
+) -> PipelineResult:
+    """What a live run and a replay report alike, including the rules for whether the run
+    counts as evidence of quality or latency."""
     throttle_wait = rerank_cohere.throttle_wait_seconds()
     degraded = degradation.degradations()
     return PipelineResult(
         pipeline=config.name,
-        chunks=final,
+        chunks=chunks,
         step_timings=timings,
-        total_duration_s=total_duration,
+        total_duration_s=total_duration_s,
         cost_breakdown=tracker.breakdown(),
         total_cost=tracker.total_cost(),
         cost_eligible=tracker.cost_eligible,
@@ -382,7 +390,6 @@ async def _run_from_candidates(
         quality_eligible=not bool(degraded),
         latency_eligible=not bool(degraded) and throttle_wait <= 1.0,
     )
-
 
 
 @stage_trace.guarded
@@ -772,12 +779,7 @@ async def _run(
     context = await _stitching_context(final, _timed_async, _timed_sync)
     _trace_display(final)
 
-
-    total_duration = time.perf_counter() - t_total
-    throttle_wait = rerank_cohere.throttle_wait_seconds()
-    degraded = degradation.degradations()
-    degradation_events = degradation.event_dicts()
-    recovery_events = degradation.recovery_event_dicts()
+    result = _result(config, final, timings, tracker, time.perf_counter() - t_total)
     outcome, collection_outcomes = _classify_outcomes(
         collections=collections,
         pre_enrichment=pre_enrichment,
@@ -785,21 +787,21 @@ async def _run(
         ranked_count=len(ranked),
         ranked_collections={chunk.collection for chunk in ranked},
         final_collections={chunk.collection for chunk in final},
-        events=degradation_events,
+        events=result.degradation_events,
     )
-    if degraded:
+    if result.degradations:
         logger.warning(
             "pipeline_runner: pipeline=%s DEGRADED %s — rerank did not fully run; "
             "this result is not comparable with a healthy one",
-            config.name, degraded,
+            config.name, result.degradations,
         )
     logger.info(
         "pipeline_runner: pipeline=%s mode=%s duration=%.2fs (throttle %.2fs) "
         "cost=$%.6f chunks=%d recoveries=%d degraded=%s",
-        config.name, config.rerank.mode, total_duration, throttle_wait,
-        tracker.total_cost(), len(final), len(recovery_events), bool(degraded),
+        config.name, config.rerank.mode, result.total_duration_s, result.throttle_wait_s,
+        result.total_cost, len(final), len(result.recovery_events), bool(result.degradations),
     )
-    for event in recovery_events:
+    for event in result.recovery_events:
         logger.info(
             "pipeline_recovery: pipeline=%s stage=%s scope=%s reason=%s "
             "action=%s details=%s",
@@ -811,21 +813,8 @@ async def _run(
             event.get("details"),
         )
 
-    return PipelineResult(
-        pipeline=config.name,
-        chunks=final,
-        step_timings=timings,
-        total_duration_s=total_duration,
-        cost_breakdown=tracker.breakdown(),
-        total_cost=tracker.total_cost(),
-        cost_eligible=tracker.cost_eligible,
-        rerank_contract_version=rerank.contract_version(config.rerank),
-        throttle_wait_s=throttle_wait,
-        degradations=degraded,
-        degradation_events=degradation_events,
-        recovery_events=recovery_events,
-        quality_eligible=not bool(degraded),
-        latency_eligible=not bool(degraded) and throttle_wait <= 1.0,
+    return dataclasses.replace(
+        result,
         outcome=outcome,
         collection_outcomes=collection_outcomes,
         context=context,

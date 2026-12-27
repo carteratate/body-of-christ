@@ -21,7 +21,8 @@ SCHEMA = """
         default_quota int DEFAULT 4,
         last_standard_quota int DEFAULT 4,
         theme text DEFAULT 'dark',
-        updated_at timestamptz NOT NULL DEFAULT now()
+        updated_at timestamptz NOT NULL DEFAULT now(),
+        result_card_style text NOT NULL DEFAULT 'tint'
     );
 """
 GUEST_DRAFT = ("CPDV", ["bible"], 10, 3)
@@ -59,7 +60,8 @@ async def test_an_existing_account_keeps_its_saved_settings(cluster):
         ('{user_id}', 'WEB-C', '{{catechism,summa}}', 5, 5, 'light')""")
     row = dict(await _claim(cluster, user_id))
     assert row == {"preferred_translation": "WEB-C", "default_collections": ["catechism", "summa"],
-                   "default_quota": 5, "last_standard_quota": 5, "theme": "light"}
+                   "default_quota": 5, "last_standard_quota": 5, "theme": "light",
+                   "result_card_style": "tint"}
     assert cluster.sql(f"SELECT default_quota FROM user_preferences WHERE user_id = '{user_id}'"
                        ) == [["5"]]
 
