@@ -146,7 +146,7 @@ export function SearchResults({
             Only {deliveredCount} Passages met this search&apos;s relevance and diversity rules. We did not add weaker matches to fill the list.
           </div>
         )}
-      {!loading && submittedQuota === 10 && deliveryOutcome === "minimum_floor"
+      {!loading && (submittedQuota === null || submittedQuota === 10) && deliveryOutcome === "minimum_floor"
         && results.length > 0 && (
           <div role="status" className="rounded-lg border border-brand-accent/50 bg-brand-accent/10 px-4 py-3 text-sm text-brand-primary">
             No Passages met the usual relevance threshold. These are the closest matches we found, so read them with extra care.

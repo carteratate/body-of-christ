@@ -24,7 +24,7 @@ import {
 } from "@/lib/search-draft";
 import { useGuestGate } from "@/components/layout/guestGate";
 import { saveFeedbackContext } from "@/lib/feedbackContext";
-import { trackCollectionToggled, trackQuotaChanged } from "@/lib/analytics";
+import { trackCollectionToggled } from "@/lib/analytics";
 import type { AnimationMilestone } from "@/lib/search-experience/types";
 import { useAuthenticatedSearchRoute } from "@/lib/search-experience/useAuthenticatedSearchRoute";
 import {
@@ -67,15 +67,10 @@ function SearchPageInner({
   const [draft, setDraft] = useState(() => createSearchDraft(
     isGuest
       ? guestPreferences!
-      : preferences ?? {
-          ...DEFAULT_GUEST_SEARCH_PREFERENCES,
-          default_quota: 4,
-          last_standard_quota: 4,
-        },
+      : preferences ?? DEFAULT_GUEST_SEARCH_PREFERENCES,
   ));
   const activeCollections = draft.collections;
   const translation = draft.translation;
-  const quota = draft.quota;
   const [searchValue, setSearchValue] = useState<string>("");
   const [visibleCollections, setVisibleCollections] = useState<string[]>(
     () => [...(restoredGuestSearch?.visibleCollections ?? [])],
@@ -126,7 +121,6 @@ function SearchPageInner({
     token,
     userId,
     searches,
-    quota,
     restoredGuestSearch,
     guestGate,
     pendingHistory: {
@@ -199,7 +193,6 @@ function SearchPageInner({
         query,
         collections: activeCollections,
         translation,
-        quota,
         ...(draft.scopes ? { scopes: draft.scopes } : {}),
       },
     });
@@ -231,8 +224,6 @@ function SearchPageInner({
     trackCollectionToggled({
       collection: c,
       enabled: next.collections.includes(c),
-      focusedEligible: next.focusedEligible,
-      focusedSelected: next.quota === 10,
     });
     saveDefault(next);
     setDraft(next);
@@ -247,20 +238,6 @@ function SearchPageInner({
     if (isGuest) {
       experience.send({ type: "guest-visible-collections-changed", collections: next });
     }
-  }
-
-  function handleQuotaChange(q: number) {
-    if (q !== 3 && q !== 4 && q !== 5 && q !== 10) return;
-    const next = transitionSearchDraft(draft, { type: "quota-selected", quota: q });
-    if (next === draft) return;
-    trackQuotaChanged({
-      from: quota,
-      to: next.quota,
-      focusedEligible: next.focusedEligible,
-      focusedSelected: next.quota === 10,
-    });
-    saveDefault(next);
-    setDraft(next);
   }
 
   // Genre and issuer filters (5.1a) live in the draft only: they are not saved as a
@@ -305,7 +282,6 @@ function SearchPageInner({
           <LoadingAnimation
             key={searchView.animationRunId}
             collections={searchView.submittedCollections.length > 0 ? [...searchView.submittedCollections] : [...activeCollections]}
-            quota={searchView.submittedQuota ?? quota}
             isQueryDone={searchView.queryDone}
             retrievalStarted={searchView.retrievalStarted}
             onFiltersReady={() => sendMilestone("filters-ready")}
@@ -412,8 +388,6 @@ function SearchPageInner({
         onToggleCollection={handleToggleCollection}
         excluded={draft.excluded}
         onScopeEvent={handleScopeEvent}
-        quota={searchView.loading && searchView.submittedQuota !== null ? searchView.submittedQuota : quota}
-        onQuotaChange={handleQuotaChange}
         preferenceSaveStatus={isGuest ? null : preferenceSaveStatus.phase}
         searchValue={searchValue}
         onSearchChange={setSearchValue}

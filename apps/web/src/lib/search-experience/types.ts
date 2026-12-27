@@ -16,7 +16,9 @@ export interface SearchRequest {
   readonly query: string;
   readonly collections: readonly string[];
   readonly translation: string;
-  readonly quota: number;
+  /** Passages per collection, which searches carried until Dec 2026. Only a restored one
+   *  still has it, for its notices; a new search leaves the amount to the site. */
+  readonly quota?: number;
   /** Genre and issuer selections (5.1a); absent when no collection is narrowed. */
   readonly scopes?: Readonly<Record<string, ScopeSelection>>;
 }

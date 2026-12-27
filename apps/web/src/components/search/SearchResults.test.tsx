@@ -88,6 +88,11 @@ describe("focused search result notices", () => {
     expect(screen.queryByText(/closest matches we found/i)).toBeNull();
   });
 
+  it("says so when a search whose amount the site picked holds only the closest matches", () => {
+    renderFocused(3, { submittedQuota: null, deliveryOutcome: "minimum_floor" });
+    expect(screen.getByText(/closest matches we found/i)).toBeTruthy();
+  });
+
   it("keeps standard-quota searches free of focused notices", () => {
     renderFocused(2, { submittedQuota: 5, reportedResultCount: 2, deliveryOutcome: "minimum_floor" });
 

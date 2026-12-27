@@ -3,14 +3,9 @@ import { SCOPE_FACETS, scopeOptions, type ScopeFacet, type ScopeSelection } from
 import { ALL_COLLECTION_KEYS, canonicalCollectionKey } from "./collections";
 
 
-export type StandardQuota = 3 | 4 | 5;
-export type SearchQuota = StandardQuota | 10;
-
 export interface SearchDraftInitial {
   readonly preferred_translation?: unknown;
   readonly default_collections?: unknown;
-  readonly default_quota?: unknown;
-  readonly last_standard_quota?: unknown;
 }
 
 /** The values of one collection the user turned off, per facet (5.1a; documents, the
@@ -20,9 +15,6 @@ export type ScopeExclusions = Readonly<Record<ScopeFacet, readonly string[]>>;
 export interface SearchDraft {
   readonly collections: readonly string[];
   readonly translation: string;
-  readonly quota: SearchQuota;
-  readonly lastStandardQuota: StandardQuota;
-  readonly focusedEligible: boolean;
   readonly preferences: SearchPreferenceDraft | null;
   /** Only selected collections the user narrowed; a genre selection is never a collection. */
   readonly excluded: Readonly<Record<string, ScopeExclusions>>;
@@ -32,7 +24,6 @@ export interface SearchDraft {
 
 export type SearchDraftEvent =
   | { readonly type: "collection-toggled"; readonly collection: string }
-  | { readonly type: "quota-selected"; readonly quota: SearchQuota }
   | { readonly type: "genre-toggled"; readonly collection: string; readonly genre: string }
   | { readonly type: "issuer-toggled"; readonly collection: string; readonly issuer: string }
   | { readonly type: "document-toggled"; readonly collection: string; readonly document: string }
@@ -53,19 +44,12 @@ const OLD_TRANSLATION_ALIASES = new Set<unknown>(["CPDV", "douay-rheims"]);
 export function canonicalTranslation(value: unknown): string | null {
   return value === BIBLE_TRANSLATION || OLD_TRANSLATION_ALIASES.has(value) ? BIBLE_TRANSLATION : null;
 }
-const STANDARD_QUOTAS = new Set<unknown>([3, 4, 5]);
 
 export const DEFAULT_GUEST_SEARCH_PREFERENCES: SearchPreferenceDraft = {
   preferred_translation: BIBLE_TRANSLATION,
   // A first search covers every collection (Carter, 17 Dec 2026).
   default_collections: [...ALL_COLLECTION_KEYS],
-  default_quota: 3,
-  last_standard_quota: 3,
 };
-
-function isStandardQuota(value: unknown): value is StandardQuota {
-  return STANDARD_QUOTAS.has(value);
-}
 
 /** Saved collections in today's vocabulary: an old key (a preference or a guest's draft
  * from before 5.1b.2) becomes its new one, whole, and the debounced save stores it. */
@@ -105,17 +89,12 @@ function requestScopes(
 function buildSearchDraft(
   collections: readonly string[],
   translation: string,
-  quota: SearchQuota,
-  lastStandardQuota: StandardQuota,
   excludedValues: Readonly<Record<string, ScopeExclusions>> = NO_EXCLUSIONS,
 ): SearchDraft {
   const collectionSnapshot = Object.freeze([...collections]);
-  const focusedEligible = collectionSnapshot.length === 1;
   const preferences = collectionSnapshot.length === 0 ? null : Object.freeze({
     preferred_translation: translation,
     default_collections: [...collectionSnapshot],
-    default_quota: quota,
-    last_standard_quota: lastStandardQuota,
   });
   // A collection that is no longer selected keeps no hidden filter.
   const excluded = Object.freeze(Object.fromEntries(
@@ -130,9 +109,6 @@ function buildSearchDraft(
   return Object.freeze({
     collections: collectionSnapshot,
     translation,
-    quota,
-    lastStandardQuota,
-    focusedEligible,
     preferences,
     excluded,
     scopes: scopes && Object.freeze(scopes),
@@ -144,7 +120,7 @@ function withExclusions(draft: SearchDraft, collection: string, facet: ScopeFace
   const sameSet = off.length === current[facet].length && off.every((value) => current[facet].includes(value));
   if (sameSet) return draft;
   return buildSearchDraft(
-    draft.collections, draft.translation, draft.quota, draft.lastStandardQuota,
+    draft.collections, draft.translation,
     { ...draft.excluded, [collection]: { ...current, [facet]: off } },
   );
 }
@@ -178,19 +154,7 @@ function transitionScope(
 export function createSearchDraft(initial: SearchDraftInitial): SearchDraft {
   const collections = normalizeCollections(initial.default_collections);
   const translation = canonicalTranslation(initial.preferred_translation) ?? BIBLE_TRANSLATION;
-  let lastStandardQuota = isStandardQuota(initial.last_standard_quota)
-    ? initial.last_standard_quota
-    : isStandardQuota(initial.default_quota) ? initial.default_quota : 3;
-  let quota: SearchQuota;
-  if (initial.default_quota === 10 && collections.length === 1) {
-    quota = 10;
-  } else if (isStandardQuota(initial.default_quota)) {
-    quota = initial.default_quota;
-    lastStandardQuota = quota;
-  } else {
-    quota = lastStandardQuota;
-  }
-  return buildSearchDraft(collections, translation, quota, lastStandardQuota);
+  return buildSearchDraft(collections, translation);
 }
 
 export function transitionSearchDraft(draft: SearchDraft, event: SearchDraftEvent): SearchDraft {
@@ -207,30 +171,15 @@ export function transitionSearchDraft(draft: SearchDraft, event: SearchDraftEven
       return transitionScope(draft, event.collection, event.facet, { all: true });
     case "scopes-cleared":
       // New Search starts over: the filter is hidden behind the caret, so it must not
-      // carry into the next question unseen. Collections, quota and translation stay.
+      // carry into the next question unseen. Collections and translation stay.
       return draft.scopes === undefined
         ? draft
-        : buildSearchDraft(draft.collections, draft.translation, draft.quota, draft.lastStandardQuota);
+        : buildSearchDraft(draft.collections, draft.translation);
   }
 
-  if (event.type === "collection-toggled") {
-    if (!ALL_COLLECTION_KEYS.includes(event.collection)) return draft;
-    const collections = draft.collections.includes(event.collection)
-      ? draft.collections.filter((collection) => collection !== event.collection)
-      : [...draft.collections, event.collection];
-    const quota = draft.quota === 10 && collections.length !== 1
-      ? draft.lastStandardQuota
-      : draft.quota;
-    return buildSearchDraft(
-      collections, draft.translation, quota, draft.lastStandardQuota, draft.excluded);
-  }
-
-  if (event.quota === 10) {
-    if (!draft.focusedEligible || draft.quota === 10) return draft;
-    return buildSearchDraft(
-      draft.collections, draft.translation, 10, draft.lastStandardQuota, draft.excluded);
-  }
-  if (draft.quota === event.quota && draft.lastStandardQuota === event.quota) return draft;
-  return buildSearchDraft(
-    draft.collections, draft.translation, event.quota, event.quota, draft.excluded);
+  if (!ALL_COLLECTION_KEYS.includes(event.collection)) return draft;
+  const collections = draft.collections.includes(event.collection)
+    ? draft.collections.filter((collection) => collection !== event.collection)
+    : [...draft.collections, event.collection];
+  return buildSearchDraft(collections, draft.translation, draft.excluded);
 }

@@ -3,10 +3,9 @@ import { describe, expect, it, vi } from "vitest";
 import { deferred } from "@/test/deferred";
 import { createPreferenceWriter } from "./preference-writer";
 import type { Preferences } from "./api";
-import type { SearchQuota } from "./search-draft";
 
 
-function preferences(quota: SearchQuota): Preferences {
+function preferences(quota: number): Preferences {
   return {
     preferred_translation: "CPDV",
     default_collections: ["bible"],

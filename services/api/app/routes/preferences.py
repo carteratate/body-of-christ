@@ -61,12 +61,18 @@ def _merge_preferences(body: PreferencesUpdate, current_row: Mapping[str, Any] |
         current = PreferencesResponse.from_stored(current_row).model_dump()
     else:
         current = dict(current_row)
+    collections = (body.default_collections if body.default_collections is not None
+                   else list(current["default_collections"]))
+    quota = body.default_quota if body.default_quota is not None else current["default_quota"]
+    if body.default_quota is None and quota == 10 and len(collections) != 1:
+        # The web no longer sends a quota: a stored 10 must not refuse a wider choice.
+        quota = current["last_standard_quota"]
     try:
         return PreferencesResponse(
             # The one valid value, so a stored old label is replaced on any write.
             preferred_translation=BIBLE_TRANSLATION,
-            default_collections=(body.default_collections if body.default_collections is not None else list(current["default_collections"])),
-            default_quota=(body.default_quota if body.default_quota is not None else current["default_quota"]),
+            default_collections=collections,
+            default_quota=quota,
             last_standard_quota=(body.last_standard_quota if body.last_standard_quota is not None else current["last_standard_quota"]),
             theme=(body.theme if body.theme is not None else current["theme"]),
             result_card_style=(body.result_card_style if body.result_card_style is not None

@@ -49,7 +49,6 @@ const navigationMocks = vi.hoisted(() => ({ replace: vi.fn(), push: vi.fn() }));
 const animationMocks = vi.hoisted(() => ({ onFiltersReady: null as null | (() => void) }));
 const analyticsMocks = vi.hoisted(() => ({
   collectionToggled: vi.fn(),
-  quotaChanged: vi.fn(),
 }));
 const guestGateMocks = vi.hoisted(() => ({
   searchCount: 0,
@@ -110,7 +109,6 @@ vi.mock("@/components/layout/guestGate", () => ({
 vi.mock("@/lib/analytics", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/analytics")>(),
   trackCollectionToggled: analyticsMocks.collectionToggled,
-  trackQuotaChanged: analyticsMocks.quotaChanged,
 }));
 
 vi.mock("@/lib/api", async (importOriginal) => {
@@ -125,16 +123,14 @@ vi.mock("@/lib/api", async (importOriginal) => {
 });
 
 vi.mock("./BottomBar", () => ({
-  BottomBar: ({ isSearchActive, activeCollections, submittedCollections, quota, searchValue, onSearchChange, onSearch, onToggleCollection, onQuotaChange, onToggleVisible }: {
+  BottomBar: ({ isSearchActive, activeCollections, submittedCollections, searchValue, onSearchChange, onSearch, onToggleCollection, onToggleVisible }: {
     isSearchActive: boolean;
     activeCollections: string[];
     submittedCollections: string[];
-    quota: number;
     searchValue: string;
     onSearchChange: (value: string) => void;
     onSearch: () => void;
     onToggleCollection: (collection: string) => void;
-    onQuotaChange: (quota: number) => void;
     onToggleVisible: (collection: string) => void;
   }) => (
     <div
@@ -142,13 +138,10 @@ vi.mock("./BottomBar", () => ({
       data-active={String(isSearchActive)}
       data-collections={activeCollections.join(",")}
       data-filter-collections={submittedCollections.join(",")}
-      data-quota={String(quota)}
     >
       <input aria-label="Search passages" value={searchValue} onChange={(event) => onSearchChange(event.target.value)} />
       <button onClick={onSearch}>Search</button>
       <button onClick={() => onToggleCollection("catechism")}>Toggle Catechism source</button>
-      <button onClick={() => onQuotaChange(5)}>Select five passages</button>
-      <button onClick={() => onQuotaChange(10)}>Select ten passages</button>
       <button onClick={() => onToggleVisible("bible")}>Toggle Bible visibility</button>
     </div>
   ),
@@ -247,7 +240,7 @@ afterEach(() => {
   apiMocks.getSearchResults.mockReset();
   apiMocks.streamGuestSearch.mockReset();
   apiMocks.streamSearch.mockReset();
-  apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _quota, callbacks) => {
+  apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, callbacks) => {
     callbacks.onDone("22222222-2222-4222-8222-222222222222", 1, "success", { bible: "results" }, true);
   });
   testState.params = "restore=11111111-1111-4111-8111-111111111111";
@@ -372,74 +365,19 @@ describe("SearchPage restore lifecycle", () => {
     expect(apiMocks.updatePreferences).not.toHaveBeenCalled();
   });
 
-  it("records focused eligibility and selection without query text", () => {
+  it("reports a collection change without query text", () => {
     testState.params = "";
-    testState.preferences = {
-      default_collections: ["bible"],
-      preferred_translation: "CPDV",
-      default_quota: 5,
-      last_standard_quota: 5,
-      theme: "dark",
-    };
     render(<SearchPage />);
-
-    fireEvent.click(screen.getByText("Select ten passages"));
-
-    expect(analyticsMocks.quotaChanged).toHaveBeenCalledWith({
-      from: 5,
-      to: 10,
-      focusedEligible: true,
-      focusedSelected: true,
-    });
-  });
-
-  it("restores the standard quota when a second collection is selected", () => {
-    testState.params = "";
-    testState.preferences = {
-      default_collections: ["bible"],
-      preferred_translation: "CPDV",
-      default_quota: 10,
-      last_standard_quota: 5,
-      theme: "dark",
-    };
-    render(<SearchPage />);
-
     fireEvent.click(screen.getByText("Toggle Catechism source"));
-
-    expect(screen.getByTestId("bottom-bar").dataset.quota).toBe("5");
-    expect(analyticsMocks.collectionToggled).toHaveBeenCalledWith({
-      collection: "catechism",
-      enabled: true,
-      focusedEligible: false,
-      focusedSelected: false,
-    });
+    expect(analyticsMocks.collectionToggled).toHaveBeenCalledWith({ collection: "catechism", enabled: true });
   });
 
-  it("restores a valid focused preference into a new authenticated search", () => {
-    testState.params = "";
-    testState.preferences = {
-      default_collections: ["bible"],
-      preferred_translation: "CPDV",
-      default_quota: 10,
-      last_standard_quota: 5,
-      theme: "dark",
-    };
-
-    render(<SearchPage />);
-
-    expect(screen.getByTestId("bottom-bar").dataset.quota).toBe("10");
-  });
-
-  it("lets a guest use the same quota workflow and saves the guest draft", async () => {
+  it("saves a guest's collections to the guest draft", async () => {
     testState.params = "";
     render(<SearchPage isGuest />);
-
-    fireEvent.click(screen.getByText("Select five passages"));
-
-    expect(screen.getByTestId("bottom-bar").dataset.quota).toBe("5");
-    await waitFor(() => expect(trialMocks.savePreferenceDraft).toHaveBeenCalledWith(
-      expect.objectContaining({ default_quota: 5, last_standard_quota: 5 }),
-    ));
+    fireEvent.click(screen.getByText("Toggle Catechism source"));
+    await waitFor(() => expect(trialMocks.savePreferenceDraft).toHaveBeenCalledOnce());
+    expect(trialMocks.savePreferenceDraft.mock.calls[0][0]).not.toHaveProperty("default_quota");
   });
 
   it("keeps immediate preference writes active after Strict Mode effect replay", async () => {
@@ -452,8 +390,6 @@ describe("SearchPage restore lifecycle", () => {
     await waitFor(() => expect(apiMocks.updatePreferences).toHaveBeenCalledOnce());
     expect(apiMocks.updatePreferences.mock.calls[0][1]).toEqual(expect.objectContaining({
       default_collections: ["bible", "catechism"],
-      default_quota: 4,
-      last_standard_quota: 4,
     }));
   });
 
@@ -693,7 +629,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   it("ignores a filters-ready milestone from a replaced animation", async () => {
     testState.params = "";
     const streamCallbacks: SearchStreamCallbacks[] = [];
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _quota, callbacks) => {
+    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, callbacks) => {
       streamCallbacks.push(callbacks);
     });
     render(<SearchPage />);
@@ -717,7 +653,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   it("clears the authenticated pending History entry when a search fails", async () => {
     testState.params = "";
     let streamCallbacks!: SearchStreamCallbacks;
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _quota, callbacks) => {
+    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, callbacks) => {
       streamCallbacks = callbacks;
     });
     render(<SearchPage />);
@@ -739,7 +675,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   it("retries the frozen authenticated request with the current access token", async () => {
     testState.params = "";
     const streamCallbacks: SearchStreamCallbacks[] = [];
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _quota, callbacks) => {
+    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, callbacks) => {
       streamCallbacks.push(callbacks);
     });
     const view = render(<SearchPage />);
@@ -755,18 +691,17 @@ describe("SearchPage animation-gated stream reveal", () => {
     fireEvent.click(screen.getByRole("button", { name: "Retry search" }));
 
     await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledTimes(2));
-    expect(apiMocks.streamSearch.mock.calls[1].slice(0, 4)).toEqual([
+    expect(apiMocks.streamSearch.mock.calls[1].slice(0, 3)).toEqual([
       "rotated-token",
       "original query",
       { collections: ["bible"], translation: "WEB-C" },
-      4,
     ]);
   });
 
   it("aborts and clears the owning authenticated run when identity changes", async () => {
     testState.params = "";
     let streamSignal!: AbortSignal;
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _quota, _callbacks, signal) => {
+    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _callbacks, signal) => {
       streamSignal = signal!;
     });
     const view = render(<SearchPage />);
@@ -787,7 +722,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   it("cancels the authenticated runtime before starting a saved-search restore", async () => {
     testState.params = "";
     let streamSignal!: AbortSignal;
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _quota, _callbacks, signal) => {
+    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _callbacks, signal) => {
       streamSignal = signal!;
     });
     const view = render(<SearchPage />);
@@ -808,7 +743,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   it("clears a rate-limited authenticated run before presenting the modal", async () => {
     testState.params = "";
     let streamCallbacks!: SearchStreamCallbacks;
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _quota, callbacks) => {
+    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, callbacks) => {
       streamCallbacks = callbacks;
     });
     render(<SearchPage />);
@@ -826,7 +761,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   it("clears pending History before refreshing and activates the persisted search", async () => {
     testState.params = "";
     let streamCallbacks!: SearchStreamCallbacks;
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _quota, callbacks) => {
+    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, callbacks) => {
       streamCallbacks = callbacks;
     });
     render(<SearchPage />);
@@ -852,7 +787,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     window.history.replaceState({ __NA: true, tree: "search-tree" }, "", "/search?restore=11111111-1111-4111-8111-111111111111");
     apiMocks.getSearchResults.mockResolvedValue(restored("Older search"));
     let streamCallbacks!: SearchStreamCallbacks;
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _quota, callbacks) => {
+    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, callbacks) => {
       streamCallbacks = callbacks;
     });
     render(<SearchPage />);
@@ -872,7 +807,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     testState.params = "";
     testState.slot = { current: null, token: null };
     window.history.replaceState(null, "", "/search");
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _quota, callbacks) => {
+    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, callbacks) => {
       callbacks.onDone("persisted-search", 0, "no_candidates", {}, true);
     });
     const view = render(<SearchPage />);
@@ -938,7 +873,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     window.history.replaceState(null, "", "/search");
     const replaceState = vi.spyOn(window.history, "replaceState");
     let streamCallbacks!: SearchStreamCallbacks;
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _quota, callbacks) => {
+    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, callbacks) => {
       streamCallbacks = callbacks;
     });
     render(<SearchPage />);
@@ -954,7 +889,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     window.history.replaceState(null, "", "/search");
     let streamCallbacks!: SearchStreamCallbacks;
     let streamSignal!: AbortSignal;
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _quota, callbacks, signal) => {
+    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, callbacks, signal) => {
       streamCallbacks = callbacks;
       streamSignal = signal!;
     });
@@ -998,7 +933,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   it("cancels the owning run and creates a fresh placeholder on New Search", async () => {
     testState.params = "";
     let streamSignal!: AbortSignal;
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _quota, _callbacks, signal) => {
+    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _callbacks, signal) => {
       streamSignal = signal!;
     });
     const view = render(<SearchPage />);
@@ -1021,7 +956,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   it("clears the owning pending entry when the page is disposed", async () => {
     testState.params = "";
     let streamSignal!: AbortSignal;
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _quota, _callbacks, signal) => {
+    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _callbacks, signal) => {
       streamSignal = signal!;
     });
     const view = render(<SearchPage />);
@@ -1062,7 +997,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   it("buffers fast authenticated completion until reveal and keeps the overlay through its fade", async () => {
     testState.params = "";
     let streamCallbacks!: SearchStreamCallbacks;
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _quota, callbacks) => {
+    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, callbacks) => {
       streamCallbacks = callbacks;
       callbacks.onChunk(streamedPassage);
       callbacks.onExplanationDelta(streamedPassage.chunk_id, "Before reveal.");
@@ -1088,7 +1023,7 @@ describe("SearchPage animation-gated stream reveal", () => {
 
   it("keeps unpersisted authenticated Passages usable with the History warning", async () => {
     testState.params = "";
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _quota, callbacks) => {
+    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, callbacks) => {
       callbacks.onChunk(streamedPassage);
       callbacks.onDone(null, 1, "degraded", { bible: "results_degraded" }, false);
     });
@@ -1105,7 +1040,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   it("buffers guest results-ready output until reveal and keeps the overlay through its fade", async () => {
     asGuest();
     let streamCallbacks!: SearchStreamCallbacks;
-    apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _quota, callbacks) => {
+    apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, callbacks) => {
       streamCallbacks = callbacks;
       callbacks.onChunk(streamedPassage);
       callbacks.onExplanationDelta(streamedPassage.chunk_id, "Before reveal.");
@@ -1137,7 +1072,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   it("keeps revealed guest Passages when final completion fails", async () => {
     asGuest();
     let streamCallbacks!: SearchStreamCallbacks;
-    apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _quota, callbacks) => {
+    apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, callbacks) => {
       streamCallbacks = callbacks;
       callbacks.onChunk(streamedPassage);
       callbacks.onResultsReady?.(1);
@@ -1159,7 +1094,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   it("keeps revealed guest Passages visible under a late rate-limit modal", async () => {
     asGuest();
     let streamCallbacks!: SearchStreamCallbacks;
-    apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _quota, callbacks) => {
+    apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, callbacks) => {
       streamCallbacks = callbacks;
       callbacks.onChunk(streamedPassage);
       callbacks.onResultsReady?.(1);
@@ -1178,21 +1113,20 @@ describe("SearchPage animation-gated stream reveal", () => {
   it("records one guest trial use at results readiness and not again at done", async () => {
     asGuest();
     let streamCallbacks!: SearchStreamCallbacks;
-    apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _quota, callbacks) => {
+    apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, callbacks) => {
       streamCallbacks = callbacks;
     });
     render(<SearchPage isGuest />);
 
     submitSearch("grace");
     await waitFor(() => expect(apiMocks.streamGuestSearch).toHaveBeenCalledOnce());
-    expect(apiMocks.streamGuestSearch.mock.calls[0].slice(0, 4)).toEqual([
+    expect(apiMocks.streamGuestSearch.mock.calls[0].slice(0, 3)).toEqual([
       "guest-session-token-with-at-least-32-chars",
       "grace",
       {
         collections: ["bible", "catechism", "church-fathers", "summa", "councils", "papal"],
         translation: "WEB-C",
       },
-      3,
     ]);
 
     act(() => streamCallbacks.onResultsReady?.(1));
@@ -1204,7 +1138,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   it("opens signup when the server reports an exhausted guest trial", async () => {
     asGuest();
     let streamCallbacks!: SearchStreamCallbacks;
-    apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _quota, callbacks) => {
+    apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, callbacks) => {
       streamCallbacks = callbacks;
     });
     render(<SearchPage isGuest />);
@@ -1231,7 +1165,7 @@ describe("SearchPage animation-gated stream reveal", () => {
 
   it("keeps revealed guest results when a later submit reaches the local trial limit", async () => {
     asGuest();
-    apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _quota, callbacks) => {
+    apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, callbacks) => {
       callbacks.onChunk(streamedPassage);
       callbacks.onResultsReady?.(1);
     });
@@ -1253,7 +1187,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   it("retries the frozen guest request after a rate limit", async () => {
     asGuest();
     const callbacks: SearchStreamCallbacks[] = [];
-    apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _quota, streamCallbacks) => {
+    apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, streamCallbacks) => {
       callbacks.push(streamCallbacks);
     });
     render(<SearchPage isGuest />);
@@ -1271,7 +1205,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   it("aborts the guest stream when the page is disposed", async () => {
     asGuest();
     let signal!: AbortSignal;
-    apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _quota, _callbacks, streamSignal) => {
+    apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _callbacks, streamSignal) => {
       signal = streamSignal!;
     });
     const view = render(<SearchPage isGuest />);
@@ -1315,7 +1249,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   it("keeps each shown guest search in this browser and opens an earlier one without searching", async () => {
     asGuest();
     let streamCallbacks!: SearchStreamCallbacks;
-    apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _quota, callbacks) => {
+    apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, callbacks) => {
       streamCallbacks = callbacks;
       callbacks.onChunk(streamedPassage);
       callbacks.onResultsReady?.(1, 2);

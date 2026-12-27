@@ -39,7 +39,8 @@ class SearchFilters(BaseModel):
 class SearchRequest(BaseModel):
     query: str = Field(..., min_length=1, max_length=1000)
     filters: SearchFilters
-    quota: SearchQuota = 4
+    # None: the site picks how many passages to show. Pages loaded before Dec 2026 send one.
+    quota: SearchQuota | None = None
 
 
 class PassageSource(BaseModel):

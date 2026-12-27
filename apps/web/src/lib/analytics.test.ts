@@ -34,22 +34,20 @@ describe("event properties", () => {
   it("drops every property an event does not declare", () => {
     expect(sanitizeEventProperties("search_started", {
       audience: "guest",
-      quota: 5,
+      narrowed: true,
       query: "is despair a sin",
       query_text: "is despair a sin",
       email: "someone@example.com",
       token: "secret",
       document_id: "3f2b8c1e-1d2a-4c5b-9e8f-0a1b2c3d4e5f",
       $current_url: "https://theo-corpus.com/search?q=private",
-    })).toEqual({ audience: "guest", quota: 5 });
+    })).toEqual({ audience: "guest", narrowed: true });
   });
 
   it("drops values outside their closed set", () => {
     expect(sanitizeEventProperties("search_completed", {
       audience: "admin",
       outcome: "Why does God allow suffering?",
-      quota: 7,
-      focused: "yes",
       result_count: -1,
     })).toEqual({});
   });

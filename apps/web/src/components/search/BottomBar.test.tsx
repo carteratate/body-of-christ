@@ -5,13 +5,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { BottomBar } from "./BottomBar";
 
-function renderBar(activeCollections: string[], preferenceSaveStatus: "saved" | null = null) {
+function renderBar(activeCollections: string[], preferenceSaveStatus: "saved" | "failed" | null = null) {
   return render(
     <BottomBar
       activeCollections={activeCollections}
       onToggleCollection={vi.fn()}
-      quota={3}
-      onQuotaChange={vi.fn()}
       preferenceSaveStatus={preferenceSaveStatus}
       searchValue=""
       onSearchChange={vi.fn()}
@@ -35,34 +33,27 @@ describe("BottomBar layout", () => {
     expect(pills.className).toContain("max-md:justify-center");
   });
 
-  it("on phones only, draws the top edge's rule between pills, selector and search box", () => {
-    const { container } = renderBar(["bible"]);
-    const bar = container.firstElementChild as HTMLElement;
-    const rules = [...bar.querySelectorAll('[aria-hidden="true"]')]
-      .filter((element) => element.classList.contains("-mx-4"));
-
-    expect(rules).toHaveLength(2);
-    // Laptops keep today's single row: the rules exist only below the md breakpoint.
-    for (const rule of rules) expect(rule.classList).toContain("md:hidden");
-
-    const [first, second] = rules;
-    const selectorColumn = screen.getByRole("group", { name: "Results per source" }).closest(".max-md\\:py-3");
-    expect(first.nextElementSibling).toBe(selectorColumn);
-    expect(selectorColumn?.nextElementSibling).toBe(second);
+  it("offers no number of passages: the site picks it", () => {
+    renderBar(["bible"]);
+    expect(screen.queryByText(/per source/i)).toBeNull();
+    for (const n of ["3", "4", "5", "10"]) expect(screen.queryByRole("button", { name: new RegExp(`^${n}\\b`) })).toBeNull();
   });
 
-  it("on phones, centres the selector alone, with its label and save notice out of the flow", () => {
-    renderBar(["bible"], "saved");
-    const group = screen.getByRole("group", { name: "Results per source" });
-    const column = group.closest(".max-md\\:py-3") as HTMLElement;
-    // Laptops keep the selector at the row's end; phones centre it.
-    expect(column.className).toContain("items-end");
-    expect(column.className).toContain("max-md:items-center");
+  it("on phones only, draws the top edge's rule between the pills and the search box", () => {
+    const { container } = renderBar(["bible"]);
+    const rules = [...container.querySelectorAll('[aria-hidden="true"]')]
+      .filter((element) => element.classList.contains("-mx-4"));
+    expect(rules).toHaveLength(1);
+    expect(rules[0].classList).toContain("md:hidden");
+  });
 
-    expect(screen.getByText("Per source:").className).toContain("max-md:absolute");
-    const status = screen.getByRole("status");
-    expect(status.textContent).toBe("Default saved");
-    expect(status.className).toContain("max-md:absolute");
-    expect(screen.getByRole("button", { name: "10 passages per source" })).toBeTruthy();
+  it("on phones, shows only a failed save and reads the others out", () => {
+    renderBar(["bible"], "saved");
+    expect(screen.getByRole("status").textContent).toBe("Default saved");
+    expect(screen.getByRole("status").className).toContain("max-md:sr-only");
+    cleanup();
+    renderBar(["bible"], "failed");
+    expect(screen.getByRole("status").textContent).toBe("Default not saved");
+    expect(screen.getByRole("status").className).not.toContain("sr-only");
   });
 });

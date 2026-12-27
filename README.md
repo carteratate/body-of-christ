@@ -39,11 +39,8 @@ source document and can be opened in a chapter-based reader.
 
 Key capabilities:
 
-- **Natural-language search** across 10 theological collections, with per-collection
-  filtering and an adjustable per-source result quota (3, 4, 5, or 10).
-- **Focused search** — quota 10 against a single collection, which widens the candidate
-  budget and loosens the diversity cap to the chapter rather than the whole work, so a
-  single-document collection can fill the quota instead of just returning more rows.
+- **Natural-language search** across nine theological collections, with per-collection
+  filtering. Results are one list, best first, and the site decides how many are worth showing.
 - **Progressive, streamed results** — ranked passages appear first, then relevance
   explanations stream in passage-by-passage over SSE.
 - **Document reader** — jump from any result into a chapter view of the full source,
@@ -106,8 +103,7 @@ The retrieval pipeline lives in `services/api/app/rag/`, split deliberately in t
 Production runs the `hyde_cohere_luna_seats10t80_ftsminmatch` configuration (`_PRODUCTION_PIPELINE` in
 `pipeline.py`). For a single query:
 
-1. **Plan** — `rag/search_plan.py` resolves collections + quota into one validated
-   `SearchPlan`, enforcing the focused-search invariant once.
+1. **Plan** — `rag/search_plan.py` resolves the request into one validated `SearchPlan`.
 2. **HyDE** — generate hypothetical answer passages (OpenAI `gpt-5.6-luna`, reasoning
    off). For the Bible, a genre-selection call picks which genres to generate.
 3. **Embed** — concurrently embed the query + HyDE passages via OpenAI
@@ -117,7 +113,7 @@ Production runs the `hyde_cohere_luna_seats10t80_ftsminmatch` configuration (`_P
    `RRF_K` and overridable per pipeline).
 5. **Rerank** — Cohere reranks per collection, then **one global listwise LLM call**
    (OpenAI `gpt-6-luna`, reasoning `medium`) scores the surviving pool.
-6. **Dedup → collection guarantee → quota cap**, with a last-resort `min_floor` if
+6. **Dedup → site choice** (`rag/steps/site_choice.py`: how many passages to show), with a last-resort `min_floor` if
    scoring excluded everything.
 7. **Stream chunks** — emit ranked passages as `chunk` SSE events immediately.
 8. **Persist** — write the search + retrievals to Postgres.

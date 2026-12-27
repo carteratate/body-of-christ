@@ -51,12 +51,21 @@ def test_partial_update_validates_the_fully_merged_preference_row():
     with patch("app.routes.preferences.get_pool", return_value=pool):
         response = _client().put(
             "/v1/preferences",
-            json={"default_collections": ["bible", "catechism"]},
+            json={"default_collections": ["bible", "catechism"], "default_quota": 10},
         )
 
     assert response.status_code == 422
     assert "exactly one collection" in response.json()["detail"]
     assert conn.fetchrow.await_count == 1
+
+
+def test_a_stored_ten_does_not_refuse_a_wider_choice_from_a_page_that_sends_no_quota():
+    from app.models.preferences import PreferencesUpdate
+    from app.routes.preferences import _merge_preferences
+
+    merged = _merge_preferences(PreferencesUpdate(default_collections=["bible", "catechism"]), _row())
+    assert merged.default_collections == ["bible", "catechism"]
+    assert merged.default_quota == merged.last_standard_quota
 
 
 def test_update_preferences_persists_focused_and_last_standard_quotas():

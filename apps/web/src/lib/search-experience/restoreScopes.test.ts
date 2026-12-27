@@ -8,7 +8,7 @@ import type { SearchRequest } from "./types";
 import { filtersFor, readGuestSearch, saveGuestSearch, savedSearchRequest } from "./useSearchPageExperience";
 
 const SCOPES = { papal: { genres: ["encyclical", "apostolic-letter"], issuers: ["pope-leo-xiii"] } };
-const FALLBACK = { quota: 4 };
+const FALLBACK = {};
 
 // A guest's saved search belongs to the guest session that ran it.
 beforeEach(() => localStorage.setItem("tc_guest_session", "guest-session-token-with-at-least-32-chars"));
