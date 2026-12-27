@@ -3,14 +3,18 @@ section 5): *The Letters of S. Ambrose, Bishop of Milan*, A Library of Fathers 4
 James Parker, 1881), pp. 1–478, from Roger Pearse's transcription checked against the scan
 `lettersofsambros45ambr` (`ocr/typed.py`, OCR work `lf-ambrose-letters`).
 
-One translation per work (Carter, 4 Dec 2026): the corpus holds thirteen pieces of this
-collection in NPNF2-10's *Selections from the Letters*, so `HELD` leaves those out here.
+One translation per work (Carter, 4 Dec 2026): the corpus holds twelve letters and the
+sermon against Auxentius in NPNF2-10's *Selections from the Letters*, so `HELD` and `OTHERS`
+leave those out here. So does the Memorial of the pagan prefect Symmachus, which left that
+volume under rule A.
 Letters V and VI, which the edition prints in Latin only, are not in the transcription.
 
 Each letter is a section, named by its number and whom it is to. Left out: the edition's
 summary over each letter (set apart in the transcription as small type), its dates, and the
 letters' address lines, which the labels carry. Four pieces in the collection are not
-Ambrose's own letters (`OTHERS`); a passage of one names who wrote it.
+Ambrose's own letters (`OTHERS`); a passage of one names who wrote it. So does a passage of
+Letters IX to XII, whose address lines say the Council of Aquileia sends them (`SENDERS`), and
+the labels of XIII, XIV and XLII name the bishops who write with him.
 """
 from __future__ import annotations
 
@@ -60,8 +64,16 @@ TO = {
     85: "Siricius", 86: "Siricius", 87: "Bishops Segatius and Delphinus", 88: "Atticus",
     89: "Alypius", 90: "Antonius", 91: "Candidianus",
 }
+# Letters whose address line names other senders than Ambrose alone: (who the label says it
+# is from, who a passage is credited to: None, Ambrose).
+_COUNCIL = "Council of Aquileia"
+SENDERS = {
+    **{n: (f"the {_COUNCIL}", _COUNCIL) for n in (9, 10, 11, 12)},
+    **{n: ("Ambrose and the Other Bishops of Italy", None) for n in (13, 14)},
+    42: ("Ambrose, Sabinus, Bassanius and Others", None),
+}
 # The headings of the pieces that are not letters of Ambrose: (key, label, who wrote it).
-# None: held in NPNF2-10's selection.
+# None: left out, the sermon as held in NPNF2-10's selection, the Memorial under rule A.
 OTHERS = {
     "LETTER OF GRATIAN TO AMBROSE.": ("gratian", "Letter of Gratian to Ambrose", "Emperor Gratian"),
     "THE PROCEEDINGS OF THE COUNCIL OF AQUILEIA AGAINST THE HERETICS PALLADIUS AND SECUNDIANUS.":
@@ -75,10 +87,20 @@ OTHERS = {
         ("bonosus", "Letter on the Case of Bonosus (author unknown)", "Anonymous"),
 }
 # Quasten III (Spanish), Ambrose, p. 204: "la ep. 23 se considera no auténtica".
-NOTES = {"letter-23": "This letter is thought not to be Ambrose's."}
+NOTES = {"letter-23": "This letter is thought not to be Ambrose's.",
+         "council-of-aquileia": "Palladius and Secundianus, who speak in these Proceedings, are "
+                                "the Arian bishops the Council condemned."}
 # The heading of a letter Ambrose quotes in Letter XXXVII: his text, not the edition's.
 QUOTED_HEADING = "CALANUS TO ALEXANDER."
 _DATE = re.compile(r"\s*\[(?:before )?(?:A\. ?D\. ?)?\d{3}(?: or \d+)?(?: A\.D\.?)?\.?\]$")
+# In the Proceedings the print gives each speech a line of its own, and Letters LV and LVIII
+# their farewells; the transcription runs these on.
+_RUN_ON = {
+    "council-of-aquileia": re.compile(
+        r"(?<=['\"]) (?=(?:All the Bishops|Palladius|Ambrose, Bishop,) said;)"),
+    "letter-55": re.compile(r" (?=Farewell: love me)"),
+    "letter-58": re.compile(r" (?=Farewell, love me)"),
+}
 _LETTER = re.compile(r"^LETTER ([IVXLC]+)\s*\.$")
 
 
@@ -103,9 +125,15 @@ def tidy(text: str) -> str:
 
 
 def opening_word(text: str) -> str:
-    """The capitals of a letter's first word to normal: "1. IT was" to "1. It was"."""
-    return re.sub(r"^((?:\d+\. )?['\"]?)([A-Z]{2,})\b",
-                  lambda m: m[1] + (m[2] if m[2] == "I" else m[2].capitalize()), text)
+    """The capitals of a letter's first words to normal: "1. IT was" to "1. It was",
+    "1. I HAVE" to "1. I have"."""
+    return re.sub(r"^((?:\d+\. )?['\"]?)(I )?([A-Z]{2,})\b",
+                  lambda m: m[1] + (m[2] + m[3].lower() if m[2] else m[3].capitalize()), text)
+
+
+def label(n: int, numeral: str) -> str:
+    sender = f"From {SENDERS[n][0]} to" if n in SENDERS else "To"
+    return f"Letter {numeral}, {sender} {TO[n]}"
 
 
 def sections(data: dict) -> list[_Section]:
@@ -128,7 +156,7 @@ def sections(data: dict) -> list[_Section]:
                 n = from_roman(m[1])
                 numbers.append(n)
                 here = None if n in HELD | LATIN else _Section(
-                    f"letter-{n}", f"Letter {m[1]}, To {TO[n]}")
+                    f"letter-{n}", label(n, m[1]), SENDERS.get(n, (None, None))[1])
             elif head in OTHERS and setting == "quote":
                 other = OTHERS[head]
                 here = _Section(*other) if other else None
@@ -139,9 +167,12 @@ def sections(data: dict) -> list[_Section]:
                 continue                      # a held piece, or an address line
             else:
                 text = tidy(para)
-                here.paragraphs.append(text if here.paragraphs else opening_word(text))
-                here.pages.append(page)
-                if len(here.paragraphs) == 1:
+                lines = _RUN_ON[here.key].split(text) if here.key in _RUN_ON else [text]
+                if not here.paragraphs:
+                    lines[0] = opening_word(lines[0])
+                here.paragraphs += lines
+                here.pages += [page] * len(lines)
+                if here not in out:
                     out.append(here)
     if numbers != list(range(1, 92)):
         raise ValueError(f"{TITLE}: letters missing or out of order: {numbers}")
