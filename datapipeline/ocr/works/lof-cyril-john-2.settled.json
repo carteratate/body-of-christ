@@ -1888,5 +1888,17 @@
   "ocr": "",
   "before": "",
   "why": "vol. II p. 1 prints it as the transcription has it (checked on the image; the OCR's clean-up lost the opening page)"
+ },
+ {
+  "passage": "0074",
+  "typed": "his",
+  "ocr": "Ms",
+  "why": "the print reads as transcribed (read on the page image)"
+ },
+ {
+  "passage": "0491",
+  "typed": "camest",
+  "ocr": "earnest",
+  "why": "the print reads as transcribed (read on the page image)"
  }
 ]

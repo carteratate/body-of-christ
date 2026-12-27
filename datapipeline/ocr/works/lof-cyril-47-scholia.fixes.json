@@ -82,5 +82,35 @@
   "find": "denned",
   "replace": "defined",
   "why": "p. 231 prints 'defined'; the transcription had 'denned' (OCR 'defined')"
+ },
+ {
+  "passage": "0018",
+  "find": "because of: the",
+  "replace": "because of the",
+  "why": "the page prints 'because of the'; the transcription had 'because of: the'"
+ },
+ {
+  "passage": "0068",
+  "find": "person hut righteous",
+  "replace": "person but righteous",
+  "why": "the page prints 'person but righteous'; the transcription had 'person hut righteous'"
+ },
+ {
+  "passage": "0056",
+  "find": "from the river, shall he blood",
+  "replace": "from the river, shall be blood",
+  "why": "the page prints 'from the river, shall be blood'; the transcription had 'from the river, shall he blood'"
+ },
+ {
+  "passage": "0061",
+  "find": "Thou had both seen",
+  "replace": "Thou hast both seen",
+  "why": "the page prints 'Thou hast both seen'; the transcription had 'Thou had both seen'"
+ },
+ {
+  "passage": "0037",
+  "find": "as a Temple in temples",
+  "replace": "as Temple in temples",
+  "why": "the page prints 'as Temple in temples'; the transcription had 'as a Temple in temples'"
  }
 ]
