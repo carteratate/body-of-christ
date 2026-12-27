@@ -1,10 +1,9 @@
-import base64
 import json
 from typing import Any
 
 import jwt
-from cryptography import x509
 from fastapi import HTTPException
+from jwt.algorithms import ECAlgorithm, RSAAlgorithm
 
 from app.auth.jwks import get_jwks
 from app.config import settings
@@ -30,16 +29,10 @@ def _public_key_from_jwk(jwk: dict[str, Any]) -> Any:
     jwk_json = json.dumps(jwk)
 
     if kty == "RSA":
-        return jwt.algorithms.RSAAlgorithm.from_jwk(jwk_json)
+        return RSAAlgorithm.from_jwk(jwk_json)
 
     if kty == "EC":
-        if "x" in jwk and "y" in jwk:
-            return jwt.algorithms.ECAlgorithm.from_jwk(jwk_json)
-        if "x5c" in jwk:
-            der = base64.b64decode(jwk["x5c"][0])
-            cert = x509.load_der_x509_certificate(der)
-            return cert.public_key()
-        raise HTTPException(status_code=401, detail="EC key missing coordinates and x5c")
+        return ECAlgorithm.from_jwk(jwk_json)
 
     raise HTTPException(status_code=401, detail="Unsupported signing key type")
 
