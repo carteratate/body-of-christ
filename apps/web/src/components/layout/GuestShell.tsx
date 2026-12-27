@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AppContext, type AppContextValue } from "./AppShell";
 import { Sidebar } from "./Sidebar";
-import { MobileTopBar } from "./MobileTopBar";
+import { ShellFrame } from "./ShellFrame";
 import { GuestGateContext, type GuestGate } from "./guestGate";
 import { GUEST_LIBRARY_PATH } from "@/lib/guest-library";
 import { GuestSignupModal } from "@/components/common";
@@ -23,7 +23,8 @@ import { getPublicLibrary, type SourceDocument } from "@/lib/api";
 export function GuestShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [searchKey, setSearchKey] = useState(0);
-  const { open: mobileNavOpen, openMenu: openMobileNavigation, close: closeMobileNav } = useMobileNavigationDrawer();
+  const menu = useMobileNavigationDrawer();
+  const closeMobileNav = menu.close;
   const [showSignup, setShowSignup] = useState(false);
   const [signupReason, setSignupReason] = useState<SignupReason>("feature");
   const [searchCount, setSearchCount] = useState(0);
@@ -132,29 +133,14 @@ export function GuestShell({ children }: { children: React.ReactNode }) {
     corpusPassages: null,
     bookmarkIds: {},
     setBookmarkForChunk: () => {},
-    mobileNavigationOpen: mobileNavOpen,
-    openMobileNavigation,
+    mobileNavigationOpen: menu.open,
+    openMobileNavigation: menu.openMenu,
   };
 
   return (
     <AppContext.Provider value={value}>
       <GuestGateContext.Provider value={guestGate}>
-        <div className="flex h-full bg-brand-bg text-brand-primary">
-          <Sidebar isMobileOpen={mobileNavOpen} onCloseMobile={closeMobileNav} />
-          {mobileNavOpen && (
-            <div
-              className="max-md:fixed max-md:inset-0 max-md:z-30 max-md:bg-black/50"
-              onClick={closeMobileNav}
-              aria-hidden="true"
-            />
-          )}
-          <main inert={mobileNavOpen ? true : undefined} className="flex flex-1 min-h-0 min-w-0 flex-col overflow-hidden">
-            {!pathname.startsWith("/reader/guest/") && (
-              <MobileTopBar isOpen={mobileNavOpen} onOpenMenu={() => openMobileNavigation()} />
-            )}
-            {children}
-          </main>
-        </div>
+        <ShellFrame Sidebar={Sidebar} menu={menu}>{children}</ShellFrame>
         <GuestSignupModal isOpen={showSignup} reason={signupReason} onDismiss={() => setShowSignup(false)} />
       </GuestGateContext.Provider>
     </AppContext.Provider>

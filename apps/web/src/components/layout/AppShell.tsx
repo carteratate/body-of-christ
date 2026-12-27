@@ -12,7 +12,7 @@ import { whenIdle } from "@/lib/whenIdle";
 import { claimMovedWork } from "@/lib/analytics-rules";
 import { parseResultCardStyle, setResultCardStyle } from "@/lib/result-card-style";
 import { writeThemeCookie } from "@/lib/theme-cookie";
-import { MobileTopBar } from "./MobileTopBar";
+import { ShellFrame } from "./ShellFrame";
 import { useMobileNavigationDrawer } from "./useMobileNavigationDrawer";
 import { DestinationPageSkeleton } from "@/components/common/PageSkeletons";
 import { PageErrorState } from "@/components/common/PageStates";
@@ -166,7 +166,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const authUserIdRef = useRef<string | null>(null);
   const authRecoveryTargetRef = useRef<string | null>(null);
 
-  const { open: mobileNavOpen, openMenu: openMobileNavigation, close: closeMobileNav } = useMobileNavigationDrawer();
+  const menu = useMobileNavigationDrawer();
 
   /** Sign out here and go to `target`, which `onAuthStateChange` reads too. */
   function signOutTo(target: string) {
@@ -555,81 +555,67 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       sources, sourcesLoading, sourcesReady, sourcesError, reloadSources,
       corpusPassages: sources.length > 0 ? sources.reduce((sum, s) => sum + s.chunk_count, 0) : null,
       bookmarkIds, setBookmarkForChunk,
-      mobileNavigationOpen: mobileNavOpen,
-      openMobileNavigation,
+      mobileNavigationOpen: menu.open,
+      openMobileNavigation: menu.openMenu,
     }}>
-      <div className="flex h-full bg-brand-bg text-brand-primary">
-        <Sidebar isMobileOpen={mobileNavOpen} onCloseMobile={closeMobileNav} />
-        {mobileNavOpen && (
-          <div
-            className="max-md:fixed max-md:inset-0 max-md:z-30 max-md:bg-black/50"
-            onClick={closeMobileNav}
-            aria-hidden="true"
-          />
+      <ShellFrame Sidebar={Sidebar} menu={menu} banner={guestTransferStatus !== "idle" && (
+        <div role="status" className={`flex items-center justify-center gap-3 border-b px-4 py-2 text-sm ${guestTransferStatus !== "transferring" ? "border-brand-danger/30 bg-brand-danger/10 text-brand-primary" : "border-brand-accent/30 bg-brand-accent/10 text-brand-muted"}`}>
+          <span>
+            {guestTransferStatus === "auth-renewal-failed"
+              ? "We couldn't reopen sign-in. Your trial activity is still safe in this browser."
+              : guestTransferStatus === "ownership-conflict"
+                ? "This trial activity was already added to another account. Sign in with that account to view it; the browser copy has not been deleted."
+              : guestTransferStatus === "auth-required"
+              ? "Your session needs to be renewed before your trial activity can transfer. It is still safe in this browser."
+              : guestTransferStatus === "failed"
+              ? "Your trial activity has not transferred yet. It is still safe in this browser."
+              : "Adding your trial searches and saved passages to your account…"}
+          </span>
+          {guestTransferStatus === "failed" && token && (
+            <button
+              type="button"
+              onClick={() => {
+                void transferGuestActivity(token).then((transferred) => {
+                  if (!transferred) return;
+                  // The History and Saved Passages screens own their displayed
+                  // lists. Reload the current destination after a manual retry
+                  // so those screens fetch the newly transferred records too.
+                  window.location.reload();
+                });
+              }}
+              className="shrink-0 font-semibold text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+            >
+              Retry transfer
+            </button>
+          )}
+          {(guestTransferStatus === "auth-required" || guestTransferStatus === "auth-renewal-failed") && (
+            <button
+              type="button"
+              onClick={() => signOutTo("/login?reason=session-expired")}
+              className="shrink-0 font-semibold text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+            >
+              Sign in again
+            </button>
+          )}
+          {guestTransferStatus === "ownership-conflict" && (
+            <button
+              type="button"
+              onClick={() => signOutTo("/login?reason=trial-other-account")}
+              className="shrink-0 font-semibold text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+            >
+              Switch account
+            </button>
+          )}
+        </div>
+      )}>
+        {!ready ? (
+          <DestinationPageSkeleton />
+        ) : authResolutionError ? (
+          <PageErrorState reset={() => window.location.reload()} />
+        ) : (
+          children
         )}
-        <main inert={mobileNavOpen ? true : undefined} className="flex flex-1 min-h-0 min-w-0 flex-col overflow-hidden">
-          {!pathname.startsWith("/reader/") && (
-            <MobileTopBar isOpen={mobileNavOpen} onOpenMenu={() => openMobileNavigation()} />
-          )}
-          {guestTransferStatus !== "idle" && (
-            <div role="status" className={`flex items-center justify-center gap-3 border-b px-4 py-2 text-sm ${guestTransferStatus !== "transferring" ? "border-brand-danger/30 bg-brand-danger/10 text-brand-primary" : "border-brand-accent/30 bg-brand-accent/10 text-brand-muted"}`}>
-              <span>
-                {guestTransferStatus === "auth-renewal-failed"
-                  ? "We couldn't reopen sign-in. Your trial activity is still safe in this browser."
-                  : guestTransferStatus === "ownership-conflict"
-                    ? "This trial activity was already added to another account. Sign in with that account to view it; the browser copy has not been deleted."
-                  : guestTransferStatus === "auth-required"
-                  ? "Your session needs to be renewed before your trial activity can transfer. It is still safe in this browser."
-                  : guestTransferStatus === "failed"
-                  ? "Your trial activity has not transferred yet. It is still safe in this browser."
-                  : "Adding your trial searches and saved passages to your account…"}
-              </span>
-              {guestTransferStatus === "failed" && token && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    void transferGuestActivity(token).then((transferred) => {
-                      if (!transferred) return;
-                      // The History and Saved Passages screens own their displayed
-                      // lists. Reload the current destination after a manual retry
-                      // so those screens fetch the newly transferred records too.
-                      window.location.reload();
-                    });
-                  }}
-                  className="shrink-0 font-semibold text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
-                >
-                  Retry transfer
-                </button>
-              )}
-              {(guestTransferStatus === "auth-required" || guestTransferStatus === "auth-renewal-failed") && (
-                <button
-                  type="button"
-                  onClick={() => signOutTo("/login?reason=session-expired")}
-                  className="shrink-0 font-semibold text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
-                >
-                  Sign in again
-                </button>
-              )}
-              {guestTransferStatus === "ownership-conflict" && (
-                <button
-                  type="button"
-                  onClick={() => signOutTo("/login?reason=trial-other-account")}
-                  className="shrink-0 font-semibold text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
-                >
-                  Switch account
-                </button>
-              )}
-            </div>
-          )}
-          {!ready ? (
-            <DestinationPageSkeleton />
-          ) : authResolutionError ? (
-            <PageErrorState reset={() => window.location.reload()} />
-          ) : (
-            children
-          )}
-        </main>
-      </div>
+      </ShellFrame>
     </AppContext.Provider>
   );
 }
