@@ -8106,12 +8106,25 @@
   },
   "attribution": {
    "credited_as": null,
-   "certainty": null,
+   "certainty": "genuine",
    "clavis": null,
-   "basis": null,
+   "basis": "docs/research/R1-rule-a-dating.md, 5.6a addendum (Ambrose); Quasten III (Spanish), Ambrose, p. 204",
    "editorial_judgments": []
   },
-  "works": []
+  "works": [],
+  "genre": "letter",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": null,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Translated in the Library of the Fathers, revised by H. Walford (1881)",
+  "attribution_note": null,
+  "notes": "Letter XXIII is thought not to be Ambrose's.",
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated in the Library of the Fathers, revised by H. Walford (1881)"
  },
  {
   "work_id": "church-fathers/moralsonbookofj01greg-morals-on-the-book-of-job",
