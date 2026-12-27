@@ -359,6 +359,13 @@ _COLLECTION_MAX_TOKENS: dict[str, int] = {
 # ---------------------------------------------------------------------------
 
 
+def _record_incomplete(cost_tracker: CostTracker | None, step: str, exc: Exception) -> None:
+    """The cost of an answer that was billed but could not be used."""
+    if cost_tracker is not None and isinstance(exc, hyde_luna.IncompleteAnswer):
+        cost_tracker.record(step, exc.model, input_tokens=exc.input_tokens,
+                            output_tokens=exc.output_tokens)
+
+
 async def _generate_single(
     client: anthropic.AsyncAnthropic,
     system: str,
@@ -399,6 +406,7 @@ async def _generate_single(
             )
         return passage
     except Exception as exc:
+        _record_incomplete(cost_tracker, "hyde", exc)
         logger.warning("HyDE passage generation failed: %s", exc)
         degradation.record(
             "hyde", type(exc).__name__, "passage_omitted",
@@ -470,6 +478,7 @@ async def choose_bible_hyde_genres(
             scope="bible", details={"valid_genre_count": len(selected)},
         )
     except Exception as exc:
+        _record_incomplete(cost_tracker, "hyde_genre_select", exc)
         logger.warning("choose_bible_hyde_genres: failed (%s); using defaults", exc)
         degradation.record(
             "hyde_genre_select", type(exc).__name__, "defaults_used",

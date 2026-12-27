@@ -63,6 +63,20 @@ async def close() -> None:
     _semaphore = None
 
 
+class IncompleteAnswer(ValueError):
+    """An answer cut off, refused or empty. It was billed all the same, so it carries what
+    the caller needs to record its cost."""
+
+    def __init__(self, message: str, model: str, usage: Any) -> None:
+        super().__init__(message)
+        self.model = model
+        self.input_tokens, self.output_tokens = _tokens(usage)
+
+
+def _tokens(usage: Any) -> tuple[int, int]:
+    return (usage.prompt_tokens, usage.completion_tokens) if usage else (0, 0)
+
+
 async def _complete(
     system: str, query: str, *, model: str, max_tokens: int, what: str, **options: Any,
 ) -> tuple[str, int, int]:
@@ -82,16 +96,12 @@ async def _complete(
         )
     choice = response.choices[0]
     if choice.finish_reason != "stop" or getattr(choice.message, "refusal", None):
-        raise ValueError(f"{what} incomplete: finish_reason={choice.finish_reason}")
+        raise IncompleteAnswer(
+            f"{what} incomplete: finish_reason={choice.finish_reason}", model, response.usage)
     content = (choice.message.content or "").strip()
     if not content:
-        raise ValueError(f"{what} returned an empty answer")
-    usage = response.usage
-    return (
-        content,
-        usage.prompt_tokens if usage else 0,
-        usage.completion_tokens if usage else 0,
-    )
+        raise IncompleteAnswer(f"{what} returned an empty answer", model, response.usage)
+    return content, *_tokens(response.usage)
 
 
 async def generate(
