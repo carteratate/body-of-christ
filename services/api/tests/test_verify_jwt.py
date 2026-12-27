@@ -1,5 +1,6 @@
 """Sign-in tokens signed with an EC key, the kind the project's Supabase JWKS publishes."""
 
+import base64
 import json
 import time
 
@@ -49,3 +50,20 @@ async def test_an_ec_key_without_coordinates_is_refused(ec_key):
     with pytest.raises(HTTPException) as caught:
         await verify.verify_supabase_jwt(_token(private))
     assert (caught.value.status_code, caught.value.detail) == (401, "Invalid signing key")
+
+
+def _forged(header: dict) -> str:
+    """A token nobody signed, whose header claims what it likes."""
+    parts = [json.dumps(part).encode() for part in (header, _claims())] + [b"signature"]
+    return ".".join(base64.urlsafe_b64encode(part).rstrip(b"=").decode() for part in parts)
+
+
+@pytest.mark.parametrize("header", [
+    {"alg": "RS256", "kid": 123},
+    {"alg": "RS256", "kid": "ec"},
+    {"alg": "ES256", "kid": "ec"},
+], ids=["kid-not-a-string", "algorithm-of-another-key-type", "bad-signature"])
+async def test_a_forged_token_is_refused_not_a_server_error(ec_key, header):
+    with pytest.raises(HTTPException) as caught:
+        await verify.verify_supabase_jwt(_forged(header))
+    assert caught.value.status_code == 401
