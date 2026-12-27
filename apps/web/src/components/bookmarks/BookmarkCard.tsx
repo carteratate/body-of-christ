@@ -97,7 +97,7 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
     setRemoving(false);
   }
 
-  function handleCopy() {
+  async function handleCopy() {
     const text = passageCopyText({
       content,
       footnotes,
@@ -109,10 +109,12 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
       card,
       sourceCredit,
     });
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(text)
-        .then(() => showToast("Copied"))
-        .catch(() => showToast("Copy failed", "error"));
+    try {
+      // Undefined on an insecure page or in some in-app browsers, which also lands below.
+      await navigator.clipboard.writeText(text);
+      showToast("Copied");
+    } catch {
+      showToast("Copy failed", "error");
     }
   }
 

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BookmarkCard } from "./BookmarkCard";
@@ -275,6 +275,15 @@ describe("BookmarkCard footnotes (issue #279)", () => {
     expect(notes).toBeGreaterThan(0);
     expect(copied.endsWith(CREDIT)).toBe(true);
   });
+});
+
+it("says the copy failed when the browser has no clipboard", async () => {
+  const showToast = vi.fn();
+  renderCard(BOOKMARK, { showToast });
+  const button = screen.getByRole("button", { name: "Copy passage" });
+  Object.defineProperty(navigator, "clipboard", { value: undefined, configurable: true, writable: true });
+  fireEvent.click(button);
+  await waitFor(() => expect(showToast).toHaveBeenCalledWith("Copy failed", "error"));
 });
 
 describe("BookmarkCard Summa role", () => {

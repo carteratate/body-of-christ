@@ -38,13 +38,22 @@ const RESULT = {
   explanation: "Relevant",
 };
 
-beforeEach(() => mocks.submitLabel.mockResolvedValue({ label_id: "label" }));
+// Braces: a mock returned from beforeEach is called again as its cleanup.
+beforeEach(() => { mocks.submitLabel.mockResolvedValue({ label_id: "label" }); });
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
   vi.useRealTimers();
   navigations.length = 0;
   sessionStorage.clear();
+});
+
+it("says the copy failed when the browser has no clipboard", async () => {
+  render(<ChunkCard result={RESULT} index={0} searchId={null} token="token" />);
+  await userEvent.click(screen.getByRole("button", { expanded: false }));
+  Object.defineProperty(navigator, "clipboard", { value: undefined, configurable: true, writable: true });
+  fireEvent.click(screen.getByRole("button", { name: "Copy passage" }));
+  expect(await screen.findByText("Copy failed")).toBeTruthy();
 });
 
 describe("ChunkCard feedback", () => {

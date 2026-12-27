@@ -305,7 +305,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   }
 
   // ── Copy action ───────────────────────────────────────────────────────────
-  function handleCopy() {
+  async function handleCopy() {
     // The attributed author, so a copied Pseudo-Justin passage is not credited to Justin.
     // Not when the reference already starts with them (a papal one can: "Pope Leo X — ").
     const citation = includeAuthorInCopy && !primaryReference.startsWith(attribution ?? "")
@@ -315,12 +315,14 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
       collectionLabel: collectionMeta?.label ?? collection,
       card, sourceCredit,
     });
-    navigator.clipboard.writeText(text)
-      .then(() => {
-        trackPassageCopied({ collection, isGuest, example });
-        showToast("Copied");
-      })
-      .catch(() => showToast("Copy failed", "error"));
+    try {
+      // Undefined on an insecure page or in some in-app browsers, which also lands below.
+      await navigator.clipboard.writeText(text);
+      trackPassageCopied({ collection, isGuest, example });
+      showToast("Copied");
+    } catch {
+      showToast("Copy failed", "error");
+    }
   }
 
   // ── Open in Context ───────────────────────────────────────────────────────
