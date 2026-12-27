@@ -2245,8 +2245,8 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Edition: translated by Walter Shewring, edited by Dom Justin McCann (London: Sheed and Ward, 1930), Internet Archive `goldenepistleofa0000domj`, pp. 3–120. Rights row `pd-us-pre-1931`. Author William of St Thierry; genre `letter`; "about 1145" (year 1145).
   - What it holds: the preface and sixteen chapters, one section each; the letter's 71 numbered paragraphs keep their numbers.
   - Left out: the editor's introduction and analytical contents, "The End" and the page-foot notes.
-  - OCR work `sheed-william-golden-epistle`: an AI proofreader (Opus) read every page against its image in 3 parts: 474 tracked fixes, no model-correction step. The scan is blurred on pp. 46, 91 and 103; the OCR lost about 21 lines there, which were read from the full-size page images.
-  - Adapter `ingest/scanned_books.py`, a thirteenth entry (`WILLIAM_GOLDEN_EPISTLE`) and its outline. 69 passages, 157,610 characters.
+  - OCR work `sheed-william-golden-epistle`: an AI proofreader (Opus) read every page against its image in 3 parts: 475 tracked fixes, no model-correction step. The scan is blurred on pp. 46, 91 and 103; the OCR lost about 21 lines there, which were read from the full-size page images.
+  - Adapter `ingest/scanned_books.py`, a thirteenth entry (`WILLIAM_GOLDEN_EPISTLE`) and its outline. 69 passages, 157,609 characters.
   - Checks: blind scan check of 36 passages, 9 of 9 planted errors found, and no error of ours; p. 46 could not be confirmed letter by letter.
   - At merge: the scan file the lock names under `theologians/goldenepistleofa0000domj/` is already in the shared `sources/theologians/`.
 - **As built (*Letters of Blessed John of Avila*, PR, 27 Dec 2026; held for a batch; stacked on *The Golden Epistle*):**

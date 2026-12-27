@@ -2821,5 +2821,11 @@
   "find": "body's shadow",
   "replace": "body’s shadow",
   "why": "p. 46: apostrophe set as in the rest of the book."
+ },
+ {
+  "passage": "0031",
+  "find": "of the labour, and in the expecting",
+  "replace": "of the labour and in the expecting",
+  "why": "p. 43: the mark after \"labour\" is a raised piece of type, not a comma. Checked against the page image."
  }
 ]
