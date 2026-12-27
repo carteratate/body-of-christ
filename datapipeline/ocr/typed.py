@@ -47,6 +47,8 @@ class TypedSource:
     # block before his first page marker (the title line it sits on). "after-heading": after
     # the page's last heading or set-apart summary before that marker, for pages whose
     # first paragraph opens before any marker (Chrysostom's Discourses on Lazarus, II).
+    # "after-rule": after the last rule before that marker, for pages where the rule closes
+    # his list of contents and the headings after it are the print's (Cyril on S. Luke).
     start: str = ""
 
     @classmethod
@@ -111,6 +113,9 @@ def read_pearse(path: Path, volume: int = 1, page: str | None = None, start_at: 
                      if el.name in ("h1", "h2", "h3", "h4") or el.find_parent("blockquote")),
                     default=first_marked - 1)
         page = None                # text before the first marker is on the page before it
+    if start is None and start_at == "after-rule":
+        start = max(i for i, el in enumerate(blocks[:first_marked]) if el.name == "hr")
+        page = None
     if start is None:
         start = first_marked - 1
     last = markers[-1]
