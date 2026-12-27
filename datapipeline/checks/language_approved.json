@@ -13220,6 +13220,26 @@
   "sha1": "b8fc4a73b652914cc48908505a3e1a32404b296b"
  },
  {
+  "document_id": "828712a3-c518-5ac0-9cb8-7e2e11e88508",
+  "anchor": "letters-of-john-of-avila/letter-16/from-p7",
+  "collection": "medieval",
+  "title": "Letters of Blessed John of Avila",
+  "language": "la",
+  "words": 12,
+  "starts": "lord saying non nobis domine non",
+  "sha1": "b45720dd8a1c914fcce73873722be21031bc6541"
+ },
+ {
+  "document_id": "828712a3-c518-5ac0-9cb8-7e2e11e88508",
+  "anchor": "letters-of-john-of-avila/letter-4/from-p10",
+  "collection": "medieval",
+  "title": "Letters of Blessed John of Avila",
+  "language": "la",
+  "words": 7,
+  "starts": "ungrateful man eo ipso pessimus quo",
+  "sha1": "c2bcea4ed5386c365814afc4174f309ab358308c"
+ },
+ {
   "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
   "anchor": "holy-eucharist/indulgenced-prayers",
   "collection": "medieval",

@@ -425,3 +425,24 @@ def test_william_golden_epistle():
     assert text.startswith("The Preface\n\nBrother William to his masters and brethren")
     assert text.endswith("My secret is to myself, my secret is to myself.")
     assert not re.search(r"[*†‡|^\[\]\u0400-\u04ff]|[A-Za-z.,;:!?”)]\d", text)
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.AVILA_LETTERS.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_avila_letters():
+    doc = M.build_document(M.AVILA_LETTERS)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    assert keys == [f"letter-{n}" for n in range(1, 26)]
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The translators' introductions to Letters I to IV are left out (rule G).
+    assert text.startswith("Letter I\n\nTo Saint Teresa, Discussing Her Account of Her Spiritual "
+                           "Life\n\nMay the grace and peace of Jesus Christ")
+    assert "led by God along such extraordinary" not in text
+    assert "It was the custom in Spain" not in text
+    # Fifteen rules, each numbered as the print numbers them.
+    rules = text[text.index("Fifteen rules for one who"):text.index("\n\nLetter III\n\n")]
+    assert re.findall(r"(?m)^([IVX]+)\. ", rules) == [
+        "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV",
+        "XV"]
+    assert doc.notes == M.AVILA_NOTE and doc.date_display == "by 1569"
+    assert not re.search(r"[*†‡|^\[\]]|[A-Za-z.,;:!?”)]\d", text)

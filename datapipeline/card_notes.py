@@ -256,6 +256,11 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "Father Peter Champion published it in 1694.": (
         overview("Father Lallemant's teaching as Fathers John Rigoleu and John Joseph Seurin "
                  "wrote it down; Father Peter Champion published it in 1694.", "authorship"),),
+    # 5.6c's Letters of John of Avila (`ingest.scanned_books.AVILA_NOTE`).
+    "Twenty-five of his letters, chosen from the whole collection by the Benedictines of "
+    "Stanbrook.": (
+        overview("Twenty-five of his letters, chosen from the whole collection by the "
+                 "Benedictines of Stanbrook.", "incomplete"),),
     "First published in 1877; this is the third edition (1890), to which Patmore added "
     "Amelia and his other poems in the same verse.": (
         overview("First published in 1877; this is the third edition (1890), to which "

@@ -179,10 +179,20 @@ WILLIAM_GOLDEN_EPISTLE = Book(
     "by Walter Shewring and edited by Dom Justin McCann (London: Sheed and Ward, 1930), Internet "
     "Archive scan, OCR checked against the page images (1.2f)", date_display="about 1145")
 
+AVILA_NOTE = ("Twenty-five of his letters, chosen from the whole collection by the Benedictines of "
+              "Stanbrook.")
+AVILA_LETTERS = Book(
+    "burns-avila-letters", "lettersofblessed00johnuoft", "letters-of-john-of-avila",
+    "Letters of Blessed John of Avila", "John of Avila", 1569, "letter",
+    "Letters of Blessed John of Avila, translated and selected from the Spanish by the Benedictines "
+    "of Stanbrook, with a preface by the Right Rev. Abbot Gasquet, O.S.B. (London: Burns & Oates, "
+    "1904), Internet Archive scan, OCR checked against the page images (1.2f)",
+    date_display="by 1569", notes=AVILA_NOTE)
+
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
                            CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH, FABER_ALL_FOR_JESUS,
                            SCHEEBEN_GLORIES, GERTRUDE_REVELATIONS, GERTRUDE_EXERCISES,
-                           LALLEMANT_DOCTRINE, WILLIAM_GOLDEN_EPISTLE)
+                           LALLEMANT_DOCTRINE, WILLIAM_GOLDEN_EPISTLE, AVILA_LETTERS)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close

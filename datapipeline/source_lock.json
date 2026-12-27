@@ -946,6 +946,17 @@
   "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
  },
  {
+  "collection": "_incoming",
+  "path": "theologians/lettersofblessed00johnuoft/lettersofblessed00johnuoft_djvu.xml",
+  "sha256": "fda83b78437c99283fb161ed336dabbf8ba030be5db477e75bc3ef47f7783d71",
+  "bytes": 3418728,
+  "url": "https://archive.org/download/lettersofblessed00johnuoft/lettersofblessed00johnuoft_djvu.xml",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
+ },
+ {
   "collection": "apostolic-exhortations",
   "path": "apostolic-exhortations/a-new-hope-for-lebanon.html",
   "sha256": "f81d357f1ccd2cce4dd10e9cd7b232f369efaf5056d3c80efba441b7de6447be",
