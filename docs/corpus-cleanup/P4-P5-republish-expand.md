@@ -2239,7 +2239,7 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Left out: Champion's Advertisement and his Life of Father Lallemant (pp. 1–36, rule G), the contents, "The End" and the page-foot notes.
   - OCR work `burns-lallemant-spiritual-doctrine`: AI proofreaders (Opus) read every page against its image in 9 parts: 618 tracked fixes, no model-correction step. The scan had lost about 35 "§" numbers, all restored; two quotations the print never closes are closed (pp. 141, 153), and "law" is set "low" (p. 350).
   - Adapter `ingest/scanned_books.py`, a twelfth entry (`LALLEMANT_DOCTRINE`) and its outline. 185 passages, 515,764 characters. Three short Latin quotations, each beside its English, are approved in `language_approved.json` (rule E).
-  - Checks: CHECKSLAL
+  - Checks: blind scan check of 43 passages, 9 of 9 planted errors found, no error of ours.
   - At merge: the scan file the lock names under `theologians/SpiritualDoctrineOfFrLouisLallemant/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
