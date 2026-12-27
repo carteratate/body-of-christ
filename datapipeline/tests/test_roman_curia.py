@@ -570,3 +570,16 @@ def test_the_directory_prints_no_double_encoded_characters():
     assert "submitted to God’s plan of salvation" in by_unit["§101"]
     assert "the Son of God “who” was rich" in by_unit["§108"]
     assert "the Christian’s faith" in by_unit["§246"]
+
+
+def test_a_numbered_answer_is_the_one_labelled():
+    toks = _toks(LONG, "FIRST QUESTION", "Did the Council change the doctrine on the Church?",
+                 "RESPONSE", f"1. {LONG}", "SECOND QUESTION", f"Whether that is so. {LONG}",
+                 "RESPONSE", LONG)
+    paras = [t for k, _, t in toks if k == "para"]
+    assert [t.startswith("Response: ") for t in paras] == [False, False, True, False, True]
+
+
+def test_an_answer_heading_with_no_answer_labels_nothing_in_the_next_question():
+    toks = _toks(LONG, "FIRST QUESTION", "RESPONSE", "SECOND QUESTION", LONG)
+    assert not any("Response:" in t for _, _, t in toks)

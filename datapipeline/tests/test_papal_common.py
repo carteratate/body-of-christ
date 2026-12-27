@@ -944,11 +944,18 @@ def test_limit_a_clause_naming_an_article_closes_the_law():
     assert _closing(doc).startswith("Article 3 of this letter")
 
 
-@pytest.mark.xfail(strict=True, reason="known limit S4: several double breaks in one paragraph")
-def test_limit_several_double_breaks_in_one_paragraph_each_divide_it():
+def test_several_double_breaks_in_one_paragraph_each_divide_it():
     doc = _law(f"<p>Art. 1. {LONG}</p><p>Art. 2. {LONG}</p><p>Art. 3. The rule.<br/><br/>"
                f"§ 2. More of it.<br/><br/>We promulgate this.</p>{_DATED_LINE}")
     assert _closing(doc).startswith("We promulgate this.")
+
+
+def test_a_paragraph_divides_at_its_double_break_not_at_an_earlier_single_one():
+    from ingest.papal_common import _split_double_breaks
+
+    soup = BeautifulSoup("<p>Art. 1. A<br/>B<br/><br/>C</p>", "lxml")
+    _split_double_breaks(soup)
+    assert [p.get_text("|") for p in soup.find_all("p")] == ["Art. 1. A|B", "C"]
 
 
 @pytest.mark.xfail(strict=True, reason="known limit S5: a list after a colon runs into a Conclusion")

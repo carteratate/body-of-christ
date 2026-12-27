@@ -482,6 +482,8 @@ def tokens(soup, start_after: str | None = None, start_at: str | None = None,
             body_started = True
             last_number = int(m.group(1))
             section_since_number = False
+            if answer_next:
+                rest, answer_next = f"Response: {rest}", False
             toks.append(("para", last_number, rest))
         elif body_started and _is_shouting(t) and _OFFICE.fullmatch(t):
             continue  # the office's name printed again over a later part (5.3a, Dec 2026)
@@ -504,6 +506,7 @@ def tokens(soup, start_after: str | None = None, start_at: str | None = None,
         elif _ANSWER_HEADING.match(t):
             answer_next = True
         elif _QUESTION_HEADING.match(t):
+            answer_next = False
             toks.append(("section", None, t))
             section_since_number = True
         elif not body_started and (_is_shouting(t) or not t.endswith(_SENTENCE_END)):
