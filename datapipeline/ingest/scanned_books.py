@@ -161,9 +161,21 @@ GERTRUDE_EXERCISES = Book(
     date_display="between 1281 and 1302",
     translation="Anonymous translation (Burns and Lambert, 1863)")
 
+LALLEMANT_NOTE = ("Father Lallemant's teaching as Fathers John Rigoleu and John Joseph Seurin wrote it "
+                  "down; Father Peter Champion published it in 1694.")
+LALLEMANT_DOCTRINE = Book(
+    "burns-lallemant-spiritual-doctrine", "SpiritualDoctrineOfFrLouisLallemant",
+    "spiritual-doctrine-of-louis-lallemant", "The Spiritual Doctrine of Father Louis Lallemant",
+    "Louis Lallemant", 1694, "treatise",
+    "The Spiritual Doctrine of Father Louis Lallemant, of the Company of Jesus, translated from "
+    "the French (London: Burns & Lambert, 1855), Internet Archive scan, OCR checked against the "
+    "page images (1.2f)", date_display="first published 1694", notes=LALLEMANT_NOTE,
+    translation="Anonymous translation (Burns & Lambert, 1855)")
+
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
                            CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH, FABER_ALL_FOR_JESUS,
-                           SCHEEBEN_GLORIES, GERTRUDE_REVELATIONS, GERTRUDE_EXERCISES)
+                           SCHEEBEN_GLORIES, GERTRUDE_REVELATIONS, GERTRUDE_EXERCISES,
+                           LALLEMANT_DOCTRINE)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close

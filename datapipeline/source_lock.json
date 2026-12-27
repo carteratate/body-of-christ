@@ -914,6 +914,17 @@
  },
  {
   "collection": "_incoming",
+  "path": "theologians/SpiritualDoctrineOfFrLouisLallemant/SpiritualDoctrineOfFrLouisLallemant_djvu.xml",
+  "sha256": "865d2c4491269974870231555732279e6c770dd03c54cdc219cdc9b9827ac8b2",
+  "bytes": 6407899,
+  "url": "https://archive.org/download/SpiritualDoctrineOfFrLouisLallemant/SpiritualDoctrineOfFrLouisLallemant_djvu.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-12-26",
+  "role": "vendored-unregistered",
+  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
+ },
+ {
+  "collection": "_incoming",
   "path": "theologians/exercisessaintg00gertgoog/exercisessaintg00gertgoog_djvu.xml",
   "sha256": "650e65c65d1adc000b4d5c5604d63c2a94cc7f0db0a27ecdcb31381475d143e2",
   "bytes": 3141034,

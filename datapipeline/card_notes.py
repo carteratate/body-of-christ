@@ -251,6 +251,11 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         overview("Gertrude wrote Part II herself; the nuns of her monastery compiled Parts "
                  "III to V. The translator left out some chapters and passages; Part I, the "
                  "translator's own life of her, is not included here.", "incomplete"),),
+    # 5.6c's Spiritual Doctrine (`ingest.scanned_books.LALLEMANT_NOTE`).
+    "Father Lallemant's teaching as Fathers John Rigoleu and John Joseph Seurin wrote it down; "
+    "Father Peter Champion published it in 1694.": (
+        overview("Father Lallemant's teaching as Fathers John Rigoleu and John Joseph Seurin "
+                 "wrote it down; Father Peter Champion published it in 1694.", "authorship"),),
     "First published in 1877; this is the third edition (1890), to which Patmore added "
     "Amelia and his other poems in the same verse.": (
         overview("First published in 1877; this is the third edition (1890), to which "
@@ -783,6 +788,8 @@ _TRANSLATIONS = {
         "Anonymous translation (Burns & Oates, about 1870)",
     "Anonymous translation (Burns and Lambert, 1863)":
         "Anonymous translation (Burns and Lambert, 1863)",
+    "Anonymous translation (Burns & Lambert, 1855)":
+        "Anonymous translation (Burns & Lambert, 1855)",
     "Anonymous translation (Christian Press Association, 1907)":
         "Anonymous translation (Christian Press Association, 1907)",
     # The Catena Aurea's Oxford translation names no single translator (5.6b; R6).

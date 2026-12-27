@@ -375,3 +375,35 @@ def test_gertrude_exercises():
     assert "Now renew within your soul the grace of Confirmation.\n\nO Jesus, King most" in text
     assert doc.translation == "Anonymous translation (Burns and Lambert, 1863)"
     assert not re.search(r"[*†‡|^]|[A-Za-z.,;:!?”)]\d", text)
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.LALLEMANT_DOCTRINE.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_lallemant_spiritual_doctrine():
+    doc = M.build_document(M.LALLEMANT_DOCTRINE)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    chapters = {"principle-1": 2, "principle-2/section-1": 3, "principle-2/section-2": 6,
+                "principle-3": 5, "principle-4": 6, "principle-5": 4, "principle-6/section-1": 4,
+                "principle-6/section-2": 2, "principle-6/section-3": 9, "principle-7": 4,
+                "additions": 10}
+    assert [k for k in keys if not k.endswith("introduction")] == [
+        f"{part}/{n}" for part, last in chapters.items() for n in range(1, last + 1)]
+    # The lines printed under a Principle's title, before its first chapter or section.
+    assert [k for k in keys if k.endswith("introduction")] == [
+        "introduction", "principle-2/introduction", "principle-6/introduction",
+        "principle-7/introduction"]
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The compiler's life of Father Lallemant and his advertisement are left out (rule G).
+    assert text.startswith("The Spiritual Doctrine\n\nAll that F. Rigoleu collected")
+    assert "Certain Thoughts of Father Lallemant\n\ncollected by\n\nFather John Joseph" in text
+    # The section numbers the scan lost are back: every article's numbers run on.
+    marks = re.findall(r"(?m)^(Chapter|Article|§) ([IVX]+)$", text)
+    roman = {r: n for n, r in enumerate(
+        ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"), 1)}
+    last = 0
+    for kind, number in marks:
+        last = roman[number] if kind == "§" and roman[number] == last + 1 else (
+            0 if kind != "§" else pytest.fail(f"§ {number} after § {last}"))
+    assert doc.notes == M.LALLEMANT_NOTE and doc.date_display == "first published 1694"
+    assert text.endswith("take away all scandals from Thy kingdom.”")
+    assert not re.search(r"[*†‡|^]|[A-Za-z.,;:!?”)]\d", text)
