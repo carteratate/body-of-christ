@@ -235,8 +235,8 @@ def label(headings: list[str]) -> str | None:
 
 # The chapter on the Eucharist sets the same sub-headings over the proofs of several topics,
 # so a reference made of the chapter and the sub-heading would name more than one passage.
-# These name their topic too, by the translators' heading over it ("The Mass Is a True
-# Sacrifice", p. 256). Each is held with the unit label its section must have: `topics`
+# These name their topic too, after the translators' heading over it ("The Mystery of
+# Transubstantiation" shortened; "The Mass Is a True Sacrifice", p. 256, whole). Each is held with the unit label its section must have: `topics`
 # refuses the build when an anchor opens some other section. Unit labels are not changed.
 _REFERENCE_TOPICS = {
     "sacraments/eucharist/26": ("Proof from Scripture", "The Real Presence"),

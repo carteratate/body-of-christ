@@ -250,3 +250,14 @@ def test_a_topic_never_lands_on_another_section():
             R.topics({**labels, anchor: "Proof from the Fathers"})
         with pytest.raises(ValueError, match=anchor):
             R.topics({k: v for k, v in labels.items() if k != anchor})
+
+
+@needs_text
+def test_the_build_refuses_a_text_whose_eucharist_sections_moved():
+    def without(heading):
+        data = R.read_text(R.WORK)
+        return {**data, "passages": [
+            {**p, "text": "\n\n".join(q for q in p["text"].split("\n\n") if q != heading)}
+            for p in data["passages"]]}
+    with pytest.raises(ValueError, match="sacraments/eucharist/26 is headed"):
+        R.build_document(without("The Mystery of the Real Presence"))

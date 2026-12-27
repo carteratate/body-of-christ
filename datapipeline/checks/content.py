@@ -47,8 +47,8 @@ Church Fathers and medieval (`:<collection>/<document_id>`, units are anchors):
   resolved display author (C-15, Opus-2 B-003).
 - `labels.unique_reference`: no two passages of a document share a reference (1.10c).
   Split pieces cite their own text, so a shared reference is two units cited alike: two
-  chapters with one label, or a paragraph number the adapter reads twice. Not run on the
-  Catechism until 1.6 adopts the piece citations. Units: the shared references.
+  chapters with one label, or a paragraph number the adapter reads twice.
+  Units: the shared references.
 - `labels.roman_case`: no Roman numeral title-cased ("Ii", "Vi") in a chapter or unit label
   (C-22, Opus A-022). Run on every collection.
 
