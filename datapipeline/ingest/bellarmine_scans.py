@@ -32,18 +32,12 @@ import sys
 from dataclasses import dataclass
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from headings import mark, paragraphs, with_headings  # noqa: E402
-from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
-from ingest.pieces import piece_reference  # noqa: E402
-from ingest.scan_text import Para, Section, close_up, pack, read_paragraphs, strip_calls  # noqa: E402
+from ingest.scan_text import (  # noqa: E402
+    Para, Section, build_scan_document, close_up, read_paragraphs, strip_calls, traced_view)
 from ingest.teresa_scans import _title  # noqa: E402
-from ingest.thml_doc import _clip as clip_label  # noqa: E402
-from model import Document, Passage  # noqa: E402
+from model import Document  # noqa: E402
 from normalize.roman import from_roman, to_roman  # noqa: E402
-from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
-from ocr.label import label_passage  # noqa: E402
-from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
 
 # Registered under `medieval` until 5.1b.4 renames it; published as `theologians`.
 SOURCE = "medieval"
@@ -171,40 +165,12 @@ def source_key(work: Work) -> str:
 
 def build_document(work: Work, data: dict | None = None) -> Document:
     data = data if data is not None else read_text(work.work)
-    did = resolve_document_id(SOURCE, source_key(work), (SOURCE, work.slug))
-    passages: list[Passage] = []
-    for section in sections(work, data):
-        chapter_key = make_anchor(work.slug, *section.key.split("/"))
-        heads = {clean_text(t).strip(): v for t, v in section.heads.items()}
-        pieces = pack(section.paragraphs, frozenset(section.heads))
-        label = clip_label(section.label)
-        seen: dict[int, int] = {}
-        for k, (first, body) in enumerate(pieces, 1):
-            seen[first] = seen.get(first, 0) + 1
-            anchor = chapter_key if k == 1 else (
-                f"{chapter_key}{PIECE_MARK}p{first + 1}"
-                + (f"-{seen[first]}" if seen[first] > 1 else ""))
-            content = "\n\n".join(clean_text(q) for q in body.split("\n\n"))
-            # The Preface's heading is its label (H8).
-            marks = [mark(a, b, level=heads[content[a:b]],
-                          chapter_title=section.key == "preface")
-                     for a, b in paragraphs(content) if content[a:b] in heads]
-            passage = Passage(
-                content=content,
-                reference=piece_reference(f"{work.title}, {section.short}",
-                                          None, None, k, len(pieces)),
-                anchor=anchor, chapter_key=chapter_key, chapter_label=label,
-                position=len(passages), unit_label=None,
-                metadata=with_headings({"pages": section.pages}, marks))
-            passages.append(label_passage(passage, data["metadata"]["scan_id"]))
-    return Document(
-        id=did, collection=SOURCE, title=work.title, author=AUTHOR, year=work.year,
-        metadata={"source": work.source, "source_key": source_key(work),
-                  # The scan lies in `sources/theologians/`, beside this source key's folder.
-                  "source_file": f"../theologians/{work.scan}/",
-                  "url": f"https://archive.org/details/{work.scan}",
-                  "genre": work.genre, "anchor_scheme": ANCHOR_SCHEME},
-        passages=passages, date_display=work.date_display)
+    return build_scan_document(
+        sections(work, data), data, source=SOURCE, scan=work.scan, slug=work.slug,
+        title=work.title, author=AUTHOR, year=work.year, source_line=work.source,
+        source_key=source_key(work), genre=work.genre, date_display=work.date_display,
+        # The Preface's heading is its label.
+        is_label=lambda section, text, level: section.key == "preface")
 
 
 def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:
@@ -212,8 +178,7 @@ def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:
     work = next(w for w in WORKS if w.work == data["work"])
     trace: list[tuple[Para, str, str]] = []
     sections(work, data, trace)
-    return [(clean_text(text), role) for para, text, role in trace
-            if para.from_passage(passage_id)]
+    return traced_view(trace, passage_id)
 
 
 def build_documents() -> list[Document]:

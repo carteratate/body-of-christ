@@ -26,9 +26,9 @@ from dataclasses import dataclass, field
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import headings  # noqa: E402
-from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
+from identity import anchor as make_anchor  # noqa: E402
 from ingest.catechism import _title  # noqa: E402
-from ingest.pieces import piece_reference  # noqa: E402
+from ingest.pieces import piece_anchors, piece_reference  # noqa: E402
 from ingest.scan_text import pack  # noqa: E402
 from model import Document, Passage  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
@@ -274,12 +274,8 @@ def build_document(text: dict | None = None) -> Document:
             unit_label = label(section.headings)
             base = make_anchor(*chapter.key.split("/"), n)
             pieces = pack(section.paragraphs)
-            seen: dict[int, int] = {}
-            for k, (first, body) in enumerate(pieces, 1):
-                seen[first] = seen.get(first, 0) + 1
-                anchor = base if k == 1 else (
-                    f"{base}{PIECE_MARK}p{first + 1}"
-                    + (f"-{seen[first]}" if seen[first] > 1 else ""))
+            anchors = piece_anchors(base, pieces)
+            for k, (anchor, (_, body)) in enumerate(zip(anchors, pieces), 1):
                 ref = f"Roman Catechism, {chapter.short}" + (f", {unit_label}" if unit_label else "")
                 content = clean_text(body)
                 passage = Passage(

@@ -128,6 +128,20 @@ def name_pieces(unit: str, text: str, pieces: list[str], segments: list[Segment]
     return out
 
 
+def piece_anchors(unit: str, pieces: list[tuple]) -> list[str]:
+    """The anchors of a unit's pieces where the source units are its paragraphs, each piece
+    a tuple opening with the index of its first paragraph: `unit`, then `unit` plus
+    `PIECE_MARK` and "p<n>", with "-<k>" where more than one piece opens in a paragraph.
+    Anchors are frozen passage identities."""
+    out: list[str] = []
+    seen: dict[int, int] = {}
+    for first, *_ in pieces:
+        seen[first] = seen.get(first, 0) + 1
+        out.append(unit if not out else f"{unit}{PIECE_MARK}p{first + 1}"
+                   + (f"-{seen[first]}" if seen[first] > 1 else ""))
+    return out
+
+
 @dataclass(frozen=True)
 class Packed:
     """One piece from `pack_units`: its text, the index of the unit it opens with and of

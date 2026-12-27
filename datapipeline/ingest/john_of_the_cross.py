@@ -37,9 +37,9 @@ import sys
 from dataclasses import dataclass, field
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
+from identity import anchor as make_anchor  # noqa: E402
 from headings import Heading, mark, paragraphs, prepend, with_headings  # noqa: E402
-from ingest.pieces import piece_reference  # noqa: E402
+from ingest.pieces import piece_anchors, piece_reference  # noqa: E402
 from ingest.scan_text import drop_mark, pack  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
@@ -472,12 +472,8 @@ def build_document(treatise: Treatise, text: dict | None = None) -> Document:
         # chapter's text as its heading, so the reader still shows it whole.
         label = clip_label(chapter.label)
         held = [Heading(chapter.title, level=1)] if label != chapter.label else []
-        seen: dict[int, int] = {}
-        for k, (first, body) in enumerate(pieces, 1):
-            seen[first] = seen.get(first, 0) + 1
-            anchor = chapter_key if k == 1 else (
-                f"{chapter_key}{PIECE_MARK}p{first + 1}"
-                + (f"-{seen[first]}" if seen[first] > 1 else ""))
+        anchors = piece_anchors(chapter_key, pieces)
+        for k, (anchor, (_, body)) in enumerate(zip(anchors, pieces), 1):
             short = chapter.label.split(". ", 1)[0]
             content, marks = prepend(held if k == 1 else [], clean_text(body))
             marks = sorted([*marks, *_head_marks(content, chapter.heads)], key=lambda m: m["at"])
