@@ -24,7 +24,7 @@ export function ReaderRestrictedNotice({ sourceUrl, header, onBack, backPending 
           <button type="button" onClick={onBack} aria-busy={backPending || undefined} className="relative text-sm text-brand-muted hover:text-brand-accent">
             ← Back<NavPendingBar pending={backPending} />
           </button>
-          {sourceUrl && <SourceLink href={sourceUrl} />}
+          {sourceUrl && <SourceLink href={sourceUrl} surface="reader_notice" />}
         </div>
       </div>
     </div>

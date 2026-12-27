@@ -8,6 +8,7 @@ from app import corpus_schema
 from app.rag.pipeline import run_search_pipeline
 from app.rag.steps import document_facts
 from app.rag.steps.types import RankedChunk
+from tests.helpers import no_explanation
 
 CHUNK = "00000000-0000-0000-0000-000000000001"
 DOC = "00000000-0000-0000-0000-000000000099"
@@ -50,15 +51,10 @@ def _result():
     return result
 
 
-async def _no_explanation(*args, **kwargs):
-    if False:
-        yield ""
-
-
 async def _events(pool, result):
     with patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=result)), \
          patch("app.rag.pipeline.get_pool", return_value=pool), \
-         patch("app.rag.pipeline.stream_explanation", _no_explanation), \
+         patch("app.rag.pipeline.stream_explanation", no_explanation), \
          patch("app.rag.pipeline.fetch_footnotes", AsyncMock(return_value={})), \
          patch("app.rag.pipeline.fetch_headings", AsyncMock(return_value={})):
         return [e async for e in run_search_pipeline(

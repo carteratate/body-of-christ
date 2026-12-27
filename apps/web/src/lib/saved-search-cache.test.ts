@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { SearchResultsResponse } from "@/lib/api";
+import { deferred } from "@/test/deferred";
+import { jwtForSubject } from "@/test/jwt";
 import { __resetClientCachesForTests } from "./client-cache";
 import { evictSavedSearchResults, loadSavedSearchResults, prefetchSavedSearchResults } from "./saved-search-cache";
 
@@ -11,20 +13,8 @@ vi.mock("@/lib/api", async (importOriginal) => ({
   getSearchResults: api.getSearchResults,
 }));
 
-function deferred<T>() {
-  let resolve!: (value: T) => void;
-  let reject!: (reason?: unknown) => void;
-  const promise = new Promise<T>((res, rej) => { resolve = res; reject = rej; });
-  return { promise, resolve, reject };
-}
-
 function results(searchId: string): SearchResultsResponse {
   return { search_id: searchId, query: searchId, results: [] } as unknown as SearchResultsResponse;
-}
-
-function jwtForSubject(subject: string, suffix: string): string {
-  const payload = btoa(JSON.stringify({ sub: subject })).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
-  return `header.${payload}.${suffix}`;
 }
 
 beforeEach(() => {

@@ -12,7 +12,7 @@ For each document `ingest.church_fathers.NPNF_WORKS` builds:
   (document ID filled in, `planned_for` cleared); the volume's row carries the shared
   facts, as 5.2 wrote it;
 - adds passage rows for its passages (`registry.reconcile`, item 5.6a);
-- writes, in place of the entries 5.6a wrote before, numbered from rm-11501 (5.6a's block):
+- writes, in place of the entries 5.6a wrote before, numbered from `IDS`:
   - a `passage` entry for each passage of the letters `EXCLUDED` lists (rule A, or a
     duplicate of a letter built elsewhere), with the reason, detail and tombstone given
     there (never shown: the letters were never published); `RETIRED_IDS` are never given;
@@ -33,7 +33,6 @@ from __future__ import annotations
 
 import argparse
 import dataclasses
-import json
 import os
 import sys
 from collections import Counter
@@ -45,54 +44,50 @@ if DATAPIPELINE not in sys.path:
 
 import registry  # noqa: E402
 import rights_inventory  # noqa: E402
-from ingest import church_fathers, editorial, npnf203, npnf211  # noqa: E402
+from ingest import church_fathers, npnf203, npnf211  # noqa: E402
 from scripts import editorial_removals as er  # noqa: E402
 
 ITEM = "5.6a"
-# 5.6a's removal IDs: rm-11501 to rm-11999, then rm-13001 to rm-15999 once those ran out
-# (Carter, 26 Nov 2026; rm-12001 to rm-12999 are 5.4's and 5.6c's). Within the second
-# block, rm-13001 to rm-13299 are Leo's and Gregory the Great's (#519) and rm-13301 to
-# rm-13699 Ambrose's (#523); Pseudo-Dionysius takes rm-13701 to rm-13999, Chrysostom
-# rm-14001 onward.
-# 5.6a's blocks in order, Pseudo-Dionysius's (rm-13701 to rm-13999) last; Chrysostom takes
-# rm-14001 onward in his own PR.
-# NPNF1-09's PR allocates only from its own range, 300 of Chrysostom's for each of his six
-# volumes (rm-14001 to rm-14299), so it never continues the blocks above; at merge it
-# joins them. NPNF1-10's PR, stacked on NPNF1-09's, allocates from rm-14301 to rm-14599;
-# NPNF1-11's, stacked on NPNF1-10's, from rm-14601 to rm-14899; NPNF1-12's, stacked on
-# NPNF1-11's, from rm-14901 to rm-15199; NPNF1-13's, stacked on NPNF1-12's, from rm-15201
-# to rm-15499; NPNF1-14's, stacked on NPNF1-13's, from rm-15501 to rm-15800.
-# 5.6a's second part (Athanasius, Ephrem and Aphrahat, Jerome, Hilary, John Damascene,
-# Gregory of Nyssa, Cassian, Vincent of Lérins) takes rm-17001 to rm-17999 (Carter, 3 Dec
-# 2026), each volume its own range: NPNF2-04 rm-17001 to rm-17399, NPNF2-13 rm-17401 to
-# rm-17499, NPNF2-06 (Jerome) from rm-17501, continuing into part 2's second block,
-# rm-20001 to rm-21999 (Carter, 5 Dec 2026; rm-18001 to rm-19999 is Augustine's).
-# Augustine's NPNF1 volumes, Chrysostom's discourses on Lazarus and Matthew's four missing
-# homilies take rm-18001 to rm-19999 (Carter, 5 Dec 2026), 300 for each Augustine volume:
-# NPNF1-01 rm-18001 to rm-18299, NPNF1-04 rm-18301 to rm-18599, NPNF1-05 rm-18601 to
-# rm-18899, NPNF1-06 rm-18901 to rm-19199, NPNF1-07 rm-19201 to rm-19499, NPNF1-08
-# rm-19501 to rm-19799, and the two Chrysostom additions rm-19801 to rm-19999 (the
-# discourses on Lazarus rm-19801 to rm-19900, Matthew's four homilies rm-19901 to rm-19999).
-# 5.6a part 2's NPNF2-09 (Hilary, John of Damascus) took rm-20001 to rm-20399.
-# 5.6a part 2's NPNF2-05 (Gregory of Nyssa) took rm-20401 to rm-20799, after NPNF2-09's.
-# NPNF1-05 (Augustine's anti-Pelagian writings) took rm-18601 to rm-18899.
-# NPNF1-06 (Augustine's Sermon on the Mount, Harmony and Sermons) took rm-18901 to rm-19199.
-# NPNF1-07 (Augustine's Tractates on John, homilies on 1 John, Soliloquies) took rm-19201 to rm-19499.
-# NPNF1-08 (Augustine's Expositions on the Psalms) took rm-19501 to rm-19799.
-# NPNF1-10's four homilies put back (Chrysostom) took rm-19901 to rm-19999.
-# The follow-up correcting Basil's mislabelled Letters 348, 342 and 347 took rm-21201 to rm-21299.
-# NPNF2-11 (Vincent of Lérins and John Cassian, 5.6a part 2) took rm-20801 to rm-21199.
-# Sulpicius Severus (NPNF2-11's first part) took rm-21301 to rm-21599.
-# ANF IX's Aristides and Scillitan martyrs (5.6a) took rm-21601 to rm-21699.
-# ANF III's Tertullian (5.6a) took rm-21701 to rm-21799.
-# Bede's Ecclesiastical History (5.6a) took rm-21801 to rm-21899.
-# NPNF2-03's Jerome, Gennadius and Anastasius (5.6a) took rm-21901 to rm-21910.
-# NPNF2-03's Rufinus (5.6a) takes rm-21911 to rm-21950.
-IDS = ((21911, 21950),)
+# 5.6a's new removal IDs come from `IDS`, in order. removals.json shows only the IDs in use,
+# so this table is where a person sees which blocks are taken (reserved ranges included);
+# rm-12001 to rm-12999 are 5.4's and 5.6c's.
+#   11501-11999  5.6a's first block (NPNF2-07, NPNF2-08, the start of NPNF2-12)
+#   13001-13299  NPNF2-12, 2-13: Leo and Gregory the Great
+#   13301-13699  NPNF2-10: Ambrose
+#   13701-13999  Pseudo-Dionysius
+#   14001-14299  NPNF1-09: Chrysostom
+#   14301-14599  NPNF1-10
+#   14601-14899  NPNF1-11
+#   14901-15199  NPNF1-12
+#   15201-15499  NPNF1-13
+#   15501-15800  NPNF1-14
+#   15801-15999  1 Clement (`clement_registry.py`)
+#   17001-17399  NPNF2-04: Athanasius
+#   17401-17499  NPNF2-13: Ephrem and Aphrahat
+#   17501-17999  NPNF2-06: Jerome, then part 2's second block (20001-21999)
+#   18001-18299  NPNF1-01: Augustine
+#   18301-18599  NPNF1-04
+#   18601-18899  NPNF1-05
+#   18901-19199  NPNF1-06
+#   19201-19499  NPNF1-07
+#   19501-19799  NPNF1-08
+#   19801-19900  Chrysostom's discourses on Lazarus
+#   19901-19999  NPNF1-10's four homilies put back
+#   20001-20399  NPNF2-09: Hilary, John of Damascus
+#   20401-20799  NPNF2-05: Gregory of Nyssa
+#   20801-21199  NPNF2-11: Vincent of Lérins, John Cassian
+#   21201-21299  Basil's mislabelled Letters 348, 342 and 347
+#   21301-21599  NPNF2-11: Sulpicius Severus
+#   21601-21699  ANF IX: Aristides, the Scillitan martyrs
+#   21701-21799  ANF III: Tertullian
+#   21801-21899  Bede
+#   21901-21910  NPNF2-03: Jerome, Gennadius, Anastasius
+#   21911-21930  NPNF2-03: Rufinus
+#   21931-21999  NPNF2-03: Theodoret (Carter, 10 Dec 2026)
+#   22001-22999  NPNF2-02: Socrates, Sozomen (Carter, 9 Dec 2026)
+#   23001-23099  Irenaeus's Demonstration
+IDS = ((21931, 21999), (22001, 22999), (23001, 23099))
 COLLECTION = "church-fathers"
-NOTE_RULE = "common._p_text_without_notes"
-NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
-               "only their count is kept, as editor_note_count.")
 R1_ADDENDUM = "docs/research/R1-rule-a-dating.md, 5.6a addendum (Basil)"
 QUASTEN = "Quasten, Patrología II (BAC 1978)"
 
@@ -148,6 +143,7 @@ R1_AUGUSTINE_101 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-01)")
 R1_AUGUSTINE_104 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-04)")
 R1_HILARY = R1_ADDENDUM.replace("(Basil)", "(Hilary and John of Damascus, NPNF2-09)")
 R1_BEDE = R1_ADDENDUM.replace("(Basil)", "(Bede)")
+R1_IRENAEUS = "docs/research/R1-rule-a-dating.md, table: Irenaeus, born; Doctor 2022"
 R1_NPNF203 = R1_ADDENDUM.replace("(Basil)", "(Jerome, Gennadius and Anastasius, NPNF2-03)")
 R1_NYSSA = R1_ADDENDUM.replace("(Basil)", "(Gregory of Nyssa, NPNF2-05)")
 T_NYSSA = ("Removed because this letter is Gregory of Nyssa's {}, which TheoCorpus gives among "
@@ -168,6 +164,7 @@ NICAEA_II = {"issuer": "Second Council of Nicaea", "date": "0787-10-06",
                     "throughout the whole Catholic Church as a patron of the heresy of Arius'",
              "citation": "Mendham, The Seventh General Council (1850), p. 346"}
 # The letters 5.6a takes out, by div: (reason, detail, tombstone, Church act).
+# A volume not listed loses no letter (`RULE_A` records why its works stay).
 EXCLUDED = {
     # NPNF1-01: the four pagans' letters Augustine's collection keeps; the Christians'
     # stay, credited to their writers (Carter, 5 Dec 2026).
@@ -189,34 +186,6 @@ EXCLUDED = {
                         f"({R1_AUGUSTINE_101}).",
                         T_NOT_CHRISTIAN, None),
     },
-    # NPNF1-04: the opponents the works print to answer them stay, credited, with the
-    # rejected voice (Carter, 5 Dec 2026); nothing is taken out.
-    "npnf104.xml": {},
-    # NPNF1-05: likewise the Pelagians the works quote to answer them (Carter, 6 and 7 Dec
-    # 2026); nothing is taken out.
-    "npnf105.xml": {},
-    # NPNF1-06: Augustine's own works throughout; nothing is taken out.
-    "npnf106.xml": {},
-    # NPNF1-07: Augustine's own works throughout; nothing is taken out.
-    "npnf107.xml": {},
-    # NPNF1-08: Augustine's own work throughout; nothing is taken out.
-    "npnf108.xml": {},
-    # NPNF1-09: Chrysostom is a Doctor, and the one other writer, Pope Innocent I, wrote
-    # in communion.
-    "npnf109.xml": {},
-    # NPNF1-10: Chrysostom's homilies on Matthew alone.
-    "npnf110.xml": {},
-    # NPNF1-11: Chrysostom's homilies on Acts and Romans alone.
-    "npnf111.xml": {},
-    # NPNF1-12: Chrysostom's homilies on First and Second Corinthians alone.
-    "npnf112.xml": {},
-    # NPNF1-13: Chrysostom's commentary on Galatians and homilies on Ephesians to Philemon.
-    "npnf113.xml": {},
-    # NPNF1-14: Chrysostom's homilies on John and Hebrews.
-    "npnf114.xml": {},
-    # NPNF2-07: Cyril and Gregory of Nazianzus are Doctors, and the volume prints no
-    # letter by another writer.
-    "npnf207.xml": {},
     # NPNF2-10: the Memorial of Symmachus, the pagan prefect, which Ambrose's Letter XVIII
     # answers.
     "npnf210.xml": {
@@ -225,12 +194,9 @@ EXCLUDED = {
                             f"author was not a Christian ({R1_AMBROSE}).",
                   T_NOT_CHRISTIAN, None),
     },
-    # Parker's Dionysius: nothing leaves under rule A (Letter XI's later forger, like the
-    # corpus's own writer, is presumed in communion).
-    "dionysius-works.xml": {},
-    # Bede, a Doctor: nothing leaves under rule A.
-    "bede-history.xml": {},
-    # NPNF2-03: nothing read here leaves under rule A; Theodoret and Rufinus are not read.
+    # NPNF2-03: nothing read here leaves under rule A. Rufinus's works after 401 and
+    # Theodoret's writings against Cyril and Ephesus (the Counter-statements, letters 151 to
+    # 182) are not read (`ingest.npnf203`; Carter, 9 Dec 2026).
     "npnf203.xml": {},
     "npnf208.xml": {
         **{div: ("rule-a",
@@ -350,16 +316,19 @@ _BASIL_RULE_A = {
     "applies": True, "communion_start": "0357-01-01", "communion_end": None,
     "chronology_source": f"{QUASTEN}, pp. 224-249 (Quasten's vol. III in English)",
     "church_acts": [], "decision": "include"}
-_DOCTOR_207 = ("{} is a Doctor of the Church: limit 2 passes his works whatever their date "
-               f"({R1_ADDENDUM.replace('(Basil)', '(Cyril and Gregory of Nazianzus)')}).")
-_DOCTOR_210 = {"applies": True, "communion_start": None, "communion_end": None,
-               "work_date": None, "chronology_source": None, "church_acts": [],
-               "decision": "include",
-               "decision_basis": "Ambrose is a Doctor of the Church: limit 2 passes his works "
-                                 f"whatever their date ({R1_AMBROSE})."}
+_R1_207 = R1_ADDENDUM.replace("(Basil)", "(Cyril and Gregory of Nazianzus)")
 _DOCTOR_RULE_A = {"applies": True, "communion_start": None, "communion_end": None,
                   "work_date": None, "chronology_source": None, "church_acts": [],
                   "decision": "include"}
+
+
+def _doctor(name: str, r1: str) -> dict:
+    """The rule A record of a Doctor's work that needs no further detail."""
+    return {**_DOCTOR_RULE_A,
+            "decision_basis": f"{name} is a Doctor of the Church: limit 2 passes his works "
+                              f"whatever their date ({r1})."}
+
+
 _DOCTOR_212 = ("{} is a Doctor of the Church: limit 2 passes his works whatever their date "
                f"({R1_LEO_GREGORY})")
 R1_DIONYSIUS = R1_ADDENDUM.replace("(Basil)", "(Pseudo-Dionysius)")
@@ -384,6 +353,36 @@ _PRESUMED = {"applies": False, "communion_start": None, "communion_end": None,
              "work_date": None, "chronology_source": None, "church_acts": [],
              "decision": "include"}
 RULE_A = {
+    # NPNF2-02 (Carter, 9 Dec 2026): Socrates and Sozomen, lay historians whom no Church act
+    # names; included (Decision log "Rule A: Rufinus, Socrates, Sozomen and Theodoret
+    # (5.6a)"). The documents they quote are credited to their writers, with the condemned
+    # or rejected voice where rule A leaves the writer out (`ingest.npnf202.QUOTES`).
+    "church-fathers/npnf202/ii": {
+        **_PRESUMED, "work_date": "0439-01-01",
+        "chronology_source": "NPNF2-02, Zenos's introduction (the history ends at Theodosius's "
+                             "seventeenth consulate, 439)",
+        "decision_basis": "Socrates Scholasticus, a layman of Constantinople; no Church act "
+                          "names him, and Carter included him (9 Dec 2026)."},
+    "church-fathers/npnf202/iii": {
+        **_PRESUMED, "work_date": "0443-01-01",
+        "chronology_source": "NPNF2-02, Hartranft's introduction (written about 443 to 444)",
+        "decision_basis": "Sozomen, a lawyer of Constantinople; no Church act names him, and "
+                          "Carter included him (9 Dec 2026)."},
+    # Theodoret of Cyrus (Carter, 9 Dec 2026): included (Decision log "Rule A: Rufinus,
+    # Socrates, Sozomen and Theodoret (5.6a)"). Constantinople II condemned his writings
+    # against Cyril and Ephesus, not him, and Chalcedon received him (R1); those writings
+    # are not built. The documents he quotes are credited to their writers, with the
+    # condemned voice where rule A leaves the writer out (`ingest.npnf203.QUOTES`).
+    **{f"church-fathers/npnf203/{div}": {
+        **_PRESUMED, "work_date": date, "chronology_source": source,
+        "decision_basis": "Theodoret, bishop of Cyrus: Constantinople II (553) condemned his "
+                          "writings against Cyril and the Council of Ephesus, not him, and "
+                          "Chalcedon received him; this work is not among those writings, and "
+                          "Carter included it (9 Dec 2026)."}
+       for div, date, source in (
+           ("iv.viii", "0449-01-01", f"{QUASTEN}, Theodoret, p. 612 (finished 449 to 450)"),
+           ("iv.ix", "0447-01-01", f"{QUASTEN}, Theodoret, p. 607 (about 447)"),
+           ("iv.x", None, f"{QUASTEN}, Theodoret, pp. 613-614 (letters 1 to 150; no one date)"))},
     # ANF III (5.6a): Tertullian, a convert (about 193) who turned to Montanism about 207
     # (Quasten); R1 dates his works on Quasten's chronology and keeps only those written
     # before the turn (the 3.1 and 1.8 precedent). Only those are built (`ingest.anf03`).
@@ -451,6 +450,11 @@ RULE_A = {
         **_DOCTOR_RULE_A,
         "decision_basis": "Bede is a Doctor of the Church: limit 2 passes his works whatever "
                           f"their date ({R1_BEDE})."},
+    "church-fathers/irenaeus-demonstr/iv": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Irenaeus of Lyons is a Doctor of the Church (Pope Francis, 21 "
+                          "January 2022): limit 2 passes his works whatever their date "
+                          f"({R1_IRENAEUS})."},
     **{f"church-fathers/npnf203/{div}": {
         **_DOCTOR_RULE_A,
         "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works "
@@ -635,47 +639,20 @@ RULE_A = {
                           f"{R1_AUGUSTINE_105})."}
        for div in ("x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xviii", "xix", "xx",
                    "xxi.ii", "xxi.iii")},
-    **{f"church-fathers/npnf106/{div}": {
-        **_DOCTOR_RULE_A,
-        "decision_basis": "Augustine is a Doctor of the Church: limit 2 passes his works "
-                          f"whatever their date ({R1_AUGUSTINE_106})."}
-       for div in ("v", "vi", "vii")},
-    **{f"church-fathers/npnf107/{div}": {
-        **_DOCTOR_RULE_A,
-        "decision_basis": "Augustine is a Doctor of the Church: limit 2 passes his works "
-                          f"whatever their date ({R1_AUGUSTINE_107})."}
-       for div in ("iii", "iv", "v")},
-    "church-fathers/npnf108/ii": {
-        **_DOCTOR_RULE_A,
-        "decision_basis": "Augustine is a Doctor of the Church: limit 2 passes his works "
-                          f"whatever their date ({R1_AUGUSTINE_108})."},
-    "church-fathers/npnf110/iii": {
-        **_DOCTOR_RULE_A,
-        "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
-                          f"works whatever their date ({R1_CHRYSOSTOM_110})."},
-    **{f"church-fathers/npnf111/{div}": {
-        **_DOCTOR_RULE_A,
-        "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
-                          f"works whatever their date ({R1_CHRYSOSTOM_111})."}
-       for div in ("vi", "vii")},
-    **{f"church-fathers/npnf112/{div}": {
-        **_DOCTOR_RULE_A,
-        "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
-                          f"works whatever their date ({R1_CHRYSOSTOM_112})."}
-       for div in ("iv", "v")},
-    **{f"church-fathers/npnf113/{div}": {
-        **_DOCTOR_RULE_A,
-        "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
-                          f"works whatever their date ({R1_CHRYSOSTOM_113})."}
-       for div in ('iii.iii', 'iii.iv', 'iv.iii', 'iv.iv', 'iv.v', 'iv.vi', 'v.iii', 'v.iv', 'v.v', 'v.vi')},
-    **{f"church-fathers/npnf114/{div}": {
-        **_DOCTOR_RULE_A,
-        "decision_basis": "John Chrysostom is a Doctor of the Church: limit 2 passes his "
-                          f"works whatever their date ({R1_CHRYSOSTOM_114})."}
-       for div in ("iv", "v")},
-    **{f"church-fathers/npnf210/{div}": _DOCTOR_210
-       for div in ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.viii",
-                   "v")},
+    **{f"church-fathers/{volume}/{div}": _doctor(name, r1)
+       for volume, divs, name, r1 in (
+           ("npnf106", ("v", "vi", "vii"), "Augustine", R1_AUGUSTINE_106),
+           ("npnf107", ("iii", "iv", "v"), "Augustine", R1_AUGUSTINE_107),
+           ("npnf108", ("ii",), "Augustine", R1_AUGUSTINE_108),
+           ("npnf110", ("iii",), "John Chrysostom", R1_CHRYSOSTOM_110),
+           ("npnf111", ("vi", "vii"), "John Chrysostom", R1_CHRYSOSTOM_111),
+           ("npnf112", ("iv", "v"), "John Chrysostom", R1_CHRYSOSTOM_112),
+           ("npnf113", ("iii.iii", "iii.iv", "iv.iii", "iv.iv", "iv.v", "iv.vi", "v.iii",
+                        "v.iv", "v.v", "v.vi"), "John Chrysostom", R1_CHRYSOSTOM_113),
+           ("npnf114", ("iv", "v"), "John Chrysostom", R1_CHRYSOSTOM_114),
+           ("npnf210", ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii",
+                        "iv.viii", "v"), "Ambrose", R1_AMBROSE))
+       for div in divs},
     "church-fathers/npnf212/ii.iv": {
         **_DOCTOR_RULE_A,
         "decision_basis": _DOCTOR_212.format("Leo the Great") + ". The letters to him are by "
@@ -728,15 +705,10 @@ RULE_A = {
                    "vi.viii", "vi.ix", "vii")},
     **{f"church-fathers/dionysius-works/{div}": _DIONYSIUS_RULE_A for div in ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii")},
     "church-fathers/npnf207/ii": {
-        "applies": True, "communion_start": None, "communion_end": None,
-        "work_date": "0347-01-01", "chronology_source": f"{QUASTEN}, pp. 404-407",
-        "church_acts": [], "decision": "include",
-        "decision_basis": _DOCTOR_207.format("Cyril of Jerusalem")},
-    **{key: {"applies": True, "communion_start": None, "communion_end": None,
-             "work_date": None, "chronology_source": None, "church_acts": [],
-             "decision": "include",
-             "decision_basis": _DOCTOR_207.format("Gregory of Nazianzus")}
-       for key in ("church-fathers/npnf207/iii", "church-fathers/npnf207/iv")},
+        **_doctor("Cyril of Jerusalem", _R1_207), "work_date": "0347-01-01",
+        "chronology_source": f"{QUASTEN}, pp. 404-407"},
+    **{f"church-fathers/npnf207/{div}": _doctor("Gregory of Nazianzus", _R1_207)
+       for div in ("iii", "iv")},
     "church-fathers/npnf208/vii": {**_BASIL_RULE_A, "work_date": "0375-01-01",
                                    "decision_basis": f"{_DOCTOR}; written about 375 "
                                                      f"(Quasten, p. 231) ({R1_ADDENDUM})."},
@@ -916,12 +888,7 @@ JUDGMENTS = {
 
 
 def _entry(**kw) -> dict:
-    e = {"id": None, "scope": None, "collection": COLLECTION, "document_id": None,
-         "anchor": None, "passage_id": None, "reason": None, "detail": None,
-         "tombstone": None, "church_act": None, "span": None, "judgment": None,
-         "added_by": ITEM}
-    e.update(kw)
-    return e
+    return registry.removal_entry(collection=COLLECTION, added_by=ITEM, **kw)
 
 
 def register(reg: registry.WorkRegistry, documents, today: str) -> list:
@@ -956,18 +923,13 @@ def seed_works(reg: registry.WorkRegistry, documents) -> None:
 def build(reg: registry.WorkRegistry):
     """The NPNF documents and the editor's record, built under `reg` without 5.6a's own
     removals, so every letter is built (and gets a row) whatever rule A decides."""
-    bare = registry.WorkRegistry(reg.works, reg.passages, reg.redirects,
-                                 [e for e in reg.removals if e.get("added_by") != ITEM],
-                                 reg.kept_text, held_texts=reg.held_texts)
-    previous = registry.activate(bare)
-    try:
-        with editorial.recording() as log:
-            documents = [d for f in church_fathers.NPNF_WORKS for d in
-                         church_fathers.build_documents(os.path.join(church_fathers._SRC_DIR, f))
-                         # NPNF2-04's On the Incarnation is 1.8d's (`VOLUME_WORKS`).
-                         if not church_fathers.is_volume_work(d)]
-    finally:
-        registry.activate(previous)
+    bare = dataclasses.replace(
+        reg, removals=[e for e in reg.removals if e.get("added_by") != ITEM])
+    with er.recorded_build(bare) as log:
+        documents = [d for f in church_fathers.NPNF_WORKS for d in
+                     church_fathers.build_documents(os.path.join(church_fathers._SRC_DIR, f))
+                     # NPNF2-04's On the Incarnation is 1.8d's (`VOLUME_WORKS`).
+                     if not church_fathers.is_volume_work(d)]
     return documents, log
 
 
@@ -1011,8 +973,8 @@ def note_entries(documents, today: str) -> list[dict]:
             # preface to First Principles III).
             continue
         out.append(_entry(scope="class", document_id=d.id, reason="rule-g-editorial",
-                          detail=NOTE_DETAIL, span={"rule": NOTE_RULE, "count": n},
-                          added_on=today))
+                          detail=registry.NOTE_DETAIL,
+                          span={"rule": registry.NOTE_RULE, "count": n}, added_on=today))
     return out
 
 
@@ -1030,8 +992,7 @@ def judgments(works: list[dict]) -> None:
 
 def plan(reg: registry.WorkRegistry, today: str):
     """The updated registry, 5.6a's entries, the rights rows and any problems."""
-    reg = registry.WorkRegistry([dict(w) for w in reg.works], reg.passages, reg.redirects,
-                                reg.removals, reg.kept_text, held_texts=reg.held_texts)
+    reg = dataclasses.replace(reg, works=[dict(w) for w in reg.works])
     documents, log = build(reg)
     register(reg, documents, today)
     documents, log = build(reg)
@@ -1045,8 +1006,7 @@ def plan(reg: registry.WorkRegistry, today: str):
         key = work_keys.get((r["document_id"], r["anchor"]))
         if key is not None:
             r["work_key"] = key
-    base = registry.WorkRegistry(reg.works, rec.rows, rec.redirects, reg.removals,
-                                 reg.kept_text, held_texts=reg.held_texts)
+    base = dataclasses.replace(reg, passages=rec.rows, redirects=rec.redirects)
     entries, found, more = er.generate(base, documents, log, {}, today, item=ITEM)
     hilary = {d.id for d in documents if d.metadata["source_file"] == "npnf209.xml"}
     latin = {d.id for d in documents
@@ -1075,15 +1035,14 @@ def plan(reg: registry.WorkRegistry, today: str):
             e["span"] = {"rule": "ingest.church_fathers.NOT_ENGLISH",
                          "sha1": e["span"]["sha1"]}
     entries = ([e for e in entries if not (e["scope"] == "class" and
-                                           (e.get("span") or {}).get("rule") == NOTE_RULE)]
+                                           (e.get("span") or {}).get("rule") == registry.NOTE_RULE)]
                + rule_a_entries(base, documents, today) + note_entries(documents, today))
     # A document left out whole (`EXCLUDED_DOCUMENTS`) has its `document` entry alone: no
     # count of the head lines or notes of text that is never published.
     left_out = {d.id for d in documents if d.metadata["source_key"] in EXCLUDED_DOCUMENTS}
     entries = [e for e in entries if e["document_id"] not in left_out or e["scope"] == "document"]
-    base = registry.WorkRegistry(base.works, base.passages, base.redirects,
-                                 [e for e in base.removals if e["id"] not in RETIRED_IDS],
-                                 base.kept_text, held_texts=base.held_texts)
+    base = dataclasses.replace(
+        base, removals=[e for e in base.removals if e["id"] not in RETIRED_IDS])
     staged, unreviewed = er.plan(base, entries, found, item=ITEM, id_block=IDS)
     if staged is not None and {e["id"] for e in staged.removals} & RETIRED_IDS:
         raise ValueError("a retired removal ID was given again")
@@ -1096,12 +1055,7 @@ def plan(reg: registry.WorkRegistry, today: str):
     for e in staged.removals:
         if e.get("added_by") == ITEM and e["scope"] == "class":
             e["id"] = counts.get((e["document_id"], e["span"]["rule"]), e["id"])
-    # An entry that keeps its ID keeps the date it was first added, so a rerun changes
-    # only what it adds or closes.
-    first_added = {e["id"]: e["added_on"] for e in reg.removals if e.get("added_by") == ITEM}
-    for e in staged.removals:
-        if e.get("added_by") == ITEM and e["id"] in first_added:
-            e["added_on"] = first_added[e["id"]]
+    er.keep_dates(reg, staged.removals, ITEM)
     staged = lifted(reg, staged, today)
     judgments(staged.works)
     problems += registry.validate(staged)
@@ -1130,12 +1084,13 @@ def lifted(before: registry.WorkRegistry, staged: registry.WorkRegistry,
             if e["closed_on"] == today or e["id"] in RETIRED_IDS} - explained
     rows = [{**r, "status": "active"} if r["passage_id"] in back else r
             for r in staged.passages]
-    return registry.WorkRegistry(staged.works, rows, staged.redirects, removals,
-                                 staged.kept_text, held_texts=staged.held_texts)
+    return dataclasses.replace(staged, passages=rows, removals=removals)
 
 
 # A work's translator where the volume's row names several (its title page).
-TRANSLATORS = {"anf09.xml#xiii": "D. M. Kay",
+TRANSLATORS = {"npnf202.xml#ii": "revised by A. C. Zenos",
+               "npnf202.xml#iii": "revised by Chester D. Hartranft",
+               "anf09.xml#xiii": "D. M. Kay",
                "anf09.xml#xiv": "J. Armitage Robinson",
                **{f"anf03.xml#{k}": "S. Thelwall" for k in (
                    "iv.iii", "iv.v", "iv.x", "v.xi", "vi.ii", "vi.iii", "vi.iv", "vi.v",
@@ -1147,6 +1102,7 @@ TRANSLATORS = {"anf09.xml#xiii": "D. M. Kay",
                "npnf203.xml#vi.x": "W. H. Fremantle",
                "npnf203.xml#vi.xii": "W. H. Fremantle",
                **{f"npnf203.xml#{div}": "W. H. Fremantle" for div, _, _ in npnf203.RUFINUS},
+               **{f"npnf203.xml#{div}": "Blomfield Jackson" for div, _ in npnf203.THEODORET},
                "npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                "npnf111.xml#vi": "J. Walker, J. Sheppard and H. Browne; revised by George B. "
                                  "Stevens",
@@ -1276,7 +1232,6 @@ def rights_rows(documents) -> list[dict]:
         volumes[key] = volume
         rows.append({**volume, **built})
     rows = [r for r in rows if not any(r is v for v in volumes.values())]
-    rows.sort(key=lambda r: tuple(x or "" for x in rights_inventory.key(r)))
     return rows
 
 
@@ -1293,8 +1248,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     if not args.dry_run:
         registry.write_registry(staged)
-        rights_inventory.INVENTORY_PATH.write_text(
-            json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        rights_inventory.write(rows)
     return 0
 
 

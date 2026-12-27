@@ -5,14 +5,10 @@ import qdrant_schema
 class _FakeClient:
     def __init__(self):
         self.created = {}
-        self.deleted = []
         self.indexes = []
         self._exists = set()
     async def collection_exists(self, collection_name):
         return collection_name in self._exists
-    async def delete_collection(self, collection_name):
-        self.deleted.append(collection_name)
-        self._exists.discard(collection_name)
     async def create_collection(self, collection_name, **kwargs):
         self.created[collection_name] = kwargs
         self._exists.add(collection_name)
@@ -74,7 +70,6 @@ async def test_create_collection_refuses_existing_name_and_alias():
         await qdrant_schema.create_chunks_collection(c, "chunks_live")
 
 
-@pytest.mark.asyncio
 async def test_ensure_facets_and_questions_indexes():
     c = _FakeClient()
     await qdrant_schema.ensure_facets(c)

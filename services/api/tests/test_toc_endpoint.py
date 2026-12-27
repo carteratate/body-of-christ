@@ -2,7 +2,6 @@ import asyncio
 import logging
 from unittest.mock import patch
 
-import asyncpg
 
 from app.models.auth import AuthUser
 from app.routes.documents import get_document_toc
@@ -73,12 +72,6 @@ def test_the_tree_is_nested_from_its_pre_order_rows():
     [heading] = root.children[0].children
     assert (heading.anchor, heading.chapter_key, heading.children) == ("john/1/1", "john/1", [])
     assert resp.chapters[1].chapter_key == "john/2", "the flat list is unchanged"
-
-
-def test_a_database_without_migration_0040_serves_chapters_only():
-    resp, _ = _toc(contents=asyncpg.UndefinedTableError("relation does not exist"))
-    assert resp.contents is None
-    assert len(resp.chapters) == 2
 
 
 def _stale(caplog, rows):

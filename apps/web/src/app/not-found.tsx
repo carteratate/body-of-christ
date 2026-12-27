@@ -1,3 +1,4 @@
+import { GOLD_LIFT } from "@/lib/lift";
 import Link from "next/link";
 
 export default function NotFound() {
@@ -10,7 +11,7 @@ export default function NotFound() {
           The page may have moved, or the link may be out of date.
         </p>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link href="/search" className="rounded-md bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-bg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
+          <Link href="/search" className={`rounded-md bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${GOLD_LIFT}`}>
             Go to Search
           </Link>
           <Link href="/sources" className="rounded-md border border-brand-muted/30 px-4 py-2 text-sm font-medium text-brand-primary hover:border-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">

@@ -1,4 +1,8 @@
-import os, json
+import json
+import os
+
+import pytest
+
 from samples import SampleWriter
 from stages.enrich_io import annotation_prose
 from enrichment.schema import MergedEnrichment
@@ -29,40 +33,20 @@ def test_preview_contains_facets_and_annotation(tmp_path):
     assert "SUMMARY: s" in out
 
 
-def test_preview_shows_secondary_kind_when_present(tmp_path):
+@pytest.mark.parametrize("extra, line, shown", [
+    ({"kind_secondary": "moral"}, "doctrinal/moral | explicit", True),
+    ({}, "WORKING:", False),
+    ({"working_text": "the raw working treatment"}, "WORKING:  the raw working treatment", True),
+], ids=["secondary-kind", "no-working-line", "working-line"])
+def test_preview_shows_a_facets_optional_fields(tmp_path, extra, line, shown):
     w = SampleWriter("bible", str(tmp_path))
     merged = MergedEnrichment.model_validate({
         "facets": [{"grounding": "explicit", "evidence": "e", "kind": "doctrinal",
-                    "kind_secondary": "moral", "text": "t", "question": "q"}],
-        "annotation": "SUMMARY: s\n\n[DOCTRINAL/MORAL | explicit]: d"})
-    p = Passage(content="c", reference="Ref", anchor="a", chapter_key="k",
-                chapter_label="Book", position=0)
-    out = w.preview(merged, p)
-    assert "doctrinal/moral | explicit" in out
-
-
-def test_preview_omits_working_line_when_absent(tmp_path):
-    w = SampleWriter("bible", str(tmp_path))
-    merged = MergedEnrichment.model_validate({
-        "facets": [{"grounding": "explicit", "evidence": "e", "kind": "doctrinal",
-                    "text": "t", "question": "q"}],
+                    "text": "t", "question": "q", **extra}],
         "annotation": "SUMMARY: s"})
     p = Passage(content="c", reference="Ref", anchor="a", chapter_key="k",
                 chapter_label="Book", position=0)
-    out = w.preview(merged, p)
-    assert "WORKING:" not in out
-
-
-def test_preview_shows_working_text_when_present(tmp_path):
-    w = SampleWriter("bible", str(tmp_path))
-    merged = MergedEnrichment.model_validate({
-        "facets": [{"grounding": "explicit", "evidence": "e", "kind": "doctrinal",
-                    "text": "t", "question": "q", "working_text": "the raw working treatment"}],
-        "annotation": "SUMMARY: s"})
-    p = Passage(content="c", reference="Ref", anchor="a", chapter_key="k",
-                chapter_label="Book", position=0)
-    out = w.preview(merged, p)
-    assert "WORKING:  the raw working treatment" in out
+    assert (line in w.preview(merged, p)) is shown
 
 
 def test_annotation_prose_strips_segment_labels():

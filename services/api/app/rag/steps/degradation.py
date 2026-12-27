@@ -62,27 +62,13 @@ def begin_degradation_accounting(
 
 def record(
     stage: str,
-    reason: str | None = None,
-    action: str = "fallback",
+    reason: str,
+    action: str,
     *,
     scope: str | None = None,
     details: dict[str, Any] | None = None,
 ) -> None:
-    """Record a degradation.
-
-    ``record("cohere:summa")`` remains supported while call sites migrate to the
-    structured form.
-    """
-    if reason is None:
-        parts = stage.split(":")
-        stage = parts[0]
-        if len(parts) > 2:
-            scope = ":".join(parts[1:-1])
-            reason = parts[-1]
-        elif len(parts) == 2:
-            reason = parts[1]
-        else:
-            reason = "degraded"
+    """Record a degradation."""
     event = DegradationEvent(
         stage=stage,
         scope=scope,
@@ -99,6 +85,15 @@ def record(
         # (notably async test runners).
         _policy.set(DegradationPolicy.ALLOW)
         raise RuntimeError(f"pipeline degraded: {event.legacy_label}")
+
+
+def restore(events: list[dict[str, Any]], recoveries: list[dict[str, Any]]) -> None:
+    """Put back events a captured retrieval recorded, for evaluation's replay of it
+    (`runner.Retrieved`). They were recorded once already, so this never raises, whatever
+    the policy; live search never calls it."""
+    for box, rows in ((_events.get(), events), (_recoveries.get(), recoveries)):
+        if box is not None:
+            box.extend(DegradationEvent(**row) for row in rows)
 
 
 def events() -> list[DegradationEvent]:

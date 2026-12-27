@@ -106,10 +106,6 @@ def load_patterns(path: str = PATTERNS_PATH) -> dict:
         return json.load(f)
 
 
-def _for_collection(rule: dict, collection: str) -> list[str]:
-    return list(rule.get("all", [])) + list(rule.get(collection, []))
-
-
 def _normalize(text: str) -> str:
     return " ".join(unicodedata.normalize("NFKC", text).lower().split())
 
@@ -176,13 +172,12 @@ def _block(collection: str, document: Document) -> list[Violation]:
                     and not signature.match(last) and not salutation.search(last) \
                     and not (p.anchor.endswith("/preamble") and address.match(last)):
                 add("R9_trailing_heading", p, f"ends with a {len(last)}-character line")
-    out += _heading_rules(collection, document, add)
+    _heading_rules(collection, document, add)
     return out
 
 
-def _heading_rules(collection: str, document: Document, add) -> list[Violation]:
-    """H6 on every passage that carries marks; H7 and H8 in the collections that opt in.
-    Calls `add` and returns [] so it reads like the rules above."""
+def _heading_rules(collection: str, document: Document, add) -> None:
+    """H6 on every passage that carries marks; H7 and H8 in the collections that opt in."""
     rule = load_patterns()["H7_unmarked_heading"]
     # A whole collection, its documents by one author (Vatican II among the councils), or
     # one document at a time (a new work in a collection whose others are not marked; 5.6a, 5.6b).
@@ -219,7 +214,6 @@ def _heading_rules(collection: str, document: Document, add) -> list[Violation]:
                         and headings.repeats_label(words, p.chapter_label or ""):
                     add("H8_chapter_title", p, f"opening level-1 heading {words[:60]!r} "
                         "repeats the chapter label without chapter_title")
-    return []
 
 
 # --------------------------------------------------------------------------- report rules
@@ -234,10 +228,10 @@ def _report(collection: str, document: Document, patterns: dict) -> list[Violati
 
     short = patterns["R1_short"]
     short_allowed = collection in short["allowed_collections"]
-    footers = [re.compile(p) for p in _for_collection(patterns["R2_footer"], collection)]
+    footers = [re.compile(p) for p in patterns["R2_footer"]["all"]]
     notes_rule = patterns["R3_note_start"]
     notes = ([] if collection in notes_rule.get("skip_collections", [])
-             else [re.compile(p) for p in _for_collection(notes_rule, collection)])
+             else [re.compile(p) for p in notes_rule["all"]])
     abbreviations = set(patterns["R6_joined_paragraphs"]["abbreviations"])
     lang = patterns["R7_non_english"]
     function_words = set(lang["function_words"])

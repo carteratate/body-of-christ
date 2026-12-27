@@ -16,9 +16,9 @@ leaves the text. The editors' introductions and "Elucidations" are not read (`SK
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
 
 from ingest.common import direct_blocks
+from ingest.quoted_documents import Head, text as _text
 
 FILE = "anf03.xml"
 
@@ -58,29 +58,6 @@ LINE_CLASSES = frozenset({"c18", "c28", "Centered", "c27", "c30", "c46"})
 EDITOR_CLASSES = frozenset({"c11"})
 _CHAPTER = re.compile(r"^Chapter\s+([IVXLC]+)\.?\s*(?:[—–-]+\s*(.*?))?\.?$")
 _BOOK = re.compile(r"^Book\s+([IVXLC]+)\.?")
-
-
-@dataclass
-class Head:
-    number: str | None
-    title: str
-    lines: list = field(default_factory=list)
-    notes: list = field(default_factory=list)
-
-
-def _texts(e):
-    if e.tag == "note":
-        return
-    if e.text:
-        yield e.text
-    for c in e:
-        yield from _texts(c)
-        if c.tail:
-            yield c.tail
-
-
-def _text(block) -> str:
-    return " ".join("".join(_texts(block)).split())
 
 
 def head(elem, parent_map) -> Head:

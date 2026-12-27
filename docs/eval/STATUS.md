@@ -1,0 +1,89 @@
+# Evaluation work: where it stands
+
+Start here. This page says which experiments exist, what each one found, and what is waiting on
+Carter. Update it whenever a stage finishes. Setup and commands: [`runbook.md`](runbook.md).
+Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.md`](eval-platform-contracts.md).
+
+**Now (25 Dec 2026): Experiment 010 is done, and Carter moved production's final ranking to GPT-6 Luna with medium reasoning.** What to test
+next is his choice. Experiments 006 to 010 call "production" the model before it, GPT-5.6 Luna with medium reasoning.
+
+- **010, GPT-6 Luna's reasoning settings** ($1.62, 30 new questions): medium is clearly better than GPT-5.6 Luna (+2.1 of 100) at about half the
+  ranking cost, but takes about 4 seconds longer. By the rule fixed beforehand it could not replace production, being slower; Carter chose it
+  knowing that. Low and none are faster and about level. [`experiment-010.md`](experiment-010.md).
+
+- **008, the relevance threshold** (no API money): GPT-6 Luna trails GPT-6.1 Terra because it orders passages less well, not because of the
+  threshold. Lowering Luna's threshold makes its lists worse; raising it is unproven. Keep 0.30 for every model.
+  [`experiment-008.md`](experiment-008.md), how to repeat it: [`threshold-study.md`](threshold-study.md).
+- **009, instructions for GPT-6 Luna** ($0.90): a rewritten prompt ordered candidates slightly better but the lists readers see did not improve, so it
+  fails its rule. Averaging two Luna answers gains about 0.9 of 75 for production's price, not clear in whole-list grades. Luna's first 30
+  re-scored by Terra looks best, from saved scores only. [`experiment-009.md`](experiment-009.md).
+- **007, which AI model does the final ranking** ($3.06): Terra scores clearly better (+2.9 of 100) and doubles the cost of a search. Luna
+  without reasoning saves 8 seconds and 15% of the cost. Claude Haiku 5.5 is not worth taking further.
+  [`experiment-007.md`](experiment-007.md); adding a model takes one line: [`model-comparison.md`](model-comparison.md).
+
+Experiment 006 in short, on 28 questions, with the readers' own limit per collection kept: the new prompt gained nothing, a guaranteed
+place for every collection brought in no strong card, and dropping the limit per work gained 0.6 of 100 points. It spent $1.12.
+Not tested: searches of two or three collections, 4 or 5 passages per collection, and 10 from one. The 25 held-back questions are
+untouched. Results: [`experiment-006.md`](experiment-006.md).
+
+## Questions
+
+100 questions in `services/api/theoeval/suites/cases.jsonl`, split once and for all:
+
+| Set | Questions | Use |
+|---|---|---|
+| `development-75` | 75 | everything we learn from and tune on |
+| `holdout-25` | 25 | one final, unbiased check. No experiment so far may use it |
+| `smoke-5` ⊂ `development-30` ⊂ `development-75` | 5, 30 | the stages of an experiment |
+| `stability-10` ⊂ `development-30` | 10 | Experiment 006's repeated answers: how much the ranking model varies |
+| `screening-10` ⊂ `development-30` | 10 | Experiment 007's first look at each model |
+| `fresh-30` ⊂ `development-75` | 30 | Experiment 010. Shares no question with `development-30` |
+| `smoke-10` | 10 | earlier runs; not part of the split |
+| `full-100` | 100 | both sets together |
+
+The code refuses a holdout question unless the command says `--holdout`
+(`theoeval/suites/partitions.py`). The holdout is prospective: earlier runs, listed below, already
+searched some of its questions, but nothing was tuned on what they showed. Questions about the same
+thing (a "family") always sit on the same side.
+
+## Experiments so far
+
+Runs live under `~/.local/share/theoeval/runs/` on the Lenovo and open in the dashboard at
+<http://lenovo:3100/>.
+
+| When | Runs | Asked | Found |
+|---|---|---|---|
+| 22 Dec | `trial1-*`, `trial2-*`, `trial3-live` | Do the judge and the paid runner work? ([`trials.md`](trials.md)) | Yes. Of 284 passages graded twice, 262 got the same grade and 22 moved by one |
+| 22 Dec | `stabilization`, `stability-prod*` | How much do results move when nothing changed? ([`stabilization-study.md`](stabilization-study.md)) | Not reported here yet; the runs are saved |
+| 22 Dec | `final-pick-free`, `final-pick-30*`, `final-pick-100` | Is the final AI step worth having? | Better by 3 to 4 points of 100 on 21 open questions (+4.4, range +0.7 to +7.9, on 13; +2.4, range −1.1 to +5.8, on 8). The setup without it showed more cards (about 27 against 23), so part of the gap may be length. Experiment 006 removes that difference |
+| 23 Dec | `exp006-preview*` | Does Experiment 006's machinery work on real data? | A preview made from earlier searches. About half its passages have no grade, so it proves nothing about quality |
+| 24 Dec | `exp006-dev-30` | Which rules and which prompt show the best passages? | No rules: +6.7 (95% range 4.1 to 9.9). The new prompt instead of today's: −0.7 without rules, +0.3 with them, both unclear |
+| 24 Dec | `exp006-dev-30-draw1`, `-draw2` | Does a second and third AI answer change that? | No for the rules (+9.4, +9.0, +9.1 on ten questions). The better prompt switched on 6 of the 10 |
+| 24 Dec | `exp006-dev-30-c5` | Is a place for every collection worth keeping once the limits go? (exploratory) | Not as it stands: −0.8 (95% range −1.6 to −0.1, unclear on the stricter range) against no rules when lists are cut to production's length, and the judge preferred no rules on 21 questions to 2. Uncut, −0.04, counting the passages alone |
+| 24 Dec | `exp006-dev-30-quota` (uncut), `-quota-matched` | With the reader's limit kept, are the other two rules and the new prompt worth having? (exploratory) | All six setups score 76.9 to 77.7. Dropping both rules: +0.8 (0.0 to 2.1), +0.3 without one question; the judge preferred it 14 to 5. The new prompt: no gain |
+| 24 Dec | `exp007-screening` | Can another AI model do the final ranking? A first look, ten questions | No clear difference: +0.6 GPT-6 Luna (none), +0.8 Claude Haiku 5.5, at 5.1 s and 4.2 s against 11.7 s. GPT-6.1 Terra +1.7 (0.0 to 3.5) for 4.6 times the price |
+| 24 Dec | `exp007-stage-2` | The same on 30 questions, with the judge comparing lists side by side | Terra +2.9 (1.5 to 4.3). GPT-6 Luna (none) −0.5 (−2.4 to 1.2); the judge preferred production 17 to 9. Haiku −1.8 (−3.6 to −0.1); 17 to 8 |
+| 24 Dec | `exp007-repeats-two`, `-three` | Do more answers to ten of the questions change that? | Terra's lead holds on all ten (+2.8 of 75). The fast two show no clear difference on these ten |
+| 25 Dec | `exp007-stage-2` (replayed), `exp008-luna-cutoffs` | Is Luna held back by the 0.30 threshold? | No. At 0.10 its lists score −1.3 (−2.1 to −0.6); at 0.45, +0.7 (0.2 to 1.2) on the questions it was picked on, while the judge preferred 0.30 by 10 to 6 |
+
+## Known limits of the measures
+
+- One AI judge makes every grade. It is steady with itself; nobody has yet checked it against
+  a person's grades on these questions.
+- "Useful passages" is nearly full at about 23 cards, so it hardly separates good long lists.
+- The two grades of a whole list (variety, usefulness as a whole) are mostly 3 of 4, so they
+  separate little.
+- **A missing central source barely costs anything.** A question that names a book can score well without it
+  ([`experiment-006.md`](experiment-006.md), "What the scores miss").
+- **An exceptional passage earns little more than a strong one outside the first ten places:** on average 1 point in a list of 5 and
+  0.2 in a list of 20, before ranking. Ranking adds to that in the first ten places, and nothing after them.
+
+## Deferred
+
+- **Question fulfilment as a dimension of its own:** did the list contain what the question named or could not do without?
+  Recorded from Experiment 006's follow-up; no score changes until Carter decides.
+- **Relevance and priority as separate scores.** Compare one score (as now), two scores from one answer
+  (how relevant a passage is; how much it adds to this selection), and possibly an ordered selection made by
+  the model. Needed before any prompt that scores priority could feed the relevance percentage readers see. Why:
+  [`experiment-006.md`](experiment-006.md), "Relevance and priority are different things".
+- Citation-directed retrieval (#728) and HyDE changes. None starts before Experiment 007 is read.

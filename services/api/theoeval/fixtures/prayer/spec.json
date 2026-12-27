@@ -1,0 +1,73 @@
+{
+  "fixture_id": "prayer",
+  "note": "SYNTHETIC. Two arms over twelve real public-domain passages. The retrieval lists, Cohere scores, listwise choice, timings and every grade were written by hand for the step 0 contracts (#687); no model and no search produced them. stage_events.jsonl, attempts.jsonl, provider_spans.jsonl and judgments.jsonl are generated from this file by theoeval.fixture_build; edit this file, then rebuild.",
+  "aliases": {
+    "P1": "5cd56005-c38d-5b34-a7a7-5c20d67720f2",
+    "P2": "7f44449e-582d-5476-9543-9ce0aa10edde",
+    "P3": "9ae4de4a-5572-594b-b655-b6e98239ee39",
+    "P4": "5dbb9e91-45f5-518f-a2b9-b5e1333f9ffa",
+    "P5": "7de85d5a-bb0d-5188-b7a7-281ae495a525",
+    "P6": "e4263613-9514-51bb-a70f-e779172cad5f",
+    "P7": "e6ecda70-a4c6-536b-8c72-c0da877b6cb0",
+    "P8": "5432d232-0fd5-5835-9b4d-14111b71c3d6",
+    "P9": "23ac1a86-e0bb-5305-8c8c-a34d762b3564",
+    "P10": "4e751685-f62b-5720-b26d-c1edb4685815",
+    "P11": "7d03dfe8-6900-546d-9e8c-0fdcdf82f41b",
+    "P12": "8e81cdae-6a17-5827-8221-97f0ed132c66"
+  },
+  "case": {
+    "case_id": "fixture-prayer",
+    "question": "Why do I need to pray if God already knows what I need?",
+    "intent": "Understand why petitionary prayer makes sense when God already knows our needs.",
+    "tags": ["prayer", "providence", "fixture"],
+    "difficulty": "medium",
+    "profile": "open",
+    "collections": ["bible", "summa", "church-fathers", "theologians"],
+    "split": "fixture",
+    "family_id": "prayer"
+  },
+  "manifest": {
+    "run_id": "fixture-prayer",
+    "created_at": "2026-12-20T00:00:00Z",
+    "mode": "offline",
+    "git_sha": "fixture",
+    "suite": "fixture-prayer",
+    "dataset_hash": "fixture",
+    "subset_hash": "fixture",
+    "corpus_publication": "fixture-2026-12-20",
+    "vector_index": "fixture",
+    "embedding_version": "fixture",
+    "collection_order": ["bible", "summa", "church-fathers", "theologians"],
+    "metric_version": null,
+    "judge_version": "synthetic"
+  },
+  "arms": [
+    {"arm_id": "a111", "label": "Production shape: HyDE, Cohere, listwise", "hyde": true, "dedicated_rerank": true, "listwise_rerank": true},
+    {"arm_id": "a110", "label": "No listwise: HyDE, Cohere", "hyde": true, "dedicated_rerank": true, "listwise_rerank": false}
+  ],
+  "retrieval": {
+    "rrf_k": 20,
+    "paths": {
+      "fts": ["P10", "P8", "P9", "P12", "P6", "P11"],
+      "query": ["P1", "P3", "P4", "P6", "P7", "P11", "P10"],
+      "hyde": ["P1", "P2", "P3", "P7", "P5", "P4", "P8", "P9"]
+    },
+    "collection_trim": 3
+  },
+  "cohere": {
+    "scores": {"P4": 0.81, "P5": 0.62, "P1": 0.93, "P2": 0.71, "P3": 0.88, "P8": 0.54, "P10": 0.12, "P6": 0.77, "P9": 0.58, "P11": 0.20},
+    "seats_per_collection": 2
+  },
+  "listwise": {
+    "selected": ["P1", "P3", "P4", "P2", "P5", "P6"]
+  },
+  "timings_ms": {
+    "a111": {"retrieve:fts": [0, 310], "hyde": [0, 880], "embed": [880, 1030], "retrieve:query": [880, 1080], "retrieve:hyde": [1030, 1240], "cohere": [1240, 1650], "listwise": [1650, 4150]},
+    "a110": {"retrieve:fts": [0, 290], "hyde": [0, 910], "embed": [910, 1060], "retrieve:query": [910, 1100], "retrieve:hyde": [1060, 1270], "cohere": [1270, 1700]}
+  },
+  "grades": {"P1": 4, "P3": 4, "P7": 4, "P6": 3, "P2": 3, "P4": 3, "P5": 3, "P8": 2, "P9": 2, "P11": 1, "P12": 1, "P10": 0},
+  "set_grades": {
+    "a111": {"complementarity": 3, "holistic": 3},
+    "a110": {"complementarity": 2, "holistic": 3}
+  }
+}

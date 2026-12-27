@@ -97,9 +97,8 @@ def _rows_sql(table: str, columns: tuple[str, ...], where: str) -> str:
     return f"SELECT {', '.join(columns)} FROM public.{table} t WHERE {where}"
 
 
+# The tables a document's own rows are snapshotted from, besides documents and chunks.
 SNAPSHOT_TABLES = {
-    "documents": rw.DOCUMENT_COLUMNS,
-    "chunks": rw.CHUNK_COLUMNS,
     "document_works": rw.WORK_COLUMNS,
     "document_contents": rw.CONTENTS_COLUMNS,
     "document_chapters": ("document_id", "ordinal", "chapter_key", "chapter_label"),
@@ -126,11 +125,6 @@ SNAPSHOT_REDIRECTS_SQL = f"""
              UNION SELECT old_id FROM staging.corpus_redirects WHERE entity = 'document'))"""
 
 
-def _document_scope(collections: list[str] | None, document_ids: list[str] | None) -> str:
-    return ("t.collection = ANY($1::text[])" if collections is not None
-            else "t.id = ANY($1::uuid[])")
-
-
 async def read_snapshot_rows(conn, collections: list[str] | None = None,
                              document_ids: list[str] | None = None,
                              *, staged: bool = True) -> dict[str, list[dict]]:
@@ -138,16 +132,17 @@ async def read_snapshot_rows(conn, collections: list[str] | None = None,
     rows of the staged collections (or of `document_ids`), and the tombstone and redirect
     rows the apply deletes (only when `staged`)."""
     arg = collections if collections is not None else document_ids
-    scope = _document_scope(collections, document_ids)
+    scope = ("t.collection = ANY($1::text[])" if collections is not None
+             else "t.id = ANY($1::uuid[])")
     documents = f"SELECT t.id FROM public.documents t WHERE {scope} AND t.retired_at IS NULL"
     out = {"documents": [dict(r) for r in await conn.fetch(
         _rows_sql("documents", rw.DOCUMENT_COLUMNS, f"{scope} AND t.retired_at IS NULL"), arg)]}
     out["chunks"] = [dict(r) for r in await conn.fetch(
         _rows_sql("chunks", rw.CHUNK_COLUMNS,
                   f"t.document_id IN ({documents}) AND t.retired_at IS NULL"), arg)]
-    for table in ("document_works", "document_contents", "document_chapters"):
+    for table, columns in SNAPSHOT_TABLES.items():
         out[table] = [dict(r) for r in await conn.fetch(
-            _rows_sql(table, SNAPSHOT_TABLES[table], f"t.document_id IN ({documents})"), arg)]
+            _rows_sql(table, columns, f"t.document_id IN ({documents})"), arg)]
     out["corpus_tombstones"], out["corpus_redirects"] = [], []
     out["retired_chunks"] = []
     if staged:
@@ -170,11 +165,8 @@ def snapshot_dir(release: str, root: str = SNAPSHOT_ROOT) -> str:
 
 
 def _sha256(path: str) -> str:
-    h = hashlib.sha256()
     with open(path, "rb") as f:
-        for block in iter(lambda: f.read(1 << 20), b""):
-            h.update(block)
-    return h.hexdigest()
+        return hashlib.file_digest(f, "sha256").hexdigest()
 
 
 def write_snapshot(rows: dict[str, list[dict]], directory: str, *,
@@ -416,8 +408,8 @@ class ApplyResult:
 
 
 async def apply(conn, release: str, *, remap: UserDataRemap | None = None,
-                root: str = SNAPSHOT_ROOT, fail_after_retire=None) -> ApplyResult:
-    """Snapshot, then the apply transaction. `fail_after_retire` is a test hook."""
+                root: str = SNAPSHOT_ROOT) -> ApplyResult:
+    """Snapshot, then the apply transaction."""
     from release.staged import staged_content_sha256
 
     async with conn.transaction():
@@ -454,8 +446,6 @@ async def apply(conn, release: str, *, remap: UserDataRemap | None = None,
         if unexplained:
             raise ApplyRefused(f"REFUSING: {len(unexplained)} retirements are unexplained "
                                f"(D4), first {unexplained[0]}")
-        if fail_after_retire is not None:
-            await fail_after_retire(conn)
 
         # 5. Tombstones and redirects, replacing any older row for the same old anchor.
         await conn.execute(
@@ -513,9 +503,6 @@ async def switch(conn, qdrant, release: str, alias: str) -> tuple[str | None, st
     """Point `alias` at the publish's collection in one alias call; record the old one.
     Holds the publish lock throughout, and records the old target before the alias moves,
     so a retry after a lost response keeps it."""
-    from qdrant_client.models import (CreateAlias, CreateAliasOperation, DeleteAlias,
-                                      DeleteAliasOperation)
-
     from writers.qdrant import alias_target
 
     await conn.execute("SELECT pg_advisory_lock(hashtext($1))", PUBLISH_LOCK_KEY)
@@ -531,11 +518,7 @@ async def switch(conn, qdrant, release: str, alias: str) -> tuple[str | None, st
                 """UPDATE corpus_publishes
                    SET previous_qdrant_collection = coalesce(previous_qdrant_collection, $2)
                    WHERE id = $1""", release, old)
-            operations = ([DeleteAliasOperation(delete_alias=DeleteAlias(alias_name=alias))]
-                          if old is not None else [])
-            operations.append(CreateAliasOperation(create_alias=CreateAlias(
-                collection_name=new, alias_name=alias)))
-            await qdrant.update_collection_aliases(change_aliases_operations=operations)
+            await _move_alias(qdrant, alias, old, new)
         await conn.execute("UPDATE corpus_publishes SET alias_switched_at = now() WHERE id = $1",
                            release)
     finally:
@@ -543,20 +526,24 @@ async def switch(conn, qdrant, release: str, alias: str) -> tuple[str | None, st
     return old, new
 
 
-async def point_alias(qdrant, alias: str, collection: str) -> None:
+async def _move_alias(qdrant, alias: str, current: str | None, collection: str) -> None:
+    """Move `alias` from `current` (None when it does not exist) in one alias call."""
     from qdrant_client.models import (CreateAlias, CreateAliasOperation, DeleteAlias,
                                       DeleteAliasOperation)
 
-    from writers.qdrant import alias_target
-
-    current = await alias_target(qdrant, alias)
-    if current == collection:
-        return
     operations = ([DeleteAliasOperation(delete_alias=DeleteAlias(alias_name=alias))]
                   if current is not None else [])
     operations.append(CreateAliasOperation(create_alias=CreateAlias(
         collection_name=collection, alias_name=alias)))
     await qdrant.update_collection_aliases(change_aliases_operations=operations)
+
+
+async def point_alias(qdrant, alias: str, collection: str) -> None:
+    from writers.qdrant import alias_target
+
+    current = await alias_target(qdrant, alias)
+    if current != collection:
+        await _move_alias(qdrant, alias, current, collection)
 
 
 # --------------------------------------------------------------------------- rollback

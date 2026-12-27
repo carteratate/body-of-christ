@@ -12,13 +12,11 @@ The acceptance checks are docs/corpus-cleanup/P2-P3-schema-reader-policy.md, ite
 import contextlib
 from unittest.mock import patch
 
-import asyncpg
 import httpx
 import pytest
 from fastapi import HTTPException
 
 from app.corpus_lifecycle import CorpusLifecycleError
-from app.db import _init_connection
 from app.models.auth import AuthUser
 from app.routes import sources
 from app.routes.bookmarks import list_bookmarks
@@ -27,10 +25,8 @@ from app.routes.documents import (
 )
 from app.routes.reading_progress import get_reading_progress, list_reading_progress
 from app.routes.search import get_search_results
-from tests.pg_cluster import local_cluster
-from tests.test_corpus_facts_migration import (
-    EARLIER, PRODUCTION_SCHEMA, SCHEMA_MIGRATION, VALIDATE_MIGRATION,
-)
+from tests.pg_cluster import pool_on
+from tests.test_corpus_facts_migration import corpus_cluster
 
 pytestmark = pytest.mark.real_corpus_schema
 
@@ -173,29 +169,16 @@ ROUTE_MODULES = ("search", "bookmarks", "documents", "sources", "reading_progres
 
 @pytest.fixture(scope="module")
 def cluster():
-    with local_cluster("tc-lifecycle-") as running:
-        running.sql(PRODUCTION_SCHEMA)
-        running.migrate(*EARLIER, SCHEMA_MIGRATION.name, VALIDATE_MIGRATION.name)
-        running.sql(USER_TABLES)
-        running.sql(SEED)
+    with corpus_cluster("tc-lifecycle-", USER_TABLES, SEED) as running:
         yield running
 
 
 @contextlib.asynccontextmanager
 async def _pool_on(cluster):
-    pool = await asyncpg.create_pool(
-        host=str(cluster.socket), user="postgres", database="postgres",
-        min_size=1, max_size=3, statement_cache_size=0, init=_init_connection,
-    )
-    try:
-        with contextlib.ExitStack() as stack:
-            for name in ROUTE_MODULES:
-                stack.enter_context(patch(f"app.routes.{name}.get_pool", return_value=pool))
-            stack.enter_context(patch("app.corpus_schema.get_pool", return_value=pool))
-            stack.enter_context(patch.object(sources, "_sources_cache", None))
+    async with pool_on(cluster, "app.corpus_schema",
+                       *(f"app.routes.{name}" for name in ROUTE_MODULES)) as pool:
+        with patch.object(sources, "_sources_cache", None):
             yield pool
-    finally:
-        await pool.close()
 
 
 @pytest.fixture()
@@ -527,6 +510,56 @@ async def test_reader_follows_anchor_and_chapter_redirect_chains(db, cluster):
         assert by_chapter.redirected_from.chapter_key == "oldestch"
     finally:
         cluster.sql("DELETE FROM corpus_redirects WHERE old_anchor IN ('oldest/anchor', 'oldestch')")
+
+
+async def test_an_example_visitor_follows_no_redirect_out_of_the_example(db, cluster):
+    """A visitor let in by the curated example exception (no account, no guest session)
+    may not follow a redirect into a document the examples do not name (WS5)."""
+    from types import SimpleNamespace
+    cluster.sql(f"""
+        INSERT INTO corpus_redirects (entity, old_id, old_document_id, old_anchor, new_id,
+                                      new_document_id, new_anchor, kind, publish_id)
+        VALUES ('anchor', NULL, '{LIVE}', 'gone/anchor', NULL, '{COUNCIL}', 'can/1',
+                'moved', 'rel-1');
+    """)
+    try:
+        signed_in = await get_document_reader(LIVE, anchor="gone/anchor", chapter=None,
+                                              user=_user())
+        assert signed_in.document.id == COUNCIL
+        example = SimpleNamespace(state=SimpleNamespace(example_documents=frozenset({LIVE})))
+        with pytest.raises(HTTPException) as raised:
+            await get_document_reader(LIVE, anchor="gone/anchor", chapter=None, user=None,
+                                      request=example)
+        assert raised.value.status_code == 404
+        both = SimpleNamespace(state=SimpleNamespace(
+            example_documents=frozenset({LIVE, COUNCIL})))
+        followed = await get_document_reader(LIVE, anchor="gone/anchor", chapter=None,
+                                             user=None, request=both)
+        assert followed.document.id == COUNCIL
+    finally:
+        cluster.sql("DELETE FROM corpus_redirects WHERE old_anchor = 'gone/anchor'")
+
+
+async def test_an_example_visitor_is_not_sent_to_a_moved_documents_new_home(db):
+    """OLD moved whole to LIVE. A visitor admitted by the example exception for OLD gets a
+    plain 404 unless the examples also name LIVE; everyone else gets the redirect (WS5)."""
+    from types import SimpleNamespace
+
+    def visitor(*docs):
+        return SimpleNamespace(state=SimpleNamespace(example_documents=frozenset(docs)))
+
+    for call in (lambda r: get_document(OLD, user=None, request=r),
+                 lambda r: get_document_toc(OLD, user=None, request=r),
+                 lambda r: get_document_reader(OLD, anchor=None, chapter=None, user=None,
+                                               request=r)):
+        with pytest.raises(HTTPException) as raised:
+            await call(visitor(OLD))
+        assert not isinstance(raised.value, CorpusLifecycleError)
+        assert raised.value.status_code == 404
+        with pytest.raises(CorpusLifecycleError):
+            await call(visitor(OLD, LIVE))
+        with pytest.raises(CorpusLifecycleError):
+            await call(None)
 
 
 async def test_guest_reaches_the_end_of_a_redirect_chain(db, cluster):

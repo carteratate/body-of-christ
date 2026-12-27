@@ -3,6 +3,7 @@ import type {
   CollectionOutcome,
   DeliveryOutcome,
   SearchOutcome,
+  SearchStreamCallbacks,
 } from "@/lib/search-stream";
 import type { ScopeSelection } from "@/lib/collection-scopes";
 
@@ -15,7 +16,9 @@ export interface SearchRequest {
   readonly query: string;
   readonly collections: readonly string[];
   readonly translation: string;
-  readonly quota: number;
+  /** Passages per collection, which searches carried until Dec 2026. Only a restored one
+   *  still has it, for its notices; a new search leaves the amount to the site. */
+  readonly quota?: number;
   /** Genre and issuer selections (5.1a); absent when no collection is narrowed. */
   readonly scopes?: Readonly<Record<string, ScopeSelection>>;
 }
@@ -65,24 +68,18 @@ export type SearchPresentationState =
   | { readonly status: "fading"; readonly filtersReady: true }
   | { readonly status: "revealed"; readonly filtersReady: true };
 
-interface SnapshotCapabilities {
-  readonly canRetry: boolean;
-}
-
-export interface IdleSnapshot extends SnapshotCapabilities {
+export interface IdleSnapshot {
   readonly status: "idle";
   readonly runId: number;
-  readonly canRetry: false;
 }
 
-export interface RestoringSnapshot extends SnapshotCapabilities {
+export interface RestoringSnapshot {
   readonly status: "restoring";
   readonly runId: number;
   readonly searchId: string;
-  readonly canRetry: false;
 }
 
-export interface ActiveSearchSnapshot extends SnapshotCapabilities {
+export interface ActiveSearchSnapshot {
   readonly status: "active-search";
   readonly runId: number;
   readonly audience: Audience;
@@ -92,10 +89,9 @@ export interface ActiveSearchSnapshot extends SnapshotCapabilities {
   /** Passages are empty until the owning animation reaches ready-to-reveal. */
   readonly passages: readonly Passage[];
   readonly saveWarning: string | null;
-  readonly canRetry: false;
 }
 
-export interface RestoredPassagesSnapshot extends SnapshotCapabilities {
+export interface RestoredPassagesSnapshot {
   readonly status: "restored-passages";
   readonly runId: number;
   readonly searchId: string;
@@ -107,14 +103,13 @@ export interface RestoredPassagesSnapshot extends SnapshotCapabilities {
   readonly deliveryOutcome: DeliveryOutcome | null;
   readonly originalResultCount: number | null;
   readonly historicalOutcomeUnknown: boolean;
-  readonly canRetry: false;
 }
 
 export interface SearchFailure extends SearchFailureDetails {
   readonly kind: "search" | "restore";
 }
 
-export interface FailureSnapshot extends SnapshotCapabilities {
+export interface FailureSnapshot {
   readonly status: "failure";
   readonly runId: number;
   readonly request: SearchRequest | null;
@@ -148,36 +143,14 @@ export type SearchExperienceCommand =
   | { readonly type: "detach-page" }
   | { readonly type: "dismiss-rate-limit" }
   | { readonly type: "guest-visible-collections-changed"; readonly collections: readonly string[] }
-  | { readonly type: "cancel" }
+  /** Show one of this browser's earlier guest searches again (no search is spent). */
+  | { readonly type: "open-guest-search"; readonly key: string }
   | { readonly type: "reset" }
   | { readonly type: "identity-changed"; readonly userId: string | null }
   | { readonly type: "credentials-changed" }
   | { readonly type: "dispose" };
 
-export interface SearchTransportCallbacks {
-  readonly onStatus: (phase: SearchPhase) => void;
-  readonly onPassage: (passage: Passage) => void;
-  readonly onPassagesReady: (resultCount: number) => void;
-  readonly onExplanationDelta: (passageId: string, delta: string) => void;
-  readonly onDone: (
-    searchId: string | null,
-    resultCount: number,
-    outcome: SearchOutcome,
-    collectionOutcomes: Record<string, CollectionOutcome>,
-    persisted: boolean,
-    deliveryOutcome?: DeliveryOutcome,
-  ) => void;
-  readonly onError: (
-    message: string,
-    code?: string,
-    stage?: string,
-    collectionOutcomes?: Record<string, CollectionOutcome>,
-  ) => void;
-  readonly onRateLimit: (
-    retryAfter: number | null,
-    type: "per_minute" | "daily",
-  ) => void;
-}
+export type SearchTransportCallbacks = Required<SearchStreamCallbacks>;
 
 export type AudienceAdapter =
   | {
@@ -217,14 +190,7 @@ export interface SavedSearchFailure {
   readonly retryable: boolean;
 }
 
-interface SharedSearchExperiencePorts {
-  readonly analytics?: {
-    readonly searchCompleted: (event: SearchCompletedEvent) => void | Promise<void>;
-    readonly searchFailed: (event: SearchFailedEvent) => void | Promise<void>;
-  };
-}
-
-export interface AuthenticatedSearchExperiencePorts extends SharedSearchExperiencePorts {
+export interface AuthenticatedSearchExperiencePorts {
   readonly audience: Extract<AudienceAdapter, { readonly kind: "authenticated" }>;
   readonly credentials: { readonly current: () => string | null };
   readonly savedSearch?: {
@@ -246,15 +212,23 @@ export interface AuthenticatedSearchExperiencePorts extends SharedSearchExperien
   readonly time?: never;
 }
 
-export interface GuestSearchExperiencePorts extends SharedSearchExperiencePorts {
+export interface GuestSearchExperiencePorts {
   readonly audience: Extract<AudienceAdapter, { readonly kind: "guest" }>;
   readonly guestAccess?: {
     readonly canSearch: () => boolean;
     readonly requestSignup: (reason: "limit") => void | Promise<void>;
-    readonly recordCompletedSearch: (resultCount: number) => void | Promise<void>;
+    /** `trialSearchesUsed`: the API's count of the session's searches, when it sent one. */
+    readonly recordCompletedSearch: (
+      resultCount: number,
+      trialSearchesUsed?: number,
+    ) => void | Promise<void>;
   };
   readonly guestContinuity?: {
     readonly restore?: () => GuestContinuitySnapshot | null;
+    /** The guest session a search submitted now belongs to (its tag), if any. */
+    readonly session?: () => string | null;
+    /** An earlier guest search kept in this browser, by its `key`. */
+    readonly find?: (key: string) => GuestContinuitySnapshot | null;
     readonly save: (snapshot: GuestContinuitySnapshot) => void | Promise<void>;
     readonly clear: () => void | Promise<void>;
   };
@@ -270,6 +244,13 @@ export type SearchExperiencePorts =
   | GuestSearchExperiencePorts;
 
 export interface GuestContinuitySnapshot {
+  /** Names one guest search across saves, so a browser can keep several. */
+  readonly key: string;
+  /** When the search was submitted. */
+  readonly startedAt: number;
+  /** The guest session that ran it (`guestContinuity.session`); saves for another
+   *  session are dropped. */
+  readonly session?: string;
   readonly savedAt: number;
   readonly request: SearchRequest;
   readonly searchId: string | null;
@@ -278,19 +259,6 @@ export interface GuestContinuitySnapshot {
   readonly collectionOutcomes: Readonly<Record<string, CollectionOutcome>>;
   readonly deliveryOutcome?: DeliveryOutcome | null;
   readonly visibleCollections?: readonly string[];
-}
-
-export interface SearchCompletedEvent {
-  readonly audience: Audience;
-  readonly request: SearchRequest;
-  readonly resultCount: number;
-  readonly outcome: SearchOutcome;
-}
-
-export interface SearchFailedEvent {
-  readonly audience: Audience;
-  readonly request: SearchRequest;
-  readonly code: string | null;
 }
 
 export interface SearchExperience {

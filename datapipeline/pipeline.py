@@ -3,7 +3,6 @@
 Usage examples:
     python pipeline.py --collection church-fathers --stage enrich
     python pipeline.py --collection summa --stages parse,enrich,embed
-    python pipeline.py --stages bm25-content-fit
     python pipeline.py --collection all --stages all --yes
     python pipeline.py --collection church-fathers --stage enrich --sample 10
     python pipeline.py --status
@@ -15,15 +14,12 @@ import argparse
 import asyncio
 import os
 import sys
-from dataclasses import dataclass
 
 from config import settings
 
 CACHE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cache.db")
 ENRICH_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "enrichments")
 SAMPLE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "samples")
-CONTENT_MODEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bm25_content_model.bin")
-ANNOTATION_MODEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bm25_annotation_model.bin")
 
 # per-chunk token priors from the spec's cost estimate
 _GEN_IN, _GEN_OUT = 350, 250
@@ -33,26 +29,6 @@ _ANN_IN, _ANN_OUT = 300, 150
 
 class PipelineError(Exception):
     pass
-
-
-@dataclass(frozen=True)
-class StageSpec:
-    scope: str            # "collection" | "global"
-    depends_on: tuple[str, ...]
-
-
-STAGES: dict[str, StageSpec] = {
-    "parse": StageSpec("collection", ()),
-    "enrich": StageSpec("collection", ("parse",)),
-    "embed": StageSpec("collection", ("parse", "enrich")),
-    # Reads the published corpus out of Postgres; `publish.py` publishes it (2.2w).
-    "bm25-content-fit": StageSpec("global", ()),
-    "bm25-annotation-fit": StageSpec("global", ("enrich",)),
-    "bm25-index": StageSpec("collection", ("bm25-content-fit", "bm25-annotation-fit")),
-}
-
-_ALL_ORDER = ["parse", "enrich", "embed",
-              "bm25-content-fit", "bm25-annotation-fit", "bm25-index"]
 
 
 # Retired by 2.2w: it cleared and rewrote a live collection, which D2 forbids.
@@ -66,58 +42,27 @@ def resolve_stages(requested: list[str]) -> list[str]:
     for s in requested:
         if s in _RETIRED_STAGES:
             raise PipelineError(_RETIRED_STAGES[s])
-        if s not in STAGES:
-            raise PipelineError(f"unknown stage '{s}'. valid: {sorted(STAGES)}")
+        if s not in _ALL_ORDER:
+            raise PipelineError(f"unknown stage '{s}'. valid: {sorted(_ALL_ORDER)}")
     return sorted(requested, key=_ALL_ORDER.index)
 
 
-# Collection-scoped stages that run BEFORE the global BM25 fits, the global
-# fits themselves, and the collection-scoped stages that run AFTER them. The
-# split exists because a global fit reads the whole corpus out of Postgres, so
-# every collection must have finished enrich (and been published) before either fit runs.
-_PRE_GLOBAL = ("parse", "enrich", "embed")
-_GLOBAL = ("bm25-content-fit", "bm25-annotation-fit")
-_POST_GLOBAL = ("bm25-index",)
+_ALL_ORDER = ["parse", "enrich", "embed"]
 
 
-def execution_plan(stages: list[str], collections: list[str]) -> list[tuple[str, str | None]]:
+def execution_plan(stages: list[str], collections: list[str]) -> list[tuple[str, str]]:
     """Expands the requested stages across the requested collections into the
-    concrete (stage, collection) sequence to execute, with `None` as the
-    collection for global stages. Ordering rule: all pre-global stages for
-    every collection, then the global fits once, then the post-global stages
-    for every collection."""
-    order: list[tuple[str, str | None]] = []
-    for c in collections:
-        for s in _PRE_GLOBAL:
-            if s in stages:
-                order.append((s, c))
-    for s in _GLOBAL:
-        if s in stages:
-            order.append((s, None))
-    for c in collections:
-        for s in _POST_GLOBAL:
-            if s in stages:
-                order.append((s, c))
-    return order
+    concrete (stage, collection) sequence to execute: every stage of one
+    collection, then the next collection."""
+    return [(s, c) for c in collections for s in _ALL_ORDER if s in stages]
 
 
-def all_execution_order(collections: list[str]) -> list[tuple[str, str | None]]:
-    return execution_plan(_ALL_ORDER, collections)
-
-
-def validate_dependencies(collection, stage, cache, model_paths: dict) -> None:
+def validate_dependencies(collection, stage, cache) -> None:
     if stage == "embed":
         st = cache.get_collection_status(collection)
         if st is None or not st.get("complete"):
             raise PipelineError(
                 f"cannot run 'embed' for {collection}: enrich is not complete. Run enrich first.")
-    if stage == "bm25-index":
-        if not model_paths.get("content") or not os.path.exists(model_paths["content"]):
-            raise PipelineError("cannot run 'bm25-index': bm25_content_model.bin missing. "
-                                "Run bm25-content-fit first.")
-        if not model_paths.get("annotation") or not os.path.exists(model_paths["annotation"]):
-            raise PipelineError("cannot run 'bm25-index': bm25_annotation_model.bin missing. "
-                                "Run bm25-annotation-fit first.")
 
 
 def estimate_enrich_cost(chunk_count: int) -> dict:
@@ -191,22 +136,6 @@ class _Resources:
             self._cache.close()
 
 
-def load_bm25_model(path: str):
-    """Reconstructs a SparseTextEmbedding encoder from the JSON config written
-    by the bm25 fit stages. Those files keep a `.bin` extension for continuity
-    with the plan doc but hold UTF-8 JSON, not a pickle — see
-    stages/bm25_content_fit.py's module docstring."""
-    import json
-
-    from fastembed import SparseTextEmbedding
-
-    with open(path) as f:
-        config = json.load(f)
-    return SparseTextEmbedding(
-        model_name=config["model_name"],
-        **{k: v for k, v in config.items() if k != "model_name"})
-
-
 async def _run_embed(collection: str, docs, res: _Resources) -> None:
     from qdrant_schema import ensure_facets, ensure_questions
     from stages.embed import embed_collection
@@ -220,36 +149,6 @@ async def _run_embed(collection: str, docs, res: _Resources) -> None:
 
     await embed_collection(docs, res.cache(), res.embed_client(), qdrant)
     print(f"embed {collection}: {sum(len(d.passages) for d in docs)} passage(s) processed")
-
-
-async def _run_bm25_content_fit(res: _Resources) -> None:
-    from stages.bm25_content_fit import fit, load_content_corpus
-
-    pool = await res.pool()
-    async with pool.acquire() as conn:
-        corpus = await load_content_corpus(conn)
-    fit(corpus, CONTENT_MODEL)
-    print(f"bm25-content-fit: {len(corpus)} document(s) -> {CONTENT_MODEL}")
-
-
-async def _run_bm25_annotation_fit(res: _Resources) -> None:
-    from stages.bm25_annotation_fit import fit, load_annotation_corpus
-
-    pool = await res.pool()
-    async with pool.acquire() as conn:
-        corpus = await load_annotation_corpus(conn)
-    fit(corpus, ANNOTATION_MODEL)
-    print(f"bm25-annotation-fit: {len(corpus)} annotation(s) -> {ANNOTATION_MODEL}")
-
-
-async def _run_bm25_index(collection: str, res: _Resources, models: dict) -> None:
-    from stages.bm25_index import index_collection
-
-    pool = await res.pool()
-    async with pool.acquire() as conn:
-        n = await index_collection(collection, conn, res.qdrant(),
-                                   models["content"], models["annotation"])
-    print(f"bm25-index {collection}: {n} chunk(s) updated with sparse vectors")
 
 
 async def _run_enrich(collection: str, docs, res: _Resources, *,
@@ -313,24 +212,20 @@ def _parse_args(argv=None) -> argparse.Namespace:
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--yes", action="store_true")
     ap.add_argument("--sample", type=int)
-    ap.add_argument("--sample-offset", type=int, default=0)
-    ap.add_argument("--sample-random", action="store_true")
-    ap.add_argument("--sample-reclassify")
     ap.add_argument("--import-backup")
     ap.add_argument("--release", help="release named by the PUBLISH_LOCK.json entry that "
-                    "approves a live embed, bm25-index or enrich run")
+                    "approves a live embed or enrich run")
     return ap.parse_args(argv)
 
 
 # Stages that write to Qdrant or Postgres (stages/enrich_io.py writes annotations to
 # Postgres). A --sample enrich writes only under samples/.
-_LIVE_WRITE_STAGES = frozenset({"embed", "bm25-index", "enrich"})
+_LIVE_WRITE_STAGES = frozenset({"embed", "enrich"})
 
 
 def _health_gated(args: argparse.Namespace, stages: list[str]) -> bool:
     """Whether the run must pass the health block rules (item 0.1b) first: embed
-    writes parsed passages, and a full enrich pays for annotating them. bm25-index
-    reads chunks back from Postgres, not parsed documents."""
+    writes parsed passages, and a full enrich pays for annotating them."""
     return "embed" in stages or ("enrich" in stages and args.sample is None)
 
 
@@ -345,7 +240,7 @@ def _guard_live_writes(args: argparse.Namespace, stages: list[str]) -> None:
         assert_live_write_allowed(
             f"run pipeline stage(s) {', '.join(live)}",
             args.collection or "", args.release, "repair")
-    if {"embed", "bm25-index"} & set(stages):
+    if "embed" in stages:
         from writers.qdrant import write_collection
 
         write_collection()
@@ -386,8 +281,6 @@ async def _main(args: argparse.Namespace) -> None:
                       f"{'complete' if st['complete'] else 'partial'}")
             else:
                 print(f"{col:26s} enrich —")
-        print(f"content model: {'present' if os.path.exists(CONTENT_MODEL) else 'missing'}")
-        print(f"annotation model: {'present' if os.path.exists(ANNOTATION_MODEL) else 'missing'}")
         cache.close()
         return
 
@@ -404,8 +297,6 @@ async def _main(args: argparse.Namespace) -> None:
             for col in (list(BUILDERS) if args.collection == "all" else [args.collection]):
                 parsed[col] = parse(col)
                 refuse_block_violations(col, parsed[col])
-        from cache import Cache
-        cache = Cache(CACHE_PATH); cache.init_schema()
         for s in stages:
             if s == "enrich" and args.collection and args.collection != "all":
                 docs = parsed.get(args.collection) or parse(args.collection)
@@ -413,7 +304,6 @@ async def _main(args: argparse.Namespace) -> None:
                 print(f"[dry-run] enrich {args.collection}: {estimate_enrich_cost(total)}")
             else:
                 print(f"[dry-run] {s}")
-        cache.close()
         return
 
     _guard_live_writes(args, stages)
@@ -430,11 +320,9 @@ async def _main(args: argparse.Namespace) -> None:
             raise PipelineError(
                 f"unknown collection '{args.collection}'. valid: {sorted(BUILDERS)}")
         collections = [args.collection]
-    elif set(stages) <= set(_GLOBAL):
-        collections = []          # global-only run needs no collection
     else:
         raise PipelineError(
-            f"stage(s) {[s for s in stages if s not in _GLOBAL]} are per-collection: "
+            f"stage(s) {stages} are per-collection: "
             "pass --collection <name> or --collection all")
 
     if args.sample is not None and stages != ["enrich"]:
@@ -443,7 +331,6 @@ async def _main(args: argparse.Namespace) -> None:
     plan = execution_plan(stages, collections)
     res = _Resources()
     docs_by_collection: dict[str, list] = {}
-    bm25_models: dict = {}
     gated = _health_gated(args, stages)
 
     def _docs(collection: str) -> list:
@@ -470,8 +357,7 @@ async def _main(args: argparse.Namespace) -> None:
             # which would create cache.db and break the guarantee that a
             # --sample run writes nothing outside samples/.
             gate_cache = res.cache() if stage == "embed" else None
-            validate_dependencies(collection, stage, gate_cache,
-                                  {"content": CONTENT_MODEL, "annotation": ANNOTATION_MODEL})
+            validate_dependencies(collection, stage, gate_cache)
             if stage == "parse":
                 docs = _docs(collection)
                 print(f"parse {collection}: {len(docs)} document(s), "
@@ -481,17 +367,6 @@ async def _main(args: argparse.Namespace) -> None:
                                   sample=args.sample, yes=args.yes)
             elif stage == "embed":
                 await _run_embed(collection, _docs(collection), res)
-            elif stage == "bm25-content-fit":
-                await _run_bm25_content_fit(res)
-            elif stage == "bm25-annotation-fit":
-                await _run_bm25_annotation_fit(res)
-            elif stage == "bm25-index":
-                # Loaded once per run, after validate_dependencies has confirmed
-                # both config files exist.
-                if not bm25_models:
-                    bm25_models = {"content": load_bm25_model(CONTENT_MODEL),
-                                   "annotation": load_bm25_model(ANNOTATION_MODEL)}
-                await _run_bm25_index(collection, res, bm25_models)
             else:  # pragma: no cover — resolve_stages already rejects unknowns
                 raise PipelineError(f"no runner wired for stage '{stage}'")
     finally:

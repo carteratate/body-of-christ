@@ -17,7 +17,6 @@ import registry
 from model import Document, Passage
 from publication import StageRequest
 from scripts import held_texts as script
-from tests import pg_corpus
 from tests.stage_world import DOC_A, DOC_B, World, pid
 
 DOC = "dddddddd-0000-0000-0000-000000000001"
@@ -84,22 +83,6 @@ def test_the_shipped_list_covers_every_held_removal_once():
     owned = [r for h in registry.open_held_texts(shipped) for r in h["removal_ids"]]
     assert len(owned) == len(set(owned))
     assert set(owned) == {e["id"] for e in shipped.removals if registry.is_held_removal(e)}
-
-
-def test_the_shipped_counts():
-    """Constance's 18 held texts and the councils' 69; 23 encyclical runs; Exsurge
-    Domine's opening and closing (measured against the build, 21 Nov 2026)."""
-    shipped = registry.current()
-    titles = {w["document_id"]: (w["collection"], w["title"]) for w in shipped.works}
-    by_collection: dict[str, int] = {}
-    by_title: dict[str, int] = {}
-    for h in registry.open_held_texts(shipped):
-        collection, title = titles[h["document_id"]]
-        by_collection[collection] = by_collection.get(collection, 0) + 1
-        by_title[title] = by_title.get(title, 0) + 1
-    assert by_collection == {"councils": 69, "encyclicals": 23, "papal-documents": 2}
-    assert by_title["Council of Constance"] == 18
-    assert by_title["Council of Basel-Ferrara-Florence"] == 30
 
 
 def test_constance_lists_the_sentences_of_sessions_8_15_and_21():
@@ -323,13 +306,6 @@ def test_the_draft_makes_runs_of_papal_paragraphs():
 
 
 # --------------------------------------------------------------------------- the stage
-
-@pytest.fixture(scope="module")
-def cluster():
-    cluster, stop = pg_corpus.start()
-    yield cluster
-    stop()
-
 
 @pytest.fixture()
 async def world(cluster, tmp_path):

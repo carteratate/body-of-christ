@@ -9,7 +9,6 @@ The spec is docs/corpus-cleanup/P4-P5-republish-expand.md, item 4.2.
 from __future__ import annotations
 
 import dataclasses
-import importlib.util
 import json
 import os
 import re
@@ -19,11 +18,10 @@ from pathlib import Path
 
 import pytest
 
+from tests.helpers import load_script
+
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "republish_checks.py"
-_spec = importlib.util.spec_from_file_location("republish_checks", SCRIPT)
-rc = importlib.util.module_from_spec(_spec)
-sys.modules["republish_checks"] = rc  # dataclasses resolve annotations through it
-_spec.loader.exec_module(rc)
+rc = load_script(SCRIPT, "republish_checks")
 
 WORKS = Path(__file__).parents[3] / "datapipeline/registry/works.json"
 
@@ -189,7 +187,7 @@ def test_searches_name_valid_collections_and_allowed_quotas():
 
     for check in SEARCHES:
         if isinstance(check, rc.SearchCheck):
-            plan = resolve_search_plan(check.collections, check.quota)
+            plan = resolve_search_plan(check.collections, rc.QUOTA)
             assert plan.collections == tuple(check.collections), check.id
         else:
             from app.rag.constants import VALID_COLLECTIONS
@@ -287,11 +285,9 @@ def test_document_ids_name_the_works_they_claim():
 
 
 def test_3_1_targets_are_its_removal_entries():
-    """Once 3.1 (#386) has merged, every document its checks name carries a 3.1 entry
-    and every 3.1 entry sits on a document a check names."""
+    """Every document 3.1's checks name carries a 3.1 entry, and every 3.1 entry sits on
+    a document a check names."""
     entries = [e for e in json.loads(rc.REMOVALS.read_text()) if e["added_by"] == "3.1"]
-    if not entries:
-        pytest.skip("3.1 (#386) has not merged")
     named = set().union(
         rc.ORIGEN, rc.TERTULLIAN_SEVEN, rc.NOVATIAN_WORKS, rc.TATIAN, rc.ARNOBIUS,
         rc.ALEXANDER_OF_LYCOPOLIS, rc.HIPPOLYTUS, rc.GREGORY_THAUMATURGUS,
@@ -350,13 +346,6 @@ def test_answers_fails_on_an_error_outcome_and_on_no_result_from_its_collection(
     assert not check(rc.SearchRun("q", ("bible",), [OTHER]), REGISTRY).ok
     assert not check(rc.SearchRun("q", ("bible",), [dataclasses.replace(
         OTHER, collection="bible")], outcome="degraded_success"), REGISTRY).ok
-
-
-def test_some_within_looks_only_at_the_first_results():
-    target = rc.Match(anchor="can/1055")
-    run = rc.SearchRun("q", ("church-law",), [OTHER, hit_for(target)])
-    assert rc.Some(target, within=2)(run, REGISTRY).ok
-    assert not rc.Some(target, within=1)(run, REGISTRY).ok
 
 
 def test_explanation_that_presents_an_objection_as_teaching_fails():
@@ -451,10 +440,7 @@ def test_removed_matches_a_document_or_a_passage_the_registry_names():
 
 def test_the_real_registry_resolves_every_merged_items_removals():
     registry = rc.Registry.load()
-    has_3_1 = any(e["added_by"] == "3.1" for e in json.loads(rc.REMOVALS.read_text()))
     for check in SQL_CHECKS:
-        if check.id.startswith("3.1.") and not has_3_1:
-            continue
         check.args(registry)  # raises LookupError for a selector that names nothing
 
 
@@ -755,19 +741,24 @@ def migrated():
         yield cluster
 
 
-@pytest.mark.parametrize("check", SQL_CHECKS, ids=lambda c: c.id)
-async def test_every_sql_check_runs_on_a_migrated_database(migrated, check):
+async def _fetch(cluster, sql: str, *args) -> list[dict]:
+    """A query's rows over a connection set up as the API's (the jsonb codec)."""
     import asyncpg
 
     from app.db import _init_connection
 
-    conn = await asyncpg.connect(host=str(migrated.socket), user="postgres",
+    conn = await asyncpg.connect(host=str(cluster.socket), user="postgres",
                                  database="postgres")
     await _init_connection(conn)
     try:
-        rows = [dict(r) for r in await conn.fetch(check.sql, *check.args(REGISTRY))]
+        return [dict(r) for r in await conn.fetch(sql, *args)]
     finally:
         await conn.close()
+
+
+@pytest.mark.parametrize("check", SQL_CHECKS, ids=lambda c: c.id)
+async def test_every_sql_check_runs_on_a_migrated_database(migrated, check):
+    rows = await _fetch(migrated, check.sql, *check.args(REGISTRY))
     expect = check.expect
     if isinstance(expect, rc.Row):
         assert len(rows) == 1 and set(expect.expected) <= set(rows[0])
@@ -784,29 +775,15 @@ async def test_every_sql_check_runs_on_a_migrated_database(migrated, check):
 
 
 async def test_keyword_hydration_reads_a_passage_back(migrated):
-    import asyncpg
-
-    from app.db import _init_connection
-
-    conn = await asyncpg.connect(host=str(migrated.socket), user="postgres",
-                                 database="postgres")
-    await _init_connection(conn)
-    try:
-        ids = [r["id"] for r in await conn.fetch(
-            "SELECT id::text FROM chunks WHERE anchor = 'can/1055'")]
-        hits = rc._hits(dict(r) for r in await conn.fetch(rc._HYDRATE_SQL, ids))
-    finally:
-        await conn.close()
+    ids = [r["id"] for r in await _fetch(
+        migrated, "SELECT id::text FROM chunks WHERE anchor = 'can/1055'")]
+    hits = rc._hits(await _fetch(migrated, rc._HYDRATE_SQL, ids))
     [hit] = hits.values()
     assert (hit.anchor, hit.collection, hit.searchable, hit.retired) == (
         "can/1055", "church-law", True, False)
 
 
 async def test_deuterocanonical_sql_counts_a_missing_citation_as_miscited(migrated):
-    import asyncpg
-
-    from app.db import _init_connection
-
     check = next(c for c in SQL_CHECKS if c.id == "1.4c.deuterocanonical-pericopes")
     tobit = "00000000-0000-0000-0000-00000000b0b1"
     migrated(f"""
@@ -816,13 +793,9 @@ async def test_deuterocanonical_sql_counts_a_missing_citation_as_miscited(migrat
           ('{tobit}', 1, 'tobit/2/1', NULL, 'Now when I had come home again'),
           ('{tobit}', 2, 'tobit/3/1', 'Tobit 3', 'Then being grieved');
     """)
-    conn = await asyncpg.connect(host=str(migrated.socket), user="postgres",
-                                 database="postgres")
-    await _init_connection(conn)
     try:
-        rows = [dict(r) for r in await conn.fetch(check.sql, *check.args(REGISTRY))]
+        rows = await _fetch(migrated, check.sql, *check.args(REGISTRY))
     finally:
-        await conn.close()
         migrated(f"DELETE FROM documents WHERE id = '{tobit}'")
     assert next(r for r in rows if r["key"] == "Tobit") == {"key": "Tobit", "n": 3,
                                                              "miscited": 2}

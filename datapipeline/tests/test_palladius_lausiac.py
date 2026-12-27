@@ -1,0 +1,58 @@
+"""Palladius's Lausiac History, from Pearse's transcription checked against the scan (5.6a,
+the expansion sweep's section 5; `ingest/palladius_lausiac.py`)."""
+from __future__ import annotations
+
+import pytest
+
+from ingest import palladius_lausiac as pl
+from normalize.roman import to_roman
+
+def _text(*paragraphs: str) -> dict:
+    return {"metadata": {"text_source": "ocr", "scan_id": pl.SCAN},
+            "passages": [{"id": f"{k:04d}", "pages": [str(k)], "leaves": [k], "text": text}
+                         for k, text in enumerate(paragraphs, 1)]}
+
+
+def _work(chapters: int = pl.CHAPTERS) -> list[str]:
+    paras = ["[1] THIS book is a record.", pl._LETTER, "[1] I congratulate you.",
+             pl._PROLOGUE, "[1] Forasmuch as many have left behind writings."]
+    for n in range(1, chapters + 1):
+        paras += [f"CHAPTER {to_roman(n)}. -- THE MONKS OF NITRIA", f"[1] Chapter {n}."]
+    return paras
+
+
+def test_the_preface_letter_prologue_and_chapters_are_sections():
+    out = pl.sections(_text(*_work()))
+    assert [k for k, *_ in out[:4]] == ["preface", "letter-to-lausus", "prologue", "chapter-1"]
+    assert out[3][1] == "Chapter I, The Monks of Nitria"
+    assert out[-1][1] == "Chapter LXXI, The Monks of Nitria"
+    assert not any(p.startswith(("CHAPTER", "PROLOGUE", "COPY")) for _, _, ps, _ in out
+                   for p in ps)
+
+
+def test_a_chapter_missed_stops_the_build():
+    with pytest.raises(ValueError, match="chapters"):
+        pl.sections(_text(*_work(70)))
+
+
+def test_names_fold_their_capitals():
+    assert pl._name("SILVANIA (MELANIA continued)") == "Silvania (Melania continued)"
+    assert pl._name("THE BROTHER WHO IS WITH THE WRITER") == \
+        "The Brother who is with the Writer"
+
+
+def test_section_numbers_and_dashes_are_cleaned():
+    assert pl._clean("[1] He said - so - and [2] went----home.") == "He said—so—and went—home."
+    assert pl._clean("[ [1] THIS Elpidius had a disciple.]") == "[THIS Elpidius had a disciple.]"
+
+
+def test_the_work_builds():
+    doc = pl.build_document()
+    assert (doc.author, doc.collection, doc.year) == ("Palladius", "church-fathers", 420)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert labels[:4] == ["Preface", "Letter to Lausus", "Prologue", "Chapter I, Isidore"]
+    assert len(labels) == 3 + pl.CHAPTERS
+    assert len({p.anchor for p in doc.passages}) == len(doc.passages)
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert "--" not in text and " - " not in text
+    assert not any(f"[{n}]" in text for n in range(1, 40))

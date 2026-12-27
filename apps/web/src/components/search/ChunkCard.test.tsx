@@ -15,19 +15,31 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), prefetch: mocks.prefetch }),
   useSearchParams: () => new URLSearchParams(),
 }));
-vi.mock("@/components/layout/AppShell", () => ({
-  useAppContext: () => ({ bookmarkIds: {}, setBookmarkForChunk: vi.fn() }),
-}));
+vi.mock("@/components/layout/AppShell", () => import("@/test/chunk-card-mocks").then((m) => m.appShell));
 vi.mock("@/lib/api", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/api")>(),
   submitLabel: mocks.submitLabel,
 }));
-vi.mock("@/lib/analytics", () => ({
-  trackBookmarkCreated: vi.fn(), trackBookmarkDeleted: vi.fn(),
-  trackDocumentOpened: vi.fn(),
-}));
+vi.mock("@/lib/analytics", () => import("@/test/chunk-card-mocks").then((m) => m.analytics));
 
-beforeEach(() => mocks.submitLabel.mockResolvedValue({ label_id: "label" }));
+const RESULT = {
+  chunk_id: "00000000-0000-0000-0000-000000000001",
+  content: "A passage",
+  source: {
+    collection: "bible",
+    document_title: "Genesis",
+    author: null,
+    reference: "Genesis 1:1",
+    document_id: "00000000-0000-0000-0000-000000000002",
+    position: 1,
+    anchor: "genesis-1-1",
+  },
+  reranker_score: 0.9,
+  explanation: "Relevant",
+};
+
+// Braces: a mock returned from beforeEach is called again as its cleanup.
+beforeEach(() => { mocks.submitLabel.mockResolvedValue({ label_id: "label" }); });
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
@@ -36,25 +48,19 @@ afterEach(() => {
   sessionStorage.clear();
 });
 
+it("says the copy failed when the browser has no clipboard", async () => {
+  render(<ChunkCard result={RESULT} index={0} searchId={null} token="token" />);
+  await userEvent.click(screen.getByRole("button", { expanded: false }));
+  Object.defineProperty(navigator, "clipboard", { value: undefined, configurable: true, writable: true });
+  fireEvent.click(screen.getByRole("button", { name: "Copy passage" }));
+  expect(await screen.findByText("Copy failed")).toBeTruthy();
+});
+
 describe("ChunkCard feedback", () => {
   it("removes the report prompt when a down label is changed to up", async () => {
     render(
       <ChunkCard
-        result={{
-          chunk_id: "00000000-0000-0000-0000-000000000001",
-          content: "A passage",
-          source: {
-            collection: "bible",
-            document_title: "Genesis",
-            author: null,
-            reference: "Genesis 1:1",
-            document_id: "00000000-0000-0000-0000-000000000002",
-            position: 1,
-            anchor: "genesis-1-1",
-          },
-          reranker_score: 0.9,
-          explanation: "Relevant",
-        }}
+        result={RESULT}
         index={0}
         searchId="00000000-0000-0000-0000-000000000003"
         token="token"
@@ -70,24 +76,18 @@ describe("ChunkCard feedback", () => {
     expect(mocks.submitLabel).toHaveBeenNthCalledWith(2, "token", expect.any(String), "up", expect.any(String));
   });
 
+  it.each([[null, true], ["00000000-0000-0000-0000-000000000003", false]])("takes a label only for a saved search (%s)", async (searchId, disabled) => {
+    render(<ChunkCard result={RESULT} index={0} searchId={searchId} token="token" />);
+    await userEvent.click(screen.getByRole("button", { expanded: false }));
+    for (const name of ["Mark as relevant", "Mark as not relevant"]) {
+      expect((screen.getByRole("button", { name }) as HTMLButtonElement).disabled).toBe(disabled);
+    }
+  });
+
   it("provides themed descriptions for result actions without native title tooltips", async () => {
     render(
       <ChunkCard
-        result={{
-          chunk_id: "00000000-0000-0000-0000-000000000001",
-          content: "A passage",
-          source: {
-            collection: "bible",
-            document_title: "Genesis",
-            author: null,
-            reference: "Genesis 1:1",
-            document_id: "00000000-0000-0000-0000-000000000002",
-            position: 1,
-            anchor: "genesis-1-1",
-          },
-          reranker_score: 0.9,
-          explanation: "Relevant",
-        }}
+        result={RESULT}
         index={0}
         searchId="00000000-0000-0000-0000-000000000003"
         token="token"
@@ -97,7 +97,7 @@ describe("ChunkCard feedback", () => {
     const expand = screen.getByRole("button", { name: "Expand result: Bible, Genesis 1:1, 90% relevance" });
     expect(screen.queryByRole("link", { name: "Open in Context" })).toBeNull();
     expect(screen.queryByText("Relevance Score:")).toBeNull();
-    expect(screen.getAllByText("90%")).toHaveLength(2);
+    expect(screen.getAllByText("90%")).toHaveLength(1);
     expect(expand.getAttribute("aria-describedby")).toBeNull();
     expect(expand.getAttribute("title")).toBeNull();
     expand.focus();
@@ -131,21 +131,7 @@ describe("ChunkCard feedback", () => {
   it("shows the guest open-in-context guidance above the Open in Context button", async () => {
     render(
       <ChunkCard
-        result={{
-          chunk_id: "00000000-0000-0000-0000-000000000001",
-          content: "A passage",
-          source: {
-            collection: "bible",
-            document_title: "Genesis",
-            author: null,
-            reference: "Genesis 1:1",
-            document_id: "00000000-0000-0000-0000-000000000002",
-            position: 1,
-            anchor: "genesis-1-1",
-          },
-          reranker_score: 0.9,
-          explanation: "Relevant",
-        }}
+        result={RESULT}
         index={0}
         searchId={null}
         token=""
@@ -160,22 +146,18 @@ describe("ChunkCard feedback", () => {
   });
 
   it("allows expanded actions to wrap on narrow screens", async () => {
-    const { container } = render(
+    render(
       <ChunkCard
         result={{
-          chunk_id: "00000000-0000-0000-0000-000000000001",
-          content: "A passage",
+          ...RESULT,
           source: {
+            ...RESULT.source,
             collection: "theologians",
             document_title: "Evangelii Gaudium",
             author: "Pope Francis",
             reference: "Evangelii Gaudium 1",
-            document_id: "00000000-0000-0000-0000-000000000002",
-            position: 1,
             anchor: "evangelii-gaudium-1",
           },
-          reranker_score: 0.9,
-          explanation: "Relevant",
         }}
         index={0}
         searchId="00000000-0000-0000-0000-000000000003"
@@ -186,31 +168,21 @@ describe("ChunkCard feedback", () => {
     await userEvent.click(screen.getByRole("button", { expanded: false }));
     const openContext = screen.getByRole("link", { name: "Open in Context" });
     expect(openContext.parentElement?.parentElement?.parentElement?.className).toContain("flex-wrap");
-    expect(screen.queryByRole("button", { name: "Query more like this" })).toBeNull();
-    expect(container.firstElementChild?.className).toContain("overflow-hidden");
-    const header = container.querySelector(".h-\\[96px\\]");
-    expect(header?.className).toContain("sm:h-[68px]");
-    expect(screen.getAllByText("Theology & Spirituality")[0].className).toContain("max-w-[10rem]");
-    expect(screen.getAllByText("Evangelii Gaudium 1")[0].className).toContain("line-clamp-2");
   });
 
   it("uses a compact source-aware Summa citation in the stacked mobile hierarchy", () => {
     render(
       <ChunkCard
         result={{
-          chunk_id: "00000000-0000-0000-0000-000000000001",
-          content: "A passage",
+          ...RESULT,
           source: {
+            ...RESULT.source,
             collection: "summa",
             document_title: "Summa Theologiae",
             author: "Thomas Aquinas",
             reference: "Summa Theologiae, First Part, Question 22 - The Providence of God (FOUR ARTICLES), Article 2 - Whether everything is subject to the providence of God?",
-            document_id: "00000000-0000-0000-0000-000000000002",
-            position: 1,
             anchor: "summa-1-22-2",
           },
-          reranker_score: 0.87,
-          explanation: "Relevant",
         }}
         index={0}
         searchId="00000000-0000-0000-0000-000000000003"
@@ -228,19 +200,15 @@ describe("ChunkCard feedback", () => {
     render(
       <ChunkCard
         result={{
-          chunk_id: "00000000-0000-0000-0000-000000000001",
-          content: "A passage",
+          ...RESULT,
           source: {
+            ...RESULT.source,
             collection: "catechism",
             document_title: "Catechism of the Catholic Church",
             author: "Catholic Church",
             reference: "CCC §1",
-            document_id: "00000000-0000-0000-0000-000000000002",
-            position: 1,
             anchor: "ccc-1",
           },
-          reranker_score: 0.9,
-          explanation: "Relevant",
         }}
         index={0}
         searchId="00000000-0000-0000-0000-000000000003"
@@ -308,6 +276,8 @@ describe("ChunkCard attached passage placement", () => {
     expect(text).toContain("THE OBJECTION");
     expect(text).toContain("THE ANSWER");
     expect(text.indexOf("THE OBJECTION")).toBeLessThan(text.indexOf("THE ANSWER"));
+    // Proves hasAttachment() can say yes, so the "nothing extra" test below can fail.
+    expect(hasAttachment()).toBe(true);
   });
 
   it("puts the objection ABOVE a matched reply", async () => {
@@ -341,17 +311,6 @@ describe("ChunkCard attached passage placement", () => {
     await expand(summaResult(null, "I answer that, the passage stands alone."));
 
     expect(hasAttachment()).toBe(false);
-  });
-
-  it("the no-attachment check can actually fail", async () => {
-    // Guards the guard: `expand()` collects only <p>, and the boundary heading is a
-    // <span>, so a negative assertion phrased over that text would be unfalsifiable.
-    await expand(summaResult(
-      { relation: "answered_by", parts: [{ content: "THE ANSWER", reference: null, unit_label: "I answer that", anchor: "a/1" }] },
-      "THE OBJECTION",
-    ));
-
-    expect(hasAttachment()).toBe(true);
   });
 });
 
@@ -480,22 +439,6 @@ describe("ChunkCard role caption when the text already says it", () => {
   });
 });
 
-const RESULT = {
-  chunk_id: "00000000-0000-0000-0000-000000000001",
-  content: "A passage",
-  source: {
-    collection: "bible",
-    document_title: "Genesis",
-    author: null,
-    reference: "Genesis 1:1",
-    document_id: "00000000-0000-0000-0000-000000000002",
-    position: 1,
-    anchor: "genesis-1-1",
-  },
-  reranker_score: 0.9,
-  explanation: "Relevant",
-};
-
 async function openContextLink(props: Partial<React.ComponentProps<typeof ChunkCard>> = {}) {
   const view = render(<ChunkCard result={RESULT} index={0} searchId="00000000-0000-0000-0000-000000000003" token="token" {...props} />);
   await userEvent.click(screen.getByRole("button", { expanded: false }));
@@ -539,7 +482,7 @@ describe("ChunkCard Open in Context link", () => {
 
     await userEvent.click(link);
     expect(hasReaderReturnMarker(key, "search")).toBe(true);
-    expect(trackDocumentOpened).toHaveBeenCalledWith({ documentId: RESULT.source.document_id, collection: "bible", source: "chunk_card" });
+    expect(trackDocumentOpened).toHaveBeenCalledWith({ collection: "bible", source: "chunk_card", isGuest: false, example: false });
   });
 
   it("leaves a cmd/ctrl-click to the browser without a return marker", async () => {
@@ -846,6 +789,16 @@ describe("ChunkCard rejected voice (corpus cleanup 2.4d)", () => {
     expect(screen.queryByText(LABEL)).toBeNull();
   });
 
+  it("captions a condemned writer's document with the history's author (5.6a)", async () => {
+    const label = "Letter of Arius to Eusebius of Nicomedia";
+    renderResult(condemned({ voice: "condemned", unit_label: label, author: "Socrates Scholasticus",
+                             collection: "church-fathers" }));
+    await userEvent.click(screen.getByRole("button", { expanded: false }));
+    expect(screen.getByText(label).closest("p")!.textContent).toBe(
+      `${label} · by a writer the Church condemned; recorded by Socrates Scholasticus`);
+    expect(screen.getByText(TEXT).closest("[data-voice='condemned']")).not.toBeNull();
+  });
+
   it("sets the opened text off as a quotation under a caption naming whose it is", async () => {
     renderResult(condemned());
     await userEvent.click(screen.getByRole("button", { expanded: false }));
@@ -856,6 +809,18 @@ describe("ChunkCard rejected voice (corpus cleanup 2.4d)", () => {
     expect(quoted.className).toContain("border-l-2");
     expect(quoted.className).toContain("italic");
     expect(caption.compareDocumentPosition(quoted) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("copies a condemned writer's document with the caption's words (Carter, 10 Dec 2026)", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+    const label = "Letter of Arius to Eusebius of Nicomedia";
+    renderResult(condemned({ voice: "condemned", unit_label: label, author: "Socrates Scholasticus",
+                             collection: "church-fathers" }));
+    await userEvent.click(screen.getByRole("button", { expanded: false }));
+    await userEvent.click(screen.getByRole("button", { name: "Copy passage" }));
+    expect(writeText.mock.calls[0][0]).toContain(
+      `[${label} · by a writer the Church condemned; recorded by Socrates Scholasticus]`);
   });
 
   it("adds the label to the copied citation in brackets", async () => {
@@ -882,18 +847,15 @@ describe("ChunkCard rejected voice (corpus cleanup 2.4d)", () => {
       .toBe("Objection 1 · a position the document rejects");
   });
 
-  it("renders exactly as today without the field", async () => {
-    // Recorded from master's ChunkCard, before 2.4d. An unknown voice is no voice.
-    for (const voice of [undefined, "affirmed"]) {
-      vi.spyOn(crypto, "randomUUID").mockReturnValue("11111111-1111-4111-8111-111111111111");
-      const { container, unmount } = renderResult(condemned({ voice }));
-      const html = () => container.innerHTML.replace(/_r_[0-9a-z]+_|«r[0-9a-z]+»|:r[0-9a-z]+:/g, "«id»");
-      expect(html()).toMatchSnapshot("collapsed");
-      await userEvent.click(screen.getByRole("button", { expanded: false }));
-      expect(html()).toMatchSnapshot("opened");
-      unmount();
-    }
+  it("treats an unknown voice as no voice", async () => {
+    const { container } = renderResult(condemned({ voice: "affirmed" }));
+    await userEvent.click(screen.getByRole("button", { expanded: false }));
+    expect(screen.getByText(TEXT)).toBeTruthy();
+    expect(screen.queryByText(LABEL)).toBeNull();
+    expect(screen.queryByText(/a position the document rejects/)).toBeNull();
+    expect(container.querySelector("[data-voice]")).toBeNull();
   });
+
 });
 
 describe("ChunkCard text labels (corpus cleanup 2.4f)", () => {

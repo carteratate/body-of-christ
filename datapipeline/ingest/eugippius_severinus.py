@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest.cyril_scans import _pieces  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
+from ingest.scanned_books import curl_quotes  # noqa: E402
 from model import Document, Passage, Work  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
@@ -112,6 +113,8 @@ def sections(data: dict | None = None) -> list[Section]:
             out.append(Section(PASCHASIUS_KEY, "Letter of Paschasius", work=PASCHASIUS_KEY))
         elif p.text in _TITLE_LINES and (not out or not out[-1].paras):
             continue      # the rest of a heading the print sets over two lines
+        elif p.text == "THE LIFE OF SAINT SEVERINUS":
+            continue      # the title the print repeats over Chapter I, after the Table
         elif not out:
             raise ValueError(f"{WORK}: text before the first heading: {p.text[:60]!r}")
         else:
@@ -144,7 +147,7 @@ def build_document(data: dict | None = None) -> Document:
             anchor = chapter_key if k == 1 else (
                 f"{chapter_key}{PIECE_MARK}p{first + 1}"
                 + (f"-{seen[first]}" if seen[first] > 1 else ""))
-            content = "\n\n".join(clean_text(q) for q in body.split("\n\n"))
+            content = "\n\n".join(curl_quotes(clean_text(q)) for q in body.split("\n\n"))
             n = len(body.split("\n\n"))
             pages = sorted({pg for p in section.paras[first:first + n] for pg in p.pages},
                            key=int)

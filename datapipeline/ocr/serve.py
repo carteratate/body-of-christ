@@ -67,11 +67,6 @@ def cached_image(config: WorkConfig, leaf: int, cache: Path = IMAGE_CACHE) -> Pa
     return path
 
 
-# How a role in the reader view is drawn, and what its tag says.
-_ROLES = {"text": "", "heading": "heading", "epigraph": "epigraph",
-          "rejected": "rejected", "dropped": "dropped"}
-
-
 def reader_view(workdir: WorkDir, passages: list,
                 gate: str | None = None) -> Callable[[str], str] | None:
     """The work's view of a passage as readers will see it, as HTML, where its config
@@ -105,8 +100,8 @@ def _unavailable(exc: Exception) -> str:
 def _view_html(paragraphs: list[tuple[str, str]]) -> str:
     out = []
     for text, role in paragraphs:
-        css = _ROLES.get(role, "")
-        label = f" <small>({role})</small>" if role in ("heading", "epigraph", "rejected", "dropped") else ""
+        css = role if role in ("heading", "epigraph", "rejected", "dropped") else ""
+        label = f" <small>({css})</small>" if css else ""
         out.append(f"<p class='{css}'>{html.escape(text)}{label}</p>")
     return ("<details class=view><summary>How readers will see it</summary>"
             "<p><small>The same words, as the build sets them: quotation marks it adds, "

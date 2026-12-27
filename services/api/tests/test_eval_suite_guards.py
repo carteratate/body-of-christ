@@ -7,16 +7,14 @@ Anthropic balance hit zero mid-run and the suite carried on to the next queries.
 """
 from __future__ import annotations
 
-import importlib.util
 from pathlib import Path
 
 import pytest
 
-_spec = importlib.util.spec_from_file_location(
-    "run_eval_suite", Path(__file__).resolve().parents[1] / "scripts" / "run_eval_suite.py"
-)
-suite = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(suite)
+from tests.helpers import load_script
+
+suite = load_script(Path(__file__).resolve().parents[1] / "scripts" / "run_eval_suite.py",
+                    "run_eval_suite")
 
 
 @pytest.mark.parametrize("msg", [

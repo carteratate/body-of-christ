@@ -1,14 +1,13 @@
 """Security, validation, and shared rate-limit tests for product feedback."""
 
 import uuid
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, patch
 
-from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from app.deps.auth import get_optional_current_user
-from app.models.auth import AuthUser
 from app.routes.product_feedback import router
+from tests.fake_pool import mock_pool
+from tests.helpers import route_client
 
 USER_ID = "00000000-0000-0000-0000-000000000001"
 SEARCH_ID = "00000000-0000-0000-0000-000000000002"
@@ -17,31 +16,8 @@ DOC_ID = "00000000-0000-0000-0000-000000000004"
 FEEDBACK_ID = "00000000-0000-0000-0000-000000000005"
 
 
-def _client() -> TestClient:
-    app = FastAPI()
-    app.include_router(router, prefix="/v1")
-    app.dependency_overrides[get_optional_current_user] = lambda: AuthUser(user_id=USER_ID)
-    return TestClient(app)
-
-
-def _anonymous_client() -> TestClient:
-    app = FastAPI()
-    app.include_router(router, prefix="/v1")
-    app.dependency_overrides[get_optional_current_user] = lambda: None
-    return TestClient(app)
-
-
-def _pool(conn: AsyncMock) -> MagicMock:
-    transaction = MagicMock()
-    transaction.__aenter__ = AsyncMock(return_value=None)
-    transaction.__aexit__ = AsyncMock(return_value=False)
-    conn.transaction = MagicMock(return_value=transaction)
-    acquired = MagicMock()
-    acquired.__aenter__ = AsyncMock(return_value=conn)
-    acquired.__aexit__ = AsyncMock(return_value=False)
-    pool = MagicMock()
-    pool.acquire.return_value = acquired
-    return pool
+def _client(user_id: str | None = USER_ID) -> TestClient:
+    return route_client(router, user_id)
 
 
 def _body(**updates) -> dict:
@@ -58,7 +34,7 @@ def test_feedback_is_rate_limited_atomically_and_stores_normalized_context():
     conn = AsyncMock()
     conn.fetchval = AsyncMock(side_effect=[0, 1, 1, uuid.UUID(DOC_ID)])
     conn.fetchrow = AsyncMock(return_value={"id": FEEDBACK_ID})
-    with patch("app.routes.product_feedback.get_pool", return_value=_pool(conn)):
+    with patch("app.routes.product_feedback.get_pool", return_value=mock_pool(conn)):
         response = _client().post(
             "/v1/product-feedback",
             json=_body(search_id=SEARCH_ID, chunk_id=CHUNK_ID, document_id=DOC_ID),
@@ -84,7 +60,7 @@ def test_feedback_is_rate_limited_atomically_and_stores_normalized_context():
 def test_feedback_rejects_foreign_search_context():
     conn = AsyncMock()
     conn.fetchval = AsyncMock(side_effect=[0, None])
-    with patch("app.routes.product_feedback.get_pool", return_value=_pool(conn)):
+    with patch("app.routes.product_feedback.get_pool", return_value=mock_pool(conn)):
         response = _client().post("/v1/product-feedback", json=_body(search_id=SEARCH_ID))
     assert response.status_code == 404
     assert response.json()["detail"] == "Feedback context not found"
@@ -94,7 +70,7 @@ def test_feedback_rejects_foreign_search_context():
 def test_feedback_rejects_chunk_not_returned_by_search():
     conn = AsyncMock()
     conn.fetchval = AsyncMock(side_effect=[0, 1, None])
-    with patch("app.routes.product_feedback.get_pool", return_value=_pool(conn)):
+    with patch("app.routes.product_feedback.get_pool", return_value=mock_pool(conn)):
         response = _client().post(
             "/v1/product-feedback",
             json=_body(search_id=SEARCH_ID, chunk_id=CHUNK_ID),
@@ -114,7 +90,7 @@ def test_feedback_accepts_invalid_search_request_context():
     conn = AsyncMock()
     conn.fetchval = AsyncMock(return_value=0)
     conn.fetchrow = AsyncMock(return_value={"id": FEEDBACK_ID})
-    with patch("app.routes.product_feedback.get_pool", return_value=_pool(conn)):
+    with patch("app.routes.product_feedback.get_pool", return_value=mock_pool(conn)):
         response = _client().post(
             "/v1/product-feedback",
             json=_body(route="/search", error_code="invalid_request"),
@@ -127,7 +103,7 @@ def test_feedback_accepts_invalid_search_request_context():
 def test_feedback_uses_shared_database_rate_limit():
     conn = AsyncMock()
     conn.fetchval = AsyncMock(return_value=5)
-    with patch("app.routes.product_feedback.get_pool", return_value=_pool(conn)):
+    with patch("app.routes.product_feedback.get_pool", return_value=mock_pool(conn)):
         response = _client().post("/v1/product-feedback", json=_body())
     assert response.status_code == 429
     assert response.headers["retry-after"] == "600"
@@ -137,7 +113,7 @@ def test_feedback_uses_shared_database_rate_limit():
 def test_feedback_database_error_is_sanitized():
     conn = AsyncMock()
     conn.execute = AsyncMock(side_effect=Exception("database password leaked"))
-    with patch("app.routes.product_feedback.get_pool", return_value=_pool(conn)):
+    with patch("app.routes.product_feedback.get_pool", return_value=mock_pool(conn)):
         response = _client().post("/v1/product-feedback", json=_body())
     assert response.status_code == 503
     assert response.json()["detail"] == "Service temporarily unavailable"
@@ -149,10 +125,10 @@ def test_anonymous_feedback_is_pseudonymous_rate_limited_and_context_free():
     conn.fetchval = AsyncMock(side_effect=[0, 0])
     conn.fetchrow = AsyncMock(return_value={"id": FEEDBACK_ID})
     with (
-        patch("app.routes.product_feedback.get_pool", return_value=_pool(conn)),
+        patch("app.routes.product_feedback.get_pool", return_value=mock_pool(conn)),
         patch("app.routes.product_feedback._anonymous_rate_key", return_value="anonymous:key"),
     ):
-        response = _anonymous_client().post("/v1/product-feedback", json=_body(route="/feedback"))
+        response = _client(None).post("/v1/product-feedback", json=_body(route="/feedback"))
 
     assert response.status_code == 201
     assert conn.fetchrow.await_args.args[1] is None
@@ -161,7 +137,7 @@ def test_anonymous_feedback_is_pseudonymous_rate_limited_and_context_free():
 
 
 def test_anonymous_feedback_rejects_contact_and_account_context():
-    client = _anonymous_client()
+    client = _client(None)
     assert client.post("/v1/product-feedback", json=_body(contact_allowed=True)).status_code == 422
     assert client.post("/v1/product-feedback", json=_body(search_id=SEARCH_ID)).status_code == 422
 
@@ -170,19 +146,19 @@ def test_anonymous_feedback_has_short_and_daily_limits():
     conn = AsyncMock()
     conn.fetchval = AsyncMock(return_value=3)
     with (
-        patch("app.routes.product_feedback.get_pool", return_value=_pool(conn)),
+        patch("app.routes.product_feedback.get_pool", return_value=mock_pool(conn)),
         patch("app.routes.product_feedback._anonymous_rate_key", return_value="anonymous:key"),
     ):
-        response = _anonymous_client().post("/v1/product-feedback", json=_body())
+        response = _client(None).post("/v1/product-feedback", json=_body())
     assert response.status_code == 429
     assert response.headers["retry-after"] == "900"
 
     conn = AsyncMock()
     conn.fetchval = AsyncMock(side_effect=[0, 10])
     with (
-        patch("app.routes.product_feedback.get_pool", return_value=_pool(conn)),
+        patch("app.routes.product_feedback.get_pool", return_value=mock_pool(conn)),
         patch("app.routes.product_feedback._anonymous_rate_key", return_value="anonymous:key"),
     ):
-        response = _anonymous_client().post("/v1/product-feedback", json=_body())
+        response = _client(None).post("/v1/product-feedback", json=_body())
     assert response.status_code == 429
     assert response.headers["retry-after"] == "86400"

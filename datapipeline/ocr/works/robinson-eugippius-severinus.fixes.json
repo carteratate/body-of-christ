@@ -278,5 +278,401 @@
   "find": "is enlarged thereby. I",
   "replace": "is enlarged thereby.",
   "why": "p. 113: the trailing 'I' is the note call ³ after 'thereby.' misread; note calls are removed in this book. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "int's l",
+  "replace": "int’s l",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0002",
+  "find": "rld's h",
+  "replace": "rld’s h",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0002",
+  "find": "int's a",
+  "replace": "int’s a",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0003",
+  "find": "ist's g",
+  "replace": "ist’s g",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0004",
+  "find": "int's f",
+  "replace": "int’s f",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0004",
+  "find": "ist's r",
+  "replace": "ist’s r",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0005",
+  "find": "dow's o",
+  "replace": "dow’s o",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0006",
+  "find": "int's i",
+  "replace": "int’s i",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0008",
+  "find": "ing's f",
+  "replace": "ing’s f",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0009",
+  "find": "int's h",
+  "replace": "int’s h",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0009",
+  "find": "int's o",
+  "replace": "int’s o",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0014",
+  "find": "God's c",
+  "replace": "God’s c",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0015",
+  "find": "ist's c",
+  "replace": "ist’s c",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0016",
+  "find": "h, ' He ",
+  "replace": "h, ‘He ",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0016",
+  "find": "im.' Pr",
+  "replace": "im.’ Pr",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0017",
+  "find": "h. ' Cur",
+  "replace": "h. ‘Cur",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0017",
+  "find": "an,' sa",
+  "replace": "an,’ sa",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0017",
+  "find": "e, ' tha",
+  "replace": "e, ‘tha",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0017",
+  "find": "rd.' Le",
+  "replace": "rd.’ Le",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0020",
+  "find": "her's d",
+  "replace": "her’s d",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0020",
+  "find": "man's a",
+  "replace": "man’s a",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0021",
+  "find": "ild's b",
+  "replace": "ild’s b",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0023",
+  "find": "Lot's w",
+  "replace": "Lot’s w",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0025",
+  "find": "ays' fa",
+  "replace": "ays’ fa",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0026",
+  "find": "t: ' Tur",
+  "replace": "t: ‘Tur",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0026",
+  "find": "ng,' an",
+  "replace": "ng,’ an",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0026",
+  "find": "r, 'san",
+  "replace": "r, ‘san",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0026",
+  "find": "st,' he",
+  "replace": "st,’ he",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0026",
+  "find": "h, 'cal",
+  "replace": "h, ‘cal",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0026",
+  "find": "on,' an",
+  "replace": "on,’ an",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0027",
+  "find": "ors' ma",
+  "replace": "ors’ ma",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0028",
+  "find": "God's b",
+  "replace": "God’s b",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0028",
+  "find": "God's d",
+  "replace": "God’s d",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0029",
+  "find": "man's n",
+  "replace": "man’s n",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0029",
+  "find": "int's c",
+  "replace": "int’s c",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0030",
+  "find": "ist's n",
+  "replace": "ist’s n",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0035",
+  "find": "ing's p",
+  "replace": "ing’s p",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0035",
+  "find": "ing's d",
+  "replace": "ing’s d",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0035",
+  "find": "ing's m",
+  "replace": "ing’s m",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0036",
+  "find": "als' to",
+  "replace": "als’ to",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0040",
+  "find": "ays' fa",
+  "replace": "ays’ fa",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0040",
+  "find": "God's g",
+  "replace": "God’s g",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0041",
+  "find": "God's a",
+  "replace": "God’s a",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0046",
+  "find": "ter's t",
+  "replace": "ter’s t",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0047",
+  "find": "int's f",
+  "replace": "int’s f",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0048",
+  "find": "int's p",
+  "replace": "int’s p",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0050",
+  "find": "hop's m",
+  "replace": "hop’s m",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0051",
+  "find": "ist's a",
+  "replace": "ist’s a",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0051",
+  "find": "God's p",
+  "replace": "God’s p",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0053",
+  "find": "ing's b",
+  "replace": "ing’s b",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0053",
+  "find": "God's h",
+  "replace": "God’s h",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0054",
+  "find": "u: ' God",
+  "replace": "u: ‘God",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0054",
+  "find": "ce.' Th",
+  "replace": "ce.’ Th",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0055",
+  "find": "ord's o",
+  "replace": "ord’s o",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0057",
+  "find": "d, ' Gat",
+  "replace": "d, ‘Gat",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0057",
+  "find": "her '; t",
+  "replace": "her’; t",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0058",
+  "find": "God's c",
+  "replace": "God’s c",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0058",
+  "find": "h, ' And",
+  "replace": "h, ‘And",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0058",
+  "find": "ed.' To",
+  "replace": "ed.’ To",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0060",
+  "find": "her's s",
+  "replace": "her’s s",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0060",
+  "find": "her's c",
+  "replace": "her’s c",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0061",
+  "find": "mer's h",
+  "replace": "mer’s h",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0063",
+  "find": "int's b",
+  "replace": "int’s b",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0065",
+  "find": "God's g",
+  "replace": "God’s g",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0065",
+  "find": "her's t",
+  "replace": "her’s t",
+  "why": "Straight single marks set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0066",
+  "find": "her's s",
+  "replace": "her’s s",
+  "why": "Straight single marks set curly, as elsewhere in the text."
  }
 ]

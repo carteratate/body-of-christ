@@ -16,6 +16,11 @@ A work names its transcription in its config:
 
 `volume` is the printed volume the work's `pages` belong to, where the files run on from
 one volume into the next.
+
+The reader `lectionary` reads Lectionary Central's transcriptions (Gregory's Morals on Job,
+5.6a; `ocr/lectionary.py`), which carry no page markers: each paragraph's page comes from
+aligning its words with the scan's OCR, so the config's `leaf_pages` range must cover the
+files' text.
 """
 from __future__ import annotations
 
@@ -30,6 +35,7 @@ from ocr.work import PASSAGE_WORDS, SOURCES, WORKS_DIR, OcrPassage, WorkDir, gro
 from ocr.words import english_words, fold
 
 PEARSE = "pearse"
+LECTIONARY = "lectionary"     # Lectionary Central (ocr/lectionary.py)
 
 
 @dataclass(frozen=True)
@@ -191,7 +197,9 @@ def _in_marker(node) -> bool:
                for a in node.parents)
 
 
-def read_typed(source: TypedSource, sources: Path = SOURCES) -> list[TypedParagraph]:
+def read_typed(source: TypedSource, sources: Path, config) -> list[TypedParagraph]:
+    if source.reader == LECTIONARY:
+        return read_lectionary_typed(source, sources, config)
     if source.reader != PEARSE:
         raise ValueError(f"no reader {source.reader!r}")
     out: list[TypedParagraph] = []
@@ -202,11 +210,32 @@ def read_typed(source: TypedSource, sources: Path = SOURCES) -> list[TypedParagr
     return out
 
 
+def read_lectionary_typed(source: TypedSource, sources: Path, config) -> list[TypedParagraph]:
+    """Lectionary Central's pages (`ocr/lectionary.py`), each paragraph given the printed
+    pages its words fall on in the scan."""
+    from ocr.lectionary import assign_pages, ocr_words, read_lectionary
+    from ocr.pages import read_djvu_xml
+
+    page_of_leaf = {int(leaf): page for leaf, page in config.leaf_pages.items()}
+    leaves = range(min(page_of_leaf), max(page_of_leaf) + 1)
+    pages = [p for p in read_djvu_xml(sources / config.djvu_xml, leaves)
+             if p.leaf in page_of_leaf]
+    ocr = ocr_words(pages, page_of_leaf)
+    out: list[TypedParagraph] = []
+    at = 0
+    for rel in source.files:
+        paras = read_lectionary(sources / rel)
+        found, at = assign_pages([text for text, _ in paras], ocr, at)
+        out += [TypedParagraph(text, source.volume, pages, italics=italics)
+                for (text, italics), pages in zip(paras, found)]
+    return out
+
+
 def _in_pages(page: str | None, pages: tuple[str, str]) -> bool:
     return page is not None and page.isdigit() and int(pages[0]) <= int(page) <= int(pages[1])
 
 
-def build_typed(workdir: WorkDir, sources: Path = SOURCES, passage_words: int | None = None) -> int:
+def build_typed(workdir: WorkDir, sources: Path = SOURCES) -> int:
     """Write the work's passages from its transcription, with the scan's OCR of the same
     pages as `raw_ocr`. Returns the number of passages."""
     import tempfile
@@ -217,7 +246,7 @@ def build_typed(workdir: WorkDir, sources: Path = SOURCES, passage_words: int | 
     source = TypedSource.from_dict(config.typed)
     if any(p.correction.status != "pending" for p in workdir.passages()):
         raise RuntimeError(f"{config.work}: passages already corrected")
-    paras = [p for p in read_typed(source, sources)
+    paras = [p for p in read_typed(source, sources, config)
              if p.volume == source.volume and _in_pages(p.pages[0], config.pages)]
     leaf_of = {page: int(leaf) for leaf, page in config.leaf_pages.items()}
     # The scan's OCR, cleaned as for any scanned work, aside.
@@ -226,7 +255,7 @@ def build_typed(workdir: WorkDir, sources: Path = SOURCES, passage_words: int | 
         clean_work(ocr, sources)
         ocr_passages = ocr.passages()
         cleanup = ocr.cleanup()
-    groups = group_passages(paras, passage_words or PASSAGE_WORDS)
+    groups = group_passages(paras, PASSAGE_WORDS)
     texts = ["\n\n".join(para.text for para in group) for group in groups]
     raws = align_ocr(texts, "\n\n".join(o.cleaned for o in ocr_passages))
     passages = []
@@ -573,17 +602,13 @@ def unsettled(workdir: WorkDir, works_dir: Path | None = None) -> list[Disagreem
     return sorted(out, key=lambda d: (d.passage, d.at))
 
 
-def compare_ready(workdir: WorkDir) -> None:
-    if not workdir.passages():
-        raise RuntimeError(f"{workdir.config.work}: no passages; run `python3 -m ocr typed` first")
-
-
 def write_compare(workdir: WorkDir, works_dir: Path | None = None) -> tuple[Path, int]:
     """`compare.json` and `compare.md` in the work directory: each unsettled disagreement
     with its passage, page, scan image and the text around it."""
     from dataclasses import asdict
 
-    compare_ready(workdir)
+    if not workdir.passages():
+        raise RuntimeError(f"{workdir.config.work}: no passages; run `python3 -m ocr typed` first")
     open_ = unsettled(workdir, works_dir)
     leaves = {p.id: p.leaves for p in workdir.passages()}
     workdir._write("compare.json", [asdict(d) for d in open_])

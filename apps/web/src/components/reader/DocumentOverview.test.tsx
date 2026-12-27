@@ -14,9 +14,10 @@ vi.mock("@/lib/api", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/api")>(),
   ...api,
 }));
+const readerFrom = vi.hoisted(() => ({ value: "library" }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ back: vi.fn(), push: vi.fn(), replace: vi.fn(), prefetch: vi.fn() }),
-  useSearchParams: () => ({ get: (key: string) => (key === "from" ? "library" : null) }),
+  useSearchParams: () => ({ get: (key: string) => (key === "from" ? readerFrom.value : null) }),
 }));
 vi.mock("@/lib/trial", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/trial")>(),
@@ -187,5 +188,18 @@ describe("DocumentOverview chapter batches", () => {
     fireEvent.click(screen.getByRole("button", { name: "Show more sections" }));
     expect(sessions()).toHaveLength(45);
     expect(screen.queryByRole("button", { name: /Show more/ })).toBeNull();
+  });
+});
+
+describe("DocumentOverview Back", () => {
+  afterEach(() => { readerFrom.value = "library"; });
+
+  it("names the example when the reader was opened from it", async () => {
+    readerFrom.value = "example";
+    session.token = null;
+    session.guestToken = "guest-1";
+    api.getToc.mockResolvedValue(constance(HELD));
+    render(<DocumentOverview docId="constance" mobileHeader={null} isGuest />);
+    expect(await screen.findByRole("button", { name: /Back to Example/ })).toBeTruthy();
   });
 });

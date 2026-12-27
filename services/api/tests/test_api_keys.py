@@ -29,14 +29,6 @@ def test_non_bible_cycles_through_bcd():
     assert len(set(keys)) >= 2  # at least two distinct keys used
 
 
-def test_get_client_returns_anthropic_client():
-    import anthropic
-    with patch("app.rag.api_keys.settings", _mock_settings()):
-        init_api_keys()
-        client = get_client("A")
-    assert isinstance(client, anthropic.AsyncAnthropic)
-
-
 def test_get_semaphore_bible_has_value_4():
     with patch("app.rag.api_keys.settings", _mock_settings()):
         init_api_keys()
@@ -67,6 +59,4 @@ def test_single_key_fallback_when_bcd_not_configured():
         init_api_keys()
         client_b = get_client("B")
         client_a = get_client("A")
-    import anthropic
-    assert isinstance(client_b, anthropic.AsyncAnthropic)
-    assert isinstance(client_a, anthropic.AsyncAnthropic)
+    assert client_b.api_key == client_a.api_key == "sk-only"

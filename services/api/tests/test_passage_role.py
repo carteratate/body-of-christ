@@ -6,7 +6,7 @@ exists to fix, while emitting a redundant locator adds noise to the provenance f
 """
 from __future__ import annotations
 
-from app.rag.steps.passage_role import any_rejected, display_role, rejected_note
+from app.rag.steps.passage_role import display_role, rejected_note
 
 
 def test_no_label_yields_nothing():
@@ -66,13 +66,3 @@ def test_no_rejected_note_otherwise():
     assert rejected_note(None, None) is None
     # The two sed contras Aquinas grants keep their label and have no voice (1.7).
     assert rejected_note(None, "Objection 4") is None
-
-
-def test_any_rejected():
-    class _C:
-        def __init__(self, voice):
-            self.voice = voice
-
-    assert not any_rejected([])
-    assert not any_rejected([_C(None), _C(None)])
-    assert any_rejected([_C(None), _C("rejected")])

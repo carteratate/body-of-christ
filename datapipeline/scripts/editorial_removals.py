@@ -22,16 +22,18 @@ NPNF Augustine volumes'):
 - and it keeps 1.10b's per-document note counts in step with the build.
 
 Every entry's `judgment` is the sentence of the removed text that holds an authenticity
-word (`ingest.editorial.judgment`), unless `NOT_JUDGMENTS` records that the sentence was
+word (`ingest.editorial.judgments`), unless `NOT_JUDGMENTS` records that the sentence was
 read and is not one. Each judgment is copied into its work's
 `attribution.editorial_judgments` in works.json with the verdict `VERDICTS` gives it
 (rule G: judgments first). `--dry-run` prints the counts and the judgments found.
-Run so, it writes 1.8a's entries; 1.8b's script, `scripts/augustine_registry.py`, calls
-`generate` and `plan` for the NPNF files with the volumes split into their works.
+Run so, it writes 1.8a's entries. `clement_registry.py` and `npnf_registry.py`
+call `generate` and `plan` for their own items' files.
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
+import dataclasses
 import gzip
 import hashlib
 import json
@@ -54,7 +56,7 @@ COLLECTION = "church-fathers"
 # rule G's editor (the Confessions has none), 1.8d's Robertson's On the Incarnation in
 # NPNF2-04, 1.8a's every other.
 NPNF_FILES = frozenset({"city-of-god.xml", "on-the-holy-trinity.xml"})
-ITEM_FILES = {"npnf204.xml": "5.6a", "npnf109.xml": "5.6a",
+ITEM_FILES = {"npnf204.xml": "5.6a", "npnf202.xml": "5.6a", "npnf109.xml": "5.6a",
               "npnf110.xml": "5.6a", "npnf111.xml": "5.6a",
               "npnf112.xml": "5.6a", "npnf113.xml": "5.6a",
               "npnf114.xml": "5.6a", "npnf101.xml": "5.6a",
@@ -64,7 +66,7 @@ ITEM_FILES = {"npnf204.xml": "5.6a", "npnf109.xml": "5.6a",
               "npnf207.xml": "5.6a", "npnf208.xml": "5.6a",
               "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a", "npnf206.xml": "5.6a", "npnf205.xml": "5.6a",
               "npnf209.xml": "5.6a", "npnf211.xml": "5.6a", "dionysius-works.xml": "5.6a",
-              "bede-history.xml": "5.6a",
+              "bede-history.xml": "5.6a", "irenaeus-demonstr.xml": "5.6a",
               "npnf203.xml": "5.6a",
               "anf09.xml": "1-clement"}
 # Works whose item is not their file's, by source key: NPNF2-04's On the Incarnation is
@@ -72,7 +74,6 @@ ITEM_FILES = {"npnf204.xml": "5.6a", "npnf109.xml": "5.6a",
 ITEM_KEYS = {"npnf204.xml#vii.ii": "1.8d",
              # ANF IX's own additions beside 1 Clement's replacement (5.6a).
              "anf09.xml#xiii": "5.6a", "anf09.xml#xiv": "5.6a"}
-ITEMS = ("1.8a", "1.8b", "1.8d", "5.6a")
 REASON = "rule-g-editorial"
 TOMBSTONE = ("This passage was an editor's note and was removed because TheoCorpus shows "
              "only the authors' own words.")
@@ -116,6 +117,13 @@ EXCERPT = 120
 # Sentences the judgment scan flags that were read and are not about who wrote a work
 # (sha1 of the sentence -> why). Filled from the review of the flagged list.
 NOT_JUDGMENTS: dict[str, str] = {
+    # 5.6a, Irenaeus's Demonstration: Robinson's Additional Note, on a parallel in a fragment
+    # attributed to Victorinus of Pettau, not on who wrote the Demonstration.
+    "dbd1257dbfa8": "Robinson's Additional Note, Demonstration: Victorinus's fragment, a parallel",
+    # 5.6a, NPNF2-02: the histories' chapter titles (the label carries them), on hymns and a
+    # rebel, not on who wrote the work.
+    "2fbaf08d2b27": "Socrates's chapter title, VI.8: antiphonal hymns ascribed to Ignatius",
+    "31f62e7e9616": "Sozomen's chapter title, IX.8: Attalus craved forgiveness",
     # 5.6a, Bede: Sellar's note on Pelagius, on his character, not on who wrote the History.
     "31d68c72aa90": "Sellar's note, Bede I.10: a good and holy man, Jerome's abusive language",
     # 5.6a, NPNF1-04: the editors' chapter titles (the label carries them), on doctrine.
@@ -453,12 +461,8 @@ def generate(reg: registry.WorkRegistry, documents: list, log: list, live: dict[
     div_entries: dict[tuple[str, str], tuple[str, list[dict], str]] = {}
 
     def entry(**kw) -> dict:
-        e = {"id": None, "scope": None, "collection": COLLECTION, "document_id": None,
-             "anchor": None, "passage_id": None, "reason": REASON, "detail": None,
-             "tombstone": None, "church_act": None, "span": None, "judgment": None,
-             "added_by": item, "added_on": today}
-        e.update(kw)
-        return e
+        return registry.removal_entry(**{"collection": COLLECTION, "reason": REASON,
+                                         "added_by": item, "added_on": today, **kw})
 
     # Chapters whose text was all the editors': no built passage holds them.
     kept_chapters = []
@@ -625,7 +629,7 @@ def sync_note_counts(removals: list[dict], documents: list, today: str,
                                             d.metadata["source_key"]) == item}
     for e in removals:
         if e["scope"] != "class" or (e.get("span") or {}).get("rule") != \
-                "common._p_text_without_notes" or e.get("closed_by") \
+                registry.NOTE_RULE or e.get("closed_by") \
                 or e["collection"] != COLLECTION or e["document_id"] not in counts:
             continue
         n = counts.get(e["document_id"], 0)
@@ -633,6 +637,34 @@ def sync_note_counts(removals: list[dict], documents: list, today: str,
             e["span"] = {**e["span"], "count": n}
         else:
             e["closed_by"], e["closed_on"] = item, today
+
+
+def pin(reg: registry.WorkRegistry, document_id: str,
+        source_key: str) -> registry.WorkRegistry:
+    """The registry with the document's entry under `source_key`, its new source."""
+    return dataclasses.replace(reg, works=[
+        {**w, "source_key": source_key} if w["document_id"] == document_id else w
+        for w in reg.works])
+
+
+@contextlib.contextmanager
+def recorded_build(reg: registry.WorkRegistry):
+    """Build under `reg` inside the block; yields the editor's record (`editorial.recording`)."""
+    previous = registry.activate(reg)
+    try:
+        with editorial.recording() as log:
+            yield log
+    finally:
+        registry.activate(previous)
+
+
+def keep_dates(reg: registry.WorkRegistry, removals: list[dict], item: str) -> None:
+    """Give each of the item's entries that kept its ID the date `reg` first added it, so a
+    rerun changes only what it adds or closes."""
+    first_added = {e["id"]: e["added_on"] for e in reg.removals if e.get("added_by") == item}
+    for e in removals:
+        if e.get("added_by") == item and e["id"] in first_added:
+            e["added_on"] = first_added[e["id"]]
 
 
 def _entry_key(e: dict) -> tuple:
@@ -727,7 +759,8 @@ def plan(reg: registry.WorkRegistry, entries: list[dict], found: list, item: str
         listed.append(row)
     if unreviewed:
         return None, unreviewed
-    return registry.WorkRegistry(works, passages, redirects, removals, reg.kept_text, held_texts=reg.held_texts), []
+    return dataclasses.replace(reg, works=works, passages=passages, redirects=redirects,
+                               removals=removals), []
 
 
 def main(argv: list[str] | None = None) -> int:

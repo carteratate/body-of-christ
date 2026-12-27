@@ -13,7 +13,6 @@ from checks.language import latin_runs
 from ingest import stromata_chadwick as sc
 from ocr.furniture import Paragraph
 from ocr.units import ChadwickSections
-from scripts import stromata_chadwick_registry as scr
 
 _SRC = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources", "church-fathers")
 vendored = pytest.mark.skipif(not os.path.isdir(_SRC), reason="sources not vendored")
@@ -147,25 +146,25 @@ def test_build_restores_book_iii_in_english_with_its_ids():
 
 # ── The registry and the rights row ─────────────────────────────────────────
 
+# 3.3's entries for Book III: its 33 passages and an earlier live piece merged into one.
+REMOVALS = tuple(f"rm-{n}" for n in range(4002, 4036))
+MERGED = "6ecf68f1-eb0d-5976-9b43-8fe77b7edd50"     # …/introduction/p12
+MERGED_INTO = "vi.iv.iii/from-p67"
+
+
 def test_registry_closes_3_3s_stromata_entries():
     reg = registry.current()
     entries = {e["id"]: e for e in reg.removals}
-    assert all(entries[n]["closed_by"] == "#399" for n in scr.REMOVALS)
+    assert all(entries[n]["closed_by"] == "#399" for n in REMOVALS)
     rows = {r["passage_id"]: r for r in reg.passages}
-    assert rows[scr.MERGED]["status"] == "redirected"
+    restored = {entries[n]["passage_id"] for n in REMOVALS} - {MERGED}
+    assert restored == {registry.resolve_passage_id(sc.STROMATA, a, reg)
+                        for a, _, _ in sc.PIECES}
+    assert {rows[p]["status"] for p in restored} == {"active"}
+    assert rows[MERGED]["status"] == "redirected"
     (redirect,) = [r for r in reg.redirects
-                   if r["old_passage_id"] == scr.MERGED and not r.get("closed_by")]
-    assert redirect["new_anchor"] == scr.MERGED_INTO and redirect["added_by"] == "#399"
-
-
-def test_registry_rerun_changes_nothing():
-    import json
-    reg = registry.current()
-    copy = registry.WorkRegistry(*(json.loads(json.dumps(x)) for x in (
-        reg.works, reg.passages, reg.redirects, reg.removals, reg.kept_text)))
-    scr.apply(copy, "2099-01-01")
-    assert (copy.removals, copy.passages, copy.redirects) == \
-        (reg.removals, reg.passages, reg.redirects)
+                   if r["old_passage_id"] == MERGED and not r.get("closed_by")]
+    assert redirect["new_anchor"] == MERGED_INTO and redirect["added_by"] == "#399"
 
 
 def test_rights_row_names_chadwick_for_book_iii():

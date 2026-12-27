@@ -80,7 +80,7 @@ class EnrichmentTelemetry:
                     self.collection, batch_rate * 100, total_labels, threshold * 100)
             for kind, count in self.labels_by_primary_kind.items():
                 secondary = self.secondary_by_primary_kind.get(kind, 0)
-                rate = secondary / count if count else 0.0
+                rate = secondary / count
                 if rate > threshold:
                     logger.warning(
                         "enrich telemetry: collection %s primary kind '%s' secondary-kind "
@@ -89,11 +89,10 @@ class EnrichmentTelemetry:
 
         for grounding, count in self.labels_by_grounding.items():
             warned = self.warned_labels_by_grounding.get(grounding, 0)
-            if count:
-                logger.info(
-                    "enrich telemetry: collection %s grounding '%s' evidence-warning "
-                    "rate %.0f%% (%d/%d labels)",
-                    self.collection, grounding, 100 * warned / count, warned, count)
+            logger.info(
+                "enrich telemetry: collection %s grounding '%s' evidence-warning "
+                "rate %.0f%% (%d/%d labels)",
+                self.collection, grounding, 100 * warned / count, warned, count)
 
         if self.annotation_expansion_ratios:
             ratios = self.annotation_expansion_ratios

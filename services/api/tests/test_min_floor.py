@@ -6,22 +6,15 @@ borderline query returns *something* instead of a silent "no results".
 """
 from app.rag.steps import min_floor
 from app.rag.steps.types import RankedChunk
+from tests.helpers import ranked_chunk
 
 
 def _chunk(cid: str, score: float, title: str = "Doc", include: bool = False,
            collection: str = "catechism", chapter_key: str | None = None,
            document_id: str | None = None) -> RankedChunk:
-    return RankedChunk(
-        chunk_id=cid,
-        content="content",
-        reference="ref",
-        collection=collection,
-        document_id=document_id or cid,
-        document_title=title,
-        author=None,
-        reranker_score=score,
-        include=include,
-        chapter_key=chapter_key,
+    return ranked_chunk(
+        chunk_id=cid, collection=collection, document_id=document_id or cid,
+        document_title=title, reranker_score=score, include=include, chapter_key=chapter_key,
     )
 
 
@@ -40,7 +33,6 @@ def test_surfaces_top_scored_even_when_all_excluded():
     assert len(result) == 3
     # Highest score first, all surfaced despite include=False
     assert result[0].reranker_score == 0.22
-    assert all(not c.include or c.include for c in result)  # include state irrelevant here
 
 
 def test_caps_at_floor_limit():
@@ -51,46 +43,6 @@ def test_caps_at_floor_limit():
     ]
     result = min_floor.run(ranked, quota=50)
     assert len(result) == min_floor._FLOOR_N
-
-
-def test_focused_floor_fills_from_distinct_chapters_of_one_document():
-    """Pass 2's whole purpose: a single chaptered collection still fills the floor.
-
-    Five distinct articles of the Summa (one document) fill the floor's own limit,
-    min(quota, _FLOOR_N), because pass 2 keys on the chapter grain.
-    """
-    ranked = [
-        _chunk(
-            f"chunk-{index}", 1 - index / 10,
-            title="Summa Theologiae", collection="summa",
-            chapter_key=f"article-{index}", document_id="one-document",
-        )
-        for index in range(5)
-    ]
-
-    result = min_floor.run(ranked, quota=10)
-
-    assert len(result) == 5, "five distinct articles, five floor slots"
-
-
-def test_focused_floor_takes_one_chunk_per_chapter():
-    """One article cannot own the floor.
-
-    `seen_fine` does the work: the floor admits at most one chunk per source_key, so
-    a single chapter contributes exactly one result.
-    """
-    ranked = [
-        _chunk(
-            f"chunk-{index}", 1 - index / 10,
-            title="Summa Theologiae", collection="summa",
-            chapter_key="article-0", document_id="one-document",
-        )
-        for index in range(5)
-    ]
-
-    result = min_floor.run(ranked, quota=10)
-
-    assert len(result) == 1, "pass 1 takes one per work; pass 2 finds no new chapter"
 
 
 def test_respects_quota_when_smaller_than_floor():

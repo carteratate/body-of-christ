@@ -1,0 +1,383 @@
+[
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "introduction",
+  "label": "Introduction",
+  "short": "Introduction",
+  "paras": [
+   "INTRODUCTION"
+  ],
+  "show": [
+   "Introduction"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "key": "part-1",
+  "paras": [
+   "PART I",
+   "ESCHATOLOGY OF MAN AS AN INDIVIDUAL"
+  ],
+  "show": [
+   "Part I",
+   "Eschatology of Man as an Individual"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-1",
+  "label": "Part I, Chapter I: Death",
+  "short": "Part I, Chapter I",
+  "paras": [
+   "CHAPTER I",
+   "DEATH"
+  ],
+  "show": [
+   "Chapter I",
+   "Death"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-1/chapter-2",
+  "paras": [
+   "CHAPTER II",
+   "THE PARTICULAR JUDGMENT"
+  ],
+  "show": [
+   "Chapter II",
+   "The Particular Judgment"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-1",
+  "label": "Part I, Chapter II, Section 1: Existence of a Particular Judgment",
+  "short": "Part I, Chapter II, Section 1",
+  "paras": [
+   "SECTION 1",
+   "EXISTENCE OF A PARTICULAR JUDGMENT"
+  ],
+  "show": [
+   "Section 1",
+   "Existence of a Particular Judgment"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-2",
+  "label": "Part I, Chapter II, Section 2: Time of the Particular Judgment",
+  "short": "Part I, Chapter II, Section 2",
+  "paras": [
+   "SECTION 2",
+   "TIME OF THE PARTICULAR JUDGMENT"
+  ],
+  "show": [
+   "Section 2",
+   "Time of the Particular Judgment"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-1/chapter-3",
+  "paras": [
+   "CHAPTER III",
+   "HEAVEN"
+  ],
+  "show": [
+   "Chapter III",
+   "Heaven"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-3/section-1",
+  "label": "Part I, Chapter III, Section 1: The Existence of Heaven",
+  "short": "Part I, Chapter III, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE EXISTENCE OF HEAVEN"
+  ],
+  "show": [
+   "Section 1",
+   "The Existence of Heaven"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-3/section-2",
+  "label": "Part I, Chapter III, Section 2: The Properties of Heaven",
+  "short": "Part I, Chapter III, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE PROPERTIES OF HEAVEN"
+  ],
+  "show": [
+   "Section 2",
+   "The Properties of Heaven"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-1/chapter-4",
+  "paras": [
+   "CHAPTER IV",
+   "HELL"
+  ],
+  "show": [
+   "Chapter IV",
+   "Hell"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-1",
+  "label": "Part I, Chapter IV, Section 1: The Existence of Hell",
+  "short": "Part I, Chapter IV, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE EXISTENCE OF HELL"
+  ],
+  "show": [
+   "Section 1",
+   "The Existence of Hell"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-2",
+  "label": "Part I, Chapter IV, Section 2: Nature of the Punishment",
+  "short": "Part I, Chapter IV, Section 2",
+  "paras": [
+   "SECTION 2",
+   "NATURE OF THE PUNISHMENT"
+  ],
+  "show": [
+   "Section 2",
+   "Nature of the Punishment"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-3",
+  "label": "Part I, Chapter IV, Section 3: Characteristics of the Pains of Hell",
+  "short": "Part I, Chapter IV, Section 3",
+  "paras": [
+   "SECTION 3",
+   "CHARACTERISTICS OF THE PAINS OF HELL"
+  ],
+  "show": [
+   "Section 3",
+   "Characteristics of the Pains of Hell"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-1/chapter-5",
+  "paras": [
+   "CHAPTER V",
+   "PURGATORY"
+  ],
+  "show": [
+   "Chapter V",
+   "Purgatory"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-1",
+  "label": "Part I, Chapter V, Section 1: The Existence of Purgatory",
+  "short": "Part I, Chapter V, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE EXISTENCE OF PURGATORY"
+  ],
+  "show": [
+   "Section 1",
+   "The Existence of Purgatory"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-2",
+  "label": "Part I, Chapter V, Section 2: Nature and Duration of Purgatory",
+  "short": "Part I, Chapter V, Section 2",
+  "paras": [
+   "SECTION 2",
+   "NATURE AND DURATION OF PURGATORY"
+  ],
+  "show": [
+   "Section 2",
+   "Nature and Duration of Purgatory"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-3",
+  "label": "Part I, Chapter V, Section 3: Succoring the Dead",
+  "short": "Part I, Chapter V, Section 3",
+  "paras": [
+   "SECTION 3",
+   "SUCCORING THE DEAD"
+  ],
+  "show": [
+   "Section 3",
+   "Succoring the Dead"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "part-2",
+  "label": "Part II: Eschatology of the Human Race",
+  "short": "Part II",
+  "paras": [
+   "PART II",
+   "ESCHATOLOGY OF THE HUMAN RACE"
+  ],
+  "show": [
+   "Part II",
+   "Eschatology of the Human Race"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-1",
+  "label": "Part II, Chapter I: The Signs That Are to Precede the General Judgment",
+  "short": "Part II, Chapter I",
+  "paras": [
+   "CHAPTER I",
+   "THE SIGNS THAT ARE TO PRECEDE THE GENERAL JUDGMENT"
+  ],
+  "show": [
+   "Chapter I",
+   "The Signs That Are to Precede the General Judgment"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-2/chapter-2",
+  "paras": [
+   "CHAPTER II",
+   "THE RESURRECTION OF THE FLESH"
+  ],
+  "show": [
+   "Chapter II",
+   "The Resurrection of the Flesh"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-1",
+  "label": "Part II, Chapter II, Section 1: Reality of the Resurrection",
+  "short": "Part II, Chapter II, Section 1",
+  "paras": [
+   "SECTION 1",
+   "REALITY OF THE RESURRECTION"
+  ],
+  "show": [
+   "Section 1",
+   "Reality of the Resurrection"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-2",
+  "label": "Part II, Chapter II, Section 2: Universality of the Resurrection",
+  "short": "Part II, Chapter II, Section 2",
+  "paras": [
+   "SECTION 2",
+   "UNIVERSALITY OF THE RESURRECTION"
+  ],
+  "show": [
+   "Section 2",
+   "Universality of the Resurrection"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-3",
+  "label": "Part II, Chapter II, Section 3: Nature of the Risen Body",
+  "short": "Part II, Chapter II, Section 3",
+  "paras": [
+   "SECTION 3",
+   "NATURE OF THE RISEN BODY"
+  ],
+  "show": [
+   "Section 3",
+   "Nature of the Risen Body"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-2/chapter-3",
+  "paras": [
+   "CHAPTER III",
+   "THE LAST JUDGMENT"
+  ],
+  "show": [
+   "Chapter III",
+   "The Last Judgment"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-3/section-1",
+  "label": "Part II, Chapter III, Section 1: Reality of the Last Judgment",
+  "short": "Part II, Chapter III, Section 1",
+  "paras": [
+   "SECTION 1",
+   "REALITY OF THE LAST JUDGMENT"
+  ],
+  "show": [
+   "Section 1",
+   "Reality of the Last Judgment"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-3/section-2",
+  "label": "Part II, Chapter III, Section 2: Chiliasm, or Millenarianism",
+  "short": "Part II, Chapter III, Section 2",
+  "paras": [
+   "SECTION 2",
+   "CHILIASM, OR MILLENARIANISM"
+  ],
+  "show": [
+   "Section 2",
+   "Chiliasm, or Millenarianism"
+  ]
+ },
+ {
+  "kind": "drop",
+  "paras": [
+   "ACKNOWLEDGMENT",
+   "The Editor begs leave to express his gratitude for valuable assistance rendered in the preparation of this series, to the Rt. Rev. Abbot Charles Mohr, O.S.B., D.D., of St. Leo, Fla.; the V. Rev. Bernard J. Otting, S.J., President of St. Louis University; the Rev. James A. Kleist, S.J., of Campion College, Prairie du Chien, Wis., and the Rev. A. J. Wolfgarten, D.D., Ph.D., of the Cathedral College, Chicago, Ill."
+  ]
+ }
+]

@@ -13,10 +13,7 @@ from app.corpus_lifecycle import CorpusLifecycleError
 from app.routes.bookmarks import list_bookmarks
 from app.routes.documents import get_document_reader
 from app.routes.search import get_search_results
-from tests.pg_cluster import local_cluster
-from tests.test_corpus_facts_migration import (
-    EARLIER, PRODUCTION_SCHEMA, SCHEMA_MIGRATION, VALIDATE_MIGRATION,
-)
+from tests.test_corpus_facts_migration import corpus_cluster
 from tests.test_corpus_lifecycle import USER, USER_TABLES, _pool_on, _user
 
 pytestmark = pytest.mark.real_corpus_schema
@@ -95,12 +92,8 @@ LABELS = ("text_source", "text_status", "official_latin_url")
 
 @pytest.fixture(scope="module")
 def cluster():
-    with local_cluster("tc-text-labels-") as running:
-        running.sql(PRODUCTION_SCHEMA)
-        running.migrate(*EARLIER, SCHEMA_MIGRATION.name, VALIDATE_MIGRATION.name,
-                        "0046_collection_keys.sql", "0048_drop_legacy_collection_keys.sql")
-        running.sql(USER_TABLES)
-        running.sql(SEED)
+    with corpus_cluster("tc-text-labels-", USER_TABLES, SEED, migrations=(
+            "0046_collection_keys.sql", "0048_drop_legacy_collection_keys.sql")) as running:
         yield running
 
 

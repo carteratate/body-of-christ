@@ -1,0 +1,652 @@
+[
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "introduction",
+  "label": "Introduction",
+  "short": "Introduction",
+  "paras": [
+   "INTRODUCTION"
+  ],
+  "show": [
+   "Introduction"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "key": "part-1",
+  "paras": [
+   "PART I",
+   "THE SACRAMENTS IN GENERAL"
+  ],
+  "show": [
+   "Part I",
+   "The Sacraments in General"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-1",
+  "label": "Part I, Chapter I: Definition, Division, and Number",
+  "short": "Part I, Chapter I",
+  "paras": [
+   "CHAPTER I",
+   "DEFINITION, DIVISION, AND NUMBER"
+  ],
+  "show": [
+   "Chapter I",
+   "Definition, Division, and Number"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-1",
+  "label": "Part I, Chapter I, Section 1: Explanation of the Term \"Sacrament\"",
+  "short": "Part I, Chapter I, Section 1",
+  "paras": [
+   "SECTION 1",
+   "EXPLANATION OF THE TERM \"SACRAMENT\""
+  ],
+  "show": [
+   "Section 1",
+   "Explanation of the Term \"Sacrament\""
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-2",
+  "label": "Part I, Chapter I, Section 2: Christian and Other Sacraments",
+  "short": "Part I, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "CHRISTIAN AND OTHER SACRAMENTS"
+  ],
+  "show": [
+   "Section 2",
+   "Christian and Other Sacraments"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-3",
+  "label": "Part I, Chapter I, Section 3: The Seven Sacraments of the New Testament",
+  "short": "Part I, Chapter I, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THE SEVEN SACRAMENTS OF THE NEW TESTAMENT"
+  ],
+  "show": [
+   "Section 3",
+   "The Seven Sacraments of the New Testament"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-2",
+  "label": "Part I, Chapter II: The Three Essential Constituents of a Sacrament",
+  "short": "Part I, Chapter II",
+  "paras": [
+   "CHAPTER II",
+   "THE THREE ESSENTIAL CONSTITUENTS OF A SACRAMENT"
+  ],
+  "show": [
+   "Chapter II",
+   "The Three Essential Constituents of a Sacrament"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-1",
+  "label": "Part I, Chapter II, Section 1: The Visible Sign, or Matter and Form",
+  "short": "Part I, Chapter II, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE VISIBLE SIGN, OR MATTER AND FORM"
+  ],
+  "show": [
+   "Section 1",
+   "The Visible Sign, or Matter and Form"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-2",
+  "label": "Part I, Chapter II, Section 2: Internal Grace, or Sacramental Effects",
+  "short": "Part I, Chapter II, Section 2",
+  "paras": [
+   "SECTION 2",
+   "INTERNAL GRACE, OR SACRAMENTAL EFFECTS"
+  ],
+  "show": [
+   "Section 2",
+   "Internal Grace, or Sacramental Effects"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-2/article-1",
+  "label": "Part I, Chapter II, Section 2, Article 1: Effects Common to All the Sacraments",
+  "short": "Part I, Chapter II, Section 2, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "EFFECTS COMMON TO ALL THE SACRAMENTS"
+  ],
+  "show": [
+   "Article 1",
+   "Effects Common to All the Sacraments"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-2/article-2",
+  "label": "Part I, Chapter II, Section 2, Article 2: The Sacramental Character Peculiar to Baptism, Confirmation, and Holy Orders",
+  "short": "Part I, Chapter II, Section 2, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "THE SACRAMENTAL CHARACTER PECULIAR TO BAPTISM, CONFIRMATION, AND HOLY ORDERS"
+  ],
+  "show": [
+   "Article 2",
+   "The Sacramental Character Peculiar to Baptism, Confirmation, and Holy Orders"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-3",
+  "label": "Part I, Chapter II, Section 3: The Sacraments Instituted by Jesus Christ",
+  "short": "Part I, Chapter II, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THE SACRAMENTS INSTITUTED BY JESUS CHRIST"
+  ],
+  "show": [
+   "Section 3",
+   "The Sacraments Instituted by Jesus Christ"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-3",
+  "label": "Part I, Chapter III: The Efficacy of the Sacraments and Their Manner of Operation",
+  "short": "Part I, Chapter III",
+  "paras": [
+   "CHAPTER III",
+   "THE EFFICACY OF THE SACRAMENTS AND THEIR MANNER OF OPERATION"
+  ],
+  "show": [
+   "Chapter III",
+   "The Efficacy of the Sacraments and Their Manner of Operation"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-3/section-1",
+  "label": "Part I, Chapter III, Section 1: The Efficacy of the Sacraments ex Opere Operato",
+  "short": "Part I, Chapter III, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE EFFICACY OF THE SACRAMENTS EX OPERE OPERATO"
+  ],
+  "show": [
+   "Section 1",
+   "The Efficacy of the Sacraments ex Opere Operato"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-3/section-2",
+  "label": "Part I, Chapter III, Section 2: Whether the Sacraments Are Physical or Moral Causes of Grace",
+  "short": "Part I, Chapter III, Section 2",
+  "paras": [
+   "SECTION 2",
+   "WHETHER THE SACRAMENTS ARE PHYSICAL OR MORAL CAUSES OF GRACE"
+  ],
+  "show": [
+   "Section 2",
+   "Whether the Sacraments Are Physical or Moral Causes of Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-4",
+  "label": "Part I, Chapter IV: The Minister of a Sacrament",
+  "short": "Part I, Chapter IV",
+  "paras": [
+   "CHAPTER IV",
+   "THE MINISTER OF A SACRAMENT"
+  ],
+  "show": [
+   "Chapter IV",
+   "The Minister of a Sacrament"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-1",
+  "label": "Part I, Chapter IV, Section 1: The Conditions of Valid Administration",
+  "short": "Part I, Chapter IV, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE CONDITIONS OF VALID ADMINISTRATION"
+  ],
+  "show": [
+   "Section 1",
+   "The Conditions of Valid Administration"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-1/article-1",
+  "label": "Part I, Chapter IV, Section 1, Article 1: The Person of the Minister",
+  "short": "Part I, Chapter IV, Section 1, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "THE PERSON OF THE MINISTER"
+  ],
+  "show": [
+   "Article 1",
+   "The Person of the Minister"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-1/article-2",
+  "label": "Part I, Chapter IV, Section 1, Article 2: Requisites of Valid Administration",
+  "short": "Part I, Chapter IV, Section 1, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "REQUISITES OF VALID ADMINISTRATION"
+  ],
+  "show": [
+   "Article 2",
+   "Requisites of Valid Administration"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-1/article-3",
+  "label": "Part I, Chapter IV, Section 1, Article 3: Necessity of a Right Intention",
+  "short": "Part I, Chapter IV, Section 1, Article 3",
+  "paras": [
+   "ARTICLE 3",
+   "NECESSITY OF A RIGHT INTENTION"
+  ],
+  "show": [
+   "Article 3",
+   "Necessity of a Right Intention"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-2",
+  "label": "Part I, Chapter IV, Section 2: The Requisites of Worthy Administration",
+  "short": "Part I, Chapter IV, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE REQUISITES OF WORTHY ADMINISTRATION"
+  ],
+  "show": [
+   "Section 2",
+   "The Requisites of Worthy Administration"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-1/chapter-5",
+  "paras": [
+   "CHAPTER V",
+   "THE RECIPIENT OF A SACRAMENT"
+  ],
+  "show": [
+   "Chapter V",
+   "The Recipient of a Sacrament"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-1",
+  "label": "Part I, Chapter V, Section 1: The Requisites of Valid Reception",
+  "short": "Part I, Chapter V, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE REQUISITES OF VALID RECEPTION"
+  ],
+  "show": [
+   "Section 1",
+   "The Requisites of Valid Reception"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-2",
+  "label": "Part I, Chapter V, Section 2: The Requisites of Worthy Reception",
+  "short": "Part I, Chapter V, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE REQUISITES OF WORTHY RECEPTION"
+  ],
+  "show": [
+   "Section 2",
+   "The Requisites of Worthy Reception"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "part-2",
+  "label": "Part II: Baptism",
+  "short": "Part II",
+  "paras": [
+   "PART II",
+   "BAPTISM"
+  ],
+  "show": [
+   "Part II",
+   "Baptism"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-1",
+  "label": "Part II, Chapter I: Baptism a True Sacrament",
+  "short": "Part II, Chapter I",
+  "paras": [
+   "CHAPTER I",
+   "BAPTISM A TRUE SACRAMENT"
+  ],
+  "show": [
+   "Chapter I",
+   "Baptism a True Sacrament"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-1",
+  "label": "Part II, Chapter I, Section 1: Divine Institution",
+  "short": "Part II, Chapter I, Section 1",
+  "paras": [
+   "SECTION 1",
+   "DIVINE INSTITUTION"
+  ],
+  "show": [
+   "Section 1",
+   "Divine Institution"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-2",
+  "label": "Part II, Chapter I, Section 2: Matter and Form",
+  "short": "Part II, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "MATTER AND FORM"
+  ],
+  "show": [
+   "Section 2",
+   "Matter and Form"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-3",
+  "label": "Part II, Chapter I, Section 3: Sacramental Effects",
+  "short": "Part II, Chapter I, Section 3",
+  "paras": [
+   "SECTION 3",
+   "SACRAMENTAL EFFECTS"
+  ],
+  "show": [
+   "Section 3",
+   "Sacramental Effects"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-2",
+  "label": "Part II, Chapter II: The Necessity of Baptism",
+  "short": "Part II, Chapter II",
+  "paras": [
+   "CHAPTER II",
+   "THE NECESSITY OF BAPTISM"
+  ],
+  "show": [
+   "Chapter II",
+   "The Necessity of Baptism"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-3",
+  "label": "Part II, Chapter III: The Minister of Baptism",
+  "short": "Part II, Chapter III",
+  "paras": [
+   "CHAPTER III",
+   "THE MINISTER OF BAPTISM"
+  ],
+  "show": [
+   "Chapter III",
+   "The Minister of Baptism"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-3/section-1",
+  "label": "Part II, Chapter III, Section 1: The Minister of Solemn Baptism",
+  "short": "Part II, Chapter III, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE MINISTER OF SOLEMN BAPTISM"
+  ],
+  "show": [
+   "Section 1",
+   "The Minister of Solemn Baptism"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-3/section-2",
+  "label": "Part II, Chapter III, Section 2: Who Has the Power to Confer Baptism in Cases of Emergency",
+  "short": "Part II, Chapter III, Section 2",
+  "paras": [
+   "SECTION 2",
+   "WHO HAS THE POWER TO CONFER BAPTISM IN CASES OF EMERGENCY"
+  ],
+  "show": [
+   "Section 2",
+   "Who Has the Power to Confer Baptism in Cases of Emergency"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-2/chapter-4",
+  "paras": [
+   "CHAPTER IV",
+   "THE RECIPIENT OF BAPTISM"
+  ],
+  "show": [
+   "Chapter IV",
+   "The Recipient of Baptism"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-4/section-1",
+  "label": "Part II, Chapter IV, Section 1: The Requisites of Valid Reception",
+  "short": "Part II, Chapter IV, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE REQUISITES OF VALID RECEPTION"
+  ],
+  "show": [
+   "Section 1",
+   "The Requisites of Valid Reception"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-4/section-2",
+  "label": "Part II, Chapter IV, Section 2: Infant Baptism",
+  "short": "Part II, Chapter IV, Section 2",
+  "paras": [
+   "SECTION 2",
+   "INFANT BAPTISM"
+  ],
+  "show": [
+   "Section 2",
+   "Infant Baptism"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "part-3",
+  "label": "Part III: Confirmation",
+  "short": "Part III",
+  "paras": [
+   "PART III",
+   "CONFIRMATION"
+  ],
+  "show": [
+   "Part III",
+   "Confirmation"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-3/chapter-1",
+  "paras": [
+   "CHAPTER I",
+   "CONFIRMATION A TRUE SACRAMENT"
+  ],
+  "show": [
+   "Chapter I",
+   "Confirmation a True Sacrament"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-1/section-1",
+  "label": "Part III, Chapter I, Section 1: Divine Institution",
+  "short": "Part III, Chapter I, Section 1",
+  "paras": [
+   "SECTION 1",
+   "DIVINE INSTITUTION"
+  ],
+  "show": [
+   "Section 1",
+   "Divine Institution"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-1/section-2",
+  "label": "Part III, Chapter I, Section 2: Matter and Form",
+  "short": "Part III, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "MATTER AND FORM"
+  ],
+  "show": [
+   "Section 2",
+   "Matter and Form"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-1/section-3",
+  "label": "Part III, Chapter I, Section 3: Sacramental Effects",
+  "short": "Part III, Chapter I, Section 3",
+  "paras": [
+   "SECTION 3",
+   "SACRAMENTAL EFFECTS"
+  ],
+  "show": [
+   "Section 3",
+   "Sacramental Effects"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-3/chapter-2",
+  "label": "Part III, Chapter II: The Obligation of Receiving Confirmation",
+  "short": "Part III, Chapter II",
+  "paras": [
+   "CHAPTER II",
+   "THE OBLIGATION OF RECEIVING CONFIRMATION"
+  ],
+  "show": [
+   "Chapter II",
+   "The Obligation of Receiving Confirmation"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-3/chapter-3",
+  "label": "Part III, Chapter III: The Minister of Confirmation",
+  "short": "Part III, Chapter III",
+  "paras": [
+   "CHAPTER III",
+   "THE MINISTER OF CONFIRMATION"
+  ],
+  "show": [
+   "Chapter III",
+   "The Minister of Confirmation"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-3/chapter-4",
+  "label": "Part III, Chapter IV: The Recipient of Confirmation",
+  "short": "Part III, Chapter IV",
+  "paras": [
+   "CHAPTER IV",
+   "THE RECIPIENT OF CONFIRMATION"
+  ],
+  "show": [
+   "Chapter IV",
+   "The Recipient of Confirmation"
+  ]
+ }
+]

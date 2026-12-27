@@ -16,3 +16,10 @@ TITLE_FIXES = {
 TEXT_FIXES = (("AGAlN", "AGAIN"), ("THE HUMAN COMMUNION", "THE HUMAN COMMUNITY"))
 # Pages holding no numbered paragraph ("The Credo"), so no passage holds them.
 UNNUMBERED = {"toc-44"}
+
+
+def fix_misprints(text: str) -> str:
+    """`text` with TEXT_FIXES' misprints corrected."""
+    for wrong, right in TEXT_FIXES:
+        text = text.replace(wrong, right)
+    return text

@@ -40,6 +40,8 @@ def test_the_sections_are_the_books_and_its_headings_go_to_the_labels():
                                           "Chapter I"]
     assert [s.label for s in out[-2:]] == ["Chapter XLVI", "Letter of Paschasius"]
     assert [s.key for s in out[-3:]] == ["chapter-45", "chapter-46", "letter-of-paschasius"]
+    # The title the print repeats after the Table of Chapters is in neither section.
+    assert [p.text for p in out[1].paras] == ["I. How in the beginning."]
     assert [p.text for p in out[2].paras] == ["Chapter 1's text."]
     assert [s.work for s in out] == [None] * 48 + ["letter-of-paschasius"]
 
@@ -76,6 +78,11 @@ def test_the_life_builds_whole_with_paschasius_credited():
     assert not re.search(r"\bEUGIPPIUS\b|THE LIFE OF SEVERINUS|TABLE OF CHAPTERS", text)
     assert not re.search(r"\d", text.replace("511", "")), re.findall(r".{20}\d.{20}", text)
     assert "Rodenberg" not in text and "Jordanes" not in text
+    assert "THE LIFE OF SAINT SEVERINUS" not in text
+    # Its quotation marks are closed up to their words and paired.
+    assert not re.search(r"[\"']|“ | ”", text)
+    for para in text.split("\n\n"):
+        assert para.count("“") == para.count("”"), para
     # A passage the clean-up once filed with the notes (p. 46) is in its place.
     assert "Likewise many of other races, to which the fame of so great a miracle" in text
     assert "found to be the author of forged letters" in text

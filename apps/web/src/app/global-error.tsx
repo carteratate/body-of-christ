@@ -1,5 +1,7 @@
 "use client";
 
+import { GOLD_LIFT } from "@/lib/lift";
+
 export default function GlobalError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <html lang="en">
@@ -10,7 +12,7 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
             <p className="mt-3 text-sm leading-6 text-brand-muted">
               Anything you already saved is safe. Try loading TheoCorpus again.
             </p>
-            <button type="button" onClick={reset} className="mt-6 rounded-md bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-bg">
+            <button type="button" onClick={reset} className={`mt-6 rounded-md bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-bg ${GOLD_LIFT}`}>
               Try again
             </button>
           </div>

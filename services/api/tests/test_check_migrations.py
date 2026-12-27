@@ -1,15 +1,14 @@
 """scripts/check_migrations.py: the CI check that migrations stay additive."""
 
-import importlib.util
 import subprocess
 from pathlib import Path
 
 import pytest
 
+from tests.helpers import load_script
+
 REPO = Path(__file__).parents[3]
-_spec = importlib.util.spec_from_file_location("check_migrations", REPO / "scripts/check_migrations.py")
-check_migrations = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(check_migrations)
+check_migrations = load_script(REPO / "scripts/check_migrations.py", "check_migrations")
 non_additive, check = check_migrations.non_additive, check_migrations.check
 
 

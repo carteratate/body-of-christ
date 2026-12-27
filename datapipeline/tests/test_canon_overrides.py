@@ -1,15 +1,7 @@
 """Canon law current text (corpus-cleanup 1.5b): the De concordia inter Codices English,
 the canons with no English (rule E), and the Latin-run check."""
-import sys, os
-
-os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
-os.environ.setdefault("OPENAI_API_KEY", "sk-test")
-os.environ.setdefault("QDRANT_URL", "http://localhost")
-os.environ.setdefault("QDRANT_API_KEY", "x")
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
 import json
+import os
 
 import pytest
 

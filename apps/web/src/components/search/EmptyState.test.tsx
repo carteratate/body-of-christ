@@ -55,17 +55,6 @@ describe("EmptyState", () => {
     expect(chips.some((chip) => !FIRST_FOUR.includes(chip))).toBe(true);
   });
 
-  it("can suggest asking why Jesus speaks in parables", async () => {
-    // Relies on the question being last in SUGGESTED_QUERIES: the first shuffle step
-    // swaps the last query to the front, and the rest swap nothing. Guests and signed-in
-    // users share this component and its pool.
-    vi.spyOn(Math, "random").mockReturnValueOnce(0).mockReturnValue(0.9999);
-
-    const chips = await renderEmptyState();
-
-    expect(chips[0]).toBe("Why does Jesus speak in parables?");
-  });
-
   it("forwards the clicked suggestion", async () => {
     const onSelectQuery = vi.fn();
     const chips = await renderEmptyState(onSelectQuery);
@@ -75,18 +64,18 @@ describe("EmptyState", () => {
     expect(onSelectQuery).toHaveBeenCalledWith(chips[0]);
   });
 
-  it("asks a guest to sign up instead of opening the Library", async () => {
+  it("links a guest to the public Library, without the signup gate", async () => {
     const requestSignup = vi.fn();
     state.guestGate = { requestSignup };
     await renderEmptyState();
 
     const link = screen.getByRole("link", { name: "Browse the Library" });
-    expect(link.dataset.prefetch).toBe("false");
+    expect(link.getAttribute("href")).toBe("/guest/sources");
     const event = new MouseEvent("click", { bubbles: true, cancelable: true });
     link.dispatchEvent(event);
 
-    expect(event.defaultPrevented).toBe(true);
-    expect(requestSignup).toHaveBeenCalledWith("library");
+    expect(event.defaultPrevented).toBe(false);
+    expect(requestSignup).not.toHaveBeenCalled();
   });
 
   it("links a signed-in user to the Library", async () => {

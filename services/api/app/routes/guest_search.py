@@ -1,10 +1,7 @@
-"""Guest onboarding: two transferable searches without authentication."""
+"""Guest onboarding: three transferable searches without authentication."""
 from __future__ import annotations
 
 import asyncio
-import hashlib
-import hmac
-import ipaddress
 import json
 import logging
 import time
@@ -15,53 +12,41 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, field_validator
 
-from app.config import settings
 from app.db import get_pool
 from app.deps.auth import get_current_user
+from app.guest_identity import client_ip, hash_ip, hash_session_token
 from app.models.auth import AuthUser
-from app.models.preferences import GuestDraftPreferences, PreferencesResponse
+from app.models.preferences import PreferenceValues, PreferencesResponse
 from app.models.search import SearchFilters, SearchQuota
 from app.rag.pipeline import run_search_pipeline
 from app.rag.search_plan import SearchPlanError, http_detail, resolve_search_plan
+from app.routes.common import require_pool
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
 
-_GUEST_DEFAULT_QUOTA = 3
-_GUEST_SEARCH_LIMIT = 2
+# Searches one guest session may run (pre-outreach sprint, workstream 3: was 2). The
+# same number caps one IP address a day, so a fresh browser token cannot buy more.
+_GUEST_SEARCH_LIMIT = 3
 _IP_ABUSE_LIMIT = _GUEST_SEARCH_LIMIT
 _background_guest_tasks: set[asyncio.Task[None]] = set()
-
-
-def _filters_object(filters: object) -> dict | None:
-    """Normalise a `guest_trials.filters` value to a dict for re-insertion.
-
-    app/db.py registers a jsonb codec, so asyncpg both serialises on write and
-    deserialises on read. A correctly stored object therefore arrives as a dict
-    and must be passed straight back through — calling json.dumps on it here
-    would re-serialise an already-encoded value and store a jsonb *string*
-    instead of an object, which is what produced the legacy rows below.
-
-    Rows written before that fix hold a JSON-encoded string, which decodes to
-    str rather than dict; those are parsed once more so a guest claiming an old
-    trial still lands a queryable object in `searches.filters`.
-    """
-    if filters is None or isinstance(filters, dict):
-        return filters
-    if isinstance(filters, str):
-        try:
-            parsed = json.loads(filters)
-        except (TypeError, ValueError):
-            logger.warning("guest trial filters were not decodable JSON; storing null")
-            return None
-        return parsed if isinstance(parsed, dict) else None
-    return None
 
 
 @dataclass(frozen=True)
 class TrialClaim:
     allowed: bool
     claim_id: uuid.UUID | None
+    # The session's spent searches counting this one, when allowed (the browser shows
+    # how many are left from it); reservations still running elsewhere are not counted.
+    searches_used: int | None = None
+    # Why a search was refused, when not allowed: the 429's detail. Only
+    # "trial_exhausted" is final for the session; the others pass.
+    denial: str | None = None
+
+
+# A reservation not yet completed may still be refunded, unless it is this old (its
+# producer died without refunding).
+_PENDING_RESERVATION_GRACE = "10 minutes"
 
 
 class TrialStoreUnavailable(RuntimeError):
@@ -72,14 +57,10 @@ class GuestTransferOwnershipLost(RuntimeError):
     """The account-claim path took ownership of an expired guest transfer."""
 
 
-class GuestSearchFilters(SearchFilters):
-    pass
-
-
 class GuestSearchRequest(BaseModel):
     query: str = Field(..., min_length=1, max_length=1000)
-    filters: GuestSearchFilters
-    quota: SearchQuota = _GUEST_DEFAULT_QUOTA
+    filters: SearchFilters
+    quota: SearchQuota | None = None  # None: the site picks the amount
     session_token: str = Field(..., min_length=32, max_length=128)
 
     @field_validator("query")
@@ -94,48 +75,13 @@ class GuestSearchRequest(BaseModel):
 class ClaimGuestSessionRequest(BaseModel):
     session_token: str = Field(..., min_length=32, max_length=128)
     saved_chunk_ids: list[uuid.UUID] = Field(default_factory=list, max_length=100)
-    preferences: GuestDraftPreferences | None = None
+    preferences: PreferenceValues | None = None
 
 
 class ClaimGuestSessionResponse(BaseModel):
     searches_imported: int
     passages_saved: int
     preferences: PreferencesResponse | None = None
-
-
-def _get_client_ip(request: Request) -> str:
-    proxy_ip = request.headers.get("x-theocorpus-client-ip")
-    supplied_secret = request.headers.get("x-internal-secret")
-    if settings.internal_api_secret and supplied_secret == settings.internal_api_secret and proxy_ip:
-        try:
-            return str(ipaddress.ip_address(proxy_ip.strip()))
-        except ValueError:
-            logger.warning("trusted proxy supplied invalid client IP")
-    return request.client.host or "unknown"
-
-
-def _hash_ip(ip: str) -> str:
-    try:
-        address = ipaddress.ip_address(ip.strip())
-        # Temporary IPv6 interface addresses commonly rotate within the same
-        # delegated network. Quota the network rather than each individual host.
-        if isinstance(address, ipaddress.IPv6Address):
-            ip = str(ipaddress.ip_network(f"{address}/64", strict=False).network_address) + "/64"
-        else:
-            ip = str(address)
-    except ValueError:
-        # Preserve stable behavior for framework test hosts or an unavailable IP.
-        ip = ip.strip()
-    secret = settings.guest_ip_hash_secret or settings.internal_api_secret
-    if not secret:
-        if settings.app_env != "development":
-            raise RuntimeError("GUEST_IP_HASH_SECRET or INTERNAL_API_SECRET is required")
-        secret = "theocorpus-development-only-guest-ip-key"
-    return hmac.new(secret.encode(), ip.encode(), hashlib.sha256).hexdigest()
-
-
-def _hash_session_token(token: str) -> str:
-    return hashlib.sha256(token.encode()).hexdigest()
 
 
 async def cleanup_expired_guest_trials() -> None:
@@ -151,8 +97,14 @@ async def cleanup_expired_guest_trials() -> None:
         logger.warning("expired guest trial cleanup failed (%s)", exc.__class__.__name__)
 
 
+def _ip_lock_key(ip_hash: str) -> str:
+    """Taken by a reservation and by a refund, so a reservation counts a network's
+    searches either before or after a refund, never during one."""
+    return f"guest-ip:{ip_hash}"
+
+
 async def _try_record_trial(ip_hash: str, session_token_hash: str) -> TrialClaim:
-    """Atomically reserve one of two guest searches per session and IP."""
+    """Atomically reserve one of a session's guest searches, within the IP's daily cap."""
     pool = get_pool()
     if pool is None:
         raise TrialStoreUnavailable
@@ -164,27 +116,58 @@ async def _try_record_trial(ip_hash: str, session_token_hash: str) -> TrialClaim
                 await conn.execute("DELETE FROM guest_trials WHERE created_at < now() - interval '30 days'")
                 # Lock both counters in a deterministic order. Locking only the IP
                 # lets the same session race through multiple proxy addresses.
-                for lock_key in sorted((f"guest-ip:{ip_hash}", f"guest-session:{session_token_hash}")):
+                for lock_key in sorted((_ip_lock_key(ip_hash), f"guest-session:{session_token_hash}")):
                     await conn.execute("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))", lock_key)
                 row = await conn.fetchrow(
-                    """
-                    INSERT INTO guest_trials (ip_hash, session_token_hash)
-                    SELECT $1, $2
-                    WHERE (SELECT count(*) FROM guest_trials
-                           WHERE ip_hash = $1 AND created_at > NOW() - INTERVAL '24 hours') < $4
-                      AND (SELECT count(*) FROM guest_trials
-                           WHERE session_token_hash = $2 AND created_at > NOW() - INTERVAL '30 days') < $3
-                    RETURNING id
+                    f"""
+                    WITH used AS (
+                        SELECT
+                          (SELECT count(*) FROM guest_trials
+                           WHERE ip_hash = $1 AND created_at > NOW() - INTERVAL '24 hours') AS ip_used,
+                          (SELECT count(*) FROM guest_trials
+                           WHERE session_token_hash = $2
+                             AND created_at > NOW() - INTERVAL '30 days') AS session_used,
+                          (SELECT count(*) FROM guest_trials
+                           WHERE session_token_hash = $2
+                             AND created_at > NOW() - INTERVAL '30 days'
+                             AND (completed_at IS NOT NULL
+                                  OR created_at < NOW() - INTERVAL '{_PENDING_RESERVATION_GRACE}'))
+                            AS session_spent
+                    ), inserted AS (
+                        INSERT INTO guest_trials (ip_hash, session_token_hash)
+                        SELECT $1, $2 FROM used
+                        WHERE used.ip_used < $4 AND used.session_used < $3
+                        RETURNING id
+                    )
+                    SELECT (SELECT id FROM inserted) AS id, ip_used, session_used, session_spent
+                    FROM used
                     """,
                     ip_hash,
                     session_token_hash,
                     _GUEST_SEARCH_LIMIT,
                     _IP_ABUSE_LIMIT,
                 )
-                return TrialClaim(row is not None, uuid.UUID(str(row["id"])) if row else None)
+                if row["id"] is not None:
+                    # Spent searches and this one: another tab's reservation still
+                    # running may yet be refunded, so it is not counted for the browser.
+                    return TrialClaim(
+                        True, uuid.UUID(str(row["id"])), searches_used=int(row["session_spent"]) + 1,
+                    )
+                return TrialClaim(False, None, denial=_trial_denial(row))
     except Exception as exc:
         logger.warning("guest trial record failed (%s)", exc.__class__.__name__)
         raise TrialStoreUnavailable from exc
+
+
+def _trial_denial(row) -> str:
+    """The 429 detail for a refused guest search. `trial_exhausted` means this session
+    has spent its searches for good; `trial_pending` that a reservation still running
+    may yet be refunded; `guest_ip_limit` that this network's daily cap is reached."""
+    if row["session_spent"] >= _GUEST_SEARCH_LIMIT:
+        return "trial_exhausted"
+    if row["session_used"] >= _GUEST_SEARCH_LIMIT:
+        return "trial_pending"
+    return "guest_ip_limit"
 
 
 async def _refund_trial(ip_hash: str, claim_id: uuid.UUID) -> None:
@@ -194,10 +177,20 @@ async def _refund_trial(ip_hash: str, claim_id: uuid.UUID) -> None:
     try:
         async with pool.acquire() as conn:
             async with conn.transaction():
-                await conn.execute("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))", ip_hash)
+                await conn.execute("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))",
+                                   _ip_lock_key(ip_hash))
                 await conn.execute("DELETE FROM guest_trials WHERE id = $1 AND ip_hash = $2", claim_id, ip_hash)
     except Exception:
         logger.warning("guest trial refund failed")
+
+
+async def _lock_session(conn, session_token_hash: str) -> None:
+    """Held to the end of the transaction, so a claim and the search still producing that
+    session's results exclude each other. `_try_record_trial` takes the same key."""
+    await conn.execute(
+        "SELECT pg_advisory_xact_lock(hashtextextended($1, 0))",
+        f"guest-session:{session_token_hash}",
+    )
 
 
 async def _persist_guest_results(
@@ -205,7 +198,7 @@ async def _persist_guest_results(
     query: str,
     collections: list[str],
     translation: str,
-    quota: int,
+    quota: int | None,
     chunks: list[dict],
     explanations: dict[str, str],
     scopes: dict | None = None,
@@ -256,10 +249,7 @@ async def _finalize_guest_results(
         raise TrialStoreUnavailable
     async with pool.acquire() as conn:
         async with conn.transaction():
-            await conn.execute(
-                "SELECT pg_advisory_xact_lock(hashtextextended($1, 0))",
-                f"guest-session:{session_token_hash}",
-            )
+            await _lock_session(conn, session_token_hash)
             owns_transfer = await conn.fetchval(
                 """SELECT EXISTS (
                        SELECT 1 FROM guest_trials
@@ -298,10 +288,7 @@ async def _refresh_guest_transfer_lease(claim_id: uuid.UUID, session_token_hash:
         raise TrialStoreUnavailable
     async with pool.acquire() as conn:
         async with conn.transaction():
-            await conn.execute(
-                "SELECT pg_advisory_xact_lock(hashtextextended($1, 0))",
-                f"guest-session:{session_token_hash}",
-            )
+            await _lock_session(conn, session_token_hash)
             refreshed = await conn.fetchval(
                 """UPDATE guest_trials
                    SET transfer_lease_until=now() + interval '90 seconds'
@@ -322,10 +309,7 @@ async def _mark_guest_transfer_failed(claim_id: uuid.UUID, session_token_hash: s
         raise TrialStoreUnavailable
     async with pool.acquire() as conn:
         async with conn.transaction():
-            await conn.execute(
-                "SELECT pg_advisory_xact_lock(hashtextextended($1, 0))",
-                f"guest-session:{session_token_hash}",
-            )
+            await _lock_session(conn, session_token_hash)
             await conn.execute(
                 """UPDATE guest_trials SET transfer_failed_at=now()
                                           , transfer_lease_until=NULL
@@ -343,7 +327,7 @@ async def _produce_guest_events(
     query: str,
     collections: list[str],
     translation: str,
-    quota: int,
+    quota: int | None,
     ip_hash: str,
     session_token_hash: str,
     claim: TrialClaim,
@@ -386,7 +370,10 @@ async def _produce_guest_events(
                 )
                 persisted = True
                 done_event = event
-                await queue.put(f"data: {json.dumps({'type': 'results_ready', 'result_count': len(chunks)})}\n\n")
+                ready = {"type": "results_ready", "result_count": len(chunks)}
+                if claim.searches_used is not None:
+                    ready["trial_searches_used"] = claim.searches_used
+                await queue.put(f"data: {json.dumps(ready)}\n\n")
                 continue
             await queue.put(f"data: {json.dumps(event)}\n\n")
         if not refund and claim.claim_id is not None:
@@ -459,14 +446,14 @@ async def guest_search(body: GuestSearchRequest, request: Request) -> StreamingR
         logger.info("guest search refused: code=%s", exc.code)
         raise HTTPException(status_code=422, detail=http_detail(exc)) from exc
 
-    ip_hash = _hash_ip(_get_client_ip(request))
-    token_hash = _hash_session_token(body.session_token)
+    ip_hash = hash_ip(client_ip(request))
+    token_hash = hash_session_token(body.session_token)
     try:
         claim = await _try_record_trial(ip_hash, token_hash)
     except TrialStoreUnavailable as exc:
         raise HTTPException(status_code=503, detail="Guest search is temporarily unavailable.") from exc
     if not claim.allowed:
-        raise HTTPException(status_code=429, detail="trial_exhausted")
+        raise HTTPException(status_code=429, detail=claim.denial or "trial_exhausted")
 
     translation = body.filters.translation  # WEB-C: SearchFilters maps old and unknown values
     return StreamingResponse(
@@ -485,32 +472,40 @@ async def guest_search(body: GuestSearchRequest, request: Request) -> StreamingR
     )
 
 
+# Whether a session still has a search that cannot be transferred yet.
+_INCOMPLETE_SQL = """SELECT EXISTS (
+                           SELECT 1 FROM guest_trials
+                           WHERE session_token_hash=$1 AND transfer_ready_at IS NULL
+                             AND claimed_by IS NULL
+                             AND created_at > now() - interval '30 days'
+                       )"""
+_PREFERENCE_COLUMNS = ("preferred_translation, default_collections, default_quota, "
+                       "last_standard_quota, theme")
+_CLAIM_PREFERENCES_SQL = f"""INSERT INTO user_preferences
+           (user_id, preferred_translation, default_collections,
+            default_quota, last_standard_quota)
+       VALUES ($1,$2,$3,$4,$5)
+       ON CONFLICT (user_id) DO NOTHING
+       RETURNING {_PREFERENCE_COLUMNS}"""
+# An account that already has settings also reports its card style; one the claim has just
+# created holds only the default, so the browser keeps the style it shows.
+_ACCOUNT_PREFERENCES_SQL = (
+    f"SELECT {_PREFERENCE_COLUMNS}, result_card_style FROM user_preferences WHERE user_id=$1")
+
+
 @router.post("/guest/claim", response_model=ClaimGuestSessionResponse)
 async def claim_guest_session(
     body: ClaimGuestSessionRequest,
     user: AuthUser = Depends(get_current_user),
 ) -> ClaimGuestSessionResponse:
     """Atomically transfer one guest session to its newly authenticated owner."""
-    pool = get_pool()
-    if pool is None:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
-    token_hash = _hash_session_token(body.session_token)
+    pool = require_pool(get_pool())
+    token_hash = hash_session_token(body.session_token)
     try:
         async with pool.acquire() as conn:
             async with conn.transaction():
-                await conn.execute(
-                    "SELECT pg_advisory_xact_lock(hashtextextended($1, 0))",
-                    f"guest-session:{token_hash}",
-                )
-                incomplete = await conn.fetchval(
-                    """SELECT EXISTS (
-                           SELECT 1 FROM guest_trials
-                           WHERE session_token_hash=$1 AND transfer_ready_at IS NULL
-                             AND claimed_by IS NULL
-                             AND created_at > now() - interval '30 days'
-                       )""",
-                    token_hash,
-                )
+                await _lock_session(conn, token_hash)
+                incomplete = await conn.fetchval(_INCOMPLETE_SQL, token_hash)
                 if incomplete:
                     # A displayed search whose final explanation transaction failed
                     # remains transferable with an explicit fallback rather than
@@ -550,15 +545,7 @@ async def claim_guest_session(
                             failed_trial["id"],
                             token_hash,
                         )
-                    incomplete = await conn.fetchval(
-                        """SELECT EXISTS (
-                               SELECT 1 FROM guest_trials
-                               WHERE session_token_hash=$1 AND transfer_ready_at IS NULL
-                                 AND claimed_by IS NULL
-                                 AND created_at > now() - interval '30 days'
-                           )""",
-                        token_hash,
-                    )
+                    incomplete = await conn.fetchval(_INCOMPLETE_SQL, token_hash)
                 if incomplete:
                     raise HTTPException(status_code=409, detail="Guest search is still completing")
                 claimed_owner = await conn.fetchval(
@@ -589,7 +576,7 @@ async def claim_guest_session(
                         """INSERT INTO searches (id,user_id,query,filters,result_count,created_at)
                            VALUES ($1,$2,$3,$4::jsonb,$5,$6)""",
                         search_id, uuid.UUID(user.user_id), trial["query"],
-                        _filters_object(trial["filters"]),
+                        trial["filters"],
                         trial["result_count"], trial["created_at"],
                     )
                     retrievals = await conn.fetch(
@@ -614,25 +601,21 @@ async def claim_guest_session(
                     )
                 saved_preferences = None
                 if body.preferences is not None:
+                    # The guest's draft seeds an account that has no saved settings
+                    # yet; an existing account keeps its own (Carter, 20 Dec 2026).
+                    # Either way the account's settings are returned: the web treats
+                    # a claim without them as failed.
                     saved_preferences = await conn.fetchrow(
-                        """INSERT INTO user_preferences
-                               (user_id, preferred_translation, default_collections,
-                                default_quota, last_standard_quota)
-                           VALUES ($1,$2,$3,$4,$5)
-                           ON CONFLICT (user_id) DO UPDATE SET
-                               preferred_translation=EXCLUDED.preferred_translation,
-                               default_collections=EXCLUDED.default_collections,
-                               default_quota=EXCLUDED.default_quota,
-                               last_standard_quota=EXCLUDED.last_standard_quota,
-                               updated_at=now()
-                           RETURNING preferred_translation, default_collections,
-                                     default_quota, last_standard_quota, theme""",
+                        _CLAIM_PREFERENCES_SQL,
                         uuid.UUID(user.user_id),
                         body.preferences.preferred_translation,
                         body.preferences.default_collections,
                         body.preferences.default_quota,
                         body.preferences.last_standard_quota,
                     )
+                    if saved_preferences is None:
+                        saved_preferences = await conn.fetchrow(
+                            _ACCOUNT_PREFERENCES_SQL, uuid.UUID(user.user_id))
                 if trials:
                     await conn.execute(
                         """UPDATE guest_trials SET claimed_by=$2, claimed_at=now()
@@ -644,7 +627,10 @@ async def claim_guest_session(
         return ClaimGuestSessionResponse(
             searches_imported=imported,
             passages_saved=len(requested),
-            preferences=(PreferencesResponse(**dict(saved_preferences)) if saved_preferences else None),
+            # An existing account's stored row may predate today's collection keys
+            # (0046 changed only the default): read it as GET /preferences does.
+            preferences=(PreferencesResponse.from_stored(saved_preferences)
+                         if saved_preferences else None),
         )
     except HTTPException:
         raise

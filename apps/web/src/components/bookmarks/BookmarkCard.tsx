@@ -4,22 +4,23 @@ import { useState } from "react";
 import { Bookmark as BookmarkIcon, BookOpen, Copy, ExternalLink, Pencil, Plus } from "lucide-react";
 import { updateBookmarkNote, type Bookmark } from "@/lib/api";
 import { passageTextLabels } from "@/lib/search-stream";
-import { trackBookmarkDeleted, trackDocumentOpened } from "@/lib/analytics";
+import { trackDocumentOpened } from "@/lib/analytics";
 import { getCollectionMeta } from "@/lib/collections";
-import { stripVerseMarkers } from "@/lib/verse-markers";
-import { contentWithMarkers, footnotesCopyText, parseFootnotes } from "@/lib/footnotes";
+import { parseFootnotes } from "@/lib/footnotes";
+import { passageCopyText } from "@/lib/passage-copy";
 import { parseHeadings } from "@/lib/passage-headings";
 import { readerHref } from "@/lib/readerNavigation";
 import { excerptSourceCredit, excerptSourceUrl, isExcerptOnly } from "@/lib/reader-access";
 import { useReaderReturnKey } from "@/lib/useReaderReturnKey";
 import { IntentLink, ThemedTooltip } from "@/components/common";
+import { CertaintyTag } from "@/components/common/CertaintyTag";
 import { MovedNote, PassageFacts, RemovalNotice } from "@/components/common/PassageFacts";
-import { copiedCredit, parsePassageCard } from "@/lib/card-notes";
+import { parsePassageCard } from "@/lib/card-notes";
 import { certaintyTag, formatAttribution, formatDate, sourceCreditOf, withoutAuthorPrefix } from "@/lib/attribution";
 import { parseTombstone } from "@/lib/corpus-lifecycle";
 import { PassageNotes, PassageText } from "@/components/common/PassageText";
-import { RejectedVoice } from "@/components/common/RejectedVoice";
-import { rejectedLabel } from "@/lib/passageRole";
+import { RejectedVoice, RoleCaption } from "@/components/common/RejectedVoice";
+import { displayRole, opensWithRole, voiceCaption } from "@/lib/passageRole";
 
 const NOTE_MAX = 3000;
 
@@ -40,7 +41,6 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
   // warmed; the marker is written only for a same-tab navigation.
   const { returnKey, markReturn } = useReaderReturnKey("saved");
 
-  // ── Null chunk fallback ───────────────────────────────────────────────────
   if (bookmark.chunk === null) {
     return (
       <div className="rounded-lg bg-brand-surface border-[3px] border-brand-surface p-4 flex items-center justify-between gap-3">
@@ -84,35 +84,37 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
     ? formatAttribution(source.author, source.facts, source.passage_author, { work: source.facts?.work_title ?? document_title })
     : null;
   // A position the document rejects (2.4d): labelled above the text and in the copy.
-  const rejected = rejectedLabel(source);
+  const voice = voiceCaption(source);
+  // A Summa passage's part in its article ("Objection 1"), as on a result card.
+  const role = displayRole(collection, source.unit_label);
   // A removed passage shows why, and no text; the user's note stays (2.4a, 2.4b).
   const tombstone = bookmark.status === "removed" ? parseTombstone(bookmark.tombstone) : null;
 
-  // ── Remove bookmark ───────────────────────────────────────────────────────
   async function handleRemove() {
     if (!token || removing) return;
     setRemoving(true);
-    trackBookmarkDeleted({ collection });
     await onRemove(bookmark);
     setRemoving(false);
   }
 
-  // ── Copy action ───────────────────────────────────────────────────────────
-  function handleCopy() {
-    // With a 4.4 card, only the required notice travels with the text.
-    const copyCredit = copiedCredit(card, sourceCredit);
-    const credited = copyCredit ? `\n\n${copyCredit}` : "";
-    // Text, then its notes, then the credit, which stays last.
-    const notes = footnotes.length ? `\n\n${footnotesCopyText(footnotes)}` : "";
-    const body = footnotes.length ? contentWithMarkers(content, footnotes) : stripVerseMarkers(content);
-    const attributed = copiedAttribution ? `${displayReference} (${copiedAttribution})` : displayReference;
-    const cited = rejected ? `${attributed} [${rejected}]` : attributed;
-    // The collection's name, as on the card; a bookmark can carry an old key (5.1b.2).
-    const text = `${body} — ${cited} (${collectionMeta?.label ?? collection})${notes}${credited}`;
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(text)
-        .then(() => showToast("Copied"))
-        .catch(() => showToast("Copy failed", "error"));
+  async function handleCopy() {
+    const text = passageCopyText({
+      content,
+      footnotes,
+      citation: copiedAttribution ? `${displayReference} (${copiedAttribution})` : displayReference,
+      role,
+      voice,
+      author: source.author,
+      collectionLabel: collectionMeta?.label ?? collection,
+      card,
+      sourceCredit,
+    });
+    try {
+      // Undefined on an insecure page or in some in-app browsers, which also lands below.
+      await navigator.clipboard.writeText(text);
+      showToast("Copied");
+    } catch {
+      showToast("Copy failed", "error");
     }
   }
 
@@ -129,7 +131,6 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
     chapter: source.chapter_key,
   });
 
-  // ── Note actions ──────────────────────────────────────────────────────────
   function startAddNote() {
     setDraftNote("");
     setEditing(true);
@@ -199,7 +200,7 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
             <ThemedTooltip label="Open the passage in context to read the surrounding text.">
               <IntentLink
                 href={contextHref}
-                onClick={() => trackDocumentOpened({ documentId: source.document_id, collection, source: "saved" })}
+                onClick={() => trackDocumentOpened({ collection, source: "saved" })}
                 onNavigate={markReturn}
                 aria-label="Open passage in context"
                 className="inline-flex p-1.5 rounded text-sm text-brand-muted transition-colors hover:text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
@@ -222,7 +223,7 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
       {!tombstone && attributionLine && (
         <p className="-mt-1 mb-3 text-xs text-brand-muted">
           {attributionLine}
-          {certainty && <span className="ml-1.5 rounded border border-brand-muted/40 px-1 text-[10px]">{certainty}</span>}
+          {certainty && <CertaintyTag tag={certainty} />}
         </p>
       )}
       {/* Passage content, or why it is gone */}
@@ -236,7 +237,8 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
       ) : (
         <>
           {bookmark.status === "moved" && <MovedNote kind={bookmark.redirect?.kind} />}
-          <RejectedVoice label={rejected}><PassageText content={content} footnotes={footnotes} headings={headings} /></RejectedVoice>
+          {!voice && role && !opensWithRole(content, role) && <RoleCaption role={role} />}
+          <RejectedVoice caption={voice} recordedBy={source.author}><PassageText content={content} footnotes={footnotes} headings={headings} /></RejectedVoice>
           <PassageNotes footnotes={footnotes} />
           <PassageFacts
             facts={source.facts}
@@ -252,15 +254,12 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
         </>
       )}
 
-      {/* ── Note section ──────────────────────────────────────────────────── */}
       <div
         className={`mt-3 ${editing || bookmark.note
           ? "-mx-4 -mb-4 border-t border-brand-muted/20 bg-brand-bg/20 px-4 py-3"
           : "pt-1"
         }`}
       >
-
-        {/* Inline editor (add or edit) */}
         {editing && (
           <div className="flex flex-col gap-2">
             <label htmlFor={`bookmark-note-${bookmark.id}`} className="text-xs font-medium text-brand-accent">
@@ -307,7 +306,6 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
           </div>
         )}
 
-        {/* No note + not editing: "Add note" button */}
         {!editing && !bookmark.note && (
           <button
             onClick={startAddNote}

@@ -1,0 +1,899 @@
+[
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "introduction",
+  "label": "Introduction",
+  "short": "Introduction",
+  "paras": [
+   "INTRODUCTION"
+  ],
+  "show": [
+   "Introduction"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "part-1",
+  "label": "Part I: The Real Presence",
+  "short": "Part I",
+  "paras": [
+   "PART I",
+   "THE REAL PRESENCE"
+  ],
+  "show": [
+   "Part I",
+   "The Real Presence"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-1/chapter-1",
+  "paras": [
+   "CHAPTER I",
+   "THE REAL PRESENCE AS A FACT"
+  ],
+  "show": [
+   "Chapter I",
+   "The Real Presence as a Fact"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-1",
+  "label": "Part I, Chapter I, Section 1: Proof from Holy Scripture",
+  "short": "Part I, Chapter I, Section 1",
+  "paras": [
+   "SECTION 1",
+   "PROOF FROM HOLY SCRIPTURE"
+  ],
+  "show": [
+   "Section 1",
+   "Proof from Holy Scripture"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-1/article-1",
+  "label": "Part I, Chapter I, Section 1, Article 1: The Promise",
+  "short": "Part I, Chapter I, Section 1, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "THE PROMISE"
+  ],
+  "show": [
+   "Article 1",
+   "The Promise"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-1/article-2",
+  "label": "Part I, Chapter I, Section 1, Article 2: The Words of Institution",
+  "short": "Part I, Chapter I, Section 1, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "THE WORDS OF INSTITUTION"
+  ],
+  "show": [
+   "Article 2",
+   "The Words of Institution"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "key": "part-1/chapter-1/section-1/article-2/petrine",
+  "paras": [
+   "THE PETRINE ACCOUNT"
+  ],
+  "show": [
+   "The Petrine Account"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "key": "part-1/chapter-1/section-1/article-2/pauline",
+  "paras": [
+   "THE PAULINE ACCOUNT"
+  ],
+  "show": [
+   "The Pauline Account"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-2",
+  "label": "Part I, Chapter I, Section 2: Proof from Tradition",
+  "short": "Part I, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "PROOF FROM TRADITION"
+  ],
+  "show": [
+   "Section 2",
+   "Proof from Tradition"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-2/article-1",
+  "label": "Part I, Chapter I, Section 2, Article 1: Heretical Errors vs. the Teaching of the Church",
+  "short": "Part I, Chapter I, Section 2, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "HERETICAL ERRORS VS. THE TEACHING OF THE CHURCH"
+  ],
+  "show": [
+   "Article 1",
+   "Heretical Errors vs. the Teaching of the Church"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-2/article-2",
+  "label": "Part I, Chapter I, Section 2, Article 2: The Teaching of the Fathers",
+  "short": "Part I, Chapter I, Section 2, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "THE TEACHING OF THE FATHERS"
+  ],
+  "show": [
+   "Article 2",
+   "The Teaching of the Fathers"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-2/article-3",
+  "label": "Part I, Chapter I, Section 2, Article 3: The Argument from Prescription",
+  "short": "Part I, Chapter I, Section 2, Article 3",
+  "paras": [
+   "ARTICLE 3",
+   "THE ARGUMENT FROM PRESCRIPTION"
+  ],
+  "show": [
+   "Article 3",
+   "The Argument from Prescription"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-2",
+  "label": "Part I, Chapter II: The Totality of the Real Presence",
+  "short": "Part I, Chapter II",
+  "paras": [
+   "CHAPTER II",
+   "THE TOTALITY OF THE REAL PRESENCE"
+  ],
+  "show": [
+   "Chapter II",
+   "The Totality of the Real Presence"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-3",
+  "label": "Part I, Chapter III: Transubstantiation, or the Operative Cause of the Real Presence",
+  "short": "Part I, Chapter III",
+  "paras": [
+   "CHAPTER III",
+   "TRANSUBSTANTIATION, OR THE OPERATIVE CAUSE OF THE REAL PRESENCE"
+  ],
+  "show": [
+   "Chapter III",
+   "Transubstantiation, or the Operative Cause of the Real Presence"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-3/section-1",
+  "label": "Part I, Chapter III, Section 1: Definition of Transubstantiation",
+  "short": "Part I, Chapter III, Section 1",
+  "paras": [
+   "SECTION 1",
+   "DEFINITION OF TRANSUBSTANTIATION"
+  ],
+  "show": [
+   "Section 1",
+   "Definition of Transubstantiation"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-3/section-2",
+  "label": "Part I, Chapter III, Section 2: Transubstantiation Proved from Holy Scripture and Tradition",
+  "short": "Part I, Chapter III, Section 2",
+  "paras": [
+   "SECTION 2",
+   "TRANSUBSTANTIATION PROVED FROM HOLY SCRIPTURE AND TRADITION"
+  ],
+  "show": [
+   "Section 2",
+   "Transubstantiation Proved from Holy Scripture and Tradition"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-4",
+  "label": "Part I, Chapter IV: The Permanence of the Real Presence and the Adorableness of the Holy Eucharist",
+  "short": "Part I, Chapter IV",
+  "paras": [
+   "CHAPTER IV",
+   "THE PERMANENCE OF THE REAL PRESENCE AND THE ADORABLENESS OF THE HOLY EUCHARIST"
+  ],
+  "show": [
+   "Chapter IV",
+   "The Permanence of the Real Presence and the Adorableness of the Holy Eucharist"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-1",
+  "label": "Part I, Chapter IV, Section 1: The Permanence of the Real Presence",
+  "short": "Part I, Chapter IV, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE PERMANENCE OF THE REAL PRESENCE"
+  ],
+  "show": [
+   "Section 1",
+   "The Permanence of the Real Presence"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-2",
+  "label": "Part I, Chapter IV, Section 2: The Adorableness of the Holy Eucharist",
+  "short": "Part I, Chapter IV, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE ADORABLENESS OF THE HOLY EUCHARIST"
+  ],
+  "show": [
+   "Section 2",
+   "The Adorableness of the Holy Eucharist"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-5",
+  "label": "Part I, Chapter V: Speculative Discussion of the Mystery of the Real Presence",
+  "short": "Part I, Chapter V",
+  "paras": [
+   "CHAPTER V",
+   "SPECULATIVE DISCUSSION OF THE MYSTERY OF THE REAL PRESENCE"
+  ],
+  "show": [
+   "Chapter V",
+   "Speculative Discussion of the Mystery of the Real Presence"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-1",
+  "label": "Part I, Chapter V, Section 1: First Apparent Contradiction: The Continued Existence of the Eucharistic Species without Their Natural Subject",
+  "short": "Part I, Chapter V, Section 1",
+  "paras": [
+   "SECTION 1",
+   "FIRST APPARENT CONTRADICTION: THE CONTINUED EXISTENCE OF THE EUCHARISTIC SPECIES WITHOUT THEIR NATURAL SUBJECT"
+  ],
+  "show": [
+   "Section 1",
+   "First Apparent Contradiction: The Continued Existence of the Eucharistic Species without Their Natural Subject"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-2",
+  "label": "Part I, Chapter V, Section 2: Second Apparent Contradiction: The Spirit-Like Mode of Existence of Christ’s Eucharistic Body",
+  "short": "Part I, Chapter V, Section 2",
+  "paras": [
+   "SECTION 2",
+   "SECOND APPARENT CONTRADICTION: THE SPIRIT-LIKE MODE OF EXISTENCE OF CHRIST’S EUCHARISTIC BODY"
+  ],
+  "show": [
+   "Section 2",
+   "Second Apparent Contradiction: The Spirit-Like Mode of Existence of Christ’s Eucharistic Body"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-3",
+  "label": "Part I, Chapter V, Section 3: Third Apparent Contradiction: The Simultaneous Existence of Christ in Heaven and in Many Places on Earth (Multilocation)",
+  "short": "Part I, Chapter V, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THIRD APPARENT CONTRADICTION: THE SIMULTANEOUS EXISTENCE OF CHRIST IN HEAVEN AND IN MANY PLACES ON EARTH (MULTILOCATION)"
+  ],
+  "show": [
+   "Section 3",
+   "Third Apparent Contradiction: The Simultaneous Existence of Christ in Heaven and in Many Places on Earth (Multilocation)"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "part-2",
+  "label": "Part II: The Holy Eucharist as a Sacrament",
+  "short": "Part II",
+  "paras": [
+   "PART II",
+   "THE HOLY EUCHARIST AS A SACRAMENT"
+  ],
+  "show": [
+   "Part II",
+   "The Holy Eucharist as a Sacrament"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-2/chapter-1",
+  "paras": [
+   "CHAPTER I",
+   "MATTER AND FORM"
+  ],
+  "show": [
+   "Chapter I",
+   "Matter and Form"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-1",
+  "label": "Part II, Chapter I, Section 1: The Matter, or the Eucharistic Elements",
+  "short": "Part II, Chapter I, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE MATTER, OR THE EUCHARISTIC ELEMENTS"
+  ],
+  "show": [
+   "Section 1",
+   "The Matter, or the Eucharistic Elements"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-2",
+  "label": "Part II, Chapter I, Section 2: The Sacramental Form, or the Words of Consecration",
+  "short": "Part II, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE SACRAMENTAL FORM, OR THE WORDS OF CONSECRATION"
+  ],
+  "show": [
+   "Section 2",
+   "The Sacramental Form, or the Words of Consecration"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-2",
+  "label": "Part II, Chapter II: Sacramental Effects",
+  "short": "Part II, Chapter II",
+  "paras": [
+   "CHAPTER II",
+   "SACRAMENTAL EFFECTS"
+  ],
+  "show": [
+   "Chapter II",
+   "Sacramental Effects"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-1",
+  "label": "Part II, Chapter II, Section 1: First and Principal Effect: Union of the Soul with Christ by Love",
+  "short": "Part II, Chapter II, Section 1",
+  "paras": [
+   "SECTION 1",
+   "FIRST AND PRINCIPAL EFFECT: UNION OF THE SOUL WITH CHRIST BY LOVE"
+  ],
+  "show": [
+   "Section 1",
+   "First and Principal Effect: Union of the Soul with Christ by Love"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-2",
+  "label": "Part II, Chapter II, Section 2: Second Effect: Increase of Sanctifying Grace",
+  "short": "Part II, Chapter II, Section 2",
+  "paras": [
+   "SECTION 2",
+   "SECOND EFFECT: INCREASE OF SANCTIFYING GRACE"
+  ],
+  "show": [
+   "Section 2",
+   "Second Effect: Increase of Sanctifying Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-3",
+  "label": "Part II, Chapter II, Section 3: Third Effect: The Blotting Out of Venial Sins and the Preservation of the Soul from Mortal Sins",
+  "short": "Part II, Chapter II, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THIRD EFFECT: THE BLOTTING OUT OF VENIAL SINS AND THE PRESERVATION OF THE SOUL FROM MORTAL SINS"
+  ],
+  "show": [
+   "Section 3",
+   "Third Effect: The Blotting Out of Venial Sins and the Preservation of the Soul from Mortal Sins"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-4",
+  "label": "Part II, Chapter II, Section 4: Fourth Effect: The Pledge of Man’s Glorious Resurrection and Eternal Happiness",
+  "short": "Part II, Chapter II, Section 4",
+  "paras": [
+   "SECTION 4",
+   "FOURTH EFFECT: THE PLEDGE OF MAN’S GLORIOUS RESURRECTION AND ETERNAL HAPPINESS"
+  ],
+  "show": [
+   "Section 4",
+   "Fourth Effect: The Pledge of Man’s Glorious Resurrection and Eternal Happiness"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-3",
+  "label": "Part II, Chapter III: The Necessity of the Holy Eucharist for Salvation",
+  "short": "Part II, Chapter III",
+  "paras": [
+   "CHAPTER III",
+   "THE NECESSITY OF THE HOLY EUCHARIST FOR SALVATION"
+  ],
+  "show": [
+   "Chapter III",
+   "The Necessity of the Holy Eucharist for Salvation"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-3/section-1",
+  "label": "Part II, Chapter III, Section 1: In What Sense the Holy Eucharist Is Necessary for Salvation",
+  "short": "Part II, Chapter III, Section 1",
+  "paras": [
+   "SECTION 1",
+   "IN WHAT SENSE THE HOLY EUCHARIST IS NECESSARY FOR SALVATION"
+  ],
+  "show": [
+   "Section 1",
+   "In What Sense the Holy Eucharist Is Necessary for Salvation"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-3/section-2",
+  "label": "Part II, Chapter III, Section 2: Communion Under One Kind",
+  "short": "Part II, Chapter III, Section 2",
+  "paras": [
+   "SECTION 2",
+   "COMMUNION UNDER ONE KIND"
+  ],
+  "show": [
+   "Section 2",
+   "Communion Under One Kind"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-4",
+  "label": "Part II, Chapter IV: The Minister of the Holy Eucharist",
+  "short": "Part II, Chapter IV",
+  "paras": [
+   "CHAPTER IV",
+   "THE MINISTER OF THE HOLY EUCHARIST"
+  ],
+  "show": [
+   "Chapter IV",
+   "The Minister of the Holy Eucharist"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-4/section-1",
+  "label": "Part II, Chapter IV, Section 1: The Minister of Consecration",
+  "short": "Part II, Chapter IV, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE MINISTER OF CONSECRATION"
+  ],
+  "show": [
+   "Section 1",
+   "The Minister of Consecration"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-4/section-2",
+  "label": "Part II, Chapter IV, Section 2: The Minister of Distribution",
+  "short": "Part II, Chapter IV, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE MINISTER OF DISTRIBUTION"
+  ],
+  "show": [
+   "Section 2",
+   "The Minister of Distribution"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-5",
+  "label": "Part II, Chapter V: The Recipient of the Holy Eucharist",
+  "short": "Part II, Chapter V",
+  "paras": [
+   "CHAPTER V",
+   "THE RECIPIENT OF THE HOLY EUCHARIST"
+  ],
+  "show": [
+   "Chapter V",
+   "The Recipient of the Holy Eucharist"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-5/section-1",
+  "label": "Part II, Chapter V, Section 1: Objective Capacity",
+  "short": "Part II, Chapter V, Section 1",
+  "paras": [
+   "SECTION 1",
+   "OBJECTIVE CAPACITY"
+  ],
+  "show": [
+   "Section 1",
+   "Objective Capacity"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-5/section-2",
+  "label": "Part II, Chapter V, Section 2: Subjective Worthiness",
+  "short": "Part II, Chapter V, Section 2",
+  "paras": [
+   "SECTION 2",
+   "SUBJECTIVE WORTHINESS"
+  ],
+  "show": [
+   "Section 2",
+   "Subjective Worthiness"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "part-3",
+  "label": "Part III: The Holy Eucharist as a Sacrifice, or the Mass",
+  "short": "Part III",
+  "paras": [
+   "PART III",
+   "THE HOLY EUCHARIST AS A SACRIFICE, OR THE MASS"
+  ],
+  "show": [
+   "Part III",
+   "The Holy Eucharist as a Sacrifice, or the Mass"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-3/chapter-1",
+  "label": "Part III, Chapter I: The Existence of the Holy Sacrifice of the Mass",
+  "short": "Part III, Chapter I",
+  "paras": [
+   "CHAPTER I",
+   "THE EXISTENCE OF THE HOLY SACRIFICE OF THE MASS"
+  ],
+  "show": [
+   "Chapter I",
+   "The Existence of the Holy Sacrifice of the Mass"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 3,
+  "key": "part-3/chapter-1/section-1",
+  "paras": [
+   "SECTION 1",
+   "THE NOTION OF SACRIFICE EXPLAINED"
+  ],
+  "show": [
+   "Section 1",
+   "The Notion of Sacrifice Explained"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-1/section-1/article-1",
+  "label": "Part III, Chapter I, Section 1, Article 1: Definition of Sacrifice",
+  "short": "Part III, Chapter I, Section 1, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "DEFINITION OF SACRIFICE"
+  ],
+  "show": [
+   "Article 1",
+   "Definition of Sacrifice"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-1/section-1/article-2",
+  "label": "Part III, Chapter I, Section 1, Article 2: Different Kinds of Sacrifice",
+  "short": "Part III, Chapter I, Section 1, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "DIFFERENT KINDS OF SACRIFICE"
+  ],
+  "show": [
+   "Article 2",
+   "Different Kinds of Sacrifice"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-1/section-2",
+  "label": "Part III, Chapter I, Section 2: The Holy Sacrifice of the Mass Proved from Scripture and Tradition",
+  "short": "Part III, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE HOLY SACRIFICE OF THE MASS PROVED FROM SCRIPTURE AND TRADITION"
+  ],
+  "show": [
+   "Section 2",
+   "The Holy Sacrifice of the Mass Proved from Scripture and Tradition"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-1/section-2/article-1",
+  "label": "Part III, Chapter I, Section 2, Article 1: The Old Testament",
+  "short": "Part III, Chapter I, Section 2, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "THE OLD TESTAMENT"
+  ],
+  "show": [
+   "Article 1",
+   "The Old Testament"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-1/section-2/article-2",
+  "label": "Part III, Chapter I, Section 2, Article 2: The New Testament",
+  "short": "Part III, Chapter I, Section 2, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "THE NEW TESTAMENT"
+  ],
+  "show": [
+   "Article 2",
+   "The New Testament"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-1/section-2/article-3",
+  "label": "Part III, Chapter I, Section 2, Article 3: The Argument from Prescription",
+  "short": "Part III, Chapter I, Section 2, Article 3",
+  "paras": [
+   "ARTICLE 3",
+   "THE ARGUMENT FROM PRESCRIPTION"
+  ],
+  "show": [
+   "Article 3",
+   "The Argument from Prescription"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-1/section-2/article-4",
+  "label": "Part III, Chapter I, Section 2, Article 4: The Argument from Tradition",
+  "short": "Part III, Chapter I, Section 2, Article 4",
+  "paras": [
+   "ARTICLE 4",
+   "THE ARGUMENT FROM TRADITION"
+  ],
+  "show": [
+   "Article 4",
+   "The Argument from Tradition"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-3/chapter-2",
+  "label": "Part III, Chapter II: The Nature of the Mass",
+  "short": "Part III, Chapter II",
+  "paras": [
+   "CHAPTER II",
+   "THE NATURE OF THE MASS"
+  ],
+  "show": [
+   "Chapter II",
+   "The Nature of the Mass"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 3,
+  "key": "part-3/chapter-2/section-1",
+  "paras": [
+   "SECTION 1",
+   "THE PHYSICAL ESSENCE OF THE MASS"
+  ],
+  "show": [
+   "Section 1",
+   "The Physical Essence of the Mass"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-2/section-1/article-1",
+  "label": "Part III, Chapter II, Section 1, Article 1: The Mass in its Relation to the Sacrifice of the Cross",
+  "short": "Part III, Chapter II, Section 1, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "THE MASS IN ITS RELATION TO THE SACRIFICE OF THE CROSS"
+  ],
+  "show": [
+   "Article 1",
+   "The Mass in its Relation to the Sacrifice of the Cross"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-2/section-1/article-2",
+  "label": "Part III, Chapter II, Section 1, Article 2: The Consecration as the Real Sacrificial Act",
+  "short": "Part III, Chapter II, Section 1, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "THE CONSECRATION AS THE REAL SACRIFICIAL ACT"
+  ],
+  "show": [
+   "Article 2",
+   "The Consecration as the Real Sacrificial Act"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-2/section-2",
+  "label": "Part III, Chapter II, Section 2: The Metaphysical Essence of the Mass",
+  "short": "Part III, Chapter II, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE METAPHYSICAL ESSENCE OF THE MASS"
+  ],
+  "show": [
+   "Section 2",
+   "The Metaphysical Essence of the Mass"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-2/section-2/article-1",
+  "label": "Part III, Chapter II, Section 2, Article 1: Some Unsatisfactory Theories Regarding the Metaphysical Essence of the Mass",
+  "short": "Part III, Chapter II, Section 2, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "SOME UNSATISFACTORY THEORIES REGARDING THE METAPHYSICAL ESSENCE OF THE MASS"
+  ],
+  "show": [
+   "Article 1",
+   "Some Unsatisfactory Theories Regarding the Metaphysical Essence of the Mass"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-2/section-2/article-2",
+  "label": "Part III, Chapter II, Section 2, Article 2: Acceptable Theories Regarding the Metaphysical Essence of the Mass",
+  "short": "Part III, Chapter II, Section 2, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "ACCEPTABLE THEORIES REGARDING THE METAPHYSICAL ESSENCE OF THE MASS"
+  ],
+  "show": [
+   "Article 2",
+   "Acceptable Theories Regarding the Metaphysical Essence of the Mass"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-3/chapter-3",
+  "label": "Part III, Chapter III: The Causality of the Mass",
+  "short": "Part III, Chapter III",
+  "paras": [
+   "CHAPTER III",
+   "THE CAUSALITY OF THE MASS"
+  ],
+  "show": [
+   "Chapter III",
+   "The Causality of the Mass"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-3/section-1",
+  "label": "Part III, Chapter III, Section 1: The Effects of the Sacrifice of the Mass",
+  "short": "Part III, Chapter III, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE EFFECTS OF THE SACRIFICE OF THE MASS"
+  ],
+  "show": [
+   "Section 1",
+   "The Effects of the Sacrifice of the Mass"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-3/section-2",
+  "label": "Part III, Chapter III, Section 2: In What Manner the Mass Produces its Effects",
+  "short": "Part III, Chapter III, Section 2",
+  "paras": [
+   "SECTION 2",
+   "IN WHAT MANNER THE MASS PRODUCES ITS EFFECTS"
+  ],
+  "show": [
+   "Section 2",
+   "In What Manner the Mass Produces its Effects"
+  ]
+ }
+]

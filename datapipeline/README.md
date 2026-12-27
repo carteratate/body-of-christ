@@ -33,9 +33,7 @@ A source keeps its old name: the work registry files each frozen ID under it, th
 (0.1a to 0.1c) and their known defects are keyed by it, and the embedding overlap follows
 it, so the rename moves no ID and changes no vector. Until 5.1b.3's publish is applied,
 live rows carry the old keys; a stage, report or apply of a new key also covers the live
-rows under each old key that becomes it (`collection_keys.live_keys`). Boethius moves only
-in a stage of both `church-fathers` and `theologians`; a Fathers-only stage before then
-leaves him where he is (`publication.place_boethius`).
+rows under each old key that becomes it (`collection_keys.live_keys`).
 
 Vendored adapters read local files under `sources/<collection>/`; they do not fetch
 from source websites during publication. Acquire missing vendored sources separately:
@@ -291,26 +289,25 @@ a document whose adapter stops emitting a tree loses its staged rows.
 ## Narrow repair commands
 
 Prefer a publish for a change to a collection's text or structure: it writes Postgres
-and Qdrant from one staging build. These tools fix one store's drift in place. They
-dry-run by default, and a dry run reads `QDRANT_WRITE_COLLECTION` if it is set, otherwise
-the alias `chunks_live`. Inspect each command's `--help` before authorizing writes.
+and Qdrant from one staging build. This tool fixes Qdrant payload drift in place. It
+changes no vector: a missing or wrong one needs a publish. It dry-runs by default, and a
+dry run reads `QDRANT_WRITE_COLLECTION` if it is set, otherwise the alias `chunks_live`.
+Read its `--help` before authorizing writes.
 
 ```bash
-python scripts/backfill_missing_vectors.py --collection bible
-python scripts/reembed_drifted_vectors.py --collection bible
 python scripts/reconcile_qdrant_payloads.py --collection bible
 ```
 
-Their `--apply` mode is a live write. It needs a publish-lock entry with step `repair`
+Its `--apply` mode is a live write. It needs a publish-lock entry with step `repair`
 for the collection (or `all`), `--release <the entry's release>`, and
 `QDRANT_WRITE_COLLECTION` naming the Qdrant collection to write, which has no default.
-The V5 `pipeline.py` stages `embed` and `bm25-index` need the same entry and setting;
-`enrich` without `--sample` needs the entry, and writes only annotations. Dry runs,
+The V5 `pipeline.py` stage `embed` needs the same entry and setting; `enrich` without
+`--sample` needs the entry, and writes only annotations. Dry runs,
 `--status` and sample runs need no entry. The V5 `reader` stage is retired: it cleared
 and rewrote a live collection, which D2 forbids.
 
-These repair tools use the same canonical source-adapter registry as a publish. They do not make the retired Postgres `content_embedding` column active;
-all searchable vectors live in Qdrant.
+It uses the same canonical source-adapter registry as a publish. It does not make the
+retired Postgres `content_embedding` column active; all searchable vectors live in Qdrant.
 
 ## Reader access (excerpt-only documents)
 

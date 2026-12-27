@@ -3,13 +3,15 @@
 import { useCallback, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { usePendingNavigation } from "@/components/common/NavPending";
-import { consumeReaderReturnKey, hasReaderReturnMarker, type ReaderOrigin } from "@/lib/readerNavigation";
+import { consumeReaderReturnKey, guestSearchHref, hasReaderReturnMarker, type ReaderOrigin } from "@/lib/readerNavigation";
 
 const FALLBACK: Record<ReaderOrigin, string> = {
   saved: "/bookmarks",
   history: "/history",
   search: "/search",
   library: "/sources",
+  // Signed-in visitors never see the example (middleware sends them to /search).
+  example: "/search",
 };
 
 /**
@@ -27,21 +29,28 @@ export function useReaderBack({ isGuest, origin, returnKey, preview }: {
 }) {
   const router = useRouter();
   const { pending, push } = usePendingNavigation();
-  const fallback = isGuest ? (preview ? "/search/guest?preview=1" : "/search/guest") : FALLBACK[origin];
+  // A guest returns to guest search, or to the public Library or the example they came from.
+  const fallback = isGuest
+    ? (origin === "library" ? "/guest/sources" : origin === "example" ? "/guest/example"
+      : guestSearchHref(preview))
+    : FALLBACK[origin];
+
+  // A guest returns by history only to the public Library or the example they came from.
+  const guestPushes = isGuest && origin !== "library" && origin !== "example";
 
   useEffect(() => {
-    if (isGuest || !hasReaderReturnMarker(returnKey, origin)) router.prefetch(fallback);
-  }, [fallback, isGuest, origin, returnKey, router]);
+    if (guestPushes || !hasReaderReturnMarker(returnKey, origin)) router.prefetch(fallback);
+  }, [fallback, guestPushes, origin, returnKey, router]);
 
   const goBack = useCallback(() => {
-    if (isGuest) {
+    if (guestPushes) {
       consumeReaderReturnKey(returnKey, origin);
       push(fallback);
       return;
     }
     if (consumeReaderReturnKey(returnKey, origin)) router.back();
     else push(fallback);
-  }, [fallback, isGuest, origin, push, returnKey, router]);
+  }, [fallback, guestPushes, origin, push, returnKey, router]);
 
   return { goBack, pending };
 }

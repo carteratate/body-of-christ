@@ -15,6 +15,7 @@ registers the new passages as for any build.
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import os
 import sys
 
@@ -89,8 +90,7 @@ def main(argv: list[str] | None = None) -> int:
     for r in added:
         print(f"{r['old_anchor']} -> {r['new_anchor']}")
     if not args.dry_run:
-        registry.write_registry(registry.WorkRegistry(
-            reg.works, rows, out, reg.removals, reg.kept_text, held_texts=reg.held_texts))
+        registry.write_registry(dataclasses.replace(reg, passages=rows, redirects=out))
     return 0
 
 

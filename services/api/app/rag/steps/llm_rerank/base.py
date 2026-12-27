@@ -10,7 +10,6 @@ interpreted.
 """
 from __future__ import annotations
 
-import inspect
 from typing import Any, Protocol
 
 
@@ -69,13 +68,6 @@ async def call_provider(
     max_tokens: int,
     output_schema: dict[str, Any],
 ) -> ScoreResult:
-    """Call new providers with a schema while retaining legacy stub compatibility.
-
-    Pre-structured-output evaluation harnesses implemented the three-argument
-    ``score`` method. Signature inspection avoids misclassifying a TypeError raised
-    *inside* a provider as an old interface and provides a clean migration bridge.
-    """
-    parameters = inspect.signature(provider.score).parameters
-    if "output_schema" in parameters or len(parameters) >= 4:
-        return await provider.score(system, user, max_tokens, output_schema)
-    return await provider.score(system, user, max_tokens)  # type: ignore[call-arg]
+    """The listwise reranker's one model call. Tests and theoeval's fake ports patch it by
+    name."""
+    return await provider.score(system, user, max_tokens, output_schema)

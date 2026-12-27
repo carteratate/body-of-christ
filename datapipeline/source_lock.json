@@ -305,7 +305,7 @@
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
+  "note": "Koch-Preuss vol. V's second edition, the scan R6 planned; the work is read from bwb_S0-EJP-278 instead (5.6c)"
  },
  {
   "collection": "_incoming",
@@ -2707,6 +2707,17 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/boethius-tractates-pg13316.txt",
+  "sha256": "44074578f5ef881b766bf835ba6e5bf4805020c83a79806564ffdbc7bd85f018",
+  "bytes": 665773,
+  "url": "https://www.gutenberg.org/ebooks/13316.txt.utf-8",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Project Gutenberg's text of Boethius's Theological Tractates and Consolation (Loeb, 1918; eBook #13316), public domain; ingest/boethius_tractates.py reads from it the English of the five tractates"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/city-of-god.xml",
   "sha256": "b8ca21dfa7d553681651f85197064b0fe52ae6c17e5e17252df9301536a4ae2a",
   "bytes": 4137798,
@@ -2814,13 +2825,177 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/irenaeus-demonstr.xml",
+  "sha256": "a7c68c11dba49374d06672a5d90d2d8dcaaf10188f27c679b4327b44d133cde5",
+  "bytes": 452582,
+  "url": "https://ccel.org/ccel/irenaeus/demonstr.xml",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lausiachistoryof00palluoft/lausiachistoryof00palluoft_djvu.xml",
+  "sha256": "7d90e2e18bb1459a44bc50f65e1533708c6430c77c02cee8b9903787903da868",
+  "bytes": 4616570,
+  "url": "https://archive.org/download/lausiachistoryof00palluoft/lausiachistoryof00palluoft_djvu.xml",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Palladius, The Lausiac History, Lowther Clarke 1918): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book01.html",
+  "sha256": "377c07f1a17a76ed03d5af8cc12d8df097e438ca4109d88837802d095387ec04",
+  "bytes": 123688,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book01.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book02.html",
+  "sha256": "39ce5cc214a7780fa95b619a434e06b5aa2e2e0fd7faf7fa6e8c2e159e00f82a",
+  "bytes": 207723,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book02.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book03.html",
+  "sha256": "c95c0cec2eec9eb54b2dbad0000c504985acd6f7c93d9518fac29732b95faaf0",
+  "bytes": 171527,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book03.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book04.html",
+  "sha256": "fc09721feb2cc0e5c5e115bd4340f0db35d87b74e8d923a08a42cc7fa6c116c3",
+  "bytes": 214048,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book04.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book05.html",
+  "sha256": "2d6e0e41ec2cf969cd6d7b40a1a40f1450417747c6c0ebc01484979af1f79947",
+  "bytes": 243495,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book05.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book06.html",
+  "sha256": "f3407011dfa3f5b65343679815c3fd6213ef2b411fb6f7a2bf5a60461650cd09",
+  "bytes": 150658,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book06.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book07.html",
+  "sha256": "5e2794ff6c8e5e3c6b3f542fd4a3ad8b5ab8d29b14be27b13170aabc9d276cad",
+  "bytes": 167184,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book07.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book08.html",
+  "sha256": "355f7124a2d75b77a8ffd0762acb4492bf462de1ddf4a1799738d8b08ac690b0",
+  "bytes": 261718,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book08.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book09.html",
+  "sha256": "b7d924ebd50bf4c70c893602228a0a1d06fa1204e70e505822fba5bfc32d98f5",
+  "bytes": 275205,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book09.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book10.html",
+  "sha256": "dbf32ebe849cb2da629a113c6a67b34d45ebf8b1854cf3922eb029c8ec63b970",
+  "bytes": 156619,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book10.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Epistle.html",
+  "sha256": "016a403cdd51df333425b0e4f9fdc886bb93d4e9589bf6710abdda04c0b98096",
+  "bytes": 34110,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Epistle.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Preface.html",
+  "sha256": "6df772f398800ed0bf92e4cae6b6c2882d8da7c42f558e353172123a05f25f5a",
+  "bytes": 56417,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Preface.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "e4395fa505771dbd5205563283422d422771c2ddcdb73f1d85c14b53fde2cf1f",
-  "bytes": 9745,
+  "sha256": "7a4d9bbd2b61f857138924d6a5e5651d826bca2e820c4d3151d4e19697691949",
+  "bytes": 10299,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
-  "hashed_on": "2026-12-07",
+  "hashed_on": "2026-12-15",
   "role": "adapter-auxiliary"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/moralsonbookofj01greg/moralsonbookofj01greg_djvu.xml",
+  "sha256": "8a4411459641e3a83c03011054c175bb109d02701c14ad3a02ca728f05783072",
+  "bytes": 21674228,
+  "url": "https://archive.org/download/moralsonbookofj01greg/moralsonbookofj01greg_djvu.xml",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Gregory the Great, Morals on the Book of Job, Library of the Fathers vol. 18, 1844): the OCR the typed transcription is checked against (ocr/typed.py)"
  },
  {
   "collection": "church-fathers",
@@ -2944,6 +3119,16 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/npnf202.xml",
+  "sha256": "0139e8dcea6d40c3b1a5e046f3d45bdf6d1b30c503461d7f29f60309b4f2015c",
+  "bytes": 3292641,
+  "url": "https://ccel.org/ccel/s/schaff/npnf202.xml",
+  "acquired": "2026-12-09",
+  "hashed_on": "2026-12-09",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/npnf203.xml",
   "sha256": "f2683481bded09cf90369589dd40330e231c83e6dbd4cb1aec730c9b90f9ec3a",
   "bytes": 4264937,
@@ -3061,6 +3246,17 @@
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
   "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/ongovernmentofgo00salv/ongovernmentofgo00salv_djvu.xml",
+  "sha256": "b114d994c22097eccf12827ccdb3e218bcbc435ceb8631aac441cfe0c9ffe6f9",
+  "bytes": 7160310,
+  "url": "https://archive.org/download/ongovernmentofgo00salv/ongovernmentofgo00salv_djvu.xml",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Salvian, On the Government of God, Sanford 1930): the OCR the typed transcription is checked against (ocr/typed.py)"
  },
  {
   "collection": "church-fathers",
@@ -3369,6 +3565,105 @@
   "hashed_on": "2026-12-06",
   "role": "vendored-unregistered",
   "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-palladius/palladius_lausiac_02_text.htm",
+  "sha256": "0b32073a2e019b17ec4c90a1d728e8e28f012f012cbc290b16dd52001cdd59c6",
+  "bytes": 324851,
+  "url": "https://www.tertullian.org/fathers/palladius_lausiac_02_text.htm",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Lowther Clarke's Lausiac History (1918): the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_01_book1.htm",
+  "sha256": "aebf5bf2e7767ba365499f45a897e9ab7177cb0a6753d9dc87d382f4a1e4a857",
+  "bytes": 69666,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_01_book1.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_02_book2.htm",
+  "sha256": "f70a87f5758c5186763213478396f395db99d8e61c88903741f98cc542bc40be",
+  "bytes": 28463,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_02_book2.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_03_book3.htm",
+  "sha256": "9846bd9190ef780f58d2f438d3911bfee4bddf19d8dc3eb7e5eec3b0a03e53e0",
+  "bytes": 52526,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_03_book3.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_04_book4.htm",
+  "sha256": "0dfc9680c0cb598c0328952dc2bc28a4c1c63fb709cfef1f3a2676f3b036c903",
+  "bytes": 89191,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_04_book4.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_05_book5.htm",
+  "sha256": "9fe8ef237f365f7517fba5a49143fb4193c218b393ccf93de2528bc1ad0e0ee8",
+  "bytes": 62178,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_05_book5.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_06_book6.htm",
+  "sha256": "58f540c44cfbe25332840b44b5ad58bd1ccb7bb7f659b11d502a390c7fdfa1cf",
+  "bytes": 80705,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_06_book6.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_07_book7.htm",
+  "sha256": "7085e8504df8d487010198e7670a81b2b54cf9be65b40129978923ed885285ed",
+  "bytes": 86346,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_07_book7.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_08_book8.htm",
+  "sha256": "e318275279746f34aafd61215a7c6dae5f4535101acfd658860c1230bcf35900",
+  "bytes": 21420,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_08_book8.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
  },
  {
   "collection": "church-fathers",
@@ -10214,6 +10509,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/GodTheAuthorOfNature/GodTheAuthorOfNature_djvu.xml",
+  "sha256": "62a554b9d986f561b90622e6dabdf3d4c5b83ebf2ba043e93fa74c2db904da83",
+  "bytes": 6261143,
+  "url": "https://archive.org/download/GodTheAuthorOfNature/GodTheAuthorOfNature_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/PassionDeathOfJesusChristV5/PassionDeathOfJesusChristV5_djvu.xml",
   "sha256": "8ed1aa70d10039d368c7657213422d688d1bca4a18ae7c99dfb6481dcaa7b3e0",
   "bytes": 13395544,
@@ -10262,6 +10568,17 @@
   "sha256": "195d4564e0bd87e01b7a47a202d1569630d1a441db04936255452942a207482c",
   "bytes": 3325343,
   "url": "https://archive.org/download/TreatiseTrueDevotionBlessedVirgin/TreatiseTrueDevotionBlessedVirgin_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/V01GodHisKnowability/V01GodHisKnowability_djvu.xml",
+  "sha256": "044916ef5746f68a7d14bccfddfc7b98cc3e0f776e53112d1b2e01a533fde001",
+  "bytes": 7560716,
+  "url": "https://archive.org/download/V01GodHisKnowability/V01GodHisKnowability_djvu.xml",
   "acquired": "2026-12-08",
   "hashed_on": "2026-12-08",
   "role": "vendored-unregistered",
@@ -10352,6 +10669,28 @@
   "url": "https://archive.org/download/alphonsusworks13liguuoft/alphonsusworks13liguuoft_page_numbers.json",
   "acquired": "2026-12-08",
   "hashed_on": "2026-12-09",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/alphonsusworks14liguuoft/alphonsusworks14liguuoft_djvu.xml",
+  "sha256": "bf8179d74acece6eb43889cdeecc7f62a5ce63ae0f0e8c94c31ad0836d68c2ea",
+  "bytes": 17091544,
+  "url": "https://archive.org/download/alphonsusworks14liguuoft/alphonsusworks14liguuoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-24",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/alphonsusworks14liguuoft/alphonsusworks14liguuoft_page_numbers.json",
+  "sha256": "299cc28b3fb809114704e035d34deaad559f92fc1cb003344540c8eca1e549d3",
+  "bytes": 92048,
+  "url": "https://archive.org/download/alphonsusworks14liguuoft/alphonsusworks14liguuoft_page_numbers.json",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-24",
   "role": "vendored-unregistered",
   "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  },
@@ -10528,6 +10867,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/bwb_S0-EJP-278/bwb_S0-EJP-278_djvu.xml",
+  "sha256": "cd7180776f782e5d677858278c736bf4ce5421e6f306e97fac4c6297f9063746",
+  "bytes": 15278759,
+  "url": "https://archive.org/download/bwb_S0-EJP-278/bwb_S0-EJP-278_djvu.xml",
+  "acquired": "2026-12-22",
+  "hashed_on": "2026-12-22",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/bwb_W9-CTR-079/bwb_W9-CTR-079_djvu.xml",
   "sha256": "d9e2ca8c511dbeb41776e643bc7ca639eeb166dea842cee1b4f3a1b34ebf8182",
   "bytes": 13339304,
@@ -10545,6 +10895,50 @@
   "url": "https://archive.org/download/bwb_W9-CTR-079/bwb_W9-CTR-079_page_numbers.json",
   "acquired": "2026-12-08",
   "hashed_on": "2026-12-09",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/catenaaureacomme03thom/catenaaureacomme03thom_djvu.xml",
+  "sha256": "5e7904eac04d4d52529fe4749c60efb01218ef7c8ab538d734fb8118a0e0a801",
+  "bytes": 25339786,
+  "url": "https://archive.org/download/catenaaureacomme03thom/catenaaureacomme03thom_djvu.xml",
+  "acquired": "2026-12-09",
+  "hashed_on": "2026-12-13",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/catenaaureacomme03thom/catenaaureacomme03thom_page_numbers.json",
+  "sha256": "26f1afabc40e372260d20fec70da7da08407b9a3248a2d182ff1a6153948cfd6",
+  "bytes": 142103,
+  "url": "https://archive.org/download/catenaaureacomme03thom/catenaaureacomme03thom_page_numbers.json",
+  "acquired": "2026-12-09",
+  "hashed_on": "2026-12-13",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/catenaaureacomme04thom/catenaaureacomme04thom_djvu.xml",
+  "sha256": "747e01c176bd7969c4eac59acc4a2beab3a0c2f8cb423f381b461dfa7c3ef49d",
+  "bytes": 20853977,
+  "url": "https://archive.org/download/catenaaureacomme04thom/catenaaureacomme04thom_djvu.xml",
+  "acquired": "2026-12-09",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/catenaaureacomme04thom/catenaaureacomme04thom_page_numbers.json",
+  "sha256": "0f32c6f3d29130682a25de01f5e06a9e1d41b347b1112769c21f8aab75e24a3d",
+  "bytes": 111664,
+  "url": "https://archive.org/download/catenaaureacomme04thom/catenaaureacomme04thom_page_numbers.json",
+  "acquired": "2026-12-09",
+  "hashed_on": "2026-12-14",
   "role": "vendored-unregistered",
   "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  },
@@ -10589,6 +10983,61 @@
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/christinhismyste0000righ/christinhismyste0000righ_djvu.xml",
+  "sha256": "d60d4997222fdaa72209ce20c31927ec672a54465521e230484bc461d3a01d4b",
+  "bytes": 13728625,
+  "url": "https://archive.org/download/christinhismyste0000righ/christinhismyste0000righ_djvu.xml",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-24",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/christinhismyste0000righ/christinhismyste0000righ_page_numbers.json",
+  "sha256": "94c0ff10a7fbe8f9e647086ab27b97faf807d647be490153cefa48fb1972b2c0",
+  "bytes": 78835,
+  "url": "https://archive.org/download/christinhismyste0000righ/christinhismyste0000righ_page_numbers.json",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-24",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/christlifeofsoul0000marm/christlifeofsoul0000marm_djvu.xml",
+  "sha256": "111f3a5f3357849d4e4b08aea22ee3fc64439dc6275a251cce113219c5a8b6cb",
+  "bytes": 14346393,
+  "url": "https://archive.org/download/christlifeofsoul0000marm/christlifeofsoul0000marm_djvu.xml",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-24",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/christlifeofsoul0000marm/christlifeofsoul0000marm_page_numbers.json",
+  "sha256": "f1ba5e19de09e8824ecdcc6b261c1d7b8e60841c3b781865e9f75ed4e62ce9c1",
+  "bytes": 76516,
+  "url": "https://archive.org/download/christlifeofsoul0000marm/christlifeofsoul0000marm_page_numbers.json",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-24",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/christology00pohluoft/christology00pohluoft_djvu.xml",
+  "sha256": "66b9f2d975f44bb77c8c8286f32a64448720654e34aa92f214c1929e1652ff09",
+  "bytes": 7564506,
+  "url": "https://archive.org/download/christology00pohluoft/christology00pohluoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-19",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  },
  {
   "collection": "theologians",
@@ -10678,6 +11127,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/divinetrinitydog00pohluoft/divinetrinitydog00pohluoft_djvu.xml",
+  "sha256": "77ce5b08ce0c72b6dbd7a8d8fba7784bba6248b95d6f705bfc6051c0cae32d53",
+  "bytes": 6995491,
+  "url": "https://archive.org/download/divinetrinitydog00pohluoft/divinetrinitydog00pohluoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/eschatology00pohluoft/eschatology00pohluoft_djvu.xml",
+  "sha256": "b15f7ba507871a3773b78a1d23e5b82a57795d4c5bd010140ac0d81607c28653",
+  "bytes": 3898473,
+  "url": "https://archive.org/download/eschatology00pohluoft/eschatology00pohluoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-22",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/gardner-cell.xml",
   "sha256": "eba7c981f47f12c035ecaab2f89fad123574d7a9299a996163276abb193a08fb",
   "bytes": 236948,
@@ -10685,6 +11156,28 @@
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/graceactualhabit07pohl/graceactualhabit07pohl_djvu.xml",
+  "sha256": "e3aefabcf75be11545c8c8a57690e1f1897a45adeca5e7696aa3926c125e8a53",
+  "bytes": 10879081,
+  "url": "https://archive.org/download/graceactualhabit07pohl/graceactualhabit07pohl_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-22",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/handbookofmoralt0004koch/handbookofmoralt0004koch_djvu.xml",
+  "sha256": "027f601cf1b23b4031d2739a7e876f37ade8f64ba237b1afcfdce587386f81ea",
+  "bytes": 9783175,
+  "url": "https://archive.org/download/handbookofmoralt0004koch/handbookofmoralt0004koch_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-22",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  },
  {
   "collection": "theologians",
@@ -10963,6 +11456,50 @@
   "acquired": "2026-12-05",
   "hashed_on": "2026-12-05",
   "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/mariologydogmati00pohl/mariologydogmati00pohl_djvu.xml",
+  "sha256": "f8921c16096f10b5803a1a80fe53163f767b102d95fffbff12f52399eea401c2",
+  "bytes": 4314274,
+  "url": "https://archive.org/download/mariologydogmati00pohl/mariologydogmati00pohl_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-19",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/moraltheology01kochuoft/moraltheology01kochuoft_djvu.xml",
+  "sha256": "2e35258b55d4970c2a6f3b9ac5fcbd674d774faad11ebba2b9379c7c14f63169",
+  "bytes": 6982820,
+  "url": "https://archive.org/download/moraltheology01kochuoft/moraltheology01kochuoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-22",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/moraltheology02kochuoft/moraltheology02kochuoft_djvu.xml",
+  "sha256": "8f2d1ef5c083e0a5183f9ab47aed135c647dee9bc72dcdaf4d7347d569eb2f4a",
+  "bytes": 5652183,
+  "url": "https://archive.org/download/moraltheology02kochuoft/moraltheology02kochuoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-22",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/moraltheology03kochuoft/moraltheology03kochuoft_djvu.xml",
+  "sha256": "74945ffc973be6a5e2ef92e778adfea299707fe73d27e38ded5a9515d2a38419",
+  "bytes": 4308493,
+  "url": "https://archive.org/download/moraltheology03kochuoft/moraltheology03kochuoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-22",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  },
  {
   "collection": "theologians",
@@ -11338,6 +11875,50 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/sacramentsdogmat01pohluoft/sacramentsdogmat01pohluoft_djvu.xml",
+  "sha256": "a8fc5d2939c3dc24b9e5b2abafe8ca8ba5c6d24d3c1ab9b12b75fba7dc08391b",
+  "bytes": 7789350,
+  "url": "https://archive.org/download/sacramentsdogmat01pohluoft/sacramentsdogmat01pohluoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-22",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/sacramentsdogmat02pohluoft/sacramentsdogmat02pohluoft_djvu.xml",
+  "sha256": "e2eea08467320c2f692b94323c48b0b738aa6a324aebca4aa88faa59d17ffb9c",
+  "bytes": 9358710,
+  "url": "https://archive.org/download/sacramentsdogmat02pohluoft/sacramentsdogmat02pohluoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-22",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/sacramentsdogmat03pohluoft/sacramentsdogmat03pohluoft_djvu.xml",
+  "sha256": "0ab2b4720a7a15638e5ededf19caeaecc33758004a73bd97f8cbbe6fb181a88d",
+  "bytes": 6060104,
+  "url": "https://archive.org/download/sacramentsdogmat03pohluoft/sacramentsdogmat03pohluoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-22",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/sacramentsdogmat04pohluoft/sacramentsdogmat04pohluoft_djvu.xml",
+  "sha256": "96bd54332a37a801f425a2c8c65a74f68dbdd84a42e11d9ebfd77d846a2121a1",
+  "bytes": 5560497,
+  "url": "https://archive.org/download/sacramentsdogmat04pohluoft/sacramentsdogmat04pohluoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-22",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/sinnersguide00luis/sinnersguide00luis_djvu.xml",
   "sha256": "239b74b9e2e6a4e062824c30ec0ed456619aa6b756d7965a215d5af277629834",
   "bytes": 10628334,
@@ -11355,6 +11936,17 @@
   "url": "https://archive.org/download/sinnersguide00luis/sinnersguide00luis_page_numbers.json",
   "acquired": "2026-12-08",
   "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/soteriology00pohluoft/soteriology00pohluoft_djvu.xml",
+  "sha256": "c30e80f836082825e86a047c317d9f718ce7c34fc66d1b43b03d1549efd341c0",
+  "bytes": 3829269,
+  "url": "https://archive.org/download/soteriology00pohluoft/soteriology00pohluoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-19",
   "role": "vendored-unregistered",
   "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  },
@@ -11701,6 +12293,17 @@
   "url": "https://archive.org/download/treatiseofstber00bern/treatiseofstber00bern_page_numbers.json",
   "acquired": "2026-12-07",
   "hashed_on": "2026-12-07",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/truespousechrist00liguuoft/truespousechrist00liguuoft_djvu.xml",
+  "sha256": "02a98731edc2970b93cce365c97d9dbaf593dbccba802574e2d2beb31a8292d0",
+  "bytes": 12434914,
+  "url": "https://archive.org/download/truespousechrist00liguuoft/truespousechrist00liguuoft_djvu.xml",
+  "acquired": "2026-12-23",
+  "hashed_on": "2026-12-23",
   "role": "vendored-unregistered",
   "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  },

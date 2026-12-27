@@ -1,0 +1,568 @@
+[
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "introduction",
+  "label": "Introduction",
+  "short": "Introduction",
+  "paras": [
+   "INTRODUCTION"
+  ],
+  "show": [
+   "Introduction"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "part-1",
+  "label": "Part I: Actual Grace",
+  "short": "Part I",
+  "paras": [
+   "PART I",
+   "ACTUAL GRACE"
+  ],
+  "show": [
+   "Part I",
+   "Actual Grace"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-1/chapter-1",
+  "paras": [
+   "CHAPTER I",
+   "THE NATURE OF ACTUAL GRACE"
+  ],
+  "show": [
+   "Chapter I",
+   "The Nature of Actual Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-1",
+  "label": "Part I, Chapter I, Section 1: Definition of Actual Grace",
+  "short": "Part I, Chapter I, Section 1",
+  "paras": [
+   "SECTION 1",
+   "DEFINITION OF ACTUAL GRACE"
+  ],
+  "show": [
+   "Section 1",
+   "Definition of Actual Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-2",
+  "label": "Part I, Chapter I, Section 2: Division of Actual Grace",
+  "short": "Part I, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "DIVISION OF ACTUAL GRACE"
+  ],
+  "show": [
+   "Section 2",
+   "Division of Actual Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-2",
+  "label": "Part I, Chapter II: The Properties of Actual Grace",
+  "short": "Part I, Chapter II",
+  "paras": [
+   "CHAPTER II",
+   "THE PROPERTIES OF ACTUAL GRACE"
+  ],
+  "show": [
+   "Chapter II",
+   "The Properties of Actual Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-1",
+  "label": "Part I, Chapter II, Section 1: The Necessity of Actual Grace",
+  "short": "Part I, Chapter II, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE NECESSITY OF ACTUAL GRACE"
+  ],
+  "show": [
+   "Section 1",
+   "The Necessity of Actual Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-1/article-1",
+  "label": "Part I, Chapter II, Section 1, Article 1: The Capacity of Mere Nature Without Grace",
+  "short": "Part I, Chapter II, Section 1, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "THE CAPACITY OF MERE NATURE WITHOUT GRACE"
+  ],
+  "show": [
+   "Article 1",
+   "The Capacity of Mere Nature Without Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-1/article-2",
+  "label": "Part I, Chapter II, Section 1, Article 2: The Necessity of Actual Grace for All Salutary Acts",
+  "short": "Part I, Chapter II, Section 1, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "THE NECESSITY OF ACTUAL GRACE FOR ALL SALUTARY ACTS"
+  ],
+  "show": [
+   "Article 2",
+   "The Necessity of Actual Grace for All Salutary Acts"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-1/article-3",
+  "label": "Part I, Chapter II, Section 1, Article 3: The Necessity of Actual Grace for the States of Unbelief, Mortal Sin, and Justification",
+  "short": "Part I, Chapter II, Section 1, Article 3",
+  "paras": [
+   "ARTICLE 3",
+   "THE NECESSITY OF ACTUAL GRACE FOR THE STATES OF UNBELIEF, MORTAL SIN, AND JUSTIFICATION"
+  ],
+  "show": [
+   "Article 3",
+   "The Necessity of Actual Grace for the States of Unbelief, Mortal Sin, and Justification"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-2",
+  "label": "Part I, Chapter II, Section 2: The Gratuity of Actual Grace",
+  "short": "Part I, Chapter II, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE GRATUITY OF ACTUAL GRACE"
+  ],
+  "show": [
+   "Section 2",
+   "The Gratuity of Actual Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-3",
+  "label": "Part I, Chapter II, Section 3: The Universality of Actual Grace",
+  "short": "Part I, Chapter II, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THE UNIVERSALITY OF ACTUAL GRACE"
+  ],
+  "show": [
+   "Section 3",
+   "The Universality of Actual Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-3/article-1",
+  "label": "Part I, Chapter II, Section 3, Article 1: The Universality of God's Will to Save",
+  "short": "Part I, Chapter II, Section 3, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "THE UNIVERSALITY OF GOD'S WILL TO SAVE"
+  ],
+  "show": [
+   "Article 1",
+   "The Universality of God's Will to Save"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-3/article-2",
+  "label": "Part I, Chapter II, Section 3, Article 2: God's Will to Give Sufficient Grace to All Adult Human Beings in Particular",
+  "short": "Part I, Chapter II, Section 3, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "GOD'S WILL TO GIVE SUFFICIENT GRACE TO ALL ADULT HUMAN BEINGS IN PARTICULAR"
+  ],
+  "show": [
+   "Article 2",
+   "God's Will to Give Sufficient Grace to All Adult Human Beings in Particular"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-3/article-3",
+  "label": "Part I, Chapter II, Section 3, Article 3: The Predestination of the Elect",
+  "short": "Part I, Chapter II, Section 3, Article 3",
+  "paras": [
+   "ARTICLE 3",
+   "THE PREDESTINATION OF THE ELECT"
+  ],
+  "show": [
+   "Article 3",
+   "The Predestination of the Elect"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-3/article-4",
+  "label": "Part I, Chapter II, Section 3, Article 4: The Reprobation of the Damned",
+  "short": "Part I, Chapter II, Section 3, Article 4",
+  "paras": [
+   "ARTICLE 4",
+   "THE REPROBATION OF THE DAMNED"
+  ],
+  "show": [
+   "Article 4",
+   "The Reprobation of the Damned"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-3",
+  "label": "Part I, Chapter III: Grace in Its Relation to Free-Will",
+  "short": "Part I, Chapter III",
+  "paras": [
+   "CHAPTER III",
+   "GRACE IN ITS RELATION TO FREE-WILL"
+  ],
+  "show": [
+   "Chapter III",
+   "Grace in Its Relation to Free-Will"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-3/section-1",
+  "label": "Part I, Chapter III, Section 1: The Heresy of the Protestant Reformers and the Jansenists",
+  "short": "Part I, Chapter III, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE HERESY OF THE PROTESTANT REFORMERS AND THE JANSENISTS"
+  ],
+  "show": [
+   "Section 1",
+   "The Heresy of the Protestant Reformers and the Jansenists"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-3/section-2",
+  "label": "Part I, Chapter III, Section 2: Theological Systems Devised to Harmonize the Dogmas of Grace and Free-Will",
+  "short": "Part I, Chapter III, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THEOLOGICAL SYSTEMS DEVISED TO HARMONIZE THE DOGMAS OF GRACE AND FREE-WILL"
+  ],
+  "show": [
+   "Section 2",
+   "Theological Systems Devised to Harmonize the Dogmas of Grace and Free-Will"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-3/section-2/article-1",
+  "label": "Part I, Chapter III, Section 2, Article 1: Thomism and Augustinianism",
+  "short": "Part I, Chapter III, Section 2, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "THOMISM AND AUGUSTINIANISM"
+  ],
+  "show": [
+   "Article 1",
+   "Thomism and Augustinianism"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-3/section-2/article-2",
+  "label": "Part I, Chapter III, Section 2, Article 2: Molinism and Congruism",
+  "short": "Part I, Chapter III, Section 2, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "MOLINISM AND CONGRUISM"
+  ],
+  "show": [
+   "Article 2",
+   "Molinism and Congruism"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "part-2",
+  "label": "Part II: Sanctifying Grace",
+  "short": "Part II",
+  "paras": [
+   "PART II",
+   "SANCTIFYING GRACE"
+  ],
+  "show": [
+   "Part II",
+   "Sanctifying Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-1",
+  "label": "Part II, Chapter I: The Genesis of Sanctifying Grace, or the Process of Justification",
+  "short": "Part II, Chapter I",
+  "paras": [
+   "CHAPTER I",
+   "THE GENESIS OF SANCTIFYING GRACE, OR THE PROCESS OF JUSTIFICATION"
+  ],
+  "show": [
+   "Chapter I",
+   "The Genesis of Sanctifying Grace, or the Process of Justification"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-1",
+  "label": "Part II, Chapter I, Section 1: The Necessity of Faith for Justification",
+  "short": "Part II, Chapter I, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE NECESSITY OF FAITH FOR JUSTIFICATION"
+  ],
+  "show": [
+   "Section 1",
+   "The Necessity of Faith for Justification"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-2",
+  "label": "Part II, Chapter I, Section 2: The Necessity of Other Preparatory Acts Besides Faith",
+  "short": "Part II, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE NECESSITY OF OTHER PREPARATORY ACTS BESIDES FAITH"
+  ],
+  "show": [
+   "Section 2",
+   "The Necessity of Other Preparatory Acts Besides Faith"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-2",
+  "label": "Part II, Chapter II: The State of Justification",
+  "short": "Part II, Chapter II",
+  "paras": [
+   "CHAPTER II",
+   "THE STATE OF JUSTIFICATION"
+  ],
+  "show": [
+   "Chapter II",
+   "The State of Justification"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-1",
+  "label": "Part II, Chapter II, Section 1: The Nature of Justification",
+  "short": "Part II, Chapter II, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE NATURE OF JUSTIFICATION"
+  ],
+  "show": [
+   "Section 1",
+   "The Nature of Justification"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-1/article-1",
+  "label": "Part II, Chapter II, Section 1, Article 1: The Negative Element of Justification",
+  "short": "Part II, Chapter II, Section 1, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "THE NEGATIVE ELEMENT OF JUSTIFICATION"
+  ],
+  "show": [
+   "Article 1",
+   "The Negative Element of Justification"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-1/article-2",
+  "label": "Part II, Chapter II, Section 1, Article 2: The Positive Element of Justification",
+  "short": "Part II, Chapter II, Section 1, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "THE POSITIVE ELEMENT OF JUSTIFICATION"
+  ],
+  "show": [
+   "Article 2",
+   "The Positive Element of Justification"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-2",
+  "label": "Part II, Chapter II, Section 2: Justifying or Sanctifying Grace",
+  "short": "Part II, Chapter II, Section 2",
+  "paras": [
+   "SECTION 2",
+   "JUSTIFYING OR SANCTIFYING GRACE"
+  ],
+  "show": [
+   "Section 2",
+   "Justifying or Sanctifying Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-2/article-1",
+  "label": "Part II, Chapter II, Section 2, Article 1: The Nature of Sanctifying Grace",
+  "short": "Part II, Chapter II, Section 2, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "THE NATURE OF SANCTIFYING GRACE"
+  ],
+  "show": [
+   "Article 1",
+   "The Nature of Sanctifying Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-2/article-2",
+  "label": "Part II, Chapter II, Section 2, Article 2: The Effects of Sanctifying Grace",
+  "short": "Part II, Chapter II, Section 2, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "THE EFFECTS OF SANCTIFYING GRACE"
+  ],
+  "show": [
+   "Article 2",
+   "The Effects of Sanctifying Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-2/article-3",
+  "label": "Part II, Chapter II, Section 2, Article 3: The Supernatural Concomitants of Sanctifying Grace",
+  "short": "Part II, Chapter II, Section 2, Article 3",
+  "paras": [
+   "ARTICLE 3",
+   "THE SUPERNATURAL CONCOMITANTS OF SANCTIFYING GRACE"
+  ],
+  "show": [
+   "Article 3",
+   "The Supernatural Concomitants of Sanctifying Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-3",
+  "label": "Part II, Chapter II, Section 3: The Properties of Sanctifying Grace",
+  "short": "Part II, Chapter II, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THE PROPERTIES OF SANCTIFYING GRACE"
+  ],
+  "show": [
+   "Section 3",
+   "The Properties of Sanctifying Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-3",
+  "label": "Part II, Chapter III: The Fruits of Justification, or the Merit of Good Works",
+  "short": "Part II, Chapter III",
+  "paras": [
+   "CHAPTER III",
+   "THE FRUITS OF JUSTIFICATION, OR THE MERIT OF GOOD WORKS"
+  ],
+  "show": [
+   "Chapter III",
+   "The Fruits of Justification, or the Merit of Good Works"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-3/section-1",
+  "label": "Part II, Chapter III, Section 1: The Existence of Merit",
+  "short": "Part II, Chapter III, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE EXISTENCE OF MERIT"
+  ],
+  "show": [
+   "Section 1",
+   "The Existence of Merit"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-3/section-2",
+  "label": "Part II, Chapter III, Section 2: The Requisites of Merit",
+  "short": "Part II, Chapter III, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE REQUISITES OF MERIT"
+  ],
+  "show": [
+   "Section 2",
+   "The Requisites of Merit"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-3/section-3",
+  "label": "Part II, Chapter III, Section 3: The Objects of Merit",
+  "short": "Part II, Chapter III, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THE OBJECTS OF MERIT"
+  ],
+  "show": [
+   "Section 3",
+   "The Objects of Merit"
+  ]
+ }
+]

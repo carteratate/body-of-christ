@@ -10,25 +10,16 @@ fingerprint.
 from __future__ import annotations
 
 import dataclasses
-import importlib.util
 from pathlib import Path
 
 import pytest
 
 from app.config import Settings, settings
 from app.rag.pipelines.registry import PIPELINES, RetrievalConfig
+from tests.helpers import load_script
 
-_spec = importlib.util.spec_from_file_location(
-    "run_eval_suite", Path(__file__).resolve().parents[1] / "scripts" / "run_eval_suite.py"
-)
-suite = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(suite)
-
-
-def test_retrieval_config_carries_a_per_pipeline_rrf_k():
-    """`None` means "use the configured default", like `retrieval_k_override`."""
-    assert RetrievalConfig().rrf_k is None
-    assert RetrievalConfig(rrf_k=60).rrf_k == 60
+suite = load_script(Path(__file__).resolve().parents[1] / "scripts" / "run_eval_suite.py",
+                    "run_eval_suite")
 
 
 def test_k_alone_changes_the_eval_fingerprint(monkeypatch):

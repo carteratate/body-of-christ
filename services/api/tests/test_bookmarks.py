@@ -3,12 +3,10 @@
 from datetime import datetime, timezone
 from unittest.mock import AsyncMock, patch
 
-from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from app.deps.auth import get_current_user
-from app.models.auth import AuthUser
 from app.routes.bookmarks import _write_rate_timestamps, router
+from tests.helpers import route_client
 
 
 USER_ID = "00000000-0000-0000-0000-000000000001"
@@ -17,11 +15,8 @@ BOOKMARK_ID = "00000000-0000-0000-0000-000000000003"
 
 
 def _client() -> TestClient:
-    app = FastAPI()
-    app.include_router(router, prefix="/v1")
-    app.dependency_overrides[get_current_user] = lambda: AuthUser(user_id=USER_ID)
     _write_rate_timestamps.clear()
-    return TestClient(app)
+    return route_client(router, USER_ID)
 
 
 def test_create_bookmark_uses_one_upsert_round_trip():

@@ -1,14 +1,6 @@
 """Non-English passages (corpus-cleanup 3.3): the approved removals, the Latin paragraphs
 cut from English passages, the omission note, and the release check `english_only`."""
-import sys, os
-
-os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
-os.environ.setdefault("OPENAI_API_KEY", "sk-test")
-os.environ.setdefault("QDRANT_URL", "http://localhost")
-os.environ.setdefault("QDRANT_API_KEY", "x")
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
+import os
 import json
 from dataclasses import replace
 

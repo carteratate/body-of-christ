@@ -1,0 +1,32 @@
+{
+ "work": "grimm-alphonsus-true-spouse-communion",
+ "title": "The True Spouse of Christ, tr. Callan (New York: Benziger, a printing of about 1913), pp. 361–363: Alphonsus's own pages on frequent Communion (Chapter XVIII, III), for which the 1929 printing of Centenary vols. X–XI sets the decree of 1905",
+ "scan": "truespousechrist00liguuoft",
+ "djvu_xml": "theologians/truespousechrist00liguuoft/truespousechrist00liguuoft_djvu.xml",
+ "pages": [
+  "361",
+  "363"
+ ],
+ "leaf_pages": {
+  "372": "361",
+  "373": "362",
+  "374": "363"
+ },
+ "layout": "single-column",
+ "lost_hyphens": false,
+ "baseline": {
+  "path": "medieval/on-loving-god.xml",
+  "start": "^Hitherto you have been wont to seek prayers",
+  "end": "^1:6 16:2"
+ },
+ "names": [],
+ "check_note": "The passages are three pages of Nicholas Callan's English of St. Alphonsus de Liguori's The True Spouse of Christ, from \"St. Basil, in a letter\" (p. 361) to \"necessary for frequent communion\" (p. 363). Left out on purpose: running heads and page numbers, the text of those pages before and after, which the volume's other scan carries, and the figures that number the paragraphs. Judge only the words of the translation.",
+ "model": "claude-sonnet-5-5",
+ "ceiling_usd": 2.0,
+ "sample": {
+  "fraction": 0.25,
+  "minimum": 5,
+  "maximum": 20,
+  "unit": "work"
+ }
+}

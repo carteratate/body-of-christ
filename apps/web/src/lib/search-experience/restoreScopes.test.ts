@@ -1,14 +1,20 @@
 // @vitest-environment jsdom
 
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import type { SearchFilters } from "@/lib/api";
+import { peekGuestSessionTag } from "@/lib/trial";
 import { createSearchExperience } from "./runtime";
 import type { SearchRequest } from "./types";
 import { filtersFor, readGuestSearch, saveGuestSearch, savedSearchRequest } from "./useSearchPageExperience";
 
 const SCOPES = { papal: { genres: ["encyclical", "apostolic-letter"], issuers: ["pope-leo-xiii"] } };
-const FALLBACK = { quota: 4 };
+const FALLBACK = {};
+
+// A guest's saved search belongs to the guest session that ran it.
+beforeEach(() => localStorage.setItem("tc_guest_session", "guest-session-token-with-at-least-32-chars"));
+afterEach(() => localStorage.clear());
+const owner = () => ({ session: peekGuestSessionTag(), key: "a", startedAt: Date.now() });
 
 describe("a restored search keeps its genre and issuer selection (5.1a)", () => {
   it("reads it from the filters the API saved", () => {
@@ -76,6 +82,8 @@ describe("a guest's last search keeps its selection (5.1a)", () => {
 
   it("survives a save and a read", () => {
     saveGuestSearch({
+      key: "a",
+      startedAt: Date.now(),
       savedAt: Date.now(),
       request: { query: "just wage", collections: ["papal"], translation: "CPDV", quota: 4, scopes: SCOPES },
       searchId: null,
@@ -85,11 +93,13 @@ describe("a guest's last search keeps its selection (5.1a)", () => {
       deliveryOutcome: null,
       visibleCollections: ["papal"],
     });
-    expect(readGuestSearch()?.continuity.request.scopes).toEqual(SCOPES);
+    expect(readGuestSearch()?.request.scopes).toEqual(SCOPES);
   });
 
   it("restores a search saved before scopes existed with none", () => {
     saveGuestSearch({
+      key: "a",
+      startedAt: Date.now(),
       savedAt: Date.now(),
       request: { query: "grace", collections: ["bible"], translation: "CPDV", quota: 4 },
       searchId: null,
@@ -99,7 +109,7 @@ describe("a guest's last search keeps its selection (5.1a)", () => {
       deliveryOutcome: null,
       visibleCollections: ["bible"],
     });
-    expect(readGuestSearch()?.continuity.request).not.toHaveProperty("scopes");
+    expect(readGuestSearch()?.request).not.toHaveProperty("scopes");
   });
 });
 
@@ -117,11 +127,11 @@ describe("a search saved with an old translation label (CPDV) reopens as WEB-C",
 
   it("reads a guest's last CPDV search as WEB-C", () => {
     sessionStorage.setItem("theocorpus-guest-current-results", JSON.stringify({
-      savedAt: Date.now(), query: "grace", passages: [{ chunk_id: "c", source: { collection: "bible" } }],
+      ...owner(), savedAt: Date.now(), query: "grace", passages: [{ chunk_id: "c", source: { collection: "bible" } }],
       collections: ["bible"], translation: "CPDV", quota: 3, visibleCollections: ["bible"],
       outcome: "success", collectionOutcomes: { bible: "results" },
     }));
-    expect(readGuestSearch()?.continuity.request).toMatchObject({
+    expect(readGuestSearch()?.request).toMatchObject({
       query: "grace", collections: ["bible"], translation: "WEB-C", quota: 3,
     });
   });
@@ -194,26 +204,26 @@ describe("old outcomes and passages read in today's keys (5.1b.2)", () => {
 
   it("reads a guest's last search saved before the switch", () => {
     sessionStorage.setItem("theocorpus-guest-current-results", JSON.stringify({
-      savedAt: Date.now(), query: "grace", passages: [{ chunk_id: "c", source: { collection: "canon-law" } }],
+      ...owner(), savedAt: Date.now(), query: "grace", passages: [{ chunk_id: "c", source: { collection: "canon-law" } }],
       collections: ["encyclicals", "canon-law"], translation: "CPDV", quota: 4,
       visibleCollections: ["encyclicals", "canon-law"], outcome: "success",
       collectionOutcomes: { encyclicals: "results", "canon-law": "results" },
     }));
     const restored = readGuestSearch();
-    expect(restored?.continuity.request).toMatchObject({
+    expect(restored?.request).toMatchObject({
       collections: ["papal", "church-law"], scopes: { papal: { genres: ["encyclical"] } },
     });
     expect(restored?.visibleCollections).toEqual(["papal", "church-law"]);
-    expect(restored?.continuity.passages[0].source.collection).toBe("church-law");
-    expect(restored?.continuity.collectionOutcomes).toEqual({ papal: "results", "church-law": "results" });
+    expect(restored?.passages[0].source.collection).toBe("church-law");
+    expect(restored?.collectionOutcomes).toEqual({ papal: "results", "church-law": "results" });
   });
 
   it("falls back to its passages' collections when no stored key is known", () => {
     sessionStorage.setItem("theocorpus-guest-current-results", JSON.stringify({
-      savedAt: Date.now(), query: "grace", passages: [{ chunk_id: "c", source: { collection: "medieval" } }],
+      ...owner(), savedAt: Date.now(), query: "grace", passages: [{ chunk_id: "c", source: { collection: "medieval" } }],
       collections: ["saints"], translation: "CPDV", quota: 4, visibleCollections: [], outcome: "success",
       collectionOutcomes: {},
     }));
-    expect(readGuestSearch()?.continuity.request.collections).toEqual(["theologians"]);
+    expect(readGuestSearch()?.request.collections).toEqual(["theologians"]);
   });
 });

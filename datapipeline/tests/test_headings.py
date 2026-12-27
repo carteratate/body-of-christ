@@ -164,6 +164,8 @@ def test_levels_may_rise_and_a_stack_may_restart():
     "I. GOD REVEALS HIS \"PLAN OF LOVING GOODNESS\"", "CHAPTER ONE: WHAT IS HAPPENING",
     "Chapter 26.—That in Certain Peculiar Cases the Examples of the Saints are Not to Be Followed.",
     "In the person of Christ the Head …",
+    "I. WHY DID THE WORD BECOME FLESH?", "2. The diocesan curia and commissions",
+    "A) General norms",
 ])
 def test_heading_like_lines(line):
     assert headings.looks_like_heading(line)
@@ -173,6 +175,7 @@ def test_heading_like_lines(line):
     "And Pindar:—", "\"Gather, uphold, spur on", "§1. Universal or particular customs",
     "- the use of arms must not", "(1) What is a vow?", BODY, "Two\nlines", "1983",
     "This suffices for the Reply to the First Objection.",
+    "1. Let a bishop be ordained by two or three bishops.", "2. See above;",
 ])
 def test_text_lines(line):
     assert not headings.looks_like_heading(line)
@@ -302,21 +305,6 @@ def test_a_sentence_opening_with_a_division_is_not_a_title():
         "Article 1 of the Constitution sets out the rights of the faithful in detail.")
     assert not headings.looks_like_division("Article 1 of the Constitution sets out…")
     assert headings.looks_like_division("CHAPTER ONE: WHAT IS HAPPENING TO OUR COMMON HOME")
-
-
-@pytest.mark.parametrize("line", [
-    "I. WHY DID THE WORD BECOME FLESH?", "2. The diocesan curia and commissions",
-    "A) General norms",
-])
-def test_numbered_section_heads_are_heading_like(line):
-    assert headings.looks_like_heading(line)
-
-
-@pytest.mark.parametrize("line", [
-    "1. Let a bishop be ordained by two or three bishops.", "2. See above;",
-])
-def test_numbered_sentences_are_not(line):
-    assert not headings.looks_like_heading(line)
 
 
 def test_a_pair_matches_the_last_division_of_a_breadcrumb_label():

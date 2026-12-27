@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
+import { SITE_DESCRIPTION } from "@/lib/site-description";
 import { AboutPage } from "./AboutPage";
 
 afterEach(cleanup);
@@ -25,6 +26,11 @@ describe("AboutPage", () => {
     }
   });
 
+  it("opens with the shared site description the landing page uses", () => {
+    render(<AboutPage />);
+    expect(screen.getByText(SITE_DESCRIPTION)).toBeTruthy();
+  });
+
   it("names the authors the corpus holds", () => {
     const { container } = render(<AboutPage />);
     const text = container.textContent ?? "";
@@ -32,7 +38,6 @@ describe("AboutPage", () => {
       "Irenaeus",
       "Bernard of Clairvaux",
       "Thomas à Kempis",
-      "church councils",
     ]) {
       expect(text).toContain(present);
     }
@@ -51,11 +56,8 @@ describe("AboutPage", () => {
     }
   });
 
-  it("lists the Fathers without Boethius, who stays in the collection", () => {
+  it("does not name Boethius, who stays in the collection", () => {
     const { container } = render(<AboutPage />);
-    expect(container.textContent).toContain(
-      "Writings of the early Church Fathers from roughly the 1st through 6th centuries, including Clement of Rome, Ignatius of Antioch, Justin Martyr, Irenaeus, Cyprian, Athanasius and Augustine. The Fathers interpreted Scripture, defended the faith against heresies, and laid the theological foundations the Church still stands on. Essential for understanding how Christian doctrine developed in its earliest centuries.",
-    );
     expect(container.textContent).not.toContain("Boethius");
   });
 });
