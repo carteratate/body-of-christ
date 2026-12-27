@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+from typing import Any
 
 import openai
 
@@ -62,6 +63,37 @@ async def close() -> None:
     _semaphore = None
 
 
+async def _complete(
+    system: str, query: str, *, model: str, max_tokens: int, what: str, **options: Any,
+) -> tuple[str, int, int]:
+    """One complete, non-empty answer and its billed input/output token counts."""
+    if _client is None or _semaphore is None:
+        raise RuntimeError("Luna HyDE client not initialized")
+    async with _semaphore:
+        response = await _client.chat.completions.create(
+            model=model,
+            reasoning_effort=REASONING_EFFORT,
+            max_completion_tokens=max_tokens,
+            messages=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": query},
+            ],
+            **options,
+        )
+    choice = response.choices[0]
+    if choice.finish_reason != "stop" or getattr(choice.message, "refusal", None):
+        raise ValueError(f"{what} incomplete: finish_reason={choice.finish_reason}")
+    content = (choice.message.content or "").strip()
+    if not content:
+        raise ValueError(f"{what} returned an empty answer")
+    usage = response.usage
+    return (
+        content,
+        usage.prompt_tokens if usage else 0,
+        usage.completion_tokens if usage else 0,
+    )
+
+
 async def generate(
     system: str, query: str, max_tokens: int, model: str | None = None,
 ) -> tuple[str, int, int]:
@@ -69,29 +101,9 @@ async def generate(
 
     `model` defaults to `settings.hyde_luna_model`; a pipeline config may override it.
     """
-    if _client is None or _semaphore is None:
-        raise RuntimeError("Luna HyDE client not initialized")
-    async with _semaphore:
-        response = await _client.chat.completions.create(
-            model=model or settings.hyde_luna_model,
-            reasoning_effort=REASONING_EFFORT,
-            max_completion_tokens=max_tokens,
-            messages=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": query},
-            ],
-        )
-    choice = response.choices[0]
-    if choice.finish_reason != "stop" or getattr(choice.message, "refusal", None):
-        raise ValueError(f"Luna HyDE incomplete: finish_reason={choice.finish_reason}")
-    passage = (choice.message.content or "").strip()
-    if not passage:
-        raise ValueError("Luna HyDE returned an empty passage")
-    usage = response.usage
-    return (
-        passage,
-        usage.prompt_tokens if usage else 0,
-        usage.completion_tokens if usage else 0,
+    return await _complete(
+        system, query, model=model or settings.hyde_luna_model, max_tokens=max_tokens,
+        what="Luna HyDE",
     )
 
 
@@ -103,28 +115,7 @@ async def select_bible_genres(
     `model` defaults to `settings.hyde_genre_luna_model`, which is deliberately
     separate from the passage model.
     """
-    if _client is None or _semaphore is None:
-        raise RuntimeError("Luna HyDE client not initialized")
-    async with _semaphore:
-        response = await _client.chat.completions.create(
-            model=model or settings.hyde_genre_luna_model,
-            reasoning_effort=REASONING_EFFORT,
-            max_completion_tokens=100,
-            response_format=_BIBLE_GENRE_SCHEMA,
-            messages=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": query},
-            ],
-        )
-    choice = response.choices[0]
-    if choice.finish_reason != "stop" or getattr(choice.message, "refusal", None):
-        raise ValueError(f"Luna genre selection incomplete: finish_reason={choice.finish_reason}")
-    content = (choice.message.content or "").strip()
-    if not content:
-        raise ValueError("Luna genre selection returned empty JSON")
-    usage = response.usage
-    return (
-        content,
-        usage.prompt_tokens if usage else 0,
-        usage.completion_tokens if usage else 0,
+    return await _complete(
+        system, query, model=model or settings.hyde_genre_luna_model, max_tokens=100,
+        what="Luna genre selection", response_format=_BIBLE_GENRE_SCHEMA,
     )

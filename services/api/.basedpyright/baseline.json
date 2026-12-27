@@ -462,16 +462,6 @@
                 }
             }
         ],
-        "./app/rag/steps/hyde_luna.py": [
-            {
-                "code": "reportArgumentType",
-                "range": {
-                    "startColumn": 28,
-                    "endColumn": 47,
-                    "lineCount": 1
-                }
-            }
-        ],
         "./app/rag/steps/hyde_s25.py": [
             {
                 "code": "reportAttributeAccessIssue",
