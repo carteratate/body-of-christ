@@ -400,5 +400,23 @@
   "find": "is afterwards brought to nought. For there is no true",
   "replace": "is afterwards brought to nought.\n\nFor there is no true",
   "why": "the scan begins a paragraph"
+ },
+ {
+  "passage": "0022",
+  "find": "give thanks to Him. Who has",
+  "replace": "give thanks to Him Who has",
+  "why": "a speck in the scan's margin, not a stop"
+ },
+ {
+  "passage": "0154",
+  "find": "instead of Truth.",
+  "replace": "instead of Truth,",
+  "why": "the scan prints a comma"
+ },
+ {
+  "passage": "0005",
+  "find": "suffers shame, For",
+  "replace": "suffers shame. For",
+  "why": "the scan's stop, worn; a new sentence opens"
  }
 ]
