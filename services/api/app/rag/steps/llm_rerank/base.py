@@ -18,17 +18,22 @@ class ScoreResult:
 
     __slots__ = (
         "text", "input_tokens", "output_tokens", "completion_error",
-        "completion_reason",
+        "completion_reason", "cached_tokens", "cache_write_tokens",
     )
 
     def __init__(
         self, text: str, input_tokens: int, output_tokens: int,
         completion_error: str | None = None,
         completion_reason: str | None = None,
+        cached_tokens: int = 0,
+        cache_write_tokens: int = 0,
     ) -> None:
         self.text = text
         self.input_tokens = input_tokens
         self.output_tokens = output_tokens
+        # Parts of `input_tokens` billed at their own rates (cost_tracker).
+        self.cached_tokens = cached_tokens
+        self.cache_write_tokens = cache_write_tokens
         # Providers return billed incomplete/refusal responses so the caller can
         # record usage before rejecting them transactionally.
         self.completion_error = completion_error

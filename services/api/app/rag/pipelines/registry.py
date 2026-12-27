@@ -2,7 +2,7 @@
 """Named pipeline configurations.
 
 Naming:
-`<hyde|nohyde|hyde6>[_nolex]_<rerank>[_rrf<k>][_seats<min>[t<total>]][_ftsminmatch]`.
+`<hyde|nohyde|hyde6>[_nolex]_<rerank>[_rrf<k>][_seats<min>[t<total>]][_ftsminmatch][_arranged]`.
 The axes configured here — which retrieval paths run and how keyword search matches,
 which rerankers (and, for Luna, which model and reasoning effort), how the paths are
 fused, and how many candidates reach the terminal listwise call — let the eval harness (`scripts/run_eval_suite.py`) A/B
@@ -18,6 +18,7 @@ import dataclasses
 import math
 from dataclasses import dataclass
 
+from app.rag.steps.arrange import ArrangeConfig
 from app.rag.steps.budget import TerminalSeats
 from app.rag.steps.citation_retrieval import CitationConfig
 from app.rag.steps.retrieve_fts import FTS_MODES, FtsMode
@@ -98,6 +99,14 @@ class PipelineConfig:
     rerank: RerankConfig
     # Evaluation only (#728): citation-directed retrieval. None in every PIPELINES entry.
     citation: CitationConfig | None = None
+    # Two-call ranking (Experiment 011), for a search where the site picks the amount: the
+    # listwise call only rates, and a second call picks and orders the list. A search that
+    # sends a quota ignores it and ranks as the same pipeline without it.
+    two_calls: ArrangeConfig | None = None
+
+    def __post_init__(self) -> None:
+        if self.two_calls is not None and self.rerank.llm_provider != "luna":
+            raise ValueError(f"{self.name}: two-call ranking needs the Luna listwise call")
 
 
 def _p(name: str, *, hyde: bool = True, fts: bool = True,
@@ -108,7 +117,8 @@ def _p(name: str, *, hyde: bool = True, fts: bool = True,
        llm_model: str | None = None, effort: str | None = None,
        seats: TerminalSeats | None = None,
        oversampling: float | None = None,
-       rescore: bool | None = None) -> PipelineConfig:
+       rescore: bool | None = None,
+       two_calls: ArrangeConfig | None = None) -> PipelineConfig:
     return PipelineConfig(
         name=name,
         retrieval=RetrievalConfig(
@@ -122,6 +132,7 @@ def _p(name: str, *, hyde: bool = True, fts: bool = True,
             llm_model=llm_model, llm_reasoning_effort=effort,
             terminal_seats=seats,
         ),
+        two_calls=two_calls,
     )
 
 
@@ -184,14 +195,22 @@ PIPELINES: dict[str, PipelineConfig] = {
         "hyde_cohere_luna_seats10t80_hydesample", cohere=True, llm="luna",
         seats=TerminalSeats(minimum=10, total=80, maximum=25), hyde_sample=1,
     ),
-    # Issue #233, production since: seats10t80 with keyword search matching at least
+    # Issue #233, production until Dec 2026, and still what production runs for a search
+    # that sends a quota: seats10t80 with keyword search matching at least
     # half a question's terms instead of all of them. Made production without a judged
     # run (Carter, 13 Nov 2026); the coverage measurement is on the issue.
     "hyde_cohere_luna_seats10t80_ftsminmatch": _p(
         "hyde_cohere_luna_seats10t80_ftsminmatch", cohere=True, llm="luna",
         seats=TerminalSeats(minimum=10, total=80, maximum=25), fts_mode="min_match",
     ),
-    # Production with its own HyDE draw: the noise floor any change to production
+    # Experiment 011, production since: Luna rates every candidate without reasoning, then
+    # Terra picks and orders the list (`steps/arrange.py`).
+    "hyde_cohere_luna_seats10t80_ftsminmatch_arranged": _p(
+        "hyde_cohere_luna_seats10t80_ftsminmatch_arranged", cohere=True, llm="luna",
+        seats=TerminalSeats(minimum=10, total=80, maximum=25), fts_mode="min_match",
+        two_calls=ArrangeConfig(),
+    ),
+    # The quota-sending pipeline with its own HyDE draw: the noise floor any change to it
     # must clear. The two seats10t80 arms above are the pre-#233 pair.
     "hyde_cohere_luna_seats10t80_ftsminmatch_hydesample": _p(
         "hyde_cohere_luna_seats10t80_ftsminmatch_hydesample", cohere=True, llm="luna",
@@ -217,9 +236,10 @@ PIPELINES: dict[str, PipelineConfig] = {
 # depth from its path count, as `nohyde_cohere` does.
 FASTLANE_LLM_SEATS = TerminalSeats(minimum=10, total=80, maximum=25)
 
-# Production, pinned: the control every Fastlane comparison is read against. A test
-# holds it equal to `PIPELINES[_PRODUCTION_PIPELINE]`, so moving production fails
-# until this is re-pinned on purpose, and holds "111" equal to it.
+# Production, pinned: the control every Fastlane comparison is read against. These arms
+# always send a quota, for which production ignores its second ranking call, so the control
+# is production without it. A test holds the two equal, so moving production fails until
+# this is re-pinned on purpose, and holds "111" equal to it.
 FASTLANE_CONTROL = PIPELINES["hyde_cohere_luna_seats10t80_ftsminmatch"]
 
 

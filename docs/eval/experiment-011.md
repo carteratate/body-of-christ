@@ -2,7 +2,7 @@
 
 **Status, 27 Dec 2026: both parts are done. By the rule fixed beforehand, the recommendation is to switch the site to two calls: Luna rates, then Terra arranges.**
 On 45 other questions and 75 searches the judge preferred the new lists clearly, 54 searches to 12, and ranking took less than half the time. But the passage grades call the two level, a wide search costs about
-2 cents more, and Terra in one call may be as good. Carter skipped his blind reading. Nothing changed on the site; switching waits for his yes. [Results of part 2](#results-of-part-2-27-dec).
+2 cents more, and Terra in one call may be as good. Carter skipped his blind reading. He then approved the switch the same day, with the "% relevance" on each card removed because the order no longer follows the scores. [Results of part 2](#results-of-part-2-27-dec).
 
 One model call rates every candidate; a second reads the best together and decides which to show and in what order.
 Part 1 is a quick look on `development-30`, questions we already know. Part 2, on other questions, happens only if part 1 says so.

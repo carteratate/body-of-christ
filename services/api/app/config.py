@@ -180,6 +180,10 @@ class Settings(BaseSettings):
     # better lists at about half the ranking cost, for about 4 s more wait. Runs at
     # `openai_provider.REASONING_EFFORT`.
     rerank_luna_model: str = Field(default="gpt-6-luna", validation_alias="RERANK_LUNA_MODEL")
+    # Deadline for the second ranking call (`steps/arrange.py`), its one retry included.
+    # The two calls together took 7 s, 9 s at the slow end, in Experiment 011; past this
+    # the search shows the site's own choice instead of waiting.
+    arrange_timeout_s: float = Field(default=20.0, gt=0, validation_alias="ARRANGE_TIMEOUT_S")
 
     # Hard deadline for one judge call. The judge streams, so this bounds a stuck
     # request rather than normal generation; a batch suite must not stall on one

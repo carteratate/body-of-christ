@@ -89,9 +89,14 @@ resolver through `live.run_live(citations=)`; nothing passes a live proposer por
 
 ## The amount shown, and focused search
 
-A search without a quota (every new one, root §6) runs `rag/steps/site_choice.py` after dedup
+A search without a quota (every new one, root §6) runs `rag/steps/arrange.py` after dedup
 instead of the collection guarantee and the quota cap, and dedup merges near-duplicates only.
-Its 0.60 cut-off reads the ranking model's scale, so it is skipped for a passage that kept a
+`PipelineConfig.two_calls` turns it on and pins both calls' settings; the listwise call then
+rates with `arrange.rating_prompt`, not `listwise.system_prompt`. Both prompts equal the ones
+Experiment 011 tested (`tests/test_arrange.py`), so changing one needs a new test first. A
+failed second call is recorded under stage `arrange` and leaves the reader's outcome alone.
+
+`rag/steps/site_choice.py` is the fallback. Its 0.60 cut-off reads the ranking model's scale, so it is skipped for a passage that kept a
 Cohere or RRF score because that model failed. `search_costs.quota` stores 0 for such a search.
 `theoeval` and `run_eval_suite.py` still replay a fixed quota: they do not measure what readers
 get until they learn `quota=None`.

@@ -25,13 +25,13 @@ MAX_PASSAGES = 20
 MIN_PASSAGES = 5
 STRONG_SCORE = 0.60
 # Scores that are not the ranking model's: what a passage keeps when that model fails.
-_OTHER_SCALES = frozenset({"cohere", "rrf", "rrf_fallback"})
+OTHER_SCALES = frozenset({"cohere", "rrf", "rrf_fallback"})
 
 
 def _strong(chunk: RankedChunk) -> bool:
     # The cut-off is on the ranking model's scale. When that model failed, passages carry
     # Cohere or RRF scores, which mean something else: `include` alone decides then.
-    return chunk.score_source in _OTHER_SCALES or chunk.reranker_score >= STRONG_SCORE
+    return chunk.score_source in OTHER_SCALES or chunk.reranker_score >= STRONG_SCORE
 
 
 def run(deduped: list[RankedChunk], collections: list[str]) -> list[RankedChunk]:

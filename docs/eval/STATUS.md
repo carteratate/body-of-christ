@@ -4,8 +4,8 @@ Start here. This page says which experiments exist, what each one found, and wha
 Carter. Update it whenever a stage finishes. Setup and commands: [`runbook.md`](runbook.md).
 Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.md`](eval-platform-contracts.md).
 
-**Now (27 Dec 2026): Experiment 011 is done and recommends switching the site to two calls. Whether to switch is waiting on Carter.** Since 26 Dec the site also picks how many
-passages to show, up to 20, with no quota buttons ([`site-choice.md`](site-choice.md)). Production ranks with GPT-6 Luna at medium reasoning since 25 Dec;
+**Now (27 Dec 2026): Experiment 011 is done and Carter chose to switch the site to its two calls: GPT-6 Luna rates, then GPT-6.1 Terra picks and orders (`rag/steps/arrange.py`).** Since 26 Dec the site also picks how many
+passages to show, up to 20, with no quota buttons ([`site-choice.md`](site-choice.md)). From 25 Dec until this switch production ranked in one call, GPT-6 Luna at medium reasoning;
 Experiments 006 to 010 call "production" the model before it, GPT-5.6 Luna with medium reasoning.
 
 - **011 part 2, the same on 75 other searches** ($5.63, 45 questions): the judge preferred two calls (Luna rates, Terra arranges) 35 to 6 on wide searches and 19 to 6 on narrow ones.

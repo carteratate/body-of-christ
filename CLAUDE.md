@@ -162,11 +162,16 @@ Retrieval, reranking, evaluation and their per-pipeline axes: `services/api/AGEN
 ## 6. How many passages a search shows
 
 **The site picks the amount; readers pick collections** (Carter, 26 Dec 2026). The web sends no
-quota, so `SearchPlan.quota` is `None` (`site_chooses`) and `rag/steps/site_choice.py` shapes
-the list: up to 20 passages the ranking model scored 0.60 or more, best first across all
-collections; at least 5 when that many pass the reranker's floor; and one place for a selected
-collection that would otherwise be missing, if it has a passage above that floor. No limit per
-work or per collection. The evidence and its limits are in `docs/eval/site-choice.md`.
+quota, so `SearchPlan.quota` is `None` (`site_chooses`). One model call rates the candidates
+and a second picks up to 20 and orders them (`rag/steps/arrange.py`, Experiment 011): how to
+choose is in its prompt, not in code limits. **The list's order need not follow
+`reranker_score`**, so never re-sort results by it or show it as a rank.
+
+When the second call gives no usable list, `rag/steps/site_choice.py` stands in: up to 20
+passages rated 0.60 or more, best first; at least 5 when that many pass the reranker's floor;
+and one place for a selected collection that would otherwise be missing, if it has a passage
+above that floor. No limit per work or per collection. Evidence: `docs/eval/experiment-011.md`
+and `docs/eval/site-choice.md`.
 
 A quota (`3, 4, 5, 10`) is still accepted, for pages loaded before the change and for
 evaluation. **Quota 10 is "focused": it requires exactly one collection** and changes retrieval
