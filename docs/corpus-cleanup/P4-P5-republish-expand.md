@@ -2255,7 +2255,7 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Left out: Abbot Gasquet's preface, the translators' introductions to Letters I to IV (rule G, as in Teresa's *Letters*) and the page-foot notes.
   - OCR work `burns-avila-letters`: an AI proofreader (Opus) read every page against its image in 3 parts: 196 tracked fixes, no model-correction step. Three Scripture references that look wrong stay as printed (pp. 124, 130, 147).
   - Adapter `ingest/scanned_books.py`, a fourteenth entry (`AVILA_LETTERS`) and its outline. 82 passages, 196,334 characters. Two short Latin quotations, each beside its English, are approved in `language_approved.json` (rule E).
-  - Checks: CHECKSAVILA
+  - Checks: blind scan check of 40 passages, 9 of 9 planted errors found, and no error of ours.
   - At merge: the scan file the lock names under `theologians/lettersofblessed00johnuoft/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
