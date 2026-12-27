@@ -936,6 +936,17 @@
  },
  {
   "collection": "_incoming",
+  "path": "theologians/beliefofcatholic0000knox_h2r4/beliefofcatholic0000knox_h2r4_djvu.xml",
+  "sha256": "e72610167bc04ff34bb6171ee144a6e7770746c0dd94f5703cedc6e2b5d96404",
+  "bytes": 5527308,
+  "url": "https://archive.org/download/beliefofcatholic0000knox_h2r4/beliefofcatholic0000knox_h2r4_djvu.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "vendored-unregistered",
+  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
+ },
+ {
+  "collection": "_incoming",
   "path": "theologians/exercisessaintg00gertgoog/exercisessaintg00gertgoog_djvu.xml",
   "sha256": "650e65c65d1adc000b4d5c5604d63c2a94cc7f0db0a27ecdcb31381475d143e2",
   "bytes": 3141034,

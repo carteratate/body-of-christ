@@ -519,3 +519,37 @@ def test_spirit_of_the_cure_of_ars():
     assert "[The rest of the homily was lost in cries of admiration" in text
     assert doc.notes == M.VIANNEY_SPIRIT_NOTE and doc.date_display == "by 1859"
     assert not re.search(r"[*†‡§|^\"']|“ | ”", text)
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.KNOX_BELIEF.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_belief_of_catholics():
+    doc = M.build_document(M.KNOX_BELIEF)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    assert keys == ["preface", *(f"chapter-{n}" for n in range(1, 20))]
+    labels = {p.chapter_label for p in doc.passages}
+    assert {"Preface", "Chapter 1. The Modern Distaste for Religion",
+            "Chapter 19. Catholicism and the Future"} <= labels
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The stanza the clean-up filed with the page-foot notes is back in its place (p. 178).
+    assert ("“Does the fish soar to find the ocean,\nThe eagle plunge to find the air,\n"
+            "That we ask of the stars in motion\nIf they have rumour of thee there?\n\n"
+            "Not where the wheeling systems darken,") in text
+    # What only looks like a note call stays: a verse, a grade, the "t" of a contraction.
+    for words in ("Matthew xix. 9. The exception", "C3 men in the battle of life",
+                  "I don’t know nothing about that", "Why shouldn’t I?"):
+        assert words in text
+    # Library stamps, running heads and page-foot notes are out.
+    assert "THE BELIEF OF CATHOLICS" not in text and "SEMINAR" not in text
+    assert "Back to Methuselah" not in text and "scholastic opposite" not in text
+    assert not re.search(r"[*†‡|^\"']|“ | ”|\bot\b|\bate the\b", text)
+
+
+@pytest.mark.parametrize(("printed", "read"), [
+    ("I don’t know. We can't tell.", "I don’t know. We can’t tell."),
+    ("those who are C3 men", "those who are C3 men"),
+    ("so it seemed to us all4 then", "so it seemed to us all then"),
+    ("than such as I1, or a man’s,t indeed", "than such as I, or a man’s, indeed"),
+])
+def test_a_contraction_and_a_grade_are_not_note_calls(printed, read):
+    assert M.strip_calls(printed) == read

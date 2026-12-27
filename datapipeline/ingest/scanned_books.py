@@ -221,11 +221,18 @@ VIANNEY_SPIRIT = Book(
     "Internet Archive scan, OCR checked against the page images (1.2f)", date_display="by 1859", notes=VIANNEY_SPIRIT_NOTE,
     translation="Anonymous translation (Burns, Lambert, and Oates, 1865)")
 
+KNOX_BELIEF = Book(
+    "harper-knox-belief-of-catholics", "beliefofcatholic0000knox_h2r4", "belief-of-catholics",
+    "The Belief of Catholics", "Ronald Knox", 1927, "treatise",
+    "The Belief of Catholics, by Ronald Knox (New York and London: Harper & Brothers, 1927), "
+    "Internet Archive scan, OCR checked against the page images (1.2f)")
+
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
                            CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH, FABER_ALL_FOR_JESUS,
                            SCHEEBEN_GLORIES, GERTRUDE_REVELATIONS, GERTRUDE_EXERCISES,
                            LALLEMANT_DOCTRINE, WILLIAM_GOLDEN_EPISTLE, AVILA_LETTERS,
-                           ELIZABETH_PRAISE, VIANNEY_THOUGHTS, VIANNEY_SPIRIT)
+                           ELIZABETH_PRAISE, VIANNEY_THOUGHTS, VIANNEY_SPIRIT,
+                           KNOX_BELIEF)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
@@ -245,13 +252,22 @@ _NUMBERED = re.compile(
 # off with the other marks. It stands in the text under this sign while they go.
 _SECTION_SIGN = re.compile(r"(?<![^\s(—])§(?=\s?(?:\d|[ivxlc]+\b))")
 _HELD_SIGN = "\ue000"
+# The "t" of a contraction ("don’t"), which `strip_marks` would take for a misread dagger, and
+# the figure of a grade ("C3 men"), which `_CALL` would take for a note call. The grade's letter
+# is never "A", "I" or "O": those are words, and a call can stand after them.
+_CONTRACTION = re.compile(r"(?<=n)[’']t\b")
+_HELD_CONTRACTION = "\ue001"
+_GRADE = re.compile(r"\b[B-HJ-NP-Z]$")
 
 
 def strip_calls(text: str) -> str:
-    text = _CALL.sub(lambda m: m.group() if _NUMBERED.search(text[max(0, m.start() - 12):m.start()])
-                     else "", text)
-    text = strip_marks(_SECTION_SIGN.sub(_HELD_SIGN, re.sub(r"[ ]{2,}", " ", text)))
-    return text.replace(_HELD_SIGN, "§")
+    def call(m: re.Match) -> str:
+        before = text[max(0, m.start() - 12):m.start()]
+        return m.group() if _NUMBERED.search(before) or _GRADE.search(before) else ""
+
+    clean = _SECTION_SIGN.sub(_HELD_SIGN, re.sub(r"[ ]{2,}", " ", _CALL.sub(call, text)))
+    clean = strip_marks(_CONTRACTION.sub(_HELD_CONTRACTION, clean))
+    return clean.replace(_HELD_SIGN, "§").replace(_HELD_CONTRACTION, "’t")
 
 
 # Where a long chapter title may end: after a clause, never after "St." or an initial.

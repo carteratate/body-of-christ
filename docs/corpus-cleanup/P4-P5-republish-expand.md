@@ -2285,6 +2285,13 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Left out with the page-foot notes (rule G): "St. John vi. 27" (p. 58), "Gloria ejus in te videbitur" (Isaias lx. 2; p. 80), and "Preached on Sunday, 28th May 1848", of Exhortation 16 (p. 263). A printed row of asterisks before Catechism 19 (p. 106), a sign that its opening is missing, is not shown.
   - Checks: blind scan check of 38 passages, and 3 more that held 9 planted errors, all found; no error of ours. An independent review read 89 pages and compared the whole text with the raw scan by script: no wrong or lost word.
   - At merge: the scan file the lock names under `theologians/TheSpiritOfTheCureOfArs/` is already in the shared `sources/theologians/`.
+- **As built (*The Belief of Catholics*, Ronald Knox, PR, 27 Dec 2026; held for a batch; stacked on *The Spirit of the Curé of Ars*):**
+  - Edition: New York and London: Harper & Brothers, 1927 (imprimatur 28 July 1927), Internet Archive `beliefofcatholic0000knox_h2r4`, pp. 3–254, written in English. Rights row `pd-us-pre-1931`, credited "Sourced via Internet Archive". Genre `treatise`; year 1927.
+  - What it holds: Knox's preface and nineteen chapters, one section each. Left out: the contents and his three page-foot notes (pp. 190, 192, 236; rule G).
+  - OCR work `harper-knox-belief-of-catholics`: AI proofreaders (Opus) read every page against its image in 9 parts: 1,103 tracked fixes, no model-correction step. The clean-up had filed one stanza of Francis Thompson's poem (p. 178) with the page-foot notes; it is back in its place.
+  - Adapter `ingest/scanned_books.py`, an eighteenth entry (`KNOX_BELIEF`) and its outline. 141 passages, 394,545 characters. The build's note-call rule now leaves alone the "t" of a contraction ("don’t") and the figure of a grade ("C3 men"); no other book changes.
+  - Checks: blind scan check of 37 passages, and 3 more that held 9 planted errors, all found; no error of ours. An independent review read 81 pages and compared the whole text with the raw scan by script; it found the four places the note-call rule had damaged, now fixed and tested.
+  - At merge: the scan file the lock names under `theologians/beliefofcatholic0000knox_h2r4/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"
