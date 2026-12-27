@@ -262,6 +262,26 @@ def test_a_failed_redo_keeps_the_correction_already_paid_for(tmp_path):
     assert w.passages()[0] == corrected
 
 
+def test_a_redo_replaces_an_accepted_correction_only_with_a_usable_one(tmp_path):
+    w = WorkDir(make_config(), root=tmp_path)
+    words = "tbe " + " ".join(f"word{k}" for k in range(60))
+    w.save_passages([OcrPassage("0001", [0], ["10"], words, words)])
+    run_correction(w, StubCorrector({"tbe": "the"}), ceiling_usd=1.0)
+    accepted = w.passages()[0]
+
+    class Refusing(StubCorrector):
+        def correct(self, text):
+            return ModelReply(None, 1, 0, 0.01, "refusal")
+    over = StubCorrector({f"word{k} ": f"changed{k} " for k in range(9)})
+    for corrector, status in ((over, "rejected"), (Refusing(), "refused")):
+        run = run_correction(w, corrector, ceiling_usd=1.0, redo=True)
+        assert w.passages()[0] == accepted
+        [kept] = run["kept"]
+        assert kept.startswith("0001") and status in kept
+    run = run_correction(w, StubCorrector(), ceiling_usd=1.0, redo=True)
+    assert w.passages()[0].correction.status == "unchanged" and run["kept"] == []
+
+
 def test_anthropic_request_is_thinking_off_json_and_priced(monkeypatch):
     sent = {}
 
