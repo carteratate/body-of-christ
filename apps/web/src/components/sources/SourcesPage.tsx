@@ -406,7 +406,6 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
     if (!isGuest) return;
     return subscribeGuestSearches(() => setGuestDocs(guestSearchDocumentIds()));
   }, [isGuest]);
-  // Old stored keys read as new ones, so the papal documents form one section (5.1b.2).
   const sources = useMemo(() => libraryOrder(storedSources), [storedSources]);
   const loading = sourcesLoading || !sourcesReady;
   // The page renders only in the browser (its shell waits for the account), so the

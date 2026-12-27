@@ -174,8 +174,8 @@ _PART_WORDS = [
 _REPLY = re.compile(r"\b(?:(?:reply|rep|resp(?:onse)?|answer)\.?(?:\s+to)?\s*(?:ad\s*)?(?:obj(?:ection)?\.?)?|ad\s*(?:obj(?:ection)?\.?)?)"
                     r"\s*(\d+)", re.I)
 _SECTION = re.compile(r"\b(?:(?:obj(?:ection)?|arg)\.?\s*(\d+)"
-                      r"|(sed contra|on the contrary)|(co\b\.?|corpus\b|respondeo\b|resp(?:onse|onsio)?\b\.?|i answer that)"
-                      r"|(prologue\b|prol\b\.?))", re.I)
+                      r"|(sed contra|on the contrary)|((?:co|cor|corp|corpus)\b\.?|resp(?:onse|onsio|ond|ondeo)?\b\.?|i answer that)"
+                      r"|(prol(?:og(?:ue|us)?)?\b\.?))", re.I)
 
 
 @dataclass(frozen=True)

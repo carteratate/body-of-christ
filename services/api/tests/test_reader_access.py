@@ -123,7 +123,7 @@ def test_a_full_document_carries_no_credit():
         "reader_access": "full", "source_url": None, "source_credit": None}
 
 
-def test_document_access_maps_each_id_and_tolerates_a_missing_column():
+def test_document_access_maps_each_id():
     excerpt = uuid.UUID(DOC)
     pool = AsyncMock()
     pool.fetch.return_value = [
