@@ -2227,10 +2227,10 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
 - **As built (*The Exercises of Saint Gertrude*, PR, 26 Dec 2026; held for a batch; stacked on *The Life and Revelations of Saint Gertrude*):**
   - Edition: the anonymous English translation of Dom Guéranger's edition (London: Burns and Lambert, 1863; the translator's note is signed from the Oratory School, Birmingham), Internet Archive `exercisessaintg00gertgoog`, pp. 5–214. Rights row `pd-us-pre-1931`. Author Gertrude the Great; genre `treatise`; dated "between 1281 and 1302" (year 1281), from the start of her visions to her death, because no source gives a year (provisional).
   - What it holds: the seven Exercises, one section each, with their prayers, litanies and canonical hours.
-  - Left out: Dom Guéranger's preface and his introduction before each Exercise (rule G), the hymn printed after the seventh Exercise (pp. 215–216; provisional), and the page-foot notes.
-  - OCR work `burns-gertrude-exercises`, with a new page layout, `narrow-columns`: the page is set in two columns of about five words, whose lines the scan ran together. AI proofreaders (Opus) read every page against its image in 4 parts: 2,181 tracked fixes, no model-correction step.
+  - Left out: Dom Guéranger's preface and his introduction before each Exercise (rule G), the hymn, antiphon and prayer of her feast from the Benedictine Breviary (pp. 215–216; provisional), and the page-foot notes.
+  - OCR work `burns-gertrude-exercises`, with a new page layout, `narrow-columns`: the page is set in two columns of about five words, whose lines the scan ran together. AI proofreaders (Opus) read every page against its image in 4 parts: 2,183 tracked fixes, no model-correction step.
   - Adapter `ingest/scanned_books.py`, an eleventh entry (`GERTRUDE_EXERCISES`) and its outline. 72 passages, 225,893 characters.
-  - Checks: CHECKSGEX
+  - Checks: blind scan check of 43 passages, 9 of 9 planted errors found, and two slips of ours, both put right.
   - At merge: the scan file the lock names under `theologians/exercisessaintg00gertgoog/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 

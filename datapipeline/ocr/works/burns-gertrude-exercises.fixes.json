@@ -13026,5 +13026,17 @@
   "find": "the grace of\n\nConfirmation.",
   "replace": "the grace of Confirmation.",
   "why": "p. 16: one direction in italics, split at its line end. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "present it at the judgment-seat",
+  "replace": "present it at thy judgment-seat",
+  "why": "p. 13: the last letter is damaged; the two tops left are a 'y', and the prayer addresses Christ. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "in all holiness, Amen.",
+  "replace": "in all holiness. Amen.",
+  "why": "p. 114: a full stop in the print. Checked against the page image."
  }
 ]
