@@ -628,3 +628,15 @@ def test_a_dead_exact_match_gives_way_only_to_a_passage_holding_the_whole_place(
 ])
 def test_only_a_whole_word_names_a_section_of_an_article(locator, section):
     assert summa(locator).section == section
+
+
+def test_a_vulgate_verse_past_the_end_of_its_psalm_never_falls_back_to_another_psalm():
+    index = CitationIndex.from_rows([
+        row("bible", "Psalms", f"Psalms {verses}", passage_id=f"psalm-{verses.split(':')[0]}")
+        for verses in ("50:1–23", "51:1–19", "52:1–9")])
+    for locator, passage in [("50:3", "psalm-51"), ("50:20", "psalm-51"), ("50:21", "psalm-51"),
+                             ("51:11", "psalm-52")]:
+        res = r(index, "Psalms", f"{locator} (Vulgate)")
+        assert (res.outcome, res.passage_ids) == ("edition_mismatch", (passage,)), locator
+    res = r(index, "Psalms", "50:23 (Vulgate)")  # the Vulgate psalm ends at 21
+    assert res.outcome == "not_found" and not res.passage_ids
