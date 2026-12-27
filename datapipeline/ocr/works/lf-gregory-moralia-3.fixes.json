@@ -676,5 +676,11 @@
   "find": "shall he restored",
   "replace": "shall be restored",
   "why": "the page prints 'shall be restored'; the transcription had 'shall he restored'"
+ },
+ {
+  "passage": "0368",
+  "find": "mount of the testament, the sides",
+  "replace": "mount of the testament, in the sides",
+  "why": "the page prints 'mount of the testament, in the sides'; the transcription had 'mount of the testament, the sides'"
  }
 ]

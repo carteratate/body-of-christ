@@ -4155,5 +4155,11 @@
   "find": "added here for a pledge",
   "replace": "added here, for a pledge",
   "why": "the page prints 'added here, for a pledge'; the transcription had 'added here for a pledge'"
+ },
+ {
+  "passage": "0208",
+  "find": "My kinsfolk have failed, and",
+  "replace": "My kinsfolk have failed me, and",
+  "why": "the page prints 'My kinsfolk have failed me, and'; the transcription had 'My kinsfolk have failed, and'"
  }
 ]

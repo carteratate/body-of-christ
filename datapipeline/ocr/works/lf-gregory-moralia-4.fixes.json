@@ -688,5 +688,23 @@
   "find": "may he revealed",
   "replace": "may be revealed",
   "why": "the page prints 'may be revealed'; the transcription had 'may he revealed'"
+ },
+ {
+  "passage": "0036",
+  "find": "placed over laying aside",
+  "replace": "placed over us, laying aside",
+  "why": "the page prints 'placed over us, laying aside'; the transcription had 'placed over laying aside'"
+ },
+ {
+  "passage": "0043",
+  "find": "behold erect says; We",
+  "replace": "behold erect. It says; We",
+  "why": "the page prints 'behold erect. It says; We'; the transcription had 'behold erect says; We'"
+ },
+ {
+  "passage": "0009",
+  "find": "they say; the night",
+  "replace": "they say; The night",
+  "why": "the page prints 'they say; The night'; the transcription had 'they say; the night'"
  }
 ]
