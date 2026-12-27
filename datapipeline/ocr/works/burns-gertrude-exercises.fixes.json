@@ -13038,5 +13038,47 @@
   "find": "in all holiness, Amen.",
   "replace": "in all holiness. Amen.",
   "why": "p. 114: a full stop in the print. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "think upon thee, my beloved,",
+  "replace": "think upon thee, O my beloved,",
+  "why": "p. 82: a dropped 'O'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "bless thou the Lord, my soul.",
+  "replace": "bless thou the Lord, O my soul.",
+  "why": "p. 133: a dropped 'O'. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "O God, my God, thou alone",
+  "replace": "O God, O my God, thou alone",
+  "why": "p. 148: a dropped 'O'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "O ye nights and days, bless the Lord: praise",
+  "replace": "O ye nights and days, bless the Lord: praise and exalt him above all for ever.",
+  "why": "p. 145: one verse of the Benedicite, cut between two passages, is set whole here. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "and exalt him above all for ever.\nO ye light and darkness",
+  "replace": "O ye light and darkness",
+  "why": "p. 145: the end of the verse is set in the passage before. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "day, —that",
+  "replace": "day, — that",
+  "why": "p. 95: the dash spaced as the book's others. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "defence, —that",
+  "replace": "defence, — that",
+  "why": "p. 169: the dash spaced as the book's others. Checked against the page image."
  }
 ]
