@@ -100,6 +100,12 @@ DOCUMENTS: dict[str, dict] = {
                             "20 to 22) with his own.",
         "basis": f"{MEMO} §8, Victorinus of Pettau; the text's chapter 20 is the "
                  "non-millenarian reading Jerome substituted"},
+    # The Dialogue on the Life of Chrysostom (5.6a).
+    "church-fathers/thedialogueofpal00mooruoft-dialogue-on-the-life-of-chrysostom": {
+        "certainty": "genuine",
+        "attribution_note": "The work names no author and is generally attributed to Palladius, "
+                            "Bishop of Helenopolis; the bishop who speaks in it is unnamed.",
+        "basis": "Herbert Moore's introduction to the translation (S.P.C.K., 1921), pp. xiv–xix"},
     # On Loving God: the translation credit is 1.9's and 2.3's (R5); 3.2's table marks
     # the attribution genuine.
     "medieval/on-loving-god": {

@@ -58433,9 +58433,9 @@
   },
   "attribution": {
    "credited_as": null,
-   "certainty": null,
+   "certainty": "genuine",
    "clavis": null,
-   "basis": null,
+   "basis": "Herbert Moore's introduction to the translation (S.P.C.K., 1921), pp. xiv–xix",
    "editorial_judgments": []
   },
   "works": [],
@@ -58447,7 +58447,7 @@
   "date_display": "c. 408",
   "translation": "",
   "source_credit": "Translated by Herbert Moore (1921)",
-  "attribution_note": null,
+  "attribution_note": "The work names no author and is generally attributed to Palladius, Bishop of Helenopolis; the bishop who speaks in it is unnamed.",
   "notes": null,
   "superseded_by": null,
   "superseded_note": null,

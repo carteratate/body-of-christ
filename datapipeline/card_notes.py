@@ -353,6 +353,10 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "Its attribution to Lactantius is doubtful.": (),
     "Its attribution to Basil is doubtful.": (),
     "Not by Gregory Thaumaturgus.": (),
+    # The Dialogue on the Life of Chrysostom (5.6a): its "Palladius" is spoken of in it.
+    **_fact_as_is("overview", None,
+        "The work names no author and is generally attributed to Palladius, Bishop of "
+        "Helenopolis; the bishop who speaks in it is unnamed."),
     "Written by Hegemonius; Archelaus is the bishop who debates Mani in it.": (
         overview("Archelaus is the bishop who debates Mani in it."),),
     "This is Jerome's revision of the commentary: he replaced Victorinus's comments on the "
