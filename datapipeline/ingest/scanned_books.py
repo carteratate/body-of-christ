@@ -141,7 +141,8 @@ SCHEEBEN_GLORIES = Book(
 # Its headings say who wrote each Part: "Written by herself" and "Compiled by the religious of
 # her monastery". Part I is the editor's own life of the saint (rule G).
 GERTRUDE_NOTE = ("Gertrude wrote Part II herself; the nuns of her monastery compiled Parts III to V. "
-                 "Part I, a modern editor's life of her, is left out.")
+                 "The translator left out some chapters and passages; Part I, the "
+                 "translator's own life of her, is not included here.")
 GERTRUDE_REVELATIONS = Book(
     "burns-gertrude-revelations", "thelifeandrevela00gertuoft", "revelations-of-saint-gertrude",
     "The Life and Revelations of Saint Gertrude", "Gertrude the Great", 1289, "treatise",

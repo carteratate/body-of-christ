@@ -16830,5 +16830,41 @@
   "find": "with the utmost vigilance.",
   "replace": "with the utmost vigilance.\"",
   "why": "p. 462: the print does not close the quotation; a closing mark is set, as the reader pairs marks within a paragraph."
+ },
+ {
+  "passage": "0477",
+  "find": "who prayedfor her",
+  "replace": "who prayed for her",
+  "why": "p. 514: 'prayed' and 'for' stand on either side of a line end and were run together. Checked against the page image."
+ },
+ {
+  "passage": "0248",
+  "find": "foresight,, which",
+  "replace": "foresight, which",
+  "why": "p. 293: a speck before the comma read as a second one. Checked against the page image."
+ },
+ {
+  "passage": "0399",
+  "find": "gaudebo in Domine;",
+  "replace": "gaudebo in Domino;",
+  "why": "p. 438: the print has the slip 'Domine' (Isaias lxi. 10, 'gaudebo in Domino'; its own note reads 'in the Lord'). Checked against the page image."
+ },
+ {
+  "passage": "0355",
+  "find": "delectissimi",
+  "replace": "dilectissimi",
+  "why": "p. 392: the print has the slip 'delectissimi' for the Good Friday prayers' 'Oremus, dilectissimi'. Checked against the page image."
+ },
+ {
+  "passage": "0389",
+  "find": "Sponisque reddens",
+  "replace": "Sponsisque reddens",
+  "why": "p. 427: the print has the slip 'Sponisque' (hymn Jesu, corona virginum: 'Sponsisque reddens præmia'). Checked against the page image."
+ },
+ {
+  "passage": "0275",
+  "find": "(John xiv. )",
+  "replace": "(John xiv.)",
+  "why": "p. 318: a space before the closing bracket. Checked against the page image."
  }
 ]
