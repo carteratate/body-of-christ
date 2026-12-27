@@ -154,7 +154,7 @@ async def _preflight_dependencies() -> None:
             "Return only [].", "Return [].", 16,
         ),
         "Cohere": lambda: rerank_cohere._client.rerank(
-            model="rerank-v4.0-pro",
+            model=rerank_cohere.COHERE_RERANK_MODEL,
             query="evaluation preflight",
             documents=["evaluation preflight"],
             top_n=1,
@@ -307,7 +307,6 @@ def _fingerprint(pipelines: list[str], quota: int, collections: list[str] | None
             "listwise_include_floor": settings.listwise_include_floor,
             "guarantee_min_score": settings.guarantee_min_score,
             "llm_pool_global_cap": settings.llm_pool_global_cap,
-            "cohere_pool_safety": settings.cohere_pool_safety,
             "cohere_max_pool": settings.cohere_max_pool,
             "cohere_max_tokens_per_doc": settings.cohere_max_tokens_per_doc,
             "retrieval_k_min": settings.retrieval_k_min,

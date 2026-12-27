@@ -47,11 +47,9 @@ _OPENAI_CACHE_PRICING: dict[str, tuple[float, float]] = {
     "gpt-6-luna": (0.01, 0.125),
     "gpt-6.1-terra": (0.05, 1.25),
 }
-# rerank-v4.0-pro: $2.50 per 1K search units. A search unit is one query plus up
-# to 100 documents; any document over 500 tokens (including the query) is split
-# into chunks that each count toward that 100. So a single call can bill several
-# units — never assume one call is one unit.
-_COHERE_PER_SEARCH_UNIT = 0.0025
+# rerank-v5.0-pro: $0.05 per million tokens, the question counted with every document.
+# Read from Cohere's page 2026-12-27.
+_COHERE_PER_MTOK = 0.05
 
 
 def pricing_snapshot() -> dict:
@@ -64,7 +62,7 @@ def pricing_snapshot() -> dict:
             model: {"input": rates[0], "output": rates[1]}
             for model, rates in sorted(models.items())
         },
-        "cohere_rerank_per_search_unit": _COHERE_PER_SEARCH_UNIT,
+        "cohere_rerank_per_million_tokens": _COHERE_PER_MTOK,
     }
 
 
@@ -94,17 +92,9 @@ class CostTracker:
                 + cache_write_tokens * write_price + output_tokens * out_price) / 1_000_000
         self._breakdown[step] = self._breakdown.get(step, 0.0) + cost
 
-    def record_cohere(self, step: str, search_units: int = 1) -> None:
-        """Record Cohere rerank cost from the response's billed search units.
-
-        `search_units` should come from `response.meta.billed_units.search_units`.
-        It defaults to 1 for callers that predate per-collection fan-out; with
-        several calls per query, defaulting would under-report, so pass the real
-        value wherever it is available.
-        """
-        self._breakdown[step] = (
-            self._breakdown.get(step, 0.0) + _COHERE_PER_SEARCH_UNIT * search_units
-        )
+    def record_cohere(self, step: str, tokens: int) -> None:
+        """Record Cohere rerank cost from the tokens the response says it billed."""
+        self._breakdown[step] = self._breakdown.get(step, 0.0) + tokens * _COHERE_PER_MTOK / 1_000_000
 
     def merge(self, other: "CostTracker") -> None:
         """Add another tracker's spend (and its eligibility) into this one."""

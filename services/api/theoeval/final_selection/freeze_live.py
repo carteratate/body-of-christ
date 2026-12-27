@@ -111,7 +111,7 @@ class _RecordedCohere:
             if len(scores) != 1:
                 raise FreezeError(f"{len(scores)} recorded scores for one candidate")
             results.append(SimpleNamespace(index=i, relevance_score=scores.pop()))
-        return SimpleNamespace(results=results, meta=SimpleNamespace(billed_units=SimpleNamespace(search_units=1)))
+        return SimpleNamespace(results=results, meta=SimpleNamespace(billed_units=SimpleNamespace(input_tokens=1)))
 
 
 async def seat(found: Found, question: str) -> tuple[list[Any], list[Any]]:

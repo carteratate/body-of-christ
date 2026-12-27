@@ -371,20 +371,18 @@ def lead(merged: dict[str, list[ChunkCandidate]], admitted: Admitted,
          query: str) -> tuple[dict[str, list[ChunkCandidate]], dict[str, Any]]:
     """2b, substitute, a matched budget: each collection's citation passages first, then
     its fused list without them, cut to the number of documents Cohere would have read
-    from the fused list alone (its one-unit trim, `budget.cohere_pool`). So the citations
-    displace the tail of what Cohere reads, whether or not the list filled the unit. A
+    from the fused list alone (`budget.cohere_pool`). So the citations
+    displace the tail of what Cohere reads, whether or not the list was full. A
     collection with no fused list gets its citations alone (nothing to displace)."""
     from app.rag.steps import budget
-    from app.rag.steps.rerank_cohere import cohere_document
 
     cites = admitted.by_collection()
     out: dict[str, list[ChunkCandidate]] = {}
     info: dict[str, Any] = {}
-    q = budget.estimate_tokens(query)
     for col in dict.fromkeys([*merged, *cites]):
         first = cites.get(col, [])
         original = merged.get(col, [])
-        read = budget.cohere_pool([budget.estimate_tokens(cohere_document(c)) for c in original], q)
+        read = budget.cohere_pool(len(original))
         ids = {c.chunk_id for c in first}
         led = [*first, *(c for c in original if c.chunk_id not in ids)]
         out[col] = led[:max(read, len(first))]

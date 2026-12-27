@@ -126,21 +126,21 @@ class Settings(BaseSettings):
     # once enrichment lands (nothing breaks loudly — results just quietly include
     # more or fewer passages than intended).
     guarantee_min_score: float = Field(default=0.25, validation_alias="GUARANTEE_MIN_SCORE")
-    cohere_include_floor: float = Field(default=0.25, validation_alias="COHERE_INCLUDE_FLOOR")
+    # On Rerank 5's scale; see cohere_keep_score_floor.
+    cohere_include_floor: float = Field(default=0.02, validation_alias="COHERE_INCLUDE_FLOOR")
 
     # --- Cohere rerank (new code paths only) ---
-    # Cohere bills 1 search unit per query + 100 documents, splitting any document
-    # over 500 tokens (including the query) into chunks that each count toward that
-    # 100. cohere_max_pool caps documents per call; the greedy packer in
-    # steps/budget.py keeps the estimated chunk total inside one billing unit.
+    # Documents per call. Rerank 5 bills by the token, so nothing else trims a call.
     cohere_max_pool: int = Field(default=100, validation_alias="COHERE_MAX_POOL")
-    cohere_pool_safety: float = Field(default=0.9, validation_alias="COHERE_POOL_SAFETY")
     # Inert for pipelines with RerankConfig.terminal_seats, production included (#235).
     cohere_keep_extra: int = Field(default=3, validation_alias="COHERE_KEEP_EXTRA")
     # Distinct from cohere_include_floor above: this gates which candidates survive
-    # Cohere to reach the LLM pool in `both` mode (BOOSTED Stage 4).
-    cohere_keep_score_floor: float = Field(default=0.30, validation_alias="COHERE_KEEP_SCORE_FLOOR")
-    cohere_max_tokens_per_doc: int = Field(default=1500, validation_alias="COHERE_MAX_TOKENS_PER_DOC")
+    # Cohere to reach the LLM pool in `both` mode (BOOSTED Stage 4). It belongs to one
+    # model's scale: 0.30 on Rerank 4 Pro dropped only passages of no use, but Rerank 5
+    # scores lower, and 0.30 there would drop strong ones (51 passages reached the first
+    # call instead of 82). 0.02 does on Rerank 5 what 0.30 did (Experiment 012's scores).
+    cohere_keep_score_floor: float = Field(default=0.02, validation_alias="COHERE_KEEP_SCORE_FLOOR")
+    cohere_max_tokens_per_doc: int = Field(default=4096, validation_alias="COHERE_MAX_TOKENS_PER_DOC")
     # Per-search cap on concurrent Cohere calls (one call per collection). 10 is
     # the collection count, so an all-collections search reranks in one round
     # instead of three. Account-wide pacing is cohere_max_calls_per_minute.
@@ -162,11 +162,11 @@ class Settings(BaseSettings):
     # Bounded retry on 429 only. Other errors fail fast to the RRF fallback.
     cohere_max_retries_429: int = Field(default=4, validation_alias="COHERE_MAX_RETRIES_429")
     # Synthetic score band for a collection whose Cohere call failed. Above the
-    # include floors (0.25/0.30) so the collection is still represented, but below
+    # include floors (0.02) for its first 14 passages so the collection is still represented, but below
     # what a genuinely strong Cohere match earns so an UNRERANKED collection cannot
-    # outrank reranked ones. These values reach the UI and retrievals.reranker_score.
+    # outrank reranked ones: 0.15 is about the middle of Rerank 5's scores. These values reach the UI and retrievals.reranker_score.
     cohere_fallback_score_base: float = Field(
-        default=0.40, validation_alias="COHERE_FALLBACK_SCORE_BASE",
+        default=0.15, validation_alias="COHERE_FALLBACK_SCORE_BASE",
     )
 
     # --- LLM rerank ---
@@ -269,13 +269,6 @@ class Settings(BaseSettings):
     def oversampling_at_least_one(cls, value: float) -> float:
         if not math.isfinite(value) or value < 1.0:
             raise ValueError("QDRANT_OVERSAMPLING must be a finite number of at least 1.0")
-        return value
-
-    @field_validator("cohere_pool_safety")
-    @classmethod
-    def valid_pool_safety(cls, value: float) -> float:
-        if not 0.0 < value <= 1.0:
-            raise ValueError("COHERE_POOL_SAFETY must be greater than 0 and at most 1")
         return value
 
     @model_validator(mode="after")

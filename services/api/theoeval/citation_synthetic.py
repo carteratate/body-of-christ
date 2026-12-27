@@ -48,7 +48,7 @@ OUTCOME_WEIGHTS = {"resolved": 60, "ambiguous": 7, "unsupported_form": 4, "editi
 JOIN = {"rrf": "collection_trim", "cohere_pool": "cohere", "listwise_seats": "listwise"}
 AFTER = ("collection_trim", "cohere", "seat_trim", "listwise", "display")
 # The runner's own reason codes for a cut at each step (the dashboard's REASON names them).
-REASON_AT = {"collection_trim": "cohere_unit_budget", "seat_trim": "beyond_seats"}
+REASON_AT = {"collection_trim": "cohere_max_pool", "seat_trim": "beyond_seats"}
 
 
 def arms() -> tuple[ArmConfig, ...]:

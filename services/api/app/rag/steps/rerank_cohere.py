@@ -1,10 +1,8 @@
-"""Re-ranking using Cohere Rerank v4.0 Pro, one call per collection.
+"""Re-ranking using Cohere Rerank 5 Pro, one call per collection.
 
-One call per collection rather than one global call: Cohere bills per query plus up
-to 100 documents, so per-collection calls cost more in total (10 collections = 10
-units vs 6 for one 600-doc global call) but let each collection be reranked against
-its own candidate set and sliced independently. `budget.cohere_pool` packs each call
-up to the one-search-unit boundary so the extra headroom is not wasted.
+One call per collection rather than one global call, so each collection is reranked against
+its own candidates and sliced independently. Rerank 5 bills by the token, so every candidate
+is sent. Its scores run lower than Rerank 4's: the floors in `config.py` are on its scale.
 
 A failed collection degrades to RRF order for that collection only — never fails the
 whole query.
@@ -27,7 +25,7 @@ from app.rag.steps.rerank_docs import cohere_document
 from app.rag.steps.types import ChunkCandidate, RankedChunk
 
 logger = logging.getLogger(__name__)
-COHERE_RERANK_MODEL = "rerank-v4.0-pro"
+COHERE_RERANK_MODEL = "rerank-v5.0-pro"
 
 _client: cohere.AsyncClientV2 | None = None
 
@@ -203,9 +201,9 @@ def _fallback_ranked(candidates: list[ChunkCandidate]) -> list[RankedChunk]:
 
     These scores are NOT relevance measurements — nothing scored these candidates.
     They sit in a deliberately modest band starting at `cohere_fallback_score_base`
-    (0.40 by default): above the include floors so a failed collection is still
-    represented rather than vanishing, but below the 0.6-0.9 a genuinely strong
-    Cohere match earns, so an unreranked collection cannot outrank reranked ones.
+    (0.15 by default): above the include floors so a failed collection is still
+    represented rather than vanishing, but below what a genuinely strong
+    Cohere match earns (0.3 and up on Rerank 5), so an unreranked collection cannot outrank reranked ones.
 
     An earlier version started at 0.99 and claimed in this docstring that it
     therefore could not outrank a real score. That was wrong — real scores are
@@ -221,20 +219,11 @@ def _fallback_ranked(candidates: list[ChunkCandidate]) -> list[RankedChunk]:
     ]
 
 
-def _billed_units(response) -> tuple[int, bool]:
-    """Read billed search units off the response, defaulting to 1.
-
-    A call can bill several units (documents over 500 tokens split into chunks that
-    each count toward the 100-per-unit limit), so the real number matters for cost
-    comparisons between per-collection and global shapes.
-    """
-    try:
-        units = response.meta.billed_units.search_units
-    except AttributeError:
-        return 1, False
-    if units is None:
-        return 1, False
-    return max(1, int(units)), True
+def _billed_tokens(response) -> int | None:
+    """What the response says it billed, or None when it does not say."""
+    billed = getattr(getattr(response, "meta", None), "billed_units", None)
+    tokens = getattr(billed, "input_tokens", None)
+    return int(tokens) if tokens else None
 
 
 async def _rerank_one_collection(
@@ -247,17 +236,13 @@ async def _rerank_one_collection(
     if not candidates:
         return []
 
-    query_tokens = budget.estimate_tokens(query)
     documents = [cohere_document(c) for c in candidates]
-    doc_sizes = [budget.estimate_tokens(d) for d in documents]
-    pool = budget.cohere_pool(doc_sizes, query_tokens)
+    pool = budget.cohere_pool(len(candidates))
 
     sent = candidates[:pool]
     sent_docs = documents[:pool]
     logger.info(
-        "rerank_cohere: collection=%s candidates=%d sent=%d est_chunks=%d",
-        collection, len(candidates), len(sent),
-        sum(budget.billing_chunks(t, query_tokens) for t in doc_sizes[:pool]),
+        "rerank_cohere: collection=%s candidates=%d sent=%d", collection, len(candidates), len(sent),
     )
 
     async with semaphore:
@@ -269,19 +254,16 @@ async def _rerank_one_collection(
             max_tokens_per_doc=settings.cohere_max_tokens_per_doc,
         )
 
-    units, billing_reliable = _billed_units(response)
-    cost_tracker.record_cohere("rerank_cohere", units)
-    logger.info("rerank_cohere: collection=%s billed_search_units=%d", collection, units)
-    if not billing_reliable:
+    tokens = _billed_tokens(response)
+    if tokens is None:
+        question = budget.estimate_tokens(query)
+        tokens = sum(budget.estimate_tokens(d) + question for d in sent_docs)
         degradation.record(
             "rerank_cohere", "billing_metadata_missing", "cost_estimated",
             scope=collection,
         )
-    elif units > 1:
-        degradation.record(
-            "rerank_cohere", "packing_exceeded_one_unit", "actual_cost_recorded",
-            scope=collection, details={"billed_search_units": units, "sent": len(sent)},
-        )
+    cost_tracker.record_cohere("rerank_cohere", tokens)
+    logger.info("rerank_cohere: collection=%s billed_tokens=%d", collection, tokens)
 
     score_map = {r.index: r.relevance_score for r in response.results}
     ranked = [_as_ranked(c, score_map.get(i, 0.0)) for i, c in enumerate(sent)]
@@ -361,7 +343,7 @@ def _trace_cohere(
     active: dict[str, list[ChunkCandidate]], out: dict[str, list[RankedChunk]],
     fallbacks: dict[str, str],
 ) -> None:
-    """Per collection, `collection_trim` (the prefix one search unit holds; Cohere
+    """Per collection, `collection_trim` (the prefix one call reads; Cohere
     scores every passage it is sent, so the prefix is as long as its output) and then
     `cohere`'s order. A collection Cohere failed on keeps every candidate in RRF order
     with `rrf_fallback` scores, and both stages say so in `info`."""
@@ -373,7 +355,7 @@ def _trace_cohere(
         fallback = fallbacks.get(col)
         info = {"fallback": fallback} if fallback else None
         sent = candidates if fallback else candidates[:len(ranked)]
-        trace.narrow("collection_trim", candidates, sent, reason="cohere_unit_budget",
+        trace.narrow("collection_trim", candidates, sent, reason="cohere_max_pool",
                      collection=col, cutoff=None if fallback else len(sent), info=info)
         trace.narrow("cohere", sent, ranked, reason="not_ranked", collection=col,
                      info=info)
