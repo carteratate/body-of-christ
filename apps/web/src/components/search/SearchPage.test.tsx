@@ -34,11 +34,10 @@ const apiMocks = vi.hoisted(() => ({
   getSearchResults: vi.fn(),
   streamGuestSearch: vi.fn(),
   streamSearch: vi.fn(),
-  updatePreferences: vi.fn().mockImplementation(async (_token, value) => ({ ...value, theme: "dark" })),
 }));
 
 const appMocks = vi.hoisted(() => ({
-  setPreferences: vi.fn(),
+  saveSearchDefault: vi.fn(),
   setActiveSearchId: vi.fn(),
   setPendingSearch: vi.fn(),
   clearPendingSearch: vi.fn(),
@@ -85,7 +84,8 @@ vi.mock("@/components/layout/AppShell", () => ({
     token: testState.token,
     userId: testState.userId,
     preferences: testState.preferences,
-    setPreferences: appMocks.setPreferences,
+    saveSearchDefault: appMocks.saveSearchDefault,
+    searchDefaultPhase: null,
     searchKey: testState.searchKey,
     searches: [{
       id: "11111111-1111-4111-8111-111111111111",
@@ -118,7 +118,6 @@ vi.mock("@/lib/api", async (importOriginal) => {
     getSearchResults: apiMocks.getSearchResults,
     streamGuestSearch: apiMocks.streamGuestSearch,
     streamSearch: apiMocks.streamSearch,
-    updatePreferences: apiMocks.updatePreferences,
   };
 });
 
@@ -303,7 +302,7 @@ describe("SearchPage restore lifecycle", () => {
       bible: "results",
       catechism: "retrieval_failed",
     });
-    expect(apiMocks.updatePreferences).not.toHaveBeenCalled();
+    expect(appMocks.saveSearchDefault).not.toHaveBeenCalled();
   });
 
   it.each([
@@ -346,7 +345,7 @@ describe("SearchPage restore lifecycle", () => {
     expect(screen.getByTestId("search-results").dataset.submittedQuota).toBe("10");
     expect(screen.getByTestId("search-results").dataset.deliveryOutcome).toBe("minimum_floor");
     expect(screen.getByTestId("bottom-bar").dataset.collections).toBe("bible");
-    expect(apiMocks.updatePreferences).not.toHaveBeenCalled();
+    expect(appMocks.saveSearchDefault).not.toHaveBeenCalled();
   });
 
   it("marks an older focused search as reason-unknown without changing the current draft", async () => {
@@ -362,7 +361,7 @@ describe("SearchPage restore lifecycle", () => {
     expect(await screen.findByText("Older focused search")).toBeTruthy();
     expect(screen.getByTestId("search-results").dataset.historicalOutcomeUnknown).toBe("true");
     expect(screen.getByTestId("search-results").dataset.reportedCount).toBe("1");
-    expect(apiMocks.updatePreferences).not.toHaveBeenCalled();
+    expect(appMocks.saveSearchDefault).not.toHaveBeenCalled();
   });
 
   it("reports a collection change without query text", () => {
@@ -383,12 +382,12 @@ describe("SearchPage restore lifecycle", () => {
   it("keeps immediate preference writes active after Strict Mode effect replay", async () => {
     testState.params = "";
     render(<StrictMode><SearchPage /></StrictMode>);
-    apiMocks.updatePreferences.mockClear();
+    appMocks.saveSearchDefault.mockClear();
 
     fireEvent.click(screen.getByText("Toggle Catechism source"));
 
-    await waitFor(() => expect(apiMocks.updatePreferences).toHaveBeenCalledOnce());
-    expect(apiMocks.updatePreferences.mock.calls[0][1]).toEqual(expect.objectContaining({
+    await waitFor(() => expect(appMocks.saveSearchDefault).toHaveBeenCalledOnce());
+    expect(appMocks.saveSearchDefault.mock.calls[0][0]).toEqual(expect.objectContaining({
       default_collections: ["bible", "catechism"],
     }));
   });
@@ -417,7 +416,7 @@ describe("SearchPage restore lifecycle", () => {
     expect(screen.getByTestId("bottom-bar").dataset.filterCollections).toBe("summa");
     expect(screen.getByTestId("bottom-bar").dataset.collections).toBe("bible");
     expect(screen.getByTestId("search-results").dataset.visibleCollections).toBe("summa");
-    expect(apiMocks.updatePreferences).not.toHaveBeenCalled();
+    expect(appMocks.saveSearchDefault).not.toHaveBeenCalled();
     expect(screen.getByText(/Hope is a theological virtue/)).toBeTruthy();
   });
 

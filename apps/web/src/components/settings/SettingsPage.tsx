@@ -97,16 +97,17 @@ export function SettingsPage() {
 
   const theme = preferences.theme ?? "dark";
 
-  /** Show the choice at once, without a round trip; the account save follows. */
+  /** Show the choice at once, without a round trip; the account save follows. Its
+   *  answer is not merged back: it can be older than a later choice, made here or on the
+   *  search page. */
   async function savePreference(patch: Pick<Partial<Preferences>, "theme" | "result_card_style">, errorMessage: string) {
     if (!token || !preferences) return;
-    setPreferences({ ...preferences, ...patch });
+    setPreferences((current) => current && { ...current, ...patch });
 
     setSaving(true);
     setSaveError(null);
     try {
-      const saved = await updatePreferences(token, patch);
-      setPreferences(saved);
+      await updatePreferences(token, patch);
     } catch {
       setSaveError(errorMessage);
     } finally {

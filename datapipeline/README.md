@@ -147,7 +147,9 @@ which transaction mode (port 6543) could leave held on a pooled connection.
   collection, unless `--no-switch`. It refuses a staged corpus that no longer matches the
   report's hash. It prints the remap's public counts for the publish log.
   `--retire-only --collection <name>` retires the documents an open `document` removal
-  entry names, with nothing staged.
+  entry names, with nothing staged. If its Qdrant step fails after the database step
+  committed, run the same command again, once
+  the first process has ended: it marks the remaining points not searchable.
 - `switch` moves the alias after `apply --no-switch`. Qdrant applies the move atomically.
 - `rollback` is the only rollback path (D11). Within the 14-day rollback window (it refuses
   after it, since step 13 may have deleted what it would restore) it undoes

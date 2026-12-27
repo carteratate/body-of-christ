@@ -9,7 +9,8 @@ then read these local files instead of hitting the network at ingest time
     cd datapipeline && python3 scripts/vendor_sources.py --collection medieval
     cd datapipeline && python3 scripts/vendor_sources.py --collection all
 
-Idempotent: skips a file that already exists unless --force is given.
+Idempotent: skips a file that already exists unless --force is given. A download that
+fails keeps the document's previous manifest entry, and the script then exits 1.
 `scripts/source_lock.py --verify` checks the files on disk against their locked hashes.
 """
 from __future__ import annotations
@@ -545,6 +546,9 @@ def _client() -> httpx.Client:
     return httpx.Client(timeout=30, follow_redirects=True, headers={"User-Agent": _UA})
 
 
+_failed: list[str] = []      # the URLs this run could not download; main() exits 1 on any
+
+
 def _fetch(client: httpx.Client, url: str) -> bytes | None:
     try:
         r = client.get(url)
@@ -552,7 +556,24 @@ def _fetch(client: httpx.Client, url: str) -> bytes | None:
         return r.content
     except httpx.HTTPError as exc:
         print(f"  WARNING: failed {url}: {exc}", file=sys.stderr)
+        _failed.append(url)
         return None
+
+
+def _previous_entries(coll_dir: str, name: str = "manifest.json") -> dict[str, dict]:
+    """The manifest's entries before this run, by file."""
+    path = os.path.join(coll_dir, name)
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return {e["file"]: e for e in json.load(f) if e.get("file")}
+
+
+def _keep_previous(manifest: list, previous: dict[str, dict], fname: str) -> None:
+    """After a failed download: the document's entry as it was (its old URL included, which
+    is where the file on disk came from), so a build does not lose the document."""
+    if fname in previous:
+        manifest.append(previous[fname])
 
 
 def _save(coll_dir: str, filename: str, data: bytes, force: bool) -> None:
@@ -568,7 +589,7 @@ def _save(coll_dir: str, filename: str, data: bytes, force: bool) -> None:
 def _fetch_or_skip(client: httpx.Client, url: str, coll_dir: str, fname: str,
                    force: bool) -> bool:
     """Download `url` to `fname` unless it is there already; False when the fetch failed,
-    so the caller leaves the file out of its manifest."""
+    so the caller keeps the file's previous manifest entry."""
     if os.path.exists(os.path.join(coll_dir, fname)) and not force:
         print(f"  skip (exists): {fname}")
         return True
@@ -593,11 +614,13 @@ def _unique_slugs(documents: list[tuple]) -> list[str]:
 def vendor_medieval(force: bool) -> None:
     d = os.path.join(_SOURCES, "medieval")
     os.makedirs(d, exist_ok=True)
+    previous = _previous_entries(d)
     manifest = []
     with _client() as client:
         for w in MEDIEVAL:
             fname = _slug(w["title"]) + ".xml"
             if not _fetch_or_skip(client, w["url"], d, fname, force):
+                _keep_previous(manifest, previous, fname)
                 continue
             manifest.append({**w, "file": fname})
     _write_manifest(d, manifest)
@@ -606,13 +629,7 @@ def vendor_medieval(force: bool) -> None:
 def vendor_church_fathers(force: bool) -> None:
     d = os.path.join(_SOURCES, "church-fathers")
     os.makedirs(d, exist_ok=True)
-    manifest_path = os.path.join(d, "manifest.json")
-    previous = {}
-    if os.path.exists(manifest_path):
-        previous = {
-            entry.get("file"): entry
-            for entry in json.load(open(manifest_path, encoding="utf-8"))
-        }
+    previous = _previous_entries(d)
     manifest = []
     with _client() as client:
         for work in CHURCH_FATHERS:
@@ -622,6 +639,7 @@ def vendor_church_fathers(force: bool) -> None:
                     and source_unchanged):
                 data = _fetch(client, work["url"])
                 if data is None:
+                    _keep_previous(manifest, previous, fname)
                     continue
                 _save(d, fname, data, force or not source_unchanged)
                 time.sleep(_DELAY)
@@ -682,11 +700,13 @@ def _papal_file_name(slug: str, url: str) -> str:
 def _vendor_papal(collection: str, documents: list[tuple], force: bool) -> None:
     d = os.path.join(_SOURCES, collection)
     os.makedirs(d, exist_ok=True)
+    previous = _previous_entries(d)
     manifest = []
     with _client() as client:
         for (title, author, year, url), slug in zip(documents, _unique_slugs(documents)):
             fname = _papal_file_name(slug, url)
             if not _fetch_or_skip(client, url, d, fname, force):
+                _keep_previous(manifest, previous, fname)
                 continue
             manifest.append(_papal_entry(d, title, author, year, url, slug, fname))
     _write_manifest(d, manifest)
@@ -940,11 +960,13 @@ ROMAN_CURIA = [
 def vendor_roman_curia(force: bool) -> None:
     d = os.path.join(_SOURCES, "roman-curia")
     os.makedirs(d, exist_ok=True)
+    previous = _previous_entries(d)
     manifest = []
     with _client() as client:
         for (title, issuer, year, genre, url), slug in zip(ROMAN_CURIA, _unique_slugs(ROMAN_CURIA)):
             fname = slug + ".html"
             if not _fetch_or_skip(client, url, d, fname, force):
+                _keep_previous(manifest, previous, fname)
                 continue
             manifest.append({"title": title, "author": issuer, "year": year, "genre": genre,
                              "url": url, "slug": slug, "file": fname})
@@ -1077,11 +1099,13 @@ def _vatican_ii_pages(title: str, url: str) -> list[tuple[str, str]]:
 def vendor_councils(force: bool) -> None:
     d = os.path.join(_SOURCES, "councils")
     os.makedirs(d, exist_ok=True)
+    previous = _previous_entries(d)
     manifest = []
     with _client() as client:
         for n, (title, year, url) in enumerate(COUNCILS, start=1):
             fname = f"ecum-{n:02d}-{_slug(title)}.html"
             if not _fetch_or_skip(client, url, d, fname, force):
+                _keep_previous(manifest, previous, fname)
                 continue
             manifest.append({"council": title, "document": title, "year": year,
                              "council_number": n, "group": "ecumenical-1-20",
@@ -1107,6 +1131,7 @@ def vendor_councils(force: bool) -> None:
             else:
                 data = _fetch(client, url)
                 if data is None:
+                    _keep_previous(manifest, previous, fname)
                     continue
                 _save(d, fname, data, force)
                 time.sleep(_DELAY)
@@ -1140,13 +1165,16 @@ def _discover_canon_pages(index_html: bytes) -> list[str]:
 def vendor_canon_law(force: bool) -> None:
     d = os.path.join(_SOURCES, "canon-law")
     os.makedirs(d, exist_ok=True)
+    previous = _previous_entries(d, "pages.json")
     manifest = []
     with _client() as client:
-        index = _fetch(client, _CANON_INDEX)
-        if index is None:
+        # Without --force a saved index is the one read, so the page list and the recorded
+        # hash are always of the same index.
+        if not _fetch_or_skip(client, _CANON_INDEX, d, "cic_index_en.html", force):
             print("  ABORT: could not fetch canon-law index", file=sys.stderr)
             return
-        _save(d, "cic_index_en.html", index, force)
+        with open(os.path.join(d, "cic_index_en.html"), "rb") as f:
+            index = f.read()
         # Listed so its hash is recorded too. It is the page every other entry is
         # discovered FROM, so silent drift here changes which canons get vendored at all.
         # `parsed: False` marks it as provenance rather than content — `canon_law.py`
@@ -1157,10 +1185,10 @@ def vendor_canon_law(force: bool) -> None:
         # which dedup keyed on the url keeps but which map to a single filename.
         distinct = len({u.rsplit("/", 1)[-1] for u in pages})
         print(f"  discovered {distinct} canon pages ({len(pages)} links)")
-        time.sleep(_DELAY)
         for url in pages:
             fname = url.rsplit("/", 1)[-1]
             if not _fetch_or_skip(client, url, d, fname, force):
+                _keep_previous(manifest, previous, fname)
                 continue
             manifest.append({"url": url, "file": fname})
         _vendor_canon_overrides(client, d, force)
@@ -1252,6 +1280,10 @@ def main() -> None:
     for c in targets:
         print(f"== {c} ==")
         VENDORS[c](a.force)
+    if _failed:
+        print(f"FAILED: {len(_failed)} downloads. Files and manifest entries that were "
+              "there before this run were kept:", *_failed, sep="\n  ", file=sys.stderr)
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
