@@ -820,5 +820,370 @@
   "find": "No&moj",
   "replace": "Νόμος",
   "why": "Greek typed in a font's code; set as the print has it"
+ },
+ {
+  "passage": "0634",
+  "find": "reag",
+  "replace": "reap",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0155",
+  "find": "discoverd",
+  "replace": "discovered",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0172",
+  "find": "enunch",
+  "replace": "eunuch",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0188",
+  "find": "scuorge",
+  "replace": "scourge",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0230",
+  "find": "tne",
+  "replace": "the",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0240",
+  "find": "sojouners",
+  "replace": "sojourners",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0242",
+  "find": "condems",
+  "replace": "condemns",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0244",
+  "find": "trangression",
+  "replace": "transgression",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0245",
+  "find": "incontient",
+  "replace": "incontinent",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0305",
+  "find": "physican",
+  "replace": "physician",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0444",
+  "find": "physican",
+  "replace": "physician",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0325",
+  "find": "our members ars",
+  "replace": "our members are",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0455",
+  "find": "supersition",
+  "replace": "superstition",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0458",
+  "find": "certaintly",
+  "replace": "certainly",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0486",
+  "find": "philosphy",
+  "replace": "philosophy",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0510",
+  "find": "acknowleged the",
+  "replace": "acknowledged the",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0510",
+  "find": "acknowleged not",
+  "replace": "acknowledged not",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0512",
+  "find": "trangression",
+  "replace": "transgression",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0546",
+  "find": "witholds",
+  "replace": "withholds",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0565",
+  "find": "intelligibe",
+  "replace": "intelligible",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0582",
+  "find": "superflous",
+  "replace": "superfluous",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0594",
+  "find": "heavenlg",
+  "replace": "heavenly",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0610",
+  "find": "circumscised",
+  "replace": "circumcised",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0627",
+  "find": "arrangment",
+  "replace": "arrangement",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0546",
+  "find": "you. saith",
+  "replace": "you, saith",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0089",
+  "find": "what what ",
+  "replace": "what ",
+  "why": "the printer doubled the word"
+ },
+ {
+  "passage": "0189",
+  "find": "t he really is is ",
+  "replace": "t he really is ",
+  "why": "the printer doubled the word"
+ },
+ {
+  "passage": "0195",
+  "find": "the the ",
+  "replace": "the ",
+  "why": "the printer doubled the word"
+ },
+ {
+  "passage": "0197",
+  "find": "and and ",
+  "replace": "and ",
+  "why": "the printer doubled the word"
+ },
+ {
+  "passage": "0281",
+  "find": "her her ",
+  "replace": "her ",
+  "why": "the printer doubled the word"
+ },
+ {
+  "passage": "0285",
+  "find": "of of ",
+  "replace": "of ",
+  "why": "the printer doubled the word"
+ },
+ {
+  "passage": "0616",
+  "find": "in in ",
+  "replace": "in ",
+  "why": "the printer doubled the word"
+ },
+ {
+  "passage": "0271",
+  "find": "deled",
+  "replace": "cieled",
+  "why": "the print reads so"
+ },
+ {
+  "passage": "0279",
+  "find": "Jezreeli-tess",
+  "replace": "Jezreelitess",
+  "why": "the print reads so"
+ },
+ {
+  "passage": "0383",
+  "find": "har-rassed",
+  "replace": "harassed",
+  "why": "the print reads so"
+ },
+ {
+  "passage": "0168",
+  "find": "Thou 0 Lord",
+  "replace": "Thou O Lord",
+  "why": "the print reads so"
+ },
+ {
+  "passage": "0170",
+  "find": "adversary:beware",
+  "replace": "adversary: beware",
+  "why": "the print reads so"
+ },
+ {
+  "passage": "0181",
+  "find": "you. the",
+  "replace": "you, the",
+  "why": "the print reads so"
+ },
+ {
+  "passage": "0216",
+  "find": "on. the",
+  "replace": "on the",
+  "why": "the print reads so"
+ },
+ {
+  "passage": "0218",
+  "find": "21th",
+  "replace": "21st",
+  "why": "the print reads so"
+ },
+ {
+  "passage": "0268",
+  "find": "acts., and",
+  "replace": "acts, and",
+  "why": "the print reads so"
+ },
+ {
+  "passage": "0327",
+  "find": "lust;, ",
+  "replace": "lust, ",
+  "why": "the print reads so"
+ },
+ {
+  "passage": "0396",
+  "find": "liver. and",
+  "replace": "liver, and",
+  "why": "the print reads so"
+ },
+ {
+  "passage": "0509",
+  "find": "heart., and",
+  "replace": "heart, and",
+  "why": "the print reads so"
+ },
+ {
+  "passage": "0582",
+  "find": "to. me",
+  "replace": "to me",
+  "why": "the print reads so"
+ },
+ {
+  "passage": "0586",
+  "find": "thee,for",
+  "replace": "thee, for",
+  "why": "the print reads so"
+ },
+ {
+  "passage": "0602",
+  "find": "free. is",
+  "replace": "free, is",
+  "why": "the print reads so"
+ },
+ {
+  "passage": "0039",
+  "find": "u#lh",
+  "replace": "ὕλη",
+  "why": "the transcription's Greek in a symbol font; the print has ὕλη"
+ },
+ {
+  "passage": "0576",
+  "find": "shall be cut\n\noff",
+  "replace": "shall be cut off",
+  "why": "one paragraph on the print"
+ },
+ {
+  "passage": "0272",
+  "find": "who sees not\n\nHis works",
+  "replace": "who sees not His works",
+  "why": "one paragraph on the print; the transcription breaks it at the page"
+ },
+ {
+  "passage": "0381",
+  "find": "the glory of\n\nGod. And",
+  "replace": "the glory of God. And",
+  "why": "one paragraph on the print; the transcription breaks it at the page"
+ },
+ {
+  "passage": "0553",
+  "find": "assembly of the\n\nGentiles",
+  "replace": "assembly of the Gentiles",
+  "why": "one paragraph on the print; the transcription breaks it at the page"
+ },
+ {
+  "passage": "0298",
+  "continues": true,
+  "why": "one paragraph on the print; the transcription breaks it at the page"
+ },
+ {
+  "passage": "0296",
+  "find": "pass it in* their",
+  "replace": "pass it in their",
+  "why": "the transcription's note mark"
+ },
+ {
+  "passage": "0268",
+  "find": "love you as a father,\n\n",
+  "replace": "love you as a father.\n\n",
+  "why": "the letter ends here"
+ },
+ {
+  "passage": "0253",
+  "find": "ruinous, \"one who",
+  "replace": "ruinous, one who",
+  "why": "the transcription's stray mark; the print has none"
+ },
+ {
+  "passage": "0564",
+  "find": "was cast. \"Wherefore",
+  "replace": "was cast. Wherefore",
+  "why": "the transcription's stray mark; the print has none"
+ },
+ {
+  "passage": "0295",
+  "find": "Who is ' truly",
+  "replace": "Who is truly",
+  "why": "the print reads so"
+ },
+ {
+  "passage": "0398",
+  "find": "for ever, Farewell",
+  "replace": "for ever. Farewell",
+  "why": "the print reads so"
+ },
+ {
+  "passage": "0398",
+  "find": "for I love you,\n\n",
+  "replace": "for I love you.\n\n",
+  "why": "the print reads so"
+ },
+ {
+  "passage": "0441",
+  "find": "He .professed",
+  "replace": "He professed",
+  "why": "the print reads so"
  }
 ]

@@ -106,6 +106,8 @@ def _fact_as_is(show: str, kind: str | None, *texts: str) -> dict[str, tuple[Not
 PASSAGE_NOTES: dict[str, Note | None] = {
     # 5.6b: Campion's Tenth Reason, one sentence of which Rickaby paraphrased.
     **_as_is("card", "wording", "The translator paraphrases one sentence of this chapter."),
+    # 5.6a: Ambrose's Letter XXIII (Quasten III).
+    **_as_is("card", "authorship", "This letter is thought not to be Ambrose's."),
     "Abridged in Schroeder (1937).": ABRIDGED,
     "Summarised by Schroeder (1937); not the full text of this canon.": SUMMARY,
     "Extract, in R. J. Deferrari's translation of Denzinger, The Sources of Catholic Dogma "
@@ -358,6 +360,8 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     **_fact_as_is("overview", None,
         "Where the Syriac is lost, in whole sermons or parts of them, the text comes from "
         "extracts in medieval Greek commentaries, some of which may not be Cyril's."),
+    # Ambrose's Letters (Library of the Fathers 45, 5.6a).
+    **_fact_as_is("overview", None, "Letter XXIII is thought not to be Ambrose's."),
     "Written by Hegemonius; Archelaus is the bishop who debates Mani in it.": (
         overview("Archelaus is the bishop who debates Mani in it."),),
     "This is Jerome's revision of the commentary: he replaced Victorinus's comments on the "

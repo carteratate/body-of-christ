@@ -3000,6 +3000,17 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/lettersofsambros45ambr/lettersofsambros45ambr_djvu.xml",
+  "sha256": "a613fda05bb12a148ed172c711d4f76c6c6a92a2f8375da5f273dd10d92dbbf6",
+  "bytes": 17683890,
+  "url": "https://archive.org/download/lettersofsambros45ambr/lettersofsambros45ambr_djvu.xml",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Ambrose's Letters, Library of the Fathers 45, 1881): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
   "sha256": "7a4d9bbd2b61f857138924d6a5e5651d826bca2e820c4d3151d4e19697691949",
   "bytes": 10299,
@@ -3279,6 +3290,105 @@
   "hashed_on": "2026-12-14",
   "role": "vendored-unregistered",
   "note": "a 5.6a scan (Salvian, On the Government of God, Sanford 1930): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ambrose-letters/ambrose_letters_01_letters01_10.htm",
+  "sha256": "c11fdced5bfd344881554f39ee19b17fe50ed8fa28336852dcbd8914ddf5ecee",
+  "bytes": 174451,
+  "url": "https://www.tertullian.org/fathers/ambrose_letters_01_letters01_10.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Ambrose's Letters (Library of the Fathers 45, 1881), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ambrose-letters/ambrose_letters_02_letters11_20.htm",
+  "sha256": "78f6b68b6416aa654e687ad934ccadddd4a3867bfba3a04212f91fa5f5f4d632",
+  "bytes": 184872,
+  "url": "https://www.tertullian.org/fathers/ambrose_letters_02_letters11_20.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Ambrose's Letters (Library of the Fathers 45, 1881), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ambrose-letters/ambrose_letters_03_letters21_30.htm",
+  "sha256": "a068eddd1524e9f6b4bb030ad8941dc98790894a988fef2d5ce514a9e03ad7da",
+  "bytes": 216834,
+  "url": "https://www.tertullian.org/fathers/ambrose_letters_03_letters21_30.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Ambrose's Letters (Library of the Fathers 45, 1881), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ambrose-letters/ambrose_letters_04_letters31_40.htm",
+  "sha256": "3fbb58209876efada290150a67d7df06884d2ff8c7577394efc06ce12d8d0063",
+  "bytes": 137685,
+  "url": "https://www.tertullian.org/fathers/ambrose_letters_04_letters31_40.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Ambrose's Letters (Library of the Fathers 45, 1881), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ambrose-letters/ambrose_letters_05_letters41_50.htm",
+  "sha256": "5d537a764d900eded1250aa88d4ed139d02a2a4fea0d756a5653f1cfd5ab26fd",
+  "bytes": 135757,
+  "url": "https://www.tertullian.org/fathers/ambrose_letters_05_letters41_50.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Ambrose's Letters (Library of the Fathers 45, 1881), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ambrose-letters/ambrose_letters_06_letters51_60.htm",
+  "sha256": "06cab8c0605b5835a2efaa4a0bd4af4727713a7eb516efa60057dc7ee06cbcab",
+  "bytes": 76968,
+  "url": "https://www.tertullian.org/fathers/ambrose_letters_06_letters51_60.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Ambrose's Letters (Library of the Fathers 45, 1881), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ambrose-letters/ambrose_letters_07_letters61_70.htm",
+  "sha256": "75f5129630529246e389545033bee475acef2858ee8c7606c2abeb85d87dd794",
+  "bytes": 161190,
+  "url": "https://www.tertullian.org/fathers/ambrose_letters_07_letters61_70.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Ambrose's Letters (Library of the Fathers 45, 1881), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ambrose-letters/ambrose_letters_08_letters71_80.htm",
+  "sha256": "99cd5afe5c67c959ad8cfeffabd7681094818a85f651855183f4b1781320d069",
+  "bytes": 99386,
+  "url": "https://www.tertullian.org/fathers/ambrose_letters_08_letters71_80.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Ambrose's Letters (Library of the Fathers 45, 1881), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-ambrose-letters/ambrose_letters_09_letters81_91.htm",
+  "sha256": "d36db0fb9055a63d1c480731eb45775b026f7879a9e9398824c93082deb4b7ce",
+  "bytes": 38674,
+  "url": "https://www.tertullian.org/fathers/ambrose_letters_09_letters81_91.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Ambrose's Letters (Library of the Fathers 45, 1881), public domain: the typed text (ocr/typed.py)"
  },
  {
   "collection": "church-fathers",

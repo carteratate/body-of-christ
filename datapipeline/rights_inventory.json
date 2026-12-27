@@ -3478,6 +3478,24 @@
   "planned_for": null
  },
  {
+  "work": "Letters (Library of the Fathers)",
+  "author": "Ambrose",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/lettersofsambros45ambr/",
+  "document_id": "927d7bf4-9309-5a68-907b-2581d4050b63",
+  "edition": "The Letters of S. Ambrose, Bishop of Milan, translated with notes and indices, A Library of Fathers of the Holy Catholic Church 45 (Oxford: James Parker & Co., 1881); Internet Archive scan lettersofsambros45ambr. Text from Roger Pearse's transcription (tertullian.org, public domain), checked against the scan",
+  "translator": "Anonymous; revised by H. Walford",
+  "first_published": 1881,
+  "source_url": "https://archive.org/details/lettersofsambros45ambr",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated anonymously; revised by H. Walford (1881)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "Morals on the Book of Job",
   "author": "Gregory the Great",
   "collection": "church-fathers",

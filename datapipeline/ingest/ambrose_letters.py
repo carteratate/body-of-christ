@@ -35,7 +35,6 @@ SOURCE = "church-fathers"
 SLUG = "letters"
 AUTHOR = "Ambrose"
 TITLE = "Letters (Library of the Fathers)"
-YEAR = 397
 
 # Held in NPNF2-10's selection.
 HELD = frozenset({17, 18, 20, 21, 22, 40, 41, 51, 57, 61, 62, 63})
@@ -75,6 +74,8 @@ OTHERS = {
     "LETTER ON THE CASE OF BONOSUS.":
         ("bonosus", "Letter on the Case of Bonosus (author unknown)", "Anonymous"),
 }
+# Quasten III (Spanish), Ambrose, p. 204: "la ep. 23 se considera no auténtica".
+NOTES = {"letter-23": "This letter is thought not to be Ambrose's."}
 # The heading of a letter Ambrose quotes in Letter XXXVII: his text, not the edition's.
 QUOTED_HEADING = "CALANUS TO ALEXANDER."
 _DATE = re.compile(r"\s*\[(?:before )?(?:A\. ?D\. ?)?\d{3}(?: or \d+)?(?: A\.D\.?)?\.?\]$")
@@ -93,7 +94,11 @@ class _Section:
 def tidy(text: str) -> str:
     """The transcription's spacing closed up and its dashes set as the print's."""
     text = re.sub(r"\s*-{2,}\s*", "—", text)
-    text = re.sub(r"\s+([,;:.?!])(?=\s|$)", r"\1", text)
+    text = re.sub(r"\s+([,;:.?!])(?=[\s'\"]|$)", r"\1", text)
+    text = re.sub(r"(?<=[a-z][,;:])(?=['\"][A-Z])", " ", text)
+    # A single mark set between spaces opens after a stop or another mark, and else closes.
+    text = re.sub(r"(?<=[,;:.?!'\"]) ' (?=\w)", " '", text)
+    text = re.sub(r"(?<=\w) ' (?=\w)", "' ", text)
     return re.sub(r"(?<=[a-z])- (?=[a-z])", "-", re.sub(r"\bS\.(?=[A-Z])", "S. ", text)).strip()
 
 
@@ -112,7 +117,10 @@ def sections(data: dict) -> list[_Section]:
         settings = p.get("settings") or [""] * len(paras)
         if not len(paras) == len(settings) == len(p["paragraph_pages"]):
             raise ValueError(f"{WORK} {p['id']}: a fix changed its paragraphs")
-        for para, setting, page in zip(paras, settings, p["paragraph_pages"]):
+        for k, (para, setting, page) in enumerate(zip(paras, settings, p["paragraph_pages"])):
+            if k == 0 and p.get("continues") and here is not None:
+                here.paragraphs[-1] += " " + tidy(para)
+                continue
             if setting.startswith("quote sm"):
                 continue                      # the edition's summary
             head = _DATE.sub("", para).strip()
@@ -153,17 +161,17 @@ def build_document(data: dict | None = None) -> Document:
         pieces = _pieces(section.paragraphs, ())
         for n, (anchor, (first, body)) in enumerate(
                 zip(piece_anchors(chapter_key, pieces), pieces), 1):
-            after = pieces[n][0] if n < len(pieces) else first
+            after = pieces[n][0] if n < len(pieces) else len(section.paragraphs) - 1
             opens = [int(x) for x in section.pages[first:after + 1]]
             passages.append(label_passage(Passage(
-                content=body, passage_author=section.author,
+                content=body, passage_author=section.author, note=NOTES.get(section.key),
                 reference=piece_reference(f"Letters, {section.label}", None, None, n, len(pieces)),
                 anchor=anchor, chapter_key=chapter_key, chapter_label=section.label,
                 position=len(passages), unit_label=None,
                 metadata={"pages": [str(x) for x in range(min(opens), max(opens) + 1)]}),
                 data["metadata"]["scan_id"]))
     return Document(
-        id=did, collection=SOURCE, title=TITLE, author=AUTHOR, year=YEAR,
+        id=did, collection=SOURCE, title=TITLE, author=AUTHOR, year=None,   # they span his episcopate
         metadata={"source": "The Library of the Fathers translation (Oxford, 1881), Roger "
                             "Pearse's transcription checked against the Internet Archive scan (1.2f)",
                   "source_key": source_key(), "source_file": f"{SCAN}/",

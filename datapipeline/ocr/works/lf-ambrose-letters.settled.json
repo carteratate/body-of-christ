@@ -2357,5 +2357,40 @@
   "ocr": "ray",
   "before": "not been wanting in",
   "why": "read in its sentence: a page heading, side note or number of the print, or a word this OCR garbles"
+ },
+ {
+  "passage": "0089",
+  "typed": "",
+  "ocr": "what",
+  "before": "either to rescind what",
+  "why": "the printer doubled the word"
+ },
+ {
+  "passage": "0197",
+  "typed": "",
+  "ocr": "and",
+  "before": "poor. Blind they are",
+  "why": "the printer doubled the word"
+ },
+ {
+  "passage": "0218",
+  "typed": "st",
+  "ocr": "th",
+  "before": "was on the 21",
+  "why": "the print has 21th; corrected"
+ },
+ {
+  "passage": "0279",
+  "typed": "Jezreelitess",
+  "ocr": "Jezreeli tess",
+  "before": "two wives, Ahinoam the",
+  "why": "the print divides the word at a line end"
+ },
+ {
+  "passage": "0281",
+  "typed": "",
+  "ocr": "her",
+  "before": "wife, being dead. On",
+  "why": "the printer doubled the word"
  }
 ]

@@ -384,6 +384,10 @@ for _div in ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.
     DOCUMENTS[f"church-fathers/npnf210/{_div}"] = {"certainty": "genuine",
                                                    "basis": R1_AMBROSE}
 DOCUMENTS["church-fathers/npnf210/iv.i"]["clavis"] = "CPL 144"
+# The Library of the Fathers' Letters (45, 1881), which does print Ep. 23: its passages say so.
+DOCUMENTS["church-fathers/lettersofsambros45ambr-letters"] = {
+    "certainty": "genuine", "notes": "Letter XXIII is thought not to be Ambrose's.",
+    "basis": f"{R1_AMBROSE}; Quasten III (Spanish), Ambrose, p. 204"}
 
 # ---------------------------------------------------------- 5.6a: Chrysostom, NPNF1-09
 

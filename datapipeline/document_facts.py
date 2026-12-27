@@ -519,6 +519,7 @@ FATHERS_GENRES = {
     _CF + "lausiachistoryof00palluoft-the-lausiac-history": "other",   # 5.6a
     _CF + "moralsonbookofj01greg-morals-on-the-book-of-job": "commentary",   # 5.6a
     _CF + "commentaryluke01cyriuoft-commentary-on-luke": "commentary",   # 5.6a
+    _CF + "lettersofsambros45ambr-letters": "letter",   # 5.6a
     **{_CF + f"fivetomesagainst47cyri-{k}": "treatise"
        for k in ("five-tomes-against-nestorius", "scholia-on-the-incarnation",
                  "that-christ-is-one", "against-diodore-and-theodore")},
