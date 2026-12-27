@@ -1,7 +1,6 @@
 """Tests for API key assignment and semaphore management."""
 from unittest.mock import MagicMock, patch
 
-
 from app.rag.api_keys import get_client, get_key_for, init_api_keys
 
 
@@ -40,6 +39,4 @@ def test_single_key_fallback_when_bcd_not_configured():
     """All keys use the same underlying API key when B/C/D env vars are absent."""
     with patch("app.rag.api_keys.settings", _mock_settings(key_a="sk-only")):
         init_api_keys()
-        client_b = get_client("B")
-        client_a = get_client("A")
-    assert client_b.api_key == client_a.api_key == "sk-only"
+        assert {get_client(letter).api_key for letter in "ABCD"} == {"sk-only"}

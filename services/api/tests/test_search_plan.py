@@ -69,3 +69,10 @@ def test_a_wrong_selection_is_reported_before_a_wrong_genre(
         resolve_search_plan(collections, quota, {"papal": {"genres": ["no-such-genre"]}})
 
     assert exc_info.value.code == expected_code
+
+
+@pytest.mark.parametrize("collections, quota, in_depth", [
+    (["bible"], 10, True), (["bible"], None, True), (["bible"], 3, False), (["bible", "papal"], None, False)])
+def test_only_a_focused_or_site_chosen_single_collection_is_searched_in_depth(collections, quota, in_depth):
+    """In depth means a HyDE passage for every Bible genre: paid work a mixed search must not do."""
+    assert resolve_search_plan(collections, quota).one_collection_in_depth is in_depth
