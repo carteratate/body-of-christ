@@ -22,7 +22,7 @@ from theoeval.rerankers.providers import ALL, FAST, NEW, PRO, TODAY, VOYAGE, Cal
 from theoeval.suites.partitions import holdout_ids
 from theoeval.suites.suite import load_suite
 
-pytestmark = pytest.mark.usefixtures("offline", "no_fsync")
+pytestmark = pytest.mark.usefixtures("offline")
 IDS = sorted(load_suite("fresh-30").case_ids)
 
 
