@@ -251,7 +251,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   );
   const compactReference = mobileCitation(collection, document_title, reference, author);
 
-  const { toast, showToast, dismissToast } = useToast();
+  const { toast, showToast } = useToast();
   const { bookmarkIds, setBookmarkForChunk } = useAppContext();
   const guestGate = useGuestGate();
 
@@ -547,7 +547,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
 
       {toast.visible && typeof document !== "undefined" &&
         ReactDOM.createPortal(
-          <Toast message={toast.message} type={toast.type} onDismiss={dismissToast} />,
+          <Toast message={toast.message} type={toast.type} />,
           document.body
         )}
     </div>

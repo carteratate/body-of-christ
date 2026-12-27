@@ -41,7 +41,7 @@ export function HistoryPage() {
   const [error, setError] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const [revealedId, setRevealedId] = useState<string | null>(null);
-  const { toast, showToast, dismissToast } = useToast();
+  const { toast, showToast } = useToast();
   const requestGeneration = useRef(0);
   const appliedQueryRef = useRef("");
   // The query whose results are on screen; null while none are.
@@ -300,7 +300,7 @@ export function HistoryPage() {
           </div>
         )}
       </div>
-      {toast.visible && <Toast message={toast.message} type={toast.type} onDismiss={dismissToast} />}
+      {toast.visible && <Toast message={toast.message} type={toast.type} />}
     </div>
   );
 }

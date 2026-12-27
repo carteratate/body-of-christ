@@ -25,7 +25,7 @@ export function BookmarksPage() {
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const requestRef = useRef(0);
-  const { toast, showToast, dismissToast } = useToast();
+  const { toast, showToast } = useToast();
 
   function fetchBookmarks() {
     if (!token) return;
@@ -163,7 +163,7 @@ export function BookmarksPage() {
           </div>
         )}
       </div>
-      {toast.visible && <Toast message={toast.message} type={toast.type} onDismiss={dismissToast} />}
+      {toast.visible && <Toast message={toast.message} type={toast.type} />}
     </div>
   );
 }
