@@ -3703,5 +3703,17 @@
   "find": "we act only on law and unmortified principles",
   "replace": "we act only on low and unmortified principles",
   "why": "p. 350: the print has the slip 'law' for 'low' (principles 'unmortified' and self-seeking). Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "‘ ways’",
+  "replace": "‘ways’",
+  "why": "p. 47: the space the OCR leaves inside a single quotation mark. Spacing only."
+ },
+ {
+  "passage": "0133",
+  "find": "‘ On purity of heart.’",
+  "replace": "‘On purity of heart.’",
+  "why": "p. 170: the space the OCR leaves inside a single quotation mark. Spacing only."
  }
 ]
