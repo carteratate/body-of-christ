@@ -5614,5 +5614,77 @@
   "find": "impassable",
   "replace": "unpassable",
   "why": "the page prints 'unpassable'; the transcription had 'impassable'"
+ },
+ {
+  "passage": "0013",
+  "find": "praise the and sing",
+  "replace": "praise the Lord, and sing",
+  "why": "the page prints 'praise the Lord, and sing'; the transcription had 'praise the and sing'"
+ },
+ {
+  "passage": "0322",
+  "find": "WHEN ANY ONE THE TONSURE",
+  "replace": "WHEN ANY ONE RECEIVES THE TONSURE",
+  "why": "the page prints 'WHEN ANY ONE RECEIVES THE TONSURE'; the transcription had 'WHEN ANY ONE THE TONSURE'"
+ },
+ {
+  "passage": "0389",
+  "find": "Bread strengthened man",
+  "replace": "Bread strengtheneth man",
+  "why": "the page prints 'Bread strengtheneth man'; the transcription had 'Bread strengthened man'"
+ },
+ {
+  "passage": "0368",
+  "find": "spake? \"No one",
+  "replace": "spake?----\"No one",
+  "why": "the page prints 'spake?----\"No one'; the transcription had 'spake? \"No one'"
+ },
+ {
+  "passage": "0365",
+  "find": "Every thing has been delivered to Me by My Father",
+  "replace": "Every thing hath been delivered to Me of My Father",
+  "why": "the page prints 'Every thing hath been delivered to Me of My Father'; the transcription had 'Every thing has been delivered to Me by My Father'"
+ },
+ {
+  "passage": "0391",
+  "find": "shall reward you.",
+  "replace": "shall reward thee.",
+  "why": "the page prints 'shall reward thee.'; the transcription had 'shall reward you.'"
+ },
+ {
+  "passage": "0411",
+  "find": "as Scripture says.",
+  "replace": "as Scripture saith.",
+  "why": "the page prints 'as Scripture saith.'; the transcription had 'as Scripture says.'"
+ },
+ {
+  "passage": "0417",
+  "find": "indebted to us",
+  "replace": "indebted unto us",
+  "why": "the page prints 'indebted unto us'; the transcription had 'indebted to us'"
+ },
+ {
+  "passage": "0432",
+  "find": "as he needs.",
+  "replace": "as he needeth.",
+  "why": "the page prints 'as he needeth.'; the transcription had 'as he needs.'"
+ },
+ {
+  "passage": "0442",
+  "find": "You, therefore ask",
+  "replace": "Do thou therefore ask",
+  "why": "the page prints 'Do thou therefore ask'; the transcription had 'You, therefore ask'"
+ },
+ {
+  "passage": "0443",
+  "find": "liars to You.",
+  "replace": "liars unto Thee.",
+  "why": "the page prints 'liars unto Thee.'; the transcription had 'liars to You.'"
+ },
+ {
+  "passage": "0440",
+  "find": "incline His car.",
+  "replace": "incline His ear.",
+  "why": "the page prints 'incline His ear.'; the transcription had 'incline His car.'"
  }
 ]
