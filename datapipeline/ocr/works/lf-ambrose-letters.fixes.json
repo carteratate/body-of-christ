@@ -1185,5 +1185,131 @@
   "find": "He .professed",
   "replace": "He professed",
   "why": "the print reads so"
+ },
+ {
+  "passage": "0001",
+  "find": "am present, with",
+  "replace": "am present with",
+  "why": "the print reads so (page image)"
+ },
+ {
+  "passage": "0007",
+  "find": "them with, the",
+  "replace": "them with the",
+  "why": "the print reads so (page image)"
+ },
+ {
+  "passage": "0024",
+  "find": "regards me: I",
+  "replace": "regards me; I",
+  "why": "the print reads so (page image)"
+ },
+ {
+  "passage": "0027",
+  "find": "us than, to",
+  "replace": "us than to",
+  "why": "the print reads so (page image)"
+ },
+ {
+  "passage": "0028",
+  "find": "which, she",
+  "replace": "which she",
+  "why": "the print reads so (page image)"
+ },
+ {
+  "passage": "0148",
+  "find": "he replied. Nor",
+  "replace": "he replied, Nor",
+  "why": "the print reads so (page image)"
+ },
+ {
+  "passage": "0245",
+  "find": "our God, But",
+  "replace": "our God. But",
+  "why": "the print reads so (page image)"
+ },
+ {
+  "passage": "0263",
+  "find": "from, the",
+  "replace": "from the",
+  "why": "the print reads so (page image)"
+ },
+ {
+  "passage": "0268",
+  "find": "Farewell; love",
+  "replace": "Farewell: love",
+  "why": "the print reads so (page image)"
+ },
+ {
+  "passage": "0274",
+  "find": "as Almighty, is",
+  "replace": "as Almighty is",
+  "why": "the print reads so (page image)"
+ },
+ {
+  "passage": "0382",
+  "find": "creeping-things",
+  "replace": "creeping things",
+  "why": "the print reads so (page image)"
+ },
+ {
+  "passage": "0398",
+  "find": "pleasures of the senses,",
+  "replace": "pleasures of the senses.",
+  "why": "the print reads so (page image)"
+ },
+ {
+  "passage": "0432",
+  "find": "confess it: but",
+  "replace": "confess it; but",
+  "why": "the print reads so (page image)"
+ },
+ {
+  "passage": "0433",
+  "find": "my acts, And",
+  "replace": "my acts. And",
+  "why": "the print reads so (page image)"
+ },
+ {
+  "passage": "0478",
+  "find": "am I in, the",
+  "replace": "am I in the",
+  "why": "the print reads so (page image)"
+ },
+ {
+  "passage": "0527",
+  "find": "consider. He",
+  "replace": "consider, He",
+  "why": "the print reads so (page image)"
+ },
+ {
+  "passage": "0529",
+  "find": "an Angel, stood",
+  "replace": "an Angel stood",
+  "why": "the print reads so (page image)"
+ },
+ {
+  "passage": "0547",
+  "find": "equal, beauty",
+  "replace": "equal beauty",
+  "why": "the print reads so (page image)"
+ },
+ {
+  "passage": "0569",
+  "find": "let him, deny",
+  "replace": "let him deny",
+  "why": "the print reads so (page image)"
+ },
+ {
+  "passage": "0584",
+  "find": "who say, Since",
+  "replace": "who say, 'Since",
+  "why": "the print reads so (page image)"
+ },
+ {
+  "passage": "0061",
+  "find": "is greater.' Ambrose, Bishop,",
+  "replace": "is greater.'\n\nAmbrose, Bishop,",
+  "why": "two paragraphs on the print"
  }
 ]

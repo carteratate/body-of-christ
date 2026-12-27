@@ -1464,6 +1464,14 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Dating (rule A, Quasten): from late 430, year 430, Quasten II (Spanish), pp. 133–134.
   - Provisional, for Carter: the fragments from Greek catenae are kept, with a note that some may not be Cyril's. No person has checked the sample; the gate reads `pending`.
   - At merge: `pearse-cyril-luke/` and the two Toronto scans are already in the shared `sources/church-fathers/`, where the lock names them.
+- **As built, Ambrose, the *Letters* (27 Dec 2026, stacked on Cyril's *S. Luke*, held for a later batch):**
+  - Edition (the sweep's section 5; a new rights row, cleared as `pd-us-pre-1931`): *The Letters of S. Ambrose, Bishop of Milan*, "translated, with notes and indices", A Library of Fathers of the Holy Catholic Church 45 (Oxford: James Parker, 1881), pp. 1–478, translated by an unnamed "friend" of Pusey's and revised by H. Walford (its Notice). One document (`927d7bf4-9309-5a68-907b-2581d4050b63`, 247 passages, 0.65 million characters, genre `letter`), a section per letter ("Letter XCI, To Candidianus").
+  - One translation per work (Carter, 4 Dec 2026): the twelve letters, Symmachus's Memorial and the sermon against Auxentius that NPNF2-10's *Selections from the Letters* holds are left out here (`HELD`). So are Letters V and VI, which the edition prints in Latin only, and the edition's summaries, dates and address lines. Four pieces are not Ambrose's letters (Gratian's letter, the Proceedings of the Council of Aquileia, Pope Siricius's letter, the letter on Bonosus): their passages name who wrote them.
+  - Text: Roger Pearse's transcription (tertullian.org, `pearse-ambrose-letters/`), checked against the Internet Archive scan `lettersofsambros45ambr` (page = leaf − 23) under `ocr/typed.py` (OCR work `lf-ambrose-letters`), with a second scan of the printing to settle doubts. Plain misspellings of the 1881 printer are put right as tracked fixes ("physican", "enunch", words printed twice).
+  - Adapter `ingest/ambrose_letters.py`, in the church-fathers build; the build refuses letters missing or out of order. Registered by `scripts/scanned_books_registry.py ambrose_letters`.
+  - Dating: none; the letters span his episcopate (as in NPNF2-10). Quasten III (Spanish), p. 204, reports Letter XXIII as not authentic: its passages carry a note.
+  - Provisional, for Carter: only the letters not already live; the four pieces by others included. No person has checked the sample; the gate reads `pending`.
+  - At merge: `pearse-ambrose-letters/` and `lettersofsambros45ambr/` are already in the shared `sources/church-fathers/`, where the lock names them.
 - **Acceptance checks:**
   - Release report per PR with passage counts, no editorial passages (coverage test from 0.1a), author labels, and zero retirements of existing passages.
   - Storage projection (including the transient staging copy) and actual growth recorded against 5.2's total.
