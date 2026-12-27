@@ -67,6 +67,14 @@ describe("ChunkCard feedback", () => {
     expect(mocks.submitLabel).toHaveBeenNthCalledWith(2, "token", expect.any(String), "up", expect.any(String));
   });
 
+  it.each([[null, true], ["00000000-0000-0000-0000-000000000003", false]])("takes a label only for a saved search (%s)", async (searchId, disabled) => {
+    render(<ChunkCard result={RESULT} index={0} searchId={searchId} token="token" />);
+    await userEvent.click(screen.getByRole("button", { expanded: false }));
+    for (const name of ["Mark as relevant", "Mark as not relevant"]) {
+      expect((screen.getByRole("button", { name }) as HTMLButtonElement).disabled).toBe(disabled);
+    }
+  });
+
   it("provides themed descriptions for result actions without native title tooltips", async () => {
     render(
       <ChunkCard
