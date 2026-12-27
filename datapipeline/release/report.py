@@ -144,16 +144,23 @@ def load_registry(directory: str = REGISTRY_DIR) -> R.Registry:
         with open(path, encoding="utf-8") as f:
             return json.load(f)
 
-    supersedes = {}
-    for work in read("works.json", []):
-        for old in work.get("supersedes") or []:
-            supersedes[old] = work["document_id"]
-    return R.Registry(redirects=[r for r in read("redirects.json", []) if not r.get("closed_by")],
-                      removals=read("removals.json", []),
-                      supersedes=supersedes,
-                      kept_text={e["passage_id"]: e["reason"]
-                                 for e in read("kept_text.json", [])},
-                      enforce_redirects=os.path.exists(os.path.join(directory, "redirects.json")))
+    return remap_registry(works=read("works.json", []), redirects=read("redirects.json", []),
+                          removals=read("removals.json", []),
+                          kept_text=read("kept_text.json", []),
+                          enforce_redirects=os.path.exists(
+                              os.path.join(directory, "redirects.json")))
+
+
+def remap_registry(works: list[dict], redirects: list[dict], removals: list[dict],
+                   kept_text: list[dict], enforce_redirects: bool = True) -> R.Registry:
+    """0.1c's view of the registry's rows: open redirects, and the document that
+    supersedes each old one."""
+    return R.Registry(redirects=[r for r in redirects if not r.get("closed_by")],
+                      removals=removals,
+                      supersedes={old: w["document_id"] for w in works
+                                  for old in (w.get("supersedes") or [])},
+                      kept_text={e["passage_id"]: e["reason"] for e in kept_text},
+                      enforce_redirects=enforce_redirects)
 
 
 def read_jsonl(path: str) -> list[dict]:

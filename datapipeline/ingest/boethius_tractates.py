@@ -30,9 +30,9 @@ import sys
 from dataclasses import dataclass
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
+from identity import anchor as make_anchor  # noqa: E402
 from ingest.cyril_scans import _pieces  # noqa: E402
-from ingest.pieces import piece_reference  # noqa: E402
+from ingest.pieces import piece_anchors, piece_reference  # noqa: E402
 from model import Document, Passage  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
@@ -180,12 +180,8 @@ def build_document(t: Tractate, lines: list[str]) -> Document:
     for section in sections(t, lines):
         chapter_key = make_anchor(t.slug, section.key)
         pieces = _pieces(section.paras, ())
-        seen: dict[int, int] = {}
-        for k, (first, body) in enumerate(pieces, 1):
-            seen[first] = seen.get(first, 0) + 1
-            anchor = chapter_key if k == 1 else (
-                f"{chapter_key}{PIECE_MARK}p{first + 1}"
-                + (f"-{seen[first]}" if seen[first] > 1 else ""))
+        anchors = piece_anchors(chapter_key, pieces)
+        for k, (anchor, (_, body)) in enumerate(zip(anchors, pieces), 1):
             passages.append(Passage(
                 content=body, anchor=anchor, chapter_key=chapter_key,
                 chapter_label=section.label, position=len(passages), unit_label=None,

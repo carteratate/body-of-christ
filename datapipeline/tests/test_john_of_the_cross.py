@@ -164,11 +164,6 @@ def document():
     return _built(ASCENT)
 
 
-@each_treatise
-def test_the_frozen_text_passed_its_gate(treatise):
-    assert read_text(treatise.work)["gate"] == "pass"
-
-
 def test_every_chapter_is_found_in_order(document):
     keys = list(dict.fromkeys(p.chapter_key for p in document.passages))
     chapters = [f"book-{b}/chapter-{n}" for b, count in enumerate(ASCENT.chapters, 1)

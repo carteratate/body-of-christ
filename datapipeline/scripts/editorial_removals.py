@@ -32,6 +32,7 @@ call `generate` and `plan` for their own items' files.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import dataclasses
 import gzip
 import hashlib
@@ -644,6 +645,26 @@ def pin(reg: registry.WorkRegistry, document_id: str,
     return dataclasses.replace(reg, works=[
         {**w, "source_key": source_key} if w["document_id"] == document_id else w
         for w in reg.works])
+
+
+@contextlib.contextmanager
+def recorded_build(reg: registry.WorkRegistry):
+    """Build under `reg` inside the block; yields the editor's record (`editorial.recording`)."""
+    previous = registry.activate(reg)
+    try:
+        with editorial.recording() as log:
+            yield log
+    finally:
+        registry.activate(previous)
+
+
+def keep_dates(reg: registry.WorkRegistry, removals: list[dict], item: str) -> None:
+    """Give each of the item's entries that kept its ID the date `reg` first added it, so a
+    rerun changes only what it adds or closes."""
+    first_added = {e["id"]: e["added_on"] for e in reg.removals if e.get("added_by") == item}
+    for e in removals:
+        if e.get("added_by") == item and e["id"] in first_added:
+            e["added_on"] = first_added[e["id"]]
 
 
 def _entry_key(e: dict) -> tuple:

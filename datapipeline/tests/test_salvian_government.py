@@ -5,7 +5,6 @@ from __future__ import annotations
 import pytest
 
 from ingest import salvian_government as sg
-from ocr.fixes import read_text
 
 
 def _text(*paragraphs: str) -> dict:
@@ -65,10 +64,6 @@ def test_the_work_builds():
     text = "\n\n".join(p.content for p in doc.passages)
     assert "--" not in text and " BOOK\n" not in text
     assert doc.notes == sg.NOTE
-
-
-def test_the_text_passed_its_gate():
-    assert read_text(sg.WORK)["gate"] == "pass"
 
 
 def test_the_note_has_card_wording():

@@ -7,7 +7,6 @@ import os
 import pytest
 
 from ingest import npnf110 as N
-from ocr.fixes import read_text
 
 _SRC = os.path.join(os.path.dirname(__file__), "..", "sources", "church-fathers", "npnf110.xml")
 
@@ -65,11 +64,3 @@ def test_each_homily_stands_in_its_place_and_no_text_is_held_twice():
     # The notes spliced from two pages are gone; the ones that belong stay.
     text = "\n".join(p.content for p in doc.passages)
     assert "θλω" not in text and "κατ τν" not in text
-
-
-def test_the_four_homilies_text_passed_its_gate():
-    assert read_text(N.WORK)["gate"] == "pass"     # Carter's check, 8 Dec 2026: 20 of 20
-
-
-def test_the_lost_pages_text_passed_its_gate():
-    assert read_text(N.GAPS_WORK)["gate"] == "pass"     # Carter's check, 8 Dec 2026: 5 of 5

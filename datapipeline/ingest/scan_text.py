@@ -1,12 +1,21 @@
 """What the adapters of single scanned books share (corpus-cleanup 5.6c): reading a frozen
-OCR text's paragraphs, taking its note calls off, closing up its spacing, and packing a
-section into passages."""
+OCR text's paragraphs, taking its note calls off, closing up its spacing, packing a
+section into passages, and building the document."""
 from __future__ import annotations
 
 import re
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 
+from headings import EPIGRAPH, mark, paragraphs, with_headings
+from identity import anchor as make_anchor
 from ingest.common import split_display_passage
+from ingest.pieces import piece_anchors, piece_reference
+from ingest.thml_doc import _clip as clip_label
+from model import Document, Passage
+from normalize.text import clean_text
+from ocr.label import label_passage
+from registry import ANCHOR_SCHEME, resolve_document_id
 
 MAX_CHARS = 3500
 
@@ -187,3 +196,51 @@ def pack(paragraphs: list[str], heads: frozenset[str] = frozenset()) -> list[tup
     for first, text in out:
         pieces += [(first, t) for t in split_display_passage(text, MAX_CHARS)]
     return pieces
+
+
+def build_scan_document(sections: Iterable[Section], data: dict, *, source: str, scan: str,
+                        slug: str, title: str, author: str, year: int, source_line: str,
+                        source_key: str, genre: str, date_display: str | None = None,
+                        is_label: Callable[[Section, str, int], bool] = lambda *_: False,
+                        ) -> Document:
+    """The document of a book read into `sections` from the frozen text `data`. `is_label`
+    says whether a section's heading, given its text and level, repeats the chapter label
+    (H8)."""
+    did = resolve_document_id(source, source_key, (source, slug))
+    passages: list[Passage] = []
+    for section in sections:
+        chapter_key = make_anchor(slug, *section.key.split("/"))
+        heads = {clean_text(t).strip(): level for t, level in section.heads.items()}
+        pieces = pack(section.paragraphs, frozenset(section.heads))
+        anchors = piece_anchors(chapter_key, pieces)
+        label = clip_label(section.label)
+        for k, (anchor, (_, body)) in enumerate(zip(anchors, pieces), 1):
+            content = "\n\n".join(clean_text(q) for q in body.split("\n\n"))
+            marks = [mark(a, b, role=EPIGRAPH) if heads[content[a:b]] == EPIGRAPH
+                     else mark(a, b, level=heads[content[a:b]],
+                               chapter_title=is_label(section, content[a:b],
+                                                      heads[content[a:b]]))
+                     for a, b in paragraphs(content) if content[a:b] in heads]
+            passage = Passage(
+                content=content,
+                reference=piece_reference(f"{title}, {section.short}", None, None, k,
+                                          len(pieces)),
+                anchor=anchor, chapter_key=chapter_key, chapter_label=label,
+                position=len(passages), unit_label=None,
+                metadata=with_headings({"pages": section.pages}, marks))
+            passages.append(label_passage(passage, data["metadata"]["scan_id"]))
+    return Document(
+        id=did, collection=source, title=title, author=author, year=year,
+        metadata={"source": source_line, "source_key": source_key,
+                  # The scan lies in `sources/theologians/`, beside this source key's folder.
+                  "source_file": f"../theologians/{scan}/",
+                  "url": f"https://archive.org/details/{scan}",
+                  "genre": genre, "anchor_scheme": ANCHOR_SCHEME},
+        passages=passages, date_display=date_display)
+
+
+def traced_view(trace: list[tuple[Para, str, str]], passage_id: str) -> list[tuple[str, str]]:
+    """A checked passage as the build sets it, for the check page (1.2f): what an adapter's
+    `sections` made of its paragraphs."""
+    return [(clean_text(text), role) for para, text, role in trace
+            if para.from_passage(passage_id)]

@@ -44,7 +44,7 @@ if DATAPIPELINE not in sys.path:
 
 import registry  # noqa: E402
 import rights_inventory  # noqa: E402
-from ingest import church_fathers, editorial, npnf203, npnf211  # noqa: E402
+from ingest import church_fathers, npnf203, npnf211  # noqa: E402
 from scripts import editorial_removals as er  # noqa: E402
 
 ITEM = "5.6a"
@@ -925,15 +925,11 @@ def build(reg: registry.WorkRegistry):
     removals, so every letter is built (and gets a row) whatever rule A decides."""
     bare = dataclasses.replace(
         reg, removals=[e for e in reg.removals if e.get("added_by") != ITEM])
-    previous = registry.activate(bare)
-    try:
-        with editorial.recording() as log:
-            documents = [d for f in church_fathers.NPNF_WORKS for d in
-                         church_fathers.build_documents(os.path.join(church_fathers._SRC_DIR, f))
-                         # NPNF2-04's On the Incarnation is 1.8d's (`VOLUME_WORKS`).
-                         if not church_fathers.is_volume_work(d)]
-    finally:
-        registry.activate(previous)
+    with er.recorded_build(bare) as log:
+        documents = [d for f in church_fathers.NPNF_WORKS for d in
+                     church_fathers.build_documents(os.path.join(church_fathers._SRC_DIR, f))
+                     # NPNF2-04's On the Incarnation is 1.8d's (`VOLUME_WORKS`).
+                     if not church_fathers.is_volume_work(d)]
     return documents, log
 
 
@@ -1059,12 +1055,7 @@ def plan(reg: registry.WorkRegistry, today: str):
     for e in staged.removals:
         if e.get("added_by") == ITEM and e["scope"] == "class":
             e["id"] = counts.get((e["document_id"], e["span"]["rule"]), e["id"])
-    # An entry that keeps its ID keeps the date it was first added, so a rerun changes
-    # only what it adds or closes.
-    first_added = {e["id"]: e["added_on"] for e in reg.removals if e.get("added_by") == ITEM}
-    for e in staged.removals:
-        if e.get("added_by") == ITEM and e["id"] in first_added:
-            e["added_on"] = first_added[e["id"]]
+    er.keep_dates(reg, staged.removals, ITEM)
     staged = lifted(reg, staged, today)
     judgments(staged.works)
     problems += registry.validate(staged)

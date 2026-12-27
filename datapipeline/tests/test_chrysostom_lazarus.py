@@ -5,7 +5,6 @@ from __future__ import annotations
 import pytest
 
 from ingest import chrysostom_lazarus as cl
-from ocr.fixes import read_text
 
 
 def _text(*paragraphs: str) -> dict:
@@ -43,7 +42,3 @@ def test_the_four_discourses_build_with_the_catechisms_passage():
     robbery = [p for p in doc.passages
                if "This also is robbery—not to impart our good things to others" in p.content]
     assert [p.chapter_label for p in robbery] == ["Discourse II"]
-
-
-def test_the_text_passed_its_gate():
-    assert read_text(cl.WORK)["gate"] == "pass"

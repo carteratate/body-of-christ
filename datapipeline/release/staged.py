@@ -729,11 +729,6 @@ def _remap_registry(work_registry):
     """0.1c's view of a registry.WorkRegistry; None reads the tracked files."""
     if work_registry is None:
         return None
-    from release import remap as R
-
-    supersedes = {old: w["document_id"] for w in work_registry.works
-                  for old in (w.get("supersedes") or [])}
-    return R.Registry(redirects=[r for r in work_registry.redirects if not r.get("closed_by")],
-                      removals=work_registry.removals, supersedes=supersedes,
-                      kept_text={e["passage_id"]: e["reason"] for e in work_registry.kept_text},
-                      enforce_redirects=True)
+    return release_report.remap_registry(
+        works=work_registry.works, redirects=work_registry.redirects,
+        removals=work_registry.removals, kept_text=work_registry.kept_text)

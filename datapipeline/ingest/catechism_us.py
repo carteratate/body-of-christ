@@ -332,6 +332,14 @@ def match_gap(gap: Gap, paragraph_words: list[str] | None) -> GapMatch:
             later = [found[x].start for x in found if x > k]
             inserted.append((sum(h.start < min(later) for h in headings) if later else len(headings), item))
 
+    def promote(order: int, item: dict, start: int, end: int, **flags) -> None:
+        """An inserted heading found in the source after all, in tokens `start` to `end`."""
+        nonlocal inserted
+        headings.insert(order, HeadingMatch(item, start, end, True, **flags))
+        inserted.remove((order, item))
+        taken.update(range(start, end))
+        inserted = [(o + 1 if o > order else o, it) for o, it in inserted]
+
     # A heading the source prints cut short ("Consecrated virgins" for the US
     # "Consecrated virgins and widows"): a whole unmatched line that begins the heading
     # and holds at least half its words is that heading.
@@ -347,10 +355,7 @@ def match_gap(gap: Gap, paragraph_words: list[str] | None) -> GapMatch:
                 before = [h for h in headings if h.start < span[0]]
                 if len(before) != order:
                     continue            # out of order with the matched headings
-                headings.insert(order, HeadingMatch(item, span[0], span[-1] + 1, True))
-                inserted.remove((order, item))
-                taken.update(span)
-                inserted = [(o + 1 if o > order else o, it) for o, it in inserted]
+                promote(order, item, span[0], span[-1] + 1)
                 break
 
     # A heading the source glues onto the end of a line in mid-sentence: an inserted
@@ -362,10 +367,7 @@ def match_gap(gap: Gap, paragraph_words: list[str] | None) -> GapMatch:
         for i in range(len(stream) - len(target) + 1):
             j = i + len(target)
             if ends[j - 1] and stream[i:j] == target and not any(k in taken for k in range(i, j)):
-                headings.insert(order, HeadingMatch(item, i, j, True))
-                inserted.remove((order, item))
-                taken.update(range(i, j))
-                inserted = [(o + 1 if o > order else o, it) for o, it in inserted]
+                promote(order, item, i, j)
                 break
 
     # A structural title the source prints without its title, "SECTION TWO" alone
@@ -379,10 +381,7 @@ def match_gap(gap: Gap, paragraph_words: list[str] | None) -> GapMatch:
             span = [k for k, t in enumerate(toks) if t.line == li]
             if span and not any(k in taken for k in span) and \
                     [level_stream[k] for k in span] == target:
-                headings.insert(order, HeadingMatch(item, span[0], span[-1] + 1, True, title_missing=True))
-                inserted.remove((order, item))
-                taken.update(span)
-                inserted = [(o + 1 if o > order else o, it) for o, it in inserted]
+                promote(order, item, span[0], span[-1] + 1, title_missing=True)
                 break
 
     # The source's numbering before a heading the US site prints bare ("I. THE

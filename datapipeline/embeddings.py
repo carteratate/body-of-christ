@@ -1,9 +1,24 @@
-"""OpenAI embedding client — text-embedding-3-large at native 3072 dims (no dimensions arg)."""
+"""OpenAI embeddings: one call with its retries, and the enrichment stage's client, which
+asks for text-embedding-3-large at its native 3072 dims (no `dimensions` argument)."""
 from __future__ import annotations
 
 import asyncio
 
 import openai
+
+
+async def embed_texts(client: openai.AsyncOpenAI, texts: list[str], **request
+                      ) -> list[list[float]]:
+    """One vector for each text, in order; `request` holds the model and any dimensions."""
+    for attempt in range(3):
+        try:
+            resp = await client.embeddings.create(input=texts, **request)
+            return [r.embedding for r in sorted(resp.data, key=lambda r: r.index)]
+        except openai.RateLimitError:
+            if attempt == 2:
+                raise
+            await asyncio.sleep(2 ** (attempt + 1))
+    raise RuntimeError("unreachable")
 
 
 class EmbeddingClient:
@@ -15,12 +30,4 @@ class EmbeddingClient:
         await self._client.close()
 
     async def embed(self, texts: list[str]) -> list[list[float]]:
-        for attempt in range(3):
-            try:
-                resp = await self._client.embeddings.create(input=texts, model=self._model)
-                return [r.embedding for r in sorted(resp.data, key=lambda r: r.index)]
-            except openai.RateLimitError:
-                if attempt == 2:
-                    raise
-                await asyncio.sleep(2 ** (attempt + 1))
-        raise RuntimeError("unreachable")
+        return await embed_texts(self._client, texts, model=self._model)
