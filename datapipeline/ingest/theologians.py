@@ -1498,6 +1498,16 @@ def _text_chapters(units: list[_Unit], any_length: bool = False) -> list:
     return out
 
 
+def _plan_text(root, file: str, classify, loose: bool = True, any_length: bool = False) -> list:
+    """The chapters of a Gutenberg text cut by `classify` (`_cut`), which is not asked about
+    the paragraphs of its apparatus: they are dropped. `k` counts them all the same."""
+    paras = list(root[0])
+    apparatus = text_apparatus(file, [_text(p) for p in paras])
+    return _text_chapters(_cut(paras, lambda k, text, unit: "drop" if k in apparatus
+                               else classify(k, text, unit), file, loose=loose),
+                          any_length=any_length)
+
+
 # The Glories of Mary (Dunigan, 1852): the author's protest, petition, address to the
 # reader, introduction and prayer for a good death; Part I on the Salve Regina (ten
 # chapters, most in sections, then the saints' prayers); Part II's nine discourses on the
@@ -1636,13 +1646,9 @@ _LAWRENCE_UNIT = re.compile(rf"^({_ORDINAL}) (CONVERSATION|LETTER)\.$")
 
 
 def _lawrence_chapters(root):
-    paras = list(root[0])
-    apparatus = text_apparatus("pg13871.txt", [_text(p) for p in paras])
     state = {"book": None}
 
     def classify(k, text, unit):
-        if k in apparatus:
-            return "drop"
         if text in _LAWRENCE_PART:
             state["book"] = _LAWRENCE_PART[text]
             # The editor's gathering of the Letters names their book, a label only.
@@ -1657,7 +1663,7 @@ def _lawrence_chapters(root):
             return "text"                     # a letter's address ("To the Reverend--")
         return None
 
-    return _text_chapters(_cut(paras, classify, "pg13871.txt"))
+    return _plan_text(root, "pg13871.txt", classify)
 
 # --------------------------------------------------------------------------- Newman
 
@@ -1696,13 +1702,9 @@ _APOLOGIA_NOTE = re.compile(r"^NOTE ([A-G])\. ON PAGES? [\d-]+\.$")
 
 
 def _apologia_chapters(root):
-    paras = list(root[0])
-    apparatus = text_apparatus("pg22088.txt", [_text(p) for p in paras])
     state = {"names": None, "book": None}
 
     def classify(k, text, unit):
-        if k in apparatus:
-            return "drop"
         if text == "PREFACE.":
             return _Unit(None, "Preface")
         if text == "MY RELIGIOUS OPINIONS.":
@@ -1727,7 +1729,7 @@ def _apologia_chapters(root):
             return "text"
         return _numbered(text)
 
-    return _text_chapters(_cut(paras, classify, "pg22088.txt", loose=False))
+    return _plan_text(root, "pg22088.txt", classify, loose=False)
 
 
 # An Essay on the Development of Christian Doctrine (sixth edition, the 1878 revision):
@@ -1753,12 +1755,10 @@ _DEV_DROP = {"OCULI MEI DEFECERUNT IN SALUTARE TUUM.", "THE END.",
 
 
 def _development_chapters(root):
-    paras = list(root[0])
-    apparatus = text_apparatus("pg35110.txt", [_text(p) for p in paras])
     state = {"book": None, "chapter": None, "names": None}
 
     def classify(k, text, unit):
-        if k in apparatus or text in _DEV_DROP:
+        if text in _DEV_DROP:
             return "drop"
         if text in _DEV_UNITS:
             if text in ("INTRODUCTION.", "CONCLUSION."):
@@ -1785,7 +1785,7 @@ def _development_chapters(root):
             return "text"
         return _numbered(text)
 
-    return _text_chapters(_cut(paras, classify, "pg35110.txt", loose=False))
+    return _plan_text(root, "pg35110.txt", classify, loose=False)
 
 
 # Lectures on the History of the Turks in Their Relation to Europe (1854), the first work
@@ -1805,13 +1805,9 @@ _TURKS_SECTION = re.compile(r"^\d+\.?$")
 
 
 def _turks_chapters(root):
-    paras = list(root[0])
-    apparatus = text_apparatus("pg21859.txt", [_text(p) for p in paras])
     state = {"book": None, "lecture": False, "part": False}
 
     def classify(k, text, unit):
-        if k in apparatus:
-            return "drop"
         if text == "PREFATORY NOTICE.":
             return _Unit(None, "Prefatory Notice")
         if _TURKS_PART.match(text):
@@ -1836,7 +1832,7 @@ def _turks_chapters(root):
             return "subheading"
         return "text"
 
-    return _text_chapters(_cut(paras, classify, "pg21859.txt", loose=False))
+    return _plan_text(root, "pg21859.txt", classify, loose=False)
 
 
 # Paradoxes of Catholicism (1913; his preface, Easter 1913): Benson's two introductory sermons and his
@@ -1905,19 +1901,14 @@ _LOURDES_CHAPTER = re.compile(r"^([IVX]+)\.$")
 
 
 def _lourdes_chapters(root):
-    paras = list(root[0])
-    apparatus = text_apparatus("pg18729.txt", [_text(p) for p in paras])
-
     def classify(k, text, unit):
-        if k in apparatus:
-            return "drop"
         if text == "PREFACE.":
             return _Unit(None, "Preface")
         if m := _LOURDES_CHAPTER.match(text):
             return _Unit(None, m.group(1))
         return "text"
 
-    return _text_chapters(_cut(paras, classify, "pg18729.txt", loose=False))
+    return _plan_text(root, "pg18729.txt", classify, loose=False)
 
 
 # The Faith of Our Fathers (1876; the ninety-third edition, John Murphy, 1917): the four
@@ -2084,13 +2075,9 @@ GIBBONS_TABLE = ("Apostolic Church.         Catholic Church.          Protestant
 
 
 def _gibbons_chapters(root):
-    paras = list(root[0])
-    apparatus = text_apparatus("pg27435.txt", [_text(p) for p in paras])
     state = {"chapter": False}
 
     def classify(k, text, unit):
-        if k in apparatus:
-            return "drop"
         if text in _GIBBONS_UNITS:
             return _Unit(None, _GIBBONS_UNITS[text])
         if m := _GIBBONS_CHAPTER.match(text):
@@ -2107,7 +2094,7 @@ def _gibbons_chapters(root):
             return "subheading"
         return "text"
 
-    return _text_chapters(_cut(paras, classify, "pg27435.txt", loose=False))
+    return _plan_text(root, "pg27435.txt", classify, loose=False)
 
 
 # Moral Philosophy: Ethics, Deontology and Natural Law (Stonyhurst Philosophical Series;
@@ -2207,12 +2194,7 @@ _BELLOC_CHAPTER = re.compile(r"^(INTRODUCTION|[IVX]+) (.+)$")
 
 
 def _belloc_chapters(root):
-    paras = list(root[0])
-    apparatus = text_apparatus("pg8442.txt", [_text(p) for p in paras])
-
     def classify(k, text, unit):
-        if k in apparatus:
-            return "drop"
         if _caps(text) and (m := _BELLOC_CHAPTER.match(text)):
             number = "Introduction" if m.group(1) == "INTRODUCTION" else m.group(1)
             # A word opening a quotation keeps its capital (III's "“Fall”").
@@ -2223,7 +2205,7 @@ def _belloc_chapters(root):
             return "subheading"
         return "text"
 
-    return _text_chapters(_cut(paras, classify, "pg8442.txt", loose=False))
+    return _plan_text(root, "pg8442.txt", classify, loose=False)
 
 
 # Ten Reasons (Rationes Decem, 1581), in Joseph Rickaby's translation (his preface dated
@@ -2237,13 +2219,9 @@ _CAMPION_REASON = re.compile(rf"^({_ORDINAL}) REASON$")
 
 
 def _campion_chapters(root):
-    paras = list(root[0])
-    apparatus = text_apparatus("pg13133.txt", [_text(p) for p in paras])
     state = {"reason": False}
 
     def classify(k, text, unit):
-        if k in apparatus:
-            return "drop"
         if text == "PREFACE.":
             return _Unit(None, "Preface")
         if text == "CONCLUSION":
@@ -2257,7 +2235,7 @@ def _campion_chapters(root):
             return "title"
         return "text"
 
-    return _text_chapters(_cut(paras, classify, "pg13133.txt", loose=False))
+    return _plan_text(root, "pg13133.txt", classify, loose=False)
 
 
 # The Catholic Church and History (Macmillan, 1926; the Calvert Series, which Belloc
@@ -2281,12 +2259,7 @@ _HISTORY_ARGUMENTS = (
 
 
 def _history_chapters(root):
-    paras = list(root[0])
-    apparatus = text_apparatus("pg78085.txt", [_text(p) for p in paras])
-
     def classify(k, text, unit):
-        if k in apparatus:
-            return "drop"
         if text == "EDITOR’S PREFACE":
             return _Unit(None, "Editor’s Preface")
         if m := _HISTORY_CHAPTER.match(text):
@@ -2297,7 +2270,7 @@ def _history_chapters(root):
             return "minor"
         return "text"
 
-    return _text_chapters(_cut(paras, classify, "pg78085.txt", loose=False))
+    return _plan_text(root, "pg78085.txt", classify, loose=False)
 
 
 # The Abiding Presence of the Holy Ghost in the Soul (Newman Bookshop; imprimatur 21 March
@@ -2313,12 +2286,7 @@ _JARRETT_SIGNATURE = frozenset({"BEDE JARRETT, O. P.", "THE RECTORY OF OUR LADY 
 
 
 def _jarrett_chapters(root):
-    paras = list(root[0])
-    apparatus = text_apparatus("pg34855.txt", [_text(p) for p in paras])
-
     def classify(k, text, unit):
-        if k in apparatus:
-            return "drop"
         if text == "PREFACE":
             return _Unit(None, "Preface")
         if text in _JARRETT_SIGNATURE:
@@ -2327,7 +2295,7 @@ def _jarrett_chapters(root):
             return _Unit(None, _caps_title(text))
         return "text"
 
-    return _text_chapters(_cut(paras, classify, "pg34855.txt", loose=False))
+    return _plan_text(root, "pg34855.txt", classify, loose=False)
 
 
 # The Idea of a University (no title page in the file): the preface; the nine discourses
@@ -2351,13 +2319,9 @@ _IDEA_BOOKS = {"UNIVERSITY TEACHING.": "University Teaching",
 
 
 def _idea_chapters(root):
-    paras = list(root[0])
-    apparatus = text_apparatus("pg24526.txt", [_text(p) for p in paras])
     state = {"book": None, "names": None, "caption": False}
 
     def classify(k, text, unit):
-        if k in apparatus:
-            return "drop"
         if state["caption"]:
             state["caption"] = False
             return "subheading"
@@ -2383,7 +2347,7 @@ def _idea_chapters(root):
             return "text"
         return _numbered(text)
 
-    return _text_chapters(_cut(paras, classify, "pg24526.txt", loose=False))
+    return _plan_text(root, "pg24526.txt", classify, loose=False)
 
 
 # An Essay in Aid of a Grammar of Assent (Burns, Oates, 1874): Parts I and II, their
@@ -2395,13 +2359,9 @@ _GRAMMAR_SECTION = re.compile(r"^§ (\d+)\. (.+)$")
 
 
 def _grammar_chapters(root):
-    paras = list(root[0])
-    apparatus = text_apparatus("pg34022.txt", [_text(p) for p in paras])
     state = {"book": None, "chapter": None}
 
     def classify(k, text, unit):
-        if k in apparatus:
-            return "drop"
         if m := _GRAMMAR_PART.match(text):
             state["book"] = f"Part {m.group(1)}"
             return _Unit(state["book"], state["book"])
@@ -2415,7 +2375,7 @@ def _grammar_chapters(root):
             return _Unit(None, "Note")
         return _numbered(text)
 
-    return _text_chapters(_cut(paras, classify, "pg34022.txt", loose=False))
+    return _plan_text(root, "pg34022.txt", classify, loose=False)
 
 
 # --------------------------------------------------------------------------- Cloud, Hilton
@@ -2790,17 +2750,12 @@ _ST_FRANCIS_CHAPTER = re.compile(r"^Chapter ([IVX]+) (.+)$")
 
 
 def _st_francis_chapters(root):
-    paras = list(root[0])
-    apparatus = text_apparatus("pg63084.txt", [_text(p) for p in paras])
-
     def classify(k, text, unit):
-        if k in apparatus:
-            return "drop"
         if m := _ST_FRANCIS_CHAPTER.match(text):
             return _Unit(None, f"Chapter {m.group(1)}. {m.group(2)}")
         return "text"
 
-    return _text_chapters(_cut(paras, classify, "pg63084.txt"))
+    return _plan_text(root, "pg63084.txt", classify)
 
 
 # The Catholic Church and Conversion (Macmillan, 1926; the September 1927 printing): its
@@ -2862,13 +2817,9 @@ def _balmes_title(text: str) -> str:
 
 
 def _balmes_chapters(root):
-    paras = list(root[0])
-    apparatus = text_apparatus("pg50436.txt", [_text(p) for p in paras])
     state = {"book": None, "title": False}
 
     def classify(k, text, unit):
-        if k in apparatus:
-            return "drop"
         if k + 1 in _BALMES_FOREIGN or k + 1 in _BALMES_LATIN:
             return "text"                     # withheld by the editor (rule E), unmarked
         if text == "AUTHOR'S PREFACE.":
@@ -2892,7 +2843,7 @@ def _balmes_chapters(root):
             return "subheading"       # inside a note; not a letter's signature, in capitals
         return "text"
 
-    return _text_chapters(_cut(paras, classify, "pg50436.txt"))
+    return _plan_text(root, "pg50436.txt", classify)
 
 
 # Fundamental Philosophy (Filosofía fundamental, Barcelona, 1846), in Henry F. Brownson's
@@ -3342,12 +3293,8 @@ def _gerontius_run_on(div):
 
 def _gerontius_chapters(root):
     _gerontius_run_on(root[0])
-    paras = list(root[0])
-    apparatus = text_apparatus("pg48927.txt", [_text(p) for p in paras])
 
     def classify(k, text, unit):
-        if k in apparatus:
-            return "drop"
         if text == "THE DREAM OF GERONTIUS":
             return _Unit(None, "§ 1")             # the title leads the first section
         if m := _GERONTIUS_SECTION.match(text):
@@ -3356,7 +3303,7 @@ def _gerontius_chapters(root):
             return "subheading"                    # a speaker's name
         return "text"
 
-    return _text_chapters(_cut(paras, classify, "pg48927.txt"), any_length=True)
+    return _plan_text(root, "pg48927.txt", classify, any_length=True)
 # --------------------------------------------------------------------------- Tauler
 
 # John Tauler's sermons in Arthur Wollaston Hutton's The Inner Way (Methuen, 1901; the 1909
