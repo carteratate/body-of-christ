@@ -161,6 +161,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const guestTransferPromiseRef = useRef<Promise<boolean> | null>(null);
   const guestTransferAbortRef = useRef<AbortController | null>(null);
   const searchHistoryRequestGeneration = useRef(0);
+  // A page of history requested before a deletion can still hold the deleted search.
+  const deletedSearchIdsRef = useRef(new Set<string>());
   const userResourceGeneration = useRef(0);
   const sourcesRequestGeneration = useRef(0);
   const authUserIdRef = useRef<string | null>(null);
@@ -222,7 +224,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     try {
       const page = await getSearchHistoryPage(requestToken);
       if (generation !== searchHistoryRequestGeneration.current) return;
-      setSearches(page.searches);
+      setSearches(page.searches.filter((search) => !deletedSearchIdsRef.current.has(search.id)));
       setSearchHistoryCursor(page.next_cursor);
       setSearchHistoryLoadedAt(Date.now());
     } catch {
@@ -241,7 +243,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [loadSearchHistory, searchExperienceSlot, token]);
 
   const removeSearch = useCallback((id: string) => {
-    searchHistoryRequestGeneration.current += 1;
+    deletedSearchIdsRef.current.add(id);
     setSearches((prev) => prev.filter((s) => s.id !== id));
   }, []);
 

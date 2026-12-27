@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppShell, useAppContext } from "./AppShell";
 import { GuestClaimHttpError, type SearchHistoryPage } from "@/lib/api";
@@ -52,10 +52,15 @@ function historyPage(...ids: string[]): SearchHistoryPage {
   return { searches: ids.map((id) => ({ id })), next_cursor: null } as unknown as SearchHistoryPage;
 }
 
-let context: ReturnType<typeof useAppContext>;
 function Probe() {
-  context = useAppContext();
-  return <p>{`history: ${context.searches.map((search) => search.id).join(",")}`}</p>;
+  const { searches, searchHistoryLoadedAt, refreshSearches, removeSearch } = useAppContext();
+  return (
+    <>
+      <p>{`${searchHistoryLoadedAt ? "loaded" : "stale"}: ${searches.map((search) => search.id).join(",")}`}</p>
+      <button onClick={refreshSearches}>Refresh</button>
+      <button onClick={() => removeSearch("doomed")}>Delete</button>
+    </>
+  );
 }
 
 beforeEach(() => {
@@ -99,3 +104,19 @@ describe("a guest claim the API refuses", () => {
   });
 });
 
+describe("search history", () => {
+  it("keeps a reload that a deletion overtakes, without the deleted search", async () => {
+    state.getSearchHistoryPage.mockResolvedValueOnce(historyPage("old", "doomed"));
+    render(<AppShell><Probe /></AppShell>);
+    await screen.findByText("loaded: old,doomed");
+
+    let answer!: (page: SearchHistoryPage) => void;
+    state.getSearchHistoryPage.mockReturnValueOnce(new Promise((resolve) => { answer = resolve; }));
+    fireEvent.click(screen.getByText("Refresh"));
+    fireEvent.click(screen.getByText("Delete"));
+    expect(screen.getByText("stale: old")).toBeTruthy();
+    await act(async () => answer(historyPage("new", "old", "doomed")));
+
+    expect(screen.getByText("loaded: new,old")).toBeTruthy();
+  });
+});
