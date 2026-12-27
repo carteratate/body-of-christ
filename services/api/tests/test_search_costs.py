@@ -173,6 +173,7 @@ def test_production_reports_both_ranking_calls_only_when_it_makes_them():
     config = PIPELINES[pipeline._PRODUCTION_PIPELINE]
     two = pipeline._models_used(config, site_chooses=True)
     assert (two["rerank"], two["rerank_reasoning_effort"]) == ("gpt-6-luna", "none")
+    assert two["rerank_cohere"] == "rerank-v5.0-pro"
     assert (two["arrange"], two["arrange_reasoning_effort"]) == ("gpt-6.1-terra", "low")
     one = pipeline._models_used(config, site_chooses=False)
     assert one["rerank_reasoning_effort"] == "medium" and "arrange" not in one
@@ -312,7 +313,7 @@ class _SlowRunner:
 
     async def __call__(self, *_a, cost_tracker=None, **_kw):
         cost_tracker.record("hyde", "gpt-5.6-luna", input_tokens=10_000, output_tokens=0)
-        cost_tracker.record_cohere("rerank_cohere", 2)
+        cost_tracker.record_cohere("rerank_cohere", 56_000)
         self.started.set()
         await asyncio.sleep(3600)
 
@@ -337,7 +338,7 @@ async def test_client_leaving_during_ranking_records_what_was_spent(pool):
     assert row["outcome"] == "abandoned"
     assert row["completed"] is False
     assert row["delivered"] == 0
-    assert row["runner_cost"] == pytest.approx(10_000 * 0.20 / 1e6 + 2 * 0.0025)
+    assert row["runner_cost"] == pytest.approx(10_000 * 0.20 / 1e6 + 56_000 * 0.05 / 1e6)
 
 
 async def test_cancelled_mid_explanations_records_partial_explanation_cost(pool):

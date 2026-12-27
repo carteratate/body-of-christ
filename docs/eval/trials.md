@@ -270,7 +270,7 @@ buys anything, checks it after every search, and checks it fully at the end. If 
 repair happens meanwhile, it stops, and that session's searches are left out of every score
 and never reused. Don't publish while it runs.
 
-**What it costs.**
+**What it costs.** These figures are from before the switch to Rerank 5 (27 Dec 2026), which bills by the token, not by search units.
 
 | | Dollars |
 |---|---|

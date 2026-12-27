@@ -60,10 +60,9 @@ async def test_retrieve_vector_with_k_overrides_the_default_limit():
     assert set(limits) == {37}
 
 
-def test_hoisted_thresholds_default_to_their_previous_literals():
-    """Hoisting these into settings must not have changed any value."""
+def test_the_hoisted_guarantee_defaults_to_its_previous_literal():
+    """Hoisting this into settings must not have changed its value."""
     assert settings.guarantee_min_score == 0.25
-    assert settings.cohere_include_floor == 0.25
 
 
 def test_fts_ablation_holds_retrieval_depth_constant():
