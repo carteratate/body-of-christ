@@ -70,13 +70,6 @@
   "why": "read in its sentence: a page heading, side note or number of the print, or a word this OCR garbles"
  },
  {
-  "passage": "0021",
-  "typed": "20",
-  "ocr": "29",
-  "before": "men is seldom perfect.",
-  "why": "read in its sentence: a page heading, side note or number of the print, or a word this OCR garbles"
- },
- {
   "passage": "0022",
   "typed": "LETTER III",
   "ocr": "",
@@ -508,13 +501,6 @@
   "typed": "bone",
   "ocr": "",
   "before": "slaying of the jaw",
-  "why": "read in its sentence: a page heading, side note or number of the print, or a word this OCR garbles"
- },
- {
-  "passage": "0153",
-  "typed": "21",
-  "ocr": "bone 24",
-  "before": "",
   "why": "read in its sentence: a page heading, side note or number of the print, or a word this OCR garbles"
  },
  {
@@ -1492,13 +1478,6 @@
  },
  {
   "passage": "0403",
-  "typed": "10",
-  "ocr": "16",
-  "before": "",
-  "why": "read in its sentence: a page heading, side note or number of the print, or a word this OCR garbles"
- },
- {
-  "passage": "0403",
   "typed": "LETTER XLVI",
   "ocr": "",
   "before": "for I love you.",
@@ -1576,13 +1555,6 @@
  },
  {
   "passage": "0425",
-  "typed": "truths",
-  "ocr": "truth",
-  "before": "one who sought the",
-  "why": "read in its sentence: a page heading, side note or number of the print, or a word this OCR garbles"
- },
- {
-  "passage": "0425",
   "typed": "I",
   "ocr": "x",
   "before": "first words, How shall",
@@ -1607,13 +1579,6 @@
   "typed": "divinations",
   "ocr": "di vinations",
   "before": "not given itself to",
-  "why": "read in its sentence: a page heading, side note or number of the print, or a word this OCR garbles"
- },
- {
-  "passage": "0430",
-  "typed": "10",
-  "ocr": "16",
-  "before": "",
   "why": "read in its sentence: a page heading, side note or number of the print, or a word this OCR garbles"
  },
  {
@@ -1726,13 +1691,6 @@
   "typed": "",
   "ocr": "dar xi",
   "before": "though invited into the",
-  "why": "read in its sentence: a page heading, side note or number of the print, or a word this OCR garbles"
- },
- {
-  "passage": "0466",
-  "typed": "10",
-  "ocr": "16",
-  "before": "",
   "why": "read in its sentence: a page heading, side note or number of the print, or a word this OCR garbles"
  },
  {
@@ -2093,13 +2051,6 @@
   "why": "read in its sentence: a page heading, side note or number of the print, or a word this OCR garbles"
  },
  {
-  "passage": "0560",
-  "typed": "21",
-  "ocr": "24",
-  "before": "which is his adversary?",
-  "why": "read in its sentence: a page heading, side note or number of the print, or a word this OCR garbles"
- },
- {
   "passage": "0561",
   "typed": "and",
   "ocr": "unA",
@@ -2373,13 +2324,6 @@
   "why": "the printer doubled the word"
  },
  {
-  "passage": "0218",
-  "typed": "st",
-  "ocr": "th",
-  "before": "was on the 21",
-  "why": "the print has 21th; corrected"
- },
- {
   "passage": "0279",
   "typed": "Jezreelitess",
   "ocr": "Jezreeli tess",
@@ -2392,5 +2336,26 @@
   "ocr": "her",
   "before": "wife, being dead. On",
   "why": "the printer doubled the word"
+ },
+ {
+  "passage": "0051",
+  "typed": "",
+  "ocr": "COUNCIL",
+  "before": "the Power of God.'",
+  "why": "seen on the page image: a page heading"
+ },
+ {
+  "passage": "0153",
+  "typed": "",
+  "ocr": "bone",
+  "before": "",
+  "why": "seen on the page image: a side reference; the paragraph's number is 24"
+ },
+ {
+  "passage": "0218",
+  "typed": "24",
+  "ocr": "21",
+  "before": "moon was on the",
+  "why": "seen on the page image: 24th"
  }
 ]

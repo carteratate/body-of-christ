@@ -448,5 +448,17 @@
   "find": "have anyhow proved",
   "replace": "have any how proved",
   "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0028",
+  "find": "the Holy Spirit\" Well! say",
+  "replace": "the Holy Spirit.\" Well! say",
+  "why": "the scan prints the full stop"
+ },
+ {
+  "passage": "0029",
+  "find": "the Name of Christ' Are there",
+  "replace": "the Name of Christ.' Are there",
+  "why": "the scan prints the full stop"
  }
 ]

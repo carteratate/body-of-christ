@@ -1058,8 +1058,8 @@
  {
   "passage": "0218",
   "find": "21th",
-  "replace": "21st",
-  "why": "the print reads so"
+  "replace": "24th",
+  "why": "the print reads 24th"
  },
  {
   "passage": "0268",
@@ -1311,5 +1311,257 @@
   "find": "is greater.' Ambrose, Bishop,",
   "replace": "is greater.'\n\nAmbrose, Bishop,",
   "why": "two paragraphs on the print"
+ },
+ {
+  "passage": "0394",
+  "find": "where is thy sling",
+  "replace": "where is thy sting",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0146",
+  "find": "by whoso company",
+  "replace": "by whose company",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0425",
+  "find": "sought the truths that so",
+  "replace": "sought the truth, that so",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0288",
+  "find": "'primitives' means",
+  "replace": "'primitivus' means",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0026",
+  "find": "Thou shall lend",
+  "replace": "Thou shalt lend",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0029",
+  "find": "thou shall appoint",
+  "replace": "thou shalt appoint",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0141",
+  "find": "Thou shall not take",
+  "replace": "Thou shalt not take",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0576",
+  "find": "Thou shall keep",
+  "replace": "Thou shalt keep",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0588",
+  "find": "Thou shall not muzzle",
+  "replace": "Thou shalt not muzzle",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0021",
+  "find": "20. Yet if any",
+  "replace": "29. Yet if any",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0153",
+  "find": "21. And now he",
+  "replace": "24. And now he",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0263",
+  "find": "11. Wherefore let our",
+  "replace": "14. Wherefore let our",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0403",
+  "find": "10. First therefore He",
+  "replace": "16. First therefore He",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0430",
+  "find": "10. This little gift",
+  "replace": "16. This little gift",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0466",
+  "find": "10. But this history",
+  "replace": "16. But this history",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0560",
+  "find": "21. For this therefore",
+  "replace": "24. For this therefore",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0559",
+  "find": "2.2. Wherefore",
+  "replace": "22. Wherefore",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0466",
+  "find": "I. JAMES",
+  "replace": "1. JAMES",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0399",
+  "find": "1, Having",
+  "replace": "1. Having",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0220",
+  "find": "in-diction",
+  "replace": "indiction",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0220",
+  "find": "count-ing",
+  "replace": "counting",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0330",
+  "find": "pass-eth",
+  "replace": "passeth",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0380",
+  "find": "wicked-ness",
+  "replace": "wickedness",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0542",
+  "find": "shameless-ness",
+  "replace": "shamelessness",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0573",
+  "find": "out-ward man",
+  "replace": "outward man",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0621",
+  "find": "un-compounded cannot",
+  "replace": "uncompounded cannot",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0465",
+  "find": "them selves",
+  "replace": "themselves",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0575",
+  "find": "whom, his brethren",
+  "replace": "whom his brethren",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0632",
+  "find": "on the plea, that",
+  "replace": "on the plea that",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0327",
+  "find": "and, of wearing",
+  "replace": "and of wearing",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0583",
+  "find": "and, pardon",
+  "replace": "and pardon",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0008",
+  "find": "Scripture saith, If",
+  "replace": "Scripture saith If",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0543",
+  "find": "the thief s crime",
+  "replace": "the thief's crime",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0051",
+  "find": "Power of God'",
+  "replace": "Power of God.'",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0057",
+  "find": "which is good?",
+  "replace": "which is good.'",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0228",
+  "find": "replied,' I was",
+  "replace": "replied, 'I was",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0069",
+  "find": "Brescia, said:",
+  "replace": "Brescia, said;",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0221",
+  "find": "the first mouth",
+  "replace": "the first month",
+  "why": "a misprint of the print, put right: the sense is the first month"
+ },
+ {
+  "passage": "0173",
+  "find": "a layman, will dispute",
+  "replace": "a layman will dispute",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0016",
+  "find": "unlawful intercourse, And",
+  "replace": "unlawful intercourse. And",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0170",
+  "find": "no adversary: beware",
+  "replace": "no adversary beware",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0301",
+  "find": "are hallowed , also",
+  "replace": "are hallowed also",
+  "why": "the scan reads so; a slip of the transcription"
  }
 ]

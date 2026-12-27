@@ -472,5 +472,29 @@
   "find": "beomes",
   "replace": "becomes",
   "why": "a plain misspelling, put right"
+ },
+ {
+  "passage": "0006",
+  "find": "above have been confuted. For if one",
+  "replace": "above have been confuted.\n\nFor if one",
+  "why": "the scan begins a paragraph"
+ },
+ {
+  "passage": "0026",
+  "find": "in its lower parts. Let the moon",
+  "replace": "in its lower parts.\n\nLet the moon",
+  "why": "the scan begins a paragraph"
+ },
+ {
+  "passage": "0089",
+  "find": "His dying. -- the Watchers",
+  "replace": "His dying, -- the Watchers",
+  "why": "the scan prints a comma"
+ },
+ {
+  "passage": "0014",
+  "find": "called them ἀσώματα.\n\n* *",
+  "replace": "called them ἀσώματα\n\n* *",
+  "why": "the scan prints no stop: the text breaks off"
  }
 ]
