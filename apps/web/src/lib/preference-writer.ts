@@ -11,6 +11,8 @@ interface PreferenceWriterOptions {
 export interface PreferenceWriter {
   save: (preferences: SearchPreferenceDraft) => void;
   whenIdle: () => Promise<void>;
+  dispose: () => void;
+  resume: () => void;
   setWrite: (write: PreferenceWriterOptions["write"]) => void;
 }
 
@@ -20,9 +22,10 @@ export function createPreferenceWriter(options: PreferenceWriterOptions): Prefer
   let queue: Array<{ version: number; value: SearchPreferenceDraft }> = [];
   let version = 0;
   let running: Promise<void> | null = null;
+  let disposed = false;
 
   async function pump(): Promise<void> {
-    while (queue.length > 0) {
+    while (!disposed && queue.length > 0) {
       let pending = queue.shift()!;
       let attempts = 0;
       let saved: Preferences | null = null;
@@ -39,11 +42,11 @@ export function createPreferenceWriter(options: PreferenceWriterOptions): Prefer
             attempts = 0;
             continue;
           }
-          if (attempts === 2) options.onFailure();
+          if (attempts === 2 && !disposed) options.onFailure();
         }
       }
 
-      if (saved && pending.version === latestVersion) options.onSaved(saved);
+      if (saved && pending.version === latestVersion && !disposed) options.onSaved(saved);
     }
   }
 
@@ -51,18 +54,26 @@ export function createPreferenceWriter(options: PreferenceWriterOptions): Prefer
     if (running) return;
     running = pump().finally(() => {
       running = null;
-      if (queue.length > 0) ensureRunning();
+      if (!disposed && queue.length > 0) ensureRunning();
     });
   }
 
   return {
     save(preferences) {
+      if (disposed) return;
       latestVersion = ++version;
       queue.push({ version: latestVersion, value: preferences });
       ensureRunning();
     },
     async whenIdle() {
       while (running) await running;
+    },
+    dispose() {
+      disposed = true;
+      queue = [];
+    },
+    resume() {
+      disposed = false;
     },
     setWrite(write) {
       options.write = write;

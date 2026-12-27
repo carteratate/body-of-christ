@@ -103,12 +103,12 @@ function SearchPageInner({
     return () => clearTimeout(timeout);
   }, [preferenceSaveStatus.phase, preferenceSaveStatus.revision]);
 
-  // The writer outlives the page: a change still being saved when the reader leaves is
-  // saved, and reaches AppContext, which the next visit builds its draft from.
   useEffect(() => {
     preferenceWriter.setWrite((value) => token
       ? updatePreferences(token, value)
       : Promise.reject(new Error("Authentication unavailable")));
+    preferenceWriter.resume();
+    return () => preferenceWriter.dispose();
   }, [preferenceWriter, token]);
 
   const {

@@ -96,22 +96,6 @@ describe("search default save status", () => {
     await waitFor(() => expect(screen.queryByText("Default saved")).toBeNull(), { timeout: 2500 });
   });
 
-  it("saves every change and tells the app, even when the page is left first", async () => {
-    let finishFirst = () => {};
-    apiMocks.updatePreferences
-      .mockImplementationOnce((_token, value) => new Promise((resolve) => { finishFirst = () => resolve({ ...value, theme: "dark" }); }))
-      .mockImplementation(async (_token, value) => ({ ...value, theme: "dark" }));
-    const view = render(<SearchPage />);
-    fireEvent.click(screen.getByRole("button", { name: "Catechism" }));
-    fireEvent.click(screen.getByRole("button", { name: "Church Fathers" }));
-    view.unmount();
-
-    await act(async () => { finishFirst(); });
-
-    await waitFor(() => expect(appMocks.setPreferences).toHaveBeenCalledOnce());
-    expect(appMocks.setPreferences.mock.calls[0][0].default_collections).toEqual(["bible", "catechism", "church-fathers"]);
-  });
-
   it("shows a failed default save after the pills without a popup or retry prompt", async () => {
     apiMocks.updatePreferences.mockRejectedValue(new Error("Preferences request failed"));
     render(<SearchPage />);
