@@ -268,13 +268,27 @@ CATHERINE_DIALOGUE = Book(
     # The stop of "S. Peter" and "oh! Sea Profound" ends no sentence: from the sentence's start.
     whole=r"(?=[^\s.;?!”’])(?:[^.;?!]*\b(?:S\.|[Oo]h!)(?= [A-Z]))+ [A-Z]")
 
+# Its preface says how the extracts were chosen. The fifteen prayers ("the Fifteen Oes") are held
+# today to be the work of another hand, in England.
+BRIDGET_NOTE = ("Extracts, chosen from her collected revelations for what they say of the life and "
+                "Passion of Christ and the life of his Mother. The fifteen prayers of the last "
+                "chapter have long gone under her name, but are probably not hers.")
+BRIDGET_REVELATIONS = Book(
+    "sadlier-bridget-revelations", "RevelationsOfStBridget", "revelations-of-saint-bridget",
+    "Revelations of St. Bridget on the Life and Passion of Our Lord", "Bridget of Sweden", 1373,
+    "treatise",
+    "Revelations of St. Bridget, on the Life and Passion of Our Lord, and the Life of His Blessed "
+    "Mother, translated from the Latin (New York: D. & J. Sadlier, 1862), Internet Archive scan, "
+    "OCR checked against the page images (1.2f)", date_display="by 1373", notes=BRIDGET_NOTE,
+    translation="Anonymous translation (D. & J. Sadlier, 1862)")
+
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
                            CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH, FABER_ALL_FOR_JESUS,
                            SCHEEBEN_GLORIES, GERTRUDE_REVELATIONS, GERTRUDE_EXERCISES,
                            LALLEMANT_DOCTRINE, WILLIAM_GOLDEN_EPISTLE, AVILA_LETTERS,
                            ELIZABETH_PRAISE, VIANNEY_THOUGHTS, VIANNEY_SPIRIT,
                            KNOX_BELIEF, CHESTERTON_THING, BELLARMINE_ASCENT, LITTLE_FLOWERS,
-                           FRANCIS_WRITINGS, CATHERINE_DIALOGUE)
+                           FRANCIS_WRITINGS, CATHERINE_DIALOGUE, BRIDGET_REVELATIONS)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close

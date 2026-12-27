@@ -675,3 +675,23 @@ def test_catherine_dialogue():
     assert any("that S. Peter loved" in p.content for p in doc.passages)
     assert any("oh! Sea Profound" in p.content for p in doc.passages)
     assert not re.search(r"[*†‡|^\"'\d]", text)
+
+
+def test_bridget_revelations():
+    doc = M.build_document(M.BRIDGET_REVELATIONS)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    assert keys == [str(n) for n in range(1, 26)]
+    labels = {p.chapter_key.split("/", 1)[1]: p.chapter_label for p in doc.passages}
+    assert labels["10"] == "Chapter 10. On the Flight into Egypt"
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert text.startswith("Revelations of St. Bridget\n\nChapter I\n\nPrayer of Praise")
+    assert text.endswith("give mercy, grace, remission, and eternal life. Amen.")
+    # Who speaks stands on its own line, and a revelation ends with the place it is taken from.
+    speakers = ("The Blessed Virgin speaks.", "Christ speaks.", "St. Bridget speaks.")
+    assert sum(para in speakers for para in text.split("\n\n")) == 10
+    assert "in its preordained time. — Lib. vi., c. 55." in text
+    assert text.count("\n\nOur Father. Hail Mary.") == 15   # one after each prayer on the Passion
+    # The reader is told that these are extracts, and that the prayers are probably not hers.
+    assert doc.notes == M.BRIDGET_NOTE and doc.translation.startswith("Anonymous translation")
+    assert "Digitized" not in text and "Neligan" not in text
+    assert not re.search(r"[*†‡|^\"']", text)

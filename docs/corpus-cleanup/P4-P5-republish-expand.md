@@ -2329,6 +2329,14 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Adapter `ingest/scanned_books.py`, a twenty-third entry (`CATHERINE_DIALOGUE`) and its outline. A book can now name a pattern no passage is cut inside (`Book.whole`), here "S. Peter". 301 passages, 702,998 characters.
   - Checks: the text was compared by script with CCEL's typed text of Thorold's shorter 1907 edition (used for checking only; nothing is taken from it), about 91,000 words: the differences that are not modernised pronouns or spelling were looked through, and it showed one misreading of ours and one slip of the print, both put right. Blind scan check of 40 passages, and 3 more that held 9 planted errors, all found; no error of ours. An independent review read 95 pages: no wrong or lost word.
   - At merge: the scan file the lock names under `theologians/seraphicvirginca00cathuoft/` is already in the shared `sources/theologians/`.
+- **As built (*Revelations of St. Bridget on the Life and Passion of Our Lord*, PR, 27 Dec 2026; held for a batch; stacked on *The Dialogue of the Seraphic Virgin Catherine of Siena*):**
+  - Edition (R6's row): an anonymous translation from the Latin (New York: D. & J. Sadlier, 1862), Internet Archive `RevelationsOfStBridget`, pp. 9–101. Rights row `pd-us-pre-1931`, credited "Sourced via Internet Archive". Genre `treatise`; year 1373, the year of her death, shown as "by 1373".
+  - What it holds: the book's own text, 25 chapters: extracts from the Revelations on the life of Christ and of his Mother, each ending with the book and chapter it is taken from, then five prayers and the fifteen prayers on the Passion. Left out: the preface, W. H. Neligan's essay on private revelations, the contents and the publisher's list.
+  - A note (`BRIDGET_NOTE`) tells the reader that these are extracts and that the fifteen prayers are probably not hers (provisional).
+  - OCR work `sadlier-bridget-revelations`: an AI proofreader (Opus) read every page against its image in 2 parts: 158 tracked fixes, no model-correction step.
+  - Adapter `ingest/scanned_books.py`, a twenty-fourth entry (`BRIDGET_REVELATIONS`) and its outline. 42 passages, 99,992 characters.
+  - Checks: blind scan check of 50 of the 59 scan passages, and 4 more that held 12 planted errors, all found; no error of ours.
+  - At merge: the scan file the lock names under `theologians/RevelationsOfStBridget/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"

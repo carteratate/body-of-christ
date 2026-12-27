@@ -285,6 +285,14 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         overview("This edition leaves out a later group of chapters on God's providence, 135 to "
                  "153 in the usual numbering. Its chapters 135 to 148, on obedience, are the usual "
                  "154 to 167.", "incomplete"),),
+    # 5.6c's Revelations of St. Bridget (`ingest.scanned_books.BRIDGET_NOTE`).
+    "Extracts, chosen from her collected revelations for what they say of the life and Passion "
+    "of Christ and the life of his Mother. The fifteen prayers of the last chapter have long gone "
+    "under her name, but are probably not hers.": (
+        overview("Extracts, chosen from her collected revelations for what they say of the life "
+                 "and Passion of Christ and the life of his Mother. The fifteen prayers of the "
+                 "last chapter have long gone under her name, but are probably not hers.",
+                 "incomplete"),),
     "First published in 1877; this is the third edition (1890), to which Patmore added "
     "Amelia and his other poems in the same verse.": (
         overview("First published in 1877; this is the third edition (1890), to which "

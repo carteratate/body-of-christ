@@ -84129,6 +84129,48 @@
   "card_translator": "Translated by a Catholic clergyman (1854)"
  },
  {
+  "work_id": "medieval/theologians-revelationsofstbridget-revelations-of-saint-bridget",
+  "document_id": "4505e1f3-3b06-5a9b-b8e4-dc590fefe1f4",
+  "collection": "medieval",
+  "source_key": "theologians/RevelationsOfStBridget/revelations-of-saint-bridget",
+  "title": "Revelations of St. Bridget on the Life and Passion of Our Lord",
+  "author": "Bridget of Sweden",
+  "frozen_on": "2026-12-27",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1373,
+  "date_display": "by 1373",
+  "translation": "Anonymous translation (D. & J. Sadlier, 1862)",
+  "source_credit": "Sourced via Internet Archive",
+  "attribution_note": null,
+  "notes": "Extracts, chosen from her collected revelations for what they say of the life and Passion of Christ and the life of his Mother. The fifteen prayers of the last chapter have long gone under her name, but are probably not hers.",
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by Anonymous translation (D. & J. Sadlier, 1862)"
+ },
+ {
   "work_id": "medieval/theologians-rolle-fire",
   "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
   "collection": "medieval",

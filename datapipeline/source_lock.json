@@ -837,6 +837,17 @@
  },
  {
   "collection": "_incoming",
+  "path": "theologians/RevelationsOfStBridget/RevelationsOfStBridget_djvu.xml",
+  "sha256": "c34a1d9d3d0adc23959a01e18055969c50ec368ba836f76a3a0c6171307086a3",
+  "bytes": 1973783,
+  "url": "https://archive.org/download/RevelationsOfStBridget/RevelationsOfStBridget_djvu.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "vendored-unregistered",
+  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
+ },
+ {
+  "collection": "_incoming",
   "path": "theologians/ascentofmindtogo0000unse/ascentofmindtogo0000unse_djvu.xml",
   "sha256": "f2d89cd9ea0649d8dc79dd72bbf3135d53e14263c143aec1bae002721693d6f0",
   "bytes": 6013090,
