@@ -1,6 +1,7 @@
 # Experiment 012: would a newer reranker give readers better lists?
 
-**Status, 27 Dec 2026: finished, waiting for Carter. The lists are level; keeping Rerank 4 Pro is recommended.** The plan and both rules below were committed before anything was bought.
+**Status, 27 Dec 2026: closed. Carter switched the site from Cohere Rerank 4 Pro to Rerank 5 Pro, for cost.** It ranks each collection about as well and saves about $10 per 1,000 nine-collection searches.
+Finished lists made with Rerank 5 Pro were not tested. The plan and both rules below were committed before anything was bought.
 
 The reranker decides which candidates the first ranking call (GPT-6 Luna) gets to read. The site uses Cohere `rerank-v4.0-pro`. Rerank 5 came out in October 2026, and Voyage has `rerank-3`.
 On a wide search about a quarter of the candidates are never read by Cohere, because `budget.cohere_pool` cuts them to stay inside one billing unit; the new models charge by the token.
@@ -69,13 +70,55 @@ Settled beforehand: "overall" is the main measure (the average over questions is
 
 ## Results
 
-**The short answer: nothing clearly better for readers. By the rule it is Carter's decision, for cost only; the recommendation is to keep Rerank 4 Pro.**
-Voyage passes on more exceptional passages, but the lists readers see come out level: the judge chose Voyage's list 35 times, today's 30, undecided 10 (over 45 questions the chance of luck is 62%).
-It saves about 0.7 cents on a search of all nine collections and no noticeable time. This is weaker evidence than a win.
+**The short answer: no newer reranker is better than Rerank 4 Pro at its job, and Rerank 5 Pro is about as good for 45% less.**
+The reranker's job on the site is to rank the candidates of one collection at a time, so the comparison inside each collection, next, is the one that answers the question.
 
 Spent: $4.92 of $5 (Voyage counted at list price) and about 11.1 of 12 million subscription tokens, 7.65 million of them in part 1.
 
-### Part 1: which passages reach the first ranking call
+### How well each model ranks one collection
+
+30 questions times nine collections: 270 rankings, each model passing on as many passages as today did there. Averages for one ranking.
+
+| | Today (4 Pro) | 5 Pro | 5 Fast | Voyage |
+|---|---|---|---|---|
+| Exceptional passages passed on | 0.91 | 0.89 | 0.84 | 0.88 |
+| Strong or exceptional | 3.13 | 3.10 | 2.87 | 3.19 |
+| Barely relevant or worse | 2.71 | 2.79 | 3.06 | 2.73 |
+| Its first pick is strong or exceptional | 57% | 56% | 52% | 55% |
+| Its first five that are strong or exceptional | 40% | 40% | 36% | 41% |
+| How close its order is to the best possible (100 = perfect) | 86.5 | 84.7 | 80.6 | 85.2 |
+| Rankings better / worse / same as today | | 65 / 83 / 122 | 44 / 123 / 103 | 75 / 72 / 123 |
+| Cost of 1,000 nine-collection searches | $22.50 | $12.47 | $5.26 | $12.91 |
+| Typical reranking time, nine collections | 0.85 s | 0.71 s | 0.54 s | 0.72 s |
+
+- **Rerank 5 Pro is about level.** Its order is 1.8 points lower, with a 95% range of −3.6 to +0.1, so it may be slightly worse. The one collection where it is clearly worse is the Councils.
+- **Rerank 5 Fast is worse** on every line, and cheapest.
+- **Voyage is level** too, at about Rerank 5 Pro's price, but would send readers' questions to another company.
+
+Strong or exceptional passages for each collection are under part 1. Cohere's own tests put Rerank 5 well ahead of Rerank 4 (82.2 against 69.8 on one reasoning test, 90.4 against 87.4 on a general one). We did not see that on this library.
+
+### The decision
+
+Carter chose Rerank 5 Pro on 27 Dec 2026, for cost. The rule for sharing places stays as it was: 10 to 25 for each collection.
+
+**The switch had to move a cut-off.** The site drops passages the reranker scores under 0.30. Rerank 5's scores run lower, so the same number would have dropped good passages. From the saved scores, for a nine-collection search:
+
+| | Passages passed on | Exceptional | Strong or exceptional |
+|---|---|---|---|
+| Rerank 4 Pro, cut-off 0.30 | 81.5 | 8.2 | 20.0 |
+| Rerank 5 Pro, cut-off 0.30 | 50.6 | 7.9 | 18.2 |
+| Rerank 5 Pro, cut-off 0.05 | 74.0 | 8.0 | 19.7 |
+| **Rerank 5 Pro, cut-off 0.02 (chosen)** | 79.0 | 8.0 | 19.8 |
+| Rerank 5 Pro, no cut-off | 86.7 | 8.0 | 19.9 |
+
+The 0.02 was picked on these same 30 questions. Only the first ranking call's input was checked this way, not the lists readers see.
+
+### What part 2 can and cannot say
+
+Part 2 changed **two things at once**: Voyage instead of Rerank 4 Pro, and "best overall" sharing instead of the site's fixed places. Its result, level lists, is about the pair. It is not a test of Rerank 5 Pro, and it cannot say what either change does alone.
+"Best overall" is a change to how the site shares places, not a property of a reranker. It should have been a separate question.
+
+### Part 1 in full, with both ways of sharing places
 
 30 questions. Today passes on 8.2 exceptional passages a question, and 28.2 strong or exceptional.
 
@@ -88,7 +131,7 @@ Spent: $4.92 of $5 (Voyage counted at list price) and about 11.1 of 12 million s
 | Voyage, by collection | 7.9 | -0.3 (-0.9 to +0.2) | 28.7 | +0.5 (-0.4 to +1.5) | 8.1 |
 | Voyage, best overall | 10.2 | +2.0 (+0.9 to +3.4) | 39.8 | +11.6 (+8.6 to +14.9) | 9.7 |
 
-**The rule chose Voyage, best overall.** Pro, best overall, was the only other setup clearly above today, and 0.8 behind.
+**The rule chose Voyage, best overall, for part 2.** Pro, best overall, was the only other setup clearly above today, and 0.8 behind.
 
 - **The gain comes from how the places are shared, more than from the model.** With each collection keeping its own places, no newer model beats today. An extra check that was not planned: Rerank 4 Pro's own saved scores,
   shared out "best overall", pass on **at least 9.6** exceptional passages (+1.4, +0.6 to +2.4; 141 of its picks have no grade and count as not exceptional). So at most 0.6 of Voyage's 2.0 needs Voyage.
@@ -192,10 +235,12 @@ Whole search until the list is ready, typical time and average cost at list pric
 Times are estimates: the steps before reranking come from the stored searches and are the same on both sides, so the differences are only the reranker (0.1 to 0.3 s faster) and chance in the two calls.
 The site's own animation lasts 15 to 22 seconds, so no reader would notice either.
 
-### Recommendation
+### What the rule said
 
-**Keep Rerank 4 Pro.** Two more exceptional passages reached the first call and the finished lists were still level, so which candidates arrive no longer seems to be what limits the lists. What a switch would buy is 0.7 cents on a wide search.
-Against that: readers' questions would go to one more company, and wide lists would show fewer collections and less of the Bible. The same reasoning gives little hope for sharing places "best overall" with Rerank 4 Pro; that was not tested.
+By the rule this was Carter's decision, for cost. The recommendation at the time was to keep Rerank 4 Pro over **Voyage with "best overall"**: level lists, 0.7 cents saved on a wide search, one more company given readers' questions, and fewer collections shown.
+Rerank 5 Pro has none of the last two costs, and saves more: 1.0 cent on a wide search.
+
+**Where exceptional passages go today** (30 wide searches): 246 reach GPT-6 Luna, 224 make its shortlist, 168 are shown. GPT-6.1 Terra left out 56; in 43 of those cases the list already showed the same author. Of 465 passages shown, 82 are background and 3 barely relevant.
 
 **What Voyage does with text it is sent** ([its FAQ](https://docs.voyageai.com/docs/faq)): by default it may keep it and use it to train its models. An organization with a payment method can opt out in its dashboard, after which nothing is kept;
 text sent before that is deleted on request. This experiment sent our evaluation questions and library passages under the default. No reader's question was sent.
@@ -441,3 +486,5 @@ The first two are the largest changes in points among searches where the judge a
 - Passages our search never retrieved are not tested. `holdout-25` stays closed.
 
 Code: `services/api/theoeval/rerankers/`; commands: `python -m theoeval.rerankers --help`.
+
+The site moved to Rerank 5 Pro after this, so replaying today's side of older runs (`freeze_live`, `lists.matches`) needs the code from before the switch, with its 0.30 cut-off and Rerank 4 Pro.

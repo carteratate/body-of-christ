@@ -29,12 +29,9 @@ IDS = sorted(load_suite("fresh-30").case_ids)
 # --- requests and answers ---------------------------------------------------------------------
 
 
-def test_today_is_asked_exactly_as_production_asks():
-    from app.config import settings
-    from app.rag.steps.rerank_cohere import COHERE_RERANK_MODEL
-
-    assert body(TODAY, "q", ["a", "b"]) == {"model": COHERE_RERANK_MODEL, "query": "q", "documents": ["a", "b"], "top_n": 2,
-                                            "max_tokens_per_doc": settings.cohere_max_tokens_per_doc}
+def test_today_is_asked_as_production_asked_during_the_experiment():
+    assert body(TODAY, "q", ["a", "b"]) == {"model": "rerank-v4.0-pro", "query": "q", "documents": ["a", "b"], "top_n": 2,
+                                            "max_tokens_per_doc": 1500}
     assert "relevant_spans" not in body(PRO, "q", ["a"])  # Context Focus stays off
     assert body(FAST, "q", ["a"])["max_tokens_per_doc"] == 4096
 

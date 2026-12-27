@@ -29,7 +29,7 @@ REFUSED = 3
 
 
 async def _probe(name: str, cap: Decimal, who: str) -> int:
-    """Whether the provider answers a request of this size now, and how it says what it bills."""
+    """Whether the provider answers a request of this size now, and what that costs."""
     import time
 
     from theoeval.model_comparison.answers import Store
@@ -52,8 +52,8 @@ async def _probe(name: str, cap: Decimal, who: str) -> int:
             await web.close()
         usd = Decimal(0) if call.problem else cost(r, call)
         store.log(id=key, state="settled", usd=str(held if usd is None else usd), known=usd is not None)
-    print(f"{r.title}: {call.problem or 'ok'}, {seconds:.2f}s, tokens {call.tokens}, units {call.units}, "
-          f"${'not said' if usd is None else usd}, billing {call.billing}")
+    print(f"{r.title}: {'ok' if call.problem is None else 'failed'}, {seconds:.2f}s, "
+          f"${'not said' if usd is None else usd}")
     return 0 if call.problem is None else 1
 
 
