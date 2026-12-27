@@ -209,11 +209,23 @@ VIANNEY_THOUGHTS = Book(
     "Flynn & Mahony, 1896), Internet Archive scan, OCR checked against the page images (1.2f)",
     date_display="by 1859", notes=VIANNEY_THOUGHTS_NOTE)
 
+VIANNEY_SPIRIT_NOTE = ("His words as others recorded them: the catechisms and homilies in Alfred "
+                       "Monnin's book, the exhortations in a French book of 1856. Monnin's "
+                       "introductions and his portrait of the saint are not included here.")
+VIANNEY_SPIRIT = Book(
+    "burns-vianney-spirit", "TheSpiritOfTheCureOfArs", "spirit-of-the-cure-of-ars",
+    "The Spirit of the Curé of Ars", "John Vianney", 1859, "sermon",
+    "The Spirit of the Curé of Ars, translated from the French of M. l'Abbé Monnin, edited by "
+    "John Edward Bowden, of the Oratory (London: Burns, Lambert, and Oates, 1865), the saint's own "
+    "words, pp. 36–122, 129–150 and 215–276, Internet Archive scan, OCR checked against the page "
+    "images (1.2f)", date_display="by 1859", notes=VIANNEY_SPIRIT_NOTE,
+    translation="Anonymous translation (Burns, Lambert, and Oates, 1865)")
+
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
                            CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH, FABER_ALL_FOR_JESUS,
                            SCHEEBEN_GLORIES, GERTRUDE_REVELATIONS, GERTRUDE_EXERCISES,
                            LALLEMANT_DOCTRINE, WILLIAM_GOLDEN_EPISTLE, AVILA_LETTERS,
-                           ELIZABETH_PRAISE, VIANNEY_THOUGHTS)
+                           ELIZABETH_PRAISE, VIANNEY_THOUGHTS, VIANNEY_SPIRIT)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close

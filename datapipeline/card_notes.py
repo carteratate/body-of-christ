@@ -272,6 +272,13 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "1867.": (
         overview("His sayings, as those who heard him wrote them down, in a selection whose "
                  "preface is dated 1867.", "authorship"),),
+    # 5.6c's Spirit of the Curé of Ars (`ingest.scanned_books.VIANNEY_SPIRIT_NOTE`).
+    "His words as others recorded them: the catechisms and homilies in Alfred Monnin's book, the "
+    "exhortations in a French book of 1856. Monnin's introductions and his portrait of the saint "
+    "are not included here.": (
+        overview("His words as others recorded them: the catechisms and homilies in Alfred "
+                 "Monnin's book, the exhortations in a French book of 1856. Monnin's introductions "
+                 "and his portrait of the saint are not included here.", "incomplete"),),
     "First published in 1877; this is the third edition (1890), to which Patmore added "
     "Amelia and his other poems in the same verse.": (
         overview("First published in 1877; this is the third edition (1890), to which "
@@ -806,6 +813,8 @@ _TRANSLATIONS = {
         "Anonymous translation (Burns and Lambert, 1863)",
     "Anonymous translation (Burns & Lambert, 1855)":
         "Anonymous translation (Burns & Lambert, 1855)",
+    "Anonymous translation (Burns, Lambert, and Oates, 1865)":
+        "Anonymous translation (Burns, Lambert, and Oates, 1865)",
     "Anonymous translation (Christian Press Association, 1907)":
         "Anonymous translation (Christian Press Association, 1907)",
     # The Catena Aurea's Oxford translation names no single translator (5.6b; R6).

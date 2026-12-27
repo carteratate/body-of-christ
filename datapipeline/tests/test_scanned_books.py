@@ -500,3 +500,22 @@ def test_thoughts_of_the_cure_of_ars():
     assert "little flowers" not in text and "THOUGHTS OF THE CUR" not in text.upper()
     assert doc.notes == M.VIANNEY_THOUGHTS_NOTE and doc.date_display == "by 1859"
     assert not re.search(r"[*†‡§|^\"']|“ | ”", text)
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.VIANNEY_SPIRIT.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_spirit_of_the_cure_of_ars():
+    doc = M.build_document(M.VIANNEY_SPIRIT)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    counts = {"catechism": 21, "homily": 5, "exhortation": 17}
+    assert keys == [f"{kind}-{n}" for kind, last in counts.items() for n in range(1, last + 1)]
+    labels = {p.chapter_label for p in doc.passages}
+    assert {"Catechism 1. On Salvation", "Catechism 15. On Sin (continued)", "Exhortation 1",
+            "Homily 5. For the Last Sunday in the Year"} <= labels
+    text = "\n\n".join(p.content for p in doc.passages)
+    # Only his own words: not Monnin's introductions, nor his comment closing the second homily.
+    assert "The cholera had visited" not in text and "We seem to find here" not in text
+    assert "beauty of the comparison" not in text and "PART IV" not in text
+    assert "[The rest of the homily was lost in cries of admiration" in text
+    assert doc.notes == M.VIANNEY_SPIRIT_NOTE and doc.date_display == "by 1859"
+    assert not re.search(r"[*†‡§|^\"']|“ | ”", text)

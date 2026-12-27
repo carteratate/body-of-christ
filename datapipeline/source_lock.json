@@ -925,6 +925,17 @@
  },
  {
   "collection": "_incoming",
+  "path": "theologians/TheSpiritOfTheCureOfArs/TheSpiritOfTheCureOfArs_djvu.xml",
+  "sha256": "73c01725337faf05bce5c5c592587e4655e3480d52302d9e34e43cc91f77f7a6",
+  "bytes": 5545406,
+  "url": "https://archive.org/download/TheSpiritOfTheCureOfArs/TheSpiritOfTheCureOfArs_djvu.xml",
+  "acquired": "2026-10-05",
+  "hashed_on": "2026-10-05",
+  "role": "vendored-unregistered",
+  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
+ },
+ {
+  "collection": "_incoming",
   "path": "theologians/exercisessaintg00gertgoog/exercisessaintg00gertgoog_djvu.xml",
   "sha256": "650e65c65d1adc000b4d5c5604d63c2a94cc7f0db0a27ecdcb31381475d143e2",
   "bytes": 3141034,

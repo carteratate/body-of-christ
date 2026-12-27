@@ -2275,6 +2275,15 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Adapter `ingest/scanned_books.py`, a sixteenth entry (`VIANNEY_THOUGHTS`) and its outline. 16 passages, 34,724 characters.
   - Checks: blind scan check of 14 passages, 3 of 3 planted errors found, and no error of ours.
   - At merge: the scan file the lock names under `theologians/thoughtsofcurofa00vian/` is already in the shared `sources/theologians/`.
+- **As built (*The Spirit of the Curé of Ars*, PR, 27 Dec 2026; held for a batch; stacked on *Thoughts of the Curé of Ars*):**
+  - Edition: translated from the French of Abbé Monnin, edited by John Edward Bowden (London: Burns, Lambert, and Oates, 1865), Internet Archive `TheSpiritOfTheCureOfArs` (a Google scan), pp. 36–122, 129–150 and 215–276. The translator is not named: "Anonymous translation (Burns, Lambert, and Oates, 1865)", credited "Sourced via Internet Archive". Rights row `pd-us-pre-1931`. Author John Vianney; genre `sermon`; "by 1859" (year 1859, his death).
+  - What it holds: 21 catechisms, 5 homilies and 17 exhortations, one section each. The exhortations come from another book, *Ars, ou Le Jeune Philosophe redevenu chrétien* (1856), as Bowden's preface says; a note on the overview gives both sources.
+  - Only his own words (provisional). Left out: Monnin's introductions, his comment closing the second homily (p. 133), and Part III, his portrait of the saint, though these quote more of the Curé's sayings. Monnin's one-line stage note closing the first homily (p. 130) stays, in its square brackets.
+  - The heading of Part IV ("Seventeen Exhortations of the Curé of Ars") is dropped, since Parts I and II stand on pages left out; the labels say Catechism, Homily or Exhortation.
+  - OCR work `burns-vianney-spirit`: AI proofreaders (Opus) read every page against its image in 5 parts: 687 tracked fixes, no model-correction step.
+  - Adapter `ingest/scanned_books.py`, a seventeenth entry (`VIANNEY_SPIRIT`) and its outline. 82 passages, 199,607 characters. One short Latin quotation, beside its English, is approved in `language_approved.json` (rule E).
+  - Checks: blind scan check of 38 passages, 9 of 9 planted errors found, and no error of ours.
+  - At merge: the scan file the lock names under `theologians/TheSpiritOfTheCureOfArs/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"
