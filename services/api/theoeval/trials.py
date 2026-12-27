@@ -45,7 +45,7 @@ POOL = "prayer-pool"
 CAL_NAME = "trial2-pilot"
 CAL_RUN = "trial2-judge"
 LIVE_RUN = "trial3-live"
-PRODUCTION = "hyde_cohere_luna_seats10t80_ftsminmatch"  # app/rag/pipeline.py's _PRODUCTION_PIPELINE
+PRODUCTION = "hyde_cohere_luna_seats10t80_ftsminmatch"  # what production runs for a search that sends a quota
 LIVE_SUITE = "smoke-10"
 
 

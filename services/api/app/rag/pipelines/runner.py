@@ -14,6 +14,7 @@ from app.rag.pipelines import trace as stage_trace
 from app.rag.pipelines.registry import PipelineConfig, RetrievalConfig
 from app.rag.search_plan import SearchPlan
 from app.rag.steps import (
+    arrange,
     budget,
     collection_guarantee,
     dedup,
@@ -268,13 +269,17 @@ def _trace_display(final: list[RankedChunk]) -> None:
 def _trace_result_shaping(
     ranked: list[RankedChunk], deduped: list[RankedChunk], guaranteed: list[RankedChunk],
     capped: list[RankedChunk], final: list[RankedChunk], quota: int | None,
+    arranged: bool = False,
 ) -> None:
     """The run-wide stages after dedup: the guarantee, the quota cap, the floor. With no
-    quota, one stage instead of the first two: the site's choice (`site_choice`)."""
+    quota, one stage instead of the first two: the second ranking call's list
+    (`second_call`), or the site's choice (`site_choice`)."""
     trace = stage_trace.current()
     if trace is None:
         return
-    if quota is None:
+    if arranged:
+        trace.narrow("second_call", deduped, capped, reason="not_chosen")
+    elif quota is None:
         trace.narrow("site_choice", deduped, capped, reason="site_choice")
     else:
         trace.narrow("collection_guarantee", deduped, guaranteed,
@@ -727,6 +732,9 @@ async def _run(
             found_by_retrieval=citation_retrieval.retrieved_ids(pre_enrichment),
         ))
     hook_kw = {} if citation_hook is None else {"citations": citation_hook}
+    two_calls = config.two_calls if site_chooses else None
+    if two_calls is not None:
+        hook_kw["two_calls"] = two_calls
     terminal_budget = (
         search_plan.terminal_candidate_budget
         if search_plan is not None and search_plan.focused
@@ -752,7 +760,13 @@ async def _run(
         else dedup.run(ranked)
     )
     deduped = await _timed_async("dedup", dedup_coro)
-    if site_chooses:
+    arranged = None
+    if two_calls is not None:
+        arranged = await _timed_async("arrange", arrange.run(
+            deduped, query, collections, two_calls, tracker))
+    if arranged is not None:
+        final = guaranteed = capped = arranged
+    elif site_chooses:
         final = guaranteed = capped = _timed_sync(
             "site_choice", lambda: site_choice.run(deduped, collections))
     else:
@@ -769,7 +783,7 @@ async def _run(
         ))
         used_minimum_floor = bool(final)
     _trace_result_shaping(ranked, deduped, guaranteed, capped, final,
-                          None if site_chooses else quota)
+                          None if site_chooses else quota, arranged is not None)
 
     # Attach the passage that completes each Summa result. AFTER quota_cap on purpose:
     # this is presentation attached to a result, not a result itself, so it must never
@@ -821,4 +835,5 @@ async def _run(
         delivery_outcome=_delivery_outcome(
             len(final), None if site_chooses else quota, used_minimum_floor),
         used_minimum_floor=used_minimum_floor,
+        **({} if arranged is None else {"rerank_contract_version": arrange.CONTRACT_VERSION}),
     )

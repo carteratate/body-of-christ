@@ -94,10 +94,9 @@ describe("ChunkCard feedback", () => {
       />,
     );
 
-    const expand = screen.getByRole("button", { name: "Expand result: Bible, Genesis 1:1, 90% relevance" });
+    const expand = screen.getByRole("button", { name: "Expand result: Bible, Genesis 1:1" });
     expect(screen.queryByRole("link", { name: "Open in Context" })).toBeNull();
     expect(screen.queryByText("Relevance Score:")).toBeNull();
-    expect(screen.getAllByText("90%")).toHaveLength(1);
     expect(expand.getAttribute("aria-describedby")).toBeNull();
     expect(expand.getAttribute("title")).toBeNull();
     expand.focus();
@@ -140,7 +139,7 @@ describe("ChunkCard feedback", () => {
       />,
     );
 
-    await userEvent.click(screen.getByRole("button", { name: "Expand result: Bible, Genesis 1:1, 90% relevance" }));
+    await userEvent.click(screen.getByRole("button", { name: "Expand result: Bible, Genesis 1:1" }));
     expect(screen.getByRole("status").textContent).toContain("Open the passage in context to read the surrounding text.");
     expect(screen.getByRole("link", { name: "Open in Context" })).toBeTruthy();
   });

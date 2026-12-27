@@ -169,6 +169,15 @@ def test_no_models_reported_for_hyde_a_pipeline_does_not_run():
     assert "hyde_passage" not in models and "hyde_genre" not in models
 
 
+def test_production_reports_both_ranking_calls_only_when_it_makes_them():
+    config = PIPELINES[pipeline._PRODUCTION_PIPELINE]
+    two = pipeline._models_used(config, site_chooses=True)
+    assert (two["rerank"], two["rerank_reasoning_effort"]) == ("gpt-6-luna", "none")
+    assert (two["arrange"], two["arrange_reasoning_effort"]) == ("gpt-6.1-terra", "low")
+    one = pipeline._models_used(config, site_chooses=False)
+    assert one["rerank_reasoning_effort"] == "medium" and "arrange" not in one
+
+
 def test_no_pool_is_a_no_op(monkeypatch):
     monkeypatch.setattr(pipeline, "get_pool", lambda: None)
     _record()

@@ -105,3 +105,15 @@ def test_default_explanation_model_is_priced():
     from app.rag.steps.cost_tracker import _OPENAI_PRICING
     assert settings.explain_openai_model in _OPENAI_PRICING
     assert settings.hyde_genre_luna_model in _OPENAI_PRICING
+
+
+def test_cached_and_cache_write_tokens_bill_at_their_own_rates():
+    t = CostTracker()
+    t.record("arrange", "gpt-6.1-terra", input_tokens=1000, output_tokens=0,
+             cached_tokens=200, cache_write_tokens=700)
+    assert t.total_cost() == pytest.approx((100 * 1.00 + 200 * 0.05 + 700 * 1.25) / 1e6)
+
+
+def test_every_model_with_cache_rates_has_ordinary_ones():
+    from app.rag.steps.cost_tracker import _OPENAI_CACHE_PRICING, _OPENAI_PRICING
+    assert set(_OPENAI_CACHE_PRICING) <= set(_OPENAI_PRICING)

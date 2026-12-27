@@ -258,7 +258,9 @@ async def test_attached_context_names_its_card():
 
 
 def test_control_is_production_and_111_is_the_control():
-    assert FASTLANE_CONTROL == PIPELINES[_PRODUCTION_PIPELINE]
+    # The arms always send a quota, for which production makes no second ranking call.
+    assert FASTLANE_CONTROL == dataclasses.replace(
+        PIPELINES[_PRODUCTION_PIPELINE], name=FASTLANE_CONTROL.name, two_calls=None)
     assert dataclasses.replace(FASTLANE_ARMS["111"], name=FASTLANE_CONTROL.name) == (
         FASTLANE_CONTROL)
     assert fastlane_arm("control") is FASTLANE_CONTROL
@@ -329,7 +331,7 @@ async def test_every_arm_runs_offline_and_a_disabled_stage_makes_no_call(bits, s
 
 @pytest.mark.parametrize("scenario", SCENARIOS, ids=lambda s: s.name)
 async def test_arm_111_runs_exactly_as_the_control(scenario: Scenario):
-    if scenario.pipeline != _PRODUCTION_PIPELINE:
+    if scenario.pipeline != FASTLANE_CONTROL.name:
         pytest.skip("the scenario pins another pipeline")
     control = await run_scenario(scenario, pipeline=FASTLANE_CONTROL)
     arm = await run_scenario(scenario, pipeline=FASTLANE_ARMS["111"])
