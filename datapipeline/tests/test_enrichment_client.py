@@ -248,3 +248,17 @@ async def test_only_errors_that_may_pass_are_retried(monkeypatch, status, calls)
     with pytest.raises(anthropic.APIStatusError):
         await c.generate("sys", "ctx", temperature=None)
     assert len(asked) == calls
+
+
+async def test_an_answer_with_no_tool_call_still_counts_its_tokens():
+    class Refusing(_FakeMessages):
+        async def create(self, **kwargs):
+            resp = await super().create(**kwargs)
+            resp.content, resp.stop_reason = [], "refusal"
+            return resp
+    c = EnrichmentClient(api_key="k", model="claude-opus-4-8", concurrency=1)
+    c._client = _FakeAnthropic({})
+    c._client.messages = Refusing({})
+    with pytest.raises(SchemaValidationError, match="refusal") as raised:
+        await c.generate("sys", "ctx", temperature=None)
+    assert raised.value.usage == Usage(100, 50)

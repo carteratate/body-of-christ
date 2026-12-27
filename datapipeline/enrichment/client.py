@@ -64,8 +64,8 @@ class Usage:
 
 
 class SchemaValidationError(Exception):
-    """Raised when a Pass 2/3 tool-use response doesn't match its Pydantic schema
-    (bad enum value, missing field, wrong type). Carries the raw tool-call dict
+    """Raised when a tool-use response doesn't match its Pydantic schema (bad enum value,
+    missing field, wrong type) or holds no tool call. Carries the raw tool-call dict
     and usage so the caller can retry and, on a second failure, persist the raw
     response for the classification_failed/annotation_failed record."""
 
@@ -134,8 +134,14 @@ class EnrichmentClient:
                         messages=[{"role": "user", "content": user}],
                         **optional,
                     )
-                    block = next(b for b in resp.content if getattr(b, "type", None) == "tool_use")
                     usage = Usage(resp.usage.input_tokens, resp.usage.output_tokens)
+                    block = next((b for b in resp.content
+                                  if getattr(b, "type", None) == "tool_use"), None)
+                    if block is None:            # a refusal: billed all the same
+                        reason = getattr(resp, "stop_reason", None)
+                        raise SchemaValidationError(
+                            {"stop_reason": reason}, usage,
+                            ValueError(f"no {tool_name} call in the answer (stop reason {reason})"))
                     return block.input, usage
                 except anthropic.APIError as exc:
                     last_exc = exc
