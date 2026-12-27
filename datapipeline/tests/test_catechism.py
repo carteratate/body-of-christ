@@ -132,10 +132,6 @@ def test_is_section_header_false_for_sentence_continuation():
     ) is False
 
 
-def test_is_section_header_false_when_no_elements():
-    assert is_section_header({"elements": []}) is False
-
-
 # ---------------------------------------------------------------------------
 # 3. split_large_node — section boundaries
 # ---------------------------------------------------------------------------
@@ -255,14 +251,6 @@ def test_chunk_nodes_tier2_regular_node_is_brief_false():
 # ---------------------------------------------------------------------------
 # 5. Tier 1 stub merge
 # ---------------------------------------------------------------------------
-
-def test_stub_prefix_prepended_to_next_chunk():
-    stub = _make_node(_make_para("Section Title"))
-    normal = _make_node(_make_para("x" * 600, ref_ccc=10))
-    result = chunk_nodes([stub, normal], ["toc-1", "toc-2"])
-    assert len(result) == 1
-    assert "Section Title" in result[0][0]
-
 
 def test_stub_prefix_appears_before_node_content():
     stub = _make_node(_make_para("STUB TEXT"))

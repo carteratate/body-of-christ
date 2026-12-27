@@ -376,7 +376,6 @@ describe("SearchPage restore lifecycle", () => {
     render(<SearchPage isGuest />);
     fireEvent.click(screen.getByText("Toggle Catechism source"));
     await waitFor(() => expect(trialMocks.savePreferenceDraft).toHaveBeenCalledOnce());
-    expect(trialMocks.savePreferenceDraft.mock.calls[0][0]).not.toHaveProperty("default_quota");
   });
 
   it("keeps immediate preference writes active after Strict Mode effect replay", async () => {

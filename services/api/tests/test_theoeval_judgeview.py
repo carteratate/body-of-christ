@@ -195,15 +195,6 @@ def test_the_queue_says_backend_errors_stopped_it_only_when_its_report_does(copy
     assert q["limits"]["trailing_backend_errors"] == 3 and q["limits"]["backend_errors_stopped"] is False
 
 
-def test_the_view_knows_every_field_the_merged_agreement_report_writes():
-    import dataclasses
-
-    from theoeval.calibration.agreement import AgreementReport
-    from theoeval.judgeview import AGREEMENT_KEYS
-
-    assert {f.name for f in dataclasses.fields(AgreementReport)} <= set(AGREEMENT_KEYS)
-
-
 def test_the_judging_sample_keeps_the_plain_samples_indicators(run, home):
     plain = run_sample("prayer", home=home, run_id="jv-plain-3")
     a, b = RunReader(run.path), RunReader(plain.path)

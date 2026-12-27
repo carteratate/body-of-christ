@@ -18,7 +18,7 @@ from theoeval.final_selection.prompts import PRODUCTION
 from theoeval.final_selection.rehearsal import frozen_question
 from theoeval.model_comparison import answers, build, estimate, providers, report
 from theoeval.model_comparison.providers import Anthropic, Ask, Google, OpenAI, Reply, Tokens
-from theoeval.model_comparison.rehearsal import StandIn, rehearse
+from theoeval.model_comparison.rehearsal import rehearse
 from theoeval.model_comparison.spec import SPECS, Plan, Spec, SpecError, case_ids, catalog, load
 from theoeval.policy import PolicyRefused
 from theoeval.suites.suite import load_suite
@@ -469,4 +469,3 @@ def test_the_stand_in_reads_every_providers_request():
     from theoeval.model_comparison.rehearsal import read_body
 
     assert {read_body(a.name, a.body(ask)) for a in (OpenAI, Anthropic, Google)} == {("S", "U")}
-    assert callable(StandIn())

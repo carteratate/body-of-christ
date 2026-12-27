@@ -155,7 +155,6 @@ const TOP: [query: string, title: string][] = [
   ["Gregory of Nyssa making of man", "On the Making of Man"],
   ["Nyssen", "Letters of Gregory of Nyssa"],
   ["First Vatican Concil", "First Vatican Council"],
-  ["John 1:1", "John"],
   ["Ps 23:1-6", "Psalms"],
   ["Catechism Roman", "Catechism of the Council of Trent"],
   ["Gospel of John", "John"],

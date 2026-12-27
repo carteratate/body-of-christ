@@ -233,7 +233,9 @@ jobs:
           cache-from: type=gha,scope=api-image
           cache-to: type=gha,scope=api-image,mode=max
 
-  # Split over two runners like api-eval: each takes every second test file.
+  # Split over two runners like api-eval: each leaves out every second test file. (Naming
+  # the files instead loads source_checks/conftest.py before tests/conftest.py's stub
+  # environment is set.)
   datapipeline-tests:
     needs: changes
     if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.tests == 'true') }}
@@ -267,8 +269,8 @@ jobs:
       # -n auto sizes workers by free memory (tests/conftest.py); loadscope builds each
       # module's fixtures once.
       - run: |
-          find tests -name 'test_*.py' | LC_ALL=C sort | awk "NR % 2 == $SHARD" \
-            | xargs python -m pytest -q -rfEs -m "not smoke" -n auto --dist loadscope
+          find tests -name 'test_*.py' | LC_ALL=C sort | awk "NR % 2 != $SHARD" \
+            | sed 's/^/--ignore=/' | xargs python -m pytest tests -q -rfEs -m "not smoke" -n auto --dist loadscope
         working-directory: datapipeline
         env:
           REQUIRE_LOCAL_POSTGRES: "1"

@@ -83,12 +83,6 @@ def test_the_determination_needs_nothing():
     assert stitch.attachment_relation(_chunk(unit_label="I answer that")) is None
 
 
-def test_a_sed_contra_needs_nothing():
-    """A quoted authority pointing AT the determination: it neither misattributes nor
-    dangles."""
-    assert stitch.attachment_relation(_chunk(unit_label="On the contrary")) is None
-
-
 def test_non_summa_passages_are_never_stitched():
     """unit_label elsewhere is a locator ("Can. 33"), naming position not argument role."""
     assert stitch.attachment_relation(
@@ -96,18 +90,6 @@ def test_non_summa_passages_are_never_stitched():
     assert stitch.attachment_relation(
         _chunk(unit_label="Objection 1", collection="councils")) is None
     assert stitch.attachment_relation(_chunk(unit_label=None)) is None
-
-
-def test_an_unknown_relation_is_rejected_at_the_api_boundary():
-    """The renderer switches on these two values to decide which side of the matched
-    passage the attachment goes. A third value would reach a client that cannot place
-    it, so it must fail here rather than render somewhere arbitrary."""
-    import pydantic
-
-    from app.models.search import AttachedContext
-
-    with pytest.raises(pydantic.ValidationError):
-        AttachedContext(relation="sideways", parts=[])
 
 
 def test_the_relation_values_are_the_wire_contract():

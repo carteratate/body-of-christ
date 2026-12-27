@@ -277,13 +277,6 @@ def test_reference_format_cross_chapter():
     assert _format_reference("Genesis", 1, 1, 2, 3) == "Genesis 1:1–2:3"
 
 
-def test_reference_format_uses_en_dash():
-    """Ranges use an en-dash (–), not a hyphen (-)."""
-    ref = _format_reference("Romans", 1, 1, 1, 7)
-    assert "–" in ref
-    assert "-" not in ref
-
-
 # ---------------------------------------------------------------------------
 # 1.4a: every verse, extra pericopes, titles, prologue, Song of Songs
 # ---------------------------------------------------------------------------

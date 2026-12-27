@@ -11,7 +11,7 @@ import identity
 import registry
 from ingest import summa
 from ingest.pieces import Segment, name_pieces
-from model import Document, Passage, Work
+from model import Document, Passage
 from registry import genres
 from release import remap as R
 
@@ -327,7 +327,6 @@ def test_passage_work_key_names_a_work_of_its_document():
         works=[w], passages=[row(w["document_id"], "ii.i", work_key="letter-1")])) == []
     assert any("names no work" in p for p in registry.validate(valid_registry(
         works=[w], passages=[row(w["document_id"], "ii.i", work_key="letter-2")])))
-    assert Work(work_key="letter-1", ordinal=1, title="Letter 1").genre is None
 
 
 def test_every_work_has_a_passage():

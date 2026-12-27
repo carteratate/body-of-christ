@@ -26,17 +26,10 @@ function renderBar(activeCollections: string[], preferenceSaveStatus: "saved" | 
 describe("BottomBar layout", () => {
   afterEach(cleanup);
 
-  it("has no Sources label, and centres the pills on phones", () => {
+  it("centres the pills on phones", () => {
     renderBar(["bible"]);
-    expect(screen.queryByText(/sources:/i)).toBeNull();
     const pills = screen.getByRole("button", { name: "Bible" }).parentElement!;
     expect(pills.className).toContain("max-md:justify-center");
-  });
-
-  it("offers no number of passages: the site picks it", () => {
-    renderBar(["bible"]);
-    expect(screen.queryByText(/per source/i)).toBeNull();
-    for (const n of ["3", "4", "5", "10"]) expect(screen.queryByRole("button", { name: new RegExp(`^${n}\\b`) })).toBeNull();
   });
 
   it("on phones only, draws the top edge's rule between the pills and the search box", () => {

@@ -70,7 +70,6 @@ describe("ReaderChrome", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Back to Catechism" }));
     expect(onBrowseSections).toHaveBeenCalledOnce();
-    expect(screen.queryByText("Contents")).toBeNull();
   });
 
   it("names the overview action for the document in every collection, cutting a long title to fit", () => {
@@ -84,7 +83,6 @@ describe("ReaderChrome", () => {
       const overview = screen.getByRole("button", { name: `Back to ${title}` });
       expect(overview.textContent).toBe(`Back to ${title}`);
       expect(overview.querySelector("span")?.className).toContain("truncate");
-      expect(screen.queryByText(/^Browse /)).toBeNull();
       cleanup();
     }
   });

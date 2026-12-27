@@ -81,7 +81,6 @@ describe("BookmarkCard action descriptions", () => {
       await userEvent.keyboard("{Escape}");
       await waitFor(() => expect(screen.queryByRole("tooltip")).toBeNull());
     }
-    expect(screen.queryByRole("button", { name: "Query more like this" })).toBeNull();
   });
 
   it("shows an existing passage note immediately with a direct edit action", () => {

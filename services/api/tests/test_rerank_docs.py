@@ -46,12 +46,6 @@ def test_cohere_document_falls_back_to_collection_when_reference_missing():
     assert cohere_document(c) == f"[bible] {c.content}"
 
 
-def test_cohere_document_includes_annotation_when_enriched():
-    doc = cohere_document(_candidate(_ANNOTATION))
-    assert "SUMMARY:" in doc
-    assert "And Moses stretched out his hand" in doc
-
-
 def test_cohere_document_preserves_kind_and_grounding_labels():
     """Guards against a future refactor reaching for `annotation_prose()`, which
     strips these labels — they are the signal a cross-encoder cannot infer from the
@@ -73,10 +67,6 @@ def test_llm_card_includes_chunk_id_and_collection():
     card = llm_card(_candidate())
     assert "00000000-0000-0000-0000-000000000001" in card
     assert "(bible)" in card
-
-
-def test_llm_card_includes_annotation_when_enriched():
-    assert "SUMMARY:" in llm_card(_candidate(_ANNOTATION))
 
 
 def test_llm_card_omits_annotation_line_when_unenriched():

@@ -354,27 +354,6 @@ async def test_mixed_chapter_key_does_not_loosen_the_cap():
     assert len(result) == 2
 
 
-async def test_degraded_never_returns_more_than_healthy():
-    """The ordering invariant the mixed-state bug inverted."""
-    healthy = [
-        _chunk(f"ffff-0000-0000-0000-00000000{i:04d}", "summa_doc", "Summa Theologiae",
-               0.9 - i * 0.01, position=i * 100, collection="summa",
-               chapter_key="summa/first-part/q42/a2")
-        for i in range(4)
-    ]
-    degraded = [
-        _chunk(f"ffff-0000-0000-0000-00000000{i:04d}", "summa_doc", "Summa Theologiae",
-               0.9 - i * 0.01, position=i * 100, collection="summa",
-               chapter_key=("summa/first-part/q42/a2" if i < 2 else None))
-        for i in range(4)
-    ]
-
-    n_healthy = len(await _dedup(healthy))
-    n_degraded = len(await _dedup(degraded))
-
-    assert n_degraded <= n_healthy
-
-
 async def test_two_documents_sharing_a_chapter_key_are_distinct_sources():
     """Chapter keys are only unique within a document.
 

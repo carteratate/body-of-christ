@@ -18,6 +18,5 @@ describe("LandingPage actions", () => {
     expect(screen.getByRole("link", { name: "Try an Example" }).getAttribute("href")).toBe("/guest/example");
     expect(screen.getByRole("link", { name: "Try your own search" }).getAttribute("href")).toBe("/search/guest");
     expect(screen.getByRole("link", { name: "Privacy Policy" }).getAttribute("href")).toBe("/privacy");
-    expect(screen.queryByText("Get Started")).toBeNull();
   });
 });

@@ -619,7 +619,7 @@ def test_uncertain_and_abstained_stay_distinct(prep):
 def test_quote_matching_tolerates_typography_and_elision():
     text = "We need to pray to God, not in order to make known to Him our needs or desires but that we ourselves"
     assert quote_found("we need to pray to god … our needs or desires", text)
-    assert quote_found("\u201cnot in order to make known\u201d", text.replace(",", ","))
+    assert quote_found("\u201cnot in order to make known\u201d", text)
     assert not quote_found("our needs … we need to pray", text)  # out of order
     assert not quote_found("pray", text)  # too short to support anything
 

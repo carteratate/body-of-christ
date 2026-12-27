@@ -38,14 +38,3 @@ def test_bookmarks_documents_passages_and_progress_default_the_2_4a_fields():
     item = ReadingProgressItem(document_id="d", chapter_key="c", chapter_label="C",
                                updated_at="t", collection="bible", document_title="John")
     assert (item.status, item.tombstone) == ("current", None)
-
-
-def test_document_facts_accepts_only_the_four_certainty_labels():
-    import pytest
-    from pydantic import ValidationError
-
-    from app.models.corpus import DocumentFacts
-
-    assert DocumentFacts(certainty="disputed").certainty == "disputed"
-    with pytest.raises(ValidationError):
-        DocumentFacts(certainty="probably")

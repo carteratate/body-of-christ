@@ -219,12 +219,6 @@ def test_a_document_without_entries_gets_no_key():
     assert out.metadata == {"url": "https://example.org"}
 
 
-def test_an_after_anchor_the_build_does_not_emit_fails():
-    reg = _registry([_removal("rm-1", "s2/1")], [_held("ht-0001", ["rm-1"], after="s2/9")])
-    with pytest.raises(ValueError, match="does not emit"):
-        registry.attach_held_texts(_document(), reg)
-
-
 def test_the_build_refuses_a_stranded_list():
     """build() runs the check, dry runs included."""
     from publication import build

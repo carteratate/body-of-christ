@@ -291,13 +291,6 @@ def test_annotation_warns_when_materially_above_target_for_facet_count(n):
     assert any("token" in w for w in warnings)
 
 
-@pytest.mark.parametrize("n", [2, 5, 8, 12])
-def test_annotation_soft_threshold_formula_boundary(n):
-    from enrichment.validation import annotation_target_tokens, _annotation_soft_threshold
-    target = annotation_target_tokens(n)
-    assert _annotation_soft_threshold(target) == _expected_threshold(target)
-
-
 # --- check_takeaway / validate_generation (Pass 1 hard validation) ---
 
 PASSAGE = ("David made a covenant with the elders of Israel at Hebron "

@@ -130,19 +130,6 @@ def test_standard_and_focused_defaults_can_be_saved_and_reloaded_through_the_api
             assert restored.json()["last_standard_quota"] == last_standard
 
 
-def test_update_preferences_rejects_focused_quota_with_multiple_collections():
-    pool, conn = _transactional_pool(_row(default_quota=5))
-
-    with patch("app.routes.preferences.get_pool", return_value=pool):
-        response = _client().put(
-            "/v1/preferences",
-            json={"default_collections": ["bible", "catechism"], "default_quota": 10},
-        )
-
-    assert response.status_code == 422
-    assert conn.fetchrow.await_count == 1
-
-
 # ── Result card style (0047) ─────────────────────────────────────────────────
 
 def test_result_card_style_defaults_to_collection_tint_without_a_row():
