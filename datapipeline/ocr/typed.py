@@ -20,7 +20,7 @@ one volume into the next.
 The reader `lectionary` reads Lectionary Central's transcriptions (Gregory's Morals on Job,
 5.6a; `ocr/lectionary.py`), which carry no page markers: each paragraph's page comes from
 aligning its words with the scan's OCR, so the config's `leaf_pages` range must cover the
-files' text.
+files' text. So does `wikisource` (Mason's Macarius, 5.6a; `ocr/wikisource.py`).
 """
 from __future__ import annotations
 
@@ -36,6 +36,7 @@ from ocr.words import english_words, fold
 
 PEARSE = "pearse"
 LECTIONARY = "lectionary"     # Lectionary Central (ocr/lectionary.py)
+WIKISOURCE = "wikisource"     # Wikisource's wikitext (ocr/wikisource.py)
 
 
 @dataclass(frozen=True)
@@ -199,7 +200,11 @@ def _in_marker(node) -> bool:
 
 def read_typed(source: TypedSource, sources: Path, config) -> list[TypedParagraph]:
     if source.reader == LECTIONARY:
-        return read_lectionary_typed(source, sources, config)
+        from ocr.lectionary import read_lectionary
+        return read_unpaged_typed(read_lectionary, source, sources, config)
+    if source.reader == WIKISOURCE:
+        from ocr.wikisource import read_wikisource
+        return read_unpaged_typed(read_wikisource, source, sources, config)
     if source.reader != PEARSE:
         raise ValueError(f"no reader {source.reader!r}")
     out: list[TypedParagraph] = []
@@ -210,10 +215,11 @@ def read_typed(source: TypedSource, sources: Path, config) -> list[TypedParagrap
     return out
 
 
-def read_lectionary_typed(source: TypedSource, sources: Path, config) -> list[TypedParagraph]:
-    """Lectionary Central's pages (`ocr/lectionary.py`), each paragraph given the printed
-    pages its words fall on in the scan."""
-    from ocr.lectionary import assign_pages, ocr_words, read_lectionary
+def read_unpaged_typed(read, source: TypedSource, sources: Path, config
+                       ) -> list[TypedParagraph]:
+    """A transcription without page markers, `read` a file at a time as (text, italics)
+    paragraphs, each given the printed pages its words fall on in the scan."""
+    from ocr.lectionary import assign_pages, ocr_words
     from ocr.pages import read_djvu_xml
 
     page_of_leaf = {int(leaf): page for leaf, page in config.leaf_pages.items()}
@@ -224,7 +230,7 @@ def read_lectionary_typed(source: TypedSource, sources: Path, config) -> list[Ty
     out: list[TypedParagraph] = []
     at = 0
     for rel in source.files:
-        paras = read_lectionary(sources / rel)
+        paras = read(sources / rel)
         found, at = assign_pages([text for text, _ in paras], ocr, at)
         out += [TypedParagraph(text, source.volume, pages, italics=italics)
                 for (text, italics), pages in zip(paras, found)]
