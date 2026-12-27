@@ -226,6 +226,10 @@ COLLECTION_NOTES: dict[str, str] = {
     ),
 }
 
+# As in `generation_system`: neither source has a note of its own.
+COLLECTION_NOTES["church-law"] = COLLECTION_NOTES["papal-documents"]
+COLLECTION_NOTES["roman-curia"] = COLLECTION_NOTES["papal-documents"]
 
-def classification_system(collection: str) -> str:
-    return _CLASSIFICATION_TEMPLATE.format(collection_note=COLLECTION_NOTES[collection])
+
+def classification_system(source: str) -> str:
+    return _CLASSIFICATION_TEMPLATE.format(collection_note=COLLECTION_NOTES[source])

@@ -76,6 +76,13 @@ class SchemaValidationError(Exception):
         super().__init__(str(original))
 
 
+def _is_transient(exc: anthropic.APIError) -> bool:
+    """Whether the same request may succeed later: anything but a 4xx answer other than
+    a timeout, a conflict or a rate limit."""
+    return (not isinstance(exc, anthropic.APIStatusError) or exc.status_code >= 500
+            or exc.status_code in (408, 409, 429))
+
+
 class EnrichmentClient:
     # Models that accept `thinking: {"type": "disabled"}` — i.e. the ones where
     # thinking is on unless we say otherwise. Matched by prefix so a future
@@ -130,9 +137,9 @@ class EnrichmentClient:
                     block = next(b for b in resp.content if getattr(b, "type", None) == "tool_use")
                     usage = Usage(resp.usage.input_tokens, resp.usage.output_tokens)
                     return block.input, usage
-                except anthropic.APIError as exc:  # transient — retry
+                except anthropic.APIError as exc:
                     last_exc = exc
-                    if attempt == 2:
+                    if attempt == 2 or not _is_transient(exc):
                         raise
                     await asyncio.sleep(2 ** (attempt + 1))
         raise RuntimeError("unreachable") from last_exc

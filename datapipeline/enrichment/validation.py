@@ -15,6 +15,7 @@ import string
 
 import tiktoken
 
+from config import settings
 from enrichment.schema import GenFacet, IdentifiedFacet, Label
 
 _TOKENIZER = tiktoken.get_encoding("cl100k_base")
@@ -136,8 +137,12 @@ def check_takeaway(takeaway: str, working_text: str) -> list[str]:
 
 
 def validate_generation(facets: list[GenFacet]) -> None:
-    """Raises ValidationFailedError if any facet's takeaway fails check_takeaway()."""
+    """Raises ValidationFailedError if the facet count is outside the bounds merge()
+    enforces, or any facet's takeaway fails check_takeaway()."""
     errors: list[str] = []
+    if not settings.MIN_FACETS <= len(facets) <= settings.MAX_FACETS:
+        errors.append(f"facet_count: {len(facets)} facets, outside "
+                      f"{settings.MIN_FACETS} to {settings.MAX_FACETS}")
     for i, f in enumerate(facets):
         for failure in check_takeaway(f.takeaway, f.text):
             errors.append(f"facet[{i}] {failure}")

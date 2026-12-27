@@ -31,6 +31,10 @@ class PipelineError(Exception):
     pass
 
 
+class RunDeclined(Exception):
+    """The operator answered no at the cost prompt: nothing later in the run may start."""
+
+
 # Retired by 2.2w: it cleared and rewrote a live collection, which D2 forbids.
 _RETIRED_STAGES = {"reader": "the reader stage is retired; publish with "
                              "`publish.py stage` (2.2w), which writes only staging"}
@@ -80,6 +84,14 @@ def estimate_enrich_cost(chunk_count: int) -> dict:
             "usd": round(usd, 2)}
 
 
+def describe_enrich(collection: str, docs) -> str:
+    """What enriching `docs` covers and would cost with nothing cached."""
+    total = sum(len(d.passages) for d in docs)
+    est = estimate_enrich_cost(total)
+    return (f"enrich {collection}: {total} chunks in {len(docs)} documents — est ${est['usd']} "
+            f"({est['input_tokens']:,} in / {est['output_tokens']:,} out tokens)")
+
+
 # ---- runtime wiring (integration; exercised by the Task 19 smoke run) ----
 
 
@@ -122,7 +134,8 @@ class _Resources:
     def embed_client(self):
         if self._embed_client is None:
             from embeddings import EmbeddingClient
-            self._embed_client = EmbeddingClient(settings.OPENAI_API_KEY, settings.EMBEDDING_MODEL)
+            self._embed_client = EmbeddingClient(settings.OPENAI_API_KEY, settings.EMBEDDING_MODEL,
+                                                 settings.EMBEDDING_DIMS)
         return self._embed_client
 
     async def aclose(self) -> None:
@@ -181,13 +194,11 @@ async def _run_enrich(collection: str, docs, res: _Resources, *,
         print(f"\nSample written to {writer.path}")
         return
 
-    total = sum(len(d.passages) for d in docs)
-    est = estimate_enrich_cost(total)
-    print(f"enrich {collection}: {total} chunks — est ${est['usd']} "
-          f"({est['input_tokens']:,} in / {est['output_tokens']:,} out tokens)")
+    print(describe_enrich(collection, docs))
     if not yes:
         if input("Proceed? [y/N] ").strip().lower() != "y":
-            print("aborted."); await gen_client.close(); await classify_client.close(); return
+            await gen_client.close(); await classify_client.close()
+            raise RunDeclined(f"declined at {collection}; the run stops here")
 
     # cache/pool belong to _Resources and stay open for later stages in the
     # same run — only the two Anthropic clients are this runner's to close.
@@ -218,14 +229,26 @@ def _parse_args(argv=None) -> argparse.Namespace:
     return ap.parse_args(argv)
 
 
+# --import-backup: each stage's cache method, the record field holding its output, and the
+# fields the enrich stage checks before it reuses the row.
+_BACKUP_STAGES = {
+    "generation": ("put_generation", "raw_facets",
+                   ("temperature", "schema_version", "thinking", "effort")),
+    "classification": ("put_classification", "labels",
+                       ("temperature", "schema_version", "generation_hash")),
+    "annotation": ("put_annotation", "annotation",
+                   ("temperature", "schema_version", "generation_hash", "classification_hash")),
+}
+
 # Stages that write to Qdrant or Postgres (stages/enrich_io.py writes annotations to
 # Postgres). A --sample enrich writes only under samples/.
 _LIVE_WRITE_STAGES = frozenset({"embed", "enrich"})
 
 
 def _health_gated(args: argparse.Namespace, stages: list[str]) -> bool:
-    """Whether the run must pass the health block rules (item 0.1b) first: embed
-    writes parsed passages, and a full enrich pays for annotating them."""
+    """Whether every collection must parse, which runs the health block rules (item 0.1b),
+    before any stage starts: embed writes parsed passages, and a full enrich pays for
+    annotating them."""
     return "embed" in stages or ("enrich" in stages and args.sample is None)
 
 
@@ -247,27 +270,27 @@ def _guard_live_writes(args: argparse.Namespace, stages: list[str]) -> None:
 
 
 async def _main(args: argparse.Namespace) -> None:
-    from health import refuse_block_violations
     from stages.parse import parse
 
     if args.import_backup:
         from enrichment.backup import import_backup
         from cache import Cache
         cache = Cache(CACHE_PATH); cache.init_schema()
-        n = 0
+        n = skipped = 0
         for rec in import_backup(args.import_backup):
-            if rec.get("stage") == "generation":
-                cache.put_generation(rec["chunk_id"], rec["content_hash"],
-                                     rec["raw_facets"], rec["prompt_hash"], rec["model"])
-            elif rec.get("stage") == "classification":
-                cache.put_classification(rec["chunk_id"], rec["content_hash"],
-                                         rec["labels"], rec["prompt_hash"], rec["model"])
-            elif rec.get("stage") == "annotation":
-                cache.put_annotation(rec["chunk_id"], rec["content_hash"],
-                                     rec["annotation"], rec["prompt_hash"], rec["model"])
+            if rec.get("stage") not in _BACKUP_STAGES or "schema_version" not in rec:
+                skipped += 1
+                continue
+            put, artifact, identity = _BACKUP_STAGES[rec["stage"]]
+            getattr(cache, put)(rec["chunk_id"], rec["content_hash"], rec[artifact],
+                                rec["prompt_hash"], rec["model"],
+                                **{k: rec[k] for k in identity})
             n += 1
         cache.close()
         print(f"imported {n} backup records into {CACHE_PATH}")
+        if skipped:
+            print(f"skipped {skipped} records without the settings they were made with: "
+                  "the enrich stage could never reuse them")
         return
 
     if args.status:
@@ -288,20 +311,18 @@ async def _main(args: argparse.Namespace) -> None:
     stages = resolve_stages(requested)
 
     if args.dry_run:
-        parsed: dict[str, list] = {}
-        if _health_gated(args, stages) and args.collection:
+        estimates: list[str] = []
+        if args.collection and (_health_gated(args, stages) or "enrich" in stages):
             from stages.parse import BUILDERS
             if args.collection != "all" and args.collection not in BUILDERS:
                 raise PipelineError(
                     f"unknown collection '{args.collection}'. valid: {sorted(BUILDERS)}")
             for col in (list(BUILDERS) if args.collection == "all" else [args.collection]):
-                parsed[col] = parse(col)
-                refuse_block_violations(col, parsed[col])
+                estimates.append(describe_enrich(col, parse(col)))
         for s in stages:
-            if s == "enrich" and args.collection and args.collection != "all":
-                docs = parsed.get(args.collection) or parse(args.collection)
-                total = sum(len(d.passages) for d in docs)
-                print(f"[dry-run] enrich {args.collection}: {estimate_enrich_cost(total)}")
+            if s == "enrich" and estimates:
+                for line in estimates:
+                    print(f"[dry-run] {line}")
             else:
                 print(f"[dry-run] {s}")
         return
@@ -337,11 +358,7 @@ async def _main(args: argparse.Namespace) -> None:
         # parse() re-reads and re-chunks source files, which is the slowest
         # non-network step; several stages in one run need the same result.
         if collection not in docs_by_collection:
-            docs = parse(collection)
-            if gated:
-                # The health block rules (item 0.1b) that run_collection.py applies.
-                refuse_block_violations(collection, docs)
-            docs_by_collection[collection] = docs
+            docs_by_collection[collection] = parse(collection)
         return docs_by_collection[collection]
 
     if gated:
@@ -382,6 +399,9 @@ def main(argv=None) -> None:
     except PublishLocked as exc:
         print(f"pipeline: {exc}", file=sys.stderr)
         raise SystemExit(2) from None
+    except RunDeclined as exc:
+        print(f"pipeline: {exc}", file=sys.stderr)
+        raise SystemExit(1) from None
     except ValueError as exc:
         if not str(exc).startswith("REFUSING"):
             raise

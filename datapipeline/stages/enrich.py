@@ -28,6 +28,7 @@ key would.
 from __future__ import annotations
 
 import asyncio
+import dataclasses
 import json
 import logging
 from collections.abc import Awaitable, Callable
@@ -35,6 +36,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from cache import Cache, ENRICHMENT_SCHEMA_VERSION
+from collection_keys import source_of
 from config import settings
 from registry import resolve_passage_id
 from model import Document, Passage
@@ -75,11 +77,19 @@ class EnrichStats:
     failed: list[tuple[str, str]] = field(default_factory=list)
 
 
-def _add_usage(a: Usage, b: Usage) -> Usage:
-    return Usage(a.input_tokens + b.input_tokens, a.output_tokens + b.output_tokens)
+class UsageMeter:
+    """Adds up the tokens of every call answered, so a passage that fails still counts
+    what it cost."""
+
+    def __init__(self) -> None:
+        self.total = Usage(0, 0)
+
+    def add(self, usage: Usage) -> None:
+        self.total = Usage(self.total.input_tokens + usage.input_tokens,
+                           self.total.output_tokens + usage.output_tokens)
 
 
-async def _call_with_retry(call_fn, validate_fn, *, sample: bool, cache: Cache,
+async def _call_with_retry(call_fn, validate_fn, *, meter: UsageMeter, sample: bool, cache: Cache,
                            chunk_id: str, content_hash: str, status_name: str):
     """Runs call_fn(retry_errors) -> (output, usage) once; validates the output
     with validate_fn(output) -> list[str] warnings (raises ValidationFailedError
@@ -87,14 +97,14 @@ async def _call_with_retry(call_fn, validate_fn, *, sample: bool, cache: Cache,
     once with the error text appended. If the retry also fails, persists the
     raw response via cache.set_chunk_status(..., status_name) (unless sample)
     and re-raises ValidationFailedError. Never swallows a validation failure.
+    Every answered call's usage goes to `meter`. Returns (output, warnings).
     """
-    total_usage = Usage(0, 0)
     error_text: str | None = None
     for attempt in range(2):
         try:
             output, usage = await call_fn(error_text)
         except SchemaValidationError as exc:
-            total_usage = _add_usage(total_usage, exc.usage)
+            meter.add(exc.usage)
             error_text = str(exc.original)
             if attempt == 1:
                 if not sample:
@@ -104,7 +114,7 @@ async def _call_with_retry(call_fn, validate_fn, *, sample: bool, cache: Cache,
                 raise ValidationFailedError([error_text]) from exc
             continue
 
-        total_usage = _add_usage(total_usage, usage)
+        meter.add(usage)
         try:
             warnings = validate_fn(output)
         except ValidationFailedError as exc:
@@ -117,14 +127,14 @@ async def _call_with_retry(call_fn, validate_fn, *, sample: bool, cache: Cache,
                 raise
             continue
 
-        return output, total_usage, warnings
+        return output, warnings
 
     raise RuntimeError("unreachable")  # pragma: no cover
 
 
 async def _run_generation(deps: EnrichDeps, chunk_id: str, content_hash: str,
                           gen_system: str, context: str,
-                          *, sample: bool) -> tuple[GenerationOutput, Usage]:
+                          *, meter: UsageMeter, sample: bool) -> GenerationOutput:
     async def call_fn(retry_errors):
         return await deps.gen_client.generate(
             gen_system, context, settings.PASS1_TEMPERATURE, retry_errors=retry_errors,
@@ -134,16 +144,16 @@ async def _run_generation(deps: EnrichDeps, chunk_id: str, content_hash: str,
         validate_generation(output.facets)
         return []
 
-    generation, usage, _warnings = await _call_with_retry(
-        call_fn, validate_fn, sample=sample, cache=deps.cache,
+    generation, _warnings = await _call_with_retry(
+        call_fn, validate_fn, meter=meter, sample=sample, cache=deps.cache,
         chunk_id=chunk_id, content_hash=content_hash, status_name="generation_failed")
-    return generation, usage
+    return generation
 
 
 async def _run_classification(deps: EnrichDeps, chunk_id: str, content_hash: str,
                               cls_system: str, context: str,
                               facets: list[IdentifiedFacet], content: str,
-                              *, sample: bool) -> tuple[ClassificationOutput, Usage]:
+                              *, meter: UsageMeter, sample: bool) -> ClassificationOutput:
     # Downstream of Pass 1, "facet text" means the takeaway — Pass 2 never sees
     # Pass 1's raw working text.
     facets_for_call = [(f.id, f.takeaway, f.question) for f in facets]
@@ -157,8 +167,8 @@ async def _run_classification(deps: EnrichDeps, chunk_id: str, content_hash: str
         validate_classification(facets, output.labels, content)
         return []
 
-    classification, usage, _warnings = await _call_with_retry(
-        call_fn, validate_fn, sample=sample, cache=deps.cache,
+    classification, _warnings = await _call_with_retry(
+        call_fn, validate_fn, meter=meter, sample=sample, cache=deps.cache,
         chunk_id=chunk_id, content_hash=content_hash, status_name="classification_failed")
 
     # validate_classification (inside _call_with_retry's validate_fn) already
@@ -172,12 +182,12 @@ async def _run_classification(deps: EnrichDeps, chunk_id: str, content_hash: str
     for w in validate_evidence_style(classification.labels):
         logger.warning("enrich: chunk %s classification warning: %s", chunk_id, w)
 
-    return classification, usage
+    return classification
 
 
 async def _run_annotation(deps: EnrichDeps, chunk_id: str, content_hash: str,
                           context: str, facets_with_labels: list[dict[str, Any]],
-                          *, sample: bool) -> tuple[str, Usage]:
+                          *, meter: UsageMeter, sample: bool) -> str:
     async def call_fn(retry_errors):
         return await deps.classify_client.assemble_annotation(
             ANNOTATION_SYSTEM, context, facets_with_labels, settings.PASS3_TEMPERATURE,
@@ -186,27 +196,32 @@ async def _run_annotation(deps: EnrichDeps, chunk_id: str, content_hash: str,
     def validate_fn(output) -> list[str]:
         return validate_annotation(facets_with_labels, output.annotation)
 
-    annotation_out, usage, warnings = await _call_with_retry(
-        call_fn, validate_fn, sample=sample, cache=deps.cache,
+    annotation_out, warnings = await _call_with_retry(
+        call_fn, validate_fn, meter=meter, sample=sample, cache=deps.cache,
         chunk_id=chunk_id, content_hash=content_hash, status_name="annotation_failed")
     for w in warnings:
         logger.warning("enrich: chunk %s annotation warning: %s", chunk_id, w)
-    return annotation_out.annotation, usage
+    return annotation_out.annotation
 
 
 async def enrich_one(doc: Document, passage: Passage, deps: EnrichDeps,
                      *, sample: bool,
                      telemetry: EnrichmentTelemetry | None = None,
+                     meter: UsageMeter | None = None,
                      ) -> tuple[MergedEnrichment, Usage]:
+    """The passage's merged enrichment and its usage. Pass a `meter` to learn the usage
+    of a passage that raises."""
+    meter = meter or UsageMeter()
+    # The prompts are written for sources; `collection` is the key a publish files under.
+    source = source_of(doc.id, doc.collection)
     cid = resolve_passage_id(doc.id, passage.anchor)
     ch = Cache.content_hash(passage.content)
-    gen_system = generation_system(doc.collection)
+    gen_system = generation_system(source)
     gen_prompt_hash = Cache.prompt_hash(gen_system)
-    cls_system = classification_system(doc.collection)
+    cls_system = classification_system(source)
     cls_prompt_hash = Cache.prompt_hash(cls_system)
     ann_prompt_hash = Cache.prompt_hash(ANNOTATION_SYSTEM)
-    context = build_context(doc, passage)
-    total = Usage(0, 0)
+    context = build_context(dataclasses.replace(doc, collection=source), passage)
 
     # 1. generation (Pass 1). A cache hit requires the stage's OWN identity —
     # prompt, model, temperature, schema version — to match; it says nothing
@@ -225,23 +240,21 @@ async def enrich_one(doc: Document, passage: Passage, deps: EnrichDeps,
         # facet ids existed — no separate migration path needed.
         identified = identify_facets(generation.facets)
     else:
-        generation, gu = await _run_generation(
-            deps, cid, ch, gen_system, context, sample=sample)
-        total = _add_usage(total, gu)
+        generation = await _run_generation(
+            deps, cid, ch, gen_system, context, meter=meter, sample=sample)
         identified = identify_facets(generation.facets)
         raw_facets = [f.model_dump() for f in identified]
         if not sample:
+            identity = {"temperature": settings.PASS1_TEMPERATURE,
+                        "schema_version": ENRICHMENT_SCHEMA_VERSION,
+                        "thinking": settings.PASS1_THINKING, "effort": settings.PASS1_EFFORT}
             deps.backup.write(doc.collection, {
                 "chunk_id": cid, "content_hash": ch, "stage": "generation",
                 "collection": doc.collection, "reference": passage.reference,
                 "raw_facets": raw_facets, "prompt_hash": gen_prompt_hash,
-                "model": settings.ANTHROPIC_ENRICH_MODEL})
+                "model": settings.ANTHROPIC_ENRICH_MODEL, **identity})
             deps.cache.put_generation(cid, ch, raw_facets, gen_prompt_hash,
-                                      settings.ANTHROPIC_ENRICH_MODEL,
-                                      temperature=settings.PASS1_TEMPERATURE,
-                                      schema_version=ENRICHMENT_SCHEMA_VERSION,
-                                      thinking=settings.PASS1_THINKING,
-                                      effort=settings.PASS1_EFFORT)
+                                      settings.ANTHROPIC_ENRICH_MODEL, **identity)
 
     # Recomputed fresh every time (cheap — a small JSON list) rather than
     # trusted from a stored column, so it always reflects the facets actually
@@ -262,21 +275,20 @@ async def enrich_one(doc: Document, passage: Passage, deps: EnrichDeps,
             and cls_cached["generation_hash"] == generation_hash):
         classification = ClassificationOutput.model_validate({"labels": cls_cached["labels"]})
     else:
-        classification, cu = await _run_classification(
+        classification = await _run_classification(
             deps, cid, ch, cls_system, context, identified,
-            enrichment_content(passage), sample=sample)
-        total = _add_usage(total, cu)
+            enrichment_content(passage), meter=meter, sample=sample)
         labels = [lab.model_dump() for lab in classification.labels]
         if not sample:
+            identity = {"temperature": settings.PASS2_TEMPERATURE,
+                        "schema_version": ENRICHMENT_SCHEMA_VERSION,
+                        "generation_hash": generation_hash}
             deps.backup.write(doc.collection, {
                 "chunk_id": cid, "content_hash": ch, "stage": "classification",
                 "collection": doc.collection, "labels": labels, "prompt_hash": cls_prompt_hash,
-                "model": settings.ANTHROPIC_CLASSIFY_MODEL})
+                "model": settings.ANTHROPIC_CLASSIFY_MODEL, **identity})
             deps.cache.put_classification(cid, ch, labels, cls_prompt_hash,
-                                          settings.ANTHROPIC_CLASSIFY_MODEL,
-                                          temperature=settings.PASS2_TEMPERATURE,
-                                          schema_version=ENRICHMENT_SCHEMA_VERSION,
-                                          generation_hash=generation_hash)
+                                          settings.ANTHROPIC_CLASSIFY_MODEL, **identity)
 
     classification_hash = Cache.canonical_hash([lab.model_dump() for lab in classification.labels])
 
@@ -308,20 +320,20 @@ async def enrich_one(doc: Document, passage: Passage, deps: EnrichDeps,
             and ann_cached["classification_hash"] == classification_hash):
         annotation_text = ann_cached["annotation"]
     else:
-        annotation_text, au = await _run_annotation(
-            deps, cid, ch, context, facets_with_labels, sample=sample)
-        total = _add_usage(total, au)
+        annotation_text = await _run_annotation(
+            deps, cid, ch, context, facets_with_labels, meter=meter, sample=sample)
         if not sample:
+            identity = {"temperature": settings.PASS3_TEMPERATURE,
+                        "schema_version": ENRICHMENT_SCHEMA_VERSION,
+                        "generation_hash": generation_hash,
+                        "classification_hash": classification_hash}
             deps.backup.write(doc.collection, {
                 "chunk_id": cid, "content_hash": ch, "stage": "annotation",
                 "collection": doc.collection, "annotation": annotation_text,
-                "prompt_hash": ann_prompt_hash, "model": settings.ANTHROPIC_CLASSIFY_MODEL})
+                "prompt_hash": ann_prompt_hash, "model": settings.ANTHROPIC_CLASSIFY_MODEL,
+                **identity})
             deps.cache.put_annotation(cid, ch, annotation_text, ann_prompt_hash,
-                                      settings.ANTHROPIC_CLASSIFY_MODEL,
-                                      temperature=settings.PASS3_TEMPERATURE,
-                                      schema_version=ENRICHMENT_SCHEMA_VERSION,
-                                      generation_hash=generation_hash,
-                                      classification_hash=classification_hash)
+                                      settings.ANTHROPIC_CLASSIFY_MODEL, **identity)
 
     annotation_hash = Cache.canonical_hash(annotation_text)
 
@@ -335,14 +347,18 @@ async def enrich_one(doc: Document, passage: Passage, deps: EnrichDeps,
     # computed above. This is what stops the merged cache from bypassing
     # stage-level invalidation: it can never be consulted (or trusted) before
     # the three stages it depends on have already proven themselves current.
+    # A record stored with working_text (PILOT_MODE) is not reused with the mode off,
+    # nor one without it with the mode on.
     if not sample:
         merged_cached = deps.cache.get_enrichment(cid, ch)
         if (merged_cached is not None
                 and merged_cached["schema_version"] == ENRICHMENT_SCHEMA_VERSION
                 and merged_cached["generation_hash"] == generation_hash
                 and merged_cached["classification_hash"] == classification_hash
-                and merged_cached["annotation_hash"] == annotation_hash):
-            return MergedEnrichment.model_validate(merged_cached), total
+                and merged_cached["annotation_hash"] == annotation_hash
+                and settings.PILOT_MODE == any(
+                    f.get("working_text") is not None for f in merged_cached["facets"])):
+            return MergedEnrichment.model_validate(merged_cached), meter.total
 
     # 5. merge + persist
     merged = merge(identified, classification, annotation_text)
@@ -353,29 +369,32 @@ async def enrich_one(doc: Document, passage: Passage, deps: EnrichDeps,
         for f in merged.facets:
             f.working_text = None
     if not sample:
+        # Postgres first: the merged record says the annotation was written, so a rerun
+        # after a failed write repeats it.
+        await deps.annotation_writer(cid, merged.annotation)
         deps.cache.put_enrichment(cid, ch, [f.model_dump() for f in merged.facets], merged.annotation,
                                   generation_hash=generation_hash,
                                   classification_hash=classification_hash,
                                   annotation_hash=annotation_hash,
                                   schema_version=ENRICHMENT_SCHEMA_VERSION)
-        await deps.annotation_writer(cid, merged.annotation)
-    return merged, total
+    return merged, meter.total
 
 
 async def enrich_collection(docs: list[Document], collection: str, deps: EnrichDeps,
                             *, sample: bool = False) -> EnrichStats:
     passages = [(d, p) for d in docs for p in d.passages]
-    total = Usage(0, 0)
+    total = UsageMeter()
     from_cache = 0
     failed: list[tuple[str, str]] = []
     sem = asyncio.Semaphore(settings.OPUS_CONCURRENCY)
     telemetry = EnrichmentTelemetry(collection=collection)
 
     async def _run(d, p):
-        nonlocal total, from_cache
+        nonlocal from_cache
+        meter = UsageMeter()
         async with sem:
             try:
-                _, usage = await enrich_one(d, p, deps, sample=sample, telemetry=telemetry)
+                await enrich_one(d, p, deps, sample=sample, telemetry=telemetry, meter=meter)
             except Exception as exc:
                 cid = resolve_passage_id(d.id, p.anchor)
                 logger.warning(
@@ -383,9 +402,9 @@ async def enrich_collection(docs: list[Document], collection: str, deps: EnrichD
                     cid, p.reference, exc)
                 failed.append((cid, p.reference))
                 return
-        total = Usage(total.input_tokens + usage.input_tokens,
-                      total.output_tokens + usage.output_tokens)
-        if usage.input_tokens == 0:
+            finally:
+                total.add(meter.total)
+        if meter.total.input_tokens == 0:
             from_cache += 1
 
     await asyncio.gather(*[_run(d, p) for d, p in passages])
@@ -394,4 +413,4 @@ async def enrich_collection(docs: list[Document], collection: str, deps: EnrichD
         deps.cache.set_collection_status(
             collection, total_chunks=len(passages),
             enriched=len(passages) - len(failed), complete=(len(failed) == 0))
-    return EnrichStats(processed=len(passages), from_cache=from_cache, usage=total, failed=failed)
+    return EnrichStats(processed=len(passages), from_cache=from_cache, usage=total.total, failed=failed)

@@ -372,7 +372,13 @@ def _gen_facet(text=GOOD_WORKING_TEXT, takeaway=GOOD_TAKEAWAY, question="q"):
 
 
 def test_validate_generation_passes_well_formed_facets():
-    validate_generation([_gen_facet()])  # should not raise
+    validate_generation([_gen_facet(), _gen_facet()])  # should not raise
+
+
+@pytest.mark.parametrize("count", [1, 13])
+def test_validate_generation_refuses_a_facet_count_merge_would_refuse(count):
+    with pytest.raises(ValidationFailedError, match=f"facet_count: {count} facets"):
+        validate_generation([_gen_facet() for _ in range(count)])
 
 
 # Five sentences — trips `sentence_count`, the only remaining takeaway check

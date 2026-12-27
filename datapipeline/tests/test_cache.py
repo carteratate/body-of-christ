@@ -151,29 +151,36 @@ def test_enrichment_roundtrip(cache):
 
 def test_embedding_roundtrip(cache):
     input_hash = Cache.embedding_input_hash("some facet text")
-    assert cache.get_embedding(input_hash, "text-embedding-3-large", 3072) is None
-    cache.put_embedding(input_hash, "text-embedding-3-large", 3072, [0.1, 0.2, 0.3])
-    got = cache.get_embedding(input_hash, "text-embedding-3-large", 3072)
+    assert cache.get_embedding(input_hash, "text-embedding-3-large", 3) is None
+    cache.put_embedding(input_hash, "text-embedding-3-large", 3, [0.1, 0.2, 0.3])
+    got = cache.get_embedding(input_hash, "text-embedding-3-large", 3)
     assert got == pytest.approx([0.1, 0.2, 0.3])
 
 
 def test_embedding_different_text_is_a_miss_even_at_same_position(cache):
     hash_a = Cache.embedding_input_hash("facet text version A")
     hash_b = Cache.embedding_input_hash("facet text version B")
-    cache.put_embedding(hash_a, "text-embedding-3-large", 3072, [0.1, 0.2])
-    assert cache.get_embedding(hash_b, "text-embedding-3-large", 3072) is None
+    cache.put_embedding(hash_a, "text-embedding-3-large", 2, [0.1, 0.2])
+    assert cache.get_embedding(hash_b, "text-embedding-3-large", 2) is None
 
 
 def test_embedding_different_model_is_a_miss_for_same_text(cache):
     input_hash = Cache.embedding_input_hash("some facet text")
-    cache.put_embedding(input_hash, "text-embedding-3-large", 3072, [0.1, 0.2])
-    assert cache.get_embedding(input_hash, "text-embedding-3-small", 3072) is None
+    cache.put_embedding(input_hash, "text-embedding-3-large", 2, [0.1, 0.2])
+    assert cache.get_embedding(input_hash, "text-embedding-3-small", 2) is None
 
 
 def test_embedding_different_dimensions_is_a_miss_for_same_text_and_model(cache):
     input_hash = Cache.embedding_input_hash("some facet text")
-    cache.put_embedding(input_hash, "text-embedding-3-large", 3072, [0.1, 0.2])
+    cache.put_embedding(input_hash, "text-embedding-3-large", 2, [0.1, 0.2])
     assert cache.get_embedding(input_hash, "text-embedding-3-large", 1536) is None
+
+
+def test_a_vector_of_another_length_is_never_stored(cache):
+    """The model's native 3072 values, filed under 1536, would be reused by a publish."""
+    with pytest.raises(ValueError, match="3072 values as 1536 dimensions"):
+        cache.put_embedding("h", "text-embedding-3-large", 1536, [0.0] * 3072)
+    assert cache.get_embedding("h", "text-embedding-3-large", 1536) is None
 
 
 def test_collection_status(cache):

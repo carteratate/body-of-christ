@@ -695,3 +695,93 @@ async def test_working_text_persisted_when_pilot_mode_on(tmp_path, monkeypatch):
     cid, ch = _key(doc)
     cached = deps.cache.get_enrichment(cid, ch)
     assert cached["facets"][0]["working_text"] is not None
+
+
+async def test_failed_annotation_write_is_repeated_on_the_rerun(tmp_path):
+    deps, writes = _deps(tmp_path)
+    good_writer = deps.annotation_writer
+
+    async def broken(chunk_id, annotation):
+        raise ConnectionError("dropped")
+    deps.annotation_writer = broken
+    doc = _doc()
+    stats = await enrich_collection([doc], "bible", deps)
+    assert len(stats.failed) == 1
+    deps.annotation_writer = good_writer
+    stats = await enrich_collection([doc], "bible", deps)
+    assert stats.failed == [] and len(writes) == 1
+    assert deps.gen_client.gen_calls == 1  # the paid passes came from the cache
+
+
+async def test_imported_backup_is_reused(tmp_path, monkeypatch, capsys):
+    import pipeline
+
+    deps, _ = _deps(tmp_path)
+    doc = _doc()
+    await enrich_one(doc, doc.passages[0], deps, sample=False)
+    # A record from before the settings were written with it can never be reused.
+    cid, ch = _key(doc)
+    deps.backup.write("bible", {"stage": "generation", "chunk_id": cid, "content_hash": ch,
+                                "raw_facets": [], "prompt_hash": "p", "model": "m"})
+
+    fresh = tmp_path / "fresh.db"
+    monkeypatch.setattr(pipeline, "CACHE_PATH", str(fresh))
+    await pipeline._main(pipeline._parse_args(["--import-backup", str(tmp_path / "bak")]))
+    out = capsys.readouterr().out
+    assert "imported 3 backup records" in out and "skipped 1 records" in out
+
+    deps.cache = Cache(str(fresh))
+    _merged, usage = await enrich_one(doc, doc.passages[0], deps, sample=False)
+    assert usage == Usage(0, 0)
+    assert deps.gen_client.gen_calls == 1
+
+
+@pytest.mark.parametrize("count", [1, 13])
+async def test_bad_facet_count_fails_before_the_later_passes_are_paid(tmp_path, count):
+    deps, _ = _deps(tmp_path)
+    deps.gen_client = StubGenClient(facets=count)
+    doc = _doc()
+    with pytest.raises(ValidationFailedError, match="facet_count"):
+        await enrich_one(doc, doc.passages[0], deps, sample=False)
+    assert deps.gen_client.gen_calls == 2  # one retry with the reason
+    assert deps.classify_client.cls_calls == 0
+    assert deps.cache.get_generation(*_key(doc)) is None
+
+
+async def test_failed_passages_count_in_the_usage(tmp_path):
+    deps, _ = _deps(tmp_path)
+    deps.classify_client = _AlwaysBadClassifyClient()
+    stats = await enrich_collection([_doc()], "bible", deps)
+    assert len(stats.failed) == 1
+    assert stats.usage == Usage(10 + 8 + 8, 5 + 3 + 3)  # one Pass 1 call, two Pass 2
+
+
+async def test_turning_pilot_mode_off_drops_the_stored_working_text(tmp_path, monkeypatch):
+    deps, _ = _deps(tmp_path)
+    doc = _doc()
+    monkeypatch.setattr(enrich_mod, "settings", dataclasses.replace(base_settings, PILOT_MODE=True))
+    await enrich_one(doc, doc.passages[0], deps, sample=False)
+    monkeypatch.setattr(enrich_mod, "settings", dataclasses.replace(base_settings, PILOT_MODE=False))
+    _merged, usage = await enrich_one(doc, doc.passages[0], deps, sample=False)
+    assert usage == Usage(0, 0)
+    assert all(f["working_text"] is None for f in deps.cache.get_enrichment(*_key(doc))["facets"])
+
+
+async def test_prompts_follow_the_source_not_the_published_collection(tmp_path):
+    """An encyclical is published under `papal`, which has no prompt of its own."""
+    import registry
+
+    work = next(e for e in registry.current().works if e["collection"] == "encyclicals")
+    seen = []
+
+    class Recording(StubGenClient):
+        async def generate(self, system, context, temperature=None, **kwargs):
+            seen.append((system, context))
+            return await super().generate(system, context, temperature, **kwargs)
+    deps, _ = _deps(tmp_path)
+    deps.gen_client = Recording()
+    doc = dataclasses.replace(_doc(), id=work["document_id"], collection="papal")
+    await enrich_one(doc, doc.passages[0], deps, sample=True)
+    system, context = seen[0]
+    assert system == enrich_mod.generation_system("encyclicals")
+    assert context.startswith("collection: encyclicals\n")

@@ -3,9 +3,9 @@ from enrichment.prompts.base import compose_generation_system
 from enrichment.prompts.generation import generation_system
 from enrichment.prompts.classification import classification_system, COLLECTION_NOTES
 from enrichment.prompts.annotation import ANNOTATION_SYSTEM
+from publication import SOURCE_BUILDS
 
-ALL = ["bible", "catechism", "summa", "encyclicals", "church-fathers",
-       "medieval", "councils", "canon-law", "apostolic-exhortations", "papal-documents"]
+ALL = sorted(SOURCE_BUILDS)
 
 
 # --- Pass 1: generation scaffolding ---
