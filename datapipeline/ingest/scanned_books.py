@@ -38,7 +38,7 @@ from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest.alphonsus_scans import _Para, _pieces, read_paragraphs  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
 from ingest.teresa_scans import strip_marks  # noqa: E402
-from ingest.thml_doc import _clip as clip_label  # noqa: E402
+from ingest.thml_doc import LABEL_MAX_CHARS  # noqa: E402
 from model import Document, Passage  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
@@ -219,6 +219,23 @@ def strip_calls(text: str) -> str:
                      else "", text)
     text = strip_marks(_SECTION_SIGN.sub(_HELD_SIGN, re.sub(r"[ ]{2,}", " ", text)))
     return text.replace(_HELD_SIGN, "§")
+
+
+# Where a long chapter title may end: after a clause, never after "St." or an initial.
+_CLAUSE_END = re.compile(r"(?:\s+—|[;:]|(?<=\w{3})\.)(?=\s)")
+
+
+def clip_label(label: str) -> str:
+    """A chapter label within the length limit, ending with a whole clause where the title has
+    one late enough, or else with an ellipsis. The full title still stands at the chapter's head."""
+    if len(label) <= LABEL_MAX_CHARS:
+        return label
+    head = label[:LABEL_MAX_CHARS]
+    if ends := [m.start() for m in _CLAUSE_END.finditer(head) if m.start() >= 60]:
+        return head[:ends[-1]].rstrip()
+    if (comma := head.rfind(", ")) >= 90:
+        return head[:comma] + "…"
+    return head.rsplit(None, 1)[0].rstrip(" ,;:.—-") + "…"
 
 
 _QUOTES = "\"“”«»"
