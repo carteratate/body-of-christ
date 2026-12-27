@@ -159,6 +159,20 @@ describe("search defaults across page visits", () => {
     });
   });
 
+  it("keeps the latest theme when an earlier theme save answers late", async () => {
+    const { go } = await openSearch();
+    const themeSwitch = () => screen.getByRole("switch", { name: "Toggle light/dark mode" });
+    go("settings");
+    fireEvent.click(themeSwitch());
+    go("history");
+    go("settings");
+    fireEvent.click(themeSwitch());
+    await put(1, "answer");
+    await put(0, "answer");
+    expect(document.documentElement.getAttribute("data-theme")).not.toBe("light");
+    expect(document.cookie).not.toContain("light");
+  });
+
   it("keeps a queued collection change when a Settings save answers with the old collections", async () => {
     const { go } = await openSearch();
     toggle("Catechism");

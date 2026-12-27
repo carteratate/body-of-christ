@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { updatePreferences, type Preferences, type SearchPreferenceDraft } from "./api";
 import { createPreferenceWriter, type PreferenceWriter } from "./preference-writer";
 
@@ -22,9 +22,10 @@ export function useSearchDefaults(
     { phase: null, revision: 0 },
   );
   const writerRef = useRef<PreferenceWriter | null>(null);
-  // Read when a save is sent: Supabase may rotate the token while one waits.
+  // Read when a save is sent: Supabase may rotate the token while one waits. A layout
+  // effect, so that a click on a page just shown never finds it unset.
   const tokenRef = useRef(token);
-  useEffect(() => { tokenRef.current = token; }, [token]);
+  useLayoutEffect(() => { tokenRef.current = token; }, [token]);
 
   useEffect(() => {
     if (status.phase !== "pending" && status.phase !== "saved") return;
