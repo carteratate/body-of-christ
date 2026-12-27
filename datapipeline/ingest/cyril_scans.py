@@ -35,9 +35,9 @@ from dataclasses import dataclass, field
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from headings import mark, paragraphs, prepend, with_headings  # noqa: E402
-from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
+from identity import anchor as make_anchor  # noqa: E402
 from ingest.common import split_display_passage  # noqa: E402
-from ingest.pieces import piece_reference  # noqa: E402
+from ingest.pieces import piece_anchors, piece_reference  # noqa: E402
 from model import Document, Passage  # noqa: E402
 from normalize.roman import from_roman, to_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
@@ -390,12 +390,8 @@ def section_passages(sections: Iterable[tuple[str, str, list[str], list[str]]], 
     for key, label, paras, pages in sections:
         chapter_key = make_anchor(slug, key)
         pieces = _pieces(paras, ())
-        seen: dict[int, int] = {}
-        for n, (first, body) in enumerate(pieces, 1):
-            seen[first] = seen.get(first, 0) + 1
-            anchor = chapter_key if n == 1 else (
-                f"{chapter_key}{PIECE_MARK}p{first + 1}"
-                + (f"-{seen[first]}" if seen[first] > 1 else ""))
+        anchors = piece_anchors(chapter_key, pieces)
+        for n, (anchor, (_, body)) in enumerate(zip(anchors, pieces), 1):
             content = "\n\n".join(clean(q) for q in body.split("\n\n"))
             passage = Passage(
                 content=content,
@@ -459,13 +455,9 @@ def build_document(work: Work, texts: list[dict] | None = None) -> Document:
         for lo, hi in _volume_runs(section.volumes):
             pieces += [(lo + first, text)
                        for first, text in _pieces(section.paragraphs[lo:hi], held)]
-        seen: dict[int, int] = {}
-        for k, (first, body) in enumerate(pieces, 1):
+        anchors = piece_anchors(chapter_key, pieces)
+        for k, (anchor, (first, body)) in enumerate(zip(anchors, pieces), 1):
             scan = texts[section.volumes[first] - 1]["metadata"]["scan_id"]
-            seen[first] = seen.get(first, 0) + 1
-            anchor = chapter_key if k == 1 else (
-                f"{chapter_key}{PIECE_MARK}p{first + 1}"
-                + (f"-{seen[first]}" if seen[first] > 1 else ""))
             content, _ = prepend([], clean_text(body))
             # The heads as the text cleaner leaves them ("God ," becomes "God,").
             heads = {clean_text(k).strip(): v for k, v in section.heads.items()}

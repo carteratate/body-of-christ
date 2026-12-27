@@ -40,8 +40,8 @@ from dataclasses import dataclass, field
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from headings import Heading, mark, paragraphs, prepend, with_headings  # noqa: E402
-from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
-from ingest.pieces import piece_reference  # noqa: E402
+from identity import anchor as make_anchor  # noqa: E402
+from ingest.pieces import piece_anchors, piece_reference  # noqa: E402
 from ingest.scan_text import MARKS, drop_mark, join, pack  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
@@ -499,13 +499,9 @@ def build_document(work: Work) -> Document:
         label = clip_label(chapter.label)
         held = ([Heading(chapter.title, level=1)]
                 if label != chapter.label and chapter.title not in chapter.heads else [])
-        seen: dict[int, int] = {}
         marked: set[str] = set()     # a heading's text is marked where it first stands only
-        for k, (first, body) in enumerate(pieces, 1):
-            seen[first] = seen.get(first, 0) + 1
-            anchor = chapter_key if k == 1 else (
-                f"{chapter_key}{PIECE_MARK}p{first + 1}"
-                + (f"-{seen[first]}" if seen[first] > 1 else ""))
+        anchors = piece_anchors(chapter_key, pieces)
+        for k, (anchor, (_, body)) in enumerate(zip(anchors, pieces), 1):
             # "Letter 6", "Chapter IV"; a title with no number ("Three Avisos Addressed by
             # St. Teresa to Her Nuns") whole.
             short = (chapter.label.split(". ", 1)[0]

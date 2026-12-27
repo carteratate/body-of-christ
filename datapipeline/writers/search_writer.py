@@ -13,7 +13,6 @@ twice.
 """
 from __future__ import annotations
 
-import asyncio
 import hashlib
 import re
 from collections.abc import Callable
@@ -24,6 +23,7 @@ from qdrant_client.models import PointStruct
 
 import collection_keys
 from config import settings
+from embeddings import embed_texts
 from model import Document, Passage
 from registry import resolve_passage_id
 from writers.qdrant import retrieve, upsert_points
@@ -126,20 +126,10 @@ def build_point(doc: Document, p: Passage, vector: list[float], *,
 
 
 async def _embed(client: openai.AsyncOpenAI, texts: list[str]) -> list[list[float]]:
-    for attempt in range(3):
-        try:
-            resp = await client.embeddings.create(
-                input=texts, model=settings.EMBEDDING_MODEL,
-                # Explicit: omitting it yields the model's native 3072, which the live
-                # collection cannot store and the API cannot query.
-                dimensions=settings.EMBEDDING_DIMS,
-            )
-            return [r.embedding for r in sorted(resp.data, key=lambda r: r.index)]
-        except openai.RateLimitError:
-            if attempt == 2:
-                raise
-            await asyncio.sleep(2 ** (attempt + 1))
-    raise RuntimeError("unreachable")
+    # Explicit dimensions: omitting them yields the model's native 3072, which the live
+    # collection cannot store and the API cannot query.
+    return await embed_texts(client, texts, model=settings.EMBEDDING_MODEL,
+                             dimensions=settings.EMBEDDING_DIMS)
 
 
 @dataclass

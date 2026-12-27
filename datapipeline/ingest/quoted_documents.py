@@ -53,10 +53,19 @@ class Quote:
 
 @dataclass
 class Head:
-    number: str | None
-    title: str
+    """What a chapter prints over its text, as one volume's head reader reads it."""
+    number: str | None                  # the label's number: "Chapter V", "Letter CCII"
+    title: str                          # the label's title, as printed
+    # Number and title lines, dropped (the label says them).
     lines: list = field(default_factory=list)
-    notes: list = field(default_factory=list)
+    notes: list = field(default_factory=list)       # the editor's notes, dropped (rule G)
+    epigraphs: list = field(default_factory=list)   # Cyril's Scripture reading, kept, marked
+    headings: list = field(default_factory=list)    # (paragraph, level): the work's own
+    summaries: list = field(default_factory=list)   # a translator's section summaries, dropped
+    cut: list = field(default_factory=list)         # (paragraph, kind): text rule A cuts
+    # A letter's own number and title, from its head line, though a document by another
+    # writer opens its div (NPNF2-04's Letter to Jovian opens with Jovian's letter).
+    letter: tuple[str, str] | None = None
 
 
 def _texts(e):
@@ -125,6 +134,31 @@ def fit(own: Head, again: str) -> str:
                      words[-1].strip(",;:.—-")):
         words.pop()
     return " ".join(words).rstrip(" ,;:.—-")
+
+
+def split_run(container, start: int, end: int, opens: bool, piece_id: str, rest_id: str,
+              parent_map):
+    """Move the blocks `start` to `end` of a chapter div into a div of their own after it,
+    and the blocks after them into another: (the run's div, the rest's div, the run's index
+    in the parent). A run that `opens` its chapter keeps the chapter's div. The caller inserts
+    the rest where it holds text."""
+    blocks = list(container)
+    piece = container if opens else Element(container.tag, {"id": piece_id})
+    rest = Element(container.tag, {"id": rest_id})
+    if not opens:
+        for b in blocks[start:end + 1]:
+            container.remove(b)
+            piece.append(b)
+    for b in blocks[end + 1:]:
+        container.remove(b)
+        rest.append(b)
+    parent = parent_map[container]
+    at = list(parent).index(container)
+    if not opens:
+        parent.insert(at + 1, piece)
+        parent_map[piece] = parent
+        at += 1
+    return piece, rest, at
 
 
 def _words(phrase: str):
@@ -257,21 +291,9 @@ class QuotedDocuments:
         opens = not any(text(b) for b in blocks[:start]
                         if b.tag == "p" and b not in lines)
         base = continues.get(cid, cid) if self.flat else cid
-        piece = container if opens else Element(container.tag, {"id": f"{base}/q-{q.first}"})
-        rest = Element(container.tag, {"id": f"{base}/after-{q.last}"})
-        if not opens:
-            for b in blocks[start:end + 1]:
-                container.remove(b)
-                piece.append(b)
-        for b in blocks[end + 1:]:
-            container.remove(b)
-            rest.append(b)
         parent = parent_map[container]
-        at = list(parent).index(container)
-        if not opens:
-            parent.insert(at + 1, piece)
-            parent_map[piece] = parent
-            at += 1
+        piece, rest, at = split_run(container, start, end, opens, f"{base}/q-{q.first}",
+                                    f"{base}/after-{q.last}", parent_map)
         printed = [b for b in blocks[start:end + 1]
                    if b.get("id") in {f"{q.div}-{h}" for h in q.heads}]
         heads[piece.get("id")] = Head(own.number, q.title,

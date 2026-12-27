@@ -29,10 +29,10 @@ head reader (`church_fathers._athanasius_head`) reads it back.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from ingest.common import _block_text, direct_blocks
-from ingest.quoted_documents import chapter_div
+from ingest.quoted_documents import Head, chapter_div
 
 FILE = "npnf204.xml"
 
@@ -387,20 +387,6 @@ MARKS = {"xxv.iii.iv.i-p12": re.compile(r"\*| \(\d{1,3}\)")}
 # only joins them. Each is recorded as a span of the removal registry.
 CUT = frozenset({"xiv.ii.vi-p29", "xiv.ii.vi-p30", "xiv.ii.vi-p31"})
 
-
-
-@dataclass
-class Head:
-    """What a chapter prints over its text, and its label."""
-    number: str | None
-    title: str
-    lines: list = field(default_factory=list)       # heading lines, dropped
-    notes: list = field(default_factory=list)       # the editors' notes, dropped (rule G)
-    summaries: list = field(default_factory=list)   # section summaries, dropped (rule G)
-    headings: list = field(default_factory=list)    # (paragraph, level): kept, marked
-    # A letter's own number and title, from its head line, though a document by another
-    # writer opens its div (the Letter to Jovian opens with Jovian's letter).
-    letter: tuple[str, str] | None = None
 
 
 # The (number, title) labels given so far in the work being prepared.

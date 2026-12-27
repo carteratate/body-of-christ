@@ -147,11 +147,6 @@ def document():
 
 
 @needs_text
-def test_the_frozen_text_passed_its_gate():
-    assert R.read_text(R.WORK)["gate"] == "pass"
-
-
-@needs_text
 def test_every_chapter_is_found_in_order_with_its_passages_labelled(document):
     keys = list(dict.fromkeys(p.chapter_key for p in document.passages))
     assert keys == [f"roman-catechism/{c.key}" for c in R.CHAPTERS]

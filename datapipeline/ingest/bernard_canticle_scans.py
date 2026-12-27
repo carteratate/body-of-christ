@@ -28,8 +28,8 @@ from dataclasses import dataclass, field
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from headings import mark, paragraphs, with_headings  # noqa: E402
-from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
-from ingest.pieces import piece_reference  # noqa: E402
+from identity import anchor as make_anchor  # noqa: E402
+from ingest.pieces import piece_anchors, piece_reference  # noqa: E402
 from ingest.scan_text import join, pack  # noqa: E402
 from ingest.teresa_scans import strip_marks  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
@@ -262,12 +262,8 @@ def build_document(work: Work, texts: list[dict] | None = None) -> Document:
         label = clip_label(f"{section.short}. {section.title}")
         heads = {clean_text(t).strip(): v for t, v in section.heads.items()}
         pieces = pack(section.paragraphs, frozenset(section.heads))
-        seen: dict[int, int] = {}
-        for k, (first, body) in enumerate(pieces, 1):
-            seen[first] = seen.get(first, 0) + 1
-            anchor = chapter_key if k == 1 else (
-                f"{chapter_key}{PIECE_MARK}p{first + 1}"
-                + (f"-{seen[first]}" if seen[first] > 1 else ""))
+        anchors = piece_anchors(chapter_key, pieces)
+        for k, (anchor, (first, body)) in enumerate(zip(anchors, pieces), 1):
             content = "\n\n".join(clean_text(q) for q in body.split("\n\n"))
             marks = [mark(a, b, role=EPIGRAPH) if heads[content[a:b]] == EPIGRAPH
                      else mark(a, b, level=heads[content[a:b]])

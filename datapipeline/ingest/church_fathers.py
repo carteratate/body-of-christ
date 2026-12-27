@@ -18,7 +18,7 @@ import json
 import os
 import re
 import unicodedata
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, replace
 from glob import glob
 from xml.etree.ElementTree import Element, tostring
 
@@ -33,6 +33,7 @@ from ingest.editorial import (PLAIN_CALLERS, RULE_LINE, Editor, Removed, _cut_br
                                _record, notes_outside, span_sha1, strip_editorial_lines)
 from ingest.editorial_keep import QuoteEdit, kept_quotes
 from ingest import anf03, bede, irenaeus, npnf110, npnf202, npnf203, npnf204, npnf205, npnf206, npnf209, npnf211, stromata_chadwick
+from ingest.quoted_documents import Head
 from ingest.thml_doc import (LABEL_MAX_CHARS, ChapterPlan, _chapter_label, _clip,
                              distinct_titles, make_doc)
 from normalize.roman import from_roman, to_roman
@@ -1340,7 +1341,7 @@ class _NpnfEditor(Editor):
         plain = edit.again
         edit.again = lambda: self._headed(plain(), elem)
         head = (_HEADS[self.style](self.source_file, elem, self.parent_map)
-                if elem.get("id") not in _PART_DIVS else _Head(None, "", []))
+                if elem.get("id") not in _PART_DIVS else Head(None, "", []))
         for r in edit.removed:
             if r.kind == "letter-title":
                 r.kind = "heading"
@@ -1387,6 +1388,12 @@ class _NpnfEditor(Editor):
                              f"{sorted(greek - found)}")
         inner, read = edit.edit, set()
 
+        def record(block, kind, *texts):
+            """What a step cuts, recorded once though the block is read again
+            (paragraph_segments)."""
+            if id(block) not in read:
+                edit.removed += [Removed(edit.locators[id(block)], kind, t) for t in texts]
+
         def without_comparisons(block, marked, notes):
             for printed, kept in _NPNF_KEPT_REFERENCES.get(
                     (self.source_file, block.get("id")), ()):
@@ -1396,9 +1403,8 @@ class _NpnfEditor(Editor):
                 dropped = _words_of(printed)
                 for w in _words_of(kept):
                     dropped.remove(w)
-                if dropped and id(block) not in read:
-                    edit.removed.append(Removed(edit.locators[id(block)], "bracket",
-                                                " ".join(dropped)))
+                if dropped:
+                    record(block, "bracket", " ".join(dropped))
             marked, notes = inner(block, marked, notes)
             cased = _NPNF_CASED.get((self.source_file, block.get("id")))
             if cased is not None:
@@ -1409,9 +1415,7 @@ class _NpnfEditor(Editor):
                 if marked.count(span) != 1:
                     raise ValueError(f"{block.get('id')}: {span!r} is not printed once")
                 marked = marked.replace(span, "")
-                if id(block) not in read:
-                    edit.removed.append(Removed(edit.locators[id(block)], "bracket",
-                                                span.strip()))
+                record(block, "bracket", span.strip())
             spans = [(first, last, "rule-a-pagan") for first, last in
                      npnf206.PAGAN_CUTS.get(block.get("id"), ())] \
                 if self.source_file == npnf206.FILE else []
@@ -1430,9 +1434,7 @@ class _NpnfEditor(Editor):
                 # The notes in the words cut go with them.
                 before = marked[:at].count(_NOTE_MARK)
                 notes = notes[:before] + notes[before + gone.count(_NOTE_MARK):]
-                if id(block) not in read:
-                    edit.removed.append(Removed(edit.locators[id(block)], kind,
-                                                " ".join(gone.replace(_NOTE_MARK, "").split())))
+                record(block, kind, " ".join(gone.replace(_NOTE_MARK, "").split()))
                 marked = (marked[:at].rstrip() + " " + marked[stop:].lstrip()).strip()
             marks = npnf204.MARKS.get(block.get("id")) if self.source_file == npnf204.FILE \
                 else None
@@ -1440,18 +1442,15 @@ class _NpnfEditor(Editor):
                 # Robertson's asterisks and list numbers among Letter XLVI's subscriptions.
                 found = marks.findall(marked)
                 marked = marks.sub("", marked)
-                if found and id(block) not in read:
-                    edit.removed.append(Removed(edit.locators[id(block)], "bracket",
-                                                " ".join(f.strip() for f in found)))
+                if found:
+                    record(block, "bracket", " ".join(f.strip() for f in found))
             if self.source_file == npnf204.FILE and block.get("id") in npnf204.OPENINGS:
                 # A Festal Letter known by its opening words: the head line before them goes
                 # (with any note in it), the quoted words stay.
                 at = marked.index("\u2018")
                 head, marked = marked[:at], marked[at:]
                 notes = notes[head.count(_NOTE_MARK):]
-                if id(block) not in read:
-                    edit.removed.append(Removed(edit.locators[id(block)], "heading",
-                                                " ".join(head.replace(_NOTE_MARK, "").split())))
+                record(block, "heading", " ".join(head.replace(_NOTE_MARK, "").split()))
             if self.source_file in _BRACKETED_SECTIONS:
                 marked = _BRACKETED_SECTION.sub(r"\1.", marked)
             if self.source_file == "npnf105.xml":
@@ -1459,33 +1458,26 @@ class _NpnfEditor(Editor):
                 # paragraph ("to be here implied. [XIV.] Now when he says"); the editors'.
                 found = _NPNF105_INLINE_CHAPTER.findall(marked)
                 marked = _NPNF105_INLINE_CHAPTER.sub("", marked)
-                if found and id(block) not in read:
-                    edit.removed.append(Removed(edit.locators[id(block)], "bracket",
-                                                " ".join(f.strip() for f in found)))
+                if found:
+                    record(block, "bracket", " ".join(f.strip() for f in found))
             if self.style == "augustine-treatise":
                 # The editors' chapter number printed before a chapter's first section
                 # ("Chapter 2.—4. Petilianus said:"); the label carries it.
                 m = _TREATISE_NUMBER_PREFIX.match(marked)
                 if m:
                     marked = marked[m.end():]
-                    if id(block) not in read:
-                        edit.removed.append(Removed(edit.locators[id(block)], "heading",
-                                                    m.group(0).strip()))
+                    record(block, "heading", m.group(0).strip())
             if self.source_file in _ORDER_MARKED and (block.get("id") or "").startswith(
                     _ORDER_MARKED[self.source_file]):
                 out, spans, cuts = _cut_order_marks(marked)
-                if id(block) not in read:
-                    edit.removed += [Removed(edit.locators[id(block)], "order-mark", t)
-                                     for t in spans]
+                record(block, "order-mark", *spans)
                 notes = notes_outside(marked, notes, cuts)
                 marked = out
             listed = _LISTED_NOTES.get((self.source_file, block.get("id")))
             if listed:
                 out, spans, cuts = _cut_listed(marked, listed, _LISTED_USED,
                                                block.get("id"))
-                if id(block) not in read:
-                    edit.removed += [Removed(edit.locators[id(block)], "bracket", t)
-                                     for t in spans]
+                record(block, "bracket", *spans)
                 notes = notes_outside(marked, notes, cuts)
                 marked = out
             # Note callers the transcription prints as plain figures (`PLAIN_CALLERS`).
@@ -1503,9 +1495,7 @@ class _NpnfEditor(Editor):
                         edit.removed.append(r)
             if self.source_file in _NOTE_PARENS_FILES:
                 marked, spans = _cut_note_parens(marked)
-                if spans and id(block) not in read:
-                    edit.removed += [Removed(edit.locators[id(block)], "bracket", t)
-                                     for t in spans]
+                record(block, "bracket", *spans)
             if "[" not in marked:
                 read.add(id(block))
                 return marked, notes
@@ -1519,10 +1509,8 @@ class _NpnfEditor(Editor):
                 marked, lambda span: " ".join(span.split()) not in kept and bool(
                     self.source_file in _ALL_BRACKETS_EDITORIAL
                     or _NPNF_EDITOR_BRACKET.search(span) or _NPNF_NOTE_BRACKET.match(span)))
-            if id(block) not in read:           # paragraph_segments reads it again
-                read.add(id(block))
-                edit.removed += [Removed(edit.locators[id(block)], "bracket", t)
-                                 for t in spans]
+            record(block, "bracket", *spans)
+            read.add(id(block))
             return out, notes_outside(marked, notes, cuts)
 
         edit.edit = without_comparisons
@@ -1536,19 +1524,6 @@ _NPNF_BODY_CLASSES = frozenset({"c20", "c21"})
 _PART_DIVS: set[str] = set()
 
 
-@dataclass
-class _Head:
-    """What a chapter prints over its text, as one volume's head reader reads it."""
-    number: str | None                  # the label's number: "Chapter V", "Letter CCII"
-    title: str                          # the label's title, as printed
-    lines: list                         # number and title lines, dropped (the label says them)
-    notes: list = field(default_factory=list)       # the editor's notes, dropped (rule G)
-    epigraphs: list = field(default_factory=list)   # Cyril's Scripture reading, kept, marked
-    headings: list = field(default_factory=list)    # (paragraph, level): the work's own
-    summaries: list = field(default_factory=list)   # a translator's section summaries, dropped
-    cut: list = field(default_factory=list)         # (paragraph, kind): text rule A cuts
-
-
 def _text(block) -> str:
     return " ".join(_block_text(block).split())
 
@@ -1557,7 +1532,7 @@ def _attr_title(elem) -> str:
     return " ".join((elem.get("title") or "").split()).rstrip(" .")
 
 
-def _lecture_head(filename, elem, parent_map=None) -> _Head:
+def _lecture_head(filename, elem, parent_map=None) -> Head:
     """A lecture's head is everything above its first paragraph of text: the title page
     lines of the series (the Procatechesis, the Mystagogical Lectures), the number line,
     the title, and the Scripture reading Cyril set for it, which stays as an epigraph. His
@@ -1578,10 +1553,10 @@ def _lecture_head(filename, elem, parent_map=None) -> _Head:
         else:
             lines.append(b)
     headings = [(b, 2) for b in blocks[start:] if b.get("class") == _LECTURE_HEADING_CLASS]
-    return _Head(number, _attr_title(elem), lines, epigraphs=readings, headings=headings)
+    return Head(number, _attr_title(elem), lines, epigraphs=readings, headings=headings)
 
 
-def _oration_head(filename, elem, parent_map=None) -> _Head:
+def _oration_head(filename, elem, parent_map=None) -> Head:
     """An oration's head runs to its first numbered section ("I.", "1."). Above it, the
     lines up to the number and the title lines under it go to the label; the rest is the
     editor's: his introduction, his dating and his analysis of the oration."""
@@ -1603,10 +1578,10 @@ def _oration_head(filename, elem, parent_map=None) -> _Head:
     # "Introduction to Oration II." and its text stand above the number line.
     notes += [b for b in head[:at + 1] if len(_text(b)) >= 200]
     lines = [b for b in lines if b not in notes]
-    return _Head(f"Oration {n}", _attr_title(elem), lines, notes)
+    return Head(f"Oration {n}", _attr_title(elem), lines, notes)
 
 
-def _letter207_head(filename, elem, parent_map=None) -> _Head:
+def _letter207_head(filename, elem, parent_map=None) -> Head:
     """A letter's head in NPNF2-07: the division and section heads over the first letter
     of each, the "Ep. N." line (with its address, or after it), and the editor's notes in
     parentheses, which date the letter or say what it answers."""
@@ -1645,10 +1620,10 @@ def _letter207_head(filename, elem, parent_map=None) -> _Head:
                 address = _attr_title(parent)
         if address is None and not re.fullmatch(r"Letter [CLXVI]+", title):
             address = title
-    return _Head(f"Letter {number}", address or "", lines, notes)
+    return Head(f"Letter {number}", address or "", lines, notes)
 
 
-def _basil_head(filename, elem, parent_map=None) -> _Head:
+def _basil_head(filename, elem, parent_map=None) -> Head:
     """"Letter VIII", the title as printed, and the head's paragraphs: the lines over a
     chapter, homily or letter that number and title it, as the volume prints them. The
     title comes from the printed line, not the div's title attribute, which CCEL garbled
@@ -1667,7 +1642,7 @@ def _basil_head(filename, elem, parent_map=None) -> _Head:
               and not _CANONICA.match(t)]
     if not titles or at != 0 or len(head) > 3:
         raise ValueError(f"{elem.get('id')}: a head of {len(head)} lines, titled {titles}")
-    return _Head(f"{kind} {n}", titles[0].rstrip(" ."), head)
+    return Head(f"{kind} {n}", titles[0].rstrip(" ."), head)
 
 
 # NPNF2-10 (Ambrose): the editors' summary printed under each chapter's (or letter's)
@@ -1681,7 +1656,7 @@ _AMBROSE_LETTER = re.compile(r"^(?:Epistle|Letter) ([IVXLC]+)[.:]\s*(.*)$")
 _AMBROSE_BOOK = re.compile(r"^Book ([IVXLC]+)\.")
 
 
-def _ambrose_head(filename, elem, parent_map=None) -> _Head:
+def _ambrose_head(filename, elem, parent_map=None) -> Head:
     """A chapter's, book's or letter's head in NPNF2-10: its number and title, from the
     div's title (the volume prints them as heading elements, outside the text), the
     book it stands in, and the editors' summary under it, cut."""
@@ -1689,16 +1664,16 @@ def _ambrose_head(filename, elem, parent_map=None) -> _Head:
     notes = [b for b in direct_blocks(elem) if b.get("class") in _AMBROSE_SUMMARY_CLASSES]
     m = _AMBROSE_LETTER.match(title)
     if m:
-        return _Head(f"Letter {m.group(1)}", m.group(2).rstrip(" ."), [], notes)
+        return Head(f"Letter {m.group(1)}", m.group(2).rstrip(" ."), [], notes)
     m = _AMBROSE_NUMBER.match(title)
     if m is None:                           # the Sermon against Auxentius, among the letters
-        return _Head(title, "", [], notes)
+        return Head(title, "", [], notes)
     number, rest = m.group(1), m.group(2).rstrip(" .")
     parent = (parent_map or {}).get(elem)
     book = _AMBROSE_BOOK.match(_attr_title(parent) + ".") if parent is not None else None
     if book and not number.startswith("Book"):
         number = f"Book {book.group(1)}, {number}"
-    return _Head(number, rest, [], notes)
+    return Head(number, rest, [], notes)
 
 
 # NPNF2-12: Leo's "Letter I." or "Sermon I." and the address or title under it.
@@ -1723,7 +1698,7 @@ def _wholly_editorial(t: str) -> bool:
     return (t.startswith("(") and t.endswith(")")) or (t.startswith("[") and t.endswith("]"))
 
 
-def _leo_head(filename, elem, parent_map=None) -> _Head:
+def _leo_head(filename, elem, parent_map=None) -> Head:
     """A letter's or sermon's head in NPNF2-12's Leo: the series lines over the first
     ("Letters.", a rule), "Letter N." or "Sermon N.", and the address or title. The
     editors' chapter summaries and Feltoe's summaries in parentheses, wherever they
@@ -1752,7 +1727,7 @@ def _leo_head(filename, elem, parent_map=None) -> _Head:
         notes = blocks[:k0] + notes
         lines = [b for b in lines if b not in notes]
         title = _text(blocks[at + 1]).strip("().") if at + 1 < len(blocks) else title
-    return _Head(f"{kind} {n}", title, lines, notes, headings=headings)
+    return Head(f"{kind} {n}", title, lines, notes, headings=headings)
 
 
 # NPNF2-12: the Pastoral Rule's four Parts, by div.
@@ -1761,7 +1736,7 @@ _PASTORAL_LINE_CLASSES = frozenset({"c25", "c23", "c37", "c39", "Centered"})
 _CHAPTER_LINE = re.compile(r"^(?:Chapter ([IVXLC]+)|Prologue)\.$")
 
 
-def _pastoral_head(filename, elem, parent_map=None) -> _Head:
+def _pastoral_head(filename, elem, parent_map=None) -> Head:
     """A chapter's head in the Pastoral Rule: the book's title lines over the first, the
     Part's number and title over each Part's first, "Chapter N." and the chapter's title.
     Gregory's letter to John that opens the book stays, and so does his own list heading
@@ -1786,7 +1761,7 @@ def _pastoral_head(filename, elem, parent_map=None) -> _Head:
         number = _attr_title(elem)
         title = ""
     label = f"Part {part}, {number}" if number else f"Part {part}"
-    return _Head(label, title, lines)
+    return Head(label, title, lines)
 
 
 _EPISTLE = re.compile(r"^Epistle ([IVXLC]+)\.?$")
@@ -1805,7 +1780,7 @@ _AUGUSTINE_QUESTION = re.compile(r"^(?:Augustine[’']s (?:\w+ )?(?:question|req
 _INCIPIT = re.compile(r"^Here (?:begins|follows) the (?i:epistle)\b")
 
 
-def _register_head(filename, elem, parent_map=None) -> _Head:
+def _register_head(filename, elem, parent_map=None) -> Head:
     """A letter's head in Gregory's Register (NPNF2-12 and NPNF2-13): the Register's and
     the Book's lines over the first letter of each Book, with the Book's indiction line,
     "Epistle N." and the address. Gregory's own salutation under it stays."""
@@ -1828,7 +1803,7 @@ def _register_head(filename, elem, parent_map=None) -> _Head:
     # Barmby's notes in brackets inside a letter: a manuscript's dating, a pointer to the
     # same words in another letter (rule G).
     notes = [b for b in blocks[len(lines):] if _wholly_editorial(_text(b))]
-    return _Head(f"Book {book}, Letter {n}", _attr_title(elem), lines, notes,
+    return Head(f"Book {book}, Letter {n}", _attr_title(elem), lines, notes,
                  headings=headings)
 
 
@@ -1857,34 +1832,34 @@ _ANF09_TITLES = {"xiii.iv": "The Apology, Translated from the Syriac",
                  "xiv.iii": "The Record of the Trial"}
 
 
-def _anf09_head(filename, elem, parent_map=None) -> _Head:
+def _anf09_head(filename, elem, parent_map=None) -> Head:
     lines = []
     for b in direct_blocks(elem):
         if b.get("class") not in _ANF09_LINE_CLASSES:
             break
         lines.append(b)
-    return _Head(None, _ANF09_TITLES[elem.get("id")], lines)
+    return Head(None, _ANF09_TITLES[elem.get("id")], lines)
 
 
 _BEDE_CHAPTER = re.compile(r"^CHAP\.\s*([IVXLC ]+)\.\s*(.*)$")
 _BEDE_DATE = re.compile(r"\s*\[[^\]]*\]\s*$")
 
 
-def _irenaeus_head(filename, elem, parent_map=None) -> _Head:
+def _irenaeus_head(filename, elem, parent_map=None) -> Head:
     """The Demonstration's one chapter: the title Robinson sets over the text in two `h2`
     lines ("THE DEMONSTRATION OF THE" / "APOSTOLIC PREACHING"), dropped (the label says it)."""
     lines = [b for b in direct_blocks(elem) if b.tag == "h2"]
-    return _Head(None, "The Demonstration of the Apostolic Preaching", lines)
+    return Head(None, "The Demonstration of the Apostolic Preaching", lines)
 
 
-def _bede_head(filename, elem, parent_map=None) -> _Head:
+def _bede_head(filename, elem, parent_map=None) -> Head:
     """A chapter of Bede's History: its number and title from the `h3` ("CHAP. III. How
     Claudius…"; the div's title is clipped), without the date the editor adds in brackets
     ("[54 BCE]", rule G), after its book ("Book I, Chapter III")."""
     h3 = elem.find("h3")
     head = " ".join("".join(h3.itertext()).split()) if h3 is not None else _attr_title(elem)
     if head == "PREFACE":
-        return _Head(None, "Preface", [])      # Bede's, to King Ceolwulf (`ingest.bede`)
+        return Head(None, "Preface", [])      # Bede's, to King Ceolwulf (`ingest.bede`)
     m = _BEDE_CHAPTER.match(head)
     if m is None:
         raise ValueError(f"{elem.get('id')}: no chapter in {head!r}")
@@ -1892,12 +1867,12 @@ def _bede_head(filename, elem, parent_map=None) -> _Head:
     parent = (parent_map or {}).get(elem)
     book = _attr_title(parent) if parent is not None else ""
     number = f"Chapter {m.group(1).replace(' ', '')}"
-    return _Head(f"{book}, {number}" if book.startswith("Book") else number, title, [])
+    return Head(f"{book}, {number}" if book.startswith("Book") else number, title, [])
 
 
 
 
-def _dionysius_head(filename, elem, parent_map=None) -> _Head:
+def _dionysius_head(filename, elem, parent_map=None) -> Head:
     blocks = [b for b in direct_blocks(elem) if _text(b)]
     lines = [b for b in blocks if b.get("class") in _DIONYSIUS_LINE_CLASSES]
     # The salutation to Timothy is printed as a subject over the Ecclesiastical Hierarchy;
@@ -1908,7 +1883,7 @@ def _dionysius_head(filename, elem, parent_map=None) -> _Head:
     title = _attr_title(elem)
     m = _DIONYSIUS_LETTER.match(title)
     if m:
-        return _Head(f"Letter {m.group(1)}", m.group(2).rstrip(" ."), lines)
+        return Head(f"Letter {m.group(1)}", m.group(2).rstrip(" ."), lines)
     m = _CAPUT.match(title)
     if m is None:
         raise ValueError(f"{elem.get('id')}: no Caput in {title!r}")
@@ -1921,9 +1896,9 @@ def _dionysius_head(filename, elem, parent_map=None) -> _Head:
     if subjects and (len(subjects) == 1 or subjects[0] is blocks[0]):
         title = _text(subjects[0]).rstrip(" .")
         if len(title) <= LABEL_MAX_CHARS and not _DIONYSIUS_DIVISION.match(title):
-            return _Head(number, title, lines + subjects[:1],
+            return Head(number, title, lines + subjects[:1],
                          headings=[(b, 2) for b in subjects[1:]])
-    return _Head(number, "", lines, headings=[(b, 2) for b in subjects])
+    return Head(number, "", lines, headings=[(b, 2) for b in subjects])
 # NPNF1-09 (Chrysostom): over each chapter the work's running title (c29), rule lines
 # (c33) and the printed number or title line (c32, with c40 continuing an address); the
 # label says them, from the div's title. The line under them (c35, c38) is the homily's
@@ -1954,7 +1929,7 @@ _CHRYSOSTOM_TITLES = frozenset({"ix.ii-p4", "ix.iii-p2"})
 _CHRYSOSTOM_NUMBER = re.compile(r"^(Book|Letter|Homily) ([IVXLC]+)\.?\s*(.*)$")
 
 
-def _chrysostom_head(filename, elem, parent_map=None) -> _Head:
+def _chrysostom_head(filename, elem, parent_map=None) -> Head:
     blocks = [b for b in direct_blocks(elem) if _text(b)]
     start = next((k for k, b in enumerate(blocks) if b.get("class") in ("c9", "c10")
                   and b.get("id") not in _CHRYSOSTOM_NOTES | _CHRYSOSTOM_TITLES), None)
@@ -1990,15 +1965,15 @@ def _chrysostom_head(filename, elem, parent_map=None) -> _Head:
         number, title = (f"{m.group(1)} {m.group(2)}", m.group(3).rstrip(" .")) if m \
             else (title, "")
     if arguments:
-        return _Head(number, "", lines, notes)
+        return Head(number, "", lines, notes)
     if subtitle is not None:
         printed = _text(subtitle).rstrip(" .")
         if len(printed) <= LABEL_MAX_CHARS:
             # The transmitted title is the label's title; an unnumbered piece's div title
             # says the same again, so it is not the number.
-            return _Head(number if m else None, printed, lines + [subtitle], notes)
-        return _Head(number, title, lines, notes, headings=[(subtitle, 2)])
-    return _Head(number, title, lines, notes)
+            return Head(number if m else None, printed, lines + [subtitle], notes)
+        return Head(number, title, lines, notes, headings=[(subtitle, 2)])
+    return Head(number, title, lines, notes)
 
 
 # NPNF1-10 on (Chrysostom's exegetical homilies): over each homily the series' running
@@ -2035,7 +2010,7 @@ _HOMILY_READING_IDS = {"npnf107.xml": frozenset({"iv.vii-p3"})}
 _HOMILY_EDITOR_NOTES = {"npnf107.xml": frozenset({"iv.xiii-p69", "iv.xiii-p70"})}
 
 
-def _homily_head(filename, elem, parent_map=None) -> _Head:
+def _homily_head(filename, elem, parent_map=None) -> Head:
     blocks = [b for b in direct_blocks(elem) if _text(b)]
     body = _HOMILY_BODY_CLASSES.get(filename, _HOMILY_BODY_DEFAULT)
     start = next((k for k, b in enumerate(blocks) if b.get("class") in body
@@ -2071,7 +2046,7 @@ def _homily_head(filename, elem, parent_map=None) -> _Head:
         if not elem.get("title", "").startswith(("The Argument", "Argument",
                                                  "Introductory Discourse", "The Prologue")):
             raise ValueError(f"{elem.get('id')}: no number line")
-        return _Head(_attr_title(elem), "", lines)
+        return Head(_attr_title(elem), "", lines)
     # A homily printed without its reference line (LXXIV) takes the div's ("Matthew
     # XXIII. 29, 30."), in the printed form.
     title = _attr_title(elem)
@@ -2084,7 +2059,7 @@ def _homily_head(filename, elem, parent_map=None) -> _Head:
                                    if _text(b).rstrip(" .") in ("Argument", "Preface")), "")
     if not reference and title.startswith("Matthew "):
         reference = "Matt. " + title[len("Matthew "):]
-    return _Head(number, reference, lines, epigraphs=readings, cut=cut)
+    return Head(number, reference, lines, epigraphs=readings, cut=cut)
 
 
 # NPNF2-13 (Ephrem, Aphrahat): over each hymn, homily or Demonstration the part's running
@@ -2097,7 +2072,7 @@ _EPHREM_NOTES = frozenset({"iii.v.xiv-p2", "iii.vi.iii-p2"})
 _EPHREM_HYMN = re.compile(r"^Hymn ([IVXLC]+)\.?\s*(.*)$")
 
 
-def _ephrem_head(filename, elem, parent_map=None) -> _Head:
+def _ephrem_head(filename, elem, parent_map=None) -> Head:
     blocks = [b for b in direct_blocks(elem) if _text(b)]
     notes = [b for b in blocks if b.get("id") in _EPHREM_NOTES]
     lines = [b for b in blocks if b.get("class") in _EPHREM_LINE_CLASSES and b not in notes]
@@ -2107,16 +2082,16 @@ def _ephrem_head(filename, elem, parent_map=None) -> _Head:
         # Its title, when the div's title lacks it, from the title line under the number
         # (Epiphany XIV's "Hymn concerning our Lord and John.").
         own = [_text(b).strip("() .") for b in lines if b.get("class") in ("c30", "c52")]
-        return _Head(f"Hymn {m.group(1)}", m.group(2).rstrip(" .") or (own[0] if own else ""),
+        return Head(f"Hymn {m.group(1)}", m.group(2).rstrip(" .") or (own[0] if own else ""),
                      lines, notes=notes)
     if elem.get("type") == "Demonstration":
         # Its number from the line over it ("Demonstration VI.—Of Monks."): the div of
         # Demonstration VI carries none.
         number = next(m.group(1) for b in lines
                       if (m := re.match(r"Demonstration ([IVXLC]+)\.", _text(b))))
-        return _Head(f"Demonstration {number}", title, lines, notes=notes)
+        return Head(f"Demonstration {number}", title, lines, notes=notes)
     # A homily, or the inquirer's letter: its title is its name.
-    return _Head(title, "", lines, notes=notes)
+    return Head(title, "", lines, notes=notes)
 
 
 # NPNF1-01's Letters of Augustine: the head over each letter is "Letter N." (class c41)
@@ -2153,7 +2128,7 @@ _AUGUSTINE_LETTER_NOTES = frozenset(f"vii.1.{p}" for p in (
     "CLXXX-p19", "CCL-p13"))
 
 
-def _augustine_letter_head(filename, elem, parent_map=None) -> _Head:
+def _augustine_letter_head(filename, elem, parent_map=None) -> Head:
     blocks = [b for b in direct_blocks(elem) if _text(b)]
     at = next((k for k, b in enumerate(blocks) if _AUGUSTINE_LETTER_NUMBER.match(_text(b))),
               None)
@@ -2165,7 +2140,7 @@ def _augustine_letter_head(filename, elem, parent_map=None) -> _Head:
     lines += [b for b in blocks[at + 1:] if b.get("id") in _AUGUSTINE_LETTER_TITLES
               or _AUGUSTINE_CHAPTER.match(_text(b))]
     title = " ".join(_attr_title(elem).split())
-    return _Head(f"Letter {_AUGUSTINE_LETTER_NUMBER.match(_text(blocks[at])).group(1)}",
+    return Head(f"Letter {_AUGUSTINE_LETTER_NUMBER.match(_text(blocks[at])).group(1)}",
                  title[:1].upper() + title[1:], lines, notes)
 
 
@@ -2196,7 +2171,7 @@ _NPNF105_SEE = re.compile(r"\.?\s*\(See [^()]*\)\.?\s*$")
 _NPNF105_CHAPTER = re.compile(r"^Chapter ([0-9IVXLC]+)\.?(?: \[[^\]]+\])?\.?\s*(?:—\s*(.*))?$")
 
 
-def _npnf105_head(elem) -> _Head:
+def _npnf105_head(elem) -> Head:
     blocks = [b for b in direct_blocks(elem) if _text(b)]
     head = []
     for b in blocks:
@@ -2224,7 +2199,7 @@ def _npnf105_head(elem) -> _Head:
     # a div of its own (Proceedings of Pelagius, chapter 21).
     lines += [b for b in blocks[len(head):] if b.get("class") == "c46"
               and _NPNF105_CHAPTER.match(_text(b))]
-    return _Head(number, title, lines, cut=cut)
+    return Head(number, title, lines, cut=cut)
 
 
 # NPNF1-06's Sermon on the Mount and Harmony of the Gospels: a book's div prints the work's
@@ -2235,7 +2210,7 @@ _NPNF106_HEAD_CLASSES = frozenset({"c18", "c20", "c32", "c33", "c38", "c39"})
 _NPNF106_CHAPTER = re.compile(r"^Chapter ([IVXLC]+)\.?\s*(?:—\s*(.*))?$")
 
 
-def _npnf106_head(elem) -> _Head:
+def _npnf106_head(elem) -> Head:
     blocks = [b for b in direct_blocks(elem) if _text(b)]
     head = []
     for b in blocks:
@@ -2257,7 +2232,7 @@ def _npnf106_head(elem) -> _Head:
         # A book's div holds no text of its own; its title (the Sermon on the Mount's
         # "Explanation of the first part…") is the editors' summary line, recorded as such.
         number, title = None, "" if whole else _attr_title(elem)
-    return _Head(number, title, lines, cut=cut)
+    return Head(number, title, lines, cut=cut)
 
 
 # NPNF1-06's Sermons on Selected Lessons: over each, "Sermon I." (c33), the Benedictine
@@ -2277,7 +2252,7 @@ _SERMON_TITLE_CLASSES = frozenset({"c38", "c55", "c56", "c58"})
 _SERMON_BENEDICTINE_MISPRINTS = {"vii.lxiv": 92}
 
 
-def _augustine_sermon_head(filename, elem, parent_map=None) -> _Head:
+def _augustine_sermon_head(filename, elem, parent_map=None) -> Head:
     blocks = [b for b in direct_blocks(elem) if _text(b)]
     head = []
     for b in blocks:
@@ -2301,7 +2276,7 @@ def _augustine_sermon_head(filename, elem, parent_map=None) -> _Head:
             != benedictine:
         raise ValueError(f"{elem.get('id')}: {number} printed as Ben. {benedictine}, "
                          f"not {expected}")
-    return _Head(f"{number} (Ben. {expected})", title, head)
+    return Head(f"{number} (Ben. {expected})", title, head)
 
 
 # NPNF1-08's Expositions on the Psalms: over each, "Psalm I." (and over the first the
@@ -2330,7 +2305,7 @@ def _psalm_body_block(b) -> bool:
     return b.get("class") in _PSALM_BODY_CLASSES or bool(_PSALM_NUMBERED.match(_text(b)))
 
 
-def _augustine_psalm_head(filename, elem, parent_map=None) -> _Head:
+def _augustine_psalm_head(filename, elem, parent_map=None) -> Head:
     blocks = [b for b in direct_blocks(elem) if _text(b)]
     start = next((k for k, b in enumerate(blocks) if _psalm_body_block(b)), None)
     if start is None:
@@ -2354,10 +2329,10 @@ def _augustine_psalm_head(filename, elem, parent_map=None) -> _Head:
         number = f"Psalm {m.group(1)}, Part {m.group(2)}"
     if number is None:
         raise ValueError(f"{elem.get('id')}: no psalm number")
-    return _Head(number, "", head)
+    return Head(number, "", head)
 
 
-def _augustine_treatise_head(filename, elem, parent_map=None) -> _Head:
+def _augustine_treatise_head(filename, elem, parent_map=None) -> Head:
     if filename == "npnf105.xml":
         return _npnf105_head(elem)
     if filename == "npnf106.xml":
@@ -2384,7 +2359,7 @@ def _augustine_treatise_head(filename, elem, parent_map=None) -> _Head:
         attr = _attr_title(elem)
         m = re.match(r"^Chapter (\d+)$", attr)
         number, title = (f"Chapter {m.group(1)}", "") if m else (None, attr)
-    return _Head(number, title, lines, cut=cut)
+    return Head(number, title, lines, cut=cut)
 
 
 # NPNF1-04's opponents quoted at length inside Augustine's own paragraphs: Mani's letters in
@@ -2917,37 +2892,33 @@ def _speaker_runs(filename, elem, head, parent_map):
     return out
 
 
-def _athanasius_head(filename, elem, parent_map=None) -> _Head:
+def _athanasius_head(filename, elem, parent_map=None) -> Head:
     """A chapter's head in NPNF2-04, as `ingest.npnf204.prepare` worked it out."""
     h = npnf204.HEADS[elem.get("id")]
     cut = [(b, "rule-a-quotation") for b in direct_blocks(elem) if b.get("id") in npnf204.CUT]
-    return _Head(h.number, h.title, list(h.lines), list(h.notes),
-                 headings=list(h.headings), summaries=list(h.summaries), cut=cut)
+    return replace(h, cut=cut)
 
 
-def _hilary_head(filename, elem, parent_map=None) -> _Head:
+def _hilary_head(filename, elem, parent_map=None) -> Head:
     """A chapter's head in NPNF2-09 (`ingest.npnf209`)."""
     h = npnf209.head(elem)
     cut = [(b, "rule-a-quotation") for b in direct_blocks(elem) if b.get("id") in npnf209.CUT]
-    return _Head(h.number, h.title, list(h.lines), list(h.notes), headings=list(h.headings),
-                 cut=cut)
+    return replace(h, cut=cut)
 
 
-def _jerome_head(filename, elem, parent_map=None) -> _Head:
+def _jerome_head(filename, elem, parent_map=None) -> Head:
     """A chapter's head in NPNF2-06: a treatise's chapter as `ingest.npnf206.prepare` cut
     it, or a letter."""
-    h = npnf206.HEADS.get(elem.get("id")) or (
+    return npnf206.HEADS.get(elem.get("id")) or (
         npnf206.preface_head(elem) if elem.get("id") in npnf206.PREFACES
         else npnf206.letter_head(elem))
-    return _Head(h.number, h.title, list(h.lines), list(h.notes))
 
 
 def _volume_head(module):
     """The head reader of a volume whose own module reads its chapters' heads: `HEADS` where
     its `prepare` set one (a chapter cut at a quoted document), else its `head`."""
-    def read(filename, elem, parent_map=None) -> _Head:
-        h = getattr(module, "HEADS", {}).get(elem.get("id")) or module.head(elem, parent_map)
-        return _Head(h.number, h.title, list(h.lines), list(h.notes))
+    def read(filename, elem, parent_map=None) -> Head:
+        return getattr(module, "HEADS", {}).get(elem.get("id")) or module.head(elem, parent_map)
     return read
 
 
@@ -2993,6 +2964,31 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
     groups = dict(w.groups)
     chapters, works = [], []
     group = None
+
+    def add_quoted(elem, marks, title, writer, section, key=None, **facts):
+        """A document another writer wrote, quoted here: a work of its own (D6), unless it
+        goes on from the piece `key`, labelled with the section it stands in."""
+        eid = elem.get("id")
+        if key is None or key == eid:
+            works.append(Work(work_key=eid, ordinal=len(works) + 1, title=title,
+                              author=writer, **facts))
+        chapters.append((None, elem, ChapterPlan(
+            label=_clip(title), work_key=key or eid, work_label=section, any_length=True,
+            headings=marks)))
+
+    def add_speaker_runs(elem, head, marks, own_key, label, work_label):
+        """A chapter split where the speaker changes, each speaker's words a work."""
+        for part, speaker, suffix in _speaker_runs(filename, elem, head, parent_map):
+            key = own_key
+            if speaker is not None:
+                key = f"{w.div}/{_slug(speaker)}"
+                if key not in {wk.work_key for wk in works}:
+                    works.append(Work(work_key=key, ordinal=len(works) + 1,
+                                      title=speaker, author=speaker))
+            chapters.append((None, part, ChapterPlan(
+                label=label + suffix, work_key=key, work_label=work_label, any_length=True,
+                headings=marks if part is elem else ())))
+
     # NPNF2-04: the work each letter's own text belongs to, by the letter's div, as (work
     # key, label, number), when a document by another writer opens the letter's div.
     letter_works: dict[str, tuple[str, str, str]] = {}
@@ -3029,22 +3025,14 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
             # A run of another writer's words Gregory quotes: a work of its own (D6),
             # labelled with the section it stands in.
             q = npnf205.PARTS[eid]
-            works.append(Work(work_key=eid, ordinal=len(works) + 1, title=q.title,
-                              author=q.writer))
-            chapters.append((None, elem, ChapterPlan(
-                label=_clip(q.title), work_key=eid, work_label=head.number,
-                any_length=True, headings=marks)))
+            add_quoted(elem, marks, q.title, q.writer, head.number)
             continue
         quoting = _QUOTING.get(w.style)
         if quoting is not None and eid in quoting.PARTS:
             # A run of another writer's words the work quotes: a work of its own (D6).
             q = quoting.PARTS[eid]
-            works.append(Work(work_key=eid, ordinal=len(works) + 1, title=q.title,
-                              author=q.writer))
-            origin = quoting.HEADS[quoting.CONTINUES[eid]]
-            chapters.append((None, elem, ChapterPlan(
-                label=_clip(q.title), work_key=eid, work_label=origin.number,
-                any_length=True, headings=marks)))
+            add_quoted(elem, marks, q.title, q.writer,
+                       quoting.HEADS[quoting.CONTINUES[eid]].number)
             continue
         if quoting is not None and eid in quoting.CONTINUES:
             # The author's text resuming after it: the letter's work, or the chapter again.
@@ -3060,40 +3048,27 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
         if w.style == "hilary" and eid in npnf209.PARTS:
             # A document by another writer Hilary quotes: a work of its own (D6), labelled
             # with the section it stands in.
-            q, run = npnf209.PARTS[eid], npnf209.RUNS[eid]
-            if run == eid:
-                works.append(Work(work_key=eid, ordinal=len(works) + 1, title=q.title,
-                                  author=q.writer, year=q.year, date_display=q.date,
-                                  notes=q.note))
-            chapters.append((None, elem, ChapterPlan(
-                label=_clip(q.title), work_key=run,
-                work_label=npnf209.HEADS[npnf209.CONTINUES[eid]].number,
-                any_length=True, headings=marks)))
+            q = npnf209.PARTS[eid]
+            add_quoted(elem, marks, q.title, q.writer,
+                       npnf209.HEADS[npnf209.CONTINUES[eid]].number, key=npnf209.RUNS[eid],
+                       year=q.year, date_display=q.date, notes=q.note)
             continue
         if (history := _HISTORY_QUOTES.get(w.style)) and eid in history.PARTS:
             # A document the history quotes (NPNF2-02, and Theodoret in NPNF2-03): a work
             # of its own (D6), labelled with the chapter it stands in.
             q = history.PARTS[eid]
-            works.append(Work(work_key=eid, ordinal=len(works) + 1, title=q.title,
-                              author=q.writer, notes=q.note))
-            chapters.append((None, elem, ChapterPlan(
-                label=_clip(q.title), work_key=eid, work_label=head.number,
-                any_length=True, headings=marks)))
+            add_quoted(elem, marks, q.title, q.writer, head.number, notes=q.note)
             continue
         if w.style == "athanasius" and eid in npnf204.PARTS:
             # A document by another writer the work quotes: a work of its own (D6).
             doc = npnf204.PARTS[eid]
             year, shown = npnf204.date_of(eid) or (None, None)
-            works.append(Work(work_key=eid, ordinal=len(works) + 1, title=doc.title,
-                              author=doc.writer, year=year, date_display=shown))
             # Inside a letter (Jovian's to Athanasius, a passage of the Life of Pachomius
             # over a letter to Orsisius), the label names the letter it stands in.
             letter = npnf204.HEADS[npnf204.CONTINUES.get(eid, eid)].letter if w.letters \
                 else None
-            chapters.append((None, elem, ChapterPlan(
-                label=_clip(doc.title), work_key=eid,
-                work_label=letter[0] if letter else doc.section,
-                any_length=True, headings=marks)))
+            add_quoted(elem, marks, doc.title, doc.writer,
+                       letter[0] if letter else doc.section, year=year, date_display=shown)
             continue
         if w.style == "athanasius" and w.letters and eid in npnf204.CONTINUES:
             # The letter's own text after a document inside it: the letter's work.
@@ -3115,17 +3090,8 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
             # are a work of their own inside it.
             works.append(Work(work_key=eid, ordinal=len(works) + 1, title=head.number,
                               author=w.author))
-            for part, speaker, suffix in _speaker_runs(filename, elem, head, parent_map):
-                key = eid
-                if speaker is not None:
-                    key = f"{w.div}/{_slug(speaker)}"
-                    if key not in {wk.work_key for wk in works}:
-                        works.append(Work(work_key=key, ordinal=len(works) + 1,
-                                          title=speaker, author=speaker))
-                chapters.append((None, part, ChapterPlan(
-                    label=(title or head.number) + suffix, work_key=key,
-                    work_label=head.number if title else None, any_length=True,
-                    headings=marks if part is elem else ())))
+            add_speaker_runs(elem, head, marks, eid, title or head.number,
+                             head.number if title else None)
             continue
         if w.works:
             works.append(Work(work_key=elem.get("id"), ordinal=len(works) + 1,
@@ -3144,16 +3110,7 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
             # A book's div that opens straight into Augustine's letter (NPNF1-05's Merits
             # III, the Soul II) is labelled by its book alone, not "Book III · Book III".
             prefix = group[1] if group and group[1] != label else None
-            for part, speaker, suffix in _speaker_runs(filename, elem, head, parent_map):
-                key = group[0] if group else None
-                if speaker is not None:
-                    key = f"{w.div}/{_slug(speaker)}"
-                    if key not in {wk.work_key for wk in works}:
-                        works.append(Work(work_key=key, ordinal=len(works) + 1,
-                                          title=speaker, author=speaker))
-                chapters.append((None, part, ChapterPlan(
-                    label=label + suffix, work_key=key, work_label=prefix, any_length=True,
-                    headings=marks if part is elem else ())))
+            add_speaker_runs(elem, head, marks, group[0] if group else None, label, prefix)
             continue
         if not w.letters:
             label = f"{head.number}. {title}" if head.number and title \

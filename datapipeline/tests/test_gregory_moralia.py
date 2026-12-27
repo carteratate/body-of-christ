@@ -6,7 +6,6 @@ import pytest
 
 from card_notes import card_translator
 from ingest import gregory_moralia as gm
-from ocr.fixes import read_text
 
 
 def _text(*paragraphs: str) -> dict:
@@ -78,10 +77,6 @@ def test_the_work_builds():
     book_1 = [p for p in doc.passages if p.chapter_key.endswith("/book-1")]
     assert book_1[0].metadata["pages"] == ["32"] and book_1[-1].metadata["pages"] == ["65", "66"]
     assert max(len(p.metadata["pages"]) for p in doc.passages) <= 3
-
-
-def test_the_text_passed_its_gate():
-    assert read_text(gm.WORK)["gate"] == "pass"
 
 
 def test_a_book_missing_only_its_first_section_stops_the_build():

@@ -39,7 +39,7 @@ if DATAPIPELINE not in sys.path:
 import identity  # noqa: E402
 import registry  # noqa: E402
 import rights_inventory  # noqa: E402
-from ingest import church_fathers, editorial  # noqa: E402
+from ingest import church_fathers  # noqa: E402
 from scripts import document_facts_registry  # noqa: E402
 from scripts import editorial_removals as er  # noqa: E402
 
@@ -57,13 +57,9 @@ REASON = ("ANF I's text, which breaks off in chapter 57, was replaced by ANF IX'
 
 def build(reg: registry.WorkRegistry):
     """The document and the editor's record, built under `reg`."""
-    previous = registry.activate(reg)
-    try:
-        with editorial.recording() as log:
-            documents = church_fathers.build_documents(
-                os.path.join(church_fathers._SRC_DIR, "anf09.xml"))
-    finally:
-        registry.activate(previous)
+    with er.recorded_build(reg) as log:
+        documents = church_fathers.build_documents(
+            os.path.join(church_fathers._SRC_DIR, "anf09.xml"))
     return documents, log
 
 
@@ -114,10 +110,7 @@ def plan(reg: registry.WorkRegistry, today: str):
     staged, unreviewed = er.plan(base, entries, found, item=ITEM, id_block=IDS)
     if staged is None:
         return None, entries, [f"unreviewed judgment: {u}" for u in unreviewed]
-    first_added = {e["id"]: e["added_on"] for e in reg.removals if e.get("added_by") == ITEM}
-    for e in staged.removals:
-        if e["id"] in first_added:
-            e["added_on"] = first_added[e["id"]]
+    er.keep_dates(reg, staged.removals, ITEM)
     er.sync_note_counts(staged.removals, documents, today, item=ITEM)
     staged = dataclasses.replace(staged, works=facts(staged, document))
     problems += registry.validate(staged)
