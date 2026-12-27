@@ -9,6 +9,7 @@ import pytest
 from app.rag.steps.cost_tracker import CostTracker
 from app.rag.steps import degradation, hyde_luna, hyde_none, hyde_s25
 from app.rag.constants import VALID_COLLECTIONS
+from tests.helpers import luna_completion
 
 
 def test_every_known_non_bible_collection_has_its_own_hyde_prompt():
@@ -17,7 +18,6 @@ def test_every_known_non_bible_collection_has_its_own_hyde_prompt():
     assert set(hyde_s25.papal_hyde_kinds()) == set(hyde_s25._PAPAL_KINDS)
 
 
-@pytest.mark.asyncio
 async def test_hyde_none_returns_empty_dict():
     tracker = CostTracker()
     result = await hyde_none.run("what is prayer?", ["bible", "catechism"], tracker)
@@ -25,16 +25,6 @@ async def test_hyde_none_returns_empty_dict():
     assert tracker.total_cost() == 0.0
 
 
-@pytest.mark.asyncio
-async def test_hyde_none_makes_no_llm_calls():
-    tracker = CostTracker()
-    with patch("anthropic.AsyncAnthropic") as mock_client:
-        result = await hyde_none.run("test", ["bible"], tracker)
-    mock_client.assert_not_called()
-    assert result == {}
-
-
-@pytest.mark.asyncio
 async def test_generate_single_uses_current_anthropic_messages_signature():
     async def respond(request: httpx2.Request) -> httpx2.Response:
         return httpx2.Response(
@@ -69,15 +59,8 @@ async def test_generate_single_uses_current_anthropic_messages_signature():
     assert result == "A useful passage."
 
 
-@pytest.mark.asyncio
 async def test_luna_hyde_uses_no_reasoning_and_keeps_prompt_roles():
-    response = SimpleNamespace(
-        choices=[SimpleNamespace(
-            finish_reason="stop",
-            message=SimpleNamespace(content="  A useful passage.  ", refusal=None),
-        )],
-        usage=SimpleNamespace(prompt_tokens=21, completion_tokens=37),
-    )
+    response = luna_completion("  A useful passage.  ", 21, 37)
     client = MagicMock()
     client.chat.completions.create = AsyncMock(return_value=response)
 
@@ -97,15 +80,10 @@ async def test_luna_hyde_uses_no_reasoning_and_keeps_prompt_roles():
     ]
 
 
-@pytest.mark.asyncio
 async def test_luna_hyde_rejects_truncated_passage():
     client = MagicMock()
-    client.chat.completions.create = AsyncMock(return_value=SimpleNamespace(
-        choices=[SimpleNamespace(
-            finish_reason="length",
-            message=SimpleNamespace(content="An unfinished passage", refusal=None),
-        )],
-    ))
+    client.chat.completions.create = AsyncMock(
+        return_value=luna_completion("An unfinished passage", finish_reason="length"))
 
     with (
         patch.object(hyde_luna, "_client", client),
@@ -115,7 +93,29 @@ async def test_luna_hyde_rejects_truncated_passage():
             await hyde_luna.generate("system", "query", 300)
 
 
-@pytest.mark.asyncio
+@pytest.mark.parametrize("answer", [
+    luna_completion("An unfinished passage", 1000, 1000, finish_reason="length"),
+    luna_completion("", 1000, 1000),
+], ids=["cut-off", "empty"])
+async def test_an_unusable_luna_answer_still_counts_its_cost(answer):
+    client = MagicMock()
+    client.chat.completions.create = AsyncMock(return_value=answer)
+    tracker = CostTracker()
+
+    with (
+        patch.object(hyde_luna, "_client", client),
+        patch.object(hyde_luna, "_semaphore", asyncio.Semaphore(8)),
+    ):
+        assert await hyde_s25._generate_single(
+            MagicMock(), "system", "query", 300, tracker, passage_provider="luna") is None
+        with patch.object(hyde_s25.settings, "hyde_genre_provider", "luna"):
+            genres = await hyde_s25.choose_bible_hyde_genres("query", MagicMock(), tracker)
+
+    assert genres == hyde_s25._BIBLE_DEFAULT_GENRES
+    cost = tracker.breakdown()
+    assert cost["hyde"] == cost["hyde_genre_select"] > 0
+
+
 async def test_luna_hyde_limits_concurrent_openai_calls():
     active = 0
     peak = 0
@@ -126,13 +126,7 @@ async def test_luna_hyde_limits_concurrent_openai_calls():
         peak = max(peak, active)
         await asyncio.sleep(0.01)
         active -= 1
-        return SimpleNamespace(
-            choices=[SimpleNamespace(
-                finish_reason="stop",
-                message=SimpleNamespace(content="A passage.", refusal=None),
-            )],
-            usage=SimpleNamespace(prompt_tokens=1, completion_tokens=1),
-        )
+        return luna_completion("A passage.")
 
     client = MagicMock()
     client.chat.completions.create = AsyncMock(side_effect=create)
@@ -147,7 +141,6 @@ async def test_luna_hyde_limits_concurrent_openai_calls():
     assert peak == 1
 
 
-@pytest.mark.asyncio
 async def test_luna_hyde_usage_is_recorded_under_luna_model():
     tracker = CostTracker()
     with patch.object(
@@ -162,7 +155,6 @@ async def test_luna_hyde_usage_is_recorded_under_luna_model():
     assert tracker.breakdown()["hyde"] > 0
 
 
-@pytest.mark.asyncio
 @pytest.mark.parametrize("collection", ["bible", "catechism"])
 async def test_luna_passages_do_not_wait_for_anthropic_semaphore(collection):
     semaphore = asyncio.Semaphore(1)
@@ -186,16 +178,9 @@ async def test_luna_passages_do_not_wait_for_anthropic_semaphore(collection):
     assert generate.await_args.kwargs["passage_provider"] == "luna"
 
 
-@pytest.mark.asyncio
 async def test_luna_genre_selector_uses_strict_json_schema():
     content = '{"genres":["free","psalms","nt-epistles","nt-teachings"]}'
-    response = SimpleNamespace(
-        choices=[SimpleNamespace(
-            finish_reason="stop",
-            message=SimpleNamespace(content=content, refusal=None),
-        )],
-        usage=SimpleNamespace(prompt_tokens=500, completion_tokens=25),
-    )
+    response = luna_completion(content, 500, 25)
     client = MagicMock()
     client.chat.completions.create = AsyncMock(return_value=response)
 
@@ -221,17 +206,10 @@ async def test_luna_genre_selector_uses_strict_json_schema():
     )
 
 
-@pytest.mark.asyncio
 async def test_luna_genre_selector_shares_openai_limit():
     content = '{"genres":["free","psalms","nt-epistles","nt-teachings"]}'
     client = MagicMock()
-    client.chat.completions.create = AsyncMock(return_value=SimpleNamespace(
-        choices=[SimpleNamespace(
-            finish_reason="stop",
-            message=SimpleNamespace(content=content, refusal=None),
-        )],
-        usage=SimpleNamespace(prompt_tokens=1, completion_tokens=1),
-    ))
+    client.chat.completions.create = AsyncMock(return_value=luna_completion(content))
     semaphore = asyncio.Semaphore(1)
     await semaphore.acquire()
     with (
@@ -247,7 +225,6 @@ async def test_luna_genre_selector_shares_openai_limit():
         assert (await task)[0] == content
 
 
-@pytest.mark.asyncio
 async def test_bible_genre_selector_wrong_cardinality_records_fallback():
     tracker = CostTracker()
     response = SimpleNamespace(
@@ -283,7 +260,6 @@ async def test_bible_genre_selector_wrong_cardinality_records_fallback():
     }]
 
 
-@pytest.mark.asyncio
 async def test_haiku_genre_selector_remains_available_for_rollback():
     tracker = CostTracker()
     client = MagicMock()
@@ -304,7 +280,6 @@ async def test_haiku_genre_selector_remains_available_for_rollback():
     assert "JSON array" in kwargs["system"]
 
 
-@pytest.mark.asyncio
 async def test_luna_genre_selector_duplicate_genres_use_defaults(caplog):
     degradation.begin_degradation_accounting()
     tracker = CostTracker()
@@ -333,7 +308,6 @@ async def test_luna_genre_selector_duplicate_genres_use_defaults(caplog):
     }]
 
 
-@pytest.mark.asyncio
 async def test_luna_genre_selector_failure_uses_defaults():
     degradation.begin_degradation_accounting()
     with (
@@ -356,7 +330,6 @@ async def test_luna_genre_selector_failure_uses_defaults():
     }]
 
 
-@pytest.mark.asyncio
 async def test_focused_bible_generates_and_embeds_all_eight_genres_without_selector():
     client = MagicMock()
     client.messages.create = AsyncMock()
@@ -388,7 +361,6 @@ async def test_focused_bible_generates_and_embeds_all_eight_genres_without_selec
     assert embed.await_count == 8
 
 
-@pytest.mark.asyncio
 async def test_standard_bible_selects_four_genres_with_luna():
     client = MagicMock()
     client.messages.create = AsyncMock()
@@ -426,7 +398,6 @@ async def test_standard_bible_selects_four_genres_with_luna():
     assert embed.await_count == 4
 
 
-@pytest.mark.asyncio
 async def test_focused_bible_keeps_successful_genres_when_one_generation_fails():
     client = MagicMock()
     client.messages.create = AsyncMock()

@@ -1,5 +1,6 @@
 "use client";
 
+import { GOLD_LIFT } from "@/lib/lift";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useAppContext } from "@/components/layout/AppShell";
 import { RelevanceChart } from "@/components/discover/RelevanceChart";
@@ -56,7 +57,7 @@ export function DiscoverPage() {
     setExplanations({});
     setExplanationsDone(false);
 
-    let fetchedScores: CollectionScore[] | null = null;
+    let fetchedScores: CollectionScore[];
 
     try {
       const res = await evaluateCollections(token, q);
@@ -70,7 +71,6 @@ export function DiscoverPage() {
       } else {
         setError("We couldn't compare the collections right now. Please try again.");
       }
-      setScores(null);
       setLoading(false);
       return;
     }
@@ -78,7 +78,7 @@ export function DiscoverPage() {
     setLoading(false);
 
     // Phase 2: stream explanations immediately after scores arrive
-    if (fetchedScores && fetchedScores.length > 0) {
+    if (fetchedScores.length > 0) {
       const controller = new AbortController();
       explainAbortRef.current = controller;
 
@@ -120,7 +120,6 @@ export function DiscoverPage() {
           Type a question to see which sources are most likely to have relevant answers.
         </p>
 
-        {/* Input */}
         <div className="flex gap-2 items-end mb-6">
           <textarea
             ref={textareaRef}
@@ -137,7 +136,7 @@ export function DiscoverPage() {
             onClick={handleSubmit}
             disabled={loading || !query.trim()}
             aria-busy={loading || undefined}
-            className="grid min-h-9 place-items-center bg-brand-accent text-brand-bg rounded-lg px-4 text-base font-semibold hover:opacity-90 transition-opacity disabled:opacity-40 font-brand shrink-0"
+            className={`grid min-h-9 place-items-center bg-brand-accent text-brand-bg rounded-lg px-4 text-base font-semibold disabled:opacity-40 font-brand shrink-0 ${GOLD_LIFT}`}
           >
             {/* As on the search page: the label holds the width while the spinner shows. */}
             <span aria-hidden={loading || undefined} className={`brand-caps-trim col-start-1 row-start-1 ${loading ? "invisible" : ""}`}>Score</span>
@@ -150,16 +149,14 @@ export function DiscoverPage() {
           </button>
         </div>
 
-        {/* Remaining count */}
         {remaining !== null && (
           <p className="text-xs text-brand-muted mb-4">
             {remaining} evaluation{remaining !== 1 ? "s" : ""} remaining today
           </p>
         )}
 
-        {/* Error */}
         {error && (
-          <div className="text-sm text-red-400 mb-4">{error}</div>
+          <div className="text-sm text-brand-danger mb-4">{error}</div>
         )}
 
         {/* Loading skeleton — mirrors RelevanceChart layout exactly */}
@@ -201,7 +198,6 @@ export function DiscoverPage() {
           </>
         )}
 
-        {/* Results */}
         {scores && !loading && (
           <RelevanceChart
             scores={scores}
@@ -210,7 +206,6 @@ export function DiscoverPage() {
           />
         )}
 
-        {/* Empty state */}
         {!scores && !loading && !error && (
           <div className="text-center py-12 text-brand-muted text-sm">
             Enter a theological question above to discover which sources

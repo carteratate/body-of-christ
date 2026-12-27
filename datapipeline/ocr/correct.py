@@ -222,16 +222,10 @@ def judge(passage: OcrPassage, reply: ModelReply) -> None:
         c.status, c.reason = "accepted", None
 
 
-@dataclass
-class RunResult:
-    run: dict
-    stopped_at_ceiling: bool
-
-
 def run_correction(workdir: WorkDir, corrector: Corrector, ceiling_usd: float,
-                   redo: bool = False) -> RunResult:
+                   redo: bool = False) -> dict:
     """Correct every pending passage (every passage with `redo`), stopping before any
-    call that could take the work's spend past `ceiling_usd`."""
+    call that could take the work's spend past `ceiling_usd`. Returns the run's record."""
     passages = workdir.passages()
     if not passages:
         raise RuntimeError(f"{workdir.config.work}: no passages; run the clean-up first")
@@ -250,7 +244,6 @@ def run_correction(workdir: WorkDir, corrector: Corrector, ceiling_usd: float,
         "stopped": None,
     }
     runs.append(run)
-    stopped = False
     for passage in passages:
         if passage.correction.status != "pending" and not redo:
             continue
@@ -259,7 +252,6 @@ def run_correction(workdir: WorkDir, corrector: Corrector, ceiling_usd: float,
             run["stopped"] = (f"ceiling: passage {passage.id} could cost up to ${worst:.4f}, "
                               f"with ${spent_before + run['cost_usd']:.4f} of "
                               f"${ceiling_usd:.2f} spent")
-            stopped = True
             break
         passage.correction.status = "pending"
         passage.corrected = None
@@ -283,4 +275,4 @@ def run_correction(workdir: WorkDir, corrector: Corrector, ceiling_usd: float,
     run["finished"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     workdir.save_passages(passages)
     workdir.save_runs(runs)
-    return RunResult(run, stopped)
+    return run

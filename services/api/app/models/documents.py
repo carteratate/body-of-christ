@@ -32,23 +32,6 @@ class DocumentResponse(BaseModel):
     overview_notes: Optional[list[OverviewNote]] = None
 
 
-class ReaderChunk(BaseModel):
-    id: str
-    position: int
-    reference: Optional[str] = None
-    content: str
-
-
-class ReaderResponse(BaseModel):
-    document: DocumentResponse
-    chunks: list[ReaderChunk]
-    highlight_chunk_id: str
-    # Pivot IDs for non-overlapping prev/next page navigation.
-    # None means there is no previous/next page.
-    prev_nav_chunk_id: Optional[str] = None
-    next_nav_chunk_id: Optional[str] = None
-
-
 # ── Passage contract models (canonical-passage reader) ───────────────────────
 
 
@@ -67,7 +50,8 @@ class ReaderPassage(BaseModel):
     passage_author: Optional[str] = None
     # "rejected": a position the document states in order to reject it (2.4d). The
     # reader shows `unit_label` above the text.
-    voice: Optional[Literal["rejected"]] = None
+    # "condemned": a condemned writer's document a history records (5.6a).
+    voice: Optional[Literal["rejected", "condemned"]] = None
     # Same as ChunkSource (2.4f): scanned edition, unofficial English, the Latin's link.
     text_source: Optional[Literal["ocr"]] = None
     text_status: Optional[Literal["unofficial_english"]] = None

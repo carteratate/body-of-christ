@@ -1,0 +1,425 @@
+[
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "preface",
+  "label": "Preface",
+  "short": "Preface",
+  "paras": [
+   "PREFACE"
+  ],
+  "show": [
+   "Preface"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "introduction",
+  "label": "Introduction",
+  "short": "Introduction",
+  "paras": [
+   "INTRODUCTION"
+  ],
+  "show": [
+   "Introduction"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "part-1",
+  "label": "Part I: Duality in Unity, or the Constitutive Elements of Christ",
+  "short": "Part I",
+  "paras": [
+   "PART I",
+   "DUALITY IN UNITY, OR THE CONSTITUTIVE ELEMENTS OF CHRIST"
+  ],
+  "show": [
+   "Part I",
+   "Duality in Unity, or the Constitutive Elements of Christ"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-1",
+  "label": "Part I, Chapter I: The Divinity of Christ",
+  "short": "Part I, Chapter I",
+  "paras": [
+   "CHAPTER I",
+   "THE DIVINITY OF CHRIST"
+  ],
+  "show": [
+   "Chapter I",
+   "The Divinity of Christ"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-2",
+  "label": "Part I, Chapter II: The Humanity of Christ",
+  "short": "Part I, Chapter II",
+  "paras": [
+   "CHAPTER II",
+   "THE HUMANITY OF CHRIST"
+  ],
+  "show": [
+   "Chapter II",
+   "The Humanity of Christ"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 3,
+  "key": "part-1/chapter-2/section-1",
+  "paras": [
+   "SECTION 1",
+   "REALITY AND INTEGRITY OF CHRIST'S SACRED HUMANITY"
+  ],
+  "show": [
+   "Section 1",
+   "Reality and Integrity of Christ's Sacred Humanity"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-1/article-1",
+  "label": "Part I, Chapter II, Section 1, Article 1: The Reality of Christ's Sacred Humanity, as Defined Against the Docetae",
+  "short": "Part I, Chapter II, Section 1, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "THE REALITY OF CHRIST'S SACRED HUMANITY, AS DEFINED AGAINST THE DOCETAE"
+  ],
+  "show": [
+   "Article 1",
+   "The Reality of Christ's Sacred Humanity, as Defined Against the Docetae"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-1/article-2",
+  "label": "Part I, Chapter II, Section 1, Article 2: The Integrity of Christ's Sacred Humanity as Defined Against Arianism and Apollinarianism",
+  "short": "Part I, Chapter II, Section 1, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "THE INTEGRITY OF CHRIST'S SACRED HUMANITY AS DEFINED AGAINST ARIANISM AND APOLLINARIANISM"
+  ],
+  "show": [
+   "Article 2",
+   "The Integrity of Christ's Sacred Humanity as Defined Against Arianism and Apollinarianism"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-2",
+  "label": "Part I, Chapter II, Section 2: The Adamic Origin of the Human Nature of Christ",
+  "short": "Part I, Chapter II, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE ADAMIC ORIGIN OF THE HUMAN NATURE OF CHRIST"
+  ],
+  "show": [
+   "Section 2",
+   "The Adamic Origin of the Human Nature of Christ"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-3",
+  "label": "Part I, Chapter II, Section 3: The Passibility of Christ's Human Nature",
+  "short": "Part I, Chapter II, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THE PASSIBILITY OF CHRIST'S HUMAN NATURE"
+  ],
+  "show": [
+   "Section 3",
+   "The Passibility of Christ's Human Nature"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "part-2",
+  "label": "Part II: Unity in Duality, or the Hypostatic Union",
+  "short": "Part II",
+  "paras": [
+   "PART II",
+   "UNITY IN DUALITY, OR THE HYPOSTATIC UNION"
+  ],
+  "show": [
+   "Part II",
+   "Unity in Duality, or the Hypostatic Union"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-1",
+  "label": "Part II, Chapter I: The Hypostatic Union",
+  "short": "Part II, Chapter I",
+  "paras": [
+   "CHAPTER I",
+   "THE HYPOSTATIC UNION"
+  ],
+  "show": [
+   "Chapter I",
+   "The Hypostatic Union"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 3,
+  "key": "part-2/chapter-1/section-1",
+  "paras": [
+   "SECTION 1",
+   "THE HYPOSTATIC UNION OF THE TWO NATURES IN CHRIST"
+  ],
+  "show": [
+   "Section 1",
+   "The Hypostatic Union of the Two Natures in Christ"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-1/article-1",
+  "label": "Part II, Chapter I, Section 1, Article 1: The Positive Dogmatic Teaching of Revelation, as Defined Against Nestorius",
+  "short": "Part II, Chapter I, Section 1, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "THE POSITIVE DOGMATIC TEACHING OF REVELATION, AS DEFINED AGAINST NESTORIUS"
+  ],
+  "show": [
+   "Article 1",
+   "The Positive Dogmatic Teaching of Revelation, as Defined Against Nestorius"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-1/article-2",
+  "label": "Part II, Chapter I, Section 1, Article 2: Speculative Development of the Dogma of the Hypostatic Union",
+  "short": "Part II, Chapter I, Section 1, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "SPECULATIVE DEVELOPMENT OF THE DOGMA OF THE HYPOSTATIC UNION"
+  ],
+  "show": [
+   "Article 2",
+   "Speculative Development of the Dogma of the Hypostatic Union"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-2",
+  "label": "Part II, Chapter I, Section 2: The Inconfusion of the Two Natures in Christ",
+  "short": "Part II, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE INCONFUSION OF THE TWO NATURES IN CHRIST"
+  ],
+  "show": [
+   "Section 2",
+   "The Inconfusion of the Two Natures in Christ"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-2/article-1",
+  "label": "Part II, Chapter I, Section 2, Article 1: The Existence of One Divine Person in Two Perfect Natures, as Defined Against Monophysitism",
+  "short": "Part II, Chapter I, Section 2, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "THE EXISTENCE OF ONE DIVINE PERSON IN TWO PERFECT NATURES, AS DEFINED AGAINST MONOPHYSITISM"
+  ],
+  "show": [
+   "Article 1",
+   "The Existence of One Divine Person in Two Perfect Natures, as Defined Against Monophysitism"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-2/article-2",
+  "label": "Part II, Chapter I, Section 2, Article 2: The Existence of Two Wills in Christ, as Defined Against Monothelitism",
+  "short": "Part II, Chapter I, Section 2, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "THE EXISTENCE OF TWO WILLS IN CHRIST, AS DEFINED AGAINST MONOTHELITISM"
+  ],
+  "show": [
+   "Article 2",
+   "The Existence of Two Wills in Christ, as Defined Against Monothelitism"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-3",
+  "label": "Part II, Chapter I, Section 3: The Inseparability of the Two Natures in Christ",
+  "short": "Part II, Chapter I, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THE INSEPARABILITY OF THE TWO NATURES IN CHRIST"
+  ],
+  "show": [
+   "Section 3",
+   "The Inseparability of the Two Natures in Christ"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-2",
+  "label": "Part II, Chapter II: The Effects of the Hypostatic Union",
+  "short": "Part II, Chapter II",
+  "paras": [
+   "CHAPTER II",
+   "THE EFFECTS OF THE HYPOSTATIC UNION"
+  ],
+  "show": [
+   "Chapter II",
+   "The Effects of the Hypostatic Union"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 3,
+  "key": "part-2/chapter-2/section-1",
+  "paras": [
+   "SECTION 1",
+   "THE ATTRIBUTES OF CHRIST ACCORDING TO HIS DIVINITY"
+  ],
+  "show": [
+   "Section 1",
+   "The Attributes of Christ According to His Divinity"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-1/article-1",
+  "label": "Part II, Chapter II, Section 1, Article 1: The Perichoresis of the Two Natures in Christ",
+  "short": "Part II, Chapter II, Section 1, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "THE PERICHORESIS OF THE TWO NATURES IN CHRIST"
+  ],
+  "show": [
+   "Article 1",
+   "The Perichoresis of the Two Natures in Christ"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-1/article-2",
+  "label": "Part II, Chapter II, Section 1, Article 2: The Communication of Idioms",
+  "short": "Part II, Chapter II, Section 1, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "THE COMMUNICATION OF IDIOMS"
+  ],
+  "show": [
+   "Article 2",
+   "The Communication of Idioms"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-1/article-3",
+  "label": "Part II, Chapter II, Section 1, Article 3: The Divine Sonship of Christ as Defined Against Adoptionism",
+  "short": "Part II, Chapter II, Section 1, Article 3",
+  "paras": [
+   "ARTICLE 3",
+   "THE DIVINE SONSHIP OF CHRIST AS DEFINED AGAINST ADOPTIONISM"
+  ],
+  "show": [
+   "Article 3",
+   "The Divine Sonship of Christ as Defined Against Adoptionism"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-2",
+  "label": "Part II, Chapter II, Section 2: The Attributes of Christ According to His Humanity",
+  "short": "Part II, Chapter II, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE ATTRIBUTES OF CHRIST ACCORDING TO HIS HUMANITY"
+  ],
+  "show": [
+   "Section 2",
+   "The Attributes of Christ According to His Humanity"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-2/article-1",
+  "label": "Part II, Chapter II, Section 2, Article 1: The Ethical Perfection of Christ's Human Will, or His Holiness",
+  "short": "Part II, Chapter II, Section 2, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "THE ETHICAL PERFECTION OF CHRIST'S HUMAN WILL, OR HIS HOLINESS"
+  ],
+  "show": [
+   "Article 1",
+   "The Ethical Perfection of Christ's Human Will, or His Holiness"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-2/article-2",
+  "label": "Part II, Chapter II, Section 2, Article 2: The Human Knowledge of Christ",
+  "short": "Part II, Chapter II, Section 2, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "THE HUMAN KNOWLEDGE OF CHRIST"
+  ],
+  "show": [
+   "Article 2",
+   "The Human Knowledge of Christ"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-2/article-3",
+  "label": "Part II, Chapter II, Section 2, Article 3: The Adorableness of Christ's Humanity",
+  "short": "Part II, Chapter II, Section 2, Article 3",
+  "paras": [
+   "ARTICLE 3",
+   "THE ADORABLENESS OF CHRIST'S HUMANITY"
+  ],
+  "show": [
+   "Article 3",
+   "The Adorableness of Christ's Humanity"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "appendix",
+  "label": "Appendix",
+  "short": "Appendix",
+  "paras": [
+   "APPENDIX"
+  ],
+  "show": [
+   "Appendix"
+  ]
+ }
+]

@@ -21,14 +21,13 @@ import json
 import logging
 import os
 import re
-import unicodedata
 from typing import NamedTuple
 
 from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 import headings
 from config import settings
-from identity import anchor as make_anchor, unit_anchor
+from identity import anchor as make_anchor, folded_slug
 from ingest.pieces import (ORDINAL_ATTR, Segment, element_locator, name_pieces,
                            number_elements, pack_text, piece_reference, unique_unit_anchors)
 from model import Document, Passage
@@ -36,6 +35,7 @@ from normalize.boilerplate import strip_boilerplate
 from normalize.caps import smart_title_case
 from normalize.footnotes import (drop_caller_elements, strip_bare_callers,
                                  strip_footnote_markers, strip_note_callers)
+from normalize.roman import from_roman
 from normalize.text import clean_text, repair_sentence_joins
 from registry import ANCHOR_SCHEME, drop_removed, removed_document_ids, resolve_document_id
 
@@ -70,7 +70,6 @@ _NOTES_HEADING = re.compile(r"^(?:END)?NOTES?$|^FOOTNOTES?$|^REFERENCES:?$", re.
 # The same heading run on to the end of the last paragraph.
 _TRAILING_NOTES_HEADING = re.compile(r"\s*REFERENCES:?\s*$")
 # A list of the document's contents printed after its text.
-_CONTENTS_HEADING = re.compile(r"^(?:INDEX|CONTENTS|TABLE OF CONTENTS)$", re.IGNORECASE)
 _NOTE_TARGET = re.compile(r"^_(?:ftn|edn)\d+$")
 # Note 1 as "[1]", "(1)", "1.", "1 " or "1)" (Vicesimus Quintus Annus: "1) AAS 56 …").
 _NOTE_ONE = re.compile(r"^\s*(?:[\[(]\s*1\s*[\])]|1\s*\.|1\s*\)|1\s)")
@@ -223,16 +222,15 @@ _NUMBER_FIXES = {
 # Documents whose text is vatican.va's translation in place of papalencyclicals.net's
 # (1.3c): each unit keeps its anchor and ID where it is the same paragraph (aligned by
 # `scripts/align_editions.py` and reviewed), and declares its text replaced for the release
-# report's stability check. None marks every unit; a set names the units whose text changed
-# where the rest of the document is the same translation.
+# report's stability check.
 TEXT_REPLACED = "vatican.va replaces papalencyclicals.net"
-_NEW_TRANSLATION: dict[str, frozenset[str] | None] = {
-    "ecclesiam-suam": None,
-    "humanae-vitae": None,
-    "mysterium-fidei": None,
-    "pacem-in-terris": None,
-    "pascendi-dominici-gregis": None,
-}
+_NEW_TRANSLATION = frozenset({
+    "ecclesiam-suam",
+    "humanae-vitae",
+    "mysterium-fidei",
+    "pacem-in-terris",
+    "pascendi-dominici-gregis",
+})
 # Sources that print their callers as plain numbers after a sentence.
 _BARE_CALLERS = ("annus-qui-hunc", "mulieris-dignitatem")
 
@@ -269,6 +267,11 @@ class _Item(NamedTuple):
     el: object
     text: str
     segment: Segment
+
+
+def _extended(token: Token, text: str, segments: list[Segment]) -> Token:
+    """`token` with one more paragraph, `text`, read from `segments`."""
+    return token._replace(text=f"{token.text}\n\n{text}", segments=token.segments + segments)
 
 
 def strip_leading_caps(text: str) -> str:
@@ -462,7 +465,7 @@ def _notes_cut(stream: list) -> int:
             continue
         text = el.get_text(" ", strip=True)
         if _NOTES_HEADING.match(text) or _is_note_target(el) \
-                or (numbered and _CONTENTS_HEADING.match(text)):
+                or (numbered and CONTENTS_HEADING.match(text)):
             return i
         if _NUM.match(text):
             numbered = True
@@ -786,8 +789,7 @@ def _norm_tokens(items: list[_Item]) -> list[Token]:
                               [Segment(item.segment.locator, body)]))
         elif toks[-1].kind == "norm" and not _short_line(item.text):
             last = toks[-1]
-            toks[-1] = last._replace(text=f"{last.text}\n\n{item.text}",
-                                     segments=last.segments + [item.segment])
+            toks[-1] = _extended(last, item.text, [item.segment])
         else:
             tail = rest[i:]
             toks.append(Token("closing", None, "\n\n".join(x.text for x in tail),
@@ -828,7 +830,7 @@ def _pre_tokens(items: list[_Item], first_number: int) -> tuple[list[Token], lis
     table-of-contents header (modern vatican.va docs), never greeting prose. In a document
     numbering from 2, the prose after the greeting is its unprinted §1. Other prose after
     a masthead is the preface."""
-    contents = next((i for i, x in enumerate(items) if _CONTENTS_HEADING.match(x.text)), None)
+    contents = next((i for i, x in enumerate(items) if CONTENTS_HEADING.match(x.text)), None)
     if contents is not None:
         # A table of contents runs to the heading that opens the text, if one is printed.
         tail = items[contents:]
@@ -869,8 +871,7 @@ def _pre_tokens(items: list[_Item], first_number: int) -> tuple[list[Token], lis
             # The bull's address and blessing under its intitulation ("FRANCIS BISHOP OF
             # ROME SERVANT OF THE SERVANTS OF GOD", "TO ALL WHO READ THIS LETTER MAY HOPE
             # FILL YOUR HEARTS", Spes Non Confundit) are its preamble too.
-            out[-1] = out[-1]._replace(text=f"{out[-1].text}\n\n{text}",
-                                       segments=out[-1].segments + [item.segment])
+            out[-1] = _extended(out[-1], text, [item.segment])
         elif is_shouting(text) and _INTITULATION.search(text) and not prose:
             # A bull's address set in capitals ("JOHN PAUL BISHOP SERVANT OF THE SERVANTS
             # OF GOD TO ALL THE FAITHFUL … HEALTH AND THE APOSTOLIC BLESSING").
@@ -974,8 +975,7 @@ def _unnumbered_tokens(items: list[_Item], slug: str | None = None) -> list[Toke
         if opened and (_POPE_SIGNATURE.match(text)              # "PIUS XII POPE"
                        or (dated and _LONE_NAME.match(text))):  # "FRANCIS" under the date
             last = next(i for i in range(len(toks) - 1, -1, -1) if toks[i].kind == "text")
-            toks[last] = toks[last]._replace(text=f"{toks[last].text}\n\n{text}",
-                                             segments=toks[last].segments + [item.segment])
+            toks[last] = _extended(toks[last], text, [item.segment])
             continue
         norm = slug in UNNUMBERED and _FINAL_PUNCTUATION.search(text)
         part = slug in UNNUMBERED and _PART_HEADING.match(text)        # "3. RADIO"
@@ -1011,8 +1011,7 @@ def _unnumbered_tokens(items: list[_Item], slug: str | None = None) -> list[Toke
                 or _SIGNED.match(text) \
                 or (last and _short_line(text, _SIGNATURE_MAX) and item is items[-1]):
             if last:
-                toks[-1] = last._replace(text=f"{last.text}\n\n{text}",
-                                         segments=last.segments + [item.segment])
+                toks[-1] = _extended(last, text, [item.segment])
                 dated = True
         elif (_is_bold_only(item.el) or (_is_centered(item.el) and _is_italic_only(item.el))
               or _short_line(text)) and len(text) < _BOLD_HEADING_MAX:
@@ -1065,14 +1064,6 @@ _ARTICLE_BARE = re.compile(r"(?:Art\.?|Article|Can\.)\s*\d{1,4}\.?")
 _ROMAN_ARTICLE = re.compile(r"^([IVXL]{1,7})(?:$|\s?\.\s)")
 
 
-def _roman(text: str) -> int:
-    values = {"I": 1, "V": 5, "X": 10, "L": 50}
-    total = 0
-    for a, b in zip(text, text[1:] + " "):
-        total += -values[a] if values.get(b, 0) > values[a] else values[a]
-    return total
-
-
 def tokens(soup, slug: str | None = None, articles: bool = False) -> list[Token]:
     """The document as an ordered list of tokens (see the module's docstring). `slug`
     selects the per-document ends in `_LAST_PARAGRAPH` and `_LIST_END`. With `articles`
@@ -1096,7 +1087,7 @@ def tokens(soup, slug: str | None = None, articles: bool = False) -> list[Token]
         parts = any(_ROMAN_ARTICLE.fullmatch(items[i].text) and i + 1 < len(items)
                     and _law_heading(items[i + 1].text) for i in roman)  # a part's number
         if len(at) < _ARTICLES_MIN and len(roman) >= _ARTICLES_MIN and not parts \
-                and [_roman(_ROMAN_ARTICLE.match(items[i].text).group(1)) for i in roman] \
+                and [from_roman(_ROMAN_ARTICLE.match(items[i].text).group(1)) for i in roman] \
                 == list(range(1, len(roman) + 1)):
             at = roman
         provisions = [i for i, x in enumerate(items) if _PROVISION.match(x.text)]
@@ -1147,8 +1138,8 @@ def _split_articles(items: list[_Item]) -> list[_Item]:
 
 # A part of a law's introduction, numbered by a Roman numeral ("I.", "II. NORMS FOR …").
 _PART_LINE = re.compile(r"^([IVXL]{1,7})\.(?:\s|$)")
-# A law's printed index: its heading, and the lines under it that name a part and the
-# articles it holds ("Secretariat of State (art. 44-52)") or are short and unpunctuated;
+# A printed index: its heading (any papal page's), and in a law the lines under it that name
+# a part and the articles it holds ("Secretariat of State (art. 44-52)") or are short and unpunctuated;
 # a part's bare number ("I.") ends it. checks/source_text.py reads the same lines as contents.
 CONTENTS_HEADING = re.compile(r"^(?:INDEX|(?:TABLE OF )?CONTENTS)$", re.I)
 _CONTENTS_ENTRY = re.compile(r"\((?:cf\.\s*)?arts?\.", re.I)
@@ -1258,8 +1249,7 @@ def _title_only(text: str) -> bool:
 def _signatories(closing: Token) -> int:
     """The lines a closing holds after its dating line: the dicastery's signatories."""
     lines = closing.text.split("\n\n")
-    dated = next((i for i, x in enumerate(lines) if (_DATING.match(x) or _LAW_DATING.match(x))
-                  and _DATED.search(x)), None)
+    dated = next((i for i, x in enumerate(lines) if _dated(x)), None)
     return len(lines) - 1 - dated if dated is not None else 0
 
 
@@ -1321,13 +1311,13 @@ def _article_head(text: str, roman: bool = False,
         return ("no", int(m.group(1)), f"No. {m.group(1)}") if m else None
     if roman:
         m = _ROMAN_ARTICLE.match(text)
-        return ("art", _roman(m.group(1)), f"Art. {m.group(1)}") if m else None
+        return ("art", from_roman(m.group(1)), f"Art. {m.group(1)}") if m else None
     m = _ARTICLE_LINE.match(text)
     if not m:
         return None
     kind = "can" if m.group(1) == "Can." else "art"
     number = m.group(2)     # "Art. I -", Provida Mater Ecclesia
-    return kind, int(number) if number.isdigit() else _roman(number), \
+    return kind, int(number) if number.isdigit() else from_roman(number), \
         f"{kind.capitalize()}. {number}"
 
 
@@ -1347,8 +1337,7 @@ def _article_tokens(items: list[_Item], roman: bool = False,
     highest: dict[str, int] = {}
     listing = False
     heads = [k for k, x in enumerate(items) if _article_head(x.text, roman, provision)]
-    datings = [k for k, x in enumerate(items) if (_DATING.match(x.text)
-               or _LAW_DATING.match(x.text)) and _DATED.search(x.text)]
+    datings = [k for k, x in enumerate(items) if _dated(x.text)]
 
     def final(k: int) -> bool:
         """No article between `k` and the next dating line (the instrument's last), and no
@@ -1365,7 +1354,7 @@ def _article_tokens(items: list[_Item], roman: bool = False,
         head = _article_head(text, roman, provision)
         listing = last is not None and last.kind == "article" and not head \
             and last.text.rstrip().endswith(":") or (listing and not head and not (
-                (_DATING.match(text) or _LAW_DATING.match(text)) and _DATED.search(text)))
+                _dated(text)))
         listing = listing and not (is_shouting(text) or _ROMAN_ALONE.match(text)
                                    or _LAW_DIVISION.match(text))   # a part's heading ends it
         if listing and not (_CONTINUATION.match(text) or _law_heading(text)):
@@ -1387,12 +1376,12 @@ def _article_tokens(items: list[_Item], roman: bool = False,
             # not continue it is the closing, to the dating line and the Pope's name.
             toks.append(Token("closing", None, text, [item.segment], series))
             continue
-        if listing:     # an article's list after its colon, headings and all ("The following
-            toks[-1] = last._replace(text=f"{last.text}\n\n{text}",    # disciplines are
-                                     segments=last.segments + [item.segment])   # obligatory:")
+        if listing:
+            # An article's list after its colon, headings and all ("The following disciplines
+            # are obligatory:").
+            toks[-1] = _extended(last, text, [item.segment])
         elif last is not None and last.kind == "article" and _ARTICLE_BARE.fullmatch(last.text):
-            toks[-1] = last._replace(text=f"{last.text}\n\n{text}",    # its number alone:
-                                     segments=last.segments + [item.segment])   # holds this
+            toks[-1] = _extended(last, text, [item.segment])    # its number alone: holds this
         elif head and _ARTICLE_TITLE.match(text) and next(
                 (x.text for x in items[k + 1:] if not _law_heading(x.text)),
                 "").startswith("Can."):     # over the canons it groups, not its own text
@@ -1411,9 +1400,8 @@ def _article_tokens(items: list[_Item], roman: bool = False,
                 _SIGNATURE_NAME.match(text) or _POPE_SIGNATURE.match(text)
                 or (_DATING.match(text) and _DATED.search(text))) \
                 and not _LAW_DIVISION.match(text):   # a letter or a conclusion, dated, signed
-            toks[-1] = last._replace(text=f"{last.text}\n\n{text}",
-                                     segments=last.segments + [item.segment])
-        elif ((_DATING.match(text) or _LAW_DATING.match(text)) and _DATED.search(text)) \
+            toks[-1] = _extended(last, text, [item.segment])
+        elif _dated(text) \
                 or _SIGNED.match(text) or _POPE_SIGNATURE.match(text) \
                 or (last is not None and last.kind == "closing"
                     and not _POPE_NAME_LINE.match(last.text.rsplit("\n\n", 1)[-1]) and (
@@ -1421,8 +1409,7 @@ def _article_tokens(items: list[_Item], roman: bool = False,
                                                and not _LAW_DIVISION.match(text))
                     or (_signatories(last) < 2 and not is_shouting(text)))):   # signatories
             if last is not None and last.kind == "closing":
-                toks[-1] = last._replace(text=f"{last.text}\n\n{text}",
-                                         segments=last.segments + [item.segment])
+                toks[-1] = _extended(last, text, [item.segment])
             else:
                 toks.append(Token("closing", None, text, [item.segment], series))
         elif _law_heading(text) and last is not None and last.kind == "section" \
@@ -1433,8 +1420,7 @@ def _article_tokens(items: list[_Item], roman: bool = False,
         elif _law_heading(text):
             toks.append(Token("section", None, text, [item.segment], series))
         elif last is not None and last.kind in ("article", "preface"):
-            toks[-1] = last._replace(text=f"{last.text}\n\n{text}",
-                                     segments=last.segments + [item.segment])
+            toks[-1] = _extended(last, text, [item.segment])
         else:       # text after a heading, before any article: the heading's preface
             toks.append(Token("preface", None, text, [item.segment]))
     return toks
@@ -1488,9 +1474,7 @@ def _parted_tokens(items: list[_Item], slug: str) -> list[Token]:
             if t.kind == "preface" and toks[-1].kind == "preface":
                 # A division's introduction of several paragraphs is one preface.
                 last = toks[-1]
-                t = last._replace(text=f"{last.text}\n\n{t.text}",
-                                  segments=last.segments + t.segments)
-                toks[-1] = t
+                toks[-1] = _extended(last, t.text, t.segments)
             else:
                 toks.append(t)
     return toks
@@ -1592,10 +1576,7 @@ def _clean(text: str, slug: str, callers: bool = True, parens: bool = True) -> s
 
 
 def _disambiguate_title(title: str, slug: str, year: int) -> str:
-    folded = "".join(c for c in unicodedata.normalize("NFKD", title)
-                     if not unicodedata.combining(c))
-    base_slug = re.sub(r"[^a-z0-9]+", "-", folded.lower()).strip("-")
-    return title if slug == base_slug else f"{title} ({year})"
+    return title if slug == folded_slug(title) else f"{title} ({year})"
 
 
 def _anchor(slug: str, part: str) -> str:
@@ -1654,8 +1635,7 @@ def build_document(entry: dict, collection: str, src_dir: str) -> Document:
         # A papal document's dating line joins its last unit, as on every papal page
         # (1.3a): Vultum Dei Quaerere's, after Art. 14.
         last, date = toks[-2], toks[-1]
-        toks = toks[:-2] + [last._replace(text=f"{last.text}\n\n{date.text}",
-                                          segments=last.segments + date.segments)]
+        toks = toks[:-2] + [_extended(last, date.text, date.segments)]
     return document_from_tokens(entry, collection, toks, heading_levels=levels)
 
 
@@ -1836,10 +1816,8 @@ def document_from_tokens(entry: dict, collection: str, toks: list[Token], *,
         for p in passages:
             p.metadata = {**p.metadata, "text_replaced": text_replaced}
     elif slug in _NEW_TRANSLATION:
-        changed = _NEW_TRANSLATION[slug]
         for p in passages:
-            if changed is None or unit_anchor(p.anchor).split("/", 1)[1] in changed:
-                p.metadata = {**p.metadata, "text_replaced": TEXT_REPLACED}
+            p.metadata = {**p.metadata, "text_replaced": TEXT_REPLACED}
     _log_short(title, passages)
     doc_meta = {"url": url, "source_url": url, "pope": author,
                 "source_key": source_key, "anchor_scheme": ANCHOR_SCHEME,

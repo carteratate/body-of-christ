@@ -1,0 +1,530 @@
+[
+ {
+  "passage": "0001",
+  "find": "SENDS GREETINGS IN THE LORD",
+  "replace": "SENDS GREETINGS IN THE LORD.",
+  "why": "p. 37 prints the greeting with a full stop ('IN THE LORD.'); the transcription had none (OCR 'LoRD.'). Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "men preeminent alike",
+  "replace": "men preëminent alike",
+  "why": "p. 40 prints 'preëminent' with a diaeresis; the transcription had 'preeminent' (the OCR 'preéminent'). Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "\"if God, as you",
+  "replace": "\"If God, as you",
+  "why": "p. 45 prints '\"If God' with a capital. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "they arc captured",
+  "replace": "they are captured",
+  "why": "p. 47 prints 'are captured'; the transcription had 'arc' (OCR 'are'). Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "that lie closes his ears",
+  "replace": "that he closes his ears",
+  "why": "p. 49 prints 'that he closes his ears'; the transcription had 'lie'. Checked against the page image (found by the review)."
+ },
+ {
+  "passage": "0016",
+  "find": "man whom. I have created",
+  "replace": "man whom I have created",
+  "why": "p. 52 prints 'whom I have created', with no stop. Checked against the page image (found by the review)."
+ },
+ {
+  "passage": "0028",
+  "find": "without the camp ;",
+  "replace": "without the camp;",
+  "why": "p. 61 prints 'without the camp;' with no space before the semicolon. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "heaven, in whose",
+  "replace": "heaven; in whose",
+  "why": "p. 62 prints 'heaven;' with a semicolon. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "besides, For",
+  "replace": "besides. For",
+  "why": "p. 62 prints 'besides.' with a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "Koran's sedition",
+  "replace": "Korah's sedition",
+  "why": "p. 64 prints 'Korah's sedition'; the transcription had 'Koran's'. Checked against the page image (found by the review)."
+ },
+ {
+  "passage": "0034",
+  "find": "authority and since",
+  "replace": "authority; and since",
+  "why": "p. 66 prints 'authority;' with a semicolon. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "says.:",
+  "replace": "says:",
+  "why": "p. 66 prints 'says:'; the transcription had a stray full stop. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "the safeguard, of",
+  "replace": "the safeguard of",
+  "why": "p. 67 prints 'the safeguard of our mortal life', with no comma. Checked against the page image (found by the review)."
+ },
+ {
+  "passage": "0035",
+  "find": "his ears, are open",
+  "replace": "his ears are open",
+  "why": "p. 67 prints 'his ears are open', with no comma. Checked against the page image (found by the review)."
+ },
+ {
+  "passage": "0037",
+  "find": "for all, bat being",
+  "replace": "for all, but being",
+  "why": "p. 69 prints 'but being righteous'; the transcription had 'bat' (OCR 'but'). Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "hearts:.",
+  "replace": "hearts.",
+  "why": "p. 68 prints 'hearts.'; the transcription had a stray colon. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "heaven and earth!",
+  "replace": "heaven and earth?",
+  "why": "p. 69 prints 'fill heaven and earth?' Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0040",
+  "find": "such a, wicked thing",
+  "replace": "such a wicked thing",
+  "why": "p. 70 prints 'such a wicked thing', with no comma. Checked against the page image (found by the review)."
+ },
+ {
+  "passage": "0044",
+  "find": "the clearly loved son",
+  "replace": "the dearly loved son",
+  "why": "p. 73 prints 'the dearly loved son'. Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0052",
+  "find": "Christians, However",
+  "replace": "Christians. However",
+  "why": "p. 79 prints 'Christians.' with a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "before 1 begin",
+  "replace": "before I begin",
+  "why": "p. 79 prints 'before I begin'; the transcription had the numeral '1'. Checked against the page image (found by the review)."
+ },
+ {
+  "passage": "0065",
+  "find": "we ail put",
+  "replace": "we all put",
+  "why": "p. 89 prints 'we all put our tongues'; the transcription had 'ail' (OCR 'all'). Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "as it attacks, the doer",
+  "replace": "as it attacks the doer",
+  "why": "p. 89 prints 'as it attacks the doer', with no comma. Checked against the page image (found by the review)."
+ },
+ {
+  "passage": "0067",
+  "find": "the ease of certain",
+  "replace": "the case of certain",
+  "why": "p. 91 prints 'in the case of certain domestic relationships'; the transcription had 'ease' (OCR 'case'). Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "his heart,\" From",
+  "replace": "his heart.\" From",
+  "why": "p. 90 closes the quotation with a full stop: 'in his heart.\"' Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0070",
+  "find": "guilty of ail evils",
+  "replace": "guilty of all evils",
+  "why": "p. 93 prints 'guilty of all evils'; the transcription had 'ail' (OCR 'all'). Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "what I have said; may",
+  "replace": "what I have said may",
+  "why": "p. 93 prints 'what I have said may', with no semicolon. Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0075",
+  "find": "countless wicked, men",
+  "replace": "countless wicked men",
+  "why": "p. 97 prints 'countless wicked men', with no comma. Checked against the page image (found by the review)."
+ },
+ {
+  "passage": "0076",
+  "find": "filth,?\"",
+  "replace": "filth?\"",
+  "why": "p. 98 prints 'filth?' with no comma. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "Thou belie vest",
+  "replace": "Thou believest",
+  "why": "p. 100 prints 'believest' as one word. Checked against the page image (found by the review)."
+ },
+ {
+  "passage": "0085",
+  "find": "themselves,;",
+  "replace": "themselves;",
+  "why": "p. 105 prints 'themselves;'; the transcription had a stray comma. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "man washes to make",
+  "replace": "man wishes to make",
+  "why": "p. 107 prints 'the average man wishes to make'; the transcription had 'washes' (OCR 'wishes'). Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "For although, men",
+  "replace": "For although men",
+  "why": "p. 108 prints 'For although men', with no comma. Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0089",
+  "find": "wrongdoings:,",
+  "replace": "wrongdoings,",
+  "why": "p. 109 prints 'wrong-doings,'; the transcription had a stray colon. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "them denied by the stain",
+  "replace": "them defiled by the stain",
+  "why": "p. 108 prints 'defiled by the stain of polygamy'; the transcription had 'denied'. Checked against the page image (found by the review)."
+ },
+ {
+  "passage": "0090",
+  "find": "cities. ----what",
+  "replace": "cities ----what",
+  "why": "p. 109 prints 'some cities — what', with no stop before the dash. Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0092",
+  "find": "gentle that ho would",
+  "replace": "gentle that he would",
+  "why": "p. 112 prints 'so gentle that he would'; the transcription had 'ho' (OCR 'he'). Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "generation of vipers,\" The",
+  "replace": "generation of vipers.\" The",
+  "why": "p. 112 closes the quotation with a full stop: 'vipers.\"' Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0094",
+  "find": "compared with them, in",
+  "replace": "compared with them in",
+  "why": "p. 113 prints 'compared with them in evil doing', with no comma. Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0095",
+  "find": "what be made",
+  "replace": "what he made",
+  "why": "p. 114 prints 'what he made?' Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0103",
+  "find": "faults, A pledge",
+  "replace": "faults. A pledge",
+  "why": "p. 120 prints 'faults.' with a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "Fornication is. forbidden",
+  "replace": "Fornication is forbidden",
+  "why": "p. 120 prints 'Fornication is forbidden', with no stop. Checked against the page image (found by the review)."
+ },
+ {
+  "passage": "0103",
+  "find": "for this reason, must",
+  "replace": "for this reason must",
+  "why": "p. 120 prints 'for this reason must be', with no comma. Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0105",
+  "find": "what 1 now claim",
+  "replace": "what I now claim",
+  "why": "p. 121 prints 'what I now claim'; the transcription had the numeral '1'. Checked against the page image (found by the review)."
+ },
+ {
+  "passage": "0115",
+  "find": "pardon for, this",
+  "replace": "pardon for this",
+  "why": "p. 129 prints 'pardon for this grievous sin', with no comma. Checked against the page image (found by the review)."
+ },
+ {
+  "passage": "0116",
+  "find": "a man sins; in such",
+  "replace": "a man sins in such",
+  "why": "p. 129 prints 'a man sins in such a way', with no semicolon. Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0117",
+  "find": "but light against",
+  "replace": "but fight against",
+  "why": "p. 130 prints 'but fight against it'; the transcription had 'light' (OCR 'fight'). Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "covet,\" Nor",
+  "replace": "covet.\" Nor",
+  "why": "p. 132 prints 'covet.\"' with a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "Eeally their neglect",
+  "replace": "Really their neglect",
+  "why": "p. 134 prints 'Really'; the transcription had 'Eeally' (OCR 'Really'). Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "curse it, they",
+  "replace": "curse it; they",
+  "why": "p. 141 prints 'curse it;' with a semicolon. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "rights of Roman, citizens",
+  "replace": "rights of Roman citizens",
+  "why": "p. 143 prints 'the rights of Roman citizens', with no comma. Checked against the page image (found by the review)."
+ },
+ {
+  "passage": "0150",
+  "find": "Bobbers do not steal",
+  "replace": "Robbers do not steal",
+  "why": "p. 161 prints 'Robbers'; the transcription had 'Bobbers' (OCR 'Robbers'). Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "not denied by the act",
+  "replace": "not defiled by the act",
+  "why": "p. 163 prints 'you are not defiled by the act'; the transcription had 'denied'. Checked against the page image (found by the review)."
+ },
+ {
+  "passage": "0154",
+  "find": "those thing's of which",
+  "replace": "those things of which",
+  "why": "p. 164 prints 'things of which I speak'; the transcription had 'thing's' (OCR 'things'). Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "I quote farther",
+  "replace": "I quote further",
+  "why": "p. 165 prints 'I quote further'; the transcription had 'farther' (OCR 'further'). Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "his benefits, we offer",
+  "replace": "his benefits we offer",
+  "why": "p. 165 prints 'his benefits we offer', with no comma. Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0158",
+  "find": "the devilHow then",
+  "replace": "the devil. How then",
+  "why": "p. 167 prints 'the works of the devil. How then'; the transcription had joined 'devilHow' and dropped the full stop (note call left out). Checked against the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "Without doubt; we",
+  "replace": "Without doubt, we",
+  "why": "p. 169 prints 'Without doubt, we love', with a comma. Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0161",
+  "find": "Treves",
+  "replace": "Trèves",
+  "why": "p. 170 prints 'Trèves' with a grave accent, which the transcription lost. Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0166",
+  "find": "still 1 shall add",
+  "replace": "still I shall add",
+  "why": "p. 174 prints 'still I shall add'; the transcription had the numeral '1'. Checked against the page image (found by the review)."
+ },
+ {
+  "passage": "0174",
+  "find": "danger they",
+  "replace": "danger; they",
+  "why": "p. 182 prints 'danger;' with a semicolon. Checked against the page image."
+ },
+ {
+  "passage": "0175",
+  "find": "captures,yet",
+  "replace": "captures, yet",
+  "why": "p. 183 prints 'captures, yet' as two words. Checked against the page image."
+ },
+ {
+  "passage": "0177",
+  "find": "Treves",
+  "replace": "Trèves",
+  "why": "p. 184 prints 'Trèves' with a grave accent, which the transcription lost. Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0178",
+  "find": "Treves",
+  "replace": "Trèves",
+  "why": "p. 184 prints 'Trèves' with a grave accent, which the transcription lost. Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0180",
+  "find": "doorway with, votive",
+  "replace": "doorway with votive",
+  "why": "p. 187 prints 'deck his doorway with votive garlands' with no comma after 'with'. Checked against the page image."
+ },
+ {
+  "passage": "0186",
+  "find": "Nine Peopleshad",
+  "replace": "Nine Peoples had",
+  "why": "p. 191 prints 'the Nine Peoples had' (note call left out); the transcription had joined 'Peopleshad'. Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "there Avas such",
+  "replace": "there was such",
+  "why": "p. 194 prints 'there was such great vice'; the transcription had 'Avas' (OCR 'was'). Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "with good, reason",
+  "replace": "with good reason",
+  "why": "p. 194 prints 'with good reason', with no comma. Checked against the page image (found by the review)."
+ },
+ {
+  "passage": "0190",
+  "find": "like those; beasts",
+  "replace": "like those beasts",
+  "why": "p. 194 prints 'like those beasts called the stallions', with no semicolon. Checked against the page image (found by the review)."
+ },
+ {
+  "passage": "0192",
+  "find": "If this were the ease",
+  "replace": "If this were the case",
+  "why": "p. 196 prints 'If this were the case'; the transcription had 'ease' (OCR 'case'). Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "their preeminent chastity",
+  "replace": "their preëminent chastity",
+  "why": "p. 197 prints 'preëminent' with a diaeresis; the transcription had 'preeminent' (the OCR 'preéminent'). Checked against the page image."
+ },
+ {
+  "passage": "0194",
+  "find": "divine handwork",
+  "replace": "divine handiwork",
+  "why": "p. 198 prints 'his divine handiwork'; the transcription had 'handwork' (OCR 'handiwork'). Checked against the page image."
+ },
+ {
+  "passage": "0202",
+  "find": "Catholicism.",
+  "replace": "catholicism.",
+  "why": "p. 203 prints 'catholicism.' in lower case. Checked against the page image."
+ },
+ {
+  "passage": "0204",
+  "find": "reinforcements",
+  "replace": "reënforcements",
+  "why": "p. 205 prints 'reënforcements' with a diaeresis, which the transcription lost. Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0205",
+  "find": "destroy it.' \"And elsewhere",
+  "replace": "destroy it.' \" And elsewhere",
+  "why": "p. 206: the double quotation mark closes the quotation ('destroy it.'\"); 'And elsewhere' is Salvian's own words. Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0210",
+  "find": "as far us the deserts",
+  "replace": "as far as the deserts",
+  "why": "p. 208 prints 'as far as the deserts of our crimes'; the transcription had 'far us'. Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "deceit,,",
+  "replace": "deceit,",
+  "why": "p. 209 prints 'deceit,' with one comma. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "differingfrom",
+  "replace": "differing from",
+  "why": "p. 211 prints 'their honors differing / from one another'; the transcription had joined 'differingfrom'. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "feasting-,",
+  "replace": "feasting,",
+  "why": "p. 211 prints 'feasting,' (broken 'feast-ing' at the line end); the transcription kept a stray hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "winebibbing-,",
+  "replace": "winebibbing,",
+  "why": "p. 211 prints 'winebibbing,'; the transcription had a stray hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0217",
+  "find": "characteristics,nothing",
+  "replace": "characteristics, nothing",
+  "why": "p. 214 prints 'characteristics, nothing' as two words. Checked against the page image."
+ },
+ {
+  "passage": "0217",
+  "find": "wrong-doing",
+  "replace": "wrongdoing",
+  "why": "p. 214 breaks 'wrong-|doing' at a line's end; Sanford sets the word solid ('wrongdoings', p. 108), so the line-end hyphen goes. Checked against the page image."
+ },
+ {
+  "passage": "0218",
+  "find": "darkness,\" Whence",
+  "replace": "darkness.\" Whence",
+  "why": "p. 215 closes the quotation with a full stop: 'darkness.\"' Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0222",
+  "find": "of preeminent importance",
+  "replace": "of preëminent importance",
+  "why": "p. 218 breaks the word at a line end ('pre-|eminent'); the book prints it 'preëminent' inside a line (pp. 40, 197), so it takes that form. Checked against the page image."
+ },
+ {
+  "passage": "0224",
+  "find": "Those seem to have feared",
+  "replace": "These seem to have feared",
+  "why": "p. 220 prints 'These seem to have feared'. Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0224",
+  "find": "unlike the Romans: did",
+  "replace": "unlike the Romans did",
+  "why": "p. 219 prints 'How unlike the Romans did these barbarians', with no colon. Checked against the page image (found by the review, round 2)."
+ },
+ {
+  "passage": "0225",
+  "find": "these matters, in the light of reason, not oil personal",
+  "replace": "these matters in the light of reason, not of personal",
+  "why": "p. 221 prints 'I must treat these matters in the light of reason, not of personal prejudices'; the transcription had 'oil' (OCR 'of') and a comma after 'matters' the print does not have. Checked against the page image."
+ },
+ {
+  "passage": "0230",
+  "find": "As all things, are",
+  "replace": "As all things are",
+  "why": "p. 225 prints 'As all things are subject', with no comma. Checked against the page image (found by the review, round 2)."
+ }
+]

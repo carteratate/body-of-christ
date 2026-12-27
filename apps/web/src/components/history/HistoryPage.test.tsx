@@ -6,6 +6,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { SearchHistoryPage, SearchSummaryV2 } from "@/lib/api";
 import { __resetClientCachesForTests } from "@/lib/client-cache";
 import { HistoryPage } from "./HistoryPage";
+import { deferred } from "@/test/deferred";
+import { stubMatchMedia } from "@/test/match-media";
 
 const api = vi.hoisted(() => ({
   getSearchHistoryPage: vi.fn(),
@@ -23,13 +25,6 @@ vi.mock("@/lib/api", async (importOriginal) => ({
 vi.mock("@/components/layout/AppShell", () => ({ useAppContext: () => shell.value }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }) }));
 vi.mock("@/lib/analytics", () => ({ trackHistoryRestored: vi.fn(), trackSearchDeleted: vi.fn() }));
-
-function deferred<T>() {
-  let resolve!: (value: T) => void;
-  let reject!: (reason?: unknown) => void;
-  const promise = new Promise<T>((res, rej) => { resolve = res; reject = rej; });
-  return { promise, resolve, reject };
-}
 
 const HOUR_AGO = new Date(Date.now() - 60 * 60 * 1000).toISOString();
 const MINUTE_AGO = Date.now() - 60_000;
@@ -56,10 +51,6 @@ function context(overrides: Record<string, unknown> = {}) {
   };
 }
 
-function hoverCapable(matches: boolean) {
-  vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
-}
-
 function row(id: string) {
   return screen.getByRole("link", { name: `query ${id}` });
 }
@@ -73,7 +64,7 @@ beforeEach(() => {
   api.getSearchResults.mockImplementation(async (_token: string, searchId: string) => ({ search_id: searchId, query: searchId, results: [] }));
   api.deleteSearch.mockReset();
   api.deleteSearch.mockResolvedValue(undefined);
-  hoverCapable(true);
+  stubMatchMedia(true);
 });
 
 afterEach(() => {
@@ -179,10 +170,16 @@ describe("HistoryPage loading", () => {
     await act(async () => { await Promise.resolve(); });
     api.getSearchHistoryPage.mockReturnValueOnce(filtered.promise);
 
-    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "grace" } });
+    const box = screen.getByRole("searchbox");
+    box.focus();
+    fireEvent.change(box, { target: { value: "grace" } });
     await act(async () => { vi.advanceTimersByTime(250); });
 
-    expect(screen.queryByRole("searchbox")).toBeNull();
+    // The same box, still focused, over a loading list rather than the old rows.
+    expect(screen.getByRole("searchbox")).toBe(box);
+    expect(document.activeElement).toBe(box);
+    expect(screen.getByRole("status").textContent).toBe("Loading searches…");
+    expect(screen.queryByRole("link", { name: "query old" })).toBeNull();
     expect(api.getSearchHistoryPage).toHaveBeenLastCalledWith("token", { query: "grace" });
     await act(async () => { filtered.resolve(page(["match"])); });
     expect(row("match")).toBeTruthy();
@@ -328,7 +325,7 @@ describe("HistoryPage restore prefetch", () => {
   });
 
   it("never prefetches on a device without hover", async () => {
-    hoverCapable(false);
+    stubMatchMedia(false);
     await renderSeeded([summary("s1")]);
 
     fireEvent.pointerEnter(row("s1"), { pointerType: "mouse" });

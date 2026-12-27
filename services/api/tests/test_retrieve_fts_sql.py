@@ -7,22 +7,17 @@ against a real database migrated through 0043.
 
 The acceptance checks are docs/corpus-cleanup/P2-P3-schema-reader-policy.md, item 2.2b.
 """
-import contextlib
 from unittest.mock import AsyncMock, patch
 
-import asyncpg
 import pytest
 
 from app import corpus_schema
-from app.db import _init_connection
 from app.rag.pipelines import runner
 from app.rag.pipelines.registry import PIPELINES
 from app.rag.steps import fetch_context, fetch_positions, retrieve_fts, stitch
 from app.rag.steps.types import RankedChunk
-from tests.pg_cluster import local_cluster
-from tests.test_corpus_facts_migration import (
-    EARLIER, PRODUCTION_SCHEMA, SCHEMA_MIGRATION, VALIDATE_MIGRATION,
-)
+from tests.pg_cluster import pool_on
+from tests.test_corpus_facts_migration import corpus_cluster
 
 ALL = corpus_schema.CorpusSchema(True, True, True, True, True, True)
 
@@ -113,29 +108,13 @@ SEED = f"""
 
 @pytest.fixture(scope="module")
 def cluster():
-    with local_cluster("tc-search-visibility-") as running:
-        running.sql(PRODUCTION_SCHEMA)
-        running.migrate(*EARLIER, SCHEMA_MIGRATION.name, VALIDATE_MIGRATION.name)
-        running.sql(SEED)
+    with corpus_cluster("tc-search-visibility-", SEED) as running:
         yield running
 
 
-@contextlib.asynccontextmanager
-async def _pool_on(cluster):
-    pool = await asyncpg.create_pool(
-        host=str(cluster.socket), user="postgres", database="postgres",
-        min_size=1, max_size=3, statement_cache_size=0, init=_init_connection,
-    )
-    try:
-        with (
-            patch("app.rag.steps.retrieve_fts.get_pool", return_value=pool),
-            patch("app.rag.steps.fetch_context.get_pool", return_value=pool),
-            patch("app.rag.steps.fetch_positions.get_pool", return_value=pool),
-            patch("app.corpus_schema.get_pool", return_value=pool),
-        ):
-            yield pool
-    finally:
-        await pool.close()
+def _pool_on(cluster):
+    return pool_on(cluster, "app.rag.steps.retrieve_fts", "app.rag.steps.fetch_context",
+                   "app.rag.steps.fetch_positions", "app.corpus_schema")
 
 
 @pytest.mark.real_corpus_schema

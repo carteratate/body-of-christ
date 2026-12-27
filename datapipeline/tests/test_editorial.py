@@ -58,19 +58,22 @@ def test_translation_brackets_kept(built):
     assert "the Lord [of God] that it has come" in letter.content
 
 
+def _stripped(text):
+    return editorial._cut_brackets(text, editorial.editor_bracket)[0]
+
+
 def test_editor_bracket_removed(built):
     _, letter = _letter(built[0])
     assert "Elucidation" not in letter.content
     assert "the antiquity of error and nothing more" in letter.content
-    assert editorial.strip_editor_brackets("error [See Elucidation VI.] and more", None) \
-        == "error and more"
+    assert _stripped("error [See Elucidation VI.] and more") == "error and more"
 
 
 def test_reviewed_bracket_hash_removed(monkeypatch):
     span = "[This concluding chapter is of itself a masterpiece.]"
     monkeypatch.setattr(editorial, "_reviewed", frozenset({editorial.span_sha1(span)}))
-    assert editorial.strip_editor_brackets(f"to each. {span} End.") == "to each. End."
-    assert editorial.strip_editor_brackets("to each [weal] alike.") == "to each [weal] alike."
+    assert _stripped(f"to each. {span} End.") == "to each. End."
+    assert _stripped("to each [weal] alike.") == "to each [weal] alike."
 
 
 def test_argument_paragraph_dropped(built):

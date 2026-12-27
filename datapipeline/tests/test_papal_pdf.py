@@ -6,13 +6,6 @@ tests check the reading instead, against the booklet's own index and its run of 
 import json
 import os
 import re
-import sys
-
-os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
-os.environ.setdefault("OPENAI_API_KEY", "sk-test")
-os.environ.setdefault("QDRANT_URL", "http://localhost")
-os.environ.setdefault("QDRANT_API_KEY", "x")
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import pytest
 
@@ -150,17 +143,17 @@ def test_a_pdf_with_no_layout_stops_the_build(tmp_path):
         papal_pdf.soup(str(tmp_path / "x.pdf"), "evangelii-gaudium")
 
 
-def test_unmarked_documents_keep_their_metadata():
-    # Only 5.4's two additions mark headings; the rest of the papal collection waits for
-    # #445 (`papal_common._MARKED_HEADINGS`).
-    assert papal_common._MARKED_HEADINGS == {"amoris-laetitia", "ubicumque-et-semper"}
-
-
 # ---------------------------------------------------------------- Vultum Dei Quaerere
 
 _VDQ_SRC = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources", "papal-documents")
 _VDQ = os.path.join(_VDQ_SRC, "vultum-dei-quaerere.pdf")
 needs_vdq = pytest.mark.skipif(not os.path.exists(_VDQ), reason="the PDF is not vendored")
+
+
+def test_unmarked_documents_keep_their_metadata():
+    # Only 5.4's two additions mark headings; the rest of the papal collection waits for
+    # #445 (`papal_common._MARKED_HEADINGS`).
+    assert papal_common._MARKED_HEADINGS == {"amoris-laetitia", "ubicumque-et-semper"}
 
 
 @pytest.fixture(scope="module")

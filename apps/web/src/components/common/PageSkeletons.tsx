@@ -17,7 +17,16 @@ export function SavedPassagesSkeleton() {
 }
 
 export function HistorySkeleton() {
-  return <PageFrame><div className="mb-5"><h1 className="text-2xl font-semibold text-brand-primary">Search History</h1><p className="mt-1 text-sm text-brand-muted">Return to previous questions and their sources.</p></div><Pulse className="mb-6 h-12 w-full" /><Pulse className="mb-3 h-3 w-16" /><div className="space-y-2">{[0, 1, 2, 3, 4].map((item) => <Pulse key={item} className="h-12 w-full" />)}</div></PageFrame>;
+  return <PageFrame><div className="mb-5"><h1 className="text-2xl font-semibold text-brand-primary">Search History</h1><p className="mt-1 text-sm text-brand-muted">Return to previous questions and their sources.</p></div><Pulse className="mb-6 h-12 w-full" /><HistoryRows /></PageFrame>;
+}
+
+function HistoryRows() {
+  return <><Pulse className="mb-3 h-3 w-16" /><div className="space-y-2">{[0, 1, 2, 3, 4].map((item) => <Pulse key={item} className="h-12 w-full" />)}</div></>;
+}
+
+/** The rows alone, for a page whose heading and search box stay up while it loads. */
+export function HistoryRowsSkeleton() {
+  return <div className="animate-pulse" aria-busy="true"><span role="status" className="sr-only">Loading searches…</span><HistoryRows /></div>;
 }
 
 export function LibrarySkeleton() {
@@ -25,7 +34,12 @@ export function LibrarySkeleton() {
 }
 
 export function SearchPageSkeleton() {
-  return <div className="flex h-full min-h-0 flex-col" aria-busy="true" aria-live="polite"><div className="flex flex-1 flex-col items-center justify-center px-4 py-12 animate-pulse"><Pulse className="mb-7 h-8 w-56" /><div className="grid w-full max-w-2xl grid-cols-2 gap-3 max-sm:grid-cols-1">{[0, 1, 2, 3].map((item) => <Pulse key={item} className="h-[4.5rem] w-full rounded-xl" />)}</div><Pulse className="mt-6 h-11 w-44 rounded-md" /></div><div className="shrink-0 border-t border-brand-surface bg-brand-bg px-4 py-3 pb-4 max-md:pb-[calc(1rem+env(safe-area-inset-bottom))]"><div className="mb-2 flex items-center justify-between gap-3 max-md:flex-col max-md:items-stretch max-md:gap-2 animate-pulse"><div className="flex flex-wrap gap-2">{[0, 1, 2, 3, 4, 5].map((item) => <Pulse key={item} className="h-8 w-24 rounded-full" />)}</div><Pulse className="h-8 w-32 shrink-0" /></div><Pulse className="h-12 w-full" /></div></div>;
+  return <div className="flex h-full min-h-0 flex-col" aria-busy="true" aria-live="polite"><div className="flex flex-1 flex-col items-center justify-center px-4 py-12 animate-pulse"><Pulse className="mb-7 h-8 w-56" /><div className="grid w-full max-w-2xl grid-cols-2 gap-3 max-sm:grid-cols-1">{[0, 1, 2, 3].map((item) => <Pulse key={item} className="h-[4.5rem] w-full rounded-xl" />)}</div><Pulse className="mt-6 h-11 w-44 rounded-md" /></div><div className="shrink-0 border-t border-brand-surface bg-brand-bg px-4 py-3 pb-4 max-md:pb-[calc(1rem+env(safe-area-inset-bottom))]"><div className="mb-2 flex items-center justify-between gap-3 max-md:flex-col max-md:items-stretch max-md:gap-2 animate-pulse"><div className="flex flex-wrap gap-2">{[0, 1, 2, 3, 4, 5].map((item) => <Pulse key={item} className="h-8 w-24 rounded-full" />)}</div></div><Pulse className="h-12 w-full" /></div></div>;
+}
+
+/** Mirrors ExamplePage: its label, the question, three closed cards, the action bar. */
+export function ExamplePageSkeleton() {
+  return <div className="flex flex-1 min-h-0 flex-col" aria-busy="true" aria-live="polite"><div className="flex-1 min-h-0 px-4 pt-4 pb-2 animate-pulse"><Pulse className="mx-auto mb-3 h-4 w-72 max-w-full" /><div className="mb-4 flex justify-end"><Pulse className="h-10 w-72 max-w-[85%] rounded-2xl" /></div><div className="space-y-3">{[0, 1, 2].map((item) => <Pulse key={item} className="h-[96px] w-full rounded-lg sm:h-[68px]" />)}</div></div><div className="shrink-0 border-t border-brand-surface bg-brand-bg px-4 pt-3 pb-4 max-md:pb-[calc(1rem+env(safe-area-inset-bottom))]"><Pulse className="mx-auto h-12 w-full max-w-sm rounded-lg" /></div></div>;
 }
 
 export function ReaderOverviewSkeleton() {
@@ -66,12 +80,13 @@ function PasswordResetSkeleton() {
 }
 
 function LandingPageSkeleton() {
-  return <div className="flex min-h-full flex-col items-center justify-center bg-brand-bg px-6 py-16" aria-busy="true" aria-live="polite"><div className="w-full max-w-2xl animate-pulse"><h1 className="mb-10 text-center text-5xl font-semibold text-brand-accent sm:text-7xl">TheoCorpus</h1><div className="mb-12 space-y-3"><Pulse className="h-5 w-full" /><Pulse className="h-5 w-full" /><Pulse className="h-5 w-5/6" /></div><Pulse className="mx-auto h-12 w-40 rounded-lg" /></div></div>;
+  // Mirrors LandingPage's layout so the page does not shift when it loads.
+  return <div className="flex min-h-full flex-col items-center bg-brand-bg px-6 pt-8 pb-6 sm:pt-16" aria-busy="true" aria-live="polite"><div className="flex w-full max-w-2xl flex-1 animate-pulse flex-col justify-center"><Pulse className="mx-auto mb-4 h-20 w-20 rounded-lg sm:mb-6 sm:h-32 sm:w-32" /><h1 className="font-brand mb-8 text-center font-semibold leading-tight text-brand-accent sm:mb-10" style={{ fontSize: "clamp(2.5rem, 8vw, 5rem)" }}>TheoCorpus</h1><div className="mb-8 space-y-[11px] sm:mb-12"><Pulse className="mx-auto h-[18px] w-full" /><Pulse className="mx-auto h-[18px] w-full" /><Pulse className="mx-auto h-[18px] w-full" /><Pulse className="mx-auto h-[18px] w-full sm:hidden" /><Pulse className="mx-auto h-[18px] w-full sm:hidden" /><Pulse className="mx-auto h-[18px] w-full sm:hidden" /><Pulse className="mx-auto h-[18px] w-full hidden max-[359px]:block" /><Pulse className="mx-auto h-[18px] w-full hidden max-[359px]:block" /><Pulse className="mx-auto h-[18px] w-2/3" /></div><Pulse className="mx-auto h-13 w-48 rounded-lg" /><div className="mt-3 h-11" /></div><div className="mt-10 h-4 sm:mt-16" /></div>;
 }
 
 export function DestinationPageSkeleton() {
   const pathname = usePathname();
-  if (pathname.startsWith("/sources")) return <LibrarySkeleton />;
+  if (pathname.startsWith("/sources") || pathname === "/guest/sources") return <LibrarySkeleton />;
   if (pathname.startsWith("/bookmarks")) return <SavedPassagesSkeleton />;
   if (pathname.startsWith("/history")) return <HistorySkeleton />;
   if (pathname.startsWith("/reader")) return <Suspense fallback={<ReaderOverviewSkeleton />}><ReaderPageSkeleton /></Suspense>;
@@ -82,10 +97,9 @@ export function DestinationPageSkeleton() {
   if (pathname.startsWith("/about")) return <AboutPageSkeleton />;
   if (pathname === "/guest/about" || pathname === "/guest/about/sources") return <AboutPageSkeleton />;
   if (pathname === "/guest/feedback") return <FeedbackPageSkeleton />;
+  if (pathname === "/guest/example") return <ExamplePageSkeleton />;
   if (pathname === "/login") return <AuthPageSkeleton />;
   if (pathname === "/signup") return <AuthPageSkeleton signUp />;
   if (pathname === "/update-password") return <PasswordResetSkeleton />;
-  if (pathname === "/" || pathname.startsWith("/onboarding-preview")) return <LandingPageSkeleton />;
-  if (pathname.startsWith("/auth/callback")) return <PasswordResetSkeleton />;
   return <LandingPageSkeleton />;
 }

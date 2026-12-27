@@ -1,0 +1,584 @@
+[
+ {
+  "kind": "group",
+  "level": 1,
+  "key": "part-1",
+  "paras": [
+   "PART I",
+   "EXTREME UNCTION"
+  ],
+  "show": [
+   "Part I",
+   "Extreme Unction"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/introduction",
+  "label": "Part I, Introduction",
+  "short": "Part I, Introduction",
+  "paras": [
+   "INTRODUCTION"
+  ],
+  "show": [
+   "Introduction"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-1",
+  "label": "Part I, Chapter I: Extreme Unction a True Sacrament",
+  "short": "Part I, Chapter I",
+  "paras": [
+   "CHAPTER I",
+   "EXTREME UNCTION A TRUE SACRAMENT"
+  ],
+  "show": [
+   "Chapter I",
+   "Extreme Unction a True Sacrament"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-1",
+  "label": "Part I, Chapter I, Section 1: Divine Institution",
+  "short": "Part I, Chapter I, Section 1",
+  "paras": [
+   "SECTION 1",
+   "DIVINE INSTITUTION"
+  ],
+  "show": [
+   "Section 1",
+   "Divine Institution"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-2",
+  "label": "Part I, Chapter I, Section 2: Matter and Form",
+  "short": "Part I, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "MATTER AND FORM"
+  ],
+  "show": [
+   "Section 2",
+   "Matter and Form"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-3",
+  "label": "Part I, Chapter I, Section 3: Sacramental Effects",
+  "short": "Part I, Chapter I, Section 3",
+  "paras": [
+   "SECTION 3",
+   "SACRAMENTAL EFFECTS"
+  ],
+  "show": [
+   "Section 3",
+   "Sacramental Effects"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-2",
+  "label": "Part I, Chapter II: Necessity of Extreme Unction",
+  "short": "Part I, Chapter II",
+  "paras": [
+   "CHAPTER II",
+   "NECESSITY OF EXTREME UNCTION"
+  ],
+  "show": [
+   "Chapter II",
+   "Necessity of Extreme Unction"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-3",
+  "label": "Part I, Chapter III: The Minister",
+  "short": "Part I, Chapter III",
+  "paras": [
+   "CHAPTER III",
+   "THE MINISTER"
+  ],
+  "show": [
+   "Chapter III",
+   "The Minister"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-4",
+  "label": "Part I, Chapter IV: The Recipient",
+  "short": "Part I, Chapter IV",
+  "paras": [
+   "CHAPTER IV",
+   "THE RECIPIENT"
+  ],
+  "show": [
+   "Chapter IV",
+   "The Recipient"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "key": "part-2",
+  "paras": [
+   "PART II",
+   "HOLY ORDERS"
+  ],
+  "show": [
+   "Part II",
+   "Holy Orders"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/introduction",
+  "label": "Part II, Introduction",
+  "short": "Part II, Introduction",
+  "paras": [
+   "INTRODUCTION"
+  ],
+  "show": [
+   "Introduction"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-2/chapter-1",
+  "paras": [
+   "CHAPTER I",
+   "HOLY ORDERS A TRUE SACRAMENT"
+  ],
+  "show": [
+   "Chapter I",
+   "Holy Orders a True Sacrament"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-1",
+  "label": "Part II, Chapter I, Section 1: Divine Institution",
+  "short": "Part II, Chapter I, Section 1",
+  "paras": [
+   "SECTION 1",
+   "DIVINE INSTITUTION"
+  ],
+  "show": [
+   "Section 1",
+   "Divine Institution"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-2",
+  "label": "Part II, Chapter I, Section 2: Matter and Form",
+  "short": "Part II, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "MATTER AND FORM"
+  ],
+  "show": [
+   "Section 2",
+   "Matter and Form"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-3",
+  "label": "Part II, Chapter I, Section 3: Sacramental Effects",
+  "short": "Part II, Chapter I, Section 3",
+  "paras": [
+   "SECTION 3",
+   "SACRAMENTAL EFFECTS"
+  ],
+  "show": [
+   "Section 3",
+   "Sacramental Effects"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-2",
+  "label": "Part II, Chapter II: Division of Orders",
+  "short": "Part II, Chapter II",
+  "paras": [
+   "CHAPTER II",
+   "DIVISION OF ORDERS"
+  ],
+  "show": [
+   "Chapter II",
+   "Division of Orders"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-1",
+  "label": "Part II, Chapter II, Section 1: The Episcopate",
+  "short": "Part II, Chapter II, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE EPISCOPATE"
+  ],
+  "show": [
+   "Section 1",
+   "The Episcopate"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-2",
+  "label": "Part II, Chapter II, Section 2: The Priesthood",
+  "short": "Part II, Chapter II, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE PRIESTHOOD"
+  ],
+  "show": [
+   "Section 2",
+   "The Priesthood"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-3",
+  "label": "Part II, Chapter II, Section 3: The Diaconate",
+  "short": "Part II, Chapter II, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THE DIACONATE"
+  ],
+  "show": [
+   "Section 3",
+   "The Diaconate"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-4",
+  "label": "Part II, Chapter II, Section 4: The Subdiaconate and the Four Minor Orders",
+  "short": "Part II, Chapter II, Section 4",
+  "paras": [
+   "SECTION 4",
+   "THE SUBDIACONATE AND THE FOUR MINOR ORDERS"
+  ],
+  "show": [
+   "Section 4",
+   "The Subdiaconate and the Four Minor Orders"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-3",
+  "label": "Part II, Chapter III: The Minister",
+  "short": "Part II, Chapter III",
+  "paras": [
+   "CHAPTER III",
+   "THE MINISTER"
+  ],
+  "show": [
+   "Chapter III",
+   "The Minister"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-4",
+  "label": "Part II, Chapter IV: The Recipient",
+  "short": "Part II, Chapter IV",
+  "paras": [
+   "CHAPTER IV",
+   "THE RECIPIENT"
+  ],
+  "show": [
+   "Chapter IV",
+   "The Recipient"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-4/section-1",
+  "label": "Part II, Chapter IV, Section 1: Conditions of Valid Reception",
+  "short": "Part II, Chapter IV, Section 1",
+  "paras": [
+   "SECTION 1",
+   "CONDITIONS OF VALID RECEPTION"
+  ],
+  "show": [
+   "Section 1",
+   "Conditions of Valid Reception"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-4/section-2",
+  "label": "Part II, Chapter IV, Section 2: Clerical Celibacy",
+  "short": "Part II, Chapter IV, Section 2",
+  "paras": [
+   "SECTION 2",
+   "CLERICAL CELIBACY"
+  ],
+  "show": [
+   "Section 2",
+   "Clerical Celibacy"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "key": "part-3",
+  "paras": [
+   "PART III",
+   "MATRIMONY"
+  ],
+  "show": [
+   "Part III",
+   "Matrimony"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-3/introduction",
+  "label": "Part III, Introduction",
+  "short": "Part III, Introduction",
+  "paras": [
+   "INTRODUCTION"
+  ],
+  "show": [
+   "Introduction"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-3/chapter-1",
+  "paras": [
+   "CHAPTER I",
+   "MARRIAGE BETWEEN CHRISTIANS A TRUE SACRAMENT"
+  ],
+  "show": [
+   "Chapter I",
+   "Marriage Between Christians a True Sacrament"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-1/section-1",
+  "label": "Part III, Chapter I, Section 1: Nature of the Sacrament and its Divine Institution",
+  "short": "Part III, Chapter I, Section 1",
+  "paras": [
+   "SECTION 1",
+   "NATURE OF THE SACRAMENT AND ITS DIVINE INSTITUTION"
+  ],
+  "show": [
+   "Section 1",
+   "Nature of the Sacrament and its Divine Institution"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-1/section-2",
+  "label": "Part III, Chapter I, Section 2: Matter and Form",
+  "short": "Part III, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "MATTER AND FORM"
+  ],
+  "show": [
+   "Section 2",
+   "Matter and Form"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-1/section-3",
+  "label": "Part III, Chapter I, Section 3: Sacramental Effects",
+  "short": "Part III, Chapter I, Section 3",
+  "paras": [
+   "SECTION 3",
+   "SACRAMENTAL EFFECTS"
+  ],
+  "show": [
+   "Section 3",
+   "Sacramental Effects"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-3/chapter-2",
+  "paras": [
+   "CHAPTER II",
+   "THE PROPERTIES OF CHRISTIAN MARRIAGE"
+  ],
+  "show": [
+   "Chapter II",
+   "The Properties of Christian Marriage"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-2/section-1",
+  "label": "Part III, Chapter II, Section 1: Unity",
+  "short": "Part III, Chapter II, Section 1",
+  "paras": [
+   "SECTION 1",
+   "UNITY"
+  ],
+  "show": [
+   "Section 1",
+   "Unity"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-2/section-2",
+  "label": "Part III, Chapter II, Section 2: Indissolubility",
+  "short": "Part III, Chapter II, Section 2",
+  "paras": [
+   "SECTION 2",
+   "INDISSOLUBILITY"
+  ],
+  "show": [
+   "Section 2",
+   "Indissolubility"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-2/section-3",
+  "label": "Part III, Chapter II, Section 3: Extrinsic Dissolubility in Exceptional Cases",
+  "short": "Part III, Chapter II, Section 3",
+  "paras": [
+   "SECTION 3",
+   "EXTRINSIC DISSOLUBILITY IN EXCEPTIONAL CASES"
+  ],
+  "show": [
+   "Section 3",
+   "Extrinsic Dissolubility in Exceptional Cases"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-3/chapter-3",
+  "label": "Part III, Chapter III: The Minister",
+  "short": "Part III, Chapter III",
+  "paras": [
+   "CHAPTER III",
+   "THE MINISTER"
+  ],
+  "show": [
+   "Chapter III",
+   "The Minister"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-3/chapter-4",
+  "label": "Part III, Chapter IV: The Recipient",
+  "short": "Part III, Chapter IV",
+  "paras": [
+   "CHAPTER IV",
+   "THE RECIPIENT"
+  ],
+  "show": [
+   "Chapter IV",
+   "The Recipient"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-3/chapter-5",
+  "label": "Part III, Chapter V: The Church's Control Over Christian Marriage—Impediments",
+  "short": "Part III, Chapter V",
+  "paras": [
+   "CHAPTER V",
+   "THE CHURCH'S CONTROL OVER CHRISTIAN MARRIAGE—IMPEDIMENTS"
+  ],
+  "show": [
+   "Chapter V",
+   "The Church's Control Over Christian Marriage—Impediments"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-5/section-1",
+  "label": "Part III, Chapter V, Section 1: The Church Has Control Over the Sacrament of Marriage",
+  "short": "Part III, Chapter V, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE CHURCH HAS CONTROL OVER THE SACRAMENT OF MARRIAGE"
+  ],
+  "show": [
+   "Section 1",
+   "The Church Has Control Over the Sacrament of Marriage"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-5/section-2",
+  "label": "Part III, Chapter V, Section 2: The Church's Control Over Christian Marriage Is of Divine Right and Independent of the State",
+  "short": "Part III, Chapter V, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE CHURCH'S CONTROL OVER CHRISTIAN MARRIAGE IS OF DIVINE RIGHT AND INDEPENDENT OF THE STATE"
+  ],
+  "show": [
+   "Section 2",
+   "The Church's Control Over Christian Marriage Is of Divine Right and Independent of the State"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-5/section-3",
+  "label": "Part III, Chapter V, Section 3: The Church's Exclusive Right to Establish Diriment Impediments",
+  "short": "Part III, Chapter V, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THE CHURCH'S EXCLUSIVE RIGHT TO ESTABLISH DIRIMENT IMPEDIMENTS"
+  ],
+  "show": [
+   "Section 3",
+   "The Church's Exclusive Right to Establish Diriment Impediments"
+  ]
+ }
+]

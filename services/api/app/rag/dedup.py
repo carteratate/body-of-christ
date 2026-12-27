@@ -17,6 +17,7 @@ from __future__ import annotations
 import logging
 import math
 
+from app.rag.pipelines import trace as stage_trace
 from app.rag.qdrant_client import get_qdrant_client, read_collection
 from app.rag.steps.types import RankedChunk
 
@@ -252,6 +253,8 @@ async def apply_dedup(
 
     # 2. Fetch vectors for close pairs and compute cosine similarity
     to_drop: set[str] = set()
+    trace = stage_trace.current()
+    keeper: dict[str, str] = {}  # filled only when tracing: dropped id -> the pair's other
     if close_pairs:
         close_ids = {cid for pair in close_pairs for cid in pair}
         client = get_qdrant_client()
@@ -287,6 +290,8 @@ async def apply_dedup(
                             id_a if score_map.get(id_a, 0.0) < score_map.get(id_b, 0.0) else id_b
                         )
                         to_drop.add(drop)
+                        if trace is not None:
+                            keeper[drop] = id_b if drop == id_a else id_a
             except Exception as exc:
                 logger.warning("apply_dedup: Qdrant vector fetch failed, skipping cosine check: %s", exc)
 
@@ -303,4 +308,30 @@ async def apply_dedup(
         if count < per_source_cap:
             source_counts[key] = count + 1
             final.append(chunk)
+    if trace is not None:
+        _trace(trace, ranked, survivors, final, keeper, per_source_cap)
     return final
+
+
+@stage_trace.guarded
+def _trace(
+    trace: stage_trace.StageTrace, ranked: list[RankedChunk], survivors: list[RankedChunk],
+    final: list[RankedChunk], keeper: dict[str, str], per_source_cap: int,
+) -> None:
+    """`dedup`: a passage the terminal reranker scored under its include floor is
+    dropped (`below_include_floor`); a near-duplicate is merged into the passage it
+    was paired with (which may itself go later, to the source cap). Then `source_cap`:
+    a passage past its source's allowance is dropped (`per_source_cap`)."""
+    reasons = {c.chunk_id: "below_include_floor" for c in ranked if not c.include}
+    # A passage can be merged into one that a later pair merged in turn (B into A,
+    # then A into C): name the survivor the chain ends at.
+    for dropped, into in list(keeper.items()):
+        seen = {dropped}
+        while into in keeper and into not in seen:
+            seen.add(into)
+            into = keeper[into]
+        keeper[dropped] = into
+    trace.narrow("dedup", ranked, survivors, reason="below_include_floor",
+                 reasons=reasons, merged_into=keeper)
+    trace.narrow("source_cap", survivors, final, reason="per_source_cap",
+                 source_cap=per_source_cap)

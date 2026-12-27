@@ -1,11 +1,13 @@
 "use client";
 
+import { GOLD_LIFT } from "@/lib/lift";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { DestinationPageSkeleton } from "./PageSkeletons";
+import { guestSearchHref } from "@/lib/readerNavigation";
 
 const PAGE_NAMES: Array<[string, string]> = [
   ["/guest/feedback", "Feedback"],
+  ["/guest/sources", "Library"],
   ["/guest/about/sources", "Sources"],
   ["/guest/about", "About TheoCorpus"],
   ["/sources", "Library"],
@@ -27,10 +29,6 @@ function pageName(pathname: string): string {
   return PAGE_NAMES.find(([prefix]) => pathname.startsWith(prefix))?.[1] ?? "TheoCorpus";
 }
 
-export function PageLoadingState() {
-  return <DestinationPageSkeleton />;
-}
-
 export function PageErrorState({ reset }: { reset: () => void }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -40,7 +38,7 @@ export function PageErrorState({ reset }: { reset: () => void }) {
   const recoveryHref = isGuest
     ? pathname === "/guest/about" || pathname === "/guest/about/sources" || pathname === "/guest/feedback"
       ? pathname
-      : searchParams.get("preview") === "1" ? "/search/guest?preview=1" : "/search/guest"
+      : guestSearchHref(searchParams.get("preview") === "1")
     : isPublic ? "/" : "/search";
   const recoveryLabel = isGuest ? "Back to Guest Search" : isPublic ? "Back to TheoCorpus" : "Go to Search";
 
@@ -55,7 +53,7 @@ export function PageErrorState({ reset }: { reset: () => void }) {
           <button
             type="button"
             onClick={reset}
-            className="rounded-md bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-bg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+            className={`rounded-md bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${GOLD_LIFT}`}
           >
             Try again
           </button>

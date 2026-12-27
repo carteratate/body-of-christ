@@ -9,14 +9,12 @@ from app.config import settings
 from app.rag.steps import degradation, rerank_cohere
 from app.rag.steps.cost_tracker import CostTracker
 from app.rag.steps.types import ChunkCandidate
+from tests.helpers import chunk_candidate
 
 
 def _cand(i: int, collection: str, content: str = "passage text") -> ChunkCandidate:
-    return ChunkCandidate(
-        chunk_id=f"00000000-0000-0000-0000-{i:012d}", content=content, reference=None,
-        collection=collection, document_id="d1", document_title="T", author=None,
-        rrf_score=1.0 - i * 0.01,
-    )
+    return chunk_candidate(chunk_id=f"00000000-0000-0000-0000-{i:012d}", content=content,
+                           collection=collection, rrf_score=1.0 - i * 0.01)
 
 
 class _Result:
@@ -53,7 +51,6 @@ class _StubClient:
         return _Response(len(documents), self.units)
 
 
-@pytest.mark.asyncio
 async def test_one_call_per_collection():
     stub = _StubClient()
     candidates = {c: [_cand(i, c) for i in range(5)] for c in ("bible", "summa", "church-law")}
@@ -63,7 +60,6 @@ async def test_one_call_per_collection():
     assert set(out) == {"bible", "summa", "church-law"}
 
 
-@pytest.mark.asyncio
 async def test_passes_max_tokens_per_doc_from_settings():
     stub = _StubClient()
     with patch.object(rerank_cohere, "_client", stub):
@@ -73,7 +69,6 @@ async def test_passes_max_tokens_per_doc_from_settings():
     assert stub.calls[0]["max_tokens_per_doc"] == settings.cohere_max_tokens_per_doc
 
 
-@pytest.mark.asyncio
 async def test_pool_is_packed_not_fixed_and_respects_the_cap():
     """Short documents pack more per call than long ones — same search unit either way."""
     short = _StubClient()
@@ -94,7 +89,6 @@ async def test_pool_is_packed_not_fixed_and_respects_the_cap():
     assert n_short <= settings.cohere_max_pool
 
 
-@pytest.mark.asyncio
 async def test_billed_search_units_are_summed_across_collections():
     """A flat per-call charge would report 10 per-collection calls as costing the same
     as one global call."""
@@ -107,7 +101,6 @@ async def test_billed_search_units_are_summed_across_collections():
     assert tracker.breakdown()["rerank_cohere"] == pytest.approx(3 * 2 * 0.0025)
 
 
-@pytest.mark.asyncio
 async def test_missing_billed_units_defaults_to_one_unit():
     class _NoMeta(_StubClient):
         async def rerank(self, **kw):
@@ -124,7 +117,6 @@ async def test_missing_billed_units_defaults_to_one_unit():
     assert tracker.breakdown()["rerank_cohere"] == pytest.approx(0.0025)
 
 
-@pytest.mark.asyncio
 async def test_one_failing_collection_falls_back_without_losing_the_others():
     stub = _StubClient(fail_on={"POISON"})
     candidates = {
@@ -139,7 +131,6 @@ async def test_one_failing_collection_falls_back_without_losing_the_others():
     assert out["summa"][0].reranker_score > 0
 
 
-@pytest.mark.asyncio
 async def test_empty_candidates_makes_no_calls():
     stub = _StubClient()
     with patch.object(rerank_cohere, "_client", stub):
@@ -148,7 +139,6 @@ async def test_empty_candidates_makes_no_calls():
     assert out == {}
 
 
-@pytest.mark.asyncio
 async def test_uninitialised_client_falls_back_to_rrf_results():
     degradation.begin_degradation_accounting()
     with patch.object(rerank_cohere, "_client", None):
@@ -163,7 +153,6 @@ async def test_uninitialised_client_falls_back_to_rrf_results():
     ]
 
 
-@pytest.mark.asyncio
 async def test_annotation_is_carried_into_the_ranked_output():
     """A second-stage reranker needs the annotation; RankedChunk must not drop it."""
     stub = _StubClient()
@@ -179,67 +168,36 @@ async def test_annotation_is_carried_into_the_ranked_output():
 
 # --- throttle + 429 retry: timing must stay interpretable ---
 
-def test_throttle_accounting_merges_concurrent_waits_instead_of_summing():
+@pytest.mark.parametrize("waits, elapsed", [
+    # Five tasks each "wait" 20s starting at the same instant: 20s elapsed, not 100s.
+    pytest.param([(1000.0, 1020.0)] * 5, 20.0, id="concurrent"),
+    pytest.param([(1000.0, 1010.0), (2000.0, 2005.0)], 15.0, id="disjoint"),
+    # overlaps -> span is 1000..1020
+    pytest.param([(1000.0, 1010.0), (1005.0, 1020.0)], 20.0, id="partial-overlap"),
+    pytest.param([], 0.0, id="none"),
+])
+def test_throttle_accounting_merges_overlapping_waits_instead_of_summing(waits, elapsed):
     """Per-collection tasks wait CONCURRENTLY on one shared window. Summing their
     waits reported 5 x 20s inside a 20s span, and subtracting that from wall clock
     produced negative latencies in a real run — so overlapping intervals are merged.
     """
-    from app.rag.steps import rerank_cohere as rc
-
-    rc.begin_throttle_accounting()
-    box = rc._throttle_wait.get()
-
-    # Five tasks each "wait" 20s starting at the same instant: 20s elapsed, not 100s.
-    box.extend((1000.0, 1020.0) for _ in range(5))
-    assert rc.throttle_wait_seconds() == pytest.approx(20.0)
+    rerank_cohere.begin_throttle_accounting()
+    rerank_cohere._throttle_wait.get().extend(waits)
+    assert rerank_cohere.throttle_wait_seconds() == pytest.approx(elapsed)
 
 
-def test_throttle_accounting_adds_disjoint_waits():
-    from app.rag.steps import rerank_cohere as rc
-
-    rc.begin_throttle_accounting()
-    box = rc._throttle_wait.get()
-    box.append((1000.0, 1010.0))   # 10s
-    box.append((2000.0, 2005.0))   # 5s, no overlap
-    assert rc.throttle_wait_seconds() == pytest.approx(15.0)
-
-
-def test_throttle_accounting_merges_partial_overlap():
-    from app.rag.steps import rerank_cohere as rc
-
-    rc.begin_throttle_accounting()
-    box = rc._throttle_wait.get()
-    box.append((1000.0, 1010.0))
-    box.append((1005.0, 1020.0))   # overlaps -> span is 1000..1020
-    assert rc.throttle_wait_seconds() == pytest.approx(20.0)
-
-
-def test_throttle_accounting_is_zero_before_any_wait():
-    from app.rag.steps import rerank_cohere as rc
-
-    rc.begin_throttle_accounting()
-    assert rc.throttle_wait_seconds() == 0.0
-
-
-@pytest.mark.asyncio
-async def test_limiter_records_a_wait_when_the_window_is_full():
-    """Behavioural check that the limiter actually feeds the accountant."""
-    from app.rag.steps import rerank_cohere as rc
-
-    rc.begin_throttle_accounting()
+async def test_limiter_does_not_wait_when_the_window_has_expired():
+    """A call older than the window is evicted, so it neither sleeps nor records a wait."""
+    rerank_cohere.begin_throttle_accounting()
     with patch.object(settings, "cohere_max_calls_per_minute", 1):
-        await rc._rate_limiter.acquire()          # takes the only slot
-        rc._rate_limiter._calls[0] -= 61.0        # window already expired
-        await rc._rate_limiter.acquire()          # must NOT wait
-    assert rc.throttle_wait_seconds() == 0.0
-    assert len(rc._rate_limiter._calls) >= 1
+        await rerank_cohere._rate_limiter.acquire()          # takes the only slot
+        rerank_cohere._rate_limiter._calls[0] -= 61.0        # window already expired
+        await rerank_cohere._rate_limiter.acquire()          # must NOT wait
+    assert rerank_cohere.throttle_wait_seconds() == 0.0
 
 
-@pytest.mark.asyncio
 async def test_429_is_retried_and_the_backoff_is_counted_not_hidden():
     import asyncio as _asyncio
-
-    from app.rag.steps import rerank_cohere as rc
 
     class _Boom(Exception):
         status_code = 429
@@ -253,31 +211,28 @@ async def test_429_is_retried_and_the_backoff_is_counted_not_hidden():
                 raise _Boom("429 rate limited")
             return _Response(len(kw["documents"]))
 
-    rc.begin_throttle_accounting()
+    rerank_cohere.begin_throttle_accounting()
     slept: list[float] = []
 
     async def _no_sleep(s):
         slept.append(s)
 
     with (
-        patch.object(rc, "_client", _FlakyClient()),
+        patch.object(rerank_cohere, "_client", _FlakyClient()),
         patch.object(_asyncio, "sleep", _no_sleep),
     ):
-        out = await rc.run_per_collection(
+        out = await rerank_cohere.run_per_collection(
             {"bible": [_cand(0, "bible")]}, "q", 4, CostTracker(),
         )
 
     assert calls["n"] == 2, "429 was not retried"
     # A real Cohere score, not the 0.40 fallback band -> the retry actually worked.
     assert out["bible"][0].reranker_score > 0.5
-    assert rc.throttle_wait_seconds() == pytest.approx(sum(slept))
+    assert rerank_cohere.throttle_wait_seconds() == pytest.approx(sum(slept))
 
 
-@pytest.mark.asyncio
 async def test_non_429_errors_are_not_retried():
     """Only 429 is transient. Retrying a 400 or auth failure just delays the fallback."""
-    from app.rag.steps import rerank_cohere as rc
-
     calls = {"n": 0}
 
     class _BadRequest(Exception):
@@ -288,8 +243,8 @@ async def test_non_429_errors_are_not_retried():
             calls["n"] += 1
             raise _BadRequest("bad request")
 
-    with patch.object(rc, "_client", _AlwaysBad()):
-        out = await rc.run_per_collection(
+    with patch.object(rerank_cohere, "_client", _AlwaysBad()):
+        out = await rerank_cohere.run_per_collection(
             {"bible": [_cand(0, "bible")]}, "q", 4, CostTracker(),
         )
     assert calls["n"] == 1

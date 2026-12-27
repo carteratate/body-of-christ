@@ -1,0 +1,20 @@
+{
+  "name": "stability-10",
+  "description": "Ten of development-30's open questions, for measuring how much the final AI step's answers vary. Chosen before any result: 1 easy, 6 medium and 3 hard (the mix of development-75), the first of each in the order of sha256('exp006-stability:' + id).",
+  "subset_of": [
+    "development-30"
+  ],
+  "expect_count": 10,
+  "case_ids": [
+    "legacy-006",
+    "legacy-012",
+    "legacy-013",
+    "legacy-019",
+    "legacy-031",
+    "legacy-040",
+    "legacy-053",
+    "legacy-063",
+    "new-005",
+    "new-009"
+  ]
+}

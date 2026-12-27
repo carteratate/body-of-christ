@@ -140,9 +140,6 @@ class WorkConfig:
     def load(cls, work: str, works_dir: Path = WORKS_DIR) -> "WorkConfig":
         return cls.from_dict(json.loads((works_dir / f"{work}.json").read_text(encoding="utf-8")))
 
-    def source(self, rel: str, sources: Path = SOURCES) -> Path:
-        return sources / rel
-
     def scan_url(self, leaf: int | None = None) -> str:
         if self.pdf:
             # Not online: the vendored file, at the PDF's page (counted from 1).

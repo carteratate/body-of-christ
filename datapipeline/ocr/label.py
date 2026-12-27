@@ -23,11 +23,3 @@ def label_passage(passage: Passage, scan_id: str) -> Passage:
 
 def is_scanned(passage: Passage) -> bool:
     return (passage.metadata or {}).get(TEXT_SOURCE) == OCR
-
-
-def scanned_text(workdir) -> list[dict]:
-    """A work's final text as the tool hands it to an adapter: per passage its text (the
-    accepted correction, else the cleaned text), pages and the OCR label."""
-    meta = ocr_metadata(workdir.config.scan)
-    return [{"id": p.id, "text": p.text, "pages": p.pages, "leaves": p.leaves,
-             "metadata": dict(meta)} for p in workdir.passages()]

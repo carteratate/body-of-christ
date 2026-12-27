@@ -99,7 +99,7 @@ async def _reader_facts(cluster):
     try:
         schema = await corpus_schema.probe(conn)
         row = await conn.fetchrow(
-            documents._document_sql(access=True, outline=True, schema=schema),
+            documents._document_sql(schema),
             uuid.UUID(DOC_A))
     finally:
         await conn.close()

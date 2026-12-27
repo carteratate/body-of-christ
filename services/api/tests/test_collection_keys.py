@@ -12,15 +12,12 @@ from unittest.mock import AsyncMock, patch
 import subprocess
 
 import pytest
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
 
-from app.deps.auth import get_current_user
-from app.models.auth import AuthUser
 from app.models.preferences import DEFAULT_COLLECTIONS, PreferencesResponse
 from app.rag import constants, dedup
 from app.rag.search_plan import SearchPlanError, resolve_search_plan
 from app.rag.steps import hyde_s25
+from tests.helpers import route_client
 from tests.pg_cluster import MIGRATIONS, local_cluster
 from tests.test_corpus_facts_migration import (
     EARLIER, PRODUCTION_SCHEMA, SCHEMA_MIGRATION, VALIDATE_MIGRATION,
@@ -152,10 +149,7 @@ def _row(collections, quota=4, standard=4):
 def _preferences_client():
     from app.routes.preferences import router
 
-    app = FastAPI()
-    app.include_router(router, prefix="/v1")
-    app.dependency_overrides[get_current_user] = lambda: AuthUser(user_id="u", email=None)
-    return TestClient(app)
+    return route_client(router)
 
 
 @pytest.mark.parametrize("stored, collections, quota", [
@@ -274,3 +268,34 @@ def test_0049_adds_roman_curia_live_and_staged():
                     input=f"INSERT INTO {table} (id, collection, title) "
                           f"VALUES (gen_random_uuid(), '{key}', 'x');")
                 assert "documents_collection_check" in failed.stderr, (table, key)
+
+
+# --- Migration 0050 (5.6a): the condemned voice -------------------------------------
+
+CONDEMNED_VOICE = "0050_condemned_voice.sql"
+
+
+def test_0050_allows_the_condemned_voice_live_and_staged():
+    with local_cluster("tc-0050-") as cluster:
+        cluster.sql(PRODUCTION_SCHEMA)
+        cluster.migrate(*EARLIER, SCHEMA_MIGRATION.name, VALIDATE_MIGRATION.name,
+                        "0046_collection_keys.sql", NARROW, WIDEN)
+        cluster.sql("SELECT create_corpus_staging()")
+        cluster.migrate(CONDEMNED_VOICE)
+        cluster.sql("INSERT INTO documents (id, collection, title) VALUES "
+                    "('00000000-0000-0000-0000-000000000001', 'church-fathers', 'd')")
+        for table in ("chunks", "staging.chunks"):
+            for i, voice in enumerate(("NULL", "'rejected'", "'condemned'")):
+                cluster.sql(f"INSERT INTO {table} (document_id, position, voice) VALUES "
+                            f"('00000000-0000-0000-0000-000000000001', {i}, {voice})")
+            failed = subprocess.run(
+                cluster.psql_args(), capture_output=True, text=True, timeout=30,
+                input=f"INSERT INTO {table} (document_id, position, voice) VALUES "
+                      "('00000000-0000-0000-0000-000000000001', 9, 'heretic');")
+            assert "chunks_voice_check" in failed.stderr, table
+
+
+def test_a_new_account_searches_every_collection():
+    from app.rag.constants import VALID_COLLECTIONS
+    assert sorted(DEFAULT_COLLECTIONS) == sorted(VALID_COLLECTIONS)
+    assert len(DEFAULT_COLLECTIONS) == len(set(DEFAULT_COLLECTIONS))

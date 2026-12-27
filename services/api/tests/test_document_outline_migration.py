@@ -198,6 +198,28 @@ def test_outline_is_closed_to_the_data_api(postgres):
     ) == [["t"]]
 
 
+def _session(postgres, source: str) -> subprocess.Popen:
+    """A second psql session, running `source` in the background."""
+    process = subprocess.Popen(
+        postgres.psql_args(),
+        stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
+    )
+    process.stdin.write(source)
+    process.stdin.close()
+    return process
+
+
+def _wait_for_sleep(postgres, seconds: str) -> None:
+    """Return once a background session is inside its `pg_sleep(seconds)`."""
+    deadline = time.monotonic() + 10
+    while postgres(f"""
+        SELECT count(*) FROM pg_stat_activity
+        WHERE state = 'active' AND query LIKE '%pg_sleep({seconds})%' AND pid <> pg_backend_pid()
+    """) != [["1"]]:
+        assert time.monotonic() < deadline, "the session never reached its hold"
+        time.sleep(0.05)
+
+
 def test_a_publish_and_the_backfill_do_not_deadlock(postgres):
     """write_document locks the document row, then refreshes; the backfill must agree.
 
@@ -208,16 +230,7 @@ def test_a_publish_and_the_backfill_do_not_deadlock(postgres):
     postgres(SEED)
     postgres.migrate(SCHEMA_MIGRATION.name)
 
-    def session(source):
-        process = subprocess.Popen(
-            postgres.psql_args(),
-            stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
-        )
-        process.stdin.write(source)
-        process.stdin.close()
-        return process
-
-    publish = session(f"""
+    publish = _session(postgres, f"""
         BEGIN;
         UPDATE documents SET title = title WHERE id = '{DOC_A}';
         SELECT pg_sleep(1.5);
@@ -226,14 +239,8 @@ def test_a_publish_and_the_backfill_do_not_deadlock(postgres):
     """)
     # Start the backfill only once the publish holds DOC_A's row and is "writing
     # chunks" (its pg_sleep); otherwise the test would not exercise the contention.
-    deadline = time.monotonic() + 10
-    while postgres("""
-        SELECT count(*) FROM pg_stat_activity
-        WHERE state = 'active' AND query LIKE '%pg_sleep(1.5)%' AND pid <> pg_backend_pid()
-    """) != [["1"]]:
-        assert time.monotonic() < deadline, "publish session never reached its hold"
-        time.sleep(0.05)
-    backfill = session(f"BEGIN;\n{BACKFILL_MIGRATION.read_text()}\nCOMMIT;")
+    _wait_for_sleep(postgres, "1.5")
+    backfill = _session(postgres, f"BEGIN;\n{BACKFILL_MIGRATION.read_text()}\nCOMMIT;")
 
     for process in (publish, backfill):
         process.wait(timeout=30)
@@ -315,24 +322,13 @@ def test_a_held_refresh_does_not_block_reads_or_references_to_the_document(postg
     postgres(SEED)
     _migrate(postgres)
 
-    holder = subprocess.Popen(
-        postgres.psql_args(), stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
-        stderr=subprocess.PIPE, text=True,
-    )
-    holder.stdin.write(f"""
+    holder = _session(postgres, f"""
         BEGIN;
         SELECT refresh_document_outline('{DOC_A}');
         SELECT pg_sleep(3);
         COMMIT;
     """)
-    holder.stdin.close()
-    deadline = time.monotonic() + 10
-    while postgres("""
-        SELECT count(*) FROM pg_stat_activity
-        WHERE state = 'active' AND query LIKE '%pg_sleep(3)%' AND pid <> pg_backend_pid()
-    """) != [["1"]]:
-        assert time.monotonic() < deadline, "holder never reached its hold"
-        time.sleep(0.05)
+    _wait_for_sleep(postgres, "3")
 
     started = time.monotonic()
     postgres(f"""

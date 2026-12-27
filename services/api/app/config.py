@@ -97,8 +97,8 @@ class Settings(BaseSettings):
     # 10-collection search makes ~14 calls of ~2.5 s, so 8 capped the whole API at
     # ~13 such searches a minute and ran each one's calls in two rounds. 48 lets
     # every call of a search start at once and puts the ceiling (~80/min) above
-    # OpenAI Tier 2's gpt-5.6-luna token budget, which HyDE shares with the
-    # listwise rerank (~35-45k tokens reserved a full search together, counting the
+    # OpenAI Tier 2's gpt-5.6-luna token budget, which HyDE shared with the
+    # listwise rerank until that moved to gpt-6-luna (then ~35-45k tokens reserved a full search together, counting the
     # max_completion_tokens OpenAI charges against TPM, so ~50/min); the
     # provider limit binds instead (reaching it takes ~10 users searching at once,
     # given the 5/min per-user limit). Lower it for an account below Tier 2. The
@@ -176,35 +176,16 @@ class Settings(BaseSettings):
     llm_pool_floor_per_col: int = Field(default=2, validation_alias="LLM_POOL_FLOOR_PER_COL")
     llm_rerank_max_tokens: int = Field(default=8192, validation_alias="LLM_RERANK_MAX_TOKENS")
     listwise_include_floor: float = Field(default=0.30, validation_alias="LISTWISE_INCLUDE_FLOOR")
-    # Warn below this fraction of the pool being scored. A model that filters rather
-    # than scores silently shrinks the result set and makes a provider A/B compare
-    # two different tasks.
-    listwise_min_coverage: float = Field(default=0.90, validation_alias="LISTWISE_MIN_COVERAGE")
-    # Synthetic band for a collection the LLM failed to score, mirroring
-    # cohere_fallback_score_base. Above the include floor so the collection is still
-    # represented; below real scores so an UNSCORED collection cannot outrank scored
-    # ones after the global sort.
-    llm_fallback_score_base: float = Field(
-        # Synthetic ordering only. Keep below the minimum genuine included LLM
-        # score so a failed collection cannot outrank a healthy one.
-        default=0.24, validation_alias="LLM_FALLBACK_SCORE_BASE",
-    )
-    rerank_luna_model: str = Field(default="gpt-5.6-luna", validation_alias="RERANK_LUNA_MODEL")
+    # Changed from gpt-5.6-luna, also at medium reasoning (docs/eval/experiment-010.md):
+    # better lists at about half the ranking cost, for about 4 s more wait. Runs at
+    # `openai_provider.REASONING_EFFORT`.
+    rerank_luna_model: str = Field(default="gpt-6-luna", validation_alias="RERANK_LUNA_MODEL")
 
     # Hard deadline for one judge call. The judge streams, so this bounds a stuck
     # request rather than normal generation; a batch suite must not stall on one
     # query. Exceeding it falls back to zero scores for that query, which is visible
     # in the report rather than silent.
     judge_timeout_s: float = Field(default=180.0, validation_alias="JUDGE_TIMEOUT_S")
-    # Required by resumable evaluation batches. These deliberately describe the
-    # deployed code and indexed corpus, which ordinary model/config fingerprints
-    # cannot infer when the service remains at the same URL across a rollout.
-    evaluation_build_id: str | None = Field(
-        default=None, validation_alias="EVALUATION_BUILD_ID",
-    )
-    evaluation_corpus_id: str | None = Field(
-        default=None, validation_alias="EVALUATION_CORPUS_ID",
-    )
 
     # --- Dynamic retrieval sizing ---
     retrieval_k_min: int = Field(default=10, validation_alias="RETRIEVAL_K_MIN")
@@ -271,9 +252,7 @@ class Settings(BaseSettings):
         "cohere_include_floor",
         "cohere_keep_score_floor",
         "listwise_include_floor",
-        "listwise_min_coverage",
         "cohere_fallback_score_base",
-        "llm_fallback_score_base",
     )
     @classmethod
     def unit_interval(cls, value: float) -> float:

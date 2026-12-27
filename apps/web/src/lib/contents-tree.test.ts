@@ -6,7 +6,6 @@ import {
   countByKind,
   indexContents,
   matchingKeys,
-  nodeForChapter,
   opensOwnContent,
   pathKeys,
   visibleRows,
@@ -114,10 +113,7 @@ describe("contents tree logic", () => {
     expect(opensOwnContent({ ...shared, anchor: "ccc/25" })).toBe(true);
   });
 
-  it("finds the reader's place and counts kinds", () => {
-    expect(nodeForChapter(SUMMA, "i/q1/a1")?.key).toBe("I/q1/a1");
-    expect(nodeForChapter(CATECHISM, "ccc/a4")?.key).toBe("article-4");
-    expect(nodeForChapter(SUMMA, "nowhere")).toBeNull();
+  it("counts kinds", () => {
     expect([...countByKind(SUMMA)]).toEqual([["part", 2], ["question", 2], ["article", 3]]);
   });
 });

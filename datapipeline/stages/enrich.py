@@ -123,7 +123,7 @@ async def _call_with_retry(call_fn, validate_fn, *, sample: bool, cache: Cache,
 
 
 async def _run_generation(deps: EnrichDeps, chunk_id: str, content_hash: str,
-                          gen_system: str, context: str, passage_content: str,
+                          gen_system: str, context: str,
                           *, sample: bool) -> tuple[GenerationOutput, Usage]:
     async def call_fn(retry_errors):
         return await deps.gen_client.generate(
@@ -131,7 +131,7 @@ async def _run_generation(deps: EnrichDeps, chunk_id: str, content_hash: str,
             thinking=settings.PASS1_THINKING, effort=settings.PASS1_EFFORT)
 
     def validate_fn(output) -> list[str]:
-        validate_generation(output.facets, passage_content)
+        validate_generation(output.facets)
         return []
 
     generation, usage, _warnings = await _call_with_retry(
@@ -226,7 +226,7 @@ async def enrich_one(doc: Document, passage: Passage, deps: EnrichDeps,
         identified = identify_facets(generation.facets)
     else:
         generation, gu = await _run_generation(
-            deps, cid, ch, gen_system, context, enrichment_content(passage), sample=sample)
+            deps, cid, ch, gen_system, context, sample=sample)
         total = _add_usage(total, gu)
         identified = identify_facets(generation.facets)
         raw_facets = [f.model_dump() for f in identified]
@@ -260,19 +260,7 @@ async def enrich_one(doc: Document, passage: Passage, deps: EnrichDeps,
             and cls_cached["temperature"] == settings.PASS2_TEMPERATURE
             and cls_cached["schema_version"] == ENRICHMENT_SCHEMA_VERSION
             and cls_cached["generation_hash"] == generation_hash):
-        # Legacy classification cache rows (written before facet ids existed)
-        # lack the `facet_id` key entirely. Those rows were written when label
-        # order was positionally aligned with facet order (the only alignment
-        # the old code used), so backfilling facet_id by position reproduces
-        # exactly the alignment that run actually had — a narrow migration
-        # path, not a weakening of validation for newly generated records.
-        raw_labels = cls_cached["labels"]
-        if len(raw_labels) == len(identified):
-            raw_labels = [
-                {**lab, "facet_id": lab.get("facet_id") or identified[i].id}
-                for i, lab in enumerate(raw_labels)
-            ]
-        classification = ClassificationOutput.model_validate({"labels": raw_labels})
+        classification = ClassificationOutput.model_validate({"labels": cls_cached["labels"]})
     else:
         classification, cu = await _run_classification(
             deps, cid, ch, cls_system, context, identified,

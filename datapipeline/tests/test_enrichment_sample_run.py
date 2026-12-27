@@ -1,23 +1,11 @@
-import os
-
-os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
-os.environ.setdefault("OPENAI_API_KEY", "sk-test")
-os.environ.setdefault("QDRANT_URL", "http://localhost")
-os.environ.setdefault("QDRANT_API_KEY", "x")
-os.environ.setdefault("ANTHROPIC_API_KEY", "sk-ant-test")
-
-import sys
-
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
 import pytest
 from config import settings
 from model import Document, Passage
-from enrichment.client import Usage
 from scripts.enrichment_sample_run import (
     read_chunk_list, group_by_collection, format_facet, format_chunk_report,
     build_summary_table, run,
 )
+from tests.enrichment_stubs import StubClassifyClient, StubGenClient
 from enrichment.schema import MergedEnrichment
 
 
@@ -135,59 +123,6 @@ def test_summary_table_includes_collections_with_only_failures():
 
 # --- end-to-end with a single mocked/stubbed chunk (acceptance criterion) ---
 
-def _valid_facet_dict(tag):
-    """A GenFacet dict that passes validate_generation()'s hard checks (mirrors
-    the helper in tests/test_stage_enrich.py)."""
-    return {
-        "text": f"This is the raw working treatment for facet {tag}, written out in "
-                f"full theological detail for the purposes of this test.",
-        "takeaway": (
-            f"This passage establishes David's kingship through a theological claim "
-            f"labeled {tag} that remains distinct from any other reading, grounded "
-            f"firmly in the surrounding narrative context and consistent with sound "
-            f"doctrine throughout."
-        ),
-        "question": f"q{tag}",
-    }
-
-
-class _StubGenClient:
-    async def generate(self, system, context, temperature=None, retry_errors=None,
-                       thinking=False, effort=None):
-        from enrichment.schema import GenerationOutput
-        return GenerationOutput.model_validate(
-            {"facets": [_valid_facet_dict("0"), _valid_facet_dict("1")]}
-        ), Usage(10, 5)
-
-    async def close(self):
-        pass
-
-
-class _StubClassifyClient:
-    async def classify(self, system, context, facets, temperature=None, retry_errors=None):
-        from enrichment.schema import ClassificationOutput
-        return ClassificationOutput.model_validate(
-            {"labels": [{"facet_id": "f1", "grounding": "settled", "evidence": "e0",
-                        "kind": "doctrinal"},
-                       {"facet_id": "f2", "grounding": "settled", "evidence": "e1",
-                        "kind": "typological"}]}
-        ), Usage(8, 3)
-
-    async def assemble_annotation(self, system, context, facets_with_labels, temperature=None, retry_errors=None):
-        from enrichment.schema import AnnotationOutput
-        segments = "\n".join(
-            f"[{f['kind'].upper()} | {f['grounding']}]: text {i}"
-            for i, f in enumerate(facets_with_labels)
-        )
-        return AnnotationOutput.model_validate(
-            {"annotation": f"SUMMARY: overview.\n\n{segments}"}
-        ), Usage(6, 4)
-
-    async def close(self):
-        pass
-
-
-@pytest.mark.asyncio
 async def test_run_end_to_end_against_single_mocked_chunk(tmp_path, monkeypatch):
     p = Passage(content="In the beginning God created the heavens and the earth.",
                 reference="Gen 1:1", anchor="genesis/1/1", chapter_key="genesis/1",
@@ -202,8 +137,8 @@ async def test_run_end_to_end_against_single_mocked_chunk(tmp_path, monkeypatch)
     monkeypatch.setattr(
         "enrichment.client.EnrichmentClient",
         lambda api_key, model, concurrency: (
-            _StubGenClient() if model == settings.ANTHROPIC_ENRICH_MODEL
-            else _StubClassifyClient()
+            StubGenClient() if model == settings.ANTHROPIC_ENRICH_MODEL
+            else StubClassifyClient()
         ),
     )
 
@@ -222,7 +157,6 @@ async def test_run_end_to_end_against_single_mocked_chunk(tmp_path, monkeypatch)
     assert "bible" in content
 
 
-@pytest.mark.asyncio
 async def test_run_isolates_failures_and_continues(tmp_path, monkeypatch):
     p1 = Passage(content="good chunk", reference="Gen 1:1", anchor="genesis/1/1",
                 chapter_key="genesis/1", chapter_label="Genesis 1", position=0)
@@ -232,8 +166,8 @@ async def test_run_isolates_failures_and_continues(tmp_path, monkeypatch):
     monkeypatch.setattr(
         "enrichment.client.EnrichmentClient",
         lambda api_key, model, concurrency: (
-            _StubGenClient() if model == settings.ANTHROPIC_ENRICH_MODEL
-            else _StubClassifyClient()
+            StubGenClient() if model == settings.ANTHROPIC_ENRICH_MODEL
+            else StubClassifyClient()
         ),
     )
 

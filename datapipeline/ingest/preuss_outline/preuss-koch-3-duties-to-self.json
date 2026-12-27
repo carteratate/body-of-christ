@@ -1,0 +1,322 @@
+[
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "introduction",
+  "label": "Introduction",
+  "short": "Introduction",
+  "paras": [
+   "INTRODUCTION"
+  ],
+  "show": [
+   "Introduction"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "key": "part-1",
+  "paras": [
+   "PART I",
+   "INDIVIDUAL OR PERSONAL DUTIES"
+  ],
+  "show": [
+   "Part I",
+   "Individual or Personal Duties"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-1",
+  "label": "Part I, Chapter I: Nature and Obligation of Christian Self-Love",
+  "short": "Part I, Chapter I",
+  "paras": [
+   "CHAPTER I",
+   "NATURE AND OBLIGATION OF CHRISTIAN SELF-LOVE"
+  ],
+  "show": [
+   "Chapter I",
+   "Nature and Obligation of Christian Self-Love"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-2",
+  "label": "Part I, Chapter II: The Moral Significance of the Body",
+  "short": "Part I, Chapter II",
+  "paras": [
+   "CHAPTER II",
+   "THE MORAL SIGNIFICANCE OF THE BODY"
+  ],
+  "show": [
+   "Chapter II",
+   "The Moral Significance of the Body"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-3",
+  "label": "Part I, Chapter III: The Care of the Body",
+  "short": "Part I, Chapter III",
+  "paras": [
+   "CHAPTER III",
+   "THE CARE OF THE BODY"
+  ],
+  "show": [
+   "Chapter III",
+   "The Care of the Body"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-4",
+  "label": "Part I, Chapter IV: Negative Duties in Regard to Life and Health",
+  "short": "Part I, Chapter IV",
+  "paras": [
+   "CHAPTER IV",
+   "NEGATIVE DUTIES IN REGARD TO LIFE AND HEALTH"
+  ],
+  "show": [
+   "Chapter IV",
+   "Negative Duties in Regard to Life and Health"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-5",
+  "label": "Part I, Chapter V: Positive Duties in Regard to Life and Health",
+  "short": "Part I, Chapter V",
+  "paras": [
+   "CHAPTER V",
+   "POSITIVE DUTIES IN REGARD TO LIFE AND HEALTH"
+  ],
+  "show": [
+   "Chapter V",
+   "Positive Duties in Regard to Life and Health"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-6",
+  "label": "Part I, Chapter VI: The Duty of Developing the Mind",
+  "short": "Part I, Chapter VI",
+  "paras": [
+   "CHAPTER VI",
+   "THE DUTY OF DEVELOPING THE MIND"
+  ],
+  "show": [
+   "Chapter VI",
+   "The Duty of Developing the Mind"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "key": "part-2",
+  "paras": [
+   "PART II",
+   "VOCATIONAL DUTIES"
+  ],
+  "show": [
+   "Part II",
+   "Vocational Duties"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-2/chapter-1",
+  "paras": [
+   "CHAPTER I",
+   "CHOICE OF A VOCATION AND FAITHFUL PERSEVERANCE IN THE CHOSEN VOCATION"
+  ],
+  "show": [
+   "Chapter I",
+   "Choice of a Vocation and Faithful Perseverance in the Chosen Vocation"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-1",
+  "label": "Part II, Chapter I, Section 1: Choice of a Vocation",
+  "short": "Part II, Chapter I, Section 1",
+  "paras": [
+   "SECTION 1",
+   "CHOICE OF A VOCATION"
+  ],
+  "show": [
+   "Section 1",
+   "Choice of a Vocation"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-2",
+  "label": "Part II, Chapter I, Section 2: Faithful Perseverance in the Chosen Vocation",
+  "short": "Part II, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "FAITHFUL PERSEVERANCE IN THE CHOSEN VOCATION"
+  ],
+  "show": [
+   "Section 2",
+   "Faithful Perseverance in the Chosen Vocation"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-3",
+  "label": "Part II, Chapter I, Section 3: Sins Against Vocation",
+  "short": "Part II, Chapter I, Section 3",
+  "paras": [
+   "SECTION 3",
+   "SINS AGAINST VOCATION"
+  ],
+  "show": [
+   "Section 3",
+   "Sins Against Vocation"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-2",
+  "label": "Part II, Chapter II: The Duty of Labor",
+  "short": "Part II, Chapter II",
+  "paras": [
+   "CHAPTER II",
+   "THE DUTY OF LABOR"
+  ],
+  "show": [
+   "Chapter II",
+   "The Duty of Labor"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-1",
+  "label": "Part II, Chapter II, Section 1: Labor as a Natural Necessity",
+  "short": "Part II, Chapter II, Section 1",
+  "paras": [
+   "SECTION 1",
+   "LABOR AS A NATURAL NECESSITY"
+  ],
+  "show": [
+   "Section 1",
+   "Labor as a Natural Necessity"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-2",
+  "label": "Part II, Chapter II, Section 2: Labor as a Moral Obligation",
+  "short": "Part II, Chapter II, Section 2",
+  "paras": [
+   "SECTION 2",
+   "LABOR AS A MORAL OBLIGATION"
+  ],
+  "show": [
+   "Section 2",
+   "Labor as a Moral Obligation"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-3",
+  "label": "Part II, Chapter II, Section 3: Labor as a Religious Duty",
+  "short": "Part II, Chapter II, Section 3",
+  "paras": [
+   "SECTION 3",
+   "LABOR AS A RELIGIOUS DUTY"
+  ],
+  "show": [
+   "Section 3",
+   "Labor as a Religious Duty"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-4",
+  "label": "Part II, Chapter II, Section 4: Manual and Intellectual Labor, and Recreation",
+  "short": "Part II, Chapter II, Section 4",
+  "paras": [
+   "SECTION 4",
+   "MANUAL AND INTELLECTUAL LABOR, AND RECREATION"
+  ],
+  "show": [
+   "Section 4",
+   "Manual and Intellectual Labor, and Recreation"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-3",
+  "label": "Part II, Chapter III: Right and Duty of Acquiring and Possessing Property",
+  "short": "Part II, Chapter III",
+  "paras": [
+   "CHAPTER III",
+   "RIGHT AND DUTY OF ACQUIRING AND POSSESSING PROPERTY"
+  ],
+  "show": [
+   "Chapter III",
+   "Right and Duty of Acquiring and Possessing Property"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-2/chapter-4",
+  "paras": [
+   "CHAPTER IV",
+   "DUTIES IN REGARD TO HONOR"
+  ],
+  "show": [
+   "Chapter IV",
+   "Duties in Regard to Honor"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-4/section-1",
+  "label": "Part II, Chapter IV, Section 1: Notion and Value of Honor",
+  "short": "Part II, Chapter IV, Section 1",
+  "paras": [
+   "SECTION 1",
+   "NOTION AND VALUE OF HONOR"
+  ],
+  "show": [
+   "Section 1",
+   "Notion and Value of Honor"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-4/section-2",
+  "label": "Part II, Chapter IV, Section 2: The Duty of Preserving Honor",
+  "short": "Part II, Chapter IV, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE DUTY OF PRESERVING HONOR"
+  ],
+  "show": [
+   "Section 2",
+   "The Duty of Preserving Honor"
+  ]
+ }
+]

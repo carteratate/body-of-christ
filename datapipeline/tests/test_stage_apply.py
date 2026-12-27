@@ -1,9 +1,8 @@
 """The stage-then-apply writer (corpus-cleanup 2.2w) against a real PostgreSQL and an
 in-memory Qdrant.
 
-Acceptance checks: docs/corpus-cleanup/P2-P3-schema-reader-policy.md, item 2.2w. This
-part covers stage, report, status and discard; the apply, switch, rollback and cleanup
-checks arrive with them.
+Acceptance checks: docs/corpus-cleanup/P2-P3-schema-reader-policy.md, item 2.2w. Covers
+stage, report, status and discard; test_apply_rollback.py covers the rest.
 """
 from __future__ import annotations
 
@@ -20,16 +19,9 @@ from publication import StageRequest, StageRefused
 from tests import pg_corpus
 from writers import reader_writer
 from tests.stage_world import (DOC_A, DOC_B, DOC_S, LIVE, World, contents_tree, passage,
-                               pid)
+                               pid, removal)
 
 STAGE = StageRequest(release="test-release", collections=("medieval",))
-
-
-@pytest.fixture(scope="module")
-def cluster():
-    cluster, stop = pg_corpus.start()
-    yield cluster
-    stop()
 
 
 @pytest.fixture()
@@ -41,11 +33,6 @@ async def world(cluster, tmp_path):
 
 def _doc(world, document_id) -> Document:
     return next(d for d in world.build if d.id == document_id)
-
-
-def _removal(**entry) -> dict:
-    return {"collection": "medieval", "church_act": None, "anchor": None,
-            "passage_id": None, **entry}
 
 
 # --------------------------------------------------------------------------- stage
@@ -96,7 +83,7 @@ async def test_only_unknown_units_get_new_ids(world):
 async def test_removed_ids_get_tombstones_from_the_registry(world):
     """A `passage` entry yields reason_code, public_reason, the rendered Church act and
     the derived rule; the live passage is no longer staged."""
-    world.registry.removals.append(_removal(
+    world.registry.removals.append(removal(
         id="rm-0900", scope="passage", document_id=DOC_A, anchor="a/4",
         passage_id=pid(DOC_A, "a/4"), reason="rule-b",
         tombstone="Removed: a later forgery.",
@@ -117,14 +104,14 @@ async def test_removed_ids_get_tombstones_from_the_registry(world):
 
 
 async def test_a_span_entry_yields_no_tombstone(world):
-    world.registry.removals.append(_removal(
+    world.registry.removals.append(removal(
         id="rm-0901", scope="span", document_id=DOC_A, anchor="a/1", reason="debris",
         tombstone=None, span={"rule": "x", "count": 1}))
     assert (await world.runner().stage(STAGE)).tombstones == 0
 
 
 async def test_a_document_entry_retires_the_document_and_each_passage(world):
-    world.registry.removals.append(_removal(
+    world.registry.removals.append(removal(
         id="rm-0902", scope="document", document_id=DOC_B, reason="awaiting-permission",
         tombstone="Held until permission is granted."))
     result = await world.runner().stage(STAGE)
@@ -514,52 +501,20 @@ async def test_a_release_staged_under_an_old_key_is_not_copied_over(world):
     assert "medieval" not in result.copied
 
 
-async def test_boethius_moves_only_when_both_collections_stage(world, monkeypatch):
-    """Before 5.1b.3's apply, a Fathers-only stage leaves him where live has him (his
-    points copied as stored), a stage of `theologians` alone refuses, and a stage of
-    both moves him."""
-    import publication
-
-    monkeypatch.setattr(publication, "BOETHIUS_DOCUMENT_ID", DOC_B)
-    adapters = {"church-fathers": lambda: [replace(_doc(world, DOC_B), collection="church-fathers")],
-                "theologians": lambda: [replace(_doc(world, DOC_A), collection="theologians")],
-                "summa": lambda: []}
-    fathers = await world.runner(source_adapters=adapters).stage(
-        StageRequest(release="fathers-only", collections=("church-fathers",)))
-    assert fathers.documents == 0 and fathers.tombstones == 0
-    assert "medieval" in fathers.copied
-    conn = await world.connect()
-    try:
-        await conn.execute("UPDATE corpus_publishes SET discarded_at = now()")
-        await reader_writer.clear_staged_collections(conn, ["church-fathers", "medieval",
-                                                            "theologians", "summa"])
-    finally:
-        await conn.close()
-    with pytest.raises(StageRefused, match="stage theologians with church-fathers"):
-        await world.runner(source_adapters=adapters).stage(
-            StageRequest(release="theologians-only", collections=("theologians",)))
-    both = await world.runner(source_adapters=adapters).stage(
-        StageRequest(release="both", collections=("church-fathers", "theologians")))
-    assert both.tombstones == 0
-    assert {r["id"]: r["collection"] for r in await world.fetch(
-        "SELECT id::text, collection FROM staging.documents")} == {
-        DOC_B: "church-fathers", DOC_A: "theologians"}
-
-
-async def test_restaging_the_fathers_keeps_a_release_s_boethius_move(world, monkeypatch):
-    """A release that staged both keys keeps moving him when only `church-fathers` is
-    restaged: its earlier collections count."""
-    import publication
-
-    monkeypatch.setattr(publication, "BOETHIUS_DOCUMENT_ID", DOC_B)
+async def test_restaging_one_collection_keeps_a_release_s_move_between_two(world):
+    """A release that staged both collections moves the document between them, retiring
+    nothing, and keeps moving it when only the one it moves to is restaged: its earlier
+    collections count. The one it leaves cannot be restaged alone."""
     adapters = {"church-fathers": lambda: [replace(_doc(world, DOC_B), collection="church-fathers")],
                 "theologians": lambda: [replace(_doc(world, DOC_A), collection="theologians")],
                 "summa": lambda: []}
     runner = world.runner(source_adapters=adapters)
-    await runner.stage(StageRequest(release="both", collections=("church-fathers", "theologians")))
+    both = await runner.stage(
+        StageRequest(release="both", collections=("church-fathers", "theologians")))
+    assert both.tombstones == 0
     again = await runner.stage(StageRequest(release="both", collections=("church-fathers",)))
     assert again.documents == 1
-    with pytest.raises(StageRefused, match="stage theologians with church-fathers"):
+    with pytest.raises(StageRefused, match="live IDs the build drops are unexplained"):
         await runner.stage(StageRequest(release="both", collections=("theologians",)))
     assert {r["id"]: r["collection"] for r in await world.fetch(
         "SELECT id::text, collection FROM staging.documents")} == {
@@ -567,8 +522,7 @@ async def test_restaging_the_fathers_keeps_a_release_s_boethius_move(world, monk
 
 
 async def test_stage_refuses_a_document_moving_from_a_collection_it_does_not_cover(world):
-    """A build may not take a live document from a collection the stage leaves alone
-    (5.1b.3's Boethius: stage `church-fathers` with `theologians` until it is applied)."""
+    """A build may not take a live document from a collection the stage leaves alone."""
     moved = {"summa": lambda: [replace(d, collection="summa") for d in world.build],
              "medieval": lambda: []}
     with pytest.raises(StageRefused, match="stage theologians with it|stage medieval with it"):
@@ -704,7 +658,7 @@ async def _report(world, tmp_path, recorded=None):
 async def test_report_passes_and_records_the_hashes(world, tmp_path):
     from release import staged
 
-    world.registry.removals.append(_removal(
+    world.registry.removals.append(removal(
         id="rm-0903", scope="passage", document_id=DOC_A, anchor="a/4",
         passage_id=pid(DOC_A, "a/4"), reason="debris", tombstone="Removed."))
     _doc(world, DOC_A).passages.pop()
@@ -859,9 +813,7 @@ async def test_discard_asks_for_stage_and_drops_staging(world, monkeypatch, caps
 
     await world.runner().stage(STAGE)
 
-    async def connect():
-        return await world.connect()
-    monkeypatch.setattr(publish, "_connect", connect)
+    monkeypatch.setattr(publish, "_connect", world.connect)
     asked = []
 
     def guard(action, collection, release, step, lock=None, targets=None):
@@ -888,9 +840,7 @@ async def test_a_delayed_discard_never_drops_another_release(world, monkeypatch)
 
     await world.runner().stage(STAGE)
 
-    async def connect():
-        return await world.connect()
-    monkeypatch.setattr(publish, "_connect", connect)
+    monkeypatch.setattr(publish, "_connect", world.connect)
     monkeypatch.setattr(publish_lock, "assert_live_write_allowed", lambda *a, **k: None)
     read = publish._publish_row
     calls = []

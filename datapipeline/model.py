@@ -23,7 +23,8 @@ class Passage:
     searchable: bool = True
     language: str | None = None     # ISO 639 code; None means English
     passage_author: str | None = None
-    voice: str | None = None        # None, or "rejected": a position the document rejects
+    voice: str | None = None        # None; "rejected": a position the document rejects;
+    # "condemned": a condemned writer's document a history records (5.6a)
     superseded_by_anchor: str | None = None   # a history passage names its current one
     note: str | None = None         # a reader note; a passage-registry row may set it
     # The passage ID (D1). Filled at stage time from 2.1's passage registry

@@ -1,0 +1,20 @@
+{
+  "name": "smoke-10",
+  "description": "Ten varied cases for a quick end-to-end check: broad, short, contested, apologetic, practical, and five new gap cases (pre-Nicene, a specific author, an exact reference, a misleading premise, an unavailable work).",
+  "subset_of": [
+    "development-30"
+  ],
+  "expect_count": 10,
+  "case_ids": [
+    "legacy-000",
+    "legacy-002",
+    "legacy-007",
+    "new-003",
+    "legacy-017",
+    "legacy-019",
+    "new-001",
+    "new-007",
+    "new-017",
+    "new-019"
+  ]
+}

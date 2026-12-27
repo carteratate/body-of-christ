@@ -1,5 +1,7 @@
 """Tests for the /v1/search/guest endpoint."""
 import asyncio
+import contextlib
+import json
 import pytest
 import uuid
 from unittest.mock import AsyncMock, patch, MagicMock
@@ -9,45 +11,51 @@ from fastapi import HTTPException
 from app.main import app
 from app.deps.auth import get_current_user
 from app.models.auth import AuthUser
-from app.models.preferences import GuestDraftPreferences
-from app.routes.guest_search import ClaimGuestSessionRequest, TrialClaim, _get_client_ip, _hash_ip
+from app.guest_identity import client_ip, hash_ip
+from app.models.preferences import PreferenceValues
+from app.routes.guest_search import ClaimGuestSessionRequest, TrialClaim
+from tests.fake_pool import mock_pool
 
 CLAIM_ID = uuid.UUID("00000000-0000-0000-0000-000000000123")
 ALLOWED_CLAIM = TrialClaim(allowed=True, claim_id=CLAIM_ID)
 DENIED_CLAIM = TrialClaim(allowed=False, claim_id=None)
 GUEST_TOKEN = "guest-session-token-with-at-least-32-characters"
+PRODUCER_ARGS = {
+    "query": "grace", "collections": ["bible"], "translation": "CPDV", "quota": 3,
+    "ip_hash": "somehash", "session_token_hash": "sessionhash", "claim": ALLOWED_CLAIM,
+}
 
 
 # ── Pure-function unit tests ──────────────────────────────────────────────────
 
 def test_hash_ip_is_deterministic():
-    assert _hash_ip("1.2.3.4") == _hash_ip("1.2.3.4")
+    assert hash_ip("1.2.3.4") == hash_ip("1.2.3.4")
 
 
 def test_hash_ip_differs_for_different_ips():
-    assert _hash_ip("1.2.3.4") != _hash_ip("5.6.7.8")
+    assert hash_ip("1.2.3.4") != hash_ip("5.6.7.8")
 
 
 def test_hash_ip_groups_ipv6_hosts_within_same_64_prefix():
-    assert _hash_ip("2001:db8:abcd:1234::1") == _hash_ip("2001:db8:abcd:1234::ffff")
+    assert hash_ip("2001:db8:abcd:1234::1") == hash_ip("2001:db8:abcd:1234::ffff")
 
 
 def test_hash_ip_separates_different_ipv6_64_prefixes():
-    assert _hash_ip("2001:db8:abcd:1234::1") != _hash_ip("2001:db8:abcd:1235::1")
+    assert hash_ip("2001:db8:abcd:1234::1") != hash_ip("2001:db8:abcd:1235::1")
 
 
 def test_hash_ip_is_64_hex_chars():
     # HMAC-SHA-256 produces a 64-character hexdigest.
-    result = _hash_ip("1.2.3.4")
+    result = hash_ip("1.2.3.4")
     assert len(result) == 64
     assert "1.2.3.4" not in result  # must not contain plaintext IP
 
 
 def test_hash_ip_changes_when_server_secret_changes():
-    with patch("app.routes.guest_search.settings.guest_ip_hash_secret", "secret-a"):
-        first = _hash_ip("1.2.3.4")
-    with patch("app.routes.guest_search.settings.guest_ip_hash_secret", "secret-b"):
-        second = _hash_ip("1.2.3.4")
+    with patch("app.guest_identity.settings.guest_ip_hash_secret", "secret-a"):
+        first = hash_ip("1.2.3.4")
+    with patch("app.guest_identity.settings.guest_ip_hash_secret", "secret-b"):
+        second = hash_ip("1.2.3.4")
     assert first != second
 
 
@@ -59,8 +67,22 @@ def test_get_client_ip_accepts_app_header_from_authenticated_proxy():
     }
     req.client = MagicMock()
     req.client.host = "127.0.0.1"
-    with patch("app.routes.guest_search.settings.internal_api_secret", "proxy-secret"):
-        assert _get_client_ip(req) == "10.0.0.1"
+    with patch("app.guest_identity.settings.internal_api_secret", "proxy-secret"):
+        assert client_ip(req) == "10.0.0.1"
+
+
+def test_a_malformed_forwarded_ip_shares_the_proxys_allowance():
+    from app.routes.product_feedback import _anonymous_rate_key
+
+    keys = set()
+    for value in ("bad-1", "bad-2"):
+        req = MagicMock()
+        req.headers = {"x-theocorpus-client-ip": value, "x-internal-secret": "proxy-secret"}
+        req.client.host = "127.0.0.1"
+        with patch("app.guest_identity.settings.internal_api_secret", "proxy-secret"):
+            keys.add(_anonymous_rate_key(req))
+            expected = f"anonymous:{hash_ip('127.0.0.1')}"
+    assert keys == {expected}
 
 
 def test_get_client_ip_ignores_spoofed_forwarding_headers():
@@ -72,8 +94,8 @@ def test_get_client_ip_ignores_spoofed_forwarding_headers():
     }
     req.client = MagicMock()
     req.client.host = "127.0.0.1"
-    with patch("app.routes.guest_search.settings.internal_api_secret", "proxy-secret"):
-        assert _get_client_ip(req) == "127.0.0.1"
+    with patch("app.guest_identity.settings.internal_api_secret", "proxy-secret"):
+        assert client_ip(req) == "127.0.0.1"
 
 
 def test_get_client_ip_rejects_invalid_trusted_proxy_value():
@@ -83,8 +105,8 @@ def test_get_client_ip_rejects_invalid_trusted_proxy_value():
         "x-internal-secret": "proxy-secret",
     }
     req.client = MagicMock(host="127.0.0.1")
-    with patch("app.routes.guest_search.settings.internal_api_secret", "proxy-secret"):
-        assert _get_client_ip(req) == "127.0.0.1"
+    with patch("app.guest_identity.settings.internal_api_secret", "proxy-secret"):
+        assert client_ip(req) == "127.0.0.1"
 
 
 def test_get_client_ip_falls_back_to_client_host():
@@ -92,65 +114,73 @@ def test_get_client_ip_falls_back_to_client_host():
     req.headers.get = lambda key, default=None: None
     req.client = MagicMock()
     req.client.host = "192.168.1.5"
-    assert _get_client_ip(req) == "192.168.1.5"
+    assert client_ip(req) == "192.168.1.5"
 
 
 # ── _try_record_trial unit tests ──────────────────────────────────────────────
 
-@pytest.mark.asyncio
 async def test_trial_slot_taken():
     """DB returns a row → slot was successfully claimed → returns True."""
     from app.routes.guest_search import _try_record_trial
 
-    mock_row = {"id": CLAIM_ID}
+    # One search spent, one more still running in another tab (it may be refunded).
+    mock_row = {"id": CLAIM_ID, "ip_used": 2, "session_used": 2, "session_spent": 1}
     mock_conn = AsyncMock()
     mock_conn.fetchrow = AsyncMock(return_value=mock_row)
-    mock_conn.transaction = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
+    pool = mock_pool(mock_conn)
 
-    mock_pool = MagicMock()
-    mock_pool.acquire = MagicMock(return_value=AsyncMock(__aenter__=AsyncMock(return_value=mock_conn), __aexit__=AsyncMock(return_value=False)))
+    with patch("app.routes.guest_search.get_pool", return_value=pool):
+        result = await _try_record_trial("somehash", hash_ip(GUEST_TOKEN))
 
-    with patch("app.routes.guest_search.get_pool", return_value=mock_pool):
-        result = await _try_record_trial("somehash", _hash_ip(GUEST_TOKEN))
-
-    assert result == ALLOWED_CLAIM
-    assert mock_conn.fetchrow.await_args.args[3:] == (2, 2)
+    assert result == TrialClaim(allowed=True, claim_id=CLAIM_ID, searches_used=2)
+    assert mock_conn.fetchrow.await_args.args[3:] == (3, 3)
     lock_sql = mock_conn.execute.await_args.args[0]
     assert "pg_advisory_xact_lock" in lock_sql
     assert "hashtextextended" in lock_sql
     mock_conn.transaction.assert_called_once_with()
 
 
-@pytest.mark.asyncio
-async def test_trial_slot_exhausted():
-    """DB returns None (INSERT skipped) → trial already used → returns False."""
+@pytest.mark.parametrize(("used", "denial"), [
+    # Three searches spent (results shown, or a reservation long abandoned): final.
+    ({"ip_used": 3, "session_used": 3, "session_spent": 3}, "trial_exhausted"),
+    # The third is still running and may yet be refunded: not final.
+    ({"ip_used": 3, "session_used": 3, "session_spent": 2}, "trial_pending"),
+    # This network's daily cap, with searches left in the session: not final.
+    ({"ip_used": 3, "session_used": 1, "session_spent": 1}, "guest_ip_limit"),
+])
+async def test_refused_trial_says_whether_the_session_is_spent_for_good(used, denial):
     from app.routes.guest_search import _try_record_trial
 
     mock_conn = AsyncMock()
-    mock_conn.fetchrow = AsyncMock(return_value=None)
-    mock_conn.transaction = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
+    mock_conn.fetchrow = AsyncMock(return_value={"id": None, **used})
+    pool = mock_pool(mock_conn)
 
-    mock_pool = MagicMock()
-    mock_pool.acquire = MagicMock(return_value=AsyncMock(__aenter__=AsyncMock(return_value=mock_conn), __aexit__=AsyncMock(return_value=False)))
+    with patch("app.routes.guest_search.get_pool", return_value=pool):
+        result = await _try_record_trial("somehash", hash_ip(GUEST_TOKEN))
 
-    with patch("app.routes.guest_search.get_pool", return_value=mock_pool):
-        result = await _try_record_trial("somehash", _hash_ip(GUEST_TOKEN))
-
-    assert result == DENIED_CLAIM
+    assert result == TrialClaim(allowed=False, claim_id=None, denial=denial)
 
 
-@pytest.mark.asyncio
+def test_guest_search_429_names_a_temporary_refusal(client):
+    refused = TrialClaim(allowed=False, claim_id=None, denial="guest_ip_limit")
+    with patch("app.routes.guest_search._try_record_trial", AsyncMock(return_value=refused)):
+        response = client.post(
+            "/v1/search/guest",
+            json={"session_token": GUEST_TOKEN, "query": "What is grace?", "filters": {"collections": ["bible"]}},
+        )
+
+    assert response.status_code == 429
+    assert response.json()["detail"] == "guest_ip_limit"
+
+
 async def test_trial_store_without_pool_fails_closed():
     from app.routes.guest_search import TrialStoreUnavailable, _try_record_trial
 
     with patch("app.routes.guest_search.get_pool", return_value=None), \
          pytest.raises(TrialStoreUnavailable):
-        await _try_record_trial("somehash", _hash_ip(GUEST_TOKEN))
+        await _try_record_trial("somehash", hash_ip(GUEST_TOKEN))
 
 
-@pytest.mark.asyncio
 async def test_trial_store_database_error_fails_closed():
     from app.routes.guest_search import TrialStoreUnavailable, _try_record_trial
 
@@ -158,31 +188,26 @@ async def test_trial_store_database_error_fails_closed():
     pool.acquire.side_effect = RuntimeError("database unavailable")
     with patch("app.routes.guest_search.get_pool", return_value=pool), \
          pytest.raises(TrialStoreUnavailable):
-        await _try_record_trial("somehash", _hash_ip(GUEST_TOKEN))
+        await _try_record_trial("somehash", hash_ip(GUEST_TOKEN))
 
 
-@pytest.mark.asyncio
 async def test_refund_deletes_only_the_exact_claim():
     from app.routes.guest_search import _refund_trial
 
     conn = AsyncMock()
-    conn.transaction = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
-    pool = MagicMock()
-    pool.acquire = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(return_value=conn),
-        __aexit__=AsyncMock(return_value=False),
-    ))
+    pool = mock_pool(conn)
 
     with patch("app.routes.guest_search.get_pool", return_value=pool):
         await _refund_trial("somehash", CLAIM_ID)
 
-    delete_call = conn.execute.await_args_list[1]
+    lock_call, delete_call = conn.execute.await_args_list
+    # The key `_try_record_trial` takes.
+    assert "pg_advisory_xact_lock" in lock_call.args[0]
+    assert lock_call.args[1] == "guest-ip:somehash"
     assert "WHERE id = $1 AND ip_hash = $2" in delete_call.args[0]
     assert delete_call.args[1:] == (CLAIM_ID, "somehash")
 
 
-@pytest.mark.asyncio
 async def test_client_closing_guest_stream_still_finalizes_for_transfer():
     from app.routes.guest_search import _stream_guest_events
 
@@ -198,15 +223,7 @@ async def test_client_closing_guest_stream_still_finalizes_for_transfer():
          patch("app.routes.guest_search._refund_trial", refund), \
          patch("app.routes.guest_search._persist_guest_results", persist), \
          patch("app.routes.guest_search._finalize_guest_results", finalize):
-        stream = _stream_guest_events(
-            query="grace",
-            collections=["bible"],
-            translation="CPDV",
-            quota=3,
-            ip_hash="somehash",
-            session_token_hash="sessionhash",
-            claim=ALLOWED_CLAIM,
-        )
+        stream = _stream_guest_events(**PRODUCER_ARGS)
         await anext(stream)
         await stream.aclose()
         for _ in range(10):
@@ -219,7 +236,6 @@ async def test_client_closing_guest_stream_still_finalizes_for_transfer():
     finalize.assert_awaited_once_with(CLAIM_ID, "sessionhash", {})
 
 
-@pytest.mark.asyncio
 async def test_finalize_failure_never_emits_done_or_loses_failure_signal():
     from app.routes.guest_search import _produce_guest_events
 
@@ -234,16 +250,7 @@ async def test_finalize_failure_never_emits_done_or_loses_failure_signal():
          patch("app.routes.guest_search._finalize_guest_results", AsyncMock(side_effect=RuntimeError("db unavailable"))), \
          patch("app.routes.guest_search._mark_guest_transfer_failed", mark_failed), \
          patch("app.routes.guest_search._refund_trial", refund):
-        await _produce_guest_events(
-            queue,
-            query="grace",
-            collections=["bible"],
-            translation="CPDV",
-            quota=3,
-            ip_hash="somehash",
-            session_token_hash="sessionhash",
-            claim=ALLOWED_CLAIM,
-        )
+        await _produce_guest_events(queue, **PRODUCER_ARGS)
 
     items = []
     while not queue.empty():
@@ -254,7 +261,6 @@ async def test_finalize_failure_never_emits_done_or_loses_failure_signal():
     mark_failed.assert_awaited_once_with(CLAIM_ID, "sessionhash")
 
 
-@pytest.mark.asyncio
 async def test_double_database_failure_keeps_persisted_trial_instead_of_refunding():
     from app.routes.guest_search import _produce_guest_events
 
@@ -269,16 +275,7 @@ async def test_double_database_failure_keeps_persisted_trial_instead_of_refundin
          patch("app.routes.guest_search._finalize_guest_results", AsyncMock(side_effect=RuntimeError("db unavailable"))), \
          patch("app.routes.guest_search._mark_guest_transfer_failed", AsyncMock(side_effect=RuntimeError("still unavailable"))), \
          patch("app.routes.guest_search._refund_trial", refund):
-        await _produce_guest_events(
-            queue,
-            query="grace",
-            collections=["bible"],
-            translation="CPDV",
-            quota=3,
-            ip_hash="somehash",
-            session_token_hash="sessionhash",
-            claim=ALLOWED_CLAIM,
-        )
+        await _produce_guest_events(queue, **PRODUCER_ARGS)
 
     persist.assert_awaited_once()
     refund.assert_not_awaited()
@@ -289,7 +286,6 @@ async def test_double_database_failure_keeps_persisted_trial_instead_of_refundin
     assert not any(isinstance(item, str) and '"type": "done"' in item for item in items)
 
 
-@pytest.mark.asyncio
 async def test_producer_that_loses_transfer_ownership_does_not_emit_done():
     from app.routes.guest_search import GuestTransferOwnershipLost, _produce_guest_events
 
@@ -300,16 +296,7 @@ async def test_producer_that_loses_transfer_ownership_does_not_emit_done():
     with patch("app.routes.guest_search.run_search_pipeline", fake_pipeline), \
          patch("app.routes.guest_search._persist_guest_results", AsyncMock()), \
          patch("app.routes.guest_search._finalize_guest_results", AsyncMock(side_effect=GuestTransferOwnershipLost)):
-        await _produce_guest_events(
-            queue,
-            query="grace",
-            collections=["bible"],
-            translation="CPDV",
-            quota=3,
-            ip_hash="somehash",
-            session_token_hash="sessionhash",
-            claim=ALLOWED_CLAIM,
-        )
+        await _produce_guest_events(queue, **PRODUCER_ARGS)
 
     items = []
     while not queue.empty():
@@ -319,7 +306,6 @@ async def test_producer_that_loses_transfer_ownership_does_not_emit_done():
     assert not any(isinstance(item, Exception) for item in items)
 
 
-@pytest.mark.asyncio
 async def test_results_ready_is_emitted_before_explanations_finish():
     from app.routes.guest_search import _produce_guest_events
 
@@ -340,19 +326,15 @@ async def test_results_ready_is_emitted_before_explanations_finish():
          patch("app.routes.guest_search._finalize_guest_results", AsyncMock()):
         task = asyncio.create_task(_produce_guest_events(
             queue,
-            query="grace",
-            collections=["bible"],
-            translation="CPDV",
-            quota=3,
-            ip_hash="somehash",
-            session_token_hash="sessionhash",
-            claim=ALLOWED_CLAIM,
+            **{**PRODUCER_ARGS, "claim": TrialClaim(allowed=True, claim_id=CLAIM_ID, searches_used=3)},
         ))
         first = await queue.get()
         second = await queue.get()
         await explanations_blocked.wait()
         assert '"type": "chunk"' in first
-        assert '"type": "results_ready"' in second
+        assert json.loads(second.removeprefix("data: ")) == {
+            "type": "results_ready", "result_count": 1, "trial_searches_used": 3,
+        }
         assert not task.done()
         release_explanations.set()
         await task
@@ -363,7 +345,6 @@ async def test_results_ready_is_emitted_before_explanations_finish():
     assert any(isinstance(item, str) and '"type": "done"' in item for item in remaining)
 
 
-@pytest.mark.asyncio
 @pytest.mark.parametrize("persisted_before_cancel", [False, True])
 async def test_cancelled_producer_refunds_pre_and_post_persist_reservations(persisted_before_cancel):
     from app.routes.guest_search import _produce_guest_events
@@ -384,16 +365,7 @@ async def test_cancelled_producer_refunds_pre_and_post_persist_reservations(pers
          patch("app.routes.guest_search._persist_guest_results", AsyncMock()), \
          patch("app.routes.guest_search._mark_guest_transfer_failed", mark_failed), \
          patch("app.routes.guest_search._refund_trial", refund):
-        task = asyncio.create_task(_produce_guest_events(
-            asyncio.Queue(),
-            query="grace",
-            collections=["bible"],
-            translation="CPDV",
-            quota=3,
-            ip_hash="somehash",
-            session_token_hash="sessionhash",
-            claim=ALLOWED_CLAIM,
-        ))
+        task = asyncio.create_task(_produce_guest_events(asyncio.Queue(), **PRODUCER_ARGS))
         await reached_wait.wait()
         task.cancel()
         with pytest.raises(asyncio.CancelledError):
@@ -407,7 +379,6 @@ async def test_cancelled_producer_refunds_pre_and_post_persist_reservations(pers
         mark_failed.assert_not_awaited()
 
 
-@pytest.mark.asyncio
 async def test_finalize_guest_results_sets_ready_only_after_explanations():
     from app.routes.guest_search import _finalize_guest_results
 
@@ -415,11 +386,7 @@ async def test_finalize_guest_results_sets_ready_only_after_explanations():
     operations = []
     conn.execute.side_effect = lambda *args: operations.append(("execute", args[0]))
     conn.executemany.side_effect = lambda *args: operations.append(("executemany", args[0]))
-    conn.transaction = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
-    pool = MagicMock()
-    pool.acquire = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False)))
+    pool = mock_pool(conn)
     chunk_id = uuid.UUID("00000000-0000-0000-0000-000000000456")
 
     with patch("app.routes.guest_search.get_pool", return_value=pool):
@@ -433,16 +400,11 @@ async def test_finalize_guest_results_sets_ready_only_after_explanations():
     assert "transfer_ready_at=now()" in operations[-1][1]
 
 
-@pytest.mark.asyncio
 async def test_base_result_persistence_durably_marks_pending_before_display():
     from app.routes.guest_search import _persist_guest_results
 
     conn = AsyncMock()
-    conn.transaction = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
-    pool = MagicMock()
-    pool.acquire = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False)))
+    pool = mock_pool(conn)
 
     with patch("app.routes.guest_search.get_pool", return_value=pool):
         await _persist_guest_results(CLAIM_ID, "grace", ["bible"], "CPDV", 3, [], {})
@@ -459,6 +421,19 @@ def client():
     return TestClient(app)
 
 
+@contextlib.contextmanager
+def _guest_route(pipeline):
+    """The route over `pipeline`, with a trial to spend and no database; yields the
+    refund mock."""
+    refund = AsyncMock()
+    with patch("app.routes.guest_search._try_record_trial", AsyncMock(return_value=ALLOWED_CLAIM)), \
+         patch("app.routes.guest_search._refund_trial", refund), \
+         patch("app.routes.guest_search.run_search_pipeline", pipeline), \
+         patch("app.routes.guest_search._persist_guest_results", AsyncMock()), \
+         patch("app.routes.guest_search._finalize_guest_results", AsyncMock()):
+        yield refund
+
+
 def test_guest_search_success_returns_sse(client):
     async def fake_pipeline(*args, **kwargs):
         yield {"type": "chunk", "chunk_id": "abc", "content": "test passage", "source": {
@@ -467,10 +442,7 @@ def test_guest_search_success_returns_sse(client):
         }, "reranker_score": 0.9}
         yield {"type": "done", "search_id": "search-1", "result_count": 1}
 
-    with patch("app.routes.guest_search._try_record_trial", AsyncMock(return_value=ALLOWED_CLAIM)), \
-         patch("app.routes.guest_search.run_search_pipeline", fake_pipeline), \
-         patch("app.routes.guest_search._persist_guest_results", AsyncMock()), \
-         patch("app.routes.guest_search._finalize_guest_results", AsyncMock()):
+    with _guest_route(fake_pipeline):
         response = client.post(
             "/v1/search/guest",
             json={"session_token": GUEST_TOKEN, "query": "What is grace?", "filters": {"collections": ["bible"]}, "quota": 3},
@@ -488,10 +460,7 @@ def test_guest_focused_search_passes_quota_ten_to_pipeline(client):
         captured.update(kwargs)
         yield {"type": "done", "search_id": "search-1", "result_count": 0}
 
-    with patch("app.routes.guest_search._try_record_trial", AsyncMock(return_value=ALLOWED_CLAIM)), \
-         patch("app.routes.guest_search.run_search_pipeline", fake_pipeline), \
-         patch("app.routes.guest_search._persist_guest_results", AsyncMock()), \
-         patch("app.routes.guest_search._finalize_guest_results", AsyncMock()):
+    with _guest_route(fake_pipeline):
         response = client.post(
             "/v1/search/guest",
             json={"session_token": GUEST_TOKEN, "query": "grace", "filters": {"collections": ["bible"]}, "quota": 10},
@@ -545,31 +514,21 @@ def test_guest_pipeline_failure_refunds_trial(client):
     async def fake_pipeline(*args, **kwargs):
         yield {"type": "error", "code": "retrieval_failed", "detail": "failed"}
 
-    refund = AsyncMock()
-    with patch("app.routes.guest_search._try_record_trial", AsyncMock(return_value=ALLOWED_CLAIM)), \
-         patch("app.routes.guest_search._refund_trial", refund), \
-         patch("app.routes.guest_search.run_search_pipeline", fake_pipeline), \
-         patch("app.routes.guest_search._persist_guest_results", AsyncMock()), \
-         patch("app.routes.guest_search._finalize_guest_results", AsyncMock()):
+    with _guest_route(fake_pipeline) as refund:
         response = client.post(
             "/v1/search/guest",
             json={"session_token": GUEST_TOKEN, "query": "What is grace?", "filters": {"collections": ["bible"]}},
         )
 
     assert response.status_code == 200
-    refund.assert_awaited_once_with(_hash_ip("testclient"), CLAIM_ID)
+    refund.assert_awaited_once_with(hash_ip("testclient"), CLAIM_ID)
 
 
 def test_guest_pipeline_success_keeps_trial_consumed(client):
     async def fake_pipeline(*args, **kwargs):
         yield {"type": "done", "search_id": None, "result_count": 0}
 
-    refund = AsyncMock()
-    with patch("app.routes.guest_search._try_record_trial", AsyncMock(return_value=ALLOWED_CLAIM)), \
-         patch("app.routes.guest_search._refund_trial", refund), \
-         patch("app.routes.guest_search.run_search_pipeline", fake_pipeline), \
-         patch("app.routes.guest_search._persist_guest_results", AsyncMock()), \
-         patch("app.routes.guest_search._finalize_guest_results", AsyncMock()):
+    with _guest_route(fake_pipeline) as refund:
         response = client.post(
             "/v1/search/guest",
             json={"session_token": GUEST_TOKEN, "query": "What is grace?", "filters": {"collections": ["bible"]}},
@@ -599,10 +558,7 @@ def test_guest_search_normalizes_mixed_and_duplicate_collections(client):
         captured.update(kwargs)
         yield {"type": "done", "search_id": "search-1", "result_count": 0}
 
-    with patch("app.routes.guest_search._try_record_trial", AsyncMock(return_value=ALLOWED_CLAIM)), \
-         patch("app.routes.guest_search.run_search_pipeline", fake_pipeline), \
-         patch("app.routes.guest_search._persist_guest_results", AsyncMock()), \
-         patch("app.routes.guest_search._finalize_guest_results", AsyncMock()):
+    with _guest_route(fake_pipeline):
         response = client.post(
             "/v1/search/guest",
             json={
@@ -636,10 +592,7 @@ def test_guest_search_strips_query_before_pipeline(client):
         captured.update(kwargs)
         yield {"type": "done", "search_id": "x", "result_count": 0}
 
-    with patch("app.routes.guest_search._try_record_trial", AsyncMock(return_value=ALLOWED_CLAIM)), \
-         patch("app.routes.guest_search.run_search_pipeline", fake_pipeline), \
-         patch("app.routes.guest_search._persist_guest_results", AsyncMock()), \
-         patch("app.routes.guest_search._finalize_guest_results", AsyncMock()):
+    with _guest_route(fake_pipeline):
         response = client.post(
             "/v1/search/guest",
             json={"session_token": GUEST_TOKEN, "query": "  grace  ", "filters": {"collections": ["bible"]}},
@@ -661,18 +614,13 @@ def test_guest_search_rejects_disallowed_quota_without_consuming_trial(client):
     record_trial.assert_not_awaited()
 
 
-@pytest.mark.asyncio
 async def test_claim_waits_until_guest_search_is_transfer_ready():
     from app.routes.guest_search import claim_guest_session
 
     conn = AsyncMock()
     conn.fetchval.side_effect = [True, True]
     conn.fetch.return_value = []
-    conn.transaction = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
-    pool = MagicMock()
-    pool.acquire = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False)))
+    pool = mock_pool(conn)
 
     with patch("app.routes.guest_search.get_pool", return_value=pool), \
          pytest.raises(HTTPException) as exc:
@@ -686,7 +634,6 @@ async def test_claim_waits_until_guest_search_is_transfer_ready():
     conn.fetch.assert_awaited_once()  # checks for a recoverable failed finalization
 
 
-@pytest.mark.asyncio
 async def test_claim_imports_only_transfer_ready_searches_and_their_saved_chunks():
     from app.routes.guest_search import claim_guest_session
 
@@ -704,11 +651,7 @@ async def test_claim_imports_only_transfer_ready_searches_and_their_saved_chunks
         }],
         [{"chunk_id": chunk_id, "rank": 1, "reranker_score": 0.9, "explanation": "Relevant"}],
     ]
-    conn.transaction = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
-    pool = MagicMock()
-    pool.acquire = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False)))
+    pool = mock_pool(conn)
 
     with patch("app.routes.guest_search.get_pool", return_value=pool):
         result = await claim_guest_session(
@@ -722,7 +665,41 @@ async def test_claim_imports_only_transfer_ready_searches_and_their_saved_chunks
     assert any("INSERT INTO bookmarks" in call.args[0] for call in conn.execute.await_args_list)
 
 
-@pytest.mark.asyncio
+async def test_claim_imports_all_three_guest_searches():
+    """Each of a session's three trial searches becomes a search in the new account,
+    with its own results, and a saved passage from any of them becomes a bookmark."""
+    from app.routes.guest_search import claim_guest_session
+
+    trial_ids = [uuid.UUID(f"00000000-0000-0000-0000-00000000032{i}") for i in range(3)]
+    chunk_ids = [uuid.UUID(f"00000000-0000-0000-0000-00000000065{i}") for i in range(3)]
+    conn = AsyncMock()
+    conn.fetchval.side_effect = [False, None]
+    conn.fetch.side_effect = [
+        [{
+            "id": trial_id,
+            "query": f"question {i}",
+            "filters": {"collections": ["bible"], "translation": "CPDV", "quota": 3},
+            "result_count": 1,
+            "created_at": f"2026-12-1{i}T12:00:00Z",
+        } for i, trial_id in enumerate(trial_ids)],
+        *[[{"chunk_id": chunk_id, "rank": 1, "reranker_score": 0.9, "explanation": "Relevant"}]
+          for chunk_id in chunk_ids],
+    ]
+    pool = mock_pool(conn)
+
+    with patch("app.routes.guest_search.get_pool", return_value=pool):
+        result = await claim_guest_session(
+            ClaimGuestSessionRequest(session_token=GUEST_TOKEN, saved_chunk_ids=[chunk_ids[0], chunk_ids[2]]),
+            AuthUser(user_id="00000000-0000-0000-0000-000000000789"),
+        )
+
+    assert result.searches_imported == 3
+    assert result.passages_saved == 2
+    inserted = [call.args for call in conn.execute.await_args_list if "INSERT INTO searches" in call.args[0]]
+    assert [args[3] for args in inserted] == ["question 0", "question 1", "question 2"]
+    assert [call.args[1] for call in conn.fetch.await_args_list[1:]] == trial_ids
+
+
 async def test_claim_saves_and_confirms_the_complete_guest_preference_draft():
     from app.routes.guest_search import claim_guest_session
 
@@ -738,17 +715,13 @@ async def test_claim_saves_and_confirms_the_complete_guest_preference_draft():
     conn.fetchval.side_effect = [False, None]
     conn.fetch.return_value = []
     conn.fetchrow.return_value = saved_preferences
-    conn.transaction = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
-    pool = MagicMock()
-    pool.acquire = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False)))
+    pool = mock_pool(conn)
 
     with patch("app.routes.guest_search.get_pool", return_value=pool):
         result = await claim_guest_session(
             ClaimGuestSessionRequest(
                 session_token=GUEST_TOKEN,
-                preferences=GuestDraftPreferences(
+                preferences=PreferenceValues(
                     preferred_translation="douay-rheims",
                     default_collections=["bible"],
                     default_quota=10,
@@ -770,6 +743,51 @@ async def test_claim_saves_and_confirms_the_complete_guest_preference_draft():
     )
 
 
+async def test_claim_keeps_an_existing_accounts_saved_preferences():
+    """Signing in to an account that already has settings keeps them; the guest's
+    draft only seeds an account with none (Carter, 20 Dec 2026). The claim still
+    returns the account's settings, which the web needs to finish the transfer."""
+    from app.routes.guest_search import claim_guest_session
+
+    current_user = "00000000-0000-0000-0000-000000000789"
+    account_preferences = {
+        "preferred_translation": "CPDV",
+        "default_collections": ["catechism", "summa"],
+        "default_quota": 5,
+        "last_standard_quota": 5,
+        "theme": "light",
+        "result_card_style": "plain",
+    }
+    conn = AsyncMock()
+    conn.fetchval.side_effect = [False, None]
+    conn.fetch.return_value = []
+    conn.fetchrow.side_effect = [None, account_preferences]  # the insert found a row
+    pool = mock_pool(conn)
+
+    with patch("app.routes.guest_search.get_pool", return_value=pool):
+        result = await claim_guest_session(
+            ClaimGuestSessionRequest(
+                session_token=GUEST_TOKEN,
+                preferences=PreferenceValues(
+                    preferred_translation="CPDV",
+                    default_collections=["bible"],
+                    default_quota=10,
+                    last_standard_quota=3,
+                ),
+            ),
+            AuthUser(user_id=current_user),
+        )
+
+    assert result.preferences is not None
+    assert result.preferences.default_collections == ["catechism", "summa"]
+    assert result.preferences.default_quota == 5
+    insert, select = conn.fetchrow.await_args_list
+    assert "ON CONFLICT (user_id) DO NOTHING" in insert.args[0]
+    assert result.preferences.result_card_style == "plain"
+    assert "result_card_style" in select.args[0]
+    assert select.args[0].startswith("SELECT") and select.args[1:] == (uuid.UUID(current_user),)
+
+
 def test_claim_public_route_saves_and_confirms_guest_preferences(client):
     current_user = "00000000-0000-0000-0000-000000000789"
     conn = AsyncMock()
@@ -782,11 +800,7 @@ def test_claim_public_route_saves_and_confirms_guest_preferences(client):
         "last_standard_quota": 5,
         "theme": "dark",
     }
-    conn.transaction = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
-    pool = MagicMock()
-    pool.acquire = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False)))
+    pool = mock_pool(conn)
     app.dependency_overrides[get_current_user] = lambda: AuthUser(user_id=current_user)
 
     try:
@@ -816,7 +830,6 @@ def test_claim_public_route_saves_and_confirms_guest_preferences(client):
     }
 
 
-@pytest.mark.asyncio
 async def test_claim_rejects_session_already_transferred_to_another_account():
     from app.routes.guest_search import claim_guest_session
 
@@ -824,11 +837,7 @@ async def test_claim_rejects_session_already_transferred_to_another_account():
     other_user = uuid.UUID("00000000-0000-0000-0000-000000000456")
     conn = AsyncMock()
     conn.fetchval.side_effect = [False, other_user]
-    conn.transaction = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
-    pool = MagicMock()
-    pool.acquire = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False)))
+    pool = mock_pool(conn)
 
     with patch("app.routes.guest_search.get_pool", return_value=pool), \
          pytest.raises(HTTPException) as exc:
@@ -842,7 +851,6 @@ async def test_claim_rejects_session_already_transferred_to_another_account():
     conn.fetch.assert_not_awaited()
 
 
-@pytest.mark.asyncio
 async def test_claim_is_idempotent_for_session_already_transferred_to_current_account():
     from app.routes.guest_search import claim_guest_session
 
@@ -850,11 +858,7 @@ async def test_claim_is_idempotent_for_session_already_transferred_to_current_ac
     conn = AsyncMock()
     conn.fetchval.side_effect = [False, uuid.UUID(current_user)]
     conn.fetch.return_value = []
-    conn.transaction = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
-    pool = MagicMock()
-    pool.acquire = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False)))
+    pool = mock_pool(conn)
 
     with patch("app.routes.guest_search.get_pool", return_value=pool):
         result = await claim_guest_session(
@@ -866,7 +870,6 @@ async def test_claim_is_idempotent_for_session_already_transferred_to_current_ac
     assert result.passages_saved == 0
 
 
-@pytest.mark.asyncio
 async def test_claim_recovers_displayed_search_after_finalization_failure():
     from app.routes.guest_search import claim_guest_session
 
@@ -886,11 +889,7 @@ async def test_claim_recovers_displayed_search_after_finalization_failure():
         [trial],
         [{"chunk_id": chunk_id, "rank": 1, "reranker_score": 0.9, "explanation": "Explanation unavailable — please read the passage directly."}],
     ]
-    conn.transaction = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
-    pool = MagicMock()
-    pool.acquire = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False)))
+    pool = mock_pool(conn)
 
     with patch("app.routes.guest_search.get_pool", return_value=pool):
         result = await claim_guest_session(

@@ -111,13 +111,6 @@ SEED = f"""
 """
 
 
-@pytest.fixture(scope="module")
-def cluster():
-    cluster, stop = pg_corpus.start()
-    yield cluster
-    stop()
-
-
 @pytest.fixture()
 def db(cluster):
     name = cluster.new_database()
@@ -129,6 +122,13 @@ def db(cluster):
 async def _conn(db) -> asyncpg.Connection:
     cluster, name = db
     return await cluster.connect(name)
+
+
+@pytest.fixture()
+async def conn(db):
+    conn = await _conn(db)
+    yield conn
+    await conn.close()
 
 
 async def _ids(conn, table: str) -> set[str]:
@@ -143,16 +143,12 @@ async def _user_rows(conn) -> dict[str, int]:
 
 # --------------------------------------------------------------------------- dry run
 
-async def test_dry_run_counts_what_goes_and_what_stays_and_writes_nothing(db):
-    conn = await _conn(db)
-    try:
-        before = (await _ids(conn, "chunks"), await _ids(conn, "documents"),
-                  await _user_rows(conn))
-        plan = await R.read_plan(conn, RELEASE)
-        after = (await _ids(conn, "chunks"), await _ids(conn, "documents"),
-                 await _user_rows(conn))
-    finally:
-        await conn.close()
+async def test_dry_run_counts_what_goes_and_what_stays_and_writes_nothing(conn):
+    before = (await _ids(conn, "chunks"), await _ids(conn, "documents"),
+              await _user_rows(conn))
+    plan = await R.read_plan(conn, RELEASE)
+    after = (await _ids(conn, "chunks"), await _ids(conn, "documents"),
+             await _user_rows(conn))
     assert before == after
     assert plan.refusals == []
     assert (plan.retired_passages, plan.retired_documents) == (11, 3)
@@ -181,7 +177,7 @@ async def test_dry_run_counts_what_goes_and_what_stays_and_writes_nothing(db):
     assert "would delete: 4" in text and "A live run now would pass" in text
 
 
-async def test_dry_run_reads_the_foreign_keys_so_a_new_table_counts(db):
+async def test_dry_run_reads_the_foreign_keys_so_a_new_table_counts(db, conn):
     """A table added later (Studies) that points at a passage keeps it, whatever its
     ON DELETE action."""
     cluster, name = db
@@ -189,11 +185,7 @@ async def test_dry_run_reads_the_foreign_keys_so_a_new_table_counts(db):
         CREATE TABLE study_blocks (id serial PRIMARY KEY,
             chunk_id uuid REFERENCES chunks(id) ON DELETE SET NULL);
         INSERT INTO study_blocks (chunk_id) VALUES ('{P_TOMB}');""")
-    conn = await _conn(db)
-    try:
-        plan = await R.read_plan(conn, RELEASE)
-    finally:
-        await conn.close()
+    plan = await R.read_plan(conn, RELEASE)
     assert P_TOMB not in plan.passages
     assert plan.kept_passages[P_TOMB] == {"users: public.study_blocks.chunk_id (set null)": 1}
 
@@ -226,49 +218,41 @@ async def test_dry_run_through_the_cli_prints_the_plan(db, monkeypatch, capsys):
      "now(), now() - interval '2 days', now())", "'rel-new' is inside its own rollback"),
     ("SELECT public.create_corpus_staging()", "staging tables exist"),
 ])
-async def test_a_live_run_refuses_and_deletes_nothing(db, sql, reason):
+async def test_a_live_run_refuses_and_deletes_nothing(db, conn, sql, reason):
     cluster, name = db
     cluster.psql(name, sql)
-    conn = await _conn(db)
-    try:
-        before = await _ids(conn, "chunks")
-        with pytest.raises(R.RetentionRefused, match=reason):
-            await R.execute(conn, RELEASE, disk_free_bytes=1 << 40)
-        assert await _ids(conn, "chunks") == before
-    finally:
-        await conn.close()
+    before = await _ids(conn, "chunks")
+    with pytest.raises(R.RetentionRefused, match=reason):
+        await R.execute(conn, RELEASE, disk_free_bytes=1 << 40)
+    assert await _ids(conn, "chunks") == before
 
 
 EARLY = "Carter, 21 Nov 2026 (#192)"
 
 
-async def test_close_window_early_lifts_only_the_window_refusal(db, capsys):
+async def test_close_window_early_lifts_only_the_window_refusal(db, conn, capsys):
     """--close-window-early: inside the window the purge runs, and says so; another
     refusal (an open publish) still stops it."""
     cluster, name = db
     cluster.psql(name, f"UPDATE corpus_publishes SET applied_at = now() - interval '1 day' "
                        f"WHERE id = '{RELEASE}'")
-    conn = await _conn(db)
-    try:
-        plan = await R.read_plan(conn, RELEASE)
-        assert any("rollback window of 'rel-old' is open" in r for r in plan.refusals)
-        early = await R.read_plan(conn, RELEASE, EARLY)
-        assert early.refusals == []
-        assert early.early_close.startswith("EARLY CLOSE: the rollback window of 'rel-old'")
-        assert EARLY in early.early_close and early.early_close in R.describe(early)
+    plan = await R.read_plan(conn, RELEASE)
+    assert any("rollback window of 'rel-old' is open" in r for r in plan.refusals)
+    early = await R.read_plan(conn, RELEASE, EARLY)
+    assert early.refusals == []
+    assert early.early_close.startswith("EARLY CLOSE: the rollback window of 'rel-old'")
+    assert EARLY in early.early_close and early.early_close in R.describe(early)
 
-        cluster.psql(name, "INSERT INTO corpus_publishes (id, collections, qdrant_collection, "
-                           "staged_at) VALUES ('rel-next', ARRAY['bible'], 'x', now())")
-        with pytest.raises(R.RetentionRefused, match="publish 'rel-next' is open"):
-            await R.execute(conn, RELEASE, disk_free_bytes=1 << 40, early_close=EARLY)
-        cluster.psql(name, "DELETE FROM corpus_publishes WHERE id = 'rel-next'")
+    cluster.psql(name, "INSERT INTO corpus_publishes (id, collections, qdrant_collection, "
+                       "staged_at) VALUES ('rel-next', ARRAY['bible'], 'x', now())")
+    with pytest.raises(R.RetentionRefused, match="publish 'rel-next' is open"):
+        await R.execute(conn, RELEASE, disk_free_bytes=1 << 40, early_close=EARLY)
+    cluster.psql(name, "DELETE FROM corpus_publishes WHERE id = 'rel-next'")
 
-        lines = []
-        result = await R.execute(conn, RELEASE, disk_free_bytes=1 << 40, early_close=EARLY,
-                                 progress=lines.append)
-        assert result.passages == 4 and lines[0] == early.early_close
-    finally:
-        await conn.close()
+    lines = []
+    result = await R.execute(conn, RELEASE, disk_free_bytes=1 << 40, early_close=EARLY,
+                             progress=lines.append)
+    assert result.passages == 4 and lines[0] == early.early_close
 
 
 async def test_close_window_early_needs_a_named_decision():
@@ -279,27 +263,19 @@ async def test_close_window_early_needs_a_named_decision():
             ["purge-retired", "--release", RELEASE, "--close-window-early", "yes"])
 
 
-async def test_close_window_early_is_not_mentioned_once_the_window_has_closed(db):
-    conn = await _conn(db)
-    try:
-        assert (await R.read_plan(conn, RELEASE, EARLY)).early_close is None
-    finally:
-        await conn.close()
+async def test_close_window_early_is_not_mentioned_once_the_window_has_closed(conn):
+    assert (await R.read_plan(conn, RELEASE, EARLY)).early_close is None
 
 
-async def test_a_live_run_refuses_without_enough_disk(db):
-    conn = await _conn(db)
-    try:
-        before = await _ids(conn, "chunks")
-        for free in (None, 1 << 30):
-            with pytest.raises(R.RetentionRefused, match="free on the database disk"):
-                await R.execute(conn, RELEASE, disk_free_bytes=free)
-        assert await _ids(conn, "chunks") == before
-    finally:
-        await conn.close()
+async def test_a_live_run_refuses_without_enough_disk(conn):
+    before = await _ids(conn, "chunks")
+    for free in (None, 1 << 30):
+        with pytest.raises(R.RetentionRefused, match="free on the database disk"):
+            await R.execute(conn, RELEASE, disk_free_bytes=free)
+    assert await _ids(conn, "chunks") == before
 
 
-async def test_the_cli_asks_the_lock_for_apply_before_any_write(db, monkeypatch, tmp_path):
+async def test_the_cli_asks_the_lock_for_apply_before_any_write(db, conn, monkeypatch, tmp_path):
     import publish
     import publish_lock
 
@@ -319,53 +295,44 @@ async def test_the_cli_asks_the_lock_for_apply_before_any_write(db, monkeypatch,
         lock.write_text(json.dumps({"reason": "test", "approved_applies": [entry]}))
         with pytest.raises(ValueError, match="step 'apply', collection 'all'"):
             await publish.purge_retired(args, lock)
-    conn = await _conn(db)
-    try:
-        assert DELETABLE <= await _ids(conn, "chunks")
-    finally:
-        await conn.close()
+    assert DELETABLE <= await _ids(conn, "chunks")
 
 
 # --------------------------------------------------------------------------- execute
 
-async def test_execute_deletes_only_what_nobody_points_at(db):
-    conn = await _conn(db)
-    try:
-        users_before = await _user_rows(conn)
-        lines = []
-        result = await R.execute(conn, RELEASE, disk_free_bytes=1 << 40, batch_size=2,
-                                 progress=lines.append)
-        assert (result.passages, result.documents, result.newly_kept) == (4, 1, 0)
-        assert result.batches == len(lines) == 3        # 2 of passages, 1 of documents
-        assert not DELETABLE & await _ids(conn, "chunks")
-        assert await _ids(conn, "documents") == {LIVE, HELD, READ}
-        # Nothing a user made is gone, and every notice and redirect is kept.
-        assert await _user_rows(conn) == users_before
-        assert await conn.fetchval(
-            f"SELECT superseded_by::text FROM chunks WHERE id = '{P_HISTORY}'") == P_RETIRED_SUPER
-        # The document's own parts went with it.
-        for table in ("document_works", "document_contents", "document_chapters"):
-            assert not await conn.fetchval(
-                f"SELECT count(*) FROM {table} WHERE document_id = '{GONE}'")
-        # Outlines were refreshed after 0037's trigger cleared them.
-        assert await conn.fetchval(
-            f"SELECT chunk_count FROM documents WHERE id = '{LIVE}'") == 2
-        # A deleted passage's tombstone keeps its location for old reader links.
-        snapshot = await conn.fetchval(
-            f"SELECT snapshot FROM corpus_tombstones WHERE id = '{P_TOMB}'")
-        assert json.loads(snapshot) == {"reference": "c2/p1", "anchor": "c2/p1",
-                                        "chapter_key": "c2"}
-        # A second run finds nothing more.
-        again = await R.read_plan(conn, RELEASE)
-        assert (again.passages, again.documents) == ([], [])
-    finally:
-        await conn.close()
+async def test_execute_deletes_only_what_nobody_points_at(conn):
+    users_before = await _user_rows(conn)
+    lines = []
+    result = await R.execute(conn, RELEASE, disk_free_bytes=1 << 40, batch_size=2,
+                             progress=lines.append)
+    assert (result.passages, result.documents, result.newly_kept) == (4, 1, 0)
+    assert result.batches == len(lines) == 3        # 2 of passages, 1 of documents
+    assert not DELETABLE & await _ids(conn, "chunks")
+    assert await _ids(conn, "documents") == {LIVE, HELD, READ}
+    # Nothing a user made is gone, and every notice and redirect is kept.
+    assert await _user_rows(conn) == users_before
+    assert await conn.fetchval(
+        f"SELECT superseded_by::text FROM chunks WHERE id = '{P_HISTORY}'") == P_RETIRED_SUPER
+    # The document's own parts went with it.
+    for table in ("document_works", "document_contents", "document_chapters"):
+        assert not await conn.fetchval(
+            f"SELECT count(*) FROM {table} WHERE document_id = '{GONE}'")
+    # Outlines were refreshed after 0037's trigger cleared them.
+    assert await conn.fetchval(
+        f"SELECT chunk_count FROM documents WHERE id = '{LIVE}'") == 2
+    # A deleted passage's tombstone keeps its location for old reader links.
+    snapshot = await conn.fetchval(
+        f"SELECT snapshot FROM corpus_tombstones WHERE id = '{P_TOMB}'")
+    assert json.loads(snapshot) == {"reference": "c2/p1", "anchor": "c2/p1",
+                                    "chapter_key": "c2"}
+    # A second run finds nothing more.
+    again = await R.read_plan(conn, RELEASE)
+    assert (again.passages, again.documents) == ([], [])
 
 
-async def test_each_batch_commits_on_its_own(db):
+async def test_each_batch_commits_on_its_own(db, conn):
     """A batch that cannot take its rows' locks within lock_timeout rolls back alone; the
     batches before it stay committed, and a rerun picks up what is left."""
-    conn = await _conn(db)
     holder = await _conn(db)
     plan = await R.read_plan(conn, RELEASE)
     second = plan.passages[2:4]
@@ -388,57 +355,47 @@ async def test_each_batch_commits_on_its_own(db):
         assert (result.passages, result.documents) == (2, 1)
     finally:
         await holder.close()
-        await conn.close()
 
 
-async def test_a_row_someone_points_at_after_the_plan_stays(db):
+async def test_a_row_someone_points_at_after_the_plan_stays(conn):
     """The batch checks again under its row locks: a bookmark made between the plan and
     the batch keeps its passage, and is not cascaded away."""
-    conn = await _conn(db)
     plan = await R.read_plan(conn, RELEASE)
     late = plan.passages[1]                         # in the live document, batch 2
     assert late in {P_TOMB, P_MOVED}
-    try:
-        async def bookmark(number):
-            if number == 1:
-                await conn.execute("INSERT INTO bookmarks (user_id, chunk_id) VALUES ($1, $2)",
-                                   USER, late)
+    async def bookmark(number):
+        if number == 1:
+            await conn.execute("INSERT INTO bookmarks (user_id, chunk_id) VALUES ($1, $2)",
+                               USER, late)
 
-        result = await R.execute(conn, RELEASE, disk_free_bytes=1 << 40, batch_size=1,
-                                 progress=lambda line: None, after_batch=bookmark)
-        assert (result.newly_kept, result.passages, result.documents) == (1, 3, 1)
-        assert late in await _ids(conn, "chunks")
-        assert await conn.fetchval("SELECT count(*) FROM bookmarks WHERE chunk_id = $1",
-                                   late) == 1
-    finally:
-        await conn.close()
+    result = await R.execute(conn, RELEASE, disk_free_bytes=1 << 40, batch_size=1,
+                             progress=lambda line: None, after_batch=bookmark)
+    assert (result.newly_kept, result.passages, result.documents) == (1, 3, 1)
+    assert late in await _ids(conn, "chunks")
+    assert await conn.fetchval("SELECT count(*) FROM bookmarks WHERE chunk_id = $1",
+                               late) == 1
 
 
-async def test_each_batch_reads_the_foreign_keys_again(db):
+async def test_each_batch_reads_the_foreign_keys_again(conn):
     """A table that starts pointing at passages between batches keeps its passage."""
-    conn = await _conn(db)
     plan = await R.read_plan(conn, RELEASE)
     late = plan.passages[1]
-    try:
-        async def add_table(number):
-            if number == 1:
-                await conn.execute(f"""
-                    CREATE TABLE study_blocks (id serial PRIMARY KEY,
-                        chunk_id uuid REFERENCES chunks(id) ON DELETE SET NULL);
-                    INSERT INTO study_blocks (chunk_id) VALUES ('{late}')""")
+    async def add_table(number):
+        if number == 1:
+            await conn.execute(f"""
+                CREATE TABLE study_blocks (id serial PRIMARY KEY,
+                    chunk_id uuid REFERENCES chunks(id) ON DELETE SET NULL);
+                INSERT INTO study_blocks (chunk_id) VALUES ('{late}')""")
 
-        result = await R.execute(conn, RELEASE, disk_free_bytes=1 << 40, batch_size=1,
-                                 progress=lambda line: None, after_batch=add_table)
-        assert result.newly_kept == 1
-        assert await conn.fetchval("SELECT chunk_id::text FROM study_blocks") == late
-    finally:
-        await conn.close()
+    result = await R.execute(conn, RELEASE, disk_free_bytes=1 << 40, batch_size=1,
+                             progress=lambda line: None, after_batch=add_table)
+    assert result.newly_kept == 1
+    assert await conn.fetchval("SELECT chunk_id::text FROM study_blocks") == late
 
 
-async def test_a_user_row_inserted_during_a_batch_waits_and_then_fails(db):
+async def test_a_user_row_inserted_during_a_batch_waits_and_then_fails(db, conn):
     """While a batch holds its rows, a new user row pointing at one waits for the commit,
     then fails on its foreign key: it can never be cascaded away unseen."""
-    conn = await _conn(db)
     other = await _conn(db)
     try:
         target = (await R.read_plan(conn, RELEASE)).passages[0]
@@ -454,7 +411,6 @@ async def test_a_user_row_inserted_during_a_batch_waits_and_then_fails(db):
             await insert
     finally:
         await other.close()
-        await conn.close()
 
 
 # --------------------------------------------------------------------------- Qdrant
@@ -470,9 +426,8 @@ async def _qdrant(alias_on: str = "chunks-rel-old") -> AsyncQdrantClient:
     return q
 
 
-async def test_the_old_collection_is_deleted_only_when_named_and_unused(db):
+async def test_the_old_collection_is_deleted_only_when_named_and_unused(conn):
     q = await _qdrant()
-    conn = await _conn(db)
     try:
         old = await R.old_collection(conn, q, RELEASE, "live")
         assert (old.name, old.points, old.problems) == ("old-points", 1, [])
@@ -487,30 +442,26 @@ async def test_the_old_collection_is_deleted_only_when_named_and_unused(db):
         assert await R.drop_old_collection(conn, q, RELEASE, "live", "old-points") == (
             "old-points", False)
     finally:
-        await conn.close()
         await q.close()
 
 
-async def test_the_old_collection_can_go_early_by_decision(db):
+async def test_the_old_collection_can_go_early_by_decision(db, conn):
     cluster, name = db
     cluster.psql(name, f"UPDATE corpus_publishes SET applied_at = now() - interval '1 day' "
                        f"WHERE id = '{RELEASE}'")
     q = await _qdrant()
-    conn = await _conn(db)
     try:
         with pytest.raises(R.RetentionRefused, match="rollback window"):
             await R.drop_old_collection(conn, q, RELEASE, "live", "old-points")
         assert await R.drop_old_collection(conn, q, RELEASE, "live", "old-points",
                                            EARLY) == ("old-points", True)
     finally:
-        await conn.close()
         await q.close()
 
 
-async def test_the_old_collection_stays_while_the_alias_or_a_publish_uses_it(db):
+async def test_the_old_collection_stays_while_the_alias_or_a_publish_uses_it(db, conn):
     cluster, name = db
     q = await _qdrant(alias_on="old-points")
-    conn = await _conn(db)
     try:
         old = await R.old_collection(conn, q, RELEASE, "live")
         assert "alias 'live' points at 'old-points'" in old.problems
@@ -520,7 +471,6 @@ async def test_the_old_collection_stays_while_the_alias_or_a_publish_uses_it(db)
             await R.drop_old_collection(conn, q, RELEASE, "live", "old-points")
         assert await q.collection_exists("old-points")
     finally:
-        await conn.close()
         await q.close()
 
 
@@ -539,7 +489,7 @@ def _earlier_publish(cluster, name, applied_days_ago: int, release: str = "rel-e
                                    now() - interval '{applied_days_ago} days'{values})""")
 
 
-async def test_the_collection_a_publish_replaced_goes_when_its_window_closes_early(db):
+async def test_the_collection_a_publish_replaced_goes_when_its_window_closes_early(db, conn):
     """4.4 after the republish (22 Nov 2026): the old collection is the earlier publish's
     own, and that publish is inside its own window, but it cannot be rolled back while
     this one stands; closing this one's window by decision lets the collection go."""
@@ -548,7 +498,6 @@ async def test_the_collection_a_publish_replaced_goes_when_its_window_closes_ear
                        f"WHERE id = '{RELEASE}'")
     _earlier_publish(cluster, name, applied_days_ago=2)
     q = await _qdrant()
-    conn = await _conn(db)
     try:
         # While this one's window is open, the earlier one's still counts.
         old = await R.old_collection(conn, q, RELEASE, "live")
@@ -560,7 +509,6 @@ async def test_the_collection_a_publish_replaced_goes_when_its_window_closes_ear
         assert await R.drop_old_collection(conn, q, RELEASE, "live", "old-points",
                                            EARLY) == ("old-points", True)
     finally:
-        await conn.close()
         await q.close()
 
 
@@ -568,12 +516,11 @@ async def test_the_collection_a_publish_replaced_goes_when_its_window_closes_ear
     ({}, "is the collection of publish 'rel-later'"),
     ({"rolled_back_at": "now()"}, "is the collection of publish 'rel-later'"),
 ])
-async def test_a_later_or_rolled_back_owner_still_keeps_the_collection(db, cols, reason):
+async def test_a_later_or_rolled_back_owner_still_keeps_the_collection(db, conn, cols, reason):
     cluster, name = db
     # Applied after RELEASE (RELEASE was applied 15 days ago).
     _earlier_publish(cluster, name, applied_days_ago=1, release="rel-later", **cols)
     q = await _qdrant()
-    conn = await _conn(db)
     try:
         old = await R.old_collection(conn, q, RELEASE, "live", EARLY)
         assert any(reason in p for p in old.problems), old.problems
@@ -581,19 +528,14 @@ async def test_a_later_or_rolled_back_owner_still_keeps_the_collection(db, cols,
             await R.drop_old_collection(conn, q, RELEASE, "live", "old-points", EARLY)
         assert await q.collection_exists("old-points")
     finally:
-        await conn.close()
         await q.close()
 
 
-async def test_a_later_publishs_open_window_still_refuses(db):
+async def test_a_later_publishs_open_window_still_refuses(db, conn):
     cluster, name = db
     cluster.psql(name, "INSERT INTO corpus_publishes (id, collections, qdrant_collection, "
                        "staged_at, applied_at, alias_switched_at, cleaned_up_at) VALUES "
                        "('rel-next', ARRAY['medieval'], 'chunks-rel-next', now(), now(), "
                        "now(), now())")
-    conn = await _conn(db)
-    try:
-        assert any("'rel-next' is inside its own rollback window" in p
-                   for p in await R.refusals(conn, RELEASE, EARLY))
-    finally:
-        await conn.close()
+    assert any("'rel-next' is inside its own rollback window" in p
+               for p in await R.refusals(conn, RELEASE, EARLY))

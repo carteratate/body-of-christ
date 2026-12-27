@@ -23,12 +23,11 @@ passage with nothing to say (a psalm) is told apart from one not yet migrated.
 """
 from __future__ import annotations
 
-import json
 from typing import Any
 
 from app.models.corpus import (CardCaution, CardLink, DocumentFacts, OverviewNote,
                                PassageCard)
-from app.rag.constants import CURIA_GENRES, CURIA_ISSUERS
+from app.rag.constants import CURIA_GENRES, CURIA_ISSUERS, PAPAL_GENRES
 
 CARD_VERSION = 1
 CAUTION_KINDS = ("incomplete", "wording", "authorship", "authority")
@@ -45,17 +44,6 @@ _LANGUAGE_NAMES = {
     "de": "German", "es": "Spanish", "pt": "Portuguese", "syr": "Syriac",
 }
 _FORMS = {"bull": "a bull", "brief": "a brief"}
-
-
-def _json(value: Any) -> Any:
-    """A jsonb value as Python: the API's pool decodes jsonb itself (`app/db.py`), a bare
-    connection hands back text."""
-    if isinstance(value, str):
-        try:
-            return json.loads(value)
-        except ValueError:
-            return None
-    return value
 
 
 def _text(value: Any) -> str | None:
@@ -75,7 +63,6 @@ def card_version(value: Any) -> int | None:
 def entries(value: Any) -> list[dict]:
     """The well-formed `metadata.card_notes` entries, in stored order. A malformed one is
     skipped rather than failing the passage; the build's check refuses it first."""
-    value = _json(value)
     if not isinstance(value, list):
         return []
     out = []
@@ -101,7 +88,6 @@ def overview_notes(metadata: Any) -> list[OverviewNote] | None:
     shows: its own entries, whatever their place, since a note on every card is also
     true of the document. Works' entries stay on their works' passages. None for a
     document from before 4.4, whose overview shows its facts as before."""
-    metadata = _json(metadata)
     if not isinstance(metadata, dict) or card_version(metadata.get("card_version")) is None:
         return None
     return [OverviewNote(kind=e["kind"], text=e["text"])
@@ -114,16 +100,11 @@ def language_name(code: str | None) -> str | None:
     return _LANGUAGE_NAMES.get(code, code)
 
 
-# A papal document's kind (1.3b's genres). A Father's writer genre (treatise, letter) is
-# not shown on the card, as the approved design shows none.
-PAPAL_GENRES = ("encyclical", "apostolic-exhortation", "apostolic-letter",
-                "apostolic-constitution", "motu-proprio", "letter")
-
-
 def _kind(facts: DocumentFacts) -> str | None:
-    """The genre a card names: a papal kind, or a Roman Curia document's own kind
-    ("Instruction", 5.3a), which only an office of the Curia issues; `commentary` is also
-    a writer's genre, which no card shows."""
+    """The genre a card names: a papal kind (1.3b's genres), or a Roman Curia document's
+    own kind ("Instruction", 5.3a), which only an office of the Curia issues. A Father's
+    writer genre (treatise, letter, `commentary`) is not shown on the card, as the
+    approved design shows none."""
     if facts.genre in PAPAL_GENRES:
         return facts.genre
     if facts.issuer in CURIA_ISSUERS and facts.genre in CURIA_GENRES:

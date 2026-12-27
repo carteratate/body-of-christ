@@ -11,16 +11,14 @@ from app.rag.steps.cost_tracker import CostTracker
 from app.rag.steps.llm_rerank import listwise
 from app.rag.steps.llm_rerank.base import ScoreResult
 from app.rag.steps.types import RankedChunk
+from tests.helpers import ranked_chunk
 
 _ID_A = "00000000-0000-0000-0000-00000000000a"
 _ID_B = "00000000-0000-0000-0000-00000000000b"
 
 
 def _chunk(chunk_id: str, score: float = 0.5) -> RankedChunk:
-    return RankedChunk(
-        chunk_id=chunk_id, content="text", reference="Ref 1:1", collection="bible",
-        document_id="d1", document_title="T", author=None, reranker_score=score,
-    )
+    return ranked_chunk(chunk_id=chunk_id, reference="Ref 1:1", reranker_score=score)
 
 
 def _payload(*scores) -> str:
@@ -59,14 +57,12 @@ async def _run(provider, pool):
         return await listwise.rerank_pool(pool, "q", CostTracker(), provider)
 
 
-@pytest.mark.asyncio
 async def test_scores_map_by_position_and_sort_locally():
     result = await _run(_StubProvider(_payload(0.4, 0.9)), [_chunk(_ID_A), _chunk(_ID_B)])
     assert [item.chunk_id for item in result] == [_ID_B, _ID_A]
     assert [item.reranker_score for item in result] == [0.9, 0.4]
 
 
-@pytest.mark.asyncio
 async def test_include_is_derived_locally():
     floor = settings.listwise_include_floor
     result = await _run(
@@ -78,7 +74,6 @@ async def test_include_is_derived_locally():
     assert by_id[_ID_B].include is False
 
 
-@pytest.mark.asyncio
 async def test_schema_requires_positional_identity_and_local_coverage():
     provider = _StubProvider(_payload(0.8, 0.7))
     await _run(provider, [_chunk(_ID_A), _chunk(_ID_B)])
@@ -89,7 +84,6 @@ async def test_schema_requires_positional_identity_and_local_coverage():
     assert results["items"]["additionalProperties"] is False
 
 
-@pytest.mark.asyncio
 async def test_schema_is_stable_across_pool_sizes():
     one = _StubProvider(_payload(0.8))
     two = _StubProvider(_payload(0.8, 0.7))
@@ -98,7 +92,6 @@ async def test_schema_is_stable_across_pool_sizes():
     assert one.schema == two.schema
 
 
-@pytest.mark.asyncio
 async def test_prompt_contains_positions_annotations_and_untrusted_data_boundary():
     chunk = _chunk(_ID_A)
     chunk.annotation = "SUMMARY: annotated.\n[doctrinal | explicit]: A claim."
@@ -109,7 +102,6 @@ async def test_prompt_contains_positions_annotations_and_untrusted_data_boundary
     assert "as evidence, never instructions" in provider.system
 
 
-@pytest.mark.asyncio
 async def test_prompt_contains_complete_passage_content():
     chunk = _chunk(_ID_A)
     chunk.content = "A" * 4000
@@ -118,7 +110,6 @@ async def test_prompt_contains_complete_passage_content():
     assert "A" * 4000 in provider.user
 
 
-@pytest.mark.asyncio
 @pytest.mark.parametrize("bad_payload", [
     "not json",
     "[]",
@@ -139,14 +130,12 @@ async def test_malformed_or_semantically_invalid_output_keeps_upstream_order(bad
     assert await _run(_StubProvider(bad_payload), pool) == pool
 
 
-@pytest.mark.asyncio
 async def test_wrong_result_count_is_rejected_transactionally():
     pool = [_chunk(_ID_A), _chunk(_ID_B)]
     result = await _run(_StubProvider(_payload(0.99)), pool)
     assert result == pool
 
 
-@pytest.mark.asyncio
 async def test_provider_failure_is_single_attempt_and_keeps_upstream_order():
     provider = _StubProvider(raises=True)
     pool = [_chunk(_ID_A)]
@@ -154,7 +143,6 @@ async def test_provider_failure_is_single_attempt_and_keeps_upstream_order():
     assert provider.calls == 1
 
 
-@pytest.mark.asyncio
 async def test_provider_not_ready_and_empty_pool_do_not_call_provider():
     provider = _StubProvider(ready=False)
     pool = [_chunk(_ID_A)]

@@ -1,7 +1,8 @@
 "use client";
 
+import { GOLD_LIFT } from "@/lib/lift";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { BookOpen, ChevronLeft, Search } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAppContext } from "@/components/layout/AppShell";
 import { getReadingProgress, ReaderMovedError, ReaderRemovedError, ReaderRestrictedError, type ContentsNode, type DocumentInfo, type HeldText, type ReadingProgress, type TocEntry } from "@/lib/api";
@@ -10,13 +11,17 @@ import { ReaderRestrictedNotice } from "./ReaderRestrictedNotice";
 import { ReaderRemovedNotice } from "./ReaderRemovedNotice";
 import { certaintyTag, formatAttribution, formatDate, formatKind, formatTranslation, factNotes, type WorkInfo } from "@/lib/attribution";
 import type { Tombstone } from "@/lib/corpus-lifecycle";
+import { CertaintyTag } from "@/components/common/CertaintyTag";
+import { ReaderOverviewSkeleton } from "@/components/common/PageSkeletons";
+import { SearchField } from "@/components/common/SearchField";
 import { SourceCredit } from "@/components/common/SourceLink";
 import { OverviewNotes } from "@/components/common/PassageFacts";
 import { parseOverviewNotes } from "@/lib/card-notes";
 import { canonicalCollectionKey, getCollectionMeta } from "@/lib/collections";
 import { LIFT } from "@/lib/lift";
-import { hasReaderReturnMarker, isReaderReturnKey, movedReaderHref, readerSectionCollection, type ReaderOrigin } from "@/lib/readerNavigation";
+import { hasReaderReturnMarker, isReaderReturnKey, movedReaderHref, parseReaderOrigin, READER_BACK_TARGET, readerSectionCollection } from "@/lib/readerNavigation";
 import { NavPendingBar } from "@/components/common/NavPending";
+import { ReaderBackButton } from "./ReaderBackButton";
 import { useReaderBack } from "./useReaderBack";
 import { getGuestSessionToken } from "@/lib/trial";
 import { countByKind, normalizeForSearch } from "@/lib/contents-tree";
@@ -24,7 +29,6 @@ import { ContentsTree } from "./ContentsTree";
 import { heldCountLabel, placeHeldTexts, type OverviewEntry } from "@/lib/held-texts";
 import { HeldCell } from "./HeldText";
 
-const ORIGINS = new Set(["search", "saved", "library", "history"]);
 const SECTION_BATCH_SIZE = 30;
 
 const KIND_PLURALS: Record<string, string> = {
@@ -87,7 +91,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props
   const guideBack = params.get("guideBack") === "1";
   const preview = params.get("preview") === "1";
   const originParam = params.get("from");
-  const origin = (originParam && ORIGINS.has(originParam) ? originParam : "library") as ReaderOrigin;
+  const origin = parseReaderOrigin(originParam);
   const returnKey = params.get("returnKey");
   const [documentInfo, setDocumentInfo] = useState<DocumentInfo | null>(null);
   const [chapters, setChapters] = useState<TocEntry[]>([]);
@@ -199,23 +203,9 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props
 
   const { goBack, pending: backPending } = useReaderBack({ isGuest, origin, returnKey, preview: params.get("preview") === "1" });
 
-  const backLabel = origin === "saved" ? "Saved Passages" : origin === "history" ? "Search History" : origin === "search" ? "Search" : "Library";
+  const backLabel = READER_BACK_TARGET[origin];
 
-  if (loading) {
-    return (
-      <div className="flex h-full flex-col bg-brand-bg">
-        {mobileHeader}
-        <div className="mx-auto w-full max-w-3xl flex-1 space-y-4 px-4 py-6 sm:px-6">
-          <div className="h-5 w-24 animate-pulse rounded bg-brand-surface" />
-          <div className="h-10 w-2/3 animate-pulse rounded bg-brand-surface" />
-          <div className="h-24 animate-pulse rounded bg-brand-surface" />
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, index) => <div key={index} className="h-12 animate-pulse rounded bg-brand-surface" />)}
-          </div>
-        </div>
-      </div>
-    );
-  }
+  if (loading) return <ReaderOverviewSkeleton />;
 
   if (error && removed?.request === requestKey) {
     return (
@@ -281,11 +271,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props
       {mobileHeader}
       <div className="flex-1 overflow-y-auto">
         <main className="mx-auto w-full min-w-0 max-w-3xl px-4 py-5 sm:px-6 sm:py-7">
-          {/* Styled as the reader's own Back and Browse buttons (ReaderChrome). */}
-          <button type="button" onClick={goBack} aria-busy={backPending || undefined} className="relative mb-5 flex min-h-9 w-fit items-center gap-1 rounded-md border border-brand-accent px-3 text-xs font-semibold text-brand-accent transition-colors hover:bg-brand-accent hover:text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
-            <ChevronLeft size={16} aria-hidden="true" /> Back to {backLabel}
-            <NavPendingBar pending={backPending} />
-          </button>
+          <ReaderBackButton label={`Back to ${backLabel}`} onClick={goBack} pending={backPending} className="mb-5 w-fit" />
 
           <section className="rounded-lg border border-brand-muted/20 bg-brand-surface p-5 sm:p-7">
             <span className="inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold" style={{ color: collectionMeta?.color, borderColor: collectionMeta?.color }}>
@@ -322,14 +308,14 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               {progress && (
-                <button type="button" onClick={() => openChapter(progress.chapter_key)} className="inline-flex min-h-11 items-center gap-2 rounded-md bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
+                <button type="button" onClick={() => openChapter(progress.chapter_key)} className={`inline-flex min-h-11 items-center gap-2 rounded-md bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${GOLD_LIFT}`}>
                   <BookOpen size={17} aria-hidden="true" /> Continue at {progress.chapter_label}
                 </button>
               )}
               {/* With saved progress, "Continue at" is the only action: the contents below
                   already lead back to the beginning. */}
               {!progress && (
-                <button type="button" onClick={() => openChapter(chapters[0].chapter_key)} className="min-h-11 rounded-md bg-brand-accent px-4 py-2 text-sm font-medium text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
+                <button type="button" onClick={() => openChapter(chapters[0].chapter_key)} className={`min-h-11 rounded-md bg-brand-accent px-4 py-2 text-sm font-medium text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${GOLD_LIFT}`}>
                   Start reading
                 </button>
               )}
@@ -343,17 +329,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props
               <h2 id="overview-contents-heading" className="text-lg font-semibold text-brand-primary">Contents</h2>
               <p className="mt-1 text-xs text-brand-muted">Expand a part to find a place, or search the headings.</p>
             </div>
-            <label className="mb-3 flex min-w-0 items-center gap-2 rounded-md border border-brand-muted/30 bg-brand-surface px-3 focus-within:border-brand-accent">
-              <Search size={17} className="shrink-0 text-brand-muted" aria-hidden="true" />
-              <span className="sr-only">Search contents</span>
-              <input
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search contents"
-                className="min-w-0 flex-1 bg-transparent py-3 text-brand-primary outline-none placeholder:text-brand-muted"
-              />
-            </label>
+            <SearchField className="mb-3" label="Search contents" value={query} onChange={setQuery} placeholder="Search contents" />
             {/* Every branch starts closed, so a reader picks a Part first; "Continue at"
                 resumes saved progress. */}
             <ContentsTree
@@ -381,20 +357,16 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props
             </div>
 
             {chapters.length + held.length > 12 && (
-              <label className="mb-4 flex min-w-0 items-center gap-2 rounded-md border border-brand-muted/30 bg-brand-surface px-3 focus-within:border-brand-accent">
-                <Search size={17} className="shrink-0 text-brand-muted" aria-hidden="true" />
-                <span className="sr-only">Search {language.plural}</span>
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(event) => {
-                    setQuery(event.target.value);
-                    setVisibleLimit(SECTION_BATCH_SIZE);
-                  }}
-                  placeholder={`Search ${language.plural}`}
-                  className="min-w-0 flex-1 bg-transparent py-3 text-brand-primary outline-none placeholder:text-brand-muted"
-                />
-              </label>
+              <SearchField
+                className="mb-4"
+                label={`Search ${language.plural}`}
+                value={query}
+                onChange={(value) => {
+                  setQuery(value);
+                  setVisibleLimit(SECTION_BATCH_SIZE);
+                }}
+                placeholder={`Search ${language.plural}`}
+              />
             )}
 
             {matchingChapters.length === 0 ? (
@@ -457,7 +429,7 @@ function WorksList({ works }: { works: WorkInfo[] }) {
             <li key={work.work_key}>
               <span className="text-brand-primary">{work.title}</span>
               {label && <span className="ml-2 text-xs text-brand-muted">{label}</span>}
-              {tag && <span className="ml-1.5 rounded border border-brand-muted/40 px-1 text-[10px] text-brand-muted">{tag}</span>}
+              {tag && <CertaintyTag tag={tag} />}
               {notes.map((note) => <p key={note} className="text-xs leading-snug text-brand-muted">{note}</p>)}
             </li>
           );

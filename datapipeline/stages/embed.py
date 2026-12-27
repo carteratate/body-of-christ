@@ -44,7 +44,6 @@ def content_embedding_input(passages: list[Passage], idx: int, doc: Document) ->
 class EmbedDeps:
     cache: Cache
     embed_client: object
-    qdrant: object
     # All hooks are async callables so embed_chunk can await them directly —
     # this mirrors EnrichDeps.annotation_writer's convention (stages/enrich.py)
     # and avoids mixing sync callbacks with async upserts in embed_collection.
@@ -140,7 +139,7 @@ async def embed_collection(docs: list[Document], cache: Cache, embed_client, qdr
             points_selector=Filter(must=[FieldCondition(key="chunk_id", match=MatchValue(value=chunk_id))]),
             wait=True)
 
-    deps = EmbedDeps(cache=cache, embed_client=embed_client, qdrant=qdrant,
+    deps = EmbedDeps(cache=cache, embed_client=embed_client,
                      upsert_chunk_point=_stash_chunk,
                      upsert_points_named=_upsert_named,
                      delete_points_by_chunk=_delete_by_chunk)

@@ -1,0 +1,749 @@
+[
+ {
+  "kind": "group",
+  "level": 1,
+  "key": "introduction",
+  "paras": [
+   "INTRODUCTION",
+   "DEFINITION, SCOPE, OBJECT, SOURCES, METHODS, HISTORY, AND LITERATURE OF MORAL THEOLOGY"
+  ],
+  "show": [
+   "Introduction",
+   "Definition, Scope, Object, Sources, Methods, History, and Literature of Moral Theology"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "introduction/chapter-1",
+  "label": "Introduction, Chapter I: Definition and Scope of Moral Theology",
+  "short": "Introduction, Chapter I",
+  "paras": [
+   "CHAPTER I",
+   "DEFINITION AND SCOPE OF MORAL THEOLOGY"
+  ],
+  "show": [
+   "Chapter I",
+   "Definition and Scope of Moral Theology"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "introduction/chapter-2",
+  "label": "Introduction, Chapter II: Moral Theology in its Relation to Dogmatic Theology",
+  "short": "Introduction, Chapter II",
+  "paras": [
+   "CHAPTER II",
+   "MORAL THEOLOGY IN ITS RELATION TO DOGMATIC THEOLOGY"
+  ],
+  "show": [
+   "Chapter II",
+   "Moral Theology in its Relation to Dogmatic Theology"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "introduction/chapter-3",
+  "label": "Introduction, Chapter III: The Difference Between Catholic Moral Theology and Protestant Ethics",
+  "short": "Introduction, Chapter III",
+  "paras": [
+   "CHAPTER III",
+   "THE DIFFERENCE BETWEEN CATHOLIC MORAL THEOLOGY AND PROTESTANT ETHICS"
+  ],
+  "show": [
+   "Chapter III",
+   "The Difference Between Catholic Moral Theology and Protestant Ethics"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "introduction/chapter-4",
+  "label": "Introduction, Chapter IV: Moral Theology in its Relation to Moral Philosophy",
+  "short": "Introduction, Chapter IV",
+  "paras": [
+   "CHAPTER IV",
+   "MORAL THEOLOGY IN ITS RELATION TO MORAL PHILOSOPHY"
+  ],
+  "show": [
+   "Chapter IV",
+   "Moral Theology in its Relation to Moral Philosophy"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "introduction/chapter-5",
+  "label": "Introduction, Chapter V: The Object of Catholic Moral Theology",
+  "short": "Introduction, Chapter V",
+  "paras": [
+   "CHAPTER V",
+   "THE OBJECT OF CATHOLIC MORAL THEOLOGY"
+  ],
+  "show": [
+   "Chapter V",
+   "The Object of Catholic Moral Theology"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "introduction/chapter-6",
+  "label": "Introduction, Chapter VI: Individual vs. Social Ethics",
+  "short": "Introduction, Chapter VI",
+  "paras": [
+   "CHAPTER VI",
+   "INDIVIDUAL VS. SOCIAL ETHICS"
+  ],
+  "show": [
+   "Chapter VI",
+   "Individual vs. Social Ethics"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "introduction/chapter-7",
+  "label": "Introduction, Chapter VII: The Sources of Moral Theology",
+  "short": "Introduction, Chapter VII",
+  "paras": [
+   "CHAPTER VII",
+   "THE SOURCES OF MORAL THEOLOGY"
+  ],
+  "show": [
+   "Chapter VII",
+   "The Sources of Moral Theology"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "introduction/chapter-8",
+  "label": "Introduction, Chapter VIII: The Methods of Moral Theology",
+  "short": "Introduction, Chapter VIII",
+  "paras": [
+   "CHAPTER VIII",
+   "THE METHODS OF MORAL THEOLOGY"
+  ],
+  "show": [
+   "Chapter VIII",
+   "The Methods of Moral Theology"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "introduction/chapter-9",
+  "label": "Introduction, Chapter IX: History and Literature of Moral Theology",
+  "short": "Introduction, Chapter IX",
+  "paras": [
+   "CHAPTER IX",
+   "HISTORY AND LITERATURE OF MORAL THEOLOGY"
+  ],
+  "show": [
+   "Chapter IX",
+   "History and Literature of Moral Theology"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "introduction/chapter-9/section-1",
+  "label": "Introduction, Chapter IX, Section 1: The Patristic Period",
+  "short": "Introduction, Chapter IX, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE PATRISTIC PERIOD"
+  ],
+  "show": [
+   "Section 1",
+   "The Patristic Period"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "introduction/chapter-9/section-2",
+  "label": "Introduction, Chapter IX, Section 2: The Medieval or Scholastic Period",
+  "short": "Introduction, Chapter IX, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE MEDIEVAL OR SCHOLASTIC PERIOD"
+  ],
+  "show": [
+   "Section 2",
+   "The Medieval or Scholastic Period"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "introduction/chapter-9/section-3",
+  "label": "Introduction, Chapter IX, Section 3: The Modern Period",
+  "short": "Introduction, Chapter IX, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THE MODERN PERIOD"
+  ],
+  "show": [
+   "Section 3",
+   "The Modern Period"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "introduction/chapter-10",
+  "label": "Introduction, Chapter X: Division of Moral Theology",
+  "short": "Introduction, Chapter X",
+  "paras": [
+   "CHAPTER X",
+   "DIVISION OF MORAL THEOLOGY"
+  ],
+  "show": [
+   "Chapter X",
+   "Division of Moral Theology"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "key": "morality",
+  "paras": [
+   "MORALITY, ITS SUBJECT, NORM, AND OBJECT"
+  ],
+  "show": [
+   "Morality, Its Subject, Norm, and Object"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "morality/introduction",
+  "label": "Morality, Its Subject, Norm, and Object: Introduction",
+  "short": "Morality, Introduction",
+  "paras": [
+   "INTRODUCTION"
+  ],
+  "show": [
+   "Introduction"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "morality/chapter-1",
+  "paras": [
+   "CHAPTER I",
+   "THE SUBJECT OF MORALITY — MAN AS A RATIONAL CREATURE ENDOWED WITH FREE-WILL"
+  ],
+  "show": [
+   "Chapter I",
+   "The Subject of Morality — Man as a Rational Creature Endowed with Free-Will"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-1/section-1",
+  "label": "Morality, Chapter I, Section 1: Free-Will as the Subjective Condition of Morality",
+  "short": "Morality, Chapter I, Section 1",
+  "paras": [
+   "SECTION 1",
+   "FREE-WILL AS THE SUBJECTIVE CONDITION OF MORALITY"
+  ],
+  "show": [
+   "Section 1",
+   "Free-Will as the Subjective Condition of Morality"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-1/section-2",
+  "label": "Morality, Chapter I, Section 2: The Natural Limits of Free-Will",
+  "short": "Morality, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE NATURAL LIMITS OF FREE-WILL"
+  ],
+  "show": [
+   "Section 2",
+   "The Natural Limits of Free-Will"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-1/section-3",
+  "label": "Morality, Chapter I, Section 3: The Individual Determinants of Free-Will",
+  "short": "Morality, Chapter I, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THE INDIVIDUAL DETERMINANTS OF FREE-WILL"
+  ],
+  "show": [
+   "Section 3",
+   "The Individual Determinants of Free-Will"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-1/section-4",
+  "label": "Morality, Chapter I, Section 4: The Social Determinants of Free-Will",
+  "short": "Morality, Chapter I, Section 4",
+  "paras": [
+   "SECTION 4",
+   "THE SOCIAL DETERMINANTS OF FREE-WILL"
+  ],
+  "show": [
+   "Section 4",
+   "The Social Determinants of Free-Will"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-1/section-5",
+  "label": "Morality, Chapter I, Section 5: Voluntary Acts",
+  "short": "Morality, Chapter I, Section 5",
+  "paras": [
+   "SECTION 5",
+   "VOLUNTARY ACTS"
+  ],
+  "show": [
+   "Section 5",
+   "Voluntary Acts"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-1/section-6",
+  "label": "Morality, Chapter I, Section 6: The Development of Free-Will",
+  "short": "Morality, Chapter I, Section 6",
+  "paras": [
+   "SECTION 6",
+   "THE DEVELOPMENT OF FREE-WILL"
+  ],
+  "show": [
+   "Section 6",
+   "The Development of Free-Will"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-1/section-7",
+  "label": "Morality, Chapter I, Section 7: Obstacles to Voluntary Action",
+  "short": "Morality, Chapter I, Section 7",
+  "paras": [
+   "SECTION 7",
+   "OBSTACLES TO VOLUNTARY ACTION"
+  ],
+  "show": [
+   "Section 7",
+   "Obstacles to Voluntary Action"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "morality/chapter-2",
+  "paras": [
+   "CHAPTER II",
+   "THE OBJECTIVE NORM OF MORALITY — LAW, DIVINE AND HUMAN"
+  ],
+  "show": [
+   "Chapter II",
+   "The Objective Norm of Morality — Law, Divine and Human"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-2/section-1",
+  "label": "Morality, Chapter II, Section 1: The Concept of Law",
+  "short": "Morality, Chapter II, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE CONCEPT OF LAW"
+  ],
+  "show": [
+   "Section 1",
+   "The Concept of Law"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-2/section-2",
+  "label": "Morality, Chapter II, Section 2: The Moral Law of Nature",
+  "short": "Morality, Chapter II, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE MORAL LAW OF NATURE"
+  ],
+  "show": [
+   "Section 2",
+   "The Moral Law of Nature"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-2/section-3",
+  "label": "Morality, Chapter II, Section 3: Binding Force of the Natural Law",
+  "short": "Morality, Chapter II, Section 3",
+  "paras": [
+   "SECTION 3",
+   "BINDING FORCE OF THE NATURAL LAW"
+  ],
+  "show": [
+   "Section 3",
+   "Binding Force of the Natural Law"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-2/section-4",
+  "label": "Morality, Chapter II, Section 4: The Positive Divine Law",
+  "short": "Morality, Chapter II, Section 4",
+  "paras": [
+   "SECTION 4",
+   "THE POSITIVE DIVINE LAW"
+  ],
+  "show": [
+   "Section 4",
+   "The Positive Divine Law"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-2/section-5",
+  "label": "Morality, Chapter II, Section 5: The Moral Law of the New Testament",
+  "short": "Morality, Chapter II, Section 5",
+  "paras": [
+   "SECTION 5",
+   "THE MORAL LAW OF THE NEW TESTAMENT"
+  ],
+  "show": [
+   "Section 5",
+   "The Moral Law of the New Testament"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-2/section-6",
+  "label": "Morality, Chapter II, Section 6: Human Law",
+  "short": "Morality, Chapter II, Section 6",
+  "paras": [
+   "SECTION 6",
+   "HUMAN LAW"
+  ],
+  "show": [
+   "Section 6",
+   "Human Law"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-2/section-7",
+  "label": "Morality, Chapter II, Section 7: The Properties of Human Law",
+  "short": "Morality, Chapter II, Section 7",
+  "paras": [
+   "SECTION 7",
+   "THE PROPERTIES OF HUMAN LAW"
+  ],
+  "show": [
+   "Section 7",
+   "The Properties of Human Law"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-2/section-8",
+  "label": "Morality, Chapter II, Section 8: The Obligation of Law",
+  "short": "Morality, Chapter II, Section 8",
+  "paras": [
+   "SECTION 8",
+   "THE OBLIGATION OF LAW"
+  ],
+  "show": [
+   "Section 8",
+   "The Obligation of Law"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-2/section-9",
+  "label": "Morality, Chapter II, Section 9: The Subjects of Human Law",
+  "short": "Morality, Chapter II, Section 9",
+  "paras": [
+   "SECTION 9",
+   "THE SUBJECTS OF HUMAN LAW"
+  ],
+  "show": [
+   "Section 9",
+   "The Subjects of Human Law"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-2/section-10",
+  "label": "Morality, Chapter II, Section 10: Interpretation of the Law",
+  "short": "Morality, Chapter II, Section 10",
+  "paras": [
+   "SECTION 10",
+   "INTERPRETATION OF THE LAW"
+  ],
+  "show": [
+   "Section 10",
+   "Interpretation of the Law"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-2/section-11",
+  "label": "Morality, Chapter II, Section 11: The Cessation of Law",
+  "short": "Morality, Chapter II, Section 11",
+  "paras": [
+   "SECTION 11",
+   "THE CESSATION OF LAW"
+  ],
+  "show": [
+   "Section 11",
+   "The Cessation of Law"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "morality/chapter-3",
+  "paras": [
+   "CHAPTER III",
+   "THE SUBJECTIVE NORM OF MORALITY — CONSCIENCE"
+  ],
+  "show": [
+   "Chapter III",
+   "The Subjective Norm of Morality — Conscience"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-3/section-1",
+  "label": "Morality, Chapter III, Section 1: The Existence of Conscience",
+  "short": "Morality, Chapter III, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE EXISTENCE OF CONSCIENCE"
+  ],
+  "show": [
+   "Section 1",
+   "The Existence of Conscience"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-3/section-2",
+  "label": "Morality, Chapter III, Section 2: The Nature of Conscience",
+  "short": "Morality, Chapter III, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE NATURE OF CONSCIENCE"
+  ],
+  "show": [
+   "Section 2",
+   "The Nature of Conscience"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-3/section-3",
+  "label": "Morality, Chapter III, Section 3: Requisites of a Normal Conscience",
+  "short": "Morality, Chapter III, Section 3",
+  "paras": [
+   "SECTION 3",
+   "REQUISITES OF A NORMAL CONSCIENCE"
+  ],
+  "show": [
+   "Section 3",
+   "Requisites of a Normal Conscience"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-3/section-4",
+  "label": "Morality, Chapter III, Section 4: A Scrupulous Conscience",
+  "short": "Morality, Chapter III, Section 4",
+  "paras": [
+   "SECTION 4",
+   "A SCRUPULOUS CONSCIENCE"
+  ],
+  "show": [
+   "Section 4",
+   "A Scrupulous Conscience"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "morality/chapter-4",
+  "paras": [
+   "CHAPTER IV",
+   "THE SUBJECTIVE-OBJECTIVE NORM OF MORALITY — DUTY"
+  ],
+  "show": [
+   "Chapter IV",
+   "The Subjective-Objective Norm of Morality — Duty"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-4/section-1",
+  "label": "Morality, Chapter IV, Section 1: Duty and its Motives",
+  "short": "Morality, Chapter IV, Section 1",
+  "paras": [
+   "SECTION 1",
+   "DUTY AND ITS MOTIVES"
+  ],
+  "show": [
+   "Section 1",
+   "Duty and its Motives"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-4/section-2",
+  "label": "Morality, Chapter IV, Section 2: Conflict of Duties",
+  "short": "Morality, Chapter IV, Section 2",
+  "paras": [
+   "SECTION 2",
+   "CONFLICT OF DUTIES"
+  ],
+  "show": [
+   "Section 2",
+   "Conflict of Duties"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-4/section-3",
+  "label": "Morality, Chapter IV, Section 3: Probabilism and Other Systems of Morals",
+  "short": "Morality, Chapter IV, Section 3",
+  "paras": [
+   "SECTION 3",
+   "PROBABILISM AND OTHER SYSTEMS OF MORALS"
+  ],
+  "show": [
+   "Section 3",
+   "Probabilism and Other Systems of Morals"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-4/section-4",
+  "label": "Morality, Chapter IV, Section 4: The Evangelical Counsels",
+  "short": "Morality, Chapter IV, Section 4",
+  "paras": [
+   "SECTION 4",
+   "THE EVANGELICAL COUNSELS"
+  ],
+  "show": [
+   "Section 4",
+   "The Evangelical Counsels"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "morality/chapter-5",
+  "paras": [
+   "CHAPTER V",
+   "THE OBJECT OF MORALITY — HUMAN ACTS"
+  ],
+  "show": [
+   "Chapter V",
+   "The Object of Morality — Human Acts"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-5/section-1",
+  "label": "Morality, Chapter V, Section 1: Human Acts Defined",
+  "short": "Morality, Chapter V, Section 1",
+  "paras": [
+   "SECTION 1",
+   "HUMAN ACTS DEFINED"
+  ],
+  "show": [
+   "Section 1",
+   "Human Acts Defined"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-5/section-2",
+  "label": "Morality, Chapter V, Section 2: Imputability of Human Acts",
+  "short": "Morality, Chapter V, Section 2",
+  "paras": [
+   "SECTION 2",
+   "IMPUTABILITY OF HUMAN ACTS"
+  ],
+  "show": [
+   "Section 2",
+   "Imputability of Human Acts"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-5/section-3",
+  "label": "Morality, Chapter V, Section 3: Morality of Human Acts",
+  "short": "Morality, Chapter V, Section 3",
+  "paras": [
+   "SECTION 3",
+   "MORALITY OF HUMAN ACTS"
+  ],
+  "show": [
+   "Section 3",
+   "Morality of Human Acts"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "morality/chapter-5/section-4",
+  "label": "Morality, Chapter V, Section 4: Moral Habits",
+  "short": "Morality, Chapter V, Section 4",
+  "paras": [
+   "SECTION 4",
+   "MORAL HABITS"
+  ],
+  "show": [
+   "Section 4",
+   "Moral Habits"
+  ]
+ }
+]

@@ -1,11 +1,6 @@
-import os
-import sys
+import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
-import pytest  # noqa: E402
-
-from ingest.scripture_notes import scripture_reference  # noqa: E402
+from ingest.scripture_notes import scripture_reference
 
 
 @pytest.mark.parametrize("note, ref", [

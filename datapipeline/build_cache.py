@@ -164,11 +164,8 @@ class _DigestMemo:
             row = self._table(shard).get(path)
             if row and row[0] == stamp:
                 return row[1]
-        h = hashlib.sha256()
         with open(path, "rb") as f:
-            for block in iter(lambda: f.read(1 << 20), b""):
-                h.update(block)
-        value = h.hexdigest()
+            value = hashlib.file_digest(f, "sha256").hexdigest()
         if time.time_ns() - max(st.st_mtime_ns, st.st_ctime_ns) > _RECENT_NS:
             with self._lock:
                 self._table(shard)[path] = [stamp, value]
@@ -186,10 +183,9 @@ class _DigestMemo:
 _digests = _DigestMemo()
 
 
-def _tree_digest(root: Path, skip_dirs: Iterable[str] = ()) -> str:
+def _tree_digest(root: Path) -> str:
     """Digest of every file under `root`: relative paths, in order, and their contents.
     A missing root has its own digest, so creating it changes the key."""
-    skip = set(skip_dirs)
     h = hashlib.sha256()
     if root.is_file():
         h.update(b"file\0" + _digests.digest(str(root.resolve())).encode())
@@ -198,7 +194,7 @@ def _tree_digest(root: Path, skip_dirs: Iterable[str] = ()) -> str:
         return hashlib.sha256(b"missing\0" + str(root).encode()).hexdigest()
     real = os.path.realpath(root)
     for dirpath, dirnames, filenames in os.walk(real, followlinks=True):
-        dirnames[:] = sorted(d for d in dirnames if d not in skip)
+        dirnames.sort()
         for name in sorted(filenames):
             path = os.path.join(dirpath, name)
             rel = os.path.relpath(path, real)
@@ -566,15 +562,7 @@ def _canonical(value: Any) -> Any:
 
 
 def _path_source_dirs(value: Any) -> set[str]:
-    if isinstance(value, os.PathLike):
-        value = os.fspath(value)
-    if isinstance(value, str) and os.path.exists(value):
-        return _source_dirs_in_path(value)
-    if isinstance(value, (list, tuple, set, frozenset)):
-        return set().union(*(_path_source_dirs(v) for v in value)) if value else set()
-    if isinstance(value, dict):
-        return set().union(*(_path_source_dirs(v) for v in value.values())) if value else set()
-    return set()
+    return set().union(*(_source_dirs_in_path(p) for p in _path_args(value)))
 
 
 # --------------------------------------------------------------------------- the registry

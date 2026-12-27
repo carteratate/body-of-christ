@@ -3,7 +3,7 @@ aliases for it (docs/production-logs-review.md, item 4)."""
 import pytest
 from pydantic import ValidationError
 
-from app.models.preferences import GuestDraftPreferences, PreferencesResponse, PreferencesUpdate
+from app.models.preferences import PreferencesResponse, PreferencesUpdate, PreferenceValues
 from app.models.search import SearchFilters
 from app.translations import BIBLE_TRANSLATION, canonical_translation
 
@@ -34,13 +34,13 @@ def test_a_search_without_a_translation_names_web_c():
     assert SearchFilters(collections=["bible"]).translation == BIBLE_TRANSLATION
 
 
-@pytest.mark.parametrize("model", [PreferencesUpdate, GuestDraftPreferences])
+@pytest.mark.parametrize("model", [PreferencesUpdate, PreferenceValues])
 def test_a_preference_write_with_an_old_value_is_read_as_web_c(model):
     fields = {"default_collections": ["bible"], "default_quota": 3, "last_standard_quota": 3}
     assert model(preferred_translation="CPDV", **fields).preferred_translation == "WEB-C"
 
 
-@pytest.mark.parametrize("model", [PreferencesUpdate, GuestDraftPreferences])
+@pytest.mark.parametrize("model", [PreferencesUpdate, PreferenceValues])
 def test_a_preference_write_with_an_unknown_value_is_refused(model):
     fields = {"default_collections": ["bible"], "default_quota": 3, "last_standard_quota": 3}
     with pytest.raises(ValidationError):

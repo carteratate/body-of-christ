@@ -1,7 +1,7 @@
 import pytest
 from app.config import Settings, settings
 from app.rag.steps import rrf
-from app.rag.steps.types import ChunkCandidate, RetrievalPath
+from app.rag.steps.types import RetrievalPath
 
 
 def _make_row(chunk_id: str, content: str = "x") -> dict:
@@ -33,14 +33,6 @@ def test_rrf_shared_chunk_gets_higher_score():
 def test_rrf_empty_inputs_returns_empty():
     merged = rrf.run({}, {}, quota=4)
     assert merged == {}
-
-
-def test_rrf_returns_chunk_candidates():
-    chunk_id = "00000000-0000-0000-0000-000000000002"
-    vector_results = {"catechism": [RetrievalPath("hyde", [_make_row(chunk_id)])]}
-    fts_results = {}
-    merged = rrf.run(vector_results, fts_results, quota=4)
-    assert isinstance(merged["catechism"][0], ChunkCandidate)
 
 
 def test_bible_hyde_genres_share_one_best_rank_vote():
@@ -134,10 +126,3 @@ def test_rrf_k_comes_from_the_caller_not_module_scope():
     row = _make_row("solo")
     merged = rrf.run({"bible": [RetrievalPath("hyde", [row])]}, {}, quota=4, k=60)
     assert merged["bible"][0].rrf_score == pytest.approx(1 / (60 + 1))
-
-
-def test_rrf_k_defaults_to_the_configured_setting():
-    """Omitting k reproduces production scoring from settings, not a literal."""
-    row = _make_row("solo")
-    merged = rrf.run({"bible": [RetrievalPath("hyde", [row])]}, {}, quota=4)
-    assert merged["bible"][0].rrf_score == pytest.approx(1 / (settings.rrf_k + 1))

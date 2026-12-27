@@ -9,35 +9,27 @@ The acceptance checks are docs/corpus-cleanup/P4-P5-republish-expand.md, item 5.
 """
 from __future__ import annotations
 
-import contextlib
 import json
 import uuid
 from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
-import asyncpg
 import pytest
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
-from qdrant_client import AsyncQdrantClient
 from qdrant_client.models import (
-    Distance, FieldCondition, Filter, MatchValue, PointStruct, VectorParams,
+    FieldCondition, Filter, MatchValue,
 )
 
 from app import corpus_schema
-from app.config import settings
-from app.db import _init_connection
-from app.deps.auth import get_current_user
-from app.models.auth import AuthUser
-from app.rag import constants, qdrant_client
+from app.rag import constants
 from app.rag.collection_scope import CollectionScope
 from app.rag.pipeline import _saved_search_filters
 from app.rag.search_plan import SearchPlan, SearchPlanError, resolve_search_plan
-from app.rag.steps import retrieve_fts, retrieve_vector
-from tests.pg_cluster import local_cluster
-from tests.test_corpus_facts_migration import (
-    EARLIER, PRODUCTION_SCHEMA, SCHEMA_MIGRATION, VALIDATE_MIGRATION,
+from app.rag.steps import retrieve_fts
+from tests.fake_pool import mock_pool
+from tests.helpers import (
+    keyword_document_ids, memory_qdrant, route_client, vector_document_ids,
 )
+from tests.test_corpus_facts_migration import corpus_cluster
 from tests.test_retrieve_fts_sql import ALL
 
 REPO = Path(__file__).resolve().parents[3]
@@ -222,20 +214,13 @@ def test_a_plan_cannot_carry_a_scope_outside_its_collections():
 
 # --- Routes ------------------------------------------------------------------------
 
-def _client(router) -> TestClient:
-    app = FastAPI()
-    app.include_router(router, prefix="/v1")
-    app.dependency_overrides[get_current_user] = lambda: AuthUser(user_id="u", email=None)
-    return TestClient(app)
-
-
 def test_an_invalid_genre_is_a_422_with_its_code(caplog):
     from app.routes.search import router
 
     body = {"query": "grace", "quota": 4, "filters": {
         "collections": ["papal"], "scopes": {"papal": {"genres": ["nope"]}}}}
     with caplog.at_level("INFO", "app.routes.search"):
-        response = _client(router).post("/v1/search", json=body)
+        response = route_client(router).post("/v1/search", json=body)
     assert response.status_code == 422
     assert response.json()["detail"]["code"] == "invalid_genre"
     assert "search refused: code=invalid_genre" in caplog.text
@@ -248,7 +233,7 @@ def test_an_invalid_issuer_is_a_422_with_its_code_for_guests(caplog):
     body = {"query": "grace", "quota": 4, "session_token": "x" * 40, "filters": {
         "collections": ["papal"], "scopes": {"papal": {"issuers": ["nope"]}}}}
     with caplog.at_level("INFO", "app.routes.guest_search"):
-        response = _client(router).post("/v1/search/guest", json=body)
+        response = route_client(router).post("/v1/search/guest", json=body)
     assert response.status_code == 422
     assert response.json()["detail"]["code"] == "invalid_issuer"
     assert "guest search refused: code=invalid_issuer" in caplog.text
@@ -259,7 +244,7 @@ def test_the_older_codes_keep_their_plain_detail():
     from app.routes.search import router
 
     body = {"query": "grace", "quota": 10, "filters": {"collections": ["bible", "summa"]}}
-    response = _client(router).post("/v1/search", json=body)
+    response = route_client(router).post("/v1/search", json=body)
     assert response.status_code == 422
     assert response.json()["detail"] == "Quota 10 requires exactly one collection."
 
@@ -275,7 +260,7 @@ def test_a_restore_returns_the_stored_selection():
                                   "result_count": 0}
     pool.fetch.return_value = []
     with patch("app.routes.search.get_pool", return_value=pool):
-        body = _client(router).get(f"/v1/searches/{search_id}/results").json()
+        body = route_client(router).get(f"/v1/searches/{search_id}/results").json()
     assert body["filters"]["scopes"] == ONLY_ENCYCLICAL
 
 
@@ -283,23 +268,7 @@ async def test_the_guest_trial_saves_the_selection():
     from app.routes import guest_search
 
     conn = AsyncMock()
-    conn.transaction = lambda: contextlib.nullcontext()
-
-    @contextlib.asynccontextmanager
-    async def acquire():
-        yield conn
-
-    pool = AsyncMock()
-    pool.acquire = acquire
-
-    class _Tx:
-        async def __aenter__(self):
-            return None
-
-        async def __aexit__(self, *exc):
-            return False
-
-    conn.transaction = lambda: _Tx()
+    pool = mock_pool(conn)
     with patch("app.routes.guest_search.get_pool", return_value=pool):
         await guest_search._persist_guest_results(
             uuid.uuid4(), "grace", ["papal"], "CPDV", 4, [], {},
@@ -328,30 +297,9 @@ SEED = f"""
 
 @pytest.fixture(scope="module")
 def cluster():
-    with local_cluster("tc-collection-scope-") as running:
-        running.sql(PRODUCTION_SCHEMA)
-        running.migrate(*EARLIER, SCHEMA_MIGRATION.name, VALIDATE_MIGRATION.name,
-                        "0046_collection_keys.sql", "0048_drop_legacy_collection_keys.sql")
-        running.sql(SEED)
+    with corpus_cluster("tc-collection-scope-", SEED, migrations=(
+            "0046_collection_keys.sql", "0048_drop_legacy_collection_keys.sql")) as running:
         yield running
-
-
-async def _keyword(cluster, scope: CollectionScope | None, mode: str,
-                   question: str) -> set[str]:
-    pool = await asyncpg.create_pool(
-        host=str(cluster.socket), user="postgres", database="postgres",
-        min_size=1, max_size=2, statement_cache_size=0, init=_init_connection,
-    )
-    try:
-        with patch("app.rag.steps.retrieve_fts.get_pool", return_value=pool), \
-             patch("app.corpus_schema.get_pool", return_value=pool):
-            found = await retrieve_fts.run(
-                question, ["papal"], 4, k=10, mode=mode,
-                scopes={"papal": scope} if scope else None,
-            )
-    finally:
-        await pool.close()
-    return {row["document_id"] for row in found.get("papal", [])}
 
 
 @pytest.mark.real_corpus_schema
@@ -364,7 +312,7 @@ async def _keyword(cluster, scope: CollectionScope | None, mode: str,
 async def test_keyword_search_keeps_a_document_without_genre_under_every_selection(
         cluster, mode, question):
     async def found(scope):
-        return await _keyword(cluster, scope, mode, question)
+        return await keyword_document_ids(cluster, scope, "papal", mode, question)
 
     assert await found(None) == {ENC, LETTER, NO_GENRE}
     only_letters = CollectionScope(
@@ -379,41 +327,24 @@ async def test_keyword_search_keeps_a_document_without_genre_under_every_selecti
 
 @pytest.fixture()
 async def qdrant(monkeypatch):
-    client = AsyncQdrantClient(location=":memory:")
-    await client.create_collection("chunks", vectors_config=VectorParams(
-        size=4, distance=Distance.COSINE))
-
-    def point(n: int, **extra) -> PointStruct:
-        return PointStruct(id=str(uuid.UUID(int=n)), vector=[1.0, 0.0, 0.0, 0.0], payload={
-            "collection": "papal", "document_id": f"d{n}", "document_title": f"T{n}",
-            "content": f"passage {n}", **extra})
-
-    await client.upsert("chunks", points=[
-        point(1, genre="encyclical", issuer="pope-leo-xiii"),
-        point(2, genre="apostolic-letter", issuer="pope-pius-ix"),
-        point(3),
-    ], wait=True)
-    monkeypatch.setattr(settings, "qdrant_read_collection", "chunks")
-    monkeypatch.setattr(qdrant_client, "_searchable_indexed", False)
-    monkeypatch.setattr(qdrant_client, "_searchable_checked_at", float("inf"))
-    with patch.object(retrieve_vector, "get_qdrant_client", return_value=client):
+    payloads = [{"collection": "papal", "document_id": f"d{n}", "document_title": f"T{n}", **extra}
+                for n, extra in enumerate((
+                    {"genre": "encyclical", "issuer": "pope-leo-xiii"},
+                    {"genre": "apostolic-letter", "issuer": "pope-pius-ix"},
+                    {},
+                ), start=1)]
+    async with memory_qdrant(monkeypatch, payloads) as client:
         yield client
-    await client.close()
-
-
-async def _vector(scope: CollectionScope) -> set[str]:
-    rows = await retrieve_vector._search_vector(scope, [1.0, 0.0, 0.0, 0.0], 10, "query")
-    return {row["document_id"] for row in rows}
 
 
 async def test_vector_search_keeps_a_point_without_genre_under_every_selection(qdrant):
-    assert await _vector(CollectionScope("papal")) == {"d1", "d2", "d3"}
+    assert await vector_document_ids(CollectionScope("papal")) == {"d1", "d2", "d3"}
     only_letters = CollectionScope(
         "papal", constants.GENRES_BY_COLLECTION["papal"] - {"apostolic-letter"})
-    assert await _vector(only_letters) == {"d2", "d3"}
+    assert await vector_document_ids(only_letters) == {"d2", "d3"}
     only_pius = CollectionScope(
         "papal", excluded_issuers=frozenset(constants.PAPAL_ISSUERS) - {"pope-pius-ix"})
-    assert await _vector(only_pius) == {"d2", "d3"}
+    assert await vector_document_ids(only_pius) == {"d2", "d3"}
 
 
 async def test_the_runner_hands_the_plan_scopes_to_both_paths():

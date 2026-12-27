@@ -2,6 +2,7 @@ import { parseFootnotes, type Footnote } from "./footnotes";
 import { parseHeadings } from "./passage-headings";
 import { readerAccessValue, type ReaderAccess } from "./reader-access";
 import { parseFacts, type DocumentFacts } from "./attribution";
+import { isRecord, optionalText } from "./json";
 import { parsePassageCard, type PassageCard } from "./card-notes";
 import {
   parsePassageLifecycle,
@@ -14,12 +15,14 @@ import {
  * "rejected": the passage states a position its own document rejects — a condemned
  * proposition, an opponent's speech, a Summa objection (corpus cleanup 2.4d). The UI
  * shows its `unit_label` above the text so it is never read as the document's teaching.
+ * "condemned": a document by a writer the Church condemned, which a history quotes as a
+ * record rather than to refute it (Arius's letter in Socrates; 5.6a).
  */
-export type PassageVoice = "rejected";
+export type PassageVoice = "rejected" | "condemned";
 
 /** The voice a payload names, or null for anything else (the API sends only these). */
 export function passageVoice(value: unknown): PassageVoice | null {
-  return value === "rejected" ? value : null;
+  return value === "rejected" || value === "condemned" ? value : null;
 }
 
 /** "ocr": the passage's text came from a scanned edition (corpus cleanup 1.2f). */
@@ -85,11 +88,9 @@ export interface ChunkSource {
   passage_note?: string | null;
   /** A quoted author (a Father in the Catena Aurea), shown instead of `author`. */
   passage_author?: string | null;
-  /** See PassageVoice. Absent from an older API and for every passage until the
-   *  corpus cleanup's Phase 4 apply. */
+  /** See PassageVoice. */
   voice?: PassageVoice | null;
-  /** See PassageTextLabels. Absent from an older API and for every passage until the
-   *  corpus cleanup's Phase 4 apply. */
+  /** See PassageTextLabels. */
   text_source?: TextSource | null;
   text_status?: TextStatus | null;
   official_latin_url?: string | null;
@@ -140,18 +141,22 @@ export interface ChunkResult {
   redirect?: Redirect | null;
 }
 
-export type SearchOutcome = "success" | "degraded_success" | "no_candidates";
+const SEARCH_OUTCOMES = ["success", "degraded_success", "no_candidates"] as const;
+export type SearchOutcome = (typeof SEARCH_OUTCOMES)[number];
 
-export type DeliveryOutcome = "complete" | "underfilled" | "minimum_floor";
+const DELIVERY_OUTCOMES = ["complete", "underfilled", "minimum_floor"] as const;
+export type DeliveryOutcome = (typeof DELIVERY_OUTCOMES)[number];
 
-export type CollectionOutcome =
-  | "results"
-  | "results_degraded"
-  | "no_candidates"
-  | "below_threshold"
-  | "retrieval_failed"
-  | "corpus_sync_failed"
-  | "ranking_failed";
+const COLLECTION_OUTCOMES = [
+  "results",
+  "results_degraded",
+  "no_candidates",
+  "below_threshold",
+  "retrieval_failed",
+  "corpus_sync_failed",
+  "ranking_failed",
+] as const;
+export type CollectionOutcome = (typeof COLLECTION_OUTCOMES)[number];
 
 export interface SearchStreamCallbacks {
   onChunk: (chunk: ChunkResult) => void;
@@ -172,7 +177,9 @@ export interface SearchStreamCallbacks {
   ) => void;
   onRateLimit: (retryAfter: number | null, limitType: "per_minute" | "daily") => void;
   onStatus?: (phase: "searching" | "ranking", collections?: string[]) => void;
-  onResultsReady?: (resultCount: number) => void;
+  /** Guest only. `trialSearchesUsed` is the session's searches the API has counted,
+   *  this one included (absent from an older API). */
+  onResultsReady?: (resultCount: number, trialSearchesUsed?: number) => void;
 }
 
 export class SearchStreamProtocolError extends Error {
@@ -182,49 +189,23 @@ export class SearchStreamProtocolError extends Error {
   }
 }
 
-const SEARCH_OUTCOMES = new Set<SearchOutcome>([
-  "success",
-  "degraded_success",
-  "no_candidates",
-]);
-
 export function isSearchOutcome(value: unknown): value is SearchOutcome {
-  return SEARCH_OUTCOMES.has(value as SearchOutcome);
+  return SEARCH_OUTCOMES.includes(value as SearchOutcome);
 }
-
-const COLLECTION_OUTCOMES = new Set<CollectionOutcome>([
-  "results",
-  "results_degraded",
-  "no_candidates",
-  "below_threshold",
-  "retrieval_failed",
-  "corpus_sync_failed",
-  "ranking_failed",
-]);
 
 export function parseCollectionOutcomes(
   value: unknown,
 ): Record<string, CollectionOutcome> | null {
   if (!isRecord(value)) return null;
   const entries = Object.entries(value);
-  if (!entries.every(([, outcome]) => COLLECTION_OUTCOMES.has(outcome as CollectionOutcome))) {
+  if (!entries.every(([, outcome]) => COLLECTION_OUTCOMES.includes(outcome as CollectionOutcome))) {
     return null;
   }
   return Object.fromEntries(entries) as Record<string, CollectionOutcome>;
 }
 
-const DELIVERY_OUTCOMES = new Set<DeliveryOutcome>([
-  "complete",
-  "underfilled",
-  "minimum_floor",
-]);
-
 export function isDeliveryOutcome(value: unknown): value is DeliveryOutcome {
-  return DELIVERY_OUTCOMES.has(value as DeliveryOutcome);
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
+  return DELIVERY_OUTCOMES.includes(value as DeliveryOutcome);
 }
 
 function invalid(): never {
@@ -244,10 +225,6 @@ function nullableString(value: unknown): string | null {
 function optionalString(value: unknown): string | undefined {
   if (value === undefined) return undefined;
   return requiredString(value);
-}
-
-function optionalText(value: unknown): string | null {
-  return typeof value === "string" ? value : null;
 }
 
 function nullableNumber(value: unknown): number | null {
@@ -405,7 +382,13 @@ export async function consumeSearchStream(
       return;
     }
     if (type === "results_ready") {
-      callbacks.onResultsReady?.(nonnegativeInteger(event.result_count));
+      const used = event.trial_searches_used;
+      const resultCount = nonnegativeInteger(event.result_count);
+      if (typeof used === "number" && Number.isInteger(used) && used >= 0) {
+        callbacks.onResultsReady?.(resultCount, used);
+      } else {
+        callbacks.onResultsReady?.(resultCount);
+      }
       return;
     }
     if (type === "done") {

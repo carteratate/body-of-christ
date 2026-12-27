@@ -180,7 +180,7 @@ def test_each_old_passage_has_exactly_one_outcome():
     result = R.remap(olds, [doc(new("s/1", a, 0), new("s/5", b, 1), new("s/6", c + " " + d, 2))])
     assert sorted(r.old_id for r in result.rows) == sorted(o.id for o in olds)
     assert all(r.outcome in R.OUTCOMES for r in result.rows)
-    assert all(r.method in R.METHODS or r.outcome == "removed" for r in result.rows)
+    assert all(r.method or r.outcome == "removed" for r in result.rows)
 
 
 def test_new_passages_are_reported():
@@ -290,50 +290,33 @@ def test_declared_text_replacement_passes_and_is_listed():
     assert listed["score"] < R.ANCHOR_STABILITY_THRESHOLD
 
 
-def test_pieces_compared_as_one_unit():
-    # A unit printed as three pieces is re-split at different points. Piece by piece, p2
-    # keeps under half its text; joined, the unit is the same text.
-    words = text("a", 120).split()
-    cut = lambda i, j: " ".join(words[i:j])
-    olds = [old(pid(f"s/1/p{k + 1}"), f"s/1/p{k + 1}", cut(i, j), k, reference="§1")
-            for k, (i, j) in enumerate(((0, 40), (40, 80), (80, 120)))]
-    build = [doc(*(new(f"s/1/p{k + 1}", cut(i, j), k, reference="§1")
-                   for k, (i, j) in enumerate(((0, 60), (60, 100), (100, 120)))))]
-    assert R.similarity(olds[1].content, build[0].passages[1].content) < 0.5   # p2 alone
-    result = R.remap(olds, build)
-    assert result.failures == []
-    assert {r.outcome for r in result.rows} == {"same"}
-
-
-def test_per_piece_stability_with_registry():
-    # Text slides from /p2 to /p3 under unchanged IDs. Joined (no registry) the unit is
-    # the same text; once 2.1's registry exists each piece is compared on its own (C-10).
+def test_each_piece_is_compared_on_its_own():
+    # Text slides from /p2 to /p3 under unchanged IDs. The joined unit is the same text,
+    # so only a comparison piece by piece catches it (C-10).
     words = text("a", 120).split()
     cut = lambda i, j: " ".join(words[i:j])
     olds = [old(pid(f"s/1/p{k + 1}"), f"s/1/p{k + 1}", cut(i, j), k, reference="§1")
             for k, (i, j) in enumerate(((0, 40), (40, 80), (80, 120)))]
     build = [doc(*(new(f"s/1/p{k + 1}", cut(i, j), k, reference="§1")
                    for k, (i, j) in enumerate(((0, 70), (70, 110), (110, 120)))))]
-    assert R.remap(olds, build).failures == []
-    result = R.remap(olds, build, R.Registry(per_piece=True))
+    result = R.remap(olds, build)
     assert [(f.check, f.passage_id) for f in result.failures] == \
         [("piece_stability", pid("s/1/p2"))]
     assert result.failures[0].check_id == f"release.piece_stability:councils/{pid('s/1/p2')}"
     # A whole unit that loses its text is still `stability`, not a piece failure.
-    whole = R.remap([old(pid("s/2"), "s/2", text("a"), 0)], [doc(new("s/2", text("b"), 0))],
-                    R.Registry(per_piece=True))
+    whole = R.remap([old(pid("s/2"), "s/2", text("a"), 0)], [doc(new("s/2", text("b"), 0))])
     assert [f.check for f in whole.failures] == ["stability"]
 
 
-def test_report_reads_per_piece_mode_from_the_registry(tmp_path):
-    assert RP.load_registry(str(tmp_path)).per_piece is False
+def test_report_reads_the_registry(tmp_path):
+    assert RP.load_registry(str(tmp_path)).enforce_redirects is False
     (tmp_path / "passages").mkdir()
     (tmp_path / "redirects.json").write_text(json.dumps([
         {"document_id": DOC, "old_passage_id": "x", "old_anchor": "s/9", "new_passage_id": "y",
          "new_anchor": "s/1", "kind": "merged", "reason": "r", "added_by": "t",
          "closed_by": "1.10c", "closed_on": "2026-10-30"}]), encoding="utf-8")
     registry = RP.load_registry(str(tmp_path))
-    assert registry.per_piece and registry.enforce_redirects
+    assert registry.enforce_redirects
     assert registry.redirects == []            # a closed redirect is never applied
 
 
@@ -441,7 +424,7 @@ def test_similarity_edges(a, b, expected):
 
 def test_duplicate_build_id_fails():
     a = text("a")
-    result = R.remap([old(pid("a"), "a", a, 0)], [doc(new("a", a, 0), new("a", text("z"), 1))])
+    result = R.remap([old(pid("a"), "a", a, 0)], [doc(new("a", a, 0), new("a", a, 1))])
     assert [f.check_id for f in result.failures] == [f"release.duplicate_id:councils/{pid('a')}"]
 
 

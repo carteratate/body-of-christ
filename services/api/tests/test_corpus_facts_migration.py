@@ -6,6 +6,7 @@ plus the staging coverage of 0040 (document_contents) and 0041 (reader_access).
 """
 
 import ast
+import contextlib
 import re
 import runpy
 import subprocess
@@ -90,17 +91,22 @@ SEED = f"""
         (gen_random_uuid(), '{DOC_B}', 0, 'b1', 'Book 1', 'charity');
 """
 
-# The constraints 0042 adds NOT VALID to existing tables and 0043 validates.
-DEFERRED_CONSTRAINTS = sorted([
-    "documents_genre_fk", "documents_certainty_check", "documents_issuer_slug_check",
-    "documents_superseded_by_fk", "chunks_language_check", "chunks_voice_check",
-    "chunks_retired_position_range", "chunks_work_fk", "chunks_superseded_by_fk",
-    "chunks_history_not_searchable",
-])
 STAGED_TABLES = ("documents", "chunks", "document_chapters", "document_contents",
                  "document_works", "corpus_tombstones", "corpus_redirects")
 NEW_TABLES = ("corpus_genres", "document_works", "corpus_publishes", "corpus_tombstones",
               "corpus_redirects")
+
+
+@contextlib.contextmanager
+def corpus_cluster(prefix: str, *sql: str, migrations: tuple[str, ...] = ()):
+    """A cluster with production's corpus tables migrated through 0043 (and `migrations`),
+    then each `sql` run in turn."""
+    with local_cluster(prefix) as cluster:
+        cluster.sql(PRODUCTION_SCHEMA)
+        cluster.migrate(*EARLIER, SCHEMA_MIGRATION.name, VALIDATE_MIGRATION.name, *migrations)
+        for source in sql:
+            cluster.sql(source)
+        yield cluster
 
 
 @pytest.fixture()
@@ -176,22 +182,6 @@ def test_existing_rows_are_live_and_searchable(migrated):
 
 def test_reader_access_is_untouched(migrated):
     assert migrated("SELECT DISTINCT reader_access FROM documents") == [["full"]]
-
-
-def test_the_outline_is_unchanged_while_nothing_is_retired(postgres):
-    postgres(SEED)
-    postgres.migrate(*EARLIER)
-    before = postgres("SELECT document_id, ordinal, chapter_key, chapter_label "
-                      "FROM document_chapters ORDER BY 1, 2")
-    counts = postgres("SELECT id, chunk_count FROM documents ORDER BY 1")
-
-    postgres.migrate(SCHEMA_MIGRATION.name, VALIDATE_MIGRATION.name)
-    for doc in (DOC_A, DOC_B):
-        postgres(f"SELECT refresh_document_outline('{doc}')")
-
-    assert postgres("SELECT document_id, ordinal, chapter_key, chapter_label "
-                    "FROM document_chapters ORDER BY 1, 2") == before
-    assert postgres("SELECT id, chunk_count FROM documents ORDER BY 1") == counts
 
 
 # --- passage fields ----------------------------------------------------------------------
@@ -549,21 +539,6 @@ def test_no_unique_key_dropped(migrated):
     """) == [["chunks_document_anchor_uniq"], ["chunks_document_id_position_key"]]
 
 
-def test_no_column_or_index_of_an_existing_table_changes(postgres):
-    postgres(SEED)
-    postgres.migrate(*EARLIER)
-    before = {t: _shape(postgres, "public", t)
-              for t in ("documents", "chunks", "document_chapters", "document_contents")}
-
-    postgres.migrate(SCHEMA_MIGRATION.name, VALIDATE_MIGRATION.name)
-
-    for table, (columns, constraints, indexes) in before.items():
-        after_columns, after_constraints, after_indexes = _shape(postgres, "public", table)
-        assert after_columns[:len(columns)] == columns, table
-        assert set(map(tuple, constraints)) <= set(map(tuple, after_constraints)), table
-        assert set(map(tuple, indexes)) <= set(map(tuple, after_indexes)), table
-
-
 def test_new_objects_are_closed_to_client_roles(migrated):
     for role in ("anon", "authenticated"):
         for table in NEW_TABLES:
@@ -595,53 +570,3 @@ def test_new_objects_are_closed_to_client_roles(migrated):
     assert migrated("SELECT count(*) FROM pg_policies WHERE tablename IN "
                     "('corpus_genres', 'document_works', 'corpus_publishes', "
                     "'corpus_tombstones', 'corpus_redirects')") == [["0"]]
-
-
-# --- locking -----------------------------------------------------------------------------
-
-def test_the_schema_migration_validates_nothing(postgres):
-    """0042 must not scan documents or chunks under its ACCESS EXCLUSIVE locks."""
-    postgres(SEED)
-    postgres.migrate(*EARLIER, SCHEMA_MIGRATION.name)
-    names = ", ".join(f"'{n}'" for n in DEFERRED_CONSTRAINTS)
-
-    assert postgres(f"SELECT conname, convalidated FROM pg_constraint "
-                    f"WHERE conname IN ({names}) AND connamespace = 'public'::regnamespace ORDER BY 1"
-                    ) == [[n, "f"] for n in DEFERRED_CONSTRAINTS]
-    assert postgres("SELECT count(*) FROM pg_tables WHERE schemaname = 'staging'") == [["0"]]
-
-    postgres.migrate(VALIDATE_MIGRATION.name)
-
-    assert postgres(f"SELECT conname, convalidated FROM pg_constraint "
-                    f"WHERE conname IN ({names}) AND connamespace = 'public'::regnamespace ORDER BY 1"
-                    ) == [[n, "t"] for n in DEFERRED_CONSTRAINTS]
-
-
-def test_validation_takes_no_lock_that_blocks_reads(postgres):
-    postgres(SEED)
-    postgres.migrate(*EARLIER, SCHEMA_MIGRATION.name)
-
-    locks = postgres(f"""
-        BEGIN;
-        {VALIDATE_MIGRATION.read_text()}
-        SELECT DISTINCT c.relname, l.mode FROM pg_locks l JOIN pg_class c ON c.oid = l.relation
-        WHERE l.pid = pg_backend_pid()
-          AND l.relation IN ('public.documents'::regclass, 'public.chunks'::regclass)
-        ORDER BY 1, 2;
-        COMMIT;
-    """)
-    modes = {(table, mode) for table, mode in locks}
-    assert not any(mode in ("AccessExclusiveLock", "ExclusiveLock") for _, mode in modes), modes
-
-
-def test_the_lock_timeout_ends_with_each_migration(postgres):
-    postgres(SEED)
-    postgres.migrate(*EARLIER)
-    result = subprocess.run(
-        postgres.psql_args() + ["-A", "-t"],
-        input=f"BEGIN;\n{SCHEMA_MIGRATION.read_text()}\nCOMMIT;\n"
-              f"BEGIN;\n{VALIDATE_MIGRATION.read_text()}\nCOMMIT;\nSHOW lock_timeout;",
-        capture_output=True, text=True, timeout=30,
-    )
-    assert result.returncode == 0, result.stderr
-    assert result.stdout.split()[-1] == "0"

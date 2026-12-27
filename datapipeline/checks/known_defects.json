@@ -24,6 +24,10 @@
   "fixed_by": "5.6a",
   "description": "a measurement, not a dropped chapter: Book V, Chapter XXIV is built (v.v.xxiii), but its div also holds the Continuation of Bede, cut with the editor's note over it, and the sentences around Sellar's cut glosses in the list of Bede's works no longer match the source's"
  },
+ "coverage.church-fathers.irenaeus-demonstr.xml": {
+  "fixed_by": "5.6a",
+  "description": "a measurement, not lost text: the sentences ingest/irenaeus.py corrects to the 1920 print (30 misreadings, 16 section numbers, 21 margin references CCEL set inline) no longer match CCEL's words, so the check counts them uncovered (92.69%)"
+ },
  "sequence.thml_chapters.missing:church-fathers/bede-history.xml#v.i.iv": {
   "fixed_by": "5.6a",
   "description": "a measurement, not a dropped chapter: Book I, Chapter IV is built (v.i.iv), but Sellar's bracketed note on the chronology, cut under rule G, is most of the characters of this short div"

@@ -36,46 +36,22 @@ def test_unique_chunks_attributed():
     assert "s2_5_haiku" in report.unique["00000000-0000-0000-0000-000000000001"]
 
 
-def test_rank_divergence_for_shared_chunks():
-    shared_id = "00000000-0000-0000-0000-000000000001"
-    r1 = _make_result("s2_5_haiku", [shared_id])
-    r2 = _make_result("s4_haiku",   [shared_id])
-    report = compute_overlap([r1, r2])
-    assert shared_id in report.rank_divergence
-    assert "s2_5_haiku" in report.rank_divergence[shared_id]
-    assert "s4_haiku" in report.rank_divergence[shared_id]
-
-
 def test_empty_results_returns_empty_report():
     report = compute_overlap([])
     assert report.shared == []
-    assert report.partial == {}
     assert report.unique == {}
-    assert report.rank_divergence == {}
-    assert report.score_delta == {}
 
 
 def test_partial_overlap():
-    """Chunk in 2 of 3 pipelines goes to partial, not shared or unique."""
+    """A chunk in 2 of 3 pipelines is neither shared nor unique."""
     shared_id = "00000000-0000-0000-0000-000000000001"
     only_id = "00000000-0000-0000-0000-000000000002"
     r1 = _make_result("s2_5_haiku", [shared_id, only_id])
     r2 = _make_result("s4_haiku",   [shared_id])
     r3 = _make_result("s2_5_cohere", ["00000000-0000-0000-0000-000000000003"])
     report = compute_overlap([r1, r2, r3])
-    # shared_id appears in 2 of 3 → partial
-    assert shared_id in report.partial
+    # shared_id appears in 2 of 3
     assert shared_id not in report.shared
+    assert shared_id not in report.unique
     # only_id appears in 1 of 3 → unique
     assert only_id in report.unique
-
-
-def test_score_delta_computed_for_shared():
-    shared_id = "00000000-0000-0000-0000-000000000001"
-    r1 = _make_result("s2_5_haiku", [shared_id])
-    r1.chunks[0].reranker_score = 0.8
-    r2 = _make_result("s4_haiku",   [shared_id])
-    r2.chunks[0].reranker_score = 0.6
-    report = compute_overlap([r1, r2])
-    assert shared_id in report.score_delta
-    assert abs(report.score_delta[shared_id]["delta"] - 0.2) < 1e-6
