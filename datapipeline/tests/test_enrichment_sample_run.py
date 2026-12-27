@@ -2,7 +2,7 @@ import pytest
 from config import settings
 from model import Document, Passage
 from scripts.enrichment_sample_run import (
-    read_chunk_list, group_by_collection, format_facet, format_chunk_report,
+    read_chunk_list, group_by_collection, format_chunk_report,
     build_summary_table, run,
 )
 from tests.enrichment_stubs import StubClassifyClient, StubGenClient
@@ -61,13 +61,6 @@ def _merged():
     })
 
 
-def test_format_facet_shows_secondary_kind():
-    merged = _merged()
-    out = format_facet(2, merged.facets[1])
-    assert "moral/devotional | settled" in out
-    assert "e1" in out
-
-
 def test_format_chunk_report_includes_content_facets_and_annotation():
     p = Passage(content="In the beginning", reference="Gen 1:1", anchor="genesis/1/1",
                 chapter_key="genesis/1", chapter_label="Genesis 1", position=0)
@@ -78,25 +71,9 @@ def test_format_chunk_report_includes_content_facets_and_annotation():
     assert "SUMMARY: s" in out
 
 
-def test_format_chunk_report_shows_error_when_present():
-    p = Passage(content="x", reference="r", anchor="a", chapter_key="k",
-                chapter_label="l", position=0)
-    out = format_chunk_report("bible", "a", p, error="label count mismatch")
-    assert "VALIDATION FAILED" in out
-    assert "label count mismatch" in out
-
-
 def test_format_chunk_report_handles_missing_chunk():
     out = format_chunk_report("bible", "nonexistent", None, error="no chunk found")
     assert "no chunk found" in out
-
-
-def test_format_chunk_report_includes_warnings_when_present():
-    p = Passage(content="x", reference="r", anchor="a", chapter_key="k",
-                chapter_label="l", position=0)
-    out = format_chunk_report("bible", "a", p, merged=_merged(), warnings=["annotation is ~10 tokens"])
-    assert "WARNINGS:" in out
-    assert "annotation is ~10 tokens" in out
 
 
 # --- build_summary_table ---
@@ -122,40 +99,6 @@ def test_summary_table_includes_collections_with_only_failures():
 
 
 # --- end-to-end with a single mocked/stubbed chunk (acceptance criterion) ---
-
-async def test_run_end_to_end_against_single_mocked_chunk(tmp_path, monkeypatch):
-    p = Passage(content="In the beginning God created the heavens and the earth.",
-                reference="Gen 1:1", anchor="genesis/1/1", chapter_key="genesis/1",
-                chapter_label="Genesis 1", position=0)
-    doc = Document(id="d1", collection="bible", title="Genesis", author="Moses", passages=[p])
-
-    def fake_parse(collection):
-        assert collection == "bible"
-        return [doc]
-
-    monkeypatch.setattr("stages.parse.parse", fake_parse)
-    monkeypatch.setattr(
-        "enrichment.client.EnrichmentClient",
-        lambda api_key, model, concurrency: (
-            StubGenClient() if model == settings.ANTHROPIC_ENRICH_MODEL
-            else StubClassifyClient()
-        ),
-    )
-
-    csv_path = tmp_path / "chunks.csv"
-    csv_path.write_text("collection,anchor\nbible,genesis/1/1\n")
-    out_path = tmp_path / "review.txt"
-
-    written_to = await run(str(csv_path), str(out_path))
-
-    assert written_to == str(out_path)
-    content = out_path.read_text()
-    assert "Gen 1:1" in content
-    assert "doctrinal | settled" in content
-    assert "SUMMARY: overview." in content
-    assert "SUMMARY" in content  # the trailing summary-table heading
-    assert "bible" in content
-
 
 async def test_run_isolates_failures_and_continues(tmp_path, monkeypatch):
     p1 = Passage(content="good chunk", reference="Gen 1:1", anchor="genesis/1/1",

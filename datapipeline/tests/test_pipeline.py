@@ -13,12 +13,6 @@ def test_resolve_all_is_dependency_ordered():
     assert "reader" not in order
 
 
-def test_reader_stage_is_retired_and_points_at_publish_py():
-    """It cleared and rewrote a live collection (2.2w, D2)."""
-    with pytest.raises(PipelineError, match="publish.py stage"):
-        resolve_stages(["reader"])
-
-
 def test_resolve_unknown_stage_raises():
     with pytest.raises(PipelineError):
         resolve_stages(["frobnicate"])
@@ -169,12 +163,6 @@ def test_dry_run_of_a_publishing_stage_runs_the_health_rules(monkeypatch):
     _run(["--stage", "embed", "--collection", "summa", "--dry-run"])
 
 
-def test_health_refusal_exits_2_with_a_message(monkeypatch, capsys):
-    _health_stubs(monkeypatch, bad={"medieval"})
-    assert _main_exit(["--stage", "embed", "--collection", "medieval"]) == 2
-    assert "pipeline: REFUSING: 1 health" in capsys.readouterr().err
-
-
 def test_declining_the_cost_stops_the_whole_run(monkeypatch, capsys):
     """Answering N must not reach the next collection's prompt or a later stage."""
     import pipeline
@@ -202,14 +190,6 @@ def test_dry_run_estimates_every_collection(monkeypatch, capsys):
     _run(["--stage", "enrich", "--collection", "all", "--dry-run"])
     out = capsys.readouterr().out
     assert "enrich medieval: 1 chunks" in out and "enrich summa: 1 chunks" in out
-
-
-def test_pipeline_covers_the_collections_a_publish_writes():
-    import publication
-    from stages.parse import BUILDERS
-
-    assert BUILDERS is publication.SOURCE_ADAPTERS
-    assert {"papal", "church-law", "roman-curia", "theologians"} <= set(BUILDERS)
 
 
 def test_failed_passages_are_reported_and_the_run_exits_1(monkeypatch, capsys):

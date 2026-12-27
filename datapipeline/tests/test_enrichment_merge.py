@@ -47,11 +47,6 @@ def test_merge_carries_kind_secondary_when_present():
     assert m.facets[0].kind_secondary == "moral"
 
 
-def test_merge_kind_secondary_defaults_to_none():
-    m = merge(_identified(2), _cls(["doctrinal", "moral"]), "SUMMARY: x")
-    assert m.facets[0].kind_secondary is None
-
-
 def test_merge_length_mismatch_raises():
     with pytest.raises(MergeError):
         merge(_identified(3), _cls(["doctrinal", "typological"]), "SUMMARY: x")

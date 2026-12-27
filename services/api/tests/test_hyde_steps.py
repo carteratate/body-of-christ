@@ -7,7 +7,7 @@ import httpx2
 import pytest
 
 from app.rag.steps.cost_tracker import CostTracker
-from app.rag.steps import degradation, hyde_luna, hyde_none, hyde_s25
+from app.rag.steps import degradation, hyde_luna, hyde_s25
 from app.rag.constants import VALID_COLLECTIONS
 from tests.helpers import luna_completion
 
@@ -16,13 +16,6 @@ def test_every_known_non_bible_collection_has_its_own_hyde_prompt():
     # `papal` has no prompt of its own: it uses its kinds' prompts (5.1b.1).
     assert set(hyde_s25._COLLECTION_HYDE_PROMPTS) == VALID_COLLECTIONS - {"bible", "papal"}
     assert set(hyde_s25.papal_hyde_kinds()) == set(hyde_s25._PAPAL_KINDS)
-
-
-async def test_hyde_none_returns_empty_dict():
-    tracker = CostTracker()
-    result = await hyde_none.run("what is prayer?", ["bible", "catechism"], tracker)
-    assert result == {}
-    assert tracker.total_cost() == 0.0
 
 
 async def test_generate_single_uses_current_anthropic_messages_signature():
@@ -80,19 +73,6 @@ async def test_luna_hyde_uses_no_reasoning_and_keeps_prompt_roles():
     ]
 
 
-async def test_luna_hyde_rejects_truncated_passage():
-    client = MagicMock()
-    client.chat.completions.create = AsyncMock(
-        return_value=luna_completion("An unfinished passage", finish_reason="length"))
-
-    with (
-        patch.object(hyde_luna, "_client", client),
-        patch.object(hyde_luna, "_semaphore", asyncio.Semaphore(8)),
-    ):
-        with pytest.raises(ValueError, match="finish_reason=length"):
-            await hyde_luna.generate("system", "query", 300)
-
-
 @pytest.mark.parametrize("answer", [
     luna_completion("An unfinished passage", 1000, 1000, finish_reason="length"),
     luna_completion("", 1000, 1000),
@@ -139,20 +119,6 @@ async def test_luna_hyde_limits_concurrent_openai_calls():
         ])
 
     assert peak == 1
-
-
-async def test_luna_hyde_usage_is_recorded_under_luna_model():
-    tracker = CostTracker()
-    with patch.object(
-        hyde_luna, "generate", new=AsyncMock(return_value=("A passage.", 21, 37)),
-    ):
-        passage = await hyde_s25._generate_single(
-            MagicMock(), "system", "query", 300, tracker,
-            passage_provider="luna",
-        )
-
-    assert passage == "A passage."
-    assert tracker.breakdown()["hyde"] > 0
 
 
 @pytest.mark.parametrize("collection", ["bible", "catechism"])

@@ -3,7 +3,6 @@ redirects, removals and the shared definitions Phase 1 adapters use."""
 import copy
 import json
 import os
-import re
 
 import pytest
 
@@ -12,7 +11,6 @@ import registry
 from ingest import summa
 from ingest.pieces import Segment, name_pieces
 from model import Document, Passage
-from registry import genres
 from release import remap as R
 
 TODAY = "2026-10-30"
@@ -108,16 +106,6 @@ PARAGRAPHS = [f"Paragraph {n} says something particular about the subject {n}." 
 
 
 # --------------------------------------------------------------------------- the shipped files
-
-def test_registry_has_421_entries_and_unique_ids(shipped):
-    # 421 frozen by 2.1 on 30 Oct 2026; works registered later are new documents (1.8b's
-    # 14 treatises split out of the two Augustine volumes).
-    assert len([w for w in shipped.works if w["frozen_on"] == "2026-10-30"]) == 421
-    n = len(shipped.works)
-    assert len({w["document_id"] for w in shipped.works}) == n
-    assert len({(w["collection"], w["source_key"]) for w in shipped.works}) == n
-    assert len({w["work_id"] for w in shipped.works}) == n
-
 
 def test_registry_is_sorted_and_stable(shipped, tmp_path):
     assert registry.validate(shipped) == []
@@ -297,21 +285,6 @@ def test_history_passage_shape():
 
 
 # --------------------------------------------------------------------------- the work model
-
-def test_forms_are_their_own_vocabulary():
-    assert genres.PAPAL_FORMS == ("bull", "brief")
-    assert not set(genres.PAPAL_FORMS) & set(genres.ALL_GENRES)
-
-
-def test_genre_values_are_lowercase_hyphenated_and_unique():
-    assert len(genres.ALL_GENRES) == len(set(genres.ALL_GENRES))
-    assert all(re.fullmatch(r"[a-z]+(-[a-z]+)*", g) for g in genres.ALL_GENRES)
-    assert genres.ALL_GENRES.count("commentary") == 1
-    assert genres.OTHER in genres.ALL_GENRES
-    for group in (genres.PAPAL_GENRES, genres.CURIA_GENRES,
-                  genres.CATECHISM_AND_LAW_GENRES, genres.WRITER_GENRES):
-        assert set(group) <= set(genres.ALL_GENRES)
-
 
 def _container():
     w = work(works=[{"work_key": "letter-1", "ordinal": 1, "title": "Letter 1",

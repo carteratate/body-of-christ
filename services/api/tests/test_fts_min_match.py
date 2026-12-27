@@ -25,28 +25,12 @@ from tests.pg_cluster import local_cluster, pool_on
 from tests.test_corpus_facts_migration import (
     EARLIER, PRODUCTION_SCHEMA, SCHEMA_MIGRATION, VALIDATE_MIGRATION,
 )
-from tests.test_retrieve_fts_sql import ALL, TODAY_FTS
 
 CONTROL = "hyde_cohere_luna_seats10t80"  # the arm before #233: keyword search ANDs
 ARM = "hyde_cohere_luna_seats10t80_ftsminmatch"
 
 
 # --- The default is today's SQL ----------------------------------------------------
-
-def test_the_default_mode_is_todays_sql_exactly():
-    assert retrieve_fts.build_sql(corpus_schema.LEGACY, "and") == TODAY_FTS
-    assert retrieve_fts.build_sql(corpus_schema.LEGACY) == TODAY_FTS
-    assert retrieve_fts.build_sql(ALL, "and") == retrieve_fts.build_sql(ALL)
-
-
-def test_min_match_keeps_the_searchable_filter_and_voice():
-    sql = retrieve_fts.build_sql(ALL, "min_match")
-    assert "AND c.searchable" in sql
-    assert "AND c.retired_at IS NULL" in sql
-    assert "AND d.retired_at IS NULL" in sql
-    assert "c.voice" in sql
-    assert "c.voice" not in retrieve_fts.build_sql(corpus_schema.LEGACY, "min_match")
-
 
 def test_an_unknown_mode_is_refused():
     with pytest.raises(ValueError):

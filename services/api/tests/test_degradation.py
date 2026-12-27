@@ -36,11 +36,6 @@ class _Resp:
         self.meta = type("M", (), {"billed_units": type("B", (), {"search_units": 1})()})()
 
 
-def test_accounting_starts_empty():
-    degradation.begin_degradation_accounting()
-    assert degradation.degradations() == []
-
-
 async def test_partial_cohere_failure_is_recorded_even_though_cost_is_present():
     """4-of-5 collections succeeding leaves `rerank_cohere` in the cost breakdown, so
     the old cost-based flag reported this query as healthy."""

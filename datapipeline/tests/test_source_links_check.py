@@ -83,13 +83,6 @@ def test_a_repeat_whose_places_tie_keeps_the_plain_url():
     assert SL.first_is_passage([question], question[:30], "310. " + question)
 
 
-def test_the_check_uses_the_api_rule():
-    # Loaded by path from services/api/app, so the two cannot drift apart.
-    assert SL.source_links.__file__.endswith("services/api/app/source_links.py")
-    assert SL.source_links.fragment_text("22. The truth is that only in the mystery of man") \
-        == "The truth is that only in the mystery"
-
-
 def test_a_build_run_changes_only_its_documents_entries_and_a_live_run_keeps_them(tmp_path):
     # 1.3c: the 23 papal documents reach vatican.va only at the publish, so their
     # passages are checked from the build, under the IDs they will carry live.

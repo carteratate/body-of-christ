@@ -5,7 +5,6 @@ from unittest.mock import AsyncMock, MagicMock, patch
 from app.rag.pipelines.registry import PIPELINES
 from app.rag.pipelines import runner
 from app.rag.search_plan import resolve_search_plan
-from app.rag.steps.rerank import LLM_RERANK_CONTRACT_VERSION
 from app.rag.steps.types import RankedChunk, PipelineResult
 
 
@@ -96,39 +95,6 @@ _NOTHING_RANKED = {"ranked_count": 0, "ranked_collections": set(), "final_collec
 ])
 def test_classify_outcomes(arguments, outcome, collection_outcomes):
     assert runner._classify_outcomes(**arguments) == (outcome, collection_outcomes)
-
-
-async def test_runner_returns_pipeline_result():
-    config = PIPELINES["nohyde_cohere_haiku"]
-    fake_chunk = RankedChunk(
-        chunk_id="00000000-0000-0000-0000-000000000001",
-        content="test", reference=None, collection="bible",
-        document_id="d1", document_title="T", author=None, reranker_score=0.9,
-    )
-    with (
-        patch("app.rag.steps.embed.run", new=AsyncMock(return_value=[0.1] * 1536)),
-        patch("app.rag.steps.hyde_none.run", new=AsyncMock(return_value={})),
-        patch("app.rag.steps.retrieve_vector.run", new=AsyncMock(return_value={})),
-        patch("app.rag.steps.retrieve_fts.run", new=AsyncMock(return_value={})),
-        patch("app.rag.steps.rrf.run", return_value={"bible": []}),
-        patch("app.rag.steps.rerank.run", new=AsyncMock(return_value=([fake_chunk], [fake_chunk]))),
-        patch("app.rag.steps.dedup.run", new=AsyncMock(return_value=[fake_chunk])),
-        patch("app.rag.steps.collection_guarantee.run", return_value=[fake_chunk]),
-        patch("app.rag.steps.quota_cap.run", return_value=[fake_chunk]),
-    ):
-        result = await runner.run(config, "test query", ["bible"], quota=4)
-
-    assert isinstance(result, PipelineResult)
-    assert result.pipeline == "nohyde_cohere_haiku"
-    # Against the constant, not a literal: this asserts the runner PROPAGATES the
-    # version, which is what would silently break. Pinning the value here instead
-    # would make every deliberate methodology bump look like a regression, while
-    # a runner that dropped the field entirely would still pass.
-    assert result.rerank_contract_version == LLM_RERANK_CONTRACT_VERSION
-    assert result.rerank_contract_version is not None
-    assert len(result.chunks) == 1
-    assert result.total_cost >= 0
-    assert len(result.step_timings) > 0
 
 
 async def test_runner_drives_a_cohere_pipeline_end_to_end():

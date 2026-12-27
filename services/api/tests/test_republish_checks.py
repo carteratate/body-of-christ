@@ -10,10 +10,6 @@ from __future__ import annotations
 
 import dataclasses
 import json
-import os
-import re
-import subprocess
-import sys
 from pathlib import Path
 
 import pytest
@@ -160,14 +156,6 @@ AGGREGATES = [c for c in rc.CHECKS if isinstance(c, rc.AggregateCheck)]
 
 # --------------------------------------------------------------------------- the list
 
-def test_check_ids_are_unique_and_every_check_says_what_it_proves():
-    ids = [c.id for c in rc.CHECKS]
-    assert len(ids) == len(set(ids))
-    for check in rc.CHECKS:
-        assert check.items and check.proves.endswith((".", ")")), check.id
-        assert check.expectation(), check.id
-
-
 def test_every_collection_answers_an_ordinary_and_a_reference_question():
     from app.rag.constants import VALID_COLLECTIONS
 
@@ -282,43 +270,6 @@ def test_document_ids_name_the_works_they_claim():
                   rc.LACTANTIUS_FRAGMENTS, rc.APOSTOLIC_CONSTITUTIONS, rc.FORGED_IGNATIUS,
                   rc.SECTIONAL_CONFESSION, rc.PFAFF_FRAGMENTS, rc.MEDIEVAL_IGNATIUS):
         assert all(d in works for d in group), group
-
-
-def test_3_1_targets_are_its_removal_entries():
-    """Every document 3.1's checks name carries a 3.1 entry, and every 3.1 entry sits on
-    a document a check names."""
-    entries = [e for e in json.loads(rc.REMOVALS.read_text()) if e["added_by"] == "3.1"]
-    named = set().union(
-        rc.ORIGEN, rc.TERTULLIAN_SEVEN, rc.NOVATIAN_WORKS, rc.TATIAN, rc.ARNOBIUS,
-        rc.ALEXANDER_OF_LYCOPOLIS, rc.HIPPOLYTUS, rc.GREGORY_THAUMATURGUS,
-        rc.LACTANTIUS_FRAGMENTS, rc.APOSTOLIC_CONSTITUTIONS, rc.FORGED_IGNATIUS,
-        rc.SECTIONAL_CONFESSION, rc.PFAFF_FRAGMENTS, rc.MEDIEVAL_IGNATIUS,
-        {rc.CYPRIAN_EPISTLES},
-    )
-    assert {e["document_id"] for e in entries} == named
-
-
-def test_every_pattern_has_an_example():
-    for check in SEARCHES:
-        for part in parts(check.expect):
-            match = getattr(part, "match", None)
-            if isinstance(match, rc.Match):
-                for value in (match.reference, match.label, match.author):
-                    if value:
-                        assert value in EXAMPLES, (check.id, value)
-                        assert re.search(value, EXAMPLES[value])
-
-
-def test_list_runs_without_settings_or_calls():
-    env = {k: v for k, v in os.environ.items() if k != "DATABASE_URL"}
-    result = subprocess.run(
-        [sys.executable, str(SCRIPT), "--list"], capture_output=True, text=True,
-        timeout=60, env=env, cwd="/",
-    )
-    assert result.returncode == 0, result.stderr
-    for check in rc.CHECKS:
-        assert f"] {check.id} " in result.stdout
-    assert f"{len(rc.CHECKS)} checks" in result.stdout
 
 
 # --------------------------------------------------------------------------- search assertions

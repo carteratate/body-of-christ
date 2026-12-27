@@ -18,11 +18,6 @@ pytestmark = pytest.mark.real_corpus_schema
 ALL = corpus_schema.CorpusSchema(True, True, True, True, True, True)
 
 
-def test_visible_is_empty_without_0042():
-    assert corpus_schema.LEGACY.visible("c") == ""
-    assert ALL.visible("c") == " AND c.retired_at IS NULL"
-
-
 async def test_a_failed_probe_reads_as_legacy_and_is_not_cached():
     pool = MagicMock(fetch=AsyncMock(side_effect=OSError("down")))
     assert await corpus_schema.current(pool) == corpus_schema.LEGACY

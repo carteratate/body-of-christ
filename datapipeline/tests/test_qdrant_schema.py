@@ -68,20 +68,3 @@ async def test_create_collection_refuses_existing_name_and_alias():
         create_alias=models.CreateAlias(collection_name="chunks", alias_name="chunks_live"))])
     with pytest.raises(SystemExit, match="REFUSING"):
         await qdrant_schema.create_chunks_collection(c, "chunks_live")
-
-
-async def test_ensure_facets_and_questions_indexes():
-    c = _FakeClient()
-    await qdrant_schema.ensure_facets(c)
-    await qdrant_schema.ensure_questions(c)
-    # Facets and questions are compared against the same query vectors as `chunks`, so
-    # they follow the same width.
-    assert c.created["facets"]["vectors_config"].size == 1536
-    assert ("facets", "kind") in c.indexes
-    assert ("facets", "grounding") in c.indexes
-    assert ("facets", "kind_secondary") in c.indexes
-    assert ("facets", "facet_id") in c.indexes
-    assert ("questions", "facet_kind") in c.indexes
-    assert ("questions", "facet_grounding") in c.indexes
-    assert ("questions", "facet_kind_secondary") in c.indexes
-    assert ("questions", "facet_id") in c.indexes

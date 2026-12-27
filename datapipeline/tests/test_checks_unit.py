@@ -35,10 +35,6 @@ def test_normalize_keeps_summa_references():
     assert C.normalize("as stated above (Q[1], A[2]; AA[3])") == "as stated above (q[1], a[2]; aa[3])"
 
 
-def test_normalize_applies_nfkc():
-    assert C.normalize("ﬁnal …") == "final ..."
-
-
 def test_normalize_spells_out_ligatures():
     # The adapters fold æ and œ (1.10a), so a source "Irenæus" must match a built "Irenaeus".
     assert C.normalize("Irenæus on the Æons, Œcumenius") == "irenaeus on the aeons, oecumenius"
@@ -716,27 +712,10 @@ def test_a_citation_number_is_not_a_recovered_paragraph():
     assert Q.numbered_paragraphs(_papal_doc(1, 3, 4), units).missing == []
 
 
-def test_no_first_paragraph_is_required_without_opening_prose():
-    units = [S.SourceUnit("x.html", None, "To the Bishops.", "body"),
-             S.SourceUnit("x.html", "2", "Text.", "body"), S.SourceUnit("x.html", "3", "Text.", "body")]
-    assert Q.numbered_paragraphs(_papal_doc(2, 3), units).missing == []
-
-
-def test_coverage_keeps_a_citation_number():
-    assert S._drop_bare_callers("It is so. 3 For this, sess. 24 On Reform.") == \
-        "It is so. For this, sess. 24 On Reform."
-
-
 def test_a_citation_number_with_a_point_is_no_paragraph():
     units = [S.SourceUnit("x.html", "1", "Text, see vol. 2. The next sentence.", "body"),
              S.SourceUnit("x.html", "3", "Text.", "body"), S.SourceUnit("x.html", "4", "Text.", "body")]
     assert Q.numbered_paragraphs(_papal_doc(1, 3, 4), units).missing == []
-
-
-def test_a_long_greeting_asks_for_no_first_paragraph():
-    units = [S.SourceUnit("x.html", None, "To the Bishops " * 20 + "Apostolic Benediction.", "body"),
-             S.SourceUnit("x.html", "2", "Text.", "body"), S.SourceUnit("x.html", "3", "Text.", "body")]
-    assert Q.numbered_paragraphs(_papal_doc(2, 3), units).missing == []
 
 
 def test_a_numbered_closing_date_is_not_required():

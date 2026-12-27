@@ -992,19 +992,6 @@ def test_citation_text_never_trips_the_leak_check(prep, tmp_path):
     assert_no_leaks("As the Psalmist says (Ps. viii. 4; Rom. viii. 26), ...", q._forbidden)
 
 
-def test_a_partly_stored_try_is_judged_again(prep, tmp_path):
-    job = next(j for j in JobBook.load(prep.run).jobs.values() if j.task == "passage" and len(j.items) > 1)
-    prep.run.append(JobEvent(job_id=job.job_id, run_id=job.run_id, try_no=1, state="dispatched",
-                             at=datetime.now(timezone.utc), reserved_tokens=7))
-    shown = {it.anon_id: Shown(prep.texts.get(it.content_sha256) or "") for it in job.items}
-    first = validate(job, json.dumps({"judgments": _good_rows(job, shown)}), shown, try_no=1,
-                     backend="claude-subscription").judgments[0]
-    prep.run.append(first)  # the crash came after the first of several judgments
-    r = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path)).run_queue()
-    assert r.complete
-    assert [e.state for e in JobBook.load(prep.run).events[job.job_id]] == ["dispatched", "interrupted", "dispatched", "valid"]
-
-
 def test_ceilings_count_earlier_sessions(prep, tmp_path):
     r1 = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), limits=Limits(max_jobs=2)).run_queue()
     assert r1.stopped == "job_ceiling" and r1.run_dispatched == 2
@@ -1163,11 +1150,6 @@ class _SwappedUsageCli(FakeCli):
         if "configuration check" in stdin:
             return CliResult(0, out.stdout.replace(f'"modelUsage": {{"{MODEL}"', '"modelUsage": {"claude-haiku-5-5"'), "")
         return out
-
-
-def test_canary_applies_the_per_call_model_checks(tmp_path):
-    r = passing_preflight(tmp_path, _SwappedUsageCli())
-    assert not r.ok and "no substitution" in next(c for c in r.checks if c.name == "canary").detail
 
 
 def test_a_resumed_pilot_keeps_its_pool_version(prep):

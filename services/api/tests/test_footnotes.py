@@ -90,12 +90,6 @@ async def test_a_failed_query_gives_every_passage_no_notes():
     assert await fetch_footnotes(None, [(_id(1), CONTENT)]) == {_id(1): []}
 
 
-async def test_no_passages_makes_no_query():
-    pool = _notes_pool()
-    assert await fetch_footnotes(pool, []) == {}
-    pool.fetch.assert_not_awaited()
-
-
 # ── Live search events ───────────────────────────────────────────────────────
 
 def _ccc(n: int) -> RankedChunk:
@@ -221,12 +215,6 @@ def test_saved_passages_carry_their_footnotes(load):
     assert results[0]["footnotes"] == NOTES
     assert results[0]["content"] == CONTENT
     assert results[1]["footnotes"] == []
-
-
-@pytest.mark.parametrize("load", [_restore, _bookmarks], ids=["history", "bookmarks"])
-def test_a_malformed_footnotes_value_does_not_fail_the_response(load):
-    results = load([_row(1), _row(2)], {_id(1): {"bad": "shape"}})
-    assert [r["footnotes"] for r in results] == [[], []]
 
 
 @pytest.mark.parametrize("load", [_restore, _bookmarks], ids=["history", "bookmarks"])

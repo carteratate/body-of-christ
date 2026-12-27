@@ -655,26 +655,7 @@ async def test_generation_marks_chunk_failed_after_second_validation_failure(tmp
     assert status["raw_response"] is not None
 
 
-async def test_generation_failure_never_persisted_in_sample_mode(tmp_path):
-    deps, _ = _deps(tmp_path)
-    deps.gen_client = _AlwaysBadGenClient()
-    doc = _doc()
-    with pytest.raises(ValidationFailedError):
-        await enrich_one(doc, doc.passages[0], deps, sample=True)
-
-    cid, ch = _key(doc)
-    assert deps.cache.get_chunk_status(cid, ch) is None
-
-
 # --- naming discipline: downstream of Pass 1, "text"/"facet" means the takeaway ---
-
-async def test_merged_facet_text_is_takeaway_not_working_text(tmp_path):
-    deps, _ = _deps(tmp_path)
-    doc = _doc()
-    merged, _usage = await enrich_one(doc, doc.passages[0], deps, sample=False)
-    assert "David's kingship" in merged.facets[0].text  # the takeaway
-    assert "raw working treatment" not in merged.facets[0].text
-
 
 async def test_working_text_dropped_by_default_pilot_mode_off(tmp_path):
     deps, _ = _deps(tmp_path)

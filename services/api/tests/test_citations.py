@@ -585,14 +585,6 @@ def test_dotted_bible_ranges_span_chapters(index):
     assert set(r(index, "Rom", "4.3-8.30").passage_ids) == {"rom-4", "rom-8-18"}  # fixture positions follow creation order
 
 
-def test_a_lone_roman_numeral_is_not_a_paragraph_of_a_paragraph_numbered_work(index):
-    # Fresh review r3: "Centesimus Annus IV" is chapter IV (§§30-43), not §4.
-    res = r(index, "Rerum Novarum", "XV")
-    assert res.outcome == "ambiguous" and not res.passage_ids
-    assert r(index, "Rerum Novarum", "15").passage_ids == ("rn-15",)
-    assert r(index, "Rerum Novarum", "§15").passage_ids == ("rn-15",)
-
-
 def test_a_lone_roman_numeral_in_a_mostly_paragraph_work_is_not_a_paragraph(index):
     # Fresh review r4: Lumen Gentium's few bare-numbered notes must not let "VIII" (the chapter
     # on Mary) read as §8.

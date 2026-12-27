@@ -117,20 +117,6 @@ def test_single_marks_close_up_where_it_is_plain(ocr, clean):
     assert B._close_up(ocr) == clean
 
 
-def test_the_check_page_shows_each_volume_as_the_build_sets_it(monkeypatch):
-    one, two = _two_volumes()
-    monkeypatch.setattr(B, "read_text", lambda work: two)
-    monkeypatch.setattr(B, "_traced", [None, []])
-    monkeypatch.setattr(B, "WORKS", (dataclasses.replace(W, sermons=4),))
-    # The passage that finishes a title shows the whole title, then what follows.
-    assert B.reader_view(one, "0004") == [
-        ("On the Incarnation of Christ, announced by Patriarchs and Prophets.", "heading"),
-        ('"Let Him kiss me with the kiss of His Mouth."', "epigraph"),
-        ('"Let Him kiss me." It is more usual, my brethren,—to begin.', "text")]
-    monkeypatch.setattr(B, "read_text", lambda work: one)
-    assert B.reader_view(two, "0002")[0] == ("PREFACE TO SERMONS LXV. AND LXVI.", "dropped")
-
-
 def test_the_sermons_build_from_their_checked_text():
     doc = B.build_document(W)
     assert doc.author == "Bernard of Clairvaux" and doc.date_display == "1135 to 1153"

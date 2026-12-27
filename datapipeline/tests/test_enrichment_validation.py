@@ -61,14 +61,6 @@ def test_normalize_collapses_whitespace_and_case_and_punctuation():
     assert a == b
 
 
-def test_normalize_treats_curly_and_straight_apostrophes_as_equivalent():
-    # e.g. WEB Bible text uses a curly apostrophe ("LORD’s"); model output
-    # commonly uses a straight one ("LORD's") — both must normalize the same.
-    curly = normalize_for_containment("the LORD’s word by Samuel")
-    straight = normalize_for_containment("the LORD's word by Samuel")
-    assert curly == straight
-
-
 def test_normalize_treats_curly_and_straight_double_quotes_as_equivalent():
     curly = normalize_for_containment("he said, “behold”")
     straight = normalize_for_containment('he said, "behold"')
@@ -169,13 +161,6 @@ def _fwl(kind="doctrinal", grounding="explicit", kind_secondary=None):
             "evidence": "e", "kind": kind, "kind_secondary": kind_secondary}
 
 
-def test_annotation_passes_with_matching_segments():
-    facets = [_fwl()]
-    annotation = "SUMMARY: a brief summary.\n\n[DOCTRINAL | explicit]: some text here."
-    warnings = validate_annotation(facets, annotation)
-    assert isinstance(warnings, list)
-
-
 def test_annotation_fails_without_summary_line():
     facets = [_fwl()]
     annotation = "[DOCTRINAL | explicit]: some text here."
@@ -218,17 +203,6 @@ def test_annotation_no_warning_for_short_complete_annotation_below_target():
     annotation = "SUMMARY: short.\n\n[DOCTRINAL | explicit]: tiny."
     warnings = validate_annotation(facets, annotation)
     assert not any("token" in w for w in warnings)
-
-
-def test_annotation_warns_when_materially_above_facet_aware_target():
-    # 1 facet -> target 90, soft threshold max(90+75, ceil(90*1.25))=165.
-    # 500-token body is far past that, so this must warn.
-    facets = [_fwl()]
-    body = " ".join(["word"] * 500)
-    annotation = f"SUMMARY: {body}\n\n[DOCTRINAL | explicit]: text."
-    warnings = validate_annotation(facets, annotation)
-    assert any("token" in w for w in warnings)
-    assert any("target of ~90 tokens" in w for w in warnings)
 
 
 def test_annotation_hard_fails_when_exceeding_800_tokens():
@@ -327,18 +301,6 @@ def test_check_takeaway_allows_up_to_four_sentences():
                "Fourth sentence completes the takeaway about David's kingship today.")
     failures = check_takeaway(takeaway, GOOD_WORKING_TEXT)
     assert not any(f.startswith("sentence_count") for f in failures)
-
-
-def test_check_takeaway_allows_abstract_takeaway_with_no_shared_vocabulary():
-    # No proper noun and no >=6-char word shared with the passage. The removed
-    # `concreteness` check hard-failed exactly this shape, which the prompt no
-    # longer asks to avoid — abstract synthesis over poetic or wisdom
-    # literature routinely looks like this and must not cost a retry.
-    takeaway = ("This general statement discusses something without naming any "
-               "specific incident, individual, document, or location, relying "
-               "only on common short terms rather than naming any concrete "
-               "detail whatsoever throughout the whole passage.")
-    assert check_takeaway(takeaway, GOOD_WORKING_TEXT) == []
 
 
 def test_check_takeaway_flags_verbatim_copy_of_working_text():

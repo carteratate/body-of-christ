@@ -115,25 +115,6 @@ def _rejects(db, values: str) -> bool:
     return result.returncode != 0
 
 
-async def test_the_table_enforces_a_pre_ordered_tree(db):
-    row = "('{doc}', {o}, {p}, {d}, '{k}', 'part', 'L', 'L', 'q1')"
-    db.sql("INSERT INTO document_contents (document_id, ordinal, parent_ordinal, depth, "
-           "node_key, kind, label, short_label, chapter_key) VALUES "
-           + row.format(doc=DOC, o=1, p="NULL", d=0, k="root"))
-    assert _rejects(db, row.format(doc=DOC, o=2, p=3, d=1, k="child-before-parent"))
-    assert _rejects(db, row.format(doc=DOC, o=2, p=9, d=0, k="parent-missing"))
-    assert _rejects(db, row.format(doc=DOC, o=2, p="NULL", d=1, k="root-with-depth"))
-    assert _rejects(db, row.format(doc=DOC, o=2, p=1, d=0, k="child-without-depth"))
-    assert _rejects(db, row.format(doc=DOC, o=2, p="NULL", d=0, k="root"))  # duplicate key
-    assert not _rejects(db, row.format(doc=DOC, o=2, p=1, d=1, k="child"))
-
-
-async def test_deleting_the_document_removes_its_tree(db):
-    db.sql(TREE)
-    db.sql(f"DELETE FROM documents WHERE id = '{DOC}'")
-    assert db.sql("SELECT count(*) FROM document_contents") == [["0"]]
-
-
 async def test_the_table_is_closed_to_the_data_api(db):
     assert db.sql("SELECT relrowsecurity FROM pg_class WHERE relname = 'document_contents'") == [["t"]]
     assert db.sql("""

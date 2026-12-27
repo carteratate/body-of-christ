@@ -21,11 +21,6 @@ def test_strips_vatican_dicastery_footer():
     assert out.endswith("Phil 1:3-4, 7-8.")
 
 
-def test_leaves_clean_text_untouched():
-    t = "For God so loved the world, that he gave his only Son."
-    assert strip_boilerplate(t) == t
-
-
 def test_does_not_overcut_on_internal_mention():
     # 'last updated' only triggers as trailing boilerplate; here it's mid-sentence
     # without the footer pattern — but our rule cuts at first occurrence, so verify

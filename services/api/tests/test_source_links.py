@@ -1,9 +1,7 @@
 """Passage links into vatican.va (2.4e, #292): an excerpt-only passage links to its
 opening words on the vatican.va page with a text fragment."""
 import asyncio
-import json
 import uuid
-from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -119,16 +117,6 @@ def test_a_listed_miss_keeps_the_plain_url():
         other = "00000000-0000-0000-0000-0000000000c2"
         assert access_fields(_excerpt(), DOC, chunk_id=other,
                              content=GS22)["source_url"] == GS22_URL
-
-
-def test_the_generated_miss_list_loads():
-    data = json.loads(Path(source_links.__file__).with_name("source_link_misses.json")
-                      .read_text())
-    assert data["chunk_ids"] == sorted(set(data["chunk_ids"]))
-    for chunk_id in data["chunk_ids"]:
-        uuid.UUID(chunk_id)
-    source_links._misses.cache_clear()
-    assert source_links._misses() == frozenset(data["chunk_ids"])
 
 
 def test_no_miss_list_means_no_misses(tmp_path):

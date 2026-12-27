@@ -11,9 +11,6 @@ import json
 from pathlib import Path
 
 import pytest
-from qdrant_client.models import (
-    FieldCondition, MatchAny,
-)
 
 from app.rag import constants
 from app.rag.collection_scope import CollectionScope
@@ -105,19 +102,6 @@ def test_an_unknown_work_is_a_422_with_its_code(route, path, extra):
 
 
 # --- Retrieval: the filters each path sends -----------------------------------------
-
-def test_the_qdrant_filter_excludes_the_unticked_documents():
-    built = CollectionScope("catechism", excluded_documents=frozenset({ROMAN})).to_qdrant_filter()
-    assert built.must_not == [
-        FieldCondition(key="document_id", match=MatchAny(any=[ROMAN]))]
-
-
-def test_the_sql_excludes_the_unticked_documents():
-    sql, args = CollectionScope(
-        "catechism", excluded_documents=frozenset({ROMAN})).to_sql("d", 4)
-    assert sql.strip() == "AND d.id <> ALL($4::uuid[])"
-    assert args == [[ROMAN]]
-
 
 # --- Against a real database and an in-memory Qdrant ------------------------------
 

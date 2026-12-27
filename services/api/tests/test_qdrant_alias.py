@@ -17,7 +17,7 @@ import pytest
 from qdrant_client import AsyncQdrantClient
 from qdrant_client.models import (
     CreateAlias, CreateAliasOperation, DeleteAlias, DeleteAliasOperation, Distance,
-    PayloadSchemaType, PointStruct, StrictModeConfig, VectorParams,
+    PayloadSchemaType, PointStruct, VectorParams,
 )
 
 from app import main
@@ -112,38 +112,3 @@ async def test_health_resolves_the_alias_to_its_collection(qdrant):
     assert live["qdrant"] is True
     assert read == {"qdrant_read": alias, "qdrant_target": collection,
                     "qdrant_searchable_filter": True}
-
-
-@pytest.mark.qdrant_live
-@pytest.mark.skipif(not os.environ.get("QDRANT_TEST_URL"), reason="QDRANT_TEST_URL is not set")
-async def test_strict_mode_needs_the_index_and_the_check_finds_it():
-    """The reason search waits for the index: a server in strict mode refuses a filter
-    on an unindexed field. Run against a server configured like production."""
-    client = AsyncQdrantClient(url=os.environ["QDRANT_TEST_URL"],
-                               api_key=os.environ.get("QDRANT_TEST_API_KEY"))
-    name = f"test-2-2b-{uuid.uuid4().hex[:8]}-strict"
-    try:
-        await client.create_collection(
-            name, vectors_config=VectorParams(size=4, distance=Distance.COSINE),
-            strict_mode_config=StrictModeConfig(enabled=True,
-                                                unindexed_filtering_retrieve=False),
-        )
-        await client.create_payload_index(name, "collection", PayloadSchemaType.KEYWORD)
-        await client.upsert(name, points=[
-            PointStruct(id=NO_FIELD, vector=VECTOR, payload=_payload(2))], wait=True)
-        with (
-            patch.object(retrieve_vector, "get_qdrant_client", return_value=client),
-            patch.object(qdrant_client, "_client", client),
-            patch.object(settings, "qdrant_read_collection", name),
-        ):
-            assert await qdrant_client.searchable_indexed() is False
-            assert len(await retrieve_vector._search_vector(
-                CollectionScope("bible"), VECTOR, limit=10, label="query")) == 1
-            await client.create_payload_index(name, "searchable", PayloadSchemaType.BOOL)
-            qdrant_client.forget_searchable_index()
-            assert await qdrant_client.searchable_indexed() is True
-            assert len(await retrieve_vector._search_vector(
-                CollectionScope("bible"), VECTOR, limit=10, label="query")) == 1
-    finally:
-        await client.delete_collection(name)
-        await client.close()

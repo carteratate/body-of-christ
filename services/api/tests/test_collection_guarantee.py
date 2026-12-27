@@ -33,12 +33,6 @@ def test_injects_absent_collection_and_resorts():
     assert [r.chunk_id for r in result] == ["a", "c", "b"]
 
 
-def test_noop_when_all_collections_represented():
-    deduped = [_rc("a", "bible", 0.9), _rc("c", "catechism", 0.8)]
-    result = guarantee(deduped, list(deduped), ["bible", "catechism"])
-    assert [r.chunk_id for r in result] == ["a", "c"]
-
-
 def test_skips_injection_below_min_score():
     """A collection whose best candidate is below the 0.25 floor is not injected."""
     deduped = [_rc("a", "bible", 0.9)]

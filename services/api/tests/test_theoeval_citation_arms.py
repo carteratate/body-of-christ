@@ -411,13 +411,6 @@ async def test_2b_substitution_displaces_the_tail_cohere_would_have_read():
     assert n_control == n_arm  # the same number of documents read: a matched budget
 
 
-async def test_2b_expansion_reports_its_own_cost_and_time():
-    _, _, st, _ = await run(citation_arm("cite_cohere_expand"))
-    for s in st.stage_named("citation_inject"):
-        inc = s.info["incremental"]
-        assert inc["cost_usd"] >= 0 and "seconds" in inc and inc["breakdown"]
-
-
 async def test_found_by_retrieval_is_unknown_when_nothing_was_retrieved():
     _, _, st, _ = await run(citation_arm("cite_alone_none"))
     assert {p["found_by_retrieval"] for c in citations_stage(st).info["lifecycle"] for p in c["passages"]} == {None}

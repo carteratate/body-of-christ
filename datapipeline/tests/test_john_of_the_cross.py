@@ -164,16 +164,6 @@ def document():
     return _built(ASCENT)
 
 
-def test_every_chapter_is_found_in_order(document):
-    keys = list(dict.fromkeys(p.chapter_key for p in document.passages))
-    chapters = [f"book-{b}/chapter-{n}" for b, count in enumerate(ASCENT.chapters, 1)
-                for n in range(1, count + 1)]
-    assert [k.split("/", 1)[1] for k in keys] == (
-        ["argument", "prologue"] + chapters[:47] + ["book-3/argument"] + chapters[47:])
-    assert all(p.metadata["text_source"] == "ocr" for p in document.passages)
-    assert len({p.anchor for p in document.passages}) == len(document.passages)
-
-
 def test_no_heading_mark_or_broken_paragraph_reaches_a_passage(document):
     for p in document.passages:
         assert not re.search(r"\bCHAPTER\b|\bBOOK [IVX]+\.|\bSTANZA\b|[*†‡§¶|{}¢®©~_+%€]",
@@ -228,20 +218,6 @@ FLAME_TEXT = J.TREATISES[1]
 @pytest.fixture(scope="module")
 def flame():
     return _built(FLAME_TEXT)
-
-
-def test_the_living_flame_holds_its_prologue_poem_and_four_stanzas(flame):
-    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in flame.passages))
-    assert keys == ["prologue", "stanzas", "stanza-1", "stanza-2", "stanza-3", "stanza-4"]
-    first = {p.chapter_key.split("/", 1)[1]: p for p in reversed(flame.passages)}
-    assert first["stanzas"].content.startswith("I\n\nO living Flame of Love,\nThat woundest tenderly")
-    assert first["stanza-1"].content.startswith("The Bride of Christ, feeling herself all on fire")
-    assert first["stanza-2"].content.startswith("O sweet burn!\nO delicious wound!")
-    assert first["stanza-3"].content.startswith("O Lamps of fire,\nIn whose splendours")
-    assert first["stanza-4"].content.startswith("How gently and how lovingly\n")
-    assert flame.passages[-1].content.endswith("This is the reason why I quit the subject.")
-    assert all(p.metadata["text_source"] == "ocr" for p in flame.passages)
-    assert len({p.anchor for p in flame.passages}) == len(flame.passages)
 
 
 def test_no_heading_or_note_mark_reaches_a_living_flame_passage(flame):

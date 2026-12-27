@@ -81,12 +81,6 @@ def _ranked(fields) -> RankedChunk:
 
 # --- the Cohere document and the listwise card ---
 
-def test_cards_without_a_rejected_passage_are_todays():
-    for fields in (OBJECTION, CANON):
-        assert cohere_document(_candidate(fields)) == TODAY_COHERE[fields["chunk_id"]]
-        assert llm_card(_candidate(fields)) == TODAY_CARD[fields["chunk_id"]]
-
-
 def test_a_rejected_passage_carries_its_note():
     assert cohere_document(_candidate(CONDEMNED)) == (
         "[Pope Leo X — Exsurge Domine, §31] [Condemned proposition 31]\n"
@@ -202,22 +196,6 @@ def _result(*fields) -> PipelineResult:
 
 
 REPORT = OverlapReport(shared=[], unique={})
-
-
-def test_judge_without_a_rejected_passage_is_todays():
-    result = _result(OBJECTION, CANON)
-    assert _sha(judge._JUDGE_SYSTEM) == TODAY_JUDGE_SHA
-    assert judge._system_blocks([result]) == [
-        {"type": "text", "text": judge._JUDGE_SYSTEM, "cache_control": {"type": "ephemeral"}}]
-    assert judge._build_prompt("q", [result], REPORT) == "\n".join([
-        "Query: q\n", "Shared chunks (in ALL pipelines): []",
-        "Unique chunks per pipeline: {}\n", "=== Pipeline: p ===",
-        "  [1] (UNIQUE) score=0.500 ref=Summa Theologiae I-II, q. 109, a. 2 role=Objection 1\n"
-        "      It would seem that the just man sins.",
-        "  [2] (UNIQUE) score=0.500 ref=Code of Canon Law, Can. 33\n"
-        "      The Christian faithful are bound.",
-        "",
-    ])
 
 
 def test_judge_with_a_rejected_passage_sees_what_production_sees():

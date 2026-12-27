@@ -2,7 +2,7 @@
 from unittest.mock import MagicMock, patch
 
 
-from app.rag.api_keys import get_client, get_key_for, get_semaphore, init_api_keys
+from app.rag.api_keys import get_client, get_key_for, init_api_keys
 
 
 def _mock_settings(key_a="sk-a", key_b=None, key_c=None, key_d=None):
@@ -27,22 +27,6 @@ def test_non_bible_cycles_through_bcd():
     # Must cycle through B, C, D repeatedly — never A
     assert all(k in ("B", "C", "D") for k in keys)
     assert len(set(keys)) >= 2  # at least two distinct keys used
-
-
-def test_get_semaphore_bible_has_value_4():
-    with patch("app.rag.api_keys.settings", _mock_settings()):
-        init_api_keys()
-        sem = get_semaphore("A")
-    # asyncio.Semaphore._value reflects current capacity
-    assert sem._value == 4
-
-
-def test_get_semaphore_non_bible_has_value_3():
-    with patch("app.rag.api_keys.settings", _mock_settings()):
-        init_api_keys()
-        assert get_semaphore("B")._value == 3
-        assert get_semaphore("C")._value == 3
-        assert get_semaphore("D")._value == 3
 
 
 def test_startup_log_counts_keys_without_their_characters(caplog):

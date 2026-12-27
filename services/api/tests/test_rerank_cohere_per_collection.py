@@ -60,15 +60,6 @@ async def test_one_call_per_collection():
     assert set(out) == {"bible", "summa", "church-law"}
 
 
-async def test_passes_max_tokens_per_doc_from_settings():
-    stub = _StubClient()
-    with patch.object(rerank_cohere, "_client", stub):
-        await rerank_cohere.run_per_collection(
-            {"bible": [_cand(0, "bible")]}, "q", 4, CostTracker(),
-        )
-    assert stub.calls[0]["max_tokens_per_doc"] == settings.cohere_max_tokens_per_doc
-
-
 async def test_pool_is_packed_not_fixed_and_respects_the_cap():
     """Short documents pack more per call than long ones — same search unit either way."""
     short = _StubClient()

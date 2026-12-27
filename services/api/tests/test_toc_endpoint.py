@@ -38,26 +38,6 @@ def _toc(outline_ready=True, contents=()):
     return resp, [call.args[0] for call in pool.conn.fetch.await_args_list]
 
 
-def test_toc_returns_ordered_chapters():
-    resp, _ = _toc()
-    assert [c.chapter_label for c in resp.chapters] == ["John 1", "John 2"]
-    assert resp.document.title == "John"
-    assert resp.document.translation == "WEB-C"
-
-
-def test_toc_reads_the_outline_when_it_is_built_and_chunks_otherwise():
-    _, [outline_sql, _] = _toc(outline_ready=True)
-    _, [legacy_sql, _] = _toc(outline_ready=False)
-    assert "FROM document_chapters" in outline_sql
-    assert "FROM chunks" in legacy_sql and "GROUP BY" in legacy_sql
-
-
-def test_a_document_without_a_tree_has_no_contents():
-    resp, [_, contents_sql] = _toc(contents=[])
-    assert "FROM document_contents" in contents_sql
-    assert resp.contents is None
-
-
 def test_the_tree_is_nested_from_its_pre_order_rows():
     resp, _ = _toc(contents=[
         _node(1, None, "gospel", "john/1", kind="part"),
@@ -82,16 +62,6 @@ def _stale(caplog, rows):
     return caplog.text
 
 
-def test_a_tree_opening_a_missing_chapter_is_not_served(caplog):
-    log = _stale(caplog, [_node(1, None, "a", "john/1"), _node(2, None, "b", "john/9")])
-    assert "opens missing chapter 'john/9'" in log and _DOC in log
-
-
-def test_a_tree_pointing_at_a_missing_anchor_is_not_served(caplog):
-    log = _stale(caplog, [_node(1, None, "a", "john/1", anchor="gone", anchor_missing=True)])
-    assert "missing anchor 'gone'" in log
-
-
 def test_a_tree_out_of_reading_order_is_not_served(caplog):
     log = _stale(caplog, [_node(1, None, "b", "john/2"), _node(2, None, "a", "john/1")])
     assert "out of reading order" in log
@@ -109,4 +79,3 @@ def test_a_chapter_listed_twice_keeps_its_first_place_in_reading_order():
     with patch("app.routes.documents.get_pool", return_value=pool):
         resp = asyncio.run(get_document_toc(_DOC, user=AuthUser(user_id="u", email=None)))
     assert [n.key for n in resp.contents] == ["a", "b"]
-

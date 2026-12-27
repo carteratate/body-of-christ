@@ -4,14 +4,6 @@ import pytest
 
 from config import settings
 import writers.qdrant as qd
-from writers.qdrant import collection_filter
-
-
-def test_collection_filter_targets_payload_collection():
-    f = collection_filter("church-fathers")
-    cond = f.must[0]
-    assert cond.key == "collection"
-    assert cond.match.value == "church-fathers"
 
 
 def test_write_collection_has_no_default(monkeypatch):

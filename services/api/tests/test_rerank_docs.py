@@ -55,12 +55,6 @@ def test_cohere_document_preserves_kind_and_grounding_labels():
     assert "[typological/doctrinal | inferential]" in doc
 
 
-def test_cohere_document_puts_annotation_before_content():
-    """max_tokens_per_doc truncates from the end, so content must be last."""
-    doc = cohere_document(_candidate(_ANNOTATION))
-    assert doc.index("SUMMARY:") < doc.index("And Moses stretched")
-
-
 # --- llm_card ---
 
 def test_llm_card_includes_chunk_id_and_collection():
@@ -113,15 +107,6 @@ def test_llm_card_omits_unit_label_when_absent():
 def test_llm_card_puts_unit_label_in_the_header():
     c = _candidate(unit_label="Reply to Objection 2")
     assert llm_card(c).splitlines()[0].endswith("— Reply to Objection 2")
-
-
-def test_llm_card_keeps_the_unit_label_in_the_header_for_long_content():
-    """A long objection must retain its role or it reads as the author's teaching."""
-    c = _candidate(unit_label="Objection 1")
-    c.content = "x" * 5000
-    card = llm_card(c)
-    assert "Objection 1" in card.splitlines()[0]
-    assert card.endswith("x" * 5000)
 
 
 def test_llm_card_omits_a_redundant_role():

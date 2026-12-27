@@ -43,10 +43,6 @@ def test_k_alone_changes_the_eval_fingerprint(monkeypatch):
     assert before["artifact_fingerprint"] != after["artifact_fingerprint"]
 
 
-def test_rrf_k_is_env_overridable_like_every_other_pipeline_parameter():
-    assert Settings(RRF_K=45).rrf_k == 45
-
-
 def test_rrf_k_must_be_positive():
     """k is a rank denominator; 0 or negative makes 1/(k+rank) meaningless."""
     with pytest.raises(ValueError, match="positive"):

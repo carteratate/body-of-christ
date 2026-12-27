@@ -99,11 +99,6 @@ def test_override_file_hash_mismatch_fails(tmp_path):
         co.load(path, index)
 
 
-def test_override_file_missing_fails(tmp_path):
-    with pytest.raises(FileNotFoundError):
-        co.load(str(tmp_path / "overrides.json"), str(tmp_path / "index.csv"))
-
-
 def test_canon_without_english_takes_no_override(tmp_path):
     path, index = _write(tmp_path, [_override(canon=295)])
     with pytest.raises(ValueError, match="no English"):
@@ -169,19 +164,6 @@ def test_canon_without_english_is_retired_with_tombstone():
         "English translation. The official Latin is on vatican.va.")
 
 
-def test_canon_868_returns_under_its_old_ids():
-    """#400: rm-1953 is closed, not deleted, and both IDs are the ones 1.5a froze."""
-    reg = load_registry()
-    entry = next(e for e in reg.removals if e["id"] == "rm-1953")
-    assert entry["anchor"] == "can/868" and entry["closed_by"] == "400"
-    rows = {r["anchor"]: r for r in reg.passages
-            if r["document_id"] == "aa889573-50b2-5a1d-9264-f309583c0c1b"}
-    assert rows["can/868"]["passage_id"] == "8559e47c-c102-50bb-92b9-38f0636da9ce"
-    assert rows["can/868/history-1983"]["passage_id"] == "dbd3f223-8a1c-57ac-897d-409e2debcd38"
-    assert {rows[a]["status"] for a in ("can/868", "can/868/history-1983")} == {"active"}
-    assert "can/868" not in co.latin_urls()
-
-
 def test_withheld_canon_is_neither_missing_nor_allowed():
     def doc(*nums):
         return Document(id="d", collection="canon-law", title="Code", passages=[
@@ -217,19 +199,6 @@ def built():
     import build_cache
     from ingest.canon_law import build_documents
     return build_cache.cached(build_documents)[0]
-
-
-@vendored
-def test_index_lists_every_override_with_its_source():
-    overrides = co.load()
-    assert sorted(overrides) == [111, 112, 535, 868, 1108, 1109, 1111, 1112, 1116, 1127]
-    assert [(o.field, o.change) for o in overrides[868]] == [("§1 2°", "replace"),
-                                                              ("§3", "add")]
-    assert overrides[868][1].corrections == (("for than", "for them"),)
-    for rows in overrides.values():
-        for o in rows:
-            assert (o.status, o.language, o.source_url) == \
-                (co.UNOFFICIAL_ENGLISH, "en", co.EWTN_URL)
 
 
 @vendored

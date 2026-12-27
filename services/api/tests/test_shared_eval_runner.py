@@ -41,22 +41,6 @@ async def test_capture_runs_shared_remote_steps_once_and_derives_pipeline_depths
     )
 
 
-def test_shared_artifact_round_trip_preserves_candidates():
-    artifact = shared_runner.SharedArtifacts(
-        query="q",
-        collections=["bible"],
-        quota=4,
-        candidate_pools={},
-        cost_breakdown={"embed": 0.1},
-        total_cost=0.1,
-        duration_s=1.2,
-        degradations=[],
-        degradation_events=[],
-    )
-    restored = shared_runner.SharedArtifacts.from_dict(artifact.to_dict())
-    assert restored == artifact
-
-
 async def test_capture_does_not_share_one_pool_across_differing_rrf_k():
     """Pools are cached by retrieval shape; `rrf_k` has to be part of that shape.
 

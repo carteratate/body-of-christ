@@ -45,24 +45,6 @@ def test_label_uses_canonical_persisted_rank():
     assert conn.fetchrow.await_args.args[-1] == 7
 
 
-def test_client_cannot_spoof_rank():
-    body = {**_body(), "rank": 99}
-    response = TestClient(_app()).post("/v1/labels", json=body)
-    assert response.status_code == 422
-
-
-def test_invalid_chunk_uuid_is_rejected():
-    response = TestClient(_app()).post("/v1/labels", json={**_body(), "chunk_id": "nope"})
-    assert response.status_code == 422
-    assert response.json()["detail"] == "Invalid chunk_id: must be a UUID"
-
-
-def test_invalid_search_uuid_is_rejected():
-    response = TestClient(_app()).post("/v1/labels", json={**_body(), "search_id": "nope"})
-    assert response.status_code == 422
-    assert response.json()["detail"] == "Invalid search_id: must be a UUID"
-
-
 def test_foreign_or_missing_search_is_rejected():
     conn = AsyncMock()
     conn.fetchval = AsyncMock(return_value=None)

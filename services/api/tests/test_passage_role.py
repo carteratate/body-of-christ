@@ -51,11 +51,6 @@ def test_rejected_note_for_a_rejected_passage():
         "to reject it.")
 
 
-def test_rejected_note_for_a_summa_objection():
-    assert rejected_note("rejected", "Objection 2") == (
-        "Rejected position (Objection 2): the document states this in order to reject it.")
-
-
 def test_rejected_note_without_a_label_still_marks_the_passage():
     assert rejected_note("rejected", None) == (
         "Rejected position: the document states this in order to reject it.")

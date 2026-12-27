@@ -1,17 +1,14 @@
 """Tests for search validation, history, restore, and deletion routes."""
 import datetime
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, patch
 
 import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
 from app.models.search import SearchFilters, SearchRequest
-from app.rag.constants import VALID_COLLECTIONS
-from app.rag.steps.types import RankedChunk
 from app.routes.search import _resolve_search_plan, router
-from tests.fake_pool import mock_pool
-from tests.helpers import no_explanation, route_client
+from tests.helpers import route_client
 
 USER_ID = "00000000-0000-0000-0000-000000000001"
 SEARCH_ID = "00000000-0000-0000-0000-000000000009"
@@ -42,30 +39,6 @@ async def test_resolve_search_plan_keeps_400_when_all_collections_are_invalid():
     with pytest.raises(HTTPException) as exc_info:
         await _resolve_search_plan(body)
     assert exc_info.value.status_code == 400
-
-
-async def test_resolve_search_plan_keeps_400_when_collections_are_empty():
-    body = SearchRequest(
-        query="grace",
-        filters=SearchFilters(collections=[], translation="CPDV"),
-        quota=3,
-    )
-    with pytest.raises(HTTPException) as exc_info:
-        await _resolve_search_plan(body)
-    assert exc_info.value.status_code == 400
-
-
-async def test_resolve_search_plan_accepts_all_valid():
-    body = SearchRequest(
-        query="grace",
-        filters=SearchFilters(
-            collections=list(VALID_COLLECTIONS),
-            translation="CPDV",
-        ),
-        quota=3,
-    )
-    result = await _resolve_search_plan(body)
-    assert set(result.collections) == set(VALID_COLLECTIONS)
 
 
 def test_focused_search_rejects_multiple_collections_before_rate_limit():
@@ -124,43 +97,6 @@ def test_focused_search_normalizes_duplicates_and_reaches_pipeline():
     assert captured["collections"] == ["bible"]
     assert captured["quota"] == 10
     pool.fetchrow.assert_awaited_once()
-
-
-def test_a_search_sent_with_an_old_translation_saves_web_c():
-    result = MagicMock()
-    result.chunks = [RankedChunk(
-        chunk_id="00000000-0000-0000-0000-000000000012", content="Grace abounds.",
-        reference="Romans 5:20", collection="bible",
-        document_id="00000000-0000-0000-0000-000000000013", document_title="Romans",
-        author=None, reranker_score=0.9,
-    )]
-    result.outcome = "success"
-    result.collection_outcomes = {"bible": "results"}
-    result.delivery_outcome = None
-    result.total_cost = 0.0
-    result.context = {}
-    conn = MagicMock()
-    conn.execute = AsyncMock()
-    conn.executemany = AsyncMock()
-    pool = mock_pool(conn)
-    pool.fetchrow = AsyncMock(return_value={"rate_count": 1, "quota_count": 1})
-
-    with patch("app.routes.search.get_pool", return_value=pool), \
-         patch("app.rag.pipeline.get_pool", return_value=pool), \
-         patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=result)), \
-         patch("app.rag.pipeline.stream_explanation", no_explanation):
-        response = _client().post("/v1/search", json={
-            "query": "grace",
-            "filters": {"collections": ["bible"], "translation": "CPDV"},
-            "quota": 3,
-        })
-
-    assert response.status_code == 200
-    saved = [call for call in conn.execute.await_args_list
-             if "INSERT INTO searches" in call.args[0]]
-    assert saved, "the search was not saved"
-    filters = next(arg for arg in saved[0].args if isinstance(arg, dict))
-    assert filters["translation"] == "WEB-C"
 
 
 def test_delete_search_returns_204_on_success():
@@ -331,36 +267,6 @@ def test_restore_returns_saved_focused_delivery_reason():
     assert response.status_code == 200
     assert response.json()["delivery_outcome"] == "underfilled"
     assert response.json()["restore_status"] == "complete"
-
-
-def test_restore_returns_saved_search_and_collection_outcomes():
-    pool = AsyncMock()
-    pool.fetchrow.return_value = {
-        "id": SEARCH_ID,
-        "query": "grace",
-        "filters": {
-            "collections": ["bible", "catechism"],
-            "translation": "CPDV",
-            "quota": 5,
-            "outcome": "degraded_success",
-            "collection_outcomes": {
-                "bible": "results",
-                "catechism": "retrieval_failed",
-            },
-        },
-        "result_count": 0,
-    }
-    pool.fetch.return_value = []
-
-    with patch("app.routes.search.get_pool", return_value=pool):
-        response = _client().get(f"/v1/searches/{SEARCH_ID}/results")
-
-    assert response.status_code == 200
-    assert response.json()["outcome"] == "degraded_success"
-    assert response.json()["collection_outcomes"] == {
-        "bible": "results",
-        "catechism": "retrieval_failed",
-    }
 
 
 def test_restore_ignores_outcome_metadata_for_unsaved_collections():

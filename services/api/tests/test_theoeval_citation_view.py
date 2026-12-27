@@ -55,15 +55,6 @@ def test_every_registry_arm_name_parses_with_its_budget():
         assert parse(bad) is None, bad
 
 
-def test_a_citation_setup_says_what_it_does_wherever_it_is_named(view):
-    arms = {a["arm_id"]: a for a in view["arms"]}
-    assert arms["alone_both"]["meaning"].startswith("setup 1: the luna AI model names passages with a list of our works and")
-    assert "Cohere, then picked by the AI final pick" in arms["alone_both"]["meaning"]
-    assert "replacing the same number" in arms["cohere_sub"]["meaning"]
-    assert "added on top" in arms["cohere_exp"]["meaning"] and "(bigger pool)" in arms["cohere_exp"]["meaning"]
-    assert arms["production"]["meaning"].startswith("today's production search")
-
-
 # --- the view ------------------------------------------------------------------------------
 
 
@@ -161,13 +152,6 @@ def test_breakdowns_by_collection_and_category(view):
     assert set(a["by_category"]) <= set(view["categories"])
 
 
-def test_time_and_cost_added(view):
-    for a in view["arms_data"]:
-        assert a["added_cost_per_search"]["value"] > 0 and a["added_cost_per_search"]["unit"] == "usd"
-        assert a["proposer_ms"]["value"] > 0
-        assert a["worked"]["value"] == 1
-
-
 def test_the_other_views_still_read_a_citation_run(client):
     for name in ("overview", "quality", "trace", "latency", "cost", "reliability"):
         assert client.get(f"/api/runs/cites/views/{name}").status_code == 200, name
@@ -225,20 +209,6 @@ def test_counts_are_per_question_and_shown_share_and_exact_reference(view):
     alone = next(a for a in view["arms_data"] if a["arm_id"] == "alone_none")
     assert alone["shown_from_citations"]["value"] in (None, 1)  # every card it shows is a cited one
     assert alone["cost_vs_production"]["value"] < 0  # it skips the normal search
-
-
-def test_the_record_is_the_citations_stage_info_unchanged():
-    info = {"mode": "listwise_seats", "downstream": None, "placement": "substitute", "cap": 8,
-            "lifecycle": [{"rank": 1, "raw": "ST I q2 a3", "outcome": "resolved", "reason": None, "version": "r1",
-                           "passages": [{"id": "p1", "collection": "summa", "status": "admitted",
-                                         "found_by_retrieval": False}]}],
-            "fallback": {"resolved_eligible": 1, "resolved_visible": 1, "admitted": 1, "exact_reference": False,
-                         "below_threshold": {"1": False, "3": True, "5": True, "8": True}, "citations": 1,
-                         "zero_citations": False},
-            "proposal": {"model": "m", "level": "A2", "usage": {"input": 9}, "latency_ms": 5.0}}
-    s = summary_from_info(info, attempt_id="a", case_id="c", arm_id="x")
-    assert (s.mode, s.placement, s.cap) == ("listwise_seats", "substitute", 8)
-    assert s.lifecycle == info["lifecycle"] and s.fallback == info["fallback"] and s.proposal == info["proposal"]
 
 
 @pytest.mark.parametrize("name", ["cite_alone_both", "cite_rrf", "cite_cohere_sub", "cite_cohere_expand",

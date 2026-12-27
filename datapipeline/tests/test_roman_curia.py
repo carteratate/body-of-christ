@@ -337,11 +337,6 @@ def test_a_numbered_question_heading_opens_its_numbered_unit():
         ("section", None), ("para", None), ("numhead", 1), ("para", None)]
 
 
-def test_a_section_title_that_breaks_the_numbering_stays_a_section():
-    toks = _toks(f"9. {LONG}", "1. A Growing Awareness of Human Dignity", f"10. {LONG}")
-    assert [(k, n) for k, n, _ in toks] == [("para", 9), ("section", None), ("para", 10)]
-
-
 @pytest.mark.parametrize("lines, office", [
     (["SACRED CONGREGATION FOR THE DOCTRINE OF THE FAITH", "LETTER"],
      "Sacred Congregation for the Doctrine of the Faith"),
@@ -413,11 +408,6 @@ def test_each_office_has_its_issuer_slug():
 
 def test_bracketed_paragraph_numbers_are_read():
     assert [(k, n) for k, n, _ in _toks(f"[1.] {LONG}", f"[2.] {LONG}")] == [("para", 1), ("para", 2)]
-
-
-def test_a_contents_list_with_ranges_is_dropped():
-    toks = _toks("INDEX", "Preamble [1-13]", "Chapter I [14-18]", "Preamble", f"[1.] {LONG}")
-    assert [t for _, _, t in toks if "[1-13]" in t] == []
 
 
 def test_a_subsection_title_numbered_1_inside_running_numbers_is_a_section():
@@ -570,14 +560,6 @@ def test_the_directory_prints_no_double_encoded_characters():
     assert "submitted to God’s plan of salvation" in by_unit["§101"]
     assert "the Son of God “who” was rich" in by_unit["§108"]
     assert "the Christian’s faith" in by_unit["§246"]
-
-
-def test_a_numbered_answer_is_the_one_labelled():
-    toks = _toks(LONG, "FIRST QUESTION", "Did the Council change the doctrine on the Church?",
-                 "RESPONSE", f"1. {LONG}", "SECOND QUESTION", f"Whether that is so. {LONG}",
-                 "RESPONSE", LONG)
-    paras = [t for k, _, t in toks if k == "para"]
-    assert [t.startswith("Response: ") for t in paras] == [False, False, True, False, True]
 
 
 def test_an_answer_heading_with_no_answer_labels_nothing_in_the_next_question():

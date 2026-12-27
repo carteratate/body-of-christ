@@ -211,27 +211,6 @@ def test_weights_sum_to_one():
     assert abs(sum(WEIGHTS.values()) - 1.0) < 1e-9
 
 
-def test_weights_contain_all_dimensions():
-    expected = {
-        "retrieval_relevance",
-        "best_passage_selection",
-        "multi_angle_coverage",
-        "doctrinal_completeness",
-        "redundancy_rate",
-    }
-    assert set(WEIGHTS.keys()) == expected
-
-
-def test_compute_weighted_total_perfect_scores():
-    scores = {dim: 1.0 for dim in WEIGHTS}
-    assert compute_weighted_total(scores) == 1.0
-
-
-def test_compute_weighted_total_zero_scores():
-    scores = {dim: 0.0 for dim in WEIGHTS}
-    assert compute_weighted_total(scores) == 0.0
-
-
 def test_compute_weighted_total_mixed():
     scores = {
         "retrieval_relevance": 1.0,

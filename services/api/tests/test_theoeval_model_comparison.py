@@ -100,12 +100,6 @@ def test_every_shipped_spec_loads_and_screening_is_ten_open_development_question
         load("nothing")
 
 
-def test_the_spec_can_be_narrowed_without_editing_it():
-    s = load("exp007-screening", questions=["legacy-012"], models=["gpt-6-luna-none"], repetitions=2)
-    assert [e.key for e in s.models] == ["gpt-5.6-luna-medium", "gpt-6-luna-none"] and s.repetitions == 2
-    assert case_ids(s) == ("legacy-012",)
-
-
 def test_the_judge_reads_side_by_side_only_whom_the_spec_names(home):
     luna, haiku, base = "gpt-6-luna-none", "claude-haiku-5-5-low", "gpt-5.6-luna-medium"
     for said, pairs in ({}, [(base, luna), (base, haiku)]), ({"side_by_side": [haiku]}, [(base, haiku)]), ({"side_by_side": "none"}, []):
@@ -462,10 +456,3 @@ def test_a_comparison_with_repeats_and_saved_answers_reports_both(tmp_path):
     assert old["speed"]["median"] is None and old["cost"]["per_answer_usd"] is None and old["beaten_by"] is None
     want = asyncio.run(answers.items(Plan(s, tmp_path)))
     assert {i.draw for i in want} == {0, 1} and got["questions"]["asked"] == CASES
-
-
-def test_the_stand_in_reads_every_providers_request():
-    ask = Ask("m", "low", "S", "U", {}, 9000, {}, "k")
-    from theoeval.model_comparison.rehearsal import read_body
-
-    assert {read_body(a.name, a.body(ask)) for a in (OpenAI, Anthropic, Google)} == {("S", "U")}

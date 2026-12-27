@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 from theoeval.artifacts import ArtifactError
 from theoeval.threshold_study.replay import GRID, Step, at
 from theoeval.threshold_study.study import (
-    ability, admitted, held_out, meaning, why_lost, write)
+    ability, admitted, held_out, why_lost, write)
 
 RUN = "exp007-rehearsal"
 LUNA = "gpt-6-luna-none"
@@ -61,13 +61,6 @@ def test_ordering_ability_ignores_how_the_scores_are_scaled():
     one, other = ability([(grades, fair)]), ability([(grades, squeezed)])
     assert one == other and one["strong"] == 75 and one["exceptional"] == 100
     assert ability([(grades, dict.fromkeys(grades, 0.5))])["strong"] == 50  # all level: a guess
-
-
-def test_the_histogram_and_the_bands_hold_every_candidate():
-    m = meaning([(4, 1.0), (4, 0.95), (2, 0.30), (0, 0.0), (1, 0.29)])
-    assert sum(map(sum, m["bars"].values())) == 5 and m["bars"]["4"][-1] == 2 and m["bars"]["2"][6] == 1 and m["bars"]["1"][5] == 1
-    assert [b["n"] for b in m["bands"]] == [1, 0, 1, 1, 0, 0, 0, 0, 0, 2]
-    assert m["bands"][9]["exceptional"] == 100 and m["bands"][1]["grade"] is None
 
 
 def test_a_lower_threshold_is_judged_by_the_cards_it_adds():

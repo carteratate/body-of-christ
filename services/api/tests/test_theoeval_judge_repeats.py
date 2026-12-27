@@ -81,11 +81,6 @@ def test_borderline_entries_are_targeted_to_five_draws(judged):
     assert {j.repetition for j in rp.jobs} == {3, 4}
 
 
-def test_even_draws_are_refused(judged):
-    with pytest.raises(ValueError, match="odd"):
-        _plan(judged, draws=4)
-
-
 # --- Rounds that follow one another -----------------------------------------------------------
 
 

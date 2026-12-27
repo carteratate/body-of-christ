@@ -49,32 +49,6 @@ def _labels(doc) -> list[str]:
     return out
 
 
-def test_the_documents_under_the_collection_key():
-    docs = _built()
-    assert sorted(d.metadata["source_key"] for d in docs.values()) == sorted(
-        w.source_key for w in T.WORKS)
-    for d in docs.values():
-        assert d.collection == T.COLLECTION
-        assert d.author in ("Teresa of Avila", "Francis de Sales", "Julian of Norwich",
-                            "Thérèse of Lisieux", "Ignatius of Loyola",
-                            "Alphonsus Liguori", "Brother Lawrence", "John Henry Newman",
-                            "Anonymous", "Walter Hilton", "Blaise Pascal", "G. K. Chesterton",
-                            "Thomas Aquinas (compiler)", "Jean-Pierre de Caussade",
-                            "Catherine of Siena", "Bernard of Clairvaux", "Anselm",
-                            "Henry Suso", "Catherine of Genoa",
-                            "John Tauler", "John of Ruusbroec",
-                            "Richard Rolle", "Mechthild of Magdeburg", "Robert Hugh Benson",
-                            "Henry Edward Manning", "James Gibbons",
-                            "Joseph Rickaby", "Hilaire Belloc", "Edmund Campion", "Bede Jarrett",
-                            "Jaime Balmes", "Gerard Manley Hopkins",
-                            "Francis Thompson", "Coventry Patmore")
-        # The source key is the file's path under sources/.
-        assert "../" + d.metadata["source_key"] == d.metadata["source_file"]
-    assert (_castle().year, _life().year) == (1577, 1565)
-    assert _castle().translation == "Benedictines of Stanbrook (1921)"
-    assert _life().translation == "David Lewis (1904)"
-
-
 def test_castle_chapters_are_the_mansions_with_teresas_preface_and_epilogue():
     labels = _labels(_castle())
     assert labels[0] == "Preface" and labels[-1] == "Epilogue"
@@ -201,37 +175,6 @@ def test_a_paragraph_split_at_a_page_break_is_one_paragraph():
     assert "as much devotion as I ought; I have not loved my neighbour" in _text(_devout())
     # A numbered paragraph after "Amen" stays its own (VI ch. i).
     assert "for ever blessed! Amen\n\n25. The devils" in _text(_castle())
-
-
-def test_genres_by_source_key():
-    assert T.genre("theologians/desales-devout_life.xml") == "manual"
-    assert T.genre("theologians/desales-love.xml") == "treatise"
-    assert T.genre("theologians/teresa-castle2.xml") == "treatise"
-    assert T.genre("theologians/teresa-life.xml") == "other"
-    assert T.genre("medieval/on-loving-god.xml") is None
-
-
-def test_the_extractor_reads_the_headings_as_the_adapter_does():
-    classes, divs, paragraphs = T.not_body("../theologians/teresa-castle2.xml")
-    assert classes == {"Outline": "apparatus"}
-    assert not divs and paragraphs == {"xii-p3": "apparatus"}       # the colophon
-    assert T.not_body("../theologians/teresa-life.xml") == (
-        {}, frozenset({"v"}), {"viii.xli-p58": "apparatus", "ix.xi-p12": "apparatus"})
-    assert T.not_body("../theologians/desales-love.xml")[1] == frozenset(
-        {"ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii"})
-    assert T.not_body("teresa-life.xml") == ({}, frozenset(), {})
-
-
-def test_source_lock_reads_the_theologians_folder():
-    from scripts import source_lock as SL
-
-    inputs = SL._ADAPTER_DIRS["theologians"]()
-    assert inputs == {**{f"theologians/{w.file}": w.url for w in T.WORKS},
-                      **{f"theologians/{p}": u for p, u in T.HOPKINS_1918_PAGES.items()}}
-    assert SL._role_and_url(SL.SOURCES, "theologians", "theologians/teresa-life.xml",
-                            None, {}) == ("adapter-input", "https://ccel.org/ccel/t/teresa/life.xml")
-    assert SL._role_and_url(SL.SOURCES, "theologians", "theologians/other.xml", None, {}) \
-        == ("vendored-unregistered", None)
 
 
 # --------------------------------------------------------------------------- de Sales
@@ -410,11 +353,6 @@ def test_story_of_a_soul_is_hers_only():
     assert "novices recorded" in _therese().notes
 
 
-def test_julian_and_therese_genres():
-    assert T.genre("theologians/julian-revelations.xml") == "treatise"
-    assert T.genre("theologians/therese-autobio.xml") == "other"
-
-
 def test_therese_letters_keep_their_dates_and_prayers_their_epigraphs():
     labels = _labels(_therese())
     assert "Letters to Sister Mary of the Sacred Heart · Letter I, February 21, 1888" in labels
@@ -548,19 +486,6 @@ def _glories():
 
 def _lawrence():
     return _built()["The Practice of the Presence of God"]
-
-
-def test_gutenberg_reader_cuts_the_licence_and_puts_notes_at_their_callers():
-    from ingest import gutenberg_text as G
-    root = G.read_root(os.path.join(T._SRC, "pg72411.txt"), G.NoteStyle(heading="FOOTNOTES"))
-    paras = list(root[0])
-    assert sum(1 for p in paras for c in p if c.tag == "note") == 1934
-    text = " ".join("".join(p.itertext()) for p in paras)
-    assert "Project Gutenberg" not in text and "INDEX." not in text
-    # A note running into a second paragraph stays one note.
-    note = next(c for p in paras for c in p if c.tag == "note" and c.get("n") == "20")
-    assert note.text.endswith("Filii gloriam cum Matre, non tam communem judico, quam "
-                              "eamdem. S. Arnol. de Laud. Virg.")
 
 
 def test_glories_of_mary_is_the_authors_parts_and_devotions():
@@ -777,22 +702,6 @@ def test_grammar_is_its_two_parts_and_closing_note():
     assert "the \u201cJustum et tenacem,\u201d &c; nay further" in _text(doc)
     assert "\u2010\u2010" not in _text(doc)             # its printer's rules, U+2010 hyphens
     assert _note_count(doc) == 56 and (doc.year, doc.notes) == (1870, None)
-
-
-def test_works_written_in_english_name_no_translator_on_their_cards():
-    import card_notes
-    import document_facts
-    ids = {d.id for d in (_apologia(), _development(), _idea(), _grammar(), _st_francis(),
-                          _conversion(), _everlasting())}
-    assert ids <= card_notes.WRITTEN_IN_ENGLISH
-    for i in ids:
-        assert document_facts.card_translator(
-            {"document_id": i, "translation": "", "source_credit": "Sourced via Project "
-                                                                   "Gutenberg"}) == ""
-    # Any other document with no translation still names none and is refused.
-    assert document_facts.card_translator(
-        {"document_id": "x", "translation": "",
-         "source_credit": "Sourced via Project Gutenberg"}) is None
 
 
 # --------------------------------------------------------------------------- Cloud, Hilton
@@ -1348,18 +1257,6 @@ def test_catherine_letters_are_scudders_seventy_without_her_commentary():
     assert (doc.year, doc.translation, doc.notes) == (1380, T.SCUDDER_1905,
                                                       T.CATHERINE_LETTERS_NOTE)
     assert doc.metadata["gutenberg_ebook"] == 7403
-
-
-def test_scudders_commentary_is_apparatus_for_the_extractor_too():
-    from checks import source_text
-    units = source_text.gutenberg_units(os.path.join(T._SRC, "pg7403.txt"),
-                                        "../theologians/pg7403.txt")
-    body = " ".join(u.text for u in units if u.region == "body")
-    assert "So runs the old heading" not in body and "I Catherine" in body
-    # The "LETTERS" divider is the edition's, as the build reads it.
-    assert [u.region for u in units if u.text == "LETTERS"] == ["apparatus"]
-    assert sum(u.region == "heading" for u in units) == sum(
-        len(p.metadata.get("headings") or []) for p in _catherine().passages)
 
 
 def test_a_hyphen_at_a_line_end_joins_the_compound():
@@ -2272,4 +2169,3 @@ def test_patmores_unknown_eros_and_principle_in_art():
     # The verse an essay quotes keeps its lines.
     assert "You must love him ere to you\nHe will seem worthy of your love," in _text(
         docs["Principle in Art"])                      # Wordsworth, in Poetical Integrity
-

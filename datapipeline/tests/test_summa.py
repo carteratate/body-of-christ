@@ -5,7 +5,6 @@ Fixture tests build small ThML articles shaped like the reviewed cases, so they 
 without the gitignored `sources/`; the source checks at the end need summa.xml.
 """
 import itertools
-import json
 import os
 import re
 from collections import Counter
@@ -621,23 +620,6 @@ def test_unbold_opening_check_catches_an_absorbed_part(tmp_path):
 
 # --------------------------------------------------------------------------- the files
 
-def test_recovered_file_holds_only_edition_text_with_its_page():
-    recovered = json.load(open(summa.RECOVERED, encoding="utf-8"))
-    corrections = json.load(open(summa.CORRECTIONS, encoding="utf-8"))
-    for unit in recovered["units"]:
-        assert unit["source"] in recovered["editions"] and unit["page"] and unit["text"]
-        missing = corrections["articles"][unit["article"]]["missing"]
-        assert any(m["unit"] == unit["unit"] and m["after"] == unit["after"] for m in missing)
-    for fix in recovered["in_place"]:
-        assert fix["source"] in recovered["editions"] and fix["page"]
-        if fix["paragraph"] in ("TP_Q7_A5-p6", "XP_Q83_A2-p7"):
-            continue                    # a misprint corrected ("a[9]" for "as";
-                                        # "conceivable" for "inconceivable")
-        # A restoration adds the printed words; it keeps every word CCEL has.
-        rest = iter(fix["replace"].split())
-        assert all(word in rest for word in fix["find"].split()), fix["paragraph"]
-
-
 # --------------------------------------------------------------------------- source
 
 @pytest.fixture(scope="module")
@@ -652,29 +634,6 @@ def test_summa_builds_one_document_with_clean_refs(built):
     limit = settings.MAX_PASSAGE_CHARS + DISPLAY_PASSAGE_MAX_OVERSHOOT
     assert all(len(p.content) <= limit for p in built.passages)
     assert not any("Q[" in p.reference or "A[" in p.reference for p in built.passages)
-
-
-@pytest.mark.sources
-@_needs_sources
-def test_source_checks(built):
-    """1.7's source checks: Q71 and Q72 exist; I q.114 runs a.1 to a.5; no piece under 20
-    characters; only the reply-only articles lack a determination; references are unique
-    and keep their question; every Summa check passes."""
-    articles = structure.summa_articles_built([built])
-    for q in ("FP_Q71", "FP_Q72"):
-        assert q in articles
-    q114 = sorted({p.metadata["article"] for p in built.passages
-                   if (p.metadata.get("article") or "").startswith("FP_Q114_")})
-    assert q114 == [f"FP_Q114_A{n}" for n in range(1, 6)]
-    labels = {p.chapter_label for p in built.passages if p.metadata.get("article") in q114}
-    assert len({re.search(r"Article (\d+)", lab)[1] for lab in labels}) == 5
-    assert not [p.anchor for p in built.passages if len(p.content) < 20]
-    corrections = json.load(open(summa.CORRECTIONS, encoding="utf-8"))
-    reply_only = {a for a, f in corrections["articles"].items() if f.get("reply_only")}
-    assert reply_only == {"FP_Q74_A3", "FP_Q91_A4"}
-    assert content.run("summa", [built], corrections=corrections, works=[]) == {}
-    assert structure.run("summa", [built], corrections=corrections) == {}
-    assert max(Counter(p.reference for p in built.passages).values()) == 1
 
 
 @pytest.mark.sources

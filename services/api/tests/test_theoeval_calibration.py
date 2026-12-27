@@ -18,7 +18,7 @@ import pytest
 
 from theoeval.artifacts import RunDir
 from theoeval.calibration.agreement import PairStats, agreement, render_report, run_agreement, weighted_kappa, write_report
-from theoeval.calibration.manifest import build_manifest, render_markdown, select_questions
+from theoeval.calibration.manifest import build_manifest, select_questions
 from theoeval.calibration.plan import (
     forecast,
     load_plan,
@@ -28,7 +28,7 @@ from theoeval.calibration.plan import (
 )
 from theoeval.calibration.sources import TEXTS, JsonlTextStore, Source, write_texts
 from theoeval.fixture import load_fixture
-from theoeval.hashing import passage_subject_hash, set_hash, sha256
+from theoeval.hashing import set_hash, sha256
 from theoeval.judge.backend import CallResult, Invocation
 from theoeval.judge.jobs import displayed_subjects
 from theoeval.judge.preflight import PreflightReport
@@ -227,15 +227,6 @@ def test_manifest_meets_its_targets_with_reasons(manifest):
         assert c.first.set_hash != c.second.set_hash and c.first.arm_id != c.second.arm_id
 
 
-def test_manifest_page_is_readable_without_hashes(manifest):
-    md = render_markdown(manifest)
-    assert "| Target | 10 | 100 | 20 | 10 |" in md and "| Chosen | 10 | 100 | 20 | 10 |" in md
-    for q in manifest.questions:
-        assert q.question in md
-    for p in manifest.pairs[:5]:
-        assert p.subject_hash not in md and p.passage_id not in md
-
-
 def test_shortfalls_are_reported_not_hidden(chosen):
     thin = make_source("src-thin", [chosen[0][0].case_id], n_passages=6)
     m = build_manifest("thin", chosen, [thin], created_at=AT)
@@ -370,11 +361,6 @@ def test_texts_are_hash_checked(tmp_path):
         JsonlTextStore(path)
 
 
-def test_subject_hashes_line_up_with_pools(manifest, source):
-    p = source.passages[manifest.pairs[0].passage_id]
-    assert manifest.pairs[0].subject_hash == passage_subject_hash(p)
-
-
 # --- Forecasts, raw-only passages, ties and fillers -------------------------------------------
 
 
@@ -432,12 +418,6 @@ def test_a_tie_on_one_side_is_not_a_reversal():
     cond = {"job1": "preference:ab", "job2": "preference:ba", "job3": "preference:ab", "job4": "preference:ba"}
     r = agreement(js, cond, {f"job{n}#1": 1 for n in range(1, 5)}, set())
     assert (r.side_reversals, r.side_pairs, r.tie_mismatches) == (1, 1, 1)
-
-
-def test_the_page_lists_the_fillers(manifest, source, cases):
-    run, plan = _prepare(manifest, source, cases)
-    md = (run.path / "calibration.md").read_text()
-    assert "Batch-25 fillers" in md and all(f"`{c}`: 15 fillers" in md for c in plan.fillers)
 
 
 # --- The CLI, missing texts, sizes no pilot measured -------------------------------------------

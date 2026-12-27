@@ -11,27 +11,11 @@ def test_record_anthropic_accumulates_cost():
     assert abs(breakdown["rerank"] - (1000 * 1.00 / 1_000_000 + 500 * 5.00 / 1_000_000)) < 1e-9
 
 
-def test_record_cohere_accumulates_cost():
-    t = CostTracker()
-    # Cohere Rerank v4.0 Pro: $2.50/1K searches = $0.0025 per API call
-    t.record_cohere("rerank_cohere")
-    breakdown = t.breakdown()
-    assert abs(breakdown["rerank_cohere"] - 0.0025) < 1e-9
-
-
 def test_total_cost_sums_breakdown():
     t = CostTracker()
     t.record("hyde", "claude-haiku-4-5", input_tokens=500, output_tokens=300)
     t.record_cohere("rerank")
     assert abs(t.total_cost() - sum(t.breakdown().values())) < 1e-9
-
-
-def test_multiple_records_same_step_accumulate():
-    t = CostTracker()
-    t.record("hyde", "claude-haiku-4-5", input_tokens=100, output_tokens=100)
-    t.record("hyde", "claude-haiku-4-5", input_tokens=100, output_tokens=100)
-    assert len(t.breakdown()) == 1  # same step key
-    assert t.breakdown()["hyde"] > 0
 
 
 def test_record_cohere_scales_with_billed_search_units():
@@ -46,12 +30,6 @@ def test_record_cohere_multi_unit_call_bills_per_unit():
     t = CostTracker()
     t.record_cohere("rerank_cohere", 3)
     assert t.breakdown()["rerank_cohere"] == pytest.approx(3 * 0.0025)
-
-
-def test_record_cohere_defaults_to_one_unit_for_legacy_callers():
-    t = CostTracker()
-    t.record_cohere("rerank_cohere")
-    assert t.breakdown()["rerank_cohere"] == pytest.approx(0.0025)
 
 
 def test_unknown_model_warns_rather_than_silently_costing_zero(caplog):

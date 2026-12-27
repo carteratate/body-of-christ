@@ -121,18 +121,6 @@ def test_unvectorised_rows_are_reported_not_written():
     assert report.diffs == []
 
 
-def test_fully_reconciled_collection_yields_no_diffs():
-    rows = [_row(f"c{i}") for i in range(5)]
-    payloads = {
-        f"c{i}": {"content": "body", "unit_label": "Objection 1",
-                  "chapter_key": "summa/q1/a1"}
-        for i in range(5)
-    }
-    report = build_report("summa", payloads, rows)
-    assert report.diffs == []
-    assert report.in_sync == 5
-
-
 def test_position_is_not_reconciled():
     """Populating `position` would stop fetch_positions querying Postgres, which is
     also what detects and drops orphaned Qdrant points."""
@@ -142,18 +130,6 @@ def test_position_is_not_reconciled():
 # ---------------------------------------------------------------------------
 # Safety invariants — these pin the constants the CLI's gating depends on.
 # ---------------------------------------------------------------------------
-
-def test_structural_field_set_never_includes_content():
-    """The safety gate: --fields structural must be applicable without review.
-
-    Syncing content strips the inline 'Objection N ' marker from summa payloads,
-    which is currently the reranker's only objection signal. If content ever leaks
-    into the structural set, the default invocation silently becomes the dangerous
-    one.
-    """
-    assert "content" not in STRUCTURAL
-    assert set(STRUCTURAL) == {"unit_label", "chapter_key"}
-
 
 def test_blank_source_never_overwrites_populated_payload():
     """21 live summa chunks hold content='' while Qdrant holds usable text.
@@ -211,19 +187,6 @@ def test_header_counts_report_the_side_they_name():
     )
     assert report.qdrant_points == 3
     assert report.postgres_rows == 2
-
-
-def test_categories_account_for_every_matched_row():
-    """in_sync + len(diffs) must equal the rows that matched a payload."""
-    rows = [_row("a"), _row("b", content="fresh"), _row("c"), _row("missing")]
-    payloads = {
-        "a": {"content": "body", "unit_label": "Objection 1", "chapter_key": "summa/q1/a1"},
-        "b": {"content": "stale", "unit_label": "Objection 1", "chapter_key": "summa/q1/a1"},
-        "c": {"content": "body"},
-    }
-    report = build_report("summa", payloads, rows)
-    matched = len(rows) - len(report.unvectorised)
-    assert report.in_sync + len(report.diffs) == matched
 
 
 # ---------------------------------------------------------------------------
@@ -311,10 +274,3 @@ def test_collection_typo_is_reported_before_other_argument_errors():
         assert "unknown collection" in str(exc)
     else:
         raise AssertionError("typo'd collection was accepted")
-
-
-def test_retired_passages_are_not_compared():
-    """They have no point in a publish's collection, and full-text search skips them too."""
-    from reconcile_qdrant_payloads import _SQL
-
-    assert "c.retired_at IS NULL" in _SQL

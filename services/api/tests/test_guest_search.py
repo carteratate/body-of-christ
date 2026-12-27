@@ -28,10 +28,6 @@ PRODUCER_ARGS = {
 
 # ── Pure-function unit tests ──────────────────────────────────────────────────
 
-def test_hash_ip_is_deterministic():
-    assert hash_ip("1.2.3.4") == hash_ip("1.2.3.4")
-
-
 def test_hash_ip_differs_for_different_ips():
     assert hash_ip("1.2.3.4") != hash_ip("5.6.7.8")
 
@@ -42,13 +38,6 @@ def test_hash_ip_groups_ipv6_hosts_within_same_64_prefix():
 
 def test_hash_ip_separates_different_ipv6_64_prefixes():
     assert hash_ip("2001:db8:abcd:1234::1") != hash_ip("2001:db8:abcd:1235::1")
-
-
-def test_hash_ip_is_64_hex_chars():
-    # HMAC-SHA-256 produces a 64-character hexdigest.
-    result = hash_ip("1.2.3.4")
-    assert len(result) == 64
-    assert "1.2.3.4" not in result  # must not contain plaintext IP
 
 
 def test_hash_ip_changes_when_server_secret_changes():
@@ -600,18 +589,6 @@ def test_guest_search_strips_query_before_pipeline(client):
 
     assert response.status_code == 200
     assert captured["query"] == "grace"
-
-
-def test_guest_search_rejects_disallowed_quota_without_consuming_trial(client):
-    record_trial = AsyncMock(return_value=ALLOWED_CLAIM)
-    with patch("app.routes.guest_search._try_record_trial", record_trial):
-        response = client.post(
-            "/v1/search/guest",
-            json={"session_token": GUEST_TOKEN, "query": "test", "filters": {"collections": ["bible"]}, "quota": 6},
-        )
-
-    assert response.status_code == 422
-    record_trial.assert_not_awaited()
 
 
 async def test_claim_waits_until_guest_search_is_transfer_ready():

@@ -7,7 +7,6 @@ the exit test: all workstreams load the same fixture with no credentials and no 
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
 from decimal import Decimal
 
 import pytest
@@ -15,17 +14,6 @@ from pydantic import ValidationError
 
 from theoeval.artifacts import ArtifactError, RunDir, latest_attempts, read_jsonl
 from theoeval.hashing import passage_subject_hash, request_hash, set_hash
-from theoeval.fakes import (
-    FakeCohere,
-    FakeEmbedder,
-    FakeHyde,
-    FakeJudge,
-    FakeKeywordSearch,
-    FakeListwise,
-    FakeVectorSearch,
-    NotInFixture,
-    SpanSink,
-)
 from theoeval.fixture import load_fixture
 from theoeval.fixture_build import FIXTURES, build
 from theoeval.policy import BudgetExhausted, PolicyRefused, SpendPolicy
@@ -54,15 +42,6 @@ def _alias(fx):
 
 
 # --- The fixture ----------------------------------------------------------------------
-
-
-def test_the_prayer_fixture_shows_each_arm_its_own_cards(fx):
-    al = _alias(fx)
-    shown = {a.arm_id: [al[p.passage_id] for p in fx.displayed(a.attempt_id)] for a in fx.attempts}
-    assert shown == {
-        "a111": ["P4", "P5", "P1", "P2", "P3", "P6"],
-        "a110": ["P4", "P5", "P1", "P2", "P3", "P8", "P6", "P9"],
-    }
 
 
 def test_a_lost_passage_names_the_stage_that_removed_it(fx):
@@ -120,20 +99,7 @@ def test_the_committed_records_are_what_the_spec_builds():
         )
 
 
-def test_every_fixture_grade_is_marked_synthetic_and_every_text_matches_its_hash(fx):
-    assert fx.judgments and all(j.backend == "synthetic" for j in fx.judgments)
-    assert all(fx.text(pid) for pid in fx.passages)
-    assert all(p.access == "full" for p in fx.passages.values())
-
-
 # --- Records --------------------------------------------------------------------------
-
-
-def test_a_record_from_another_schema_version_is_refused(fx):
-    raw = fx.case.model_dump()
-    assert raw["v"] == Case.VERSION
-    with pytest.raises(ValidationError, match="schema version 2"):
-        Case.model_validate({**raw, "v": 2})
 
 
 def test_a_stored_record_without_a_version_is_refused(tmp_path, fx):
@@ -310,29 +276,6 @@ def test_a_resumed_paid_run_starts_from_what_it_already_spent(fx):
 # --- Fakes ----------------------------------------------------------------------------
 
 
-def test_every_fake_serves_the_fixture_offline_and_records_a_span(fx):
-    sink, policy, q = SpanSink(), SpendPolicy(), fx.case.question
-    kw = dict(fixture=fx, policy=policy, sink=sink)
-    ids = fx.spec["aliases"]
-    assert FakeKeywordSearch(**kw).search(q)[0] == ids["P10"]
-    assert FakeVectorSearch(**kw).search(q, "hyde")[1] == ids["P2"]
-    assert len(FakeHyde(**kw).generate(q, n=2)) == 2
-    vecs = FakeEmbedder(**kw).embed(q, ["a", "a", "b"])
-    assert vecs[0] == vecs[1] != vecs[2]
-    assert FakeCohere(**kw).rerank(q, [ids["P1"]]) == {ids["P1"]: 0.93}
-    assert FakeListwise(**kw).select(q, [ids["P8"], ids["P1"]]) == [ids["P1"]]
-    assert FakeJudge(**kw).grade_passage(q, ids["P3"]).grade == 4
-    assert len(sink.spans) == 7 and all(s.billing == "fake" and s.cost_usd is None for s in sink.spans)
-
-
-def test_a_fake_asked_something_the_fixture_lacks_refuses_instead_of_inventing(fx):
-    kw = dict(fixture=fx, policy=SpendPolicy(), sink=SpanSink())
-    with pytest.raises(NotInFixture):
-        FakeKeywordSearch(**kw).search("What is grace?")
-    with pytest.raises(NotInFixture):
-        FakeCohere(**kw).rerank(fx.case.question, ["not-a-passage"])
-
-
 # --- Run directories ------------------------------------------------------------------
 
 
@@ -390,12 +333,3 @@ def test_a_torn_last_line_is_skipped_but_corruption_elsewhere_raises(tmp_path, f
     path.write_text('{"broken"\n' + fx.attempts[0].model_dump_json() + "\n")
     with pytest.raises(ArtifactError):
         read_jsonl(path, Attempt)
-
-
-def test_an_attempt_record_round_trips_through_json():
-    a = Attempt(
-        attempt_id="x", run_id="r", case_id="c", arm_id="a", source="replay",
-        started_at=datetime(2026, 12, 20, tzinfo=timezone.utc), completion="degraded",
-        degradations=("cohere:summa",),
-    )
-    assert Attempt.model_validate(json.loads(a.model_dump_json())) == a

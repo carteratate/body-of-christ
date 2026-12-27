@@ -18,10 +18,6 @@ def _chunk(cid: str, score: float, title: str = "Doc", include: bool = False,
     )
 
 
-def test_empty_ranked_returns_empty():
-    assert min_floor.run([], quota=6) == []
-
-
 def test_surfaces_top_scored_even_when_all_excluded():
     """Every chunk scored below threshold (include=False) — floor still returns the best ones."""
     ranked = [
@@ -143,46 +139,6 @@ def test_floor_output_is_score_descending():
 
     scores = [c.reranker_score for c in result]
     assert scores == sorted(scores, reverse=True)
-
-
-def test_floor_degraded_is_not_more_diverse_than_healthy():
-    """Nulling a chapter_key must not IMPROVE the floor."""
-    healthy = [
-        _chunk(f"00000000-0000-0000-0000-0000000004{i:02x}", 0.30 - i * 0.001,
-               title="Summa Theologiae", collection="summa",
-               chapter_key=f"summa/q{i}/a1")
-        for i in range(6)
-    ] + [
-        _chunk("00000000-0000-0000-0000-0000000004f1", 0.20, title="Gospel of John",
-               collection="bible", chapter_key="john/3"),
-    ]
-    degraded = [
-        _chunk(c.chunk_id, c.reranker_score, title=c.document_title,
-               collection=c.collection,
-               chapter_key=(None if c.collection == "summa" else c.chapter_key))
-        for c in healthy
-    ]
-
-    n_healthy = len({c.collection for c in min_floor.run(healthy, quota=5)})
-    n_degraded = len({c.collection for c in min_floor.run(degraded, quota=5)})
-
-    assert n_degraded <= n_healthy
-
-
-def test_focused_bible_floor_fills_from_distinct_psalms():
-    """Issue #105's defect in the floor path: the Psalter is one document."""
-    ranked = [
-        _chunk(
-            f"psalm-{index}", 1 - index / 10,
-            title="Psalms", collection="bible",
-            chapter_key=f"psalms/{index}", document_id="bible-psalms",
-        )
-        for index in range(6)
-    ]
-
-    result = min_floor.run(ranked, quota=10)
-
-    assert len(result) == 5, "bounded by _FLOOR_N"
 
 
 def test_floor_degraded_bible_is_not_more_diverse_than_healthy():

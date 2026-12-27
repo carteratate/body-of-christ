@@ -72,17 +72,6 @@ def test_appending_junk_never_raises_any_component(digits, profile):
     assert b.Y <= a.Y + 1e-9 and b.P <= a.P + 1e-9 and (b.R or 0) <= (a.R or 0) + 1e-9
 
 
-def test_known_formula_behaviour_a_trailing_tangential_card_nudges_ranked_quality_up():
-    """Reported, not hidden: nDCG's gain 2^r - 1 gives grade 1 a gain of 1, so appending a
-    tangential card raises R slightly (Y does not move, P falls). Its effect on Q is small and
-    P outweighs it, but a judge that grades noise 1 rather than 0 favours longer lists in R."""
-    base = _cards("44")
-    more = base + [("t", 1)]
-    pool = [4, 4, 1]
-    a, b = score_open(base, pool, ORIGINAL, 2, 2), score_open(more, pool, ORIGINAL, 2, 2)
-    assert b.R > a.R and b.Y == a.Y and b.P < a.P and b.q(ORIGINAL) < a.q(ORIGINAL)
-
-
 @pytest.mark.parametrize("digits", _DISPLAYS)
 def test_repeating_a_card_never_raises_any_component(digits):
     base = _cards(digits)

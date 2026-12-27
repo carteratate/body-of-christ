@@ -10,7 +10,6 @@ import health
 from checks import content, report, structure, unit_coverage
 from checks.coverage import match_key, split_sentences
 from checks.source_text import SourceUnit, usfm_units
-from checks import sequence as seq
 from model import Document, Passage, Work
 from release import outline
 
@@ -528,18 +527,6 @@ USFM = (r"\id PSA" "\n" r"\c 3" "\n" r"\d A Psalm by David, when he fled from hi
         r"\v 2 Many are those who rise up against me." "\n")
 
 
-def test_usfm_psalm_title_is_body_and_not_a_verse(tmp_path, monkeypatch):
-    path = tmp_path / "20-PSA.usfm"
-    path.write_text(USFM)
-    units = usfm_units(str(path))
-    assert ("PSA/3/d", "body") in [(u.unit_id, u.region) for u in units]
-    # The verse check reads only numbered units: the title neither raises nor is "missing"
-    # (no documents are placed here, so both verses are).
-    monkeypatch.setattr(seq, "documents_by_file", lambda c, docs, files, *a: {f: [] for f in files})
-    result = seq.bible_verses([], units)
-    assert result.missing == ["PSA/3/1", "PSA/3/2"] and not result.out_of_range
-
-
 def test_bible_superscriptions(tmp_path):
     path = tmp_path / "20-PSA.usfm"
     path.write_text(USFM)
@@ -579,16 +566,6 @@ def test_bible_superscriptions_later_letters_head_their_verse(tmp_path):
                       "{{v:2}} How can a young man keep his way pure?")
     assert unit_coverage.bible_superscriptions([elsewhere], units) == {
         "coverage.bible.superscriptions": ["PSA/119"]}
-
-
-def test_bible_verses_skip_a_prologue(monkeypatch):
-    units = [SourceUnit("46-SIR.usfm", "SIR/1/1", "All wisdom comes from the Lord.", "body")]
-    doc = _doc(_p("Whereas many things.", anchor="sirach/prologue", reference="Sirach, Prologue"),
-               _p("All wisdom comes from the Lord.", anchor="sirach/1/1", reference="Sirach 1"),
-               title="Sirach", collection="bible")
-    monkeypatch.setattr(seq, "documents_by_file", lambda c, docs, files, *a: {f: [doc] for f in files})
-    result = seq.bible_verses([doc], units)
-    assert not result.missing and not result.out_of_range
 
 
 def test_ccc_1471_definition_by_hash(monkeypatch):

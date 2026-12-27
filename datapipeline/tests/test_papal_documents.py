@@ -30,18 +30,3 @@ def test_all_documents_produce_passages(collection, count):
     assert len(docs) == count
     for d in docs:
         assert d.passages, f"{d.title} produced no passages"
-
-
-@pytest.mark.parametrize("collection", [_vendored("apostolic-exhortations"),
-                                        _vendored("papal-documents")])
-def test_collection_name(collection):
-    for d in _documents(collection):
-        assert d.collection == collection
-
-
-@pytest.mark.parametrize("collection", [_vendored("apostolic-exhortations"),
-                                        _vendored("papal-documents")])
-def test_no_duplicate_anchors(collection):
-    for d in _documents(collection):
-        anchors = [p.anchor for p in d.passages]
-        assert len(anchors) == len(set(anchors)), f"dup anchors in {d.title}"

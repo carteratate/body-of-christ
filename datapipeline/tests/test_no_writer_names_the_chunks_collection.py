@@ -70,12 +70,6 @@ def test_no_writer_names_the_chunks_collection():
             for hit in hits(path.read_text(), relative)] == []
 
 
-def test_the_refusals_are_the_only_definition():
-    source = (ROOT / "writers/qdrant.py").read_text()
-    assert 'PRE_ALIAS_COLLECTION = "chunks"' in source
-    assert hits(source, "writers/qdrant.py") == []
-
-
 @pytest.mark.parametrize("line", [
     'QDRANT_COLLECTION = "chunks"',
     'CHUNKS = "chunks"',

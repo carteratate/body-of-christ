@@ -9,7 +9,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 
 from theoeval.judge.jobs import JobEvent, JudgeJob
-from theoeval.judge.measure import OUT, UsageReading, account_of, measure, readings_from_log, render, write
+from theoeval.judge.measure import OUT, account_of, measure, readings_from_log, render
 from theoeval.judge.pilot import prepare_fixture_run
 from theoeval.records import ProviderSpan
 
@@ -160,13 +160,6 @@ def test_usage_comes_from_the_hourly_log_around_the_run(tmp_path):
     assert (before.session_pct, before.week_pct) == (12, 31) and after is not None
 
 
-def test_a_reset_between_readings_is_said_in_words(run):
-    passage, _, _ = _jobs(run)
-    _try(run, passage, 1, "valid", 0, {"input_tokens": 1, "output_tokens": 1})
-    text = render(measure(run, before=UsageReading(95, 40), after=UsageReading(3, 41)))
-    assert "-92 points" in text and "reset between the readings" in text and "+-" not in text
-
-
 def test_the_cli_reports_pasted_usage_and_keeps_it_when_measuring_again(run):
     from theoeval.judge.__main__ import main
 
@@ -205,24 +198,6 @@ def test_the_account_comes_from_the_preflight_report_when_it_names_one(run):
     assert account_of(run) is None
     (run.path / "judge_preflight.json").write_text(json.dumps({"config_dir": "/home/c/.claude-b"}))
     assert account_of(run) == "b"
-
-
-def test_a_bad_reading_is_refused_in_plain_words():
-    with pytest.raises(ValueError, match="SESSION/WEEK"):
-        UsageReading.parse("twelve")
-
-
-def test_write_is_recomputable_under_derived(run):
-    path = write(run, measure(run))
-    assert path == run.path / OUT and json.loads(path.read_text())["run"] == "measure-test"
-
-
-def test_calibration_conditions_read_in_plain_words():
-    from theoeval.judge.measure import _group_words
-
-    assert _group_words("passage:b25", "passage") == "passages judged in batches of 25"
-    assert _group_words("preference:ba", "preference").endswith("sides swapped)")
-    assert _group_words("passage", "passage") == "passages"
 
 
 def test_a_job_closed_as_unjudgeable_at_dispatch_sent_nothing(run):

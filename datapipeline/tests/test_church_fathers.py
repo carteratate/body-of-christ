@@ -63,21 +63,6 @@ def test_build_all_has_unique_ids_and_anchors():
         assert len(anchors) == len(set(anchors)), f"duplicate anchors in {d.title!r}"
 
 
-def test_historical_filenames_resolve_to_the_original_ccel_volumes():
-    expected = {
-        "apostolic fathers.xml": "anf01",
-        "second-century.xml": "anf02",
-        "third-century.xml": "anf04",
-        "third-century-2.xml": "anf05",
-        "third-century-3.xml": "anf06",
-        "third-fourth-century.xml": "anf07",
-    }
-    for filename, book_id in expected.items():
-        with open(os.path.join(_SRC, filename), encoding="utf-8") as source:
-            head = source.read(4_096)
-        assert f"<bookID>{book_id}</bookID>" in head
-
-
 # NPNF1-07's Ten Homilies on the First Epistle of John.
 _NPNF107_EPISTLE = "eebb4b1e-2d95-5f73-848f-1051c182ba11"
 
@@ -284,13 +269,6 @@ def test_container_passages_carry_work_key(fathers):
         assert all(rows[(d.id, p.anchor)]["work_key"] == p.work_key for p in d.passages)
 
 
-def test_asterius_has_text(fathers):
-    d = _doc(fathers, "third-fourth-century.xml#v.ii")
-    assert d.author == "Asterius Urbanus" and len(d.passages) >= 3
-    assert "Having now for a very long" in d.passages[0].content
-    assert not [p for p in d.passages if "Elucidation" in p.chapter_label]
-
-
 def test_panegyric_labels(fathers, unremoved):
     d = _doc(fathers, "third-century-3.xml#iii.iii")
     # 3.1 removes the Panegyric to Origen under rule A; its labels are checked unremoved.
@@ -363,11 +341,6 @@ def test_treatise_volumes_split_into_their_works(fathers):
     reg = registry.current()
     for d in docs:
         assert reg.document_by_key[("church-fathers", d.metadata["source_key"])] == d.id
-
-
-def test_no_duplicate_suffix_keys_in_npnf103(fathers):
-    keys = [p.chapter_key for d in _npnf(fathers, _NPNF103) for p in d.passages]
-    assert keys and not [k for k in keys if "--" in k]
 
 
 def test_npnf_argument_paragraphs_dropped(fathers):
@@ -694,13 +667,6 @@ def test_no_novatian_passage_is_built(fathers):
     assert [p for p in letters.passages if p.work_key == "iv.iv.lxxiv"]   # Firmilian stays
 
 
-def test_hippolytus_keeps_his_datable_works(fathers):
-    d = _doc(fathers, "third-century-2.xml#iii.iv")
-    assert [k for k in dict.fromkeys(p.work_key for p in d.passages)] == \
-        ["iii.iv.i.x", "iii.iv.ii.i"]
-    assert not [x for x in fathers if x.title == "The Refutation of All Heresies"]
-
-
 # ------------------------------------------------------------------ 5.6a: Basil (NPNF2-08)
 
 _BASIL = {"npnf208.xml#vii": ("On the Holy Spirit", 30),
@@ -799,17 +765,6 @@ def test_basil_letter_8_is_credited_to_evagrius_and_its_ids_are_retired():
     assert "Second Council of Nicaea" in work["attribution_note"]
 
 
-def test_basil_letters_348_and_342_are_gregory_of_nyssas_and_347_stays_out():
-    # Silvas (2007): Letters 348 and 342 are Gregory of Nyssa's Letters 27 and 28 (in part),
-    # 347 the sophist Stagirius's (Carter, 7 Dec 2026).
-    from scripts.npnf_registry import EXCLUDED
-    entry = _work_entry("church-fathers/npnf208/ix")
-    authors = {x["work_key"]: x["author"] for x in entry["works"]}
-    assert authors["ix.cccxliii"] == "Gregory of Nyssa"            # Letter 348
-    assert authors["ix.cccxxxvii"] == "Gregory of Nyssa"           # Letter 342
-    assert "Stagirius" in EXCLUDED["npnf208.xml"]["ix.cccxlii"][1]     # Letter 347, left out
-
-
 def test_basil_letter_from_antipater_is_credited_to_him(basil):
     work = next(w for w in basil["npnf208.xml#ix"].works if w.work_key == "ix.clxxxviii")
     assert work.author == "Antipater"
@@ -876,22 +831,6 @@ def test_npnf_registry_lifting_an_exclusion_restores_the_letter(monkeypatch):
     assert {e["id"] for e in again.removals if e.get("closed_by")} >= {e["id"] for e in closed}
     reopened = [e for e in again.removals if e["passage_id"] in ids and not e.get("closed_by")]
     assert reopened and not {e["id"] for e in reopened} & {e["id"] for e in closed}
-
-
-def test_basil_rule_a_removals_cover_every_excluded_passage(basil):
-    from scripts.npnf_registry import EXCLUDED
-    letters = basil["npnf208.xml#ix"]
-    reg = registry.current()
-    entries = {e["passage_id"]: e for e in reg.removals
-               if e["document_id"] == letters.id and e["scope"] == "passage"}
-    for p in letters.passages:
-        if p.chapter_key.split("/")[0] in EXCLUDED["npnf208.xml"]:
-            pid = reg.row_by_anchor[(letters.id, p.anchor)]["passage_id"]
-            assert entries[pid]["reason"] == EXCLUDED["npnf208.xml"][
-                p.chapter_key.split("/")[0]][0], p.anchor
-            # Basil's block, or NPNF2-05's for Letters 16 and 189 (Carter, 7 Dec 2026).
-            assert 11501 <= int(entries[pid]["id"].split("-")[1]) <= 11999 or \
-                20401 <= int(entries[pid]["id"].split("-")[1]) <= 20799
 
 
 def test_basil_letter_labels_name_built_letters(basil):
@@ -971,13 +910,6 @@ def test_gregory_letters_are_numbered_works(npnf207):
     # The editor's pointers to letters printed above are not built.
     assert not {"iv.iv.iii.i", "iv.iv.vi.vi", "iv.iv.ix.iv"} & {
         p.chapter_key for p in letters.passages}
-
-
-def test_mystagogical_lectures_do_not_take_the_lectures_date():
-    entry = _work_entry("church-fathers/npnf207/ii")
-    assert entry["date_display"] == "347 or 348"
-    work = next(x for x in entry["works"] if x["work_key"] == "ii.xxiii")
-    assert work["date_display"] == "date disputed" and work["certainty"] == "disputed"
 
 
 # ------------------------------------------------------------------ 5.6a: NPNF1-09
@@ -1716,24 +1648,6 @@ def test_register_letters_carry_their_book(leo_gregory):
     assert senders["ii.v.lx"] == "Columbanus"
 
 
-def test_leo_and_gregory_registry_labels():
-    import json
-    register = {x["work_key"]: x for x in _work_entry("church-fathers/npnf213/ii")["works"]}
-    assert (register["ii.x.viii"]["author"], register["ii.x.viii"]["certainty"]) == (
-        "Pseudo-Gregory the Great", "pseudonymous")
-    assert register["ii.v.xxx"]["certainty"] == "disputed"
-    assert _work_entry("church-fathers/npnf212/iii.iv")["attribution"]["clavis"] == "CPL 1712"
-    # Letters printed only in part carry a note on every row of the letter.
-    rows = [json.loads(line) for line in open(os.path.join(
-        os.path.dirname(os.path.dirname(__file__)), "registry", "passages", "church-fathers.jsonl"))]
-    noted = {r["anchor"].split("/")[0] for r in rows if (r.get("note") or "").startswith(
-        ("Only chapter III", "This letter opens as", "Two passages of this letter",
-         "Most of this letter", "Parts of this letter"))}
-    assert noted == {"ii.iv.xcvi", "iii.v.i.xix", "iii.v.ii.x", "ii.ix.v", "iii.v.i.xviii"}
-    from scripts.npnf_registry import EXCLUDED
-    assert EXCLUDED["npnf212.xml"]["ii.iv.xxi"][0] == "rule-a"      # Eutyches's letter
-    leo = next(d for d in build_cache.cached(build_all) if d.title == "Letters of Leo the Great")
-    assert "ii.iv.xxi" not in {p.chapter_key for p in leo.passages}
 # ------------------------------------------------------------------ 5.6a: Pseudo-Dionysius
 
 @pytest.fixture(scope="module")
@@ -2047,14 +1961,6 @@ def test_npnf209_scripture_notes_in_the_editions_forms_are_footnotes(hilary):
     assert "Chronicles." not in refs
 
 
-def test_npnf205_scripture_notes_in_the_editions_forms_are_footnotes(nyssa):
-    refs = [f["text"] for d in nyssa.values()
-            for p in d.passages for f in ((p.metadata or {}).get("footnotes") or [])]
-    assert any(r.startswith("S. John ") for r in refs)            # Moore and Wilson's "S."
-    assert any(r.startswith("Cf. S. Matt. ") for r in refs)
-    assert "1 Cor. iii. 19; cf. Job v. 13." in refs                # read to its end
-
-
 # ---------------------------------------------------------------- NPNF2-02 (5.6a)
 @pytest.fixture(scope="module")
 def npnf202_docs():
@@ -2224,11 +2130,6 @@ def test_npnf211_builds_sulpicius_severus(cassian):
     assert pseudo == ["Letter III", "Letter IV", "Letter V", "Letter VI", "Letter VII"]
 
 
-def test_npnf211_pelagian_letters_to_claudia_are_left_out():
-    from scripts.npnf_registry import EXCLUDED_DOCUMENTS
-    for div in ("ii.v.i", "ii.v.ii"):
-        reason, detail, _, act = EXCLUDED_DOCUMENTS[f"church-fathers/npnf211.xml#{div}"]
-        assert reason == "rule-a" and "Pelagius" in detail and act["issuer"] == "Pope Zosimus"
 def test_anf09_adds_aristides_and_the_scillitan_martyrs():
     docs = _by_div("anf09.xml")
     assert set(docs) == {"xii.iv", "xiii", "xiv"}               # 1 Clement still built

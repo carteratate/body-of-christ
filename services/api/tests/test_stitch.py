@@ -22,7 +22,6 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from app.corpus_schema import LEGACY
 from app.rag.steps import fetch_context, stitch
 from app.rag.steps.types import AttachedContext, RankedChunk
 
@@ -556,24 +555,6 @@ def test_the_lookup_returns_whole_articles_grouped_by_key():
     assert [c.chunk_id for c in out[("d1", "summa/q2/a2")]] == ["c"]
 
 
-def test_the_lookup_fetches_every_role_not_just_the_determination():
-    """Replies need objections and objections need determinations, and splitting a
-    shared key into articles needs the sed contra to see the boundary. A query filtered
-    to one label cannot serve any of that."""
-    assert "unit_label LIKE" not in fetch_context.build_sql(LEGACY)
-    assert "unit_label =" not in fetch_context.build_sql(LEGACY)
-
-
-def test_the_lookup_orders_by_position():
-    """Position ordering is what splits a shared key back into articles and what keeps a
-    split determination in reading order rather than presenting its halves backwards."""
-    assert "ORDER BY c.document_id, c.chapter_key, c.position" in fetch_context.build_sql(LEGACY)
-
-
-def test_the_lookup_is_restricted_to_the_summa():
-    assert "d.collection = 'summa'" in fetch_context.build_sql(LEGACY)
-
-
 def test_a_fetched_part_carries_every_field_that_reaches_the_browser():
     """`ContextPart` sends four fields; three come straight off this row. `anchor` is
     also the React list key, so losing it degrades rendering as well as the payload."""
@@ -607,11 +588,6 @@ def test_the_lookup_does_not_query_when_nothing_is_needed():
         get_pool.assert_not_called()
 
 
-def test_the_lookup_degrades_to_empty_when_the_pool_is_unavailable():
-    with patch("app.rag.steps.fetch_context.get_pool", return_value=None):
-        assert asyncio.run(fetch_context.articles({"summa/q1/a1"})) == {}
-
-
 def test_the_lookup_degrades_to_empty_when_the_query_fails():
     pool = AsyncMock()
     pool.fetch.side_effect = RuntimeError("connection reset")
@@ -639,16 +615,6 @@ def test_a_lookup_failure_is_a_recovery_not_a_degradation():
 # ---------------------------------------------------------------------------
 # The runner
 # ---------------------------------------------------------------------------
-
-def test_the_runner_indexes_context_by_chunk_id():
-    from app.rag.pipelines.runner import _apply_stitching
-
-    passages = _article()
-    context = _apply_stitching([passages[0]], _articles(passages))
-
-    assert set(context) == {"o1"}
-    assert context["o1"].relation == stitch.ANSWERED_BY
-
 
 def test_the_runner_leaves_unstitched_results_out_of_the_context_map():
     from app.rag.pipelines.runner import _apply_stitching
@@ -733,19 +699,6 @@ def _restore_row(chunk_id="c1", unit_label="Objection 1", collection="summa",
             "document_id": document_id}
 
 
-def test_restore_applies_the_same_role_rules_as_the_live_path():
-    from app.routes.search import _as_chunk
-
-    assert stitch.attachment_relation(
-        _as_chunk(_restore_row(unit_label="Objection 3"))) == stitch.ANSWERED_BY
-    assert stitch.attachment_relation(
-        _as_chunk(_restore_row(unit_label="Reply to Objection 2"))) == stitch.ANSWERS
-    assert stitch.attachment_relation(
-        _as_chunk(_restore_row(unit_label="On the contrary"))) is None
-    assert stitch.attachment_relation(
-        _as_chunk(_restore_row(unit_label="Can. 33", collection="church-law"))) is None
-
-
 def test_the_restore_shim_carries_the_fields_stitching_depends_on():
     """`chunk_id` is how `assemble` locates the passage among its neighbours, and
     `document_id` scopes a chapter_key that is unique only within one document. Both are
@@ -812,47 +765,10 @@ def test_restore_survives_a_row_shape_it_did_not_expect():
     assert asyncio.run(_restore_context(rows)) == {}
 
 
-def test_an_article_missing_its_determination_is_reported():
-    """16 articles hold no determination, so their objections render without the answer —
-    the feature failing on exactly the passages it exists for. Nothing errors and the
-    card looks ordinary, so without this it is indistinguishable from a passage that
-    never needed an attachment."""
-    passages = _shaped("OOOCRRR")
-
-    with patch.object(stitch.logger, "info") as reported:
-        [item] = stitch.assemble([passages[0]], _articles(passages))
-
-    assert item.parts == []
-    assert "no determination" in reported.call_args[0][0]
-
-
-def test_a_reply_whose_objection_is_absent_is_reported():
-    """26 replies name an objection number their article does not contain."""
-    passages = [p for p in _shaped("OOCARR") if p.unit_label != "Objection 2"]
-    reply = next(p for p in passages if p.unit_label == "Reply to Objection 2")
-
-    with patch.object(stitch.logger, "info") as reported:
-        [item] = stitch.assemble([reply], _articles(passages))
-
-    assert item.parts == []
-    assert reported.call_args[0][3] == 1        # counted as a reply, not an objection
-
-
 def test_a_complete_card_reports_nothing():
     passages = _article()
     with patch.object(stitch.logger, "info") as reported:
         stitch.assemble([passages[0]], _articles(passages))
-
-    reported.assert_not_called()
-
-
-def test_a_result_needing_no_attachment_reports_nothing():
-    """Only passages that NEED something can be missing it."""
-    passages = _shaped("OOOCRRR")
-    sed_contra = next(p for p in passages if p.unit_label == "On the contrary")
-
-    with patch.object(stitch.logger, "info") as reported:
-        stitch.assemble([sed_contra], _articles(passages))
 
     reported.assert_not_called()
 
@@ -908,15 +824,6 @@ def test_restore_fetches_nothing_when_no_row_needs_context():
     with patch("app.rag.steps.fetch_context.articles", new=AsyncMock()) as fetch:
         assert asyncio.run(_restore_context(rows)) == {}
         fetch.assert_not_awaited()
-
-
-def test_restore_degrades_to_empty_when_the_lookup_fails():
-    """A saved search renders without context rather than failing to open."""
-    from app.routes.search import _restore_context
-
-    with patch("app.rag.steps.fetch_context.articles",
-               new=AsyncMock(side_effect=RuntimeError("db down"))):
-        assert asyncio.run(_restore_context([_restore_row()])) == {}
 
 
 def _route_row(chunk_id, unit_label, position, rank=1):

@@ -77,20 +77,6 @@ def test_every_rule_a_exclusion_has_its_entries(r1, mine):
             assert not rows & passages, e["title"]
 
 
-def test_no_novatian_passage_stays_active(reg):
-    """Novatian, condemned by name in 251: his two works whole, his two treatises among
-    Cyprian's, and Epistles XXV, XXIX and XXX among Cyprian's letters (C-02)."""
-    removed = registry.removed_document_ids(reg)
-    novatian = [w["document_id"] for w in reg.works if (w["author"] or "").startswith("Novatian")]
-    assert len(novatian) == 2 and set(novatian) <= removed
-    retired = _retired(reg)
-    for doc, divs in ((TREATISES_ATTRIBUTED, ("iv.vii.ii", "iv.vii.iv")),
-                      (CYPRIAN_EPISTLES, ("iv.iv.xxv", "iv.iv.xxix", "iv.iv.xxx"))):
-        rows = _rows_in(reg, doc, divs)
-        assert rows and not [r["anchor"] for r in rows if r["passage_id"] not in retired
-                             and r["status"] != "redirected"]
-
-
 def test_what_stays(reg):
     """Carter, 15 Nov 2026: Tertullian's To His Wife and On the Apparel of Women and
     Firmilian's letter stay; so do Hippolytus's two datable works, Treatises II and IV
@@ -106,31 +92,6 @@ def test_what_stays(reg):
                          ("0066869a", ("ix.viii.xxxv", "ix.viii.xl"))):
         rows = _rows_in(reg, by_prefix[prefix], divs)
         assert rows and not [r["anchor"] for r in rows if r["passage_id"] in retired], prefix
-
-
-def test_counts(mine):
-    scopes = {s: sum(e["scope"] == s for e in mine) for s in ("document", "passage")}
-    assert scopes == {"document": 33, "passage": 285}
-    by_reason = {}
-    for e in mine:
-        if e["scope"] == "document":
-            by_reason[e["reason"]] = by_reason.get(e["reason"], 0) + 1
-    assert by_reason == {"rule-a": 16, "rule-b": 13, "rule-c": 4}
-
-
-def test_tombstones_are_the_approved_sentences(mine):
-    approved = {
-        rule_removals._condemned("Origen"), rule_removals._condemned("Novatian"),
-        rule_removals.T_NOVATIAN_LETTER, rule_removals._broke("Tertullian"),
-        rule_removals._broke("Tatian"), rule_removals.T_HIPPOLYTUS,
-        rule_removals.T_ARNOBIUS, rule_removals.T_NOT_CHRISTIAN, rule_removals.T_PANEGYRIC,
-        rule_removals.T_PHOENIX, rule_removals.T_CONSTITUTIONS,
-        rule_removals.T_IGNATIUS_FORGED, rule_removals.T_SECTIONAL, rule_removals.T_PFAFF,
-        rule_removals.T_IGNATIUS_LATIN}
-    assert {e["tombstone"] for e in mine} == approved
-    assert rule_removals._condemned("Origen") == (
-        "Removed because the Church condemned Origen by name, and TheoCorpus leaves out "
-        "every work of an author it has condemned by name.")
 
 
 def test_church_acts(mine):

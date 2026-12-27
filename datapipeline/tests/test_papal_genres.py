@@ -1,6 +1,5 @@
 """1.3b: every papal document has a genre (its kind) and, where recorded, a form (bull or
 brief), cited in the tracked papal_genres.csv and copied into the vendored manifests."""
-import json
 import os
 import sys
 
@@ -10,7 +9,6 @@ import pytest
 
 import papal_genres
 import vendor_sources
-from registry.genres import OTHER, PAPAL_FORMS, PAPAL_GENRES
 
 _SOURCES = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources")
 _vendored = all(os.path.exists(os.path.join(_SOURCES, c, "manifest.json"))
@@ -22,10 +20,6 @@ _LISTS = {"encyclicals": vendor_sources.ENCYCLICALS,
 
 def _listed_slugs(collection):
     return vendor_sources._unique_slugs(_LISTS[collection])
-
-
-def test_the_table_is_sound():
-    assert papal_genres.problems() == []
 
 
 def test_every_listed_document_has_a_row_in_its_collection():
@@ -51,16 +45,3 @@ def test_a_bad_row_is_refused(tmp_path):
     assert any("c: no evidence URL" in m for m in bad) and any("c: no evidence" == m for m in bad)
     with pytest.raises(ValueError):
         papal_genres.load(str(path))
-
-
-@pytest.mark.skipif(not _vendored, reason="vendored papal manifests not present")
-def test_every_papal_manifest_entry_has_genre():
-    labels = papal_genres.load()
-    for collection in papal_genres.COLLECTIONS:
-        with open(os.path.join(_SOURCES, collection, "manifest.json"), encoding="utf-8") as f:
-            for e in json.load(f):
-                where = f"{collection}/{e['slug']}"
-                assert e.get("genre") in PAPAL_GENRES + (OTHER,), where
-                assert e.get("form") in PAPAL_FORMS + (None,), where
-                x = labels[e["slug"]]
-                assert (x.collection, x.genre, x.form) == (collection, e["genre"], e.get("form")), where

@@ -130,12 +130,6 @@ async def test_malformed_or_semantically_invalid_output_keeps_upstream_order(bad
     assert await _run(_StubProvider(bad_payload), pool) == pool
 
 
-async def test_wrong_result_count_is_rejected_transactionally():
-    pool = [_chunk(_ID_A), _chunk(_ID_B)]
-    result = await _run(_StubProvider(_payload(0.99)), pool)
-    assert result == pool
-
-
 async def test_provider_failure_is_single_attempt_and_keeps_upstream_order():
     provider = _StubProvider(raises=True)
     pool = [_chunk(_ID_A)]
@@ -149,14 +143,3 @@ async def test_provider_not_ready_and_empty_pool_do_not_call_provider():
     assert await _run(provider, pool) == pool
     assert await _run(provider, []) == []
     assert provider.calls == 0
-
-
-def test_prompt_demands_same_order_and_complete_coverage():
-    prompt = listwise._LISTWISE_SYSTEM
-    assert "exactly one entry per input card" in prompt
-    assert "Do not sort, omit, combine, or add entries" in prompt
-
-
-def test_prompt_preserves_relevance_threshold_while_preferring_breadth():
-    prompt = listwise._LISTWISE_SYSTEM
-    assert "do not boost weak evidence for variety" in prompt

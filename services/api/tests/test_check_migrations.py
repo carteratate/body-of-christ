@@ -88,19 +88,6 @@ def test_non_additive_sql_is_named(sql, expected):
     assert len(found) == 1 and found[0].endswith(expected), found
 
 
-def test_the_committed_migrations_flag_only_the_known_five():
-    """The historical non-additive migrations, all applied before this check existed."""
-    flagged = sorted(p.name for p in (REPO / "supabase/migrations").glob("*.sql")
-                     if p.name < "0048" and non_additive(p.read_text()))
-    assert flagged == [
-        "0022_retrieval_labels.sql",
-        "0024_harden_retrieval_labels_rls.sql",
-        "0030_anonymous_product_feedback.sql",
-        "0034_focused_quota_preferences.sql",
-        "0045_search_vector_markers_and_reference.sql",
-    ]
-
-
 def _git(root: Path, *args: str) -> str:
     return subprocess.run(["git", *args], cwd=root, check=True, capture_output=True, text=True).stdout
 

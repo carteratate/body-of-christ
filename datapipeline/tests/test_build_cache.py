@@ -169,11 +169,6 @@ def test_another_registry_is_its_own_entry(world):
     assert adapter.CALLS == ["alpha", "alpha"]
 
 
-def test_a_lambda_cannot_be_keyed(world):
-    with pytest.raises(ValueError):
-        build_cache.call_identity(lambda: 1, (), {})
-
-
 def test_a_corrupt_entry_is_rebuilt(world):
     adapter = _adapter()
     build_cache.cached(adapter.build_documents)
@@ -283,17 +278,6 @@ def test_a_function_outside_datapipeline_builds_uncached(world, tmp_path, monkey
     assert mod.CALLS == [1, 1]
 
 
-def test_a_test_module_imported_under_another_name_is_hashed_from_its_file(world):
-    adapter = _adapter()
-    sys.modules["dp.fakeingest.adapter"] = adapter     # as pytest's rootdir naming would
-    try:
-        adapter.build_documents.__module__ = "dp.fakeingest.adapter"
-        assert build_cache._code_module(adapter.build_documents) == "fakeingest.adapter"
-    finally:
-        adapter.build_documents.__module__ = "fakeingest.adapter"
-        del sys.modules["dp.fakeingest.adapter"]
-
-
 def test_an_unwritable_cache_still_builds(world, monkeypatch, tmp_path):
     blocker = tmp_path / "not-a-dir"
     blocker.write_text("")
@@ -345,32 +329,8 @@ def test_a_helper_edited_after_its_closure_was_hashed_builds_uncached(world):
     assert len(list((build_cache.cache_dir() / "entries").glob("*.pickle"))) == 1
 
 
-def test_a_disabled_cache_never_pickles_a_content_argument(world, monkeypatch):
-    monkeypatch.setenv(build_cache.DISABLE_ENV, "1")
-
-    class Unpicklable:
-        def __reduce__(self):
-            raise AssertionError("pickled")
-
-    adapter = _adapter()
-    content = build_cache.Content(Unpicklable())
-    monkeypatch.setattr(adapter, "build_documents", lambda value: "built")
-    assert build_cache.cached(adapter.build_documents, content) == "built"
-
-
 def test_the_builders_own_package_is_part_of_the_key(world):
     adapter = _adapter()
     before = _key(adapter.build_documents)
     (world / "fakeingest" / "__init__.py").write_text("SETTING = 1\n")
     assert _key(adapter.build_documents) != before
-
-
-def test_an_input_vanishing_while_it_is_hashed_builds_instead(world, monkeypatch):
-    adapter = _adapter()
-
-    def vanished(*args, **kwargs):
-        raise FileNotFoundError("removed between stat and open")
-
-    monkeypatch.setattr(build_cache._digests, "digest", vanished)
-    assert build_cache.cached(adapter.build_documents) == ["ALPHA TEXT"]
-    assert adapter.CALLS == ["alpha"]

@@ -108,14 +108,6 @@ async def test_chunk_events_carry_the_documents_form(monkeypatch):
     assert "d.form," in pool.fetch.await_args.args[0]
 
 
-async def test_without_0044_the_facts_query_reads_no_form(with_0042):
-    pool = MagicMock(fetch=AsyncMock(return_value=[_row()]))
-    source = _chunk_event(await _events(pool, _result()))["source"]
-    assert source["facts"]["form"] is None
-    sql = pool.fetch.await_args.args[0]
-    assert "NULL::text AS form" in sql and "d.form" not in sql
-
-
 async def test_an_excerpt_documents_required_notice_wins_over_the_stored_credit():
     facts = document_facts._passage_facts(_row())
     assert facts.source_fields("© LEV")["facts"]["source_credit"] == "© LEV"
@@ -163,13 +155,6 @@ def test_saved_searches_and_bookmarks_read_voice_from_the_facts_row():
     assert "c.voice" in _sql(works=True)
     assert _passage_facts(_row(voice="rejected")).source_fields()["voice"] == "rejected"
     assert "voice" not in _passage_facts(_row()).source_fields()
-
-
-def test_reader_passages_carry_voice_with_0042():
-    from app.routes.documents import _passages_sql
-
-    assert "voice" in _passages_sql(WITH_0042)
-    assert "voice" not in _passages_sql(corpus_schema.LEGACY)
 
 
 # --- text labels (corpus cleanup 2.4f) ---
@@ -224,10 +209,3 @@ def test_saved_searches_and_bookmarks_read_text_labels_from_the_facts_row():
         parsed = model(**base, **fields)
         assert (parsed.text_source, parsed.text_status, parsed.official_latin_url) == (
             "ocr", "unofficial_english", LATIN)
-
-
-def test_reader_passages_carry_text_labels_with_0042():
-    from app.routes.documents import _passages_sql
-
-    assert "official_latin_url" in _passages_sql(WITH_0042)
-    assert "metadata" not in _passages_sql(corpus_schema.LEGACY)

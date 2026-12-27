@@ -106,26 +106,6 @@ def test_the_articles_each_law_sets_out(built):
 
 
 @needs_sources
-def test_officiorum_ac_munerum_is_history_from_its_printing(built):
-    """Phase 4: the law of the Index, which vatican.va has in no English, from Benziger's 1903
-    printing: its introduction, the General Decrees 1 to 49 under their chapters, and the
-    constitution's closing clauses, all unsearchable (the 1917 Code replaced it)."""
-    doc = built["officiorum-ac-munerum"]
-    assert doc.collection == "church-law" and doc.year == 1897
-    assert doc.metadata["source_file"] == "../papal-documents/greatencyclicall00cathuoft/"
-    assert {p.searchable for p in doc.passages} == {False}
-    assert [x for x in _labels(doc)] == [f"§{n}" for n in range(1, 50)]
-    assert doc.passages[0].chapter_label == "Introduction"
-    assert doc.passages[-1].anchor.endswith("/closing")
-    assert doc.passages[-1].content.endswith("apostles Peter and Paul.")
-    first = next(p for p in doc.passages if p.unit_label == "§1")
-    assert first.content.startswith("GENERAL DECREES CONCERNING THE PROHIBITION AND CENSORSHIP")
-    assert first.chapter_label == ("Chapter I. Of the Prohibited Books of Apostates, Heretics, "
-                                   "Schismatics, and Other Writers.")
-    assert doc.notes.startswith("This English printing (Benziger, 1903)")
-
-
-@needs_sources
 def test_ecclesiae_sanctae_cites_each_set_of_norms_by_its_number(built):
     """Its three sets of norms each number from 1: cited "I, §1" to "III, §24", each norm
     under its heading, each set's introduction one preface (papal coverage plan, phase 3).

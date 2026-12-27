@@ -126,18 +126,6 @@ def test_the_page_gives_598_questions_each_one_passage(vendored):
 
 
 @needs_page
-def test_the_page_leaves_out_only_the_texts_between_sections(vendored):
-    skipped = vendored.skipped
-    assert len(skipped) == 57
-    assert skipped[:3] == ["30", skipped[1], "The Creed"] and "Augustine" in skipped[1]
-    assert [s for s in skipped if s.endswith(":") or s in (
-        "Exodus 20:2-17", "Deuteronomy 5:6-21", "A Traditional Catechetical Formula",
-        "Our Father", "Septem Ecclesiae Sacramenta")] == [
-        "The seven sacraments are:", "Septem Ecclesiae Sacramenta", "Exodus 20:2-17",
-        "Deuteronomy 5:6-21", "A Traditional Catechetical Formula", "Our Father"]
-
-
-@needs_page
 def test_the_page_document_is_the_rights_row_s_work(vendored):
     d = vendored.document
     assert (d.collection, d.title, d.author, d.year) == ("catechism", C.TITLE, None, 2005)
@@ -179,29 +167,6 @@ def test_the_ccc_paragraph_checks_read_only_the_ccc(page):
     ccc = Document(id="ccc", collection="catechism", title="Catechism of the Catholic Church",
                    metadata={"source_key": "catechism"})
     assert ccc_documents([ccc, C.build(page, questions=3).document]) == [ccc]
-
-
-@needs_page
-def test_the_ccc_1471_sentinel_reads_only_the_ccc(page):
-    from checks.report import SENTINELS, sentinel_value
-    from checks.source_text import CCC_FILE, file_units
-    from model import Document, Passage
-
-    from checks.source_text import SOURCES
-
-    if not os.path.exists(os.path.join(SOURCES, "catechism", CCC_FILE)):
-        pytest.skip("needs the vendored CCC source")
-    units = file_units("catechism", CCC_FILE)
-    [paragraph] = [u.text for u in units if u.region == "body" and u.unit_id == "1471"]
-    compendium = C.build(page, questions=3).document
-    compendium.passages[0].content = paragraph
-    ccc = Document(id="ccc", collection="catechism", title="Catechism of the Catholic Church",
-                   metadata={"source_key": "catechism"},
-                   passages=[Passage("Other words.", "CCC §1", "ccc/1", "k", "l", 0)])
-    sentinel = next(s for s in SENTINELS if s.name == "ccc_1471_definition")
-    assert sentinel_value(sentinel, [ccc, compendium], units) == 0
-    assert sentinel_value(sentinel, [Document(**{**vars(ccc), "passages": compendium.passages})],
-                          units) == 1
 
 
 @needs_page

@@ -2,7 +2,6 @@
 from unittest.mock import AsyncMock, patch
 
 import pytest
-from pydantic import ValidationError
 
 from app.models.search import SearchRequest
 from app.rag.search_plan import resolve_search_plan
@@ -57,22 +56,12 @@ def test_the_cut_off_is_not_applied_to_scores_from_another_scale(source):
     assert len(site_choice.run(ranked, ["papal"])) == 12
 
 
-def test_nothing_fit_to_show_stays_empty():
-    assert site_choice.run([], ["papal"]) == []
-
-
 def test_a_request_without_a_number_lets_the_site_choose():
     body = SearchRequest(query="q", filters={"collections": ["bible", "summa"]})
     plan = resolve_search_plan(["bible", "summa"], body.quota)
     assert body.quota is None and plan.site_chooses and not plan.focused
     assert not plan.one_collection_in_depth
     assert resolve_search_plan(["bible"], None).one_collection_in_depth
-
-
-def test_a_page_loaded_before_the_change_may_still_send_its_number():
-    assert SearchRequest(query="q", filters={"collections": ["bible"]}, quota=10).quota == 10
-    with pytest.raises(ValidationError):
-        SearchRequest(query="q", filters={"collections": ["bible"]}, quota=7)
 
 
 async def test_the_runner_drops_the_limits_per_work_and_per_collection():

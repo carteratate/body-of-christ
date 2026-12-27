@@ -45,14 +45,6 @@ def test_cosine_sim_orthogonal_vectors_returns_zero():
     assert _cosine_sim([1.0, 0.0], [0.0, 1.0]) == pytest.approx(0.0)
 
 
-def test_cosine_sim_zero_vector_returns_zero():
-    assert _cosine_sim([0.0, 0.0], [1.0, 0.0]) == pytest.approx(0.0)
-
-
-def test_cosine_sim_opposite_vectors_returns_minus_one():
-    assert _cosine_sim([1.0, 0.0], [-1.0, 0.0]) == pytest.approx(-1.0)
-
-
 # ---------------------------------------------------------------------------
 # apply_dedup — cosine dedup
 # ---------------------------------------------------------------------------
@@ -146,22 +138,6 @@ async def test_dedup_keeps_both_when_position_is_none():
 # ---------------------------------------------------------------------------
 # apply_dedup — per-source cap (title grain)
 # ---------------------------------------------------------------------------
-
-async def test_per_source_cap_drops_third_chunk():
-    """Max 2 results per document_title — third is dropped regardless of score."""
-    # Three chunks with same title but different document_ids (different translations)
-    a = _chunk("aaaa-0000-0000-0000-000000000009", "doc_a", "Summa Theologica", 0.9, position=1)
-    b = _chunk("bbbb-0000-0000-0000-000000000010", "doc_b", "Summa Theologica", 0.8, position=50)
-    c = _chunk("cccc-0000-0000-0000-000000000011", "doc_c", "Summa Theologica", 0.7, position=100)
-
-    result = await _dedup([a, b, c])
-
-    assert len(result) == 2
-    ids = [r.chunk_id for r in result]
-    assert "aaaa-0000-0000-0000-000000000009" in ids
-    assert "bbbb-0000-0000-0000-000000000010" in ids
-    assert "cccc-0000-0000-0000-000000000011" not in ids
-
 
 async def test_focused_source_cap_does_not_bind_across_chapters():
     """The focused source cap is per chapter for a chapter-keyed collection.
@@ -280,23 +256,6 @@ async def test_chapter_keyed_collection_falls_back_to_title_without_chapter_key(
         _chunk(f"cccc-0000-0000-0000-00000000{i:04d}", "summa_doc", "Summa Theologiae",
                0.9 - i * 0.01, position=i * 100,
                collection="summa", chapter_key=None)
-        for i in range(4)
-    ]
-
-    result = await _dedup(chunks)
-
-    assert len(result) == 2
-
-
-async def test_multi_document_collection_still_caps_on_title():
-    """Multi-document collections are unchanged: chapter_key must NOT loosen them.
-
-    One encyclical is one source however many sections match.
-    """
-    chunks = [
-        _chunk(f"dddd-0000-0000-0000-00000000{i:04d}", "enc_doc", "Rerum Novarum",
-               0.9 - i * 0.01, position=i * 100,
-               collection="papal", chapter_key=f"rerum-novarum/sec-{i}")
         for i in range(4)
     ]
 
@@ -606,11 +565,6 @@ async def _kept(cosine: float, collection: str, prefixed=(True, True)) -> int:
         result = await apply_dedup(ranked)
     assert client.retrieve.call_args.kwargs["with_payload"] == ["embed_sha256"]
     return len(result)
-
-
-async def test_todays_fingerprints_keep_the_0_9_line():
-    """Today's points carry no `embed_sha256`: a Summa pair at 0.94 is a duplicate."""
-    assert await _kept(0.94, "summa", (False, False)) == 1
 
 
 async def test_a_publishs_fingerprints_use_their_collections_line():

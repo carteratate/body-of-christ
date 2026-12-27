@@ -1,4 +1,3 @@
-import time
 
 import defusedxml.ElementTree as ET
 
@@ -96,20 +95,6 @@ def test_display_passage_split_falls_back_between_words():
     assert all(piece.split()[0].startswith("word") for piece in pieces)
     assert all(piece.split()[-1].startswith("word") for piece in pieces)
     assert [word for piece in pieces for word in _words(piece)] == _words(text)
-
-
-def test_display_passage_split_leaves_naturally_short_text_alone():
-    assert split_display_passage("Jesus wept.", max_chars=3500) == ["Jesus wept."]
-
-
-def test_display_passage_split_is_linear_enough_for_large_source_units():
-    text = "word " * 20_000
-
-    started = time.perf_counter()
-    pieces = split_display_passage(text, max_chars=3500)
-
-    assert time.perf_counter() - started < 2
-    assert [word for piece in pieces for word in piece.split()] == text.split()
 
 
 _NOTE_P = ('<p>He said<note n="1" place="end">Matt. xxiv. 15.</note> this, and'

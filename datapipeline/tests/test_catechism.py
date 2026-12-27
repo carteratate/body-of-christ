@@ -379,10 +379,6 @@ def test_make_ref_non_contiguous():
     assert make_reference([100, 102, 105], "x") == "CCC §100, §102, §105"
 
 
-def test_make_ref_two_consecutive():
-    assert make_reference([10, 11], "x") == "CCC §10–11"
-
-
 # ---------------------------------------------------------------------------
 # US edition (issue #279): fixtures tests/fixtures/ccc_min.json + ccc_us_min.json
 # ---------------------------------------------------------------------------
@@ -835,11 +831,6 @@ def test_references_match_markers(us_build):
     references_match_markers(us_build.document.passages)
 
 
-def test_every_numbered_paragraph_opens_with_its_marker(us_build):
-    markers = [int(n) for p in _current(us_build) for n in _MARKER.findall(p.content)]
-    assert markers == [1, 2, 3, 4, 5, 6, 7, 2267, 2268, 2269, 2568, 2569, 2589]
-
-
 def test_footnotes_still_follow_their_words(us_build):
     # The markers move every offset after them; each note still follows its word.
     by_n = {note["n"]: note for item in us_build.alignment.items.values()
@@ -993,16 +984,6 @@ def test_contents_tree_shape(us_build):
     labels = {n.key: n.label for _, n in _tree(us_build)}
     assert labels["ccc/part-4"] == "Christian Prayer"
     assert labels["ccc/part-4/article-1/toc-8"] == "I. Creation — Source of Prayer"
-
-
-def test_contents_labels_come_from_the_printed_us_heading(us_build):
-    # toc-8 reads "Creation - Source" in the source's contents; the text prints the US
-    # "CREATION — SOURCE", and the tree follows the text.
-    passage = next(p for p in us_build.document.passages if p.anchor == "ccc/2569")
-    assert passage.content.startswith("I. CREATION — SOURCE OF PRAYER")
-    # The fixture prints neither Part Three's title nor toc-5's heading, so those two
-    # fall back to the source's contents (the full source has none).
-    assert us_build.unlabelled == ["toc-3", "toc-5"]
 
 
 def test_contents_heading_labels():

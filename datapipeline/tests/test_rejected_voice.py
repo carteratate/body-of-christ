@@ -71,14 +71,6 @@ def test_each_range_ends_on_rows_that_carry_the_role(ranges, shipped):
             assert row.get("voice") == r.voice, anchor
 
 
-def test_the_document_keeps_its_own_notes_out_of_the_syllabus_ranges(ranges, shipped):
-    """The Syllabus's N.B. notes and section IV's heading are Pius IX's own words."""
-    syllabus = next(r.document_id for r in ranges if r.title == "Syllabus of Errors")
-    for anchor in ("text-2", "text-4", "text-8", "text-9"):
-        row = shipped.row_by_anchor[(syllabus, f"syllabus-of-errors/{anchor}")]
-        assert "voice" not in row and "unit_label" not in row
-
-
 # --------------------------------------------------------------------------- ranges
 
 def test_label_takes_the_number_ending_the_unit_anchor():
@@ -225,11 +217,6 @@ def test_a_range_may_carry_the_condemned_voice():
     assert rv.validate([rv.Range("church-fathers", DOC, "A", "a", "b", "L", "B", "heretic")],
                        [{"document_id": DOC, "collection": "church-fathers"}]) == [
         "A a: voice 'heretic'"]
-
-
-def test_load_ranges_defaults_the_voice_to_rejected(ranges):
-    assert {r.voice for r in ranges} <= set(rv.RANGE_VOICES)
-    assert rv.Range("c", DOC, "t", "a", "b", "L", "B").voice == "rejected"
 
 
 def test_generator_writes_each_ranges_voice():

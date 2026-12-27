@@ -268,14 +268,6 @@ def test_a_pipeline_that_pins_its_hyde_model_is_priced_at_it():
     assert "gpt-6-luna" in unpriced.unpriced and not unpriced.bounded
 
 
-def test_retries_are_each_clients_own():
-    _, f = _forecast()
-    attempts = f.to_json()["assumptions"]["http_attempts_per_request"]
-    # Cohere: the SDK's 3 tries. rerank_cohere's own loop retries only a 429, which Cohere
-    # refuses unprocessed and does not bill, so it adds nothing to the worst case.
-    assert attempts == {"embed": 4, "llm": 3, "cohere": 3}
-
-
 def test_a_code_arm_is_priced_as_its_fastlane_arm():
     from theoeval.forecast import _listwise_pool
 

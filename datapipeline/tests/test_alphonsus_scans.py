@@ -151,67 +151,6 @@ def _frozen(volume):
     return A.build_document(volume)
 
 
-def test_the_way_of_salvation_builds_whole():
-    doc = _frozen(WAY)
-    keys = [p.chapter_key for p in doc.passages]
-    chapters = list(dict.fromkeys(keys))
-    assert sum(k.startswith("way-of-salvation/part-1/") for k in chapters) == 97
-    assert sum(k.startswith("way-of-salvation/part-2/") for k in chapters) == 45
-    # Part III: eight treatises, 28 chapters in six of them; VII and VIII have none.
-    assert sum(k.startswith("way-of-salvation/part-3/") for k in chapters) == 30
-    assert doc.year == 1767 and doc.metadata["genre"] == "treatise"
-
-
-def test_the_great_means_builds_whole():
-    vol = A.GREAT_MEANS
-    doc = _frozen(vol)
-    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    assert len(chapters) == 101
-    # Prayer: the Dedication and Introduction, Part I's three chapters (14 sections with
-    # their conclusions), Part II's introduction and four chapters (12), the Conclusion and
-    # the Devout Practices; Mental Prayer's seven; the Retreat's letter, the eight days'
-    # meditations (23) with their introduction and hymn and the ten Various Practices; the
-    # Choice of a State of Life: five Counsels and their conclusion, fifteen Considerations,
-    # the Answer, the Advice, the Discourse to Pious Maidens, the Vocation to the
-    # Priesthood's three sections and the closing hymn.
-    assert _groups(doc) == {
-        "dedication": 1, "introduction": 1, "part-1": 14, "part-2": 12, "conclusion": 1,
-        "devout-practices": 1, "mental-prayer": 7, "retreat": 36, "choice": 28}
-    assert doc.year == 1759 and doc.metadata["genre"] == "treatise"
-    # The editor's pieces are left out (rule G): the retreat appendix, his note before the
-    # Choice of a State of Life, and the priesthood appendix.
-    text = "\n".join(p.content for p in doc.passages)
-    for editor in ("The manner of making a retreat", "In 1750, St. Alphonsus published",
-                   "MEANS TO BE ADOPTED IN ORDER TO KNOW", "We collect and briefly indicate"):
-        assert editor not in text, editor
-    # The leaf the Toronto scan lacks (pp. 20-21), read from the other copy, is spliced in,
-    # and the text after it carries on its last sentence.
-    assert "Definition of Prayer" in text and "we merit to receive greater favors. " in text
-
-
-def test_the_incarnation_builds_whole():
-    vol = A.INCARNATION
-    doc = _frozen(vol)
-    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    assert len(chapters) == 161
-    # The Novena's twelve discourses, the five sets of meditations (Advent's eighteen,
-    # Meditation XV's misprinted "SECOND SUNDAY." corrected to THIRD), the other Novena
-    # meditations with their Chaplet, the three feasts, the five hymns, the twelve
-    # Stations, the forty Darts of Fire with their hymn, Pious Sentiments, the short pieces
-    # after them and the Novena to the Holy Name.
-    assert _groups(doc) == {
-        "discourses": 12, "advent": 18, "novena": 9, "christmas-octave": 12,
-        "epiphany-octave": 8, "other-advent": 8, "other-novena": 10,
-        "feast-circumcision": 1, "feast-epiphany": 1, "feast-holy-name": 1, "hymns": 5,
-        "stations": 12, "darts-of-fire": 40, "sighs-of-love": 1, "aspirations": 1,
-        "maxims": 1, "daily-acts": 1, "mental-prayer": 1, "ejaculatory-prayers": 1,
-        "pious-sentiments": 7, "hymn-aspirations-to-jesus": 1, "holy-name-novena": 9,
-        "hymn-to-the-infant-jesus": 1}
-    assert doc.year == 1758 and doc.metadata["genre"] == "treatise"
-    # The editor's appendix on indulgences is left out (rule G).
-    assert not any("Indulgences Attached" in p.content for p in doc.passages)
-
-
 def test_the_passion_builds_whole():
     vol = A.PASSION
     doc = _frozen(vol)

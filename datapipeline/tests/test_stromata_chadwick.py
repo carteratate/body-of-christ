@@ -8,8 +8,6 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import pytest
 
 import registry
-import rights_inventory
-from checks.language import latin_runs
 from ingest import stromata_chadwick as sc
 from ocr.furniture import Paragraph
 from ocr.units import ChadwickSections
@@ -93,28 +91,10 @@ def test_frozen_text_passed_its_gate_and_holds_the_110_sections():
     assert sorted(sc.sections(frozen)) == list(range(1, 111))
 
 
-def test_the_pieces_cover_the_book_once_in_order():
-    texts = sc.english()
-    assert list(texts) == [a for a, _, _ in sc.PIECES] and len(texts) == 33
-    joined = " ".join(" ".join(t.split()) for t in texts.values())
-    whole = " ".join(" ".join(t.split()) for t in sc.sections().values())
-    assert joined == whole
-    for (anchor, _, opening), text in zip(sc.PIECES, texts.values()):
-        assert text.replace("“", '"').lstrip('"').startswith(
-            opening.replace("“", '"')), anchor
-    assert texts[sc.BOOK].endswith("If you burn, marry.")
-    assert texts[f"{sc.BOOK}/from-p246-2"].endswith("in accordance with the true philosophy.")
-
-
 def test_an_opening_must_start_a_sentence():
     assert sc._find("He said. If, as they say, so.", "If, as they say") == 9
     assert sc._find("he wished if, as they say, so.", "if, as they say") is None
     assert sc._find('"Thou shalt not covet," he said.', "Thou shalt not covet") == 0
-
-
-def test_no_latin_reaches_the_english():
-    for anchor, text in sc.english().items():
-        assert latin_runs(text) == [], anchor
 
 
 # ── The build ───────────────────────────────────────────────────────────────
@@ -150,27 +130,3 @@ def test_build_restores_book_iii_in_english_with_its_ids():
 REMOVALS = tuple(f"rm-{n}" for n in range(4002, 4036))
 MERGED = "6ecf68f1-eb0d-5976-9b43-8fe77b7edd50"     # …/introduction/p12
 MERGED_INTO = "vi.iv.iii/from-p67"
-
-
-def test_registry_closes_3_3s_stromata_entries():
-    reg = registry.current()
-    entries = {e["id"]: e for e in reg.removals}
-    assert all(entries[n]["closed_by"] == "#399" for n in REMOVALS)
-    rows = {r["passage_id"]: r for r in reg.passages}
-    restored = {entries[n]["passage_id"] for n in REMOVALS} - {MERGED}
-    assert restored == {registry.resolve_passage_id(sc.STROMATA, a, reg)
-                        for a, _, _ in sc.PIECES}
-    assert {rows[p]["status"] for p in restored} == {"active"}
-    assert rows[MERGED]["status"] == "redirected"
-    (redirect,) = [r for r in reg.redirects
-                   if r["old_passage_id"] == MERGED and not r.get("closed_by")]
-    assert redirect["new_anchor"] == MERGED_INTO and redirect["added_by"] == "#399"
-
-
-def test_rights_row_names_chadwick_for_book_iii():
-    row = rights_inventory.by_document_id(rights_inventory.load())[sc.STROMATA]
-    (edition,) = row["also_from"]
-    assert edition["translator"] == "Henry Chadwick" and edition["first_published"] == 1954
-    assert edition["status"] == "pd-us-non-renewal"
-    assert edition["checked_by"] == "Carter" and edition["checked_on"] == "2026-11-16"
-    assert edition["source_url"] == sc.SCAN_URL

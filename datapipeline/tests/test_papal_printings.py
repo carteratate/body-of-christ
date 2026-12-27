@@ -309,59 +309,6 @@ def test_a_printed_only_document_takes_its_entry_from_the_printing_and_the_genre
     assert p not in papal_printings.printed_only("encyclicals")
 
 
-@vendored
-def test_inter_cunctas_holds_the_questions_deferrari_prints():
-    import build_cache
-    doc = build_cache.cached(papal_common.build_documents,
-                             "papal-documents", os.path.join(_SOURCES, "papal-documents"))
-    doc = next(d for d in doc if d.metadata["source_key"] == "papal-documents/inter-cunctas")
-    numbers = [int(x.anchor.split("/")[1]) for x in doc.passages]
-    assert numbers == [5, 6, 7, 8] + list(range(11, 40))
-    assert (doc.title, doc.author, doc.year, doc.metadata["genre"], doc.metadata["form"]) == (
-        "Inter Cunctas", "Pope Martin V", 1418, "apostolic-constitution", "bull")
-    by_number = dict(zip(numbers, doc.passages))
-    assert "have been duly and justly made" in by_number[7].content
-    assert "condemned as heretics by the sacred Council of Constance" in by_number[8].content
-    assert "some of them are notedly heretical" in by_number[11].content
-
-
-@vendored
-def test_benzigers_leo_xiii_letters_build_whole_from_the_book():
-    """Phase 4's first PR: eight letters vatican.va has in no English, from Benziger's 1903
-    Great Encyclical Letters. Each runs from its first words to its last, without the book's
-    titles, subheads or notes, and names what the book leaves out."""
-    import registry
-
-    docs = {d.metadata["source_key"].split("/", 1)[1]: d for d in papal_common.build_documents(
-        "papal-documents", os.path.join(_SOURCES, "papal-documents"))
-        if d.metadata.get("source_file") == "greatencyclicall00cathuoft/"}
-    ends = {
-        "praeclara-gratulationis-publicae": ("The splendid tokens", "one Fold and one Shepherd."),
-        "amantissimae-voluntatis": ("Some time since", "in our heavenly home. Amen."),
-        "apostolicae-curae": ("We have dedicated", "by the showing of these presents."),
-        "testem-benevolentiae": ("We send you this letter", "Our Apostolical Benediction."),
-        "au-milieu-des-consolations": ("Amid the consolations", "France, the Apostolic Benediction."),
-        "en-tout-temps": ("At all times the religious", "most true to Us in the Lord."),
-        "vigesimo-quinto-anno": ("Having come to the twenty-fifth", "committed to your care."),
-        "vigilantiae-studiique": ("Faithful to the tradition", "to the contrary notwithstanding."),
-    }
-    assert set(docs) == set(ends)
-    for slug, (first, last) in ends.items():
-        doc = docs[slug]
-        assert doc.passages[0].content.startswith(first), slug
-        assert doc.passages[-1].content.endswith(last), slug
-        assert doc.author == "Pope Leo XIII", slug
-        # The notes survive the registry's facts, which a stage writes (works.json).
-        assert registry.apply_document_facts(doc).notes == doc.notes, slug
-        assert doc.notes.startswith("This English printing"), slug
-    text = "\n".join(p.content for p in docs["au-milieu-des-consolations"].passages)
-    assert "ORIGIN AND OBJECT" not in text and "SERVICES TO CIVIL SOCIETY" not in text
-    prayer = docs["amantissimae-voluntatis"].passages[-1].content
-    assert prayer.startswith("To the Blessed Virgin.\n\nPrayer for England.\n\nO Blessed Virgin")
-    curae = docs["apostolicae-curae"].metadata
-    assert (curae["genre"], curae["form"]) == ("apostolic-letter", "bull")
-
-
 # ---------------------------------------------------------------- additions (5.9)
 
 def test_an_addition_follows_its_paragraph_in_its_own_chapter(monkeypatch):

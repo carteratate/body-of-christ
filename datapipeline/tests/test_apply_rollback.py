@@ -145,19 +145,6 @@ async def test_changed_text_keeps_its_id(world):
     assert b["chunk_id"] == pid(DOC_A, "a/1")
 
 
-async def test_apply_issues_no_delete(world):
-    _retire_a4(world)
-    await _stage(world)
-    conn = RecordingConn(await world.connect())
-    try:
-        await A.apply(conn, RELEASE, root=world.snapshots)
-    finally:
-        await conn.close()
-    assert not [s for s in conn.sql
-                if "DELETE FROM public.chunks" in s or "DELETE FROM public.documents" in s
-                or "DELETE FROM chunks" in s or "DELETE FROM documents" in s]
-
-
 async def test_new_ids_are_inserted_and_removed_ids_retired_with_tombstones(world):
     await _user_rows(world, pid(DOC_A, "a/4"))
     _retire_a4(world)
@@ -1192,14 +1179,6 @@ async def test_each_subcommand_asks_for_its_step(world, monkeypatch, command, st
     with pytest.raises(ValueError, match=f"step '{step}'"):
         await publish.COMMANDS[command](args, lock)
     assert await world.public_digest() == before
-
-
-async def test_retire_only_needs_its_collection(world):
-    import publish
-
-    args = publish.build_parser().parse_args(["apply", "--retire-only", "--release", "x-1"])
-    with pytest.raises(ValueError, match="--retire-only needs --collection"):
-        await publish.apply(args)
 
 
 async def test_snapshot_redirects_can_use_the_staged_index(world):

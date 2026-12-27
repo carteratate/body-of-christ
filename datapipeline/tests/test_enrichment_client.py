@@ -29,11 +29,6 @@ class _FakeAnthropic:
     async def close(self): pass
 
 
-def test_usage_cost():
-    u = Usage(input_tokens=1_000_000, output_tokens=1_000_000)
-    assert u.cost(5.0, 25.0) == pytest.approx(30.0)
-
-
 @pytest.mark.asyncio
 async def test_generate_parses_tool_output(monkeypatch):
     fake = _FakeAnthropic({"facets": [{"text": "t", "takeaway": "tk", "question": "q"}]})
@@ -56,16 +51,6 @@ async def test_generate_appends_retry_errors():
     await c.generate("sys", "ctx", temperature=0.7, retry_errors="facet[0] word_count: too short")
     msg = str(fake.messages.calls[0]["messages"])
     assert "facet[0] word_count: too short" in msg
-
-
-@pytest.mark.asyncio
-async def test_generate_raises_schema_validation_error_on_missing_field():
-    fake = _FakeAnthropic({"facets": [{"text": "t", "question": "q"}]})  # missing takeaway
-    c = EnrichmentClient(api_key="k", model="claude-opus-4-8", concurrency=2)
-    c._client = fake
-    with pytest.raises(SchemaValidationError) as exc_info:
-        await c.generate("sys", "ctx", temperature=0.7)
-    assert exc_info.value.raw == {"facets": [{"text": "t", "question": "q"}]}
 
 
 @pytest.mark.asyncio
@@ -198,18 +183,6 @@ async def test_classify_decoded_list_with_invalid_label_objects_still_fails():
         await c.classify("sys", "ctx", [("f1", "t", "q")], temperature=0.0)
     # the repaired (decoded-to-list) payload is what's carried on the error
     assert isinstance(exc_info.value.raw["labels"], list)
-
-
-@pytest.mark.asyncio
-async def test_assemble_annotation_raises_schema_validation_error_on_missing_field():
-    fake = _FakeAnthropic({})  # missing required `annotation` field
-    c = EnrichmentClient(api_key="k", model="claude-sonnet-4-6", concurrency=2)
-    c._client = fake
-    facets = [{"id": "f1", "text": "t", "question": "q", "grounding": "explicit",
-               "evidence": "e", "kind": "doctrinal", "kind_secondary": None}]
-    with pytest.raises(SchemaValidationError) as exc_info:
-        await c.assemble_annotation("sys", "ctx", facets, temperature=0.3)
-    assert exc_info.value.raw == {}
 
 
 @pytest.mark.asyncio

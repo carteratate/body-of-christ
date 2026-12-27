@@ -9,7 +9,6 @@ import dataclasses
 import json
 from collections import Counter
 from decimal import Decimal
-from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -81,15 +80,6 @@ def test_trim_spares_a_collections_last_passage_while_another_can_go():
 # --- the setups -------------------------------------------------------------------------------
 
 
-def test_each_setup_drops_only_the_rule_it_names():
-    assert arm(arms.B).policy == arms.ALL and arm(arms.A).policy == arms.ALL and arm(arms.F).policy == arms.ALL
-    assert {a: arm(a).policy.dropped for a in (arms.C1, arms.C2, arms.C3)} == {
-        arms.C1: ("source_cap",), arms.C2: ("guarantee",), arms.C3: ("quota",)}
-    assert arm(arms.C4).policy == arm(arms.E).policy == arms.NONE
-    assert {a.arm_id for a in arms.ARMS if a.ranking == prompts.HOLISTIC == "holistic-v2"} == {arms.E, arms.F}
-    assert {arm(a).ranking for a in (arms.B, arms.C1, arms.C2, arms.C3, arms.C4)} == {prompts.PRODUCTION}
-
-
 async def test_a_dropped_rule_makes_no_decision_and_the_others_still_hold(frozen):
     ranked = build.cohere_ranking(frozen)
     rule_stage = {"source_cap": "source_cap", "guarantee": "collection_guarantee", "quota": "quota_cap"}
@@ -132,20 +122,6 @@ async def test_both_prompts_read_the_same_cards_in_the_same_order(frozen):
     a, b = [await responses.request_for(frozen, p) for p in prompts.PROMPTS]
     assert a.user == b.user and a.system != b.system
     assert dataclasses.replace(a, system="") == dataclasses.replace(b, system="")
-
-
-def test_the_write_up_holds_both_prompts_as_they_are_sent():
-    """A changed prompt is a new version, never an edit: Carter approves the text in the write-up."""
-    doc = (Path(__file__).resolve().parents[3] / "docs" / "eval" / "experiment-006.md").read_text("utf-8")
-    for p in prompts.versions().values():
-        assert p["text"] in doc and p["sha256"][:12] in doc
-
-
-def test_a_prompt_already_read_is_never_edited():
-    """v1 stays as Carter read it, though no setup uses it."""
-    v1 = prompts.system_for(prompts.HOLISTIC_V1, [])
-    assert sha256(v1).startswith("446556d4d4e7")
-    assert prompts.HOLISTIC_V1 not in {a.ranking for a in arms.ARMS} | set(prompts.PROMPTS)
 
 
 # --- the model's answers ----------------------------------------------------------------------

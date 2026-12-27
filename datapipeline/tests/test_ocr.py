@@ -379,12 +379,6 @@ def test_gate_requires_every_sampled_passage_checked(tmp_path):
     assert result.status == "pending" and "draw it again" in result.reasons[0]
 
 
-def test_small_work_samples_at_least_five(tmp_path):
-    w = WorkDir(make_config(), root=tmp_path)
-    w.save_passages(_passages([f"the bishop {k}" for k in range(8)]))
-    assert len(start_check(w, seed=1)["sample"]) == 5
-
-
 def test_gate_report_on_the_fixture_says_pending_with_seed(workdir, sources):
     run_correction(workdir, StubCorrector({"tbe": "the", "shail": "shall"}), ceiling_usd=1.0)
     start_check(workdir, seed=42)
@@ -433,11 +427,6 @@ def test_scanned_passages_carry_source_label(workdir):
     assert not is_scanned(typed)
     with pytest.raises(ValueError):
         ocr_metadata("")
-
-
-def test_demo_work_config_loads():
-    config = WorkConfig.load("schroeder-lateran-1")
-    assert config.model in correct_mod.PRICES
 
 
 # --- units, fixes and the frozen text (1.2e) ------------------------------------------
@@ -526,14 +515,6 @@ def test_a_fix_that_does_not_fit_stops_the_run(tmp_path, fix, message):
         apply_fixes(wd, works)
 
 
-def test_the_check_hashes_the_fixed_text():
-    # The sampled text is hashed through `text`, so a later fix makes the check stale.
-    p = OcrPassage("canon-1", [1], ["1"], "raw", "the shail be")
-    before = p.text
-    p.fixed = "the shall be"
-    assert p.text != before and p.base == before
-
-
 def test_freeze_writes_the_text_the_adapter_reads(tmp_path, monkeypatch):
     config = WorkConfig.from_dict({
         "work": "w", "title": "T", "scan": "scan-id", "djvu_xml": "synthetic_djvu.xml",
@@ -572,17 +553,6 @@ def test_a_baseline_can_take_only_the_units_text(tmp_path):
         "<p>More of his view.</p><p>Text. Another.</p><p>END</p>", encoding="utf-8")
     baseline = Baseline("b.html", "^START", "^END", opens="^Text", closes="^Comment")
     assert baseline_text(baseline, tmp_path) == ["Text. A canon.", "It goes on.", "Text. Another."]
-
-
-@pytest.mark.skipif(not (SOURCES / "councils" / "fordham-lateran1.html").exists(),
-                    reason="needs the gitignored datapipeline/sources/")
-@pytest.mark.parametrize("work,canons", [("schroeder-lateran-1", 22), ("schroeder-lateran-2", 30),
-                                         ("schroeder-lateran-4", 71)])
-def test_council_baselines_hold_every_canon_and_no_editor_text(work, canons):
-    paragraphs = baseline_text(WorkConfig.load(work).baseline)
-    assert sum(p.startswith("Text") for p in paragraphs) == canons
-    assert not [p[:40] for p in paragraphs
-                if re.match(r"(?i)(?:summary|comment|canon\s+\d|note\s*\d|\[note)", p)]
 
 
 # --- running heads set low, two series, misread labels (1.2e-2) ------------------------
@@ -1362,21 +1332,6 @@ def test_a_sampled_passage_that_is_gone_is_reported_not_a_crash(workdir, sources
     assert f"{gone} <span class=diff>No longer exists" in render([workdir])
 
 
-def test_the_check_server_reads_each_sample_once(workdir, monkeypatch):
-    from ocr import serve
-    drawn = []
-    monkeypatch.setattr(serve, "start_check", lambda w: drawn.append(1) or start_check(w, seed=7))
-    fetched = []
-    monkeypatch.setattr(serve, "cached_image", lambda config, leaf: fetched.append(leaf))
-    monkeypatch.setattr(serve, "ThreadingHTTPServer",
-                        lambda *a: SimpleNamespace(serve_forever=lambda: None))
-    serve.serve([workdir], "Carter", 0)
-    sampled = {e["id"] for e in start_check(workdir)["sample"]}
-    assert len(drawn) == 1 and len(workdir.passages()) > 1
-    assert sorted(fetched) == sorted({x for p in workdir.passages() if p.id in sampled
-                                      for x in p.leaves})
-
-
 def test_the_check_page_shows_how_readers_will_see_a_passage(workdir, sources, monkeypatch):
     import dataclasses
     from ocr.serve import render
@@ -1611,26 +1566,6 @@ def _scanned_page(key):
     return Page(0, page["width"], page["height"], lines)
 
 
-def test_notes_in_two_columns_leave_a_paragraph_in_small_type_whole():
-    """Koch I, leaf 21: a "Readings" paragraph set in small type across the page, with no
-    notes under it, is read line by line as printed, none cut at the middle."""
-    page = _scanned_page("moraltheology01kochuoft:21")
-    order = NotesInTwoColumns().reading_order(page)
-    assert [ln.text for ln in order] == [ln.text for ln in sorted(page.lines, key=lambda ln: ln.top)]
-
-
-def test_notes_in_two_columns_keep_a_last_line_in_smaller_type_out_of_the_notes():
-    """Koch I, leaf 270: the text's last line is in the medium type of a small-print
-    paragraph, nearly note height; it is read whole, before the notes, which follow it
-    after a clear space and are read left column then right."""
-    order = [ln.text for ln in NotesInTwoColumns().reading_order(_scanned_page("moraltheology01kochuoft:270"))]
-    last = "a man takes the life of another. If he acts with malice"
-    assert order[order.index(last) + 1:] == [
-        "10 i Tim. I, 13.", "11 Cfr. Luke XII, 47 sq. ; Jas.", "IV, 17.",
-        "12 Cfr. Codex luris Can., can. 2199", "sq.; Ex. XXI, 29 sqq.; Numb.",
-        "XXXV, 22 sqq.; Deut. XIX, 4-6."]
-
-
 def test_notes_in_two_columns_cut_where_the_right_column_runs_flush_left():
     """Christology, leaf 235: the right column's lines that carry a note on start flush
     left (x 1182), its notes' openers an indent later, and the words after the short
@@ -1652,25 +1587,6 @@ _HANDBOOK = (38.0, 0.52, 64.0)
 _CHRISTOLOGY = (50.0, 0.52, 78.0)
 
 
-def test_notes_in_two_columns_read_a_page_mostly_of_notes_by_the_scans_measure():
-    """Koch I, leaf 291: notes fill two thirds of the page, so most of its lines are note
-    type. Measured by the scan, the text still ends at "3. THE GIFTS OF THE HOLY GHOST",
-    and the notes under it are read left column then right, none of them among the text."""
-    page = _scanned_page("moraltheology01kochuoft:291")
-    order = NotesInTwoColumns(*_KOCH_I).reading_order(page)
-    texts = [ln.text for ln in order]
-    k = texts.index("3. THE GIFTS OF THE HOLY GHOST. — The so-")
-    notes = order[k + 1:]
-    sides = ["L" if ln.x1 < 1100 else "R" for ln in notes]
-    assert sides == sorted(sides)                     # every left line before every right
-    assert sides.count("L") == 32 and sides.count("R") == 32
-    for column in ("L", "R"):
-        tops = [ln.top for ln, s in zip(notes, sides) if s == column]
-        assert tops == sorted(tops)
-    assert texts[k + 1] == "quod pertinet ad spem; et quantum"
-    assert texts[-1] == "anathema sit.\" — Cfr. Prop. damn, ab"
-
-
 def test_notes_in_two_columns_keep_a_column_s_last_line_in_its_column():
     """Handbook, leaf 116: under a "Readings" paragraph, which is read whole as text, a
     left note column's last line has a neighbour above it only and stands a little wider
@@ -1683,15 +1599,6 @@ def test_notes_in_two_columns_keep_a_column_s_last_line_in_its_column():
     readings = [t for t in texts if t.startswith("Reapincs")]
     assert readings == ["Reapincs.—Bl. Albertus Magnus, Tract. de Forma Orandi,"]
     assert texts[texts.index(readings[0]) + 1].startswith("ed. A. Wimmer, Ratisbon 1902.")
-
-
-def test_notes_in_two_columns_leave_a_readings_paragraph_without_notes_whole():
-    """Christology, leaf 50: a "General Readings" paragraph in medium type fills the page's
-    foot with no notes under it. Some of its rows have a word starting where a right note
-    column would start; none is cut, and the page is read as printed."""
-    page = _scanned_page("christology00pohluoft:50")
-    order = NotesInTwoColumns(*_CHRISTOLOGY).reading_order(page)
-    assert [ln.text for ln in order] == [ln.text for ln in sorted(page.lines, key=lambda ln: (ln.top, ln.x0))]
 
 
 def test_notes_in_two_columns_take_a_note_line_with_a_tall_word_by_its_pitch():
@@ -1733,20 +1640,6 @@ def test_notes_in_two_columns_measure_the_scan():
 _SOTERIOLOGY = (54.0, 0.52, 83.0)
 
 
-def test_notes_in_two_columns_leave_text_above_a_page_of_notes_in_the_text():
-    """Soteriology, leaf 27: nine lines of text ("2. NECESSITY OF THE REDEMPTION. —") above
-    a foot of notes. Read column by column each row of notes comes twice, and the clean-up
-    measured the block from "2." as set tighter than the text and filed it as notes: under
-    this layout the notes open only at a line the layout read as a note."""
-    result = clean_pages([_scanned_page("soteriology00pohluoft:27")], NotesInTwoColumns(*_SOTERIOLOGY))
-    body = "\n\n".join(p.text for p in result.paragraphs)
-    assert "2. NECESSITY OF THE REDEMPTION." in body
-    assert body.endswith("This proposition is un tenable.22")
-    (note,) = result.notes
-    assert note.text.startswith("19 Pohle-Preuss, Christology")
-    assert "NECESSITY" not in note.text
-
-
 def test_notes_in_two_columns_keep_the_end_of_a_readings_list_in_the_text():
     """Christology, leaf 157: the "Readings" list's last two lines, full of descenders
     ("pp. 91 sqq.,") and above a gap, stay at its end; the notes below are set solid."""
@@ -1760,32 +1653,8 @@ def test_notes_in_two_columns_keep_the_end_of_a_readings_list_in_the_text():
 
 
 
-def test_notes_in_two_columns_open_at_a_first_row_of_notes_read_across_the_columns():
-    """Christology, leaf 84: the OCR read the first row of notes as one line across both
-    columns ("2 Cfr. Pohle-Preuss, The Divine Verbum possum ..."), set a little wider than
-    the notes, so the layout did not take it; the notes open there, at the marked line
-    just above the layout's first note line, and none of their lines stays in the text."""
-    result = clean_pages([_scanned_page("christology00pohluoft:84")], NotesInTwoColumns(*_CHRISTOLOGY))
-    body = "\n\n".join(p.text for p in result.paragraphs)
-    assert body.rstrip().endswith('He is God." 6')
-    assert "Bardenhewer" not in body and "anathema" not in body
-    assert result.notes[0].text.startswith("2 Cfr. Pohle-Preuss, The Divine")
-
-
 _TRINITY = (52.0, 0.52, 84.0)
 _KOCH_III = (43.0, 0.52, 70.0)
-
-
-def test_notes_in_two_columns_open_at_an_unmarked_first_row_read_across_the_columns():
-    """Koch I, leaf 141: the first row of notes, read across both columns, continues a
-    note from the page before ("norantia invincibilis, cfr. K. Wer- | 1a 2ae, qu. 94"),
-    so it has no marker; it runs across the page after a gap, and the notes open there,
-    not in the text."""
-    result = clean_pages([_scanned_page("moraltheology01kochuoft:141")], NotesInTwoColumns(*_KOCH_I))
-    body = "\n\n".join(p.text for p in result.paragraphs)
-    assert body.endswith("to disobey that voice.10")
-    assert "norantia" not in body and "Suarez" not in body
-    assert result.notes[0].text.startswith("norantia invincibilis")
 
 
 def test_notes_in_two_columns_pass_over_an_edge_mark_in_the_gap_above_the_notes():

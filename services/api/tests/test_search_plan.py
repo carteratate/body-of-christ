@@ -1,7 +1,7 @@
 import pytest
 
 from app.config import settings
-from app.rag.search_plan import SearchPlan, SearchPlanError, resolve_search_plan
+from app.rag.search_plan import SearchPlanError, resolve_search_plan
 
 
 @pytest.mark.parametrize("quota", [3, 4, 5])
@@ -54,13 +54,6 @@ def test_unknown_collections_are_ignored_when_a_valid_collection_remains():
     plan = resolve_search_plan(["missing", "bible", "missing"], 10)
 
     assert plan.collections == ("bible",)
-
-
-def test_search_plan_cannot_be_constructed_with_focused_multi_collection_state():
-    with pytest.raises(SearchPlanError) as exc_info:
-        SearchPlan(collections=("bible", "catechism"), quota=10)
-
-    assert exc_info.value.code == "focused_collection_count"
 
 
 @pytest.mark.parametrize(

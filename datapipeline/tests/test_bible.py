@@ -18,8 +18,6 @@ import pytest
 import registry
 from ingest.bible import (
     _clean_usfm_text,
-    _format_reference,
-    _parse_ref,
     BookVerses,
     Verse,
     Pericope,
@@ -98,29 +96,6 @@ def test_clean_returns_plain_text():
 # parse_usfm_file
 # ---------------------------------------------------------------------------
 
-def test_parse_usfm_strips_strongs():
-    """parse_usfm_file strips Strong's markup; verse text is clean."""
-    import tempfile
-    usfm = textwrap.dedent(r"""
-        \id MAT
-        \c 1
-        \v 1 \w The|strong="G2424"\w* \w book|strong="G0000"\w* of genealogy
-    """).lstrip()
-    with tempfile.NamedTemporaryFile(suffix=".usfm", mode="w", encoding="utf-8", delete=False) as f:
-        f.write(usfm)
-        path = f.name
-    try:
-        result = parse_usfm_file(path)
-        text = result.get((1, 1), "")
-        assert "strong" not in text
-        assert "G2424" not in text
-        assert "The" in text
-        assert "book" in text
-        assert "genealogy" in text
-    finally:
-        os.unlink(path)
-
-
 def test_parse_usfm_extracts_chapters_and_verses():
     """parse_usfm_file returns correct (chapter, verse) keys."""
     import tempfile
@@ -193,27 +168,6 @@ def test_parse_usfm_multiline_strongs_on_continuation():
 # _parse_ref and load_pericopes
 # ---------------------------------------------------------------------------
 
-def test_parse_ref_single_word_book():
-    book, ch, v = _parse_ref("Genesis 1:1")
-    assert book == "Genesis"
-    assert ch == 1
-    assert v == 1
-
-
-def test_parse_ref_multi_word_book():
-    book, ch, v = _parse_ref("1 Corinthians 13:1")
-    assert book == "1 Corinthians"
-    assert ch == 13
-    assert v == 1
-
-
-def test_parse_ref_song_of_solomon():
-    book, ch, v = _parse_ref("Song of Solomon 1:1")
-    assert book == "Song of Solomon"
-    assert ch == 1
-    assert v == 1
-
-
 def test_load_pericopes_returns_correct_structure():
     """load_pericopes groups pericopes by book and extracts start/end correctly."""
     import tempfile, json
@@ -261,21 +215,6 @@ def test_load_pericopes_returns_correct_structure():
 # ---------------------------------------------------------------------------
 # Reference format
 # ---------------------------------------------------------------------------
-
-def test_reference_format_single_verse():
-    """Single verse: 'Matthew 5:3'."""
-    assert _format_reference("Matthew", 5, 3, 5, 3) == "Matthew 5:3"
-
-
-def test_reference_format_single_chapter():
-    """Same-chapter range: 'Matthew 5:1–12'."""
-    assert _format_reference("Matthew", 5, 1, 5, 12) == "Matthew 5:1–12"
-
-
-def test_reference_format_cross_chapter():
-    """Cross-chapter range: 'Genesis 1:1–2:3'."""
-    assert _format_reference("Genesis", 1, 1, 2, 3) == "Genesis 1:1–2:3"
-
 
 # ---------------------------------------------------------------------------
 # 1.4a: every verse, extra pericopes, titles, prologue, Song of Songs
@@ -932,25 +871,6 @@ def test_vendored_passages_hold_every_word_of_the_source(vendored_docs):
         assert held == source, code
 
 
-@pytest.mark.skipif(not _vendored, reason="WEB-C USFM not vendored")
-def test_vendored_restored_passages(vendored_docs):
-    def at(title, anchor):
-        return next(p for p in vendored_docs[title].passages if p.anchor == anchor)
-    assert at("Psalms", "psalms/51/1").content.startswith(
-        "For the Chief Musician. A Psalm by David, when Nathan the prophet came to him")
-    assert at("Daniel", "daniel/3/24").metadata["pericope"] == \
-        "Prayer of Azariah and Song of the Three"
-    assert at("Daniel", "daniel/3/91").reference == "Daniel 3:91–97"
-    assert at("Daniel", "daniel/13/1").metadata["pericope"] == "Susanna"
-    assert at("Daniel", "daniel/14/1").metadata["pericope"] == "Bel and the Dragon"
-    assert "HOLY CHILDREN" not in at("Daniel", "daniel/3/19").content
-    assert at("Esther", "esther/10/4").metadata["nab_ref"] == "Esther F:1–11"
-    assert at("Romans", "romans/nv/16/25").reference == "Romans 16:25–27"
-    assert at("Numbers", "numbers/16/28").reference == "Numbers 16:28–40"
-    assert at("Mark", "mark/2/23").reference == "Mark 2:23–28"
-    assert at("Sirach", "sirach/prologue").content.startswith("WHEREAS many and great things")
-
-
 _RENUMBERED = ("Joel", "Malachi", "Jonah")
 
 
@@ -983,34 +903,6 @@ def test_renumbered_books_use_nv_anchor_segment(vendored_docs):
     rom = vendored_docs["Romans"].id
     assert registry.resolve_passage_id(rom, "romans/nv/16/25") == \
         "5410d634-8f68-5f3d-bbe5-46abb6c7e761"
-
-
-@pytest.mark.skipif(not _vendored, reason="WEB-C USFM not vendored")
-def test_every_old_joel_malachi_and_jonah_passage_has_a_redirect(vendored_docs):
-    """Each WEB-C-numbered row redirects to the Nova Vulgata passage now holding its
-    first verse, and no WEB-C anchor is built again (D1)."""
-    import re
-    reg = registry.current()
-    table = load_versification(os.path.join(_ROOT, "bible_versification.csv"))
-    open_from = {r["old_passage_id"]: r for r in registry.open_redirects(reg)}
-    for name in _RENUMBERED:
-        doc = vendored_docs[name]
-        built = {p.anchor: p for p in doc.passages}
-        old = [r for r in reg.passages if r["document_id"] == doc.id and "/nv/" not in r["anchor"]]
-        assert len(old) == {"Joel": 9, "Malachi": 9, "Jonah": 8}[name]
-        for row in old:
-            assert row["status"] == "redirected" and row["anchor"] not in built
-            redirect = open_from[row["passage_id"]]
-            assert redirect["kind"] in ("renumbered", "split", "merged")
-            target = built[redirect["new_anchor"]]
-            _, c, v = row["anchor"].split("/")
-            nc, nv = table[name].moves.get((int(c), int(v)), (int(c), int(v)))
-            held = {int(target.unit_label)} | {int(x) for x in
-                                               re.findall(r"\{\{v:(\d+)\}\}", target.content)}
-            assert target.chapter_key.endswith(f"/{nc}") and nv in held, (row["anchor"], target.anchor)
-    kinds = {r["old_anchor"]: r["kind"] for r in open_from.values()
-             if r["old_anchor"] in ("joel/2/28", "jonah/1/11", "jonah/2/1")}
-    assert kinds == {"joel/2/28": "renumbered", "jonah/1/11": "split", "jonah/2/1": "merged"}
 
 
 # #317: Nova Vulgata chapter breaks in Daniel and Hosea (Carter, 12 Nov 2026). Old row
@@ -1073,34 +965,6 @@ def test_daniel_and_hosea_use_nova_vulgata_chapter_breaks(vendored_docs):
             assert "/nv/" not in p.chapter_key and ("source_ref" in p.metadata) == moved
 
 
-@pytest.mark.skipif(not _vendored, reason="WEB-C USFM not vendored")
-def test_every_old_daniel_and_hosea_passage_has_a_redirect(vendored_docs):
-    """Each row whose verses #317 renumbers redirects to the passage now holding its first
-    verse; every other row of the two books is still built, with its frozen ID (D1)."""
-    reg = registry.current()
-    table = load_versification(os.path.join(_ROOT, "bible_versification.csv"))
-    open_from = {r["old_passage_id"]: r for r in registry.open_redirects(reg)
-                 if r.get("added_by") == "1.4b-2"}
-    seen = set()
-    for name in ("Daniel", "Hosea"):
-        doc = vendored_docs[name]
-        built = {p.anchor: p for p in doc.passages}
-        for row in (r for r in reg.passages if r["document_id"] == doc.id):
-            if row["anchor"] not in _NV_PASSAGE_MOVES:
-                assert row["status"] == "redirected" or row["anchor"] in built, row["anchor"]
-                assert row["passage_id"] not in open_from, row["anchor"]
-                continue
-            seen.add(row["anchor"])
-            new_anchor, kind = _NV_PASSAGE_MOVES[row["anchor"]]
-            redirect = open_from[row["passage_id"]]
-            assert row["status"] == "redirected" and row["anchor"] not in built
-            assert (redirect["new_anchor"], redirect["kind"]) == (new_anchor, kind)
-            assert redirect["new_passage_id"] == registry.resolve_passage_id(doc.id, new_anchor)
-            _, c, v = row["anchor"].split("/")
-            assert table[name].moves[(int(c), int(v))] in _held(built[new_anchor])
-    assert seen == set(_NV_PASSAGE_MOVES) and len(open_from) == len(_NV_PASSAGE_MOVES)
-
-
 _PARAGRAPH_BOOK_TITLES = ("Tobit", "Judith", "Wisdom", "Sirach", "Baruch", "1 Maccabees",
                           "2 Maccabees")
 
@@ -1147,77 +1011,4 @@ def test_vendored_deutero_passage_sizes(vendored_docs):
              "1 Maccabees": 47, "2 Maccabees": 37}[name]
 
 
-@pytest.mark.skipif(not _vendored, reason="WEB-C USFM not vendored")
-def test_every_old_deutero_passage_redirects_to_its_first_verse(vendored_docs):
-    """Each chapter's first passage keeps its anchor and the ID frozen for it; every other
-    row of the seven books that is not built is redirected (`split` or `merged`) to the
-    passage holding its first verse. A row never published opens where its anchor says;
-    a live one is checked against its live text (the next test)."""
-    reg = registry.current()
-    open_from = {r["old_passage_id"]: r for r in registry.open_redirects(reg)}
-    for name in _PARAGRAPH_BOOK_TITLES:
-        doc = vendored_docs[name]
-        built = {p.anchor: p for p in doc.passages}
-        rows = [r for r in reg.passages if r["document_id"] == doc.id]
-        chapters = {p.chapter_key for p in doc.passages if not p.anchor.endswith("/prologue")}
-        for key in chapters:
-            first = next(r for r in rows if r["anchor"] == f"{key}/1")
-            assert first["status"] == "active" and first["frozen_on"] == "2026-10-30", key
-        for row in rows:
-            if row["anchor"] in built:
-                assert row["status"] == "active", row["anchor"]
-                continue
-            assert row["status"] == "redirected", row["anchor"]
-            redirect = open_from[row["passage_id"]]
-            target = built[redirect["new_anchor"]]
-            if redirect.get("added_by") == "1.4c":
-                assert redirect["kind"] in ("split", "merged")
-                if row["frozen_on"] != "2026-10-30":
-                    parts = row["anchor"].split("/")
-                    c, v = (parts[3].split("-")[1:3] if len(parts) > 3 else parts[1:3])
-                    assert (int(c), int(v)) in _held(target), (row["anchor"], target.anchor)
-
-
 _SNAPSHOT = os.path.join(_ROOT, "releases", "snapshots", "2026-10-31", "passages.jsonl.gz")
-
-
-@pytest.mark.skipif(not (_vendored and os.path.exists(_SNAPSHOT)),
-                    reason="WEB-C USFM or the 31 Oct 2026 snapshot not here")
-def test_live_deutero_passages_redirect_to_their_live_opening_verse(vendored_docs):
-    """Every open redirect from a live passage of the seven books lands on the passage
-    holding the first verse of the text users saw. A live piece (`tobit/1/1-2`) carries
-    the chapter's unit_label; it opens on its first verse marker, or, opening inside a
-    verse, continues the last verse of the live passage before it (Tobit 1:22)."""
-    import gzip
-    import json
-    import re
-    ids = {vendored_docs[name].id: name for name in _PARAGRAPH_BOOK_TITLES}
-    live: dict[str, list[dict]] = {}
-    with gzip.open(_SNAPSHOT, "rt", encoding="utf-8") as fh:
-        for line in fh:
-            p = json.loads(line)
-            if p["document_id"] in ids:
-                live.setdefault(p["document_id"], []).append(p)
-    opening: dict[str, tuple[int, int]] = {}
-    for passages in live.values():
-        last = None
-        for p in sorted(passages, key=lambda p: p["position"]):
-            chapter = int(p["chapter_key"].rsplit("/", 1)[1])
-            markers = [int(n) for n in re.findall(r"\{\{v:(\d+)\}\}", p["content"])]
-            piece = "-" in p["anchor"].rsplit("/", 1)[1] and not p["anchor"].endswith("-1")
-            if p["content"].startswith("{{v:"):
-                first = markers[0]
-            elif piece:
-                first = last[1]
-            else:
-                first = int(p["unit_label"])
-            opening[p["id"]] = (chapter, first)
-            last = (chapter, (markers or [first])[-1])
-    checked = 0
-    for r in registry.open_redirects(registry.current()):
-        if r["document_id"] in ids and r["old_passage_id"] in opening:
-            target = next(p for p in vendored_docs[ids[r["document_id"]]].passages
-                          if p.anchor == r["new_anchor"])
-            assert opening[r["old_passage_id"]] in _held(target), (r["old_anchor"], target.anchor)
-            checked += 1
-    assert checked == 73

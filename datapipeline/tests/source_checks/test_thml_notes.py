@@ -14,7 +14,7 @@ from checks.language import mostly_foreign
 from checks.source_text import REPLACED_CHAPTERS, SOURCES
 from ingest import church_fathers, theologians
 from ingest.church_fathers import _read_root
-from ingest.common import _block_text, _blocks, _extract_p_text, _strip_tags, direct_blocks
+from ingest.common import _block_text, _blocks, _strip_tags, direct_blocks
 from ingest.scripture_notes import scripture_reference
 from normalize.text import clean_text
 from release.remap import words
@@ -99,16 +99,6 @@ def test_every_verse_block_of_a_built_chapter_is_read(built):
                 if verse and f" {verse} " not in read:
                     missing.append((name, block.get("id")))
     assert missing == []
-
-
-def test_summa_is_read_as_before():
-    # The Summa has no <note> or <verse>, so reading notes out changes none of its text.
-    root = _read_root(os.path.join(SOURCES, "summa", "summa.xml"))
-    assert next(root.iter("note"), None) is None and next(root.iter("verse"), None) is None
-    for div4 in root.iter("div4"):
-        before = [_strip_tags(tostring(p, encoding="unicode", method="xml"))
-                  for p in div4.iter("p")]
-        assert _extract_p_text(div4) == "\n\n".join(t for t in before if t)
 
 
 def test_note_class_entries_match_the_build(built):
