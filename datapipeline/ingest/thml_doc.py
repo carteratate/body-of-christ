@@ -130,6 +130,36 @@ def footnotes(part: str, content: str, notes: list[tuple[int, str]],
     return out
 
 
+def annotated_passages(paragraphs: list[tuple[str, str, list[tuple[int, str]]]], *,
+                       anchor: str, reference: str, chapter_key: str, chapter_label: str,
+                       unit_label: str, meta: dict, position: int) -> list[Passage]:
+    """The passages of one unit of a council's text, `position` that of the first:
+    `paragraphs` are (locator, text, notes), each note an (offset, text) in its paragraph."""
+    raw = "\n\n".join(text for _, text, _ in paragraphs)
+    notes: list[tuple[int, str]] = []
+    at = 0
+    for _, text, own in paragraphs:
+        notes += [(at + k, t) for k, t in own]
+        at += len(text) + 2
+    segments = [Segment(locator, text) for locator, text, _ in paragraphs]
+    parts = [p.text for p in pack_units([(None, text) for _, text, _ in paragraphs],
+                                        settings.MAX_PASSAGE_CHARS)]
+    out: list[Passage] = []
+    for k, (part, (piece_anchor, held), part_notes) in enumerate(zip(
+            parts, name_pieces(anchor, raw, parts, segments),
+            notes_per_piece(raw, parts, notes)), 1):
+        content = clean_text(part)
+        refs = footnotes(part, content, part_notes)
+        out.append(Passage(content=content,
+                           reference=piece_reference(reference, None, None, k, len(parts)),
+                           anchor=piece_anchor, chapter_key=chapter_key,
+                           chapter_label=chapter_label, position=position + k - 1,
+                           unit_label=unit_label,
+                           metadata={**meta, "footnotes": refs} if refs else meta,
+                           source_units=held))
+    return out
+
+
 def _label(text: str) -> str:
     return fold_ligatures(text.strip().rstrip(" ."))
 

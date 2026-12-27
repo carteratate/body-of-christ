@@ -32,13 +32,10 @@ from dataclasses import dataclass
 
 import defusedxml.ElementTree as ET
 
-from config import settings
 from identity import anchor as make_anchor, slugify
 from ingest.common import _NOTE_MARK, _block_text, _unmark
-from ingest.pieces import Segment, name_pieces, pack_units, piece_reference
-from ingest.thml_doc import footnotes, notes_per_piece
+from ingest.thml_doc import annotated_passages
 from model import Document, Passage
-from normalize.text import clean_text
 from ocr.fixes import joined_texts, read_text
 from registry import ANCHOR_SCHEME
 
@@ -280,29 +277,12 @@ def _passages(council: str, year: int, root_divs: dict) -> list[Passage]:
             paragraphs = _paragraphs(root_divs[text.div], text)
             meta = {"council": council, "year": year, "url": f"{URL}/npnf214.{text.div}.html",
                     "text_replaced": TEXT_REPLACED}
-        raw = "\n\n".join(p.text for p in paragraphs)
-        notes: list[tuple[int, str]] = []
-        at = 0
-        for p in paragraphs:
-            notes += [(at + k, t) for k, t in p.notes]
-            at += len(p.text) + 2
-        segments = [Segment(p.pid, p.text) for p in paragraphs]
-        parts = [p.text for p in pack_units([(None, p.text) for p in paragraphs],
-                                            settings.MAX_PASSAGE_CHARS)]
-        unit_anchor = make_anchor(slug, *text.tail.split("/"))
-        reference = f"{council}, {text.label}"
-        for k, (part, (anchor, held), part_notes) in enumerate(zip(
-                parts, name_pieces(unit_anchor, raw, parts, segments),
-                notes_per_piece(raw, parts, notes)), 1):
-            content = clean_text(part)
-            refs = footnotes(part, content, part_notes)
-            out.append(Passage(content=content,
-                               reference=piece_reference(reference, None, None, k, len(parts)),
-                               anchor=anchor, chapter_key=make_anchor(slug, text.chapter),
-                               chapter_label=text.chapter_label, position=len(out),
-                               unit_label=text.label,
-                               metadata={**meta, "footnotes": refs} if refs else meta,
-                               source_units=held))
+        out += annotated_passages(
+            [(p.pid, p.text, p.notes) for p in paragraphs],
+            anchor=make_anchor(slug, *text.tail.split("/")),
+            reference=f"{council}, {text.label}", chapter_key=make_anchor(slug, text.chapter),
+            chapter_label=text.chapter_label, unit_label=text.label, meta=meta,
+            position=len(out))
     return out
 
 

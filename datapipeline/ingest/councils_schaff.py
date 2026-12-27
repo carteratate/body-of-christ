@@ -24,14 +24,11 @@ from dataclasses import dataclass, field
 
 import defusedxml.ElementTree as ET
 
-from config import settings
 from identity import anchor as make_anchor, slugify
 from ingest.common import _NOTE_MARK, _block_text, _unmark
-from ingest.pieces import Segment, name_pieces, pack_units, piece_reference
-from ingest.thml_doc import footnotes, notes_per_piece
+from ingest.thml_doc import annotated_passages
 from model import Document, Passage
 from normalize.caps import smart_title_case
-from normalize.text import clean_text
 from registry import ANCHOR_SCHEME
 
 SOURCE_FILE = "creeds2.xml"            # under sources/councils/
@@ -235,33 +232,15 @@ def _passages(units: list[_Unit], year: int) -> list[Passage]:
     for unit in units:
         if not unit.paragraphs:
             raise ValueError(f"{unit.tail}: no text")
-        raw = "\n\n".join(p.text for p in unit.paragraphs)
-        notes: list[tuple[int, str]] = []
-        at = 0
-        for p in unit.paragraphs:
-            notes += [(at + k, t) for k, t in p.notes]
-            at += len(p.text) + 2
-        segments = [Segment(f"p{k}", p.text) for k, p in enumerate(unit.paragraphs, 1)]
-        parts = [p.text for p in pack_units([(None, p.text) for p in unit.paragraphs],
-                                            settings.MAX_PASSAGE_CHARS)]
-        unit_anchor = make_anchor(slug, *unit.tail.split("/"))
         pages = list(dict.fromkeys(pg for p in unit.paragraphs for pg in p.pages))
         meta = {"council": "First Vatican Council", "year": year, "url": URL, "pages": pages,
                 "text_replaced": TEXT_REPLACED}
-        for k, (part, (anchor, held), part_notes) in enumerate(zip(
-                parts, name_pieces(unit_anchor, raw, parts, segments),
-                notes_per_piece(raw, parts, notes)), 1):
-            content = clean_text(part)
-            piece_meta = meta
-            refs = footnotes(part, content, part_notes)
-            if refs:
-                piece_meta = {**meta, "footnotes": refs}
-            out.append(Passage(content=content,
-                               reference=piece_reference(unit.reference, None, None, k, len(parts)),
-                               anchor=anchor, chapter_key=make_anchor(slug, *unit.chapter.split("/")),
-                               chapter_label=unit.chapter_label, position=len(out),
-                               unit_label=unit.unit_label, metadata=piece_meta,
-                               source_units=held))
+        out += annotated_passages(
+            [(f"p{k}", p.text, p.notes) for k, p in enumerate(unit.paragraphs, 1)],
+            anchor=make_anchor(slug, *unit.tail.split("/")), reference=unit.reference,
+            chapter_key=make_anchor(slug, *unit.chapter.split("/")),
+            chapter_label=unit.chapter_label, unit_label=unit.unit_label, meta=meta,
+            position=len(out))
     return out
 
 
