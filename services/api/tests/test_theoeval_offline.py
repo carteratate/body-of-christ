@@ -197,6 +197,9 @@ def test_the_worst_case_bounds_the_expected_cost_stage_by_stage():
     _, f = _forecast()
     assert f.bounded and f.expected_usd > 0
     assert f.worst_usd >= f.expected_usd and f.worst_with_reattempts_usd >= f.worst_usd
+    # The cap is held against the dearest single search, a part of the run's worst case.
+    j = f.to_json()
+    assert 0 < j["item_worst_max_usd"] < j["worst_case_usd"]
     for stage in f.stages:
         assert stage.worst_usd >= stage.expected_usd
     priced = {s.stage for s in f.stages if s.worst_usd}
