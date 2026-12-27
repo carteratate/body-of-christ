@@ -394,5 +394,11 @@
   "find": "\"thou has set thy",
   "replace": "\"thou hast set thy",
   "why": "a plain misspelling, put right"
+ },
+ {
+  "passage": "0162",
+  "find": "is afterwards brought to nought. For there is no true",
+  "replace": "is afterwards brought to nought.\n\nFor there is no true",
+  "why": "the scan begins a paragraph"
  }
 ]
