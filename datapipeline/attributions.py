@@ -388,6 +388,10 @@ DOCUMENTS["church-fathers/npnf210/iv.i"]["clavis"] = "CPL 144"
 DOCUMENTS["church-fathers/lettersofsambros45ambr-letters"] = {
     "certainty": "genuine", "notes": "Letter XXIII is thought not to be Ambrose's.",
     "basis": f"{R1_AMBROSE}; Quasten III (Spanish), Ambrose, p. 204"}
+# Pacian (Library of the Fathers 17, 1844): Quasten counts all three as his.
+for _slug in ("letters-to-sympronian", "exhortation-to-penance", "on-baptism"):
+    DOCUMENTS[f"church-fathers/epistlesofscypri00cypruoft-{_slug}"] = {
+        "certainty": "genuine", "basis": "Quasten III (Spanish), Pacian of Barcelona, pp. 156-158"}
 
 # ---------------------------------------------------------- 5.6a: Chrysostom, NPNF1-09
 

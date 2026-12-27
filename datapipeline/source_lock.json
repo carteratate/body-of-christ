@@ -2814,6 +2814,17 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/epistlesofscypri00cypruoft/epistlesofscypri00cypruoft_djvu.xml",
+  "sha256": "9d9bc1c0598ac0c5f2c8aa1283e571c15a3f4476960f4195503d78a6b26c5ed2",
+  "bytes": 16014825,
+  "url": "https://archive.org/download/epistlesofscypri00cypruoft/epistlesofscypri00cypruoft_djvu.xml",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Pacian's works, Library of the Fathers 17, 1844): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/fivetomesagainst47cyri/fivetomesagainst47cyri_djvu.xml",
   "sha256": "200e1b857a83b8cec2690c6a2bfff53ff41f4104e4ac0763656de8055205bd5f",
   "bytes": 17342751,
@@ -3873,6 +3884,61 @@
   "hashed_on": "2026-12-06",
   "role": "vendored-unregistered",
   "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-pacian/pacian_1_letter1.htm",
+  "sha256": "1d64fb9ad70dd77e8260f8a7ea2a6a022b450523d1191467692367f8693d0028",
+  "bytes": 28006,
+  "url": "https://www.tertullian.org/fathers/pacian_1_letter1.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Pacian's works (Library of the Fathers 17, 1844), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-pacian/pacian_2_letter2.htm",
+  "sha256": "1820bf7cdce4d520c7c0353a29f9755227e76f911a515a20750ce5dec129a348",
+  "bytes": 29403,
+  "url": "https://www.tertullian.org/fathers/pacian_2_letter2.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Pacian's works (Library of the Fathers 17, 1844), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-pacian/pacian_3_letter3.htm",
+  "sha256": "976b4c4ec331cbcab419c590f54c22b871689d550b18f9c8ef336d106ce3dd4b",
+  "bytes": 71163,
+  "url": "https://www.tertullian.org/fathers/pacian_3_letter3.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Pacian's works (Library of the Fathers 17, 1844), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-pacian/pacian_4_paraenesis.htm",
+  "sha256": "197dc57c25ada26133c0d5edc99f644fc7f4727041b252ad9fd224a428835210",
+  "bytes": 33767,
+  "url": "https://www.tertullian.org/fathers/pacian_4_paraenesis.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Pacian's works (Library of the Fathers 17, 1844), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-pacian/pacian_5_baptism.htm",
+  "sha256": "e4b4c625aeaf821c5e7ba14cf5e957f1ab257f0773cfc044a5b77fad77b66ccd",
+  "bytes": 19661,
+  "url": "https://www.tertullian.org/fathers/pacian_5_baptism.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Pacian's works (Library of the Fathers 17, 1844), public domain: the typed text (ocr/typed.py)"
  },
  {
   "collection": "church-fathers",

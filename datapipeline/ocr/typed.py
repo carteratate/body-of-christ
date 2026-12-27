@@ -49,11 +49,17 @@ class TypedSource:
     # first paragraph opens before any marker (Chrysostom's Discourses on Lazarus, II).
     # "after-rule": after the last rule before that marker, for pages where the rule closes
     # his list of contents and the headings after it are the print's (Cyril on S. Luke).
+    # "own-page": from his "[Translated by …]" line, where a file does not open on the page
+    # the one before it ended on (Pacian).
     start: str = ""
+    # Pages whose marker the transcription lacks: how the first paragraph opening on the page
+    # begins, and the page. The paragraph before it runs on to that page.
+    unmarked: dict[str, str] = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, d: dict) -> "TypedSource":
-        return cls(d["reader"], tuple(d["files"]), d.get("volume", 1), d.get("start", ""))
+        return cls(d["reader"], tuple(d["files"]), d.get("volume", 1), d.get("start", ""),
+                   d.get("unmarked", {}))
 
 
 @dataclass
@@ -96,6 +102,8 @@ def read_pearse(path: Path, volume: int = 1, page: str | None = None, start_at: 
 
     soup = BeautifulSoup(path.read_bytes(), "lxml")
     for sup in soup.find_all("sup"):
+        for node in sup.find_all("span", class_="pb"):   # a page marker caught in a note call
+            sup.insert_before(node.extract())
         sup.decompose()
     markers = soup.find_all("span", class_="pb")
     if not markers:
@@ -106,6 +114,8 @@ def read_pearse(path: Path, volume: int = 1, page: str | None = None, start_at: 
     start = next((i for i, el in enumerate(blocks)
                   if el.name == "p" and el.get_text().strip().startswith("[Translated by")),
                  None)
+    if start is not None and start_at == "own-page":
+        page = None                # text before the first marker is on the page before it
     if start is None:
         first_marked = next(i for i, el in enumerate(blocks) if el.find("span", class_="pb"))
     if start is None and start_at == "after-heading":
@@ -215,6 +225,10 @@ def read_typed(source: TypedSource, sources: Path, config) -> list[TypedParagrap
     for rel in source.files:
         paras, volume, page = read_pearse(sources / rel, volume, page, source.start)
         out += paras
+    for opening, page in source.unmarked.items():
+        (at,) = [i for i, para in enumerate(out) if para.text.startswith(opening)]
+        out[at].pages = [page]
+        out[at - 1].pages.append(page)
     return out
 
 

@@ -422,6 +422,11 @@ FATHERS_DATES = {
     # 5.6a: Palladius's Lausiac History (Clarke, 1918), written in 419-420.
     _CF + "lausiachistoryof00palluoft-the-lausiac-history": (
         420, "419 to 420", "II (Spanish), Palladius, p. 194"),
+    # 5.6a: Pacian (Library of the Fathers 17, 1844). None of his works is dated; Jerome
+    # reports him dead when he wrote De viris illustribus, in 392.
+    **{_CF + f"epistlesofscypri00cypruoft-{slug}": (
+        392, "before 392", "III (Spanish), Pacian of Barcelona, p. 156")
+       for slug in ("letters-to-sympronian", "exhortation-to-penance", "on-baptism")},
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -520,6 +525,9 @@ FATHERS_GENRES = {
     _CF + "moralsonbookofj01greg-morals-on-the-book-of-job": "commentary",   # 5.6a
     _CF + "commentaryluke01cyriuoft-commentary-on-luke": "commentary",   # 5.6a
     _CF + "lettersofsambros45ambr-letters": "letter",   # 5.6a
+    _CF + "epistlesofscypri00cypruoft-letters-to-sympronian": "letter",   # 5.6a
+    _CF + "epistlesofscypri00cypruoft-exhortation-to-penance": "treatise",
+    _CF + "epistlesofscypri00cypruoft-on-baptism": "sermon",
     **{_CF + f"fivetomesagainst47cyri-{k}": "treatise"
        for k in ("five-tomes-against-nestorius", "scholia-on-the-incarnation",
                  "that-christ-is-one", "against-diodore-and-theodore")},

@@ -213,3 +213,22 @@ def test_after_rule_keeps_the_prints_own_headings_and_not_his_contents(tmp_path)
 </body></html>""", encoding="utf-8")
     paras, _, _ = read_pearse(path, 1, "19", start_at="after-rule")
     assert [p.text for p in paras] == ["SERMON I.", "The first words.", "And again he says."]
+
+
+OWN_PAGE = """<html><body><p>[Translated by the Rev. C. H. Collyns]</p>
+<p>1. On the first <sup><A NAME="p6"><SPAN CLASS=pb>|6</SPAN></A> </sup>page.</p>
+<p>2. Then more.</p><p>3. And the last page.</p><hr></body></html>"""
+
+
+def test_a_file_that_opens_on_its_own_page_and_a_page_the_transcriber_left_unmarked(tmp_path):
+    from types import SimpleNamespace
+
+    from ocr.typed import TypedSource, read_typed
+    (tmp_path / "page.htm").write_text(OWN_PAGE, encoding="utf-8")
+    source = TypedSource.from_dict({"reader": "pearse", "files": ["page.htm"],
+                                    "start": "own-page", "unmarked": {"3. And": "7"}})
+    paras = read_typed(source, tmp_path, SimpleNamespace())
+    # The marker caught in a note's call still counts.
+    assert [(p.text, p.pages) for p in paras] == [
+        ("1. On the first page.", ["5", "6"]), ("2. Then more.", ["6", "7"]),
+        ("3. And the last page.", ["7"])]

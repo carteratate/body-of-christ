@@ -1472,6 +1472,15 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Dating: none; the letters span his episcopate (as in NPNF2-10). Quasten III (Spanish), p. 204, reports Letter XXIII as not authentic: its passages carry a note.
   - Provisional, for Carter: only the letters not already live; the four pieces by others included. No person has checked the sample; the gate reads `pending`.
   - At merge: `pearse-ambrose-letters/` and `lettersofsambros45ambr/` are already in the shared `sources/church-fathers/`, where the lock names them.
+- **As built, Pacian of Barcelona (27 Dec 2026, stacked on Ambrose's *Letters*, held for a later batch):**
+  - Edition (the sweep's section 5; three new rights rows, cleared as `pd-us-pre-1931`): his extant works, translated by C. H. Collyns, printed after S. Cyprian's Epistles in A Library of Fathers of the Holy Catholic Church 17 (Oxford: John Henry Parker, 1844), pp. 317–384. Three documents, 49 passages, 0.13 million characters: *Letters to Sympronian* (`c096207c-b23e-5fc5-aa39-07c667f4395a`, 33 passages, a section per letter, genre `letter`), *Exhortation to Penance* (`85704a42-b461-53ea-8c0f-2fc54e601505`, 11, `treatise`) and *On Baptism* (`a27e4ea6-bf08-5196-b51d-ee5ff03ff56a`, 5, `sermon`).
+  - Text: Roger Pearse's transcription (tertullian.org, `pearse-pacian/`), checked against the Internet Archive scan `epistlesofscypri00cypruoft` (page = leaf − 35) under `ocr/typed.py` (OCR work `lf-pacian`): FIXES tracked fixes. `ocr/typed.py` learned two things for it: a file that opens on a page of its own (`"start": "own-page"`), and a page whose marker the transcription lacks (`"unmarked"`, p. 363).
+  - Left out: the editors' preface, the page headings the transcription gathers over Letters I and II, the notes and margin references. The print's paragraph numbers stay where they skip or repeat (two 5s in Letter I; no 4 or 6 in Letter II). Scripture the print sets in italics is quoted, as in Cyril on S. John. Four speeches the print never closes are closed where their end is certain.
+  - Adapter `ingest/pacian.py`, in the church-fathers build; the build refuses a piece cut short. Registered by `scripts/scanned_books_registry.py pacian`.
+  - Dating (Quasten III, Spanish, p. 156): "before 392", when Jerome reports him dead. Quasten (pp. 156–158) counts all three works as his.
+  - Checks: CHECKSPAC
+  - Provisional, for Carter: three documents rather than one. No person has checked the sample; the gate reads `pending`.
+  - At merge: `pearse-pacian/` and `epistlesofscypri00cypruoft/` are already in the shared `sources/church-fathers/`, where the lock names them.
 - **Acceptance checks:**
   - Release report per PR with passage counts, no editorial passages (coverage test from 0.1a), author labels, and zero retirements of existing passages.
   - Storage projection (including the transient staging copy) and actual growth recorded against 5.2's total.
