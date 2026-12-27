@@ -390,7 +390,7 @@ describe("SourcesPage for a guest (pre-outreach sprint, workstream 2)", () => {
 
   function saveGuestResults(documentIds: string[]) {
     sessionStorage.setItem("theocorpus-guest-current-results", JSON.stringify({
-      savedAt: Date.now(), query: "just wage", searchId: null, collections: ["papal"], translation: "vatican",
+      session: peekGuestSessionTag(), key: "current", startedAt: Date.now(), savedAt: Date.now(), query: "just wage", searchId: null, collections: ["papal"], translation: "vatican",
       quota: 3, visibleCollections: ["papal"], outcome: "success", collectionOutcomes: {},
       passages: documentIds.map((id, i) => ({ chunk_id: `c${i}`, content: "", score: 1, source: { collection: "papal", document_id: id, document_title: "", author: null } })),
     }));

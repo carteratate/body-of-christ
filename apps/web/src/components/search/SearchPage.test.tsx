@@ -1220,9 +1220,12 @@ describe("SearchPage animation-gated stream reveal", () => {
   it("restores, saves, and clears the compatible guest Reader snapshot", async () => {
     asGuest();
     sessionStorage.setItem("theocorpus-guest-current-results", JSON.stringify({
+      session: "test-session",
+      key: "guest-1",
+      startedAt: Date.now(),
       savedAt: Date.now(),
       query: "restored guest query",
-      results: [streamedPassage],
+      passages: [streamedPassage],
       searchId: "guest-search",
       collections: ["bible", "catechism"],
       translation: "CPDV",
@@ -1302,9 +1305,12 @@ describe("SearchPage animation-gated stream reveal", () => {
   it("restores a guest focused fallback reason from browser session storage", async () => {
     asGuest();
     sessionStorage.setItem("theocorpus-guest-current-results", JSON.stringify({
+      session: "test-session",
+      key: "guest-1",
+      startedAt: Date.now(),
       savedAt: Date.now(),
       query: "guest focused search",
-      results: [streamedPassage],
+      passages: [streamedPassage],
       searchId: null,
       collections: ["bible"],
       translation: "CPDV",
@@ -1335,9 +1341,12 @@ describe("SearchPage animation-gated stream reveal", () => {
       last_standard_quota: 3,
     };
     sessionStorage.setItem("theocorpus-guest-current-results", JSON.stringify({
+      session: "test-session",
+      key: "guest-1",
+      startedAt: Date.now(),
       savedAt: Date.now(),
       query: "restored guest query",
-      results: [streamedPassage],
+      passages: [streamedPassage],
       searchId: "guest-search",
       collections: ["bible"],
       translation: "CPDV",
