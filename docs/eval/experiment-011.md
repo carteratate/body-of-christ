@@ -57,24 +57,42 @@ so the prompt was never tuned on these results.
 | Ranking cost per search | $0.0058 | $0.0242 | $0.0075 | +$0.0184 | +$0.0017 |
 | Ranking time, median (rough) | 18.1 s | 6.9 s | 15.7 s | | |
 
-**The judge, B against A, whole lists both ways round:** B 21, A 4, one tie, two that depended on which list came first. Over all 60 comparisons the list shown first won
-exactly half the time. The live list was preferred on how doctrine develops, Noah's ark, Irenaeus on recapitulation, and whether Nicaea chose the Bible's books.
+**The judge, B against A, whole lists both ways round:** B 21, A 4, one tie, two that depended on which list came first. Of the 57 comparisons with a winner, the list shown first
+won 30. The live list was preferred on how doctrine develops, Noah's ark, Irenaeus on recapitulation, and whether Nicaea chose the Bible's books.
 
-**Read apart:** on Romans 8:28 the judge prefers B. On C. S. Lewis's *The Problem of Pain*, which the library does not have, Terra twice chose no passage at all, so the
+**Read apart:** on Romans 8:28 the judge prefers B. On C. S. Lewis's *The Problem of Pain*, which the library does not have, it calls a tie. There Terra twice chose no passage at all, so the
 site's rule made the list, the only such case. Terra's answer was arguably the right one; the code does not allow it yet.
 
 What this does and does not show:
 
-- **Two calls alone are not shown to help.** C, with today's model in the second call, is clearly worse because its lists are far too short. B changes the method and
-  the model together. Experiment 007 already found Terra better at one-call ranking, so part of B's gain may be Terra, not the second call.
+- **Two calls are not shown to beat simply using Terra once.** See the next section. C, with today's model in the second call, scores clearly lower on points because its lists
+  are far too short; the judge did not compare it. Cut to the same length, the live list scores no better (C +0.9, −1.0 to +2.8).
+- The +1.9 leans on one question. Without the Eucharist question it is +1.4 (+0.1 to +2.8). The judge's result does not depend on it.
 - B gives something up: 1.4 fewer strong cards and 1.5 fewer collections per search.
 - The questions are familiar, each setup answered once, and one AI judge (a Claude model) made every grade and comparison.
 - All 28 questions search nine collections. Nothing here speaks for narrow searches, where one author crowds the list.
-- The times are rough: ten of A's answers are from another day, and all are single requests from the Lenovo.
+- The times are rough: ten of A's answers and every first call of B and C are from 25 Dec or earlier, the rest from 27 Dec, so B and C add up two calls made on different days.
+
+## Is it the second call, or is it Terra?
+
+Not in the plan; added after the results, from saved answers, free. Experiment 007 already bought Terra's one-call ranking (low reasoning, production's prompt) for these 28 questions.
+Here the live site's rule picks from it, on the same candidates and grades.
+
+| | Points of 75 | Against the live site | Exceptional in the first 3 | Cards | Ranking cost | Median time (rough) |
+|---|---|---|---|---|---|---|
+| Live site | 64.2 | | 1.75 | 17.9 | $0.0058 | 18.1 s |
+| Two calls, Terra arranges (B) | 66.1 | +1.9 (+0.3 to +3.6) | 2.14 | 14.6 | $0.0242 | 6.9 s |
+| Terra, one call | 67.0 | +2.8 (+1.2 to +4.6) | 2.00 | 18.5 | $0.0506 | 10.6 s |
+| B's first call alone, no second call | 63.7 | −0.5 (−1.4 to +0.4) | 1.86 | 18.0 | | |
+
+B against Terra in one call: −0.9 points (−2.1 to +0.3), so no clear difference. The second call does lift its own cheap first call by 2.4 (+1.0 to +3.9). So what
+two calls offer is roughly Terra's quality at half of Terra's ranking cost, not better lists than Terra. The judge has not compared these two, and the 0.60 cut-off was not
+chosen on Terra's scores. **Part 2 should include Terra in one call,** or it cannot tell the method from the model.
 
 ## Three lists
 
 The number in brackets is the passage's grade from the AI judge (4 exceptional, 3 strong, 2 supporting); * marks a passage only that list shows.
+The random one is Python's `random.Random("exp011:one at random")` choosing among the sorted open questions, the other two left out.
 
 ### Biggest gain: "My friend says the Eucharist is just a symbol. What's the actual argument that it's really Jesus?"
 
