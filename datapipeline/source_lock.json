@@ -3088,6 +3088,149 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book23.html",
+  "sha256": "6fc9e27775369d8adabf1fd86b5bb7f0033d0805d3b2551db368da23c7208baf",
+  "bytes": 156701,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book23.html",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1847), vol. III, part I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book24.html",
+  "sha256": "378b79e32f2b86ed41953b453693b838e61cf6f8e221bc443ed4921f531ecf64",
+  "bytes": 142024,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book24.html",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1847), vol. III, part I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book25.html",
+  "sha256": "9b8e9e35fcb9f874cf03f4a4f5f32810a71dce4c2bc7d417e988e20838540ee8",
+  "bytes": 118174,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book25.html",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1847), vol. III, part I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book26.html",
+  "sha256": "aa1c92ec9c5ef10f7bc32ffbb3437c77445a5cce68853475148b4c18e6f8467d",
+  "bytes": 217765,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book26.html",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1847), vol. III, part I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book27.html",
+  "sha256": "4f0e7da6623691107bb08734ee5f5e6b508d267a6db54a55ab54926cc2a9b8b5",
+  "bytes": 200566,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book27.html",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1847), vol. III, part I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book28.html",
+  "sha256": "ca694da44d8bfad4047e20b50b2f61acb433fe4e9e25baf7d45a1ce47c934f33",
+  "bytes": 133794,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book28.html",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1847), vol. III, part I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book29.html",
+  "sha256": "919d97bdb2974fabedad3d03ef717e2a67c7761ba86f4bceff11130ad519139f",
+  "bytes": 200097,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book29.html",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1847), vol. III, part I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book30.html",
+  "sha256": "9fcc8491f97cb7f6093776e883d5819bb85ba6ee4bc79e0a2215806b83ebf67f",
+  "bytes": 195114,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book30.html",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1850), vol. III, part II: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book31.html",
+  "sha256": "6e1e5da911dc4679833f4a8114a7d29404a2bf4749d9aa565f3842a494dc7f7c",
+  "bytes": 261238,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book31.html",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1850), vol. III, part II: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book32.html",
+  "sha256": "915dcacce74ed1445c7a28aff6329e80b6086135f6c19f40d15310be0cc88631",
+  "bytes": 150985,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book32.html",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1850), vol. III, part II: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book33.html",
+  "sha256": "94f13d0649a2b8665e257eca2b81bcb5556d0aa66552ceb9f6c52ac93b151cec",
+  "bytes": 201750,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book33.html",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1850), vol. III, part II: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book34.html",
+  "sha256": "046c789ac186ba0de9735a273e3d6200f536f6f86abd2e6b003d8f8d3be57d04",
+  "bytes": 137308,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book34.html",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1850), vol. III, part II: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book35.html",
+  "sha256": "f55caada65ace877e9c3517f3ded5210c0a9b6eef901dd2032af1f3b8135b0be",
+  "bytes": 127375,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book35.html",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1850), vol. III, part II: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/lectionary-moralia/Epistle.html",
   "sha256": "016a403cdd51df333425b0e4f9fdc886bb93d4e9589bf6710abdda04c0b98096",
   "bytes": 34110,
@@ -3400,6 +3543,28 @@
   "hashed_on": "2026-12-14",
   "role": "vendored-unregistered",
   "note": "a 5.6a scan (Salvian, On the Government of God, Sanford 1930): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/p1moralsonbookof03greguoft/p1moralsonbookof03greguoft_djvu.xml",
+  "sha256": "c642a4711778c2f421fef51c0d883fdf76640f57488870387be94ea20a8912fe",
+  "bytes": 13347601,
+  "url": "https://archive.org/download/p1moralsonbookof03greguoft/p1moralsonbookof03greguoft_djvu.xml",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Gregory the Great, Morals on the Book of Job, Library of the Fathers vol. 23, 1847): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/p2moralsonbookof03greguoft/p2moralsonbookof03greguoft_djvu.xml",
+  "sha256": "62f73bdf00d508e0448809fce66ebf0240a673b6974cbcf605d3c85ae0112772",
+  "bytes": 25467944,
+  "url": "https://archive.org/download/p2moralsonbookof03greguoft/p2moralsonbookof03greguoft_djvu.xml",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Gregory the Great, Morals on the Book of Job, Library of the Fathers vol. 31, 1850): the OCR the typed transcription is checked against (ocr/typed.py)"
  },
  {
   "collection": "church-fathers",

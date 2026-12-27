@@ -754,13 +754,6 @@
   "before": "Even when I remember"
  },
  {
-  "passage": "0279",
-  "typed": "",
-  "ocr": "boa",
-  "why": "p. 202: the print reads as transcribed (read on a crop of the page image)",
-  "before": "loseth not her calf:"
- },
- {
   "passage": "0290",
   "typed": "is",
   "ocr": "i Numb",
@@ -941,13 +934,6 @@
   "ocr": "the",
   "why": "p. 260: the print reads as transcribed (read on a crop of the page image)",
   "before": "contemplation of Me, and"
- },
- {
-  "passage": "0355",
-  "typed": "for",
-  "ocr": "or",
-  "why": "p. 261: the print reads as transcribed (read on a crop of the page image)",
-  "before": "is rightly added here"
  },
  {
   "passage": "0356",
@@ -2159,5 +2145,35 @@
   "ocr": "Ehhii",
   "why": "p. 596: the print reads as transcribed (read on a crop of the page image)",
   "before": "to the words of"
+ },
+ {
+  "passage": "0092",
+  "typed": "grayheaded",
+  "ocr": "gray headed",
+  "why": "the print reads as transcribed (read on the page image)"
+ },
+ {
+  "passage": "0279",
+  "typed": "",
+  "ocr": "boa",
+  "why": "the print reads as transcribed (read on the page image)"
+ },
+ {
+  "passage": "0355",
+  "typed": "for",
+  "ocr": "or",
+  "why": "the print reads as transcribed (read on the page image)"
+ },
+ {
+  "passage": "0490",
+  "typed": "",
+  "ocr": "able to see gives me delight So then this is the bitterness",
+  "why": "the print reads as transcribed (read on the page image)"
+ },
+ {
+  "passage": "0490",
+  "typed": "able to see, gives me delight.’ So then, this is the bitterness",
+  "ocr": "",
+  "why": "the print reads as transcribed (read on the page image)"
  }
 ]

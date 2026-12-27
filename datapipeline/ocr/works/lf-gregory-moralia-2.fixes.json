@@ -4143,5 +4143,17 @@
   "find": "dung of oxen’ And",
   "replace": "dung of oxen?’ And",
   "why": "the page prints 'dung of oxen?’ And'; the transcription had 'dung of oxen’ And'"
+ },
+ {
+  "passage": "0587",
+  "find": "To-day shall thou",
+  "replace": "To-day shalt thou",
+  "why": "the page prints 'To-day shalt thou'; the transcription had 'To-day shall thou'"
+ },
+ {
+  "passage": "0355",
+  "find": "added here for a pledge",
+  "replace": "added here, for a pledge",
+  "why": "the page prints 'added here, for a pledge'; the transcription had 'added here for a pledge'"
  }
 ]

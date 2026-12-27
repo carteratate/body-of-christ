@@ -3010,5 +3010,17 @@
   "find": "own rank Hence",
   "replace": "own rank. Hence",
   "why": "the page prints 'own rank. Hence'; the transcription had 'own rank Hence'"
+ },
+ {
+  "passage": "0422",
+  "find": "it shall he stoned",
+  "replace": "it shall be stoned",
+  "why": "the page prints 'it shall be stoned'; the transcription had 'it shall he stoned'"
+ },
+ {
+  "passage": "0075",
+  "find": "the Father, of they",
+  "replace": "the Father, if they",
+  "why": "the page prints 'the Father, if they'; the transcription had 'the Father, of they'"
  }
 ]

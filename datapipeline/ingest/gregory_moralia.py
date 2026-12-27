@@ -1,6 +1,6 @@
 """Gregory the Great, *Morals on the Book of Job* (Moralia in Job), in the Library of the
 Fathers' translation (Oxford: John Henry Parker, 1844–1850; vols. 18, 21, 23 and 31 of the
-series): one document, which grows a volume at a time (corpus-cleanup 5.6a, the expansion
+series): one document, built a volume at a time and now whole (corpus-cleanup 5.6a, the expansion
 sweep's section 5). Read from Lectionary Central's transcription of the same printing,
 checked against the scan of each volume (`ocr/lectionary.py`, `ocr/typed.py`), through the
 frozen texts `ocr/texts/lf-gregory-moralia-N.json`.
@@ -14,7 +14,8 @@ each book's title ("The first verses of the first chapter of the Book of Job are
 first historically..."), the editors' argument of the book (rule G; provisional, 14 Dec
 2026). The headings of Book IV's and Book XXVIII's own prefaces are left out too; their text
 stays at the head of the book. Volume II (1845) holds Books XI–XXII, and the first part of
-volume III (1847) Books XXIII–XXIX. Paragraphs pack into passages up to `MAX_CHARS`, as Cyril's do.
+volume III (1847) Books XXIII–XXIX, and
+the second (1850) Books XXX–XXXV, the end of the work. Paragraphs pack into passages up to `MAX_CHARS`, as Cyril's do.
 """
 from __future__ import annotations
 
@@ -34,10 +35,11 @@ from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
 from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
 
-# The volumes built so far, each an OCR work and its scan; a later volume's PR adds its own.
+# The printed volumes, each an OCR work and its scan; volume III is bound in two parts.
 VOLUMES = (("lf-gregory-moralia-1", "moralsonbookofj01greg"),
            ("lf-gregory-moralia-2", "moralsonbookofj02greg"),
-           ("lf-gregory-moralia-3", "p1moralsonbookof03greguoft"))
+           ("lf-gregory-moralia-3", "p1moralsonbookof03greguoft"),
+           ("lf-gregory-moralia-4", "p2moralsonbookof03greguoft"))
 WORK, SCAN = VOLUMES[0]
 SOURCE = "church-fathers"
 SLUG = "morals-on-the-book-of-job"
@@ -47,7 +49,8 @@ YEAR = None    # as for his other works: a Doctor, whom rule A passes whatever t
 # The books each volume holds; the build refuses a text that differs.
 BOOKS = {"lf-gregory-moralia-1": tuple(range(1, 11)),
          "lf-gregory-moralia-2": tuple(range(11, 23)),
-         "lf-gregory-moralia-3": tuple(range(23, 30))}
+         "lf-gregory-moralia-3": tuple(range(23, 30)),
+         "lf-gregory-moralia-4": tuple(range(30, 36))}
 _ROMAN = re.compile(r"^BOOK ([IVXL]+)\.$")
 _EPISTLE = re.compile(r"^THE EPISTLE,")
 _PREFACE = re.compile(r"^THE PREFACE,")
@@ -57,8 +60,8 @@ _FIRST_SECTION = re.compile(r"^1\.")
 # Books whose opening paragraph the print leaves unnumbered: VI ("SAVING the historical
 # verity", vol. I p. 312, with only the margin's "i."), XVII (vol. II p. 278, the margin's
 # "i.") and XVIII (p. 317), each followed by "2.", and XII (p. 45) and XV (p. 172), each
-# followed by "1.".
-_UNNUMBERED = {"book-6", "book-12", "book-15", "book-17", "book-18"}
+# followed by "1."; and XXXV (vol. III p. 662), followed by "2.".
+_UNNUMBERED = {"book-6", "book-12", "book-15", "book-17", "book-18", "book-35"}
 
 
 def source_key() -> str:

@@ -508,5 +508,173 @@
   "find": "Chap, xxxiv",
   "replace": "Chap. xxxiv",
   "why": "the page prints 'Chap. xxxiv'; the transcription had 'Chap, xxxiv'"
+ },
+ {
+  "passage": "0308",
+  "find": "Holy Spirit; Suddenly",
+  "replace": "Holy Spirit; (Suddenly",
+  "why": "the page prints 'Holy Spirit; (Suddenly'; the transcription had 'Holy Spirit; Suddenly'"
+ },
+ {
+  "passage": "0130",
+  "find": "ah, For thou shall spr",
+  "replace": "ah, For thou shalt spr",
+  "why": "p. 111: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "Me, and thou shall sta",
+  "replace": "Me, and thou shalt sta",
+  "why": "p. 116: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "ck, and thou shall pla",
+  "replace": "ck, and thou shalt pla",
+  "why": "p. 139: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "it, and thou shall bui",
+  "replace": "it, and thou shalt bui",
+  "why": "p. 139: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "ed, And thou shall bui",
+  "replace": "ed, And thou shalt bui",
+  "why": "p. 139: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "l said, Thou shall pla",
+  "replace": "l said, Thou shalt pla",
+  "why": "p. 140: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0183",
+  "find": "en when thou shall say",
+  "replace": "en when thou shalt say",
+  "why": "p. 158: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "en when thou shall say",
+  "replace": "en when thou shalt say",
+  "why": "p. 159: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "ngodly, thou shall rec",
+  "replace": "ngodly, thou shalt rec",
+  "why": "p. 185: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0219",
+  "find": "o thee; thou shall mak",
+  "replace": "o thee; thou shalt mak",
+  "why": "p. 189: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0266",
+  "find": " an ass thou shall exc",
+  "replace": " an ass thou shalt exc",
+  "why": "p. 227: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0290",
+  "find": "I live, thou shall be ",
+  "replace": "I live, thou shalt be ",
+  "why": "p. 247: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0345",
+  "find": "itherto shall thou com",
+  "replace": "itherto shalt thou com",
+  "why": "p. 292: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0345",
+  "find": "nd here shall thou bre",
+  "replace": "nd here shalt thou bre",
+  "why": "p. 292: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0348",
+  "find": "he law, Thou shall not",
+  "replace": "he law, Thou shalt not",
+  "why": "p. 293: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0348",
+  "find": "t kill. Thou shall not",
+  "replace": "t kill. Thou shalt not",
+  "why": "p. 293: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0348",
+  "find": "ultery. Thou shall not",
+  "replace": "ultery. Thou shalt not",
+  "why": "p. 293: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0350",
+  "find": "nd here shall thou bre",
+  "replace": "nd here shalt thou bre",
+  "why": "p. 296: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0354",
+  "find": "itherto shall thou com",
+  "replace": "itherto shalt thou com",
+  "why": "p. 299: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0354",
+  "find": "nd here shall thou bre",
+  "replace": "nd here shalt thou bre",
+  "why": "p. 299: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0355",
+  "find": "me, and thou shall not",
+  "replace": "me, and thou shalt not",
+  "why": "p. 299: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0366",
+  "find": "e Lord, thou shall sur",
+  "replace": "e Lord, thou shalt sur",
+  "why": "p. 309: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0366",
+  "find": "overing shall thou cha",
+  "replace": "overing shalt thou cha",
+  "why": "p. 309: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0373",
+  "find": "o earth shall thou go.",
+  "replace": "o earth shalt thou go.",
+  "why": "p. 315: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0293",
+  "find": "shall he swallowed",
+  "replace": "shall be swallowed",
+  "why": "the page prints 'shall be swallowed'; the transcription had 'shall he swallowed'"
+ },
+ {
+  "passage": "0314",
+  "find": "shall he inhabited",
+  "replace": "shall be inhabited",
+  "why": "the page prints 'shall be inhabited'; the transcription had 'shall he inhabited'"
+ },
+ {
+  "passage": "0365",
+  "find": "shall he restored",
+  "replace": "shall be restored",
+  "why": "the page prints 'shall be restored'; the transcription had 'shall he restored'"
  }
 ]
