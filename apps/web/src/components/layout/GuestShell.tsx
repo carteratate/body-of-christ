@@ -130,7 +130,6 @@ export function GuestShell({ children }: { children: React.ReactNode }) {
     sourcesReady: sourcesStatus === "ready" || sourcesStatus === "error" || !onLibrary,
     sourcesError: sourcesStatus === "error",
     reloadSources: loadSources,
-    corpusPassages: null,
     bookmarkIds: {},
     setBookmarkForChunk: () => {},
     mobileNavigationOpen: menu.open,

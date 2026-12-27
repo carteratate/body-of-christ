@@ -8,7 +8,6 @@ import {
 import { getCollectionMeta } from "@/lib/collections";
 import { ChunkCard } from "./ChunkCard";
 import { ResultsSkeleton } from "./ResultsSkeleton";
-import { SearchProgress } from "./SearchProgress";
 import { NoResultsScreen } from "./NoResultsScreen";
 
 interface SearchResultsProps {
@@ -16,7 +15,6 @@ interface SearchResultsProps {
   loading: boolean;
   searchId: string | null;
   token: string;
-  phase?: "searching" | "ranking" | null;
   submittedCollections: string[];
   visibleCollections: string[];
   outcome: SearchOutcome | null;
@@ -65,7 +63,6 @@ export function SearchResults({
   loading,
   searchId,
   token,
-  phase = null,
   submittedCollections,
   visibleCollections,
   outcome,
@@ -83,9 +80,8 @@ export function SearchResults({
   onDismissFirstContextHint,
 }: SearchResultsProps) {
   if (loading && results.length === 0) {
-    return isRestoring
-      ? <ResultsSkeleton />
-      : <SearchProgress phase={phase} collections={submittedCollections} />;
+    // A search in progress shows LoadingAnimation, over this whole area.
+    return isRestoring ? <ResultsSkeleton /> : null;
   }
 
   const emptyCollections = !loading

@@ -64,7 +64,6 @@ export interface AppContextValue {
   sourcesReady: boolean;
   sourcesError: boolean;
   reloadSources: () => void;
-  corpusPassages: number | null;
   bookmarkIds: Record<string, string>;
   setBookmarkForChunk: (chunkId: string, bookmarkId: string | null) => void;
   mobileNavigationOpen: boolean;
@@ -95,7 +94,6 @@ export const AppContext = createContext<AppContextValue>({
   sourcesReady: false,
   sourcesError: false,
   reloadSources: () => {},
-  corpusPassages: null,
   bookmarkIds: {},
   setBookmarkForChunk: () => {},
   mobileNavigationOpen: false,
@@ -541,7 +539,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       activeSearchId, setActiveSearchId, searchExperienceSlot,
       searchKey, newSearch,
       sources, sourcesLoading, sourcesReady, sourcesError, reloadSources,
-      corpusPassages: sources.length > 0 ? sources.reduce((sum, s) => sum + s.chunk_count, 0) : null,
       bookmarkIds, setBookmarkForChunk,
       mobileNavigationOpen: menu.open,
       openMobileNavigation: menu.openMenu,

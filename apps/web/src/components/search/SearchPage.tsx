@@ -287,6 +287,7 @@ function SearchPageInner({
             collections={searchView.submittedCollections.length > 0 ? [...searchView.submittedCollections] : [...activeCollections]}
             isQueryDone={searchView.queryDone}
             retrievalStarted={searchView.retrievalStarted}
+            ranking={searchView.phase === "ranking"}
             onFiltersReady={() => sendMilestone("filters-ready")}
             onReadyToShow={() => sendMilestone("ready-to-reveal")}
             onFadeComplete={() => sendMilestone("fade-complete")}
@@ -317,7 +318,6 @@ function SearchPageInner({
             loading={searchView.loading}
             searchId={searchView.searchId}
             token={token ?? ""}
-            phase={searchView.phase}
             submittedCollections={[...searchView.submittedCollections]}
             visibleCollections={visibleCollections}
             outcome={searchView.outcome}

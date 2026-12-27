@@ -94,6 +94,8 @@ interface Props {
   collections: string[];
   isQueryDone: boolean;
   retrievalStarted: boolean;
+  /** Only changes what a screen reader is told; the picture times itself. */
+  ranking?: boolean;
   onFiltersReady: () => void;
   onReadyToShow: () => void;
   onFadeComplete: () => void;
@@ -104,7 +106,7 @@ interface Props {
   reservedTopRight?: { width: number; height: number } | null;
 }
 
-export function LoadingAnimation({ collections, isQueryDone, retrievalStarted, onFiltersReady, onReadyToShow, onFadeComplete, reservedTopRight }: Props) {
+export function LoadingAnimation({ collections, isQueryDone, retrievalStarted, ranking = false, onFiltersReady, onReadyToShow, onFadeComplete, reservedTopRight }: Props) {
   const active = collections.filter(k => k in INITIALS);
   const [theme, setTheme] = useState<Theme>(readTheme);
 
@@ -371,6 +373,11 @@ export function LoadingAnimation({ collections, isQueryDone, retrievalStarted, o
         pointerEvents: fading ? "none" : undefined,
       }}
     >
+      {/* The animation has no text of its own. */}
+      <p role="status" className="sr-only">
+        {fading ? "" : `${ranking ? "Refining the top matches" : "Searching"} in ${
+          active.map((key) => getCollectionMeta(key)?.label ?? key).join(", ")}…`}
+      </p>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         style={{ position: "absolute", top: 0, left: 0, width: W, height: H }}

@@ -39,6 +39,21 @@ describe("LoadingAnimation presentation milestones", () => {
     expect(view.queryByText("TC")).toBeNull();
   });
 
+  it("tells a screen reader what is running until the results appear", () => {
+    const props = { ...baseProps, collections: ["bible", "papal"], retrievalStarted: true };
+    const view = render(<LoadingAnimation {...props} isQueryDone={false} />);
+    const status = view.getByRole("status");
+    expect(status.textContent).toBe("Searching in Bible, Papal documents…");
+
+    view.rerender(<LoadingAnimation {...props} ranking isQueryDone={false} />);
+    expect(status.textContent).toBe("Refining the top matches in Bible, Papal documents…");
+
+    act(() => vi.advanceTimersByTime(30_000));
+    view.rerender(<LoadingAnimation {...props} isQueryDone />);
+    act(() => vi.advanceTimersByTime(200));
+    expect(status.textContent).toBe("");
+  });
+
   it("keeps its distinct winners through the result-reveal choreography", () => {
     const view = render(
       <LoadingAnimation
