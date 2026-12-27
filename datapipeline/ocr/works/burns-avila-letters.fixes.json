@@ -1167,5 +1167,17 @@
   "find": "\n\nm f f\\ /> f-f CV\n\n4 G 6052\n\nPrinted at Stanbrook Abbey, Worcester.",
   "replace": "",
   "why": "p. 168: library stamp ('406052'), specks and the printer's imprint ('Printed at Stanbrook Abbey, Worcester.') after the end of the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "cometh,\"-(St.",
+  "replace": "cometh,\"—(St.",
+  "why": "p. 43: OCR hyphen for the print's dash. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "He calls ' the narrow",
+  "replace": "He calls 'the narrow",
+  "why": "p. 74: stray space after the opening quotation mark. Checked against the page image."
  }
 ]

@@ -2253,8 +2253,8 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Edition: translated and selected by the Benedictines of Stanbrook (London: Burns & Oates, 1904), Internet Archive `lettersofblessed00johnuoft`, pp. 17–168. Rights row `pd-us-pre-1931`. Author John of Avila; genre `letter`; "by 1569" (year 1569, his death).
   - What it holds: the 25 letters the translators chose, one section each; a note on the overview says it is a selection.
   - Left out: Abbot Gasquet's preface, the translators' introductions to Letters I to IV (rule G, as in Teresa's *Letters*) and the page-foot notes.
-  - OCR work `burns-avila-letters`: an AI proofreader (Opus) read every page against its image in 3 parts: 196 tracked fixes, no model-correction step. Three Scripture references that look wrong stay as printed (pp. 124, 130, 147).
-  - Adapter `ingest/scanned_books.py`, a fourteenth entry (`AVILA_LETTERS`) and its outline. 82 passages, 196,334 characters. Two short Latin quotations, each beside its English, are approved in `language_approved.json` (rule E).
+  - OCR work `burns-avila-letters`: an AI proofreader (Opus) read every page against its image in 3 parts: 198 tracked fixes, no model-correction step. Six Scripture references that look wrong stay as printed (pp. 84, 124, 130, 135, 147, 151).
+  - Adapter `ingest/scanned_books.py`, a fourteenth entry (`AVILA_LETTERS`) and its outline. 82 passages, 196,333 characters. Two short Latin quotations, each beside its English, are approved in `language_approved.json` (rule E).
   - Checks: blind scan check of 40 passages, 9 of 9 planted errors found, and no error of ours.
   - At merge: the scan file the lock names under `theologians/lettersofblessed00johnuoft/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
