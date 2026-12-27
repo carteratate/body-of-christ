@@ -184,22 +184,27 @@ async def test_chapter_redirect_for_a_moved_chapter(world):
 
 async def test_chapter_redirect_follows_the_primary_split_target(world):
     """A split whose targets lie in two chapters redirects the old chapter where the
-    passage redirect points: the earliest target, whatever order the file lists them."""
+    passage redirect points: the earliest target, whatever order the file lists them.
+    Both of the chapter's passages split so: while one stays, the chapter needs no redirect."""
     a = _doc(world, DOC_A)
     a.passages = [passage("a/1x", "c0", "Grace perfects nature", 0),
-                  passage("a/1y", "c9", "and does not destroy it.", 1)] + \
-        [replace(p, position=i + 2) for i, p in enumerate(a.passages[1:])]
-    old = pid(DOC_A, "a/1")
-    world.registry.redirects += [
-        {"document_id": DOC_A, "old_passage_id": old, "old_anchor": "a/1",
-         "new_passage_id": pid(DOC_A, t), "new_anchor": t, "kind": "split"}
-        for t in ("a/1y", "a/1x")]
-    next(r for r in world.registry.passages if r["passage_id"] == old)["status"] = "redirected"
+                  passage("a/2x", "c0", "Faith seeks understanding", 1),
+                  passage("a/1y", "c9", "and does not destroy it.", 2),
+                  passage("a/2y", "c9", "in all things.", 3)] + \
+        [replace(p, position=i + 4) for i, p in enumerate(a.passages[2:])]
+    for anchor in ("a/1", "a/2"):
+        old = pid(DOC_A, anchor)
+        world.registry.redirects += [
+            {"document_id": DOC_A, "old_passage_id": old, "old_anchor": anchor,
+             "new_passage_id": pid(DOC_A, t), "new_anchor": t, "kind": "split"}
+            for t in (f"{anchor}y", f"{anchor}x")]
+        next(r for r in world.registry.passages if r["passage_id"] == old)["status"] = "redirected"
     world.registry.__post_init__()
     await world.runner().stage(STAGE)
-    rows = await world.fetch("SELECT entity, new_anchor FROM staging.corpus_redirects "
-                             "WHERE entity IN ('passage', 'anchor') ORDER BY entity")
-    assert {r["new_anchor"] for r in rows} == {"a/1x"}
+    rows = await world.fetch("SELECT entity, old_anchor, new_anchor FROM staging.corpus_redirects")
+    assert {(r["entity"], r["old_anchor"], r["new_anchor"]) for r in rows} == {
+        ("passage", "a/1", "a/1x"), ("passage", "a/2", "a/2x"),
+        ("anchor", "a/1", "a/1x"), ("anchor", "a/2", "a/2x"), ("chapter", "c1", "c0")}
 
 
 async def test_passage_moved_between_documents_keeps_its_id(world):
@@ -775,6 +780,34 @@ def test_report_dedup_collision_rate():
     # Pairs within two positions: (1,2) (2,3) (3,4) (1,3) (2,4); only (1,2) exceeds 0.9.
     assert (hits, pairs) == (1, 5)
     assert staged.collision_rate({"p1": v}, ["p1"]) == (0, 0)
+
+
+def test_dedup_collision_rate_uses_the_collections_line_for_a_publishs_vectors():
+    from release import staged
+
+    vectors = {"p1": [1.0, 0.0], "p2": [0.94, 0.3412]}          # cosine 0.94
+    order = ["p1", "p2"]
+    both = frozenset(order)
+    assert staged.collision_rate(vectors, order, "summa", both) == (0, 1)        # 0.950
+    assert staged.collision_rate(vectors, order, "church-law", both) == (1, 1)   # 0.912
+    assert staged.collision_rate(vectors, order, "summa", frozenset({"p1"})) == (1, 1)
+    assert staged.collision_rate(vectors, order, "bible", both) == (1, 1)
+
+
+def test_dedup_lines_are_the_apis():
+    """Read from its source: importing it needs the API's settings."""
+    import ast
+    from pathlib import Path
+    from release import staged
+
+    path = Path(__file__).parents[2] / "services/api/app/rag/dedup.py"
+    api = {node.targets[0].id: ast.literal_eval(node.value)
+           for node in ast.parse(path.read_text(encoding="utf-8")).body
+           if isinstance(node, ast.Assign) and node.targets[0].id in (
+               "_COSINE_THRESHOLD", "_PREFIXED_THRESHOLDS", "_POSITION_PROXIMITY")}
+    assert api == {"_COSINE_THRESHOLD": staged.DEDUP_COSINE_THRESHOLD,
+                   "_PREFIXED_THRESHOLDS": staged.DEDUP_PREFIXED_THRESHOLDS,
+                   "_POSITION_PROXIMITY": staged.DEDUP_WINDOW}
 
 
 # --------------------------------------------------------------------------- CLI

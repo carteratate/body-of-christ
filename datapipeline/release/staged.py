@@ -13,8 +13,8 @@ adds the publish checks:
 - `index.embedding_input_hash`: every point's `embed_sha256` is the hash of its staged
   passage's embedding input, and every point names its model (C-23).
 - `index.dedup_collision_rate:<collection>`: the share of same-document passage pairs
-  within two positions whose vectors exceed the API's dedup threshold, beside the live
-  figure; flagged above 5% (C-09). Informs RF-1; fails nothing.
+  within two positions whose vectors exceed the API's dedup threshold for the collection,
+  beside the live figure; flagged above 5% (C-09). Informs RF-1; fails nothing.
 - the document-facts diff (2.3), the works diff (3.2), the held-texts diff (4.3:
   `metadata.held_texts` entries added, removed or changed per document), user impact,
   the staging storage and the projected database size, and the 10% shrink and churn
@@ -50,8 +50,19 @@ from writers.apply import USER_TABLES  # noqa: E402
 from writers.reader_writer import STAGED_TABLES  # noqa: E402
 
 # services/api/app/rag/dedup.py: two passages of one document within two positions whose
-# vectors exceed this are deduplicated.
+# vectors exceed the collection's line are deduplicated. The lines are for a pair whose
+# points both carry `embed_sha256`; any other pair takes 0.9, and so does a collection not
+# listed. Copies, held equal to the API's by tests/test_stage_apply.py.
 DEDUP_COSINE_THRESHOLD = 0.9
+DEDUP_PREFIXED_THRESHOLDS = {
+    "summa": 0.950,
+    "councils": 0.928,
+    "church-fathers": 0.923,
+    "catechism": 0.919,
+    "papal": 0.930,
+    "church-law": 0.912,
+    "theologians": 0.931,
+}
 DEDUP_WINDOW = 2
 DEDUP_FLAG = 0.05
 # The checks that used to refuse a publish outright (publication._validate_build).
@@ -286,20 +297,25 @@ async def live_point_changes(qdrant, name: str, live: str | None,
     return out
 
 
-def collision_rate(vectors: dict[str, list[float]], order: list[str]) -> tuple[int, int]:
-    """(collisions, pairs) among passages within DEDUP_WINDOW positions of each other."""
+def collision_rate(vectors: dict[str, list[float]], order: list[str], collection: str = "",
+                   prefixed: frozenset[str] = frozenset()) -> tuple[int, int]:
+    """(collisions, pairs) among passages within DEDUP_WINDOW positions of each other, at
+    the API's line for `collection`. `prefixed`: the IDs whose point has `embed_sha256`."""
     ids = [i for i in order if i in vectors]
     if len(ids) < 2:
         return 0, 0
     m = np.asarray([vectors[i] for i in ids], dtype=np.float32)
     m /= np.maximum(np.linalg.norm(m, axis=1, keepdims=True), 1e-12)
+    marked = np.asarray([i in prefixed for i in ids])
+    line = DEDUP_PREFIXED_THRESHOLDS.get(collection, DEDUP_COSINE_THRESHOLD)
     hits = pairs = 0
     for k in range(1, DEDUP_WINDOW + 1):
         if len(ids) <= k:
             break
         sims = np.einsum("ij,ij->i", m[:-k], m[k:])
         pairs += len(sims)
-        hits += int((sims > DEDUP_COSINE_THRESHOLD).sum())
+        lines = np.where(marked[:-k] & marked[k:], line, DEDUP_COSINE_THRESHOLD)
+        hits += int((sims > lines).sum())
     return hits, pairs
 
 
@@ -328,7 +344,9 @@ async def dedup_checks(conn, qdrant, name: str, live: str | None,
             found = await retrieve(qdrant, source, order)
             vectors = {i: p.vector for i, p in found.items()
                        if (p.payload or {}).get("document_id", document_id) == document_id}
-            hits, pairs = collision_rate(vectors, order)
+            prefixed = frozenset(i for i, p in found.items()
+                                 if (p.payload or {}).get("embed_sha256"))
+            hits, pairs = collision_rate(vectors, order, collection, prefixed)
             totals[side][0] += hits
             totals[side][1] += pairs
         rate = {side: (h / p if p else 0.0) for side, (h, p) in totals.items()}
