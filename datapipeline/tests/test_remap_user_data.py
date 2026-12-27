@@ -353,6 +353,15 @@ async def test_the_ledger_is_private_and_its_hash_is_recorded(world):
         await reverse(world)
 
 
+async def test_reverse_reads_a_note_holding_unicode_line_breaks(world):
+    """str.splitlines() breaks a line on these; JSON leaves them as they are."""
+    await bookmark(world, A2, note="pasted\u2028from\u2029a\u0085page")
+    before = await digest(world)
+    await forward(world, EVERYTHING)
+    await reverse(world)
+    assert await digest(world) == before
+
+
 async def test_reverse_without_a_ledger_moves_nothing(world):
     """A publish applied without the remap (before 4.1a) has nothing to undo."""
     await sql(world, "UPDATE corpus_publishes SET applied_at = now()")

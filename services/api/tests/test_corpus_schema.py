@@ -29,6 +29,16 @@ async def test_a_failed_probe_reads_as_legacy_and_is_not_cached():
     assert corpus_schema._cached is None
 
 
+async def test_a_failed_reprobe_keeps_the_last_answer(monkeypatch):
+    """LEGACY here would serve withdrawn passages until the next probe that works."""
+    monkeypatch.setattr(corpus_schema, "_cached", ALL)
+    monkeypatch.setattr(corpus_schema, "_cached_at", float("-inf"))  # past the TTL
+    pool = MagicMock(fetch=AsyncMock(side_effect=OSError("down")))
+    assert await corpus_schema.current(pool) == ALL
+    assert await corpus_schema.current(pool) == ALL
+    assert pool.fetch.await_count == 2  # still asked again each time
+
+
 async def test_the_probe_is_cached():
     pool = MagicMock(fetch=AsyncMock(return_value=[]))
     await corpus_schema.current(pool)

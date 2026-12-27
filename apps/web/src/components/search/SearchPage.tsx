@@ -213,7 +213,10 @@ function SearchPageInner({
       saveGuestPreferenceDraft(next.preferences);
       return;
     }
-    if (!token) return;
+    // The account's defaults never loaded: this draft started from the built-in ones, and
+    // saving a complete snapshot of it would replace what the account has. The choice
+    // still applies to this page's searches.
+    if (!token || !preferences) return;
     setPreferenceSaveStatus((current) => ({ phase: "pending", revision: current.revision + 1 }));
     preferenceWriter.save(next.preferences);
   }

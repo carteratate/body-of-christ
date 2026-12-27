@@ -115,8 +115,7 @@ export function SettingsPage() {
   }
 
   function handleThemeToggle(next: "dark" | "light") {
-    // AppShell applies the theme from the preferences; the cookie is the server render's copy.
-    document.cookie = `theocorpus-theme=${next}; path=/; max-age=31536000; SameSite=Lax`;
+    // AppShell applies the theme from the preferences and keeps the server render's cookie.
     void savePreference({ theme: next }, "Couldn't save preference. It will reset on next load.");
   }
 
