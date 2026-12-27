@@ -35,7 +35,7 @@ CORPUS = CorpusIdentity("test-publication", "test-index", "test-embedding")
 AUTHORIZER = "test-operator"
 
 
-pytestmark = pytest.mark.usefixtures("offline", "no_fsync")
+pytestmark = pytest.mark.usefixtures("offline")
 
 
 # --- the plan -----------------------------------------------------------------------------------

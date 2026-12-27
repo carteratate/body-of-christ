@@ -150,7 +150,8 @@ jobs:
       # REQUIRE_LOCAL_POSTGRES makes them fail rather than skip if the tools are missing.
       - name: PostgreSQL tools
         run: scripts/ci_postgres_tools.sh
-      - run: python -m pytest -q -rs -n auto
+      # loadscope keeps a module's tests on one worker, so its fixtures are built once.
+      - run: python -m pytest -q -rs -n auto --dist loadscope
         working-directory: services/api
         env:
           REQUIRE_LOCAL_POSTGRES: "1"
