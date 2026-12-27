@@ -1,5 +1,6 @@
 import json
 import logging
+import math
 import re
 from datetime import date, datetime, timezone
 
@@ -211,11 +212,20 @@ _EXPLAIN_USER_TEMPLATE = (
 )
 
 
-def _extract_scores(text: str) -> list[dict]:
+def _extract_scores(text: str) -> list[CollectionScore]:
+    """The model's scores, best first. Raises on anything that is not a list of
+    collections with finite scores: a clamp alone turns NaN into a perfect match."""
     match = re.search(r"\[.*\]", text, re.DOTALL)
     if not match:
         raise ValueError("No JSON array found in evaluate response")
-    return json.loads(match.group(0))
+    scores = []
+    for item in json.loads(match.group(0)):
+        score = float(item.get("score", 0.0))
+        if not math.isfinite(score):
+            raise ValueError("Evaluate response has a score that is not a number")
+        scores.append(CollectionScore(
+            collection=str(item.get("collection", "")), score=max(0.0, min(1.0, score))))
+    return sorted(scores, key=lambda s: s.score, reverse=True)
 
 
 def _explanation_event(line: str) -> str | None:
@@ -316,19 +326,10 @@ async def evaluate_collections(
             getattr(usage, "output_tokens", 0),
         )
         raw_text = response.content[0].text
-        scored = _extract_scores(raw_text)
+        scores = _extract_scores(raw_text)
     except Exception as exc:
         logger.error("evaluate LLM call failed: %s", exc)
         raise HTTPException(status_code=500, detail="Evaluation failed. Please try again.") from exc
-
-    scores = [
-        CollectionScore(
-            collection=str(item.get("collection", "")),
-            score=max(0.0, min(1.0, float(item.get("score", 0.0)))),
-        )
-        for item in scored
-    ]
-    scores.sort(key=lambda s: s.score, reverse=True)
 
     return EvaluateResponse(
         query=body.query,
