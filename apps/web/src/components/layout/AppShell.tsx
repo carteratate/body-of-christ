@@ -361,23 +361,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 continue;
               }
 
-              // Do not sign out a newer session that arrived after the rejected
-              // claim. Its next mount/manual retry can safely resume the transfer.
-              let confirmedAccessToken: string | null;
-              try {
-                const { data: confirmed, error: sessionError } = await getSessionWithTimeout(createClient());
-                if (sessionError) throw sessionError;
-                if (confirmed.session?.user.id !== initiatingUserId) {
-                  transferController.abort();
-                  return false;
-                }
-                confirmedAccessToken = confirmed.session?.access_token ?? null;
-              } catch {
-                if (stillOwnsTransfer()) setGuestTransferStatus("failed");
-                return false;
-              }
-              if (!stillOwnsTransfer()) return false;
-              if (confirmedAccessToken && confirmedAccessToken !== claimAccessToken) {
+              if (latestAccessToken && latestAccessToken !== claimAccessToken) {
+                // The one retry is spent, and the session has a newer token still: the
+                // claim failed, but the sign-in has not expired.
                 setGuestTransferStatus("failed");
                 return false;
               }
