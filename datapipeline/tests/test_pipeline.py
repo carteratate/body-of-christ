@@ -210,3 +210,45 @@ def test_pipeline_covers_the_collections_a_publish_writes():
 
     assert BUILDERS is publication.SOURCE_ADAPTERS
     assert {"papal", "church-law", "roman-curia", "theologians"} <= set(BUILDERS)
+
+
+def test_failed_passages_are_reported_and_the_run_exits_1(monkeypatch, capsys):
+    import pipeline
+    import stages.enrich
+    import stages.enrich_io
+    from enrichment.client import Usage
+
+    run_enrich = pipeline._run_enrich
+    _health_stubs(monkeypatch, bad=set())
+    monkeypatch.setattr(pipeline, "_run_enrich", run_enrich)
+    monkeypatch.setattr(pipeline, "settings", dataclasses.replace(
+        pipeline.settings, ANTHROPIC_API_KEY="k"))
+    ran = []
+
+    async def enrich(docs, collection, deps, **kwargs):
+        ran.append(collection)
+        failed = [("id-1", "On Loving God, I")] if collection == "medieval" else []
+        return stages.enrich.EnrichStats(processed=1, from_cache=0, usage=Usage(0, 0),
+                                         failed=failed)
+
+    async def pool(self):
+        return None
+    monkeypatch.setattr(stages.enrich, "enrich_collection", enrich)
+    monkeypatch.setattr(stages.enrich_io, "make_annotation_writer", lambda pool: None)
+    monkeypatch.setattr(pipeline._Resources, "pool", pool)
+    monkeypatch.setattr("enrichment.backup.Backup", lambda path: None)
+    assert _main_exit(["--stage", "enrich", "--collection", "all", "--yes"]) == 1
+    printed = capsys.readouterr()
+    assert ran == ["medieval", "summa"]             # one bad passage does not stop the rest
+    assert "enrich medieval: 1 failed" in printed.out and "On Loving God, I" in printed.out
+    assert "medieval" in printed.err and "summa" not in printed.err
+
+
+@pytest.mark.parametrize("sample", ["-1", "0"])
+def test_a_sample_must_be_positive(sample):
+    """-1 took every passage but the last, with no cost prompt. Parsing only: nothing runs."""
+    from pipeline import _parse_args
+
+    with pytest.raises(SystemExit):
+        _parse_args([f"--sample={sample}"])
+    assert _parse_args(["--sample=3"]).sample == 3

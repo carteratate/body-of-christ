@@ -31,7 +31,11 @@ class PipelineError(Exception):
     pass
 
 
-class RunDeclined(Exception):
+class RunStopped(Exception):
+    """The run ends with exit code 1 and this message."""
+
+
+class RunDeclined(RunStopped):
     """The operator answered no at the cost prompt: nothing later in the run may start."""
 
 
@@ -165,7 +169,8 @@ async def _run_embed(collection: str, docs, res: _Resources) -> None:
 
 
 async def _run_enrich(collection: str, docs, res: _Resources, *,
-                      sample: int | None, yes: bool) -> None:
+                      sample: int | None, yes: bool) -> bool:
+    """Enrich the collection; whether every passage was enriched."""
     from enrichment.backup import Backup
     from enrichment.client import EnrichmentClient
     from stages.enrich import EnrichDeps, enrich_collection, enrich_one
@@ -192,7 +197,7 @@ async def _run_enrich(collection: str, docs, res: _Resources, *,
         finally:
             await gen_client.close(); await classify_client.close()
         print(f"\nSample written to {writer.path}")
-        return
+        return True
 
     print(describe_enrich(collection, docs))
     if not yes:
@@ -210,8 +215,19 @@ async def _run_enrich(collection: str, docs, res: _Resources, *,
         gen_cost = stats.usage.cost(settings.OPUS_INPUT_COST_PER_M, settings.OPUS_OUTPUT_COST_PER_M)
         print(f"enrich {collection}: {stats.processed} processed, {stats.from_cache} from cache, "
               f"~${gen_cost:.2f} (approximate — mixed Opus/Sonnet usage)")
+        if stats.failed:
+            shown = "; ".join(f"{reference} ({cid})" for cid, reference in stats.failed[:10])
+            print(f"enrich {collection}: {len(stats.failed)} failed, first: {shown}")
+        return not stats.failed
     finally:
         await gen_client.close(); await classify_client.close()
+
+
+def _positive(text: str) -> int:
+    value = int(text)
+    if value < 1:
+        raise argparse.ArgumentTypeError("must be 1 or more")
+    return value
 
 
 def _parse_args(argv=None) -> argparse.Namespace:
@@ -222,7 +238,7 @@ def _parse_args(argv=None) -> argparse.Namespace:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--yes", action="store_true")
-    ap.add_argument("--sample", type=int)
+    ap.add_argument("--sample", type=_positive, help="enrich only the first N passages")
     ap.add_argument("--import-backup")
     ap.add_argument("--release", help="release named by the PUBLISH_LOCK.json entry that "
                     "approves a live embed or enrich run")
@@ -367,6 +383,7 @@ async def _main(args: argparse.Namespace) -> None:
         for collection in collections:
             _docs(collection)
 
+    incomplete: list[str] = []
     try:
         for stage, collection in plan:
             # Only 'embed' consults the cache to gate on enrich completeness.
@@ -380,14 +397,17 @@ async def _main(args: argparse.Namespace) -> None:
                 print(f"parse {collection}: {len(docs)} document(s), "
                       f"{sum(len(d.passages) for d in docs)} passage(s)")
             elif stage == "enrich":
-                await _run_enrich(collection, _docs(collection), res,
-                                  sample=args.sample, yes=args.yes)
+                if await _run_enrich(collection, _docs(collection), res,
+                                     sample=args.sample, yes=args.yes) is False:
+                    incomplete.append(collection)
             elif stage == "embed":
                 await _run_embed(collection, _docs(collection), res)
             else:  # pragma: no cover — resolve_stages already rejects unknowns
                 raise PipelineError(f"no runner wired for stage '{stage}'")
     finally:
         await res.aclose()
+    if incomplete:
+        raise RunStopped(f"passages failed in {', '.join(incomplete)}; rerun to retry them")
 
 
 def main(argv=None) -> None:
@@ -399,7 +419,7 @@ def main(argv=None) -> None:
     except PublishLocked as exc:
         print(f"pipeline: {exc}", file=sys.stderr)
         raise SystemExit(2) from None
-    except RunDeclined as exc:
+    except RunStopped as exc:
         print(f"pipeline: {exc}", file=sys.stderr)
         raise SystemExit(1) from None
     except ValueError as exc:
