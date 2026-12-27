@@ -388,6 +388,11 @@ def test_only_a_numbering_named_for_the_cited_number_renumbers_a_psalm(index):
         res = r(index, "Psalms", loc_)
         assert res.outcome == "edition_mismatch" and res.passage_ids == ("ps-51",), loc_
     assert r(index, "Psalms", "9:25 (Vulgate)").passage_ids == ("ps-10",)  # Vulgate 9:22-39 is Hebrew 10
+    # Psalms 115 and 147, numbered from 1 and (Douay-Rheims) from where the last one ended.
+    assert [bib.vulgate_psalm_verse(115, v) for v in (1, 9, 10, 12, 19)] == [
+        (116, 10), (116, 18), (116, 10), (116, 12), (116, 19)]
+    assert [bib.vulgate_psalm_verse(147, v) for v in (1, 9, 12, 20)] == [
+        (147, 12), (147, 20), (147, 12), (147, 20)]
     assert bib.vulgate_psalm_verse(9, 25) == (10, 4) and bib.vulgate_psalm_verse(113, 10) == (115, 2)
 
 
