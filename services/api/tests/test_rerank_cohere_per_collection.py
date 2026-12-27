@@ -1,4 +1,4 @@
-"""Cohere fan-out: one call per collection, real billed units, per-collection isolation."""
+"""Cohere fan-out: one call per collection, real billed tokens, per-collection isolation."""
 from __future__ import annotations
 
 from unittest.mock import patch
@@ -23,29 +23,29 @@ class _Result:
 
 
 class _BilledUnits:
-    def __init__(self, units) -> None:
-        self.search_units = units
+    def __init__(self, tokens) -> None:
+        self.input_tokens = tokens
 
 
 class _Meta:
-    def __init__(self, units) -> None:
-        self.billed_units = _BilledUnits(units)
+    def __init__(self, tokens) -> None:
+        self.billed_units = _BilledUnits(tokens)
 
 
 class _Response:
-    def __init__(self, n: int, units=1) -> None:
+    def __init__(self, n: int, tokens=1000) -> None:
         self.results = [_Result(i, 0.9 - i * 0.01) for i in range(n)]
-        self.meta = _Meta(units)
+        self.meta = _Meta(tokens)
 
 
 class _StubClient:
-    def __init__(self, units=1) -> None:
+    def __init__(self, tokens=1000) -> None:
         self.calls: list[dict] = []
-        self.units = units
+        self.tokens = tokens
 
     async def rerank(self, *, model, query, documents, top_n, max_tokens_per_doc):
-        self.calls.append({"documents": documents, "max_tokens_per_doc": max_tokens_per_doc})
-        return _Response(len(documents), self.units)
+        self.calls.append({"model": model, "documents": documents, "max_tokens_per_doc": max_tokens_per_doc})
+        return _Response(len(documents), self.tokens)
 
 
 async def test_one_call_per_collection():
@@ -57,52 +57,45 @@ async def test_one_call_per_collection():
     assert set(out) == {"bible", "summa", "church-law"}
 
 
-async def test_pool_is_packed_not_fixed_and_respects_the_cap():
-    """Short documents pack more per call than long ones — same search unit either way."""
-    short = _StubClient()
-    long = _StubClient()
-    with patch.object(rerank_cohere, "_client", short):
+async def test_every_candidate_is_sent_to_rerank_5_pro_up_to_the_cap():
+    """Long documents are not left out: a token bill has no unit to fit them into."""
+    stub = _StubClient()
+    with patch.object(rerank_cohere, "_client", stub):
         await rerank_cohere.run_per_collection(
-            {"bible": [_cand(i, "bible", "x" * 200) for i in range(200)]},
-            "q", 4, CostTracker(),
+            {"bible": [_cand(i, "bible", "x" * 4000) for i in range(90)],
+             "summa": [_cand(i, "summa") for i in range(200)]}, "q", 4, CostTracker(),
         )
-    with patch.object(rerank_cohere, "_client", long):
-        await rerank_cohere.run_per_collection(
-            {"bible": [_cand(i, "bible", "x" * 4000) for i in range(200)]},
-            "q", 4, CostTracker(),
-        )
-    n_short = len(short.calls[0]["documents"])
-    n_long = len(long.calls[0]["documents"])
-    assert n_short > n_long
-    assert n_short <= settings.cohere_max_pool
+    assert [len(c["documents"]) for c in stub.calls] == [90, settings.cohere_max_pool]
+    assert {c["model"] for c in stub.calls} == {"rerank-v5.0-pro"}
 
 
-async def test_billed_search_units_are_summed_across_collections():
-    """A flat per-call charge would report 10 per-collection calls as costing the same
-    as one global call."""
-    stub = _StubClient(units=2)
+async def test_billed_tokens_are_summed_across_collections():
+    stub = _StubClient(tokens=30_000)
     candidates = {c: [_cand(0, c)] for c in ("bible", "summa", "church-law")}
     tracker = CostTracker()
     with patch.object(rerank_cohere, "_client", stub):
         await rerank_cohere.run_per_collection(candidates, "q", 4, tracker)
-    # 3 collections x 2 units x $0.0025
-    assert tracker.breakdown()["rerank_cohere"] == pytest.approx(3 * 2 * 0.0025)
+    assert tracker.breakdown()["rerank_cohere"] == pytest.approx(3 * 30_000 * 0.05 / 1_000_000)
 
 
-async def test_missing_billed_units_defaults_to_one_unit():
-    class _NoMeta(_StubClient):
-        async def rerank(self, **kw):
-            self.calls.append(kw)
-            r = _Response(len(kw["documents"]))
-            del r.meta
-            return r
-
+async def test_a_response_without_a_bill_is_priced_from_its_text_and_says_so():
+    degradation.begin_degradation_accounting()
     tracker = CostTracker()
-    with patch.object(rerank_cohere, "_client", _NoMeta()):
+    with patch.object(rerank_cohere, "_client", _StubClient(tokens=None)):
         await rerank_cohere.run_per_collection(
-            {"bible": [_cand(0, "bible")]}, "q", 4, tracker,
+            {"bible": [_cand(0, "bible", "x" * 4000)]}, "q", 4, tracker,
         )
-    assert tracker.breakdown()["rerank_cohere"] == pytest.approx(0.0025)
+    assert tracker.breakdown()["rerank_cohere"] == pytest.approx(1000 * 0.05 / 1_000_000, rel=0.05)
+    assert degradation.degradations() == ["rerank_cohere:bible:billing_metadata_missing"]
+
+
+def test_the_score_floors_are_on_rerank_5s_scale():
+    """Rerank 4's 0.30 would drop about half of what Rerank 5 ranks well (Experiment 012).
+    A collection Cohere failed on still fills its ten seats, under a strong real score."""
+    assert settings.cohere_keep_score_floor == settings.cohere_include_floor == 0.02
+    fallback = rerank_cohere._fallback_ranked([_cand(i, "bible") for i in range(10)])
+    assert all(r.reranker_score >= settings.cohere_keep_score_floor for r in fallback)
+    assert fallback[0].reranker_score < 0.3
 
 
 async def test_empty_candidates_makes_no_calls():
@@ -200,7 +193,7 @@ async def test_429_is_retried_and_the_backoff_is_counted_not_hidden():
         )
 
     assert calls["n"] == 2, "429 was not retried"
-    # A real Cohere score, not the 0.40 fallback band -> the retry actually worked.
+    # A real Cohere score, not the fallback band -> the retry actually worked.
     assert out["bible"][0].reranker_score > 0.5
     assert rerank_cohere.throttle_wait_seconds() == pytest.approx(sum(slept))
 

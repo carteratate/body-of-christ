@@ -152,7 +152,12 @@ FORBIDDEN_APP = {"app.db", "app.rag.qdrant_client", "app.rag.api_keys"}
 # providers, behind `run --paid`, its cap and Carter's approval; every other module may not.
 # The model comparison's provider adapters are the same kind: they are built only by its `ask --paid`
 # (cap and approval) and by `check`, which looks models up for free.
-LIVE_MODULES = {"live.py", "corpus_identity.py", "final_selection/freeze_live.py", "model_comparison/providers.py"}
+# Experiment 012's rerankers are too: `score --paid` calls the providers, `lists` reads vectors and
+# access live, and the rehearsal builds httpx's fake transport.
+LIVE_MODULES = {"live.py", "corpus_identity.py", "final_selection/freeze_live.py", "model_comparison/providers.py",
+                "rerankers/__main__.py", "rerankers/lists.py", "rerankers/providers.py", "rerankers/rehearsal.py",
+                # Experiment 013 runs the live site's runner: its paid `buy`, and reads of the library.
+                "rerank_ab/__main__.py", "rerank_ab/old_side.py"}
 
 
 def test_no_theoeval_module_imports_a_provider_or_database_client():

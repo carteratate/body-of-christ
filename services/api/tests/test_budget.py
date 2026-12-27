@@ -7,37 +7,11 @@ from app.config import settings
 from app.rag.steps import budget
 
 
-# --- billing_chunks / cohere_pool ---
+# --- cohere_pool ---
 
-def test_billing_chunks_counts_query_against_each_document():
-    # 400-token doc + 150-token query = 550 -> 2 chunks, not 1.
-    assert budget.billing_chunks(400, 150) == 2
-    assert budget.billing_chunks(400, 17) == 1
-
-
-def test_billing_chunks_never_zero_for_empty_doc():
-    assert budget.billing_chunks(0, 0) == 1
-
-
-def test_cohere_pool_packs_more_unenriched_than_enriched_documents():
-    """The whole point of packing: cost per collection is pinned at one search unit
-    and the document count floats with document size."""
-    unenriched = budget.cohere_pool([406] * 200, query_tokens=17)
-    enriched = budget.cohere_pool([715] * 200, query_tokens=17)
-    assert unenriched > enriched
-    # Both must stay inside one billed unit (100 chunks, minus the safety margin).
-    for size, n in ((406, unenriched), (715, enriched)):
-        assert sum(budget.billing_chunks(size, 17) for _ in range(n)) <= 100
-
-
-def test_cohere_pool_returns_zero_only_for_no_candidates():
-    assert budget.cohere_pool([], query_tokens=17) == 0
-
-
-def test_cohere_pool_sends_one_oversized_document_rather_than_none():
-    """A single document larger than the whole budget must still be reranked —
-    returning 0 would silently drop the collection."""
-    assert budget.cohere_pool([500_000], query_tokens=17) == 1
+@pytest.mark.parametrize("candidates, sent", [(0, 0), (1, 1), (87, 87), (100, 100), (5000, 100)])
+def test_cohere_reads_every_candidate_up_to_the_cap(candidates, sent):
+    assert budget.cohere_pool(candidates) == sent
 
 
 # --- retrieval_k ---
@@ -134,27 +108,3 @@ def test_llm_pool_never_exceeds_cap_or_over_allocates_across_random_shapes():
             assert sum(allocation.values()) == min(settings.llm_pool_global_cap, sum(contributing))
         for col, n in allocation.items():
             assert 0 < n <= counts[col]
-
-
-def test_billing_chunks_accounts_for_max_tokens_per_doc_truncation():
-    """Cohere truncates at max_tokens_per_doc before billing, so budgeting the full
-    document size made the packer stop at ~half the documents it could afford."""
-    huge = 8000
-    assert huge > settings.cohere_max_tokens_per_doc
-    clamped = budget.billing_chunks(huge, 17)
-    at_cap = budget.billing_chunks(settings.cohere_max_tokens_per_doc, 17)
-    assert clamped == at_cap, "oversized doc must bill as if truncated at the cap"
-
-
-def test_long_document_collection_packs_more_after_the_clamp():
-    """Regression: long-doc collections sent ~half the pool they could afford.
-
-    A 4000-token Summa article billed as 9 chunks un-clamped (10 docs/unit) but only
-    4 once truncated at the 1500-token cap (22 docs/unit) — so >2x more of the RRF
-    pool now reaches Cohere for exactly the collections where depth matters most.
-    """
-    packed = budget.cohere_pool([4000] * 200, 17)
-    assert packed >= 20, f"long-doc packing regressed to {packed}"
-
-    # Short documents are unaffected — the clamp only binds above the cap.
-    assert budget.cohere_pool([406] * 200, 17) == 90

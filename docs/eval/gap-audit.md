@@ -1,6 +1,7 @@
 # Gap audit: the evaluation platform against its plan (#686)
 
-Audited 20 Dec 2026 (US time) against `origin/master` 715fba63 (after #768). Every capability the plan
+Audited 20 Dec 2026 (US time) against `origin/master` 715fba63 (after #768). Some tests
+named below were later merged or removed as redundant (#881, 27 Dec 2026). Every capability the plan
 asks for has one status:
 
 - **implemented**: the code is on master, but no test exercises it (or the row is a rule

@@ -184,7 +184,7 @@ PIPELINES: dict[str, PipelineConfig] = {
     # seated 89% of the deep run's final picks and a fixed 10 per collection 87%,
     # against production's 65%. The study seated at most 16
     # per collection, so the 17-25 seats given to 1-3 collection searches are
-    # unmeasured (and cheap: such pools stayed near 25 under the 0.30 keep floor).
+    # unmeasured (and cheap: such pools stayed near 25 under the 0.30 keep floor of the time).
     "hyde_cohere_luna_seats10t80": _p(
         "hyde_cohere_luna_seats10t80", cohere=True, llm="luna",
         seats=TerminalSeats(minimum=10, total=80, maximum=25),

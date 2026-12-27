@@ -6,7 +6,7 @@ implies, stage by stage, at the pinned rates in ``app.rag.steps.cost_tracker``.
 - **expected**: each request at a typical size (the ``EXPECTED`` assumptions below).
 - **worst case**: each request at the largest size the code allows: output at its
   ``max_tokens``, the listwise pool at the arm's real rule (seats per collection, or the
-  global cap with its floor), a Cohere call at the most search units its pool can bill.
+  global cap with its floor), a Cohere call at the most tokens its pool can bill.
   Every HTTP attempt each client can make is billed, and every capture not already
   cached is made. One input is not capped by the code: a listwise card carries the
   complete passage and its annotation, so the bound assumes ``MAX_CARD_TOKENS`` per card,
@@ -27,7 +27,6 @@ evaluation run and are not forecast.
 
 from __future__ import annotations
 
-import math
 from collections import Counter
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
@@ -55,7 +54,7 @@ MAX_CARD_TOKENS = 6_000
 # Typical sizes, in tokens, for the expected figure. Assumptions, printed with the forecast.
 EXPECTED = {
     "hyde_input": 400, "hyde_output": 250, "genre_input": 600, "genre_output": 20,
-    "embed_input": 300, "listwise_input": 18_000, "listwise_output": 3_000, "cohere_units": 1,
+    "embed_input": 300, "listwise_input": 18_000, "listwise_output": 3_000, "cohere_tokens": 28_000,
     "proposer_output": 200,
 }
 # Bounds the code does not set itself: a system prompt plus the question.
@@ -230,14 +229,12 @@ def forecast(
     pinned = ct.pricing_snapshot()
     if rates is None:
         rates = {m: (r["input"], r["output"]) for m, r in pinned["token_rates_per_million"].items()}
-    per_unit: float = pinned["cohere_rerank_per_search_unit"]
+    per_token: float = pinned["cohere_rerank_per_million_tokens"] / 1_000_000
     models = retrieval_models()
     unpriced: set[str] = set()
-    # The most units one Cohere call can bill: one per query plus 100 document chunks of up to
-    # 500 tokens, with at most cohere_max_pool documents, each cut to cohere_max_tokens_per_doc,
-    # and the question in every chunk.
-    chunks = math.ceil((settings.cohere_max_tokens_per_doc + QUESTION_BOUND) / 500)
-    worst_units = math.ceil(settings.cohere_max_pool * chunks / 100)
+    # The most tokens one Cohere call can bill: cohere_max_pool documents, each cut to
+    # cohere_max_tokens_per_doc, and the question with every one.
+    worst_tokens = settings.cohere_max_pool * (settings.cohere_max_tokens_per_doc + QUESTION_BOUND)
 
     def tokens(model: str, n_in: float, n_out: float) -> float | None:
         if model not in rates:
@@ -310,8 +307,8 @@ def forecast(
                     counts["retrieve:hyde"] += len(cols)
         if arm.dedicated_rerank:
             n = len(cols)  # one call per collection
-            add("cohere", "cohere-rerank", n, n * EXPECTED["cohere_units"] * per_unit,
-                n * worst_units * COHERE_SDK_TRIES * per_unit)
+            add("cohere", "cohere-rerank", n, n * EXPECTED["cohere_tokens"] * per_token,
+                n * worst_tokens * COHERE_SDK_TRIES * per_token)
         if arm.listwise_rerank:
             model = _listwise_model(_arm_config(arm).rerank)
             pool = _listwise_pool(arm, len(cols), item.search.quota, item.search.focused)
@@ -339,8 +336,8 @@ def forecast(
 
     # Where the worst case comes from, stage by stage: why it sits above the expected figure.
     gap_notes = {
-        "cohere": (f"expected 1 search unit per call (the packer fills one); worst "
-                   f"{worst_units} units (every document at "
+        "cohere": (f"expected {EXPECTED['cohere_tokens']:,} tokens a call; worst "
+                   f"{worst_tokens:,} (every document at "
                    f"{settings.cohere_max_tokens_per_doc} tokens) x {COHERE_SDK_TRIES} SDK tries"),
         "listwise": (f"expected {EXPECTED['listwise_input']:,} input tokens; worst every card at "
                      f"{max_card_tokens:,} tokens and the longest output, x {LLM_TRIES} tries"),

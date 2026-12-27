@@ -132,16 +132,16 @@
     "listwise",
     [
      "b1",
-     "b3",
+     "f6",
      "s4",
+     "f2",
+     "f4",
+     "b3",
      "f1",
      "f5",
-     "f2",
-     "f3",
-     "f6",
      "s1",
      "s3",
-     "f4"
+     "f3"
     ]
    ],
    [
@@ -220,6 +220,24 @@
     {
      "anchor": null,
      "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-3",
+     "chunk_id": "b3",
+     "collection": "bible",
+     "content": "\u27e6b3\u27e7 bible passage 3",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 130,
+     "reference": "Ps 3",
+     "reranker_score": 0.31,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
      "author": "Augustine",
      "chapter_key": "conf.2",
      "chunk_id": "f2",
@@ -230,7 +248,7 @@
      "include": true,
      "position": 11,
      "reference": null,
-     "reranker_score": 0.4,
+     "reranker_score": 0.15,
      "score_source": "rrf_fallback",
      "unit_label": null,
      "voice": null
@@ -248,7 +266,7 @@
      "include": true,
      "position": 30,
      "reference": null,
-     "reranker_score": 0.38,
+     "reranker_score": 0.13,
      "score_source": "rrf_fallback",
      "unit_label": null,
      "voice": null
@@ -266,26 +284,8 @@
      "include": true,
      "position": 50,
      "reference": null,
-     "reranker_score": 0.36000000000000004,
+     "reranker_score": 0.10999999999999999,
      "score_source": "rrf_fallback",
-     "unit_label": null,
-     "voice": null
-    },
-    {
-     "anchor": null,
-     "annotation": null,
-     "author": null,
-     "chapter_key": "psalms-3",
-     "chunk_id": "b3",
-     "collection": "bible",
-     "content": "\u27e6b3\u27e7 bible passage 3",
-     "document_id": "doc-psalms",
-     "document_title": "Psalms",
-     "include": true,
-     "position": 130,
-     "reference": "Ps 3",
-     "reranker_score": 0.31,
-     "score_source": "cohere",
      "unit_label": null,
      "voice": null
     }
@@ -322,7 +322,7 @@
    },
    "cost_breakdown": {
     "embed": 1.04e-06,
-    "rerank_cohere": 0.005,
+    "rerank_cohere": 0.0028,
     "rerank_listwise_luna": 1.5e-05
    },
    "cost_eligible": true,
@@ -393,7 +393,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00501604,
+   "total_cost": 0.0028160399999999997,
    "used_minimum_floor": false
   }
  },
@@ -552,7 +552,7 @@
    "context": {},
    "cost_breakdown": {
     "embed": 1.04e-06,
-    "rerank_cohere": 0.0025,
+    "rerank_cohere": 0.0014,
     "rerank_listwise_luna": 7.5e-05
    },
    "cost_eligible": true,
@@ -580,7 +580,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00257604,
+   "total_cost": 0.0014760399999999999,
    "used_minimum_floor": false
   }
  },
@@ -713,7 +713,7 @@
    "context": {},
    "cost_breakdown": {
     "embed": 1.04e-06,
-    "rerank_cohere": 0.0025,
+    "rerank_cohere": 0.0014,
     "rerank_listwise_luna": 4.5e-05
    },
    "cost_eligible": true,
@@ -741,7 +741,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00254604,
+   "total_cost": 0.0014460399999999998,
    "used_minimum_floor": false
   }
  },
@@ -1076,7 +1076,7 @@
    },
    "cost_breakdown": {
     "embed": 1.04e-06,
-    "rerank_cohere": 0.0075,
+    "rerank_cohere": 0.0042,
     "rerank_listwise_luna": 0.00018
    },
    "cost_eligible": true,
@@ -1104,7 +1104,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.007681039999999999,
+   "total_cost": 0.004381039999999999,
    "used_minimum_floor": false
   }
  },
@@ -1423,7 +1423,7 @@
    },
    "cost_breakdown": {
     "embed": 1.04e-06,
-    "rerank_cohere": 0.0075
+    "rerank_cohere": 0.0042
    },
    "cost_eligible": true,
    "degradation_events": [],
@@ -1434,7 +1434,7 @@
    "pipeline": "hyde_cohere",
    "quality_eligible": true,
    "recovery_events": [],
-   "rerank_contract_version": "cohere-doc-v4-condemned-voice",
+   "rerank_contract_version": "cohere-doc-v5-rerank-5-pro",
    "step_timings": [
     "embed",
     "hyde",
@@ -1450,7 +1450,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00750104,
+   "total_cost": 0.00420104,
    "used_minimum_floor": false
   }
  },
@@ -1692,7 +1692,7 @@
    },
    "cost_breakdown": {
     "embed": 1.04e-06,
-    "rerank_cohere": 0.0075
+    "rerank_cohere": 0.0042
    },
    "cost_eligible": true,
    "degradation_events": [
@@ -1729,7 +1729,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00750104,
+   "total_cost": 0.00420104,
    "used_minimum_floor": false
   }
  },
@@ -2064,7 +2064,7 @@
    },
    "cost_breakdown": {
     "embed": 1.04e-06,
-    "rerank_cohere": 0.0075,
+    "rerank_cohere": 0.0042,
     "rerank_listwise_luna": 0.00018
    },
    "cost_eligible": true,
@@ -2092,7 +2092,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.007681039999999999,
+   "total_cost": 0.004381039999999999,
    "used_minimum_floor": false
   }
  },
@@ -2487,7 +2487,7 @@
    },
    "cost_breakdown": {
     "embed": 1.04e-06,
-    "rerank_cohere": 0.0075
+    "rerank_cohere": 0.0042
    },
    "cost_eligible": true,
    "degradation_events": [
@@ -2524,7 +2524,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00750104,
+   "total_cost": 0.00420104,
    "used_minimum_floor": false
   }
  },
@@ -2860,7 +2860,7 @@
    },
    "cost_breakdown": {
     "embed": 1.04e-06,
-    "rerank_cohere": 0.0075
+    "rerank_cohere": 0.0042
    },
    "cost_eligible": true,
    "degradation_events": [
@@ -2900,7 +2900,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00750104,
+   "total_cost": 0.00420104,
    "used_minimum_floor": false
   }
  },
@@ -2997,34 +2997,45 @@
      "L20",
      "L9",
      "L19",
-     "L10"
+     "L10",
+     "L18",
+     "L11",
+     "L12",
+     "L17",
+     "L16",
+     "L13",
+     "L15",
+     "L14"
     ]
    ],
    [
     "listwise",
     [
-     "L6",
-     "L24",
-     "L8",
-     "L9",
-     "L25",
-     "L29",
+     "L17",
      "L4",
-     "L7",
-     "L21",
-     "L10",
-     "L19",
-     "L27",
      "L23",
+     "L10",
+     "L6",
+     "L15",
+     "L19",
+     "L8",
+     "L7",
+     "L9",
      "L5",
+     "L12",
+     "L13",
+     "L21",
+     "L16",
+     "L11",
+     "L22",
      "L20",
-     "L28",
-     "L26",
      "L1",
+     "L18",
      "L2",
      "L0",
      "L3",
-     "L22"
+     "L14",
+     "L24"
     ]
    ]
   ],
@@ -3127,8 +3138,8 @@
    "context": {},
    "cost_breakdown": {
     "embed": 1.04e-06,
-    "rerank_cohere": 0.0025,
-    "rerank_listwise_luna": 0.00033
+    "rerank_cohere": 0.0014,
+    "rerank_listwise_luna": 0.000375
    },
    "cost_eligible": true,
    "degradation_events": [],
@@ -3155,7 +3166,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00283104,
+   "total_cost": 0.00177604,
    "used_minimum_floor": false
   }
  },
@@ -3480,7 +3491,7 @@
    },
    "cost_breakdown": {
     "embed": 1.04e-06,
-    "rerank_cohere": 0.0075,
+    "rerank_cohere": 0.0042,
     "rerank_listwise_luna": 0.00018
    },
    "cost_eligible": true,
@@ -3543,7 +3554,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.007681039999999999,
+   "total_cost": 0.004381039999999999,
    "used_minimum_floor": false
   }
  },
@@ -3778,7 +3789,7 @@
    },
    "cost_breakdown": {
     "embed": 1.04e-06,
-    "rerank_cohere": 0.0075,
+    "rerank_cohere": 0.0042,
     "rerank_listwise_luna": 0.00018
    },
    "cost_eligible": true,
@@ -3807,7 +3818,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.007681039999999999,
+   "total_cost": 0.004381039999999999,
    "used_minimum_floor": true
   }
  },
@@ -4106,7 +4117,7 @@
    },
    "cost_breakdown": {
     "embed": 1.04e-06,
-    "rerank_cohere": 0.0075,
+    "rerank_cohere": 0.0042,
     "rerank_listwise_luna": 0.00018
    },
    "cost_eligible": true,
@@ -4134,7 +4145,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.007681039999999999,
+   "total_cost": 0.004381039999999999,
    "used_minimum_floor": false
   }
  }

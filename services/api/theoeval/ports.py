@@ -10,7 +10,7 @@ seam a provider sits behind, so every line of step code between the seams runs f
 | vector search | ``retrieve_vector._search_vector`` | path assembly, path failures |
 | keyword search | ``retrieve_fts.run`` | RRF over its list |
 | corpus lookup | ``fetch_positions.get_pool`` | orphan and hidden drops, backfill |
-| Cohere | ``rerank_cohere._client`` | the unit-budget trim, fallback, sorting |
+| Cohere | ``rerank_cohere._client`` | the cap on one call, fallback, sorting |
 | listwise | ``listwise.call_provider`` | shuffling, decoding, contract checks |
 | dedup vectors | ``app.rag.dedup.get_qdrant_client`` | cosine merge, source caps |
 | attached context | ``fetch_context.articles`` | ``stitch.assemble`` |
@@ -265,7 +265,7 @@ class FakePorts:
             results.sort(key=lambda r: r.relevance_score, reverse=True)
             return SimpleNamespace(
                 results=results,
-                meta=SimpleNamespace(billed_units=SimpleNamespace(search_units=1)),
+                meta=SimpleNamespace(billed_units=SimpleNamespace(input_tokens=28_000)),
             )
 
         return SimpleNamespace(rerank=rerank)
