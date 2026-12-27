@@ -503,9 +503,6 @@ async def switch(conn, qdrant, release: str, alias: str) -> tuple[str | None, st
     """Point `alias` at the publish's collection in one alias call; record the old one.
     Holds the publish lock throughout, and records the old target before the alias moves,
     so a retry after a lost response keeps it."""
-    from qdrant_client.models import (CreateAlias, CreateAliasOperation, DeleteAlias,
-                                      DeleteAliasOperation)
-
     from writers.qdrant import alias_target
 
     await conn.execute("SELECT pg_advisory_lock(hashtext($1))", PUBLISH_LOCK_KEY)
@@ -521,11 +518,7 @@ async def switch(conn, qdrant, release: str, alias: str) -> tuple[str | None, st
                 """UPDATE corpus_publishes
                    SET previous_qdrant_collection = coalesce(previous_qdrant_collection, $2)
                    WHERE id = $1""", release, old)
-            operations = ([DeleteAliasOperation(delete_alias=DeleteAlias(alias_name=alias))]
-                          if old is not None else [])
-            operations.append(CreateAliasOperation(create_alias=CreateAlias(
-                collection_name=new, alias_name=alias)))
-            await qdrant.update_collection_aliases(change_aliases_operations=operations)
+            await _move_alias(qdrant, alias, old, new)
         await conn.execute("UPDATE corpus_publishes SET alias_switched_at = now() WHERE id = $1",
                            release)
     finally:
@@ -533,20 +526,24 @@ async def switch(conn, qdrant, release: str, alias: str) -> tuple[str | None, st
     return old, new
 
 
-async def point_alias(qdrant, alias: str, collection: str) -> None:
+async def _move_alias(qdrant, alias: str, current: str | None, collection: str) -> None:
+    """Move `alias` from `current` (None when it does not exist) in one alias call."""
     from qdrant_client.models import (CreateAlias, CreateAliasOperation, DeleteAlias,
                                       DeleteAliasOperation)
 
-    from writers.qdrant import alias_target
-
-    current = await alias_target(qdrant, alias)
-    if current == collection:
-        return
     operations = ([DeleteAliasOperation(delete_alias=DeleteAlias(alias_name=alias))]
                   if current is not None else [])
     operations.append(CreateAliasOperation(create_alias=CreateAlias(
         collection_name=collection, alias_name=alias)))
     await qdrant.update_collection_aliases(change_aliases_operations=operations)
+
+
+async def point_alias(qdrant, alias: str, collection: str) -> None:
+    from writers.qdrant import alias_target
+
+    current = await alias_target(qdrant, alias)
+    if current != collection:
+        await _move_alias(qdrant, alias, current, collection)
 
 
 # --------------------------------------------------------------------------- rollback
