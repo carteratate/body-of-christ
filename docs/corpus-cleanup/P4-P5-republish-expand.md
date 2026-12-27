@@ -2322,6 +2322,13 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Adapter `ingest/scanned_books.py`, a twenty-second entry (`FRANCIS_WRITINGS`) and its outline. 100 passages, 139,074 characters.
   - Checks: blind scan check of 40 passages, and 3 more that held 9 planted errors, all found; no error of ours. An independent review read all 136 pages the text is taken from and compared the whole text with the raw scan by script: no error.
   - At merge: the scan file the lock names under `theologians/writingsofsaintf00fran_0/` is already in the shared `sources/theologians/`.
+- **As built (*The Dialogue of the Seraphic Virgin Catherine of Siena*, PR, 27 Dec 2026; held for a batch; stacked on *The Writings of Saint Francis of Assisi*):**
+  - Edition (R6's row): Algar Thorold's complete translation (London: Kegan Paul, Trench, Trübner, 1896), Internet Archive `seraphicvirginca00cathuoft`, pp. 19–360. Rights row `pd-us-pre-1931`, credited "Translated by Algar Thorold (1896)". Genre `treatise`; year 1378, when the book was finished (the title page says 1370).
+  - What it holds: the whole Dialogue, 148 chapters under four treatises (Divine Providence, Discretion, Prayer, Obedience), each chapter labelled with its number and printed title. The print sets a treatise's title under its first chapter's number; the build puts the treatise first. Left out: Thorold's introduction, the contents and the closing picture.
+  - OCR work `kegan-catherine-dialogue`: AI proofreaders (Opus) read every page against its image in 12 parts: 1,292 tracked fixes, 535 of them first written by a script (chapter titles split at a line end, divided words, opening small capitals), no model-correction step.
+  - Adapter `ingest/scanned_books.py`, a twenty-third entry (`CATHERINE_DIALOGUE`) and its outline. 301 passages, 702,998 characters.
+  - Checks: the text was compared by script with CCEL's typed text of Thorold's shorter 1907 edition (used for checking only; nothing is taken from it), about 91,000 words: the differences that are not modernised pronouns or spelling were looked through, and it showed one misreading of ours and one slip of the print, both put right. Blind scan check of 40 passages, and 3 more that held 9 planted errors, all found; no error of ours.
+  - At merge: the scan file the lock names under `theologians/seraphicvirginca00cathuoft/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"

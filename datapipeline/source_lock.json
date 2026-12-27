@@ -859,6 +859,17 @@
  },
  {
   "collection": "_incoming",
+  "path": "theologians/seraphicvirginca00cathuoft/seraphicvirginca00cathuoft_djvu.xml",
+  "sha256": "88f1a4d83d642fe7ab728a6b0dfe8b9cab1359adb28bfa86be7648defb0a0934",
+  "bytes": 10873832,
+  "url": "https://archive.org/download/seraphicvirginca00cathuoft/seraphicvirginca00cathuoft_djvu.xml",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
+ },
+ {
+  "collection": "_incoming",
   "path": "theologians/thingwhyiamcatho00ches_0/thingwhyiamcatho00ches_0_djvu.xml",
   "sha256": "cd8176096420f9147d9b410632c09a9dc827461876f20ca3a508ead12b037fd0",
   "bytes": 5991407,

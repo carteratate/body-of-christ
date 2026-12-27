@@ -84448,6 +84448,48 @@
   "card_translator": "Adapted and edited by Arthur Preuss (1918)"
  },
  {
+  "work_id": "medieval/theologians-seraphicvirginca00cathuoft-dialogue-of-catherine-of-siena",
+  "document_id": "73f981ec-c032-5be0-be4c-0dbd67619868",
+  "collection": "medieval",
+  "source_key": "theologians/seraphicvirginca00cathuoft/dialogue-of-catherine-of-siena",
+  "title": "The Dialogue of the Seraphic Virgin Catherine of Siena",
+  "author": "Catherine of Siena",
+  "frozen_on": "2026-12-27",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1378,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Translated by Algar Thorold (1896)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by Algar Thorold (1896)"
+ },
+ {
   "work_id": "medieval/theologians-sinnersguide00luis-sinners-guide",
   "document_id": "7277d3ce-2dce-50fa-8bcb-fcff68ebd2f9",
   "collection": "medieval",

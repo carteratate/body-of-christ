@@ -118,15 +118,21 @@ def test_a_book_builds_from_its_checked_text(book):
         assert not any(mark in p.content for mark in "^|*†‡«»"), p.anchor
         # A mark turned the wrong way stands against a space or a word on its wrong side.
         assert not re.search(r"“[\s’]|[\w,;:.]“|[(]”|\s”(?!$)", p.content), p.anchor
-        pieces.setdefault(re.sub(r"(from-p\d+)-\d+$", r"\1", p.anchor), []).append(p.content)
+        # A piece numbered "from-p1-2" goes on with the paragraph the passage before it cut.
+        goes_on = re.search(r"/from-p\d+-\d+$", p.anchor)
+        pieces.setdefault(list(pieces)[-1] if goes_on else p.anchor, []).append(p.content)
     # A paragraph too long for one passage can be cut inside a quotation, so its pieces are
     # read together. A speech of several paragraphs opens a mark at each and closes one at its
-    # end, so a passage may end inside it where the next opens with its mark again.
-    wholes = [(anchor, "".join(texts)) for anchor, texts in pieces.items()]
-    for (anchor, whole), (_, after) in zip(wholes, [*wholes[1:], ("", "")]):
-        unclosed = whole.count("“") - whole.count("”")
-        assert unclosed == 0 or (unclosed == 1 and after.startswith("“")
-                                 and "”" not in whole[whole.rindex("“"):]), anchor
+    # end, so a paragraph may end inside it where the next opens with its mark again.
+    wholes = [(anchor, "".join(texts).split("\n\n")) for anchor, texts in pieces.items()]
+    for (anchor, paras), (_, after) in zip(wholes, [*wholes[1:], ("", [""])]):
+        text = "".join(paras)
+        if text.count("“") == text.count("”"):
+            continue
+        for para, following in zip(paras, [*paras[1:], after[0]]):
+            unclosed = para.count("“") - para.count("”")
+            assert unclosed == 0 or (unclosed == 1 and following.startswith("“")
+                                     and "”" not in para[para.rindex("“"):]), (anchor, para[:80])
 
 
 @pytest.mark.skipif(not (TEXTS_DIR / f"{M.MARMION_LIFE.work}.json").exists(),
@@ -643,3 +649,25 @@ def test_francis_writings():
     assert "as above." in text and not re.search(r"\bpp?\. \d", text)
     assert "Wadding" not in text and "Quaracchi" not in text and "codex" not in text.lower()
     assert not re.search(r"[*†‡|^\"']", text)
+
+
+def test_catherine_dialogue():
+    doc = M.build_document(M.CATHERINE_DIALOGUE)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    assert keys == [str(n) for n in range(1, 149)]
+    labels = {p.chapter_key.split("/", 1)[1]: p.chapter_label for p in doc.passages}
+    assert labels["88"] == "Chapter 88. How there are five kinds of tears"
+    # The print sets a treatise's title under its first chapter's number; the reader sees the
+    # treatise first.
+    first = {p.anchor.split("/", 1)[1]: p.content for p in doc.passages}
+    assert first["1"].startswith("The Dialogue of St. Catherine of Siena\n\nA Treatise of Divine "
+                                 "Providence\n\nChapter I\n\nHow a soul")
+    for n, name in ((9, "Discretion"), (65, "Prayer"), (135, "Obedience")):
+        assert first[str(n)].startswith(f"A Treatise of {name}\n\nChapter ")
+    text = "\n\n".join(p.content for p in doc.passages)
+    # A chapter number the print gives as CLXVI, and slips of the print put right.
+    assert "Chapter CXLVI\n\n" in text and "CLXVI" not in text
+    assert "If they would only see" in text and "begotton" not in text
+    assert "BALLANTYNE" not in text.upper() and "THE DIALOGUE OF ST" not in text
+    assert text.endswith("my soul is about to become inebriated afresh.”")
+    assert not re.search(r"[*†‡|^\"'\d]", text)
