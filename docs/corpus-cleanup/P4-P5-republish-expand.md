@@ -2264,7 +2264,7 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - One sentence of Lacordaire's stays in French, as the translators left it on purpose (p. 294; their note on p. 128 says why). It is approved in `language_approved.json` with two short Latin quotations (provisional).
   - OCR work `washbourne-elizabeth-praise-of-glory`: an AI proofreader (Opus) read every page against its image in 2 parts: 337 tracked fixes, no model-correction step.
   - Adapter `ingest/scanned_books.py`, a fifteenth entry (`ELIZABETH_PRAISE`) and its outline. 49 passages, 101,711 characters.
-  - Checks: CHECKSELIZ
+  - Checks: blind scan check of 39 passages, 9 of 9 planted errors found, and no error of ours.
   - At merge: the scan file the lock names under `theologians/thepraiseofglory00elizuoft/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
