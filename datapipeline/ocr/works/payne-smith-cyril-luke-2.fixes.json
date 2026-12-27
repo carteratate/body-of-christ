@@ -19456,5 +19456,473 @@
   "find": "you shall see, that",
   "replace": "thou shalt see, that",
   "why": "the page prints 'thou shalt see, that'; the transcription had 'you shall see, that'"
+ },
+ {
+  "passage": "0140",
+  "find": "And He spoke a parable",
+  "replace": "And He spake a parable",
+  "why": "the page prints 'And He spake a parable'; the transcription had 'And He spoke a parable'"
+ },
+ {
+  "passage": "0259",
+  "find": "what Christ spoke.",
+  "replace": "what Christ spake.",
+  "why": "the page prints 'what Christ spake.'; the transcription had 'what Christ spoke.'"
+ },
+ {
+  "passage": "0003",
+  "find": " For, as 1 said, the ",
+  "replace": " For, as I said, the ",
+  "why": "the page prints 'as I said'"
+ },
+ {
+  "passage": "0014",
+  "find": "the gang of the Pharisees were",
+  "replace": "the Pharisees as a class were",
+  "why": "the page prints 'the Pharisees as a class were'"
+ },
+ {
+  "passage": "0044",
+  "find": "and shall believe",
+  "replace": "and shalt believe",
+  "why": "the page prints 'and shalt believe'"
+ },
+ {
+  "passage": "0068",
+  "find": " thou may est not lose ",
+  "replace": " thou mayest not lose ",
+  "why": "the page prints 'mayest not'"
+ },
+ {
+  "passage": "0087",
+  "find": "ther, 1 have made known",
+  "replace": "ther, I have made known",
+  "why": "the page prints 'I have made'"
+ },
+ {
+  "passage": "0095",
+  "find": " when [you see] the s",
+  "replace": " when [ye see] the s",
+  "why": "the page prints '[ye see]'"
+ },
+ {
+  "passage": "0094",
+  "find": " when [you see] the s",
+  "replace": " when [ye see] the s",
+  "why": "the page prints '[ye see]'"
+ },
+ {
+  "passage": "0099",
+  "find": "dresser oj his",
+  "replace": "dresser of his",
+  "why": "the page prints 'dresser of his'"
+ },
+ {
+  "passage": "0109",
+  "find": "observe, 1 pray",
+  "replace": "observe, I pray",
+  "why": "the page prints 'observe, I pray'"
+ },
+ {
+  "passage": "0115",
+  "find": "making S use",
+  "replace": "making use",
+  "why": "the page prints 'making use'"
+ },
+ {
+  "passage": "0130",
+  "find": "that 302 thou",
+  "replace": "that thou",
+  "why": "the page prints 'that thou'"
+ },
+ {
+  "passage": "0134",
+  "find": "says He \"you. shall",
+  "replace": "saith He, \"ye shall",
+  "why": "the page prints 'saith He, \"ye shall'"
+ },
+ {
+  "passage": "0134",
+  "find": "\"But\" saith He, \"",
+  "replace": "\"But,\" saith He, \"",
+  "why": "the page prints '\"But,\"'"
+ },
+ {
+  "passage": "0139",
+  "find": "disease. a. Thou",
+  "replace": "disease. Thou",
+  "why": "the page prints 'disease. Thou'"
+ },
+ {
+  "passage": "0143",
+  "find": "humility.\" And' the",
+  "replace": "humility.\" And the",
+  "why": "the page prints 'humility.\" And the'"
+ },
+ {
+  "passage": "0156",
+  "find": "the Apostles",
+  "replace": "the Apostles.",
+  "why": "the page prints 'the Apostles.'"
+ },
+ {
+  "passage": "0160",
+  "find": " that for saketh not a",
+  "replace": " that forsaketh not a",
+  "why": "the page prints 'forsaketh'"
+ },
+ {
+  "passage": "0161",
+  "find": "whosoever comes unto",
+  "replace": "whosoever cometh unto",
+  "why": "the page prints 'whosoever cometh unto'"
+ },
+ {
+  "passage": "0161",
+  "find": "sisters, yes, and",
+  "replace": "sisters, yea, and",
+  "why": "the page prints 'sisters, yea, and'"
+ },
+ {
+  "passage": "0166",
+  "find": "nts.\n\nYOU have no doubt",
+  "replace": "nts.\n\nYE have no doubt",
+  "why": "the page prints 'YE have no'"
+ },
+ {
+  "passage": "0166",
+  "find": "read; you have",
+  "replace": "read; ye have",
+  "why": "the page prints 'read; ye have'"
+ },
+ {
+  "passage": "0166",
+  "find": "putteth i the",
+  "replace": "putteth the",
+  "why": "the page prints 'putteth the'"
+ },
+ {
+  "passage": "0168",
+  "find": "admired? I Wouldest",
+  "replace": "admired? Wouldest",
+  "why": "the page prints 'admired? Wouldest'"
+ },
+ {
+  "passage": "0173",
+  "find": ", and 1 perish here ",
+  "replace": ", and I perish here ",
+  "why": "the page prints 'I perish'"
+ },
+ {
+  "passage": "0175",
+  "find": "this, as 1 said, is a",
+  "replace": "this, as I said, is a",
+  "why": "the page prints 'as I said'"
+ },
+ {
+  "passage": "0197",
+  "find": "prophets were until",
+  "replace": "prophets until",
+  "why": "the page prints 'prophets until'"
+ },
+ {
+  "passage": "0211",
+  "find": "purple ; d; thou",
+  "replace": "purple; thou",
+  "why": "the page prints 'purple; thou'"
+ },
+ {
+  "passage": "0228",
+  "find": "desire to sec",
+  "replace": "desire to see",
+  "why": "the page prints 'desire to see'"
+ },
+ {
+  "passage": "0232",
+  "find": "live. 1 tell you, ",
+  "replace": "live. I tell you, ",
+  "why": "the page prints 'I tell'"
+ },
+ {
+  "passage": "0237",
+  "find": "shall appeal', then ",
+  "replace": "shall appear, then ",
+  "why": "the page prints 'appear,'"
+ },
+ {
+  "passage": "0245",
+  "find": " Thee that 1 am not l",
+  "replace": " Thee that I am not l",
+  "why": "the page prints 'that I am'"
+ },
+ {
+  "passage": "0250",
+  "find": "against you, because",
+  "replace": "against thee, because",
+  "why": "the page prints 'against thee, because'"
+ },
+ {
+  "passage": "0258",
+  "find": "this you may learn",
+  "replace": "this thou mayest learn",
+  "why": "the page prints 'this thou mayest learn'"
+ },
+ {
+  "passage": "0282",
+  "find": "haps, as 1 think, the ",
+  "replace": "haps, as I think, the ",
+  "why": "the page prints 'as I think'"
+ },
+ {
+  "passage": "0290",
+  "find": "bring them hither and slay them before",
+  "replace": "bring hither and slay before",
+  "why": "the page prints 'bring hither and slay before'"
+ },
+ {
+  "passage": "0292",
+  "find": "was given to usward",
+  "replace": "was to usward",
+  "why": "the page prints 'was to usward'"
+ },
+ {
+  "passage": "0294",
+  "find": "r Thy feet/\"\n\n\"But",
+  "replace": "r Thy feet.\"\n\n\"But",
+  "why": "the page prints 'feet.\"'"
+ },
+ {
+  "passage": "0306",
+  "find": " unto Thee/\" And i",
+  "replace": " unto Thee.\" And i",
+  "why": "the page prints 'Thee.\"'"
+ },
+ {
+  "passage": "0314",
+  "find": "prophets 5. unto",
+  "replace": "prophets unto",
+  "why": "the page prints 'prophets unto'"
+ },
+ {
+  "passage": "0314",
+  "find": " thou hast denied My ho",
+  "replace": " thou hast defiled My ho",
+  "why": "the page prints 'hast defiled'"
+ },
+ {
+  "passage": "0316",
+  "find": "said to them",
+  "replace": "said unto them",
+  "why": "the page prints 'said unto them'"
+ },
+ {
+  "passage": "0329",
+  "find": "him some of the",
+  "replace": "him of the",
+  "why": "the page prints 'him of the'"
+ },
+ {
+  "passage": "0337",
+  "find": "tribute unto Caesar, or",
+  "replace": "tribute to Caesar, or",
+  "why": "the page prints 'tribute to Caesar, or'"
+ },
+ {
+  "passage": "0337",
+  "find": " they shelved one u",
+  "replace": " they shewed one u",
+  "why": "the page prints 'shewed'"
+ },
+ {
+  "passage": "0337",
+  "find": ", nor as a 629 of falli",
+  "replace": ", nor as a rock of falli",
+  "why": "the page prints 'as a rock of'"
+ },
+ {
+  "passage": "0340",
+  "find": "oweth secrets,, when ",
+  "replace": "oweth secrets, when ",
+  "why": "the page prints 'secrets,'"
+ },
+ {
+  "passage": "0341",
+  "find": "tribute to Caesar",
+  "replace": "tribute unto Caesar",
+  "why": "the page prints 'tribute unto Caesar'"
+ },
+ {
+  "passage": "0342",
+  "find": "Give to Caesar",
+  "replace": "Give unto Caesar",
+  "why": "the page prints 'Give unto Caesar'"
+ },
+ {
+  "passage": "0355",
+  "find": "ccess ((unto the F",
+  "replace": "ccess (unto the F",
+  "why": "the page prints '(unto'"
+ },
+ {
+  "passage": "0356",
+  "find": "ye 4 N 2 believe",
+  "replace": "ye believe",
+  "why": "the page prints 'ye believe'"
+ },
+ {
+  "passage": "0375",
+  "find": "ffer: for 1 say unto ",
+  "replace": "ffer: for I say unto ",
+  "why": "the page prints 'for I say'"
+ },
+ {
+  "passage": "0410",
+  "find": " say, \"0! the depth",
+  "replace": " say, \"O! the depth",
+  "why": "the page prints '\"O! the'"
+ },
+ {
+  "passage": "0419",
+  "find": "udas, betray est thou ",
+  "replace": "udas, betrayest thou ",
+  "why": "the page prints 'betrayest'"
+ },
+ {
+  "passage": "0425",
+  "find": "Woman, 1 know",
+  "replace": "Woman, I know",
+  "why": "the page prints 'Woman, I know'"
+ },
+ {
+  "passage": "0430",
+  "find": "to be: since",
+  "replace": "to be; since",
+  "why": "the page prints 'to be; since'"
+ },
+ {
+  "passage": "0443",
+  "find": "((continueth))",
+  "replace": "(continueth)",
+  "why": "the page prints '(continueth)'"
+ },
+ {
+  "passage": "0452",
+  "find": "earnest thou",
+  "replace": "camest thou",
+  "why": "the page prints 'camest thou'"
+ },
+ {
+  "passage": "0464",
+  "find": "Holy Ghost\" in",
+  "replace": "Holy Ghost;\" in",
+  "why": "the page prints 'Holy Ghost;\" in'"
+ },
+ {
+  "passage": "0464",
+  "find": "then He opened their",
+  "replace": "Then opened He their",
+  "why": "the page prints 'Then opened He their'"
+ },
+ {
+  "passage": "0206",
+  "find": "ght be ,\" He ",
+  "replace": "ght be,\" He ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0208",
+  "find": " table . He w",
+  "replace": " table. He w",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0208",
+  "find": ", Amen .\n\nSER",
+  "replace": ", Amen.\n\nSER",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0290",
+  "find": " minas , and ",
+  "replace": " minas, and ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0391",
+  "find": "ungest : and ",
+  "replace": "ungest: and ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0400",
+  "find": "en out .\" Yet",
+  "replace": "en out.\" Yet",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0009",
+  "find": "and was not ashamed",
+  "replace": "and wast not ashamed",
+  "why": "the page prints 'and wast not ashamed'; the transcription had 'and was not ashamed'"
+ },
+ {
+  "passage": "0026",
+  "find": "nevertheless do not",
+  "replace": "nevertheless dost not",
+  "why": "the page prints 'nevertheless dost not'; the transcription had 'nevertheless do not'"
+ },
+ {
+  "passage": "0299",
+  "find": "call to obedience",
+  "replace": "call unto obedience",
+  "why": "the page prints 'call unto obedience'; the transcription had 'call to obedience'"
+ },
+ {
+  "passage": "0395",
+  "find": "like to Him Who",
+  "replace": "like unto Him, Who",
+  "why": "the page prints 'like unto Him, Who'; the transcription had 'like to Him Who'"
+ },
+ {
+  "passage": "0239",
+  "find": "unjust judge says.",
+  "replace": "unjust judge saith.",
+  "why": "the page prints 'unjust judge saith.'; the transcription had 'unjust judge says.'"
+ },
+ {
+  "passage": "0287",
+  "find": "refore into a sycamore tree, and",
+  "replace": "refore into a sycomore tree, and",
+  "why": "the page prints 'refore into a sycomore tree, and'; the transcription had 'refore into a sycamore tree, and'"
+ },
+ {
+  "passage": "0287",
+  "find": "mbed into the sycamore, by which",
+  "replace": "mbed into the sycomore, by which",
+  "why": "the page prints 'mbed into the sycomore, by which'; the transcription had 'mbed into the sycamore, by which'"
+ },
+ {
+  "passage": "0287",
+  "find": "g up into the sycamore, by rende",
+  "replace": "g up into the sycomore, by rende",
+  "why": "the page prints 'g up into the sycomore, by rende'; the transcription had 'g up into the sycamore, by rende'"
+ },
+ {
+  "passage": "0287",
+  "find": "o pass by the sycamore: for havi",
+  "replace": "o pass by the sycomore: for havi",
+  "why": "the page prints 'o pass by the sycomore: for havi'; the transcription had 'o pass by the sycamore: for havi'"
+ },
+ {
+  "passage": "0441",
+  "find": "they replied, Caesar's, He said,",
+  "replace": "they replied, Cesar's, He said,",
+  "why": "the page prints 'they replied, Cesar's, He said,'; the transcription had 'they replied, Caesar's, He said,'"
+ },
+ {
+  "passage": "0441",
+  "find": "ings that are Caesar's, and unto",
+  "replace": "ings that are Cesar's, and unto",
+  "why": "the page prints 'ings that are Cesar's, and unto'; the transcription had 'ings that are Caesar's, and unto'"
  }
 ]

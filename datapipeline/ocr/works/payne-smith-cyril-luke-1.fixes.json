@@ -271,24 +271,6 @@
  },
  {
   "passage": "0087",
-  "find": "fishing, yet fell into Christ's meshes, that they also, letting down the drag-net of the Apostolic preachings, might gather unto Him the inhabitants of the whole world. For verily He somewhere said by one of the holy prophets, \"Behold I send many fishers, saith the Lord, and they shall catch them as fish: and afterwards I will send many hunters, and they shall hunt them as game.\" By the fishers He means the holy Apostles; and by the hunters, those who successively became the rulers and teachers of the holy churches. And observe, I pray, that He not only preaches, but also displays signs, giving thereby pledges of His power, and confirming His words by the display of miracles: for after He had sufficiently conversed with the multitudes, He returns",
-  "replace": "I Sam. ii. 12., according",
-  "why": "p. 71: the print reads 'I Sam. ii. 12., according' in 2 of three scans; the transcription has 'fishing, yet fell into Christ's meshes, that they also, letting down the drag-net of the Apostolic preachings, might gather unto Him the inhabitants of the whole world. For verily He somewhere said by one of the holy prophets, \"Behold I send many fishers, saith the Lord, and they shall catch them as fish: and afterwards I will send many hunters, and they shall hunt them as game.\" By the fishers He means the holy Apostles; and by the hunters, those who successively became the rulers and teachers of the holy churches. And observe, I pray, that He not only preaches, but also displays signs, giving thereby pledges of His power, and confirming His words by the display of miracles: for after He had sufficiently conversed with the multitudes, He returns'"
- },
- {
-  "passage": "0087",
-  "find": "whole earth; even the holy Apostles, who, though themselves well skilled",
-  "replace": "air. as",
-  "why": "p. 71: the print reads 'air. as' in 2 of three scans; the transcription has 'whole earth; even the holy Apostles, who, though themselves well skilled'"
- },
- {
-  "passage": "0087",
-  "find": "lake, but the fishermen were gone out",
-  "replace": "reading",
-  "why": "p. 71: the print reads 'reading' in 3 of three scans; the transcription has 'lake, but the fishermen were gone out'"
- },
- {
-  "passage": "0087",
   "find": "known hy the",
   "replace": "known by the",
   "why": "p. 71: the print reads 'by the' in 2 of three scans; the transcription has 'hy the'"
@@ -1084,18 +1066,6 @@
   "find": "if I am. a Master,",
   "replace": "if I am a Master,",
   "why": "p. 266: the print reads 'am' in 3 of three scans; the transcription has 'am.'"
- },
- {
-  "passage": "0323",
-  "find": "that it is worthy of all",
-  "replace": "that it is",
-  "why": "p. 268: the print reads 'that it is' in 2 of three scans; the transcription has 'that it is worthy of all'"
- },
- {
-  "passage": "0323",
-  "find": "my house. But Jesus",
-  "replace": "my house.",
-  "why": "p. 268: the print reads 'my house.' in 2 of three scans; the transcription has 'my house. But Jesus'"
  },
  {
   "passage": "0326",
@@ -5170,5 +5140,479 @@
   "find": "therefore should ask",
   "replace": "therefore ask",
   "why": "the page prints 'therefore ask'; the transcription had 'therefore should ask'"
+ },
+ {
+  "passage": "0126",
+  "find": "if anyone hath",
+  "replace": "if any one hath",
+  "why": "the page prints 'if any one hath'; the transcription had 'if anyone hath'"
+ },
+ {
+  "passage": "0448",
+  "find": "to the Holy Spirit, now",
+  "replace": "to the Holy Ghost, now",
+  "why": "the page prints 'to the Holy Ghost, now'; the transcription had 'to the Holy Spirit, now'"
+ },
+ {
+  "passage": "0002",
+  "find": "used to he the",
+  "replace": "used to be the",
+  "why": "the page prints 'used to be the'"
+ },
+ {
+  "passage": "0101",
+  "find": "\nFROM SERMON XXL Expla",
+  "replace": "\nFROM SERMON XXI. Expla",
+  "why": "the page prints 'SERMON XXI.'"
+ },
+ {
+  "passage": "0109",
+  "find": "in duo order",
+  "replace": "in due order",
+  "why": "the page prints 'in due order'"
+ },
+ {
+  "passage": "0118",
+  "find": ", and hi3 heart gentl",
+  "replace": ", and his heart gentl",
+  "why": "the page prints 'his heart'"
+ },
+ {
+  "passage": "0126",
+  "find": "soweth 2 sparingly",
+  "replace": "soweth sparingly",
+  "why": "the page prints 'soweth sparingly'"
+ },
+ {
+  "passage": "0026",
+  "find": "law. a O! how",
+  "replace": "law. O! how",
+  "why": "the page prints 'law. O! how'"
+ },
+ {
+  "passage": "0032",
+  "find": "God and to men.",
+  "replace": "God and men.",
+  "why": "the page prints 'God and men.'"
+ },
+ {
+  "passage": "0038",
+  "find": "came to he baptized",
+  "replace": "came to be baptized",
+  "why": "the page prints 'came to be baptized'"
+ },
+ {
+  "passage": "0080",
+  "find": "those who K were suffe",
+  "replace": "those who were suffe",
+  "why": "the page prints 'who were'"
+ },
+ {
+  "passage": "0091",
+  "find": "in which 2. he",
+  "replace": "in which he",
+  "why": "the page prints 'in which he'"
+ },
+ {
+  "passage": "0140",
+  "find": "false Aposties: dece",
+  "replace": "false Apostles: dece",
+  "why": "the page prints 'Apostles'"
+ },
+ {
+  "passage": "0151",
+  "find": "these wore the",
+  "replace": "these were the",
+  "why": "the page prints 'these were the'"
+ },
+ {
+  "passage": "0161",
+  "find": "reat, but 1 must be ma",
+  "replace": "reat, but I must be ma",
+  "why": "the page prints 'but I must'"
+ },
+ {
+  "passage": "0166",
+  "find": "house 01 your",
+  "replace": "house of your",
+  "why": "the page prints 'house of your'"
+ },
+ {
+  "passage": "0182",
+  "find": "accept 6. the",
+  "replace": "accept the",
+  "why": "the page prints 'accept the'"
+ },
+ {
+  "passage": "0208",
+  "find": "for ever and over,",
+  "replace": "for ever and ever,",
+  "why": "the page prints 'for ever and ever,'"
+ },
+ {
+  "passage": "0224",
+  "find": "then wont to",
+  "replace": "then went to",
+  "why": "the page prints 'then went to'"
+ },
+ {
+  "passage": "0229",
+  "find": "in ivith Him",
+  "replace": "in with Him",
+  "why": "the page prints 'in with Him'"
+ },
+ {
+  "passage": "0262",
+  "find": "Son of man. is\"",
+  "replace": "Son of man is?\"",
+  "why": "the page prints 'Son of man is?\"'"
+ },
+ {
+  "passage": "0276",
+  "find": " what he said, .",
+  "replace": " what he said.",
+  "why": "the page prints 'he said.'"
+ },
+ {
+  "passage": "0278",
+  "find": "wrote of Me. .\" But a",
+  "replace": "wrote of Me.\" But a",
+  "why": "the page prints 'of Me.\"'"
+ },
+ {
+  "passage": "0312",
+  "find": " say, \"1 shall promo",
+  "replace": " say, \"I shall promo",
+  "why": "the page prints '\"I shall'"
+ },
+ {
+  "passage": "0314",
+  "find": "suit: for 1 have no pl",
+  "replace": "suit: for I have no pl",
+  "why": "the page prints 'for I have'"
+ },
+ {
+  "passage": "0315",
+  "find": "those perfect aud surpa",
+  "replace": "those perfect and surpa",
+  "why": "the page prints 'perfect and'"
+ },
+ {
+  "passage": "0329",
+  "find": "this: that 273 at first",
+  "replace": "this: that at first",
+  "why": "the page prints 'that at'"
+ },
+ {
+  "passage": "0334",
+  "find": "ever, Amen. .\n\nSERM",
+  "replace": "ever, Amen.\n\nSERM",
+  "why": "the page prints 'Amen.'"
+ },
+ {
+  "passage": "0365",
+  "find": "truth shine forth",
+  "replace": "truth to shine forth",
+  "why": "the page prints 'truth to shine forth'"
+ },
+ {
+  "passage": "0366",
+  "find": "f the Father.\"For He ha",
+  "replace": "f the Father.\" For He ha",
+  "why": "the page prints 'Father.\" For'"
+ },
+ {
+  "passage": "0368",
+  "find": "next spake No one",
+  "replace": "next spake? \"No one",
+  "why": "the page prints 'next spake? \"No one'"
+ },
+ {
+  "passage": "0370",
+  "find": "God and. Father,",
+  "replace": "God and Father,",
+  "why": "the page prints 'God and Father,'"
+ },
+ {
+  "passage": "0376",
+  "find": " are, \"1 say unto ",
+  "replace": " are, \"I say unto ",
+  "why": "the page prints '\"I say'"
+ },
+ {
+  "passage": "0379",
+  "find": " \"For behold/\" it sa",
+  "replace": " \"For behold,\" it sa",
+  "why": "the page prints 'behold,\"'"
+ },
+ {
+  "passage": "0381",
+  "find": "shall I s s do",
+  "replace": "shall I do",
+  "why": "the page prints 'shall I do'"
+ },
+ {
+  "passage": "0381",
+  "find": "life Callest",
+  "replace": "life?\" Callest",
+  "why": "the page prints 'life?\" Callest'"
+ },
+ {
+  "passage": "0382",
+  "find": "readest thou V\"",
+  "replace": "readest thou?\"",
+  "why": "the page prints 'readest thou?\"'"
+ },
+ {
+  "passage": "0395",
+  "find": ": and ye 9 all are b",
+  "replace": ": and ye all are b",
+  "why": "the page prints 'ye all'"
+ },
+ {
+  "passage": "0396",
+  "find": "ct of per i sons judge",
+  "replace": "ct of persons judge",
+  "why": "the page prints 'persons'"
+ },
+ {
+  "passage": "0410",
+  "find": "avid, \"1 will not t",
+  "replace": "avid, \"I will not t",
+  "why": "the page prints '\"I will'"
+ },
+ {
+  "passage": "0419",
+  "find": "lame. We 2. ought rathe",
+  "replace": "lame. We ought rathe",
+  "why": "the page prints 'We ought'"
+ },
+ {
+  "passage": "0442",
+  "find": "e say that 1 cast out d",
+  "replace": "e say that I cast out d",
+  "why": "the page prints 'that I cast'"
+ },
+ {
+  "passage": "0398",
+  "find": "namely, \" Hallowed",
+  "replace": "namely, \"Hallowed",
+  "why": "the page prints 'namely, \"Hallowed'"
+ },
+ {
+  "passage": "0400",
+  "find": "word \" Hallowed",
+  "replace": "word \"Hallowed",
+  "why": "the page prints 'word \"Hallowed'"
+ },
+ {
+  "passage": "0408",
+  "find": "\n11:2 Upon \" Thy will ",
+  "replace": "\n11:2 Upon \"Thy will ",
+  "why": "the page prints 'Upon \"Thy'"
+ },
+ {
+  "passage": "0011",
+  "find": " world .\n\n2:7",
+  "replace": " world.\n\n2:7",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0014",
+  "find": " death . But ",
+  "replace": " death. But ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0015",
+  "find": "Spirit .\" Wha",
+  "replace": "Spirit.\" Wha",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0015",
+  "find": "bodies , and ",
+  "replace": "bodies, and ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0016",
+  "find": "ue Son , that",
+  "replace": "ue Son, that",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0048",
+  "find": ":21-23 . And ",
+  "replace": ":21-23. And ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0050",
+  "find": "nction , was ",
+  "replace": "nction, was ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0052",
+  "find": "tation . The ",
+  "replace": "tation. The ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0061",
+  "find": "d all things .",
+  "replace": "d all things.",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0062",
+  "find": "he two , He W",
+  "replace": "he two, He W",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0065",
+  "find": " serve .\" Sea",
+  "replace": " serve.\" Sea",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0078",
+  "find": "sition , by s",
+  "replace": "sition, by s",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0103",
+  "find": "inst Himself .",
+  "replace": "inst Himself.",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0124",
+  "find": " linen , at w",
+  "replace": " linen, at w",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0129",
+  "find": "osophy . But ",
+  "replace": "osophy. But ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0159",
+  "find": "uption . May ",
+  "replace": "uption. May ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0199",
+  "find": "he law , and ",
+  "replace": "he law, and ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0208",
+  "find": ", Amen .\n\nSER",
+  "replace": ", Amen.\n\nSER",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0222",
+  "find": "e seal , cowa",
+  "replace": "e seal, cowa",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0226",
+  "find": "s Thee ,\" He ",
+  "replace": "s Thee,\" He ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0228",
+  "find": ", Amen .\n\nSER",
+  "replace": ", Amen.\n\nSER",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0280",
+  "find": "powers , and ",
+  "replace": "powers, and ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0284",
+  "find": "t ways . And ",
+  "replace": "t ways. And ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0287",
+  "find": "hearts ; for ",
+  "replace": "hearts; for ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0303",
+  "find": "ations , and ",
+  "replace": "ations, and ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0303",
+  "find": "ot out Satan .",
+  "replace": "ot out Satan.",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0310",
+  "find": "h them . Had ",
+  "replace": "h them. Had ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0322",
+  "find": " THE TONSURE .",
+  "replace": " THE TONSURE.",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0330",
+  "find": " Marah : and ",
+  "replace": " Marah: and ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0346",
+  "find": ", Amen .\n\nSER",
+  "replace": ", Amen.\n\nSER",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0346",
+  "find": "That sent Me .",
+  "replace": "That sent Me.",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0361",
+  "find": "e Thee .\" For",
+  "replace": "e Thee.\" For",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0425",
+  "find": "tation , in w",
+  "replace": "tation, in w",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0068",
+  "find": "impassable",
+  "replace": "unpassable",
+  "why": "the page prints 'unpassable'; the transcription had 'impassable'"
  }
 ]
