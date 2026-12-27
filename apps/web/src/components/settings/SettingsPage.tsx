@@ -97,16 +97,21 @@ export function SettingsPage() {
 
   const theme = preferences.theme ?? "dark";
 
-  /** Show the choice at once, without a round trip; the account save follows. */
+  /** Show the choice at once, without a round trip; the account save follows. Only the
+   *  setting changed here is taken from the answer: its search defaults can be older than
+   *  a change the search page is still saving. */
   async function savePreference(patch: Pick<Partial<Preferences>, "theme" | "result_card_style">, errorMessage: string) {
     if (!token || !preferences) return;
-    setPreferences({ ...preferences, ...patch });
+    setPreferences((current) => current && { ...current, ...patch });
 
     setSaving(true);
     setSaveError(null);
     try {
       const saved = await updatePreferences(token, patch);
-      setPreferences(saved);
+      const stored = "theme" in patch
+        ? { theme: saved.theme }
+        : { result_card_style: saved.result_card_style };
+      setPreferences((current) => current && { ...current, ...stored });
     } catch {
       setSaveError(errorMessage);
     } finally {

@@ -1,6 +1,7 @@
 "use client";
 
 import type { ScopeEvent, ScopeExclusions } from "@/lib/search-draft";
+import type { SearchDefaultPhase } from "@/lib/useSearchDefaults";
 import { CollectionToggles } from "./CollectionToggles";
 import { SearchBar } from "./SearchBar";
 import { ResultFilterBar } from "./ResultFilterBar";
@@ -11,7 +12,7 @@ interface BottomBarProps {
   onToggleCollection: (c: string) => void;
   excluded?: Readonly<Record<string, ScopeExclusions>>;
   onScopeEvent?: (event: ScopeEvent) => void;
-  preferenceSaveStatus?: "pending" | "saving" | "saved" | "failed" | null;
+  preferenceSaveStatus?: SearchDefaultPhase;
   searchValue: string;
   onSearchChange: (v: string) => void;
   onSearch: () => void;

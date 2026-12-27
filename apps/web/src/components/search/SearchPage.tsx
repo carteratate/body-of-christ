@@ -9,9 +9,7 @@ import { SearchResults } from "@/components/search/SearchResults";
 import { LoadingAnimation } from "@/components/search/LoadingAnimation";
 import { SearchFailureScreen } from "@/components/search/SearchFailureScreen";
 import { IntentLink, RateLimitModal } from "@/components/common";
-import { updatePreferences } from "@/lib/api";
 import { useHydrated } from "@/lib/useHydrated";
-import { createPreferenceWriter } from "@/lib/preference-writer";
 import {
   getGuestPreferenceDraft, GUEST_SEARCH_LIMIT, guestSearchesLeftLabel, saveGuestPreferenceDraft,
 } from "@/lib/trial";
@@ -42,7 +40,7 @@ function SearchPageInner({
 }) {
   const guestGate = useGuestGate();
   const {
-    token, userId, preferences, setPreferences,
+    token, userId, preferences, saveSearchDefault, searchDefaultPhase,
     searchKey,
     searches,
     setActiveSearchId,
@@ -57,10 +55,6 @@ function SearchPageInner({
   const [guestPreferences] = useState(() => !isGuest
     ? null
     : readGuestStorage ? getGuestPreferenceDraft() : DEFAULT_GUEST_SEARCH_PREFERENCES);
-  const [preferenceSaveStatus, setPreferenceSaveStatus] = useState<{
-    phase: "pending" | "saving" | "saved" | "failed" | null;
-    revision: number;
-  }>({ phase: null, revision: 0 });
 
   // ── State ─────────────────────────────────────────────────────────────────
 
@@ -82,34 +76,6 @@ function SearchPageInner({
   const [showFirstContextHint, setShowFirstContextHint] = useState(false);
 
   const bubbleRef = useRef<HTMLDivElement>(null);
-  const preferenceWriter = useMemo(() => createPreferenceWriter({
-    write: () => Promise.reject(new Error("Authentication unavailable")),
-    onSaved: (saved) => {
-      setPreferences(saved);
-      setPreferenceSaveStatus((current) => ({ ...current, phase: "saved" }));
-    },
-    onFailure: () => setPreferenceSaveStatus((current) => ({ ...current, phase: "failed" })),
-  }), [setPreferences]);
-
-  useEffect(() => {
-    if (preferenceSaveStatus.phase !== "pending" && preferenceSaveStatus.phase !== "saved") return;
-    const delay = preferenceSaveStatus.phase === "pending" ? 350 : 1500;
-    const timeout = setTimeout(() => {
-      setPreferenceSaveStatus((current) => ({
-        ...current,
-        phase: current.phase === "pending" ? "saving" : current.phase === "saved" ? null : current.phase,
-      }));
-    }, delay);
-    return () => clearTimeout(timeout);
-  }, [preferenceSaveStatus.phase, preferenceSaveStatus.revision]);
-
-  useEffect(() => {
-    preferenceWriter.setWrite((value) => token
-      ? updatePreferences(token, value)
-      : Promise.reject(new Error("Authentication unavailable")));
-    preferenceWriter.resume();
-    return () => preferenceWriter.dispose();
-  }, [preferenceWriter, token]);
 
   const {
     experience,
@@ -206,7 +172,7 @@ function SearchPageInner({
   // ── Handlers ──────────────────────────────────────────────────────────────
 
   // Save complete snapshots for deliberate selector changes, never for effect replay.
-  // The writer confirms only its newest queued snapshot.
+  // AppShell's writer outlives this page and confirms only its newest queued snapshot.
   function saveDefault(next: SearchDraft) {
     if (!next.preferences) return;
     if (isGuest) {
@@ -217,8 +183,7 @@ function SearchPageInner({
     // saving a complete snapshot of it would replace what the account has. The choice
     // still applies to this page's searches.
     if (!token || !preferences) return;
-    setPreferenceSaveStatus((current) => ({ phase: "pending", revision: current.revision + 1 }));
-    preferenceWriter.save(next.preferences);
+    saveSearchDefault(next.preferences);
   }
 
   function handleToggleCollection(c: string) {
@@ -391,7 +356,7 @@ function SearchPageInner({
         onToggleCollection={handleToggleCollection}
         excluded={draft.excluded}
         onScopeEvent={handleScopeEvent}
-        preferenceSaveStatus={isGuest ? null : preferenceSaveStatus.phase}
+        preferenceSaveStatus={isGuest ? null : searchDefaultPhase}
         searchValue={searchValue}
         onSearchChange={setSearchValue}
         onSearch={() => handleSearch(searchValue)}

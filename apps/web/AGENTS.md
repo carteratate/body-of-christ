@@ -78,6 +78,11 @@ routing and React stay outside the runtime.
 - **`clearPendingSearch(expectedId)` is generation-guarded:** it no-ops when the id does not
   match the current pending entry, so a stale aborted run cannot clear its replacement's
   row. Always pass the owning entry's id.
+- **Search defaults are saved by `AppShell`** (`lib/useSearchDefaults.ts`), one writer per
+  signed-in account, so saves stay in order across page visits. A page calls
+  `saveSearchDefault`, which updates `preferences` at once. Never put a whole
+  `/v1/preferences` answer into `setPreferences`: it can be older than a save still waiting.
+  Merge the field you changed.
 - `activeSearchId` (History's "Current" marker) is derived (`currentSearchId` in
   `search-experience/view.ts`), never set by hand.
 

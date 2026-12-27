@@ -1,50 +1,64 @@
 // @vitest-environment jsdom
 
-import { StrictMode } from "react";
+import { StrictMode, useState } from "react";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { SearchPage } from "./SearchPage";
+import { AppContext, type AppContextValue } from "@/components/layout/AppShell";
+import type { Preferences } from "@/lib/api";
+import { useSearchDefaults } from "@/lib/useSearchDefaults";
+import { SearchPage as SearchPageAlone } from "./SearchPage";
 
 const apiMocks = vi.hoisted(() => ({ updatePreferences: vi.fn() }));
-const appMocks = vi.hoisted(() => ({ setPreferences: vi.fn(), preferencesLoaded: true }));
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
   useSearchParams: () => new URLSearchParams(),
 }));
 
-vi.mock("@/components/layout/AppShell", () => ({
-  useAppContext: () => ({
-    token: "test-token",
-    userId: "test-user",
-    preferences: !appMocks.preferencesLoaded ? null : {
-      default_collections: ["bible"],
-      preferred_translation: "CPDV",
-      default_quota: 5,
-      last_standard_quota: 5,
-      theme: "dark",
-    },
-    setPreferences: appMocks.setPreferences,
-    searchKey: 0,
-    searches: [],
-    setActiveSearchId: vi.fn(),
-    setPendingSearch: vi.fn(),
-    clearPendingSearch: vi.fn(),
-    refreshSearches: vi.fn(),
-  }),
-}));
-
 vi.mock("@/components/layout/guestGate", () => ({ useGuestGate: () => null }));
+
+vi.mock("@/lib/supabase/client", () => ({ createClient: vi.fn() }));
 
 vi.mock("@/lib/api", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/api")>(),
   updatePreferences: apiMocks.updatePreferences,
 }));
 
+const PREFERENCES: Preferences = {
+  default_collections: ["bible"],
+  preferred_translation: "CPDV",
+  default_quota: 5,
+  last_standard_quota: 5,
+  theme: "dark",
+};
+
+/** The page with the save AppShell gives it. */
+function SearchPage({ loaded = true }: { loaded?: boolean }) {
+  const [preferences, setPreferences] = useState<Preferences | null>(loaded ? PREFERENCES : null);
+  const { phase, save } = useSearchDefaults("test-token", setPreferences);
+  return (
+    <AppContext.Provider value={{
+      token: "test-token",
+      userId: "test-user",
+      preferences,
+      setPreferences,
+      saveSearchDefault: save,
+      searchDefaultPhase: phase,
+      searchKey: 0,
+      searches: [],
+      setActiveSearchId: () => {},
+      setPendingSearch: () => {},
+      clearPendingSearch: () => {},
+      refreshSearches: () => {},
+    } as Partial<AppContextValue> as AppContextValue}>
+      <SearchPageAlone />
+    </AppContext.Provider>
+  );
+}
+
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
-  appMocks.preferencesLoaded = true;
 });
 
 describe("search default save status", () => {
@@ -59,8 +73,7 @@ describe("search default save status", () => {
   });
 
   it("leaves the account's defaults alone when they never loaded", async () => {
-    appMocks.preferencesLoaded = false;
-    render(<SearchPage />);
+    render(<SearchPage loaded={false} />);
 
     expect(screen.getByRole("button", { name: "Catechism" }).getAttribute("aria-pressed")).toBe("true");
     fireEvent.click(screen.getByRole("button", { name: "Catechism" }));
