@@ -848,6 +848,17 @@
  },
  {
   "collection": "_incoming",
+  "path": "theologians/littleflowersofs00unse/littleflowersofs00unse_djvu.xml",
+  "sha256": "232e48736668b0ace31943cc78517f805a22153892e6adb5391686dbc5693bf0",
+  "bytes": 5843796,
+  "url": "https://archive.org/download/littleflowersofs00unse/littleflowersofs00unse_djvu.xml",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
+ },
+ {
+  "collection": "_incoming",
   "path": "theologians/thingwhyiamcatho00ches_0/thingwhyiamcatho00ches_0_djvu.xml",
   "sha256": "cd8176096420f9147d9b410632c09a9dc827461876f20ca3a508ead12b037fd0",
   "bytes": 5991407,

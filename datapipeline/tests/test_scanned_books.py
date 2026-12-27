@@ -120,10 +120,13 @@ def test_a_book_builds_from_its_checked_text(book):
         assert not re.search(r"“[\s’]|[\w,;:.]“|[(]”|\s”(?!$)", p.content), p.anchor
         pieces.setdefault(re.sub(r"(from-p\d+)-\d+$", r"\1", p.anchor), []).append(p.content)
     # A paragraph too long for one passage can be cut inside a quotation, so its pieces are
-    # read together.
-    for anchor, texts in pieces.items():
-        whole = "".join(texts)
-        assert whole.count("“") == whole.count("”"), anchor
+    # read together. A speech of several paragraphs opens a mark at each and closes one at its
+    # end, so a passage may end inside it where the next opens with its mark again.
+    wholes = [(anchor, "".join(texts)) for anchor, texts in pieces.items()]
+    for (anchor, whole), (_, after) in zip(wholes, [*wholes[1:], ("", "")]):
+        unclosed = whole.count("“") - whole.count("”")
+        assert unclosed == 0 or (unclosed == 1 and after.startswith("“")
+                                 and "”" not in whole[whole.rindex("“"):]), anchor
 
 
 @pytest.mark.skipif(not (TEXTS_DIR / f"{M.MARMION_LIFE.work}.json").exists(),
@@ -597,3 +600,24 @@ def test_bellarmine_ascent():
     assert text.endswith("Laus Deo qui dedit velle et perficere.")
     assert "THE MIND TO GOD" not in text and "Brodrick" not in text
     assert not re.search(r"[*†‡|^§¶\"\d]", text.replace("cap. 30", ""))
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.LITTLE_FLOWERS.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_little_flowers():
+    doc = M.build_document(M.LITTLE_FLOWERS)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    assert keys == ["introduction", *map(str, range(1, 53)),
+                    *(f"{work}/{n}" for work, count in (("stigmas", 10), ("juniper", 15), ("giles", 9))
+                      for n in range(1, count + 1))]
+    labels = {p.chapter_key.split("/", 1)[1]: p.chapter_label for p in doc.passages}
+    assert labels["20"] == ("Chapter 20. Of the miracle which St Francis performed when he "
+                            "converted the Wolf of Gubbio")
+    assert labels["stigmas/3"] == "The Third Consideration on the Holy Stigmas"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # Slips of the print put right, and a page-foot note the OCR ran into the text.
+    assert "received the counsel of St Clare" in text and "presume to have property" in text
+    assert "and gave it to him" in text and "Compostella" not in text
+    assert text.endswith("in the convent of the Friars Minor.")
+    assert "PRINTERS" not in text and "The Little Flowers\n" not in text
+    assert not re.search(r"[*†‡|^\"'\[\]]", text)

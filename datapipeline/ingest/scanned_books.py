@@ -240,12 +240,19 @@ BELLARMINE_ASCENT = Book(
     "translated by T. B., Gent. (Douay, 1616; London: Burns Oates and Washbourne, 1928), Internet "
     "Archive scan, OCR checked against the page images (1.2f)")
 
+LITTLE_FLOWERS = Book(
+    "kegan-little-flowers", "littleflowersofs00unse", "little-flowers",
+    "The Little Flowers of Saint Francis", "Anonymous", 1390, "other",
+    "The Little Flowers of Saint Francis of Assisi, the translation of the Franciscan Fathers at "
+    "Upton revised by Thomas Okey (London: Kegan Paul, Trench, Trübner, 1899), Internet Archive "
+    "scan, OCR checked against the page images (1.2f)", date_display="14th century")
+
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
                            CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH, FABER_ALL_FOR_JESUS,
                            SCHEEBEN_GLORIES, GERTRUDE_REVELATIONS, GERTRUDE_EXERCISES,
                            LALLEMANT_DOCTRINE, WILLIAM_GOLDEN_EPISTLE, AVILA_LETTERS,
                            ELIZABETH_PRAISE, VIANNEY_THOUGHTS, VIANNEY_SPIRIT,
-                           KNOX_BELIEF, CHESTERTON_THING, BELLARMINE_ASCENT)
+                           KNOX_BELIEF, CHESTERTON_THING, BELLARMINE_ASCENT, LITTLE_FLOWERS)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close

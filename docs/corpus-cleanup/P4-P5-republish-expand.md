@@ -2307,6 +2307,13 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Adapter `ingest/scanned_books.py`, a twentieth entry (`BELLARMINE_ASCENT`) and its outline. 151 passages, 356,374 characters.
   - Checks: blind scan check of 40 passages, and 3 more that held 9 planted errors, all found; no error of ours. An independent review read 96 pages and compared the whole text with the raw scan by script: no lost or wrong word. Its corrections are made; four misprints the book's own wording proves are put right.
   - At merge: the scan file the lock names under `theologians/ascentofmindtogo0000unse/` is already in the shared `sources/theologians/`.
+- **As built (*The Little Flowers of Saint Francis*, anonymous, PR, 27 Dec 2026; held for a batch; stacked on *The Ascent of the Mind to God*):**
+  - Edition (R6's row): the translation of the Franciscan Fathers at Upton, revised by Thomas Okey (London: Kegan Paul, Trench, Trübner, 1899), Internet Archive `littleflowersofs00unse`, pp. 1–277. Rights row `pd-us-pre-1931`, credited "Translated by the Franciscan Fathers at Upton, revised by Thomas Okey (1899)", as the prefatory note says. Author "Anonymous", as *The Cloud of Unknowing*; genre `other`, as Bonaventure's *Life*; year 1390, shown as "14th century" (the prefatory note: "the middle of the fourteenth century").
+  - What it holds: the opening and 52 chapters, the five Considerations on the Holy Stigmas with the five stories after them, and the lives of Brother Juniper (15 chapters) and Brother Giles (9): 87 sections, labelled with the printed titles. Left out: the prefatory note, contents, plates and three page-foot notes (rule G).
+  - OCR work `kegan-little-flowers`: AI proofreaders (Opus) read every page against its image in 9 parts: 1,000 tracked fixes (11 after the review), no model-correction step.
+  - Adapter `ingest/scanned_books.py`, a twenty-first entry (`LITTLE_FLOWERS`) and its outline. 164 passages, 377,229 characters. Two Latin quotations of the words of consecration are approved in `language_approved.json` (rule E).
+  - Checks: blind scan check of 40 passages, and 3 more that held 9 planted errors, all found; no error of ours. An independent review read 86 pages and compared the whole text with the raw scan by script: no lost, added or wrong word. Its corrections are made.
+  - At merge: the scan file the lock names under `theologians/littleflowersofs00unse/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"

@@ -12920,6 +12920,26 @@
   "sha1": "03ecb513a3742a7b4987c41c173bec12ea3a5aeb"
  },
  {
+  "document_id": "724d137d-f640-5335-aed6-a78171ef4e71",
+  "anchor": "little-flowers/52",
+  "collection": "medieval",
+  "title": "The Little Flowers of Saint Francis",
+  "language": "la",
+  "words": 6,
+  "starts": "say hoc est corpus meum inasmuch",
+  "sha1": "72c85f873b989d70740c892a831d7a85222531ea"
+ },
+ {
+  "document_id": "724d137d-f640-5335-aed6-a78171ef4e71",
+  "anchor": "little-flowers/52/from-p4",
+  "collection": "medieval",
+  "title": "The Little Flowers of Saint Francis",
+  "language": "la",
+  "words": 5,
+  "starts": "host namely hoc est enim",
+  "sha1": "17f4fc08b5331a16dc5ffd14667f86e025d931c0"
+ },
+ {
   "document_id": "73944058-a5dc-5b71-9fab-08b58ec75140",
   "anchor": "symbolism/15/from-p10",
   "collection": "medieval",
