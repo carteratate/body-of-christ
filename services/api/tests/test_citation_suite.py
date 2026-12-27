@@ -48,7 +48,8 @@ def test_a_case_that_holds_only_on_the_slice_is_reported():
 
     suite = load()
     case = next(c for c in suite.cases if c.outcome == "resolved")
-    missing = replace(suite, cases=(case,), rows=tuple(r for r in suite.rows if r.title != suite_title(suite, case)))
+    title = suite_title(suite, case)
+    missing = replace(suite, cases=(case,), rows=tuple(r for r in suite.rows if r.title != title))
     frozen, full = run(missing), run(replace(suite, cases=(case,)))
     assert frozen[0].outcome != "resolved" and differences(frozen, full)
     assert differences(full, full) == []
