@@ -114,7 +114,10 @@ def read_pearse(path: Path, volume: int = 1, page: str | None = None, start_at: 
                     default=first_marked - 1)
         page = None                # text before the first marker is on the page before it
     if start is None and start_at == "after-rule":
-        start = max(i for i, el in enumerate(blocks[:first_marked]) if el.name == "hr")
+        start = max((i for i, el in enumerate(blocks[:first_marked]) if el.name == "hr"),
+                    default=None)
+        if start is None:
+            raise ValueError("start is after-rule, but no rule comes before the first page marker")
         page = None
     if start is None:
         start = first_marked - 1

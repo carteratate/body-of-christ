@@ -2,6 +2,8 @@
 print (5.6a, the expansion sweep's section 5; `ingest/cyril_luke.py`)."""
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from ingest import cyril_luke as cl
@@ -92,6 +94,38 @@ def test_the_work_builds():
     for p in doc.passages:
         marks = (p.metadata or {}).get("headings", [])
         assert not marks or marks[-1]["end"] < len(p.content), p.anchor
+
+
+def test_a_passages_pages_run_to_its_last_paragraph():
+    section = cl._Section("sermon-1", "Sermon I", paragraphs=["a", "b", "c", "d"],
+                          pages=["I.1", "I.2", "I.4", "II.363"], volumes=[1, 1, 1, 2])
+    assert cl._pages(section, 0, 2) == ["I.1", "I.2", "I.3", "I.4"]
+    assert cl._pages(section, 1, 3) == ["I.2", "I.3", "I.4"]     # its own volume's only
+
+
+def test_a_passage_that_continues_joins_the_paragraph_before_it():
+    data = {"passages": [{"pages": ["1"], "text": "One\n\nthat as yet"},
+                         {"pages": ["2"], "text": "is no matter.\n\nThree", "continues": True,
+                          "italics": [[0, 2]]}]}
+    paras = cl.read_paragraphs(data)
+    assert [p.text for p in paras] == ["One", "that as yet is no matter.", "Three"]
+    assert paras[1].italics == [(12, 14)]
+
+
+@built
+def test_a_sections_last_passage_covers_more_than_its_opening_page():
+    last = {p.chapter_key: p for p in cl.build_document().passages}.values()
+    assert sum(len(p.metadata["pages"]) > 1 for p in last) > len(last) / 4
+
+
+# Slips an independent reader found and the text is now clear of.
+@built
+def test_the_text_is_clear_of_the_transcriptions_slips():
+    for p in cl.build_document().passages:
+        assert not re.search(r"^[a-z]", p.content, re.M), p.anchor
+        assert not re.search(r"\b(?!viz\.)[a-z]+\. [a-z]", p.content), p.anchor
+        assert not re.search(r"""[,.;:?!]["'][A-Za-z]|[a-z][,.;:?!][A-Z]""", p.content), p.anchor
+        assert not re.search(r"\b(the the|a a|for for)\b", p.content), p.anchor
 
 
 @built
