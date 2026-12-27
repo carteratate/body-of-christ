@@ -617,3 +617,14 @@ def test_a_dead_exact_match_gives_way_only_to_a_passage_holding_the_whole_place(
             row("catechism", "Catechism of the Catholic Church", "CCC §2814–2815", passage_id="ccc-2814")]
     res = resolve(Citation(1, "ccc", "2807-2814"), CitationIndex.from_rows(rows))
     assert res.outcome == "ineligible" and not res.passage_ids
+
+
+@pytest.mark.parametrize("locator, section", [
+    ("III, q. 85, a. 1 (contrition)", None),
+    ("I-II, Question 14 - Of Counsel, Which Precedes Choice, Article 1", None),
+    ("I q2 a3 respect", None),
+    ("I, q. 2, a. 3, co.", "co"), ("I q. 2 a. 3 corpus", "co"), ("I q. 2 a. 3 resp.", "co"),
+    ("I q. 2 a. 3 respondeo", "co"), ("I q. 2 a. 3 response", "co"), ("I q. 2 prol.", "prologue"),
+])
+def test_only_a_whole_word_names_a_section_of_an_article(locator, section):
+    assert summa(locator).section == section
