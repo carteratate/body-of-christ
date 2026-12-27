@@ -97,6 +97,12 @@ async def cleanup_expired_guest_trials() -> None:
         logger.warning("expired guest trial cleanup failed (%s)", exc.__class__.__name__)
 
 
+def _ip_lock_key(ip_hash: str) -> str:
+    """Taken by a reservation and by a refund, so a reservation counts a network's
+    searches either before or after a refund, never during one."""
+    return f"guest-ip:{ip_hash}"
+
+
 async def _try_record_trial(ip_hash: str, session_token_hash: str) -> TrialClaim:
     """Atomically reserve one of a session's guest searches, within the IP's daily cap."""
     pool = get_pool()
@@ -110,7 +116,7 @@ async def _try_record_trial(ip_hash: str, session_token_hash: str) -> TrialClaim
                 await conn.execute("DELETE FROM guest_trials WHERE created_at < now() - interval '30 days'")
                 # Lock both counters in a deterministic order. Locking only the IP
                 # lets the same session race through multiple proxy addresses.
-                for lock_key in sorted((f"guest-ip:{ip_hash}", f"guest-session:{session_token_hash}")):
+                for lock_key in sorted((_ip_lock_key(ip_hash), f"guest-session:{session_token_hash}")):
                     await conn.execute("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))", lock_key)
                 row = await conn.fetchrow(
                     f"""
@@ -171,7 +177,8 @@ async def _refund_trial(ip_hash: str, claim_id: uuid.UUID) -> None:
     try:
         async with pool.acquire() as conn:
             async with conn.transaction():
-                await conn.execute("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))", ip_hash)
+                await conn.execute("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))",
+                                   _ip_lock_key(ip_hash))
                 await conn.execute("DELETE FROM guest_trials WHERE id = $1 AND ip_hash = $2", claim_id, ip_hash)
     except Exception:
         logger.warning("guest trial refund failed")

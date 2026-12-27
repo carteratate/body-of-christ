@@ -200,7 +200,10 @@ async def test_refund_deletes_only_the_exact_claim():
     with patch("app.routes.guest_search.get_pool", return_value=pool):
         await _refund_trial("somehash", CLAIM_ID)
 
-    delete_call = conn.execute.await_args_list[1]
+    lock_call, delete_call = conn.execute.await_args_list
+    # The key `_try_record_trial` takes.
+    assert "pg_advisory_xact_lock" in lock_call.args[0]
+    assert lock_call.args[1] == "guest-ip:somehash"
     assert "WHERE id = $1 AND ip_hash = $2" in delete_call.args[0]
     assert delete_call.args[1:] == (CLAIM_ID, "somehash")
 
