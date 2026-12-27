@@ -5914,5 +5914,17 @@
   "find": "holiness.'' And",
   "replace": "holiness.' And",
   "why": "a single quotation mark opens it"
+ },
+ {
+  "passage": "0006",
+  "find": "Luke ii. 1. And it came",
+  "replace": "2:1. And it came",
+  "why": "the verse, numbered as the others are"
+ },
+ {
+  "passage": "0038",
+  "find": "objections, saying, Every valley",
+  "replace": "objections, saying, \"Every valley",
+  "why": "Opening quotation mark in the print; the transcription dropped it."
  }
 ]

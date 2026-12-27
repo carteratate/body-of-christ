@@ -84,7 +84,7 @@ class _Section:
     label: str
     paragraphs: list[str] = field(default_factory=list)
     volumes: list[int] = field(default_factory=list)
-    pages: list[str] = field(default_factory=list)
+    pages: list[str] = field(default_factory=list)   # the page each paragraph opens on
     heads: dict[str, object] = field(default_factory=dict)
     verses: list[tuple[int, int]] = field(default_factory=list)
     fragments: bool = False
@@ -135,6 +135,14 @@ def opening_word(text: str) -> str:
     return text
 
 
+def _occasion(text: str) -> str:
+    """'FIT TO BE READ AT THE COMMEMORATIONS OF THE APOSTLES.' in ordinary letters."""
+    text = text[0].upper() + text[1:].lower()
+    for name in ("God", "Apostles", "Hosannas", "Thursday", "Mystery"):
+        text = re.sub(rf"\b{name}\b", name, text, flags=re.I)
+    return text
+
+
 def tidy(text: str) -> str:
     text = _SOURCE.sub("", text)
     text = _NOTE.sub(" ", text).strip()
@@ -166,7 +174,7 @@ def sections(texts: list[dict] | None = None) -> list[_Section]:
     for volume, data in enumerate(texts, 1):
         for para in read_paragraphs(data):
             text = re.sub(r"^\(6:24\) ", "", para.text.strip())
-            pages = [f"{to_roman(volume)}.{p}" for p in [para.page]]
+            page = f"{to_roman(volume)}.{para.page}"
             if _DROPPED.match(text):
                 continue
             if _SOURCE.match(text) and out[-1].key == "sermon-12":
@@ -209,6 +217,7 @@ def sections(texts: list[dict] | None = None) -> list[_Section]:
                         moved = before.paragraphs.pop()
                         here.paragraphs.insert(0, moved)
                         here.volumes.insert(0, before.volumes.pop())
+                        here.pages.insert(0, before.pages.pop())
                         here.heads[moved] = before.heads[moved]
                 chapter = named[0][0]
                 here.verses += named
@@ -219,13 +228,15 @@ def sections(texts: list[dict] | None = None) -> list[_Section]:
             if not text:
                 continue
             text = tidy(text) if head else opening_word(tidy(text))
+            if head == 3 and _OCCASION.match(text):
+                text = _occasion(text)
             if not text or text == "* * *" and here.paragraphs[-1:] == ["* * *"]:
                 continue
             if head:
                 here.heads[text] = head
             here.paragraphs.append(text)
             here.volumes.append(volume)
-            here.pages += [p for p in pages if p not in here.pages]
+            here.pages.append(page)
     before: _Section | None = None
     for s in out:
         if s.label and not s.verses and before is not None:
@@ -235,7 +246,18 @@ def sections(texts: list[dict] | None = None) -> list[_Section]:
         span = f"Luke {span_label(s.verses)}{tail}"
         s.label = (f"{s.label}: {span}" if s.label else span) + (" (fragments)" if s.fragments else "")
         before = s
+    whole = [int(n) for s in out for n in re.findall(r"\d+", s.key) if s.key.startswith("sermon-")]
+    if whole != sorted(set(whole)) or whole[-1:] != [LAST_SERMON]:
+        raise ValueError(f"{TITLE}: the sermons are out of order: {whole}")
     return out
+
+
+def _pages(section: _Section, first: int, after: int) -> list[str]:
+    """The pages a passage's paragraphs open on, and the ones between."""
+    volume = to_roman(section.volumes[first])
+    opens = [int(p.split(".")[1]) for p, v in zip(section.pages[first:after + 1],
+             section.volumes[first:after + 1]) if v == section.volumes[first]]
+    return [f"{volume}.{n}" for n in range(min(opens), max(opens) + 1)]
 
 
 def source_key() -> str:
@@ -262,7 +284,8 @@ def build_document(texts: list[dict] | None = None) -> Document:
                 reference=piece_reference(f"{TITLE}, {section.label}", None, None, n, len(pieces)),
                 anchor=anchor, chapter_key=chapter_key, chapter_label=section.label,
                 position=len(passages), unit_label=None,
-                metadata=with_headings({"pages": section.pages}, marks))
+                metadata=with_headings({"pages": _pages(
+                    section, first, pieces[n][0] if n < len(pieces) else first)}, marks))
             passages.append(label_passage(
                 passage, texts[section.volumes[first] - 1]["metadata"]["scan_id"]))
     return Document(

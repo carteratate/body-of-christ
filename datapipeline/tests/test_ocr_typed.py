@@ -199,3 +199,17 @@ def test_a_disagreement_names_the_page_its_paragraph_opens_on():
     assert [d.page for d in disagreements(passage)] == ["12"]      # pages not recorded
     passage.paragraph_pages = ["12", "13"]
     assert [d.page for d in disagreements(passage)] == ["13"]
+
+
+def test_after_rule_keeps_the_prints_own_headings_and_not_his_contents(tmp_path):
+    path = tmp_path / "page.htm"
+    path.write_text("""<html><body>
+<p>Sermon I. Sermon II.</p>
+<hr>
+<p>SERMON I.</p>
+<p>The first words.</p>
+<p>And again <A NAME="p20"><SPAN CLASS=pb>|20</SPAN></A> he says.</p>
+<hr>
+</body></html>""", encoding="utf-8")
+    paras, _, _ = read_pearse(path, 1, "19", start_at="after-rule")
+    assert [p.text for p in paras] == ["SERMON I.", "The first words.", "And again he says."]
