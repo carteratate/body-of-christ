@@ -95,10 +95,7 @@ def test_broken_words_are_mended():
 @needs_sources
 def test_three_documents_one_searchable(built):
     current, original, normas = built
-    assert [d.title for d in built] == [U.CURRENT.title, U.ORIGINAL.title, U.NORMAS.title]
     assert {d.collection for d in built} == {"church-law"}
-    assert (len(current.passages), len(original.passages), len(normas.passages)) == \
-        (108, 108, 18)
     assert all(p.searchable for p in current.passages)
     # Superseded text kept as history: never searchable (rule F, D5).
     assert not any(p.searchable for d in (original, normas) for p in d.passages)

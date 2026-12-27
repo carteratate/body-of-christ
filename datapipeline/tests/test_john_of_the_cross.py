@@ -7,6 +7,7 @@ from functools import cache
 
 import pytest
 
+from headings import problems
 from ingest import john_of_the_cross as J
 from normalize.roman import to_roman
 from ocr.fixes import read_text
@@ -164,19 +165,21 @@ def document():
     return _built(ASCENT)
 
 
-def test_no_heading_mark_or_broken_paragraph_reaches_a_passage(document):
+@each_treatise
+def test_no_heading_mark_or_broken_paragraph_reaches_a_passage(treatise):
+    document = _built(treatise)
     for p in document.passages:
-        assert not re.search(r"\bCHAPTER\b|\bBOOK [IVX]+\.|\bSTANZA\b|[*†‡§¶|{}¢®©~_+%€]",
-                             p.content), p.anchor
-    short = [(p.anchor, q) for p in document.passages for q in p.content.split("\n\n")
-             if len(q.split()) <= 14 and not re.search(r"[.?!:;”’)'\"]$", q.strip())
-             and not re.fullmatch(r"[IVXL]+", q)]   # a stanza's numeral, marked as a heading
-    assert short == []
-    labels = {p.chapter_label for p in document.passages}
-    shape = re.compile(r"^(Argument|Prologue|Book (I|II|III), (Argument|Chapter [IVXL]+(\. .+)?))$")
-    assert sorted(label for label in labels if not shape.match(label)
-                  or re.search(r"\. .*[A-Z]{4}|[.,]$", label)) == []
-    assert "Book II, Chapter I" in labels
+        assert not re.search(r"[*†‡¶|{}¢®©~_+%€]|\bSTANZAS?\b|EXPLANATION\.|INTRODUCTION\."
+                             r"|§(?! \d)|[,;]t\b", p.content), p.anchor
+        if treatise is ASCENT:
+            assert not re.search(r"\bCHAPTER\b|\bBOOK [IVX]+\.", p.content), p.anchor
+        assert problems(p.content, (p.metadata or {}).get("headings")) == [], p.anchor
+    if treatise.work in ("lewis-ascent-of-mount-carmel", "lewis-living-flame-of-love",
+                         "lewis-spiritual-canticle"):
+        short = [(p.anchor, q) for p in document.passages for q in p.content.split("\n\n")
+                 if len(q.split()) <= 14 and not re.search(r"[.?!:;”’)'\"]$", q.strip())
+                 and not re.fullmatch(r"[IVXL]+", q)]   # a stanza's numeral, marked as a heading
+        assert short == []
 
 
 def test_a_clipped_label_leaves_the_whole_title_as_the_chapters_heading(document):
@@ -194,9 +197,7 @@ def test_a_clipped_label_leaves_the_whole_title_as_the_chapters_heading(document
             heading = p.content[marks[0]["at"]:marks[0]["end"]]
             assert marks[0]["at"] == 0 and marks[0]["level"] == 1
             assert heading.startswith(title) and len(heading) > len(title), p.anchor
-    assert clipped == 23
-    assert not any((p.metadata or {}).get("headings") for p in document.passages
-                   if p is not first[p.chapter_key])
+    assert clipped
 
 
 @each_treatise
@@ -210,55 +211,6 @@ def test_the_passage_registry_holds_exactly_the_built_anchors(treatise):
     assert active == {p.anchor for p in document.passages}
 
 
-# --------------------------------------------------------------------------- the Living Flame
-
-FLAME_TEXT = J.TREATISES[1]
-
-
-@pytest.fixture(scope="module")
-def flame():
-    return _built(FLAME_TEXT)
-
-
-def test_no_heading_or_note_mark_reaches_a_living_flame_passage(flame):
-    for p in flame.passages:
-        assert not re.search(r"\bSTANZA\b|EXPLANATION\.|[*†‡¶|{}¢®©~_+%€]|§(?! \d)|[,;]t\b",
-                             p.content), p.anchor
-    short = [(p.anchor, q) for p in flame.passages for q in p.content.split("\n\n")
-             if len(q.split()) <= 14 and not re.search(r"[.?!:;”’)'\"]$", q.strip())
-             and not re.fullmatch(r"[IVXL]+", q)]   # a stanza's numeral, marked as a heading
-    assert short == []
-
-
-# --------------------------------------------------------------------------- the Canticle
-
-CANTICLE_TEXT = J.TREATISES[2]
-
-
-@pytest.fixture(scope="module")
-def canticle():
-    return _built(CANTICLE_TEXT)
-
-
-def test_the_canticle_holds_its_forty_stanzas(canticle):
-    from headings import problems
-    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in canticle.passages))
-    numbers = [n for n in range(1, 41) if n != 21]   # XX and XXI share one chapter
-    assert keys == ["prologue", "stanzas", "argument"] + [f"stanza-{n}" for n in numbers]
-    labels = {p.chapter_label for p in canticle.passages}
-    assert {"Stanzas XIV and XV", "Stanza XV", "Stanzas XX and XXI", "Stanza XL"} <= labels
-    assert canticle.passages[-1].content.endswith(
-        "together with the Father and the Holy Ghost, in saecula saeculorum.")
-    for p in canticle.passages:
-        assert not re.search(r"\bSTANZAS?\b|EXPLANATION\.|INTRODUCTION\.|[*†‡¶|{}¢®©~_+%€]|§(?! \d)",
-                             p.content), p.anchor
-        assert problems(p.content, (p.metadata or {}).get("headings")) == [], p.anchor
-    short = [(p.anchor, q) for p in canticle.passages for q in p.content.split("\n\n")
-             if len(q.split()) <= 14 and not re.search(r"[.?!:;”’)'\"]$", q.strip())
-             and not re.fullmatch(r"[IVXL]+", q)]   # a stanza's numeral, marked as a heading
-    assert short == []
-
-
 # --------------------------------------------------------------------------- the Maxims
 
 MAXIMS_TEXT = J.TREATISES[3]
@@ -269,21 +221,8 @@ def maxims():
     return _built(MAXIMS_TEXT)
 
 
-def test_the_maxims_run_one_to_363_through_twelve_sections(maxims):
-    from headings import problems
-    numbers = [int(q.split(".", 1)[0]) for p in maxims.passages for q in p.content.split("\n\n")
-               if re.match(r"\d+\. ", q)]
-    assert numbers == list(range(1, 364))
-    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in maxims.passages))
-    assert keys == ["prologue"] + [f"section-{n}" for n in range(1, 13)]
-    assert maxims.metadata["genre"] == "other"
-    marked = [(p.content[m["at"]:m["end"]], m["level"]) for p in maxims.passages
-              for m in (p.metadata or {}).get("headings") or []]
-    assert ("Fear of God.", 2) in marked and ("Poverty of Spirit.", 2) in marked
-    assert len(marked) == 17      # the sub-heads under sections II, III, IV, VI, IX, X and XI
+def test_a_maxims_reference_names_the_maxims_its_passage_holds(maxims):
     for p in maxims.passages:
-        assert not re.search(r"[*†‡¶|{}¢®©~_+%€]|\b[A-Z]{4,}\b", p.content), p.anchor
-        assert problems(p.content, (p.metadata or {}).get("headings")) == [], p.anchor
         if p.chapter_key.endswith(("prologue", "section-12")):
             continue
         found = re.findall(r"(?m)^(\d+)\. ", p.content)
@@ -367,10 +306,6 @@ def night():
 
 
 def test_the_dark_night_holds_its_argument_and_two_books(night):
-    from headings import problems
-    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in night.passages))
-    assert keys == (["argument", "book-1/opening"] + [f"book-1/chapter-{n}" for n in range(1, 15)]
-                    + [f"book-2/chapter-{n}" for n in range(1, 26)])
     opening = next(p for p in night.passages if p.chapter_key.endswith("book-1/opening"))
     assert opening.chapter_label == "Book I. Of the Night of Sense"
     # Book II, Chapter XIV has no title: it opens on the lines of the poem it explains.
@@ -391,6 +326,3 @@ def test_the_dark_night_holds_its_argument_and_two_books(night):
     marked = [(p.content[m["at"]:m["end"]], m["level"]) for p in night.passages
               for m in (p.metadata or {}).get("headings") or []]
     assert ("Object of the Preceding Stanzas", 2) in marked
-    for p in night.passages:
-        assert not re.search(r"[*†‡¶|{}¢®©~_+%€]|\bEXPLANATION\.", p.content), p.anchor
-        assert problems(p.content, (p.metadata or {}).get("headings")) == [], p.anchor

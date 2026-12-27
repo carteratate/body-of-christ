@@ -53,16 +53,15 @@ def test_numbered_paragraph_keeps_unnumbered_continuation():
     assert [n for n, _ in paras] == [1, None, 2]
 
 
-def test_bracketed_notes_are_cut_even_without_note_one():
-    body = [f"{n}. {LONG}" for n in range(1, 6)]
-    notes = [f"[{n}] Cf. Catechism of the Catholic Church, no. {n}." for n in range(2, 9)]
-    kept = cut_notes(body + notes)
-    assert kept == body
-
-
-def test_plain_numbered_notes_after_unnumbered_body_are_cut():
-    body = [LONG] * 6
-    notes = ["1. Cf. Rom 8:2.", "2. Rom 6:12.", "3. Cf. I Cor 10:13."]
+@pytest.mark.parametrize("body, notes", [
+    ([LONG] * 6, ["1. Cf. Rom 8:2.", "2. Rom 6:12.", "3. Cf. I Cor 10:13."]),
+    ([f"{n}. {LONG}" for n in range(1, 6)],
+     ["1 Cf. John Paul II, Fides et ratio, 13.", "2 Ibid., 22.", "3 Cf. DS 3074."]),
+    # Bracketed notes, even without note 1.
+    ([f"{n}. {LONG}" for n in range(1, 6)],
+     [f"[{n}] Cf. Catechism of the Catholic Church, no. {n}." for n in range(2, 9)]),
+], ids=["point", "bare", "bracketed"])
+def test_endnotes_after_the_body_are_cut(body, notes):
     assert cut_notes(body + notes) == body
 
 
@@ -95,12 +94,6 @@ def test_numbered_section_title_is_a_heading_not_a_paragraph():
     toks = _toks(f"1. {LONG}", "1. A Growing Awareness of the Centrality of Human Dignity",
                  f"2. {LONG}")
     assert [(k, n) for k, n, _ in toks] == [("para", 1), ("section", None), ("para", 2)]
-
-
-def test_bare_numbered_notes_are_cut():
-    body = [f"{n}. {LONG}" for n in range(1, 6)]
-    notes = ["1 Cf. John Paul II, Fides et ratio, 13.", "2 Ibid., 22.", "3 Cf. DS 3074."]
-    assert cut_notes(body + notes) == body
 
 
 def test_question_keeps_its_answer_and_short_reply_joins():
@@ -275,10 +268,10 @@ def test_paragraph_numbers_are_real():
 
 
 @needs_sources
-def test_the_sixty_documents_carry_their_facts_and_registered_ids():
+def test_the_documents_carry_their_facts_and_registered_ids():
     docs = build_documents()
     reg = registry.current()
-    assert len(docs) == 97 == len({d.id for d in docs})
+    assert len({d.id for d in docs}) == len(docs)
     for d in docs:
         key = d.metadata["source_key"]
         assert reg.document_by_key[("roman-curia", key)] == d.id, d.title

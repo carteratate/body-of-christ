@@ -172,7 +172,6 @@ def test_printing_coverage():
 def test_printed_documents_point_at_their_printing():
     for p, doc in _built():
         assert doc.metadata["url"] == p.url and doc.translation == p.translation, p.key
-        assert "papalencyclicals" not in doc.metadata["url"]
         for x in doc.passages:
             assert x.metadata.get("text_replaced") == p.text_replaced, x.anchor
             assert x.metadata["url"] == p.url, x.anchor

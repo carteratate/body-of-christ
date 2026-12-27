@@ -118,6 +118,7 @@ def test_unvectorised_rows_are_reported_not_written():
     exist in Postgres with no vector. They need an embed run, not a payload write."""
     report = build_report("encyclicals", {}, [_row("no-vector")])
     assert report.unvectorised == ["no-vector"]
+    assert report.in_sync == 0
     assert report.diffs == []
 
 
@@ -171,12 +172,6 @@ def test_blank_payload_and_blank_source_is_not_reported():
 # ---------------------------------------------------------------------------
 # Report arithmetic — mutation testing showed these were entirely uncovered.
 # ---------------------------------------------------------------------------
-
-def test_unvectorised_rows_are_not_counted_as_in_sync():
-    report = build_report("encyclicals", {}, [_row("a"), _row("b")])
-    assert report.in_sync == 0
-    assert len(report.unvectorised) == 2
-
 
 def test_header_counts_report_the_side_they_name():
     """qdrant_points counts payloads, postgres_rows counts rows — not swapped."""

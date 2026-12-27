@@ -28,14 +28,6 @@ def test_shared_chunks_identified():
     assert shared_id in report.shared
 
 
-def test_unique_chunks_attributed():
-    r1 = _make_result("s2_5_haiku", ["00000000-0000-0000-0000-000000000001"])
-    r2 = _make_result("s4_haiku",   ["00000000-0000-0000-0000-000000000002"])
-    report = compute_overlap([r1, r2])
-    assert "00000000-0000-0000-0000-000000000001" in report.unique
-    assert "s2_5_haiku" in report.unique["00000000-0000-0000-0000-000000000001"]
-
-
 def test_empty_results_returns_empty_report():
     report = compute_overlap([])
     assert report.shared == []
@@ -54,4 +46,4 @@ def test_partial_overlap():
     assert shared_id not in report.shared
     assert shared_id not in report.unique
     # only_id appears in 1 of 3 → unique
-    assert only_id in report.unique
+    assert report.unique[only_id] == ["s2_5_haiku"]

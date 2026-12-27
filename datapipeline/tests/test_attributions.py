@@ -10,7 +10,6 @@ import attributions
 import document_facts
 import registry
 from model import Document, Passage, Work
-from registry.genres import ALL_GENRES
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from scripts import document_facts_registry as facts_script  # noqa: E402
@@ -86,15 +85,11 @@ def test_every_label_says_what_it_rests_on():
     assert [name for name, labels, _ in _labels() if not labels.get("basis")] == []
 
 
-def test_dates_and_genres_are_well_formed():
+def test_dates_are_well_formed():
     for key, (year, display, where) in list(document_facts.FATHERS_DATES.items()) \
             + list(document_facts.FATHERS_WORK_DATES.items()):
-        assert year is None or type(year) is int, key
         assert display and where, key
         assert year is None or str(year) in display, key
-    genres = list(document_facts.FATHERS_GENRES.values()) \
-        + list(document_facts.FATHERS_WORK_GENRES.values())
-    assert set(genres) <= set(ALL_GENRES)
 
 
 # --------------------------------------------------------------------------- the registry

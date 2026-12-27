@@ -2,11 +2,13 @@
 generates, and the `roles.rejected_voice` check, on made-up documents. The check on the
 real build is in tests/source_checks/test_rejected_voice_sources.py."""
 import re
+from collections import Counter
 
 import pytest
 
 import registry
 from checks import content
+from ingest import npnf202, npnf203, npnf204, npnf205, npnf206, npnf209
 from model import Document, Passage
 from registry import rejected_voice as rv
 from scripts import rejected_voice_rows as rows_script
@@ -69,6 +71,47 @@ def test_each_range_ends_on_rows_that_carry_the_role(ranges, shipped):
             row = shipped.row_by_anchor.get((r.document_id, anchor))
             assert row is not None and row["status"] == "active", anchor
             assert row.get("voice") == r.voice, anchor
+
+
+def _npnf204(ranges):
+    # The documents Athanasius quotes to refute, each at the chapter the build cuts for it.
+    return ({(r.first_anchor, r.label) for r in ranges},
+            {(f"{div}/part-{doc.first}", doc.rejected)
+             for div, docs in npnf204.DOCUMENTS.items() for doc in docs if doc.rejected})
+
+
+def _npnf202(ranges):
+    # A rejected range has a label of its own; a condemned one is named by its document.
+    voiced = [q for q in npnf202.QUOTES if q.voice]
+    return ((Counter(r.voice for r in ranges),
+             Counter(r.label for r in ranges if r.voice == "condemned")),
+            (Counter(q.voice for q in voiced),
+             Counter(q.title for q in voiced if q.voice == "condemned")))
+
+
+def _npnf203(ranges):
+    return (Counter((r.label, r.voice) for r in ranges),
+            Counter((q.title, q.voice) for q in npnf203.QUOTES if q.voice))
+
+
+def _labels(adapter):
+    # As sets: a quotation the build cuts in two has a range for each piece.
+    return lambda ranges: ({r.label for r in ranges},
+                           {q.rejected for q in adapter.QUOTES if q.rejected})
+
+
+@pytest.mark.parametrize("volume, compared", [
+    ("npnf202", _npnf202), ("npnf203", _npnf203), ("npnf204", _npnf204),
+    ("npnf205", _labels(npnf205)), ("npnf206", _labels(npnf206)), ("npnf209", _labels(npnf209)),
+])
+def test_every_refuted_or_condemned_quotation_has_its_range(volume, compared, ranges, shipped):
+    """A quotation the volume's adapter marks as refuted or condemned is a range of
+    `registry/rejected_voice_ranges.json`, and no other range names the volume's documents:
+    `roles.rejected_voice` checks only from the ranges to the build."""
+    ids = {w["document_id"] for w in shipped.works
+           if (w["source_key"] or "").startswith(f"church-fathers/{volume}.xml#")}
+    listed, marked = compared([r for r in ranges if r.document_id in ids])
+    assert marked and listed == marked
 
 
 # --------------------------------------------------------------------------- ranges
@@ -178,11 +221,11 @@ def _row(anchor, **extra):
 def test_generator_sets_role_and_label_and_counts_changes():
     rows = [_row("x/1"), _row("x/2", voice="rejected", note="A note."), _row("x/3"),
             _row("x/4", voice="rejected", unit_label="L2")]
-    wanted = {(DOC, "x/1"): (rv.VOICE, "L1"), (DOC, "x/2"): (rv.VOICE, "L2"),
+    wanted = {(DOC, "x/1"): ("condemned", "L1"), (DOC, "x/2"): (rv.VOICE, "L2"),
               (DOC, "x/4"): (rv.VOICE, "L2")}
     out, changed = rows_script.updated_rows(rows, wanted, {DOC})
     assert changed == 2
-    assert out[0] == _row("x/1", voice="rejected", unit_label="L1")
+    assert out[0] == _row("x/1", voice="condemned", unit_label="L1")
     assert out[1] == _row("x/2", voice="rejected", note="A note.", unit_label="L2")
     assert out[2] == _row("x/3")
 
@@ -192,6 +235,8 @@ def test_generator_refuses_a_missing_row_and_a_stray_role():
         rows_script.updated_rows([_row("x/1")], {(DOC, "x/2"): (rv.VOICE, "L")}, {DOC})
     with pytest.raises(ValueError, match="outside every range"):
         rows_script.updated_rows([_row("x/1", voice="rejected")], {}, {DOC})
+    with pytest.raises(ValueError, match="outside every range"):
+        rows_script.updated_rows([_row("x/1", voice="condemned")], {}, {DOC})
     out, changed = rows_script.updated_rows([_row("x/1", voice="rejected")], {}, {"other"})
     assert changed == 0
 
@@ -217,15 +262,3 @@ def test_a_range_may_carry_the_condemned_voice():
     assert rv.validate([rv.Range("church-fathers", DOC, "A", "a", "b", "L", "B", "heretic")],
                        [{"document_id": DOC, "collection": "church-fathers"}]) == [
         "A a: voice 'heretic'"]
-
-
-def test_generator_writes_each_ranges_voice():
-    rows = [_row("h/1"), _row("h/2")]
-    wanted = {(DOC, "h/1"): ("condemned", "Letter of Arius"), 
-              (DOC, "h/2"): (rv.VOICE, "Objection 1")}
-    out, changed = rows_script.updated_rows(rows, wanted, {DOC})
-    assert changed == 2
-    assert out[0] == _row("h/1", voice="condemned", unit_label="Letter of Arius")
-    assert out[1] == _row("h/2", voice="rejected", unit_label="Objection 1")
-    with pytest.raises(ValueError, match="outside every range"):
-        rows_script.updated_rows([_row("h/1", voice="condemned")], {}, {DOC})

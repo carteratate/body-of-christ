@@ -34,7 +34,6 @@ def test_the_catechism_lists_its_published_documents():
     published = {w["document_id"] for w in works
                  if w["collection"] == "catechism" and w["status"] == "active"}
     assert constants.DOCUMENTS_BY_COLLECTION == {"catechism": published}
-    assert published == {CCC, COMPENDIUM, ROMAN}
 
 
 # --- The plan -----------------------------------------------------------------------
@@ -100,8 +99,6 @@ def test_an_unknown_work_is_a_422_with_its_code(route, path, extra):
     assert response.status_code == 422
     assert response.json()["detail"]["code"] == "invalid_document"
 
-
-# --- Retrieval: the filters each path sends -----------------------------------------
 
 # --- Against a real database and an in-memory Qdrant ------------------------------
 

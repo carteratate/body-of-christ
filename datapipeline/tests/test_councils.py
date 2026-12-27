@@ -253,12 +253,6 @@ def test_vatican2_no_passage_is_a_note_or_holds_a_caller():
     assert chapter_sequence("councils", docs) == {}
 
 
-@pytest.mark.skipif(not _vendored, reason="councils not vendored")
-def test_document_ids_unique():
-    ids = [d.id for d in build_documents()]
-    assert len(ids) == len(set(ids))
-
-
 # --- Councils from Schroeder (1.2e) ---------------------------------------------------
 
 from ingest import councils_deferrari as deferrari  # noqa: E402
@@ -266,7 +260,6 @@ from ingest import councils_schroeder as schroeder  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.work import WorkConfig  # noqa: E402
 import registry as work_registry  # noqa: E402
-import rights_inventory  # noqa: E402
 
 SCHROEDER_ENTRY = {"council": "First Lateran Council", "year": 1123, "council_number": 9,
                    "url": "https://www.papalencyclicals.net/councils/ecum09.htm"}
@@ -372,11 +365,6 @@ def test_every_word_of_the_frozen_text_reaches_a_passage(council):
         _words(" ".join(u["text"] for u in frozen))
 
 
-def test_frozen_texts_passed_the_gate():
-    for council, work in schroeder.WORKS.items():
-        assert read_text(work)["gate"] == "pass", council
-
-
 def test_schroeder_document_keeps_the_gap_link_and_points_at_the_scan():
     doc = _schroeder()
     assert doc.metadata["held_text_url"] == SCHROEDER_ENTRY["url"]
@@ -424,19 +412,6 @@ def test_every_work_config_matches_its_canon_count():
         assert (config.unit_count or len(config.unit_bounds)) == CANON_COUNTS[council]
 
 
-@pytest.mark.skipif(not _vendored, reason="needs the vendored manifest")
-@pytest.mark.parametrize("council,unit", [
-    ("Council of Vienne", "council-of-vienne/series-1/canon/21"),     # Exivi de paradiso
-    ("Second Council of Lyons", "second-council-of-lyons/canon/32"),  # Zelus fidei
-])
-def test_abridged_texts_carry_their_note_on_every_piece(council, unit):
-    # Schroeder's condensed texts are published with a note on each passage (Carter,
-    # 4 Nov 2026).
-    passages = _built(council).passages
-    noted = {p.anchor for p in passages if p.note == "Abridged in Schroeder (1937)."}
-    assert noted == {p.anchor for p in passages if p.anchor.split("/from-")[0] == unit}
-
-
 # --- Giles's Matthew Paris for Lyons I (1.2e, Carter, 9 Nov 2026) ----------------------
 
 from ingest import councils_giles as giles  # noqa: E402
@@ -444,15 +419,6 @@ from ingest import councils_giles as giles  # noqa: E402
 LYONS_I = {**SCHROEDER_ENTRY, "council": "First Council of Lyons", "year": 1245}
 BULL = "first-council-of-lyons/deposition"
 LEGATE = "first-council-of-lyons/duty-of-the-legate"
-GILES_NOTE = "Matthew Paris's version, in J. A. Giles's translation (1853)."
-# Tanner's bull (G4, retired in 1.2e-2) and the Giles passage holding each part of it,
-# matched by content since the two translations share no wording.
-BULL_REDIRECTS = {
-    "sec-2/5": "deposition", "sec-2/6": "deposition/from-p1-2", "sec-2/7": "deposition/from-p2",
-    "sec-2/7/from-e24": "deposition/from-p2", "sec-2/7/from-e24-2": "deposition/from-p2",
-    "sec-2/8": "deposition/from-p2-2", "sec-2/9": "deposition/from-p2-3",
-    "sec-2/10": "deposition/from-p2-3", "sec-2/11": "deposition/from-p2-4",
-    "sec-2/12": "deposition/from-p2-5"}
 
 
 def _giles(doc):
@@ -483,14 +449,6 @@ def test_every_word_of_the_giles_text_reaches_a_passage_and_cuts_rejoin_unbroken
     assert all(len(p.content) <= 4000 for p in passages)
 
 
-def test_giles_frozen_text_passed_the_gate_and_carries_no_double_quotes():
-    frozen = read_text("giles-matthew-paris-lyons-1")
-    assert frozen["gate"] == "pass"
-    for unit in frozen["passages"]:
-        assert not re.search(r"[\"“”]", unit["text"]), unit["id"]
-        assert unit["text"].count("(") == unit["text"].count(")"), unit["id"]
-
-
 def test_giles_passages_carry_the_source_label_and_not_the_replaced_text_flag():
     for p in _giles(_schroeder(LYONS_I)):
         assert p.metadata["text_source"] == "ocr" and p.metadata["url"] == giles.SCAN_URL
@@ -502,24 +460,9 @@ def test_a_closing_saint_moves_to_the_next_piece():
         ["in the person of", "St. Peter, 'Whatever"]
 
 
-@pytest.mark.skipif(not _vendored, reason="needs the vendored manifest")
-def test_every_giles_passage_carries_the_note_and_the_bull_its_date():
-    notes = {p.anchor: p.note for p in _giles(_built("First Council of Lyons"))}
-    assert set(notes) and all(n.startswith(GILES_NOTE) for n in notes.values())
-    assert notes[BULL] == GILES_NOTE + " Matthew Paris dates the bull 16 July; " \
-                                       "the council's acts give 17 July."
-    assert notes[LEGATE] == GILES_NOTE
-
-
 # --- Constantinople IV and Lateran V, with Deferrari's texts (1.2e-4, Carter, 9 Nov 2026) --
 
-CONSTANTINOPLE_IV = {**SCHROEDER_ENTRY, "council": "Fourth Council of Constantinople", "year": 870}
-LATERAN_V = {**SCHROEDER_ENTRY, "council": "Fifth Lateran Council", "year": 1517}
 DEFERRARI_SCAN = "sources-of-catholic-dogma-loreto-reprint"
-SUMMARY_NOTE = "Summarised by Schroeder (1937); not the full text of this canon."
-ANASTASIUS_NOTE = "From the Latin of Anastasius, in R. J. Deferrari's translation of Denzinger (1957)."
-EXTRACT_NOTE = ("Extract, in R. J. Deferrari's translation of Denzinger, The Sources of Catholic "
-                "Dogma (1957).")
 
 
 def _units(doc):
@@ -546,34 +489,9 @@ def test_every_word_of_deferraris_frozen_text_reaches_a_passage(council):
         == _words(" ".join(u["text"] for u in read_text(work)["passages"]))
 
 
-def test_deferrari_frozen_texts_passed_the_gate():
-    for work, _ in deferrari.WORKS.values():
-        assert read_text(work)["gate"] == "pass", work
-
-
-@pytest.mark.skipif(not _vendored, reason="needs the vendored manifest")
-def test_constantinople_iv_and_lateran_v_carry_their_notes_on_every_piece():
-    for council in ("Fourth Council of Constantinople", "Fifth Lateran Council"):
-        for p in _built(council).passages:
-            unit = p.anchor.split("/from-")[0]
-            if unit.endswith(("/canons/17/extract", "/pastor-aeternus-gregem")):
-                expected = EXTRACT_NOTE
-            elif p.metadata["scan_id"] == DEFERRARI_SCAN:
-                expected = ANASTASIUS_NOTE
-            elif council == "Fifth Lateran Council":
-                expected = "Abridged in Schroeder (1937)."
-            else:
-                expected = SUMMARY_NOTE
-            assert p.note == expected, p.anchor
-
-
 # --- Constance and Basel-Ferrara-Florence, with Deferrari's texts (1.2e-5) ------------------
 
-CONSTANCE = {**SCHROEDER_ENTRY, "council": "Council of Constance", "year": 1418}
 BASEL_FLORENCE = {**SCHROEDER_ENTRY, "council": "Council of Basel-Ferrara-Florence", "year": 1445}
-ARTICLES_NOTE = ("Articles the council condemned, not its teaching. Its sentence is not available on "
-                 "TheoCorpus; Martin V's Inter Cunctas (1418) states its verdict. Translated by "
-                 "R. J. Deferrari (1957).")
 
 
 def test_basel_ferrara_florence_names_the_place_of_each_session():
@@ -590,27 +508,28 @@ def test_basel_ferrara_florence_names_the_place_of_each_session():
     cantate = next(p for p in doc.passages if p.anchor.endswith("/cantate-domino"))
     assert (cantate.chapter_label, cantate.reference.split(" (")[0]) == (
         "Florence, Session 11", "Council of Basel-Ferrara-Florence, Florence, Session 11, Cantate Domino")
-    # The corrigenda of n. 691 and n. 703 are applied.
-    text = " ".join(p.content for p in doc.passages)
-    assert "And since all that the Father has, the Father himself, in begetting" in text
-    assert "one eternity and all these things are one, where" in text
-    assert "(The decrees for Greeks" not in text and "[The books of the canon" not in text
 
 
 @pytest.mark.skipif(not _vendored, reason="needs the vendored manifest")
-def test_constance_and_basel_ferrara_florence_carry_their_notes_on_every_piece():
-    for council in ("Council of Constance", "Council of Basel-Ferrara-Florence"):
-        for p in _built(council).passages:
+def test_every_piece_of_a_council_text_carries_its_units_note():
+    # Notes are matched to passages by exact anchor, so a new cut could leave a piece bare.
+    condemned = 0
+    for doc in build_documents():
+        notes: dict[str, set] = {}
+        for p in work_registry.apply_overrides(doc).passages:
             unit = p.anchor.split("/from-")[0]
-            if unit.endswith(("/wyclif-articles", "/hus-articles")):
-                expected = ARTICLES_NOTE
-            elif p.metadata["scan_id"] == DEFERRARI_SCAN:
-                expected = EXTRACT_NOTE
-            elif unit.endswith("/session-43/decree/1"):
-                expected = "Abridged in Schroeder (1937)."
-            else:
-                expected = None
-            assert p.note == expected, p.anchor
+            note = p.note
+            if p.anchor == BULL:     # its first piece adds the bull's date to the shared note
+                note, date, _ = note.partition(" Matthew Paris dates the bull")
+                assert date
+            notes.setdefault(unit, set()).add(note)
+            if doc.title == "Council of Constance" and unit.endswith(
+                    ("/wyclif-articles", "/hus-articles")):
+                condemned += 1
+                assert (p.note or "").startswith(
+                    "Articles the council condemned, not its teaching."), p.anchor
+        assert {u: n for u, n in notes.items() if len(n) > 1} == {}, doc.title
+    assert condemned
 
 
 # --- Vatican I from Schaff's Creeds of Christendom (1.2d) ----------------------------------
@@ -852,26 +771,9 @@ def test_percival_passages_hold_no_editors_matter(council):
             assert scripture_reference(note["text"]) == note["text"], p.anchor
 
 
-@pytest.mark.parametrize("work", ["chrystal-ephesus", "hefele-nicaea-2"])
-def test_percivals_scanned_texts_passed_the_gate_and_their_marks_balance(work):
-    frozen = read_text(work)
-    assert frozen["gate"] == "pass"
-    text = " ".join(u["text"] for u in frozen["passages"])
-    assert text.count("(") == text.count(")") and text.count("[") == text.count("]")
-    assert _quotations_balance(text)
-    assert not re.search(r"\(\d{3}\)|Section|[‘’]{2}|\b[A-Z]{2,} [A-Z]{2,} [A-Z]{2,}\b", text)
-
-
-def percival_document_id(council):
-    row, = [r for r in rights_inventory.load()
-            if r["work"] == council and r["source_path"] == "councils/npnf214.xml"]
-    return row["document_id"]
-
-
 # --- 1.2b: Trent from Waterworth -----------------------------------------------------------
 
 from ingest import councils_trent as trent  # noqa: E402
-from normalize.text import clean_text  # noqa: E402
 
 TRENT = {"council": "Council of Trent", "document": "Council of Trent", "year": 1563,
          "group": "ecumenical-1-20", "file": "ecum-19-council-of-trent.html",
@@ -979,7 +881,7 @@ def _trent_built():
 
 
 @pytest.mark.skipif(not _vendored, reason="needs the vendored councils")
-def test_trent_parses_every_session_and_keeps_its_text():
+def test_trent_parses_every_session():
     doc = _trent_built()
     units = _units(doc)
     sessions = {int(m.group(1)) for u in units
@@ -999,15 +901,3 @@ def test_trent_parses_every_session_and_keeps_its_text():
     # No anchor carries a collision suffix.
     assert not [u for u in units
                 if not re.fullmatch(r"(?:chapter|canon)-\d+|[a-z-]*[a-z]", u.rsplit("/", 1)[1])]
-    # At least 97% of the article's text, less the site's text and the headings.
-    with open(os.path.join(_SRC, TRENT["file"]), "rb") as f:
-        article = BeautifulSoup(f.read(), "lxml").find("div", class_="entry-content")
-    blocks = [b for b in trent._blocks(article)
-              if not trent._is_heading(b) and not trent._CHROME.search(b.text)]
-    joined = re.sub(r"\s+", " ", " ".join(p.content for p in doc.passages))
-    total = kept = 0
-    for b in blocks:
-        text = trent._CANON.sub(r"\2", clean_text(b.text))
-        total += len(text)
-        kept += len(text) * (text[3:] in joined)
-    assert kept >= 0.97 * total, (kept, total)

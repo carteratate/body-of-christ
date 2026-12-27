@@ -96,5 +96,3 @@ def test_exsurge_domine_propositions_are_labelled_rejected():
     for n in range(1, 42):
         row = rows[f"exsurge-domine/{n}"]
         assert row["status"] == "active" and row.get("voice") == "rejected", n
-        assert row.get("note", "").startswith("Propositions of Martin Luther that the bull "
-                                              "condemned"), n

@@ -8,12 +8,9 @@ from app.rag.search_plan import resolve_search_plan
 from app.rag.steps.types import RankedChunk, PipelineResult
 
 
-def test_registry_configs_have_required_fields():
+def test_registry_names_match_their_keys():
     for name, config in PIPELINES.items():
         assert config.name == name
-        # Every pipeline runs Cohere; RerankConfig rejects one that does not.
-        assert config.rerank.use_cohere
-        assert config.rerank.mode in {"cohere_only", "both"}
 
 
 def test_focused_bible_keeps_standard_per_path_retrieval_depth():

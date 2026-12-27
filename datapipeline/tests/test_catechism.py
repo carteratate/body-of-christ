@@ -4,6 +4,8 @@ All tests are self-contained — no filesystem or database access.
 """
 import os
 
+import pytest
+
 from ingest.catechism import (
     chunk_nodes,
     extract_node_text,
@@ -102,34 +104,17 @@ def test_extract_text_skips_empty_paragraphs():
 # 2. is_section_header
 # ---------------------------------------------------------------------------
 
-def test_is_section_header_true_for_short_no_ref_ccc_no_indent():
-    assert is_section_header(_make_para("Article 1")) is True
-
-
-def test_is_section_header_false_when_has_ref_ccc():
-    assert is_section_header(_make_para("Some text", ref_ccc=100)) is False
-
-
-def test_is_section_header_false_when_indented():
-    assert is_section_header(_make_para("Short text", indent=True)) is False
-
-
-def test_is_section_header_false_when_text_ge_120_chars():
-    assert is_section_header(_make_para("x" * 120)) is False
-
-
-def test_is_section_header_true_at_119_chars():
-    assert is_section_header(_make_para("x" * 119)) is True
-
-
-def test_is_section_header_false_when_empty_text():
-    assert is_section_header(_make_para("")) is False
-
-
-def test_is_section_header_false_for_sentence_continuation():
-    assert is_section_header(
-        _make_para("and St. Ambrose says about this conversion:")
-    ) is False
+@pytest.mark.parametrize("para, expected", [
+    (_make_para("Article 1"), True),
+    (_make_para("Some text", ref_ccc=100), False),
+    (_make_para("Short text", indent=True), False),
+    (_make_para("x" * 119), True),
+    (_make_para("x" * 120), False),
+    (_make_para(""), False),
+    (_make_para("and St. Ambrose says about this conversion:"), False),
+])
+def test_is_section_header(para, expected):
+    assert is_section_header(para) is expected
 
 
 # ---------------------------------------------------------------------------
@@ -338,8 +323,7 @@ def test_tier3_in_brief_section_flagged():
         _make_para("y" * 2100),
     )
     result = chunk_nodes([node], ["toc-200"])
-    brief_chunks = [c for c in result if c[1]["is_in_brief"]]
-    assert len(brief_chunks) >= 1
+    assert [meta["is_in_brief"] for _, meta in result] == [False, True]
 
 
 def test_tier3_non_large_node_not_split():
@@ -384,8 +368,6 @@ def test_make_ref_non_contiguous():
 # ---------------------------------------------------------------------------
 
 import json  # noqa: E402
-
-import pytest  # noqa: E402
 
 from ingest import catechism as _catechism, catechism_us as _cu  # noqa: E402
 from ingest.ccc_us import drop_repeated_structure, parse_page, resolve  # noqa: E402
@@ -646,12 +628,6 @@ def test_a_heading_glued_to_its_paragraph_line_is_left_out_of_the_old_text(tmp_p
     assert '§1 He made all things.\n\nGod creates "out of nothing"\n\n§2 Second.' in build.document.passages[0].content
 
 
-def test_ccc_2267_declares_its_replaced_text(us_build):
-    assert _passage_with(us_build, 2267).metadata["text_replaced"] == "2018 revision of CCC 2267"
-    assert all("text_replaced" not in p.metadata for p in us_build.document.passages
-               if 2267 not in p.metadata["ccc_paragraphs"])
-
-
 def test_a_heading_only_section_carries_into_the_next_passage():
     # A large node whose last section is a bare heading: it heads the next node.
     long_text = "word " * 900
@@ -734,9 +710,6 @@ def test_footnote_corrections_that_do_not_apply_fail():
 def test_the_vendored_corrections_all_apply():
     us = _cu.load_us()           # raises if any text or footnote correction does not apply
     paragraphs = {i["n"]: i for i in us["items"] if i["kind"] == "paragraph"}
-    assert "formulation she cooperates" in paragraphs[501]["text"]
-    assert [(f["n"], f["text"]) for f in paragraphs[1065]["footnotes"]] == [
-        (650, "Rev 3:14."), (651, "2 Cor 1:20."), (652, "Roman Missal, EP I, 98.")]
     misplaced = []
     for item in paragraphs.values():
         text = item["text"]
@@ -748,8 +721,6 @@ def test_the_vendored_corrections_all_apply():
             if inside_word or before_closing:
                 misplaced.append((item["n"], note["n"]))
     assert misplaced == [(957, 498)]     # 'itself"498:' is how the book prints it
-    assert paragraphs[186]["text"][paragraphs[186]["footnotes"][0]["at"] - 4:][:4] == "all."
-    assert paragraphs[1404]["text"][paragraphs[1404]["footnotes"][0]["at"] - 8:][:8] == "Christ,\""
 
 
 @pytest.mark.parametrize("find,replace,at,want", [
@@ -781,6 +752,9 @@ def test_ccc_2267_uses_2018_text(us_build):
     current = _passage_with(us_build, 2267)
     assert "Recourse to the death penalty" in current.content
     assert "practically non-existent" not in current.content
+    assert current.metadata["text_replaced"] == "2018 revision of CCC 2267"
+    assert all("text_replaced" not in p.metadata for p in us_build.document.passages
+               if 2267 not in p.metadata["ccc_paragraphs"])
     [history] = [p for p in us_build.document.passages if p.anchor.endswith("/history-1997")]
     assert history.anchor == f"{current.anchor}/history-1997"
     assert history.content.startswith("§2267 The traditional teaching of the Church")
@@ -916,7 +890,7 @@ def test_markers_move_no_cut():
     spans = _catechism._cut(clean, held)
     marked = [clean[lo:hi] for lo, hi in spans]
     assert [_MARKER.sub("", m) for m in marked] == split_display_passage(bare, settings.MAX_PASSAGE_CHARS)
-    assert len(marked) > 1 and all(m.startswith("§") or not m.startswith("Sentence 1") for m in marked)
+    assert len(marked) > 1
 
 
 def test_the_size_threshold_ignores_markers():
@@ -926,15 +900,6 @@ def test_the_size_threshold_ignores_markers():
                       _make_para(text[1990:], ref_ccc=1001))
     assert len(extract_node_text(node)[0]) > _catechism._LARGE_THRESHOLD
     assert len(chunk_nodes([node], ["toc-9"])) == 1
-
-
-def test_titles_capitalize_each_phrase():
-    t = _catechism._title
-    assert t('"I BELIEVE" - "WE BELIEVE"') == '"I Believe" - "We Believe"'
-    assert t("MAN: THE IMAGE OF GOD") == "Man: The Image of God"
-    assert t('"HE DESCENDED INTO HELL. ON THE THIRD DAY HE ROSE AGAIN"') == \
-        '"He Descended into Hell. On the Third Day He Rose Again"'
-    assert t("YOU SHALL LOVE YOUR NEIGHBOR AS YOURSELF") == "You Shall Love Your Neighbor as Yourself"
 
 
 # ---------------------------------------------------------------------------
@@ -997,6 +962,8 @@ def test_contents_heading_labels():
     assert label("HE DESCENDED INTO HELL; ON THE THIRD DAY") == "He Descended into Hell; On the Third Day"
     assert label('IV. "YOU SHALL NOT MAKE FOR YOURSELF A GRAVEN IMAGE . . ."') == \
         'IV. "You Shall Not Make for Yourself a Graven Image …"'
+    assert _catechism._title('"I BELIEVE" - "WE BELIEVE"') == '"I Believe" - "We Believe"'
+    assert _catechism._title("MAN: THE IMAGE OF GOD") == "Man: The Image of God"
 
 
 def test_contents_heading_with_no_paragraph_is_refused(tmp_path):

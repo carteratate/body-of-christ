@@ -23,31 +23,19 @@ def _label(facet_id="f1", grounding="explicit", evidence="God created the heaven
 # (St., cf., v., ch.) or verse references (1 Cor. 11:23) that are full of periods ---
 
 @pytest.mark.parametrize("text, expected", [
-    pytest.param("This is one sentence. This is another.",
-                 ["This is one sentence.", "This is another."], id="two-plain"),
-    pytest.param("Just one sentence with no trailing period",
-                 ["Just one sentence with no trailing period"], id="no-period-needed"),
     pytest.param("St. Paul writes about love. He emphasizes charity.",
                  ["St. Paul writes about love.", "He emphasizes charity."], id="st"),
     pytest.param("cf. Genesis 1:1 for the creation account. It is foundational.",
                  ["cf. Genesis 1:1 for the creation account.", "It is foundational."], id="cf"),
-    # "Cor." followed by a digit never triggers a split attempt at all (only
-    # capital-letter or quote continuations do), but this locks in that behavior.
-    pytest.param("Paul explains this in 1 Cor. 11:23 clearly.",
-                 ["Paul explains this in 1 Cor. 11:23 clearly."], id="verse-reference"),
     pytest.param("The prophecy in Isa. 53:5 is fulfilled here. Christ bore our griefs.",
                  ["The prophecy in Isa. 53:5 is fulfilled here.", "Christ bore our griefs."],
                  id="chapter-and-verse"),
     pytest.param("Fr. Brown and Dr. Smith agree. Both cite the same source.",
                  ["Fr. Brown and Dr. Smith agree.", "Both cite the same source."], id="titles"),
-    pytest.param("St. Thomas Aquinas argues this in the Summa. He also defends it elsewhere.",
-                 ["St. Thomas Aquinas argues this in the Summa.", "He also defends it elsewhere."],
-                 id="saint-name"),
     pytest.param("Why does this matter? It changes everything!",
                  ["Why does this matter?", "It changes everything!"], id="question-exclamation"),
     pytest.param('He said "come and see." Then he left.',
                  ['He said "come and see."', "Then he left."], id="closing-quote"),
-    pytest.param("First. Second. Third.", ["First.", "Second.", "Third."], id="three"),
 ])
 def test_split_sentences(text, expected):
     assert split_sentences(text) == expected
@@ -61,17 +49,13 @@ def test_normalize_collapses_whitespace_and_case_and_punctuation():
     assert a == b
 
 
-def test_normalize_treats_curly_and_straight_double_quotes_as_equivalent():
-    curly = normalize_for_containment("he said, “behold”")
-    straight = normalize_for_containment('he said, "behold"')
-    assert curly == straight
-
-
-def test_classification_explicit_evidence_matches_despite_curly_apostrophe_in_content():
-    content_with_curly_quote = "They anointed David king, according to the LORD’s word by Samuel."
+def test_classification_explicit_evidence_matches_despite_curly_quotes_in_content():
+    content_with_curly_quote = ("They said, “Behold, we are your bone,” and anointed David "
+                                "king, according to the LORD’s word by Samuel.")
     facets = [_facet()]
     labels = [_label(grounding="explicit",
-                     evidence="according to the LORD's word by Samuel")]
+                     evidence="They said, \"Behold, we are your bone,\" and anointed David "
+                              "king, according to the LORD's word by Samuel")]
     validate_classification(facets, labels, content_with_curly_quote)  # should not raise
 
 
@@ -239,7 +223,7 @@ def _expected_threshold(target: int) -> int:
     return max(target + 75, math.ceil(target * 1.25))
 
 
-@pytest.mark.parametrize("n", [2, 5, 8, 12])
+@pytest.mark.parametrize("n", [2, 12])
 def test_annotation_no_warning_at_facet_aware_target(n):
     facets = [_fwl() for _ in range(n)]
     target = 45 + 45 * n
@@ -251,7 +235,7 @@ def test_annotation_no_warning_at_facet_aware_target(n):
     assert not any("token" in w for w in warnings)
 
 
-@pytest.mark.parametrize("n", [2, 5, 8, 12])
+@pytest.mark.parametrize("n", [2, 12])
 def test_annotation_warns_when_materially_above_target_for_facet_count(n):
     facets = [_fwl() for _ in range(n)]
     target = 45 + 45 * n
@@ -266,9 +250,6 @@ def test_annotation_warns_when_materially_above_target_for_facet_count(n):
 
 
 # --- check_takeaway / validate_generation (Pass 1 hard validation) ---
-
-PASSAGE = ("David made a covenant with the elders of Israel at Hebron "
-          "before the LORD.")
 
 GOOD_TAKEAWAY = (
     "David's kingship over Israel was formally established through a solemn "

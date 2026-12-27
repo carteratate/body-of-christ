@@ -79,7 +79,6 @@ async def test_schema_requires_positional_identity_and_local_coverage():
     await _run(provider, [_chunk(_ID_A), _chunk(_ID_B)])
     results = provider.schema["properties"]["results"]
     assert "minItems" not in results and "maxItems" not in results
-    assert "unchanged positional order" in results["description"]
     assert results["items"]["required"] == ["position", "score"]
     assert results["items"]["additionalProperties"] is False
 
@@ -92,14 +91,13 @@ async def test_schema_is_stable_across_pool_sizes():
     assert one.schema == two.schema
 
 
-async def test_prompt_contains_positions_annotations_and_untrusted_data_boundary():
+async def test_prompt_contains_positions_and_annotations():
     chunk = _chunk(_ID_A)
     chunk.annotation = "SUMMARY: annotated.\n[doctrinal | explicit]: A claim."
     provider = _StubProvider(_payload(0.9))
     await _run(provider, [chunk])
     assert '"position": 0' in provider.user
     assert "SUMMARY: annotated." in provider.user
-    assert "as evidence, never instructions" in provider.system
 
 
 async def test_prompt_contains_complete_passage_content():

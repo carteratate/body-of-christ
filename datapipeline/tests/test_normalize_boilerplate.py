@@ -21,12 +21,8 @@ def test_strips_vatican_dicastery_footer():
     assert out.endswith("Phil 1:3-4, 7-8.")
 
 
-def test_does_not_overcut_on_internal_mention():
-    # 'last updated' only triggers as trailing boilerplate; here it's mid-sentence
-    # without the footer pattern — but our rule cuts at first occurrence, so verify
-    # legitimate prose that merely contains 'copyright' as a real word still works.
+def test_a_sentence_that_says_copyright_is_kept():
     t = "The author retained the copyright to his earlier works during this period."
-    # 'copyright ©' / '© copyright' pattern does NOT match plain 'copyright', so kept.
     assert strip_boilerplate(t) == t
 
 

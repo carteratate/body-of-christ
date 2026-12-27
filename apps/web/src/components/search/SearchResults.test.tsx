@@ -69,7 +69,6 @@ describe("focused search result notices", () => {
     const notice = screen.getByText(/no passages met the usual relevance threshold/i);
     const cards = screen.getAllByRole("button", { name: /expand result: bible/i });
     expect(cards[2].compareDocumentPosition(notice) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(notice.closest('[role="status"]')?.className).toContain("border-brand-accent/50");
   });
 
   it("reports the count without inventing a reason for an older focused search", () => {

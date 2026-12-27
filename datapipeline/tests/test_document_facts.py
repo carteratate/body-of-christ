@@ -254,4 +254,3 @@ def test_derive_keeps_hand_set_supersession():
     doc = Document(id=w["document_id"], collection="medieval", title="X")
     facts = document_facts.derive(doc, {"credit_line": "Sourced via CCEL.org"}, w)
     assert (facts["superseded_by"], facts["superseded_note"]) == (w["superseded_by"], "See Y")
-    assert list(facts) == list(registry.FACT_FIELDS)

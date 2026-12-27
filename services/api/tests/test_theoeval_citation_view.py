@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import re
 import shutil
 from pathlib import Path
 
@@ -13,7 +12,7 @@ from theoeval.artifacts import RunDir, read_jsonl
 from theoeval.citation_arms import BIGGER_POOL, SAME_BUDGET, parse
 from theoeval.citation_synthetic import run_citation_synthetic
 from theoeval.citation_view import THRESHOLDS, CitationSummary, summary_from_info
-from theoeval.readapi import DEFINITIONS, make_app
+from theoeval.readapi import make_app
 from theoeval.records import StageEvent
 from theoeval.synthetic import run_synthetic
 
@@ -142,8 +141,8 @@ def test_fallback_counts_grow_with_the_threshold_and_exact_reference_is_apart(vi
     # With every question below the threshold, the fallback is production: no difference.
     alone = next(a for a in view["arms_data"] if a["arm_id"] == "alone_none")
     top = alone["fallback"][-1]
-    if top["questions_below"] == top["questions"]:
-        assert top["q_delta_with_fallback"]["value"] == 0
+    assert top["questions_below"] == top["questions"]
+    assert top["q_delta_with_fallback"]["value"] == 0
 
 
 def test_breakdowns_by_collection_and_category(view):
@@ -177,14 +176,6 @@ def test_empty_states_say_why(client, home, tmp_path):
     assert all(a["missing_records"] for a in v["arms_data"])
 
 
-def test_every_citation_figure_has_a_definition_and_plain_words(view):
-    keys = {v["key"] for a in view["arms_data"] for v in a.values() if isinstance(v, dict) and "key" in v}
-    keys |= {f["q_delta_with_fallback"]["key"] for a in view["arms_data"] for f in a["fallback"]}
-    src = (Path(__file__).resolve().parents[1] / "theoeval" / "citation_view.py").read_text("utf-8")
-    keys |= set(re.findall(r'"(cite_[a-z_]+)"', src))
-    assert keys and keys <= set(DEFINITIONS)
-
-
 def test_ungraded_passages_still_show_how_far_they_got(home, monkeypatch):
     """How far a passage got does not depend on its grade; only the strong counts do."""
     from theoeval.views import Views
@@ -199,15 +190,9 @@ def test_ungraded_passages_still_show_how_far_they_got(home, monkeypatch):
         assert not any(r.get("strong_entered") for r in a["survival"])
 
 
-def test_counts_are_per_question_and_shown_share_and_exact_reference(view):
-    for a in view["arms_data"]:
-        assert a["questions_with_new"] <= 10
-        s = a["shown_from_citations"]
-        assert s["denominator"] and 0 <= s["value"] <= 1
-        assert a["exact_reference"]["searches"] == 1
-        assert a["exact_reference"]["strong_shown"] <= a["exact_reference"]["strong_cited"]
+def test_a_citations_only_setup_shows_only_cited_cards_and_costs_less(view):
     alone = next(a for a in view["arms_data"] if a["arm_id"] == "alone_none")
-    assert alone["shown_from_citations"]["value"] in (None, 1)  # every card it shows is a cited one
+    assert alone["shown_from_citations"]["value"] == 1  # every card it shows is a cited one
     assert alone["cost_vs_production"]["value"] < 0  # it skips the normal search
 
 

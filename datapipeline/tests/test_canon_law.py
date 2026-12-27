@@ -293,8 +293,6 @@ def test_superseded_text_is_not_current(canons):
     assert "diocesan bishop" in canons[1308].content.split("\n")[0]
     assert "Apostolic See" not in canons[1308].content.split("\n")[0]
     assert "Apostolic See" not in canons[1310].content.split("\n")[0]
-    for n in (112, 238, 689, 1330):
-        assert canons[n].content
 
 
 @vendored

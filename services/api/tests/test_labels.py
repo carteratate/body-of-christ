@@ -42,7 +42,8 @@ def test_label_uses_canonical_persisted_rank():
 
     assert response.status_code == 201
     assert response.json() == {"label_id": LABEL_ID}
-    assert conn.fetchrow.await_args.args[-1] == 7
+    assert conn.fetchrow.await_args.args[-2:] == ("up", 7)
+    assert "DO UPDATE SET label" in conn.fetchrow.await_args.args[0]  # changing a thumb replaces it
 
 
 def test_foreign_or_missing_search_is_rejected():
@@ -63,21 +64,6 @@ def test_chunk_not_in_search_is_rejected():
     assert response.status_code == 404
     assert response.json()["detail"] == "Retrieval not found"
     conn.fetchrow.assert_not_awaited()
-
-
-def test_label_flip_uses_upsert_and_keeps_canonical_rank():
-    conn = AsyncMock()
-    conn.fetchval = AsyncMock(side_effect=[SEARCH_ID, 2, SEARCH_ID, 2])
-    conn.fetchrow = AsyncMock(return_value={"id": LABEL_ID})
-    client = TestClient(_app())
-    with patch("app.routes.labels.get_pool", return_value=mock_pool(conn)):
-        first = client.post("/v1/labels", json=_body("up"))
-        second = client.post("/v1/labels", json=_body("down"))
-    assert first.status_code == second.status_code == 201
-    assert conn.fetchrow.await_count == 2
-    assert conn.fetchrow.await_args_list[0].args[-2:] == ("up", 2)
-    assert conn.fetchrow.await_args_list[1].args[-2:] == ("down", 2)
-    assert "ON CONFLICT ON CONSTRAINT retrieval_labels_user_chunk_search_unique" in conn.fetchrow.await_args_list[1].args[0]
 
 
 def test_no_pool_returns_sanitized_503():

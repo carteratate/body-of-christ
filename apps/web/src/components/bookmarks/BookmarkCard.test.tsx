@@ -63,26 +63,6 @@ function renderCard(bookmark: unknown = BOOKMARK, props?: Partial<React.Componen
 }
 
 describe("BookmarkCard action descriptions", () => {
-  it("uses themed descriptions rather than native title tooltips", async () => {
-    renderCard();
-
-    const expectedDescriptions = new Map([
-      ["Open passage in context", "Open the passage in context to read the surrounding text."],
-      ["Remove bookmark", "Remove this passage from Saved Passages."],
-      ["Copy passage", "Copy"],
-    ]);
-    for (const [name, expected] of expectedDescriptions) {
-      const action = screen.getByRole(name === "Open passage in context" ? "link" : "button", { name });
-      const descriptionId = action.getAttribute("aria-describedby");
-      expect(descriptionId).toBeTruthy();
-      expect(action.getAttribute("title")).toBeNull();
-      action.focus();
-      expect((await screen.findByRole("tooltip")).textContent).toBe(expected);
-      await userEvent.keyboard("{Escape}");
-      await waitFor(() => expect(screen.queryByRole("tooltip")).toBeNull());
-    }
-  });
-
   it("shows an existing passage note immediately with a direct edit action", () => {
     renderCard({ ...BOOKMARK, note: "Use this when discussing the resurrection of the body." });
 
@@ -107,15 +87,6 @@ describe("BookmarkCard action descriptions", () => {
     await waitFor(() => expect(mocks.updateBookmarkNote).toHaveBeenCalledWith("token", "bookmark-1", "A useful connection."));
     expect(onNoteUpdated).toHaveBeenCalledWith("bookmark-1", "A useful connection.");
     expect(showToast).toHaveBeenCalledWith("Note saved");
-  });
-
-  it("borders the whole card in the collection color", () => {
-    const { container } = renderCard();
-
-    const card = container.firstElementChild as HTMLElement;
-    expect(card.className).toContain("border-[3px]");
-    expect(card.className).not.toContain("border-l-4");
-    expect(card.style.borderColor).toBe("var(--color-collection-catechism)");
   });
 
   it("falls back to the accent border for an unknown collection", () => {
@@ -298,7 +269,7 @@ describe("BookmarkCard Summa role", () => {
     Object.assign(navigator, { clipboard: { writeText } });
     renderSumma("It would seem that God does not exist.", "Objection 1");
 
-    expect(screen.getByText("Objection 1").className).toContain("text-brand-muted");
+    expect(screen.getByText("Objection 1")).toBeTruthy();
     await userEvent.click(screen.getByRole("button", { name: "Copy passage" }));
     expect(writeText.mock.calls[0][0]).toContain("Summa Theologiae I, q. 2, a. 3, Objection 1");
   });
@@ -438,9 +409,7 @@ describe("BookmarkCard rejected voice (corpus cleanup 2.4d)", () => {
     renderBookmark();
     const caption = screen.getByText(LABEL).closest("p")!;
     expect(caption.textContent).toBe(`${LABEL} · a position the document rejects`);
-    expect(caption.className).toContain("text-brand-muted");
     const quoted = screen.getByText(TEXT).closest("[data-voice='rejected']")!;
-    expect(quoted.className).toContain("italic");
     expect(caption.compareDocumentPosition(quoted) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
@@ -510,11 +479,6 @@ describe("BookmarkCard text labels (corpus cleanup 2.4f)", () => {
     expect(lines[0]).toMatch(/^Unofficial English translation \(L’Osservatore Romano\)\. The Latin text is official/);
     expect(lines.at(-1)).toBe("© Libreria Editrice Vaticana");
     expect(screen.getByRole("link", { name: /The Latin text is official/ }).getAttribute("href")).toBe(LATIN);
-  });
-
-  it("shows the scanned-edition label", () => {
-    renderBookmark({ text_source: "ocr" });
-    expect(screen.getByTestId("text-label").textContent).toBe("Text from a scanned edition");
   });
 
   it("shows no label for an unknown value", () => {

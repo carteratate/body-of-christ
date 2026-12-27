@@ -37,7 +37,8 @@ def test_feedback_is_rate_limited_atomically_and_stores_normalized_context():
     with patch("app.routes.product_feedback.get_pool", return_value=mock_pool(conn)):
         response = _client().post(
             "/v1/product-feedback",
-            json=_body(search_id=SEARCH_ID, chunk_id=CHUNK_ID, document_id=DOC_ID),
+            json=_body(search_id=SEARCH_ID, chunk_id=CHUNK_ID, document_id=DOC_ID,
+                       error_code="invalid_request"),
             headers={
                 "user-agent": "Vercel proxy runtime",
                 "x-theocorpus-user-agent": "Mozilla/5.0 Edg/126.0",
@@ -55,6 +56,7 @@ def test_feedback_is_rate_limited_atomically_and_stores_normalized_context():
         uuid.UUID(CHUNK_ID),
         uuid.UUID(DOC_ID),
     )
+    assert insert_args[13] == "invalid_request"
 
 
 def test_feedback_rejects_foreign_search_context():
@@ -84,20 +86,6 @@ def test_feedback_rejects_invalid_ids_routes_and_blank_messages_before_insert():
     assert client.post("/v1/product-feedback", json=_body(search_id="not-a-uuid")).status_code == 422
     assert client.post("/v1/product-feedback", json=_body(route="https://evil.example")).status_code == 422
     assert client.post("/v1/product-feedback", json=_body(message="           ")).status_code == 422
-
-
-def test_feedback_accepts_invalid_search_request_context():
-    conn = AsyncMock()
-    conn.fetchval = AsyncMock(return_value=0)
-    conn.fetchrow = AsyncMock(return_value={"id": FEEDBACK_ID})
-    with patch("app.routes.product_feedback.get_pool", return_value=mock_pool(conn)):
-        response = _client().post(
-            "/v1/product-feedback",
-            json=_body(route="/search", error_code="invalid_request"),
-        )
-
-    assert response.status_code == 201
-    assert conn.fetchrow.await_args.args[13] == "invalid_request"
 
 
 def test_feedback_uses_shared_database_rate_limit():

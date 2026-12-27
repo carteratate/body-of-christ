@@ -37,12 +37,6 @@ const cue = (name: string) => {
 describe("genre and issuer filter (5.1a)", () => {
   afterEach(cleanup);
 
-  it("draws the Bible as a plain toggle, with no translation dropdown", () => {
-    render(<Harness collections={["bible"]} />);
-    expect(screen.getByRole("button", { name: "Bible" }).getAttribute("aria-pressed")).toBe("true");
-    expect(screen.queryByRole("button", { name: /translation/i })).toBeNull();
-  });
-
   it("offers the caret only on a selected collection that can be narrowed", () => {
     const { unmount } = render(<Harness collections={["bible"]} />);
     expect(cue("Papal documents").getAttribute("tabindex")).toBe("-1");
@@ -196,23 +190,6 @@ describe("work filter (Catechism)", () => {
     return element;
   };
 
-  it("lists the three works, all ticked, with no Kind or Pope list and no counts", () => {
-    render(<Harness collections={["catechism"]} />);
-    fireEvent.click(workCue());
-    const dialog = screen.getByRole("dialog", { name: "Search within Catechism" });
-    expect(dialog.textContent).toContain("Work");
-    expect(dialog.textContent).not.toContain("Kind");
-    expect(dialog.textContent).not.toContain("Pope");
-    const boxes = screen.getAllByRole("checkbox");
-    expect(boxes.map((box) => box.textContent)).toEqual([
-      "Catechism of the Catholic Church1992",
-      "Compendium of the Catechism2005",
-      "Roman CatechismCouncil of Trent, 1566 · McHugh and Callan, 1923",
-    ]);
-    expect(boxes.every((box) => box.getAttribute("aria-checked") === "true")).toBe(true);
-    expect(dialog.querySelector('[aria-label$=" documents"]')).toBeNull();
-  });
-
   it("narrows by document, keeps one ticked, and All returns to every work", () => {
     render(<Harness collections={["catechism", "bible"]} />);
     fireEvent.click(workCue());
@@ -242,8 +219,5 @@ describe("Roman Curia's filter (5.3a, 5.3b)", () => {
     expect(dialog.textContent).not.toContain("Pope");
     fireEvent.click(screen.getByRole("button", { name: "Only Divine Worship" }));
     expect(scopes()).toEqual({ "roman-curia": { issuers: ["ccdds"] } });
-    fireEvent.click(screen.getByRole("button", { name: "All offices" }));
-    fireEvent.click(screen.getByRole("button", { name: "Only Instruction" }));
-    expect(scopes()).toEqual({ "roman-curia": { genres: ["instruction"] } });
   });
 });

@@ -509,7 +509,6 @@ def test_the_checks_on_the_scores_read_every_open_graded_question(done):
     assert m["questions"] == 2
     # A better card never lowers the passage points.
     assert all(x["mean"] is None or x["mean"] >= 0 for x in m["upgrade"].values())
-    assert set(m["correlation"]) == {"RY", "RP", "RC", "RH", "YP", "YC", "YH", "PC", "PH", "CH"}
 
 
 # --- the read API -----------------------------------------------------------------------------

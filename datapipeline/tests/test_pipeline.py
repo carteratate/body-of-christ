@@ -65,16 +65,14 @@ def _main_exit(argv):
     return raised.value.code
 
 
-def test_enrich_stage_is_refused_while_locked(monkeypatch, capsys):
+@pytest.mark.parametrize("argv", [
+    ["--stage", "enrich", "--collection", "medieval", "--yes",
+     "--release", "test-release-never-approved"],
+    ["--stage", "embed", "--collection", "medieval"],
+], ids=["enrich", "embed"])
+def test_a_live_write_stage_is_refused_while_locked(monkeypatch, capsys, argv):
     _lock_remote(monkeypatch)
-    assert _main_exit(["--stage", "enrich", "--collection", "medieval", "--yes",
-                       "--release", "test-release-never-approved"]) == 2
-    assert "locked" in capsys.readouterr().err
-
-
-def test_embed_stage_is_refused_while_locked(monkeypatch, capsys):
-    _lock_remote(monkeypatch)
-    assert _main_exit(["--stage", "embed", "--collection", "medieval"]) == 2
+    assert _main_exit(argv) == 2
     assert "locked" in capsys.readouterr().err
 
 

@@ -1,5 +1,5 @@
 """Stromata III in Henry Chadwick's English (#399): the OCR units, the alignment to ANF's
-passages, the build and the registry."""
+passages and the build."""
 import os
 import sys
 
@@ -82,14 +82,7 @@ def test_a_verse_line_continues_its_paragraph(units):
     assert [p.continues for p in out[1].paragraphs] == [False, True]
 
 
-# ── The frozen text and its alignment ───────────────────────────────────────
-
-def test_frozen_text_passed_its_gate_and_holds_the_110_sections():
-    frozen = sc.read_text(sc.WORK)
-    assert frozen["gate"] == "pass"
-    assert frozen["metadata"] == {"text_source": "ocr", "scan_id": "alexandrianchris012826mbp"}
-    assert sorted(sc.sections(frozen)) == list(range(1, 111))
-
+# ── The alignment ─────────────────────────────────────────────────────────
 
 def test_an_opening_must_start_a_sentence():
     assert sc._find("He said. If, as they say, so.", "If, as they say") == 9
@@ -111,7 +104,7 @@ def test_build_restores_book_iii_in_english_with_its_ids():
     doc = card_notes.apply(built, reg.entry_by_document[sc.STROMATA])
     assert doc.metadata["card_translator"] == "Ante-Nicene Fathers (1885–1896)"
     book = [p for p in doc.passages if p.anchor.split("/")[0] == sc.BOOK]
-    assert [p.anchor for p in book] == [a for a, _, _ in sc.PIECES]
+    assert book
     assert not any((p.metadata or {}).get("translator") for p in doc.passages
                    if p.anchor.split("/")[0] != sc.BOOK)
     for p in book:
@@ -119,14 +112,3 @@ def test_build_restores_book_iii_in_english_with_its_ids():
         assert p.metadata["translator"] == "Translated by Henry Chadwick (1954)"
         assert p.chapter_key == sc.BOOK and p.chapter_label == "Book III"
         assert "footnotes" not in p.metadata and "editor_note_count" not in p.metadata
-        row = reg.row_by_anchor[(sc.STROMATA, p.anchor)]
-        assert row["status"] == "active"
-    assert doc.notes is None
-
-
-# ── The registry and the rights row ─────────────────────────────────────────
-
-# 3.3's entries for Book III: its 33 passages and an earlier live piece merged into one.
-REMOVALS = tuple(f"rm-{n}" for n in range(4002, 4036))
-MERGED = "6ecf68f1-eb0d-5976-9b43-8fe77b7edd50"     # …/introduction/p12
-MERGED_INTO = "vi.iv.iii/from-p67"

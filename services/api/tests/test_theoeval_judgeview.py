@@ -72,15 +72,10 @@ def test_pools_show_each_version_what_it_added_and_its_coverage(run, home):
     assert (v1["version"], v1["parent_version"], v2["parent_version"]) == (1, None, 1)
     assert v2["entries"] == v1["entries"] + 1 and v2["added"] == 1 and v1["used_by_run"] and not v2["used_by_run"]
     cov = v1["coverage"]
+    assert cov["numerator"] >= 1 and "unjudged" in v1["unknown"]
     assert cov["value"] == pytest.approx(cov["numerator"] / cov["denominator"])
     assert "coverage" not in v2  # the run never judged v2: no coverage that would read as a measurement
     assert v2["added_contexts"] >= 0 and v1["added_contexts"] == v1["contexts"]
-
-
-def test_only_completed_tries_count_toward_coverage(run, home):
-    # The invalid first try wrote judgments with no grade; the second, valid try counts.
-    v1 = judging(run.path, home)["pools"]["pools"][0]["versions"][0]
-    assert v1["coverage"]["numerator"] >= 1 and "unjudged" in v1["unknown"]
 
 
 def test_the_calibration_report_is_read_in_the_agreed_shape(run, home):

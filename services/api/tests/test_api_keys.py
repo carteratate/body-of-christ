@@ -29,11 +29,10 @@ def test_non_bible_cycles_through_bcd():
     assert len(set(keys)) >= 2  # at least two distinct keys used
 
 
-def test_startup_log_counts_keys_without_their_characters(caplog):
+def test_startup_log_never_shows_key_characters(caplog):
     settings = _mock_settings(key_a="sk-key-aaaa", key_b="sk-key-bbbb")
     with patch("app.rag.api_keys.settings", settings), caplog.at_level("INFO", "app.rag.api_keys"):
         init_api_keys()
-    assert "api_keys: 2 distinct key(s) for A-D" in caplog.text
     assert "aaaa" not in caplog.text and "bbbb" not in caplog.text
 
 

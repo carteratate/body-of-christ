@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import pytest
 
-from card_notes import card_translator
 from ingest import gregory_moralia as gm
 
 
@@ -58,6 +57,11 @@ def test_a_book_not_opening_at_its_first_section_stops_the_build():
     paras.insert(paras.index("BOOK II.") + 2, "An unnumbered paragraph.")
     with pytest.raises(ValueError, match="Book II opens"):
         gm.sections(_text(*paras))
+    # Its first section alone missing: a later numbered one does not open it.
+    paras = _volume()
+    paras.remove("1. Book 3 opens.")
+    with pytest.raises(ValueError, match="Book III opens"):
+        gm.sections(_text(*paras))
 
 
 def test_the_work_builds():
@@ -79,13 +83,6 @@ def test_the_work_builds():
     assert max(len(p.metadata["pages"]) for p in doc.passages) <= 3
 
 
-def test_a_book_missing_only_its_first_section_stops_the_build():
-    paras = _volume()
-    paras.remove("1. Book 3 opens.")
-    with pytest.raises(ValueError, match="Book III opens"):
-        gm.sections(_text(*paras))
-
-
 def test_a_printed_rule_is_no_paragraph():
     paras = _volume()
     paras.insert(3, "______________________________________")
@@ -99,9 +96,3 @@ def test_a_passage_carries_the_pages_of_its_own_paragraphs():
     out = gm.sections(_text(*_volume()))
     assert out[0][3] == ["2", "3"]          # one page per paragraph, not per section
     assert len(out[2][3]) == len(out[2][2])
-
-
-def test_the_card_names_a_translation_credited_to_its_series():
-    # The Library of the Fathers names no translator of the Morals.
-    credit = "Translated in the Library of the Fathers (Oxford, 1844–1850)"
-    assert card_translator(credit, None) == credit

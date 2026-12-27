@@ -48,6 +48,9 @@ def _document(passages, **fields) -> Document:
      "Authorized English version by Arthur Preuss (1911)"),
     ("Adapted and edited by Arthur Preuss (1925)", "",
      "Adapted and edited by Arthur Preuss (1925)"),
+    # The Library of the Fathers names no translator of Gregory's Morals.
+    ("Translated in the Library of the Fathers (Oxford, 1844–1850)", "",
+     "Translated in the Library of the Fathers (Oxford, 1844–1850)"),
 ])
 def test_the_card_translator_is_written_once_from_the_credit_or_the_translation(
         credit, translation, expected):
@@ -184,17 +187,13 @@ def test_a_note_on_every_passage_goes_when_the_document_says_it():
                                        title="Singulari Nos"), None)
     assert alone.passages[0].note is not None
     assert any("on every passage" in p for p in check.problems(alone))
-
-
-def test_an_unrelated_incomplete_note_keeps_the_extract_cautions():
-    extract = ("Extract, in R. J. Deferrari's translation of Denzinger, The Sources of Catholic "
-               "Dogma (1957).")
-    doc = card_notes.apply(_document(
+    # So too beside an "incomplete" note about something else.
+    unrelated = card_notes.apply(_document(
         [_passage(0, note=extract), _passage(1, note=extract)], collection="church-fathers",
         title="T", notes="Some passages are omitted: the translators left them in Latin and "
                          "no public-domain English translation exists."), None)
-    assert all(p.note is not None for p in doc.passages)
-    assert any("on every passage" in p for p in check.problems(doc))
+    assert all(p.note is not None for p in unrelated.passages)
+    assert any("on every passage" in p for p in check.problems(unrelated))
 
 
 def test_the_check_reads_each_passages_own_translator_for_a_document_note():

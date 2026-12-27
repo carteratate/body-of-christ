@@ -251,6 +251,7 @@ def test_plan_covers_every_condition_without_mixing_questions(manifest, source, 
     assert len(by_cond["set"]) == 20 * 3 and len(by_cond["set:reversed"]) == 10 * 3
     assert len(by_cond["preference:ab"]) == len(by_cond["preference:ba"]) == 10 * 3
     assert all(not j.swapped for j in by_cond["preference:ab"]) and all(j.swapped for j in by_cond["preference:ba"])
+    assert {j.context_variant for j in plan.jobs if j.task == "passage"} == {"raw"}
     assert {j.repetition for j in plan.jobs} == {0, 1, 2}
     for j in plan.jobs:
         assert all(it.passage_id.startswith(j.case_id) for it in (*j.items, *j.items_b))
@@ -266,8 +267,6 @@ def test_forecast_before_any_pilot_and_after_one(manifest, source, cases):
     run, plan = _prepare(manifest, source, cases)
     f = forecast(plan.jobs, plan.conditions)
     assert f.total_jobs == len(plan.jobs) and f.expected_tokens is None and f.windows is None
-    md = render_forecast(f)
-    assert "No usable pilot measurement" in md and "no token allowance" in md and f"{f.total_reserved:,}" in md
 
     pilot_run, _ = _prepare(manifest, source, cases, run_id="pilot", batch_sizes=(1,), repeats=1)
     _judge(pilot_run, cases, FakeJudge(), limits=Limits(max_jobs=6))
@@ -276,7 +275,6 @@ def test_forecast_before_any_pilot_and_after_one(manifest, source, cases):
     f2 = forecast(plan.jobs, plan.conditions, pilot=usage, tokens_per_window=2_000_000)
     lo, mid, hi = f2.expected_tokens or (0, 0, 0)
     assert 0 < lo <= mid <= hi < f2.total_reserved and f2.windows is not None
-    assert "from pilot `pilot`" in render_forecast(f2)
 
 
 # --- Agreement -------------------------------------------------------------------------------
@@ -288,10 +286,7 @@ def test_weighted_kappa_known_values():
     assert weighted_kappa([(2, 2), (2, 2)]) is None  # one category: chance disagreement is zero
     # Hand-computed: pairs (0,1),(1,0),(2,2),(4,4), quadratic weights /16.
     k = weighted_kappa([(0, 1), (1, 0), (2, 2), (4, 4)])
-    observed = (1 / 16 + 1 / 16) / 4
-    rows = cols = [1, 1, 1, 0, 1]
-    expected = sum(((i - j) ** 2 / 16) * rows[i] * cols[j] for i in range(5) for j in range(5)) / 16
-    assert k == pytest.approx(1 - observed / expected)
+    assert k == pytest.approx(31 / 35)  # observed 1/32, expected by chance 35/128
     assert weighted_kappa([(0, 4), (4, 0)]) < 0
     s = PairStats.of([(0, 0), (1, 2), (3, 1)])
     assert (s.n, s.exact, s.within_one, s.severe) == (3, 1 / 3, 2 / 3, 1)
@@ -402,11 +397,6 @@ def test_pilot_usage_ignores_limited_tries(manifest, source, cases):
     _judge(pilot_run, cases, FakeJudge(limit_after=3))
     u = pilot_usage(pilot_run)
     assert u.tries == 3 and u.jobs == 3  # the limited fourth try is not a measurement
-
-
-def test_calibration_judges_passages_raw_only(manifest, source, cases):
-    run, plan = _prepare(manifest, source, cases)
-    assert {j.context_variant for j in plan.jobs if j.task == "passage"} == {"raw"}
 
 
 def test_a_tie_on_one_side_is_not_a_reversal():
@@ -643,8 +633,6 @@ def test_the_report_proposes_a_batch(manifest, source, cases):
     _judge(run, cases, FakeJudge())
     r = write_report(run)
     assert r.batch_choice["batch"] == "passage:b5"  # the fake judge grades the same alone and in a batch
-    md = (run.path / "derived" / "calibration_agreement.md").read_text()
-    assert "## Batch size" in md and "You confirm it" in md
 
 
 def test_a_report_during_judging_proposes_nothing_past_what_is_finished(manifest, source, cases):

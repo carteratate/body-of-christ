@@ -1,5 +1,4 @@
 import asyncio
-import logging
 from unittest.mock import patch
 
 
@@ -54,17 +53,10 @@ def test_the_tree_is_nested_from_its_pre_order_rows():
     assert resp.chapters[1].chapter_key == "john/2", "the flat list is unchanged"
 
 
-def _stale(caplog, rows):
-    with caplog.at_level(logging.WARNING, logger="app.routes.documents"):
-        resp, _ = _toc(contents=rows)
+def test_a_tree_out_of_reading_order_is_not_served():
+    resp, _ = _toc(contents=[_node(1, None, "b", "john/2"), _node(2, None, "a", "john/1")])
     assert resp.contents is None
     assert len(resp.chapters) == 2, "the flat list still serves"
-    return caplog.text
-
-
-def test_a_tree_out_of_reading_order_is_not_served(caplog):
-    log = _stale(caplog, [_node(1, None, "b", "john/2"), _node(2, None, "a", "john/1")])
-    assert "out of reading order" in log
 
 
 def test_a_chapter_listed_twice_keeps_its_first_place_in_reading_order():

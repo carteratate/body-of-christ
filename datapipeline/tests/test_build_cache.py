@@ -81,11 +81,7 @@ def test_the_key_changes_when_a_source_file_changes(world):
     build_cache.reset_memos()
     assert build_cache.cached(adapter.build_documents) == ["ALPHA CHANGED"]
     assert adapter.CALLS == ["alpha", "alpha"]
-
-
-def test_a_new_source_file_changes_the_key(world):
-    adapter = _adapter()
-    build_cache.cached(adapter.build_documents)
+    # So does a new file beside it.
     before = _key(adapter.build_documents)
     (world / "sources" / "alpha" / "b.txt").write_text("more")
     assert _key(adapter.build_documents) != before
@@ -237,16 +233,10 @@ def test_a_data_file_changed_under_a_running_process_bypasses_the_cache(world):
     build_cache.cached(adapter.build_documents)
     assert adapter.CALLS == ["alpha", "alpha", "alpha"]
     assert len(list((build_cache.cache_dir() / "entries").glob("*.pickle"))) == 1
-
-
-def test_the_bypass_lasts_even_when_the_data_changes_back(world):
-    adapter = _adapter()
-    build_cache.cached(adapter.build_documents)
-    (world / "table.json").write_text('{"a": 1}')
-    build_cache.cached(adapter.build_documents)
+    # The bypass lasts even when the data changes back.
     (world / "table.json").write_text("{}")
     build_cache.cached(adapter.build_documents)
-    assert adapter.CALLS == ["alpha", "alpha", "alpha"]
+    assert adapter.CALLS == ["alpha"] * 4
 
 
 def test_data_changed_while_waiting_for_the_lock_stores_nothing(world, monkeypatch):

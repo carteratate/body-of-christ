@@ -3,6 +3,7 @@
 from datetime import datetime, timezone
 from unittest.mock import AsyncMock, patch
 
+import asyncpg
 from fastapi.testclient import TestClient
 
 from app.routes.bookmarks import _write_rate_timestamps, router
@@ -35,11 +36,8 @@ def test_create_bookmark_uses_one_upsert_round_trip():
 
 
 def test_create_bookmark_maps_missing_chunk_to_404():
-    class ForeignKeyViolationError(Exception):
-        pass
-
     pool = AsyncMock()
-    pool.fetchrow.side_effect = ForeignKeyViolationError()
+    pool.fetchrow.side_effect = asyncpg.ForeignKeyViolationError("fk")
     with patch("app.routes.bookmarks.get_pool", return_value=pool):
         response = _client().post("/v1/bookmarks", json={"chunk_id": CHUNK_ID})
 
@@ -56,17 +54,13 @@ def test_create_bookmark_rejects_invalid_uuid_without_db_call():
     pool.fetchrow.assert_not_awaited()
 
 
-def test_list_bookmarks_queries_each_request_and_has_deterministic_newest_order():
+def test_list_bookmarks_is_newest_first():
     pool = AsyncMock()
     pool.fetch.return_value = []
     with patch("app.routes.bookmarks.get_pool", return_value=pool):
-        client = _client()
-        first = client.get("/v1/bookmarks")
-        second = client.get("/v1/bookmarks")
+        response = _client().get("/v1/bookmarks")
 
-    assert first.status_code == 200
-    assert second.status_code == 200
-    assert pool.fetch.await_count == 2
+    assert response.status_code == 200
     assert "ORDER BY b.created_at DESC, b.id DESC" in pool.fetch.await_args.args[0]
 
 

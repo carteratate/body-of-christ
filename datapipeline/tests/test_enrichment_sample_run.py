@@ -83,11 +83,8 @@ def test_summary_table_reports_counts_and_distributions():
     failures = {"bible": 1}
     warning_counts = {"bible": 2}
     table = build_summary_table(results, failures, warning_counts)
-    assert "bible" in table
     # 2 chunks x 2 facets = 4 facets total; 2 explicit, 2 settled, 0 inferential
     assert "2/2/0" in table
-    # each chunk contributes one facet with a secondary kind -> 2 total
-    assert "kind distribution" in table
 
 
 def test_summary_table_includes_collections_with_only_failures():

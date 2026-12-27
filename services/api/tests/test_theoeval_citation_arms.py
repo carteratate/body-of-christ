@@ -92,10 +92,6 @@ def kinds(ports) -> set[str]:
 
 def test_every_configuration_is_an_arm_beside_production_never_in_it():
     assert all(p.citation is None for p in PIPELINES.values())
-    names = {(a.citation.mode, a.citation.downstream, a.citation.placement) for a in CITATION_ARMS.values()}
-    assert names == {("alone", d, None) for d in ("none", "cohere", "llm", "both")} | {
-        ("rrf", None, None), ("cohere_pool", None, "expand"), ("cohere_pool", None, "substitute"),
-        ("listwise_seats", None, "expand"), ("listwise_seats", None, "substitute")}
     for name, arm in CITATION_ARMS.items():
         assert citation_arm(name) == arm and registry_pipeline(name) == arm
         assert citation_arm_name(arm.citation) == name
@@ -406,8 +402,8 @@ async def test_2b_substitution_displaces_the_tail_cohere_would_have_read():
     summa = next(s for s in st.stage_named("citation_inject", "summa"))
     displaced = summa.info["displaced"]
     assert displaced and all(d.decision == "dropped" for d in summa.decisions if d.passage_id in displaced)
-    n_control = len(sent(control, "summa")[0][2]) if sent(control, "summa") else None
-    n_arm = len(sent(ports, "summa")[0][2]) if sent(ports, "summa") else None
+    n_control = len(sent(control, "summa")[0][2])
+    n_arm = len(sent(ports, "summa")[0][2])
     assert n_control == n_arm  # the same number of documents read: a matched budget
 
 

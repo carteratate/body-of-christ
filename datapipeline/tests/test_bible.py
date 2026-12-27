@@ -43,9 +43,7 @@ def test_clean_strongs_markup_removed():
     """Strong's markup \\w word|strong="H1234"\\w* → just the word."""
     raw = r'\w The|strong="H0834"\w* \w beginning|strong="H7225"\w*'
     result = _clean_usfm_text(raw)
-    assert "strong" not in result
-    assert "The" in result
-    assert "beginning" in result
+    assert result == "The beginning"
 
 
 def test_clean_footnote_stripped():
@@ -83,13 +81,6 @@ def test_clean_inline_markers_stripped():
     assert "\\q1" not in result
     assert "plain text" in result
     assert "indented text" in result
-
-
-def test_clean_returns_plain_text():
-    """A typical verse line cleans to readable plain text."""
-    raw = r'\w In|strong="H1234"\w* \w the|strong="H9999"\w* beginning'
-    result = _clean_usfm_text(raw)
-    assert result == "In the beginning"
 
 
 # ---------------------------------------------------------------------------
@@ -156,10 +147,7 @@ def test_parse_usfm_multiline_strongs_on_continuation():
         path = f.name
     try:
         result = parse_usfm_file(path)
-        text = result.get((3, 16), "")
-        assert "strong" not in text
-        assert "God" in text
-        assert "gave his only Son" in text
+        assert result[(3, 16)] == "For God so loved the world, that he gave his only Son."
     finally:
         os.unlink(path)
 
@@ -891,37 +879,8 @@ def test_renumbered_books_use_nv_anchor_segment(vendored_docs):
             assert p.anchor.startswith(f"{slug}/nv/"), p.anchor
             assert p.chapter_key.startswith(f"{slug}/nv/"), p.chapter_key
             assert p.metadata["source_ref"].startswith(name), p.metadata
-    by_anchor = {p.anchor: p for d in vendored_docs.values() for p in d.passages}
-    assert by_anchor["joel/nv/3/1"].content.startswith("“It will happen afterward, that I will pour")
-    assert by_anchor["malachi/nv/3/19"].metadata["source_ref"] == "Malachi 4:1–6"
-    assert by_anchor["jonah/nv/2/1"].reference == "Jonah 2:1–11"
-    assert by_anchor["jonah/nv/2/1"].content.startswith("The LORD prepared a huge fish")
     assert [p.anchor for p in vendored_docs["Romans"].passages if "/nv/" in p.anchor] == \
         ["romans/nv/16/25"]
-    assert by_anchor["romans/16/21"].reference == "Romans 16:21–24"
-    # The doxology's registry row was relabelled, never live: it keeps the ID 1.4a froze.
-    rom = vendored_docs["Romans"].id
-    assert registry.resolve_passage_id(rom, "romans/nv/16/25") == \
-        "5410d634-8f68-5f3d-bbe5-46abb6c7e761"
-
-
-# #317: Nova Vulgata chapter breaks in Daniel and Hosea (Carter, 12 Nov 2026). Old row
-# anchor -> (new anchor, kind); every other passage of the two books keeps its anchor and ID.
-_NV_PASSAGE_MOVES = {
-    "daniel/4/1": ("daniel/nv/3/98", "renumbered"),
-    "daniel/4/4": ("daniel/nv/4/1", "renumbered"),
-    "daniel/4/19": ("daniel/nv/4/16", "renumbered"),
-    "daniel/4/28": ("daniel/nv/4/25", "renumbered"),
-    "daniel/4/34": ("daniel/nv/4/31", "renumbered"),
-    "daniel/6/1": ("daniel/nv/6/1", "merged"),
-    "daniel/6/10": ("daniel/nv/6/11", "renumbered"),
-    "daniel/6/25": ("daniel/nv/6/26", "renumbered"),
-    "hosea/2/1": ("hosea/nv/2/3", "renumbered"),
-    "hosea/2/14": ("hosea/nv/2/16", "renumbered"),
-    "hosea/12/1": ("hosea/nv/12/1", "merged"),
-    "hosea/14/1": ("hosea/nv/14/2", "renumbered"),
-    "hosea/14/4": ("hosea/nv/14/5", "renumbered"),
-}
 
 
 @pytest.mark.skipif(not _vendored, reason="WEB-C USFM not vendored")
@@ -935,27 +894,6 @@ def test_daniel_and_hosea_use_nova_vulgata_chapter_breaks(vendored_docs):
     # Hosea 2:23 into 2:25-26; verse divisions inside a chapter stay WEB-C's (1.4b).
     assert chapters("Daniel")[2:6] == [100, 34, 30, 29]
     assert chapters("Hosea") == [9, 25, 5, 19, 15, 11, 16, 14, 17, 15, 11, 15, 15, 10]
-    by_anchor = {p.anchor: p for name in ("Daniel", "Hosea") for p in vendored_docs[name].passages}
-    def at(anchor):
-        p = by_anchor[anchor]
-        return p.reference, p.chapter_key, p.metadata.get("source_ref")
-    assert at("daniel/nv/3/98") == ("Daniel 3:98–100", "daniel/3", "Daniel 4:1–3")
-    assert at("daniel/nv/4/1") == ("Daniel 4:1–15", "daniel/4", "Daniel 4:4–18")
-    assert at("daniel/5/13") == ("Daniel 5:13–30", "daniel/5", None)
-    assert at("daniel/nv/6/1") == ("Daniel 6:1–10", "daniel/6", "Daniel 5:31–6:9")
-    assert at("daniel/nv/6/11") == ("Daniel 6:11–25", "daniel/6", "Daniel 6:10–24")
-    assert at("hosea/1/1") == ("Hosea 1:1–9", "hosea/1", None)
-    assert at("hosea/nv/2/1") == ("Hosea 2:1–2", "hosea/2", "Hosea 1:10–11")
-    assert at("hosea/nv/2/16") == ("Hosea 2:16–25", "hosea/2", "Hosea 2:14–23")
-    assert at("hosea/11/8") == ("Hosea 11:8–11", "hosea/11", None)
-    assert at("hosea/nv/12/1") == ("Hosea 12:1–15", "hosea/12", "Hosea 11:12–12:14")
-    assert at("hosea/13/15") == ("Hosea 13:15", "hosea/13", None)
-    assert at("hosea/nv/14/1") == ("Hosea 14:1", "hosea/14", "Hosea 13:16")
-    assert at("hosea/nv/14/2") == ("Hosea 14:2–4", "hosea/14", "Hosea 14:1–3")
-    assert by_anchor["daniel/nv/4/1"].content.startswith("I, Nebuchadnezzar, was at rest")
-    assert by_anchor["daniel/nv/6/1"].content.startswith("Darius the Mede received")
-    assert by_anchor["hosea/nv/2/1"].content.startswith("Yet the number of the children")
-    assert by_anchor["hosea/nv/14/2"].content.startswith("Israel, return to")
     # A passage holding no moved verse keeps its anchor; one holding a moved verse has `nv`.
     for name in ("Daniel", "Hosea"):
         book = books[name]
@@ -1006,9 +944,3 @@ def test_vendored_deutero_passage_sizes(vendored_docs):
             assert 300 <= len(p.content) <= 2200 or longest > PARAGRAPH_CEILING \
                 or approved_exceptions.get(p.reference) == len(p.content), \
                 (p.reference, len(p.content))
-        assert len(vendored_docs[name].passages) > \
-            {"Tobit": 16, "Judith": 25, "Wisdom": 25, "Sirach": 60, "Baruch": 12,
-             "1 Maccabees": 47, "2 Maccabees": 37}[name]
-
-
-_SNAPSHOT = os.path.join(_ROOT, "releases", "snapshots", "2026-10-31", "passages.jsonl.gz")

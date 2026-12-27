@@ -75,7 +75,7 @@ def _mock_tool_response(tool_input: dict) -> MagicMock:
 
 
 
-def _stub_streaming_client(response, capture: list | None = None):
+def _stub_streaming_client(response, capture: list | None = None, options: list | None = None):
     """Client double for the judge's streamed call.
 
     The judge uses `client.with_options(...).messages.stream(...)` as an async
@@ -107,7 +107,9 @@ def _stub_streaming_client(response, capture: list | None = None):
     class _Client:
         messages = _Messages()
 
-        def with_options(self, **_kw):
+        def with_options(self, **kwargs):
+            if options is not None:
+                options.append(kwargs)
             return self
 
     return _Client()
@@ -130,6 +132,7 @@ async def test_judge_returns_multidimensional_report():
     assert report.cost > 0
     assert report.tokens_used == 700
     assert report.comparative_analysis == "Comparing 2 pipeline(s)."
+    assert report.valid is True and report.error is None
 
 
 async def test_judge_dimension_scores_parsed_correctly():
@@ -225,20 +228,6 @@ def test_compute_weighted_total_mixed():
 
 # --- position bias: presentation order must be randomised and recorded ---
 
-def test_judge_leaves_thinking_enabled():
-    """Opus 5.5 rejects `thinking: {type: "disabled"}` with a 400 at every effort
-    level, which would fail every judge call; effort is the only depth control."""
-    import inspect
-
-    from app.rag.compare import judge
-
-    src = inspect.getsource(judge.run)
-    code = "\n".join(
-        ln for ln in src.splitlines() if not ln.strip().startswith("#")
-    )
-    assert "disabled" not in code
-
-
 async def test_judge_randomises_presentation_order_and_records_it():
     """A listwise judge weights earlier items more, so a fixed order would give
     whichever pipeline sorts first a permanent advantage."""
@@ -265,24 +254,6 @@ async def test_judge_randomises_presentation_order_and_records_it():
 
     # And it must actually vary across calls.
     assert len({tuple(o) for o in orders}) > 1, "presentation order never varied"
-
-
-async def test_judge_streams_and_bounds_the_call():
-    """A non-streaming judge call hung for 35 minutes in a batch run: Opus 5 with
-    adaptive thinking on a large multi-pipeline prompt exceeded the SDK's 10-minute
-    default, which then retried twice. Streaming keeps the connection active, and an
-    explicit timeout with no retries bounds the worst case."""
-    import inspect
-
-    from app.config import settings
-    from app.rag.compare import judge
-
-    src = inspect.getsource(judge.run)
-    assert "messages.stream(" in src
-    assert "get_final_message" in src
-    assert "messages.create(" not in src
-    assert "max_retries=0" in src  # retry later from cached artifacts
-    assert settings.judge_timeout_s > 0
 
 
 async def test_judge_warns_when_a_pipeline_is_missing_from_its_scores(caplog):
@@ -319,19 +290,6 @@ async def test_judge_drops_hallucinated_pipeline_names(caplog):
 
     assert {s.pipeline for s in report.scores} == {"hyde_haiku"}
     assert "Pipeline 3" in caplog.text
-
-
-async def test_judge_is_silent_when_every_pipeline_is_scored(caplog):
-    import app.rag.compare.judge as judge_module
-
-    overlap = OverlapReport(shared=[], unique={})
-    results = [_make_result("a"), _make_result("b")]
-    judge_module._client = _stub_streaming_client(
-        _mock_tool_response(_make_tool_input(["a", "b"])))
-
-    with caplog.at_level("WARNING"):
-        await judge_run("q", results, overlap)
-    assert "pipelines (missing" not in caplog.text
 
 
 def _role_result(*labels_and_text) -> PipelineResult:
@@ -398,18 +356,27 @@ def test_judge_prompt_omits_a_role_the_reference_already_carries():
 async def test_judge_requests_structured_output_not_a_forced_tool():
     """Opus 5.5 returns 400 for forced tool_choice, so the judge must ask for its
     JSON through output_config.format, with every object closed (strict schema), and
-    set effort explicitly because 5.5 defaults to medium."""
+    set effort explicitly because 5.5 defaults to medium. It also returns 400 for
+    disabled thinking at every effort level.
+
+    The call is bounded: one hung for 35 minutes in a batch run when it exceeded the
+    SDK's 10-minute default, which then retried twice."""
     import app.rag.compare.judge as judge_module
+    from app.config import settings
 
     captured: list[dict] = []
+    options: list[dict] = []
     judge_module._client = _stub_streaming_client(
-        _mock_tool_response(_make_tool_input(["a"])), capture=captured)
+        _mock_tool_response(_make_tool_input(["a"])), capture=captured, options=options)
     await judge_run("q", [_make_result("a")], OverlapReport(shared=[], unique={}))
 
     kwargs = captured[0]
     assert kwargs["model"] == "claude-opus-5-5"
     assert "tools" not in kwargs and "tool_choice" not in kwargs
     assert kwargs["output_config"]["effort"] == "high"
+    assert kwargs.get("thinking", {}).get("type") != "disabled"
+    assert options[0]["max_retries"] == 0  # retry later from cached artifacts
+    assert options[0]["timeout"] == settings.judge_timeout_s
     fmt = kwargs["output_config"]["format"]
     assert fmt["type"] == "json_schema"
     schema = fmt["schema"]

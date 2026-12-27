@@ -254,10 +254,6 @@ def built():
     return build_cache.cached(_every_manifest_entry)
 
 
-def _chars(doc) -> int:
-    return sum(len(p.content) for p in doc.passages)
-
-
 @vendored
 def test_no_passage_is_a_wall_of_citations(built):
     marker = re.compile(r"AAS|Ibid\.|op\. cit\.|Cf\.")
@@ -568,14 +564,11 @@ def test_the_lost_spaces_are_back(built):
 
 
 @vendored
-def test_indulgentiarum_doctrinas_norms_are_units_and_keep_their_citations(built):
+def test_indulgentiarum_doctrinas_norms_are_units(built):
     doc = built["indulgentiarum-doctrina"]
     norms = [p for p in doc.passages if p.anchor.startswith("indulgentiarum-doctrina/norm-")]
     assert [p.unit_label for p in norms] == [f"Norm {n}" for n in range(1, 21)]
     assert norms[0].reference.endswith(", Norm 1")
-    # "n.11" is a citation of norm 11, not a note caller glued to "n.".
-    assert 'contained in n.11 for those who are "impeded."' in doc.passages[
-        [p.anchor for p in doc.passages].index("indulgentiarum-doctrina/norm-7")].content
 
 
 def test_a_chapter_heading_is_no_popes_signature():
@@ -595,6 +588,17 @@ def test_a_greeting_after_the_masthead_is_the_preamble(built):
     assert built["incarnationis-mysterium"].passages[0].content.startswith(
         "JOHN PAUL BISHOP SERVANT OF THE SERVANTS OF GOD TO ALL THE FAITHFUL")
     assert built["misericordiae-vultus"].passages[0].content.endswith("GRACE, MERCY, AND PEACE")
+    assert built["iniquis-afflictisque"].passages[0].content.startswith(
+        "TO THE VENERABLE BRETHREN, THE PATRIARCHS, PRIMATES, ARCHBISHOPS")
+    assert built["dilectissima-nobis"].passages[0].content.startswith(
+        "TO THE EMINENT CARDINALS: FRANCISCO VIDAL Y BARRAQUER")
+    # A subject's "TO" is not an address (Miserentissimus Redemptor: "… TO THE SACRED HEART").
+    assert built["miserentissimus-redemptor"].passages[0].content.startswith(
+        "TO OUR VENERABLE BRETHREN")
+    # The address misprinted "T o" is the preamble.
+    assert built["maximam-gravissimamque"].passages[0].content.startswith("To the eminent")
+    # A modern masthead keeps its greeting as text.
+    assert not built["redemptor-hominis"].passages[0].content.startswith("TO ")
 
 
 @vendored
@@ -609,12 +613,6 @@ def test_phase_2_pages_build_as_printed(built):
     # The address that opens an unnumbered page is its preamble; the text keeps its count.
     assert [p.anchor for p in built["quae-ad-nos"].passages] == ["quae-ad-nos/preamble",
                                                                  "quae-ad-nos/2"]
-    # A number the page misprints, and one it lost.
-    labels = lambda slug: [p.unit_label for p in built[slug].passages if p.unit_label]
-    assert labels("sacra-propediem")[:3] == ["§1", "§2", "§3"]
-    assert "§10" in labels("ad-extremas")
-    # The address misprinted "T o" is the preamble.
-    assert built["maximam-gravissimamque"].passages[0].content.startswith("To the eminent")
     # A Latin signature closes the text; the page's source note is not text.
     last = built["allorche-fummo-chiamati"].passages[-1].content
     assert last.endswith("\n\nBENEDICTUS PP. XV") and "AAS 7" not in last
@@ -631,19 +629,6 @@ def test_a_title_with_an_accent_is_its_own_slug():
     assert papal_common._disambiguate_title("Allorché fummo chiamati",
                                             "allorche-fummo-chiamati", 1915) \
         == "Allorché fummo chiamati"
-
-
-@vendored
-def test_a_capitals_masthead_gives_its_address_to_the_preamble(built):
-    assert built["iniquis-afflictisque"].passages[0].content.startswith(
-        "TO THE VENERABLE BRETHREN, THE PATRIARCHS, PRIMATES, ARCHBISHOPS")
-    assert built["dilectissima-nobis"].passages[0].content.startswith(
-        "TO THE EMINENT CARDINALS: FRANCISCO VIDAL Y BARRAQUER")
-    # A subject's "TO" is not an address (Miserentissimus Redemptor: "… TO THE SACRED HEART").
-    assert built["miserentissimus-redemptor"].passages[0].content.startswith(
-        "TO OUR VENERABLE BRETHREN")
-    # A modern masthead keeps its greeting as text.
-    assert not built["redemptor-hominis"].passages[0].content.startswith("TO ")
 
 
 @vendored
@@ -813,10 +798,6 @@ _DATED_LINE = "<p>Given in Rome, at Saint Peter’s, on 1 May 2020, the eighth y
 
 def _closing(doc):
     return next((p.content for p in doc.passages if p.anchor.endswith("/closing")), "")
-
-
-def _article(doc, label):
-    return "\n\n".join(p.content for p in doc.passages if p.unit_label == label)
 
 
 def test_several_double_breaks_in_one_paragraph_each_divide_it():

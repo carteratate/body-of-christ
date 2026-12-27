@@ -139,44 +139,6 @@ async def test_dedup_keeps_both_when_position_is_none():
 # apply_dedup — per-source cap (title grain)
 # ---------------------------------------------------------------------------
 
-async def test_focused_source_cap_does_not_bind_across_chapters():
-    """The focused source cap is per chapter for a chapter-keyed collection.
-
-    Distinct articles of the Summa are distinct sources, so all five survive a
-    focused search even though the Summa is stored as one document.
-    """
-    distinct_articles = [
-        _chunk(
-            f"chunk-{index}", "one-document", "Summa Theologiae",
-            1 - index / 10, position=index * 100, collection="summa",
-            chapter_key=f"article-{index}",
-        )
-        for index in range(5)
-    ]
-
-    result = await _dedup(distinct_articles, per_source_cap=4)
-
-    assert len(result) == 5, "distinct articles are distinct sources"
-
-
-async def test_focused_source_cap_still_binds_inside_one_chapter():
-    """One article cannot flood the result set — the source cap binds per chapter."""
-    one_article = [
-        _chunk(
-            f"chunk-{index}", "one-document", "Summa Theologiae",
-            1 - index / 10, position=index * 100, collection="summa",
-            chapter_key="article-0",
-        )
-        for index in range(5)
-    ]
-
-    result = await _dedup(one_article, per_source_cap=4)
-
-    assert [chunk.chunk_id for chunk in result] == [
-        "chunk-0", "chunk-1", "chunk-2", "chunk-3",
-    ]
-
-
 async def test_per_source_cap_allows_two_different_titles():
     """Different document titles are each allowed up to 2 results."""
     a = _chunk("aaaa-0000-0000-0000-000000000012", "doc1", "Summa", 0.9, position=1)
@@ -212,40 +174,53 @@ async def test_dedup_graceful_on_qdrant_failure():
 # _POSITION_PROXIMITY so the cosine path never runs and these assert the cap alone.
 # ---------------------------------------------------------------------------
 
-async def test_summa_distinct_articles_are_not_capped_together():
-    """Distinct Summa articles are distinct sources, so >2 may be returned.
+@pytest.mark.parametrize("collection, cap, focused", [
+    ("summa", 2, False), ("summa", 4, True), ("bible", 2, False),
+])
+async def test_distinct_chapters_are_not_capped_together(collection, cap, focused):
+    """Distinct Summa articles (or psalms) are distinct sources, so more than the cap
+    may be returned, though the whole work is stored as one document.
 
     Before the fix all 26,750 Summa chunks shared one document_title and the
     whole collection was capped at 2 results per search.
     """
     chunks = [
-        _chunk(f"aaaa-0000-0000-0000-00000000{i:04d}", "summa_doc", "Summa Theologiae",
+        _chunk(f"aaaa-0000-0000-0000-00000000{i:04d}", "one-document", "One Title",
                0.9 - i * 0.01, position=i * 100,
-               collection="summa", chapter_key=f"summa/part/q{i}/a1")
-        for i in range(4)
+               collection=collection, chapter_key=f"chapter-{i}")
+        for i in range(cap + 2)
     ]
 
-    result = await _dedup(chunks)
+    result = await _dedup(chunks, per_source_cap=cap, focused=focused)
 
-    assert len(result) == 4
+    assert len(result) == cap + 2
 
 
-async def test_summa_same_article_still_capped():
-    """Within ONE article the cap still applies — that is the diversity it protects."""
+@pytest.mark.parametrize("collection, cap, focused", [
+    ("summa", 2, False), ("summa", 4, True), ("bible", 4, True), ("church-fathers", 4, True),
+])
+async def test_one_chapter_is_still_capped(collection, cap, focused):
+    """Within ONE chapter the cap still applies — that is the diversity it protects."""
     chunks = [
-        _chunk(f"bbbb-0000-0000-0000-00000000{i:04d}", "summa_doc", "Summa Theologiae",
+        _chunk(f"bbbb-0000-0000-0000-00000000{i:04d}", "one-document", "One Title",
                0.9 - i * 0.01, position=i * 100,
-               collection="summa", chapter_key="summa/first-part/q42/a2")
-        for i in range(4)
+               collection=collection, chapter_key="chapter-1")
+        for i in range(cap + 2)
     ]
 
-    result = await _dedup(chunks)
+    result = await _dedup(chunks, per_source_cap=cap, focused=focused)
 
-    assert len(result) == 2
-    assert [r.reranker_score for r in result] == [0.9, 0.89]
+    assert [r.chunk_id for r in result] == [c.chunk_id for c in chunks[:cap]]
 
 
-async def test_chapter_keyed_collection_falls_back_to_title_without_chapter_key():
+@pytest.mark.parametrize("collection, cap, focused, chapter_keys", [
+    pytest.param("summa", 2, False, [None] * 4, id="no-key"),
+    # One candidate missing chapter_key demotes the whole collection.
+    pytest.param("church-fathers", 4, True, [f"chapter-{i}" for i in range(9)] + [None],
+                 id="focused-one-key-missing"),
+])
+async def test_chapter_keyed_collection_falls_back_to_title_without_chapter_key(
+        collection, cap, focused, chapter_keys):
     """A null chapter_key must not collapse every chunk into one bucket.
 
     Qdrant payloads carry no chapter_key; fetch_positions backfills it. If that
@@ -253,23 +228,24 @@ async def test_chapter_keyed_collection_falls_back_to_title_without_chapter_key(
     rather than counting unrelated chunks against a single null key.
     """
     chunks = [
-        _chunk(f"cccc-0000-0000-0000-00000000{i:04d}", "summa_doc", "Summa Theologiae",
+        _chunk(f"cccc-0000-0000-0000-00000000{i:04d}", "one-document", "One Title",
                0.9 - i * 0.01, position=i * 100,
-               collection="summa", chapter_key=None)
-        for i in range(4)
+               collection=collection, chapter_key=key)
+        for i, key in enumerate(chapter_keys)
     ]
 
-    result = await _dedup(chunks)
+    result = await _dedup(chunks, per_source_cap=cap, focused=focused)
 
-    assert len(result) == 2
+    assert len(result) == cap
 
 
 def test_chapter_keyed_collections_are_valid_collection_names():
-    """Guard against a typo or a renamed collection silently disabling the fix."""
+    """Guard against a typo or a renamed collection silently disabling the fix. The
+    focused set includes the standard one."""
     from app.rag.constants import VALID_COLLECTIONS
-    from app.rag.dedup import _CHAPTER_KEYED_COLLECTIONS
+    from app.rag.dedup import _FOCUSED_CHAPTER_KEYED_COLLECTIONS
 
-    assert _CHAPTER_KEYED_COLLECTIONS <= VALID_COLLECTIONS
+    assert _FOCUSED_CHAPTER_KEYED_COLLECTIONS <= VALID_COLLECTIONS
 
 
 def test_source_key_cannot_collide_across_kinds():
@@ -319,7 +295,7 @@ async def test_two_documents_sharing_a_chapter_key_are_distinct_sources():
     The 1917 Code beside the 1983 Code would reuse chapter keys under distinct
     titles; keying on chapter_key alone would merge them and make the cap STRICTER
     than before the change. (Two *translations* of one work share a title and are
-    merged deliberately — see test_translations_share_a_bucket_under_the_chapter_grain.)
+    merged deliberately — see test_translations_of_one_work_still_share_a_bucket.)
     """
     chunks = [
         _chunk("1111-0000-0000-0000-000000000001", "doc_1983", "Code of Canon Law (1983)",
@@ -336,17 +312,20 @@ async def test_two_documents_sharing_a_chapter_key_are_distinct_sources():
     assert "1111-0000-0000-0000-000000000003" in [r.chunk_id for r in result]
 
 
-async def test_translations_of_one_work_still_share_a_bucket():
+@pytest.mark.parametrize("collection, chapter_keys", [
+    pytest.param("church-fathers", [f"book-{i}" for i in range(4)], id="title-grain"),
+    pytest.param("summa", ["q42/a2"] * 4, id="chapter-grain"),
+])
+async def test_translations_of_one_work_still_share_a_bucket(collection, chapter_keys):
     """Two translations of one work must NOT each claim a full cap allowance.
 
     Migration 0008 permits one document per translation under a shared title;
     collapsing them is why both branches key on document_title, not document_id.
     """
     chunks = [
-        _chunk(f"2222-0000-0000-0000-00000000{i:04d}", f"doc_tr{i}", "Confessions",
-               0.9 - i * 0.01, position=i * 100, collection="church-fathers",
-               chapter_key=f"confessions/book-{i}")
-        for i in range(4)
+        _chunk(f"2222-0000-0000-0000-00000000{i:04d}", f"doc_tr{i}", "One Title",
+               0.9 - i * 0.01, position=i * 100, collection=collection, chapter_key=key)
+        for i, key in enumerate(chapter_keys)
     ]
 
     result = await _dedup(chunks)
@@ -377,35 +356,16 @@ async def test_shared_title_across_collections_does_not_invert_degradation():
     assert degraded <= healthy
 
 
-async def test_translations_share_a_bucket_under_the_chapter_grain():
-    """Translations must share an allowance on the chapter branch too, not just title.
-
-    `source_key` keys on document_title precisely so two translations of one work
-    (permitted by the `translation` column added in migration 0008) cannot each claim a full cap.
-    """
-    chunks = [
-        _chunk(f"4444-0000-0000-0000-00000000{i:04d}", f"doc_tr{i % 2}",
-               "Summa Theologiae", 0.9 - i * 0.01, position=i * 100,
-               collection="summa", chapter_key="summa/first-part/q42/a2")
-        for i in range(4)
-    ]
-
-    result = await _dedup(chunks)
-
-    assert len(result) == 2
-
-
 # ---------------------------------------------------------------------------
 # Bible chapter grain (issue #105)
 # ---------------------------------------------------------------------------
 
-def _psalm(index: int, score: float, chapter: int | None = None) -> RankedChunk:
+def _psalm(index: int, score: float) -> RankedChunk:
     """A verse chunk from the Psalter, which ingest stores as ONE document."""
-    psalm = index if chapter is None else chapter
     return _chunk(
         f"psalm-chunk-{index}", "bible-psalms-doc", "Psalms", score,
         position=index * 100, collection="bible",
-        chapter_key=f"psalms/{psalm}",
+        chapter_key=f"psalms/{index}",
     )
 
 
@@ -422,51 +382,16 @@ async def test_focused_bible_search_returns_more_than_four_distinct_psalms():
     assert len(result) == 8, "each psalm is its own source"
 
 
-async def test_standard_bible_search_returns_more_than_two_distinct_psalms():
-    """The same defect at the standard cap of two."""
-    chunks = [_psalm(i, 0.99 - i * 0.01) for i in range(5)]
-
-    result = await _dedup(chunks)
-
-    assert len(result) == 5
-
-
-async def test_one_psalm_cannot_flood_a_focused_bible_search():
-    """Diversity still holds inside a single psalm."""
-    chunks = [_psalm(i, 0.99 - i * 0.01, chapter=23) for i in range(6)]
-
-    result = await _dedup(chunks, per_source_cap=4)
-
-    assert len(result) == 4
-
-
-async def test_bible_without_chapter_key_falls_back_to_the_book_grain():
-    """If fetch_positions could not backfill chapter_key, the grain is demoted.
-
-    The whole collection falls back to the per-title grain rather than mixing grains,
-    so the degraded path is never looser than the healthy one.
-    """
-    chunks = [
-        _chunk(f"nokey-{i}", "bible-psalms-doc", "Psalms", 0.9 - i * 0.01,
-               position=i * 100, collection="bible", chapter_key=None)
-        for i in range(5)
-    ]
-
-    result = await _dedup(chunks, per_source_cap=4)
-
-    assert len(result) == 4
-
-
 # ---------------------------------------------------------------------------
 # Church Fathers chapter grain — focused search only
 # ---------------------------------------------------------------------------
 
-def _confessions(index: int, score: float, chapter_key: str | None = "") -> RankedChunk:
+def _confessions(index: int, score: float) -> RankedChunk:
     """A chunk of the Confessions, one document among church-fathers' 128."""
-    key = f"book-8-chapter-{index}" if chapter_key == "" else chapter_key
     return _chunk(
         f"confessions-{index}", "confessions-doc", "The Confessions of Saint Augustine",
-        score, position=index * 100, collection="church-fathers", chapter_key=key,
+        score, position=index * 100, collection="church-fathers",
+        chapter_key=f"book-8-chapter-{index}",
     )
 
 
@@ -492,25 +417,6 @@ async def test_standard_fathers_search_keeps_the_per_work_cap():
     assert len(result) == 2
 
 
-async def test_one_fathers_chapter_cannot_flood_a_focused_search():
-    """Diversity still holds inside a single chapter."""
-    chunks = [_confessions(i, 0.99 - i * 0.01, chapter_key="book-8-chapter-12") for i in range(6)]
-
-    result = await _dedup(chunks, per_source_cap=4, focused=True)
-
-    assert len(result) == 4
-
-
-async def test_focused_fathers_without_chapter_key_falls_back_to_the_work_grain():
-    """One candidate missing chapter_key demotes the whole collection, as for #105."""
-    chunks = [_confessions(i, 0.99 - i * 0.01) for i in range(9)]
-    chunks.append(_confessions(9, 0.5, chapter_key=None))
-
-    result = await _dedup(chunks, per_source_cap=4, focused=True)
-
-    assert len(result) == 4
-
-
 async def test_focused_flag_does_not_widen_other_title_keyed_collections():
     """Only the configured focused set changes grain; encyclicals stay per title."""
     chunks = [
@@ -522,17 +428,6 @@ async def test_focused_flag_does_not_widen_other_title_keyed_collections():
     result = await _dedup(chunks, per_source_cap=4, focused=True)
 
     assert len(result) == 4
-
-
-def test_focused_chapter_keyed_collections_are_valid_and_a_superset():
-    from app.rag.constants import VALID_COLLECTIONS
-    from app.rag.dedup import (
-        _CHAPTER_KEYED_COLLECTIONS,
-        _FOCUSED_CHAPTER_KEYED_COLLECTIONS,
-    )
-
-    assert _FOCUSED_CHAPTER_KEYED_COLLECTIONS <= VALID_COLLECTIONS
-    assert _CHAPTER_KEYED_COLLECTIONS < _FOCUSED_CHAPTER_KEYED_COLLECTIONS
 
 
 # ---------------------------------------------------------------------------

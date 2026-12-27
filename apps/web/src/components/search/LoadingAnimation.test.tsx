@@ -23,22 +23,6 @@ describe("LoadingAnimation presentation milestones", () => {
     vi.useRealTimers();
   });
 
-  it("shows the dark Classical Serif cathedral in the center node", () => {
-    const view = render(
-      <LoadingAnimation
-        {...baseProps}
-        retrievalStarted={false}
-        isQueryDone={false}
-      />,
-    );
-
-    const logo = view.container.querySelector("image[data-query-logo]");
-    expect(logo?.getAttribute("href")).toBe("/query-logo-classical-serif-dark.png");
-    expect(logo?.getAttribute("clip-path")).not.toBeNull();
-    expect(logo?.getAttribute("aria-hidden")).toBe("true");
-    expect(view.queryByText("TC")).toBeNull();
-  });
-
   it("tells a screen reader what is running until the results appear", () => {
     const props = { ...baseProps, collections: ["bible", "papal"], retrievalStarted: true };
     const view = render(<LoadingAnimation {...props} isQueryDone={false} />);
@@ -79,9 +63,8 @@ describe("LoadingAnimation presentation milestones", () => {
     expect(new Set(winners.map((winner) => winner.getAttribute("data-chunk-id"))).size).toBe(5);
   });
 
-  it("shows the light Classical Serif cathedral in the center node", () => {
+  it("updates the cathedral when the active theme changes", async () => {
     document.documentElement.setAttribute("data-theme", "light");
-
     const view = render(
       <LoadingAnimation
         {...baseProps}
@@ -92,27 +75,13 @@ describe("LoadingAnimation presentation milestones", () => {
 
     const logo = view.container.querySelector("image[data-query-logo]");
     expect(logo?.getAttribute("href")).toBe("/query-logo-classical-serif-light.png");
-    expect(view.queryByText("TC")).toBeNull();
-  });
-
-  it("updates the cathedral when the active theme changes", async () => {
-    const view = render(
-      <LoadingAnimation
-        {...baseProps}
-        retrievalStarted={false}
-        isQueryDone={false}
-      />,
-    );
-
-    const logo = view.container.querySelector("image[data-query-logo]");
-    expect(logo?.getAttribute("href")).toBe("/query-logo-classical-serif-dark.png");
 
     await act(async () => {
-      document.documentElement.setAttribute("data-theme", "light");
+      document.documentElement.setAttribute("data-theme", "dark");
       await Promise.resolve();
     });
 
-    expect(logo?.getAttribute("href")).toBe("/query-logo-classical-serif-light.png");
+    expect(logo?.getAttribute("href")).toBe("/query-logo-classical-serif-dark.png");
   });
 
   it("follows its container when the window is resized", () => {

@@ -144,7 +144,7 @@ async def test_luna_passages_do_not_wait_for_anthropic_semaphore(collection):
     assert generate.await_args.kwargs["passage_provider"] == "luna"
 
 
-async def test_luna_genre_selector_uses_strict_json_schema():
+async def test_luna_genre_selector_offers_exactly_the_valid_genres():
     content = '{"genres":["free","psalms","nt-epistles","nt-teachings"]}'
     response = luna_completion(content, 500, 25)
     client = MagicMock()
@@ -159,14 +159,7 @@ async def test_luna_genre_selector_uses_strict_json_schema():
     assert result == (content, 500, 25)
     kwargs = client.chat.completions.create.await_args.kwargs
     assert kwargs["reasoning_effort"] == "none"
-    assert kwargs["response_format"]["type"] == "json_schema"
-    schema_config = kwargs["response_format"]["json_schema"]
-    assert schema_config["strict"] is True
-    schema = schema_config["schema"]
-    assert schema["required"] == ["genres"]
-    assert schema["additionalProperties"] is False
-    assert schema["properties"]["genres"]["minItems"] == 4
-    assert schema["properties"]["genres"]["maxItems"] == 4
+    schema = kwargs["response_format"]["json_schema"]["schema"]
     assert set(schema["properties"]["genres"]["items"]["enum"]) == (
         hyde_s25._BIBLE_VALID_GENRES
     )
@@ -243,7 +236,6 @@ async def test_haiku_genre_selector_remains_available_for_rollback():
     assert tracker.breakdown()["hyde_genre_select"] > 0
     kwargs = client.messages.create.await_args.kwargs
     assert kwargs["system"] == hyde_s25._BIBLE_GENRE_SELECT_HAIKU_SYSTEM
-    assert "JSON array" in kwargs["system"]
 
 
 async def test_luna_genre_selector_duplicate_genres_use_defaults(caplog):

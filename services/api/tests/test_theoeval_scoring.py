@@ -212,7 +212,7 @@ def test_an_exact_duplicate_under_another_id_is_one_pool_entry(tmp_path):
     scored = score_attempts(list(rd.iter(Attempt)), events, judgments, PROFILES["position-v1"], passages,
                             frozen=frozen)
     target = next(s for s in scored if s.attempt.attempt_id == shown.attempt_id)
-    assert target.excluded is None or "not in pool" not in target.excluded
+    assert target.excluded is None and target.components is not None
 
 
 def test_a_passage_retired_in_this_run_leaves_the_frozen_pool(tmp_path):

@@ -2,8 +2,8 @@
 else changes.
 
 No live passage has `voice` until the Phase 4 apply, so a request without a rejected
-passage must produce exactly the text it produced before this item: the Cohere document,
-the listwise card and system prompt, the explanation's messages and the judge's prompt.
+passage must produce exactly the text it produced before this item: the listwise card
+and system prompt, and the explanation's messages.
 The system prompts are pinned by their SHA-256 on master before 2.4d (bc02506), the
 cards by their text. A request with one rejected passage adds the note to that card only
 and the instruction once.
@@ -30,7 +30,6 @@ from app.rag.steps.types import ChunkCandidate, PipelineResult, RankedChunk
 # SHA-256 of each system prompt on master before 2.4d.
 TODAY_LISTWISE_SHA = "0892abc655b218192b6c783935b9fdcdbe9727c820477dcdf42451286cf9697d"
 TODAY_EXPLAIN_SHA = "8a3d2d5b501758520baa1b7a8a823abed19d19b7ce2d94cf4e49302c33e4d0a0"
-TODAY_JUDGE_SHA = "36e6fb8953c1ff488c981ec131afde3bc32781ce07ffc49fb2e3f4ec6f308013"
 
 OBJECTION = dict(
     chunk_id="c1", content="It would seem that the just man sins.",
@@ -53,12 +52,7 @@ CONDEMNED = dict(
 NOTE = ("Rejected position (Condemned proposition 31): the document states this in "
         "order to reject it.")
 
-# Master's output for OBJECTION and CANON, which carry no voice.
-TODAY_COHERE = {
-    "c1": "[Summa Theologiae I-II, q. 109, a. 2] [Objection 1] It would seem that the "
-          "just man sins.",
-    "c2": "[Code of Canon Law, Can. 33] SUMMARY: duties.\nThe Christian faithful are bound.",
-}
+# Master's listwise card for OBJECTION and CANON, which carry no voice.
 TODAY_CARD = {
     "c1": "[c1] (summa) Summa Theologiae I-II, q. 109, a. 2 — Objection 1\nIt would seem "
           "that the just man sins.",
@@ -138,9 +132,6 @@ def test_listwise_request_with_a_rejected_passage_adds_the_instruction_once():
         [_ranked(OBJECTION), _ranked(CONDEMNED), _ranked(CANON)])
     assert system.count(REJECTED_INSTRUCTION) == 1
     assert system.replace(f"{REJECTED_INSTRUCTION}\n\n", "") == listwise._LISTWISE_SYSTEM
-    # After the role rules, before the scoring bands.
-    assert system.index("Section, canon, and verse locators") < system.index(
-        REJECTED_INSTRUCTION) < system.index("First assign relevance")
     assert user.count("Rejected position") == 1
     assert json.dumps(NOTE, ensure_ascii=False)[1:-1] in user
 

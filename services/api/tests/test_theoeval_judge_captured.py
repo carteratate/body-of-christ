@@ -144,10 +144,9 @@ def test_forecast_names_the_groups(source, cases, capsys):
     assert main(["prepare", "--source", "cap-src", "--run", "cap-cli", "--scope", "displayed",
                  "--prefer", "a111", "a110"]) == 0
     out = capsys.readouterr().out
-    assert "Judging forecast: cap-cli" in out and "passage:displayed" in out and "preference:preference" in out
-    assert "nothing sent" in out and (RunDir.open("cap-cli").path / "forecast.md").exists()
+    assert "passage:displayed" in out and "preference:preference" in out
+    assert (RunDir.open("cap-cli").path / "forecast.md").exists()
     assert main(["forecast", "--run", "cap-cli"]) == 0
-    json.loads((RunDir.open("cap-cli").path / "judging_plan.json").read_text())
 
 
 # --- A shared pool, retries and preferences ---------------------------------------------------

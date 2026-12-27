@@ -44,14 +44,26 @@ def test_r9_trailing_heading():
     [v] = [v for v in health.check_documents("encyclicals", [bad])
            if v.rule == "R9_trailing_heading"]
     assert v.severity == "block"       # since 1.3a
-    # A last line with final punctuation, a passage with one line, the last passage, and
-    # a collection outside the papal three are silent.
+    address = "TO THE PATRIARCHS, PRIMATES, ARCHBISHOPS, BISHOPS, AND OTHER ORDINARIES.\n\n"
+    # Spes Non Confundit's intitulation, then its address and blessing in capitals.
+    preamble = ("FRANCIS BISHOP OF ROME SERVANT OF THE SERVANTS OF GOD\n\n"
+                "TO ALL WHO READ THIS LETTER MAY HOPE FILL YOUR HEARTS")
+    # A last line with final punctuation, a passage with one line, the last passage, a
+    # collection outside the papal three, a salutation after an address, and a preamble
+    # ending in its address are silent.
     for good in (_doc(_p(PROSE + "\n\nAnd so it ends.", anchor="a"), _p(anchor="b")),
                  _doc(_p("Dark Clouds Over a Closed World", anchor="a"), _p(anchor="b")),
                  _doc(_p(anchor="a"), _p(PROSE + "\n\nDark Clouds", anchor="b")),
                  _doc(_p(PROSE + "\n\nDark Clouds", anchor="a"), _p(anchor="b"),
-                      collection="summa")):
+                      collection="summa"),
+                 _doc(_p(address + "Venerable Brethren, Health and The Apostolic Benediction"),
+                      _p(anchor="b")),
+                 _doc(_p(preamble, anchor="x/preamble"), _p(anchor="b"))):
         assert "R9_trailing_heading" not in _rules(good)
+    # The two exceptions are for a salutation and for a preamble only.
+    for bad in (_doc(_p(address + "The Duties of Bishops"), _p(anchor="b")),
+                _doc(_p(preamble, anchor="x/1"), _p(anchor="b"))):
+        assert "R9_trailing_heading" in _rules(bad)
 
 
 def test_r10_site_boilerplate_blocks():
@@ -541,7 +553,6 @@ def test_bible_superscriptions(tmp_path):
     assert unit_coverage.bible_superscriptions([held], units) == {}
 
 
-
 PSALM_119 = (r"\id PSA" "\n" r"\c 119" "\n" r"\d ALEPH" "\n" r"\q1" "\n"
              r"\v 1 Blessed are those whose ways are blameless." "\n"
              r"\d BETH" "\n" r"\q1" "\n" r"\v 2 How can a young man keep his way pure?" "\n")
@@ -678,20 +689,3 @@ def test_failing_checks_include_review_failures():
     result.review["structure.summa.one-disputation-per-article:summa"].append("SS_Q66_A5")
     assert report.grown_defects(report.failing_checks(result), known) == {
         "structure.summa.one-disputation-per-article:summa": ["SS_Q66_A5"]}
-
-
-def test_r9_allows_a_salutation_after_an_address():
-    text = ("TO THE PATRIARCHS, PRIMATES, ARCHBISHOPS, BISHOPS, AND OTHER ORDINARIES.\n\n"
-            "Venerable Brethren, Health and The Apostolic Benediction")
-    assert "R9_trailing_heading" not in _rules(_doc(_p(text), _p(anchor="b")))
-    heading = text.replace("Venerable Brethren, Health and The Apostolic Benediction",
-                           "The Duties of Bishops")
-    assert "R9_trailing_heading" in _rules(_doc(_p(heading), _p(anchor="b")))
-
-
-def test_r9_allows_a_preamble_ending_in_its_address():
-    # Spes Non Confundit's intitulation, then its address and blessing in capitals.
-    text = ("FRANCIS BISHOP OF ROME SERVANT OF THE SERVANTS OF GOD\n\n"
-            "TO ALL WHO READ THIS LETTER MAY HOPE FILL YOUR HEARTS")
-    assert "R9_trailing_heading" not in _rules(_doc(_p(text, anchor="x/preamble"), _p(anchor="b")))
-    assert "R9_trailing_heading" in _rules(_doc(_p(text, anchor="x/1"), _p(anchor="b")))

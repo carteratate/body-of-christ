@@ -109,24 +109,6 @@ def test_delete_search_returns_204_on_success():
     assert "WHERE id = $1 AND user_id = $2" in pool.execute.await_args.args[0]
 
 
-def test_search_history_returns_an_opaque_next_cursor():
-    pool = AsyncMock()
-    now = datetime.datetime(2026, 8, 4, 16, 0, tzinfo=datetime.timezone.utc)
-    pool.fetch.return_value = [
-        {"id": SEARCH_ID, "query": "grace", "filters": {}, "result_count": 3, "created_at": now},
-        {"id": SEARCH_ID_2, "query": "hope", "filters": {}, "result_count": 2, "created_at": now - datetime.timedelta(minutes=1)},
-        {"id": SEARCH_ID_3, "query": "charity", "filters": {}, "result_count": 1, "created_at": now - datetime.timedelta(minutes=2)},
-    ]
-    with patch("app.routes.search.get_pool", return_value=pool):
-        response = _client().get("/v1/searches?limit=2")
-
-    assert response.status_code == 200
-    body = response.json()
-    assert [item["id"] for item in body["searches"]] == [SEARCH_ID, SEARCH_ID_2]
-    assert body["next_cursor"]
-    assert pool.fetch.await_args.args[-1] == 3
-
-
 def test_search_history_rejects_an_invalid_cursor_without_db_call():
     pool = AsyncMock()
     with patch("app.routes.search.get_pool", return_value=pool):
@@ -155,20 +137,20 @@ def test_search_history_cursor_uses_timestamp_and_id_tie_breaker():
 
     assert [item["id"] for item in first["searches"]] == [SEARCH_ID_3, SEARCH_ID_2]
     assert [item["id"] for item in second["searches"]] == [SEARCH_ID]
+    # One row past the limit is what says there is a next page.
+    assert pool.fetch.await_args_list[0].args[-1] == 3
     second_args = pool.fetch.await_args_list[1].args
     assert second_args[2] == same_time
     assert str(second_args[3]) == SEARCH_ID_2
 
 
-def test_search_history_query_uses_literal_substring_matching():
+def test_search_history_passes_the_search_text_unchanged():
     pool = AsyncMock()
     pool.fetch.return_value = []
     with patch("app.routes.search.get_pool", return_value=pool):
         response = _client().get("/v1/searches?q=%25_%5C")
 
     assert response.status_code == 200
-    sql = pool.fetch.await_args.args[0]
-    assert "strpos(lower(query), lower($4))" in sql
     assert pool.fetch.await_args.args[4] == "%_\\"
 
 

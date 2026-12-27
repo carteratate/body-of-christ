@@ -140,19 +140,12 @@ def test_q_carries_a_seeded_family_bootstrap_interval(reader):
     assert again["interval"] == [lo, hi]  # seeded: the same run gives the same interval
 
 
-def test_mean_interval_resamples_families_whole(monkeypatch):
-    # Family a: three questions at 0; family b: one at 1. Drawing whole families gives means of
-    # 0 (a, a), 0.25 (a, b) or 1 (b, b) only; drawing questions one by one would also give 0.5
-    # and 0.75. Every resampled mean must be one of the three.
-    from theoeval import bootstrap
-
-    seen: list[list[float]] = []
-    real = bootstrap._percentile
-    monkeypatch.setattr(bootstrap, "_percentile", lambda stats, q: (seen.append(list(stats)), real(stats, q))[1])
+def test_mean_interval_resamples_families_whole():
+    # Family a: three questions at 0; family b: one at 1. Drawing whole families often gives
+    # (b, b), a mean of 1; drawing questions one by one would end the range at 0.75.
     vals = {"a1": 0.0, "a2": 0.0, "a3": 0.0, "b1": 1.0}
     fam = {"a1": "a", "a2": "a", "a3": "a", "b1": "b"}
     lo, hi = mean_interval(vals, families=fam, iterations=500)
-    assert set(seen[0]) <= {0.0, 0.25, 1.0} and len(set(seen[0])) == 3
     assert lo == 0.0 and hi == 1.0
     assert mean_interval({"a1": 1.0, "a2": 2.0}, families={"a1": "a", "a2": "a"}) is None
     assert mean_interval({}, families={}) is None

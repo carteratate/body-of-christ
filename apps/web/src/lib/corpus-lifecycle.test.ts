@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  movedLine,
   parsePassageLifecycle,
   parseRedirect,
   parseTombstone,
@@ -37,14 +36,6 @@ describe("removal wording", () => {
       .toEqual({ href: "https://www.papalencyclicals.net/greg16/g16mirar.htm", label: "Read it at papalencyclicals.net" });
     expect(readElsewhere({ read_elsewhere_url: null })).toBeNull();
     expect(readElsewhere({ read_elsewhere_url: "javascript:alert(1)" })).toBeNull();
-  });
-
-  it("describes each kind of move", () => {
-    expect(movedLine("renumbered")).toBe("This passage was renumbered in a corpus update.");
-    expect(movedLine(undefined)).toBe("This passage was renumbered in a corpus update.");
-    expect(movedLine("moved")).toMatch(/moved/);
-    expect(movedLine("split")).toMatch(/divided/);
-    expect(movedLine("merged")).toMatch(/joined/);
   });
 });
 

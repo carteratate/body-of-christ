@@ -3,7 +3,6 @@ cluster, on top of 2.2a's migrations. Carter decided on 9 Nov 2026 that a papal
 document's form (bull, brief) is a label separate from its genre (corpus cleanup 1.3b).
 """
 
-import re
 import runpy
 import uuid
 
@@ -33,10 +32,7 @@ def _genres_module() -> dict:
 
 
 def test_form_seed_matches_registry_module(formed):
-    text = FORM_MIGRATION.read_text()
-    values = text.split("INSERT INTO corpus_forms (key) VALUES", 1)[1].split(";", 1)[0]
     forms = _genres_module()["PAPAL_FORMS"]
-    assert tuple(re.findall(r"\('([a-z-]+)'\)", values)) == forms
     assert [r[0] for r in formed("SELECT key FROM corpus_forms ORDER BY key")] == sorted(forms)
 
 

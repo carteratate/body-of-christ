@@ -81,12 +81,6 @@ def test_the_runner_defaults_to_the_fresh_visitor_search():
         runner.resolve_collections(["bible", "saints"])
 
 
-GAPS = {
-    "pre-nicene", "specific-author", "specific-work", "exact-reference", "comparison", "typology",
-    "short-topic", "informal-spelling", "misleading-premise", "unavailable-evidence",
-}
-
-
 # --- Suites ---------------------------------------------------------------------------
 
 
@@ -262,20 +256,14 @@ def test_arms_with_one_retrieval_shape_share_a_capture():
 
 
 def test_a_changed_retrieval_model_changes_every_capture_key():
-    from theoeval.suites.plan import retrieval_models
+    from theoeval.suites.plan import retrieval_models, retrieval_settings
 
     base = _plan(repetitions=1)
     assert base.plan_hash == _plan(repetitions=1, models=retrieval_models()).plan_hash
-    other = _plan(repetitions=1, models={**retrieval_models(), "hyde": "another-model"})
-    assert not {i.capture_key for i in base.items} & {i.capture_key for i in other.items}
-
-
-def test_a_changed_retrieval_default_changes_every_capture_key():
-    from theoeval.suites.plan import retrieval_settings
-
-    base = _plan(repetitions=1)
-    other = _plan(repetitions=1, settings={**retrieval_settings(), "rrf_k": retrieval_settings()["rrf_k"] + 1})
-    assert not {i.capture_key for i in base.items} & {i.capture_key for i in other.items}
+    for changed in ({"models": {**retrieval_models(), "hyde": "another-model"}},
+                    {"settings": {**retrieval_settings(), "rrf_k": retrieval_settings()["rrf_k"] + 1}}):
+        other = _plan(repetitions=1, **changed)
+        assert not {i.capture_key for i in base.items} & {i.capture_key for i in other.items}
 
 
 def test_arm_order_does_not_change_the_plan():

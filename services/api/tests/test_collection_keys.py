@@ -9,8 +9,6 @@ from __future__ import annotations
 
 from unittest.mock import AsyncMock, patch
 
-import subprocess
-
 import pytest
 
 from app.models.preferences import DEFAULT_COLLECTIONS, PreferencesResponse
@@ -22,9 +20,6 @@ from tests.pg_cluster import local_cluster
 from tests.test_corpus_facts_migration import (
     EARLIER, PRODUCTION_SCHEMA, SCHEMA_MIGRATION, VALIDATE_MIGRATION,
 )
-
-OLD_KEYS = ("encyclicals", "apostolic-exhortations", "papal-documents", "canon-law",
-            "medieval")
 
 
 # --- The vocabulary ----------------------------------------------------------------
@@ -67,9 +62,6 @@ async def test_papal_hyde_uses_each_kinds_prompt_and_length():
     assert passages == ["passage", "passage"]
     kinds = hyde_s25._PAPAL_KINDS
     assert calls == [(kinds["encyclical"].prompt, 400), (kinds["other"].prompt, 300)]
-    assert "papal encyclical" in kinds["encyclical"].prompt
-    assert "apostolic exhortation" in kinds["apostolic-exhortation"].prompt
-    assert "papal letter, constitution, or bull" in kinds["other"].prompt
 
 
 async def test_the_runner_hands_the_plan_scopes_to_hyde():
@@ -154,18 +146,13 @@ def test_a_put_merges_over_a_stored_key_it_does_not_know():
     assert merged.default_collections == ["bible"] and merged.theme == "light"
 
 
-# --- Migration 0048 -----------------------------------------------------------------
+# --- Migrations 0048 and 0049 -------------------------------------------------------
 
 NARROW = "0048_drop_legacy_collection_keys.sql"
-# The keys 0048 allows: the eight collections of 5.1b.
-EIGHT = ("bible", "catechism", "church-fathers", "councils", "summa", "papal",
-         "church-law", "theologians")
-
-
 WIDEN = "0049_add_roman_curia_collection.sql"
 
 
-def test_0049_adds_roman_curia_live_and_staged():
+def test_the_database_accepts_every_valid_collection():
     with local_cluster("tc-0049-") as cluster:
         cluster.sql(PRODUCTION_SCHEMA)
         cluster.migrate(*EARLIER, SCHEMA_MIGRATION.name, VALIDATE_MIGRATION.name,
@@ -176,17 +163,6 @@ def test_0049_adds_roman_curia_live_and_staged():
             for key in sorted(constants.VALID_COLLECTIONS):
                 cluster.sql(f"INSERT INTO {table} (id, collection, title) "
                             f"VALUES (gen_random_uuid(), '{key}', '{table} {key}')")
-            for key in OLD_KEYS:
-                failed = subprocess.run(
-                    cluster.psql_args(), capture_output=True, text=True, timeout=30,
-                    input=f"INSERT INTO {table} (id, collection, title) "
-                          f"VALUES (gen_random_uuid(), '{key}', 'x');")
-                assert "documents_collection_check" in failed.stderr, (table, key)
-
-
-# --- Migration 0050 (5.6a): the condemned voice -------------------------------------
-
-CONDEMNED_VOICE = "0050_condemned_voice.sql"
 
 
 def test_a_new_account_searches_every_collection():

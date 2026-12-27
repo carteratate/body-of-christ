@@ -49,8 +49,7 @@ def test_rrf_k_must_be_positive():
         Settings(RRF_K=0)
 
 
-@pytest.mark.parametrize("bad", [0, -1, -60])
-def test_a_pipeline_cannot_pin_a_nonpositive_k(bad):
+def test_a_pipeline_cannot_pin_a_nonpositive_k():
     """The registry is the only way a bad k can reach the merge, and it fails quietly.
 
     `settings.rrf_k` is validated, and no request field reaches `rrf_k`. That leaves a hand-edited
@@ -61,7 +60,7 @@ def test_a_pipeline_cannot_pin_a_nonpositive_k(bad):
     who would ship that result as a finding.
     """
     with pytest.raises(ValueError, match="rrf_k"):
-        RetrievalConfig(rrf_k=bad)
+        RetrievalConfig(rrf_k=0)
 
 
 def test_the_configured_default_k_is_recorded_for_unpinned_pipelines(monkeypatch):

@@ -150,9 +150,8 @@ async def test_a_rejected_passage_is_marked_in_the_chunk_event(with_0042):
 
 def test_saved_searches_and_bookmarks_read_voice_from_the_facts_row():
     """Restore and bookmarks build their source from `source_fields`."""
-    from app.rag.steps.document_facts import _passage_facts, _sql
+    from app.rag.steps.document_facts import _passage_facts
 
-    assert "c.voice" in _sql(works=True)
     assert _passage_facts(_row(voice="rejected")).source_fields()["voice"] == "rejected"
     assert "voice" not in _passage_facts(_row()).source_fields()
 
@@ -183,15 +182,9 @@ async def test_an_unofficial_english_canon_carries_its_latin_link(with_0042):
     assert source["official_latin_url"] == LATIN
 
 
-def test_only_the_three_keys_and_known_values_leave_the_api():
-    """The SQL names three metadata keys and never the whole column; unknown values and
-    a non-web link are dropped rather than sent."""
-    from app.rag.steps.document_facts import _passage_facts, _sql
+def test_unknown_values_and_a_non_web_link_are_dropped():
+    from app.rag.steps.document_facts import _passage_facts
 
-    sql = _sql(works=True)
-    for key in ("text_source", "text_status", "official_latin_url"):
-        assert f"c.metadata->>'{key}'" in sql
-    assert "c.metadata," not in sql and "c.metadata " not in sql
     odd = _row(text_source="typed", text_status="official", official_latin_url="javascript:x")
     fields = _passage_facts(odd).source_fields()
     assert not {"text_source", "text_status", "official_latin_url"} & set(fields)

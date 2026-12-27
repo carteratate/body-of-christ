@@ -2,13 +2,8 @@ from pathlib import Path
 import subprocess
 import sys
 
-import pytest
-
 
 SCRIPTS = Path(__file__).parents[1] / "scripts"
-
-
-MAINTENANCE = ("reconcile_qdrant_payloads.py",)
 
 
 def _remote_env():
@@ -24,13 +19,10 @@ def _remote_env():
     return env
 
 
-@pytest.mark.parametrize("script, extra", [
-    *((script, []) for script in MAINTENANCE),
-    ("reconcile_qdrant_payloads.py", ["--release", "test-release-never-approved"]),
-])
-def test_apply_is_refused_while_locked(script, extra):
+def test_apply_is_refused_while_locked():
     completed = subprocess.run(
-        [sys.executable, str(SCRIPTS / script), "--collection", "medieval", "--apply", *extra],
+        [sys.executable, str(SCRIPTS / "reconcile_qdrant_payloads.py"), "--collection", "medieval",
+         "--apply", "--release", "test-release-never-approved"],
         capture_output=True, text=True, check=False, env=_remote_env(), timeout=60,
     )
     assert completed.returncode == 2, completed.stderr

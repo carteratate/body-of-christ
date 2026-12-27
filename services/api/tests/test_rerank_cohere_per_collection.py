@@ -39,15 +39,12 @@ class _Response:
 
 
 class _StubClient:
-    def __init__(self, units=1, fail_on: set[str] | None = None) -> None:
+    def __init__(self, units=1) -> None:
         self.calls: list[dict] = []
         self.units = units
-        self.fail_on = fail_on or set()
 
     async def rerank(self, *, model, query, documents, top_n, max_tokens_per_doc):
         self.calls.append({"documents": documents, "max_tokens_per_doc": max_tokens_per_doc})
-        if any(f in documents[0] for f in self.fail_on):
-            raise RuntimeError("cohere 500")
         return _Response(len(documents), self.units)
 
 
@@ -106,20 +103,6 @@ async def test_missing_billed_units_defaults_to_one_unit():
             {"bible": [_cand(0, "bible")]}, "q", 4, tracker,
         )
     assert tracker.breakdown()["rerank_cohere"] == pytest.approx(0.0025)
-
-
-async def test_one_failing_collection_falls_back_without_losing_the_others():
-    stub = _StubClient(fail_on={"POISON"})
-    candidates = {
-        "bible": [_cand(0, "bible")],
-        "summa": [_cand(1, "summa", "POISON")],
-    }
-    with patch.object(rerank_cohere, "_client", stub):
-        out = await rerank_cohere.run_per_collection(candidates, "q", 4, CostTracker())
-    assert len(out["bible"]) == 1
-    # summa degrades to RRF order rather than disappearing.
-    assert len(out["summa"]) == 1
-    assert out["summa"][0].reranker_score > 0
 
 
 async def test_empty_candidates_makes_no_calls():

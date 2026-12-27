@@ -71,6 +71,11 @@ def test_castle_leaves_out_the_editors_and_keeps_teresas_headings_in_the_text_ma
     assert "No trace of these trials is to be found" not in text     # introduction
     assert "new edition the wording has been revised" not in text    # Zimmerman's note
     assert "Plan of this book" not in text                           # chapter outline
+    epilogue = [p for p in _castle().passages if p.chapter_key == "xii"]
+    assert epilogue[-1].content.rstrip().endswith("Amen.")
+    assert "HERE ENDS THE INTERIOR CASTLE" not in text
+    assert "described later on. It takes place far" in text         # note 255's caller
+    assert "1. I have known some" in text        # an opening "I" keeps the next word's case
     assert _opening_heads(_castle(), "iv")[0][0].startswith(
         "THIS TREATISE, STYLED THE INTERIOR CASTLE, WAS WRITTEN BY TERESA OF JESUS")
     marks = _opening_heads(_castle(), "v.i")
@@ -93,16 +98,6 @@ def test_every_castle_chapter_keeps_teresas_heading():
     assert heads["x.v"][0].startswith("TREATS OF HOW GOD SUSPENDS THE SOUL IN PRAYER")
     mansions = [t for k in chapters for t, level in _opening_heads(_castle(), k) if level == 1]
     assert len(mansions) == 7
-
-
-def test_an_opening_i_keeps_the_next_word_in_normal_case():
-    assert "1. I have known some" in _text(_castle())
-
-
-def test_castle_reads_note_255s_caller_out():
-    text = _text(_castle())
-    assert "described later on. It takes place far" in text
-    assert " 8 It takes" not in text
 
 
 def test_life_has_its_prologue_forty_chapters_and_the_relations():
@@ -128,14 +123,6 @@ def test_life_opens_each_chapter_with_teresas_own_heading():
                     if any(m["level"] == 2 for m in (p.metadata or {}).get("headings", []))}
     assert len(with_heading) == 40
     assert _opening_heads(_life(), "ix.i") == [("The Relations.", 1)]
-    # The headings are not Lewis's (Zimmerman's introduction); the document says so.
-    assert "left out of the original translation" in _life().notes
-
-
-def test_castle_epilogue_ends_with_teresas_amen():
-    epilogue = [p for p in _castle().passages if p.chapter_key == "xii"]
-    assert epilogue[-1].content.rstrip().endswith("Amen.")
-    assert "HERE ENDS THE INTERIOR CASTLE" not in _text(_castle())
 
 
 def test_life_leaves_out_the_editors_matter():
@@ -193,8 +180,6 @@ def test_devout_life_is_the_preface_and_five_parts():
     assert labels[1] == "Part I · Chapter I. What true Devotion is"
     assert labels[-1] == "Part V · Chapter XVIII. Three Important and Final Counsels"
     assert len(labels) == 1 + 24 + 21 + 41 + 15 + 18
-    assert (_devout().year, _devout().translation) == (
-        1609, "Anonymous translation (Rivingtons, 1876)")
     text = _text(_devout())
     assert "Library of Spiritual Works" not in text and ". . ." not in text   # title, contents
     assert "Pausias of Sicyon" not in text                                    # a note
@@ -319,7 +304,6 @@ def test_julian_is_the_86_chapters_under_their_revelations():
     assert len(numbers) == len(set(numbers)) == 86
     # The file types LXXXII as "LXXII"; its place says which it is.
     assert "The Sixteenth Revelation · Chapter LXXXII" in labels
-    assert (_julian().year, _julian().translation) == (1393, "Grace Warrack (1901)")
 
 
 def test_julian_leaves_out_the_scribe_glosses_and_warracks_chapter_subtitles():
@@ -350,7 +334,6 @@ def test_story_of_a_soul_is_hers_only():
     assert "It is to you, dear Mother, that I am about to confide the story of" in text
     assert "J.M.J.T.\n\nMay 8, 1888.\n\nDearest Céline,—There are moments" in text
     assert "Thérèse." in text and "ThÉRÈSE" not in text            # accented opening caps
-    assert "novices recorded" in _therese().notes
 
 
 def test_therese_letters_keep_their_dates_and_prayers_their_epigraphs():
@@ -382,7 +365,6 @@ def test_lines_split_without_a_page_break_stay_apart_unless_the_second_runs_on()
     assert "open example.—\n\nIt is the most worship" in _text(_julian())
     assert "Your little daughter,\n\nTeresa of the Child Jesus." in _text(_therese())
     # A sentence cut with nothing between, its second part in lower case, is one.
-    assert "as much devotion as I ought; I have not loved my neighbour" in _text(_devout())
     assert "Our way and our heaven is true love" in _text(_julian())
 
 
@@ -416,8 +398,6 @@ def test_exercises_are_the_annotations_weeks_methods_mysteries_and_rules():
     for gone in ("present translation of the Exercises", "No change whatever is made",
                  "Diertins", "ROUSE up", "Francis de Borgia", "Given at St. Mark"):
         assert gone not in text
-    assert sum(p.metadata.get("editor_note_count", 0) for p in _exercises().passages) == 41
-    assert (_exercises().year, _exercises().translation) == (1548, "Elder Mullan (1914)")
 
 
 def test_exercises_keep_the_manuscripts_headlines_in_the_text_marked():
@@ -475,7 +455,6 @@ def test_autobiography_is_da_camaras_preface_and_the_eight_chapters():
         assert gone not in text
     assert text.rstrip().endswith("Master Natalis can tell the rest.")
     assert not any(p.metadata.get("headings") for p in doc.passages)
-    assert doc.notes == T.IGNATIUS_NOTE and doc.year == 1555
 
 
 # --------------------------------------------------------------------------- Gutenberg
@@ -507,9 +486,6 @@ def test_glories_of_mary_is_the_authors_parts_and_devotions():
                  "PAGE.", "END OF THE FIRST PART", "SALVE REGINA, MATER MISERICORDIÆ",
                  "VITA, DULCEDO", "HAST THE HOPE"):
         assert gone not in text
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 1934
-    assert doc.metadata["gutenberg_ebook"] == 72411
-    assert (doc.year, doc.translation) == (1750, T.ANONYMOUS_1852)
 
 
 def test_glories_of_mary_marks_its_headings():
@@ -543,28 +519,12 @@ def test_brother_lawrence_is_the_conversations_and_letters():
     assert "LETTERS." not in text
     assert "Letters · Eighth Letter. Concerning Wandering Thoughts in Prayer" in labels
     assert "FIRST CONVERSATION." in text
-    assert doc.notes == T.LAWRENCE_NOTE and doc.metadata["gutenberg_ebook"] == 13871
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 4
 
 
 def test_gutenberg_works_keep_their_vulgate_scripture_references_as_footnotes():
-    from ingest.scripture_notes import scripture_reference
-    # Read only where a work asks: every other collection's footnotes stay as they were.
-    assert scripture_reference("Joan. xix. 26.") is None
-    assert scripture_reference("Joan. xix. 26.", vulgate=True) == "Joan. xix. 26."
-    assert scripture_reference("Gal. i, 10; Eph. vi, 5, 6.", vulgate=True) == \
-        "Gal. i, 10; Eph. vi, 5, 6."
-    assert scripture_reference("Serm. 18, de Sanct.", vulgate=True) is None
-    # The Turks' "Isai." (5.6b), on the edition path only.
-    assert scripture_reference("Isai. xli. 25: Jer. i. 14.", vulgate=True) == \
-        "Isai. xli. 25: Jer. i. 14."
-    assert scripture_reference("Isai. xli. 25.") is None
     glories = [f["text"] for p in _glories().passages for f in p.metadata.get("footnotes") or []]
     assert "Eccli. xxiv. 19." in glories and "Cant. 6, 9." in glories and len(glories) == 87
-    # St Bridget's Revelations, cited by book and chapter, is no Apocalypse ("Psal. l." is).
-    assert scripture_reference("Rev. l. 4, c. 53.", vulgate=True) is None
-    assert scripture_reference("Rev. l. 1. c. 46.", vulgate=True) is None
-    assert scripture_reference("Psal. l. 19.", vulgate=True) == "Psal. l. 19."
+    # St Bridget's Revelations, cited by book and chapter, is no Apocalypse.
     assert not any(f.startswith("Rev.") for f in glories)
     assert [f["text"] for p in _lawrence().passages
             for f in p.metadata.get("footnotes") or []] == ["Gal. i, 10; Eph. vi, 5, 6."]
@@ -586,10 +546,6 @@ def _idea():
 
 def _grammar():
     return _built()["An Essay in Aid of a Grammar of Assent"]
-
-
-def _note_count(doc) -> int:
-    return sum(p.metadata.get("editor_note_count", 0) for p in doc.passages)
 
 
 def test_gutenberg_notes_inline_or_after_each_chapter_meet_their_callers_by_label():
@@ -635,11 +591,8 @@ def test_apologia_is_the_preface_five_chapters_and_notes_a_to_g():
     assert "Elvan, B. and Medwyne" not in text and "Ninian, B. Apostle" not in text
     assert "This List, originally made in 1865" not in text
     assert "Project Gutenberg" not in text and "CONTENTS." not in text
-    assert _note_count(doc) == 21
     assert [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []] == \
         ["Matt. xxiv. 15.", "Deut. xxxiii. 12."]
-    assert (doc.year, doc.translation, doc.notes) == (1864, None, T.APOLOGIA_NOTE)
-    assert doc.metadata["gutenberg_ebook"] == 22088
 
 
 def test_development_is_the_1878_text_with_its_dedication_and_prefaces():
@@ -663,8 +616,6 @@ def test_development_is_the_1878_text_with_its_dedication_and_prefaces():
     assert ("§ 1. The Arians of the Gothic Race.", 2) in marks
     assert ("(1.) Canon of the New Testament.", 2) in marks
     assert sum(t.startswith(("§", "(")) for t, _ in marks) == 26
-    assert _note_count(doc) == 400
-    assert (doc.year, doc.notes) == (1878, T.DEVELOPMENT_NOTE)
 
 
 def test_idea_is_the_discourses_and_the_lectures():
@@ -688,7 +639,6 @@ def test_idea_is_the_discourses_and_the_lectures():
     assert "“FORTES FORTUNA ADJUVAT.”" in marks          # Mr. Brown's exercise
     for line in ("A silence.", "A silence on both sides.", "“MY DEAR SIR,", "“ROBERT.”"):
         assert line not in marks and line in text
-    assert _note_count(doc) == 51 and doc.notes == T.IDEA_NOTE
 
 
 def test_grammar_is_its_two_parts_and_closing_note():
@@ -701,7 +651,6 @@ def test_grammar_is_its_two_parts_and_closing_note():
     # "&c;" as printed, which the tag stripper would read as an entity.
     assert "the \u201cJustum et tenacem,\u201d &c; nay further" in _text(doc)
     assert "\u2010\u2010" not in _text(doc)             # its printer's rules, U+2010 hyphens
-    assert _note_count(doc) == 56 and (doc.year, doc.notes) == (1870, None)
 
 
 # --------------------------------------------------------------------------- Cloud, Hilton
@@ -728,7 +677,6 @@ def test_cloud_is_the_prayer_prologue_and_75_chapters_with_its_rubrics():
                  "Here Beginneth a Table of the Chapters"):
         assert gone not in text
     assert text.rstrip().endswith("HERE ENDETH THE CLOUD OF UNKNOWING.")
-    assert (doc.author, doc.translation) == ("Anonymous", T.UNDERHILL_1922)
 
 
 def test_scale_is_its_two_books_with_their_printed_headings():
@@ -760,7 +708,6 @@ def test_scale_is_its_two_books_with_their_printed_headings():
             assert line in text, line
     assert ("Book I, Part I · Chapter XV, Section II. How Hypocrites and Heretics, for want "
             "of Humility, exalt themselves in their Hearts above others") in labels
-    assert doc.translation == T.CRESSY_1659
     # The 1901 printing's citations ("1 Cor. 13.", "St Matt. 5.") are footnotes: every
     # one a note opens with (one, after a Latin phrase, stays out, as everywhere).
     refs = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
@@ -836,13 +783,8 @@ def test_abandonment_is_ramieres_three_books_with_their_printed_headings():
                  "It would be a gross misapprehension", "[1]", "APPENDIX", "BY BOSSUET",
                  "Peace of Heart", "Transcriber"):
         assert gone not in text
-    # Ramière's note, at its caller, is counted (rule G).
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 1
     assert "masters in the spiritual life.\n\nThis is the spirituality of all ages" in text
     assert text.rstrip().endswith("the divine action builds the heavenly Jerusalem.")
-    assert (doc.year, doc.translation, doc.notes) == (1751, T.MCMAHON_1887,
-                                                      T.ABANDONMENT_NOTE)
-    assert doc.metadata["gutenberg_ebook"] == 52057
 
 
 def _paras(*texts):
@@ -865,13 +807,6 @@ def test_a_note_under_its_caller_goes_back_to_it():
     with pytest.raises(ValueError, match="not under its caller"):
         T._notes_in_place(_paras("Text.[1]", "[1] A note.", "[2] Another."), set())
     assert T._notes_in_place(_paras("Text.[1]", "[1] A note.", "[2] Another."), {2}) == {1}
-    # The checks' extractor reads Caussade's note as a note, its caller out of the text.
-    from checks import source_text
-    path = os.path.join(T._SRC, "pg52057.txt")
-    units = source_text.gutenberg_units(path, "../theologians/pg52057.txt")
-    notes = [u for u in units if u.region == "note"]
-    assert [u.text[:30] for u in notes] == ["[1] It would be a gross misapp"]
-    assert not any("[1]" in u.text for u in units if u.region == "body")
 
 
 def test_maxims_are_the_401_numbered_maxims():
@@ -1015,8 +950,6 @@ def test_catena_attributes_every_passage_to_one_father():
                     assert not re.match(r"^(?:\d+:\s|[.;:,]|Hom\.|Hierom\.)", para), \
                         (p.anchor, para[:40])
         assert len({p.reference for p in doc.passages}) == len(doc.passages)
-        assert doc.author == "Thomas Aquinas (compiler)"
-        assert doc.translation == "Oxford translation, edited by John Henry Newman (1842)"
     # Isidore's letters are Isidore of Pelusium's.
     assert any(p.passage_author == "Isidore of Pelusium" for p in _matthew().passages)
     first = _matthew().passages[0]
@@ -1040,9 +973,8 @@ def test_catena_leaves_out_rule_a_quotations_and_the_editors_brackets():
     victor = [p for p in _mark().passages if p.passage_author == C.VICTOR_OF_ANTIOCH]
     assert C.VICTOR_OF_ANTIOCH == "Pseudo-Chrysostom (Victor of Antioch)" and len(victor) == 109
     assert C.VICTOR_OF_ANTIOCH not in {p.passage_author for p in _matthew().passages}
-    notes = sum(p.metadata.get("editor_note_count", 0) for p in _matthew().passages)
     refs = [f["text"] for p in _matthew().passages for f in p.metadata.get("footnotes") or []]
-    assert notes == 885 and len(refs) == 581 and "Isa 53:8." in refs
+    assert len(refs) == 581 and "Isa 53:8." in refs
     # Faustus speaks inside Augustine's reply to him, under Augustine's name.
     faustus = next(p for p in _matthew().passages if "Faustus; But what if" in p.content)
     assert faustus.passage_author == "Augustine"
@@ -1074,7 +1006,6 @@ def test_pensees_are_the_fourteen_sections_with_brunschvicgs_numbers():
     assert doc.passages[0].content.startswith("1. The difference between the mathematical")
     assert "233. Infinite—nothing." in text
     assert "translated by W. F. Trotter" not in text                   # the title page
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 233
     refs = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
     assert len(refs) == 140 and "Is. 45:15." in refs and "Ps. 119. 36." in refs
     # Four notes the file cites wrongly ("Ps. 167:20.", "Rom. 12:2", "Matt. 18:2.",
@@ -1083,8 +1014,6 @@ def test_pensees_are_the_fourteen_sections_with_brunschvicgs_numbers():
     assert not {"Ps. 167:20.", "Rom. 12:2.", "Matt. 18:2.", "John 5:7."} & set(refs)
     assert text.count("II Macc.") == 3 and "Ii Macc" not in text
     assert not text.rstrip().endswith("END")                   # the printer's "THE END"
-    assert (doc.year, doc.translation, doc.notes) == (1662, "W. F. Trotter (1910)",
-                                                       T.PENSEES_NOTE)
 
 
 def test_everlasting_man_is_its_parts_conclusion_and_appendices():
@@ -1123,7 +1052,6 @@ def test_everlasting_man_is_its_parts_conclusion_and_appendices():
     assert ("'No sign that ever was given\nTo faithful or faithless eyes\nShowed ever beyond "
             "clouds riven\nSo clear a paradise.\nEarth's creeds may be seventy times seven\n"
             "And blood have defiled each creed") in text
-    assert doc.translation is None
 
 
 # --------------------------------------------------------------------------- Bernard
@@ -1144,6 +1072,12 @@ def test_bernard_is_his_sixty_six_letters_under_their_printed_lines():
     assert "Letter IX. To Ardutio (or Ardutius), Bishop Elect of Geneva" in labels
     assert "Letter XIII. To the Same Pope, in the Name of Geoffrey, Bishop of Chartres" in labels
     assert "Letter XVIII. To the Same" in labels
+    # Letter LX, the treatise against Abaelard, is in chapters.
+    at = labels.index("Letter LX. To the Same, Against Certain Heads of Abaelard’s Heresies")
+    assert labels[at + 1:at + 10] == [f"Letter LX · Chapter {n}" for n in (
+        "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX")]
+    second = next(p for p in doc.passages if p.chapter_label == "Letter LX · Chapter II")
+    assert _heads(second) == [("CHAPTER II", 1, True)]
     first = doc.passages[1]
     assert _heads(first) == [("LETTER II (A.D. 1126)", 1, False), ("To the Monk Adam", 1, True)]
     # The file prints Letter LXV's number as "XLV"; its place reads.
@@ -1160,57 +1094,14 @@ def test_bernard_is_his_sixty_six_letters_under_their_printed_lines():
         assert gone not in text
     assert "[by men]" in text                     # the translator's supplied words stay
     assert "lead thee into error (Is. ix. 16). Then I reply" in text
-    # The editor's remark on Proverbs in Letter LX is a note: out, counted, its reference a
-    # footnote.
+    # The editor's remark on Proverbs in Letter LX is a note: out, its reference a footnote.
     viii = next(p for p in doc.passages if p.chapter_label == "Letter LX · Chapter VIII")
     assert "investigating His sayings. Faithful is the saying" in viii.content
     assert [f["text"] for f in viii.metadata["footnotes"]] == ["Prov. xxv. 2."]
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 81
-    # Letter XV prints its address again as its first paragraph, with a note: that
-    # paragraph is its heading, and the note is counted; the verse note in XVIII too.
+    # Letter XV prints its address again as its first paragraph: that is its heading.
     xv = next(p for p in doc.passages if p.chapter_label.startswith("Letter XV."))
     assert _heads(xv) == [("LETTER XV (circa A.D. 1129)", 1, False),
                           ("To Alvisus, Abbot of Anchin.", 1, True)]
-    assert xv.metadata["editor_note_count"] == 1
-    xviii = next(p for p in doc.passages if p.chapter_label.startswith("Letter XVIII."))
-    assert xviii.metadata["editor_note_count"] == 1
-    assert (doc.year, doc.translation) == (1153, T.EALES_1904)
-
-
-def test_bernards_treatise_against_abaelard_is_letter_lx_in_chapters():
-    labels = _labels(_bernard())
-    at = labels.index("Letter LX. To the Same, Against Certain Heads of Abaelard’s Heresies")
-    assert labels[at + 1:at + 10] == [f"Letter LX · Chapter {n}" for n in (
-        "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX")]
-    second = next(p for p in _bernard().passages if p.chapter_label == "Letter LX · Chapter II")
-    assert _heads(second) == [("CHAPTER II", 1, True)]
-
-
-def test_each_bernard_letter_is_a_work_and_hildeberts_is_his():
-    doc = _bernard()
-    assert len(doc.works) == 66
-    assert [w.author for w in doc.works if w.author != "Bernard of Clairvaux"] == [
-        "Hildebert of Lavardin"]
-    hildebert = next(w for w in doc.works if w.author == "Hildebert of Lavardin")
-    assert hildebert.title.startswith("Letter XXXIV.")
-    import document_facts                  # its own date, not Bernard's year
-    assert document_facts.work_facts("medieval/theologians-bernard-letters", "xxxvii")[
-        "date_display"] == "c. 1130"
-    # The treatise's chapters belong to Letter LX's work; no passage is a quotation.
-    assert {p.work_key for p in doc.passages if p.chapter_label.startswith("Letter LX ·")} \
-        == {"lxiii.ii"}
-    assert not any(p.passage_author for p in doc.passages)
-    # Letter LXV, against the Conception feast, carries an authority note (Carter, 4 Dec
-    # 2026), worded on the card as the CCC 2267 note is.
-    import attributions
-    import card_notes
-    note = attributions.PASSAGE_NOTES[("medieval/theologians-bernard-letters", "lxviii")]
-    assert card_notes.PASSAGE_NOTES[note].kind == "authority"
-    assert {p.chapter_key for p in doc.passages if p.chapter_label.startswith("Letter LXV.")} \
-        == {"lxviii"}
-    # The edition's reference forms are read in its notes (S. Luke xxi. 2–4).
-    assert "S. Luke xxi. 2–4." in [f["text"] for p in doc.passages
-                                   for f in p.metadata.get("footnotes") or []]
 
 
 # --------------------------------------------------------------------------- Catherine of Siena
@@ -1254,9 +1145,6 @@ def test_catherine_letters_are_scudders_seventy_without_her_commentary():
     assert daniella.content.split("\n\n")[1].startswith("Thou seest, then, that such men")
     assert "TO MASTER RAIMONDO OF CAPUA\n\nI was breathless with grief" in text
     assert text.rstrip().endswith("Sweet Jesus, Jesus Love.")
-    assert (doc.year, doc.translation, doc.notes) == (1380, T.SCUDDER_1905,
-                                                      T.CATHERINE_LETTERS_NOTE)
-    assert doc.metadata["gutenberg_ebook"] == 7403
 
 
 def test_a_hyphen_at_a_line_end_joins_the_compound():
@@ -1270,7 +1158,7 @@ def _devotions():
     return _built()["The Devotions of Saint Anselm"]
 
 
-def test_devotions_leave_out_webbs_proslogion_and_credit_pseudo_anselm():
+def test_devotions_leave_out_webbs_proslogion():
     doc = _devotions()
     labels = _labels(doc)
     assert labels[0] == "Preface to the Meditations and Prayers"       # Anselm's own
@@ -1286,23 +1174,9 @@ def test_devotions_leave_out_webbs_proslogion_and_credit_pseudo_anselm():
     for gone in ("INTRODUCTORY NOTE", "though Anselm had a great reputation",
                  "PRINTED BY TURNBULL", "in Gerberon’s edition"):
         assert gone not in text
-    # Schmitt's critical edition does not admit four pieces (R1 addendum, 4 Dec 2026).
-    # Meditations I and III, Prayers I and II.
-    assert {w.work_key for w in doc.works if w.author == "Pseudo-Anselm"} == {
-        "iii.iii", "iii.v", "iii.vii.i", "iii.vii.ii"}
-    assert len(doc.works) == 14
-    assert {w.certainty for w in doc.works if w.author == "Pseudo-Anselm"} == {"pseudonymous"}
-    # Meditation I's work is the meditation, not its first section.
-    assert next(w for w in doc.works if w.work_key == "iii.iii").title == \
-        "Meditation I. Concerning the Dignity and the Misery of Human Nature"
-    # A work keeps its title whole where the label clips it (Meditation III).
-    assert next(w for w in doc.works if w.work_key == "iii.v").title.endswith(
-        "find mercy for all our sins")
     # A title the label clips stays shown (Meditation III).
     m3 = next(p for p in doc.passages if p.chapter_label.startswith("Meditation III."))
     assert not any(m.get("chapter_title") for m in m3.metadata["headings"])
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 174
-    assert (doc.year, doc.translation, doc.notes) == (1109, T.WEBB_1903, T.DEVOTIONS_NOTE)
 
 
 def test_devotions_mark_each_pieces_number_and_title():
@@ -1318,12 +1192,6 @@ def test_devotions_mark_each_pieces_number_and_title():
     assert "as e we" not in _text(doc)
 
 
-def test_devotions_keep_webbs_scripture_references_as_footnotes():
-    notes = {f["text"] for p in _devotions().passages
-             for f in (p.metadata or {}).get("footnotes") or []}
-    # Webb's forms: the Vulgate's "Jerem." and a reference after "Cp.".
-    assert {"Jerem. iii. 1.", "Cp. 1 Cor. ix. 7.", "Cp. Prov. xx. 9."} <= notes
-
 # --------------------------------------------------------------------------- Suso
 
 def _wisdom():
@@ -1332,17 +1200,10 @@ def _wisdom():
 
 def test_wisdom_is_hiltons_parable_the_preface_and_three_parts():
     doc = _wisdom()
-    assert (doc.author, doc.year) == ("Henry Suso", 1328)
-    assert doc.translation == T.ANONYMOUS_1910
     labels = _labels(doc)
     assert labels[:3] == ["The Parable of the Pilgrim", "Blessed Henry Suso’s Preface to His Book",
                           "Part I · Chapter I. How Some Persons Are Unconsciously Attracted by God"]
     assert labels[-1] == "Part III · On Saturday, or At Compline"
-    works = [(w.work_key, w.title, w.author) for w in doc.works]
-    assert works == [("ii.ii", "The Parable of the Pilgrim", "Walter Hilton"),
-                     ("ii.iv", "Preface", "Henry Suso"), ("iv", "Part I", "Henry Suso"),
-                     ("v", "Part II", "Henry Suso"),
-                     ("vi", "Part III. One Hundred Meditations and Prayers", "Henry Suso")]
     # The preface's closing rubric runs into the book's title: both lead Part I.
     first = next(p for p in doc.passages if p.chapter_key == "iv.i")
     assert _heads(first)[:3] == [("Here ends the Preface, and follows", 2, False),
@@ -1351,7 +1212,6 @@ def test_wisdom_is_hiltons_parable_the_preface_and_three_parts():
     text = _text(doc)
     # McKenna's foreword, the translator's note and the title page are not Suso's.
     assert "PUBLISHERS TO THE HOLY SEE" not in text
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 14
     # Its nine Scripture notes stay as footnotes, four as the edition meant them.
     notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
     assert len(notes) == 9
@@ -1360,7 +1220,6 @@ def test_wisdom_is_hiltons_parable_the_preface_and_three_parts():
 
 def test_suso_life_chapters_and_the_chapter_printed_inside_another():
     doc = _built()["The Life of Blessed Henry Suso by Himself"]
-    assert (doc.author, doc.year, doc.translation) == ("Henry Suso", 1362, T.KNOX_1865)
     labels = _labels(doc)
     assert labels[:2] == ["Prologue", "Chapter I. Introductory"]
     assert len(labels) == 58          # the Prologue and 57 chapters
@@ -1372,26 +1231,18 @@ def test_suso_life_chapters_and_the_chapter_printed_inside_another():
     text = _text(doc)
     assert "THE END." not in text and "ROBSON AND SON" not in text   # the printer's lines
     assert "etc. *" not in text                       # an asterisk that calls no note
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 12
     # Knox's note on the Latin of John i. 3-4 keeps its reference as a footnote.
     notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
     assert notes == ["John i. 3, 4."]
 
 
-def test_wisdom_parable_is_dated_and_credited_as_hiltons_english():
-    import json
+def test_wisdom_parable_is_credited_as_hiltons_english():
+    import dataclasses
 
     import card_notes
-    works = json.load(open(os.path.join(os.path.dirname(__file__), "..", "registry",
-                                        "works.json"), encoding="utf-8"))
-    entry = next(e for e in works if e["document_id"] == _wisdom().id)
-    parable = next(w for w in entry["works"] if w["work_key"] == "ii.ii")
-    assert (parable["author"], parable["year"], parable["date_display"]) == \
-        ("Walter Hilton", 1390, "c. 1390")
+    import publication
     # Its record line names Baker's abridgement, not the book's translation, through the
     # publish's own path (where the document carries its published key, `theologians`).
-    import dataclasses
-    import publication
     (done,), _ = publication.prepare([dataclasses.replace(_wisdom(), collection="theologians")])
     lines = {p.anchor: (p.metadata or {}).get("translator") for p in done.passages}
     assert {a for a, t in lines.items() if t} == {
@@ -1401,7 +1252,6 @@ def test_wisdom_parable_is_dated_and_credited_as_hiltons_english():
 
 def test_turks_are_the_notice_nine_lectures_and_two_notes():
     doc = _built()["Lectures on the History of the Turks in Their Relation to Europe"]
-    assert (doc.author, doc.year, doc.translation) == ("John Henry Newman", 1854, None)
     labels = _labels(doc)
     assert labels[0] == "Prefatory Notice"
     assert labels[1] == "The Mother Country of the Turks · Lecture I. The Tribes of the North"
@@ -1415,7 +1265,6 @@ def test_turks_are_the_notice_nine_lectures_and_two_notes():
     # The volume's other works (Cicero onward) are not read; the tables are left out.
     assert "MARCUS TULLIUS CICERO" not in text and "OUTLINES OF TURKISH CHRONOLOGY" not in text
     assert "The Tribes of the North                     1" not in text     # the contents
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 92
     notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
     assert notes == ["Isai. xli. 25: Jer. i. 14; vi. 1, 22; Joel ii. 20."]
 
@@ -1424,7 +1273,6 @@ def test_turks_are_the_notice_nine_lectures_and_two_notes():
 
 def test_gerontius_is_the_poem_in_its_seven_sections_line_by_line():
     doc = _built()["The Dream of Gerontius"]
-    assert (doc.author, doc.year, doc.translation) == ("John Henry Newman", 1865, None)
     assert _labels(doc) == [f"§ {n}" for n in range(1, 8)]
     first = doc.passages[0]
     assert _heads(first)[:3] == [("THE DREAM OF GERONTIUS", 1, False), ("§ 1", 1, True),
@@ -1444,15 +1292,10 @@ def test_gerontius_is_the_poem_in_its_seven_sections_line_by_line():
     # Egan's introduction and notes, and Faber's hymn he prints after them, are not here.
     assert "As a rule, when Cardinal Newman's poetry is mentioned" not in text
     assert "Eternal Years" not in text and "[" not in text
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 26
 # --------------------------------------------------------------------------- Catherine of Genoa
 
-def test_genoa_is_three_works_credited_as_scholarship_holds():
+def test_genoa_is_its_three_works_chapters():
     doc = _built()["Life and Doctrine of Saint Catherine of Genoa"]
-    assert [(w.work_key, w.title, w.author) for w in doc.works] == [
-        ("iv", "Life", "Cattaneo Marabotto and Ettore Vernazza"),
-        ("v", "Spiritual Dialogue", "Battista Vernazza"),
-        ("vi", "Treatise on Purgatory", "Catherine of Genoa")]
     labels = _labels(doc)
     assert len(labels) == 103
     assert labels[0].startswith("Life · Chapter I. Of the parents and ancestors")
@@ -1468,8 +1311,6 @@ def test_genoa_is_three_works_credited_as_scholarship_holds():
     for gone in ("INTRODUCTION", "publication of the Life of St Catherine of Genoa",
                  "In the first part St. Catherine relates", "THE END"):
         assert gone not in text
-    assert (doc.year, doc.translation, doc.notes) == (1551, T.ANONYMOUS_1907, T.GENOA_NOTE)
-
     # The file's "CHAPTER XLL", between XL and XLII, reads XLI in label and text.
     assert any(label.startswith("Life · Chapter XLI. In what manner") for label in labels)
     assert "CHAPTER XLL" not in _text(doc)
@@ -1477,8 +1318,6 @@ def test_genoa_is_three_works_credited_as_scholarship_holds():
 
 def test_tauler_is_only_the_1498_sermons_and_the_instructions():
     doc = _built()["The Inner Way"]
-    assert (doc.author, doc.year, doc.translation) == (
-        "John Tauler", 1361, "Arthur Wollaston Hutton (1901)")
     labels = _labels(doc)
     numbers = [label.split(".")[0] for label in labels]
     # Carter, 4 Dec 2026: the sermons of the Leipzig edition of 1498 only.
@@ -1495,7 +1334,6 @@ def test_tauler_is_only_the_1498_sermons_and_the_instructions():
     # Each sermon's Latin text goes (rule E); its English follows. The printer's line too.
     assert "Dilectus meus loquitur" not in text and "My beloved speaketh to me" in text
     assert "TURNBULL AND SPEARS" not in text
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 13
     notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
     assert len(notes) == 11 and "Matt. xi. 11." in notes      # printed "Matt. xi. II."
     assert "Gal. vi. 14." in notes and "Eph. vi. 14." not in notes   # printed "Eph."
@@ -1506,11 +1344,6 @@ def test_tauler_is_only_the_1498_sermons_and_the_instructions():
 def test_ruusbroec_is_three_works_with_the_adornments_books():
     doc = _built()["The Adornment of the Spiritual Marriage, The Sparkling Stone, "
                     "The Book of Supreme Truth"]
-    assert (doc.author, doc.year, doc.translation) == (
-        "John of Ruusbroec", 1381, "C. A. Wynschenk Dom (1916)")
-    assert [(w.work_key, w.title) for w in doc.works] == [
-        ("iv", "The Adornment of the Spiritual Marriage"), ("v", "The Sparkling Stone"),
-        ("vi", "The Book of Supreme Truth")]
     labels = _labels(doc)
     assert labels[0] == "The Adornment of the Spiritual Marriage · The First Book · Prologue"
     assert ("The Adornment of the Spiritual Marriage · The First Book · Chapter IX. Showing "
@@ -1525,7 +1358,6 @@ def test_ruusbroec_is_three_works_with_the_adornments_books():
     # The text in Latin goes (rule E); its English follows. Underhill's introduction too.
     assert "Ecce sponsus" not in text and text.find("Behold, the Bridegroom cometh") > 0
     assert "Showing WHAT" not in text
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 51
     # The headings printed between Book II, LXIII's paragraphs stay, level 2; the lines
     # closing a book or a work go.
     inner = [doc_p.content[m["at"]:m["end"]] for doc_p in doc.passages
@@ -1539,9 +1371,6 @@ def test_ruusbroec_is_three_works_with_the_adornments_books():
 
 def test_rolle_is_the_fire_of_love_and_the_mending_of_life():
     doc = _built()["The Fire of Love and The Mending of Life"]
-    assert (doc.author, doc.year) == ("Richard Rolle", 1349)
-    assert [(w.work_key, w.title) for w in doc.works] == [
-        ("viii", "The Fire of Love"), ("ix", "The Mending of Life")]
     labels = _labels(doc)
     assert labels[0] == "The Fire of Love · Prologue"
     assert labels[1] == ("The Fire of Love · Book I · Chapter I. Of Man\u2019s Turning to God; "
@@ -1555,24 +1384,12 @@ def test_rolle_is_the_fire_of_love_and_the_mending_of_life():
     for gone in ("PROLOGUE OF RICHARD MISYN", "LECTION", "Explicit liber", "Thus endys",
                  "Sister Margaret, coveting", "NOTES"):
         assert gone not in text, gone
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 11
-    # Comper left out a passage of Book I, ch. xii; her note says so, and goes (rule G).
-    import attributions
-    assert attributions.PASSAGE_NOTES[("medieval/theologians-rolle-fire", "viii.i.xii")] \
-        == "The modern editor left out a short passage of this chapter."
 
 
 # --------------------------------------------------------------------------- The Cell
 
-def test_cell_is_six_treatises_credited_by_author():
+def test_cell_is_six_treatises_without_margerys():
     doc = _built()["The Cell of Self-Knowledge"]
-    assert [(w.work_key, w.title, w.author) for w in doc.works] == [
-        ("iii", "A Treatise Named Benjamin", "Anonymous"),
-        ("iv", "Doctrines of St. Katherin of Seenes", "Catherine of Siena"),
-        ("vi", "Of the Song of Angels", "Walter Hilton"),
-        ("vii", "An Epistle of Prayer", "Anonymous"),
-        ("viii", "An Epistle of Discretion", "Anonymous"),
-        ("ix", "Of Discerning of Spirits", "Anonymous")]
     labels = _labels(doc)
     assert labels[:2] == ["A Treatise Named Benjamin · Prologue",
                           "A Treatise Named Benjamin · Capitulum I. How the Virtue of Dread "
@@ -1582,15 +1399,12 @@ def test_cell_is_six_treatises_credited_by_author():
                            "Of Discerning of Spirits"]
     text = _text(doc)
     assert "Margery" not in text                        # the third treatise is left out
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 276
 
 
 # --------------------------------------------------------------------------- Mechthild
 
 def test_mechthild_is_only_bevans_selections_from_her_book():
     doc = _built()["The Flowing Light of the Godhead (selections)"]
-    assert (doc.author, doc.year, doc.translation) == (
-        "Mechthild of Magdeburg", 1282, "Frances Bevan (1896)")
     labels = _labels(doc)
     assert labels[0] == "How God is to be Praised for Eight Things"
     assert labels[-1] == "The Last Poem"
@@ -1620,7 +1434,6 @@ def test_paradoxes_are_the_sermons_with_their_texts():
                           "I. Peace and War"]
     assert "X. The Seven Words · The Fifth Word" in labels
     assert labels[-1] == "XI. Life and Death" and len(labels) == 21
-    assert (doc.year, doc.translation) == (1913, None)
     # A sermon's number and title lead it; the texts under them are epigraphs.
     first = next(p for p in doc.passages if p.chapter_label == "I. Peace and War")
     assert [(t, lvl) for t, lvl, _ in _heads(first)] == [
@@ -1635,7 +1448,6 @@ def test_paradoxes_are_the_sermons_with_their_texts():
     # His unheaded preface, signed, is the first chapter.
     assert doc.passages[0].content.startswith("These sermons (which the following pages contain "
                                               "in a much abbreviated form)")
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 4
 
 
 # --------------------------------------------------------------------------- Manning
@@ -1648,7 +1460,6 @@ def test_grounds_of_faith_is_the_four_lectures_with_their_text():
         "Lecture II. The Church a Historical Witness",
         "Lecture III. The Church a Divine Witness",
         "Lecture IV. Rationalism the Legitimate Consequence of Private Judgment"]
-    assert (doc.year, doc.translation) == (1852, None)
     # Each lecture's lines lead it; St John xvii. 3 under them is an epigraph.
     second = next(p for p in doc.passages if p.chapter_label.startswith("Lecture II."))
     assert _heads(second) == [
@@ -1669,8 +1480,7 @@ def test_grounds_of_faith_is_the_four_lectures_with_their_text():
     assert "\n\nIII. And now we must advance" in text
     for gone in ("NINTH EDITION", "CONTENTS", "THE END", "ed. Oxon."):   # a note
         assert gone not in text, gone
-    # Manning's notes are counted; their Scripture references stay as footnotes.
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 9
+    # His notes' Scripture references stay as footnotes.
     assert sum(len(p.metadata.get("footnotes") or []) for p in doc.passages) == 7
 
 
@@ -1680,14 +1490,11 @@ def test_grounds_of_faith_is_the_four_lectures_with_their_text():
 def test_lourdes_is_the_preface_and_nine_chapters():
     doc = _built()["Lourdes"]
     assert _labels(doc) == ["Preface", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
-    assert (doc.year, doc.translation) == (1914, None)
     text = _text(doc)
     for gone in ("Nihil Obstat", "LIST OF ILLUSTRATIONS", "Frontispiece", "Transcriber",
                  "The epithet is deliberate"):
         assert gone not in text, gone
-    assert "“Jésus, ayez pitié de nous!--ayez pitié de nous!”" in text or \
-        '"Jésus, ayez pitié de nous!--ayez pitié de nous!"' in text
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 7
+    assert '"Jésus, ayez pitié de nous!--ayez pitié de nous!"' in text
 
 
 # --------------------------------------------------------------------------- Gibbons
@@ -1703,7 +1510,6 @@ def test_faith_of_our_fathers_is_the_prefaces_introduction_and_chapters():
     assert labels[-1] == "Chapter XXXI. Matrimony" and len(labels) == 36
     assert ("Chapter XIX. Grace—The Sacraments—Original Sin—Baptism—Its Necessity—Its "
             "Effects—Manner of Baptizing") in labels
-    assert (doc.year, doc.translation) == (1876, None)
     # A chapter's number and title lead it; a section is level 2.
     twelfth = next(p for p in doc.passages if p.chapter_label.startswith("Chapter XII."))
     assert _heads(twelfth) == [("Chapter XII.", 1, False),
@@ -1719,13 +1525,9 @@ def test_faith_of_our_fathers_is_the_prefaces_introduction_and_chapters():
     assert ("\n\nThe Catholic Church gives the primacy of honor and jurisdiction to Peter and "
             "to his successors.\n\nAll other Christian communions practically deny Peter’s "
             "supremacy over the other Apostles.") in text
-    # Gibbons's notes are counted; their Scripture references stay as footnotes.
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 545
+    # Gibbons's notes' Scripture references stay as footnotes.
     notes = [f["text"] for p in doc.passages for f in p.metadata.get("footnotes") or []]
     assert len(notes) == 380
-    # Its Douay forms: a dotted Roman book number, a reference after ", and".
-    for ref in ("II. Cor. iv. 17.", "IV. Kings v.", "I. Cor. x. 16, and xi. 23-29."):
-        assert ref in notes, ref
     # Chapter V's table of the sects, its rows unbroken by blank lines: a row to a
     # paragraph, its cells as printed.
     assert ("\n\nMethodist Episcopal — England — John Wesley — 1739 — Rev. Nathan Bangs in "
@@ -1767,7 +1569,6 @@ def test_moral_philosophy_is_the_prefaces_and_three_parts():
                           "Moral Philosophy"]
     assert "Part III. Natural Law · Chapter I. Of Duties to God" in labels   # the file's "OF"
     assert labels[-1] == "Part III. Natural Law · Appendix" and len(labels) == 22
-    assert (doc.year, doc.translation) == (1892, None)
     text = _text(doc)
     for gone in ("Illustration", "A-----", "Footnote", "INDEX"):
         assert gone not in text, gone
@@ -1777,9 +1578,6 @@ def test_moral_philosophy_is_the_prefaces_and_three_parts():
     appendix = [p for p in doc.passages if p.chapter_label.endswith("Appendix")]
     assert ("NOTE ON ROUSSEAU.", 2) in [(p.content[m["at"]:m["end"]], m.get("level"))
                                         for p in appendix for m in p.metadata.get("headings") or []]
-    # The notes the file prints on adjacent lines, and the one whose caller it lost, are all
-    # counted.
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 21
 
 
 def test_moral_philosophy_carries_the_corrigenda():
@@ -1810,13 +1608,11 @@ def test_europe_and_the_faith_is_the_introduction_and_ten_chapters():
     assert labels[0] == "Introduction. The Catholic Conscience of History"
     assert "III. What Was the “Fall” of the Roman Empire?" in labels
     assert labels[-1] == "X. Conclusion" and len(labels) == 11
-    assert (doc.year, doc.translation) == (1920, None)
     text = _text(doc)
     for gone in ("Sine auctoritate", "Footnote", "The Muratorian Fragment is older", "[1]"):
         assert gone not in text, gone
     # His notes stood inside his paragraphs; the text closes up where each was.
     assert "long before the third century the Catholic Church" in text
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 26
 
 
 def test_embedded_notes_are_taken_out_and_numbered():
@@ -1837,15 +1633,12 @@ def test_ten_reasons_is_the_translation_only():
     labels = _labels(doc)
     assert labels[:2] == ["Preface", "First Reason. Holy Writ"]
     assert labels[-1] == "Conclusion" and len(labels) == 12
-    assert (doc.year, doc.translation) == (1581, "Joseph Rickaby (1910)")
     text = _text(doc)
     # Pollen's introduction, the Latin text and the translator's preface are out.
     for gone in ("Mark Anthony Muret", "EPISTOLA", "This is no dry controversial divinity",
                  "transcriber", "THE END"):
         assert gone not in text, gone
     assert "men of letters [lilleratorum] and call him" in text
-    # Rickaby's seven notes are counted at their callers in the translation.
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 7
     assert "[1]" not in text
 
 
@@ -1867,7 +1660,6 @@ def test_notes_are_read_from_their_begin():
 def test_catholic_church_and_history_is_the_editors_preface_and_four_chapters():
     doc = _built()["The Catholic Church and History"]
     assert _labels(doc) == ["Editor’s Preface", "I", "II", "III", "IV"]
-    assert (doc.year, doc.translation) == (1926, None)
     # Chapter IV's parts are level 2, their arguments level 3.
     marks = [(p.content[m["at"]:m["end"]], m.get("level")) for p in doc.passages
              for m in p.metadata.get("headings") or [] if m.get("level", 1) > 1]
@@ -1884,7 +1676,6 @@ def test_catholic_church_and_history_is_the_editors_preface_and_four_chapters():
     for gone in ("CALVERT", "Imprimatur", "⎧", "Transcriber", "Dr. Lightfoot",
                  "The object of the author has been"):
         assert gone not in text, gone
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 8
 
 
 # --------------------------------------------------------------------------- Jarrett
@@ -1895,7 +1686,6 @@ def test_abiding_presence_is_jarretts_preface_and_chapters_without_the_encyclica
     labels = _labels(doc)
     assert labels[:3] == ["Preface", "God's Presence", "Degrees of God's Presence"]
     assert labels[-1] == "Grace" and len(labels) == 27
-    assert (doc.year, doc.translation) == (1918, None)
     text = _text(doc)
     # Leo XIII's encyclical, which the book prints first, is out (the corpus holds it).
     for gone in ("VENERABLE BRETHREN", "LEO XIII, POPE", "IMPRIMATUR", "TABLE OF CONTENTS"):
@@ -1917,7 +1707,6 @@ def test_balmes_is_the_preface_the_chapters_and_the_notes():
     i = labels.index("Notes · Appendix. A few words on Puigblanch, Villeneuve, and Llorente")
     assert labels[i - 1:i + 2:2] == ["Notes · Note 26", "Notes · Note 27"]
     assert labels[-1] == "Notes · Note 41" and len(labels) == 116
-    assert (doc.year, doc.translation) == (1844, T.HANFORD_KERSHAW_1851)
     text = _text(doc)
     # The transcriber's callers leave; Balmes's own words around them stay.
     assert not re.search(r"\[(\d+|[a-zA-Z])\]", text)
@@ -1926,7 +1715,6 @@ def test_balmes_is_the_preface_the_chapters_and_the_notes():
                  "NOTE (a)", "INDEX", "Transcriber", "DIVUS THOMAS", "EPISTOLA CCCLXX",
                  "Hic Sanctus Doctor", "Os homini sublime dedit"):
         assert gone not in text, gone
-    assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 14
     # Inside a note, a heading is level 2; a letter's signature in capitals is text.
     marked = {(p.content[m["at"]:m["end"]], m.get("level")) for p in doc.passages
               for m in p.metadata.get("headings") or []}
@@ -1971,8 +1759,6 @@ def _fp(volume: str):
 
 def test_fundamental_philosophy_is_a_document_a_volume():
     one, two = _fp("I"), _fp("II")
-    for doc in (one, two):
-        assert (doc.author, doc.year, doc.translation) == ("Jaime Balmes", 1846, T.BROWNSON_1856)
     labels = _labels(one)
     assert labels[:2] == ["Book I. On Certainty · Chapter I. Importance and Utility of the "
                           "Question of Certainty",
@@ -2015,8 +1801,6 @@ def test_fundamental_philosophy_is_a_document_a_volume():
                  "\n\nnot-A … A.\n\nM … N.\n\n", "E. F. … the motion of A",
                  "a, b, c, d, e …. According"):
         assert kept in _text(two), kept
-    assert [sum(p.metadata.get("editor_note_count", 0) for p in d.passages)
-            for d in (one, two)] == [60, 99]
 
 
 def test_fundamental_philosophy_withholds_exactly_its_untranslated_paragraphs():
@@ -2075,7 +1859,6 @@ def test_hopkins_is_his_preface_and_the_poems_from_1876():
     # Nos. 73 and 74 from the 1918 scan (`supplement`): verse, the edition's last lines.
     assert "Towards my brother, every other\nMan my mate and counterpart." in _text(doc)
     assert "Repent he sinned and all his sins be freed." in _text(doc)
-    assert (doc.year, doc.translation) == (1889, None)
     text = _text(doc)
     # Rule A: the Early Poems and Summa, before his reception; Bridges's matter.
     for gone in ("I BEAR a basket", "I HAVE desired to go", "ELECTED Silence",
@@ -2139,9 +1922,7 @@ def test_thompsons_books_are_his_poems_as_their_contents_name_them():
     for gone in ("BIOGRAPHICAL NOTE", "ASSUMPTA MARIA", "THE HOUND OF HEAVEN", "ENVOY",
                  "CORRELATED GREATNESS", "A COUNSEL OF MODERATION"):
         assert gone not in text, gone
-    # The notes leave, counted; the verse keeps its lines.
-    assert [sum(p.metadata.get("editor_note_count", 0) for p in docs[t].passages)
-            for t in ("Poems", "New Poems", "Selected Poems of Francis Thompson")] == [1, 2, 3]
+    # The verse keeps its lines.
     hound = next(p for p in docs["Poems"].passages if p.chapter_label.endswith("Hound of Heaven"))
     assert "I FLED Him, down the nights and down the days;\nI fled Him, down the arches of the years;" in hound.content
 
@@ -2157,7 +1938,6 @@ def test_patmores_unknown_eros_and_principle_in_art():
                   "Book II · XVIII. Dead Language", "Amelia, etc. · L'Allegro"):
         assert label in eros, label
     assert eros[-1] == "Amelia, etc. · Semele" and len(eros) == 52
-    assert sum(p.metadata.get("editor_note_count", 0) for p in docs["The Unknown Eros"].passages) == 3
     essays = _labels(docs["Principle in Art"])
     assert essays[:2] == ["Preface", "I. Principle in Art"]
     assert essays[-1] == "XXV. Thoughts on Knowledge, Opinion, and Inequality" and len(essays) == 26

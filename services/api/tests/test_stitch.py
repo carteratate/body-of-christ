@@ -191,12 +191,14 @@ def test_an_objection_never_takes_the_next_articles_determination():
     assert _attach(passages, 0) == []
 
 
-def test_each_disputation_gets_its_own_determination():
+def test_each_disputation_gets_its_own_passages():
     passages = [replace(p, position=i) for i, p in
                 enumerate(_shaped("OOOCARRR") + _shaped("OOOCARRR", prefix="b"))]
 
     assert _attach(passages, 0) == ["I answer that #a4"]
     assert _attach(passages, 8) == ["I answer that #b4"]   # second article's own copy
+    assert _attach(passages, 5) == ["Objection 1 #a0"]
+    assert _attach(passages, 13) == ["Objection 1 #b0"]
 
 
 def test_a_reply_never_takes_the_previous_articles_objection():
@@ -207,14 +209,6 @@ def test_a_reply_never_takes_the_previous_articles_objection():
                  if i > 8 and p.unit_label == "Reply to Objection 1")
 
     assert _attach(passages, reply) == []
-
-
-def test_each_disputation_gets_its_own_objection():
-    passages = [replace(p, position=i) for i, p in
-                enumerate(_shaped("OOOCARRR") + _shaped("OOOCARRR", prefix="b"))]
-
-    assert _attach(passages, 5) == ["Objection 1 #a0"]
-    assert _attach(passages, 13) == ["Objection 1 #b0"]    # second article's own copy
 
 
 def test_a_reply_matches_its_objection_number_exactly():
@@ -390,14 +384,6 @@ def test_a_result_missing_from_its_own_article_is_reported():
 
     assert item.parts == [] and item.relation is None
     warned.assert_called_once()
-
-
-def test_a_placeable_result_reports_nothing():
-    passages = _article()
-    with patch.object(stitch.logger, "warning") as warned:
-        stitch.assemble([passages[0]], _articles(passages))
-
-    warned.assert_not_called()
 
 
 def test_a_reply_with_no_matching_objection_degrades_to_a_bare_reply():
@@ -588,13 +574,6 @@ def test_the_lookup_does_not_query_when_nothing_is_needed():
         get_pool.assert_not_called()
 
 
-def test_the_lookup_degrades_to_empty_when_the_query_fails():
-    pool = AsyncMock()
-    pool.fetch.side_effect = RuntimeError("connection reset")
-    with patch("app.rag.steps.fetch_context.get_pool", return_value=pool):
-        assert asyncio.run(fetch_context.articles({"summa/q1/a1"})) == {}
-
-
 def test_a_lookup_failure_is_a_recovery_not_a_degradation():
     """A degradation marks the run quality- and latency-ineligible and discards the eval
     row, and under DegradationPolicy.RAISE the record call itself raises — turning a
@@ -606,7 +585,7 @@ def test_a_lookup_failure_is_a_recovery_not_a_degradation():
         patch("app.rag.steps.degradation.record_recovery") as recovery,
         patch("app.rag.steps.degradation.record") as record,
     ):
-        asyncio.run(fetch_context.articles({"summa/q1/a1"}))
+        assert asyncio.run(fetch_context.articles({"summa/q1/a1"})) == {}
 
     recovery.assert_called_once()
     record.assert_not_called()
@@ -767,9 +746,13 @@ def test_restore_survives_a_row_shape_it_did_not_expect():
 
 def test_a_complete_card_reports_nothing():
     passages = _article()
-    with patch.object(stitch.logger, "info") as reported:
+    with (
+        patch.object(stitch.logger, "warning") as warned,
+        patch.object(stitch.logger, "info") as reported,
+    ):
         stitch.assemble([passages[0]], _articles(passages))
 
+    warned.assert_not_called()
     reported.assert_not_called()
 
 
@@ -986,7 +969,9 @@ def _chunk_event(events):
 
 
 def test_the_chunk_event_carries_the_attachment_to_the_client():
-    """The SSE chunk event is the only way an attachment reaches a browser."""
+    """The SSE chunk event is the only way an attachment reaches a browser. Its field
+    names are the wire contract, mirrored in models/search.py and
+    apps/web/src/lib/api.ts. Nothing validates them on this path."""
     passages = _article()
     context = {"o1": AttachedContext(stitch.ANSWERED_BY, [passages[3]])}
 
@@ -994,16 +979,6 @@ def test_the_chunk_event_carries_the_attachment_to_the_client():
 
     assert attached["relation"] == "answered_by"
     assert [p["content"] for p in attached["parts"]] == ["DETERMINATION 0"]
-
-
-def test_the_chunk_event_names_every_field_the_client_reads():
-    """These five names are the wire contract, mirrored in models/search.py and
-    apps/web/src/lib/api.ts. Nothing validates them on this path."""
-    passages = _article()
-    context = {"o1": AttachedContext(stitch.ANSWERED_BY, [passages[3]])}
-
-    attached = _chunk_event(_run_pipeline_events([passages[0]], context))["context"]
-
     assert set(attached) == {"relation", "parts"}
     assert set(attached["parts"][0]) == {"content", "reference", "unit_label", "anchor"}
 

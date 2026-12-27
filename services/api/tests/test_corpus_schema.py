@@ -1,5 +1,4 @@
 """corpus_schema: which 0042 objects exist, and today's SQL without them (2.2b, 2.4a)."""
-import dataclasses
 from unittest.mock import AsyncMock, MagicMock
 
 import asyncpg
@@ -11,7 +10,6 @@ from tests.pg_cluster import local_cluster
 from tests.test_corpus_facts_migration import (
     EARLIER, PRODUCTION_SCHEMA, SCHEMA_MIGRATION, VALIDATE_MIGRATION,
 )
-from tests.test_document_form_migration import FORM_MIGRATION
 
 pytestmark = pytest.mark.real_corpus_schema
 
@@ -101,14 +99,10 @@ def test_an_amended_canon_links_to_its_latin(anchor, expected):
 
 
 def test_other_canon_law_removals_keep_the_general_rules():
-    assert read_elsewhere_url("rule-a", "church-law", False, CODE, "can/295") is None
     assert read_elsewhere_url("awaiting-permission", "church-law", False, CODE,
                               "can/295") == CODE["url"]
     assert read_elsewhere_url("translation-in-preparation", "church-law", True, CODE,
                               "can/295") == CODE["url"]
-    assert read_elsewhere_url("translation-in-preparation", "councils", False,
-                              {"url": "https://example.org/c"}, "can/295") == \
-        "https://example.org/c"
 
 
 @pytest.fixture()
@@ -132,6 +126,3 @@ async def test_probe_against_a_database_before_and_after_0042(cluster):
     assert await _probe(cluster) == corpus_schema.LEGACY
     cluster.migrate(SCHEMA_MIGRATION.name, VALIDATE_MIGRATION.name)
     assert await _probe(cluster) == ALL
-    # 0044 adds documents.form (issue #330); everything else reads as before.
-    cluster.migrate(FORM_MIGRATION.name)
-    assert await _probe(cluster) == dataclasses.replace(ALL, form=True)

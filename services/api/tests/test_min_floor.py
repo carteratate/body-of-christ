@@ -4,6 +4,8 @@ The floor runs only when the normal pipeline (rerank -> dedup -> guarantee ->
 quota_cap) produced zero results. It surfaces the best-effort top candidates so a
 borderline query returns *something* instead of a silent "no results".
 """
+import pytest
+
 from app.rag.steps import min_floor
 from app.rag.steps.types import RankedChunk
 from tests.helpers import ranked_chunk
@@ -31,23 +33,16 @@ def test_surfaces_top_scored_even_when_all_excluded():
     assert result[0].reranker_score == 0.22
 
 
-def test_caps_at_floor_limit():
-    """Never returns more than the floor cap even if quota is large."""
+@pytest.mark.parametrize("quota,expected", [(50, min_floor._FLOOR_N), (2, 2)])
+def test_caps_at_floor_limit(quota, expected):
+    """Never returns more than the floor cap even if quota is large, nor more than a
+    smaller quota."""
     ranked = [
         _chunk(f"00000000-0000-0000-0000-0000000000{i:02x}", 0.3 - i * 0.01, title=f"T{i}")
         for i in range(20)
     ]
-    result = min_floor.run(ranked, quota=50)
-    assert len(result) == min_floor._FLOOR_N
-
-
-def test_respects_quota_when_smaller_than_floor():
-    ranked = [
-        _chunk(f"00000000-0000-0000-0000-0000000000{i:02x}", 0.3 - i * 0.01, title=f"T{i}")
-        for i in range(20)
-    ]
-    result = min_floor.run(ranked, quota=2)
-    assert len(result) == 2
+    result = min_floor.run(ranked, quota=quota)
+    assert len(result) == expected
 
 
 def test_one_per_work_for_variety():

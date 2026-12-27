@@ -63,22 +63,14 @@ _DISPLAYS = ["44", "333333", "444433332200000", "4444333", "43210", "2", "0000"]
 
 @pytest.mark.parametrize("digits", _DISPLAYS)
 @pytest.mark.parametrize("profile", [ORIGINAL, POSITION], ids=lambda p: p.name)
-def test_appending_junk_never_raises_any_component(digits, profile):
+def test_adding_junk_or_a_repeat_never_raises_any_component(digits, profile):
     base = _cards(digits)
-    junk = base + [("junk0", 0), ("junk1", 0)]
-    pool = [g for _, g in junk]
-    a = score_open(base, pool, profile, 2, 2)
-    b = score_open(junk, pool, profile, 2, 2)
-    assert b.Y <= a.Y + 1e-9 and b.P <= a.P + 1e-9 and (b.R or 0) <= (a.R or 0) + 1e-9
-
-
-@pytest.mark.parametrize("digits", _DISPLAYS)
-def test_repeating_a_card_never_raises_any_component(digits):
-    base = _cards(digits)
-    pool = [g for _, g in base]
-    a = score_open(base, pool, ORIGINAL, 2, 2)
-    b = score_open(base + base[:1], pool, ORIGINAL, 2, 2)
-    assert b.Y <= a.Y + 1e-9 and b.P <= a.P + 1e-9 and (b.R or 0) <= (a.R or 0) + 1e-9
+    for extra in ([("junk0", 0), ("junk1", 0)], base[:1]):
+        # Junk joins the pool; a repeated card is already in it.
+        pool = [g for _, g in dict.fromkeys(base + extra)]
+        a = score_open(base, pool, profile, 2, 2)
+        b = score_open(base + extra, pool, profile, 2, 2)
+        assert b.Y <= a.Y + 1e-9 and b.P <= a.P + 1e-9 and (b.R or 0) <= (a.R or 0) + 1e-9
 
 
 @pytest.mark.parametrize("digits", ["4321", "43210", "3311", "44000"])

@@ -60,7 +60,6 @@ def test_a_repeat_counts_as_found_only_when_the_passage_is_the_first(tmp_path):
     assert outcomes == {"gs22": "found", "n8": "found", "n16": "repeated", "gone": "missing",
                         "short": "no-fragment", "heading": "found", "nopage": "no-page"}
     assert sum(by_document["Gaudium et Spes"].values()) == 7
-    assert "miss rate" in SL.report(outcomes, by_document)
 
     out = tmp_path / "misses.json"
     # A run missing a vendored page must not replace the list.

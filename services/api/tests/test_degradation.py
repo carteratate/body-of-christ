@@ -48,11 +48,15 @@ async def test_partial_cohere_failure_is_recorded_even_though_cost_is_present():
     degradation.begin_degradation_accounting()
     tracker = CostTracker()
     with patch.object(rerank_cohere, "_client", _PartialClient()):
-        await rerank_cohere.run_per_collection(
+        out = await rerank_cohere.run_per_collection(
             {"bible": [_cand(0, "bible")],
              "summa": [_cand(1, "summa", "POISON")]},
             "q", 4, tracker,
         )
+    # summa degrades to RRF order rather than disappearing.
+    assert len(out["bible"]) == 1
+    assert len(out["summa"]) == 1
+    assert out["summa"][0].score_source == "rrf_fallback"
     # Cost IS present from the collection that succeeded...
     assert "rerank_cohere" in tracker.breakdown()
     # ...but the failure is still recorded.

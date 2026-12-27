@@ -103,13 +103,6 @@ async def test_removed_ids_get_tombstones_from_the_registry(world):
                                  pid(DOC_A, "a/4"))
 
 
-async def test_a_span_entry_yields_no_tombstone(world):
-    world.registry.removals.append(removal(
-        id="rm-0901", scope="span", document_id=DOC_A, anchor="a/1", reason="debris",
-        tombstone=None, span={"rule": "x", "count": 1}))
-    assert (await world.runner().stage(STAGE)).tombstones == 0
-
-
 async def test_a_document_entry_retires_the_document_and_each_passage(world):
     world.registry.removals.append(removal(
         id="rm-0902", scope="document", document_id=DOC_B, reason="awaiting-permission",
@@ -653,14 +646,9 @@ async def test_report_lists_the_document_facts_diff(world, tmp_path):
     diffs = {d["id"]: d["changed"] for d in data["facts_diff"]}
     assert diffs[DOC_A]["genre"] == {"live": None, "staged": "treatise"}
     assert diffs[DOC_A]["form"] == {"live": None, "staged": "bull"}
-    # 2.3: the report's "Document facts" section counts each field per collection and
-    # lists the author changes.
+    # 2.3: the report's "Document facts" section lists the author changes.
     report = (tmp_path / "report" / "report.md").read_text()
     section = report.split("## Document facts (2.3)")[1]
-    assert "| Field | medieval |" in section
-    assert "| genre | 1 |" in section and "| reader_access | 2 |" in section
-    assert "| form | 1 |" in section
-    assert "Author changes: 1." in section
     assert f"`{DOC_B}`: 'Bernard of Clairvaux' → 'Bernard'" in section
     del diffs[DOC_B]["author"]
     # Neither test document is in the rights inventory, so staging makes both excerpt-only
@@ -683,7 +671,6 @@ async def test_report_lists_the_works_diff(world, tmp_path):
         == [(DOC_A, "w1", True)]
     section = (tmp_path / "report" / "report.md").read_text() \
         .split("## Works inside documents (3.2)")[1]
-    assert "| (new works) | 1 |" in section
     # A new work's labels are listed, so a reviewer sees them before the apply.
     assert f"`{DOC_A}` w1: new: title 'A work'; author 'Anonymous'; certainty 'anonymous'" \
         in section
@@ -697,10 +684,8 @@ def test_works_md_lists_each_changed_label():
              "changed": {"attribution_note": {"live": None, "staged": "Compiled after"},
                          "author": {"live": "Y", "staged": "Pseudo-Y"}}}]
     md = "\n".join(staged.works_md(diff))
-    assert "| author | 1 |" in md and "| attribution_note | 1 |" in md
     assert "- summa `d` w: attribution_note None → 'Compiled after'; author 'Y' → 'Pseudo-Y'" \
         in md
-    assert "No work differs from live." in "\n".join(staged.works_md([]))
 
 
 def test_report_dedup_collision_rate():

@@ -11,9 +11,6 @@ from app.rag.steps.passage_role import display_role, rejected_note
 
 def test_no_label_yields_nothing():
     assert display_role(None, "Summa Theologiae, I q1 a1") is None
-
-
-def test_empty_label_yields_nothing():
     assert display_role("", "Summa Theologiae, I q1 a1") is None
 
 

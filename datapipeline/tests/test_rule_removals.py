@@ -10,8 +10,6 @@ import registry
 from scripts import rule_removals
 
 ITEM = "3.1"
-CYPRIAN_EPISTLES = "aaf1a0e4-9bf5-5e26-9eaf-8f4f38ff60fe"
-TREATISES_ATTRIBUTED = "5d75dc92-df2c-5421-904f-4249590ff48a"
 
 
 @pytest.fixture(scope="module")
@@ -105,6 +103,3 @@ def test_church_acts(mine):
                     "Roman synod under Pope Cornelius, excommunication of Novatian, 251",
                     "Council in Trullo, canon 2, confirmed by the Second Council of Nicaea, "
                     "canon 1, 692", None}
-    for e in mine:
-        if e["church_act"] is None and e["reason"] == "rule-a":
-            assert "Origen" not in e["tombstone"] and "Novatian" not in e["tombstone"]

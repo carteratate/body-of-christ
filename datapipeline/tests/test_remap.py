@@ -463,15 +463,6 @@ def test_removal_entry_for_a_built_passage_or_document_fails():
     assert [f.check for f in result.failures] == ["bad_removal", "bad_removal"]
 
 
-def test_split_redirect_primary_is_first_by_build_position():
-    a = text("a")
-    rows = [{"document_id": DOC, "old_passage_id": "o", "new_passage_id": pid(f"s/{i}"),
-             "kind": "split"} for i in (2, 1)]
-    result = R.remap([old("o", "x", a, 0)], [doc(new("s/1", a, 0), new("s/2", text("b"), 1))],
-                     R.Registry(redirects=rows))
-    assert outcome(result, "o").new_ids == (pid("s/1"), pid("s/2"))
-
-
 def test_text_computed_into_a_declared_merge_target_is_merged():
     a, b = text("a"), text("b")
     redirect = {"document_id": DOC, "old_passage_id": "old-a", "new_passage_id": pid("s/1"),
@@ -486,11 +477,13 @@ def test_split_redirect_puts_the_own_document_target_first():
     rows = [{"document_id": DOC, "old_passage_id": "o", "new_passage_id": pid("t/0", OTHER),
              "kind": "split"},
             {"document_id": DOC, "old_passage_id": "o", "new_passage_id": pid("s/5"),
+             "kind": "split"},
+            {"document_id": DOC, "old_passage_id": "o", "new_passage_id": pid("s/0"),
              "kind": "split"}]
     build = [doc(new("s/0", text("z"), 0), new("s/5", a, 1)),
              doc(new("t/0", text("b"), 0), document_id=OTHER)]
     result = R.remap([old("o", "x", a, 0)], build, R.Registry(redirects=rows))
-    assert outcome(result, "o").new_ids == (pid("s/5"), pid("t/0", OTHER))
+    assert outcome(result, "o").new_ids == (pid("s/0"), pid("s/5"), pid("t/0", OTHER))
 
 
 def test_jaccard_counts_distinct_shingles_of_repeated_text():

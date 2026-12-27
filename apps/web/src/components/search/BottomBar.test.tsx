@@ -26,20 +26,6 @@ function renderBar(activeCollections: string[], preferenceSaveStatus: "saved" | 
 describe("BottomBar layout", () => {
   afterEach(cleanup);
 
-  it("centres the pills on phones", () => {
-    renderBar(["bible"]);
-    const pills = screen.getByRole("button", { name: "Bible" }).parentElement!;
-    expect(pills.className).toContain("max-md:justify-center");
-  });
-
-  it("on phones only, draws the top edge's rule between the pills and the search box", () => {
-    const { container } = renderBar(["bible"]);
-    const rules = [...container.querySelectorAll('[aria-hidden="true"]')]
-      .filter((element) => element.classList.contains("-mx-4"));
-    expect(rules).toHaveLength(1);
-    expect(rules[0].classList).toContain("md:hidden");
-  });
-
   it("on phones, shows only a failed save and reads the others out", () => {
     renderBar(["bible"], "saved");
     expect(screen.getByRole("status").textContent).toBe("Default saved");

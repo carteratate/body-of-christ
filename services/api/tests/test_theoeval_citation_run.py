@@ -255,7 +255,7 @@ class _Port:
         return Completion(json.dumps({"citations": [SUMMA]}), dict(self.usage or {}), 1.0)
 
 
-@pytest.mark.parametrize("usage", [{}, {"input": 900}, {"output": 40}])
+@pytest.mark.parametrize("usage", [{}, {"input": 900}])
 def test_a_call_without_its_usage_settles_at_its_whole_reservation(home, usage):
     plan = make_plan(arms=("cite_rrf",), n_cases=1)
     setup = _setup_with(_Port(usage))

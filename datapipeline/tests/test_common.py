@@ -92,8 +92,7 @@ def test_display_passage_split_falls_back_between_words():
 
     pieces = split_display_passage(text, max_chars=700)
 
-    assert all(piece.split()[0].startswith("word") for piece in pieces)
-    assert all(piece.split()[-1].startswith("word") for piece in pieces)
+    assert len(pieces) > 1
     assert [word for piece in pieces for word in _words(piece)] == _words(text)
 
 

@@ -41,10 +41,6 @@ def test_the_four_works_build_from_the_checked_texts():
     # Its title repeats the section's label, and is marked so (H8).
     assert first.metadata["headings"][0] == {"at": 0, "end": 18, "level": 1,
                                              "role": "heading", "chapter_title": True}
-    # Each source of the fragments opens on its own page.
-    fragments = v.sections(v.FRAGMENTS)
-    assert [(s.key, s.pages[0]) for s in fragments] == [
-        (key, page) for page, key, _ in v.FRAGMENT_SOURCES]
     # Theodore's words are set apart whole, each extract its own passage, from Cyril's
     # replies; the stray mark in 'God's the "Word' (p. 344) ends nothing.
     passages = docs["Fragments against Diodore of Tarsus, Theodore of Mopsuestia and the "

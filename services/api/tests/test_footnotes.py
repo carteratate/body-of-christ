@@ -1,4 +1,5 @@
 """A Catechism passage's footnotes, carried with it to every surface (issue #279)."""
+import asyncio
 from datetime import datetime, timezone
 from unittest.mock import AsyncMock, MagicMock, patch
 
@@ -217,26 +218,11 @@ def test_saved_passages_carry_their_footnotes(load):
     assert results[1]["footnotes"] == []
 
 
-@pytest.mark.parametrize("load", [_restore, _bookmarks], ids=["history", "bookmarks"])
-def test_a_stalled_footnote_query_does_not_fail_the_response(load):
-    import asyncio
-
+async def test_a_stalled_footnote_query_is_given_up():
     async def stall(sql, *args):
-        if "metadata->'footnotes'" in sql:
-            await asyncio.sleep(60)
-        return content_rows if ("FROM retrievals r" in sql or "FROM bookmarks b" in sql) else []
+        await asyncio.sleep(60)
+        return [{"id": _id(1), "footnotes": NOTES}]
 
-    content_rows = []
-
-    def stalled_pool(rows, stored, *, fetchrow=None):
-        content_rows.extend(rows)
-        pool = MagicMock()
-        pool.fetch = AsyncMock(side_effect=stall)
-        pool.fetchrow = AsyncMock(return_value=fetchrow)
-        return pool
-
-    with patch(f"{__name__}._route_pool", stalled_pool), \
-            patch("app.footnotes._TIMEOUT_SECONDS", 0.05):
-        results = load([_row(1)], {})
-    assert results[0]["footnotes"] == []
-    assert results[0]["content"] == CONTENT
+    pool = MagicMock(fetch=AsyncMock(side_effect=stall))
+    with patch("app.footnotes._TIMEOUT_SECONDS", 0.05):
+        assert await fetch_footnotes(pool, [(_id(1), CONTENT)]) == {_id(1): []}

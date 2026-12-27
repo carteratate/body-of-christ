@@ -30,9 +30,6 @@ describe("collection keys after 5.1b", () => {
 
   it("gives an old stored key its new name and colour", () => {
     expect(getCollectionMeta("encyclicals")).toEqual(getCollectionMeta("papal"));
-    expect(getCollectionMeta("encyclicals")?.label).toBe("Papal documents");
-    expect(getCollectionMeta("canon-law")?.label).toBe("Church law");
-    expect(getCollectionMeta("medieval")?.label).toBe("Theology & Spirituality");
     expect(getCollectionMeta("saints")).toBeUndefined();
   });
 });

@@ -18,18 +18,11 @@ def test_total_cost_sums_breakdown():
     assert abs(t.total_cost() - sum(t.breakdown().values())) < 1e-9
 
 
-def test_record_cohere_scales_with_billed_search_units():
-    """10 per-collection calls must not report the same cost as one global call."""
-    t = CostTracker()
-    for _ in range(10):
-        t.record_cohere("rerank_cohere", 1)
-    assert t.breakdown()["rerank_cohere"] == pytest.approx(10 * 0.0025)
-
-
 def test_record_cohere_multi_unit_call_bills_per_unit():
     t = CostTracker()
     t.record_cohere("rerank_cohere", 3)
-    assert t.breakdown()["rerank_cohere"] == pytest.approx(3 * 0.0025)
+    t.record_cohere("rerank_cohere", 1)
+    assert t.breakdown()["rerank_cohere"] == pytest.approx(4 * 0.0025)
 
 
 def test_unknown_model_warns_rather_than_silently_costing_zero(caplog):
@@ -56,11 +49,15 @@ def test_a_model_is_priced_at_its_published_rate(model, input_rate, output_rate)
     assert t.cost_eligible is True
 
 
-def test_default_luna_models_are_priced():
+def test_default_models_are_priced():
     from app.config import settings
-    from app.rag.steps.cost_tracker import _OPENAI_PRICING
+    from app.rag.compare.judge import _JUDGE_MODEL
+    from app.rag.steps.cost_tracker import _ANTHROPIC_PRICING, _OPENAI_PRICING
     assert settings.hyde_luna_model in _OPENAI_PRICING
+    assert settings.hyde_genre_luna_model in _OPENAI_PRICING
     assert settings.rerank_luna_model in _OPENAI_PRICING
+    assert settings.explain_openai_model in _OPENAI_PRICING
+    assert _JUDGE_MODEL in _ANTHROPIC_PRICING
 
 
 def test_pricing_snapshot_records_effective_luna_rates():
@@ -70,19 +67,6 @@ def test_pricing_snapshot_records_effective_luna_rates():
         "input": 0.10,
         "output": 0.50,
     }
-
-
-def test_judge_model_is_priced():
-    from app.rag.compare.judge import _JUDGE_MODEL
-    from app.rag.steps.cost_tracker import _ANTHROPIC_PRICING
-    assert _JUDGE_MODEL in _ANTHROPIC_PRICING
-
-
-def test_default_explanation_model_is_priced():
-    from app.config import settings
-    from app.rag.steps.cost_tracker import _OPENAI_PRICING
-    assert settings.explain_openai_model in _OPENAI_PRICING
-    assert settings.hyde_genre_luna_model in _OPENAI_PRICING
 
 
 def test_cached_and_cache_write_tokens_bill_at_their_own_rates():

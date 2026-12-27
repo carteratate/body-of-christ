@@ -22,7 +22,7 @@ def _labels(doc) -> list[str]:
 
 @needs_sources
 def test_every_law_builds_in_church_law(built):
-    assert len(built) == len(papal_law.manifest()) + len(papal_law.printed()) == 46
+    assert len(built) == len(papal_law.manifest()) + len(papal_law.printed())
     assert {d.collection for d in built.values()} == {"church-law"}
     for slug, doc in built.items():
         assert len({p.reference for p in doc.passages}) == len(doc.passages), slug

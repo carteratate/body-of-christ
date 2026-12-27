@@ -54,8 +54,6 @@ def test_retrieval_k_respects_clamps():
     assert budget.retrieval_k(100, n_paths=0) == settings.retrieval_k_min
 
 
-# --- cohere_keep ---
-
 # --- terminal seats (issue #235) ---
 
 @pytest.mark.parametrize("collections,expected", [
@@ -92,12 +90,6 @@ def test_llm_pool_passes_through_when_under_cap():
     assert budget.llm_pool(counts) == counts
 
 
-def test_llm_pool_trims_to_global_cap():
-    counts = {f"c{i}": 8 for i in range(10)}  # 80 total
-    allocation = budget.llm_pool(counts)
-    assert sum(allocation.values()) == settings.llm_pool_global_cap
-
-
 def test_llm_pool_guarantees_a_floor_per_contributing_collection():
     """A strong collection must not crowd a weaker one out of the pool entirely."""
     counts = {"bible": 60, "church-law": 2}
@@ -125,7 +117,7 @@ def test_llm_pool_seats_largest_contributors_when_over_subscribed():
 
 
 def test_llm_pool_never_exceeds_cap_or_over_allocates_across_random_shapes():
-    """Property test: the two bugs above were only visible under randomized input."""
+    """Property test: over-allocation bugs here were only visible under randomized input."""
     import random
 
     random.seed(11)
@@ -136,6 +128,10 @@ def test_llm_pool_never_exceeds_cap_or_over_allocates_across_random_shapes():
         }
         allocation = budget.llm_pool(counts)
         assert sum(allocation.values()) <= settings.llm_pool_global_cap
+        # The cap is filled, not just respected, while every collection's floor fits in it.
+        contributing = [n for n in counts.values() if n]
+        if len(contributing) * settings.llm_pool_floor_per_col <= settings.llm_pool_global_cap:
+            assert sum(allocation.values()) == min(settings.llm_pool_global_cap, sum(contributing))
         for col, n in allocation.items():
             assert 0 < n <= counts[col]
 

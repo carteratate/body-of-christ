@@ -547,7 +547,6 @@ def test_editorial_divs_file_is_well_formed():
     for r in rows:
         assert set(r) - {"own_text"} == {"collection", "file", "div", "title", "item"}
         assert r.get("own_text", True) is True, r
-        assert r["item"] in ("1.8a", "1.8b", "1.9", "5.6a", "5.6b"), r
 
 
 def test_thml_verse_lines_are_body(tmp_path):
@@ -705,15 +704,12 @@ def test_numbered_paragraphs_require_what_1_3a_recovers():
     assert Q.numbered_paragraphs(_papal_doc(1, 2, 3, 5), units).missing == ["4"]
 
 
-def test_a_citation_number_is_not_a_recovered_paragraph():
-    units = [S.SourceUnit("x.html", "1", "Text.", "body"),
-             S.SourceUnit("x.html", "3", "A long paragraph going on and on, as in chapter 2. The next.", "body"),
-             S.SourceUnit("x.html", "4", "Text.", "body")]
-    assert Q.numbered_paragraphs(_papal_doc(1, 3, 4), units).missing == []
-
-
-def test_a_citation_number_with_a_point_is_no_paragraph():
-    units = [S.SourceUnit("x.html", "1", "Text, see vol. 2. The next sentence.", "body"),
+@pytest.mark.parametrize("text", [
+    "Text, see vol. 2. The next sentence.",
+    "A long paragraph going on and on, as in chapter 2. The next.",
+])
+def test_a_citation_number_with_a_point_is_no_paragraph(text):
+    units = [S.SourceUnit("x.html", "1", text, "body"),
              S.SourceUnit("x.html", "3", "Text.", "body"), S.SourceUnit("x.html", "4", "Text.", "body")]
     assert Q.numbered_paragraphs(_papal_doc(1, 3, 4), units).missing == []
 
