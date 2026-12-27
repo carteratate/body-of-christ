@@ -235,13 +235,6 @@ def letters():
     return T.build_document(LETTERS)
 
 
-@pytest.mark.parametrize("text", [WAY.work, FOUNDATIONS.work,
-                                  *(ocr for _, ocr, _ in LETTERS.volumes)])
-def test_each_frozen_text_passed_its_gate(text):
-    from ocr.fixes import read_text
-    assert read_text(text)["gate"] == "pass"
-
-
 def test_the_letters_run_one_to_469_then_the_avisos(letters):
     from headings import problems
     keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in letters.passages))

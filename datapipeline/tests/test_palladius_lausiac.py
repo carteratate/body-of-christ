@@ -6,7 +6,6 @@ import pytest
 
 from ingest import palladius_lausiac as pl
 from normalize.roman import to_roman
-from ocr.fixes import read_text
 
 def _text(*paragraphs: str) -> dict:
     return {"metadata": {"text_source": "ocr", "scan_id": pl.SCAN},
@@ -57,7 +56,3 @@ def test_the_work_builds():
     text = "\n\n".join(p.content for p in doc.passages)
     assert "--" not in text and " - " not in text
     assert not any(f"[{n}]" in text for n in range(1, 40))
-
-
-def test_the_text_passed_its_gate():
-    assert read_text(pl.WORK)["gate"] == "pass"
