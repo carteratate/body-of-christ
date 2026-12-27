@@ -555,15 +555,14 @@ def _fetch(client: httpx.Client, url: str) -> bytes | None:
         return None
 
 
-def _save(coll_dir: str, filename: str, data: bytes, force: bool) -> bool:
+def _save(coll_dir: str, filename: str, data: bytes, force: bool) -> None:
     path = os.path.join(coll_dir, filename)
     if os.path.exists(path) and not force:
         print(f"  skip (exists): {filename}")
-        return True
+        return
     with open(path, "wb") as f:
         f.write(data)
     print(f"  saved: {filename} ({len(data):,} bytes)")
-    return True
 
 
 def _fetch_or_skip(client: httpx.Client, url: str, coll_dir: str, fname: str,
