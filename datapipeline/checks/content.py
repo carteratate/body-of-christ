@@ -534,8 +534,9 @@ def roman_case(collection: str, documents: list[Document]) -> Failures:
     return out
 
 
-# Collections whose adapters do not yet cite each piece on its own (1.6).
-UNIQUE_REFERENCE_PENDING = ("catechism",)
+# Documents with passages that still share a citation: the Roman Catechism prints two
+# headings more than once in its chapter on the Eucharist ("Proof from Scripture").
+UNIQUE_REFERENCE_PENDING = ("catechism/roman-catechism",)
 
 
 # A law's closing holding an article: a numbered paragraph, or this much text.
@@ -636,8 +637,8 @@ def run(collection: str, documents: list[Document], *, corrections: dict | None 
     if collection == "church-law":
         out.update(law_closings(collection, documents))
     out.update(roman_case(collection, documents))
-    if collection not in UNIQUE_REFERENCE_PENDING:
-        out.update(unique_references(collection, documents))
+    out.update(unique_references(collection, [
+        d for d in documents if _source_key(d) not in UNIQUE_REFERENCE_PENDING]))
     out.update(unique_titles(collection, documents))
     out.update(rejected_voice(collection, documents, ranges))
     works = load_works() if works is None else works

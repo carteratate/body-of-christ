@@ -102,6 +102,8 @@ def test_a_build_run_changes_only_its_documents_entries_and_a_live_run_keeps_the
     assert data["counts"] == {"found": 1, "missing": 1}
     assert data["from_build"]["source_keys"] == ["encyclicals/humanae-vitae"]
     assert data["from_build"]["chunk_ids"] == ["built-a"]
+    assert data["from_build"]["last_run"] == {"source_keys": ["encyclicals/humanae-vitae"],
+                                              "counts": {"found": 1, "repeated": 1}}
     # Rerun from the build: its documents' entries are replaced, not added to.
     SL.write_misses({"built-a": "found", "built-c": "missing"}, str(out),
                     build_keys=["encyclicals/humanae-vitae"])

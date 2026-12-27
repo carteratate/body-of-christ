@@ -16,8 +16,10 @@ belongs to:
 - "excluded": the work's own text that rules A to C take out of the corpus (3.1): a work
   the removal registry retires whole, and a chapter every passage of which it retires.
 
-Nothing here imports from `ingest/`, so a parser defect cannot hide itself by being
-shared. Where a sentence of body text is interrupted by a note, the note's position is
+The extractors read the files themselves. What they share with `ingest/` is the decisions
+about what is not the work's own text (lists of works and divs, note spacing, order marks,
+signed notes), so text one of those rules wrongly cuts is missing from both sides, and the
+coverage check does not see it. Where a sentence of body text is interrupted by a note, the note's position is
 marked with `SEGMENT_BREAK`, so the text either side is measured separately whether or
 not an adapter leaves the note inline.
 """

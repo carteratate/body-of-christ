@@ -456,9 +456,12 @@ def test_unique_reference():
     pieces = _doc(_p(anchor="a", reference="T, Chapter I (part 1 of 2)"),
                   _p(anchor="a/from-p3", reference="T, Chapter I (part 2 of 2)"))
     assert content.unique_references("medieval", [pieces]) == {}
-    # The Summa and the Catechism join once 1.7 and 1.6 cite their pieces.
-    assert not any(k.startswith("labels.unique_reference")
-                   for k in content.run("catechism", [twice], works=[]))
+    def failing(source_key):
+        document = _doc(*twice.passages, metadata={"source_key": source_key})
+        return [k for k in content.run("catechism", [document], works=[])
+                if k.startswith("labels.unique_reference")]
+    assert failing("catechism") and failing("catechism/compendium")
+    assert not failing("catechism/roman-catechism")     # still prints two headings twice
 
 
 def test_reference_author_consistent():
