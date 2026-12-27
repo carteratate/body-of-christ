@@ -245,3 +245,10 @@ def test_a_passage_keeps_one_version_when_the_library_changed_between_searches()
     assert {f.scored[0]["author"] for f in got} == {"Athanasius"}  # the search that shows it
     assert {c.author for ranked, _ in ready.values() for cs in ranked.values() for c in cs} == {"Athanasius"}
     assert [ready[k][0]["new"][0].include for k in "ab"] == [False, True]  # lists untouched
+
+
+def test_no_setup_is_named_with_words_a_passage_may_hold():
+    from theoeval.judge.anonymity import assert_no_leaks
+    from theoeval.rerankers import lists
+
+    assert_no_leaks("The New Testament is new today.", lists.ARMS.values())

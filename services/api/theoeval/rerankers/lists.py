@@ -45,6 +45,8 @@ from theoeval.two_calls.confirm import FRESH, SETS, by_question, keys, sign_flip
 
 TODAY, NEW = "today", "new"
 SIDES = (TODAY, NEW)
+# The setups' names in the runs. The judge's leak check refuses a prompt holding one, so they may not be ordinary words.
+ARMS = {TODAY: "exp012-side-today", NEW: "exp012-side-new"}
 PLACES = {9: 83, 3: 61, 1: 22}   # "best overall": Carter's figures, about today's averages (82.3, 60.5 and 21.5)
 SEATS = budget.TerminalSeats(minimum=10, total=80, maximum=25)  # "by collection": production's rule, without the 0.30 floor
 MAX_OUTPUT = 8_192               # what production allows an answer (``settings.llm_rerank_max_tokens``)
@@ -56,7 +58,7 @@ SHOWN_RUN = f"{EXPERIMENT}-part-2-shown"
 
 
 def run_of(group: str) -> str:
-    return f"{EXPERIMENT}-part-2-{group}"
+    return f"{EXPERIMENT}-part-2-lists-{group}"  # the first runs, without "lists", had the setups named in ordinary words
 
 
 # --- what reaches the first call --------------------------------------------------------------
@@ -286,23 +288,23 @@ async def build(plan: Plan, group: str) -> RunDir:
     async def nothing(_: Frozen) -> list[Any]:
         return []
 
-    arms = [Arm(TODAY, "A", "Today's live search", "Rerank 4 Pro chooses the candidates; two calls rate and arrange them.", TODAY, LISTED),
-            Arm(NEW, "B", "The new reranker", "The reranker part 1 chose reads every candidate; the same two calls follow.", NEW, LISTED)]
+    arms = [Arm(ARMS[TODAY], "A", "Today's live search", "Rerank 4 Pro chooses the candidates; two calls rate and arrange them.", TODAY, LISTED),
+            Arm(ARMS[NEW], "B", "The new reranker", "The reranker part 1 chose reads every candidate; the same two calls follow.", NEW, LISTED)]
     with mock.patch.object(runs, "cohere_only_product", nothing):  # a figure of Experiment 006 that needs every vector
         return await runs.build_run(
             run_of(group), confirm.SUITE, inputs, home=plan.home, rankings=rankings, uncut=True,
             models={e.key: ModelSnapshot(provider=e.provider, model=e.model, settings={"reasoning": e.reasoning}) for e in (RATES, ARRANGES)},
-            design=declare(EXPERIMENT, arms, TODAY, [(TODAY, NEW, "The new reranker instead of today's")], [(TODAY, NEW)]),
+            design=declare(EXPERIMENT, arms, ARMS[TODAY], [(ARMS[TODAY], ARMS[NEW], "The new reranker instead of today's")], [(ARMS[TODAY], ARMS[NEW])]),
             note=f"Experiment 012, part 2: {group}", scope={"candidates": SETS[group], "fallbacks": fell})
 
 
 def judge_plan(group: str, home: Path | None) -> judging.PreparedJudging:
     """The two lists of each search side by side, both ways round, and nothing else. Sends nothing."""
-    return judging.plan(run_of(group), home, pairs=[(TODAY, NEW)], sets=False, passages=False)
+    return judging.plan(run_of(group), home, pairs=[(ARMS[TODAY], ARMS[NEW])], sets=False, passages=False)
 
 
 def shown(group: str, home: Path | None) -> dict[str, dict[str, list[str]]]:
-    return {c: {s: x["shown"][s] for s in SIDES} for c, x in runs.sidecars(RunDir.open(run_of(group), home)).items()}
+    return {c: {s: x["shown"][ARMS[s]] for s in SIDES} for c, x in runs.sidecars(RunDir.open(run_of(group), home)).items()}
 
 
 # --- the rule for switching, committed before anything was bought -----------------------------
@@ -370,8 +372,8 @@ async def read_part_2(plan: Plan, reranker: Reranker) -> dict[str, Any]:
         steps_before = other_steps(g, plan.home)
         for k in here:
             s, f = search_of(plan, k), plan.frozen[f"{k}.{TODAY}"]
-            lists, both = side[f.case_id]["shown"], union(f, plan.frozen[f"{k}.{NEW}"])
-            q = analysis._preference(preferences, f.case_id, {x: {"set_hash": hashes[(f.case_id, x)]} for x in SIDES}, TODAY, NEW)  # type: ignore[arg-type]
+            lists, both = {x: side[f.case_id]["shown"][ARMS[x]] for x in SIDES}, union(f, plan.frozen[f"{k}.{NEW}"])
+            q = analysis._preference(preferences, f.case_id, {x: {"set_hash": hashes[(f.case_id, ARMS[x])]} for x in SIDES}, TODAY, NEW)  # type: ignore[arg-type]
             row: dict[str, Any] = {
                 "group": g, "question": f.question, "collections": list(f.collections), "judged": q, "shown": {x: lists[x] for x in SIDES},
                 "fell_back": {x: fell[x].get(f.case_id) for x in SIDES}, "passed_on": {x: len(plan.frozen[f"{k}.{x}"].pool) for x in SIDES},
