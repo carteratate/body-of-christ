@@ -790,16 +790,6 @@
                 }
             }
         ],
-        "./app/routes/guest_search.py": [
-            {
-                "code": "reportOptionalMemberAccess",
-                "range": {
-                    "startColumn": 26,
-                    "endColumn": 30,
-                    "lineCount": 1
-                }
-            }
-        ],
         "./app/routes/preferences.py": [
             {
                 "code": "reportAttributeAccessIssue",

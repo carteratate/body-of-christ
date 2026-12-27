@@ -11,9 +11,9 @@ from fastapi import HTTPException
 from app.main import app
 from app.deps.auth import get_current_user
 from app.models.auth import AuthUser
-from app.guest_identity import hash_ip
+from app.guest_identity import client_ip, hash_ip
 from app.models.preferences import PreferenceValues
-from app.routes.guest_search import ClaimGuestSessionRequest, TrialClaim, _get_client_ip
+from app.routes.guest_search import ClaimGuestSessionRequest, TrialClaim
 from tests.fake_pool import mock_pool
 
 CLAIM_ID = uuid.UUID("00000000-0000-0000-0000-000000000123")
@@ -68,7 +68,21 @@ def test_get_client_ip_accepts_app_header_from_authenticated_proxy():
     req.client = MagicMock()
     req.client.host = "127.0.0.1"
     with patch("app.guest_identity.settings.internal_api_secret", "proxy-secret"):
-        assert _get_client_ip(req) == "10.0.0.1"
+        assert client_ip(req) == "10.0.0.1"
+
+
+def test_a_malformed_forwarded_ip_shares_the_proxys_allowance():
+    from app.routes.product_feedback import _anonymous_rate_key
+
+    keys = set()
+    for value in ("bad-1", "bad-2"):
+        req = MagicMock()
+        req.headers = {"x-theocorpus-client-ip": value, "x-internal-secret": "proxy-secret"}
+        req.client.host = "127.0.0.1"
+        with patch("app.guest_identity.settings.internal_api_secret", "proxy-secret"):
+            keys.add(_anonymous_rate_key(req))
+            expected = f"anonymous:{hash_ip('127.0.0.1')}"
+    assert keys == {expected}
 
 
 def test_get_client_ip_ignores_spoofed_forwarding_headers():
@@ -81,7 +95,7 @@ def test_get_client_ip_ignores_spoofed_forwarding_headers():
     req.client = MagicMock()
     req.client.host = "127.0.0.1"
     with patch("app.guest_identity.settings.internal_api_secret", "proxy-secret"):
-        assert _get_client_ip(req) == "127.0.0.1"
+        assert client_ip(req) == "127.0.0.1"
 
 
 def test_get_client_ip_rejects_invalid_trusted_proxy_value():
@@ -92,7 +106,7 @@ def test_get_client_ip_rejects_invalid_trusted_proxy_value():
     }
     req.client = MagicMock(host="127.0.0.1")
     with patch("app.guest_identity.settings.internal_api_secret", "proxy-secret"):
-        assert _get_client_ip(req) == "127.0.0.1"
+        assert client_ip(req) == "127.0.0.1"
 
 
 def test_get_client_ip_falls_back_to_client_host():
@@ -100,7 +114,7 @@ def test_get_client_ip_falls_back_to_client_host():
     req.headers.get = lambda key, default=None: None
     req.client = MagicMock()
     req.client.host = "192.168.1.5"
-    assert _get_client_ip(req) == "192.168.1.5"
+    assert client_ip(req) == "192.168.1.5"
 
 
 # ── _try_record_trial unit tests ──────────────────────────────────────────────

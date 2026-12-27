@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import asyncio
-import ipaddress
 import json
 import logging
 import time
@@ -15,7 +14,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from app.db import get_pool
 from app.deps.auth import get_current_user
-from app.guest_identity import hash_ip, hash_session_token, trusted_proxy_ip
+from app.guest_identity import client_ip, hash_ip, hash_session_token
 from app.models.auth import AuthUser
 from app.models.preferences import PreferenceValues, PreferencesResponse
 from app.models.search import SearchFilters, SearchQuota
@@ -83,15 +82,6 @@ class ClaimGuestSessionResponse(BaseModel):
     searches_imported: int
     passages_saved: int
     preferences: PreferencesResponse | None = None
-
-
-def _get_client_ip(request: Request) -> str:
-    if proxy_ip := trusted_proxy_ip(request):
-        try:
-            return str(ipaddress.ip_address(proxy_ip.strip()))
-        except ValueError:
-            logger.warning("trusted proxy supplied invalid client IP")
-    return request.client.host or "unknown"
 
 
 async def cleanup_expired_guest_trials() -> None:
@@ -449,7 +439,7 @@ async def guest_search(body: GuestSearchRequest, request: Request) -> StreamingR
         logger.info("guest search refused: code=%s", exc.code)
         raise HTTPException(status_code=422, detail=http_detail(exc)) from exc
 
-    ip_hash = hash_ip(_get_client_ip(request))
+    ip_hash = hash_ip(client_ip(request))
     token_hash = hash_session_token(body.session_token)
     try:
         claim = await _try_record_trial(ip_hash, token_hash)

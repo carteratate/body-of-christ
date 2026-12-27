@@ -5,10 +5,13 @@ from __future__ import annotations
 import hashlib
 import hmac
 import ipaddress
+import logging
 
 from fastapi import Request
 
 from app.config import settings
+
+logger = logging.getLogger(__name__)
 
 
 def trusted_proxy_ip(request: Request) -> str | None:
@@ -19,6 +22,17 @@ def trusted_proxy_ip(request: Request) -> str | None:
     if settings.internal_api_secret and supplied_secret == settings.internal_api_secret and proxy_ip:
         return proxy_ip
     return None
+
+
+def client_ip(request: Request) -> str:
+    """The caller's IP for a rate limit. A malformed forwarded value is not used: each
+    different one would otherwise get its own allowance."""
+    if proxy_ip := trusted_proxy_ip(request):
+        try:
+            return str(ipaddress.ip_address(proxy_ip.strip()))
+        except ValueError:
+            logger.warning("trusted proxy supplied invalid client IP")
+    return (request.client and request.client.host) or "unknown"
 
 
 def hash_ip(ip: str) -> str:
