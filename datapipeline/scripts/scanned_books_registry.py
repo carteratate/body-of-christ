@@ -57,7 +57,7 @@ ADAPTERS = (
     # Church Fathers (`sources/church-fathers/`)
     "ambrose_letters", "basil_address", "chrysostom_lazarus", "cyril_luke", "cyril_scans",
     "cyril_vol47", "ephrem_refutations", "gregory_moralia", "pacian", "palladius_lausiac",
-    "salvian_government",
+    "possidius_augustine", "salvian_government",
 )
 BY_PATH_ALONE = ("alphonsus_scans", "preuss_scans")
 

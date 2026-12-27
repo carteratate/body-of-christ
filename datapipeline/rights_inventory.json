@@ -3352,6 +3352,24 @@
   "planned_for": null
  },
  {
+  "work": "Life of St. Augustine",
+  "author": "Possidius",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/sanctiaugustiniv00poss/",
+  "document_id": null,
+  "edition": "Sancti Augustini Vita scripta a Possidio episcopo, edited with revised text, introduction, notes, and an English version by Herbert T. Weiskotten, a dissertation of Princeton University (Princeton: Princeton University Press; London: Humphrey Milford, 1919), the English of pp. 39–145; Internet Archive scan sanctiaugustiniv00poss. Text from Roger Pearse's transcription (tertullian.org, public domain), checked against the scan",
+  "translator": "Herbert T. Weiskotten",
+  "first_published": 1919,
+  "source_url": "https://archive.org/details/sanctiaugustiniv00poss",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by Herbert T. Weiskotten (1919)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": "5.6a"
+ },
+ {
   "work": "Address to Young Men on the Right Use of Greek Literature",
   "author": "Basil",
   "collection": "church-fathers",

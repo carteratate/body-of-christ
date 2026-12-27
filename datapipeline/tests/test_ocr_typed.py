@@ -265,3 +265,10 @@ def test_roman_pages_a_part_left_out_and_marks_in_brackets(tmp_path):
     want = [("On page 39. On page 40, then 41. End.", ["39", "40", "41"]), ("Page 42 [and more].", ["42"])]
     paras = read_typed(TypedSource.from_dict({"files": ["one.htm"], **more}), tmp_path, SimpleNamespace())
     assert [(p.text, p.pages) for p in paras] == want
+
+
+def test_a_translation_facing_its_original_stays_on_its_own_pages():
+    from ocr.typed import _facing
+    odd = {"39": 42, "41": 44}
+    assert _facing(["40", "41"], odd) == ["39", "41"]      # p. 40 is the original's
+    assert _facing(["38"], odd) == ["38"]                  # before the first page: left alone

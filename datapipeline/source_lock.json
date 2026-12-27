@@ -12889,5 +12889,27 @@
   "hashed_on": "2026-12-27",
   "role": "vendored-unregistered",
   "note": "Roger Pearse's transcription of Padelford's Basil, Address to Young Men (1902), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/sanctiaugustiniv00poss/sanctiaugustiniv00poss_djvu.xml",
+  "sha256": "6d33aa91e678a543a1a20b0afa2c89b97e4e0c83dc9483c7c0e570705f4d6778",
+  "bytes": 4347911,
+  "url": "https://archive.org/download/sanctiaugustiniv00poss/sanctiaugustiniv00poss_djvu.xml",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Weiskotten's Sancti Augustini Vita, 1919): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-possidius/possidius_life_of_augustine_02_text.htm",
+  "sha256": "87b20480f77b4442343b61ba6f5fd353c5ded1ae48316c558abaa9be9bd62daf",
+  "bytes": 106840,
+  "url": "https://www.tertullian.org/fathers/possidius_life_of_augustine_02_text.htm",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Weiskotten's Possidius, Life of St. Augustine (1919), public domain: the typed text (ocr/typed.py)"
  }
 ]

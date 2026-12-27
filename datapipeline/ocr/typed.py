@@ -323,6 +323,8 @@ def build_typed(workdir: WorkDir, sources: Path = SOURCES) -> int:
     paras = [p for p in read_typed(source, sources, config)
              if p.volume == source.volume and _in_pages(p.pages[0], config.pages)]
     leaf_of = {page: int(leaf) for leaf, page in config.leaf_pages.items()}
+    for para in paras:
+        para.pages = _facing(para.pages, leaf_of)
     # The scan's OCR, cleaned as for any scanned work, aside.
     with tempfile.TemporaryDirectory() as tmp:
         ocr = WorkDir(config, root=Path(tmp))
@@ -347,6 +349,13 @@ def build_typed(workdir: WorkDir, sources: Path = SOURCES) -> int:
                                                "files": list(source.files),
                                                "paragraphs": len(paras)}})
     return len(passages)
+
+
+def _facing(pages: list[str], leaf_of: dict[str, int]) -> list[str]:
+    """The page before a file's first marker is taken to be the number before it. Where the
+    translation faces its original, that is the original's page: one page further back."""
+    return [p if p in leaf_of or str(int(p) - 1) not in leaf_of else str(int(p) - 1)
+            for p in pages]
 
 
 def _joined_spans(group: list[TypedParagraph]) -> list[list[int]]:
