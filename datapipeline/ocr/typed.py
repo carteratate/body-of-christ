@@ -54,7 +54,8 @@ class TypedSource:
     # the one before it ended on (Pacian).
     start: str = ""
     # Pages whose marker the transcription lacks: how the first paragraph opening on the page
-    # begins, and the page. The paragraph before it runs on to that page.
+    # begins, and the page. The paragraph before it runs on to that page, and those after it
+    # stay there up to the next marker.
     unmarked: dict[str, str] = field(default_factory=dict)
     # Elements left out, as a CSS selector: the print's marginal headings, which the
     # transcription sets in tables or small type beside the text (Ephraim).
@@ -124,8 +125,10 @@ def read_pearse(path: Path, volume: int = 1, page: str | None = None, start_at: 
             sup.insert_before(node.extract())
         sup.decompose()
     for el in soup.select(left_out) if left_out else ():
-        for node in el.find_all("span", class_="pb"):
-            el.insert_before(node.extract())
+        marked = el.find_all("span", class_="pb")
+        after = None if el.find_parent("p") else el.find_next_sibling("p")
+        for node in reversed(marked) if after else marked:   # beside a paragraph, or before one
+            after.insert(0, node.extract()) if after else el.insert_before(node.extract())
         el.decompose()
     markers = soup.find_all("span", class_="pb")
     if not markers:
@@ -270,7 +273,13 @@ def read_typed(source: TypedSource, sources: Path, config) -> list[TypedParagrap
         out = [para for para in out if para.text]
     for opening, page in source.unmarked.items():
         (at,) = [i for i, para in enumerate(out) if para.text.startswith(opening)]
-        out[at].pages = [page]
+        before = out[at - 1].pages[-1]
+        for para in out[at:]:   # and those after it, up to the next marker
+            if para.pages[0] != before:
+                break
+            para.pages[0] = page
+            if len(para.pages) > 1:
+                break
         out[at - 1].pages.append(page)
     return out
 

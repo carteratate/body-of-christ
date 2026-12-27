@@ -232,3 +232,36 @@ def test_a_file_that_opens_on_its_own_page_and_a_page_the_transcriber_left_unmar
     assert [(p.text, p.pages) for p in paras] == [
         ("1. On the first page.", ["5", "6"]), ("2. Then more.", ["6", "7"]),
         ("3. And the last page.", ["7"])]
+
+
+def test_an_unmarked_page_holds_until_the_next_marker(tmp_path):
+    from types import SimpleNamespace
+
+    from ocr.typed import TypedSource, read_typed
+    (tmp_path / "page.htm").write_text(
+        """<html><body><p>Title</p><hr><p><span class="pb">|5</span> On five.</p>
+<p>On six.</p><p>Still six.</p><p>Six, <span class="pb">|7</span> then seven.</p><p>Seven.</p>
+<hr></body></html>""", encoding="utf-8")
+    paras = read_typed(TypedSource.from_dict(
+        {"reader": "pearse", "files": ["page.htm"], "start": "after-rule",
+         "unmarked": {"On six.": "6"}}), tmp_path, SimpleNamespace())
+    assert [p.pages for p in paras] == [["5", "6"], ["6"], ["6"], ["6", "7"], ["7"]]
+
+
+ROMAN_PAGES = """<html><body><p>Title</p><hr>
+<p>On page 39. <span class="pb">|lx</span> On page 40, <span class="pb">|lxi</span> then 41. [P. 7. l. 3.] End.</p>
+<table><tr><td>An index <span class="pb">|lxii</span></td></tr></table>
+<p>Page 42 [and more].</p><hr></body></html>"""
+
+
+def test_roman_pages_a_part_left_out_and_marks_in_brackets(tmp_path):
+    from types import SimpleNamespace
+
+    from ocr.typed import TypedSource, read_typed
+    (tmp_path / "one.htm").write_text(ROMAN_PAGES.replace("|lx<", "|xl<").replace("|lxi<", "|xli<")
+                                      .replace("|lxii<", "|xlii<"), encoding="utf-8")
+    (tmp_path / "two.htm").write_text(ROMAN_PAGES, encoding="utf-8")
+    more = {"reader": "pearse", "start": "after-rule", "left_out": "table", "marks": r"\[P\.[^\]]*\]"}
+    want = [("On page 39. On page 40, then 41. End.", ["39", "40", "41"]), ("Page 42 [and more].", ["42"])]
+    paras = read_typed(TypedSource.from_dict({"files": ["one.htm"], **more}), tmp_path, SimpleNamespace())
+    assert [(p.text, p.pages) for p in paras] == want

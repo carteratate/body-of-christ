@@ -388,5 +388,11 @@
   "find": "one of its Constitutents",
   "replace": "one of its Constituents",
   "why": "a plain misspelling, put right"
+ },
+ {
+  "passage": "0115",
+  "find": "\"thou has set thy",
+  "replace": "\"thou hast set thy",
+  "why": "a plain misspelling, put right"
  }
 ]

@@ -99,10 +99,11 @@ def _quotes(text: str) -> str:
             if before.isalnum() and after.isalnum():
                 pass                                      # an apostrophe
             elif before == " " and (after == " " or not after.isalnum()):
-                if is_open[ch] or after != " ":           # it closes the words before it
-                    if is_open[ch] and out and out[-1] == " ":
+                closes = is_open[ch] or text[i + 1:i + 3].lstrip()[:1] in tuple(",;:?!)")
+                if closes or after != " ":                # it closes the words before it
+                    if closes and out and out[-1] == " ":
                         out.pop()
-                    is_open[ch] = not is_open[ch]
+                    is_open[ch] = not closes
                 else:                                     # it opens the words after it
                     is_open[ch] = True
                     out.append(ch)
