@@ -56,7 +56,8 @@ class Head:
     """What a chapter prints over its text, as one volume's head reader reads it."""
     number: str | None                  # the label's number: "Chapter V", "Letter CCII"
     title: str                          # the label's title, as printed
-    lines: list = field(default_factory=list)       # number and title lines, dropped (the label says them)
+    # Number and title lines, dropped (the label says them).
+    lines: list = field(default_factory=list)
     notes: list = field(default_factory=list)       # the editor's notes, dropped (rule G)
     epigraphs: list = field(default_factory=list)   # Cyril's Scripture reading, kept, marked
     headings: list = field(default_factory=list)    # (paragraph, level): the work's own

@@ -33,7 +33,6 @@ _LINE_CLASSES = frozenset({"c2", "c5", "c17", "c26", "c33", "c36", "c38"})
 _NUMBERED = re.compile(r"^(\d+)\.\s?")
 _CHAPTER = re.compile(r"^Chapter ([IVXLC]+)\.?\s*—\s*(.*?)\.?$")
 
-
 HEADS: dict[str, Head] = {}
 
 
