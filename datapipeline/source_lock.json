@@ -12354,6 +12354,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/thelifeandrevela00gertuoft/thelifeandrevela00gertuoft_djvu.xml",
+  "sha256": "274acfc0ea305a25fa517f9a039a231bad256c843c774d54cc93f84f7db86780",
+  "bytes": 14877862,
+  "url": "https://archive.org/download/thelifeandrevela00gertuoft/thelifeandrevela00gertuoft_djvu.xml",
+  "acquired": "2026-12-25",
+  "hashed_on": "2026-12-25",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/therese-autobio.xml",
   "sha256": "efa45a4a96f66835f663c88c982795f2b6b5372f0628761831caeb8d5fadc463",
   "bytes": 681615,

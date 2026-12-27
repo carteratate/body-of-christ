@@ -2216,6 +2216,14 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Adapter `ingest/scanned_books.py`, a ninth entry (`SCHEEBEN_GLORIES`) and its outline. 291 passages, 805,454 characters.
   - Checks: blind scan check of 43 passages, 9 of 9 planted errors found, no clear error of ours. An independent review of 56 pages, and of the raw scan against the whole build, asked for no change to the text.
   - At merge: the scan file the lock names under `theologians/gloriesofdivineg00sche_1/` is already in the shared `sources/theologians/`.
+- **As built (*The Life and Revelations of Saint Gertrude*, PR, 25 Dec 2026; held for a batch; stacked on *The Glories of Divine Grace*):**
+  - Edition: the anonymous English translation, "New Edition" (London: Burns & Oates; New York: Benziger, undated; letter of approval 1870), Internet Archive `thelifeandrevela00gertuoft`, pp. 71–565. Rights row `pd-us-pre-1931`. Author Gertrude the Great; dated "begun 1289" (year 1289); genre `treatise`, as Julian's *Revelations*; translation "Anonymous translation (Burns & Oates, about 1870)".
+  - What it holds: Parts II to V (24, 72, 61 and 30 chapters). Each Part's heading says who wrote it, and the document carries a note: Gertrude wrote Part II herself; the nuns of her monastery compiled Parts III to V.
+  - Left out: Part I (pp. 1–69, the editor's own life of the saint, rule G; provisional), the editor's advertisement and introduction, the contents, the index, a loose modern prayer leaflet scanned with the book, and the page-foot notes.
+  - OCR work `burns-gertrude-revelations`: AI proofreaders (Opus) read every page against its image in 16 parts: 2,809 tracked fixes, no model-correction step. The scan had lost many lines on faint pages (pp. 122–123, 134–135 and 148–149), restored from the images. A few slips of the print are put right (such as "Apostles and Evangelist" for "Apostle and Evangelist", p. 313) and quotations the print leaves open are closed.
+  - Adapter `ingest/scanned_books.py`, a tenth entry (`GERTRUDE_REVELATIONS`) and its outline; `Book` gains `translation` and `notes`. 321 passages, 771,163 characters.
+  - Checks: blind scan check of 43 passages, 9 of 9 planted errors found, no error of ours.
+  - At merge: the scan file the lock names under `theologians/thelifeandrevela00gertuoft/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"

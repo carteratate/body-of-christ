@@ -322,6 +322,28 @@ def test_scheeben_glories_of_divine_grace():
     assert not re.search(r"[*†‡|^§]|[”’.,;:!?] \d{1,2}(?=\s|$)(?!\.)", re.sub(r"Chapters? [\d, ]+", "", text))
 
 
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.GERTRUDE_REVELATIONS.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_gertrude_life_and_revelations():
+    doc = M.build_document(M.GERTRUDE_REVELATIONS)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    counts = {"II": 24, "III": 72, "IV": 61, "V": 30}
+    assert [x.split(".")[0] for x in labels] == [
+        f"Part {p}, Chapter {n}" for p, last in counts.items() for n in range(1, last + 1)]
+    text = "\n\n".join(p.content for p in doc.passages)
+    # Each Part says who wrote it; Part I, the editor's life of the saint, is left out (rule G).
+    assert text.startswith("Part II\n\nThe Revelations of St. Gertrude\n\nWritten by Herself")
+    assert text.count("Compiled by the Religious of Her Monastery") == 3
+    assert doc.notes == M.GERTRUDE_NOTE and doc.translation.startswith("Anonymous translation")
+    # A chapter's feast and summary are headings, and its sections are marked in the text.
+    assert "Chapter V\n\nFor the Feast of the Circumcision\n\nOf the holy name of Jesus" in text
+    assert len(re.findall(r"(?m)^§ \d+\. ", text)) == 54
+    # A sentence the scan broke, with a speck read into it (p. 528).
+    assert "according to the merit which they have acquired" in text
+    assert text.endswith("Deo gratias.")
+    assert not re.search(r"[*†‡|^]|[A-Za-z.,;:!?”)]\d", text)
+
+
 @pytest.mark.parametrize("book", [b for b in M.BOOKS if (TEXTS_DIR / f"{b.work}.json").exists()],
                          ids=lambda b: b.slug)
 def test_no_stray_signs_in_the_frozen_text(book):

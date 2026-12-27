@@ -64,6 +64,8 @@ class Book:
     # The OCR works of a book printed in more than one volume, after the first, in order: each
     # is its own scan, and the one outline (named after `work`) covers them all.
     parts: tuple[str, ...] = ()
+    translation: str = ""     # where the credit line cannot name the translator
+    notes: str | None = None   # a fact about the whole document, worded in `card_notes.FACT_NOTES`
 
 
 MARMION_LIFE = Book(
@@ -136,9 +138,22 @@ SCHEEBEN_GLORIES = Book(
     "by a Benedictine monk of St. Meinrad's Abbey (New York: Benziger Brothers, 1886), Internet "
     "Archive scan, OCR checked against the page images (1.2f)")
 
+# Its headings say who wrote each Part: "Written by herself" and "Compiled by the religious of
+# her monastery". Part I is the editor's own life of the saint (rule G).
+GERTRUDE_NOTE = ("Gertrude wrote Part II herself; the nuns of her monastery compiled Parts III to V. "
+                 "Part I, a modern editor's life of her, is left out.")
+GERTRUDE_REVELATIONS = Book(
+    "burns-gertrude-revelations", "thelifeandrevela00gertuoft", "revelations-of-saint-gertrude",
+    "The Life and Revelations of Saint Gertrude", "Gertrude the Great", 1289, "treatise",
+    "The Life and Revelations of Saint Gertrude, Virgin and Abbess, of the Order of St. Benedict, "
+    "New Edition (London: Burns & Oates; New York: Benziger Brothers, undated; approval of 1870), "
+    "Parts II to V, Internet Archive scan, OCR checked against the page images (1.2f)",
+    date_display="begun 1289", notes=GERTRUDE_NOTE,
+    translation="Anonymous translation (Burns & Oates, about 1870)")
+
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
                            CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH, FABER_ALL_FOR_JESUS,
-                           SCHEEBEN_GLORIES)
+                           SCHEEBEN_GLORIES, GERTRUDE_REVELATIONS)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
@@ -364,7 +379,8 @@ def build_document(book: Book, data: dict | None = None,
                   "source_file": f"../theologians/{book.scan}/",
                   "url": f"https://archive.org/details/{book.scan}",
                   "genre": book.genre, "anchor_scheme": ANCHOR_SCHEME},
-        passages=passages, date_display=book.date_display)
+        passages=passages, translation=book.translation,
+        date_display=book.date_display, notes=book.notes)
 
 
 def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:

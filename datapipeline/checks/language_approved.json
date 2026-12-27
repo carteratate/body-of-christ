@@ -2080,6 +2080,126 @@
   "sha1": "4f61e5db5a7a18b63ae26cc410187434f6fa61b9"
  },
  {
+  "document_id": "1e5c8eb4-5cbd-56cb-8df0-c1038f9d4690",
+  "anchor": "revelations-of-saint-gertrude/part-3/26/from-p26",
+  "collection": "medieval",
+  "title": "The Life and Revelations of Saint Gertrude",
+  "language": "la",
+  "words": 5,
+  "starts": "words ubi est gen iv",
+  "sha1": "fd23fffd5f933ae0f2e5931e384703c7982771c8"
+ },
+ {
+  "document_id": "1e5c8eb4-5cbd-56cb-8df0-c1038f9d4690",
+  "anchor": "revelations-of-saint-gertrude/part-4/23/from-p15",
+  "collection": "medieval",
+  "title": "The Life and Revelations of Saint Gertrude",
+  "language": "la",
+  "words": 11,
+  "starts": "sixty five times non mea sed",
+  "sha1": "9c2d72236c81245dee05a12c5fe782ad43b1d99b"
+ },
+ {
+  "document_id": "1e5c8eb4-5cbd-56cb-8df0-c1038f9d4690",
+  "anchor": "revelations-of-saint-gertrude/part-4/4/from-p18",
+  "collection": "medieval",
+  "title": "The Life and Revelations of Saint Gertrude",
+  "language": "la",
+  "words": 7,
+  "starts": "iste est joannes qui supra pectus",
+  "sha1": "5c82828e2563518be3e54f5333f2aa521a9b8337"
+ },
+ {
+  "document_id": "1e5c8eb4-5cbd-56cb-8df0-c1038f9d4690",
+  "anchor": "revelations-of-saint-gertrude/part-4/49",
+  "collection": "medieval",
+  "title": "The Life and Revelations of Saint Gertrude",
+  "language": "la",
+  "words": 6,
+  "starts": "words ut sua nos defensione munitos",
+  "sha1": "1a6b78cce38e11eeca39cb83df91886447f584c8"
+ },
+ {
+  "document_id": "1e5c8eb4-5cbd-56cb-8df0-c1038f9d4690",
+  "anchor": "revelations-of-saint-gertrude/part-4/49",
+  "collection": "medieval",
+  "title": "The Life and Revelations of Saint Gertrude",
+  "language": "la",
+  "words": 5,
+  "starts": "words ut sua defensione c",
+  "sha1": "f1c3978f1b26ff6c70d4499b7abf2ad1735c4341"
+ },
+ {
+  "document_id": "1e5c8eb4-5cbd-56cb-8df0-c1038f9d4690",
+  "anchor": "revelations-of-saint-gertrude/part-4/49/from-p21",
+  "collection": "medieval",
+  "title": "The Life and Revelations of Saint Gertrude",
+  "language": "la",
+  "words": 7,
+  "starts": "chanted et adolescentularum non est numerus",
+  "sha1": "0be80ba6195fd272cb64624a5493cb464034e70f"
+ },
+ {
+  "document_id": "1e5c8eb4-5cbd-56cb-8df0-c1038f9d4690",
+  "anchor": "revelations-of-saint-gertrude/part-4/49/from-p21",
+  "collection": "medieval",
+  "title": "The Life and Revelations of Saint Gertrude",
+  "language": "la",
+  "words": 5,
+  "starts": "third response quae est ista",
+  "sha1": "b861c00492c2e3056af6f46df2ba12589f53dcdf"
+ },
+ {
+  "document_id": "1e5c8eb4-5cbd-56cb-8df0-c1038f9d4690",
+  "anchor": "revelations-of-saint-gertrude/part-4/49/from-p21",
+  "collection": "medieval",
+  "title": "The Life and Revelations of Saint Gertrude",
+  "language": "la",
+  "words": 6,
+  "starts": "said una est matri suae electa",
+  "sha1": "cd04a1ea9fed541873f15e738a92125e46251499"
+ },
+ {
+  "document_id": "1e5c8eb4-5cbd-56cb-8df0-c1038f9d4690",
+  "anchor": "revelations-of-saint-gertrude/part-4/49/from-p32",
+  "collection": "medieval",
+  "title": "The Life and Revelations of Saint Gertrude",
+  "language": "la",
+  "words": 5,
+  "starts": "third response quae est ista",
+  "sha1": "b861c00492c2e3056af6f46df2ba12589f53dcdf"
+ },
+ {
+  "document_id": "1e5c8eb4-5cbd-56cb-8df0-c1038f9d4690",
+  "anchor": "revelations-of-saint-gertrude/part-4/51/from-p8",
+  "collection": "medieval",
+  "title": "The Life and Revelations of Saint Gertrude",
+  "language": "la",
+  "words": 6,
+  "starts": "saint non est inventus similis illi",
+  "sha1": "dc71d6d6eb8aec7f718f892cfa33bd1bda6efdd9"
+ },
+ {
+  "document_id": "1e5c8eb4-5cbd-56cb-8df0-c1038f9d4690",
+  "anchor": "revelations-of-saint-gertrude/part-4/58",
+  "collection": "medieval",
+  "title": "The Life and Revelations of Saint Gertrude",
+  "language": "la",
+  "words": 6,
+  "starts": "words non est inventus similis illi",
+  "sha1": "687dbfe57e4f9deb82b1b65066b0c6362f781981"
+ },
+ {
+  "document_id": "1e5c8eb4-5cbd-56cb-8df0-c1038f9d4690",
+  "anchor": "revelations-of-saint-gertrude/part-4/61/from-p6",
+  "collection": "medieval",
+  "title": "The Life and Revelations of Saint Gertrude",
+  "language": "la",
+  "words": 7,
+  "starts": "words dum non consentiret st gertrude",
+  "sha1": "99ba116e63831afccb0c97172a96a8de9108be54"
+ },
+ {
   "document_id": "20830564-4185-5a4d-9873-031cba6ee9fa",
   "anchor": "letter-to-the-brothers-of-charity-on-patients-in-psychiatric-hospitals/sec-0/part-1",
   "collection": "roman-curia",

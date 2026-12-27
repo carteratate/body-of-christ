@@ -244,6 +244,11 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "other accounts.": (
         overview("Its Conversations are attributed to Joseph de Beaufort; the close of the "
                  "Fourth draws on other accounts."),),
+    # 5.6c's Life and Revelations of Saint Gertrude (`ingest.scanned_books.GERTRUDE_NOTE`).
+    "Gertrude wrote Part II herself; the nuns of her monastery compiled Parts III to V. "
+    "Part I, a modern editor's life of her, is left out.": (
+        overview("Gertrude wrote Part II herself; the nuns of her monastery compiled Parts "
+                 "III to V. Part I, a modern editor's life of her, is left out."),),
     "First published in 1877; this is the third edition (1890), to which Patmore added "
     "Amelia and his other poems in the same verse.": (
         overview("First published in 1877; this is the third edition (1890), to which "
@@ -772,6 +777,8 @@ _TRANSLATIONS = {
     "Anonymous translation (Revell, about 1895)": "Anonymous translation (Revell, about 1895)",
     "Anonymous translation (Burns Oates & Washbourne, about 1910)":
         "Anonymous translation (Burns Oates & Washbourne, about 1910)",
+    "Anonymous translation (Burns & Oates, about 1870)":
+        "Anonymous translation (Burns & Oates, about 1870)",
     "Anonymous translation (Christian Press Association, 1907)":
         "Anonymous translation (Christian Press Association, 1907)",
     # The Catena Aurea's Oxford translation names no single translator (5.6b; R6).
