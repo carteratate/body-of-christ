@@ -481,3 +481,22 @@ def test_elizabeth_praise_of_glory():
     assert "O my God, Trinity Whom I a" in text
     assert doc.notes == M.ELIZABETH_NOTE and doc.date_display == "1901 to 1906"
     assert not re.search(r"[*†‡§|^]|[.,;:!?”][ftJT%\d](?![\w’'])", text)
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.VIANNEY_THOUGHTS.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_thoughts_of_the_cure_of_ars():
+    doc = M.build_document(M.VIANNEY_THOUGHTS)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert labels == [f"Chapter {n}. {title}" for n, title in enumerate((
+        "Salvation", "Love for God", "The Pure Soul", "The Holy Spirit", "The Blessed Virgin",
+        "Prayer", "The Priest", "The Eucharist", "Sin", "Hell", "Suffering",
+        "Hope and Heaven"), 1)]
+    text = "\n\n".join(p.content for p in doc.passages)
+    # Each thought is a paragraph of its own; the translator's preface is not part of the text.
+    assert "\n\nPrayer is a foretaste of Heaven, a product of paradise." in text
+    assert "\n\nWe have always two secretaries, the demon" in text
+    assert text.endswith("Behold the soul embalmed for all eternity!")
+    assert "little flowers" not in text and "THOUGHTS OF THE CUR" not in text.upper()
+    assert doc.notes == M.VIANNEY_THOUGHTS_NOTE and doc.date_display == "by 1859"
+    assert not re.search(r"[*†‡§|^\"']|“ | ”", text)

@@ -2267,6 +2267,14 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Adapter `ingest/scanned_books.py`, a fifteenth entry (`ELIZABETH_PRAISE`) and its outline. 49 passages, 101,711 characters.
   - Checks: blind scan check of 39 passages, 9 of 9 planted errors found, and no error of ours.
   - At merge: the scan file the lock names under `theologians/thepraiseofglory00elizuoft/` is already in the shared `sources/theologians/`.
+- **As built (*Thoughts of the Curé of Ars*, PR, 27 Dec 2026; held for a batch; stacked on *The Praise of Glory*):**
+  - Edition: translated by Pauline P. Stump (Boston: Flynn & Mahony, 1896), Internet Archive `thoughtsofcurofa00vian`, pp. 7–34. Rights row `pd-us-pre-1931`. Author John Vianney; genre `other` (a collection of sayings; no kind is shown); "by 1859" (year 1859, his death).
+  - Recorded sayings: a note on the overview says those who heard him wrote them down, and that the selection's preface is dated 1867 (provisional). That preface is signed "A. Mennin", probably a misprint for Alfred Monnin.
+  - What it holds: twelve short chapters, one section each; each thought is a paragraph of its own. Left out: the editor's and the translator's prefaces and the contents.
+  - OCR work `flynn-vianney-thoughts`: an AI proofreader (Opus) read every page against its image: 25 tracked fixes, no model-correction step.
+  - Adapter `ingest/scanned_books.py`, a sixteenth entry (`VIANNEY_THOUGHTS`) and its outline. 16 passages, 34,724 characters.
+  - Checks: blind scan check of 14 passages, 3 of 3 planted errors found, and no error of ours.
+  - At merge: the scan file the lock names under `theologians/thoughtsofcurofa00vian/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"
