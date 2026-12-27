@@ -621,3 +621,25 @@ def test_little_flowers():
     assert text.endswith("in the convent of the Friars Minor.")
     assert "PRINTERS" not in text and "The Little Flowers\n" not in text
     assert not re.search(r"[*†‡|^\"'\[\]]", text)
+
+
+def test_francis_writings():
+    doc = M.build_document(M.FRANCIS_WRITINGS)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    assert keys[:28] == [f"admonition/{n}" for n in range(1, 29)]
+    assert [k for k in keys if "-rule" in k] == [
+        "first-rule", *(f"first-rule/{n}" for n in range(1, 24)),
+        *(f"second-rule/{n}" for n in range(1, 13))]
+    assert keys[-4:] == ["canticle", "office/holy-week", "office/easter", "office/christmas"]
+    labels = {p.chapter_key.split("/", 1)[1]: p.chapter_label for p in doc.passages}
+    assert labels["admonition/13"] == "Admonition 13. Of Patience"
+    assert labels["canticle"] == "The Canticle of the Sun"
+    canticle = "\n\n".join(p.content for p in doc.passages if p.chapter_label == labels["canticle"])
+    assert "\nTo Thee alone do they belong, most High,\n" in canticle   # one verse to a line
+    text = "\n\n".join(p.content for p in doc.passages)
+    # Leo's name, printed with St. Francis's thau sign through it.
+    assert "Brother Leo may the Lord bless thee" in text and "LeTo" not in text
+    # No page of the printed book, and none of the translator's introductions or notes.
+    assert "as above." in text and not re.search(r"\bpp?\. \d", text)
+    assert "Wadding" not in text and "Quaracchi" not in text and "codex" not in text.lower()
+    assert not re.search(r"[*†‡|^\"']", text)

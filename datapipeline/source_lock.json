@@ -1034,6 +1034,17 @@
   "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
  },
  {
+  "collection": "_incoming",
+  "path": "theologians/writingsofsaintf00fran_0/writingsofsaintf00fran_0_djvu.xml",
+  "sha256": "d5a985c4380c372aec294dcd7c5ba077ae150a275234f72ec0b23c3d5e684a95",
+  "bytes": 4768520,
+  "url": "https://archive.org/download/writingsofsaintf00fran_0/writingsofsaintf00fran_0_djvu.xml",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
+ },
+ {
   "collection": "apostolic-exhortations",
   "path": "apostolic-exhortations/a-new-hope-for-lebanon.html",
   "sha256": "f81d357f1ccd2cce4dd10e9cd7b232f369efaf5056d3c80efba441b7de6447be",
