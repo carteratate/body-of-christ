@@ -33,7 +33,7 @@ WORK = "lf-ambrose-letters"
 SCAN = "lettersofsambros45ambr"
 SOURCE = "church-fathers"
 SLUG = "letters"
-AUTHOR = "Ambrose of Milan"
+AUTHOR = "Ambrose"
 TITLE = "Letters (Library of the Fathers)"
 YEAR = 397
 
