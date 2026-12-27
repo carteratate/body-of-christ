@@ -223,3 +223,42 @@ async def test_assemble_annotation_appends_retry_errors():
                                 retry_errors="segment count mismatch")
     msg = str(fake.messages.calls[0]["messages"])
     assert "segment count mismatch" in msg
+
+
+@pytest.mark.parametrize("status, calls", [(400, 1), (401, 1), (429, 3), (500, 3)])
+async def test_only_errors_that_may_pass_are_retried(monkeypatch, status, calls):
+    import anthropic
+    import httpx
+    import enrichment.client as mod
+
+    async def no_wait(_seconds):
+        pass
+    monkeypatch.setattr(mod.asyncio, "sleep", no_wait)
+    asked = []
+
+    class Failing:
+        class messages:
+            @staticmethod
+            async def create(**kwargs):
+                asked.append(kwargs)
+                response = httpx.Response(status, request=httpx.Request("POST", "http://x"))
+                raise anthropic.APIStatusError("no", response=response, body=None)
+    c = EnrichmentClient(api_key="k", model="claude-opus-4-8", concurrency=1)
+    c._client = Failing
+    with pytest.raises(anthropic.APIStatusError):
+        await c.generate("sys", "ctx", temperature=None)
+    assert len(asked) == calls
+
+
+async def test_an_answer_with_no_tool_call_still_counts_its_tokens():
+    class Refusing(_FakeMessages):
+        async def create(self, **kwargs):
+            resp = await super().create(**kwargs)
+            resp.content, resp.stop_reason = [], "refusal"
+            return resp
+    c = EnrichmentClient(api_key="k", model="claude-opus-4-8", concurrency=1)
+    c._client = _FakeAnthropic({})
+    c._client.messages = Refusing({})
+    with pytest.raises(SchemaValidationError, match="refusal") as raised:
+        await c.generate("sys", "ctx", temperature=None)
+    assert raised.value.usage == Usage(100, 50)

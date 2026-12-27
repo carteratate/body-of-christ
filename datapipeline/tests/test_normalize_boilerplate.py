@@ -33,3 +33,8 @@ def test_does_not_overcut_on_internal_mention():
     t = "The author retained the copyright to his earlier works during this period."
     # 'copyright ©' / '© copyright' pattern does NOT match plain 'copyright', so kept.
     assert strip_boilerplate(t) == t
+
+
+def test_a_sentence_that_says_last_updated_is_kept():
+    t = "The norms, last updated in 2001, remain in force.\n\nThe second paragraph."
+    assert strip_boilerplate(t) == t

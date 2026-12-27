@@ -332,19 +332,24 @@ def match_gap(gap: Gap, paragraph_words: list[str] | None) -> GapMatch:
             later = [found[x].start for x in found if x > k]
             inserted.append((sum(h.start < min(later) for h in headings) if later else len(headings), item))
 
-    def promote(order: int, item: dict, start: int, end: int, **flags) -> None:
-        """An inserted heading found in the source after all, in tokens `start` to `end`."""
+    def waiting() -> list[dict]:
+        """The inserted headings when a pass starts; `promote` renumbers them during it."""
+        return [item for _, item in inserted]
+
+    def promote(item: dict, start: int, end: int, **flags) -> None:
+        """An inserted heading found in the source after all, in tokens `start` to `end`.
+        The inserted headings after it (`inserted` is in the US order) now follow it."""
         nonlocal inserted
-        headings.insert(order, HeadingMatch(item, start, end, True, **flags))
-        inserted.remove((order, item))
+        at = next(i for i, (_, it) in enumerate(inserted) if it is item)
+        headings.insert(inserted[at][0], HeadingMatch(item, start, end, True, **flags))
         taken.update(range(start, end))
-        inserted = [(o + 1 if o > order else o, it) for o, it in inserted]
+        inserted = inserted[:at] + [(o + 1, it) for o, it in inserted[at + 1:]]
 
     # A heading the source prints cut short ("Consecrated virgins" for the US
     # "Consecrated virgins and widows"): a whole unmatched line that begins the heading
     # and holds at least half its words is that heading.
     taken = {k for h in headings for k in range(h.start, h.end)}
-    for order, item in list(inserted):
+    for item in waiting():
         target = words(item["text"])
         for li in range(len(gap.source)):
             span = [k for k, t in enumerate(toks) if t.line == li]
@@ -353,27 +358,27 @@ def match_gap(gap: Gap, paragraph_words: list[str] | None) -> GapMatch:
             run = [stream[k] for k in span]
             if 2 <= len(run) < len(target) and target[:len(run)] == run and 2 * len(run) >= len(target):
                 before = [h for h in headings if h.start < span[0]]
-                if len(before) != order:
+                if len(before) != next(o for o, it in inserted if it is item):
                     continue            # out of order with the matched headings
-                promote(order, item, span[0], span[-1] + 1)
+                promote(item, span[0], span[-1] + 1)
                 break
 
     # A heading the source glues onto the end of a line in mid-sentence: an inserted
     # heading whose exact words end a line among the words no heading took.
-    for order, item in list(inserted):
+    for item in waiting():
         target = words(item["text"])
         if len(target) < 3:
             continue
         for i in range(len(stream) - len(target) + 1):
             j = i + len(target)
             if ends[j - 1] and stream[i:j] == target and not any(k in taken for k in range(i, j)):
-                promote(order, item, i, j)
+                promote(item, i, j)
                 break
 
     # A structural title the source prints without its title, "SECTION TWO" alone
     # (Part One's Section Two, toc-45 in catechism_headings.TITLE_FIXES): a whole
     # unmatched line holding just its level and number.
-    for order, item in list(inserted):
+    for item in waiting():
         if item["kind"] != "structure":
             continue
         target = structure_words(item["text"])[:2]
@@ -381,7 +386,7 @@ def match_gap(gap: Gap, paragraph_words: list[str] | None) -> GapMatch:
             span = [k for k, t in enumerate(toks) if t.line == li]
             if span and not any(k in taken for k in span) and \
                     [level_stream[k] for k in span] == target:
-                promote(order, item, span[0], span[-1] + 1, title_missing=True)
+                promote(item, span[0], span[-1] + 1, title_missing=True)
                 break
 
     # The source's numbering before a heading the US site prints bare ("I. THE
@@ -576,7 +581,8 @@ def align(source: dict, us: dict) -> Alignment:
                 slot[li].append(_paragraph(line_fix, None, f"src:{gap.source[li].node_id}:{gap.source[li].index}"))
             else:
                 slot[li].append(None)
-        for order, heading in match.inserted:
+        # Last first: each goes in front of what already stands at its place.
+        for order, heading in reversed(match.inserted):
             key = f"g{after}.{gap.us.index(heading)}"
             structural = heading["kind"] == "structure"
             text = _structural_caps(heading["text"]) if structural else heading["text"]

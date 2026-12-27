@@ -4,9 +4,9 @@ CCEL's `npnf214.xml` prints each council's texts among Percival's introductions,
 extracts from the acts and commentary. Only the divs in `COUNCILS` are read, an allowlist
 taken from the 1.2a inventory (`docs/research/council-translation-inventory.md`): the
 creeds, definitions, canons, anathemas, letters and decrees it marks "yes" (Carter, 4 Nov
-2026), so an unrecognised div is dropped by default. Chalcedon's canons 29 and 30, the
-anathemas against Origen and the iconoclast definition are left out (Decision log
-"Percival's extra texts (1.2c)").
+2026), so an unrecognised div is dropped by default. Chalcedon's canons 29 and 30 are
+built, each with a note in the registry (Carter, 10 Nov 2026); the anathemas against Origen
+and the iconoclast definition are left out (Decision log "Percival's extra texts (1.2c)").
 
 Inside an allowed div the council's text runs from its first paragraph to the one before
 "Notes." or "Note.": from there on are the Ancient Epitome, the commentators and Percival's

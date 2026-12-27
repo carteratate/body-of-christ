@@ -247,6 +247,41 @@ def test_failed_call_counts_its_worst_case(tmp_path):
     assert "lost" in run["stopped"] and w.spent_usd() == pytest.approx(0.40)
 
 
+def test_a_failed_redo_keeps_the_correction_already_paid_for(tmp_path):
+    w = WorkDir(make_config(), root=tmp_path)
+    words = "tbe " + " ".join(f"word{k}" for k in range(60))
+    w.save_passages([OcrPassage("0001", [0], ["10"], words, words)])
+    run_correction(w, StubCorrector({"tbe": "the"}), ceiling_usd=1.0)
+    corrected = w.passages()[0]
+    assert corrected.correction.status == "accepted"
+
+    class Failing(StubCorrector):
+        def correct(self, text):
+            raise ConnectionError("lost")
+    run_correction(w, Failing(), ceiling_usd=1.0, redo=True)
+    assert w.passages()[0] == corrected
+
+
+def test_a_redo_replaces_an_accepted_correction_only_with_a_usable_one(tmp_path):
+    w = WorkDir(make_config(), root=tmp_path)
+    words = "tbe " + " ".join(f"word{k}" for k in range(60))
+    w.save_passages([OcrPassage("0001", [0], ["10"], words, words)])
+    run_correction(w, StubCorrector({"tbe": "the"}), ceiling_usd=1.0)
+    accepted = w.passages()[0]
+
+    class Refusing(StubCorrector):
+        def correct(self, text):
+            return ModelReply(None, 1, 0, 0.01, "refusal")
+    over = StubCorrector({f"word{k} ": f"changed{k} " for k in range(9)})
+    for corrector, status in ((over, "rejected"), (Refusing(), "refused")):
+        run = run_correction(w, corrector, ceiling_usd=1.0, redo=True)
+        assert w.passages()[0] == accepted
+        [kept] = run["kept"]
+        assert kept.startswith("0001") and status in kept
+    run = run_correction(w, StubCorrector(), ceiling_usd=1.0, redo=True)
+    assert w.passages()[0].correction.status == "unchanged" and run["kept"] == []
+
+
 def test_anthropic_request_is_thinking_off_json_and_priced(monkeypatch):
     sent = {}
 
@@ -1314,6 +1349,32 @@ def test_the_check_page_shows_a_stale_verdict_as_to_check_again(workdir, sources
     assert page.count("<span class=done>Matches</span>") == 1
     assert page.count("Check again (text changed)") == 1
     assert page.index(f"{ids[1]}, ") < page.index("Check again (text changed)")
+
+
+def test_a_sampled_passage_that_is_gone_is_reported_not_a_crash(workdir, sources, monkeypatch):
+    from ocr.serve import render
+    baseline = baseline_text(workdir.config.baseline, sources=sources)
+    monkeypatch.setattr("ocr.serve.evaluate", lambda w: evaluate(w, baseline))
+    gone = start_check(workdir, seed=7)["sample"][0]["id"]
+    workdir.save_passages([p for p in workdir.passages() if p.id != gone])
+    with pytest.raises(ValueError, match=f"{gone} no longer exists: draw the sample again"):
+        record(workdir, gone, "matches", by="Carter")
+    assert f"{gone} <span class=diff>No longer exists" in render([workdir])
+
+
+def test_the_check_server_reads_each_sample_once(workdir, monkeypatch):
+    from ocr import serve
+    drawn = []
+    monkeypatch.setattr(serve, "start_check", lambda w: drawn.append(1) or start_check(w, seed=7))
+    fetched = []
+    monkeypatch.setattr(serve, "cached_image", lambda config, leaf: fetched.append(leaf))
+    monkeypatch.setattr(serve, "ThreadingHTTPServer",
+                        lambda *a: SimpleNamespace(serve_forever=lambda: None))
+    serve.serve([workdir], "Carter", 0)
+    sampled = {e["id"] for e in start_check(workdir)["sample"]}
+    assert len(drawn) == 1 and len(workdir.passages()) > 1
+    assert sorted(fetched) == sorted({x for p in workdir.passages() if p.id in sampled
+                                      for x in p.leaves})
 
 
 def test_the_check_page_shows_how_readers_will_see_a_passage(workdir, sources, monkeypatch):

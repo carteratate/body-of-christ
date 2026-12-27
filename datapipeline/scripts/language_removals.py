@@ -149,16 +149,19 @@ def keep_earlier(reg: registry.WorkRegistry, entries: list[dict]) -> list[dict]:
     return entries
 
 
-def sync_note_counts(reg: registry.WorkRegistry, documents) -> None:
+def sync_note_counts(reg: registry.WorkRegistry, documents, today: str) -> None:
     """Set each noted work's note-count entry to the notes its built passages still
-    count (`editor_note_count`). `documents`: the Church Fathers build, retired
-    passages dropped."""
+    count (`editor_note_count`), and close an entry whose work has none left. `documents`:
+    the Church Fathers build, retired passages dropped."""
     counts = {d.id: sum((p.metadata or {}).get("editor_note_count", 0) for p in d.passages)
               for d in documents if d.id in NON_ENGLISH_OMITTED}
     for e in reg.removals:
         if e["scope"] == "class" and (e.get("span") or {}).get("rule") == registry.NOTE_RULE \
                 and e["document_id"] in counts and not e.get("closed_by"):
-            e["span"]["count"] = counts[e["document_id"]]
+            if counts[e["document_id"]]:
+                e["span"]["count"] = counts[e["document_id"]]
+            else:
+                e["closed_by"], e["closed_on"] = ITEM, today
 
 
 def main() -> None:
@@ -175,7 +178,7 @@ def main() -> None:
     apply(reg, entries, args.today)
     registry.activate(reg)        # the build drops what these entries retire
     from ingest.church_fathers import build_all
-    sync_note_counts(reg, build_all())
+    sync_note_counts(reg, build_all(), args.today)
     problems = registry.validate(reg)
     if problems:
         raise SystemExit("registry invalid:\n" + "\n".join(problems[:20]))

@@ -311,3 +311,10 @@ def test_collection_typo_is_reported_before_other_argument_errors():
         assert "unknown collection" in str(exc)
     else:
         raise AssertionError("typo'd collection was accepted")
+
+
+def test_retired_passages_are_not_compared():
+    """They have no point in a publish's collection, and full-text search skips them too."""
+    from reconcile_qdrant_payloads import _SQL
+
+    assert "c.retired_at IS NULL" in _SQL

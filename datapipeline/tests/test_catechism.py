@@ -1038,3 +1038,33 @@ def test_contents_heading_with_no_paragraph_is_refused(tmp_path):
     path.write_text(json.dumps(source))
     with pytest.raises(ValueError, match="toc-99.*holds no paragraphs"):
         _catechism.build(str(path), _US)
+
+
+def _aligned(lines, us_items):
+    """The text of an alignment's paragraphs, in order. `lines`: (CCC number or None, text)."""
+    source = {"page_nodes": {"n1": {"paragraphs": [
+        {"elements": ([{"type": "ref-ccc", "ref_number": n}] if n else [])
+         + [{"type": "text", "text": text}]} for n, text in lines]}}}
+    us = {"items": [{"kind": "paragraph", "n": n, "text": text, "footnotes": []} if n
+                    else {"kind": "heading", "text": text, "footnotes": []}
+                    for n, text in us_items]}
+    alignment = _cu.align(source, us)
+    return ["".join(e.get("text", "") for e in p["elements"]).strip()
+            for p in alignment.page_nodes["n1"]["paragraphs"]]
+
+
+def test_two_headings_inserted_at_one_place_keep_their_order():
+    us = [(1, "One is here."), (None, "ALPHA HEADING"), (None, "BETA HEADING"), (2, "Two is here.")]
+    assert _aligned([(1, "One is here."), (2, "Two is here.")], us) == [
+        "One is here.", "ALPHA HEADING", "BETA HEADING", "Two is here."]
+
+
+def test_headings_glued_either_side_of_a_matched_one_keep_their_order():
+    """Taking the first one out renumbers the second, which must still be found."""
+    us = [(1, "One is here."), (None, "Alpha heading stands"), (None, "The middle heading"),
+          (None, "Beta heading stands"), (2, "Two is here.")]
+    source = [(1, "One is here."), (None, "He made them alpha heading stands"),
+              (None, "The middle heading"), (None, "He kept them beta heading stands"),
+              (2, "Two is here.")]
+    out = " ".join(_aligned(source, us))
+    assert out.index("Alpha heading") < out.index("The middle") < out.index("Beta heading")

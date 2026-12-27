@@ -80,6 +80,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"run {r['run']}: {r['calls']} calls, ${r['cost_usd']:.4f}; "
               f"work total ${workdir.spent_usd():.4f} of ${workdir.config.ceiling_usd:.2f}"
               + (f"; stopped: {r['stopped']}" if r["stopped"] else ""))
+        for line in r["kept"]:
+            print(f"kept the earlier correction of {line}")
         return 1 if r["stopped"] else 0
     elif args.command == "fix":
         from ocr.fixes import apply_fixes

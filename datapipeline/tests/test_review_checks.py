@@ -456,9 +456,18 @@ def test_unique_reference():
     pieces = _doc(_p(anchor="a", reference="T, Chapter I (part 1 of 2)"),
                   _p(anchor="a/from-p3", reference="T, Chapter I (part 2 of 2)"))
     assert content.unique_references("medieval", [pieces]) == {}
-    # The Summa and the Catechism join once 1.7 and 1.6 cite their pieces.
-    assert not any(k.startswith("labels.unique_reference")
-                   for k in content.run("catechism", [twice], works=[]))
+    def failing(source_key, *references):
+        passages = ([_p(anchor=f"a{i}", reference=r) for i, r in enumerate(references)]
+                    or twice.passages)
+        document = _doc(*passages, metadata={"source_key": source_key})
+        return [k for k in content.run("catechism", [document], works=[])
+                if k.startswith("labels.unique_reference")]
+    assert failing("catechism") and failing("catechism/compendium")
+    # The Roman Catechism is excused its two known shared references, as often as they occur.
+    roman = "catechism/roman-catechism"
+    scripture = "Roman Catechism, Sacraments, The Eucharist, Proof from Scripture"
+    assert failing(roman) and not failing(roman, *[scripture] * 3)
+    assert failing(roman, *[scripture] * 4)
 
 
 def test_reference_author_consistent():
