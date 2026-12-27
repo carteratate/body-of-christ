@@ -444,12 +444,6 @@
   "why": "p. 40: OCR 'inactivity' for 'in activity': a word broken at a line end, or wrongly spaced. Checked against the page image."
  },
  {
-  "passage": "0027",
-  "find": "affection or love",
-  "replace": "affection of love",
-  "why": "p. 40: the print's 'of' has a broken f, read 'or'; the sense, and the phrase throughout the book, is 'affection of love'. Checked against the page image."
- },
- {
   "passage": "0029",
   "find": "perfec tion",
   "replace": "perfection",
@@ -7743,11 +7737,5 @@
   "find": "self-love, \" because if",
   "replace": "self-love, because if",
   "why": "p. 227: a second opening mark inside the speech, with one closing mark for both: dropped."
- },
- {
-  "passage": "0027",
-  "find": "joined with the affection of love, in which case",
-  "replace": "joined with the affection or love, in which case",
-  "why": "p. 40: the print has “or” (an enlarged crop shows an r, not a broken f), and so has Thorold’s 1907 edition."
  }
 ]

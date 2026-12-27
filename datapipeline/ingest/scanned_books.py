@@ -66,6 +66,7 @@ class Book:
     parts: tuple[str, ...] = ()
     translation: str = ""     # where the credit line cannot name the translator
     notes: str | None = None   # a fact about the whole document, worded in `card_notes.FACT_NOTES`
+    whole: str | None = None   # a pattern no passage may be cut inside
 
 
 MARMION_LIFE = Book(
@@ -254,13 +255,18 @@ FRANCIS_WRITINGS = Book(
     "(Philadelphia: The Dolphin Press, 1906), Internet Archive scan, OCR checked against the page "
     "images (1.2f)", date_display="by 1226")
 
+CATHERINE_NOTE = ("This edition leaves out a later group of chapters on God's providence, 135 to 153 "
+                  "in the usual numbering. Its chapters 135 to 148, on obedience, are the usual 154 "
+                  "to 167.")
 CATHERINE_DIALOGUE = Book(
     "kegan-catherine-dialogue", "seraphicvirginca00cathuoft", "dialogue-of-catherine-of-siena",
     "The Dialogue of the Seraphic Virgin Catherine of Siena", "Catherine of Siena", 1378,
     "treatise",
     "The Dialogue of the Seraphic Virgin Catherine of Siena, translated by Algar Thorold (London: "
     "Kegan Paul, Trench, Trübner, 1896), Internet Archive scan, OCR checked against the page "
-    "images (1.2f)")
+    "images (1.2f)", notes=CATHERINE_NOTE,
+    # The stop of "S. Peter" and "oh! Sea Profound" ends no sentence: from the sentence's start.
+    whole=r"(?=[^\s.;?!”’])(?:[^.;?!]*\b(?:S\.|[Oo]h!)(?= [A-Z]))+ [A-Z]")
 
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
                            CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH, FABER_ALL_FOR_JESUS,
@@ -493,7 +499,8 @@ def build_document(book: Book, data: dict | None = None,
     for section in sections(book, data, outline):
         chapter_key = make_anchor(book.slug, *section.key.split("/"))
         heads = {clean_text(section.paragraphs[j]): lv for j, lv in section.heads.items()}
-        pieces = _pieces(section.paragraphs, frozenset(section.heads))
+        pieces = _pieces(section.paragraphs, frozenset(section.heads),
+                         re.compile(book.whole) if book.whole else None)
         label = clip_label(section.label)
         seen: dict[int, int] = {}
         for n, (first, body) in enumerate(pieces, 1):

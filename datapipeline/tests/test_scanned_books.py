@@ -670,4 +670,8 @@ def test_catherine_dialogue():
     assert "If they would only see" in text and "begotton" not in text
     assert "BALLANTYNE" not in text.upper() and "THE DIALOGUE OF ST" not in text
     assert text.endswith("my soul is about to become inebriated afresh.”")
+    # The edition is not the whole book, and the reader is told so.
+    assert doc.notes == M.CATHERINE_NOTE
+    assert any("that S. Peter loved" in p.content for p in doc.passages)
+    assert any("oh! Sea Profound" in p.content for p in doc.passages)
     assert not re.search(r"[*†‡|^\"'\d]", text)

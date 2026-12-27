@@ -279,6 +279,12 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         overview("His words as others recorded them: the catechisms and homilies in Alfred "
                  "Monnin's book, the exhortations in a French book of 1856. Monnin's introductions "
                  "and his portrait of the saint are not included here.", "incomplete"),),
+    # 5.6c's Dialogue of Catherine of Siena (`ingest.scanned_books.CATHERINE_NOTE`).
+    "This edition leaves out a later group of chapters on God's providence, 135 to 153 in the "
+    "usual numbering. Its chapters 135 to 148, on obedience, are the usual 154 to 167.": (
+        overview("This edition leaves out a later group of chapters on God's providence, 135 to "
+                 "153 in the usual numbering. Its chapters 135 to 148, on obedience, are the usual "
+                 "154 to 167.", "incomplete"),),
     "First published in 1877; this is the third edition (1890), to which Patmore added "
     "Amelia and his other poems in the same verse.": (
         overview("First published in 1877; this is the third edition (1890), to which "
