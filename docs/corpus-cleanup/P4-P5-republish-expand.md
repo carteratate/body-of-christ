@@ -2262,6 +2262,7 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - What it holds: the Last Retreat (16 days), her prayer to the Trinity, 19 letters and the fragments of letters, and *Heaven on Earth* (10 days); one section per day and per letter. A note on the overview says these are her own writings only.
   - Left out: her prioress's life of her (pp. 3–224), though it quotes more of her letters, a priest's letter about her (pp. 285–288), the prioress's comments and the page-foot notes (rule G).
   - One sentence of Lacordaire's stays in French, as the translators left it on purpose (p. 294; their note on p. 128 says why). It is approved in `language_approved.json` with two short Latin quotations (provisional).
+  - The *Fragments of Letters* (pp. 283–285) come from several letters; the print parts them only by a blank line, so they read on as one section. The printed gloss "[in Holy Communion]" (p. 281) stays.
   - OCR work `washbourne-elizabeth-praise-of-glory`: an AI proofreader (Opus) read every page against its image in 2 parts: 337 tracked fixes, no model-correction step.
   - Adapter `ingest/scanned_books.py`, a fifteenth entry (`ELIZABETH_PRAISE`) and its outline. 49 passages, 101,711 characters.
   - Checks: blind scan check of 39 passages, 9 of 9 planted errors found, and no error of ours.
