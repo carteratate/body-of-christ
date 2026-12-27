@@ -246,9 +246,11 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                  "Fourth draws on other accounts."),),
     # 5.6c's Life and Revelations of Saint Gertrude (`ingest.scanned_books.GERTRUDE_NOTE`).
     "Gertrude wrote Part II herself; the nuns of her monastery compiled Parts III to V. "
-    "Part I, a modern editor's life of her, is left out.": (
+    "The translator left out some chapters and passages; Part I, the translator's own life of "
+    "her, is not included here.": (
         overview("Gertrude wrote Part II herself; the nuns of her monastery compiled Parts "
-                 "III to V. Part I, a modern editor's life of her, is left out."),),
+                 "III to V. The translator left out some chapters and passages; Part I, the "
+                 "translator's own life of her, is not included here.", "incomplete"),),
     "First published in 1877; this is the third edition (1890), to which Patmore added "
     "Amelia and his other poems in the same verse.": (
         overview("First published in 1877; this is the third edition (1890), to which "
