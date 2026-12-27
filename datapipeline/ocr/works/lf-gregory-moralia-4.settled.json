@@ -850,5 +850,11 @@
   "typed": "49",
   "ocr": "40",
   "why": "the book misprints 40 for 49: the sections run 47, 48"
+ },
+ {
+  "passage": "0097",
+  "typed": "any one",
+  "ocr": "y",
+  "why": "read on a crop of the page image: the text has it right"
  }
 ]

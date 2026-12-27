@@ -1660,5 +1660,11 @@
   "typed": "36",
   "ocr": "26",
   "why": "the book misprints 26 for 36: the sections run 35, 36, 37"
+ },
+ {
+  "passage": "0126",
+  "typed": "moreover",
+  "ocr": "m weaver",
+  "why": "read on a crop of the page image: the text has it right"
  }
 ]

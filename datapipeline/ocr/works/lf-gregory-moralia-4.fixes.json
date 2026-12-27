@@ -706,5 +706,191 @@
   "find": "they say; the night",
   "replace": "they say; The night",
   "why": "the page prints 'they say; The night'; the transcription had 'they say; the night'"
+ },
+ {
+  "passage": "0003",
+  "find": "Saw Me, O God",
+  "replace": "Save Me, O God",
+  "why": "the page prints 'Save Me, O God'; the transcription had 'Saw Me, O God'"
+ },
+ {
+  "passage": "0005",
+  "find": "does He daily hear from",
+  "replace": "does He daily bear from",
+  "why": "the page prints 'does He daily bear from'; the transcription had 'does He daily hear from'"
+ },
+ {
+  "passage": "0026",
+  "find": "hardly able to hear himself",
+  "replace": "hardly able to bear himself",
+  "why": "the page prints 'hardly able to bear himself'; the transcription had 'hardly able to hear himself'"
+ },
+ {
+  "passage": "0026",
+  "find": "lie in wait in their cares.",
+  "replace": "lie in wait in their caves.",
+  "why": "the page prints 'lie in wait in their caves.'; the transcription had 'lie in wait in their cares.'"
+ },
+ {
+  "passage": "0027",
+  "find": "Who giveth to beasts their food",
+  "replace": "Who giveth to the beasts their food",
+  "why": "the page prints 'Who giveth to the beasts their food'; the transcription had 'Who giveth to beasts their food'"
+ },
+ {
+  "passage": "0036",
+  "find": "contest set before. And again",
+  "replace": "contest set before us. And again",
+  "why": "the page prints 'contest set before us. And again'; the transcription had 'contest set before. And again'"
+ },
+ {
+  "passage": "0054",
+  "find": "spiritual battles And though",
+  "replace": "spiritual battles. And though",
+  "why": "the page prints 'spiritual battles. And though'; the transcription had 'spiritual battles And though'"
+ },
+ {
+  "passage": "0058",
+  "find": "whom we hear outwardly",
+  "replace": "whom we bear outwardly",
+  "why": "the page prints 'whom we bear outwardly'; the transcription had 'whom we hear outwardly'"
+ },
+ {
+  "passage": "0058",
+  "find": "whom it hears without",
+  "replace": "whom it bears without",
+  "why": "the page prints 'whom it bears without'; the transcription had 'whom it hears without'"
+ },
+ {
+  "passage": "0097",
+  "find": "while he hears with equanimity",
+  "replace": "while he bears with equanimity",
+  "why": "the page prints 'while he bears with equanimity'; the transcription had 'while he hears with equanimity'"
+ },
+ {
+  "passage": "0097",
+  "find": "If one hath taken away",
+  "replace": "If any one hath taken away",
+  "why": "the page prints 'If any one hath taken away'; the transcription had 'If one hath taken away'"
+ },
+ {
+  "passage": "0106",
+  "find": "with what hands of God",
+  "replace": "with what bands of God",
+  "why": "the page prints 'with what bands of God'; the transcription had 'with what hands of God'"
+ },
+ {
+  "passage": "0107",
+  "find": "from violence by the hands of God",
+  "replace": "from violence by the bands of God",
+  "why": "the page prints 'from violence by the bands of God'; the transcription had 'from violence by the hands of God'"
+ },
+ {
+  "passage": "0157",
+  "find": "the farseeing discernment",
+  "replace": "the far-seeing discernment",
+  "why": "the page prints 'the far-seeing discernment'; the transcription had 'the farseeing discernment'"
+ },
+ {
+  "passage": "0163",
+  "find": "the hawk gel feathers",
+  "replace": "the hawk get feathers",
+  "why": "the page prints 'the hawk get feathers'; the transcription had 'the hawk gel feathers'"
+ },
+ {
+  "passage": "0172",
+  "find": "said of the Father: He",
+  "replace": "said of the Father; He",
+  "why": "the page prints 'said of the Father; He'; the transcription had 'said of the Father: He'"
+ },
+ {
+  "passage": "0188",
+  "find": "as He to, says by the Prophet",
+  "replace": "as He says by the Prophet",
+  "why": "the page prints 'as He says by the Prophet'; the transcription had 'as He to, says by the Prophet'"
+ },
+ {
+  "passage": "0200",
+  "find": "His strengthen is in his loins",
+  "replace": "His strength is in his loins",
+  "why": "the page prints 'His strength is in his loins'; the transcription had 'His strengthen is in his loins'"
+ },
+ {
+  "passage": "0233",
+  "find": "They go up, mountains and go down",
+  "replace": "They go up, mountains, and go down",
+  "why": "the page prints 'They go up, mountains, and go down'; the transcription had 'They go up, mountains and go down'"
+ },
+ {
+  "passage": "0246",
+  "find": "for I forgave any thing",
+  "replace": "for if I forgave any thing",
+  "why": "the page prints 'for if I forgave any thing'; the transcription had 'for I forgave any thing'"
+ },
+ {
+  "passage": "0246",
+  "find": "maintainers of the truth in evidence",
+  "replace": "maintainers of the truth, in evidence",
+  "why": "the page prints 'maintainers of the truth, in evidence'; the transcription had 'maintainers of the truth in evidence'"
+ },
+ {
+  "passage": "0285",
+  "find": "they will not be separated",
+  "replace": "they will never be separated",
+  "why": "the page prints 'they will never be separated'; the transcription had 'they will not be separated'"
+ },
+ {
+  "passage": "0326",
+  "find": "with a golden girdle. ] Doubtless",
+  "replace": "with a golden girdle. Doubtless",
+  "why": "the page prints 'with a golden girdle. Doubtless'; the transcription had 'with a golden girdle. ] Doubtless'"
+ },
+ {
+  "passage": "0326",
+  "find": "by the hands of love",
+  "replace": "by the bands of love",
+  "why": "the page prints 'by the bands of love'; the transcription had 'by the hands of love'"
+ },
+ {
+  "passage": "0348",
+  "find": "there fell voice from heaven",
+  "replace": "there fell a voice from heaven",
+  "why": "the page prints 'there fell a voice from heaven'; the transcription had 'there fell voice from heaven'"
+ },
+ {
+  "passage": "0354",
+  "find": "and the glory them, for",
+  "replace": "and the glory of them, for",
+  "why": "the page prints 'and the glory of them, for'; the transcription had 'and the glory them, for'"
+ },
+ {
+  "passage": "0382",
+  "find": "the name of Jesus; ] neither",
+  "replace": "the name of Jesus; neither",
+  "why": "the page prints 'the name of Jesus; neither'; the transcription had 'the name of Jesus; ] neither'"
+ },
+ {
+  "passage": "0385",
+  "find": "seven sons and three daughters",
+  "replace": "seven sons, and three daughters",
+  "why": "the page prints 'seven sons, and three daughters'; the transcription had 'seven sons and three daughters'"
+ },
+ {
+  "passage": "0388",
+  "find": "in deigning to hear the burden",
+  "replace": "in deigning to bear the burden",
+  "why": "the page prints 'in deigning to bear the burden'; the transcription had 'in deigning to hear the burden'"
+ },
+ {
+  "passage": "0393",
+  "find": "not corn us but cornu",
+  "replace": "not cornus but cornu",
+  "why": "the page prints 'not cornus but cornu'; the transcription had 'not corn us but cornu'"
+ },
+ {
+  "passage": "0002",
+  "find": "Abraham was, 1 am?",
+  "replace": "Abraham was, I am?",
+  "why": "the page prints 'Abraham was, I am?'; the transcription had 'Abraham was, 1 am?'"
  }
 ]
