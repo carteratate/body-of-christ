@@ -467,6 +467,15 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "Beck holds only its core to be Ephrem's, the rest a later expansion.": (caution(
         "authorship", "Beck holds only its core to be genuine, the rest a later "
                       "expansion."),),
+    # 5.6a: his Select Metrical Hymns and Homilies (Burgess, 1853).
+    "Authorship disputed: Brock calls the attribution of Hymns 1 to 22 and 26 to Ephrem "
+    "dubious; the others have no modern critical edition.": (caution(
+        "authorship", "Brock calls the attribution of Hymns 1 to 22 and 26 dubious; the "
+                      "others to 34 have no modern critical edition."),),
+    **_fact_as_is("overview", None,
+        "Hymn 35 is Hymn 49 on Faith.",
+        "Homilies 1 and 2 are Hymns 11 and 12 on Paradise; 3, 4, 7, 8 and 9 are Hymns 23, 67, "
+        "42, 29 and 1 on Faith; 5 and 6 are Hymns 14 and 27 against Heresies."),
     "The letter of the friend whose questions the Demonstrations answer.": (
         record("The letter of the friend whose questions the Demonstrations answer"),),
     # 5.6a: Cassian's Conference XIII (Carter, 7 Dec 2026: kept, with this note), as the

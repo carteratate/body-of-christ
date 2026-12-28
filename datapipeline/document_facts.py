@@ -447,6 +447,9 @@ FATHERS_DATES = {
     _CF + "ldpd-11899093-000-life-of-st-macrina": (380, "c. 380", "Quasten II, Spanish, pp. 306-307: soon after her death in December 379"),
     # 5.6a: Optatus of Milevis, Against the Donatists (Vassall-Phillips, 1917).
     _CF + "theworkofstoptat00philuoft-against-the-donatists": (370, "370 to 374, revised 385 to 390", "Quasten III, Spanish, p. 142"),
+    # 5.6a: Ephrem's metrical homilies (Burgess, 1853), from his hymns on Faith, on Paradise and
+    # against Heresies; the hymns beside them are mostly disputed and stay undated.
+    _CF + "selectmetricalhy00ephrrich-metrical-homilies": (None, "before 373", "GEDSH, Ephrem (Brock): he died in 373"),
     # 5.6a: Adomnán's Life of St. Columba (Reeves, 1874).
     _CF + "lifesaintcolumb00adamgoog-life-of-columba": (692, "c. 692 to 697", "Quasten IV, Spanish, p. 579: probably"),
     # 5.6a: Egeria's Pilgrimage (McClure and Feltoe, 1919).
@@ -575,6 +578,8 @@ FATHERS_GENRES = {
     _CF + "ldpd-11899093-000-life-of-st-macrina": "other",
     _CF + "theworkofstoptat00philuoft-against-the-donatists": "treatise",
     _CF + "pilgrimageofethe00mccliala-pilgrimage": "other",
+    _CF + "selectmetricalhy00ephrrich-metrical-hymns": "poem",
+    _CF + "selectmetricalhy00ephrrich-metrical-homilies": "poem",
     _CF + "lifesaintcolumb00adamgoog-life-of-columba": "other",
     _CF + "stpatrickhiswrit00whituoft-confession": "other",
     _CF + "stpatrickhiswrit00whituoft-letter-to-the-soldiers-of-coroticus": "letter",

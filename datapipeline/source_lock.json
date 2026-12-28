@@ -13296,5 +13296,27 @@
   "hashed_on": "2026-12-28",
   "role": "vendored-unregistered",
   "note": "the text of the Life of St. Columba (1874): collated word by word from the OCR of three scans, lifesaintcolumb00adamgoog, lifeofsaintcolum00adamuoft and bub_gb_8VULAAAAYAAJ (ocr/typed.py, reader `collated`)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/selectmetricalhy00ephrrich/selectmetricalhy00ephrrich_djvu.xml",
+  "sha256": "5309133d8d70bf49fd52f4ec62f85c74eb66d7362a8d62e21a4ecc7cb966d756",
+  "bytes": 5481306,
+  "url": "https://archive.org/download/selectmetricalhy00ephrrich/selectmetricalhy00ephrrich_djvu.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Ephrem, Burgess, 1853): the OCR the collated text is checked against (1.2f)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/collated-burgess/text.txt",
+  "sha256": "c1c027158e7d9ca27c00671ec92df9c21ba5b8604d8a6e629230cae5307c578b",
+  "bytes": 84069,
+  "url": "https://archive.org/details/selectmetricalhy00ephrrich",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "the text of the Select Metrical Hymns and Homilies (1853): collated word by word from the OCR of three scans, selectmetricalhy00ephrrich, selectmetricalhy00ephr and selectmetricalh00ephrgoog (ocr/typed.py, reader `collated-verse`)"
  }
 ]

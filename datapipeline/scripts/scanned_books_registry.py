@@ -57,7 +57,7 @@ ADAPTERS = (
     # Church Fathers (`sources/church-fathers/`)
     "adomnan", "ambrose_letters", "ambrose_sacraments", "basil_address", "basil_ascetic", "benedict_rule",
     "chrysostom_lazarus", "cyril_luke", "cyril_scans", "cyril_vol47", "didascalia",
-    "egeria", "ephrem_refutations", "gregory_dialogues", "gregory_macrina", "gregory_moralia", "gregory_tours", "optatus_donatists",
+    "egeria", "ephrem_burgess", "ephrem_refutations", "gregory_dialogues", "gregory_macrina", "gregory_moralia", "gregory_tours", "optatus_donatists",
     "pacian", "palladius_lausiac", "patrick", "possidius_augustine",
     "salvian_government",
 )

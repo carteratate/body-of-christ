@@ -825,6 +825,27 @@ DOCUMENTS["church-fathers/ldpd-11899093-000-life-of-st-macrina"] = {
 # Optatus, Against the Donatists (Vassall-Phillips, 1917; the sweep, section 5).
 DOCUMENTS["church-fathers/theworkofstoptat00philuoft-against-the-donatists"] = {
     "certainty": "genuine", "basis": "Quasten III (Spanish), pp. 141-142, Book 7 included"}
+# Ephrem's Select Metrical Hymns and Homilies (Burgess, 1853; the sweep, section 5). Brock's
+# guide places each piece in the Roman edition: Hymns 1 to 22 and 26 are Necrosima, whose
+# attribution he calls dubious; the rest to 34 are Paraenetica, none of them in Beck's edition;
+# Hymn 35 and the homilies are in Beck's genuine cycles.
+WORKS.update({
+    ("church-fathers/selectmetricalhy00ephrrich-metrical-hymns", "hymns-1-34"): {
+        "author": "Ephrem the Syrian", "certainty": "disputed",
+        "attribution_note": "Authorship disputed: Brock calls the attribution of Hymns 1 to 22 and "
+                            "26 to Ephrem dubious; the others have no modern critical edition.",
+        "basis": f"{_GUIDE} (Necrosima and Paraenetica)"},
+    ("church-fathers/selectmetricalhy00ephrrich-metrical-hymns", "hymn-35"): {
+        "author": "Ephrem the Syrian", "certainty": "genuine",
+        "basis": f"{_GUIDE} (Hymns on Faith 49)"},
+})
+DOCUMENTS["church-fathers/selectmetricalhy00ephrrich-metrical-hymns"] = {
+    "notes": "Hymn 35 is Hymn 49 on Faith.", "basis": _GUIDE}
+DOCUMENTS["church-fathers/selectmetricalhy00ephrrich-metrical-homilies"] = {
+    "certainty": "genuine",
+    "notes": "Homilies 1 and 2 are Hymns 11 and 12 on Paradise; 3, 4, 7, 8 and 9 are Hymns 23, 67, "
+             "42, 29 and 1 on Faith; 5 and 6 are Hymns 14 and 27 against Heresies.",
+    "basis": f"{_GUIDE}; {_GEDSH}"}
 # Adomnán's Life of St. Columba (Reeves, 1874; the sweep, section 5).
 DOCUMENTS["church-fathers/lifesaintcolumb00adamgoog-life-of-columba"] = {
     "certainty": "genuine", "basis": "Quasten IV (Spanish), pp. 577-579"}

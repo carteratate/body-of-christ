@@ -46,6 +46,7 @@ PEARSE = "pearse"
 LECTIONARY = "lectionary"     # Lectionary Central (ocr/lectionary.py)
 ECW = "ecw"                   # Early Christian Writings (ocr/ecw.py)
 COLLATED = "collated"       # two scans of one printing, collated
+COLLATED_VERSE = "collated-verse"     # the same, a stanza's lines kept
 
 
 @dataclass(frozen=True)
@@ -275,9 +276,10 @@ def read_typed(source: TypedSource, sources: Path, config) -> list[TypedParagrap
                 for rel in source.files
                 for text, pages, italics in read_ecw(
                     sources / rel, int(config.pages[0]), source.unmarked)]
-    if source.reader == COLLATED:
+    if source.reader in (COLLATED, COLLATED_VERSE):
         return [para for rel in source.files
-                for para in read_collated(sources / rel, source.volume)]
+                for para in read_collated(sources / rel, source.volume,
+                                          verse=source.reader == COLLATED_VERSE)]
     if source.reader != PEARSE:
         raise ValueError(f"no reader {source.reader!r}")
     out: list[TypedParagraph] = []
@@ -306,9 +308,9 @@ def read_typed(source: TypedSource, sources: Path, config) -> list[TypedParagrap
 _TURN = re.compile(r"\[\[(\d+)\]\]\s?")
 
 
-def read_collated(path: Path, volume: int = 1) -> list[TypedParagraph]:
-    """The file's paragraphs, each with the printed pages it runs over. A page number out of
-    order stops the read."""
+def read_collated(path: Path, volume: int = 1, verse: bool = False) -> list[TypedParagraph]:
+    """The file's paragraphs, each with the printed pages it runs over; `verse` keeps their
+    line breaks. A page number out of order stops the read."""
     out, page = [], None
     for block in re.split(r"\n\s*\n", path.read_text(encoding="utf-8").strip()):
         pages: list[str] = []
@@ -322,7 +324,8 @@ def read_collated(path: Path, volume: int = 1) -> list[TypedParagraph]:
                 raise ValueError(f"{path.name}: page {turn[1]} after page {page}")
             page = turn[1]
             pages.append(page)
-        out.append(TypedParagraph(" ".join(_TURN.sub("", block).split()), volume, pages))
+        lines = [" ".join(line.split()) for line in _TURN.sub("", block).split("\n")]
+        out.append(TypedParagraph(("\n" if verse else " ").join(filter(None, lines)), volume, pages))
     return out
 
 
