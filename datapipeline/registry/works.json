@@ -57127,21 +57127,7 @@
    "basis": null,
    "editorial_judgments": []
   },
-  "works": [
-   {
-    "work_key": "letter-of-paschasius",
-    "ordinal": 1,
-    "title": "Letter of Paschasius to Eugippius",
-    "author": "Paschasius the Deacon",
-    "certainty": "genuine",
-    "attribution_note": null,
-    "notes": "The writer supported Laurentius against Pope Symmachus in the disputed papal election of 498, and did so until his death; Gregory the Great says that he erred through ignorance, not malice.",
-    "date_display": null,
-    "year": null,
-    "genre": null,
-    "clavis_ref": null
-   }
-  ],
+  "works": [],
   "genre": "other",
   "form": null,
   "issuer": null,

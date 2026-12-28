@@ -9,9 +9,10 @@ fixes), read from the frozen text `ocr/texts/robinson-eugippius-severinus.json`.
 Its sections, in the order printed:
 - "Letter to Paschasius": Eugippius's letter sending the work;
 - "Table of Chapters": his summary of the 46 chapters, one paragraph each;
-- "Chapter I" to "Chapter XLVI": the Life (the *Commemoratorium*);
-- "Letter of Paschasius": the deacon Paschasius's reply, a work of its own in the document
-  (D6), credited to him.
+- "Chapter I" to "Chapter XLVI": the Life (the *Commemoratorium*).
+
+The deacon Paschasius's reply, printed last, is left out under rule A (Carter, 28 Dec 2026):
+he held to the antipope Laurentius until his death.
 
 Each section's printed heading ("LETTER OF EUGIPPIUS TO PASCHASIUS", "CHAPTER I") goes to
 its label; the book's title over Chapter I is left out with it. Running heads, page
@@ -31,7 +32,7 @@ from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest.cyril_scans import _pieces  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
 from ingest.scanned_books import curl_quotes  # noqa: E402
-from model import Document, Passage, Work  # noqa: E402
+from model import Document, Passage  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -46,12 +47,7 @@ AUTHOR = "Eugippius"
 TRANSLATION = "George W. Robinson (1914)"
 YEAR = 511          # `document_facts.py` holds the date and its source
 CHAPTERS = 46
-PASCHASIUS = "Paschasius the Deacon"
-PASCHASIUS_KEY = "letter-of-paschasius"
-# Gregory the Great, Dialogues IV 40 (42 in the Latin editions): he kept to Laurentius until he died.
-PASCHASIUS_NOTE = ("The writer supported Laurentius against Pope Symmachus in the disputed papal "
-                   "election of 498, and did so until his death; Gregory the Great says that he "
-                   "erred through ignorance, not malice.")
+PASCHASIUS_KEY = "letter-of-paschasius"      # read from the scan, then left out
 
 _ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50}
 _CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.?$")
@@ -82,7 +78,6 @@ class Section:
     key: str
     label: str
     paras: list[_Para] = field(default_factory=list)
-    work: str | None = None
 
 
 def read_paragraphs(data: dict) -> list[_Para]:
@@ -101,8 +96,9 @@ def read_paragraphs(data: dict) -> list[_Para]:
 
 
 def sections(data: dict | None = None) -> list[Section]:
-    """The document's sections in order. Raises when the text's headings are not the
-    book's: a letter, the table, Chapters I to XLVI in order, Paschasius's letter."""
+    """The document's sections in order, without Paschasius's letter. Raises when the
+    text's headings are not the book's: a letter, the table, Chapters I to XLVI in order,
+    Paschasius's letter."""
     data = data if data is not None else read_text(WORK)
     out: list[Section] = []
     for p in read_paragraphs(data):
@@ -114,7 +110,7 @@ def sections(data: dict | None = None) -> list[Section]:
             n = _roman(m.group(1))
             out.append(Section(f"chapter-{n}", f"Chapter {m.group(1)}"))
         elif _LETTER_PASCHASIUS.match(p.text):
-            out.append(Section(PASCHASIUS_KEY, "Letter of Paschasius", work=PASCHASIUS_KEY))
+            out.append(Section(PASCHASIUS_KEY, "Letter of Paschasius"))
         elif p.text in _TITLE_LINES and (not out or not out[-1].paras):
             continue      # the rest of a heading the print sets over two lines
         elif p.text == "THE LIFE OF SAINT SEVERINUS":
@@ -130,7 +126,7 @@ def sections(data: dict | None = None) -> list[Section]:
         raise ValueError(f"{WORK}: sections {keys} are not the book's")
     if empty := [s.label for s in out if not s.paras]:
         raise ValueError(f"{WORK}: empty sections {empty}")
-    return out
+    return out[:-1]
 
 
 def source_key() -> str:
@@ -160,12 +156,8 @@ def build_document(data: dict | None = None) -> Document:
                 reference=piece_reference(f"{TITLE}, {section.label}", None, None,
                                           k, len(pieces)),
                 anchor=anchor, chapter_key=chapter_key, chapter_label=section.label,
-                position=len(passages), unit_label=None, metadata={"pages": pages},
-                work_key=section.work)
+                position=len(passages), unit_label=None, metadata={"pages": pages})
             passages.append(label_passage(passage, data["metadata"]["scan_id"]))
-    works = [Work(work_key=PASCHASIUS_KEY, ordinal=1,
-                  title="Letter of Paschasius to Eugippius", author=PASCHASIUS,
-                  certainty="genuine", notes=PASCHASIUS_NOTE)]
     return Document(
         id=did, collection=SOURCE, title=TITLE, author=AUTHOR, year=YEAR,
         translation=TRANSLATION,
@@ -175,7 +167,7 @@ def build_document(data: dict | None = None) -> Document:
                   "source_key": source_key(), "source_file": f"{SCAN}/",
                   "url": f"https://archive.org/details/{SCAN}",
                   "genre": "other", "anchor_scheme": ANCHOR_SCHEME},
-        passages=passages, works=works)
+        passages=passages)
 
 
 def build_documents() -> list[Document]:

@@ -200,14 +200,6 @@ for _units in ("ad 2, ad 3", "sc 2"):
 # notes the card and the overview show. An empty tuple drops it: the header already says
 # it, with the author's label and its certainty tag (rule 1).
 FACT_NOTES: dict[str, tuple[Note, ...]] = {
-    # 5.6a: Paschasius's reply in Eugippius's Life of Severinus
-    # (`ingest.eugippius_severinus.PASCHASIUS_NOTE`).
-    "The writer supported Laurentius against Pope Symmachus in the disputed papal election of "
-    "498, and did so until his death; Gregory the Great says that he erred through ignorance, "
-    "not malice.": (caution(
-        "authority", "The writer supported Laurentius against Pope Symmachus in the disputed "
-                     "papal election of 498, and did so until his death; Gregory the Great says "
-                     "that he erred through ignorance, not malice."),),
     # Universi Dominici Gregis and Normas Nonnullas (5.4): how the law came to read as it
     # does is document-wide (rule 2). The history documents' own caution is their
     # superseded note, which the card shows with a link to the current text.

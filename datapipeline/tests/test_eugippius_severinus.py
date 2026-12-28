@@ -38,12 +38,12 @@ def test_the_sections_are_the_books_and_its_headings_go_to_the_labels():
     out = es.sections(_text(*_book()))
     assert [s.label for s in out[:3]] == ["Letter to Paschasius", "Table of Chapters",
                                           "Chapter I"]
-    assert [s.label for s in out[-2:]] == ["Chapter XLVI", "Letter of Paschasius"]
-    assert [s.key for s in out[-3:]] == ["chapter-45", "chapter-46", "letter-of-paschasius"]
+    # Paschasius's letter, printed last, is left out (rule A).
+    assert [s.key for s in out[-2:]] == ["chapter-45", "chapter-46"]
+    assert len(out) == 2 + es.CHAPTERS
     # The title the print repeats after the Table of Chapters is in neither section.
     assert [p.text for p in out[1].paras] == ["I. How in the beginning."]
     assert [p.text for p in out[2].paras] == ["Chapter 1's text."]
-    assert [s.work for s in out] == [None] * 48 + ["letter-of-paschasius"]
 
 
 def test_a_passage_that_continues_joins_its_first_paragraph_to_the_last():
@@ -63,16 +63,13 @@ def test_a_chapter_missed_stops_the_build():
 
 
 @pytest.mark.skipif(not _FROZEN, reason="frozen OCR text not present")
-def test_the_life_builds_whole_with_paschasius_credited():
+def test_the_life_builds_whole_without_paschasiuss_letter():
     doc = es.build_document()
     assert (doc.author, doc.collection, doc.year) == ("Eugippius", "church-fathers", 511)
     labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
-    assert len(labels) == 2 + es.CHAPTERS + 1
+    assert len(labels) == 2 + es.CHAPTERS
+    assert labels[-1] == "Chapter XLVI" and not doc.works
     assert len({p.anchor for p in doc.passages}) == len(doc.passages)
-    assert {p.work_key for p in doc.passages if p.chapter_label == "Letter of Paschasius"} \
-        == {"letter-of-paschasius"}
-    assert [(w.work_key, w.author, w.notes) for w in doc.works] == [
-        ("letter-of-paschasius", es.PASCHASIUS, es.PASCHASIUS_NOTE)]
     text = "\n\n".join(p.content for p in doc.passages)
     # No running head, page number, note call or note leaks into the text.
     assert not re.search(r"\bEUGIPPIUS\b|THE LIFE OF SEVERINUS|TABLE OF CHAPTERS", text)
