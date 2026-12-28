@@ -48,6 +48,8 @@ _TENS = {"Twenty": 20, "Thirty": 30, "Forty": 40, "Fifty": 50, "Sixty": 60}
 _NUMBER = {w: n for n, w in enumerate(_ONES, 1)} | _TENS | {
     f"{t}-{w.lower()}": v + n for t, v in _TENS.items() for n, w in enumerate(_ONES[:9], 1)}
 _ENDS = re.compile(r"[.?!:][\"')]*$")
+# Slips the transcription is prone to: no space after a stop, an apostrophe lost, a stray mark.
+_SLIP = re.compile(r"[a-z][,;:.][a-z]|\b\w+ s\b|\"''|\s[\"'](?=\s)")
 LABEL_CHARS = 110
 
 
@@ -74,17 +76,24 @@ class Section:
         return f"{self.name}, {title}" if title else self.name
 
 
+def _printed(data: dict) -> set[int]:
+    """The pages the text stands on: the print has plates and blank pages between the books."""
+    return {int(x) for p in data["passages"] for x in p["pages"]}
+
+
 def sections(data: dict) -> list[Section]:
     """The Prologues and the chapters; raises unless every one is there, in order."""
     ends = {p["id"]: int(p["pages"][-1]) for p in data["passages"]}
+    printed = _printed(data)
     out: list[Section] = []
     book = count = last = 0
     for para in read_paragraphs(data):
         text, page = para.text.strip(), int(para.page)
         count += 1
         chapter = _CHAPTER.match(text)
-        if (chapter or text in _BOOKS) and out:
-            out[-1].end = min(last, page)
+        if (chapter or text in _BOOKS) and out and out[-1].book == book:
+            # A book closes before the title page and the list of chapters of the next.
+            out[-1].end = max(x for x in printed if x < page) if text in _BOOKS else min(last, page)
         if text in _BOOKS:
             book += 1
             if _BOOKS[text] != book:
@@ -95,6 +104,8 @@ def sections(data: dict) -> list[Section]:
             raise ValueError(f"{WORK}: text before the first book: {text[:60]!r}")
         elif text[0].islower() or not _ENDS.search(text):
             raise ValueError(f"{WORK}: a paragraph cut short on p. {page}: {text[:60]!r}")
+        elif slip := _SLIP.search(text):
+            raise ValueError(f"{WORK}: a slip on p. {page}: {text[max(0, slip.start() - 20):slip.end() + 10]!r}")
         elif chapter:
             number = _NUMBER.get(chapter[1], 0)
             due = 1 + sum(s.book == book and s.number > 0 for s in out)
@@ -122,6 +133,7 @@ def sections(data: dict) -> list[Section]:
 def build_documents(data: dict | None = None) -> list[Document]:
     data = read_text(WORK) if data is None else data
     passages: list[Passage] = []
+    printed = _printed(data)
     for section in sections(data):
         chapter_key = make_anchor(SLUG, f"book-{section.book}",
                                   f"chapter-{section.number}" if section.number else "prologue")
@@ -135,7 +147,8 @@ def build_documents(data: dict | None = None) -> list[Document]:
                 reference=piece_reference(f"{TITLE}, {section.name}", None, None, n, len(cut)),
                 anchor=anchor, chapter_key=chapter_key, chapter_label=section.label,
                 position=len(passages), unit_label=None,
-                metadata={"pages": [str(x) for x in range(pages[first], pages[after] + 1)]}),
+                metadata={"pages": [str(x) for x in range(pages[first], pages[after] + 1)
+                                    if x in printed]}),
                 data["metadata"]["scan_id"]))
     return [Document(
         id=resolve_document_id(SOURCE, SOURCE_KEY, (SOURCE, SCAN, SLUG)),

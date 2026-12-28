@@ -444,7 +444,7 @@ FATHERS_DATES = {
     # 5.6a: Gregory of Tours, the History of the Franks (Dalton, 1927).
     _CF + "historyoffranks0002greg-history-of-the-franks": (594, "594", "the closing dates of Book 10, Chapter 31"),
     # 5.6a: the Rule of St. Benedict (Hunter Blair, 1906).
-    _CF + "ruleofstbenedict00bene_1-the-rule": (535, "c. 535", "Hunter Blair (1906), p. vii"),
+    _CF + "ruleofstbenedict00bene-1-the-rule": (535, "c. 535", "Hunter Blair (1906), p. vii"),
     # 5.6a: Possidius's Life of St. Augustine (Weiskotten, 1919).
     _CF + "sanctiaugustiniv00poss-life-of-augustine": (
         431, "431 to 439", "III (Spanish), Augustine, p. 409"),
@@ -558,7 +558,7 @@ FATHERS_GENRES = {
         ("preliminary-sketch", "treatise"), ("ascetic-discourses", "sermon"),
         ("on-the-judgment-of-god", "treatise"), ("concerning-faith", "treatise"),
         ("the-morals", "rule"), ("the-longer-rules", "rule"), ("the-shorter-rules", "rule"))},
-    _CF + "ruleofstbenedict00bene_1-the-rule": "rule",
+    _CF + "ruleofstbenedict00bene-1-the-rule": "rule",
     _CF + "dialoguesofsaint00greg-dialogues": "treatise",
     _CF + "historyoffranks0002greg-history-of-the-franks": "other",
     _CF + "didascaliaaposto0000unse-didascalia-apostolorum": "manual",

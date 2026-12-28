@@ -35,6 +35,8 @@ SLUG, TITLE, AUTHOR = "the-rule", "The Rule of St. Benedict", "Benedict of Nursi
 SOURCE_KEY = f"{SOURCE}/{SCAN}/{SLUG}"
 PROLOGUE = "PROLOGUE OF OUR MOST HOLY FATHER SAINT BENEDICT TO HIS RULE."
 CHAPTERS, PARAGRAPHS = 73, 273       # in the frozen text, the titles with them
+INSTRUMENTS = 72      # of Good Works, in Chapter 4; the first stands unnumbered
+_ENDS = re.compile(r"[.?!:][\"')]*$")
 _CHAPTER = re.compile(r"^([IVXLC]+)\. ((?:At|How|If|In|Of|That|What|Whether) .+\.)$")
 
 
@@ -54,6 +56,8 @@ def sections(data: dict) -> list[Section]:
     count = last = 0
     for para in read_paragraphs(data):
         text, page = para.text.strip(), int(para.page)
+        if text[0].islower() or not _ENDS.search(text):
+            raise ValueError(f"{WORK}: a paragraph cut short on p. {page}: {text[:60]!r}")
         chapter = _CHAPTER.match(text)
         if out and (chapter or text == PROLOGUE):
             out[-1].end = min(last, page)
@@ -79,6 +83,9 @@ def sections(data: dict) -> list[Section]:
         raise ValueError(f"{WORK}: {count} paragraphs, not {PARAGRAPHS}")
     if empty := [s.label for s in out if len(s.paragraphs) <= (s.key != "prologue")]:
         raise ValueError(f"{WORK}: no text under {empty}")
+    numbers = [int(m[1]) for p in out[4].paragraphs if (m := re.match(r"(\d+)\. ", p))]
+    if numbers != list(range(2, INSTRUMENTS + 1)):
+        raise ValueError(f"{WORK}: the instruments of Chapter 4 are out of order: {numbers}")
     return out
 
 
