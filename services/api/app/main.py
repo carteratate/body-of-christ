@@ -21,6 +21,7 @@ from app.rag.api_keys import close_api_keys, init_api_keys, is_ready as hyde_is_
 from app.rag.steps.embed import close_embed, init_embed, is_ready as embed_is_ready
 from app.rag.steps.hyde_luna import close as close_hyde_luna, init as init_hyde_luna
 from app.rag.steps.hyde_luna import is_ready as hyde_luna_is_ready
+from app.rag.steps import named_passages
 from app.rag.steps.rerank_haiku import close_rerank, init_rerank
 from app.rag.steps.rerank_cohere import close_cohere, init_cohere, is_ready as cohere_is_ready
 from app.rag.steps.llm_rerank.openai_provider import close as close_luna, init as init_luna
@@ -165,9 +166,12 @@ async def lifespan(app: FastAPI):
         logger.warning(message)
     keepalive_task = asyncio.create_task(_db_keepalive())
     guest_cleanup_task = asyncio.create_task(_guest_retention_cleanup())
+    # Not part of readiness: a search without the table runs without named passages.
+    named_passages_task = asyncio.create_task(named_passages.keep_loaded())
     yield
     keepalive_task.cancel()
     guest_cleanup_task.cancel()
+    named_passages_task.cancel()
     # Guest SSE connections may already be gone while their explanation and
     # transfer persistence continues. Drain those producers before closing the
     # model and database clients they own.

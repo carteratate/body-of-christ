@@ -31,12 +31,13 @@ from app.rag.steps.types import PipelineResult
 logger = logging.getLogger(__name__)
 
 # Two-call ranking (Experiment 011, Dec 2026): Luna rates, then Terra picks and orders the
-# list. A search that still sends a quota skips the second call. Underneath it is
+# list. Passages Terra names join what Luna rates (Experiment 017). A search that still
+# sends a quota skips both. Underneath it is
 # hyde_cohere_luna with the issue #235 seat rule (10-25 Cohere candidates per
 # collection reach the listwise call instead of quota+3 under a 40-seat cap) and the
 # issue #233 keyword match (passages holding at least half the question's terms,
 # instead of all of them, which matched nothing for most questions).
-_PRODUCTION_PIPELINE = "hyde_cohere_luna_seats10t80_ftsminmatch_arranged"
+_PRODUCTION_PIPELINE = "hyde_cohere_luna_seats10t80_ftsminmatch_named_arranged"
 _PIPELINE_HEARTBEAT_SECONDS = 10.0
 _PERSIST_TIMEOUT_SECONDS = 10.0
 
@@ -72,6 +73,9 @@ def _models_used(config: PipelineConfig, site_chooses: bool = False) -> dict:
         models["rerank_reasoning_effort"] = config.two_calls.rating_effort
         models["arrange"] = config.two_calls.model
         models["arrange_reasoning_effort"] = config.two_calls.effort
+        if config.naming is not None:
+            models["named_passages"] = config.naming.model
+            models["named_passages_reasoning_effort"] = config.naming.effort
     return models
 
 

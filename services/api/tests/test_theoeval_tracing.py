@@ -262,7 +262,7 @@ async def test_attached_context_names_its_card():
 def test_control_is_production_and_111_is_the_control():
     # The arms always send a quota, for which production makes no second ranking call.
     assert FASTLANE_CONTROL == dataclasses.replace(
-        PIPELINES[_PRODUCTION_PIPELINE], name=FASTLANE_CONTROL.name, two_calls=None)
+        PIPELINES[_PRODUCTION_PIPELINE], name=FASTLANE_CONTROL.name, two_calls=None, naming=None)
     assert dataclasses.replace(FASTLANE_ARMS["111"], name=FASTLANE_CONTROL.name) == (
         FASTLANE_CONTROL)
     assert fastlane_arm("control") is FASTLANE_CONTROL
