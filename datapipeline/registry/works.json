@@ -7404,6 +7404,48 @@
   "card_translator": "Translated by C. W. Mitchell, A. A. Bevan and F. C. Burkitt (1921)"
  },
  {
+  "work_id": "church-fathers/didascaliaaposto0000unse-didascalia-apostolorum",
+  "document_id": "38cd18f0-6b70-5bfe-a820-7f295f3f697b",
+  "collection": "church-fathers",
+  "source_key": "church-fathers/didascaliaaposto0000unse/didascalia-apostolorum",
+  "title": "Didascalia Apostolorum",
+  "author": "Anonymous",
+  "frozen_on": "2026-12-27",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": "Anonymous",
+   "certainty": "anonymous",
+   "clavis": null,
+   "basis": "Quasten, Patrología I (BAC), pp. 453-455; docs/2026-09-28-corpus-cleanup-plan.md, Labels for works that stay (the Didache)",
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "manual",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": null,
+  "date_display": "early 3rd century",
+  "translation": "",
+  "source_credit": "Translated by R. Hugh Connolly (1929)",
+  "attribution_note": "Written in the name of the twelve apostles by an unknown bishop, probably in northern Syria, and known whole only in Syriac; the Greek is lost.",
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by R. Hugh Connolly (1929)"
+ },
+ {
   "work_id": "church-fathers/dionysius-works/i.ii",
   "document_id": "51395eb3-7e46-5c74-8b1c-9f6b63720aa9",
   "collection": "church-fathers",
