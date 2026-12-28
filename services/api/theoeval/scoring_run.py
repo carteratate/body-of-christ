@@ -41,7 +41,7 @@ from typing import Any
 from theoeval.artifacts import latest_attempts
 from theoeval.bootstrap import BOOTSTRAP_ITERATIONS, paired_bootstrap
 from theoeval.hashing import passage_subject_hash
-from theoeval.records import Attempt, Case, Judgment, Manifest, Passage, Score, StageEvent
+from theoeval.records import CUTS, Attempt, Case, Judgment, Manifest, Passage, Score, StageEvent
 from theoeval.scoring import Components, IncompleteJudgments, Profile, score_open
 
 COMPONENTS = ("R", "Y", "P", "C", "H", "ndcg3", "ndcg5")
@@ -50,28 +50,24 @@ COMPONENTS = ("R", "Y", "P", "C", "H", "ndcg3", "ndcg5")
 POOL_JUDGED = "pool_judged"
 
 
-def displayed_grades(judgments: Iterable[Judgment]) -> dict[tuple[str, str], tuple[int, list[str]]]:
-    """(case_id, displayed subject hash) -> (median-low grade, contributing judgment ids), from
-    valid displayed-context judgments: the grade of a passage as shown with its context."""
+def _median_grades(judgments: Iterable[Judgment], variant: str, key: str) -> dict[tuple[str, str], tuple[int, list[str]]]:
     draws: dict[tuple[str, str], list[Judgment]] = defaultdict(list)
     for j in judgments:
-        if j.task == "passage" and j.status == "valid" and j.context_variant == "displayed" and j.grade is not None:
-            draws[(j.case_id, j.subject_hash)].append(j)
+        if j.task == "passage" and j.status == "valid" and j.context_variant == variant:
+            draws[(j.case_id, getattr(j, key))].append(j)
     return {k: (median_low([j.grade for j in js if j.grade is not None]), [j.judgment_id for j in js])
             for k, js in draws.items()}
 
 
+def displayed_grades(judgments: Iterable[Judgment]) -> dict[tuple[str, str], tuple[int, list[str]]]:
+    """(case_id, displayed subject hash) -> (median-low grade, contributing judgment ids), from
+    valid displayed-context judgments: the grade of a passage as shown with its context."""
+    return _median_grades(judgments, "displayed", "subject_hash")
+
+
 def passage_grades(judgments: Iterable[Judgment]) -> dict[tuple[str, str], tuple[int, list[str]]]:
     """(case_id, passage_id) -> (median-low grade, contributing judgment ids)."""
-    draws: dict[tuple[str, str], list[Judgment]] = defaultdict(list)
-    for j in judgments:
-        if j.task == "passage" and j.status == "valid" and j.context_variant == "raw" and j.passage_id:
-            draws[(j.case_id, j.passage_id)].append(j)
-    out = {}
-    for key, js in draws.items():
-        grades = [j.grade for j in js if j.grade is not None]
-        out[key] = (median_low(grades), [j.judgment_id for j in js])
-    return out
+    return _median_grades(judgments, "raw", "passage_id")
 
 
 @dataclass(frozen=True)
@@ -96,7 +92,7 @@ class FrozenPool:
 
     @staticmethod
     def key(p: Passage) -> str:
-        return "sub:" + raw_subject(p)
+        return "sub:" + passage_subject_hash(p)
 
     def inputs(self, passages: Mapping[str, Passage], events: Iterable[StageEvent]) -> tuple[
             dict[str, list[str]], dict[tuple[str, str], tuple[int, list[str]]]]:
@@ -133,11 +129,6 @@ class FrozenPool:
         return dict(pools), grades
 
 
-def raw_subject(p: Passage) -> str:
-    """A passage's subject hash without attached context: a pool entry's key."""
-    return passage_subject_hash(p.model_copy(update={"context_sha256": None}))
-
-
 def set_grades(judgments: Iterable[Judgment]) -> dict[str, tuple[int, int, list[str]]]:
     """displayed set hash -> (complementarity, holistic, contributing judgment ids)."""
     draws: dict[str, list[Judgment]] = defaultdict(list)
@@ -158,9 +149,6 @@ def displayed(events: Iterable[StageEvent], attempt_id: str) -> list[str]:
     """Passage ids the attempt displayed, in display order."""
     shown = [e for e in events if e.attempt_id == attempt_id and e.stage == "display" and e.decision in ("kept", "added")]
     return [e.passage_id for e in sorted(shown, key=lambda e: e.output_rank or 0)]
-
-
-CUTS = frozenset({"dropped", "merged", "not_selected"})
 
 
 def lost_at(events: Iterable[StageEvent], attempt_id: str) -> dict[str, StageEvent]:

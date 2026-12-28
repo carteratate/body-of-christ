@@ -1,6 +1,6 @@
 "use client";
 
-import { COLLECTIONS, hexToRgb } from "@/lib/collections";
+import { COLLECTIONS, collectionPillStyle } from "@/lib/collections";
 
 interface ResultFilterBarProps {
   submittedCollections: string[];
@@ -22,24 +22,13 @@ export function ResultFilterBar({
       </span>
       {ordered.map((col) => {
         const isVisible = visibleCollections.includes(col.key);
-        const rgb = hexToRgb(col.hex);
-        const activeStyle = {
-          background: `rgba(${rgb},0.40)`,
-          border: `1px solid rgba(${rgb},0.7)`,
-          color: col.hex,
-        };
-        const inactiveStyle = {
-          background: `rgba(${rgb},0.08)`,
-          border: `1px solid rgba(${rgb},0.15)`,
-          color: `rgba(${rgb},0.65)`,
-        };
         return (
           <button
             key={col.key}
             onClick={() => onToggleVisible(col.key)}
             aria-pressed={isVisible}
             className="rounded-full px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
-            style={isVisible ? activeStyle : inactiveStyle}
+            style={collectionPillStyle(col, isVisible)}
           >
             {col.label}
           </button>

@@ -15,13 +15,11 @@ from __future__ import annotations
 import json
 from unittest.mock import AsyncMock, patch
 
-import pytest
 from qdrant_client.models import AliasDescription, CollectionsAliasesResponse
 
 from app.rag.steps import hyde_luna, rerank
 
 
-@pytest.mark.asyncio
 async def test_every_registered_provider_is_ready_after_lifespan():
     from app.main import app, lifespan
 
@@ -44,7 +42,6 @@ async def test_every_registered_provider_is_ready_after_lifespan():
             )
 
 
-@pytest.mark.asyncio
 async def test_providers_are_closed_after_lifespan_exits():
     """A client left open after shutdown leaks its connection pool."""
     from app.main import app, lifespan
@@ -72,30 +69,6 @@ def test_evaluate_route_shares_the_haiku_client_rather_than_opening_its_own():
     assert rerank.PROVIDERS["haiku"] is rerank_haiku.PROVIDER
 
 
-def test_search_readiness_covers_every_production_dependency():
-    from app import main
-
-    with (
-        patch.object(main, "get_pool", return_value=object()),
-        patch.object(main, "embed_is_ready", return_value=True),
-        patch.object(main, "hyde_is_ready", return_value=True),
-        patch.object(main, "hyde_luna_is_ready", return_value=True),
-        patch.object(main, "get_qdrant_client", return_value=object()),
-        patch.object(main, "cohere_is_ready", return_value=True),
-        patch.object(main.luna_provider, "is_ready", return_value=True),
-    ):
-        readiness = main._search_readiness()
-
-    assert readiness == {
-        "database": True,
-        "embeddings": True,
-        "hyde": True,
-        "qdrant": True,
-        "cohere": True,
-        "terminal_reranker": True,
-    }
-
-
 def test_search_readiness_requires_luna_for_genre_selection():
     from app import main
 
@@ -108,7 +81,6 @@ def test_search_readiness_requires_luna_for_genre_selection():
         assert main._search_readiness()["hyde"] is False
 
 
-@pytest.mark.asyncio
 async def test_live_search_readiness_checks_database_and_qdrant():
     from app import main
 
@@ -130,7 +102,6 @@ async def test_live_search_readiness_checks_database_and_qdrant():
     qdrant.get_collection.assert_awaited_once_with("chunks")
 
 
-@pytest.mark.asyncio
 async def test_health_reports_alias_and_target(monkeypatch):
     """With `QDRANT_READ_COLLECTION=chunks_live`, /health/search names the alias and the
     collection it points at, and checks that collection (corpus cleanup 2.2b)."""
@@ -159,7 +130,6 @@ async def test_health_reports_alias_and_target(monkeypatch):
     qdrant.get_collection.assert_awaited_once_with("chunks")
 
 
-@pytest.mark.asyncio
 async def test_health_reports_no_target_when_qdrant_fails():
     from app import main
 

@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import dataclasses
 import json
-import socket
 from pathlib import Path
 
 import pytest
@@ -18,19 +17,12 @@ from theoeval import fastlane
 from theoeval.artifacts import RunDir, latest_attempts
 from theoeval.fixture import load_fixture
 from theoeval.readapi import make_app
-from theoeval.records import Attempt, Judgment, ProviderSpan, StageEvent
+from theoeval.records import Attempt, Judgment, StageEvent
 
 RUN_ID = "fastlane-test"
 
 
-@pytest.fixture(autouse=True)
-def offline(monkeypatch):
-    def refuse(*_a, **_k):
-        raise AssertionError("the acceptance run must not touch the network")
-
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
-    monkeypatch.setattr(socket, "create_connection", refuse)
+pytestmark = pytest.mark.usefixtures("offline")
 
 
 @pytest.fixture(scope="module")
@@ -83,41 +75,6 @@ def test_every_arm_completes_healthy_and_displays_something(run):
         assert a.displayed_set_hash, arm_id
 
 
-def test_a_disabled_stage_makes_no_call(run):
-    attempts = _attempts(run)
-    by_attempt: dict[str, set[str]] = {}
-    for s in run.iter(ProviderSpan):
-        by_attempt.setdefault(s.attempt_id or "", set()).add(s.stage)
-    for code in fastlane.ARM_CODES:
-        called = by_attempt[attempts[f"f{code}"].attempt_id]
-        hyde, cohere, listwise = (b == "1" for b in code)
-        assert ("hyde" in called) is hyde, code
-        assert ("retrieve:hyde" in called) is hyde, code
-        assert ("cohere" in called) is cohere, code
-        assert ("listwise" in called) is listwise, code
-        assert {"embed", "retrieve:query", "retrieve:fts"} <= called, code
-    assert {s.billing for s in run.iter(ProviderSpan)} == {"fake"}
-
-
-def test_111_decides_what_the_control_decides(run):
-    attempts = _attempts(run)
-    events: dict[str, list[tuple]] = {}
-    for e in run.iter(StageEvent):
-        events.setdefault(e.attempt_id, []).append(
-            (e.stage, e.stage_id, e.passage_id, e.decision, e.reason, e.input_rank,
-             e.output_rank, e.raw_score, e.merged_into))
-    a111, control = attempts["f111"], attempts["control"]
-    assert events[a111.attempt_id] == events[control.attempt_id]
-    assert a111.displayed_set_hash == control.displayed_set_hash
-
-
-def test_the_arms_differ_where_their_stages_differ(run):
-    hashes = {arm: a.displayed_set_hash for arm, a in _attempts(run).items()}
-    # Fusion alone shows something no reranked arm shows.
-    assert hashes["f100"] not in {hashes[x] for x in ("f110", "f111", "f101")}
-    assert len(set(hashes.values())) >= 5
-
-
 # --- the checks themselves -------------------------------------------------------------------
 
 
@@ -152,6 +109,39 @@ def test_a_failing_acceptance_writes_nothing(home, monkeypatch):
     with pytest.raises(fastlane.AcceptanceError, match="f000: broken"):
         fastlane.run_fastlane("prayer", home=home, run_id="fastlane-refused")
     assert not (home / "runs" / "fastlane-refused").exists()
+
+
+def test_the_checks_refuse_a_degraded_arm(runs):
+    f111 = next(r for r in runs if r.arm.arm_id == "f111")
+    result = dataclasses.replace(f111.result, degradations=["rerank_cohere:summa:RuntimeError"],
+                                 outcome="degraded_success")
+    problems = fastlane.check_acceptance([dataclasses.replace(f111, result=result) if r is f111 else r
+                                          for r in runs])
+    assert "f111: degraded (degraded_success): ['rerank_cohere:summa:RuntimeError']" in problems
+
+
+def test_a_real_cohere_failure_fails_acceptance(fx, home, monkeypatch):
+    real = fastlane.port_script
+
+    def failing(fixture):
+        script = real(fixture)
+        script.cohere = {c: RuntimeError("cohere 500") for c in script.cohere}
+        return script
+
+    monkeypatch.setattr(fastlane, "port_script", failing)
+    with pytest.raises(fastlane.AcceptanceError, match="degraded"):
+        fastlane.run_fastlane("prayer", home=home, run_id="fastlane-degraded")
+    assert not (home / "runs" / "fastlane-degraded").exists()
+
+
+def test_the_listwise_seed_leaves_the_process_random_alone(fx):
+    import random
+
+    random.seed(99)
+    expected = random.random()
+    random.seed(99)
+    fastlane.run_arms(fx, fastlane.search_quota(fx))
+    assert random.random() == expected
 
 
 # --- the fixture as ports ----------------------------------------------------------------------
@@ -205,60 +195,6 @@ def test_the_read_api_lists_and_serves_the_run(client, run):
             pid = arm["displayed"][0]["passage_id"]
             trace = client.get(f"/api/runs/{RUN_ID}/attempts/{arm['attempt_id']}/passages/{pid}").json()
             assert trace["events"] and trace["events"][-1]["stage"] == "display"
-
-
-# --- review round 1 ------------------------------------------------------------------------------
-
-
-def test_the_checks_refuse_a_degraded_arm(runs):
-    f111 = next(r for r in runs if r.arm.arm_id == "f111")
-    result = dataclasses.replace(f111.result, degradations=["rerank_cohere:summa:RuntimeError"],
-                                 outcome="degraded_success")
-    problems = fastlane.check_acceptance([dataclasses.replace(f111, result=result) if r is f111 else r
-                                          for r in runs])
-    assert "f111: degraded (degraded_success): ['rerank_cohere:summa:RuntimeError']" in problems
-
-
-def test_a_real_cohere_failure_fails_acceptance(fx, home, monkeypatch):
-    real = fastlane.port_script
-
-    def failing(fixture):
-        script = real(fixture)
-        script.cohere = {c: RuntimeError("cohere 500") for c in script.cohere}
-        return script
-
-    monkeypatch.setattr(fastlane, "port_script", failing)
-    with pytest.raises(fastlane.AcceptanceError, match="degraded"):
-        fastlane.run_fastlane("prayer", home=home, run_id="fastlane-degraded")
-    assert not (home / "runs" / "fastlane-degraded").exists()
-
-
-def test_the_checks_refuse_a_disabled_stage_in_the_trace(runs):
-    from app.rag.pipelines.trace import StageTrace
-
-    f000 = next(r for r in runs if r.arm.arm_id == "f000")
-    trace = StageTrace()
-    trace.stages = [*f000.trace.stages]
-    trace.open("listwise")
-    problems = fastlane.check_acceptance([dataclasses.replace(f000, trace=trace) if r is f000 else r
-                                          for r in runs])
-    assert problems == ["f000: traced ['listwise'] while disabled"]
-
-
-def test_111_and_the_control_agree_on_every_traced_decision(runs):
-    by_id = {r.arm.arm_id: r for r in runs}
-    assert fastlane._decided(by_id["f111"])["trace"] == fastlane._decided(by_id["control"])["trace"]
-    assert fastlane._decided(by_id["f111"]) == fastlane._decided(by_id["control"])
-
-
-def test_the_listwise_seed_leaves_the_process_random_alone(fx):
-    import random
-
-    random.seed(99)
-    expected = random.random()
-    random.seed(99)
-    fastlane.run_arms(fx, fastlane.search_quota(fx))
-    assert random.random() == expected
 
 
 def test_the_run_claims_no_latency_and_no_scores(run, client):

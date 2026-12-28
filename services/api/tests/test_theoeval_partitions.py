@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-import importlib.util
 from pathlib import Path
 
 import pytest
 
+from tests.helpers import load_script
 from theoeval.suites import partitions
 from theoeval.suites.partitions import HoldoutRefused, families, leaking_families, refuse_holdout
 from theoeval.suites.suite import load_cases, load_suite
@@ -75,10 +75,7 @@ def test_the_live_runner_refuses_holdout_too():
 
 
 def test_the_legacy_runner_defaults_to_development_questions():
-    spec = importlib.util.spec_from_file_location("run_eval_suite_part", API / "scripts/run_eval_suite.py")
-    assert spec and spec.loader
-    runner = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(runner)
+    runner = load_script(API / "scripts/run_eval_suite.py", "run_eval_suite_part")
     default = runner.question_indexes(None)
     assert len(default) == 60 and 1 not in default
     assert len(runner.question_indexes(None, holdout=True)) == 80

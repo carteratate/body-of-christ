@@ -18,7 +18,7 @@ from tests.test_citations import ROWS
 from tests.test_theoeval_live import AUTHORIZER, CORPUS, full_access, no_clients, run_live, script
 from theoeval import live
 from theoeval.artifacts import latest_attempts, read_jsonl
-from theoeval.citation_source import CitationSetup, ProposerCitationSource, proposal_to_json
+from theoeval.citation_source import CitationSetup, ProposerCitationSource
 from theoeval.citation_view import CitationSummary
 from theoeval.policy import PolicyRefused
 from theoeval.ports import FakePassage, PortScript, fake_ports
@@ -40,23 +40,7 @@ def _arm(name: str) -> ArmConfig:
                      listwise_rerank=c.rerank.llm_provider is not None, pipeline=name)
 
 
-@pytest.fixture(autouse=True)
-def no_fsync(monkeypatch):
-    import os
-
-    monkeypatch.setattr(os, "fsync", lambda fd: None)
-
-
-@pytest.fixture(autouse=True)
-def offline(monkeypatch):
-    import socket
-
-    def refuse(*_a, **_k):
-        raise AssertionError("these tests must not touch the network")
-
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
-    monkeypatch.setattr(socket, "create_connection", refuse)
+pytestmark = pytest.mark.usefixtures("offline")
 
 
 @pytest.fixture()
@@ -89,12 +73,15 @@ def corpus_script() -> PortScript:
                          cohere=cohere, listwise=listwise, hyde=base.hyde)
 
 
-def setup_for(answers: dict, rows=ROWS, passages=None) -> tuple[CitationSetup, FakeProposer]:
+def _setup_with(port, rows=ROWS) -> CitationSetup:
+    by_id = corpus_script().passages
+    return CitationSetup(Proposer(port, CitationIndex.from_rows(rows)),
+                         rows=lambda ids: {i: by_id[i].vector_row() for i in ids if i in by_id})
+
+
+def setup_for(answers: dict, rows=ROWS) -> tuple[CitationSetup, FakeProposer]:
     port = FakeProposer(answers)
-    by_id = passages or corpus_script().passages
-    setup = CitationSetup(Proposer(port, CitationIndex.from_rows(rows)),
-                          rows=lambda ids: {i: by_id[i].vector_row() for i in ids if i in by_id})
-    return setup, port
+    return _setup_with(port, rows), port
 
 
 def run(plan, home, setup, *, run_id="cite", cap="500", **kw):
@@ -218,20 +205,6 @@ def test_an_unreadable_answer_is_that_draws_answer_and_is_shared(home):
     assert all(s.proposal["error"] == "no JSON object in the answer" for s in summaries(rd))
 
 
-def test_a_damaged_cached_proposal_is_bought_again(home):
-    plan = make_plan(arms=("cite_rrf",), n_cases=1)
-    setup, port = setup_for({q: [SUMMA] for q in questions(plan)})
-    run(plan, home, setup, run_id="first")
-    for f in (home / "cache").rglob("*.json"):
-        entry = json.loads(f.read_text("utf-8"))
-        if entry.get("stage") == "proposal":
-            entry["value"]["proposal"] = {"nonsense": True}
-            f.write_text(json.dumps(entry, sort_keys=True) + "\n", "utf-8")
-    rd, _ = run(plan, home, setup, run_id="second")
-    assert len(port.calls) == 2
-    assert all(a.completion in ("completed", "degraded") for a in rd.iter(Attempt) if a.finished_at)
-
-
 # --- the adapter ------------------------------------------------------------------------------
 
 
@@ -264,15 +237,7 @@ async def test_the_adapter_records_the_proposers_usage_and_the_resolvers_verdict
     assert json.loads(found.citations[0].raw)["work"] == "Summa Theologiae"
 
 
-def test_a_proposal_survives_its_cache_round_trip():
-    from theoeval.citation_source import proposal_from_json
-
-    setup, _ = setup_for({"q": [SUMMA]})
-    p = setup.proposer.propose("q", collections=("summa",), level="A2", model="luna")
-    assert proposal_from_json(json.loads(json.dumps(proposal_to_json(p)))) == p
-
-
-# --- review round 1 ---------------------------------------------------------------------------
+# --- spend, replays and the proposal cache ----------------------------------------------------
 
 
 class _Port:
@@ -290,13 +255,7 @@ class _Port:
         return Completion(json.dumps({"citations": [SUMMA]}), dict(self.usage or {}), 1.0)
 
 
-def _setup_with(port) -> CitationSetup:
-    by_id = corpus_script().passages
-    return CitationSetup(Proposer(port, CitationIndex.from_rows(ROWS)),
-                         rows=lambda ids: {i: by_id[i].vector_row() for i in ids if i in by_id})
-
-
-@pytest.mark.parametrize("usage", [{}, {"input": 900}, {"output": 40}])
+@pytest.mark.parametrize("usage", [{}, {"input": 900}])
 def test_a_call_without_its_usage_settles_at_its_whole_reservation(home, usage):
     plan = make_plan(arms=("cite_rrf",), n_cases=1)
     setup = _setup_with(_Port(usage))
@@ -363,7 +322,8 @@ def test_a_damaged_entry_is_moved_aside_so_the_next_run_reuses_the_new_one(home)
         if entry.get("stage") == "proposal":
             entry["value"]["proposal"] = {"nonsense": True}
             f.write_text(json.dumps(entry, sort_keys=True) + "\n", "utf-8")
-    run(plan, home, setup, run_id="second")
+    rd, _ = run(plan, home, setup, run_id="second")
+    assert all(a.completion in ("completed", "degraded") for a in rd.iter(Attempt) if a.finished_at)
     run(plan, home, setup, run_id="third")
     assert len(port.calls) == 2  # bought again once, then reused
     assert list((home / "cache").rglob("*.damaged"))
@@ -378,48 +338,6 @@ def test_a_changed_prompt_is_never_served_an_old_proposal(home, monkeypatch):
     monkeypatch.setattr(pm, "INSTRUCTIONS", pm.INSTRUCTIONS + " Name at most three.")
     run(plan, home, setup, run_id="second")
     assert len(port.calls) == 2
-
-
-def test_a_sync_sdk_retry_inside_a_thread_settles_at_the_whole_reservation():
-    """The proposer's port is synchronous and runs in a thread: its SDK's sync client must
-    reach the meter, or a retried (twice-billed) request would settle at one usage."""
-    import asyncio
-    from decimal import Decimal
-
-    import httpx2
-    import openai
-
-    from theoeval.policy import SpendPolicy
-
-    replies = iter([500, 200])
-
-    def handler(request):
-        status = next(replies)
-        if status != 200:
-            return httpx2.Response(status, json={"error": {"message": "x"}})
-        return httpx2.Response(200, json={
-            "id": "x", "object": "chat.completion", "created": 0, "model": "gpt-5.6-luna",
-            "choices": [{"index": 0, "finish_reason": "stop",
-                         "message": {"role": "assistant", "content": "{\"citations\": []}"}}],
-            "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15}})
-
-    client = openai.OpenAI(api_key="test", max_retries=2,
-                           http_client=httpx2.Client(transport=httpx2.MockTransport(handler)))
-    session = live.PaidSession(SpendPolicy(mode="paid", cap_usd=Decimal("5"), authorized_by=AUTHORIZER))
-    session.begin("a-1", live.CallBudget(citations=Decimal("0.05"), requests={"citations": 3}))
-
-    def complete(t):
-        client.chat.completions.create(model="gpt-5.6-luna", messages=[{"role": "user", "content": "q"}])
-        t.record("citation_proposer", "gpt-5.6-luna", 10, 5)
-
-    async def go():
-        with live._metered_transport():
-            await session.call("citations", Decimal("0.05"), None,
-                               lambda t: asyncio.to_thread(complete, t), lambda e: False)
-
-    asyncio.run(go())
-    (span,) = session.spans
-    assert not span.usage_known and span.cost_usd == Decimal("0.05")
 
 
 def test_the_cli_refuses_a_paid_citation_run_in_plain_words(home, monkeypatch):

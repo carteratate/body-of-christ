@@ -129,7 +129,7 @@ async def clear_staged_collections(conn: asyncpg.Connection, collections: list[s
 
 def document_row(doc: Document) -> tuple:
     return (doc.id, doc.collection, doc.title, doc.translation or "", doc.author, doc.year,
-            _json(doc.metadata or None), reader_access.access_for_document(doc), doc.genre,
+            _json(doc.metadata or None), reader_access.access_for(doc.id), doc.genre,
             doc.issuer, doc.issuer_label, doc.date_display, doc.certainty,
             doc.attribution_note, doc.notes, doc.source_credit, doc.clavis_ref,
             doc.superseded_by, doc.superseded_note, doc.form)

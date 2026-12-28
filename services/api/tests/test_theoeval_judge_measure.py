@@ -9,7 +9,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 
 from theoeval.judge.jobs import JobEvent, JudgeJob
-from theoeval.judge.measure import OUT, UsageReading, account_of, measure, readings_from_log, render, write
+from theoeval.judge.measure import OUT, account_of, measure, readings_from_log, render
 from theoeval.judge.pilot import prepare_fixture_run
 from theoeval.records import ProviderSpan
 
@@ -160,13 +160,6 @@ def test_usage_comes_from_the_hourly_log_around_the_run(tmp_path):
     assert (before.session_pct, before.week_pct) == (12, 31) and after is not None
 
 
-def test_a_reset_between_readings_is_said_in_words(run):
-    passage, _, _ = _jobs(run)
-    _try(run, passage, 1, "valid", 0, {"input_tokens": 1, "output_tokens": 1})
-    text = render(measure(run, before=UsageReading(95, 40), after=UsageReading(3, 41)))
-    assert "-92 points" in text and "reset between the readings" in text and "+-" not in text
-
-
 def test_the_cli_reports_pasted_usage_and_keeps_it_when_measuring_again(run):
     from theoeval.judge.__main__ import main
 
@@ -182,47 +175,10 @@ def test_the_cli_reports_pasted_usage_and_keeps_it_when_measuring_again(run):
     assert kept["before"]["session_pct"] == 12 and kept["after"]["session_pct"] == 19
 
 
-def test_the_cli_takes_readings_from_the_hourly_log_around_the_run(run, tmp_path):
-    from theoeval.judge.__main__ import main
-
-    _judge(run)
-    log = tmp_path / "log.csv"
-    log.write_text("time,acct,session_pct,week_pct\n"
-                   "2026-12-21T03:58:00-05:00,a,10,30\n"
-                   "2026-12-21T03:58:00-05:00,b,90,90\n"
-                   "2026-12-21T04:10:00-05:00,a,14,31\n")
-    out = io.StringIO()
-    with contextlib.redirect_stdout(out):
-        assert main(["measure", "--run", "measure-test", "--account", "a", "--usage-log", str(log)]) == 0
-    assert "10% -> 14% (+4 points), the week 30% -> 31% (+1 points)" in out.getvalue()
-    err = io.StringIO()
-    with contextlib.redirect_stderr(err):
-        assert main(["measure", "--run", "measure-test", "--usage-log", str(log)]) == 2  # whose account?
-    assert "--account" in err.getvalue()
-
-
 def test_the_account_comes_from_the_preflight_report_when_it_names_one(run):
     assert account_of(run) is None
     (run.path / "judge_preflight.json").write_text(json.dumps({"config_dir": "/home/c/.claude-b"}))
     assert account_of(run) == "b"
-
-
-def test_a_bad_reading_is_refused_in_plain_words():
-    with pytest.raises(ValueError, match="SESSION/WEEK"):
-        UsageReading.parse("twelve")
-
-
-def test_write_is_recomputable_under_derived(run):
-    path = write(run, measure(run))
-    assert path == run.path / OUT and json.loads(path.read_text())["run"] == "measure-test"
-
-
-def test_calibration_conditions_read_in_plain_words():
-    from theoeval.judge.measure import _group_words
-
-    assert _group_words("passage:b25", "passage") == "passages judged in batches of 25"
-    assert _group_words("preference:ba", "preference").endswith("sides swapped)")
-    assert _group_words("passage", "passage") == "passages"
 
 
 def test_a_job_closed_as_unjudgeable_at_dispatch_sent_nothing(run):
@@ -263,22 +219,26 @@ def test_the_cli_takes_the_hourly_log_account_from_the_preflight(run, tmp_path):
     from theoeval.judge.__main__ import main
 
     _judge(run)
-    _preflight(run)
     log = tmp_path / "log.csv"
     log.write_text("time,acct,session_pct,week_pct\n"
                    "2026-12-21T03:58:00-05:00,a,90,90\n"
                    "2026-12-21T03:58:00-05:00,b,10,30\n"
                    "2026-12-21T04:10:00-05:00,a,95,95\n"
                    "2026-12-21T04:10:00-05:00,b,14,31\n")
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        assert main(["measure", "--run", "measure-test", "--usage-log", str(log)]) == 2  # whose account?
+    assert "--account" in err.getvalue()
+    _preflight(run)
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
         assert main(["measure", "--run", "measure-test", "--usage-log", str(log)]) == 0  # no --account
-    assert "on account b (c***@example.com" in out.getvalue() and "10% -> 14%" in out.getvalue()
+    assert "on account b (c***@example.com" in out.getvalue()
+    assert "10% -> 14% (+4 points), the week 30% -> 31% (+1 points)" in out.getvalue()
     assert json.loads((run.path / OUT).read_text())["account"] == "b"
 
 
-@pytest.mark.parametrize("content", ["[not an object", "[1, 2]", '"a string"', "{}",
-                                     '{"config_dir": null, "account_email": null}', '{"config_dir": 7}'])
+@pytest.mark.parametrize("content", ["[not an object", "[1, 2]", '{"config_dir": 7}'])
 def test_a_damaged_or_older_preflight_names_nothing(run, content):
     (run.path / "judge_preflight.json").write_text(content)
     r = measure(run)

@@ -8,8 +8,6 @@ import type {
   SearchExperienceSnapshot,
   SearchPhase,
   SearchRateLimit,
-  SearchRequest,
-  SearchTransportState,
 } from "./types";
 
 export interface SearchExperienceView {
@@ -17,8 +15,6 @@ export interface SearchExperienceView {
   readonly restored: RestoredPassagesSnapshot | null;
   readonly restoring: boolean;
   readonly failure: FailureSnapshot | null;
-  readonly request: SearchRequest | null;
-  readonly transport: SearchTransportState | null;
   readonly completionFailure: SearchCompletionFailure | null;
   readonly loading: boolean;
   readonly passages: readonly Passage[];
@@ -41,7 +37,6 @@ export interface SearchExperienceView {
   readonly retrievalStarted: boolean;
   readonly filterBarActive: boolean;
   readonly submittedCollections: readonly string[];
-  readonly submittedTranslation: string;
   readonly submittedQuota: number | null;
   readonly rateLimit: SearchRateLimit | null;
 }
@@ -67,8 +62,6 @@ export function searchExperienceView(snapshot: SearchExperienceSnapshot): Search
     restored,
     restoring,
     failure,
-    request,
-    transport,
     completionFailure,
     loading: restoring || active?.presentation.status === "animating",
     passages: active?.passages ?? restored?.passages ?? [],
@@ -107,7 +100,6 @@ export function searchExperienceView(snapshot: SearchExperienceSnapshot): Search
     retrievalStarted: transport !== null && transport.status !== "preparing",
     filterBarActive: active?.presentation.filtersReady ?? false,
     submittedCollections: request?.collections ?? [],
-    submittedTranslation: request?.translation ?? "",
     submittedQuota: request?.quota ?? null,
     rateLimit,
   };

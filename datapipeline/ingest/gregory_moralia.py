@@ -22,11 +22,12 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
+from identity import anchor as make_anchor  # noqa: E402
 from ingest.cyril_scans import _pieces  # noqa: E402
 from ingest.cyril_vol47 import read_paragraphs  # noqa: E402
-from ingest.pieces import piece_reference  # noqa: E402
+from ingest.pieces import piece_anchors, piece_reference  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.roman import from_roman, to_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -53,23 +54,6 @@ _FIRST_SECTION = re.compile(r"^1\.")
 _UNNUMBERED = {"book-6"}
 
 
-def _roman(s: str) -> int:
-    values = {"I": 1, "V": 5, "X": 10, "L": 50}
-    total = 0
-    for a, b in zip(s, s[1:] + " "):
-        total += -values[a] if b != " " and values[b] > values[a] else values[a]
-    return total
-
-
-def _numeral(n: int) -> str:
-    out = ""
-    for value, sym in ((50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"),
-                       (1, "I")):
-        while n >= value:
-            out, n = out + sym, n - value
-    return out
-
-
 def source_key() -> str:
     return f"{SOURCE}/{SCAN}/{SLUG}"
 
@@ -90,8 +74,8 @@ def sections(data: dict, work: str = WORK) -> list[tuple[str, str, list[str], li
             continue
         m = _ROMAN.match(text)
         if m:
-            n = _roman(m.group(1))
-            out.append((f"book-{n}", f"Book {_numeral(n)}", [], []))
+            n = from_roman(m.group(1))
+            out.append((f"book-{n}", f"Book {to_roman(n)}", [], []))
             skip_summary = True
             continue
         if not out:
@@ -133,13 +117,9 @@ def build_document() -> Document:
         for key, label, paras, pages in sections(data, work):
             chapter_key = make_anchor(SLUG, key)
             pieces = _pieces(paras, ())
-            seen: dict[int, int] = {}
-            for n, (first, body) in enumerate(pieces, 1):
+            anchors = piece_anchors(chapter_key, pieces)
+            for n, (anchor, (first, body)) in enumerate(zip(anchors, pieces), 1):
                 last = _last_paragraph(pieces, n, len(paras))
-                seen[first] = seen.get(first, 0) + 1
-                anchor = chapter_key if n == 1 else (
-                    f"{chapter_key}{PIECE_MARK}p{first + 1}"
-                    + (f"-{seen[first]}" if seen[first] > 1 else ""))
                 content = "\n\n".join(clean_text(q) for q in body.split("\n\n"))
                 passage = Passage(
                     content=content,
@@ -161,6 +141,3 @@ def build_document() -> Document:
 
 def build_documents() -> list[Document]:
     return [build_document()]
-
-
-__all__ = ["BOOKS", "VOLUMES", "build_document", "build_documents", "sections"]

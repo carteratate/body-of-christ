@@ -13,7 +13,6 @@ twice.
 """
 from __future__ import annotations
 
-import asyncio
 import hashlib
 import re
 from collections.abc import Callable
@@ -24,6 +23,7 @@ from qdrant_client.models import PointStruct
 
 import collection_keys
 from config import settings
+from embeddings import embed_texts
 from model import Document, Passage
 from registry import resolve_passage_id
 from writers.qdrant import retrieve, upsert_points
@@ -108,14 +108,9 @@ def build_point(doc: Document, p: Passage, vector: list[float], *,
             "reference": p.reference,
             "anchor": p.anchor,
             "chapter_label": p.chapter_label,
-            # Both are load-bearing and were missing here: `reconcile_qdrant_payloads`
-            # added them to 53,747 live points precisely because this writer omitted
-            # them, so re-ingesting a collection silently undid that.
-            #
-            # `fetch_positions` does backfill them from Postgres when a payload lacks
-            # them — but only on the healthy path. It is skipped when the pipeline
-            # degrades, and `unit_label` is what tells the reranker a Summa passage is an
-            # objection Aquinas refutes rather than his teaching.
+            # Search reads both from the payload when the pipeline degrades and skips
+            # `fetch_positions`' Postgres backfill, and `unit_label` is what tells the
+            # reranker a Summa passage is an objection Aquinas refutes, not his teaching.
             "chapter_key": p.chapter_key,
             "unit_label": p.unit_label,
             # Facts search filters on (D5), and the role (C-01).
@@ -131,20 +126,10 @@ def build_point(doc: Document, p: Passage, vector: list[float], *,
 
 
 async def _embed(client: openai.AsyncOpenAI, texts: list[str]) -> list[list[float]]:
-    for attempt in range(3):
-        try:
-            resp = await client.embeddings.create(
-                input=texts, model=settings.EMBEDDING_MODEL,
-                # Explicit: omitting it yields the model's native 3072, which the live
-                # collection cannot store and the API cannot query.
-                dimensions=settings.EMBEDDING_DIMS,
-            )
-            return [r.embedding for r in sorted(resp.data, key=lambda r: r.index)]
-        except openai.RateLimitError:
-            if attempt == 2:
-                raise
-            await asyncio.sleep(2 ** (attempt + 1))
-    raise RuntimeError("unreachable")
+    # Explicit dimensions: omitting them yields the model's native 3072, which the live
+    # collection cannot store and the API cannot query.
+    return await embed_texts(client, texts, model=settings.EMBEDDING_MODEL,
+                             dimensions=settings.EMBEDDING_DIMS)
 
 
 @dataclass

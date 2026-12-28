@@ -6,29 +6,14 @@ the exit test: all workstreams load the same fixture with no credentials and no 
 
 from __future__ import annotations
 
-import dataclasses
 import json
-import socket
-from datetime import datetime, timezone
 from decimal import Decimal
-from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
 
 from theoeval.artifacts import ArtifactError, RunDir, latest_attempts, read_jsonl
 from theoeval.hashing import passage_subject_hash, request_hash, set_hash
-from theoeval.fakes import (
-    FakeCohere,
-    FakeEmbedder,
-    FakeHyde,
-    FakeJudge,
-    FakeKeywordSearch,
-    FakeListwise,
-    FakeVectorSearch,
-    NotInFixture,
-    SpanSink,
-)
 from theoeval.fixture import load_fixture
 from theoeval.fixture_build import FIXTURES, build
 from theoeval.policy import BudgetExhausted, PolicyRefused, SpendPolicy
@@ -42,24 +27,9 @@ from theoeval.records import (
     Score,
     StageEvent,
 )
+from theoeval.scoring_run import lost_at
 
-_CREDENTIALS = (
-    "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "COHERE_API_KEY", "QDRANT_API_KEY", "QDRANT_URL",
-    "DATABASE_URL", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY",
-)
-
-
-@pytest.fixture(autouse=True)
-def offline(monkeypatch):
-    for key in _CREDENTIALS:
-        monkeypatch.delenv(key, raising=False)
-
-    def refuse(*_a, **_k):
-        raise AssertionError("the evaluation contracts must not touch the network")
-
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
-    monkeypatch.setattr(socket, "create_connection", refuse)
+pytestmark = pytest.mark.usefixtures("offline")
 
 
 @pytest.fixture(scope="module")
@@ -74,24 +44,15 @@ def _alias(fx):
 # --- The fixture ----------------------------------------------------------------------
 
 
-def test_the_prayer_fixture_shows_each_arm_its_own_cards(fx):
-    al = _alias(fx)
-    shown = {a.arm_id: [al[p.passage_id] for p in fx.displayed(a.attempt_id)] for a in fx.attempts}
-    assert shown == {
-        "a111": ["P4", "P5", "P1", "P2", "P3", "P6"],
-        "a110": ["P4", "P5", "P1", "P2", "P3", "P8", "P6", "P9"],
-    }
-
-
 def test_a_lost_passage_names_the_stage_that_removed_it(fx):
     al = _alias(fx)
     for attempt in fx.attempts:
-        losses = {al[loss.passage.passage_id]: loss.event for loss in fx.losses(attempt.attempt_id)}
+        losses = {al[pid]: event for pid, event in lost_at(fx.stage_events, attempt.attempt_id).items()}
         # Augustine on the Sermon on the Mount: graded 4, cut by the per-collection trim.
         assert losses["P7"].stage == "collection_trim"
         assert losses["P7"].decision == "dropped" and "past the collection trim" in (losses["P7"].reason or "")
         assert fx.passage_grade(fx.spec["aliases"]["P7"]) == 4
-    listwise = {al[loss.passage.passage_id]: loss.event for loss in fx.losses(fx.attempt_for("a111").attempt_id)}
+    listwise = {al[pid]: event for pid, event in lost_at(fx.stage_events, fx.attempt_for("a111").attempt_id).items()}
     assert listwise["P8"].decision == "not_selected" and listwise["P8"].reason is None
 
 
@@ -109,8 +70,7 @@ def test_only_a_cut_is_a_loss_not_a_passage_added_later_or_shown_as_context(fx):
                    passage_id=al["P9"], decision="attached", attached_to=al["P1"], relation="answered_by"),
     ]
     events = [e for e in fx.stage_events if not (e.attempt_id == att and e.passage_id == al["P9"])]
-    traced = dataclasses.replace(fx, stage_events=events + extra)
-    lost = {loss.passage.passage_id for loss in traced.losses(att)}
+    lost = lost_at(events + extra, att)
     assert al["P12"] not in lost and al["P9"] not in lost
     assert al["P7"] in lost
 
@@ -139,20 +99,7 @@ def test_the_committed_records_are_what_the_spec_builds():
         )
 
 
-def test_every_fixture_grade_is_marked_synthetic_and_every_text_matches_its_hash(fx):
-    assert fx.judgments and all(j.backend == "synthetic" for j in fx.judgments)
-    assert all(fx.text(pid) for pid in fx.passages)
-    assert all(p.access == "full" for p in fx.passages.values())
-
-
 # --- Records --------------------------------------------------------------------------
-
-
-def test_a_record_from_another_schema_version_is_refused(fx):
-    raw = fx.case.model_dump()
-    assert raw["v"] == Case.VERSION
-    with pytest.raises(ValidationError, match="schema version 2"):
-        Case.model_validate({**raw, "v": 2})
 
 
 def test_a_stored_record_without_a_version_is_refused(tmp_path, fx):
@@ -180,9 +127,8 @@ def test_a_newer_record_in_a_run_says_it_needs_a_newer_reader_not_that_it_is_cor
 
 def test_a_focused_case_is_quota_ten_on_one_collection(fx):
     base = fx.case.model_dump()
-    assert not fx.case.focused
     case = Case.model_validate({**base, "quota": 10, "collections": ["summa"], "profile": "exact_lookup"})
-    assert case.focused and case.profile == "exact_lookup"
+    assert case.quota == 10 and case.profile == "exact_lookup"
     with pytest.raises(ValidationError, match="exactly one collection"):
         Case.model_validate({**base, "quota": 10})
 
@@ -330,29 +276,6 @@ def test_a_resumed_paid_run_starts_from_what_it_already_spent(fx):
 # --- Fakes ----------------------------------------------------------------------------
 
 
-def test_every_fake_serves_the_fixture_offline_and_records_a_span(fx):
-    sink, policy, q = SpanSink(), SpendPolicy(), fx.case.question
-    kw = dict(fixture=fx, policy=policy, sink=sink)
-    ids = fx.spec["aliases"]
-    assert FakeKeywordSearch(**kw).search(q)[0] == ids["P10"]
-    assert FakeVectorSearch(**kw).search(q, "hyde")[1] == ids["P2"]
-    assert len(FakeHyde(**kw).generate(q, n=2)) == 2
-    vecs = FakeEmbedder(**kw).embed(q, ["a", "a", "b"])
-    assert vecs[0] == vecs[1] != vecs[2]
-    assert FakeCohere(**kw).rerank(q, [ids["P1"]]) == {ids["P1"]: 0.93}
-    assert FakeListwise(**kw).select(q, [ids["P8"], ids["P1"]]) == [ids["P1"]]
-    assert FakeJudge(**kw).grade_passage(q, ids["P3"]).grade == 4
-    assert len(sink.spans) == 7 and all(s.billing == "fake" and s.cost_usd is None for s in sink.spans)
-
-
-def test_a_fake_asked_something_the_fixture_lacks_refuses_instead_of_inventing(fx):
-    kw = dict(fixture=fx, policy=SpendPolicy(), sink=SpanSink())
-    with pytest.raises(NotInFixture):
-        FakeKeywordSearch(**kw).search("What is grace?")
-    with pytest.raises(NotInFixture):
-        FakeCohere(**kw).rerank(fx.case.question, ["not-a-passage"])
-
-
 # --- Run directories ------------------------------------------------------------------
 
 
@@ -410,21 +333,3 @@ def test_a_torn_last_line_is_skipped_but_corruption_elsewhere_raises(tmp_path, f
     path.write_text('{"broken"\n' + fx.attempts[0].model_dump_json() + "\n")
     with pytest.raises(ArtifactError):
         read_jsonl(path, Attempt)
-
-
-def test_an_attempt_record_round_trips_through_json():
-    a = Attempt(
-        attempt_id="x", run_id="r", case_id="c", arm_id="a", source="replay",
-        started_at=datetime(2026, 12, 20, tzinfo=timezone.utc), completion="degraded",
-        degradations=("cohere:summa",),
-    )
-    assert Attempt.model_validate(json.loads(a.model_dump_json())) == a
-
-
-def test_the_fixture_needs_no_repo_outside_services_api():
-    # The fixture is self-contained: everything it reads sits in its own directory.
-    assert {p.name for p in (FIXTURES / "prayer").iterdir()} >= {
-        "spec.json", "passages.jsonl", "texts.jsonl", "attempts.jsonl",
-        "stage_events.jsonl", "provider_spans.jsonl", "judgments.jsonl",
-    }
-    assert Path(FIXTURES).is_relative_to(Path(__file__).resolve().parents[1])

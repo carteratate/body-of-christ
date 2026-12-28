@@ -174,7 +174,8 @@ _PART_WORDS = [
 _REPLY = re.compile(r"\b(?:(?:reply|rep|resp(?:onse)?|answer)\.?(?:\s+to)?\s*(?:ad\s*)?(?:obj(?:ection)?\.?)?|ad\s*(?:obj(?:ection)?\.?)?)"
                     r"\s*(\d+)", re.I)
 _SECTION = re.compile(r"\b(?:(?:obj(?:ection)?|arg)\.?\s*(\d+)"
-                      r"|(sed contra|on the contrary)|(co\.?|corpus|respondeo|resp\.?|i answer that)|(prologue|prol\.?))", re.I)
+                      r"|(sed contra|on the contrary)|((?:co|cor|corp|corpus)\b\.?|resp(?:onse|onsio|ond|ondeo)?\b\.?|i answer that)"
+                      r"|(prol(?:og(?:ue|us)?)?\b\.?))", re.I)
 
 
 @dataclass(frozen=True)
@@ -255,15 +256,6 @@ class BiblePlace:
         end = (f"-{self.chapter_end}:{self.verse_end}" if self.chapter_end != self.chapter
                else (f"-{self.verse_end}" if self.verse_end != self.verse else ""))
         return f"{self.chapter}:{self.verse}{end}"
-
-    def covers(self, c: int, v: int | None) -> bool:
-        if not (self.chapter <= c <= self.chapter_end):
-            return False
-        if v is None or self.verse is None:
-            return True
-        start = (self.chapter, self.verse)
-        end = (self.chapter_end, self.verse_end if self.verse_end is not None else 10**6)
-        return start <= (c, v) <= end
 
     def overlaps(self, other: BiblePlace) -> bool:
         def span(p: BiblePlace) -> tuple[tuple[int, int], tuple[int, int]]:

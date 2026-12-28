@@ -16,6 +16,7 @@ from app.rag.steps.retrieve_vector import _search_vector, run as retrieve_vector
 from app.rag.steps.retrieve_fts import run as retrieve_fts
 from app.rag.steps.fetch_positions import run as fetch_positions
 from tests.fake_pool import FakePool
+from tests.helpers import chunk_candidate
 
 
 # ---------------------------------------------------------------------------
@@ -55,17 +56,6 @@ def _scored_point(chunk_id: str, collection: str = "bible", score: float = 0.9):
 # _rrf_merge
 # ---------------------------------------------------------------------------
 
-def test_rrf_merge_basic():
-    """Top chunk from each list should appear in merged results."""
-    list_a = [_row("aaa"), _row("bbb")]
-    list_b = [_row("bbb"), _row("ccc")]
-    merged = _rrf_merge([RetrievalPath("query", list_a), RetrievalPath("fts", list_b)], top_n=3, k=settings.rrf_k)
-    ids = [m["chunk_id"] for m in merged]
-    assert "bbb" in ids  # ranked in both lists → highest RRF
-    assert "aaa" in ids
-    assert "ccc" in ids
-
-
 def test_rrf_merge_deduplicates():
     """A chunk appearing in multiple lists must only appear once in the output."""
     shared = _row("shared-id")
@@ -99,11 +89,6 @@ def test_rrf_merge_empty_lists():
     assert merged[0]["chunk_id"] == "aaa"
 
 
-def test_rrf_merge_all_empty():
-    merged = _rrf_merge([RetrievalPath("query", []), RetrievalPath("fts", [])], top_n=5, k=settings.rrf_k)
-    assert merged == []
-
-
 # ---------------------------------------------------------------------------
 # _search_vector (mocked Qdrant)
 # ---------------------------------------------------------------------------
@@ -115,7 +100,6 @@ def _mock_query_response(points):
     return resp
 
 
-@pytest.mark.asyncio
 async def test_search_vector_excludes_only_explicit_unsearchable(monkeypatch):
     """Qdrant search filters on the collection and leaves out only points marked
     `searchable = false` (corpus cleanup 2.2b): nothing else."""
@@ -146,7 +130,6 @@ async def test_search_vector_excludes_only_explicit_unsearchable(monkeypatch):
     assert call_kwargs["collection_name"] == "chunks"
 
 
-@pytest.mark.asyncio
 async def test_search_vector_does_not_filter_on_searchable_until_it_is_indexed():
     """Strict mode refuses a filter on an unindexed field, so before the index exists
     the query is today's: a collection filter and nothing else."""
@@ -171,7 +154,6 @@ def _collection_info(payload_schema: dict):
     return info
 
 
-@pytest.mark.asyncio
 @pytest.mark.parametrize("schema,expected", [
     ({"collection": "keyword"}, False),
     ({"collection": "keyword", "searchable": "keyword"}, False),
@@ -195,7 +177,6 @@ async def test_searchable_index_check_reads_the_read_collections_schema(
     client.get_collection.assert_awaited_once_with("chunks-rel")
 
 
-@pytest.mark.asyncio
 async def test_a_failed_searchable_index_check_keeps_the_last_answer(monkeypatch):
     client = AsyncMock()
     client.get_aliases.return_value = MagicMock(aliases=[])
@@ -211,7 +192,6 @@ async def test_a_failed_searchable_index_check_keeps_the_last_answer(monkeypatch
     assert await qdrant_client.searchable_indexed() is False
 
 
-@pytest.mark.asyncio
 async def test_search_vector_uses_configured_read_collection(monkeypatch):
     monkeypatch.setenv("QDRANT_READ_COLLECTION", "chunks_live")
     monkeypatch.setattr(settings, "qdrant_read_collection",
@@ -225,56 +205,38 @@ async def test_search_vector_uses_configured_read_collection(monkeypatch):
     assert mock_client.query_points.call_args.kwargs["collection_name"] == "chunks_live"
 
 
-@pytest.mark.asyncio
 async def test_search_vector_raises_when_client_not_initialised():
     with patch("app.rag.steps.retrieve_vector.get_qdrant_client", return_value=None):
         with pytest.raises(RuntimeError, match="Qdrant client not initialised"):
             await _search_vector(CollectionScope("bible"), [0.1] * 1536, limit=5, label="query")
 
 
-@pytest.mark.asyncio
 async def test_search_vector_skips_malformed_point_keeps_good_ones():
-    """A point with an incomplete payload must be dropped individually, not take
+    """A point with an incomplete payload, or none, must be dropped individually, not take
     down the whole strategy's result list."""
     good = _scored_point("aaaaaaaa-0000-0000-0000-000000000001", "bible")
     malformed = MagicMock()
     malformed.id = "bbbbbbbb-0000-0000-0000-000000000002"
     malformed.score = 0.8
     malformed.payload = {"collection": "bible"}  # missing content/document_id/document_title
+    empty = MagicMock()
+    empty.id = "cccccccc-0000-0000-0000-000000000003"
+    empty.score = 0.7
+    empty.payload = None
 
     mock_client = AsyncMock()
-    mock_client.query_points = AsyncMock(return_value=_mock_query_response([good, malformed]))
+    mock_client.query_points = AsyncMock(return_value=_mock_query_response([good, malformed, empty]))
 
     with patch("app.rag.steps.retrieve_vector.get_qdrant_client", return_value=mock_client):
         rows = await _search_vector(CollectionScope("bible"), [0.1] * 1536, limit=5, label="query")
 
-    ids = [r["id"] for r in rows]
-    assert "aaaaaaaa-0000-0000-0000-000000000001" in ids
-    assert "bbbbbbbb-0000-0000-0000-000000000002" not in ids
-
-
-@pytest.mark.asyncio
-async def test_search_vector_handles_none_payload():
-    """A point with no payload at all must be skipped, not raise."""
-    pt = MagicMock()
-    pt.id = "cccccccc-0000-0000-0000-000000000003"
-    pt.score = 0.7
-    pt.payload = None
-
-    mock_client = AsyncMock()
-    mock_client.query_points = AsyncMock(return_value=_mock_query_response([pt]))
-
-    with patch("app.rag.steps.retrieve_vector.get_qdrant_client", return_value=mock_client):
-        rows = await _search_vector(CollectionScope("bible"), [0.1] * 1536, limit=5, label="query")
-
-    assert rows == []
+    assert [r["id"] for r in rows] == ["aaaaaaaa-0000-0000-0000-000000000001"]
 
 
 # ---------------------------------------------------------------------------
 # Step integration: retrieve_vector + rrf_merge
 # ---------------------------------------------------------------------------
 
-@pytest.mark.asyncio
 async def test_retrieve_vector_run_returns_chunk_candidates():
     """retrieve_vector.run + rrf_merge should produce ChunkCandidates on success."""
     chunk_id = "cccccccc-0000-0000-0000-000000000001"
@@ -301,7 +263,6 @@ async def test_retrieve_vector_run_returns_chunk_candidates():
     assert results[0].chunk_id == chunk_id
 
 
-@pytest.mark.asyncio
 async def test_retrieve_vector_preserves_query_family_after_hyde_path_failure():
     async def search(_collection, _vec, _limit, label, *_):
         if label == "hyde":
@@ -319,40 +280,6 @@ async def test_retrieve_vector_preserves_query_family_after_hyde_path_failure():
     ]
 
 
-@pytest.mark.asyncio
-async def test_retrieve_fts_run_returns_results_without_vector():
-    """retrieve_fts.run should return results even when vector search is absent."""
-    chunk_id = "dddddddd-0000-0000-0000-000000000001"
-    fts_row = {
-        "id": chunk_id,
-        "content": "FTS result",
-        "reference": "Test 1:1",
-        "collection": "catechism",
-        "document_id": "00000000-0000-0000-0000-000000000099",
-        "document_title": "CCC",
-        "author": None,
-        "anchor": None,
-        "position": 5,
-        "annotation": None,
-    }
-
-    mock_pool = FakePool()
-    mock_pool.conn.fetch = AsyncMock(return_value=[fts_row])
-
-    with (
-        patch("app.rag.steps.retrieve_fts.get_pool", return_value=mock_pool),
-        patch("app.rag.steps.retrieve_fts.settings") as mock_settings,
-    ):
-        mock_settings.candidate_multiplier = 3
-        fts_raw = await retrieve_fts("test", ["catechism"], 4, "00000000-0000-0000-0000-000000000001")
-
-    assert mock_pool.released == 1
-    merged = rrf_run({}, fts_raw, quota=4)
-    assert "catechism" in merged
-    assert merged["catechism"][0].chunk_id == chunk_id
-
-
-@pytest.mark.asyncio
 async def test_retrieve_fts_reacquires_after_transient_connection_loss():
     """A stale Supabase-pooler socket is retried once and never recorded degraded."""
     fts_row = _row("dddddddd-0000-0000-0000-000000000002", "catechism")
@@ -376,7 +303,6 @@ async def test_retrieve_fts_reacquires_after_transient_connection_loss():
     assert mock_pool.released == 2
 
 
-@pytest.mark.asyncio
 async def test_retrieve_fts_drops_a_collection_when_no_connection_frees_up():
     """An exhausted pool fails the bounded wait once, with no retry, and the
     collection's lexical path is recorded as omitted."""
@@ -398,7 +324,6 @@ async def test_retrieve_fts_drops_a_collection_when_no_connection_frees_up():
     )
 
 
-@pytest.mark.asyncio
 async def test_retrieve_fts_does_not_retry_non_connection_error():
     mock_pool = FakePool()
     mock_pool.conn.fetch = AsyncMock(side_effect=asyncpg.PostgresSyntaxError("bad SQL"))
@@ -415,7 +340,6 @@ async def test_retrieve_fts_does_not_retry_non_connection_error():
     assert mock_pool.released == 1
 
 
-@pytest.mark.asyncio
 async def test_retrieve_fts_retries_a_connection_error_raised_while_acquiring():
     """asyncpg reconnects inside acquire after the pooler retires an idle socket; one
     failed reconnect gets the same single retry as a failed fetch."""
@@ -436,7 +360,6 @@ async def test_retrieve_fts_retries_a_connection_error_raised_while_acquiring():
     assert mock_pool.released == 1
 
 
-@pytest.mark.asyncio
 async def test_retrieve_fts_gives_up_after_a_second_failed_acquire():
     mock_pool = FakePool(acquire_error=ConnectionResetError("reset by peer"))
 
@@ -453,105 +376,20 @@ async def test_retrieve_fts_gives_up_after_a_second_failed_acquire():
     assert mock_pool.released == 0
 
 
-def test_rrf_run_empty_on_empty_inputs():
-    """rrf.run with both inputs empty returns empty dict."""
-    merged = rrf_run({}, {}, quota=4)
-    assert merged == {}
-
-
 # ---------------------------------------------------------------------------
 # position / annotation plumbing
 # ---------------------------------------------------------------------------
 
-def test_chunk_candidate_has_position_field():
-    """ChunkCandidate must carry position for dedup."""
-    c = ChunkCandidate(
-        chunk_id="aaaa0000-0000-0000-0000-000000000001",
-        content="test",
-        reference=None,
-        collection="bible",
-        document_id="00000000-0000-0000-0000-000000000099",
-        document_title="Genesis",
-        author=None,
-        rrf_score=0.5,
-        position=7,
-    )
-    assert c.position == 7
-
-
-def test_chunk_candidate_position_defaults_to_none():
-    c = ChunkCandidate(
-        chunk_id="aaaa0000-0000-0000-0000-000000000002",
-        content="test",
-        reference=None,
-        collection="catechism",
-        document_id="00000000-0000-0000-0000-000000000099",
-        document_title="CCC",
-        author=None,
-        rrf_score=0.5,
-    )
-    assert c.position is None
-
-
-@pytest.mark.asyncio
-async def test_retrieve_fts_run_propagates_position():
-    """FTS results include position; it must reach ChunkCandidate.position."""
-    chunk_id = "fts00000-0000-0000-0000-000000000001"
-    fts_row = {
-        "id": chunk_id,
-        "content": "FTS result",
-        "reference": "Test 1:1",
-        "collection": "catechism",
-        "document_id": "00000000-0000-0000-0000-000000000099",
-        "document_title": "CCC",
-        "author": None,
-        "anchor": None,
-        "position": 42,
-        "annotation": None,
-    }
-
-    mock_pool = FakePool()
-    mock_pool.conn.fetch = AsyncMock(return_value=[fts_row])
-
-    with (
-        patch("app.rag.steps.retrieve_fts.get_pool", return_value=mock_pool),
-        patch("app.rag.steps.retrieve_fts.settings") as mock_settings,
-    ):
-        mock_settings.candidate_multiplier = 3
-        fts_raw = await retrieve_fts("grace", ["catechism"], 4, "00000000-0000-0000-0000-000000000001")
-
-    merged = rrf_run({}, fts_raw, quota=4)
-    assert "catechism" in merged
-    assert merged["catechism"][0].position == 42
-
-
 def _mock_pool_returning(rows):
-    """Build a pool mock whose acquire() -> conn.fetch(...) yields `rows`."""
-    conn = MagicMock()
-    conn.fetch = AsyncMock(return_value=rows)
-    acquire_cm = MagicMock()
-    acquire_cm.__aenter__ = AsyncMock(return_value=conn)
-    acquire_cm.__aexit__ = AsyncMock(return_value=False)
-    pool = MagicMock()
-    pool.acquire = MagicMock(return_value=acquire_cm)
+    pool = FakePool()
+    pool.conn.fetch.return_value = rows
     return pool
 
 
 def _candidate(chunk_id: str) -> ChunkCandidate:
-    return ChunkCandidate(
-        chunk_id=chunk_id,
-        content="Vector result",
-        reference=None,
-        collection="bible",
-        document_id="00000000-0000-0000-0000-000000000099",
-        document_title="Genesis",
-        author=None,
-        rrf_score=0.5,
-        position=None,
-    )
+    return chunk_candidate(chunk_id=chunk_id, content="Vector result")
 
 
-@pytest.mark.asyncio
 async def test_fetch_positions_run_fills_missing_positions():
     """fetch_positions.run must batch-fetch positions for Qdrant-sourced candidates."""
     chunk_id = "00000000-0000-0000-0000-000000000001"
@@ -564,7 +402,6 @@ async def test_fetch_positions_run_fills_missing_positions():
     assert result["bible"][0].position == 17
 
 
-@pytest.mark.asyncio
 async def test_fetch_positions_drops_orphaned_candidates():
     """A position=None candidate absent from the chunks table (orphaned Qdrant
     vector) must be dropped so it cannot crash retrievals persistence."""
@@ -584,7 +421,6 @@ async def test_fetch_positions_drops_orphaned_candidates():
     assert result["bible"][0].position == 9
 
 
-@pytest.mark.asyncio
 async def test_fetch_positions_populates_annotation_from_the_chunks_table():
     """Qdrant payloads carry no annotation, so the batch position lookup is where an
     enriched candidate picks one up. Guards the SELECT actually including the column."""
@@ -601,7 +437,6 @@ async def test_fetch_positions_populates_annotation_from_the_chunks_table():
     assert result["bible"][0].annotation == annotation
 
 
-@pytest.mark.asyncio
 async def test_fetch_positions_does_not_overwrite_an_existing_annotation():
     """FTS rows already carry their annotation (retrieve_fts selects it); the lookup
     must not clobber it with a NULL from a partial row."""

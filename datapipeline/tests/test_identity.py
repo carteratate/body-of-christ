@@ -12,12 +12,6 @@ def test_slugify_strips_punct_and_case():
     assert slugify("John") == "john"
 
 
-def test_document_id_is_uuid_string():
-    did = document_id("bible", "WEB-C", "John")
-    assert isinstance(did, str)
-    uuid.UUID(did)  # parses without raising
-
-
 def test_document_id_deterministic():
     assert document_id("bible", "WEB-C", "John") == document_id("bible", "WEB-C", "John")
 

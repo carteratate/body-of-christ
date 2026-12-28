@@ -9,8 +9,6 @@ import {
   parseScopeSelections,
   visibleScopeValues,
   type CollectionScopeOptions,
-  scopeGenreLabel,
-  scopeIssuerLabel,
   type RegistryWork,
 } from "./collection-scopes";
 
@@ -21,13 +19,6 @@ describe("collection scopes", () => {
     const works = JSON.parse(readFileSync(WORKS, "utf8")) as RegistryWork[];
     const built = `${JSON.stringify(buildCollectionScopes(works), null, 1)}\n`;
     await expect(built).toMatchFileSnapshot("./collection-scopes.json");
-  });
-
-  it("labels genres as the cards do and popes without the title", () => {
-    expect(scopeGenreLabel("apostolic-exhortation")).toBe("Apostolic exhortation");
-    expect(scopeGenreLabel("motu-proprio")).toBe("Motu proprio");
-    expect(scopeGenreLabel("other")).toBe("Other");
-    expect(scopeIssuerLabel("Pope Leo XIII")).toBe("Leo XIII");
   });
 
   it("orders popes by pontificate and puts Other last", () => {

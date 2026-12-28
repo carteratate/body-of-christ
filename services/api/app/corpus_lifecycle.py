@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import logging
 import uuid
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from typing import Literal
 
@@ -25,6 +26,7 @@ from fastapi import HTTPException
 
 from app.corpus_schema import CorpusSchema
 from app.models.corpus import Redirect, Tombstone
+from app.reader_access import http_url
 
 logger = logging.getLogger(__name__)
 
@@ -39,10 +41,6 @@ _ELSEWHERE_PASSAGE_REASONS = frozenset({"awaiting-permission"})
 _ELSEWHERE_COUNCIL_PASSAGE_REASONS = frozenset({"translation-in-preparation"})
 _ELSEWHERE_CANON_PASSAGE_REASONS = frozenset({"translation-in-preparation"})
 _RETIRED_SUFFIX = "#retired-"
-
-
-def _http_url(value) -> str | None:
-    return value if isinstance(value, str) and value.startswith(("https://", "http://")) else None
 
 
 def read_elsewhere_url(reason_code: str, collection: str | None, document_scope: bool,
@@ -65,7 +63,7 @@ def read_elsewhere_url(reason_code: str, collection: str | None, document_scope:
         latin = (metadata or {}).get("official_latin_urls")
         if not anchor or not isinstance(latin, dict):
             return None
-        return _http_url(latin.get(anchor.split(_RETIRED_SUFFIX, 1)[0]))
+        return http_url(latin.get(anchor.split(_RETIRED_SUFFIX, 1)[0]))
     if document_scope:
         allowed = reason_code in _ELSEWHERE_DOCUMENT_REASONS
     else:
@@ -74,7 +72,7 @@ def read_elsewhere_url(reason_code: str, collection: str | None, document_scope:
     if not allowed:
         return None
     metadata = metadata or {}
-    return _http_url(metadata.get("held_text_url")) or _http_url(metadata.get("url"))
+    return http_url(metadata.get("held_text_url")) or http_url(metadata.get("url"))
 
 
 def tombstone(row) -> Tombstone:
@@ -150,12 +148,17 @@ def _uuids(ids) -> list[uuid.UUID]:
     return [uuid.UUID(str(i)) for i in ids]
 
 
-async def _follow_passage_redirects(conn, ids: set[str],
-                                    ) -> tuple[dict[str, Redirect], dict[str, str]]:
-    """Old passage ID -> the redirect to a current passage, following up to three hops.
-    The redirect's kind is the first hop's: that is the change the reader made. Also
-    returns, for a chain that ends at a passage that is not current, its last ID, so a
-    later removal of the target is shown as removed rather than as the old text."""
+async def _follow_redirects(
+    conn, ids: set[str], entity: Literal["passage", "document"],
+    live: Callable[[set[str]], Awaitable[dict[str, dict]]],
+) -> tuple[dict[str, Redirect], dict[str, str]]:
+    """Old ID -> the redirect to a current passage or live document, following up to three
+    hops. The redirect's kind is the first hop's: that is the change the reader made. Also
+    returns, for a chain that ends at a target that is not current, its last ID, so a
+    later removal of the target is shown as removed rather than as the old text.
+    `live` returns the current ones among some target IDs, each with the redirect fields
+    to refresh from where the target is now."""
+    new_id = "new_id" if entity == "passage" else "new_document_id"
     out: dict[str, Redirect] = {}
     pending = {i: i for i in ids}       # original id -> id at the current hop
     first: dict[str, dict] = {}
@@ -165,7 +168,7 @@ async def _follow_passage_redirects(conn, ids: set[str],
             break
         rows = await conn.fetch(
             f"SELECT {_REDIRECT_COLUMNS} FROM corpus_redirects "
-            "WHERE entity = 'passage' AND old_id = ANY($1::uuid[])",
+            f"WHERE entity = '{entity}' AND old_id = ANY($1::uuid[])",
             _uuids(set(pending.values())))
         by_old = {r["old_id"]: r for r in rows}
         hops = {orig: by_old[at] for orig, at in pending.items() if at in by_old}
@@ -173,20 +176,32 @@ async def _follow_passage_redirects(conn, ids: set[str],
             break
         for orig, row in hops.items():
             first.setdefault(orig, row)
-        state = {r["id"]: r for r in await conn.fetch(
-            _STATE_SQL, _uuids({r["new_id"] for r in hops.values()}))}
+        targets = await live({r[new_id] for r in hops.values()})
         pending = {}
         for orig, row in hops.items():
-            target = state.get(row["new_id"])
-            if target is not None and target["current"]:
-                # Where the target is now: a later publish can move it, keeping its ID
-                # (D1), after this redirect was written.
+            if row[new_id] in targets:
                 out[orig] = redirect(row).model_copy(update={
-                    "kind": first[orig]["kind"], "document_id": target["document_id"],
-                    "anchor": target["anchor"]})
+                    "kind": first[orig]["kind"], **targets[row[new_id]]})
             else:
-                pending[orig] = last[orig] = row["new_id"]
+                pending[orig] = last[orig] = row[new_id]
     return out, last
+
+
+async def _follow_passage_redirects(conn, ids: set[str]):
+    async def live(targets: set[str]) -> dict[str, dict]:
+        # Where the target is now: a later publish can move it, keeping its ID (D1),
+        # after its redirect was written.
+        return {r["id"]: {"document_id": r["document_id"], "anchor": r["anchor"]}
+                for r in await conn.fetch(_STATE_SQL, _uuids(targets)) if r["current"]}
+    return await _follow_redirects(conn, ids, "passage", live)
+
+
+async def _follow_document_redirects(conn, ids: set[str]):
+    async def live(targets: set[str]) -> dict[str, dict]:
+        return {str(r["id"]): {} for r in await conn.fetch(
+            "SELECT id FROM documents WHERE id = ANY($1::uuid[]) AND retired_at IS NULL",
+            _uuids(targets))}
+    return await _follow_redirects(conn, ids, "document", live)
 
 
 async def resolve_passages(conn, ids, schema: CorpusSchema) -> dict[str, Resolution]:
@@ -241,40 +256,6 @@ async def resolve_passages(conn, ids, schema: CorpusSchema) -> dict[str, Resolut
                        "showing it as current", i)
         out[i] = CURRENT
     return out
-
-
-async def _follow_document_redirects(conn, ids: set[str],
-                                     ) -> tuple[dict[str, Redirect], dict[str, str]]:
-    """Old document ID -> the redirect to a live document, up to three hops, and, for a
-    chain that ends at a document that is not live, its last ID (whose tombstone then
-    explains the old one), as `_follow_passage_redirects` does for passages."""
-    out: dict[str, Redirect] = {}
-    pending = {i: i for i in ids}
-    first: dict[str, dict] = {}
-    last: dict[str, str] = {}
-    for _ in range(_MAX_HOPS):
-        if not pending:
-            break
-        rows = await conn.fetch(
-            f"SELECT {_REDIRECT_COLUMNS} FROM corpus_redirects "
-            "WHERE entity = 'document' AND old_id = ANY($1::uuid[])",
-            _uuids(set(pending.values())))
-        by_old = {r["old_id"]: r for r in rows}
-        hops = {orig: by_old[at] for orig, at in pending.items() if at in by_old}
-        if not hops:
-            break
-        for orig, row in hops.items():
-            first.setdefault(orig, row)
-        live = {str(r["id"]) for r in await conn.fetch(
-            "SELECT id FROM documents WHERE id = ANY($1::uuid[]) AND retired_at IS NULL",
-            _uuids({r["new_document_id"] for r in hops.values()}))}
-        pending = {}
-        for orig, row in hops.items():
-            if row["new_document_id"] in live:
-                out[orig] = redirect(row).model_copy(update={"kind": first[orig]["kind"]})
-            else:
-                pending[orig] = last[orig] = row["new_document_id"]
-    return out, last
 
 
 async def _document_tombstones(conn, ids) -> dict[str, Tombstone]:
@@ -460,3 +441,18 @@ class CorpusLifecycleError(HTTPException):
             self.body = {"detail": "moved",
                          "redirect": resolution.redirect.model_dump(mode="json")}
         self.resolution = resolution
+
+
+def shown_rows(rows, resolutions, targets) -> dict:
+    """What each saved row shows, by its own chunk id, from `resolve_saved`'s answers: the
+    row itself, or the passage it moved to. A removed passage shows no text, so it has no
+    entry and takes no context, notes or facts."""
+    shown = {}
+    for row in rows:
+        resolution = resolutions.get(str(row["chunk_id"]), CURRENT)
+        if resolution.status == "removed":
+            continue
+        target = (targets.get(resolution.redirect.chunk_id)
+                  if resolution.status == "moved" else None)
+        shown[str(row["chunk_id"])] = target or row
+    return shown
