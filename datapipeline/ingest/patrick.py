@@ -22,6 +22,7 @@ from ingest.cyril_scans import MAX_CHARS  # noqa: E402
 from ingest.cyril_vol47 import read_paragraphs  # noqa: E402
 from ingest.pieces import pack_units, piece_reference  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.text import fold_ligatures  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
 from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
@@ -113,7 +114,7 @@ def _document(writing: Writing, found: list[Section], scan_id: str) -> Document:
     for piece in pieces:
         first, last = found[piece.first], found[piece.last]
         passages.append(label_passage(Passage(
-            content=piece.text,
+            content=fold_ligatures(piece.text),
             reference=piece_reference(f"{writing.title},", f"§{first.number}",
                                       str(last.number) if last is not first else None, 1, 1),
             anchor=make_anchor(writing.slug, str(first.number)), chapter_key=chapter_key,
