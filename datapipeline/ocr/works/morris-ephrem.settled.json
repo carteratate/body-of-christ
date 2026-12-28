@@ -77,13 +77,6 @@
   "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
  },
  {
-  "passage": "0008",
-  "typed": "fellowservant",
-  "ocr": "fellow servant",
-  "before": "fellow-servant. Michael was Gabriel's",
-  "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
- },
- {
   "passage": "0010",
   "typed": "are",
   "ocr": "a",
@@ -92,9 +85,9 @@
  },
  {
   "passage": "0012",
-  "typed": "had",
+  "typed": "act in it, had it",
   "ocr": "ive j i",
-  "before": "had been a gracious.",
+  "before": "had been a gracious",
   "why": "the scan's OCR misreads or drops the words; read on the page image"
  },
  {
@@ -138,13 +131,6 @@
   "ocr": "i",
   "before": "Who also formed him",
   "why": "the scan's OCR misreads or drops the words; read on the page image"
- },
- {
-  "passage": "0021",
-  "typed": "fellowservant",
-  "ocr": "fellow servant",
-  "before": "be made by his",
-  "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
  },
  {
   "passage": "0023",
@@ -239,10 +225,10 @@
  },
  {
   "passage": "0029",
-  "typed": "",
-  "ocr": "into",
-  "before": "shall dare to search",
-  "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
+  "typed": "out",
+  "ocr": "",
+  "before": "not seeming to search",
+  "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
  },
  {
   "passage": "0030",
@@ -288,6 +274,13 @@
  },
  {
   "passage": "0035",
+  "typed": "Sacrifice",
+  "ocr": "Sacrificed",
+  "before": "to us a Living",
+  "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
+ },
+ {
+  "passage": "0035",
   "typed": "ever taken",
   "ocr": "overtaken",
   "before": "Oblation. 6. Who hath",
@@ -320,6 +313,13 @@
   "ocr": "note b",
   "before": "bring from Thee thirty-fold;",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
+ },
+ {
+  "passage": "0042",
+  "typed": "turneth",
+  "ocr": "tumeth",
+  "before": "and all of it",
+  "why": "the scan's OCR misreads, breaks or drops the words; a second reading of the page image agrees with the text"
  },
  {
   "passage": "0043",
@@ -376,13 +376,6 @@
   "ocr": "lift",
   "before": "her voice the while?",
   "why": "the scan's OCR misreads, breaks or drops the words; another scan reads as the text"
- },
- {
-  "passage": "0046",
-  "typed": "unsheath",
-  "ocr": "un R sheath",
-  "before": "Ghost. Let no man",
-  "why": "the scan's OCR misreads or drops the words; read on the page image"
  },
  {
   "passage": "0048",
@@ -442,7 +435,7 @@
  },
  {
   "passage": "0052",
-  "typed": "then, lo! in his",
+  "typed": "then, lo! in his own house",
   "ocr": "",
   "before": "issue without other intercourse,",
   "why": "the scan's OCR misreads or drops the words; read on the page image"
@@ -645,7 +638,7 @@
  },
  {
   "passage": "0087",
-  "typed": "nor",
+  "typed": "nor the",
   "ocr": "f",
   "before": "the painters of faces",
   "why": "the scan's OCR misreads or drops the words; read on the page image"
@@ -656,6 +649,13 @@
   "ocr": "both",
   "before": "to either of them.",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
+ },
+ {
+  "passage": "0088",
+  "typed": "was",
+  "ocr": "as",
+  "before": "his sins, though he",
+  "why": "the scan's OCR misreads, breaks or drops the words; another scan reads as the text"
  },
  {
   "passage": "0089",
@@ -670,6 +670,13 @@
   "ocr": "for",
   "before": "and disturbed according to",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
+ },
+ {
+  "passage": "0091",
+  "typed": "And",
+  "ocr": "xxxvi j",
+  "before": "was deformed and confused.",
+  "why": "the scan's OCR misreads or drops the words; read on the page image"
  },
  {
   "passage": "0091",
@@ -690,13 +697,6 @@
   "typed": "hath distinguished thee from the beasts; reckon not thou Him",
   "ocr": "",
   "before": "of the Son. He",
-  "why": "the scan's OCR misreads or drops the words; read on the page image"
- },
- {
-  "passage": "0093",
-  "typed": "bondship",
-  "ocr": "R bondsliip",
-  "before": "attached to thy own",
   "why": "the scan's OCR misreads or drops the words; read on the page image"
  },
  {
@@ -819,25 +819,18 @@
   "why": "the scan's OCR misreads, breaks or drops the words; another scan reads as the text"
  },
  {
-  "passage": "0105",
-  "typed": "loadstone",
-  "ocr": "load stone",
-  "before": "accord led to the",
-  "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
- },
- {
   "passage": "0106",
-  "typed": "",
+  "typed": "and (as",
   "ocr": "Numb",
-  "before": "omitted doing so, (",
-  "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
+  "before": "and omitted doing so,",
+  "why": "the scan's OCR misreads or drops the words; read on the page image"
  },
  {
   "passage": "0106",
-  "typed": "",
+  "typed": "to",
   "ocr": "and",
   "before": "able to put thee",
-  "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
+  "why": "the scan's OCR misreads or drops the words; read on the page image"
  },
  {
   "passage": "0106",
@@ -845,13 +838,6 @@
   "ocr": "contr",
   "before": "are all defiled, and",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
- },
- {
-  "passage": "0108",
-  "typed": "waterpipes",
-  "ocr": "water pipes",
-  "before": "as it were in",
-  "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
  },
  {
   "passage": "0108",
@@ -918,10 +904,10 @@
  },
  {
   "passage": "0120",
-  "typed": "was not",
+  "typed": "He was not",
   "ocr": "n b",
   "before": "of that in which",
-  "why": "the scan's OCR misreads or drops the words; read on the page image"
+  "why": "the scan's OCR misreads, breaks or drops the words; another scan reads as the text"
  },
  {
   "passage": "0120",
@@ -936,13 +922,6 @@
   "ocr": "Trine",
   "before": "Those Three. If a",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
- },
- {
-  "passage": "0124",
-  "typed": "characters",
-  "ocr": "",
-  "before": "the Truth in open",
-  "why": "the scan's OCR misreads, breaks or drops the words; a second reading of the page image agrees with the text"
  },
  {
   "passage": "0124",
@@ -1065,13 +1044,6 @@
  },
  {
   "passage": "0133",
-  "typed": "secretness",
-  "ocr": "secret ness",
-  "before": "comprehended. Praises to Thy",
-  "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
- },
- {
-  "passage": "0133",
   "typed": "",
   "ocr": "here",
   "before": "aught which edifieth not.",
@@ -1097,6 +1069,13 @@
   "ocr": "mystery",
   "before": "and the Spirit by",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
+ },
+ {
+  "passage": "0133",
+  "typed": "thing",
+  "ocr": "things",
+  "before": "have counted a small",
+  "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
  },
  {
   "passage": "0134",
@@ -1128,13 +1107,6 @@
  },
  {
   "passage": "0139",
-  "typed": "tossings",
-  "ocr": "tossingSp",
-  "before": "settled again: yet the",
-  "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
- },
- {
-  "passage": "0139",
   "typed": "",
   "ocr": "make",
   "before": "since He is the",
@@ -1145,13 +1117,6 @@
   "typed": "",
   "ocr": "curse",
   "before": "",
-  "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
- },
- {
-  "passage": "0140",
-  "typed": "",
-  "ocr": "Son",
-  "before": "simplicity the bare words",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
  },
  {
@@ -1260,13 +1225,6 @@
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
  },
  {
-  "passage": "0152",
-  "typed": "",
-  "ocr": "servants",
-  "before": "he findeth his fellow",
-  "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
- },
- {
   "passage": "0155",
   "typed": "2. The Holy Spirit we called on at Baptism. The bold disputers have rejected the truth: they strive, and say that it is not right to make Him equal with the Father and the Son. Who is it that hath despised the Holy Spirit, and hath numbered with the embodied Him who admitteth not of a body? Yet in no place have the Prophets brought in a charge of weakness against Him, or the Apostles of deficiency. As a servant and minister, as a creature and subordinate person, the Prophets never have preached Him, as they preached the Son. For He is high above any body, and",
   "ocr": "",
@@ -1296,13 +1254,6 @@
  },
  {
   "passage": "0161",
-  "typed": "kinsmanship",
-  "ocr": "kinsmauship",
-  "before": "as Him to a",
-  "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
- },
- {
-  "passage": "0161",
   "typed": "strife to silence",
   "ocr": "",
   "before": "then He hath put",
@@ -1314,13 +1265,6 @@
   "ocr": "",
   "before": "word hath forced the",
   "why": "the scan's OCR misreads or drops the words; read on the page image"
- },
- {
-  "passage": "0163",
-  "typed": "fellowservant",
-  "ocr": "fellow servant",
-  "before": "his Lord was his",
-  "why": "the scan's OCR misreads, breaks or drops the words; a second reading of the page image agrees with the text"
  },
  {
   "passage": "0163",
@@ -1352,6 +1296,13 @@
  },
  {
   "passage": "0165",
+  "typed": "thing",
+  "ocr": "things",
+  "before": "the name of every",
+  "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
+ },
+ {
+  "passage": "0165",
   "typed": "",
   "ocr": "are",
   "before": "sweetness, the names of",
@@ -1370,13 +1321,6 @@
   "ocr": "E",
   "before": "",
   "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
- },
- {
-  "passage": "0168",
-  "typed": "His",
-  "ocr": "the",
-  "before": "He cried, and commended",
-  "why": "the scan's OCR misreads or drops the words; read on the page image"
  },
  {
   "passage": "0170",
@@ -1568,13 +1512,6 @@
   "why": "the scan's OCR misreads or drops the words; read on the page image"
  },
  {
-  "passage": "0209",
-  "typed": "avenge",
-  "ocr": "avengeth",
-  "before": "yea, by this He",
-  "why": "the scan's OCR misreads, breaks or drops the words; a second reading of the page image agrees with the text"
- },
- {
   "passage": "0210",
   "typed": "",
   "ocr": "adv",
@@ -1596,273 +1533,266 @@
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
  },
  {
-  "passage": "0213",
+  "passage": "0212",
   "typed": "parched",
   "ocr": "arched",
   "before": "dust sendeth forth; a",
   "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
  },
  {
-  "passage": "0214",
+  "passage": "0213",
   "typed": "odours",
   "ocr": "odom's",
   "before": "flowers it gives their",
   "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
  },
  {
-  "passage": "0215",
+  "passage": "0214",
   "typed": "",
   "ocr": "how",
   "before": "head overcometh thee, for",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
  },
  {
-  "passage": "0215",
+  "passage": "0214",
   "typed": "",
   "ocr": "not",
   "before": "also with the stars;",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
  },
  {
-  "passage": "0216",
+  "passage": "0215",
   "typed": "willest",
   "ocr": "wiliest",
   "before": "art powerless. Whether thou",
   "why": "the scan's OCR misreads or drops the words; read on the page image"
  },
  {
-  "passage": "0216",
+  "passage": "0215",
   "typed": "willest",
   "ocr": "wiliest",
   "before": "willest, or whether thou",
   "why": "the scan's OCR misreads, breaks or drops the words; a second reading of the page image agrees with the text"
  },
  {
-  "passage": "0216",
+  "passage": "0215",
   "typed": "Fruit",
   "ocr": "Fruiter",
   "before": "His excellency from His",
   "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
  },
  {
-  "passage": "0216",
+  "passage": "0215",
   "typed": "",
   "ocr": "adv",
   "before": "own mind a new",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
  },
  {
-  "passage": "0216",
+  "passage": "0215",
   "typed": "generation",
   "ocr": "",
   "before": "new doctrine in thy",
   "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
  },
  {
-  "passage": "0217",
+  "passage": "0216",
   "typed": "But",
   "ocr": "l ut",
   "before": "kept not from beckoning.",
   "why": "the scan's OCR misreads or drops the words; read on the page image"
  },
  {
-  "passage": "0221",
+  "passage": "0220",
+  "typed": "receivest",
+  "ocr": "receives",
+  "before": "all? Oh, thou that",
+  "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
+ },
+ {
+  "passage": "0220",
   "typed": "was",
   "ocr": "v as",
   "before": "thy God. Somewhat it",
   "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
  },
  {
-  "passage": "0222",
+  "passage": "0221",
   "typed": "knowledge",
   "ocr": "know capital ledge",
   "before": "thy traffick thrive. Thy",
   "why": "the scan's OCR misreads or drops the words; read on the page image"
  },
  {
-  "passage": "0223",
+  "passage": "0222",
   "typed": "21",
   "ocr": "2 L",
   "before": "",
   "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
  },
  {
-  "passage": "0225",
+  "passage": "0224",
   "typed": "",
   "ocr": "s might",
   "before": "maketh out of something,",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
  },
  {
-  "passage": "0226",
+  "passage": "0225",
   "typed": "",
   "ocr": "doth",
   "before": "respect like unto the",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
  },
  {
-  "passage": "0228",
+  "passage": "0227",
   "typed": "then",
   "ocr": "it",
   "before": "denied the faith. As",
   "why": "the scan's OCR misreads, breaks or drops the words; another scan reads as the text"
  },
  {
-  "passage": "0228",
+  "passage": "0227",
   "typed": "",
   "ocr": "i and",
   "before": "that knew and yet",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
  },
  {
-  "passage": "0231",
+  "passage": "0230",
   "typed": "not",
   "ocr": "",
   "before": "then His Beloved were",
   "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
  },
  {
-  "passage": "0232",
+  "passage": "0231",
   "typed": "then the tree",
   "ocr": "",
   "before": "it bare not; as",
   "why": "the scan's OCR misreads, breaks or drops the words; a second reading of the page image agrees with the text"
  },
  {
-  "passage": "0233",
+  "passage": "0232",
   "typed": "learnt",
   "ocr": "j",
   "before": "His Name have we",
   "why": "the scan's OCR misreads, breaks or drops the words; another scan reads as the text"
  },
  {
-  "passage": "0236",
+  "passage": "0235",
   "typed": "Our",
   "ocr": "haven",
   "before": "wilt come at last.",
   "why": "the scan's OCR misreads or drops the words; read on the page image"
  },
  {
-  "passage": "0236",
+  "passage": "0235",
   "typed": "",
   "ocr": "thy",
   "before": "it is in him",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
  },
  {
-  "passage": "0238",
+  "passage": "0237",
   "typed": "thou",
   "ocr": "T r o",
   "before": "be not deceived, when",
   "why": "the scan's OCR misreads or drops the words; read on the page image"
  },
  {
-  "passage": "0239",
+  "passage": "0238",
   "typed": "that",
   "ocr": "",
   "before": "then, in all generations",
   "why": "the scan's OCR misreads or drops the words; read on the page image"
  },
  {
-  "passage": "0249",
+  "passage": "0248",
   "typed": "be",
   "ocr": "l e",
   "before": "Name of the Father",
   "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
  },
  {
-  "passage": "0251",
+  "passage": "0250",
   "typed": "",
   "ocr": "there",
   "before": "mighty. Joy is there",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
  },
  {
-  "passage": "0251",
+  "passage": "0250",
   "typed": "are",
   "ocr": "",
   "before": "confusion; neither, because They",
   "why": "the scan's OCR misreads, breaks or drops the words; another scan reads as the text"
  },
  {
-  "passage": "0253",
+  "passage": "0252",
   "typed": "",
   "ocr": "over",
   "before": "thus: to us there",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
  },
  {
-  "passage": "0255",
-  "typed": "untempered",
-  "ocr": "un terapered",
-  "before": "would have been an",
-  "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
- },
- {
-  "passage": "0255",
-  "typed": "",
-  "ocr": "ship",
-  "before": "and creatures, His workman",
-  "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
- },
- {
-  "passage": "0255",
+  "passage": "0254",
   "typed": "",
   "ocr": "leaps",
   "before": "gives them power of",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
  },
  {
-  "passage": "0256",
+  "passage": "0255",
   "typed": "",
   "ocr": "R vi lin",
   "before": "of poverty wherewith it",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
  },
  {
-  "passage": "0257",
+  "passage": "0256",
   "typed": "our",
   "ocr": "om",
   "before": "us! The stench of",
   "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
  },
  {
-  "passage": "0260",
+  "passage": "0259",
   "typed": "",
   "ocr": "and",
   "before": "came in, and the",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
  },
  {
-  "passage": "0262",
+  "passage": "0261",
   "typed": "",
   "ocr": "seen e",
   "before": "was unto Him as",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
  },
  {
-  "passage": "0262",
+  "passage": "0261",
   "typed": "course",
   "ocr": "com se",
   "before": "we comprehend not: our",
   "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
  },
  {
-  "passage": "0265",
+  "passage": "0264",
   "typed": "",
   "ocr": "the",
   "before": "the way of the",
   "why": "the scan's OCR takes in part of a side note, a note at the foot of the page or a running head; none is part of the text"
  },
  {
-  "passage": "0266",
+  "passage": "0265",
   "typed": "He",
   "ocr": "Me",
   "before": "used It very reproachfully,",
   "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
  },
  {
-  "passage": "0268",
+  "passage": "0267",
   "typed": "all",
   "ocr": "",
   "before": "we went straggling to",
