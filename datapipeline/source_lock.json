@@ -13340,5 +13340,27 @@
   "hashed_on": "2026-12-28",
   "role": "vendored-unregistered",
   "note": "the text of the Rhythms on the Faith (1847): collated word by word from the OCR of three scans, selectworksofsep41ephr, selecsep00ephr and selectedworksofs00ephrrich (ocr/typed.py, reader `collated`)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/bishopsarapionsp0000john/bishopsarapionsp0000john_djvu.xml",
+  "sha256": "9ae5d568efd0da2425487584b6492a3333bc233dfbddc551b171010b30476f9b",
+  "bytes": 2172667,
+  "url": "https://archive.org/download/bishopsarapionsp0000john/bishopsarapionsp0000john_djvu.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Sarapion's Prayer-Book, Wordsworth, 1923): the OCR the typed text is checked against (1.2f)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/collated-sarapion/text.txt",
+  "sha256": "8788732ffcc49160b1bc80412e89be20c438b16a100144a72c7fb6d820bf0c0d",
+  "bytes": 31957,
+  "url": "https://archive.org/details/bishopsarapionsp0000john",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "the text of the prayers of Bishop Sarapion's Prayer-Book (1923): typed from the page images and compared word by word with the OCR of two scans, bishopsarapionsp0000john and bishopsarapionsp0000sara (ocr/typed.py, reader `collated`)"
  }
 ]

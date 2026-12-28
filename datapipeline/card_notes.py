@@ -424,6 +424,11 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     **_fact_as_is("card", "authorship",
         "Written in the name of the twelve apostles by an unknown bishop, probably in northern "
         "Syria, and known whole only in Syriac; the Greek is lost but for a fragment."),
+    # 5.6a: Bishop Sarapion's Prayer-Book (Wordsworth, 1923).
+    "Authorship disputed: two of the prayers bear Sarapion's name, and Quasten gives him them all; "
+    "a later study finds several hands, with Sarapion perhaps the compiler.": (caution(
+        "authorship", "Two of the prayers bear his name; Quasten gives him them all, a later study "
+                      "finds several hands and makes him perhaps the compiler."),),
     # 5.6a: Basil's Ascetic Works (Clarke, 1925).
     **_fact_as_is("card", "authorship",
         "Its attribution to Basil is disputed: some modern scholars have rejected it, but "

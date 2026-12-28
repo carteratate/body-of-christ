@@ -454,6 +454,8 @@ FATHERS_DATES = {
     # (which closes them), and his six verse homilies on Faith, a work of his years in Nisibis.
     _CF + "selectworksofsep41ephr-rhythms-upon-the-faith": (363, "363 to 373", "Brock, Brief Guide, Chronology"),
     _CF + "selectworksofsep41ephr-three-rhythms-concerning-the-faith": (None, "before 363", "Brock, Brief Guide, Chronology"),
+    # 5.6a: Bishop Sarapion's Prayer-Book (Wordsworth, 1923).
+    _CF + "bishopsarapionsp0000john-prayer-book": (350, "c. 350", "Quasten II (Spanish), p. 88"),
     # 5.6a: Adomnán's Life of St. Columba (Reeves, 1874).
     _CF + "lifesaintcolumb00adamgoog-life-of-columba": (692, "c. 692 to 697", "Quasten IV, Spanish, p. 579: probably"),
     # 5.6a: Egeria's Pilgrimage (McClure and Feltoe, 1919).
@@ -590,6 +592,7 @@ FATHERS_GENRES = {
     _CF + "stpatrickhiswrit00whituoft-confession": "other",
     _CF + "stpatrickhiswrit00whituoft-letter-to-the-soldiers-of-coroticus": "letter",
     _CF + "didascaliaaposto0000unse-didascalia-apostolorum": "manual",
+    _CF + "bishopsarapionsp0000john-prayer-book": "manual",
     _CF + "moralsonbookofj01greg-morals-on-the-book-of-job": "commentary",   # 5.6a
     _CF + "commentaryluke01cyriuoft-commentary-on-luke": "commentary",   # 5.6a
     _CF + "lettersofsambros45ambr-letters": "letter",   # 5.6a
