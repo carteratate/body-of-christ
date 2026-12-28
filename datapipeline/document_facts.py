@@ -447,6 +447,8 @@ FATHERS_DATES = {
     _CF + "ldpd-11899093-000-life-of-st-macrina": (380, "c. 380", "Quasten II, Spanish, pp. 306-307: soon after her death in December 379"),
     # 5.6a: Optatus of Milevis, Against the Donatists (Vassall-Phillips, 1917).
     _CF + "theworkofstoptat00philuoft-against-the-donatists": (370, "370 to 374, revised 385 to 390", "Quasten III, Spanish, p. 142"),
+    # 5.6a: Adomnán's Life of St. Columba (Reeves, 1874).
+    _CF + "lifesaintcolumb00adamgoog-life-of-columba": (692, "c. 692 to 697", "Quasten IV, Spanish, p. 579: probably"),
     # 5.6a: Egeria's Pilgrimage (McClure and Feltoe, 1919).
     _CF + "pilgrimageofethe00mccliala-pilgrimage": (384, "c. 384", "Quasten III, Spanish, p. 679: she writes from Constantinople after the journey Devos dates 381 to 384"),
     # 5.6a: Patrick's two writings (White, 1920). Neither names its year.
@@ -573,6 +575,7 @@ FATHERS_GENRES = {
     _CF + "ldpd-11899093-000-life-of-st-macrina": "other",
     _CF + "theworkofstoptat00philuoft-against-the-donatists": "treatise",
     _CF + "pilgrimageofethe00mccliala-pilgrimage": "other",
+    _CF + "lifesaintcolumb00adamgoog-life-of-columba": "other",
     _CF + "stpatrickhiswrit00whituoft-confession": "other",
     _CF + "stpatrickhiswrit00whituoft-letter-to-the-soldiers-of-coroticus": "letter",
     _CF + "didascaliaaposto0000unse-didascalia-apostolorum": "manual",

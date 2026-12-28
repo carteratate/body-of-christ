@@ -825,6 +825,9 @@ DOCUMENTS["church-fathers/ldpd-11899093-000-life-of-st-macrina"] = {
 # Optatus, Against the Donatists (Vassall-Phillips, 1917; the sweep, section 5).
 DOCUMENTS["church-fathers/theworkofstoptat00philuoft-against-the-donatists"] = {
     "certainty": "genuine", "basis": "Quasten III (Spanish), pp. 141-142, Book 7 included"}
+# Adomnán's Life of St. Columba (Reeves, 1874; the sweep, section 5).
+DOCUMENTS["church-fathers/lifesaintcolumb00adamgoog-life-of-columba"] = {
+    "certainty": "genuine", "basis": "Quasten IV (Spanish), pp. 577-579"}
 # Egeria's Pilgrimage (McClure and Feltoe, 1919; the sweep, section 5).
 DOCUMENTS["church-fathers/pilgrimageofethe00mccliala-pilgrimage"] = {
     "certainty": "genuine", "basis": "Quasten III (Spanish), pp. 678-681"}

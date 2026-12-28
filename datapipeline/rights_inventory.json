@@ -2110,6 +2110,24 @@
   "planned_for": "5.6a"
  },
  {
+  "work": "The Life of St. Columba",
+  "author": "Adomnán",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/lifesaintcolumb00adamgoog/",
+  "document_id": null,
+  "edition": "Life of Saint Columba, Founder of Hy, written by Adamnan, ninth Abbot of that Monastery, edited by William Reeves, D.D. (The Historians of Scotland, vol. VI; Edinburgh: Edmonston and Douglas, 1874), the English translation, pp. 1–102; collated from Internet Archive scans lifesaintcolumb00adamgoog, lifeofsaintcolum00adamuoft and bub_gb_8VULAAAAYAAJ",
+  "translator": "unnamed (its preparation superintended by the Bishop of Brechin, A. P. Forbes)",
+  "first_published": 1874,
+  "source_url": "https://archive.org/details/lifesaintcolumb00adamgoog",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated for William Reeves's edition (1874)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": "5.6a"
+ },
+ {
   "work": "Preliminary Sketch of the Ascetic Life",
   "author": "Basil",
   "collection": "church-fathers",

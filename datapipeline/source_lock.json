@@ -13274,5 +13274,27 @@
   "hashed_on": "2026-12-28",
   "role": "vendored-unregistered",
   "note": "the text of the Pilgrimage of Etheria (1919): A. K. M. Adam's typed text corrected against the scan (ocr/typed.py, reader `collated`)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lifesaintcolumb00adamgoog/lifesaintcolumb00adamgoog_djvu.xml",
+  "sha256": "e54b1fca5ab972bab41d27b1e08738d41d09389ec38e0c11f5a6b1b9ad896abd",
+  "bytes": 18797923,
+  "url": "https://archive.org/download/lifesaintcolumb00adamgoog/lifesaintcolumb00adamgoog_djvu.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Adomnán, Reeves, 1874): the OCR the collated text is checked against (1.2f)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/collated-adomnan/text.txt",
+  "sha256": "cb78e6380d0ea84f93b484065cbfef66d2631693e35ef6aef77f7798fbf58046",
+  "bytes": 235279,
+  "url": "https://archive.org/details/lifesaintcolumb00adamgoog",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "the text of the Life of St. Columba (1874): collated word by word from the OCR of three scans, lifesaintcolumb00adamgoog, lifeofsaintcolum00adamuoft and bub_gb_8VULAAAAYAAJ (ocr/typed.py, reader `collated`)"
  }
 ]

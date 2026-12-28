@@ -660,6 +660,10 @@ DOCUMENT_NOTES: dict[str, tuple[Note, ...]] = {
     "church-fathers/pilgrimageofethe00mccliala-pilgrimage": (overview(
         "Etheria is the translators' form of Egeria's name. The only manuscript has lost its "
         "opening, its end and some leaves between.", "incomplete"),),
+    # The edition calls him Adamnan (5.6a).
+    "church-fathers/lifesaintcolumb00adamgoog-life-of-columba": (overview(
+        "Adamnan is the older form of Adomnán's name. The modern place names and dates in "
+        "brackets are the translation's.", "wording"),),
 }
 
 # The translator of each scanned edition a council takes passages from (the passage's
