@@ -500,11 +500,13 @@ def _continues_word(prev: Line, line: Line) -> bool:
 
 
 def _paragraph_starts(lines: list[Line], width: int, page_start: list[bool],
-                      broken_words_continue: bool = False) -> list[bool]:
+                      broken_words_continue: bool = False,
+                      capital_opens: bool = False) -> list[bool]:
     """For each line, whether it opens a paragraph. `page_start[i]` marks a line that is
     the first body line of its page. With `broken_words_continue`, the rest of a word
     broken at the line end never opens one: some scans misplace its box (Giles: "ration"
-    read as indented after "delibe-")."""
+    read as indented after "delibe-"). With `capital_opens` (a dirty scan, `strip_specks`),
+    neither does a line that opens in lower case."""
     starts = []
     height = statistics.median([ln.height for ln in lines]) if lines else 1
     usual = _usual_gap(lines)
@@ -516,7 +518,8 @@ def _paragraph_starts(lines: list[Line], width: int, page_start: list[bool],
         near = lines[max(0, i - 3):i] + lines[i + 1:i + 4]
         left = statistics.median([ln.x0 for ln in near]) if near else line.x0
         right = statistics.median([ln.x1 for ln in near]) if near else prev.x1
-        if broken_words_continue and _continues_word(prev, line):
+        if (broken_words_continue and _continues_word(prev, line)) or (
+                capital_opens and line.text[:1].islower()):
             starts.append(False)
             continue
         indented = line.x0 - left > INDENT * width
@@ -536,7 +539,8 @@ def clean_pages(pages: list[Page], layout: Layout | None = None,
                 note_opens: tuple[str, ...] = (),
                 watermark: str | None = None,
                 note_start: str | None = None,
-                lost_hyphens: bool = False) -> CleanResult:
+                lost_hyphens: bool = False,
+                capital_opens: bool = False) -> CleanResult:
     """The pages' body paragraphs, notes and removals. With `max_paragraph_words`, a
     paragraph is cut at the first line ending a sentence or a clause once it holds that
     many words, and the part after the cut `continues` it: a page-long paragraph is too
@@ -555,7 +559,8 @@ def clean_pages(pages: list[Page], layout: Layout | None = None,
     ("Digitized by Google" on a Google scan, 1.3d): each match is taken out of the line it
     was read into, and a line left with no letters goes, each logged as a `watermark`.
 
-    `rule_lines` and `note_opens` take patterns the same way. A rule line is a printed rule
+    `rule_lines` and `note_opens` take patterns the same way (a `note_opens` one can name
+    its scan leaf, "@37 1 by", where the same note is printed on several pages). A rule line is a printed rule
     the OCR reads as letters ("ee SS ---ς-ς---", Chrystal), removed as furniture. A
     `note_opens` line opens its page's notes, which then run to the page's end, in place
     of the measure of gaps and line spacing: Chrystal sets his notes almost the size of
@@ -598,7 +603,7 @@ def clean_pages(pages: list[Page], layout: Layout | None = None,
 
     # Top furniture first, so each page's first body word is known for catchwords.
     rules = _one_line_each(rule_lines, ordered, "rule_lines")
-    opens = _one_line_each(note_opens, ordered, "note_opens")
+    opens = _one_line_each(note_opens, ordered, "note_opens", [p.leaf for p in pages])
     kept: list[list[Line]] = []
     for page, lines in zip(pages, ordered):
         lines = list(lines)
@@ -651,13 +656,14 @@ def clean_pages(pages: list[Page], layout: Layout | None = None,
         if not body:
             continue
         page_starts = _paragraph_starts(body, page.width, [j == 0 for j in range(len(body))],
-                                        broken_words_continue)
+                                        broken_words_continue, capital_opens)
         if flat:
             # A page's first line continues the previous page's paragraph unless indented.
             near = body[1:4]
             left = statistics.median([ln.x0 for ln in near]) if near else body[0].x0
             page_starts[0] = body[0].x0 - left > INDENT * page.width and not (
-                broken_words_continue and _continues_word(flat[-1][1], body[0]))
+                broken_words_continue and _continues_word(flat[-1][1], body[0])) and not (
+                capital_opens and body[0].text[:1].islower())
         # Denzinger's margin number stands beside the first line of the text it numbers,
         # so that line opens a paragraph: in a list, item after item (Wyclif's articles).
         page_starts = [s or ln.numbered for s, ln in zip(page_starts, body)]
@@ -684,12 +690,21 @@ def clean_pages(pages: list[Page], layout: Layout | None = None,
     return result
 
 
-def _one_line_each(patterns: tuple[str, ...], pages: list[list[Line]], what: str) -> set[int]:
+_ON_LEAF = re.compile(r"^@(\d+) ")
+
+
+def _one_line_each(patterns: tuple[str, ...], pages: list[list[Line]], what: str,
+                   leaves: list[int] | None = None) -> set[int]:
     """The ids of the lines `patterns` name, each pattern matching the start of exactly
-    one line of `pages`; one that matches none, or more than one, raises."""
+    one line of `pages`; one that matches none, or more than one, raises. "@37 1 by" looks
+    on scan leaf 37 alone (with `leaves`), for a note printed alike on several pages."""
     out: set[int] = set()
     for pattern in patterns:
-        hits = [ln for lines in pages for ln in lines if re.match(pattern, ln.text)]
+        at = _ON_LEAF.match(pattern) if leaves else None
+        where = pages if at is None else [
+            lines for leaf, lines in zip(leaves, pages) if leaf == int(at[1])]
+        hits = [ln for lines in where for ln in lines
+                if re.match(pattern[at.end():] if at else pattern, ln.text)]
         if len(hits) != 1:
             raise ValueError(f"{what} {pattern!r} matches {len(hits)} lines, not one")
         out.add(id(hits[0]))
@@ -814,6 +829,49 @@ def strip_edge(page: Page, fraction: float,
                             x0=ln.edges[rest[0]][0], edges=tuple(ln.edges[k] for k in rest),
                             spans=tuple(ln.spans[k] for k in rest)
                             if len(ln.spans) == len(ln.edges) else ln.spans))
+    return kept, removed
+
+
+# How far right a word starts, as a fraction of the page's width, to be the scan's edge.
+SPECK_EDGE = 0.965
+# Marks alone, no letter or figure; a dash on its own is kept.
+_MARKS = re.compile(r"^(?![—–]$)[^\w&]+$")
+_MARKED_HYPHEN = re.compile(r"(?<=[A-Za-z])(?:-[—–~.-]+|~)$")
+_STOPPED_BREAK = re.compile(r"(?<=[a-z])\.$")
+
+
+def strip_specks(page: Page) -> tuple[list[Line], list[Removal]]:
+    """The page's lines without the specks of a dirty scan edge that the OCR read as words
+    or marks (Dornin's Spiritual Combat, 5.6c): marks alone at either end of a line, and a
+    short word that starts at the image's right edge. A line-end hyphen read with a second
+    mark ("be-—", "de~") is a hyphen, and one read as a full stop ("com." before
+    "placency") is dropped, for `lost_hyphens` to weigh."""
+    kept: list[Line] = []
+    removed: list[Removal] = []
+    for ln in page.lines:
+        words = ln.text.split(" ")
+        if len(words) != len(ln.edges):
+            kept.append(ln)
+            continue
+        a, b = 0, len(words)
+        while b > a and (_MARKS.match(words[b - 1]) or (
+                ln.edges[b - 1][0] > SPECK_EDGE * page.width and len(words[b - 1]) <= 2)):
+            b -= 1
+        while a < b and _MARKS.match(words[a]):
+            a += 1
+        if a or b < len(words):
+            removed.append(Removal(page.leaf, page.number, "speck",
+                                   " ".join(words[:a] + words[b:])))
+        if a == b:
+            continue
+        inner = [w for w in words[a:b] if not re.fullmatch(r"[_|~=*°]+", w)]
+        text = _MARKED_HYPHEN.sub("-", " ".join(inner))
+        text = re.sub(r"^[‘’'](?=[a-z])", "", text)
+        kept.append(replace(ln, text=text, x0=ln.edges[a][0], x1=ln.edges[b - 1][1],
+                            edges=ln.edges[a:b], spans=ln.spans[a:b]))
+    for k, (ln, after) in enumerate(zip(kept, kept[1:])):
+        if after.text[:1].islower() and _STOPPED_BREAK.search(ln.text):
+            kept[k] = replace(ln, text=ln.text[:-1])
     return kept, removed
 
 
@@ -966,6 +1024,10 @@ def clean_work(workdir, sources=None, force: bool = False,
         for page in pages:
             page.lines, removed = strip_edge(page, config.edge_strip, config.edge_strip_words)
             strips += removed
+    if config.edge_specks:
+        for page in pages:
+            page.lines, removed = strip_specks(page)
+            strips += removed
     if config.side_notes:
         for page in pages:
             page.lines, removed = strip_side_notes(page)
@@ -973,7 +1035,8 @@ def clean_work(workdir, sources=None, force: bool = False,
     result = clean_pages(pages, get_layout(config.layout), config.broken_words_continue,
                          config.max_paragraph_words, config.margin_numbers,
                          config.paragraph_opens, config.rule_lines, config.note_opens,
-                         config.watermark, config.note_start, config.lost_hyphens)
+                         config.watermark, config.note_start, config.lost_hyphens,
+                         config.edge_specks)
     result.removals.extend(strips)
     number = {p.leaf: p.number for p in pages}
     result.removals.extend(Removal(c.leaf, number[c.leaf], "note_call", f"{c.after}|{c.text}")
