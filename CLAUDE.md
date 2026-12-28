@@ -164,7 +164,8 @@ Retrieval, reranking, evaluation and their per-pipeline axes: `services/api/AGEN
 **The site picks the amount; readers pick collections** (Carter, 26 Dec 2026). The web sends no
 quota, so `SearchPlan.quota` is `None` (`site_chooses`). One model call rates the candidates
 and a second picks up to 20 and orders them (`rag/steps/arrange.py`, Experiment 011): how to
-choose is in its prompt, not in code limits. **The list's order need not follow
+choose is in its prompt, not in code limits. The candidates are what search found plus passages
+a model names (`rag/steps/named_passages.py`, Experiment 017). **The list's order need not follow
 `reranker_score`**, so never re-sort results by it or show it as a rank.
 
 When the second call gives no usable list, `rag/steps/site_choice.py` stands in: up to 20

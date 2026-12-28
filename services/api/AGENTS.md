@@ -89,6 +89,17 @@ are for `theoeval/live.py` only; live search passes neither.
 takes none of their branches. `theoeval/citation_source.py` runs them on eval2a's proposer and
 resolver through `live.run_live(citations=)`; nothing passes a live proposer port yet.
 
+## Named passages
+
+While a search without a quota runs, GPT-6.1 Terra names passages it knows, and those the
+library holds join what the first ranking call rates, past Cohere (`rag/steps/named_passages.py`,
+`PipelineConfig.naming`, Experiment 017). It may only add: late, failed or not yet loaded, the
+search goes on without names and records a recovery, never a degradation. The prompt equals the
+tested one (`tests/test_named_passages.py`), so changing it needs a new test first; a new
+collection needs its line in `named_prompt.HOLDS`. The table of places is held in memory (about
+100 MB) and reread after a publish. A replay (`runner.run(retrieved=)`) names nothing, and an
+in-process run must call `named_passages.load()` first.
+
 ## The amount shown, and focused search
 
 A search without a quota (every new one, root §6) runs `rag/steps/arrange.py` after dedup
