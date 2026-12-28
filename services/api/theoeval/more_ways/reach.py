@@ -24,7 +24,7 @@ from theoeval.artifacts import ArtifactError, atomic_write_text
 from theoeval.hashing import sha256
 from theoeval.live import CallBudget, PaidSession, _metered_transport
 from theoeval.model_comparison.answers import Store
-from theoeval.more_ways import ANGLES, EXPERIMENT, IDEAS, NAMED, library, naming, prompts
+from theoeval.more_ways import ALL, ANGLES, EXPERIMENT, NAMED, STRAIGHT, better, library, naming, prompts
 from theoeval.no_floor import live as exp015
 from theoeval.policy import PolicyRefused, SpendPolicy
 from theoeval.rerank_ab import live as exp013
@@ -45,7 +45,7 @@ def ledger(idea: str, home: Path | None = None) -> Store:
 
 
 def spent(home: Path | None = None) -> Decimal:
-    return sum((s.spent() for s in (naming.store(home), *(ledger(i, home) for i in IDEAS))), Decimal(0))
+    return sum((s.spent() for s in (naming.store(home), *(ledger(i, home) for i in ALL))), Decimal(0))
 
 
 def path_of(idea: str, key: str, whole: bool, home: Path | None = None) -> Path:
@@ -159,7 +159,7 @@ def lead(base: Mapping[str, list[ChunkCandidate]], first: Mapping[str, list[Chun
 
 def answers(key: str, home: Path | None = None) -> dict[str, list[float]]:
     """Text sent -> the reranker's scores, from every saved version of this search."""
-    seen = [naming.today(key, home), *(g for i in IDEAS for w in (False, True) if (g := saved(i, key, w, home)) is not None)]
+    seen = [naming.today(key, home), *(g for i in ALL for w in (False, True) if (g := saved(i, key, w, home)) is not None)]
     return {c["sent"]: c["scores"] for s in seen for c in s["cohere"] if c.get("scores")}
 
 
@@ -200,10 +200,12 @@ def only_what_changed(known: Mapping[str, list[float]], seen: exp013.Seen, sessi
 
 
 async def rank(question: str, collections: Sequence[str], merged: Mapping[str, list[ChunkCandidate]], known: Mapping[str, list[float]],
-               session: PaidSession | None, whole: bool) -> dict[str, Any]:
-    """Production's runner from the merged lists on: to the ranking, or (``whole``) to the reader's list."""
+               session: PaidSession | None, whole: bool, straight: Sequence[ChunkCandidate] = ()) -> dict[str, Any]:
+    """Production's runner from the merged lists on: to the ranking, or (``whole``) to the reader's list.
+    ``straight``: passages that join what the first ranking call reads without the reranker's say."""
     from app.rag.pipelines import runner
     from app.rag.search_plan import resolve_search_plan
+    from app.rag.steps import citation_retrieval
     from app.rag.steps.llm_rerank import listwise
 
     plan, seen = resolve_search_plan(list(collections), None), exp013.Seen()
@@ -216,16 +218,28 @@ async def rank(question: str, collections: Sequence[str], merged: Mapping[str, l
         seen.pool = [dataclasses.replace(c) for c in pool]
         raise Stop
 
-    got = None
-    with only_what_changed(known, seen, session), contextlib.nullcontext() if whole else mock.patch.object(listwise, "rerank_pool", stop):
+    got, orders, build = None, [], listwise._build_prompt
+
+    def noted(cards: list[Any]) -> str:
+        orders.append([c.chunk_id for c in cards])
+        return build(cards)
+
+    with only_what_changed(known, seen, session), mock.patch.object(listwise, "_build_prompt", noted):
+        ranked = listwise.rerank_pool
+
+        async def joined(pool: list[Any], *a: Any, **kw: Any) -> Any:
+            there = {c.chunk_id for c in pool}
+            return await (ranked if whole else stop)([*pool, *(citation_retrieval._ranked(c) for c in straight if c.chunk_id not in there)], *a, **kw)
+
         try:
-            got = await runner.run(config=_config(), query=question, collections=list(plan.collections), quota=plan.quota, search_plan=plan, retrieved=start)
+            with mock.patch.object(listwise, "rerank_pool", joined):
+                got = await runner.run(config=_config(), query=question, collections=list(plan.collections), quota=plan.quota, search_plan=plan, retrieved=start)
         except runner.PipelineExecutionError as exc:
             if whole or not isinstance(exc.__cause__, Stop):
                 raise ArtifactError(f"the search failed: {exc.__cause__!r}") from exc
     if any(not c.get("scores") for c in seen.cohere):
         raise ArtifactError("the reranker failed on a collection")
-    out = {"candidates": {c: [x.chunk_id for x in v] for c, v in merged.items()}, "cohere": seen.cohere, "calls": seen.calls, "pool": [dataclasses.asdict(c) for c in seen.pool]}
+    out = {"candidates": {c: [x.chunk_id for x in v] for c, v in merged.items()}, "cohere": seen.cohere, "calls": seen.calls, "card_orders": orders, "pool": [dataclasses.asdict(c) for c in seen.pool]}
     if got is not None:
         out |= {"shown": [dataclasses.asdict(c) for c in got.chunks], "degradations": got.degradations, "timings": {t.step: t.duration_s for t in got.step_timings}}
     return out
@@ -241,6 +255,9 @@ async def prepare(idea: str, key: str, session: PaidSession | None, namer: str |
     question, collections = exp015.asked(key, home)
     side = naming.today(key, home)
     base_ids = side["candidates"]
+    if idea == STRAIGHT:
+        have = await library.passages({i for v in base_ids.values() for i in v})
+        return {c: [have[i] for i in v] for c, v in base_ids.items()}, {"straight": go_straight(key, home)}
     if idea == NAMED:
         got = naming.saved(key, home)
         if got is None or namer not in got["options"]:
@@ -265,6 +282,17 @@ async def prepare(idea: str, key: str, session: PaidSession | None, namer: str |
     return {c: ties_as_today(v, base_ids.get(c, [])) for c, v in merge(side["lists"], keyword, have, extra["lists"], quota).items()}, extra
 
 
+def go_straight(key: str, home: Path | None = None) -> list[str]:
+    """The named passages we hold, at most 30: the closest of every place in the order named, then the second closest, then the third."""
+    from theoeval.more_ways.rules import BETTER
+
+    got = naming.saved(key, home, True)
+    if got is None:
+        raise ArtifactError(f"{key}: no passages have been named")
+    kept = [c["kept"] for c in got["options"][BETTER]["citations"]]
+    return list(dict.fromkeys(ids[n] for n in range(naming.CLOSEST) for ids in kept if n < len(ids)))[: better.MOST_PASSAGES]
+
+
 async def buy(idea: str, todo: Sequence[str], *, whole: bool, namer: str | None, cap_usd: Decimal, authorized_by: str, home: Path | None = None,
               say: Callable[[str], None] = lambda _: None) -> str | None:
     """One idea's searches, one at a time. ``cap_usd`` is for this command. Safe to start again."""
@@ -285,7 +313,11 @@ async def buy(idea: str, todo: Sequence[str], *, whole: bool, namer: str | None,
             store.log(id=mark, state="reserved", usd=str(HOLD))
             try:
                 merged, extra = await prepare(idea, k, session, namer, home)
-                got = await rank(question, collections, merged, answers(k, home), session, whole)
+                named = extra.get("straight", [])
+                texts = await library.passages(named) if named else {}
+                got = await rank(question, collections, merged, answers(k, home), session, whole, [texts[i] for i in named])
+                if idea == STRAIGHT and not all(c.get("saved") for c in got["cohere"]):
+                    raise ArtifactError("the reranker was asked again, though nothing it reads has changed")
             except Exception as exc:  # noqa: BLE001 - left for the next start
                 why = f"{type(exc).__name__}: {exc}"
             finally:

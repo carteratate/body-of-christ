@@ -78,3 +78,9 @@ This looks only at good passages Cohere refused, so it says nothing about how of
 - One run of each prompt; another run would give somewhat different names and angles.
 
 Counted spending: $1.15 of $7, about 10 cents of it the worst case for one interrupted call. Judging took 0.85 million of 7 million Claude subscription tokens. `holdout-25` stays closed. Commands: `python -m theoeval.more_ways --help`.
+
+## Second test: named passages skip Cohere (approved 27 Dec 2026)
+
+Carter's point: 24 good finds are worth using, so named passages should not have to win a place from Cohere. Terra names passages with a second prompt (`theoeval/more_ways/better.py`) that says what the library holds and allows up to 4 per collection and 20 in all. The passages we hold, at most 30 a search, join what GPT-6 Luna rates; nothing of today's is removed, and they get no special treatment after that.
+
+**Rule, committed before buying** (`rules.recommend`): recommend it if the judge prefers its lists with less than a 1 in 10 chance of luck, counting each question once, and the 95% range for the change in points is not wholly below zero. 75 searches: our 30 questions over nine collections, the same 30 over three or one, and 15 other questions over nine. The prompt was improved from mistakes on the 30, so the 15 are the fairer check and are also reported alone.

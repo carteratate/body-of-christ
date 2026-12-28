@@ -20,8 +20,8 @@ from theoeval.artifacts import ArtifactError, atomic_write_text
 from theoeval.live import CallBudget, PaidSession, _metered_transport
 from theoeval.model_comparison.answers import Store
 from theoeval.model_comparison.spec import catalog
-from theoeval.more_ways import EXPERIMENT, library, prompts
-from theoeval.more_ways.rules import LISTED, MEMORY, OPTIONS, TERRA, namer
+from theoeval.more_ways import EXPERIMENT, better, library, prompts
+from theoeval.more_ways.rules import BETTER, LISTED, MEMORY, OPTIONS, TERRA, namer
 from theoeval.no_floor import NEW as LIVE_SIDE
 from theoeval.no_floor import live as exp015
 from theoeval.policy import PolicyRefused, SpendPolicy
@@ -44,7 +44,8 @@ class Asks:
     sees_works: bool = False
 
 
-HOW = {MEMORY: Asks("gpt-6-luna", "none", 2_000), LISTED: Asks("gpt-6-luna", "none", 2_000, True), TERRA: Asks("gpt-6.1-terra", "low", 6_000)}
+HOW = {MEMORY: Asks("gpt-6-luna", "none", 2_000), LISTED: Asks("gpt-6-luna", "none", 2_000, True), TERRA: Asks("gpt-6.1-terra", "low", 6_000),
+       BETTER: Asks("gpt-6.1-terra", "low", 2_500)}
 
 
 def store(home: Path | None = None) -> Store:
@@ -65,9 +66,11 @@ def read_today(side: Mapping[str, Any]) -> set[str]:
 
 
 async def look_up(citations: Sequence[Any], index: CitationIndex, collections: Sequence[str],
-                  close: Callable[[Sequence[str]], Awaitable[Mapping[str, float]]]) -> tuple[list[dict[str, Any]], dict[str, list[str]]]:
+                  close: Callable[[Sequence[str]], Awaitable[Mapping[str, float]]], limits: tuple[int, int] | None = None) -> tuple[list[dict[str, Any]], dict[str, list[str]]]:
     """Each reference and what became of it, and the passages kept per collection, in the order named."""
-    most, rows, kept, used = prompts.each(collections), [], {}, {}
+    # The second prompt also sets a total, and wants every place's passages closest first.
+    each, most = limits or (prompts.each(collections), len(citations))
+    rows, kept, used = [], {}, {}
     for c in citations:
         r = resolve(c, index, scope=frozenset(collections))
         row = {"work": c.work, "locator": c.locator, "author": c.author, "outcome": r.outcome, "reason": r.reason, "covers": len(r.passage_ids), "kept": []}
@@ -76,12 +79,12 @@ async def look_up(citations: Sequence[Any], index: CitationIndex, collections: S
             continue
         col = r.collections[r.passage_ids[0]]
         row["collection"] = col
-        if used.get(col, 0) >= most:
+        if used.get(col, 0) >= each or sum(used.values()) >= most:
             row["outcome"] = "over the number asked for"
             continue
         used[col] = used.get(col, 0) + 1
         ids = list(r.passage_ids)
-        if len(ids) > CLOSEST:
+        if len(ids) > (1 if limits else CLOSEST):
             near = await close(ids)
             ids = sorted(near, key=lambda i: (-near[i], i))[:CLOSEST]
         row["kept"] = ids
@@ -94,7 +97,7 @@ async def ask(option: str, question: str, collections: Sequence[str], index: Cit
     from app.rag.steps.llm_rerank.openai_provider import OpenAIProvider
 
     how = HOW[option]
-    system = prompts.naming(collections, library.works(index, collections) if how.sees_works else "")
+    system = better.naming(collections) if option == BETTER else prompts.naming(collections, library.works(index, collections) if how.sees_works else "")
     sent = len(system.encode()) + len(question.encode()) + 1_000
     p = catalog().models[how.model].price(sent)
     worst = (sent * max(p.input, p.cache_write) + how.max_output_tokens * p.output) * TRIES / Decimal(1_000_000)
@@ -119,12 +122,13 @@ async def ask(option: str, question: str, collections: Sequence[str], index: Cit
     return out | {"citations": citations}
 
 
-def path_of(key: str, home: Path | None = None) -> Path:
-    return store(home).folder / "naming" / f"{key}.json"
+def path_of(key: str, home: Path | None = None, second: bool = False) -> Path:
+    return store(home).folder / ("naming-2" if second else "naming") / f"{key}.json"
 
 
-def saved(key: str, home: Path | None = None) -> dict[str, Any] | None:
-    path = path_of(key, home)
+def saved(key: str, home: Path | None = None, second: bool = False) -> dict[str, Any] | None:
+    """What was named: by the three options with the first prompt, or (``second``) by Terra with the second."""
+    path = path_of(key, home, second)
     return json.loads(path.read_text("utf-8")) if path.exists() else None
 
 
@@ -135,7 +139,10 @@ async def buy(*, options: Sequence[str] = OPTIONS, todo: Sequence[str] | None = 
 
     if cap_usd > CAP:
         raise PolicyRefused(f"Experiment 017 may spend ${CAP}; ${cap_usd} is more")
-    todo = [k for k in (keys(FRESH) if todo is None else todo) if saved(k, home) is None]
+    second = BETTER in options
+    if second and len(options) > 1:
+        raise ValueError("the two prompts are kept apart")
+    todo = [k for k in (keys(FRESH) if todo is None else todo) if saved(k, home, second) is None]
     refuse_holdout([k.removesuffix(".narrow") for k in todo])
     ledger, index, failed = store(home), await library.index(), 0
 
@@ -149,7 +156,8 @@ async def buy(*, options: Sequence[str] = OPTIONS, todo: Sequence[str] | None = 
             vector = await session.call("embed", EMBED_WORST, None, lambda t: embed.run(question, t), lambda e: False)
             for option in random.Random(f"{EXPERIMENT}:{k}").sample(list(options), len(options)):
                 x = await ask(option, question, collections, index, session)
-                x["citations"], x["kept"] = await look_up(x["citations"], index, collections, lambda ids: library.closeness(ids, vector))
+                x["citations"], x["kept"] = await look_up(x["citations"], index, collections, lambda ids: library.closeness(ids, vector),
+                                                              better.LIMITS[len(collections)] if second else None)
                 got[option] = x
         except Exception as exc:  # noqa: BLE001 - a question that failed is left for the next start
             if session.exhausted is not None:
@@ -159,7 +167,7 @@ async def buy(*, options: Sequence[str] = OPTIONS, todo: Sequence[str] | None = 
             return
         finally:
             ledger.log(id=mark, state="settled", usd=str(session.spent), known=all(s.usage_known for s in session.spans))
-        atomic_write_text(path_of(k, home), json.dumps({"key": k, "question": question, "collections": list(collections), "vector": vector, "options": got,
+        atomic_write_text(path_of(k, home, second), json.dumps({"key": k, "question": question, "collections": list(collections), "vector": vector, "options": got,
                                                         "at": datetime.now(UTC).isoformat()}, ensure_ascii=False, indent=1) + "\n")
         say(f"{k}: " + ", ".join(f"{o} named {len(x['citations'])}, kept {sum(map(len, x['kept'].values()))}" + (f" ({x['error']})" if x["error"] else "")
                                  for o, x in got.items()) + f", ${session.spent:.4f}")

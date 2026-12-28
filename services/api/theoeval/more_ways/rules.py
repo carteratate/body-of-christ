@@ -14,6 +14,7 @@ from theoeval.two_calls.confirm import by_question, sign_flip
 
 LUCK = 0.10
 MEMORY, LISTED, TERRA = "luna-from-memory", "luna-with-the-list", "terra-from-memory"
+BETTER = "terra-second-prompt"  # Terra again, told what the library holds; not part of the comparison
 OPTIONS = (MEMORY, LISTED, TERRA)  # cheapest first
 
 

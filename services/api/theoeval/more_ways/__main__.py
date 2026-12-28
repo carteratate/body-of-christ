@@ -6,6 +6,9 @@
     python -m theoeval.more_ways reach --idea named|angles [--namer NAME] --paid --cap USD --authorized-by WHO
     python -m theoeval.more_ways grade-reach                                   the run that grades what either idea moves
     python -m theoeval.more_ways reached --json PATH                           which ideas go on, by the rule
+    python -m theoeval.more_ways straight --paid --cap USD --authorized-by WHO   named passages past the reranker, 75 searches
+    python -m theoeval.more_ways straight-lists                                the lists side by side, and the judging still to do
+    python -m theoeval.more_ways straight-read --json PATH                     whether to recommend it, by the rule
 
 The library is the live one: set QDRANT_READ_COLLECTION=chunks_live.
 """
@@ -60,6 +63,35 @@ async def _grade_reach() -> int:
         return await grading.queue("reach", {k: {i for idea in IDEAS for ids in reach.moved(idea, k) for i in ids} for k in keys(FRESH)})
 
 
+async def _straight(a, cap) -> int:
+    from theoeval.live import production_providers
+    from theoeval.more_ways import STRAIGHT, lists, naming, reach
+    from theoeval.more_ways.rules import BETTER
+    from theoeval.two_calls.confirm import keys
+
+    who, say = a.authorized_by.strip(), lambda s: print(s, flush=True)
+    async with production_providers():
+        stopped = await naming.buy(options=[BETTER], todo=[k for g in lists.GROUPS for k in keys(g)], cap_usd=naming.store().spent() + cap, authorized_by=who, say=say)
+        if stopped is None:
+            stopped = await reach.buy(STRAIGHT, [k for g in lists.GROUPS for k in keys(g)], whole=True, namer=None, cap_usd=cap, authorized_by=who, say=say)
+    print(f"stopped: {stopped}" if stopped else f"done, ${reach.spent()} spent so far")
+    return 1 if stopped else 0
+
+
+async def _straight_lists() -> int:
+    from theoeval.final_selection import judging
+    from theoeval.live import production_providers
+    from theoeval.more_ways import STRAIGHT, grading, lists
+    from theoeval.rerankers import lists as exp012
+
+    async with production_providers():
+        for g in lists.GROUPS:
+            await lists.build(STRAIGHT, g)
+            n = judging.summary(lists.judge_plan(STRAIGHT, g)).get("preference", {"requests": 0})["requests"]
+            print(f"{lists.run_of(STRAIGHT, g)}-judge: {n} comparisons, about {n * exp012.JUDGE_EACH / 1e6:.2f}M tokens")
+        return await grading.queue("straight-shown", lists.shown_wide(STRAIGHT))
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m theoeval.more_ways", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -78,6 +110,12 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--authorized-by")
     sub.add_parser("grade-reach")
     sub.add_parser("reached").add_argument("--json", type=Path, required=True)
+    t = sub.add_parser("straight")
+    t.add_argument("--paid", action="store_true")
+    t.add_argument("--cap")
+    t.add_argument("--authorized-by")
+    sub.add_parser("straight-lists")
+    sub.add_parser("straight-read").add_argument("--json", type=Path, required=True)
     a = ap.parse_args(argv)
 
     from theoeval import offline_settings
@@ -104,6 +142,20 @@ def main(argv: list[str] | None = None) -> int:
                 return REFUSED
             _gentle()
             return asyncio.run(_reach(a, cap))
+        if a.cmd == "straight":
+            if (cap := _paid(a)) is None:
+                return REFUSED
+            _gentle()
+            return asyncio.run(_straight(a, cap))
+        if a.cmd == "straight-lists":
+            return asyncio.run(_straight_lists())
+        if a.cmd == "straight-read":
+            from theoeval.more_ways import STRAIGHT, lists
+
+            f = lists.read_all(STRAIGHT)
+            a.json.write_text(json.dumps(f, ensure_ascii=False, indent=1), "utf-8")
+            print(json.dumps({k: v for k, v in f.items() if k != "searches"}, indent=1))
+            return 0
         if a.cmd == "grade-reach":
             return asyncio.run(_grade_reach())
         if a.cmd == "reached":

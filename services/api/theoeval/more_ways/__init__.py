@@ -2,9 +2,12 @@
 
 ``named``: a model names real passages, code looks them up, and they lead what the reranker reads.
 ``angles``: a model writes three more searches, which join the merge as one new vote.
-Approved by Carter on 28 Dec 2026 with the prompts in ``prompts``; plan and results: docs/eval/experiment-017.md.
+``straight``: named passages go past the reranker to the first ranking call, at most 30 a search (Carter, 27 Dec 2026,
+after ``named`` showed the reranker's cut dropping most good finds). Everything else is today's search.
+Approved by Carter with the prompts in ``prompts``; plan and results: docs/eval/experiment-017.md.
 """
 
 EXPERIMENT = "exp017"
-TODAY, NAMED, ANGLES = "today", "named", "angles"
-IDEAS = (NAMED, ANGLES)
+TODAY, NAMED, ANGLES, STRAIGHT = "today", "named", "angles", "straight"
+IDEAS = (NAMED, ANGLES)      # the two compared by what reaches the ranking
+ALL = (*IDEAS, STRAIGHT)

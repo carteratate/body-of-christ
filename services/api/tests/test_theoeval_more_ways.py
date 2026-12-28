@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import dataclasses
 import json
 from decimal import Decimal
 from types import SimpleNamespace
@@ -12,8 +13,9 @@ import pytest
 
 from app.citations import CitationIndex, PassageRow
 from app.rag.constants import CANONICAL_COLLECTIONS
+from app.rag.steps import citation_retrieval
 from app.rag.steps.types import ChunkCandidate
-from theoeval.more_ways import ANGLES, TODAY, naming, prompts, reach, rules
+from theoeval.more_ways import ANGLES, TODAY, better, naming, prompts, reach, rules
 from theoeval.policy import PolicyRefused
 
 pytestmark = pytest.mark.usefixtures("offline")
@@ -134,3 +136,49 @@ async def test_the_reranker_is_asked_only_about_a_list_that_changed():
 async def test_buying_refuses_more_than_the_limit(tmp_path):
     with pytest.raises(PolicyRefused):
         await reach.buy(ANGLES, [], whole=False, namer=None, cap_usd=Decimal("7.01"), authorized_by="test", home=tmp_path)
+
+
+async def test_named_passages_go_past_the_reranker_and_nothing_else_changes(monkeypatch):
+    from app.rag.pipelines import runner
+    from app.rag.steps.llm_rerank import listwise
+
+    base = [_c("a"), _c("b")]
+    read = []
+
+    async def run(**kw):
+        pool = [dataclasses.replace(citation_retrieval._ranked(c), score_source="cohere", reranker_score=0.9) for c in kw["retrieved"].merged["bible"]]
+        await listwise.rerank_pool(pool, "q", None, None)
+        return SimpleNamespace(chunks=pool, degradations=[], step_timings=[])
+
+    async def ranked(pool, *a, **kw):
+        read.extend(c.chunk_id for c in pool)
+        return pool
+
+    monkeypatch.setattr(runner, "run", run)
+    monkeypatch.setattr(listwise, "rerank_pool", ranked)
+    got = await reach.rank("q", ["bible"], {"bible": base}, {}, None, True, [_c("b"), _c("new")])
+    assert read == ["a", "b", "new"] and [c["chunk_id"] for c in got["pool"]] == read
+
+
+def test_at_most_thirty_named_passages_each_places_closest_first(monkeypatch):
+    rows = [{"kept": [f"{n}a", f"{n}b", f"{n}c"]} for n in range(20)]
+    monkeypatch.setattr(naming, "saved", lambda k, h=None, second=False: {"options": {rules.BETTER: {"citations": rows}}} if second else None)
+    assert reach.go_straight("q") == [f"{n}a" for n in range(20)] + [f"{n}b" for n in range(10)]
+
+
+def test_the_second_prompt_describes_only_what_is_searched_and_sets_the_limits():
+    nine = better.naming(NINE)
+    assert set(better.HOLDS) == set(NINE) and all(t in nine for t in better.HOLDS.values())
+    assert "up to 4 from any one collection and no more than 20 in all" in nine and "{" not in nine.split("Answer with JSON")[0]
+    three, one = better.naming(["bible", "summa", "papal"]), better.naming(["summa"])
+    assert "no more than 12 in all" in three and "Councils:" not in three
+    assert "up to 8. Name fewer" in one and "Bible:" not in one
+
+
+async def test_the_second_prompts_total_is_held_too():
+    async def close(ids):
+        return {i: float(i[1:]) for i in ids}
+
+    names = prompts.read_names(json.dumps({"citations": [{"work": "Romans", "locator": f"8:{v}", "author": ""} for v in range(1, 6)]}))
+    _, kept = await naming.look_up(names, _index(), NINE, close, (4, 3))
+    assert kept == {"bible": ["r1", "r2", "r3"]}
