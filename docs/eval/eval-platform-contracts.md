@@ -235,7 +235,7 @@ no trace, and a run with one decides exactly what a run without one decides:
 | `retrieve:hyde`, `retrieve:query`, `retrieve:fts` | path (`path_label` `hyde`, `hyde_1`, ...) | ranked list; a failed path has `info.failed` |
 | `fuse` | collection | `fusion_cutoff` (`cutoff` = RRF top-n) |
 | `eligibility` | collection | `not_in_corpus`, `not_searchable` (`eligible` false) |
-| `collection_trim` | collection | `cohere_max_pool` (`cohere_unit_budget` before Rerank 5) (`cutoff` = documents sent) |
+| `collection_trim` | collection | `cohere_unit_budget` (`cutoff` = documents sent) |
 | `cohere` | collection | reorders; on failure `info.fallback` and `rrf_fallback` scores |
 | `seat_trim` | collection | `below_keep_floor`, `beyond_seats`, `global_cap` |
 | `listwise` | run | reorders; an omitted card would be `not_selected`; `info.fallback` when the upstream order stood |

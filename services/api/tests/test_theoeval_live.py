@@ -489,15 +489,9 @@ def test_a_cap_covering_one_search_starts_and_says_what_it_covers():
     assert not below["can_start"]
 
 
-def _dearest(plan) -> Decimal:
-    """The worst case of the plan's most expensive search. A cap just above it covers any
-    one search but, once something is spent, not the next one as expensive."""
-    return max(live._ITEM_BUDGET(plan, i, cached_keys=frozenset()).total for i in plan.items)
-
-
 def test_a_small_cap_stops_cleanly_after_what_it_covers_and_never_passes_it(home):
-    plan = make_plan(6)
-    needs = _dearest(plan)
+    plan = make_plan()
+    needs = Decimal(live.approval(plan, cap_usd="500")["start_needs_usd"])
     cap = needs + Decimal("0.001")  # one search at its worst, with a little left over
     with pytest.raises(BudgetExhausted, match=r"Stopped at the cap after \d+ of \d+ searches") as stop:
         run(plan, home, cap=str(cap))
@@ -518,8 +512,8 @@ def test_a_cap_stop_comes_where_the_next_search_no_longer_fits(home, monkeypatch
     finishes exactly the searches the cap covers, never spends past it, and stops where the
     next search's worst case no longer fits."""
     monkeypatch.setattr(live._Meter, "retried", True)  # usage unknown: settle at the reservation
-    plan = make_plan(6)
-    needs = _dearest(plan)
+    plan = make_plan()
+    needs = Decimal(live.approval(plan, cap_usd="500")["start_needs_usd"])
     cap = needs + Decimal("0.0001")
     with pytest.raises(BudgetExhausted, match="Stopped at the cap"):
         run(plan, home, cap=str(cap))

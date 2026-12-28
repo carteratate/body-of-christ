@@ -11,21 +11,18 @@ def test_record_anthropic_accumulates_cost():
     assert abs(breakdown["rerank"] - (1000 * 1.00 / 1_000_000 + 500 * 5.00 / 1_000_000)) < 1e-9
 
 
-def test_cohere_bills_every_call_by_its_tokens():
-    """Rerank 5 Pro: $0.05 per million tokens, summed over the per-collection calls."""
-    t = CostTracker()
-    for _ in range(9):
-        t.record_cohere("rerank_cohere", 28_000)
-    assert t.breakdown()["rerank_cohere"] == pytest.approx(9 * 28_000 * 0.05 / 1_000_000)
-
-
 def test_total_cost_sums_breakdown():
     t = CostTracker()
     t.record("hyde", "claude-haiku-4-5", input_tokens=500, output_tokens=300)
-    t.record_cohere("rerank", 28_000)
+    t.record_cohere("rerank")
     assert abs(t.total_cost() - sum(t.breakdown().values())) < 1e-9
 
 
+def test_record_cohere_multi_unit_call_bills_per_unit():
+    t = CostTracker()
+    t.record_cohere("rerank_cohere", 3)
+    t.record_cohere("rerank_cohere", 1)
+    assert t.breakdown()["rerank_cohere"] == pytest.approx(4 * 0.0025)
 
 
 def test_unknown_model_warns_rather_than_silently_costing_zero(caplog):

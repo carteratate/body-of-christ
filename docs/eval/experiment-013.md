@@ -1,5 +1,7 @@
 # Experiment 013: does the live site give readers lists as good as before the Rerank 5 Pro switch?
 
+**Afterwards, 27 Dec 2026: Carter went back to Rerank 4 Pro.** The rule below said keep Rerank 5 Pro, because no loss was proven. But nearly every comparison leaned slightly to Rerank 4 Pro, here, in Experiment 012 and in Experiment 014, and the saving was only about 1 cent a search. The switch (#882) was undone exactly, cut-offs included. Rerunning this experiment's new side needs the code of `4ec4cb75`.
+
 **Answer, 27 Dec 2026: no clear loss, so keep Rerank 5 Pro.** The rule was committed before anything was bought. The judge preferred the old lists 32 times and the new ones 28 times, with 15 undecided, a gap that chance alone would produce 92% of the time. Points went from 66.4 to 65.7 of 75, and the 95% range for that change (−1.7 to +0.3) includes zero.
 
 **That does not show the two are equal.** Both main measures lean slightly to the old lists. The true loss could be as much as about 1.7 points of 75. A nine-collection search now costs about 1 cent less (4.3 instead of 5.2 cents).

@@ -174,14 +174,16 @@ async def test_eligibility_names_why_a_passage_left():
     assert events[("eligibility", "b1")].eligible is True
 
 
-async def test_cohere_reads_every_long_document():
-    """Rerank 5 bills by the token, so no passage is left out to stay inside a search unit."""
+async def test_cohere_unit_trim_drops_what_one_search_unit_cannot_hold():
     _, trace = await _traced("long_documents")
     trim = trace.stage_named("collection_trim", "church-fathers")[0]
-    assert len(trim.decisions) == 30
-    assert {d.decision for d in trim.decisions} == {"kept"}
+    dropped = [d for d in trim.decisions if d.decision == "dropped"]
+    kept = [d for d in trim.decisions if d.decision == "kept"]
+    assert dropped and kept
+    assert {d.reason for d in dropped} == {"cohere_unit_budget"}
+    assert {d.cutoff for d in trim.decisions} == {len(kept)}
     cohere = trace.stage_named("cohere", "church-fathers")[0]
-    assert {d.passage_id for d in cohere.decisions} == {d.passage_id for d in trim.decisions}
+    assert {d.passage_id for d in cohere.decisions} == {d.passage_id for d in kept}
     assert {d.score_source for d in cohere.decisions} == {"cohere"}
 
 
