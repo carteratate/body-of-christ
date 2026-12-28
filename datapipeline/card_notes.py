@@ -475,7 +475,10 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     **_fact_as_is("overview", None,
         "Hymn 35 is Hymn 49 on Faith.",
         "Homilies 1 and 2 are Hymns 11 and 12 on Paradise; 3, 4, 7, 8 and 9 are Hymns 23, 67, "
-        "42, 29 and 1 on Faith; 5 and 6 are Hymns 14 and 27 against Heresies."),
+        "42, 29 and 1 on Faith; 5 and 6 are Hymns 14 and 27 against Heresies.",
+        # 5.6a: his Rhythms on the Faith (Morris, 1847).
+        "The first 80 of the 87 Hymns on Faith.",
+        "The six verse homilies on Faith, which the edition translated here divides into three."),
     "The letter of the friend whose questions the Demonstrations answer.": (
         record("The letter of the friend whose questions the Demonstrations answer"),),
     # 5.6a: Cassian's Conference XIII (Carter, 7 Dec 2026: kept, with this note), as the

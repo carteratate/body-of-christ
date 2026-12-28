@@ -846,6 +846,16 @@ DOCUMENTS["church-fathers/selectmetricalhy00ephrrich-metrical-homilies"] = {
     "notes": "Homilies 1 and 2 are Hymns 11 and 12 on Paradise; 3, 4, 7, 8 and 9 are Hymns 23, 67, "
              "42, 29 and 1 on Faith; 5 and 6 are Hymns 14 and 27 against Heresies.",
     "basis": f"{_GUIDE}; {_GEDSH}; Burgess's references to the Roman edition"}
+# Ephrem's Rhythms on the Faith (Morris, 1847; the sweep, section 5): Beck's edition has both cycles
+# among the genuine works.
+DOCUMENTS["church-fathers/selectworksofsep41ephr-rhythms-upon-the-faith"] = {
+    "certainty": "genuine",
+    "notes": "The first 80 of the 87 Hymns on Faith.",
+    "basis": f"{_GUIDE}; {_GEDSH} (Hymns on Faith, CSCO 154-155)"}
+DOCUMENTS["church-fathers/selectworksofsep41ephr-three-rhythms-concerning-the-faith"] = {
+    "certainty": "genuine",
+    "notes": "The six verse homilies on Faith, which the edition translated here divides into three.",
+    "basis": f"{_GUIDE}; {_GEDSH} (Sermones de Fide, CSCO 212-213)"}
 # Adomnán's Life of St. Columba (Reeves, 1874; the sweep, section 5).
 DOCUMENTS["church-fathers/lifesaintcolumb00adamgoog-life-of-columba"] = {
     "certainty": "genuine", "basis": "Quasten IV (Spanish), pp. 577-579"}

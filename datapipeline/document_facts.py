@@ -450,6 +450,10 @@ FATHERS_DATES = {
     # 5.6a: Ephrem's metrical homilies (Burgess, 1853), from his hymns on Faith, on Paradise and
     # against Heresies; the hymns beside them are mostly disputed and stay undated.
     _CF + "selectmetricalhy00ephrrich-metrical-homilies": (None, "before 373", "GEDSH, Ephrem (Brock): he died in 373"),
+    # 5.6a: Ephrem's Rhythms on the Faith (Morris, 1847): his Hymns on Faith, dated as The Pearl
+    # (which closes them), and his six verse homilies on Faith, a work of his years in Nisibis.
+    _CF + "selectworksofsep41ephr-rhythms-upon-the-faith": (363, "363 to 373", "Brock, Brief Guide, Chronology"),
+    _CF + "selectworksofsep41ephr-three-rhythms-concerning-the-faith": (None, "before 363", "Brock, Brief Guide, Chronology"),
     # 5.6a: Adomnán's Life of St. Columba (Reeves, 1874).
     _CF + "lifesaintcolumb00adamgoog-life-of-columba": (692, "c. 692 to 697", "Quasten IV, Spanish, p. 579: probably"),
     # 5.6a: Egeria's Pilgrimage (McClure and Feltoe, 1919).
@@ -580,6 +584,8 @@ FATHERS_GENRES = {
     _CF + "pilgrimageofethe00mccliala-pilgrimage": "other",
     _CF + "selectmetricalhy00ephrrich-metrical-hymns": "poem",
     _CF + "selectmetricalhy00ephrrich-metrical-homilies": "poem",
+    _CF + "selectworksofsep41ephr-rhythms-upon-the-faith": "poem",
+    _CF + "selectworksofsep41ephr-three-rhythms-concerning-the-faith": "poem",
     _CF + "lifesaintcolumb00adamgoog-life-of-columba": "other",
     _CF + "stpatrickhiswrit00whituoft-confession": "other",
     _CF + "stpatrickhiswrit00whituoft-letter-to-the-soldiers-of-coroticus": "letter",

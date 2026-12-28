@@ -13318,5 +13318,27 @@
   "hashed_on": "2026-12-28",
   "role": "vendored-unregistered",
   "note": "the text of the Select Metrical Hymns and Homilies (1853): collated word by word from the OCR of three scans, selectmetricalhy00ephrrich, selectmetricalhy00ephr and selectmetricalh00ephrgoog (ocr/typed.py, reader `collated-verse`)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/selectworksofsep41ephr/selectworksofsep41ephr_djvu.xml",
+  "sha256": "771f170e20cb38e187e9e6a36a268ce4abfc56cc2b2144300268f4e4b2efdcc5",
+  "bytes": 19050271,
+  "url": "https://archive.org/download/selectworksofsep41ephr/selectworksofsep41ephr_djvu.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Ephrem, Morris, 1847): the OCR the collated text is checked against (1.2f)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/collated-morris/text.txt",
+  "sha256": "c4794d831c35fecd9b7f0ed2c2b6e992fe15b561e0f35d580ac346bffecf8e0d",
+  "bytes": 390462,
+  "url": "https://archive.org/details/selectworksofsep41ephr",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "the text of the Rhythms on the Faith (1847): collated word by word from the OCR of three scans, selectworksofsep41ephr, selecsep00ephr and selectedworksofs00ephrrich (ocr/typed.py, reader `collated`)"
  }
 ]
