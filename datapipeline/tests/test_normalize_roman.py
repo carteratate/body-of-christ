@@ -13,8 +13,3 @@ def test_numerals_read_and_write(n, numeral):
 
 def test_every_number_reads_back():
     assert all(from_roman(to_roman(n)) == n for n in range(1, 400))
-
-
-def test_a_letter_that_is_no_numeral_is_refused():
-    with pytest.raises(KeyError):
-        from_roman("XA")

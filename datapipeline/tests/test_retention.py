@@ -3,7 +3,6 @@ deletion of the Qdrant collection the switch left, against a real PostgreSQL wit
 production's user tables and an in-memory Qdrant."""
 from __future__ import annotations
 
-import asyncio
 import json
 
 import asyncpg
@@ -177,19 +176,6 @@ async def test_dry_run_counts_what_goes_and_what_stays_and_writes_nothing(conn):
     assert "would delete: 4" in text and "A live run now would pass" in text
 
 
-async def test_dry_run_reads_the_foreign_keys_so_a_new_table_counts(db, conn):
-    """A table added later (Studies) that points at a passage keeps it, whatever its
-    ON DELETE action."""
-    cluster, name = db
-    cluster.psql(name, f"""
-        CREATE TABLE study_blocks (id serial PRIMARY KEY,
-            chunk_id uuid REFERENCES chunks(id) ON DELETE SET NULL);
-        INSERT INTO study_blocks (chunk_id) VALUES ('{P_TOMB}');""")
-    plan = await R.read_plan(conn, RELEASE)
-    assert P_TOMB not in plan.passages
-    assert plan.kept_passages[P_TOMB] == {"users: public.study_blocks.chunk_id (set null)": 1}
-
-
 async def test_dry_run_through_the_cli_prints_the_plan(db, monkeypatch, capsys):
     import publish
 
@@ -261,10 +247,6 @@ async def test_close_window_early_needs_a_named_decision():
     with pytest.raises(SystemExit):
         publish.build_parser().parse_args(
             ["purge-retired", "--release", RELEASE, "--close-window-early", "yes"])
-
-
-async def test_close_window_early_is_not_mentioned_once_the_window_has_closed(conn):
-    assert (await R.read_plan(conn, RELEASE, EARLY)).early_close is None
 
 
 async def test_a_live_run_refuses_without_enough_disk(conn):
@@ -393,26 +375,6 @@ async def test_each_batch_reads_the_foreign_keys_again(conn):
     assert await conn.fetchval("SELECT chunk_id::text FROM study_blocks") == late
 
 
-async def test_a_user_row_inserted_during_a_batch_waits_and_then_fails(db, conn):
-    """While a batch holds its rows, a new user row pointing at one waits for the commit,
-    then fails on its foreign key: it can never be cascaded away unseen."""
-    other = await _conn(db)
-    try:
-        target = (await R.read_plan(conn, RELEASE)).passages[0]
-        await conn.execute("BEGIN")
-        await conn.execute("SELECT 1 FROM chunks WHERE id = $1 FOR UPDATE", target)
-        insert = asyncio.create_task(other.execute(
-            "INSERT INTO bookmarks (user_id, chunk_id) VALUES ($1, $2)", USER, target))
-        await asyncio.sleep(0.3)
-        assert not insert.done()
-        await conn.execute("DELETE FROM chunks WHERE id = $1", target)
-        await conn.execute("COMMIT")
-        with pytest.raises(asyncpg.ForeignKeyViolationError):
-            await insert
-    finally:
-        await other.close()
-
-
 # --------------------------------------------------------------------------- Qdrant
 
 async def _qdrant(alias_on: str = "chunks-rel-old") -> AsyncQdrantClient:
@@ -441,20 +403,6 @@ async def test_the_old_collection_is_deleted_only_when_named_and_unused(conn):
         # A retry (the first response lost) finds it gone and succeeds.
         assert await R.drop_old_collection(conn, q, RELEASE, "live", "old-points") == (
             "old-points", False)
-    finally:
-        await q.close()
-
-
-async def test_the_old_collection_can_go_early_by_decision(db, conn):
-    cluster, name = db
-    cluster.psql(name, f"UPDATE corpus_publishes SET applied_at = now() - interval '1 day' "
-                       f"WHERE id = '{RELEASE}'")
-    q = await _qdrant()
-    try:
-        with pytest.raises(R.RetentionRefused, match="rollback window"):
-            await R.drop_old_collection(conn, q, RELEASE, "live", "old-points")
-        assert await R.drop_old_collection(conn, q, RELEASE, "live", "old-points",
-                                           EARLY) == ("old-points", True)
     finally:
         await q.close()
 

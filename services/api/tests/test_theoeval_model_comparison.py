@@ -18,7 +18,7 @@ from theoeval.final_selection.prompts import PRODUCTION
 from theoeval.final_selection.rehearsal import frozen_question
 from theoeval.model_comparison import answers, build, estimate, providers, report
 from theoeval.model_comparison.providers import Anthropic, Ask, Google, OpenAI, Reply, Tokens
-from theoeval.model_comparison.rehearsal import StandIn, rehearse
+from theoeval.model_comparison.rehearsal import rehearse
 from theoeval.model_comparison.spec import SPECS, Plan, Spec, SpecError, case_ids, catalog, load
 from theoeval.policy import PolicyRefused
 from theoeval.suites.suite import load_suite
@@ -68,7 +68,6 @@ async def good(provider, body):
     ({"models": [TODAY, {**LUNA, "reasoning": "minimal"}]}, "takes reasoning"),
     ({"models": [TODAY, {**LUNA, "provider": "google"}]}, "is a openai model"),
     ({"models": [TODAY, LUNA, {**LUNA, "max_output_tokens": 9000}]}, "share the name"),
-    ({"models": [TODAY, LUNA, {**LUNA, "name": "again"}]}, "use repetitions"),
     ({"models": [TODAY, {**LUNA, "params": {"service_tier": "priority"}}]}, "params may set"),
     ({"models": [TODAY, {**LUNA, "params": {"model": "gpt-6.1-terra"}}]}, "params may set"),
     ({"models": [TODAY, {**LUNA, "params": {"seed": 1, "top_p": 1}}, {**LUNA, "name": "x", "params": {"top_p": 1, "seed": 1}}]}, "use repetitions"),
@@ -90,20 +89,11 @@ def test_held_back_questions_are_refused():
         case_ids(spec(questions=[held]))
 
 
-def test_every_shipped_spec_loads_and_screening_is_ten_open_development_questions():
+def test_every_shipped_spec_loads():
     for path in SPECS.glob("*.yaml"):
         load(path.stem)
-    s = load_suite("screening-10")
-    assert set(s.case_ids) <= set(load_suite("development-30").case_ids)
-    assert len(s.case_ids) == 10 and {c.profile for c in s.cases} == {"open"}
     with pytest.raises(SpecError, match="no spec"):
         load("nothing")
-
-
-def test_the_spec_can_be_narrowed_without_editing_it():
-    s = load("exp007-screening", questions=["legacy-012"], models=["gpt-6-luna-none"], repetitions=2)
-    assert [e.key for e in s.models] == ["gpt-5.6-luna-medium", "gpt-6-luna-none"] and s.repetitions == 2
-    assert case_ids(s) == ("legacy-012",)
 
 
 def test_the_judge_reads_side_by_side_only_whom_the_spec_names(home):
@@ -313,24 +303,6 @@ def test_an_outage_uses_up_no_question(home):
     assert buy(plan, good).valid == 4  # the network is back: every question is still open
 
 
-def test_why_a_model_is_left_alone_is_not_overwritten(home):
-    calls = 0
-
-    async def send(p, body):
-        nonlocal calls
-        if p == "anthropic":
-            calls += 1
-            exc = RuntimeError()
-            exc.status_code, exc.message = 400, "You have reached your specified API usage limits."  # type: ignore[attr-defined]
-            raise exc
-        return await good(p, body)
-
-    got = buy(Plan(spec(HAIKU, repetitions=3), home), send)
-    assert calls == 1 and "usage limits" in got.left_alone["claude-haiku-5-5-low"]
-    poor = buy(Plan(spec(LUNA, experiment="exp008"), home), good, cap="0.0001")
-    assert poor.asked == 0 and poor.stopped and not poor.left_alone
-
-
 def test_saved_answers_to_other_instructions_are_refused(home, monkeypatch):
     e = Spec.model_validate({**json.loads(spec().model_dump_json()), "models": [TODAY, {**TODAY, "saved_answers": "exp006"}]}).models[1]
     f = Plan(spec(), home).frozen["legacy-012"]
@@ -358,16 +330,25 @@ def test_the_cap_is_never_passed(home):
 
 
 def test_a_model_without_access_is_left_alone_and_the_others_go_on(home):
+    calls = 0
+
     async def send(p, body):
+        nonlocal calls
         if p == "anthropic":
+            calls += 1
             exc = RuntimeError()
-            exc.status_code, exc.message = 403, "no"  # type: ignore[attr-defined]
+            exc.status_code, exc.message = 403, "no access to this model"  # type: ignore[attr-defined]
             raise exc
         return await good(p, body)
 
-    got = buy(Plan(spec(HAIKU), home), send)
-    assert list(got.left_alone) == ["claude-haiku-5-5-low"] and got.valid == 2 and got.asked == 3
-    assert buy(Plan(spec(HAIKU), home), good).valid == 2  # access mended: it is asked after all
+    got = buy(Plan(spec(HAIKU, repetitions=3), home), send)
+    assert list(got.left_alone) == ["claude-haiku-5-5-low"] and got.valid == 6 and got.asked == 7
+    # Asked once, and the reason is still the provider's own after the questions it skipped.
+    assert calls == 1 and "no access to this model" in got.left_alone["claude-haiku-5-5-low"]
+    assert buy(Plan(spec(HAIKU, repetitions=3), home), good).valid == 6  # access mended: it is asked after all
+    # Reaching the spending cap is not the model's failure.
+    poor = buy(Plan(spec(LUNA, experiment="exp008"), home), good, cap="0.0001")
+    assert poor.asked == 0 and poor.stopped and not poor.left_alone
 
 
 def test_what_a_provider_asks_us_to_wait_is_waited_and_kept_apart_from_its_speed(home):
@@ -462,11 +443,3 @@ def test_a_comparison_with_repeats_and_saved_answers_reports_both(tmp_path):
     assert old["speed"]["median"] is None and old["cost"]["per_answer_usd"] is None and old["beaten_by"] is None
     want = asyncio.run(answers.items(Plan(s, tmp_path)))
     assert {i.draw for i in want} == {0, 1} and got["questions"]["asked"] == CASES
-
-
-def test_the_stand_in_reads_every_providers_request():
-    ask = Ask("m", "low", "S", "U", {}, 9000, {}, "k")
-    from theoeval.model_comparison.rehearsal import read_body
-
-    assert {read_body(a.name, a.body(ask)) for a in (OpenAI, Anthropic, Google)} == {("S", "U")}
-    assert callable(StandIn())

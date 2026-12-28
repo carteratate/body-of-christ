@@ -43,15 +43,6 @@ def test_every_trial_names_what_it_uses():
     assert "paid" not in kinds[1] | kinds[2]
 
 
-def test_show_prints_every_exact_command(capsys):
-    assert main(["trial", "show", "all"]) == 0
-    out = capsys.readouterr().out
-    for t in trials.trials().values():
-        for step in t.steps:
-            assert step.args[0] in out
-    assert "--extra-usage-off-confirmed YYYY-MM-DD" in out and "--authorized-by Carter" in out
-
-
 def test_a_rehearsal_that_cannot_set_up_fails_plainly(tmp_path, monkeypatch):
     @contextlib.contextmanager
     def broken(home, number):

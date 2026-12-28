@@ -561,6 +561,12 @@ def _before(text: str, at: int, words: int = 4) -> str:
 
 
 def _page_at(passage: OcrPassage, offset: int) -> str | None:
+    """The page the paragraph holding `offset` of the passage's text opens on, or the
+    passage's first where its paragraphs' pages are not recorded."""
+    opens = passage.text_paragraph_pages or passage.paragraph_pages or []
+    paragraph = passage.text.count("\n\n", 0, offset)
+    if paragraph < len(opens):
+        return opens[paragraph]
     return passage.pages[0] if passage.pages else None
 
 

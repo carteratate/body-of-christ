@@ -3,8 +3,9 @@ from __future__ import annotations
 
 import pytest
 
-from ingest import (catena_scans, chrysostom_lazarus, gregory_moralia, john_of_the_cross,
-                    npnf110, palladius_lausiac, roman_catechism, salvian_government, teresa_scans)
+from ingest import (catena_scans, chrysostom_lazarus, councils_deferrari, councils_schroeder,
+                    gregory_moralia, john_of_the_cross, npnf110, palladius_lausiac,
+                    roman_catechism, salvian_government, stromata_chadwick, teresa_scans)
 from ocr.fixes import read_text
 
 WORKS = [
@@ -16,6 +17,10 @@ WORKS = [
     *(t.work for t in john_of_the_cross.TREATISES),
     teresa_scans.WORKS[0].work, teresa_scans.WORKS[1].work,
     *(ocr for _, ocr, _ in teresa_scans.WORKS[2].volumes),
+    *councils_schroeder.WORKS.values(),
+    *(w for w, _ in councils_deferrari.WORKS.values()),
+    "giles-matthew-paris-lyons-1", "chrystal-ephesus", "hefele-nicaea-2",
+    stromata_chadwick.WORK,
 ]
 
 

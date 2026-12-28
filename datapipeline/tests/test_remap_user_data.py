@@ -530,11 +530,6 @@ async def test_dry_run_never_writes_and_prints_the_counts(world, tmp_path, capsy
     assert "bookmarks.repointed: 1" in out and dict(plan.counts) == {"bookmarks.repointed": 1}
 
 
-def test_cli_requires_dry_run():
-    with pytest.raises(SystemExit):
-        R.build_parser().parse_args([])
-
-
 async def _stage_and_report(world, request):
     await world.runner().stage(request)
     conn = await world.connect()

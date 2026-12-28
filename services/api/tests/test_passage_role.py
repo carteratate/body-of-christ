@@ -11,9 +11,6 @@ from app.rag.steps.passage_role import display_role, rejected_note
 
 def test_no_label_yields_nothing():
     assert display_role(None, "Summa Theologiae, I q1 a1") is None
-
-
-def test_empty_label_yields_nothing():
     assert display_role("", "Summa Theologiae, I q1 a1") is None
 
 
@@ -49,11 +46,6 @@ def test_rejected_note_for_a_rejected_passage():
     assert rejected_note("rejected", "Condemned proposition 10") == (
         "Rejected position (Condemned proposition 10): the document states this in order "
         "to reject it.")
-
-
-def test_rejected_note_for_a_summa_objection():
-    assert rejected_note("rejected", "Objection 2") == (
-        "Rejected position (Objection 2): the document states this in order to reject it.")
 
 
 def test_rejected_note_without_a_label_still_marks_the_passage():

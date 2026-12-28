@@ -21,7 +21,7 @@ import {
 } from "@/lib/analytics";
 import { AttachedPassage } from "./AttachedPassage";
 import { RelevanceExplanation } from "./RelevanceExplanation";
-import { canonicalCollectionKey, getCollectionMeta, hexToRgb } from "@/lib/collections";
+import { FALLBACK_HEX, canonicalCollectionKey, getCollectionMeta, hexToRgb } from "@/lib/collections";
 import { displayRole, opensWithRole, voiceCaption } from "@/lib/passageRole";
 import { RejectedVoice, RoleCaption } from "@/components/common/RejectedVoice";
 import { isUuid } from "@/lib/uuid";
@@ -147,7 +147,7 @@ function RemovedChunkCard({ result, tombstone, isGuest = false }: {
   const { source, chunk_id } = result;
   const collectionMeta = getCollectionMeta(source.collection);
   const color = collectionMeta?.color ?? "var(--color-brand-accent)";
-  const rgb = hexToRgb(collectionMeta?.hex ?? "#C4972A");
+  const rgb = hexToRgb(collectionMeta?.hex ?? FALLBACK_HEX);
   const title = tombstone.title || source.document_title;
   const author = tombstone.author ?? source.author;
   const displayAuthor = author?.trim() === "Catholic Church" ? null : author;
@@ -229,7 +229,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
 
   const collectionMeta = getCollectionMeta(collection);
   const color = collectionMeta?.color ?? "var(--color-brand-accent)";
-  const hex = collectionMeta?.hex ?? "#C4972A";
+  const hex = collectionMeta?.hex ?? FALLBACK_HEX;
   const rgb = hexToRgb(hex);
 
   // Who wrote it (2.4b): the registry's attribution ("Pseudo-Justin"), a quoted
@@ -395,7 +395,6 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
     certainty,
     primaryReference,
     role,
-    result.reranker_score !== null ? `${Math.round(result.reranker_score * 100)}% relevance` : null,
   ].filter(Boolean).join(", ");
 
   return (
@@ -423,7 +422,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
           aria-controls={`chunk-body-${chunk_id}`}
           className="relative flex min-h-11 min-w-0 flex-1 items-center rounded-md bg-transparent text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-accent"
         >
-          <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 pr-12 sm:hidden">
+          <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 pr-5 sm:hidden">
             <div className="flex min-w-0 items-center gap-2 pr-4">
               <span className="inline-flex max-w-[10rem] shrink-0 items-center truncate rounded-full border px-2 py-0.5 text-xs font-medium" style={{ borderColor: color, color }}>{badgeLabel}</span>
               {displayAuthor && <span className="min-w-0 flex-1 truncate text-xs leading-tight text-brand-muted">{displayAuthor}</span>}
@@ -431,20 +430,12 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
             </div>
             <p className="line-clamp-2 text-sm font-semibold leading-tight text-brand-primary">{compactReference}</p>
           </div>
-          {result.reranker_score !== null && (
-            <span
-              className="absolute right-0 top-1/2 -translate-y-1/2 sm:right-[18px]"
-              style={{ fontSize: "11px", color: "var(--color-brand-primary)", background: `rgba(${rgb},0.12)`, border: `2px solid rgba(${rgb},0.8)`, borderRadius: "4px", padding: "1px 6px" }}
-            >
-              {Math.round(result.reranker_score * 100)}%
-            </span>
-          )}
           {isExpanded
             ? <ChevronUp size={15} className="absolute right-0 top-[-3px] text-brand-muted sm:top-[-5px]" />
             : <ChevronDown size={15} className="absolute right-0 top-[-3px] text-brand-muted sm:top-[-5px]" />}
 
           <div className="hidden min-w-0 flex-1 items-center sm:flex">
-            <div className="flex min-w-0 flex-1 items-center gap-2 pr-[70px]">
+            <div className="flex min-w-0 flex-1 items-center gap-2 pr-6">
               <span className="inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-xs font-medium" style={{ borderColor: color, color }}>{badgeLabel}</span>
               <div className="grid min-w-0 flex-1 grid-rows-[1rem_1rem] content-center overflow-hidden">
                 <div className="flex min-w-0 items-baseline">

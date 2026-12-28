@@ -4,15 +4,36 @@ Start here. This page says which experiments exist, what each one found, and wha
 Carter. Update it whenever a stage finishes. Setup and commands: [`runbook.md`](runbook.md).
 Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.md`](eval-platform-contracts.md).
 
-**Now (25 Dec 2026): Experiment 010 is done, and Carter moved production's final ranking to GPT-6 Luna with medium reasoning.** What to test
-next is his choice. Experiments 006 to 010 call "production" the model before it, GPT-5.6 Luna with medium reasoning.
+**Now (27 Dec 2026): Experiment 015 tested the search without its 0.50 similarity cut-off: it leans better but narrowly fails its rule. Carter chose to remove the cut-off anyway (28 Dec). The site is back on Cohere Rerank 4 Pro, by Carter's choice: Rerank 5 Pro leaned slightly worse and saved only about 1 cent a search. Before that, Experiment 013 compared the live site's finished lists before and after the Rerank 5 Pro switch: no clear loss, so its rule says keep it. Experiment 012 (a newer reranker) is closed: Carter chose Cohere Rerank 5 Pro for the site, for cost. Experiment 011 is done and Carter chose to switch the site to its two calls: GPT-6 Luna rates, then GPT-6.1 Terra picks and orders (`rag/steps/arrange.py`).** Since 26 Dec the site also picks how many
+passages to show, up to 20, with no quota buttons ([`site-choice.md`](site-choice.md)). From 25 Dec until this switch production ranked in one call, GPT-6 Luna at medium reasoning;
+Experiments 006 to 010 call "production" the model before it, GPT-5.6 Luna with medium reasoning.
 
+- **017, passages named by a model** ($3.01, 45 questions, 75 searches): recommended by its rule. GPT-6.1 Terra names passages and the ones we hold skip Cohere. Judge 53 for, 16 for now, 6 undecided; 13 to 2 on questions the prompt was not written from.
+  Passage grades level (67.1 to 67.4 of 75). About 0.3 cents more a search. Named passages that had to win a place from Cohere, and three extra search angles, did not help. Carter chose it for every search, with a wait of at most 5 s (28 Dec, PR #905). [`experiment-017.md`](experiment-017.md).
+- **016, does the final step leave out great passages?** (no API money, 30 questions): mostly no. Of 56 exceptional passages left out, two blind readers agreed 9 were clearly worth adding; most repeated the list.
+  Leave the final step alone. [`experiment-016.md`](experiment-016.md). What to study next: [`retrieval-next.md`](retrieval-next.md).
+- **015, no similarity cut-off in the search** ($9.51 counted, 75 judged searches and 30 Bible questions): readers see 37 of 85 expected Bible passages instead of 28, a gap luck gives 1 time in 16, so the rule says keep it; Carter chose to remove it anyway.
+  Judge 39 for no cut-off, 28 for now, 8 undecided; points 66.8 to 67.1 of 75 (change −0.6 to +1.3). [`experiment-015.md`](experiment-015.md).
+- **014, the Bible's landmark passages** ($0.21, 30 new questions): with 10 places Rerank 4 Pro sends on 32 of 85 expected passages and Rerank 5 Pro 27, which could be luck (12.5%), so 5 Pro stays.
+  The search itself never found 46 of the 85 (about 40 on average over later runs), mainly because it drops everything under 0.50 similarity: [`bible-search-misses.md`](bible-search-misses.md). [`experiment-014.md`](experiment-014.md).
+- **013, the switch to Rerank 5 Pro, checked** ($2.37, 45 questions, 75 searches): judge 28 for the new lists, 32 for the old, 15 undecided; points 66.4 to 65.7 of 75 (change −1.7 to +0.3).
+  Not proof they are equal. The 0.02 cut-off sometimes leaves the Bible or Church law with one passage. [`experiment-013.md`](experiment-013.md).
+- **012, a newer reranker** ($4.92, 45 questions; closed): inside each collection no newer model ranks better than Rerank 4 Pro. Rerank 5 Pro is about level and costs $12.47 instead of $22.50 per 1,000 nine-collection searches,
+  so Carter chose it. Its scores run lower, so the site's reranker cut-off moves from 0.30 to 0.02. Finished lists with it were not tested. Voyage `rerank-3` with places shared across collections, two changes at once,
+  gave level lists (judge 35 to 30, 10 undecided). [`experiment-012.md`](experiment-012.md).
+- **011 part 2, the same on 75 other searches** ($5.63, 45 questions): the judge preferred two calls (Luna rates, Terra arranges) 35 to 6 on wide searches and 19 to 6 on narrow ones.
+  Passage grades are level (−0.4 of 75, −1.4 to +0.6). Ranking a wide search takes 7 s instead of 18 and costs 2.6 cents instead of 0.6. Terra in one call is not clearly better or worse to the judge,
+  scores higher on grades, and costs twice as much. Carter skipped the blind reading, so no person has compared the lists. [`experiment-011.md`](experiment-011.md).
+- **011 part 1, a second call that arranges the list** ($0.77, 30 familiar questions): Luna rates, then GPT-6.1 Terra picks and orders. The judge preferred it to the live
+  site 21 to 4, and it scores +1.9 of 75 (+0.3 to +3.6), for about 1.8 cents more a search. With Luna in the second call the lists are far too short
+  (−5.1). Terra ranking in one call, from saved answers, scores about the same or better (+2.8) at twice the price, so the gain may be the model rather than the
+  second call. A reason for part 2, not proof. [`experiment-011.md`](experiment-011.md).
 - **010, GPT-6 Luna's reasoning settings** ($1.62, 30 new questions): medium is clearly better than GPT-5.6 Luna (+2.1 of 100) at about half the
   ranking cost, but takes about 4 seconds longer. By the rule fixed beforehand it could not replace production, being slower; Carter chose it
   knowing that. Low and none are faster and about level. [`experiment-010.md`](experiment-010.md).
 
 - **008, the relevance threshold** (no API money): GPT-6 Luna trails GPT-6.1 Terra because it orders passages less well, not because of the
-  threshold. Lowering Luna's threshold makes its lists worse; raising it is unproven. Keep 0.30 for every model.
+  threshold. Lowering Luna's threshold makes its lists worse; raising it is unproven. Keep 0.30 for every ranking model (not the reranker, see 012).
   [`experiment-008.md`](experiment-008.md), how to repeat it: [`threshold-study.md`](threshold-study.md).
 - **009, instructions for GPT-6 Luna** ($0.90): a rewritten prompt ordered candidates slightly better but the lists readers see did not improve, so it
   fails its rule. Averaging two Luna answers gains about 0.9 of 75 for production's price, not clear in whole-list grades. Luna's first 30
@@ -65,6 +86,12 @@ Runs live under `~/.local/share/theoeval/runs/` on the Lenovo and open in the da
 | 24 Dec | `exp007-stage-2` | The same on 30 questions, with the judge comparing lists side by side | Terra +2.9 (1.5 to 4.3). GPT-6 Luna (none) −0.5 (−2.4 to 1.2); the judge preferred production 17 to 9. Haiku −1.8 (−3.6 to −0.1); 17 to 8 |
 | 24 Dec | `exp007-repeats-two`, `-three` | Do more answers to ten of the questions change that? | Terra's lead holds on all ten (+2.8 of 75). The fast two show no clear difference on these ten |
 | 25 Dec | `exp007-stage-2` (replayed), `exp008-luna-cutoffs` | Is Luna held back by the 0.30 threshold? | No. At 0.10 its lists score −1.3 (−2.1 to −0.6); at 0.45, +0.7 (0.2 to 1.2) on the questions it was picked on, while the judge preferred 0.30 by 10 to 6 |
+| 27 Dec | `exp011-part-1` | Does a second call that arranges the list beat the live site? | With Terra arranging, yes on familiar questions: +1.9 of 75 (0.3 to 3.6), judge 21 to 4. With Luna arranging, points fall: −5.1 (−7.3 to −3.0). Terra in one call, from saved answers: +2.8 (1.2 to 4.6) |
+| 27 Dec | `exp011-part-2-fresh`, `-new`, `-narrow` | Does that hold on other questions, and on narrow searches? | To the judge, yes: 35 to 6 wide, 19 to 6 narrow. On passage grades, level: −0.4 of 75 (−1.4 to +0.6). Against Terra in one call: judge 25 to 18, not clear; grades −1.7 (−2.8 to −0.6) |
+| 27 Dec | `exp012-part-1`, `exp012-part-2-lists-fresh`, `-new`, `-narrow` | Would a newer reranker give readers better lists? | Not better, cheaper: Rerank 5 Pro is about level inside each collection and was chosen for cost. Voyage with places shared across collections passes on 2.0 more exceptional passages a question (0.9 to 3.4), but the lists are level: judge 35 to 30, 10 undecided; points +1.0 of 75 (0.1 to 2.0) |
+| 27 Dec | `exp013-lists-fresh`, `-new`, `-narrow` | Are the live site's lists as good as before the Rerank 5 Pro switch? | No clear loss: judge 28 to 32, 15 undecided; points −0.7 of 75 (−1.7 to +0.3). A drop of up to about 1.7 points is not ruled out |
+| 27 Dec | `exp014` (no judging run) | Does Rerank 5 Pro lose the Bible's landmark passages? | Perhaps a few: 27 sent on against 32, not proven. The search never finds 46 of 85, which matters more |
+| 27 Dec | `exp015-lists-fresh`, `-new`, `-narrow` | Are lists better if the search stops dropping passages under 0.50 similarity? | Leans yes, not proven: judge 39 to 28, 8 undecided; expected Bible passages shown 28 to 37 of 85 (luck 1 in 16) |
 
 ## Known limits of the measures
 

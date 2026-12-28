@@ -31,6 +31,16 @@ non_additive, check = check_migrations.non_additive, check_migrations.check
     "BEGIN\n    DROP TABLE IF EXISTS staging.corpus_redirects, staging.corpus_tombstones;\n"
     "    TRUNCATE staging.chunks;\nEND $$;",
     "INSERT INTO corpus_genres (key) VALUES ('rename-me');",
+    "ALTER TABLE t DROP CONSTRAINT IF EXISTS c, DROP CONSTRAINT d;",
+    "ALTER TABLE t ALTER COLUMN a DROP DEFAULT, ALTER b DROP NOT NULL, ALTER COLUMN c DROP EXPRESSION, "
+    "ALTER COLUMN d DROP IDENTITY IF EXISTS;",
+    "ALTER TABLE t ADD CONSTRAINT c CHECK (kind IN ('keep', 'drop it'));",
+    "ALTER TABLE staging.chunks DROP search_vector, DROP IF EXISTS annotation;",
+    "ALTER TABLE t ADD COLUMN a text; DROP INDEX IF EXISTS t_idx;",
+    "ALTER TYPE mood ADD VALUE 'rename';",
+    "ALTER VIEW staging.v RENAME TO u;",
+    "ALTER INDEX a_idx RENAME TO b_idx; ALTER TRIGGER a ON chunks RENAME TO b;",
+    "TRUNCATE staging.a, ONLY staging.b RESTART IDENTITY CASCADE;",
 ])
 def test_additive_sql_passes(sql):
     assert non_additive(sql) == []
@@ -53,25 +63,29 @@ def test_additive_sql_passes(sql):
      "SET NOT NULL on product_feedback"),
     ("ALTER TABLE t ALTER COLUMN a SET DEFAULT 'x', ALTER COLUMN a SET NOT NULL;", "SET NOT NULL on t"),
     ("TRUNCATE chunks;", "TRUNCATE chunks"),
+    ("TRUNCATE staging.a, chunks;", "TRUNCATE staging.a, chunks"),
+    ("TRUNCATE TABLE ONLY staging.a, ONLY public.chunks CASCADE;",
+     "TRUNCATE ONLY staging.a, ONLY public.chunks"),
+    ("ALTER TABLE chunks DROP annotation;", "DROP COLUMN on chunks"),
+    ("ALTER TABLE chunks\n    DROP IF EXISTS annotation CASCADE;", "DROP COLUMN on chunks"),
+    ('ALTER TABLE ONLY public.chunks DROP "note";', "DROP COLUMN on public.chunks"),
+    ("ALTER TABLE documents ADD COLUMN kind text, DROP type;", "DROP COLUMN on documents"),
+    ("ALTER TABLE t DROP CONSTRAINT c, DROP a;", "DROP COLUMN on t"),
+    ("DO $$ BEGIN\n  EXECUTE 'ALTER TABLE chunks ADD COLUMN a text, '\n    'DROP annotation'; END $$;",
+     "DROP COLUMN on chunks"),
+    ("ALTER VIEW v RENAME TO u;", "RENAME on v"),
+    ("ALTER VIEW IF EXISTS public.v RENAME COLUMN a TO b;", "RENAME on public.v"),
+    ("ALTER MATERIALIZED VIEW mv RENAME TO u;", "RENAME on mv"),
+    ("ALTER TYPE t RENAME VALUE 'a' TO 'b';", "RENAME on t"),
+    ("ALTER FUNCTION f(numeric(3, 2), text) RENAME TO g;", "RENAME on f"),
+    ("ALTER SCHEMA public RENAME TO old;", "RENAME on public"),
+    ('ALTER POLICY "own rows" ON labels RENAME TO mine;', 'RENAME on "own rows"'),
     ("DO $$ BEGIN\n  EXECUTE format('ALTER TABLE public.chunks DROP COLUMN search_vector, '\n"
      "    'ADD COLUMN search_vector tsvector'); END $$;", "DROP COLUMN on public.chunks"),
 ])
 def test_non_additive_sql_is_named(sql, expected):
     found = non_additive(sql)
     assert len(found) == 1 and found[0].endswith(expected), found
-
-
-def test_the_committed_migrations_flag_only_the_known_five():
-    """The historical non-additive migrations, all applied before this check existed."""
-    flagged = sorted(p.name for p in (REPO / "supabase/migrations").glob("*.sql")
-                     if p.name < "0048" and non_additive(p.read_text()))
-    assert flagged == [
-        "0022_retrieval_labels.sql",
-        "0024_harden_retrieval_labels_rls.sql",
-        "0030_anonymous_product_feedback.sql",
-        "0034_focused_quota_preferences.sql",
-        "0045_search_vector_markers_and_reference.sql",
-    ]
 
 
 def _git(root: Path, *args: str) -> str:
@@ -144,18 +158,42 @@ def test_an_applied_migration_must_not_be_deleted_or_renamed(repo):
 
 
 def test_a_new_migration_cannot_reuse_a_number(repo):
-    _add(repo, "0002_preferences.sql", "CREATE TABLE preferences (id uuid);\n")
+    _add(repo, "0002_preferences.sql", "ALTER TABLE documents ADD COLUMN p text;\n")
     [problem] = check("master~1", repo)
     assert "number 0002 is already used by 0002_genre.sql" in problem
 
 
 def test_two_new_migrations_cannot_share_a_number(repo):
-    _add(repo, "0003_a.sql", "CREATE TABLE a (id uuid);\n")
-    _add(repo, "0003_b.sql", "CREATE TABLE b (id uuid);\n")
+    _add(repo, "0003_a.sql", "ALTER TABLE documents ADD COLUMN a text;\n")
+    _add(repo, "0003_b.sql", "ALTER TABLE documents ADD COLUMN b text;\n")
     [problem] = check("master~2", repo)
     assert problem.startswith("0003_b.sql: number 0003 is already used by 0003_a.sql")
 
 
+def test_a_new_migration_comes_after_the_highest(repo):
+    _add(repo, "0050_late.sql", "ALTER TABLE documents ADD COLUMN a text;\n")
+    _add(repo, "0039_early.sql", "ALTER TABLE documents ADD COLUMN b text;\n")
+    _add(repo, "0035_studies.sql", "ALTER TABLE documents ADD COLUMN c text;\n")
+    [problem] = check("master~2", repo)
+    assert problem.startswith("0039_early.sql: number 0039 is below the base's highest (0050)")
+
+
+@pytest.mark.parametrize("sql,missing", [
+    ("CREATE TABLE notes (id uuid);", ["notes"]),
+    ("CREATE TABLE IF NOT EXISTS public.notes (id uuid);\n"
+     "ALTER TABLE notes ENABLE ROW LEVEL SECURITY;", []),
+    ("CREATE TABLE a (id uuid); CREATE TABLE b (id uuid);\n"
+     "ALTER TABLE public.a ENABLE ROW LEVEL SECURITY;", ["b"]),
+    ("CREATE TABLE a (id uuid);\n-- ALTER TABLE a ENABLE ROW LEVEL SECURITY;", ["a"]),
+    ("CREATE TABLE staging.documents (id uuid);", []),
+])
+def test_a_new_table_needs_row_level_security(repo, sql, missing):
+    _add(repo, "0003_t.sql", sql + "\n")
+    assert check("master~1", repo) == [
+        f"0003_t.sql: creates {t} without ALTER TABLE {t} ENABLE ROW LEVEL SECURITY in the same file"
+        for t in missing]
+
+
 def test_a_badly_named_migration_fails(repo):
-    _add(repo, "3_Notes.sql", "CREATE TABLE notes (id uuid);\n")
+    _add(repo, "3_Notes.sql", "ALTER TABLE documents ADD COLUMN notes text;\n")
     assert check("master~1", repo) == ["3_Notes.sql: name it NNNN_lowercase_words.sql"]

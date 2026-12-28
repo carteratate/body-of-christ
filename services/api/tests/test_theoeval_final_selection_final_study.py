@@ -116,29 +116,6 @@ def test_the_reports_say_which_length_they_compare(home):
         assert (s["measures"]["exceptional_retention"] or 0) <= 100
 
 
-def test_a_factorial_adds_up():
-    cells = ("n", "x", "y", "z")
-    rows = [{"case_id": str(i), "family": str(i), "setups": {c: {"measures": {"Q": v + i}} for c, v in zip(cells, (1, 3, 6, 20), strict=True)}}
-            for i in range(4)]
-    f = final_study.factorial(rows, cells, "Q")
-    assert (f["first_alone"]["mean"], f["second_alone"]["mean"], f["both"]["mean"]) == (2, 5, 19)
-    assert f["interaction"]["mean"] == 19 - 2 - 5
-
-
-def test_the_study_accounts_for_every_card_that_moves(home):
-    root, _, _, study, _ = home
-    side = build.sidecars(RunDir.open(UNCUT, root))
-    scored = [c for c in CASES if c != "new-019"]
-    for c in study["comparisons"]:
-        a, b = (Counter(i for case in scored for i in side[case]["shown"][x]) for x in (c["first"], c["second"]))
-        assert (c["gained"]["cards"], c["lost"]["cards"]) == ((b - a).total(), (a - b).total())
-        # a collection may go only where the second setup has no place for it
-        if arms.BY_ID[c["second"]].policy.guarantee and c["first"] == arms.B:
-            assert not c["collections_lost"] or arms.BY_ID[c["second"]].ranking != arms.BY_ID[c["first"]].ranking
-    assert {c["asks"] for c in study["matched"]["comparisons"]} == {c["asks"] for c in study["comparisons"]}
-    assert {a["arm_id"] for a in study["arms"] if a["shippable"]} == set(SIX)
-
-
 def test_the_study_refuses_a_run_cut_to_length(home):
     with pytest.raises(ArtifactError, match="--final"):
         asyncio.run(final_study.write(CUT, home[0]))

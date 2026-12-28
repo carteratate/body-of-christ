@@ -21,6 +21,9 @@ class Policy:
     guarantee: bool = True    # each collection with something fit to show gets one passage
     quota: bool = True        # at most 3 passages per collection
     floor: float | None = None  # lowest score shown; None is the site's own, as the ranking applied it
+    # What replaces the three rules: ``site`` is the site's own choice (``rag/steps/site_choice.py``), ``listed``
+    # shows the passages the ranking marked fit, in its order, because a second call already chose them.
+    chooser: str | None = None
 
     @property
     def dropped(self) -> tuple[str, ...]:
@@ -38,6 +41,8 @@ class Arm:
 
 
 ALL, NONE = Policy(), Policy(source_cap=False, guarantee=False, quota=False)
+SITE = Policy(source_cap=False, guarantee=False, quota=False, chooser="site")
+LISTED = Policy(source_cap=False, guarantee=False, quota=False, chooser="listed")
 QUOTA_ONLY = Policy(source_cap=False, guarantee=False)
 
 A, B = "A-cohere-only", "B-production"
@@ -189,6 +194,6 @@ def design_of(manifest: Any) -> Design:
                       tuple(side_by_side(ids)), B, frozenset(COMPARISONS), max(len(COMPARISONS), len(has)))
     arms = tuple(Arm(a.arm_id, a.settings["letter"], a.label, a.settings["plain"], a.settings["ranking"],
                      Policy(a.settings["source_cap"], a.settings["guarantee"], a.settings["quota"],
-                            a.settings.get("floor"))) for a in manifest.arms)
+                            a.settings.get("floor"), a.settings.get("chooser"))) for a in manifest.arms)
     return declare(manifest.scope["experiment"], arms, saved["baseline"], [(a, b, why) for a, b, why in saved["comparisons"]],
                    [(a, b) for a, b in saved["head_to_head"]])

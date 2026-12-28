@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Refuses migrations that are not additive, unless they say why.
 
-Schema changes must be additive (CLAUDE.md §4): the API that is already running has to
+Schema changes must be additive: the API that is already running has to
 keep working while a migration applies. This check compares the branch with a base
 commit and looks only at the migrations the branch adds or changes:
 
 1. **Non-additive statements.** DROP TABLE / COLUMN / VIEW / MATERIALIZED VIEW / TYPE /
-   SCHEMA / FUNCTION / POLICY, RENAME, ALTER COLUMN ... TYPE, SET NOT NULL and TRUNCATE
+   SCHEMA / FUNCTION / POLICY, RENAME (of a table or anything in it, and of a view, type,
+   schema, sequence, function or policy), ALTER COLUMN ... TYPE, SET NOT NULL and TRUNCATE
    fail, except on objects in the `staging` schema, which the corpus writer drops and
    rebuilds by design. Dynamic SQL inside strings (EXECUTE format('...')) counts; SQL
    comments do not. A file with a line `-- non-additive: <reason>` passes: say what
@@ -16,10 +17,13 @@ commit and looks only at the migrations the branch adds or changes:
    `-- migration-edit-approved: <reason>`.
 3. **Migration numbers are unique.** A new file's number must not be one the base or
    another new file already uses (0026 and 0027 each have two files from before this
-   check; see CLAUDE.md §4).
+   check), and must come after the base's highest, so files apply in order. 0035 is held
+   for the studies draft (branch draft/studies-schema); 0039 stays unused.
+4. **New tables have row-level security.** A CREATE TABLE outside `staging` needs
+   ALTER TABLE ... ENABLE ROW LEVEL SECURITY in the same file.
 
 Not flagged: DROP INDEX, DROP TRIGGER and DROP CONSTRAINT (the usual way to replace a
-trigger or widen a CHECK constraint), DELETE and UPDATE (data, not schema).
+trigger or widen a CHECK constraint), renaming an index or trigger, DELETE and UPDATE (data, not schema).
 
     python3 scripts/check_migrations.py --base <commit>   # CI passes the PR's base
 """
@@ -33,6 +37,7 @@ from pathlib import Path
 
 MIGRATIONS = "supabase/migrations"
 NAME = re.compile(r"^(\d{4})_[a-z0-9_]+\.sql$")
+RESERVED = {"0035": "0035_studies.sql"}
 NON_ADDITIVE_MARKER = re.compile(r"^\s*--\s*non-additive:[ \t]*\S", re.I | re.M)
 EDIT_MARKER = re.compile(r"^\s*--\s*migration-edit-approved:[ \t]*\S", re.I | re.M)
 
@@ -43,14 +48,32 @@ DROP_OBJECT = re.compile(
     r"(?:IF\s+EXISTS\s+)?(" + IDENT + r"(?:\s*,\s*" + IDENT + r")*)", re.I)
 # A change to an existing table's columns: the table is named by the ALTER TABLE it is in.
 ALTER_TABLE = re.compile(r"\bALTER\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:ONLY\s+)?(" + IDENT + r")", re.I)
+# Whitespace, or the join between two pieces of one dynamic SQL string ('... ' '...' or ||).
+GAP = r"\s*(?:'\s*(?:\|\|\s*)?')?\s*"
 COLUMN_CHANGES = [
     ("DROP COLUMN", re.compile(r"\bDROP\s+COLUMN\b", re.I)),
+    # COLUMN is optional. Only a DROP that starts an action (right after the table's name or
+    # a comma) drops a column: ALTER COLUMN x DROP DEFAULT / NOT NULL / IDENTITY does not.
+    ("DROP COLUMN", re.compile(
+        r"(?:" + ALTER_TABLE.pattern + r"(?:\s*\*)?|,)" + GAP +
+        r"(?P<at>\bDROP)\s+(?:IF\s+EXISTS\s+)?(?!(?:COLUMN|CONSTRAINT|IF)\b)" + IDENT, re.I)),
     ("RENAME", re.compile(r"\bRENAME\b", re.I)),
     ("ALTER COLUMN ... TYPE", re.compile(r"\bALTER\s+(?:COLUMN\s+)?" + IDENT + r"\s+(?:SET\s+DATA\s+)?TYPE\b", re.I)),
     ("SET NOT NULL", re.compile(r"\bSET\s+NOT\s+NULL\b", re.I)),
 ]
+# A RENAME of something other than a table. (A table's is in COLUMN_CHANGES.)
+RENAME_OBJECT = re.compile(
+    r"\bALTER\s+(?:VIEW|MATERIALIZED\s+VIEW|FOREIGN\s+TABLE|TYPE|DOMAIN|SCHEMA|SEQUENCE|FUNCTION|"
+    r"PROCEDURE|ROUTINE|AGGREGATE|POLICY)\s+(?:IF\s+EXISTS\s+)?(" + IDENT + r")"
+    r"(?:\s*\([^;]*?\)|\s+ON\s+" + IDENT + r")?" + GAP + r"\bRENAME\b", re.I)
+CREATE_TABLE = re.compile(
+    r"\bCREATE\s+(?:UNLOGGED\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(" + IDENT + r")", re.I)
+ENABLE_RLS = re.compile(
+    ALTER_TABLE.pattern + r"\s+(?:FORCE\s+ROW\s+LEVEL\s+SECURITY\s*,\s*)?ENABLE\s+ROW\s+LEVEL\s+SECURITY", re.I)
 # TRUNCATE as a statement, not a trigger event (AFTER TRUNCATE ON) or TG_OP = 'TRUNCATE'.
-TRUNCATE = re.compile(r"(?:^|;|\bEXECUTE\s+')\s*TRUNCATE\b(?:\s+TABLE)?\s+(?:ONLY\s+)?(" + IDENT + r")", re.I | re.M)
+TRUNCATE = re.compile(r"(?:^|;|\bEXECUTE\s+')\s*TRUNCATE\b(?:\s+TABLE)?\s+"
+                      r"((?:ONLY\s+)?" + IDENT + r"(?:\s*\*)?(?:\s*,\s*(?:ONLY\s+)?" + IDENT + r"(?:\s*\*)?)*)",
+                      re.I | re.M)
 
 
 def strip_comments(sql: str) -> str:
@@ -93,19 +116,36 @@ def non_additive(sql: str) -> list[str]:
         if not all(_staging(n) for n in names):
             found.append(f"line {_line(text, m.start())}: DROP {' '.join(m.group(1).split()).upper()} {m.group(2)}")
     for m in TRUNCATE.finditer(text):
-        if not _staging(m.group(1)):
+        names = [re.sub(r"^ONLY\s+", "", n, flags=re.I) for n in re.split(r"\s*,\s*", m.group(1))]
+        if not all(_staging(n) for n in names):
             found.append(f"line {_line(text, m.start(1))}: TRUNCATE {m.group(1)}")
+    for m in RENAME_OBJECT.finditer(text):
+        if not _staging(m.group(1)):
+            found.append(f"line {_line(text, m.start())}: RENAME on {m.group(1)}")
     # Column changes belong to the nearest ALTER TABLE before them in the same statement.
     for what, pattern in COLUMN_CHANGES:
         for m in pattern.finditer(text):
-            statement_start = text.rfind(";", 0, m.start())
+            at = m.start("at") if "at" in pattern.groupindex else m.start()
+            statement_start = text.rfind(";", 0, at)
             table = None
-            for t in ALTER_TABLE.finditer(text, statement_start + 1, m.start()):
+            for t in ALTER_TABLE.finditer(text, statement_start + 1, at):
                 table = t.group(1)
             if table is None or _staging(table):
                 continue
-            found.append(f"line {_line(text, m.start())}: {what} on {table}")
+            found.append(f"line {_line(text, at)}: {what} on {table}")
     return sorted(found, key=lambda f: int(f.split()[1].rstrip(":")))
+
+
+def _table(name: str) -> str:
+    return name.replace('"', "").lower().removeprefix("public.")
+
+
+def tables_without_rls(sql: str) -> list[str]:
+    """Tables the migration creates outside staging without enabling row-level security."""
+    text = strip_comments(sql)
+    protected = {_table(m.group(1)) for m in ENABLE_RLS.finditer(text)}
+    created = dict.fromkeys(_table(m.group(1)) for m in CREATE_TABLE.finditer(text))
+    return [t for t in created if t not in protected and not _staging(t)]
 
 
 def git(*args: str, cwd: Path | None = None) -> str:
@@ -127,6 +167,7 @@ def check(base: str, root: Path) -> list[str]:
         m = NAME.match(name)
         if m:
             used.setdefault(m.group(1), name)
+    highest = max(used, default="0000")
     for name in added:
         m = NAME.match(name)
         if not m:
@@ -136,6 +177,9 @@ def check(base: str, root: Path) -> list[str]:
         if m.group(1) in used:
             problems.append(f"{name}: number {m.group(1)} is already used by {used[m.group(1)]}; "
                             "take the next free number")
+        elif m.group(1) < highest and RESERVED.get(m.group(1)) != name:
+            problems.append(f"{name}: number {m.group(1)} is below the base's highest ({highest}); "
+                            "take the next number after it")
         used.setdefault(m.group(1), name)
 
     for name in touched:
@@ -149,6 +193,9 @@ def check(base: str, root: Path) -> list[str]:
         if not name.endswith(".sql"):
             continue
         sql = (root / MIGRATIONS / name).read_text()
+        for table in tables_without_rls(sql) if name in added else []:
+            problems.append(f"{name}: creates {table} without ALTER TABLE {table} "
+                            "ENABLE ROW LEVEL SECURITY in the same file")
         if NON_ADDITIVE_MARKER.search(sql):
             continue
         for statement in non_additive(sql):
@@ -168,7 +215,7 @@ def main() -> int:
     if problems:
         print(f"\n{len(problems)} migration problem(s). See scripts/check_migrations.py.", file=sys.stderr)
         return 1
-    print("migrations: additive, unedited, numbered uniquely")
+    print("migrations: additive, unedited, numbered in order, new tables with RLS")
     return 0
 
 

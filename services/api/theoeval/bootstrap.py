@@ -99,10 +99,16 @@ def paired_bootstrap(
         return PairedResult(mean_diff=observed, interval=None, verdict="inconclusive", **base)
     rng = random.Random(seed)
     keys = sorted(groups)
+    # Each family's sum as a whole number of 1/scale (a float's denominator is a power of two,
+    # so the largest one holds them all). Dividing two ints rounds once, so every draw's mean
+    # is exactly what statistics.mean gives, without its fraction arithmetic on every value.
+    ratios = {k: [d.as_integer_ratio() for d in groups[k]] for k in keys}
+    scale = max(den for rs in ratios.values() for _num, den in rs)
+    sums = [(sum(num * (scale // den) for num, den in ratios[k]), len(ratios[k])) for k in keys]
     stats = []
     for _ in range(iterations):
-        draw = [d for _k in keys for d in groups[keys[rng.randrange(len(keys))]]]
-        stats.append(mean(draw))
+        drawn = [sums[rng.randrange(len(sums))] for _k in keys]
+        stats.append(sum(t for t, _n in drawn) / (scale * sum(n for _t, n in drawn)))
     stats.sort()
     lo, hi = _percentile(stats, (1 - level) / 2), _percentile(stats, 1 - (1 - level) / 2)
     # "Better" only when the whole interval clears the tie margin; "tie" when it lies inside it.

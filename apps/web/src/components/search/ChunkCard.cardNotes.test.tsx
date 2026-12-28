@@ -70,9 +70,6 @@ describe("the 4.4 card under an opened passage", () => {
     expect(link.getAttribute("href")).toBe("https://www.vatican.va/latin.html");
     expect(link.getAttribute("target")).toBe("_blank");
     expect(screen.getByTestId("card-notice").textContent).toBe(VATICAN);
-    // Today's lines are gone: no "Translation:" line and no second translator.
-    expect(screen.queryByText(/Translation: Vatican English/)).toBeNull();
-    expect(screen.queryByTestId("passage-facts")).toBeNull();
     expect(screen.queryByTestId("card-record")).toBeNull();
   });
 

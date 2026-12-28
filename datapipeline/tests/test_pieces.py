@@ -79,11 +79,7 @@ def test_split_display_passage_never_cuts_a_kept_span():
     text = "\n\n".join(paras)
     starts = [text.index(p) for p in paras]
     keep = [(s, s + len(p)) for s, p in zip(starts, paras)]
-    for piece in split_display_passage(text, CAP, keep):
-        assert piece in paras or all(p in piece or p not in text for p in paras)
-        start = text.index(piece)
-        for a, b in keep:
-            assert not (a < start < b) and not (a < start + len(piece) < b)
+    assert split_display_passage(text, CAP, keep) == paras
 
 
 def test_cut_at_units_keeps_an_opening_quote_with_its_paragraph():

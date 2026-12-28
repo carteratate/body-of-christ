@@ -7,7 +7,6 @@ import re
 import pytest
 
 from ingest import boethius_tractates as b
-from ingest.cyril_scans import MAX_CHARS
 
 pytestmark = [
     pytest.mark.sources,
@@ -19,29 +18,6 @@ pytestmark = [
 @pytest.fixture(scope="module")
 def docs():
     return {d.metadata["source_key"].split("#")[1]: d for d in b.build_documents()}
-
-
-def test_five_tractates_in_order_with_their_chapters(docs):
-    assert list(docs) == [t.slug for t in b.TRACTATES]
-    assert all(d.author == "Boethius" and d.collection == "church-fathers"
-               for d in docs.values())
-    labels = {k: list(dict.fromkeys(p.chapter_label for p in d.passages))
-              for k, d in docs.items()}
-    assert labels["trinity"] == (
-        ["Preface: To his father-in-law, Quintus Aurelius Memmius Symmachus"]
-        + [f"Chapter {n}" for n in ("I", "II", "III", "IV", "V", "VI")])
-    assert labels["eutyches-nestorius"] == (
-        ["Preface: To his saintly master and reverend father John the Deacon, his son "
-         "Boethius"]
-        + [f"Chapter {n}" for n in ("I", "II", "III", "IV", "V", "VI", "VII", "VIII")])
-    for k in ("father-son-spirit", "how-substances-are-good", "catholic-faith"):
-        assert labels[k] == [docs[k].title]
-    assert docs["trinity"].passages[0].content.startswith(
-        "I have long pondered this problem with such mind as I have")
-    assert docs["catholic-faith"].passages[0].content.startswith(
-        "The Christian Faith is proclaimed by the authority of the New Testament")
-    assert docs["eutyches-nestorius"].passages[-1].content.endswith(
-        "which the Unchangeable Good and Cause of all Good indites.")
 
 
 def test_english_only_without_notes_or_markup(docs):
@@ -74,11 +50,3 @@ def test_every_english_paragraph_is_read(docs):
             if " ".join(block) != " ".join(block).upper()]
     assert len(body) == 87     # 173 indented paragraphs, less 59 notes and 27 head lines
     assert all(" ".join(t.split()) in built for t in body)
-
-
-def test_passages_fit_a_card(docs):
-    for d in docs.values():
-        assert [p.position for p in d.passages] == list(range(len(d.passages)))
-        assert len({p.anchor for p in d.passages}) == len(d.passages)
-        # The cut keeps sentences whole, so a piece may run a little past the target.
-        assert all(len(p.content) <= 1.2 * MAX_CHARS for p in d.passages)

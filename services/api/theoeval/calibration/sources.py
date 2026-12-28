@@ -27,7 +27,7 @@ EARLY_STAGES = frozenset({"retrieve:fts", "retrieve:query", "retrieve:hyde", "fu
 # was lost in reranking, trimming or display.
 LATE_STAGES = frozenset({
     "cohere", "seat_trim", "quota_cap", "listwise", "dedup", "source_cap", "collection_guarantee",
-    "min_floor", "display",
+    "min_floor", "display", "site_choice", "second_call",
 })
 
 

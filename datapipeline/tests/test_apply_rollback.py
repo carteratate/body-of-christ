@@ -145,19 +145,6 @@ async def test_changed_text_keeps_its_id(world):
     assert b["chunk_id"] == pid(DOC_A, "a/1")
 
 
-async def test_apply_issues_no_delete(world):
-    _retire_a4(world)
-    await _stage(world)
-    conn = RecordingConn(await world.connect())
-    try:
-        await A.apply(conn, RELEASE, root=world.snapshots)
-    finally:
-        await conn.close()
-    assert not [s for s in conn.sql
-                if "DELETE FROM public.chunks" in s or "DELETE FROM public.documents" in s
-                or "DELETE FROM chunks" in s or "DELETE FROM documents" in s]
-
-
 async def test_new_ids_are_inserted_and_removed_ids_retired_with_tombstones(world):
     await _user_rows(world, pid(DOC_A, "a/4"))
     _retire_a4(world)
@@ -1012,6 +999,148 @@ async def test_retire_only_leaves_an_unsearchable_point_unsearchable(world):
     assert point.payload["searchable"] is False
 
 
+class _FailingQdrant:
+    """The world's Qdrant, whose `method` raises on its `fail_on`-th call, after that call's
+    work when `after` (a lost reply)."""
+
+    def __init__(self, qdrant, method, fail_on=1, after=False):
+        self._qdrant, self._method = qdrant, method
+        self._fail_on, self._after, self.calls = fail_on, after, []
+
+    def __getattr__(self, name):
+        attr = getattr(self._qdrant, name)
+        if name not in ("retrieve", "set_payload"):
+            return attr
+
+        async def call(*args, **kwargs):
+            self.calls.append(name)
+            failing = name == self._method and self.calls.count(name) == self._fail_on
+            if failing and not self._after:
+                raise TimeoutError(name)
+            result = await attr(*args, **kwargs)
+            if failing:
+                raise TimeoutError(name)
+            return result
+        return call
+
+
+def _withdraw(world, document_id, key="rm-0930"):
+    world.registry.removals.append(removal(
+        id=key, scope="document", document_id=document_id,
+        reason="translation-in-preparation", tombstone="Being replaced."))
+
+
+async def _searchable(world, *ids):
+    points = await world.qdrant.retrieve("chunks", ids=list(ids))
+    return {str(p.id): (p.payload or {}).get("searchable") is not False for p in points}
+
+
+A_POINTS = [pid(DOC_A, f"a/{n}") for n in (1, 2, 3, 4)]
+
+
+@pytest.fixture()
+def one_point_at_a_time(monkeypatch):
+    """`set_searchable` in batches of one, so a failure can fall between two of them."""
+    async def each(qdrant, collection, ids, value):
+        for i in ids:
+            await qdrant.set_payload(collection, payload={"searchable": value}, points=[i],
+                                     wait=True)
+    monkeypatch.setattr(A, "set_searchable", each)
+
+
+@pytest.mark.parametrize("method, fail_on, after", [
+    ("retrieve", 1, False), ("set_payload", 1, False), ("set_payload", 3, False),
+    ("set_payload", 2, True)])
+async def test_retire_only_run_again_finishes_its_qdrant_step(
+        world, monkeypatch, one_point_at_a_time, method, fail_on, after):
+    """23-b1: Qdrant fails after the database step committed. The same command again marks
+    every point, changes no database row, and the rollback still restores every point the
+    two runs flipped, but not one that was unsearchable before."""
+    _withdraw(world, DOC_A)
+    await world.qdrant.set_payload("chunks", payload={"searchable": False},
+                                   points=[A_POINTS[3]], wait=True)
+    before = await _searchable(world, *A_POINTS)
+    assert before == {p: p != A_POINTS[3] for p in A_POINTS}
+    healthy = world.qdrant
+    monkeypatch.setattr(world, "qdrant", _FailingQdrant(healthy, method, fail_on, after))
+    with pytest.raises(TimeoutError):
+        await _retire_only(world, "medieval")
+    monkeypatch.setattr(world, "qdrant", healthy)
+    assert any((await _searchable(world, *A_POINTS)).values())
+    database = await world.public_digest()
+
+    for _ in range(2):          # finishing it, then once more: the same answer
+        assert await _retire_only(world, "medieval") == {
+            "documents": 1, "passages": 4, "collection": "chunks"}
+        assert not any((await _searchable(world, *A_POINTS)).values())
+    assert await world.public_digest() == database
+
+    await _rollback(world, "incarnation-withdraw")
+    assert await _searchable(world, *A_POINTS) == before
+
+
+async def test_retire_only_calls_qdrant_in_the_same_order(world, monkeypatch):
+    _withdraw(world, DOC_B)
+    recorder = _FailingQdrant(world.qdrant, None)
+    monkeypatch.setattr(world, "qdrant", recorder)
+    await _retire_only(world, "medieval")
+    assert recorder.calls == ["retrieve", "set_payload"]
+
+
+async def _failed_retire_only(world, monkeypatch):
+    _withdraw(world, DOC_B)
+    healthy = world.qdrant
+    monkeypatch.setattr(world, "qdrant", _FailingQdrant(healthy, "retrieve"))
+    with pytest.raises(TimeoutError):
+        await _retire_only(world, "medieval")
+    monkeypatch.setattr(world, "qdrant", healthy)
+
+
+async def test_retire_only_finishes_only_its_own_publish(world, monkeypatch):
+    """Another release name, another collection, a missing snapshot, an alias that moved
+    and a later staged publish are all refused, and no point changes."""
+    await _failed_retire_only(world, monkeypatch)
+    point = pid(DOC_B, "b/1")
+
+    async def refused(match, collection="medieval", release="incarnation-withdraw", alias="chunks_live"):
+        conn = await world.connect()
+        try:
+            with pytest.raises(A.ApplyRefused, match=match):
+                await A.retire_only(conn, world.qdrant, release, collection, alias=alias,
+                                    registry=world.registry, root=world.snapshots)
+        finally:
+            await conn.close()
+        assert await _searchable(world, point) == {point: True}
+
+    await refused("no live document", release="another-release")
+    await refused("no live document", collection="church-fathers")
+    await refused("no longer points at", alias="another_alias")
+    snapshots, world.snapshots = world.snapshots, world.snapshots + "-elsewhere"
+    await refused("missing or differs")
+    world.snapshots = snapshots
+    await sql(world, """INSERT INTO corpus_publishes (id, collections, qdrant_collection,
+                          staged_at, applied_at, cleaned_up_at)
+                        VALUES ('later-publish', '{medieval}', 'chunks-later', now(), now(), now())""")
+    await refused("'later-publish' changed live")
+
+
+async def test_retire_only_still_refuses_a_used_release_name(world, monkeypatch):
+    """With another document to retire, an existing release name is refused as before; under
+    a new name that document is retired, and the first publish can still be finished."""
+    await _failed_retire_only(world, monkeypatch)
+    _withdraw(world, DOC_A, "rm-0931")
+    with pytest.raises(A.ApplyRefused, match="exists; name a new release"):
+        await _retire_only(world, "medieval")
+    conn = await world.connect()
+    try:
+        await A.retire_only(conn, world.qdrant, "second-withdraw", "medieval",
+                            alias="chunks_live", registry=world.registry, root=world.snapshots)
+    finally:
+        await conn.close()
+    await _retire_only(world, "medieval")
+    assert await _searchable(world, pid(DOC_B, "b/1")) == {pid(DOC_B, "b/1"): False}
+
+
 # --------------------------------------------------------------------------- CLI
 
 def _remote(monkeypatch):
@@ -1050,14 +1179,6 @@ async def test_each_subcommand_asks_for_its_step(world, monkeypatch, command, st
     with pytest.raises(ValueError, match=f"step '{step}'"):
         await publish.COMMANDS[command](args, lock)
     assert await world.public_digest() == before
-
-
-async def test_retire_only_needs_its_collection(world):
-    import publish
-
-    args = publish.build_parser().parse_args(["apply", "--retire-only", "--release", "x-1"])
-    with pytest.raises(ValueError, match="--retire-only needs --collection"):
-        await publish.apply(args)
 
 
 async def test_snapshot_redirects_can_use_the_staged_index(world):

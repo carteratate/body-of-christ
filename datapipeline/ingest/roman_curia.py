@@ -463,7 +463,9 @@ def tokens(soup, start_after: str | None = None, start_at: str | None = None,
             continue
         m = _NUM.match(t)
         rest = m.group(2).strip() if m else ""
-        heading_like = m is not None and (_numbered_heading(rest) or _is_shouting(rest))
+        # Straight after an answer heading, a numbered line is the answer ("1. Negative").
+        heading_like = (m is not None and not answer_next
+                        and (_numbered_heading(rest) or _is_shouting(rest)))
         # Numbering that starts over under a new section (Donum Vitae's Part II).
         restart = (m is not None and int(m.group(1)) == 1 and section_since_number
                    and following[i] in (2, None))
@@ -482,6 +484,8 @@ def tokens(soup, start_after: str | None = None, start_at: str | None = None,
             body_started = True
             last_number = int(m.group(1))
             section_since_number = False
+            if answer_next:
+                rest, answer_next = f"Response: {rest}", False
             toks.append(("para", last_number, rest))
         elif body_started and _is_shouting(t) and _OFFICE.fullmatch(t):
             continue  # the office's name printed again over a later part (5.3a, Dec 2026)
@@ -504,6 +508,7 @@ def tokens(soup, start_after: str | None = None, start_at: str | None = None,
         elif _ANSWER_HEADING.match(t):
             answer_next = True
         elif _QUESTION_HEADING.match(t):
+            answer_next = False
             toks.append(("section", None, t))
             section_since_number = True
         elif not body_started and (_is_shouting(t) or not t.endswith(_SENTENCE_END)):

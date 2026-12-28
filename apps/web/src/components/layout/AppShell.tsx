@@ -1,15 +1,16 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { claimGuestSession, getBookmarks, getPreferences, getSearchHistoryPage, getSources, GuestClaimHttpError, type Preferences, type SearchSummaryV2, type SourceDocument } from "@/lib/api";
+import { claimGuestSession, getBookmarks, getPreferences, getSearchHistoryPage, getSources, GuestClaimHttpError, type Preferences, type SearchPreferenceDraft, type SearchSummaryV2, type SourceDocument } from "@/lib/api";
 import { clearGuestSession, getGuestPreferenceDraft, getGuestSavedChunkIds, peekGuestSessionToken } from "@/lib/trial";
 import { clearFeedbackContext } from "@/lib/feedbackContext";
 import { trackGuestClaim } from "@/lib/analytics";
 import { whenIdle } from "@/lib/whenIdle";
 import { claimMovedWork } from "@/lib/analytics-rules";
+import { useSearchDefaults, type SearchDefaultPhase } from "@/lib/useSearchDefaults";
 import { parseResultCardStyle, setResultCardStyle } from "@/lib/result-card-style";
 import { writeThemeCookie } from "@/lib/theme-cookie";
 import { ShellFrame } from "./ShellFrame";
@@ -34,7 +35,13 @@ export interface AppContextValue {
   userId: string | null;
   ready: boolean;
   preferences: Preferences | null;
-  setPreferences: (p: Preferences) => void;
+  /** Merge what you changed into the current value; a whole server answer can be older
+   *  than a search default still being saved. */
+  setPreferences: Dispatch<SetStateAction<Preferences | null>>;
+  /** Save the account's search defaults (lib/useSearchDefaults.ts): in `preferences` at
+   *  once, then to the server in order, whichever page is open. */
+  saveSearchDefault: (defaults: SearchPreferenceDraft) => void;
+  searchDefaultPhase: SearchDefaultPhase;
   preferencesError: boolean;
   // Real DB-backed search history
   searches: SearchSummaryV2[];
@@ -48,7 +55,7 @@ export interface AppContextValue {
   // Separate pending slot — never conflicts with the DB list
   pendingSearch: { id: string; query: string } | null;
   setPendingSearch: (id: string, query: string) => void;
-  clearPendingSearch: (expectedId?: string) => void;
+  clearPendingSearch: (expectedId: string) => void;
   /** The saved search the search page holds (History's "Current"). Derived from
    *  the search runtime's snapshot by `currentSearchId`; only that sets it. */
   activeSearchId: string | null;
@@ -76,6 +83,8 @@ export const AppContext = createContext<AppContextValue>({
   ready: false,
   preferences: null,
   setPreferences: () => {},
+  saveSearchDefault: () => {},
+  searchDefaultPhase: null,
   preferencesError: false,
   searches: [],
   searchHistoryCursor: null,
@@ -132,6 +141,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [token, setToken] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
   const [preferences, setPreferences] = useState<Preferences | null>(null);
+  const { phase: searchDefaultPhase, save: saveSearchDefault, stop: stopSearchDefaults } = useSearchDefaults(token, setPreferences);
   const [preferencesError, setPreferencesError] = useState(false);
   const [searches, setSearches] = useState<SearchSummaryV2[]>([]);
   const [searchHistoryCursor, setSearchHistoryCursor] = useState<string | null>(null);
@@ -249,11 +259,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setPendingSearchState({ id, query });
   }, []);
 
-  const clearPendingSearch = useCallback((expectedId?: string) => {
-    setPendingSearchState((current) => {
-      if (expectedId && current?.id !== expectedId) return current;
-      return null;
-    });
+  const clearPendingSearch = useCallback((expectedId: string) => {
+    // A stale run must not clear the row of the run that replaced it.
+    setPendingSearchState((current) => (current?.id === expectedId ? null : current));
   }, []);
 
   const setBookmarkForChunk = useCallback((chunkId: string, bookmarkId: string | null) => {
@@ -474,6 +482,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         clearFeedbackContext();
         userResourceGeneration.current += 1;
         searchHistoryRequestGeneration.current += 1;
+        stopSearchDefaults();
         setToken(null);
         setUserId(null);
         setPreferences(null);
@@ -512,7 +521,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       guestTransferPromiseRef.current = null;
       subscription.unsubscribe();
     };
-  }, [loadSearchHistory, searchExperienceSlot, transferGuestActivity]);
+  }, [loadSearchHistory, searchExperienceSlot, stopSearchDefaults, transferGuestActivity]);
 
   // The account's theme, whichever device chose it, and the cookie copy the server render
   // reads (app/layout.tsx), so this browser's next page load starts in it.
@@ -533,7 +542,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <AppContext.Provider value={{
-      token, userId, ready, preferences, setPreferences, preferencesError,
+      token, userId, ready, preferences, setPreferences, saveSearchDefault, searchDefaultPhase, preferencesError,
       searches, searchHistoryCursor, searchHistoryLoadedAt, refreshSearches, removeSearch,
       pendingSearch, setPendingSearch, clearPendingSearch,
       activeSearchId, setActiveSearchId, searchExperienceSlot,

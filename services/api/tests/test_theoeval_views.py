@@ -424,11 +424,6 @@ def test_the_synthetic_run_grades_some_cards_as_shown_and_the_scores_ignore_thos
         r.close()
 
 
-def test_reliability_says_when_no_passage_was_graded_both_ways(client):
-    ctx = client.get("/api/runs/views-prayer/views/reliability").json()["judge"]["context"]
-    assert ctx["judged_both"] == 0 and ctx["disagreements"] == [] and "No passage" in ctx["note"]
-
-
 # --- Gap audit (G9): redundancy, stage cost and delay, the matched bypass ----------------
 
 

@@ -111,26 +111,16 @@ async def test_search_outcomes_are_saved_with_search_for_history():
     }
 
 
-async def test_persist_failure_does_not_fail_search():
-    events = await _events(_runner(), _failing_pool())
+@pytest.mark.parametrize("pool", [
+    pytest.param(_failing_pool(), id="write fails"), pytest.param(None, id="no pool"),
+])
+async def test_persist_failure_does_not_fail_search(pool):
+    events = await _events(_runner(), pool)
 
     types = [e["type"] for e in events]
     assert "chunk" in types, "results must still be streamed"
     assert "done" in types, "done must still be emitted despite persist failure"
     assert "error" not in types, "a persist failure must NOT surface as a failed search"
-    done = next(event for event in events if event["type"] == "done")
-    assert done["persisted"] is False
-    assert done["search_id"] is None
-
-
-async def test_pool_unavailable_still_returns_results():
-    """No DB pool at all → still stream chunks + done, no error."""
-    events = await _events(_runner(), pool=None)
-
-    types = [e["type"] for e in events]
-    assert "chunk" in types
-    assert "done" in types
-    assert "error" not in types
     done = next(event for event in events if event["type"] == "done")
     assert done["persisted"] is False
     assert done["search_id"] is None

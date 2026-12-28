@@ -56,7 +56,7 @@ FIELD_SETS: dict[str, tuple[str, ...]] = {
 _SQL = f"""
     SELECT c.id::text AS id, {', '.join('c.' + f for f in RECONCILED_FIELDS)}
     FROM chunks c JOIN documents d ON d.id = c.document_id
-    WHERE d.collection = $1
+    WHERE d.collection = $1 AND c.retired_at IS NULL
 """
 
 
@@ -142,7 +142,7 @@ async def main(collections: list[str], fields: tuple[str, ...],
                 print(report.summary())
                 if report.orphaned:
                     print(f"    ⚠️  {len(report.orphaned)} orphaned point(s) in Qdrant with no "
-                          f"chunks row — NOT written. They need a targeted delete BY POINT ID. "
+                          f"unretired chunks row — NOT written. They need a targeted delete BY POINT ID. "
                           f"First ids: {report.orphaned[:5]}")
                 if report.unvectorised:
                     print(f"    ⚠️  {len(report.unvectorised)} row(s) with no Qdrant point — "

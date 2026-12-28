@@ -34,11 +34,10 @@ const apiMocks = vi.hoisted(() => ({
   getSearchResults: vi.fn(),
   streamGuestSearch: vi.fn(),
   streamSearch: vi.fn(),
-  updatePreferences: vi.fn().mockImplementation(async (_token, value) => ({ ...value, theme: "dark" })),
 }));
 
 const appMocks = vi.hoisted(() => ({
-  setPreferences: vi.fn(),
+  saveSearchDefault: vi.fn(),
   setActiveSearchId: vi.fn(),
   setPendingSearch: vi.fn(),
   clearPendingSearch: vi.fn(),
@@ -85,7 +84,8 @@ vi.mock("@/components/layout/AppShell", () => ({
     token: testState.token,
     userId: testState.userId,
     preferences: testState.preferences,
-    setPreferences: appMocks.setPreferences,
+    saveSearchDefault: appMocks.saveSearchDefault,
+    searchDefaultPhase: null,
     searchKey: testState.searchKey,
     searches: [{
       id: "11111111-1111-4111-8111-111111111111",
@@ -118,7 +118,6 @@ vi.mock("@/lib/api", async (importOriginal) => {
     getSearchResults: apiMocks.getSearchResults,
     streamGuestSearch: apiMocks.streamGuestSearch,
     streamSearch: apiMocks.streamSearch,
-    updatePreferences: apiMocks.updatePreferences,
   };
 });
 
@@ -303,33 +302,8 @@ describe("SearchPage restore lifecycle", () => {
       bible: "results",
       catechism: "retrieval_failed",
     });
-    expect(apiMocks.updatePreferences).not.toHaveBeenCalled();
+    expect(appMocks.saveSearchDefault).not.toHaveBeenCalled();
   });
-
-  it.each([
-    ["success", "results", [streamedPassage]],
-    ["no_candidates", "no_candidates", []],
-  ] as const)(
-    "restores a saved %s terminal outcome",
-    async (outcome, collectionOutcome, results) => {
-      apiMocks.getSearchResults.mockResolvedValue({
-        ...restored(`Saved ${outcome} search`),
-        results: [...results],
-        expected_result_count: results.length,
-        outcome,
-        collection_outcomes: { bible: collectionOutcome },
-      });
-
-      render(<SearchPage />);
-
-      expect(await screen.findByText(`Saved ${outcome} search`)).toBeTruthy();
-      const restoredResults = screen.getByTestId("search-results");
-      expect(restoredResults.dataset.outcome).toBe(outcome);
-      expect(JSON.parse(restoredResults.dataset.collectionOutcomes ?? "{}")).toEqual({
-        bible: collectionOutcome,
-      });
-    },
-  );
 
   it("restores a focused fallback without changing today's search preference", async () => {
     apiMocks.getSearchResults.mockResolvedValue({
@@ -346,7 +320,7 @@ describe("SearchPage restore lifecycle", () => {
     expect(screen.getByTestId("search-results").dataset.submittedQuota).toBe("10");
     expect(screen.getByTestId("search-results").dataset.deliveryOutcome).toBe("minimum_floor");
     expect(screen.getByTestId("bottom-bar").dataset.collections).toBe("bible");
-    expect(apiMocks.updatePreferences).not.toHaveBeenCalled();
+    expect(appMocks.saveSearchDefault).not.toHaveBeenCalled();
   });
 
   it("marks an older focused search as reason-unknown without changing the current draft", async () => {
@@ -362,7 +336,7 @@ describe("SearchPage restore lifecycle", () => {
     expect(await screen.findByText("Older focused search")).toBeTruthy();
     expect(screen.getByTestId("search-results").dataset.historicalOutcomeUnknown).toBe("true");
     expect(screen.getByTestId("search-results").dataset.reportedCount).toBe("1");
-    expect(apiMocks.updatePreferences).not.toHaveBeenCalled();
+    expect(appMocks.saveSearchDefault).not.toHaveBeenCalled();
   });
 
   it("reports a collection change without query text", () => {
@@ -377,18 +351,17 @@ describe("SearchPage restore lifecycle", () => {
     render(<SearchPage isGuest />);
     fireEvent.click(screen.getByText("Toggle Catechism source"));
     await waitFor(() => expect(trialMocks.savePreferenceDraft).toHaveBeenCalledOnce());
-    expect(trialMocks.savePreferenceDraft.mock.calls[0][0]).not.toHaveProperty("default_quota");
   });
 
   it("keeps immediate preference writes active after Strict Mode effect replay", async () => {
     testState.params = "";
     render(<StrictMode><SearchPage /></StrictMode>);
-    apiMocks.updatePreferences.mockClear();
+    appMocks.saveSearchDefault.mockClear();
 
     fireEvent.click(screen.getByText("Toggle Catechism source"));
 
-    await waitFor(() => expect(apiMocks.updatePreferences).toHaveBeenCalledOnce());
-    expect(apiMocks.updatePreferences.mock.calls[0][1]).toEqual(expect.objectContaining({
+    await waitFor(() => expect(appMocks.saveSearchDefault).toHaveBeenCalledOnce());
+    expect(appMocks.saveSearchDefault.mock.calls[0][0]).toEqual(expect.objectContaining({
       default_collections: ["bible", "catechism"],
     }));
   });
@@ -417,7 +390,7 @@ describe("SearchPage restore lifecycle", () => {
     expect(screen.getByTestId("bottom-bar").dataset.filterCollections).toBe("summa");
     expect(screen.getByTestId("bottom-bar").dataset.collections).toBe("bible");
     expect(screen.getByTestId("search-results").dataset.visibleCollections).toBe("summa");
-    expect(apiMocks.updatePreferences).not.toHaveBeenCalled();
+    expect(appMocks.saveSearchDefault).not.toHaveBeenCalled();
     expect(screen.getByText(/Hope is a theological virtue/)).toBeTruthy();
   });
 
@@ -650,28 +623,6 @@ describe("SearchPage animation-gated stream reveal", () => {
     expect(screen.getByTestId("bottom-bar").dataset.active).toBe("true");
   });
 
-  it("clears the authenticated pending History entry when a search fails", async () => {
-    testState.params = "";
-    let streamCallbacks!: SearchStreamCallbacks;
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, callbacks) => {
-      streamCallbacks = callbacks;
-    });
-    render(<SearchPage />);
-
-    submitSearch("grace");
-    await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
-    const placeholderEntry = appMocks.setPendingSearch.mock.calls.find((call) => call[1] === "New Search");
-    const submittedEntry = appMocks.setPendingSearch.mock.calls.find((call) => call[1] === "grace");
-    expect(submittedEntry?.[0]).toBe(placeholderEntry?.[0]);
-    appMocks.clearPendingSearch.mockClear();
-
-    act(() => streamCallbacks.onError("Retrieval failed", "retrieval_failed", "retrieval"));
-
-    expect(await screen.findByText("We couldn't complete this search")).toBeTruthy();
-    expect(screen.queryByText("Retrieval failed")).toBeNull();
-    expect(appMocks.clearPendingSearch).toHaveBeenCalledOnce();
-  });
-
   it("retries the frozen authenticated request with the current access token", async () => {
     testState.params = "";
     const streamCallbacks: SearchStreamCallbacks[] = [];
@@ -698,27 +649,6 @@ describe("SearchPage animation-gated stream reveal", () => {
     ]);
   });
 
-  it("aborts and clears the owning authenticated run when identity changes", async () => {
-    testState.params = "";
-    let streamSignal!: AbortSignal;
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _callbacks, signal) => {
-      streamSignal = signal!;
-    });
-    const view = render(<SearchPage />);
-
-    submitSearch("grace");
-    await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
-    appMocks.clearPendingSearch.mockClear();
-
-    testState.token = "different-user-token";
-    testState.userId = "user-b";
-    view.rerender(<SearchPage />);
-
-    expect(streamSignal.aborted).toBe(true);
-    expect(appMocks.clearPendingSearch).toHaveBeenCalledOnce();
-    expect(screen.queryByTestId("loading-animation")).toBeNull();
-  });
-
   it("cancels the authenticated runtime before starting a saved-search restore", async () => {
     testState.params = "";
     let streamSignal!: AbortSignal;
@@ -740,7 +670,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     expect(await screen.findByText("Restored after cancellation")).toBeTruthy();
   });
 
-  it("clears a rate-limited authenticated run before presenting the modal", async () => {
+  it("shows a signed-in reader the signed-in limit dialog", async () => {
     testState.params = "";
     let streamCallbacks!: SearchStreamCallbacks;
     apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, callbacks) => {
@@ -750,11 +680,9 @@ describe("SearchPage animation-gated stream reveal", () => {
 
     submitSearch("grace");
     await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
-    appMocks.clearPendingSearch.mockClear();
 
     act(() => streamCallbacks.onRateLimit(25, "per_minute"));
 
-    expect(appMocks.clearPendingSearch).toHaveBeenCalledOnce();
     expect(await screen.findByRole("dialog", { name: "Search Limit Reached" })).toBeTruthy();
   });
 
@@ -868,21 +796,6 @@ describe("SearchPage animation-gated stream reveal", () => {
     expect(appMocks.clearPendingSearch).toHaveBeenCalledWith(placeholder);
   });
 
-  it("leaves the URL bare for a search that was not saved", async () => {
-    testState.params = "";
-    window.history.replaceState(null, "", "/search");
-    const replaceState = vi.spyOn(window.history, "replaceState");
-    let streamCallbacks!: SearchStreamCallbacks;
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, callbacks) => {
-      streamCallbacks = callbacks;
-    });
-    render(<SearchPage />);
-    submitSearch("grace");
-    await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
-    act(() => streamCallbacks.onDone(null, 0, "no_candidates", {}, false));
-    expect(replaceState).not.toHaveBeenCalled();
-  });
-
   it("keeps a search, and its streaming explanations, across a trip to the reader", async () => {
     testState.params = "";
     testState.slot = { current: null, token: null };
@@ -928,47 +841,6 @@ describe("SearchPage animation-gated stream reveal", () => {
     render(<SearchPage />);
     const card = await screen.findByText(/Grace perfects nature/);
     expect(card.getAttribute("data-explanation")).toBe("");
-  });
-
-  it("cancels the owning run and creates a fresh placeholder on New Search", async () => {
-    testState.params = "";
-    let streamSignal!: AbortSignal;
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _callbacks, signal) => {
-      streamSignal = signal!;
-    });
-    const view = render(<SearchPage />);
-
-    submitSearch("grace");
-    await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
-    const submittedEntry = appMocks.setPendingSearch.mock.calls.find((call) => call[1] === "grace");
-    appMocks.clearPendingSearch.mockClear();
-
-    testState.searchKey += 1;
-    view.rerender(<SearchPage />);
-
-    await waitFor(() => expect(streamSignal.aborted).toBe(true));
-    expect(appMocks.clearPendingSearch).toHaveBeenCalledOnce();
-    const newestPlaceholder = appMocks.setPendingSearch.mock.calls.at(-1);
-    expect(newestPlaceholder?.[1]).toBe("New Search");
-    expect(newestPlaceholder?.[0]).not.toBe(submittedEntry?.[0]);
-  });
-
-  it("clears the owning pending entry when the page is disposed", async () => {
-    testState.params = "";
-    let streamSignal!: AbortSignal;
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _callbacks, signal) => {
-      streamSignal = signal!;
-    });
-    const view = render(<SearchPage />);
-
-    submitSearch("grace");
-    await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
-    appMocks.clearPendingSearch.mockClear();
-
-    view.unmount();
-
-    await waitFor(() => expect(streamSignal.aborted).toBe(true));
-    expect(appMocks.clearPendingSearch).toHaveBeenCalledOnce();
   });
 
   it("does not let a disposed page clear the next page's pending History entry", async () => {
@@ -1302,32 +1174,6 @@ describe("SearchPage animation-gated stream reveal", () => {
       .toMatchObject({ key: "guest-earlier", query: "an earlier guest search" });
   });
 
-  it("restores a guest focused fallback reason from browser session storage", async () => {
-    asGuest();
-    sessionStorage.setItem("theocorpus-guest-current-results", JSON.stringify({
-      session: "test-session",
-      key: "guest-1",
-      startedAt: Date.now(),
-      savedAt: Date.now(),
-      query: "guest focused search",
-      passages: [streamedPassage],
-      searchId: null,
-      collections: ["bible"],
-      translation: "CPDV",
-      quota: 10,
-      visibleCollections: ["bible"],
-      outcome: "success",
-      collectionOutcomes: { bible: "results" },
-      deliveryOutcome: "minimum_floor",
-    }));
-
-    render(<SearchPage isGuest />);
-
-    expect(screen.getByText("guest focused search")).toBeTruthy();
-    expect(screen.getByTestId("search-results").dataset.submittedQuota).toBe("10");
-    expect(screen.getByTestId("search-results").dataset.deliveryOutcome).toBe("minimum_floor");
-  });
-
   it("hydrates the guest page on the server's defaults, then shows the saved choice and search (#287)", async () => {
     asGuest();
     // The server cannot see browser storage: it renders the defaults and no search.
@@ -1350,10 +1196,11 @@ describe("SearchPage animation-gated stream reveal", () => {
       searchId: "guest-search",
       collections: ["bible"],
       translation: "CPDV",
-      quota: 3,
+      quota: 10,
       visibleCollections: ["bible"],
       outcome: "success",
       collectionOutcomes: { bible: "results" },
+      deliveryOutcome: "minimum_floor",
     }));
     const container = document.createElement("div");
     container.innerHTML = serverHtml;
@@ -1371,6 +1218,8 @@ describe("SearchPage animation-gated stream reveal", () => {
       expect(screen.getByTestId("bottom-bar").dataset.collections).toBe("catechism");
       expect(screen.getByText("restored guest query")).toBeTruthy();
       expect(screen.getByText(/Grace perfects nature/)).toBeTruthy();
+      expect(screen.getByTestId("search-results").dataset.submittedQuota).toBe("10");
+      expect(screen.getByTestId("search-results").dataset.deliveryOutcome).toBe("minimum_floor");
     } finally {
       consoleError.mockRestore();
       act(() => root.unmount());

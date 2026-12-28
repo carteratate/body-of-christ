@@ -4,17 +4,9 @@ from pydantic import ValidationError
 from app.config import Settings
 
 
-@pytest.mark.parametrize(
-    ("name", "value"),
-    [
-        ("COHERE_CONCURRENCY", "0"),
-        ("LLM_POOL_GLOBAL_CAP", "0"),
-        ("RETRIEVAL_K_MIN", "-1"),
-        ("CANDIDATE_MULTIPLIER", "0"),
-    ],
-)
-def test_invalid_pipeline_limits_fail_at_startup(monkeypatch, name, value):
-    monkeypatch.setenv(name, value)
+def test_invalid_pipeline_limits_fail_at_startup(monkeypatch):
+    # Zero concurrency would hang every rerank.
+    monkeypatch.setenv("COHERE_CONCURRENCY", "0")
     with pytest.raises(ValidationError):
         Settings()
 

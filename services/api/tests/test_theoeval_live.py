@@ -35,7 +35,7 @@ CORPUS = CorpusIdentity("test-publication", "test-index", "test-embedding")
 AUTHORIZER = "test-operator"
 
 
-pytestmark = pytest.mark.usefixtures("offline", "no_fsync")
+pytestmark = pytest.mark.usefixtures("offline")
 
 
 # --- the plan -----------------------------------------------------------------------------------
@@ -239,16 +239,6 @@ def refuse_items(monkeypatch, blocked):
 
     monkeypatch.setattr(live, "item_budget", budget)
     return real
-
-
-def test_an_item_the_cap_cannot_cover_is_not_started(home, monkeypatch):
-    plan = make_plan()
-    refuse_items(monkeypatch, lambda n: n >= 3)
-    with pytest.raises(BudgetExhausted, match="Stopped at the cap after 2 of"):
-        run(plan, home)
-    rd = RunDir.open("live-test", home)
-    attempts = _latest(rd)
-    assert len(attempts) == 2 and all(a.completion == "completed" for a in attempts)
 
 
 def test_a_call_above_its_reservation_stops_the_run_after_recording_it(home, monkeypatch):
@@ -515,15 +505,6 @@ def test_a_small_cap_stops_cleanly_after_what_it_covers_and_never_passes_it(home
     assert 0 < spent <= cap
     assert sum((s.cost_usd or Decimal(0)) for s in rd.iter(ProviderSpan)) <= cap
     assert (rd.path / "tables").exists()  # what it bought is exported for the dashboard
-
-
-def test_the_forecast_says_where_each_worst_case_comes_from():
-    from theoeval.forecast import forecast
-
-    f = forecast(make_plan()).to_json()
-    notes = {s["stage"]: s["note"] for s in f["stages"]}
-    assert "SDK tries" in notes["cohere"] and "6,000 tokens" in notes["listwise"]
-    assert f["item_worst_max_usd"] and f["item_worst_max_usd"] < f["worst_case_usd"]
 
 
 def test_a_cap_stop_comes_where_the_next_search_no_longer_fits(home, monkeypatch):

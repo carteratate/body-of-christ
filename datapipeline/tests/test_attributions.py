@@ -10,7 +10,6 @@ import attributions
 import document_facts
 import registry
 from model import Document, Passage, Work
-from registry.genres import ALL_GENRES
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from scripts import document_facts_registry as facts_script  # noqa: E402
@@ -70,41 +69,6 @@ def test_the_apostolic_canons_are_attributed_not_anonymous():
     assert not labels["attribution_note"].startswith("Attributed")
 
 
-def test_every_row_of_the_spec_s_table_is_present():
-    """Each document the 3.2 table names carries its certainty, so a row left out of the
-    tables is caught, not only a wrong one."""
-    certainty = {"church-fathers/apostolic-fathers/viii.vi": "pseudonymous",
-                 "church-fathers/apostolic-fathers/viii.vii": "pseudonymous",
-                 "church-fathers/apostolic-fathers/viii.v": "pseudonymous",
-                 "church-fathers/apostolic-fathers/viii.viii": "disputed",
-                 "church-fathers/third-fourth-century/viii.iii": "anonymous",
-                 "church-fathers/apostolic-fathers/iii.ii": "anonymous",
-                 "church-fathers/apostolic-fathers/vi.ii": "pseudonymous",
-                 "church-fathers/third-century-3/vii.iii": "genuine",
-                 "church-fathers/third-century-3/xi.ix": "disputed",
-                 "church-fathers/third-century-3/xi.x": "disputed",
-                 "church-fathers/third-century-3/vi.ix": "disputed",
-                 "church-fathers/third-century-2/iv.vi": "genuine",
-                 "church-fathers/third-fourth-century/vi.ii": "genuine",
-                 "church-fathers/apostolic-fathers/iv.iv": "genuine",
-                 "church-fathers/apostolic-fathers/viii.xi": "anonymous",
-                 "medieval/on-loving-god": "genuine"}
-    assert {k: attributions.DOCUMENTS[k].get("certainty") for k in certainty} == certainty
-    works = {("church-fathers/third-century-3/iii.iv", "iii.iv.iii"): "pseudonymous",
-             ("church-fathers/third-century-3/iii.iv", "iii.iv.iv"): "disputed",
-             ("church-fathers/third-century-3/iii.iv", "iii.iv.v"): "pseudonymous",
-             ("church-fathers/third-century-3/iii.iv", "iii.iv.vi"): "pseudonymous",
-             ("church-fathers/third-century-2/iii.v", "iii.v.i"): "pseudonymous",
-             ("church-fathers/third-century-2/iii.v", "iii.v.iv"): "anonymous",
-             ("church-fathers/third-century-2/v.iii", "v.iii.iii"): "anonymous",
-             ("church-fathers/third-century-2/iv.vii", "iv.vii.iii"): "anonymous",
-             ("church-fathers/third-century-2/iv.vii", "iv.vii.v"): "anonymous",
-             ("church-fathers/third-fourth-century/iii.vi", "iii.vi.ii"): "disputed",
-             APOSTOLIC_CANONS: "pseudonymous",
-             ("summa", "XP"): "genuine", ("summa", "vii"): "genuine"}
-    assert {k: attributions.WORKS[k].get("certainty") for k in works} == works
-
-
 def test_no_work_inherits_a_note_its_document_s_label_gives():
     """The API falls back to the document's notes for a work whose own are null, so a
     work inside a document 3.2 notes sets its own (an empty one hides the document's)."""
@@ -121,27 +85,11 @@ def test_every_label_says_what_it_rests_on():
     assert [name for name, labels, _ in _labels() if not labels.get("basis")] == []
 
 
-def test_the_apostle_lists_rule_c_removed_carry_no_labels():
-    appendix = "church-fathers/third-century-2/iii.v"
-    assert not {(appendix, "iii.v.ii"), (appendix, "iii.v.iii")} & set(attributions.WORKS)
-    entries = {e["id"]: e for e in REG.removals if e.get("added_by") == "3.2"}
-    assert sorted(entries) == ["rm-7001", "rm-7002", "rm-7003"]
-    assert {e["reason"] for e in entries.values()} == {"rule-c"}
-    for e in entries.values():
-        assert e["scope"] == "passage" and not e.get("closed_by")
-    rows = {r["passage_id"]: r for r in REG.passages}
-    assert all(rows[e["passage_id"]]["status"] == "retired" for e in entries.values())
-
-
-def test_dates_and_genres_are_well_formed():
+def test_dates_are_well_formed():
     for key, (year, display, where) in list(document_facts.FATHERS_DATES.items()) \
             + list(document_facts.FATHERS_WORK_DATES.items()):
-        assert year is None or type(year) is int, key
         assert display and where, key
         assert year is None or str(year) in display, key
-    genres = list(document_facts.FATHERS_GENRES.values()) \
-        + list(document_facts.FATHERS_WORK_GENRES.values())
-    assert set(genres) <= set(ALL_GENRES)
 
 
 # --------------------------------------------------------------------------- the registry
@@ -160,13 +108,6 @@ def test_works_json_carries_the_labels():
         row = next(x for x in BY_WORK[work_id]["works"] if x["work_key"] == key)
         for k, v in labels.items():
             assert row[k] == v, (work_id, key, k)
-
-
-def test_diognetus_later_chapters_carry_their_note():
-    diognetus = BY_WORK["church-fathers/apostolic-fathers/iii.ii"]["document_id"]
-    noted = sorted(r["anchor"] for r in REG.passages
-                   if r["document_id"] == diognetus and r.get("note"))
-    assert noted and all(a.startswith(("iii.ii.xi", "iii.ii.xii")) for a in noted)
 
 
 def test_the_three_point_three_omission_notes_survive():

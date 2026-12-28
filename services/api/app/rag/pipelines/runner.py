@@ -14,6 +14,7 @@ from app.rag.pipelines import trace as stage_trace
 from app.rag.pipelines.registry import PipelineConfig, RetrievalConfig
 from app.rag.search_plan import SearchPlan
 from app.rag.steps import (
+    arrange,
     budget,
     collection_guarantee,
     dedup,
@@ -24,6 +25,7 @@ from app.rag.steps import (
     hyde_none,
     hyde_s25,
     min_floor,
+    named_passages,
     quota_cap,
     rerank,
     rerank_cohere,
@@ -268,13 +270,17 @@ def _trace_display(final: list[RankedChunk]) -> None:
 def _trace_result_shaping(
     ranked: list[RankedChunk], deduped: list[RankedChunk], guaranteed: list[RankedChunk],
     capped: list[RankedChunk], final: list[RankedChunk], quota: int | None,
+    arranged: bool = False,
 ) -> None:
     """The run-wide stages after dedup: the guarantee, the quota cap, the floor. With no
-    quota, one stage instead of the first two: the site's choice (`site_choice`)."""
+    quota, one stage instead of the first two: the second ranking call's list
+    (`second_call`), or the site's choice (`site_choice`)."""
     trace = stage_trace.current()
     if trace is None:
         return
-    if quota is None:
+    if arranged:
+        trace.narrow("second_call", deduped, capped, reason="not_chosen")
+    elif quota is None:
         trace.narrow("site_choice", deduped, capped, reason="site_choice")
     else:
         trace.narrow("collection_guarantee", deduped, guaranteed,
@@ -563,7 +569,8 @@ async def run(
     `retrieved` and `on_retrieved` are for evaluation only (`theoeval.live`), and live
     search passes neither. `on_retrieved` receives what retrieval produced, before
     reranking. A run given `retrieved` skips retrieval, makes none of its provider calls,
-    and reranks that capture exactly as a fresh run would rerank its own."""
+    and reranks that capture exactly as a fresh run would rerank its own, except that a
+    replay names no passages (`PipelineConfig.naming`): a capture does not hold them."""
     token = stage_trace.activate(trace)
     try:
         return await _run(
@@ -659,6 +666,8 @@ async def _run(
             # The path-subset arms can turn the direct-vector path off; production never does.
             query_vec = (await _timed_async("embed", embed.run(query, tracker))
                          if config.retrieval.query else None)
+            if names is not None and query_vec is not None:
+                names.give_vector(query_vec)
             overrides = hyde_overrides(config.retrieval) if config.retrieval.hyde else {}
             hyde_call = (
                 hyde_s25.run(query, collections, tracker, all_bible_genres=True, **overrides)
@@ -704,43 +713,60 @@ async def _run(
         _trace_eligibility(pre_enrichment, merged)
         return merged, pre_enrichment
 
-    citation = getattr(config, "citation", None)  # evaluation only (#728); None in production
-    if citation is not None and citation.mode == "alone":
-        # Configuration 1: the citations are the only candidates, so nothing is retrieved.
-        merged, pre_enrichment = {}, {}
-    elif retrieved is not None:
-        merged, pre_enrichment = _replay_retrieved(retrieved, timings)
-    else:
-        merged, pre_enrichment = await _retrieve()
-        if on_retrieved is not None:
-            on_retrieved(_capture_retrieved(merged, pre_enrichment, timings, tracker))
-    citation_hook = None
-    if citation is not None:
-        from app.rag.steps import citation_retrieval
-
-        merged, citation_hook = await _timed_async("citations", citation_retrieval.apply(
-            citation, merged, query=query, collections=collections,
-            top_n=_pool_sizes(config, quota)[1], rrf_k=config.retrieval.rrf_k,
-            cost_tracker=tracker,
-            scopes=({scope.collection: scope for scope in search_plan.scopes}
-                    if search_plan is not None and search_plan.scopes else None),
-            found_by_retrieval=citation_retrieval.retrieved_ids(pre_enrichment),
-        ))
-    hook_kw = {} if citation_hook is None else {"citations": citation_hook}
-    terminal_budget = (
-        search_plan.terminal_candidate_budget
-        if search_plan is not None and search_plan.focused
+    two_calls = config.two_calls if site_chooses else None
+    # Asked for before anything else, so the search waits for the answer as little as it can.
+    names = (
+        named_passages.start(config.naming, query, collections, search_plan.scopes or (), tracker)
+        if config.naming is not None and site_chooses and search_plan is not None and retrieved is None
         else None
     )
-    rerank_coro = (
-        rerank.run(
-            config.rerank, merged, query, quota, tracker,
-            terminal_candidate_budget=terminal_budget, **hook_kw,
+    try:
+        citation = getattr(config, "citation", None)  # evaluation only (#728); None in production
+        if citation is not None and citation.mode == "alone":
+            # Configuration 1: the citations are the only candidates, so nothing is retrieved.
+            merged, pre_enrichment = {}, {}
+        elif retrieved is not None:
+            merged, pre_enrichment = _replay_retrieved(retrieved, timings)
+        else:
+            merged, pre_enrichment = await _retrieve()
+            if on_retrieved is not None:
+                on_retrieved(_capture_retrieved(merged, pre_enrichment, timings, tracker))
+        citation_hook = None
+        if citation is not None:
+            from app.rag.steps import citation_retrieval
+
+            merged, citation_hook = await _timed_async("citations", citation_retrieval.apply(
+                citation, merged, query=query, collections=collections,
+                top_n=_pool_sizes(config, quota)[1], rrf_k=config.retrieval.rrf_k,
+                cost_tracker=tracker,
+                scopes=({scope.collection: scope for scope in search_plan.scopes}
+                        if search_plan is not None and search_plan.scopes else None),
+                found_by_retrieval=citation_retrieval.retrieved_ids(pre_enrichment),
+            ))
+        hook_kw = {} if citation_hook is None else {"citations": citation_hook}
+        if two_calls is not None:
+            hook_kw["two_calls"] = two_calls
+        if names is not None:
+            hook_kw["names"] = names
+        terminal_budget = (
+            search_plan.terminal_candidate_budget
+            if search_plan is not None and search_plan.focused
+            else None
         )
-        if terminal_budget is not None
-        else rerank.run(config.rerank, merged, query, quota, tracker, **hook_kw)
-    )
-    ranked, all_scored = await _timed_async("rerank", rerank_coro)
+        rerank_coro = (
+            rerank.run(
+                config.rerank, merged, query, quota, tracker,
+                terminal_candidate_budget=terminal_budget, **hook_kw,
+            )
+            if terminal_budget is not None
+            else rerank.run(config.rerank, merged, query, quota, tracker, **hook_kw)
+        )
+        ranked, all_scored = await _timed_async("rerank", rerank_coro)
+    finally:
+        if names is not None:
+            names.close()
+    if names is not None:
+        timings.extend(names.timings)
     dedup_coro = (
         dedup.run(
             ranked, per_source_cap=search_plan.max_passages_per_source, focused=True,
@@ -752,7 +778,13 @@ async def _run(
         else dedup.run(ranked)
     )
     deduped = await _timed_async("dedup", dedup_coro)
-    if site_chooses:
+    arranged = None
+    if two_calls is not None:
+        arranged = await _timed_async("arrange", arrange.run(
+            deduped, query, collections, two_calls, tracker))
+    if arranged is not None:
+        final = guaranteed = capped = arranged
+    elif site_chooses:
         final = guaranteed = capped = _timed_sync(
             "site_choice", lambda: site_choice.run(deduped, collections))
     else:
@@ -769,7 +801,7 @@ async def _run(
         ))
         used_minimum_floor = bool(final)
     _trace_result_shaping(ranked, deduped, guaranteed, capped, final,
-                          None if site_chooses else quota)
+                          None if site_chooses else quota, arranged is not None)
 
     # Attach the passage that completes each Summa result. AFTER quota_cap on purpose:
     # this is presentation attached to a result, not a result itself, so it must never
@@ -821,4 +853,5 @@ async def _run(
         delivery_outcome=_delivery_outcome(
             len(final), None if site_chooses else quota, used_minimum_floor),
         used_minimum_floor=used_minimum_floor,
+        **({} if arranged is None else {"rerank_contract_version": arrange.CONTRACT_VERSION}),
     )

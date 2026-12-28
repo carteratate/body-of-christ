@@ -131,7 +131,11 @@ def render(workdirs: list[WorkDir]) -> str:
         # to check again, not as its old result.
         stale = set(result.stale)
         for e in check["sample"]:
-            p = passages[e["id"]]
+            p = passages.get(e["id"])
+            if p is None:
+                out.append(f"<h2>{html.escape(e['id'])} <span class=diff>No longer exists: "
+                           "draw the sample again</span></h2>")
+                continue
             state = ""
             if e["result"] != "pending" and e["id"] in stale:
                 state = "<span class=diff>Check again (text changed)</span>"
@@ -163,8 +167,8 @@ def serve(workdirs: list[WorkDir], by: str, port: int) -> None:
     # One check.json per work, read and rewritten whole, under a threaded server.
     recording = threading.Lock()
     for wd in workdirs:
-        for leaf in {leaf for p in wd.passages()
-                     if p.id in {e["id"] for e in start_check(wd)["sample"]} for leaf in p.leaves}:
+        sampled = {e["id"] for e in start_check(wd)["sample"]}
+        for leaf in {leaf for p in wd.passages() if p.id in sampled for leaf in p.leaves}:
             cached_image(wd.config, leaf)
 
     class Handler(BaseHTTPRequestHandler):

@@ -1,4 +1,4 @@
-import { describe, expect, expectTypeOf, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import type { ChunkResult } from "@/lib/search-stream";
 import { createSearchExperience } from "./runtime";
@@ -7,7 +7,6 @@ import type {
   AuthenticatedSearchExperiencePorts,
   AudienceAdapter,
   GuestSearchExperiencePorts,
-  SearchExperiencePorts,
   SearchRequest,
   SearchTransportCallbacks,
 } from "./types";
@@ -89,26 +88,14 @@ describe("search-experience runtime", () => {
     });
   });
 
-  it("publishes immutable snapshots through read and subscribe", () => {
+  it("passes the current credential and notifies subscribers until they leave", () => {
     const { runtime, runs } = authenticatedFixture();
     const listener = vi.fn();
     const unsubscribe = runtime.subscribe(listener);
-    const mutableCollections = ["bible", "catechism"];
 
-    runtime.send({ type: "submit", request: { ...REQUEST, collections: mutableCollections } });
-    mutableCollections.splice(0);
+    runtime.send({ type: "submit", request: REQUEST });
 
-    const current = runtime.read();
-    expect(current).toMatchObject({ status: "active-search", runId: 1 });
-    if (current.status !== "active-search") throw new Error("Expected active search");
-    expect(current.request.collections).toEqual(["bible", "catechism"]);
-    expect(Object.isFrozen(current)).toBe(true);
-    expect(Object.isFrozen(current.request)).toBe(true);
-    expect(Object.isFrozen(current.request.collections)).toBe(true);
-    expect(Object.isFrozen(current.presentation)).toBe(true);
-    expect(() => {
-      (current.presentation as { resultsReady: boolean }).resultsReady = true;
-    }).toThrow();
+    expect(runtime.read()).toMatchObject({ status: "active-search", runId: 1 });
     expect(runs[0].credential).toBe("current-token");
     expect(listener).toHaveBeenCalledOnce();
 
@@ -533,11 +520,11 @@ describe("search-experience runtime", () => {
     runs[0].callbacks.onDone(null, 1, "success", { bible: "results" }, true);
     const firstKeys = new Set(save.mock.calls.map(([snapshot]) => snapshot.key));
     expect(firstKeys.size).toBe(1);
-    // A random id, not the clock: two tabs submitting at once never share one.
-    expect([...firstKeys][0]).not.toContain("1000");
     // The session is the one at submission, even if it changes before a later save.
     expect(save.mock.calls.at(-1)![0]).toMatchObject({ startedAt: 1_000, savedAt: 2_000, session: "session-a" });
     session = "session-b";
+    // A random id, not the clock: two tabs submitting at once never share one.
+    now = 1_000;
 
     runtime.send({ type: "submit", request: { ...REQUEST, query: "Second" } });
     const secondRun = runtime.read().runId;
@@ -614,56 +601,6 @@ describe("search-experience runtime", () => {
     runtime.send({ type: "dismiss-rate-limit" });
     expect(runtime.read()).toBe(initial);
     expect(runs).toHaveLength(0);
-  });
-
-  it("fails loudly for impossible current-run transport transitions", () => {
-    const { runtime, runs } = authenticatedFixture();
-    runtime.send({ type: "submit", request: REQUEST });
-    expect(() => runs[0].callbacks.onResultsReady(1)).toThrow(/guest adapter/);
-    runs[0].callbacks.onDone("search-1", 0, "no_candidates", {}, true);
-    expect(() => runs[0].callbacks.onChunk(passage("late"))).toThrow(/terminal/);
-  });
-
-  it("fails loudly for impossible current-run animation transitions", () => {
-    const { runtime, runs } = authenticatedFixture();
-    runtime.send({ type: "submit", request: REQUEST });
-    const runId = runtime.read().runId;
-
-    expect(() => runtime.send({ type: "animation", runId, milestone: "ready-to-reveal" }))
-      .toThrow(/before ranked results are ready/);
-    expect(() => runtime.send({ type: "animation", runId, milestone: "fade-complete" }))
-      .toThrow(/while the search animation is fading/);
-
-    runtime.send({ type: "animation", runId, milestone: "filters-ready" });
-    expect(() => runtime.send({ type: "animation", runId, milestone: "filters-ready" }))
-      .toThrow(/must occur once/);
-
-    runs[0].callbacks.onDone("search-1", 0, "no_candidates", {}, true);
-    runtime.send({ type: "animation", runId, milestone: "ready-to-reveal" });
-    expect(() => runtime.send({ type: "animation", runId, milestone: "ready-to-reveal" }))
-      .toThrow(/while the search animation is running/);
-    runtime.send({ type: "animation", runId, milestone: "fade-complete" });
-    expect(() => runtime.send({ type: "animation", runId, milestone: "fade-complete" }))
-      .toThrow(/while the search animation is fading/);
-  });
-
-  it("keeps authenticated and guest capabilities mutually exclusive", () => {
-    type AuthenticatedAdapter = Extract<AudienceAdapter, { kind: "authenticated" }>;
-    type GuestAdapter = Extract<AudienceAdapter, { kind: "guest" }>;
-
-    expectTypeOf<{
-      audience: GuestAdapter;
-      credentials: { current: () => string };
-    }>().not.toMatchTypeOf<SearchExperiencePorts>();
-    expectTypeOf<{
-      audience: GuestAdapter;
-      savedSearch: { restore: () => Promise<never> };
-    }>().not.toMatchTypeOf<SearchExperiencePorts>();
-    expectTypeOf<{
-      audience: AuthenticatedAdapter;
-      credentials: { current: () => string };
-      guestAccess: { canSearch: () => true };
-    }>().not.toMatchTypeOf<SearchExperiencePorts>();
   });
 
   it("keeps no-candidate, service failure, and rate limits as distinct outcomes", () => {

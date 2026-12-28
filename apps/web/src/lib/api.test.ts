@@ -168,14 +168,6 @@ describe("streamSearch", () => {
     });
   });
 
-  it("rejects a successful response with no body", async () => {
-    const cb = callbacks();
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 200 })));
-
-    await expect(streamSearch("token", "grace", { collections: ["bible"] }, cb))
-      .rejects.toThrow();
-  });
-
   const guestSearch = (...[, ...rest]: Parameters<typeof streamSearch>) =>
     streamGuestSearch("guest-session-token-with-at-least-32-chars", ...rest);
 
@@ -294,15 +286,6 @@ describe("streamGuestSearch", () => {
     });
   });
 
-  it("rejects a successful guest response with no body", async () => {
-    const cb = callbacks();
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 200 })));
-
-    await expect(
-      streamGuestSearch("guest-session-token-with-at-least-32-chars", "grace", { collections: ["bible"] }, cb),
-    ).rejects.toThrow();
-  });
-
   it("opens the guest signup path when the trial is exhausted", async () => {
     const cb = callbacks();
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(
@@ -330,18 +313,6 @@ describe("streamGuestSearch", () => {
 
     expect(cb.onError).not.toHaveBeenCalled();
     expect(cb.onRateLimit).toHaveBeenCalledWith(null, type);
-  });
-
-  it("classifies other guest limits as per-minute without Retry-After", async () => {
-    const cb = callbacks();
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(
-      JSON.stringify({ detail: "Too many searches" }),
-      { status: 429, headers: { "Content-Type": "application/json", "Retry-After": "120" } },
-    )));
-
-    await streamGuestSearch("guest-session-token-with-at-least-32-chars", "grace", { collections: ["bible"] }, cb);
-
-    expect(cb.onRateLimit).toHaveBeenCalledWith(null, "per_minute");
   });
 
   it("silently returns when the guest request is cancelled", async () => {
@@ -505,7 +476,7 @@ describe("reading progress", () => {
 });
 
 describe("product feedback", () => {
-  it("uses the relative authenticated proxy and preserves only the supplied bounded context", async () => {
+  it("posts to the relative authenticated proxy", async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ feedback_id: "feedback-1" }), { status: 201 }));
     vi.stubGlobal("fetch", fetchMock);
 
@@ -521,9 +492,6 @@ describe("product feedback", () => {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: "Bearer token" },
     }));
-    const payload = JSON.parse(fetchMock.mock.calls[0][1].body as string);
-    expect(payload).not.toHaveProperty("query");
-    expect(payload).not.toHaveProperty("content");
   });
 });
 

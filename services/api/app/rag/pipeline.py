@@ -30,11 +30,14 @@ from app.rag.steps.types import PipelineResult
 
 logger = logging.getLogger(__name__)
 
+# Two-call ranking (Experiment 011, Dec 2026): Luna rates, then Terra picks and orders the
+# list. Passages Terra names join what Luna rates (Experiment 017). A search that still
+# sends a quota skips both. Underneath it is
 # hyde_cohere_luna with the issue #235 seat rule (10-25 Cohere candidates per
 # collection reach the listwise call instead of quota+3 under a 40-seat cap) and the
 # issue #233 keyword match (passages holding at least half the question's terms,
 # instead of all of them, which matched nothing for most questions).
-_PRODUCTION_PIPELINE = "hyde_cohere_luna_seats10t80_ftsminmatch"
+_PRODUCTION_PIPELINE = "hyde_cohere_luna_seats10t80_ftsminmatch_named_arranged"
 _PIPELINE_HEARTBEAT_SECONDS = 10.0
 _PERSIST_TIMEOUT_SECONDS = 10.0
 
@@ -44,7 +47,7 @@ _PERSIST_TIMEOUT_SECONDS = 10.0
 _COST_WRITES: set[asyncio.Task] = set()
 
 
-def _models_used(config: PipelineConfig) -> dict:
+def _models_used(config: PipelineConfig, site_chooses: bool = False) -> dict:
     """Model ids and reasoning efforts behind a search's cost, for `search_costs`."""
     hyde, rerank = config.retrieval, config.rerank
     models: dict = {
@@ -66,6 +69,13 @@ def _models_used(config: PipelineConfig) -> dict:
         effort = getattr(provider, "reasoning_effort", None)
         if effort is not None:
             models["rerank_reasoning_effort"] = effort
+    if config.two_calls is not None and site_chooses:
+        models["rerank_reasoning_effort"] = config.two_calls.rating_effort
+        models["arrange"] = config.two_calls.model
+        models["arrange_reasoning_effort"] = config.two_calls.effort
+        if config.naming is not None:
+            models["named_passages"] = config.naming.model
+            models["named_passages_reasoning_effort"] = config.naming.effort
     return models
 
 
@@ -105,7 +115,7 @@ def _record_search_cost(
             explain_total = explanation_cost.total_cost()
             breakdown.update(explanation_cost.breakdown())
             eligible = eligible and explanation_cost.cost_eligible
-        models = _models_used(config)
+        models = _models_used(config, plan.site_chooses)
         write = _write_search_cost(
             pool, search_id=search_id, user_id=user_id, plan=plan, config=config,
             outcome=outcome, completed=completed, delivered=delivered,

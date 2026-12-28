@@ -14,21 +14,6 @@ from writers import qdrant as qdrant_writer
 from writers import reader_writer, search_writer
 
 
-def test_the_writer_emits_an_unnamed_vector():
-    """`services/api` queries without `using=`, so a named vector is unreachable."""
-    from model import Document, Passage
-    from writers.search_writer import build_point
-
-    doc = Document(id="11111111-1111-1111-1111-111111111111", collection="medieval",
-                   title="T", translation="", passages=[])
-    passage = Passage(content="x", reference="r", anchor="a/1", chapter_key="k",
-                      chapter_label="l", position=0, unit_label=None)
-
-    point = build_point(doc, passage, [0.0] * 1536)
-
-    assert isinstance(point.vector, list)
-
-
 def test_the_embedding_call_pins_the_dimension():
     """text-embedding-3-large is natively 3072; omitting `dimensions=` silently yields
     vectors the live collection cannot store. The API sends 1536-dim query vectors, so a

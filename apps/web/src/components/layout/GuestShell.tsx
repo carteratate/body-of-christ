@@ -112,6 +112,8 @@ export function GuestShell({ children }: { children: React.ReactNode }) {
     ready: true,
     preferences: null,
     setPreferences: () => {},
+    saveSearchDefault: () => {},
+    searchDefaultPhase: null,
     preferencesError: false,
     searches: [],
     searchHistoryCursor: null,

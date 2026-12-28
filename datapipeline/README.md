@@ -147,7 +147,9 @@ which transaction mode (port 6543) could leave held on a pooled connection.
   collection, unless `--no-switch`. It refuses a staged corpus that no longer matches the
   report's hash. It prints the remap's public counts for the publish log.
   `--retire-only --collection <name>` retires the documents an open `document` removal
-  entry names, with nothing staged.
+  entry names, with nothing staged. If its Qdrant step fails after the database step
+  committed, run the same command again, once
+  the first process has ended: it marks the remaining points not searchable.
 - `switch` moves the alias after `apply --no-switch`. Qdrant applies the move atomically.
 - `rollback` is the only rollback path (D11). Within the 14-day rollback window (it refuses
   after it, since step 13 may have deleted what it would restore) it undoes
@@ -287,6 +289,12 @@ opens. The stage writes the tree into `staging.document_contents` with the passa
 a document whose adapter stops emitting a tree loses its staged rows.
 
 ## Narrow repair commands
+
+Any write that changes chunks outside `publish.py` must call `refresh_document_outline(doc)`
+for each document it touches and write the document's contents tree with its chunks: a stale
+tree still shows its old labels. After any publish that touches a curated example's documents,
+check its passages against `services/api/app/curated_examples.json`; the API drops one that
+differs, and a changed passage needs Carter's review.
 
 Prefer a publish for a change to a collection's text or structure: it writes Postgres
 and Qdrant from one staging build. This tool fixes Qdrant payload drift in place. It

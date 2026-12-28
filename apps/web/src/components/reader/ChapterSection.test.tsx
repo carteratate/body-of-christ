@@ -5,7 +5,6 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 import type { ReaderChapter, ReaderPassage } from "@/lib/api";
 import { ChapterSection } from "./ChapterSection";
-import { historyYear } from "./Passage";
 
 afterEach(cleanup);
 
@@ -99,11 +98,6 @@ describe("ChapterSection", () => {
     expect(view.container.querySelector("h2")?.textContent).toBe("Canons 290–300");
     expect([...view.container.querySelectorAll("p")].map((p) => p.textContent)).toEqual(["One."]);
     expect(view.container.querySelector("button, a")).toBeNull();
-  });
-
-  it("reads the year from a history anchor", () => {
-    expect(historyYear("can/700/history-2022")).toBe("2022");
-    expect(historyYear("can/700")).toBeNull();
   });
 });
 

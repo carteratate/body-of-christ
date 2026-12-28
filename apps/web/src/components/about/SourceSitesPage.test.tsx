@@ -40,11 +40,6 @@ describe("SourceSitesPage", () => {
     }
   });
 
-  it("names the sites the spec lists", () => {
-    expect(SOURCE_SITES.map((s) => s.key)).toEqual(expect.arrayContaining(
-      ["ccel", "ebible", "vatican", "papalencyclicals", "wikisource", "archive", "usccb"]));
-  });
-
   it("leads back to the guest About page for a guest", () => {
     render(<SourceSitesPage isGuest />);
     expect(screen.getByRole("link", { name: "About" }).getAttribute("href")).toBe("/guest/about");

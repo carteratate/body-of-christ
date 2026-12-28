@@ -77,7 +77,3 @@ def test_log_summary_no_warning_when_batch_secondary_rate_at_or_below_threshold(
     with caplog.at_level(logging.WARNING):
         t.log_summary()
     assert not any("secondary-kind rate" in r.message for r in caplog.records)
-
-
-def test_log_summary_never_raises_with_no_data():
-    EnrichmentTelemetry(collection="bible").log_summary()

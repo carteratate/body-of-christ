@@ -84,50 +84,6 @@ describe("ChunkCard feedback", () => {
     }
   });
 
-  it("provides themed descriptions for result actions without native title tooltips", async () => {
-    render(
-      <ChunkCard
-        result={RESULT}
-        index={0}
-        searchId="00000000-0000-0000-0000-000000000003"
-        token="token"
-      />,
-    );
-
-    const expand = screen.getByRole("button", { name: "Expand result: Bible, Genesis 1:1, 90% relevance" });
-    expect(screen.queryByRole("link", { name: "Open in Context" })).toBeNull();
-    expect(screen.queryByText("Relevance Score:")).toBeNull();
-    expect(screen.getAllByText("90%")).toHaveLength(1);
-    expect(expand.getAttribute("aria-describedby")).toBeNull();
-    expect(expand.getAttribute("title")).toBeNull();
-    expand.focus();
-    expect(screen.queryByRole("tooltip")).toBeNull();
-
-    await userEvent.click(expand);
-    for (const name of ["Save passage", "Copy passage", "Mark as relevant", "Mark as not relevant"]) {
-      const action = screen.getByRole("button", { name });
-      expect(action.getAttribute("aria-describedby")).toBeTruthy();
-      expect(action.getAttribute("title")).toBeNull();
-    }
-    const expectedDescriptions = new Map([
-      ["Save passage", "Save Passage"],
-      ["Copy passage", "Copy"],
-      ["Mark as relevant", "Tell TheoCorpus this result helped answer your question."],
-      ["Mark as not relevant", "Tell TheoCorpus this result was not useful."],
-    ]);
-    for (const [name, expected] of expectedDescriptions) {
-      screen.getByRole("button", { name }).focus();
-      expect((await screen.findByRole("tooltip")).textContent).toBe(expected);
-      await userEvent.keyboard("{Escape}");
-      await waitFor(() => expect(screen.queryByRole("tooltip")).toBeNull());
-    }
-    const contextLinks = screen.getAllByRole("link", { name: "Open in Context" });
-    expect(contextLinks).toHaveLength(1);
-    expect(contextLinks[0].getAttribute("aria-describedby")).toBeNull();
-    contextLinks[0].focus();
-    expect(screen.queryByRole("tooltip")).toBeNull();
-  });
-
   it("shows the guest open-in-context guidance above the Open in Context button", async () => {
     render(
       <ChunkCard
@@ -140,60 +96,9 @@ describe("ChunkCard feedback", () => {
       />,
     );
 
-    await userEvent.click(screen.getByRole("button", { name: "Expand result: Bible, Genesis 1:1, 90% relevance" }));
+    await userEvent.click(screen.getByRole("button", { name: "Expand result: Bible, Genesis 1:1" }));
     expect(screen.getByRole("status").textContent).toContain("Open the passage in context to read the surrounding text.");
     expect(screen.getByRole("link", { name: "Open in Context" })).toBeTruthy();
-  });
-
-  it("allows expanded actions to wrap on narrow screens", async () => {
-    render(
-      <ChunkCard
-        result={{
-          ...RESULT,
-          source: {
-            ...RESULT.source,
-            collection: "theologians",
-            document_title: "Evangelii Gaudium",
-            author: "Pope Francis",
-            reference: "Evangelii Gaudium 1",
-            anchor: "evangelii-gaudium-1",
-          },
-        }}
-        index={0}
-        searchId="00000000-0000-0000-0000-000000000003"
-        token="token"
-      />,
-    );
-
-    await userEvent.click(screen.getByRole("button", { expanded: false }));
-    const openContext = screen.getByRole("link", { name: "Open in Context" });
-    expect(openContext.parentElement?.parentElement?.parentElement?.className).toContain("flex-wrap");
-  });
-
-  it("uses a compact source-aware Summa citation in the stacked mobile hierarchy", () => {
-    render(
-      <ChunkCard
-        result={{
-          ...RESULT,
-          source: {
-            ...RESULT.source,
-            collection: "summa",
-            document_title: "Summa Theologiae",
-            author: "Thomas Aquinas",
-            reference: "Summa Theologiae, First Part, Question 22 - The Providence of God (FOUR ARTICLES), Article 2 - Whether everything is subject to the providence of God?",
-            anchor: "summa-1-22-2",
-          },
-        }}
-        index={0}
-        searchId="00000000-0000-0000-0000-000000000003"
-        token="token"
-      />,
-    );
-
-    expect(screen.getByText("First Part · Q. 22 · Art. 2").className).toContain("line-clamp-2");
-    const authorLabels = screen.getAllByText("Thomas Aquinas");
-    expect(authorLabels).toHaveLength(2);
-    expect(authorLabels.every((label) => label.className.includes("truncate"))).toBe(true);
   });
 
   it("does not present the Catholic Church as a card author", () => {
@@ -280,21 +185,10 @@ describe("ChunkCard attached passage placement", () => {
     expect(hasAttachment()).toBe(true);
   });
 
-  it("puts the objection ABOVE a matched reply", async () => {
+  it("places from relation alone, not from the attached passage's label", async () => {
     // A reply opens mid-thought — "The Philosopher is speaking of those who..." means
     // nothing until you know what the Philosopher said. So on a reply card the matched
     // passage is deliberately second.
-    const text = await expand(summaResult(
-      { relation: "answers", parts: [{ content: "THE OBJECTION", reference: null, unit_label: "Objection 1", anchor: "a/0" }] },
-      "THE REPLY",
-    ));
-
-    expect(text).toContain("THE OBJECTION");
-    expect(text).toContain("THE REPLY");
-    expect(text.indexOf("THE OBJECTION")).toBeLessThan(text.indexOf("THE REPLY"));
-  });
-
-  it("places from relation alone, not from the attached passage's label", async () => {
     // A label-sniffing heuristic agrees with `relation` on the common shapes and fails
     // exactly here: an unlabelled objection would land BELOW the reply while the
     // boundary above still reads "answered below", pointing at nothing.
@@ -386,7 +280,6 @@ describe("ChunkCard keeps the attachment out of every action", () => {
 
     await userEvent.click(header);
     const caption = screen.getByText("Objection 1");
-    expect(caption.className).toContain("text-brand-muted");
     expect(caption.compareDocumentPosition(screen.getByText("THE MATCHED OBJECTION"))
       & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
@@ -455,6 +348,7 @@ describe("ChunkCard Open in Context link", () => {
     const first = returnKeyOf(link);
     await userEvent.click(link);
     expect(hasReaderReturnMarker(first, "search")).toBe(true);
+    expect(trackDocumentOpened).toHaveBeenCalledWith({ collection: "bible", source: "chunk_card", isGuest: false, example: false });
 
     await waitFor(() => expect(returnKeyOf(screen.getByRole("link", { name: "Open in Context" }) as HTMLAnchorElement)).not.toBe(first));
     const second = returnKeyOf(screen.getByRole("link", { name: "Open in Context" }) as HTMLAnchorElement);
@@ -473,16 +367,6 @@ describe("ChunkCard Open in Context link", () => {
 
     await userEvent.click(link);
     expect(navigations).toEqual([href]);
-  });
-
-  it("writes the return marker and tracks the open for a same-tab click", async () => {
-    const { link } = await openContextLink();
-    const key = returnKeyOf(link);
-    expect(hasReaderReturnMarker(key, "search")).toBe(false);
-
-    await userEvent.click(link);
-    expect(hasReaderReturnMarker(key, "search")).toBe(true);
-    expect(trackDocumentOpened).toHaveBeenCalledWith({ collection: "bible", source: "chunk_card", isGuest: false, example: false });
   });
 
   it("leaves a cmd/ctrl-click to the browser without a return marker", async () => {

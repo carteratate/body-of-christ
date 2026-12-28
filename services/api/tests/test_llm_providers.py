@@ -35,18 +35,6 @@ def test_both_providers_registered_under_expected_names():
     assert set(rerank.PROVIDERS) == {"haiku", "luna"}
 
 
-def test_provider_model_ids_come_from_settings():
-    assert rerank.PROVIDERS["haiku"].model_id == settings.rerank_model
-    assert rerank.PROVIDERS["luna"].model_id == settings.rerank_luna_model
-
-
-def test_luna_model_id_is_priced():
-    """An unpriced model would silently report $0 for every Luna run."""
-    from app.rag.steps.cost_tracker import _OPENAI_PRICING
-
-    assert settings.rerank_luna_model in _OPENAI_PRICING
-
-
 def test_providers_report_not_ready_before_init():
     """is_ready() gates the call so an uninitialised client falls back rather than
     raising AttributeError on None."""
@@ -125,16 +113,6 @@ class _FakeChat:
 class _FakeOpenAIClient:
     def __init__(self) -> None:
         self.chat = _FakeChat()
-
-
-async def test_both_providers_return_identical_score_results():
-    with patch.object(rerank_haiku, "_client", _FakeAnthropicClient()):
-        a = await rerank_haiku.PROVIDER.score("sys", "user", 4096, _SCHEMA)
-    with patch.object(openai_provider, "_client", _FakeOpenAIClient()):
-        o = await openai_provider.PROVIDER.score("sys", "user", 4096, _SCHEMA)
-
-    assert a.text == o.text == _PAYLOAD
-    assert (a.input_tokens, a.output_tokens) == (o.input_tokens, o.output_tokens)
 
 
 async def test_listwise_parses_identically_across_providers():

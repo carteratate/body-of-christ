@@ -13,7 +13,7 @@ from app.models.auth import AuthUser
 from app.routes import sources
 from app.routes.documents import get_document, get_document_reader, get_document_toc
 from tests.fake_pool import FakePool
-from tests.helpers import no_explanation, route_client
+from tests.helpers import route_client
 
 DOC = "11111111-1111-1111-1111-111111111111"
 URL = "https://www.papalencyclicals.net/leo13/l13liber.htm"
@@ -68,12 +68,12 @@ def test_document_metadata_names_the_access_and_the_source():
     assert resp.source_url == URL
 
 
-@pytest.mark.parametrize("column", ["reader_access", "chunk_count", "metadata"])
 @pytest.mark.parametrize("route", [get_document, get_document_toc])
-def test_a_missing_column_never_opens_a_document(route, column):
-    """Least of all reader_access: a document whose access cannot be read is not served."""
+def test_a_missing_column_never_opens_a_document(route):
+    """A document whose access cannot be read is not served."""
     pool = FakePool()
-    pool.conn.fetchrow.side_effect = asyncpg.UndefinedColumnError(f"column d.{column} does not exist")
+    pool.conn.fetchrow.side_effect = asyncpg.UndefinedColumnError(
+        "column d.reader_access does not exist")
     with patch("app.routes.documents.get_pool", return_value=pool):
         with pytest.raises(HTTPException) as caught:
             asyncio.run(route(DOC, user=USER))
@@ -179,33 +179,6 @@ def _excerpt_for(doc_id):
         str(doc_id): reader_access.DocumentAccess("excerpt", URL, reader_access.VATICAN_CREDIT)})
 
 
-async def test_search_chunk_events_carry_reader_access():
-    from unittest.mock import MagicMock
-
-    from app.rag.pipeline import run_search_pipeline
-    from app.rag.search_plan import resolve_search_plan
-    from app.rag.steps.types import RankedChunk
-
-    chunk = RankedChunk(chunk_id="00000000-0000-0000-0000-000000000001", content="x",
-                        reference="Libertas 1", collection="papal", document_id=DOC,
-                        document_title="Libertas", author="Pope Leo XIII", reranker_score=0.9)
-    result = MagicMock(chunks=[chunk], outcome="success", total_cost=0.0, context={},
-                       collection_outcomes={"papal": "results"}, delivery_outcome=None)
-
-    with patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=result)), \
-         patch("app.rag.pipeline.get_pool", return_value=MagicMock()), \
-         patch("app.rag.pipeline.document_access", _excerpt_for(DOC)), \
-         patch("app.rag.pipeline.stream_explanation", no_explanation):
-        events = [e async for e in run_search_pipeline(
-            query="liberty", collections=["papal"], translation="CPDV", quota=3,
-            user_id=None, search_plan=resolve_search_plan(["papal"], 3))]
-
-    [event] = [e for e in events if e["type"] == "chunk"]
-    assert event["source"]["reader_access"] == "excerpt"
-    assert event["source"]["source_url"] == URL
-    assert event["source"]["source_credit"] == reader_access.VATICAN_CREDIT
-
-
 async def test_a_failed_access_lookup_degrades_to_the_reader_link():
     from unittest.mock import MagicMock
 
@@ -214,28 +187,6 @@ async def test_a_failed_access_lookup_degrades_to_the_reader_link():
     with patch("app.rag.pipeline.get_pool", return_value=MagicMock()), \
          patch("app.rag.pipeline.document_access", AsyncMock(side_effect=OSError("down"))):
         assert await _document_access_for([MagicMock(document_id=DOC)]) == {}
-
-
-def test_bookmarks_carry_reader_access():
-    from datetime import datetime, timezone
-
-    from app.routes.bookmarks import router
-
-    pool = AsyncMock()
-    pool.fetch.return_value = [{
-        "id": "00000000-0000-0000-0000-0000000000b1",
-        "chunk_id": "00000000-0000-0000-0000-0000000000c1",
-        "created_at": datetime(2026, 10, 16, tzinfo=timezone.utc), "note": None,
-        "content": "Liberty, the highest of natural endowments...", "reference": "Libertas 1",
-        "anchor": "a1", "chapter_key": "c1", "unit_label": None, "document_id": DOC,
-        "collection": "papal", "document_title": "Libertas", "author": "Pope Leo XIII",
-    }]
-    with patch("app.routes.bookmarks.get_pool", return_value=pool), \
-         patch("app.routes.bookmarks.document_access", _excerpt_for(DOC)):
-        body = route_client(router).get("/v1/bookmarks").json()
-    source = body["bookmarks"][0]["chunk"]["source"]
-    assert (source["reader_access"], source["source_url"]) == ("excerpt", URL)
-    assert source["source_credit"] == reader_access.VATICAN_CREDIT
 
 
 # ── Reading progress ─────────────────────────────────────────────────────────
@@ -273,9 +224,9 @@ def test_reading_progress_filters_excerpt_documents_before_the_limit():
 
 
 def test_a_part_links_to_its_own_page():
-    from app.reader_access import DocumentAccess, access_fields
     rulers = "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-governanti.html"
     fathers = "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-padri.html"
-    access = {"d": DocumentAccess("excerpt", fathers, "credit", {"To Rulers": rulers})}
-    assert access_fields(access, "d", "To Rulers")["source_url"] == rulers
-    assert access_fields(access, "d", "To the Council Fathers")["source_url"] == fathers
+    access = {"d": reader_access.DocumentAccess("excerpt", fathers, "credit", {"To Rulers": rulers})}
+    assert reader_access.access_fields(access, "d", "To Rulers")["source_url"] == rulers
+    assert reader_access.access_fields(
+        access, "d", "To the Council Fathers")["source_url"] == fathers

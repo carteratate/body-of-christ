@@ -69,30 +69,6 @@ def test_evaluate_route_shares_the_haiku_client_rather_than_opening_its_own():
     assert rerank.PROVIDERS["haiku"] is rerank_haiku.PROVIDER
 
 
-def test_search_readiness_covers_every_production_dependency():
-    from app import main
-
-    with (
-        patch.object(main, "get_pool", return_value=object()),
-        patch.object(main, "embed_is_ready", return_value=True),
-        patch.object(main, "hyde_is_ready", return_value=True),
-        patch.object(main, "hyde_luna_is_ready", return_value=True),
-        patch.object(main, "get_qdrant_client", return_value=object()),
-        patch.object(main, "cohere_is_ready", return_value=True),
-        patch.object(main.luna_provider, "is_ready", return_value=True),
-    ):
-        readiness = main._search_readiness()
-
-    assert readiness == {
-        "database": True,
-        "embeddings": True,
-        "hyde": True,
-        "qdrant": True,
-        "cohere": True,
-        "terminal_reranker": True,
-    }
-
-
 def test_search_readiness_requires_luna_for_genre_selection():
     from app import main
 

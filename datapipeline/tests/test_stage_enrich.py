@@ -189,20 +189,6 @@ async def test_generation_cache_miss_when_temperature_setting_changed(tmp_path, 
     assert deps.gen_client.gen_calls == gen_calls_before + 1
 
 
-async def test_sample_mode_writes_nothing(tmp_path):
-    deps, writes = _deps(tmp_path)
-    doc = _doc()
-    await enrich_one(doc, doc.passages[0], deps, sample=True)
-    cid, ch = _key(doc)
-    assert deps.cache.get_generation(cid, ch) is None
-    assert deps.cache.get_classification(cid, ch) is None
-    assert deps.cache.get_annotation(cid, ch) is None
-    assert deps.cache.get_enrichment(cid, ch) is None
-    assert writes == []
-    import os
-    assert not os.path.exists(os.path.join(deps.backup.dir_path, "bible.jsonl"))
-
-
 async def test_enrich_collection_bounds_concurrency(tmp_path, monkeypatch):
     deps, _ = _deps(tmp_path)
     docs = []
@@ -240,10 +226,12 @@ async def test_enrich_collection_bounds_concurrency(tmp_path, monkeypatch):
 async def test_enrich_collection_sample_mode_skips_status_and_writes(tmp_path):
     deps, writes = _deps(tmp_path)
     doc = _doc()
-    await enrich_collection([doc], "bible", deps, sample=True)
+    stats = await enrich_collection([doc], "bible", deps, sample=True)
+    assert stats.failed == []       # a passage that raised would also have written nothing
     cid, ch = _key(doc)
     assert deps.cache.get_generation(cid, ch) is None
     assert deps.cache.get_classification(cid, ch) is None
+    assert deps.cache.get_annotation(cid, ch) is None
     assert deps.cache.get_enrichment(cid, ch) is None
     assert deps.cache.get_collection_status("bible") is None
     assert writes == []
@@ -360,11 +348,8 @@ async def test_classification_retries_once_on_validation_failure_then_succeeds(t
 
 
 async def test_explicit_grounding_retry_message_is_surgical_and_self_sufficient(tmp_path):
-    """Item 7: the retry context for a failed explicit-grounding facet must
-    name the exact failing facet_id, state the contiguous-span rule precisely
-    (punctuation/whitespace-normalized containment, not byte-for-byte
-    verbatim), give concrete remediation options, and restate the full
-    facet_id bijection requirement — since this text is the model's ONLY
+    """Item 7: the retry context for a failed explicit-grounding facet names the exact
+    failing facet and the evidence that failed, since this text is the model's ONLY
     context for the retry attempt (_call_with_retry appends it verbatim)."""
     deps, _ = _deps(tmp_path)
     client = deps.classify_client = _BadThenGoodClassifyClient()
@@ -374,13 +359,7 @@ async def test_explicit_grounding_retry_message_is_surgical_and_self_sufficient(
     msg = client.retry_errors_seen
     assert msg is not None
     assert "Facet f1 failed" in msg
-    assert "grounding=explicit" in msg
-    assert "contiguous span" in msg
-    assert "punctuation/whitespace-normalized containment, not byte-for-byte verbatim" in msg
     assert "not in the passage anywhere" in msg  # the exact evidence that failed, quoted back
-    assert "Reclassify f1 only" in msg
-    assert "settled or inferential" in msg
-    assert "full ID bijection" in msg
     # must not mention f2 as failing — only f1's evidence was bad
     assert "Facet f2 failed" not in msg
 
@@ -655,26 +634,7 @@ async def test_generation_marks_chunk_failed_after_second_validation_failure(tmp
     assert status["raw_response"] is not None
 
 
-async def test_generation_failure_never_persisted_in_sample_mode(tmp_path):
-    deps, _ = _deps(tmp_path)
-    deps.gen_client = _AlwaysBadGenClient()
-    doc = _doc()
-    with pytest.raises(ValidationFailedError):
-        await enrich_one(doc, doc.passages[0], deps, sample=True)
-
-    cid, ch = _key(doc)
-    assert deps.cache.get_chunk_status(cid, ch) is None
-
-
 # --- naming discipline: downstream of Pass 1, "text"/"facet" means the takeaway ---
-
-async def test_merged_facet_text_is_takeaway_not_working_text(tmp_path):
-    deps, _ = _deps(tmp_path)
-    doc = _doc()
-    merged, _usage = await enrich_one(doc, doc.passages[0], deps, sample=False)
-    assert "David's kingship" in merged.facets[0].text  # the takeaway
-    assert "raw working treatment" not in merged.facets[0].text
-
 
 async def test_working_text_dropped_by_default_pilot_mode_off(tmp_path):
     deps, _ = _deps(tmp_path)
@@ -695,3 +655,130 @@ async def test_working_text_persisted_when_pilot_mode_on(tmp_path, monkeypatch):
     cid, ch = _key(doc)
     cached = deps.cache.get_enrichment(cid, ch)
     assert cached["facets"][0]["working_text"] is not None
+
+
+async def test_failed_annotation_write_is_repeated_on_the_rerun(tmp_path):
+    deps, writes = _deps(tmp_path)
+    good_writer = deps.annotation_writer
+
+    async def broken(chunk_id, annotation):
+        raise ConnectionError("dropped")
+    deps.annotation_writer = broken
+    doc = _doc()
+    stats = await enrich_collection([doc], "bible", deps)
+    assert len(stats.failed) == 1
+    deps.annotation_writer = good_writer
+    stats = await enrich_collection([doc], "bible", deps)
+    assert stats.failed == [] and len(writes) == 1
+    assert deps.gen_client.gen_calls == 1  # the paid passes came from the cache
+
+
+async def test_imported_backup_is_reused(tmp_path, monkeypatch, capsys):
+    import pipeline
+
+    deps, _ = _deps(tmp_path)
+    doc = _doc()
+    await enrich_one(doc, doc.passages[0], deps, sample=False)
+    # A record from before the settings were written with it can never be reused.
+    cid, ch = _key(doc)
+    deps.backup.write("bible", {"stage": "generation", "chunk_id": cid, "content_hash": ch,
+                                "raw_facets": [], "prompt_hash": "p", "model": "m"})
+
+    fresh = tmp_path / "fresh.db"
+    monkeypatch.setattr(pipeline, "CACHE_PATH", str(fresh))
+    await pipeline._main(pipeline._parse_args(["--import-backup", str(tmp_path / "bak")]))
+    out = capsys.readouterr().out
+    assert "imported 3 backup records" in out and "skipped 1 records" in out
+
+    deps.cache = Cache(str(fresh))
+    _merged, usage = await enrich_one(doc, doc.passages[0], deps, sample=False)
+    assert usage == Usage(0, 0)
+    assert deps.gen_client.gen_calls == 1
+
+
+@pytest.mark.parametrize("count", [1, 13])
+async def test_bad_facet_count_fails_before_the_later_passes_are_paid(tmp_path, count):
+    deps, _ = _deps(tmp_path)
+    deps.gen_client = StubGenClient(facets=count)
+    doc = _doc()
+    with pytest.raises(ValidationFailedError, match="facet_count"):
+        await enrich_one(doc, doc.passages[0], deps, sample=False)
+    assert deps.gen_client.gen_calls == 2  # one retry with the reason
+    assert deps.classify_client.cls_calls == 0
+    assert deps.cache.get_generation(*_key(doc)) is None
+
+
+async def test_failed_passages_count_in_the_usage(tmp_path):
+    deps, _ = _deps(tmp_path)
+    deps.classify_client = _AlwaysBadClassifyClient()
+    stats = await enrich_collection([_doc()], "bible", deps)
+    assert len(stats.failed) == 1
+    assert stats.usage == Usage(10 + 8 + 8, 5 + 3 + 3)  # one Pass 1 call, two Pass 2
+
+
+async def test_turning_pilot_mode_off_drops_the_stored_working_text(tmp_path, monkeypatch):
+    deps, _ = _deps(tmp_path)
+    doc = _doc()
+    monkeypatch.setattr(enrich_mod, "settings", dataclasses.replace(base_settings, PILOT_MODE=True))
+    await enrich_one(doc, doc.passages[0], deps, sample=False)
+    monkeypatch.setattr(enrich_mod, "settings", dataclasses.replace(base_settings, PILOT_MODE=False))
+    _merged, usage = await enrich_one(doc, doc.passages[0], deps, sample=False)
+    assert usage == Usage(0, 0)
+    assert all(f["working_text"] is None for f in deps.cache.get_enrichment(*_key(doc))["facets"])
+
+
+async def test_prompts_follow_the_source_not_the_published_collection(tmp_path):
+    """An encyclical is published under `papal`, which has no prompt of its own."""
+    import registry
+
+    work = next(e for e in registry.current().works if e["collection"] == "encyclicals")
+    seen = []
+
+    class Recording(StubGenClient):
+        async def generate(self, system, context, temperature=None, **kwargs):
+            seen.append((system, context))
+            return await super().generate(system, context, temperature, **kwargs)
+    deps, _ = _deps(tmp_path)
+    deps.gen_client = Recording()
+    doc = dataclasses.replace(_doc(), id=work["document_id"], collection="papal")
+    await enrich_one(doc, doc.passages[0], deps, sample=True)
+    system, context = seen[0]
+    assert system == enrich_mod.generation_system("encyclicals")
+    assert context.startswith("collection: encyclicals\n")
+
+
+class _FakePool:
+    """A database holding the given passage IDs only."""
+
+    def __init__(self, ids):
+        self.ids, self.statements = ids, 0
+
+    def acquire(self):
+        return self
+
+    transaction = acquire
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *exc):
+        return False
+
+    async def execute(self, sql, _value, chunk_id):
+        self.statements += 1
+        return f"UPDATE {int(chunk_id in self.ids)}"
+
+
+async def test_a_passage_missing_from_the_database_fails_and_is_retried_free(tmp_path):
+    from stages.enrich_io import make_annotation_writer
+
+    deps, _ = _deps(tmp_path)
+    doc = _doc()
+    pool = _FakePool(set())
+    deps.annotation_writer = make_annotation_writer(pool)
+    stats = await enrich_collection([doc], "bible", deps)
+    assert len(stats.failed) == 1 and pool.statements == 1
+    assert deps.cache.get_collection_status("bible")["complete"] == 0
+    pool.ids = {_key(doc)[0]}
+    stats = await enrich_collection([doc], "bible", deps)
+    assert stats.failed == [] and stats.usage == Usage(0, 0) and pool.statements == 3

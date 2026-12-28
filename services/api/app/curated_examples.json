@@ -1,5 +1,5 @@
 {
-  "_comment": "Curated example searches (pre-outreach sprint WS5). Read by app/curated_examples.py; see CLAUDE.md section 4. Passage text is never stored here: GET /v1/examples/{slug} reads it from the corpus by chunk id. `reference` and `content_sha256` must match the live row or the passage is dropped (a republish that changes them needs the example reviewed again). Guests may open the reader for these documents only (routes/documents.py).",
+  "_comment": "Curated example searches (pre-outreach sprint WS5). Read by app/curated_examples.py. Passage text is never stored here: GET /v1/examples/{slug} reads it from the corpus by chunk id. `reference` and `content_sha256` must match the live row or the passage is dropped (a republish that changes them needs the example reviewed again). Guests may open the reader for these documents only (routes/documents.py).",
   "examples": [
     {
       "slug": "why-pray",

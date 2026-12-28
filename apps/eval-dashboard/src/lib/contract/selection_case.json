@@ -97,6 +97,8 @@
    "other": "Left out",
    "quota_cap": "Its collection already had 3 passages",
    "score_floor": "The ranking scored it too low to show",
+   "second_call": "It was not on the shortlist, or the seco",
+   "site_choice": "The site had stronger passages to show",
    "source_cap": "Its work already had 2 passages"
   },
   "judges": [
@@ -334,7 +336,7 @@
     "refused_tries": [
      "structured_contract_failed"
     ],
-    "seconds": 0.001,
+    "seconds": 0.0,
     "try_no": 2
    },
    "production": {

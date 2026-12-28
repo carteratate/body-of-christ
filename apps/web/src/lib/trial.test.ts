@@ -2,6 +2,7 @@
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { ALL_COLLECTION_KEYS } from "./collections";
 import {
   clearGuestPreferenceDraft,
   getGuestPreferenceDraft,
@@ -20,16 +21,6 @@ describe("guest preference draft", () => {
     });
   });
 
-  it("starts with every collection", () => {
-    expect(getGuestPreferenceDraft()).toEqual({
-      preferred_translation: "WEB-C",
-      default_collections: [
-        "bible", "catechism", "summa", "papal", "councils", "church-fathers",
-        "theologians", "church-law", "roman-curia",
-      ],
-    });
-  });
-
   it("stores and clears the transferable fields", () => {
     saveGuestPreferenceDraft({
       preferred_translation: "douay-rheims",
@@ -43,6 +34,6 @@ describe("guest preference draft", () => {
     });
 
     clearGuestPreferenceDraft();
-    expect(getGuestPreferenceDraft().default_collections).toHaveLength(9);
+    expect(getGuestPreferenceDraft().default_collections).toEqual(ALL_COLLECTION_KEYS);
   });
 });

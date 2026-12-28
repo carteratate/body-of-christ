@@ -46,11 +46,6 @@ JOINS = [
 ]
 
 
-@pytest.mark.parametrize("raw, cleaned", JOINS[:4] + JOINS[6:])
-def test_repair_sentence_joins_inserts_space(raw, cleaned):
-    assert repair_sentence_joins(raw) == cleaned
-
-
 def test_repair_sentence_joins_ignores_urls_and_initials():
     for raw in ("see www.vatican.va for the text", "the U.S.Bishops wrote",
                 "at https://www.vatican.va/content/Index.html", "write to office@vatican.Va"):

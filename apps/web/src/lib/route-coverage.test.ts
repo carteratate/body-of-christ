@@ -1,0 +1,65 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it, vi } from "vitest";
+import nextConfig from "../../next.config";
+import { COLLECTIONS, UNRELEASED_COLLECTIONS } from "./collections";
+
+vi.mock("@/components/layout/AppShell", () => ({ AppShell: () => null }));
+vi.mock("@/components/layout/GuestShell", () => ({ GuestShell: () => null }));
+
+import { AUTHENTICATED_ROUTES } from "../components/layout/AuthenticatedRouteShell";
+
+const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
+
+// Pages drawn without a shell on purpose. Guest prefixes take GuestShell.
+const BARE = ["/", "/login", "/signup", "/update-password", "/privacy", "/onboarding-preview"];
+const GUEST = ["/guest", "/search/guest", "/reader/guest"];
+
+const under = (route: string, prefix: string) => route === prefix || route.startsWith(`${prefix}/`);
+
+describe("every page has a shell", () => {
+  const pages = (readdirSync(at("../app"), { recursive: true }) as string[])
+    .map((file) => file.replaceAll("\\", "/"))
+    .filter((file) => /(^|\/)page\.tsx$/.test(file))
+    .map((file) => `/${file.replace(/\/?page\.tsx$/, "")}`);
+
+  it("finds the pages", () => expect(pages).toContain("/search"));
+
+  it.each(pages)("%s", (page) => {
+    // A signed-in page missing here renders bare, without AppShell and its context: add it
+    // to AUTHENTICATED_ROUTES. A public page goes in BARE.
+    const known = BARE.includes(page)
+      || [...GUEST, ...AUTHENTICATED_ROUTES].some((prefix) => under(page, prefix));
+    expect(known).toBe(true);
+  });
+});
+
+describe("colour tokens", () => {
+  const css = readFileSync(at("../app/globals.css"), "utf8");
+  const tokens = (block: string) => new Set([...block.matchAll(/(--color-[\w-]+):/g)].map((m) => m[1]));
+  const dark = tokens(/@theme \{([\s\S]*?)\n\}/.exec(css)![1]);
+  const light = tokens(/\n {2}\[data-theme="light"\] \{([\s\S]*?)\n {2}\}/.exec(css)![1]);
+  // The same in both themes: pure black and white, and the collection accents.
+  const SHARED = /^--color-(collection-|brand-contrast-(dark|light)$)/;
+
+  it("sets every brand colour in both themes", () => {
+    expect([...light].sort()).toEqual([...dark].filter((token) => !SHARED.test(token)).sort());
+  });
+
+  it("has one accent per collection, equal to its hex", () => {
+    for (const { key, hex } of [...COLLECTIONS, ...UNRELEASED_COLLECTIONS]) {
+      expect(css).toMatch(new RegExp(`--color-collection-${key}:\\s*${hex};`, "i"));
+    }
+  });
+});
+
+describe("content security policy", () => {
+  it("lets PostHog's US hosts through and never allows eval", async () => {
+    const [{ headers }] = await nextConfig.headers!();
+    const csp = headers.find((header) => header.key === "Content-Security-Policy")!.value;
+    const connect = csp.split("; ").find((directive) => directive.startsWith("connect-src"))!;
+    expect(connect).toContain("https://us.i.posthog.com");
+    expect(connect).toContain("https://us-assets.i.posthog.com");
+    expect(csp).not.toContain("unsafe-eval");
+  });
+});

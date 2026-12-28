@@ -172,9 +172,9 @@ def pairs_for(arms: Collection[str], *, uncut: bool) -> list[tuple[str, str]]:
 
 
 def plan(source_run: str, home: Path | None = None, *, at: datetime | None = None,
-         pairs: Sequence[tuple[str, str]] | None = None) -> PreparedJudging:
+         pairs: Sequence[tuple[str, str]] | None = None, sets: bool = True, passages: bool = True) -> PreparedJudging:
     """Plan everything still ungraded for ``source_run`` into ``<run>-judge``. Sends nothing.
-    ``pairs`` defaults to ``pairs_for`` its setups."""
+    ``pairs`` defaults to ``pairs_for`` its setups. ``sets=False`` asks for no grade of a list by itself, ``passages=False`` for none of a passage."""
     if not (RunDir.open(source_run, home).path / SIDECAR).is_dir():
         raise ArtifactError(f"{source_run} is not a final-selection run")
     arms = {a.arm_id for a in RunDir.open(source_run, home).manifest().arms}
@@ -187,7 +187,7 @@ def plan(source_run: str, home: Path | None = None, *, at: datetime | None = Non
     return prepare_captured_run(
         source_run, run_id=f"{source_run}-judge", home=home, model=MODEL, effort=EFFORT, pool_name=POOL,
         scope="all", preferences=[p for p in pairs if set(p) <= arms], budget=ALONE, created_at=at,
-        both_orders=True, skip_requests=held_requests(home))
+        both_orders=True, sets=sets, passages=passages, skip_requests=held_requests(home))
 
 
 def summary(prepared: PreparedJudging) -> dict[str, dict[str, int]]:

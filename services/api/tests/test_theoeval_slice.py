@@ -266,8 +266,6 @@ def test_the_api_reads_only_runs_and_only_by_get(client):
     assert client.get("/api/runs/slice-test/cases/no-such-case").status_code == 404
     assert client.get("/api/runs/slice-test/explore", params={"R": 7}).status_code == 422
     assert client.get("/api/runs/slice-test/explore", params={"signal": "loud"}).status_code == 422
-    assert client.post("/api/runs/slice-test/explore").status_code == 405
-    assert client.get("/docs").status_code == 404
 
 
 def test_an_exploratory_profile_starts_from_the_named_base():

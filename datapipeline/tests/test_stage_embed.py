@@ -12,7 +12,7 @@ class _StubEmbed:
     def __init__(self): self.calls = 0
     async def embed(self, texts):
         self.calls += 1
-        return [[float(len(t))] * 1 for t in texts]  # deterministic, 1-dim for test
+        return [[float(len(t))] * embed_mod.settings.EMBEDDING_DIMS for t in texts]
 
 
 def _doc():
@@ -87,13 +87,19 @@ async def test_embed_chunk_embeds_content_facets_questions(tmp_path):
     assert deps.embed_client.calls == calls_after
 
 
-async def test_embed_chunk_carries_working_text_when_present(tmp_path):
-    doc = _doc()
-    deps, _chunk_points, facet_points, _question_points, _deleted = _deps(tmp_path)
-    merged = [{"grounding": "explicit", "evidence": "e0", "kind": "doctrinal", "kind_secondary": None,
-               "text": "facet A", "question": "Q A?", "working_text": "the raw working treatment"}]
-    await embed_chunk(doc, doc.passages, 0, merged, deps)
-    assert facet_points[0].payload["working_text"] == "the raw working treatment"
+def test_content_input_is_the_text_a_publish_embeds():
+    """The two share cache.db, so a published document must give the same input: its
+    overlap follows its source (canon-law's 300), not the collection it is filed under."""
+    from publication import SOURCE_BUILDS
+    from registry import current
+    from writers.search_writer import embedding_inputs
+
+    for source in SOURCE_BUILDS:
+        work = next(e for e in current().works if e["collection"] == source)
+        ps = [Passage(content=f"{i} " * 400, reference="r", anchor=f"a{i}", chapter_key="c",
+                      chapter_label="C", position=i) for i in range(3)]
+        doc = Document(id=work["document_id"], collection="summa", title="T", passages=ps)
+        assert content_embedding_input(ps, 1, doc) == embedding_inputs(doc)[1], source
 
 
 # --- embedding-cache identity: exact input text + model + dimensions, never
@@ -187,17 +193,6 @@ async def test_reordered_facets_do_not_receive_each_others_cached_vectors(tmp_pa
     # position 0 (now beta) must get beta's vector, not alpha's stale one
     assert facet_points[0].vector == beta_vector
     assert facet_points[1].vector == alpha_vector
-
-
-async def test_qdrant_payload_text_matches_the_exact_text_embedded(tmp_path):
-    doc = _doc()
-    deps, _chunk_points, facet_points, question_points, _deleted = _deps(tmp_path)
-    merged = [{"grounding": "explicit", "evidence": "e0", "kind": "doctrinal", "kind_secondary": None,
-               "text": "the exact facet text", "question": "the exact question text"}]
-    await embed_chunk(doc, doc.passages, 0, merged, deps)
-    assert facet_points[0].payload["facet_text"] == "the exact facet text"
-    assert question_points[0].payload["facet_text"] == "the exact facet text"
-    assert question_points[0].payload["question"] == "the exact question text"
 
 
 async def test_reenrichment_deletes_existing_points_before_upserting_fresh_set(tmp_path):

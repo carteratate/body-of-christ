@@ -63,33 +63,14 @@ _DISPLAYS = ["44", "333333", "444433332200000", "4444333", "43210", "2", "0000"]
 
 @pytest.mark.parametrize("digits", _DISPLAYS)
 @pytest.mark.parametrize("profile", [ORIGINAL, POSITION], ids=lambda p: p.name)
-def test_appending_junk_never_raises_any_component(digits, profile):
+def test_adding_junk_or_a_repeat_never_raises_any_component(digits, profile):
     base = _cards(digits)
-    junk = base + [("junk0", 0), ("junk1", 0)]
-    pool = [g for _, g in junk]
-    a = score_open(base, pool, profile, 2, 2)
-    b = score_open(junk, pool, profile, 2, 2)
-    assert b.Y <= a.Y + 1e-9 and b.P <= a.P + 1e-9 and (b.R or 0) <= (a.R or 0) + 1e-9
-
-
-def test_known_formula_behaviour_a_trailing_tangential_card_nudges_ranked_quality_up():
-    """Reported, not hidden: nDCG's gain 2^r - 1 gives grade 1 a gain of 1, so appending a
-    tangential card raises R slightly (Y does not move, P falls). Its effect on Q is small and
-    P outweighs it, but a judge that grades noise 1 rather than 0 favours longer lists in R."""
-    base = _cards("44")
-    more = base + [("t", 1)]
-    pool = [4, 4, 1]
-    a, b = score_open(base, pool, ORIGINAL, 2, 2), score_open(more, pool, ORIGINAL, 2, 2)
-    assert b.R > a.R and b.Y == a.Y and b.P < a.P and b.q(ORIGINAL) < a.q(ORIGINAL)
-
-
-@pytest.mark.parametrize("digits", _DISPLAYS)
-def test_repeating_a_card_never_raises_any_component(digits):
-    base = _cards(digits)
-    pool = [g for _, g in base]
-    a = score_open(base, pool, ORIGINAL, 2, 2)
-    b = score_open(base + base[:1], pool, ORIGINAL, 2, 2)
-    assert b.Y <= a.Y + 1e-9 and b.P <= a.P + 1e-9 and (b.R or 0) <= (a.R or 0) + 1e-9
+    for extra in ([("junk0", 0), ("junk1", 0)], base[:1]):
+        # Junk joins the pool; a repeated card is already in it.
+        pool = [g for _, g in dict.fromkeys(base + extra)]
+        a = score_open(base, pool, profile, 2, 2)
+        b = score_open(base + extra, pool, profile, 2, 2)
+        assert b.Y <= a.Y + 1e-9 and b.P <= a.P + 1e-9 and (b.R or 0) <= (a.R or 0) + 1e-9
 
 
 @pytest.mark.parametrize("digits", ["4321", "43210", "3311", "44000"])

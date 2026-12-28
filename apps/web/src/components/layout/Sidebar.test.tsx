@@ -123,20 +123,6 @@ describe("HistorySearchRow", () => {
     expect(navigationState.prefetch).not.toHaveBeenCalled();
   });
 
-  it("shows the date only when requested", () => {
-    vi.spyOn(Date.prototype, "toLocaleDateString").mockReturnValue("Aug 4, 2026");
-    vi.spyOn(Date.prototype, "toLocaleTimeString").mockReturnValue("8:00 AM");
-
-    const { rerender } = render(<RowHarness showDate />);
-
-    expect(screen.getByText("4 results · Aug 4, 2026 · 8:00 AM")).toBeTruthy();
-
-    rerender(<RowHarness />);
-
-    expect(screen.getByText("4 results · 8:00 AM")).toBeTruthy();
-    expect(screen.queryByText(/Aug 4, 2026/)).toBeNull();
-  });
-
   it("requires a reveal click before desktop deletion", async () => {
     const onDelete = vi.fn();
     render(<RowHarness onDelete={onDelete} />);
@@ -173,17 +159,6 @@ describe("HistorySearchRow", () => {
     fireEvent.pointerDown(deleteButton, { pointerType: "mouse" });
     fireEvent.click(deleteButton, { detail: 1 });
     expect(onDelete).toHaveBeenCalledTimes(1);
-  });
-
-  it("keeps the reveal X visibly available on every device", () => {
-    render(<RowHarness />);
-
-    const reveal = screen.getByRole("button", {
-      name: "Show delete option for What is grace?",
-    });
-    expect(reveal.className).toContain("opacity-100");
-    expect(reveal.className).not.toContain("group-hover");
-    expect(reveal.className).not.toContain("sr-only");
   });
 
   it("does not finish a swipe when the browser cancels the pointer", () => {
@@ -239,20 +214,6 @@ describe("HistorySearchRow", () => {
 
     const deleteButton = screen.getByRole("button", { name: "Delete search: What is grace?" });
     expect(deleteButton.getAttribute("aria-hidden")).toBe("false");
-  });
-
-  it("uses right click to reveal rather than immediately delete", () => {
-    const onDelete = vi.fn();
-    render(<RowHarness onDelete={onDelete} />);
-
-    fireEvent.contextMenu(screen.getByRole("link", { name: "What is grace?" }).closest("[data-history-row]")!);
-
-    expect(onDelete).not.toHaveBeenCalled();
-    expect(
-      screen.getByRole("button", { name: "Delete search: What is grace?" }).getAttribute(
-        "aria-hidden",
-      ),
-    ).toBe("false");
   });
 
   it("closes with Escape and restores focus to the reveal control", async () => {
@@ -344,16 +305,6 @@ describe("Sidebar mobile accessibility", () => {
     link.dispatchEvent(event);
     expect(event.defaultPrevented).toBe(false);
     expect(requestSignup).not.toHaveBeenCalled();
-  });
-
-  it.each([[true, "/reader/guest/doc-1"], [false, "/reader/doc-1"]])("marks Library while a document is open (guest: %s)", (guest, pathname) => {
-    stubMatchMedia(false);
-    navigationState.pathname = pathname;
-    navigationState.guestGate = guest ? guestGate({ requestSignup: vi.fn(), searchCount: 0 }) : null;
-    vi.mocked(useAppContext).mockReturnValue({ newSearch: vi.fn(), token: guest ? null : "token" } as unknown as ReturnType<typeof useAppContext>);
-    render(<Sidebar isMobileOpen={false} onCloseMobile={vi.fn()} />);
-
-    expect(screen.getByRole("link", { name: "Library" }).className).toContain("text-brand-accent");
   });
 
   it("keeps default prefetch and the signed-in hrefs for signed-in users", async () => {

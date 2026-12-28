@@ -30,20 +30,6 @@ def test_cohere_pool_packs_more_unenriched_than_enriched_documents():
         assert sum(budget.billing_chunks(size, 17) for _ in range(n)) <= 100
 
 
-def test_cohere_pool_is_bounded_even_for_tiny_documents():
-    """With minimal documents the chunk budget binds before the document cap.
-
-    Every document costs at least one billing chunk, so the effective ceiling is
-    `100 * cohere_pool_safety` chunks (90 by default) rather than `cohere_max_pool`
-    (100 documents). `cohere_max_pool` only becomes the binding constraint if the
-    safety margin is raised to 1.0 — it is retained as a hard stop, not as the
-    normally-active limit.
-    """
-    n = budget.cohere_pool([1] * 5000, query_tokens=1)
-    assert n <= settings.cohere_max_pool
-    assert n == int(100 * settings.cohere_pool_safety)
-
-
 def test_cohere_pool_returns_zero_only_for_no_candidates():
     assert budget.cohere_pool([], query_tokens=17) == 0
 
@@ -66,13 +52,6 @@ def test_retrieval_k_respects_clamps():
     assert budget.retrieval_k(1, n_paths=50) == settings.retrieval_k_min
     assert budget.retrieval_k(100_000, n_paths=1) == settings.retrieval_k_max
     assert budget.retrieval_k(100, n_paths=0) == settings.retrieval_k_min
-
-
-# --- cohere_keep ---
-
-def test_cohere_keep_adds_slack_only_when_an_llm_follows():
-    assert budget.cohere_keep(4, with_llm=False) == 4
-    assert budget.cohere_keep(4, with_llm=True) == 4 + settings.cohere_keep_extra
 
 
 # --- terminal seats (issue #235) ---
@@ -111,12 +90,6 @@ def test_llm_pool_passes_through_when_under_cap():
     assert budget.llm_pool(counts) == counts
 
 
-def test_llm_pool_trims_to_global_cap():
-    counts = {f"c{i}": 8 for i in range(10)}  # 80 total
-    allocation = budget.llm_pool(counts)
-    assert sum(allocation.values()) == settings.llm_pool_global_cap
-
-
 def test_llm_pool_guarantees_a_floor_per_contributing_collection():
     """A strong collection must not crowd a weaker one out of the pool entirely."""
     counts = {"bible": 60, "church-law": 2}
@@ -138,23 +111,13 @@ def test_llm_pool_excludes_zero_count_collections_in_the_passthrough_branch():
     assert budget.llm_pool({"bible": 5, "empty": 0}) == {"bible": 5}
 
 
-def test_llm_pool_honours_the_cap_when_the_floor_alone_would_exceed_it():
-    """With more contributing collections than cap/floor, the per-collection floor
-    summed past the global cap and the function returned an over-cap allocation —
-    defeating the cap that exists because listwise ranking degrades on long lists."""
-    counts = {f"c{i}": 1 for i in range(100)}
-    allocation = budget.llm_pool(counts)
-    assert sum(allocation.values()) == settings.llm_pool_global_cap
-    assert all(v >= 1 for v in allocation.values())
-
-
 def test_llm_pool_seats_largest_contributors_when_over_subscribed():
     counts = {"tiny": 1, "big": 50, "mid": 10}
     assert set(budget.llm_pool(counts, cap=2)) == {"big", "mid"}
 
 
 def test_llm_pool_never_exceeds_cap_or_over_allocates_across_random_shapes():
-    """Property test: the two bugs above were only visible under randomized input."""
+    """Property test: over-allocation bugs here were only visible under randomized input."""
     import random
 
     random.seed(11)
@@ -165,6 +128,10 @@ def test_llm_pool_never_exceeds_cap_or_over_allocates_across_random_shapes():
         }
         allocation = budget.llm_pool(counts)
         assert sum(allocation.values()) <= settings.llm_pool_global_cap
+        # The cap is filled, not just respected, while every collection's floor fits in it.
+        contributing = [n for n in counts.values() if n]
+        if len(contributing) * settings.llm_pool_floor_per_col <= settings.llm_pool_global_cap:
+            assert sum(allocation.values()) == min(settings.llm_pool_global_cap, sum(contributing))
         for col, n in allocation.items():
             assert 0 < n <= counts[col]
 

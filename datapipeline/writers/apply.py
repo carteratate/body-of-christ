@@ -789,12 +789,60 @@ def _flipped(directory: str) -> list[str]:
         return json.load(f)
 
 
+async def _hide_points(qdrant, collection: str, passages: list[str], directory: str) -> None:
+    """The Qdrant step of a retire-only publish: mark the passages' points not searchable.
+    Only points that were searchable are flipped and recorded, so rollback never makes a
+    point searchable that was not before. Repeatable: the record is written whole before
+    any point changes, and a rerun flips what it names instead of reading the points
+    again, when some may be flipped already."""
+    path = os.path.join(directory, FLIPPED_POINTS)
+    if not os.path.exists(path):
+        ids = []
+        for start in range(0, len(passages), 256):
+            points = await qdrant.retrieve(collection, ids=passages[start:start + 256],
+                                           with_payload=["searchable"])
+            ids += [str(p.id) for p in points if (p.payload or {}).get("searchable") is not False]
+        with open(f"{path}.tmp", "w", encoding="utf-8") as f:
+            json.dump(ids, f)
+        os.replace(f"{path}.tmp", path)
+    await set_searchable(qdrant, collection, _flipped(directory), False)
+
+
+async def _finish_retire_only(conn, qdrant, row, *, alias: str, root: str) -> dict:
+    """Repeat the Qdrant step of a retire-only publish whose database step committed (the
+    step may have failed the first time), unless live has moved on from it."""
+    from writers.qdrant import alias_target
+
+    release, target = row["id"], row["qdrant_collection"]
+    # A later staged publish has its own Qdrant collection, and may have brought the
+    # documents back. A later retire-only one touches other documents of this collection.
+    moved_on = await conn.fetchval(
+        """SELECT id FROM corpus_publishes WHERE id <> $1 AND staged_at IS NOT NULL
+           AND (applied_at > $2 OR rolled_back_at > $2) LIMIT 1""", release, row["applied_at"])
+    if moved_on is not None:
+        raise ApplyRefused(f"REFUSING: publish '{moved_on}' changed live after '{release}' "
+                           "was applied; nothing to finish")
+    if await alias_target(qdrant, alias) != target:
+        raise ApplyRefused(f"REFUSING: the alias '{alias}' no longer points at '{target}', "
+                           f"where '{release}' left its points; nothing to finish")
+    # The snapshot folder also holds the record of flipped points: without it, points an
+    # earlier attempt flipped could not be told from ones never searchable.
+    directory = snapshot_dir(release, root)
+    expected = row["snapshot_sha256"]
+    rows = read_snapshot(directory, json.loads(expected) if isinstance(expected, str)
+                         else expected)
+    await _hide_points(qdrant, target, [c["id"] for c in rows["chunks"]], directory)
+    return {"documents": len(rows["documents"]), "passages": len(rows["chunks"]),
+            "collection": target}
+
+
 async def retire_only(conn, qdrant, release: str, collection: str, *, alias: str,
                       registry: reg.WorkRegistry | None = None,
                       root: str = SNAPSHOT_ROOT) -> dict:
     """Retire the live documents an open `document` removal entry names in `collection`,
     with their passages, and nothing else (the On the Incarnation procedure, D7). No
-    staging and no new Qdrant collection: the points stay, marked not searchable."""
+    staging and no new Qdrant collection: the points stay, marked not searchable. Run again
+    after its Qdrant step failed, it finishes that step."""
     from datetime import datetime, timezone
 
     from writers.qdrant import alias_target
@@ -812,6 +860,15 @@ async def retire_only(conn, qdrant, release: str, collection: str, *, alias: str
            WHERE collection = ANY($1::text[]) AND retired_at IS NULL AND id = ANY($2::uuid[])""",
         collection_keys.live_keys([published]), list(entries))
     if not live:
+        # Its documents are retired already when an earlier run of this release committed.
+        async with conn.transaction():
+            await lock_publishes(conn)
+            row = await conn.fetchrow(
+                """SELECT * FROM corpus_publishes WHERE id = $1 AND staged_at IS NULL
+                   AND applied_at IS NOT NULL AND rolled_back_at IS NULL""", release)
+            if row is not None and [collection_keys.canonical(c) for c in row["collections"]] \
+                    == [published]:
+                return await _finish_retire_only(conn, qdrant, row, alias=alias, root=root)
         raise ApplyRefused(f"REFUSING: no live document of '{collection}' has an open "
                            "document removal entry")
     target = await alias_target(qdrant, alias)
@@ -877,15 +934,5 @@ async def retire_only(conn, qdrant, release: str, collection: str, *, alias: str
         await _refresh(conn, documents)
         await conn.execute("UPDATE corpus_publishes SET applied_at = now() WHERE id = $1", release)
 
-    # Only points that were searchable are flipped and recorded, so rollback never makes
-    # a point searchable that was not before.
-    ids = []
-    for start in range(0, len(passages), 256):
-        points = await qdrant.retrieve(target, ids=[p["id"] for p in passages[start:start + 256]],
-                                       with_payload=["searchable"])
-        ids += [str(p.id) for p in points if (p.payload or {}).get("searchable") is not False]
-    directory = snapshot_dir(release, root)
-    with open(os.path.join(directory, FLIPPED_POINTS), "w", encoding="utf-8") as f:
-        json.dump(ids, f)
-    await set_searchable(qdrant, target, ids, False)
+    await _hide_points(qdrant, target, [p["id"] for p in passages], snapshot_dir(release, root))
     return {"documents": len(documents), "passages": len(passages), "collection": target}

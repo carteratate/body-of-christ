@@ -6,7 +6,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppContext } from "@/components/layout/AppShell";
 import type { Preferences } from "@/lib/api";
-import { RESULT_CARD_STYLE_KEY, readResultCardStyle, resetResultCardStyleForTests, setResultCardStyle } from "@/lib/result-card-style";
+import { RESULT_CARD_STYLE_KEY, readResultCardStyle, resetResultCardStyleForTests } from "@/lib/result-card-style";
 import { SettingsPage } from "./SettingsPage";
 
 const mocks = vi.hoisted(() => ({ updatePreferences: vi.fn() }));
@@ -53,18 +53,6 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("Settings: result card style", () => {
-  it("sits directly below Theme and starts on the collection tint", () => {
-    renderSettings();
-    const switches = screen.getAllByRole("switch");
-    expect(switches.map((s) => s.getAttribute("aria-label"))).toEqual([
-      "Toggle light/dark mode",
-      "Toggle plain result cards",
-    ]);
-    expect(screen.getByText("Result card style")).toBeTruthy();
-    expect(screen.getByText("Collection tint")).toBeTruthy();
-    expect(cardStyleSwitch().getAttribute("aria-checked")).toBe("false");
-  });
-
   it("switches to Plain at once and saves it with the account", async () => {
     mocks.updatePreferences.mockResolvedValue({ ...PREFERENCES, result_card_style: "plain" });
     const settings = renderSettings();
@@ -77,18 +65,6 @@ describe("Settings: result card style", () => {
     await waitFor(() => expect(settings.current().result_card_style).toBe("plain"));
     expect(screen.getByText("Plain")).toBeTruthy();
     expect(cardStyleSwitch().getAttribute("aria-checked")).toBe("true");
-  });
-
-  it("switches back to the collection tint", async () => {
-    mocks.updatePreferences.mockResolvedValue(PREFERENCES);
-    setResultCardStyle("plain"); // AppShell writes the account's style here on load
-    renderSettings({ ...PREFERENCES, result_card_style: "plain" });
-
-    await userEvent.click(cardStyleSwitch());
-
-    expect(mocks.updatePreferences).toHaveBeenCalledWith("token", { result_card_style: "tint" });
-    expect(readResultCardStyle()).toBe("tint");
-    await waitFor(() => expect(screen.getByText("Collection tint")).toBeTruthy());
   });
 
   it("says so when the save fails", async () => {

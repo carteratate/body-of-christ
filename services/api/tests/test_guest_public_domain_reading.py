@@ -65,15 +65,6 @@ async def test_a_malformed_id_is_not_opened():
     assert (await _access("not-a-uuid"))[0] == 401
 
 
-async def test_reading_writes_nothing_so_no_guest_search_is_spent():
-    status, _, pool = await _access(PD_DOC, guest_token="g" * 40)
-    assert status is None
-    pool.conn.execute.assert_not_called()
-    pool.conn.executemany.assert_not_called()
-    for call in pool.conn.fetchval.call_args_list:
-        assert not call.args[0].lstrip().upper().startswith(("INSERT", "UPDATE", "DELETE"))
-
-
 async def test_redirects_from_an_open_document_lead_only_to_open_documents():
     _, request, _ = await _access(PD_DOC)
     allowed = request.state.example_documents

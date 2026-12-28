@@ -2600,6 +2600,8 @@
    "other": "Left out",
    "quota_cap": "Its collection already had 3 passages",
    "score_floor": "The ranking scored it too low to show",
+   "second_call": "It was not on the shortlist, or the seco",
+   "site_choice": "The site had stronger passages to show",
    "source_cap": "Its work already had 2 passages"
   },
   "interaction": {
@@ -3983,7 +3985,7 @@
     "output_tokens": 700,
     "refused_answers": 2,
     "seconds_median": 0.0,
-    "seconds_slowest": 0.001
+    "seconds_slowest": 0.0
    },
    "production": {
     "answers": 3,
@@ -3992,7 +3994,7 @@
     "output_tokens": 700,
     "refused_answers": 0,
     "seconds_median": 0.0,
-    "seconds_slowest": 0.001
+    "seconds_slowest": 0.0
    }
   },
   "pool": "exp006-pool/v1+58302d1609be",

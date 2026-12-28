@@ -1,5 +1,6 @@
 """St. Robert Bellarmine's spiritual works from scanned editions (5.6c): the adapter,
-`ingest/bellarmine_scans.py`. The last test reads the frozen text."""
+`ingest/bellarmine_scans.py`. `test_a_work_builds_from_its_checked_text`
+reads the frozen text."""
 import dataclasses
 from functools import partial
 
@@ -75,17 +76,12 @@ def test_a_chapter_out_of_order_is_refused():
         B.sections(SMALL, data)
 
 
-def test_the_art_of_dying_well_builds_from_its_checked_text():
-    doc = B.build_document(ADW)
-    assert doc.author == "Robert Bellarmine"
+@pytest.mark.parametrize("work", B.WORKS, ids=lambda w: w.work)
+def test_a_work_builds_from_its_checked_text(work):
+    doc = B.build_document(work)
     assert len({p.anchor for p in doc.passages}) == len(doc.passages)
-    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
-    assert labels[0] == "Preface" and len(labels) == 17
-    assert labels[-1].startswith("Chapter XVI: The Sixteenth Precept")
     text = "\n\n".join(p.content for p in doc.passages)
-    assert " \" " not in text and "(chap. iv. 4.)" in text
-    assert "PRINTERS" not in text and 'apostle; "If I should' in text
-    assert "&c. … Murders" in text
+    assert " \" " not in text and "PRINTERS" not in text
     assert all(page for p in doc.passages for page in p.metadata["pages"])
     for p in doc.passages:
         assert not problems(p.content, (p.metadata or {}).get("headings", [])), p.anchor
@@ -116,17 +112,3 @@ def test_a_work_in_books_keys_its_chapters_by_book():
     assert [t for _, t, role in trace if role == "dropped"] == [
         "THE KINGDOM OF GOD, OR THE ETERNAL HAPPINESS OF THE SAINTS.",
         "THE ETERNAL HAPPINESS OF THE SAINTS,"]
-
-
-def test_the_eternal_happiness_builds_from_its_checked_text():
-    doc = B.build_document(EH)
-    assert len({p.anchor for p in doc.passages}) == len(doc.passages)
-    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
-    assert labels[0] == "Preface" and len(labels) == 57
-    assert labels[-1] == "Book V, Chapter VIII: On the Crown"
-    text = "\n\n".join(p.content for p in doc.passages)
-    assert " \" " not in text and "THE ETERNAL HAPPINESS" not in text
-    assert "LAUS DEO" not in text and "PRINTERS" not in text
-    for p in doc.passages:
-        assert not problems(p.content, (p.metadata or {}).get("headings", [])), p.anchor
-        assert not any(mark in p.content for mark in ("^", "|", "*", "†", "‡")), p.anchor

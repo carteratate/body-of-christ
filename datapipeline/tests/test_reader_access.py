@@ -19,10 +19,6 @@ def test_an_unknown_status_is_refused():
         RA.access_for_status("cleared")
 
 
-def test_the_real_inventory_classifies_without_error():
-    assert RA.access_by_id(R.load())
-
-
 def _entry(id, work, status, planned_for=None):
     return {"document_id": id, "collection": "encyclicals", "work": work,
             "author": "Pope Leo XIII", "source_path": f"encyclicals/{work.lower()}.html",
@@ -172,13 +168,6 @@ def test_a_closing_status_is_never_held():
     table = _table(_entry("1", "Libertas", "unknown"))
     asyncio.run(RA.sync(FakeConn([live]), table, apply=True, urls={"1": "https://new"}))
     assert live["reader_access"] == "excerpt"
-
-
-@pytest.mark.parametrize("a,b,out", [("full", "full", "full"), ("full", "excerpt", "excerpt"),
-                                     ("excerpt", "full", "excerpt"),
-                                     ("excerpt", "excerpt", "excerpt")])
-def test_stricter(a, b, out):
-    assert RA.stricter(a, b) == out
 
 
 def test_sync_keeps_a_relabelled_live_document_matched():

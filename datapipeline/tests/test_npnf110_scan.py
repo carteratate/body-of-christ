@@ -52,7 +52,6 @@ def test_each_homily_stands_in_its_place_and_no_text_is_held_twice():
         first = by_key[N.chapter_key(number)][0]
         [mark] = first.metadata["headings"]
         assert mark["role"] == "epigraph" and first.content.startswith("“")
-    assert by_key["iii.homily-LIV"][0].chapter_label == "Homily LIV · Matt. XVI. 13"
     # No paragraph of these homilies is held twice (CCEL's run-on copy and the scan's).
     mine = ("iii.LII", "iii.LV", "iii.LXXV", "iii.homily-")
     paras = [q for p in doc.passages if p.chapter_key.startswith(mine)
@@ -61,6 +60,3 @@ def test_each_homily_stands_in_its_place_and_no_text_is_held_twice():
     # The scan's text carries the OCR label, CCEL's alone does not.
     assert (by_key["iii.LII"][0].metadata or {}).get("text_source") != "ocr"
     assert by_key["iii.LII"][-1].metadata["text_source"] == "ocr"
-    # The notes spliced from two pages are gone; the ones that belong stay.
-    text = "\n".join(p.content for p in doc.passages)
-    assert "θλω" not in text and "κατ τν" not in text

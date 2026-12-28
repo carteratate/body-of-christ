@@ -1272,10 +1272,11 @@ def _split_double_breaks(soup) -> None:
         for i, kid in enumerate(kids):
             if getattr(kid, "name", None) != "br":
                 continue
-            nxt = next((k for k in kids[i + 1:] if getattr(k, "name", None) is not None
-                        or str(k).strip()), None)
-            if getattr(nxt, "name", None) == "br" and i not in cuts:
-                cuts.append(kids.index(nxt))
+            # By position: every <br/> is equal to every other.
+            nxt = next((j for j in range(i + 1, len(kids))
+                        if getattr(kids[j], "name", None) is not None or str(kids[j]).strip()), None)
+            if nxt is not None and getattr(kids[nxt], "name", None) == "br" and i not in cuts:
+                cuts.append(nxt)
         if not cuts:
             continue
         groups, current = [], []

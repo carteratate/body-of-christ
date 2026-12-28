@@ -24,8 +24,8 @@ from unittest import mock
 
 from app.rag.pipelines import runner
 from app.rag.pipelines import trace as stage_trace
-from app.rag.search_plan import FOCUSED_MAX_PASSAGES_PER_SOURCE
-from app.rag.steps import collection_guarantee, min_floor, quota_cap
+from app.rag.search_plan import _SITE_STEP_QUOTA, FOCUSED_MAX_PASSAGES_PER_SOURCE
+from app.rag.steps import collection_guarantee, min_floor, quota_cap, site_choice
 from app.rag.steps import dedup as dedup_step
 from app.rag.steps.types import RankedChunk
 
@@ -124,8 +124,27 @@ async def select(frozen: Frozen, arm: Arm, ranked: Sequence[RankedChunk], *, bud
                      _held_slots(trace, frozen, ranked))
 
 
+async def merged(ranked: list[RankedChunk], vectors: _FrozenVectors, **cap: Any) -> list[RankedChunk]:
+    """Production's merging of near-duplicates, and its limit per work unless ``cap`` lifts it."""
+    with (mock.patch("app.rag.dedup.get_qdrant_client", lambda: vectors),
+          mock.patch("app.rag.dedup.read_collection", lambda: "frozen")):
+        return await dedup_step.run(ranked, **cap)
+
+
 async def _shape(frozen: Frozen, ranked: list[RankedChunk], policy: Policy,
                  vectors: _FrozenVectors) -> tuple[list[RankedChunk], bool]:
+    if policy.chooser == "listed":  # merged, picked and ordered before it got here (``theoeval.two_calls``)
+        final = [c for c in ranked if c.include]
+        if (now := stage_trace.current()) is not None:
+            now.narrow("second_call", ranked, final, reason="not_chosen")
+        return final, False
+    if policy.chooser == "site":  # what the runner does for a search without a quota
+        deduped = await merged(ranked, vectors, per_source_cap=max(1, len(ranked)))
+        final = chosen = site_choice.run(deduped, list(frozen.collections))
+        if not final and ranked:
+            final = min_floor.run(ranked, _SITE_STEP_QUOTA, focused=len(frozen.collections) == 1)
+        runner._trace_result_shaping(ranked, deduped, chosen, chosen, final, None)
+        return final, bool(final) and final is not chosen
     # Ten passages is production's focused search: one collection, and 4 per work instead of 2.
     focused = frozen.quota == FOCUSED_QUOTA
     if focused and len(frozen.collections) != 1:
@@ -133,9 +152,7 @@ async def _shape(frozen: Frozen, ranked: list[RankedChunk], policy: Policy,
     cap = {"focused": True, "per_source_cap": FOCUSED_MAX_PASSAGES_PER_SOURCE} if focused else {}
     if not policy.source_cap:
         cap["per_source_cap"] = len(ranked) + 1
-    with (mock.patch("app.rag.dedup.get_qdrant_client", lambda: vectors),
-          mock.patch("app.rag.dedup.read_collection", lambda: "frozen")):
-        deduped = await dedup_step.run(ranked, **cap)
+    deduped = await merged(ranked, vectors, **cap)
     guaranteed = (collection_guarantee.run(deduped, ranked, list(frozen.collections))
                   if policy.guarantee else deduped)
     capped = quota_cap.run(guaranteed, frozen.quota) if policy.quota else guaranteed
