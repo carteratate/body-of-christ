@@ -1974,6 +1974,12 @@
   "why": "p. 453: \"Ver.\" (Sol review round 2; read on a crop of the page image)"
  },
  {
+  "passage": "0188",
+  "find": "the eternal only, As though",
+  "replace": "the eternal only. As though",
+  "why": "the print has a full stop (the final read before the December 2026 publish)"
+ },
+ {
   "passage": "0003",
   "find": "Divine Word, that if, in discussing: any subject, he chance",
   "replace": "Divine Word, that if, in discussing any subject, he chance",

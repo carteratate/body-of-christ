@@ -462,6 +462,12 @@
   "why": "p. 576 prints 'shall kill Him'; the transcription had 'shall hill Him'"
  },
  {
+  "passage": "0662",
+  "find": "them,even",
+  "replace": "them, even",
+  "why": "a space lost between two words (the final read before the December 2026 publish)"
+ },
+ {
   "passage": "0584",
   "find": "straightway,after",
   "replace": "straightway, after",
