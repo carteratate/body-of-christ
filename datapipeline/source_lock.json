@@ -13252,5 +13252,27 @@
   "hashed_on": "2026-12-28",
   "role": "vendored-unregistered",
   "note": "the text of White's Patrick (1920) collated from two scans' OCR (ocr/typed.py, reader `collated`)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pilgrimageofethe00mccliala/pilgrimageofethe00mccliala_djvu.xml",
+  "sha256": "2b9f7d386a5ece63fd935c1fe243c475128bcd69082ecfcb640948d7be34ded3",
+  "bytes": 3568646,
+  "url": "https://archive.org/download/pilgrimageofethe00mccliala/pilgrimageofethe00mccliala_djvu.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Egeria, McClure and Feltoe, 1919): the OCR the typed text is checked against (1.2f)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/collated-egeria/text.txt",
+  "sha256": "edbaea86028bcc7a41e0c73f9397dbd4821b6c880f4ab06cae82b4c6d76cccaf",
+  "bytes": 124701,
+  "url": "https://www.ccel.org/m/mcclure/etheria/etheria.htm",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "the text of the Pilgrimage of Etheria (1919): A. K. M. Adam's typed text corrected against the scan (ocr/typed.py, reader `collated`)"
  }
 ]

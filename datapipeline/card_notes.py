@@ -656,6 +656,10 @@ DOCUMENT_NOTES: dict[str, tuple[Note, ...]] = {
     # Gregory's Dialogues in the English of 1608 (5.6a).
     "church-fathers/dialoguesofsaint00greg-dialogues": (caution(
         "wording", "A translation of 1608: it calls St. Benedict \"Bennet\"."),),
+    # The title is the edition's; her name is now usually given as Egeria (5.6a).
+    "church-fathers/pilgrimageofethe00mccliala-pilgrimage": (overview(
+        "Etheria is the translators' form of Egeria's name. The only manuscript has lost its "
+        "opening, its end and some leaves between.", "incomplete"),),
 }
 
 # The translator of each scanned edition a council takes passages from (the passage's

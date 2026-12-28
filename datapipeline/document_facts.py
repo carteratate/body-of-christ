@@ -448,6 +448,8 @@ FATHERS_DATES = {
     # 5.6a: Optatus of Milevis, Against the Donatists (Vassall-Phillips, 1917).
     _CF + "theworkofstoptat00philuoft-against-the-donatists": (370, "370 to 374, revised 385 to 390", "Quasten III, Spanish, p. 142"),
     # 5.6a: Patrick's two writings (White, 1920). Neither names its year.
+    # 5.6a: Egeria's Pilgrimage (McClure and Feltoe, 1919).
+    _CF + "pilgrimageofethe00mccliala-pilgrimage": (381, "381 to 384", "Quasten III, Spanish, p. 679: Devos's dating of her journey"),
     _CF + "stpatrickhiswrit00whituoft-confession": (None, "before c. 461", "Quasten IV, Spanish, pp. 546, 549: written in old age; he died towards 461"),
     _CF + "stpatrickhiswrit00whituoft-letter-to-the-soldiers-of-coroticus": (None, "before c. 461", "Quasten IV, Spanish, pp. 546-548: he died towards 461"),
     # 5.6a: the Rule of St. Benedict (Hunter Blair, 1906).
@@ -570,6 +572,7 @@ FATHERS_GENRES = {
     _CF + "historyoffranks0002greg-history-of-the-franks": "other",
     _CF + "ldpd-11899093-000-life-of-st-macrina": "other",
     _CF + "theworkofstoptat00philuoft-against-the-donatists": "treatise",
+    _CF + "pilgrimageofethe00mccliala-pilgrimage": "other",
     _CF + "stpatrickhiswrit00whituoft-confession": "other",
     _CF + "stpatrickhiswrit00whituoft-letter-to-the-soldiers-of-coroticus": "letter",
     _CF + "didascaliaaposto0000unse-didascalia-apostolorum": "manual",
