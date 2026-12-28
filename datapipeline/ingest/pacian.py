@@ -53,9 +53,9 @@ WORKS = (
         ("letter-2", "Letter II, Concerning Novatian's Letter", 17),
         ("letter-3", "Letter III, Against the Treatise of the Novatians", 56))),
     Work("exhortation-to-penance", "Exhortation to Penance", "treatise", (
-        ("exhortation", "The Paraenesis, or Treatise of Exhortation unto Penance", 25),)),
-    Work("on-baptism", "On Baptism", "sermon", (
-        ("discourse", "Discourse on Baptism, to the Faithful and the Catechumens", 8),)),
+        ("exhortation", "Paraenesis", 25),)),
+    Work("on-baptism", "Discourse on Baptism", "sermon", (
+        ("discourse", "To the Faithful and the Catechumens", 8),)),
 )
 _GREETING = re.compile(r"^Pacian (?:the Bishop )?to Sympronian his brother, greeting\.$")
 _NUMBER = re.compile(r"^(\d+)\. ")
@@ -166,7 +166,7 @@ def build_documents(data: dict | None = None) -> list[Document]:
             paras, pages = next(read)
             chapter_key = make_anchor(work.slug, key)
             cut = _pieces(paras, frozenset(paras[:1]) if _GREETING.match(paras[0]) else ())
-            base = f"{work.title}, {label}" if len(work.pieces) > 1 else work.title
+            base = f"{work.title}, {label}"
             for n, (anchor, (first, body)) in enumerate(
                     zip(piece_anchors(chapter_key, cut), cut), 1):
                 after = cut[n][0] if n < len(cut) else len(paras)
