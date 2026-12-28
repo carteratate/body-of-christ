@@ -442,7 +442,7 @@ FATHERS_DATES = {
     # 5.6a: Gregory the Great's Dialogues (1608, ed. Gardner, 1911).
     _CF + "dialoguesofsaint00greg-dialogues": (593, "593", "Gardner (1911), p. xix"),
     # 5.6a: the Rule of St. Benedict (Hunter Blair, 1906).
-    _CF + "ruleofstbenedict00bene_1-the-rule": (535, "c. 535", "Hunter Blair (1906), p. vii"),
+    _CF + "ruleofstbenedict00bene-1-the-rule": (535, "c. 535", "Hunter Blair (1906), p. vii"),
     # 5.6a: Possidius's Life of St. Augustine (Weiskotten, 1919).
     _CF + "sanctiaugustiniv00poss-life-of-augustine": (
         431, "431 to 439", "III (Spanish), Augustine, p. 409"),
@@ -556,7 +556,7 @@ FATHERS_GENRES = {
         ("preliminary-sketch", "treatise"), ("ascetic-discourses", "sermon"),
         ("on-the-judgment-of-god", "treatise"), ("concerning-faith", "treatise"),
         ("the-morals", "rule"), ("the-longer-rules", "rule"), ("the-shorter-rules", "rule"))},
-    _CF + "ruleofstbenedict00bene_1-the-rule": "rule",
+    _CF + "ruleofstbenedict00bene-1-the-rule": "rule",
     _CF + "dialoguesofsaint00greg-dialogues": "treatise",
     _CF + "didascaliaaposto0000unse-didascalia-apostolorum": "manual",
     _CF + "moralsonbookofj01greg-morals-on-the-book-of-job": "commentary",   # 5.6a
