@@ -1067,6 +1067,39 @@
   "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
  },
  {
+  "collection": "_incoming",
+  "path": "theologians/the_spiritual_combat_1817/the_spiritual_combat_1817_djvu.xml",
+  "sha256": "b2dc5934d1fecba5369b2c987e7218b199ff30df53d547efa062980d6c9e715c",
+  "bytes": 4643330,
+  "url": "https://archive.org/download/the_spiritual_combat_1817/the_spiritual_combat_1817_djvu.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "scan approved by Carter, 28 Dec 2026, awaiting its ingesting PR"
+ },
+ {
+  "collection": "_incoming",
+  "path": "theologians/commentaryonseve01fishuoft/commentaryonseve01fishuoft_djvu.xml",
+  "sha256": "dbb0dc1c9283fab5c386fd8ed328bded38997111f325a3b3890238ac8d0383d3",
+  "bytes": 3965984,
+  "url": "https://archive.org/download/commentaryonseve01fishuoft/commentaryonseve01fishuoft_djvu.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "scan approved by Carter, 28 Dec 2026, awaiting its ingesting PR"
+ },
+ {
+  "collection": "_incoming",
+  "path": "theologians/commentaryonseve02fishuoft/commentaryonseve02fishuoft_djvu.xml",
+  "sha256": "cd8ec165ac4ce7b8f7327241d5a2622750c81f73e32cbc369381642ea0be701a",
+  "bytes": 3477154,
+  "url": "https://archive.org/download/commentaryonseve02fishuoft/commentaryonseve02fishuoft_djvu.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "scan approved by Carter, 28 Dec 2026, awaiting its ingesting PR"
+ },
+ {
   "collection": "apostolic-exhortations",
   "path": "apostolic-exhortations/a-new-hope-for-lebanon.html",
   "sha256": "f81d357f1ccd2cce4dd10e9cd7b232f369efaf5056d3c80efba441b7de6447be",

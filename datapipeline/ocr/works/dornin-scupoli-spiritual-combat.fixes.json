@@ -10160,5 +10160,11 @@
   "find": "to Ged fer this end. 3",
   "replace": "to God for this end.",
   "why": "p. 278: OCR 'to Ged fer this end. 3' for 'to God for this end.'. Checked against the page image."
+ },
+ {
+  "passage": "0147",
+  "find": "in God's mercy. But",
+  "replace": "in God’s mercy. But",
+  "why": "p. 226: a straight apostrophe for the printed curved one. Checked against the page image."
  }
 ]

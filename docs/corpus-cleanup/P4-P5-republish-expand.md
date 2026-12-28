@@ -2337,6 +2337,13 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Adapter `ingest/scanned_books.py`, a twenty-fourth entry (`BRIDGET_REVELATIONS`) and its outline. 42 passages, 99,992 characters.
   - Checks: blind scan check of 50 of the 59 scan passages, and 4 more that held 12 planted errors, all found; no error of ours. An independent review read 24 pages against the images, those the blind check missed among them, and the whole built text: no wrong or lost word.
   - At merge: the scan file the lock names under `theologians/RevelationsOfStBridget/` is already in the shared `sources/theologians/`.
+- **As built (*The Spiritual Combat* and *The Peace of the Soul*, PR, 28 Dec 2026; held for the last batch before retrieval work; stacked on *Revelations of St. Bridget*):**
+  - Edition: Philadelphia, Bernard Dornin, 1817, the Catholic edition R6 recommended, translator not named. The scan R6 named has its edges cut off; this is another copy of the same printing, Internet Archive `the_spiritual_combat_1817`, pp. 5–268. Credited "Anonymous translation (Dornin, 1817)".
+  - Two documents from one scan, each with its own outline (`Book.outline`; the new outline kind `skip` leaves out the other author's pages). *The Spiritual Combat*, by Lorenzo Scupoli, 66 chapters, 104 passages, year 1589. *The Peace of the Soul*, 15 chapters, 17 passages: the volume prints it with no author named, and it is credited to Juan de Bonilla OFM (the *Pax Animae* also once printed as St. Peter of Alcantara's), shown as "about 1580", with an overview note on its authorship. Both provisional.
+  - Left out: the preface, the approbations, the motto on p. 5, and the short pieces by an unknown hand on pp. 269–278 ("Thoughts on Death", "Of Penitence"; provisional).
+  - OCR work `dornin-scupoli-spiritual-combat`: AI proofreaders (Opus) read every page against its image in 5 parts: 1,696 tracked fixes, no model-correction step.
+  - Checks: compared by script with the OCR of the clipped copy: no difference that was ours. @@SCAN@@
+  - At merge: move the scan file into the shared `sources/theologians/the_spiritual_combat_1817/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"

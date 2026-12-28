@@ -697,3 +697,23 @@ def test_bridget_revelations():
     assert doc.notes == M.BRIDGET_NOTE and doc.translation.startswith("Anonymous translation")
     assert "Digitized" not in text and "Neligan" not in text
     assert not re.search(r"[*†‡|^\"']", text)
+
+
+def test_scupoli_and_bonilla():
+    """One scan holds two authors' works, each its own document with its own outline."""
+    combat, peace = map(M.build_document, (M.SCUPOLI_COMBAT, M.BONILLA_PEACE))
+    for doc, chapters in ((combat, 66), (peace, 15)):
+        keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+        assert keys == [str(n) for n in range(1, chapters + 1)]
+        text = "\n\n".join(p.content for p in doc.passages)
+        assert "THOUGHTS ON DEATH" not in text.upper() and "PENITENCE OF THE HEART" not in text.upper()
+        assert not re.search(r"[*†‡|^\"']", text)
+    assert combat.passages[0].content.startswith("Chapter I\n\nIn what Christian perfection consists")
+    assert combat.passages[-1].content.endswith("till they be utterly destroyed. 3 Kings xv.")
+    assert peace.passages[0].content.startswith("Chapter I\n\nOf the nature of Man’s Heart")
+    assert peace.passages[-1].content.endswith("in anxiety must necessarily be.")
+    assert (peace.author, peace.notes) == ("Juan de Bonilla", M.BONILLA_NOTE)
+    # The check page shows each work's own passages, the second's as well as the first's.
+    data = M.read_text(M.SCUPOLI_COMBAT.work)
+    for passage in ("0001", data["passages"][150]["id"]):
+        assert any(role == "text" for _, role in M.reader_view(data, passage)), passage

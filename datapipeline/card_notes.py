@@ -283,6 +283,10 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         overview("They are private revelations: the Church permits them to be read but does not "
                  "require anyone to believe them. Where no speaker is named, it is usually the "
                  "Blessed Virgin.", "authority")),
+    # 5.6c's Peace of the Soul (`ingest.scanned_books.BONILLA_NOTE`).
+    **_fact_as_is("overview", "authorship",
+        "Long printed with The Spiritual Combat and taken for Scupoli's; now generally held to be "
+        "the work of the Spanish Franciscan named here."),
     "First published in 1877; this is the third edition (1890), to which Patmore added "
     "Amelia and his other poems in the same verse.": (
         overview("First published in 1877; this is the third edition (1890), to which "
