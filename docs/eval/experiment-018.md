@@ -1,6 +1,6 @@
 # Experiment 018: what do we never find?
 
-**Status, 28 Dec 2026: approved by Carter. The Bible check is done; the library is being embedded; then the three-question trial.** This page holds the whole plan, so no part of it is lost as pieces are added.
+**Status, 28 Dec 2026: approved by Carter. The library is embedded and the three-question trial is done. The other 27 questions and the sweep wait for Carter's yes on their cost.** This page holds the whole plan, so no part of it is lost as pieces are added.
 
 The study asks which great passages readers never see, in every collection, and **where each one dies**. The same work says whether a newer embedding model would find more.
 
@@ -41,6 +41,30 @@ Questions: `fresh-30`, over all nine collections. "What readers see" is Experime
 | Voyage 4 Large | 19 | 37 | 50 |
 
 Against ours, Cohere is better on 7 questions and worse on 4 (luck gives a gap this big 79% of the time); Voyage is better on 4 and worse on 9 (21%). Neither is clearly worse, so both go on.
+
+**The library embedded** ($11.38 at list price, Bible check included).
+
+**The trial** (3 questions, 75 finds, graded blind; 44 new grades, 31 already on file). Every hunt used all 25 places and took about 2 minutes and 75 to 98 tool calls.
+
+| Grade | What the site showed (50) | What the hunt added (75) |
+|---|---|---|
+| Exceptional | 19 | 12 |
+| Strong | 24 | 41 |
+| Some help | 7 | 21 |
+| Weak | 0 | 1 |
+
+| Where the site lost it | Exceptional (12) | Exceptional or strong (53) |
+|---|---|---|
+| Never found | 4 | 26 |
+| Found by one search, cut before Cohere read it | 1 | 3 |
+| Cohere read it, did not pass it on | 3 | 13 |
+| Luna rated it too low | 0 | 0 |
+| Near-duplicate, or outside the shortlist | 1 | 5 |
+| Terra left it out | 3 | 6 |
+
+Of the 4 exceptional ones never found, the question alone puts 1 in Cohere's and in Voyage's best 50 of its collection, and none in ours. Three questions are too few to compare models. Whether the 12 add to the list or repeat it is not yet judged (part 5).
+
+**Tokens:** 5.17 million for the three hunts, of which 4.41 million is text read again from the cache; 0.12 million for grades. The five-hour subscription window went from 8% to 11% during the hunts, the weekly one stayed at 2%.
 
 ## Limits
 

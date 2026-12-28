@@ -206,3 +206,4 @@ def test_each_passage_is_traced_to_the_last_step_it_reached():
     got = trace.where(run, ["z", "g", "a", "b", "named", "c", "d", "e"])
     assert list(got.values()) == [trace.NEVER, trace.UNREAD, trace.NOT_PASSED, trace.RATED_LOW, trace.RATED_LOW, trace.OFF_SHORTLIST, trace.LEFT_OUT, trace.SHOWN]
     assert set(got.values()) == set(trace.STEPS)
+    assert trace.where(run, ["z"], ["z"]) == {"z": trace.UNREAD}  # found by one search, then cut when they were merged
