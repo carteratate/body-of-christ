@@ -31,6 +31,7 @@ SOURCE = "church-fathers"
 AUTHOR = "Basil"
 TITLE = "Address to Young Men on the Right Use of Greek Literature"
 SECTIONS = 10
+PARAGRAPHS = 0      # of the frozen text
 LABEL = "Sections I–X"
 _SECTION = re.compile(r"^([IVX]+)\. ")
 
@@ -67,13 +68,16 @@ def source_key() -> str:
 
 
 def build_documents(data: dict | None = None) -> list[Document]:
-    data = data if data is not None else read_text(WORK)
+    frozen = data is None
+    data = read_text(WORK) if data is None else data
     paras, pages = paragraphs(data)
+    if frozen and len(paras) != PARAGRAPHS:
+        raise ValueError(f"{WORK}: {len(paras)} paragraphs, not {PARAGRAPHS}")
     chapter_key = make_anchor("address-to-young-men", "address")
     cut = _pieces(paras, ())
     passages = []
     for n, (anchor, (first, body)) in enumerate(zip(piece_anchors(chapter_key, cut), cut), 1):
-        after = cut[n][0] if n < len(cut) else len(paras)
+        after = max(cut[n][0], first + 1) if n < len(cut) else len(paras)
         passages.append(label_passage(Passage(
             content=body, reference=piece_reference(f"{TITLE}, {LABEL}", None, None, n, len(cut)),
             anchor=anchor, chapter_key=chapter_key, chapter_label=LABEL,
