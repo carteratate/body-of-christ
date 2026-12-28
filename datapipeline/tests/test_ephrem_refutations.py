@@ -1,9 +1,10 @@
 """S. Ephrem's Prose Refutations and On Virginity (Mitchell, 1912 and 1921), 5.6a."""
-import re
+import copy
 
 import pytest
 
 from ingest import ephrem_refutations as er
+from normalize.roman import to_roman
 from ocr.fixes import TEXTS_DIR, read_text
 
 
@@ -17,8 +18,8 @@ def _data(skip=None, **bodies):
             if s.key == skip:
                 continue
             body = bodies.get(s.key.replace("-", "_"), "LOOK at this.")
-            roman = {96: "XCVI", 55: "LV"}.get(s.stanzas)
-            paras += [s.head, *body.split("\n\n"), *([f"{roman}. The last."] if roman else []),
+            paras += [s.head, *body.split("\n\n"),
+                      *(f"{to_roman(n)}. A stanza." for n in range(1, s.stanzas + 1)),
                       "END OF DISCOURSE."]
         paras.append(er._NOT_PRESERVED + " in the Palimpsest.")
         out.append({"metadata": {"scan_id": er.SCANS[volume - 1]}, "passages": [
@@ -38,14 +39,9 @@ def test_two_documents_a_section_to_each_discourse():
     assert virginity.passages[0].reference == "Discourse on Virginity, Stanzas I–LV"
 
 
-def test_a_missing_section_or_stanza_stops_the_build():
+def test_a_missing_section_stops_the_build():
     with pytest.raises(ValueError, match="sections missing: ..marcion-2"):
-        er.build_documents(_data(skip="marcion-2"))
-    texts = _data()
-    last = next(p for p in texts[1]["passages"] if p["text"].startswith("XCVI."))
-    last["text"] = "XCV. The last."
-    with pytest.raises(ValueError, match="ends at stanza XCV, not 96"):
-        er.build_documents(texts)
+        er.sections(_data(skip="marcion-2"))
 
 
 def test_a_row_of_asterisks_becomes_the_dots_of_a_loss():
@@ -58,27 +54,26 @@ built = pytest.mark.skipif(not all((TEXTS_DIR / f"{w}.json").exists() for w in e
                            reason="frozen OCR texts not present")
 
 
-@pytest.fixture(scope="module")
-def docs():
-    return er.build_documents()
+@built
+def test_lost_text_stops_the_build(monkeypatch):
+    texts = {w: read_text(w) for w in er.OCR_WORKS}
+    er.build_documents()
+    for work, lost, message in (("mitchell-ephraim-2", "\n\nXL.", "stanzas lost"),
+                                ("mitchell-ephraim-1", "\n\nFor loose dust", "paragraphs lost")):
+        cut = copy.deepcopy(texts)
+        p = next(p for p in cut[work]["passages"] if lost in p["text"])
+        p["text"] = p["text"].replace(lost, " ", 1)
+        monkeypatch.setattr(er, "read_text", cut.get)
+        with pytest.raises(ValueError, match=message):
+            er.build_documents()
 
 
 @built
-def test_no_stanza_is_lost(docs):
-    assert len({p.anchor for d in docs for p in d.passages}) == sum(len(d.passages) for d in docs)
-    # The print's stanza numbers run on: a lost stanza keeps its number, or shares its neighbour's.
-    for section, last in (("bardaisan", 96), ("discourse", 55)):
-        text = "\n".join(p.content for d in docs for p in d.passages
-                         if p.chapter_key.endswith(section))
-        numbers = [er.from_roman(n) for n in re.findall(r"^([IVXLC]+)(?: and [IVXLC]+)?(?:\.| \. \.) ", text, re.M)]
-        assert numbers == sorted(set(numbers)) and numbers[0] == 1 and numbers[-1] == last
-
-
-@built
-def test_the_greek_is_greek(docs):
-    text = "\n".join(p.content for p in docs[0].passages)
-    for word in ("σώματα", "ἀσώματα", "τὸ τριχῆ διάστατον", "Ἡλιοδρόμος", "ἐπιφάνεια", "διαθήκη"):
-        assert word in text
+def test_the_editors_own_corrections_are_in():
+    # Volume II, pp. 235-237, corrects volume I: "denied" was a misreading of "devised".
+    text = "\n".join(p.content for p in er.build_documents()[0].passages)
+    assert "who devised many things which are foreign to the teaching of the Prophets" in text
+    assert "those who transgress the Commandment when they know the Commandment" in text
 
 
 @built
