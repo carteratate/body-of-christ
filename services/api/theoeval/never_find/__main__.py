@@ -36,6 +36,18 @@ async def _sweep(command: str, authorized_by: str) -> None:
         await (sweep.search_all if command == "search" else sweep.rate_all)(keys(FRESH), authorized_by)
 
 
+async def _results(command: str) -> None:
+    from theoeval.live import production_providers
+    from theoeval.never_find import results
+    from theoeval.two_calls.confirm import FRESH, keys
+
+    async with production_providers():
+        if command == "grade-sweep":
+            await results.queue(keys(FRESH))
+        else:
+            print(json.dumps({k: v for k, v in (await results.read(keys(FRESH))).items() if k != "rows"}, indent=1))
+
+
 async def _grade_hunt(name: str, keys: list[str]) -> None:
     from theoeval.artifacts import ArtifactError
     from theoeval.live import production_providers
@@ -64,6 +76,8 @@ def main() -> None:
     h.add_argument("--extra-usage-off-confirmed", required=True, type=date.fromisoformat, metavar="YYYY-MM-DD")
     for name in ("search", "rate"):
         sub.add_parser(name).add_argument("--authorized-by", required=True)
+    sub.add_parser("grade-sweep", help="prepare the run that grades what the sweep needs, blind; sends nothing")
+    sub.add_parser("read", help="where great passages died, and the models compared")
     g = sub.add_parser("grade-hunt", help="prepare the run that grades the finds, blind; sends nothing")
     g.add_argument("name")
     g.add_argument("keys", nargs="+")
@@ -78,6 +92,8 @@ def main() -> None:
         asyncio.run(_grade_hunt(a.name, a.keys))
     elif a.command in ("search", "rate"):
         asyncio.run(_sweep(a.command, a.authorized_by))
+    elif a.command in ("grade-sweep", "read"):
+        asyncio.run(_results(a.command))
     elif a.command == "library":
         from theoeval.live import production_providers
         from theoeval.never_find import library

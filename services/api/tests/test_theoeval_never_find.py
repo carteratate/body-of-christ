@@ -12,7 +12,7 @@ import numpy as np
 import pytest
 
 from theoeval.artifacts import ArtifactError
-from theoeval.never_find import bible, embedders, hunt, library, server, sweep, trace
+from theoeval.never_find import bible, embedders, hunt, library, results, server, sweep, trace
 from theoeval.never_find.desk import TOOLS, Desk, Library
 from theoeval.never_find.prompts import HUNT
 from theoeval.policy import BudgetExhausted, PolicyRefused, SpendPolicy
@@ -233,3 +233,40 @@ def test_openai_has_a_limit_of_its_own(tmp_path):
     sweep.openai_store(tmp_path).log(id="x", state="reserved", usd="4.5")
     with pytest.raises(BudgetExhausted):
         sweep.openai_policy(tmp_path, "test").reserve(Decimal("0.6"))
+
+
+def test_answers_written_at_the_same_time_keep_to_their_own_question(tmp_path, monkeypatch):
+    from app.rag.steps import hyde_s25
+
+    async def run(question, cols, tracker, **_):
+        for n in range(3):
+            await asyncio.sleep(0)
+            await hyde_s25.embed_run(f"{question}/{cols[0]}/{n}", tracker)
+        return {}
+
+    monkeypatch.setattr(sweep, "run_of", lambda key, home=None: {"question": key, "collections": ["bible", "papal"]})
+    monkeypatch.setattr(hyde_s25, "run", run)
+    monkeypatch.setattr(hyde_s25, "embed_run", sweep._note)
+    policy = SpendPolicy("paid", Decimal("1"), "test")
+
+    async def go():
+        return await asyncio.gather(*(sweep.write(k, policy, tmp_path) for k in ("a", "b", "c")))
+
+    for key, got in zip("abc", asyncio.run(go()), strict=True):
+        assert got == {c: [f"{key}/{c}/{n}" for n in range(3)] for c in ("bible", "papal")}
+
+
+def test_the_sample_is_drawn_only_from_what_nobody_would_look_at():
+    rated = {"k": {"top": 0.1, "find": 0.2, "high": 0.95, "old": 0.3, **{f"u{n}": 0.5 for n in range(9)}}}
+    wanted, drawn = results.choose(rated, {"k": {"top"}}, {"k": {"find"}}, {"k": ["old"]}, size=4)
+    assert drawn["unseen"] == 9 and len(drawn["drawn"]) == 4 and all(i.startswith("u") for _, i in drawn["drawn"])
+    assert {"top", "find", "high"} < set(wanted["k"]) and len(wanted["k"]) == 7
+    seen = results.hidden(drawn, {"k": {i: 4 if n == 0 else 2 for n, (_, i) in enumerate(drawn["drawn"])}})
+    assert seen["exceptional, about"] == 9 / 4
+
+
+def test_a_model_earns_a_test_only_with_more_great_passages_than_luck_gives():
+    per = {str(k): {"openai": {"a"}, "cohere": {"a", "b"}, "voyage": {"c"}} for k in range(6)}
+    got = results.compare(per, {k: {"a": 4, "b": 4, "c": 3} for k in per})
+    assert got["cohere"]["not in ours"] == 6 and got["cohere"]["earns a test"]
+    assert got["voyage"]["held"] == 0 and not got["voyage"]["earns a test"]

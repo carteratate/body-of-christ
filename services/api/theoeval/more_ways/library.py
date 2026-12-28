@@ -9,6 +9,7 @@ from typing import Any
 from app.citations import CitationIndex, PassageRow
 from app.rag.steps.types import ChunkCandidate
 
+AT_ONCE = 2_000  # passages one query asks for: tens of thousands at once pass its time limit
 _VISIBLE = "c.searchable AND c.retired_at IS NULL AND d.retired_at IS NULL"
 PLACES = f"""SELECT c.id::text AS passage_id, d.id::text AS document_id, d.collection, d.title, d.author, coalesce(c.reference, '') AS reference,
     c.chapter_label, c.unit_label, c.position, d.genre, d.issuer FROM chunks c JOIN documents d ON d.id = c.document_id WHERE {_VISIBLE}"""
@@ -33,7 +34,8 @@ async def passages(ids: Iterable[str]) -> dict[str, ChunkCandidate]:
     pool = get_pool()
     assert pool is not None
     async with pool.acquire() as conn, conn.transaction(readonly=True):
-        rows = await conn.fetch(PASSAGES, sorted(set(ids)))
+        wanted = sorted(set(ids))
+        rows = [r for n in range(0, len(wanted), AT_ONCE) for r in await conn.fetch(PASSAGES, wanted[n:n + AT_ONCE])]
     return {r["chunk_id"]: ChunkCandidate(**dict(r), rrf_score=0.0) for r in rows}
 
 

@@ -6,6 +6,7 @@ OpenAI has a ledger and a limit of its own here: $5, what Carter allowed from hi
 from __future__ import annotations
 
 import asyncio
+import contextvars
 import json
 import random
 import time
@@ -30,9 +31,11 @@ OPENAI_CAP = Decimal("5")
 DEPTH, KEPT = 100, 100      # each search's list, and what one model keeps of a collection after merging them
 CARDS = 80                  # passages Luna rates in one call, about what a live search sends
 LUNA = "gpt-6-luna"
+AT_ONCE = 6                 # calls in flight, so what they hold stays small beside the limit
 TRIES = 3
 WRITING_HOLD = Decimal("0.05")   # one question's made-up answers, which cost a third of a cent
 EMBED_PER_MILLION = Decimal("0.13")
+_WRITTEN: contextvars.ContextVar[list[str]] = contextvars.ContextVar("never_find_written")
 
 
 def openai_store(home: Path | None = None) -> Store:
@@ -62,6 +65,12 @@ def run_of(key: str, home: Path | None = None) -> dict[str, Any]:
 # --- the searches -----------------------------------------------------------------------------
 
 
+async def _note(text: str, _tracker: Any = None) -> list[float]:
+    """Stands where the site embeds a made-up answer, and keeps its words."""
+    _WRITTEN.get().append(text)
+    return [0.0]
+
+
 async def write(key: str, policy: SpendPolicy, home: Path | None = None) -> dict[str, list[str]]:
     """The site's made-up answers for each collection, written again by its own step."""
     from app.rag.pipelines import runner
@@ -73,22 +82,19 @@ async def write(key: str, policy: SpendPolicy, home: Path | None = None) -> dict
         return json.loads(path.read_text("utf-8"))
     run, store = run_of(key, home), openai_store(home)
     overrides: dict[str, Any] = dict(runner.hyde_overrides(reach._config().retrieval))
-    held, name, tracker, out = policy.reserve(WRITING_HOLD), f"made-up:{key}:{time.time_ns()}", CostTracker(), {}
+    held, name, tracker = policy.reserve(WRITING_HOLD), f"made-up:{key}:{time.time_ns()}", CostTracker()
     store.log(id=name, state="reserved", usd=str(held))
     degradation.begin_degradation_accounting()
-    for col in run["collections"]:
+
+    async def one(col: str) -> tuple[str, list[str]]:
         texts: list[str] = []
+        _WRITTEN.set(texts)  # this task's own list, whatever else is being written
+        await hyde_s25.run(run["question"], [col], tracker, **overrides)
+        return col, texts
 
-        async def note(text: str, _tracker: Any = None, texts: list[str] = texts) -> list[float]:
-            texts.append(text)
-            return [0.0]
-
-        before = len(degradation.events())
-        with mock.patch.object(hyde_s25, "embed_run", note):
-            await hyde_s25.run(run["question"], [col], tracker, **overrides)
-        if (problems := degradation.events()[before:]) or not texts:
-            raise ArtifactError(f"{key}, {col}: the made-up answers failed: {problems}")
-        out[col] = texts
+    out = dict(await asyncio.gather(*(asyncio.create_task(one(c)) for c in run["collections"])))
+    if (problems := degradation.events()) or not all(out.values()):
+        raise ArtifactError(f"{key}: the made-up answers failed: {problems}")
     usd = Decimal(str(tracker.total_cost()))
     store.log(id=name, state="settled", usd=str(usd), known=True)
     policy.settle(held, usd)
@@ -232,7 +238,13 @@ async def rate(key: str, policy: SpendPolicy, provider: Any, home: Path | None =
         raise ArtifactError(f"{key}: Luna gave no usable ratings: {problem}")
 
     problem: BaseException | None = None
-    for got in await asyncio.gather(*(one(c) for c in deal(key, left)), return_exceptions=True):
+    gate = asyncio.Semaphore(AT_ONCE)
+
+    async def in_turn(ids: list[str]) -> dict[str, float]:
+        async with gate:
+            return await one(ids)
+
+    for got in await asyncio.gather(*(in_turn(c) for c in deal(key, left)), return_exceptions=True):
         if isinstance(got, BaseException):
             problem = got
             continue
@@ -245,8 +257,10 @@ async def rate(key: str, policy: SpendPolicy, provider: Any, home: Path | None =
 
 async def search_all(keys: Sequence[str], authorized_by: str, home: Path | None = None, say: Callable[[str], None] = print) -> None:
     """The searches of every question. Safe to start again."""
+    from app.rag.steps import hyde_s25
+
     store, mine = embedders.store(home), openai_store(home)
-    with mine.alone():
+    with mine.alone(), mock.patch.object(hyde_s25, "embed_run", _note):
         policy, buyer = openai_policy(home, authorized_by), embedders.Buyer(store, embedders.policy_for(store, authorized_by))
         rows, gate = library.passages(home), asyncio.Semaphore(3)
 
