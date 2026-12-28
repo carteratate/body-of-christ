@@ -31,7 +31,7 @@ SOURCE = "church-fathers"
 AUTHOR = "Basil"
 TITLE = "Address to Young Men on the Right Use of Greek Literature"
 SECTIONS = 10
-PARAGRAPHS = 0      # of the frozen text
+PARAGRAPHS = 27      # of the frozen text
 LABEL = "Sections I–X"
 _SECTION = re.compile(r"^([IVX]+)\. ")
 
