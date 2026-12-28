@@ -91,7 +91,9 @@ def sections(data: dict) -> list[Section]:
             raise ValueError(f"{WORK}: Book {book} ends at chapter {out[-1].chapter}, "
                              f"paragraph {number}, before {where}")
 
-    for p in data["passages"]:
+    for n, p in enumerate(data["passages"], 1):
+        if int(p["id"]) != n:
+            raise ValueError(f"{WORK}: passage {n:04} lost")
         first, last = int(p["pages"][0]), int(p["pages"][-1])
         for k, text in enumerate(t.strip() for t in p["text"].split("\n\n")):
             if not text or text == "CONCERNING THE SACRAMENTS":

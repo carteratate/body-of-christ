@@ -3509,5 +3509,11 @@
   "find": "holiness,2 informed",
   "replace": "holiness, informed",
   "why": "p. 140: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "What is hallowed? Is it",
+  "replace": "What is “hallowed?” Is it",
+  "why": "the word is quoted from the prayer, in italics in the print"
  }
 ]
