@@ -13142,5 +13142,93 @@
   "hashed_on": "2026-12-28",
   "role": "vendored-unregistered",
   "note": "Roger Pearse's transcription of the Life of St. Macrina (1916), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/theworkofstoptat00philuoft/theworkofstoptat00philuoft_djvu.xml",
+  "sha256": "970cd4a166b10ca8292903e58b59072c553e0a8076908c18e0a47218ca5407b8",
+  "bytes": 11492199,
+  "url": "https://archive.org/download/theworkofstoptat00philuoft/theworkofstoptat00philuoft_djvu.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Optatus, Vassall-Phillips, 1917): the OCR the typed text is checked against (1.2f)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-optatus/01_book1.htm",
+  "sha256": "3dc2424068fa9216d867ec65cf5e4907fee185c3db1cece244aa5ef0acb6c3b8",
+  "bytes": 147919,
+  "url": "https://www.tertullian.org/fathers/optatus_01_book1.htm",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Optatus (1917), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-optatus/02_book2.htm",
+  "sha256": "1eb7a3afa279a63eac9032157a69e46f9d189891857e95b58f0d688421e7ec20",
+  "bytes": 166698,
+  "url": "https://www.tertullian.org/fathers/optatus_02_book2.htm",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Optatus (1917), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-optatus/03_book3.htm",
+  "sha256": "c45b9294d85fb72c539d248416b9472bb94c189632f048e286969772cb91c846",
+  "bytes": 154543,
+  "url": "https://www.tertullian.org/fathers/optatus_03_book3.htm",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Optatus (1917), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-optatus/04_book4.htm",
+  "sha256": "0e06bf5a98c1c8eb89fe3442311b15d36ff76c93b9a9355bba6b6b7297468d9e",
+  "bytes": 58131,
+  "url": "https://www.tertullian.org/fathers/optatus_04_book4.htm",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Optatus (1917), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-optatus/05_book5.htm",
+  "sha256": "a7aac9209d03f8cde183450f4daa3a4aeebadf7e94c7204caa625e4cc2ace8c2",
+  "bytes": 119845,
+  "url": "https://www.tertullian.org/fathers/optatus_05_book5.htm",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Optatus (1917), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-optatus/06_book6.htm",
+  "sha256": "341d15d618e7082b0e8f0f48d75f8884cba1dc5f652aa6587590eeaf82e45e3b",
+  "bytes": 58462,
+  "url": "https://www.tertullian.org/fathers/optatus_06_book6.htm",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Optatus (1917), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-optatus/07_book7.htm",
+  "sha256": "23ec9bcb2bf2a412d3aeb045e173251290bb79ead9c7f00d68b8702d8c67abac",
+  "bytes": 95119,
+  "url": "https://www.tertullian.org/fathers/optatus_07_book7.htm",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Optatus (1917), public domain: the typed text (ocr/typed.py)"
  }
 ]

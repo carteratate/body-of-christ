@@ -445,6 +445,8 @@ FATHERS_DATES = {
     _CF + "historyoffranks0002greg-history-of-the-franks": (594, "594", "the closing dates of Book 10, Chapter 31"),
     # 5.6a: Gregory of Nyssa, the Life of St. Macrina (Clarke, 1916).
     _CF + "ldpd-11899093-000-life-of-st-macrina": (380, "c. 380", "Quasten II, Spanish, pp. 306-307: soon after her death in December 379"),
+    # 5.6a: Optatus of Milevis, Against the Donatists (Vassall-Phillips, 1917).
+    _CF + "theworkofstoptat00philuoft-against-the-donatists": (370, "370 to 374, revised 385 to 390", "Quasten III, Spanish, p. 142"),
     # 5.6a: the Rule of St. Benedict (Hunter Blair, 1906).
     _CF + "ruleofstbenedict00bene_1-the-rule": (535, "c. 535", "Hunter Blair (1906), p. vii"),
     # 5.6a: Possidius's Life of St. Augustine (Weiskotten, 1919).
@@ -564,6 +566,7 @@ FATHERS_GENRES = {
     _CF + "dialoguesofsaint00greg-dialogues": "treatise",
     _CF + "historyoffranks0002greg-history-of-the-franks": "other",
     _CF + "ldpd-11899093-000-life-of-st-macrina": "other",
+    _CF + "theworkofstoptat00philuoft-against-the-donatists": "treatise",
     _CF + "didascaliaaposto0000unse-didascalia-apostolorum": "manual",
     _CF + "moralsonbookofj01greg-morals-on-the-book-of-job": "commentary",   # 5.6a
     _CF + "commentaryluke01cyriuoft-commentary-on-luke": "commentary",   # 5.6a
