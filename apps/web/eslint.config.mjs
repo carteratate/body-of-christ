@@ -31,6 +31,11 @@ const SCORE_SORT = {
   selector: "CallExpression[callee.property.name=/^(sort|toSorted)$/] BinaryExpression[left.property.name='reranker_score']",
   message: "The API picks the order of results, and it need not follow reranker_score. Never re-sort by it.",
 };
+const LOST_FOCUS = "/^(?=.*outline-none)(?!.*focus(-visible|-within)?:(ring|border|outline-(?!none)|shadow|underline|bg)).*$/s";
+const FOCUS = {
+  selector: `Literal[value=${LOST_FOCUS}], TemplateElement[value.raw=${LOST_FOCUS}]`,
+  message: "outline-none hides where the keyboard is. Add a visible replacement in the same class string, such as focus-visible:ring-2 focus-visible:ring-brand-accent.",
+};
 const HEX = {
   selector: "Literal[value=/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i]",
   message: "No hardcoded hex in components: use a brand-* class, var(--color-collection-*) or lib/collections.",
@@ -39,7 +44,7 @@ const PAGE_LIFECYCLE = {
   selector: "NewExpression[callee.name='AbortController'], CallExpression[callee.name=/^(setTimeout|setInterval)$/]",
   message: "src/lib/search-experience owns the search lifecycle and LoadingAnimation its timing; SearchPage only renders snapshots and sends commands.",
 };
-const EVERYWHERE = [PUBLIC_API_URL, SERVICE_KEY, DATABASE, FONT, SCORE_SORT];
+const EVERYWHERE = [PUBLIC_API_URL, SERVICE_KEY, DATABASE, FONT, SCORE_SORT, FOCUS];
 
 const FETCH = { name: "fetch", message: "HTTP calls live in src/lib/api.ts." };
 const DECODERS = ["TextDecoder", "EventSource"].map((name) => ({

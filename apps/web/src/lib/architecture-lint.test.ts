@@ -24,6 +24,8 @@ const REFUSED: [string, string, string][] = [
   ["hex in a component", CARD, "export const a = { color: '#C4972A' };"],
   ["the brand font inline", CARD, "export const a = { fontFamily: 'Judson, serif' };"],
   ["re-sorting results", LIB, "export const a = (r: any[]) => r.sort((x, y) => y.reranker_score - x.reranker_score);"],
+  ["a hidden focus outline", CARD, "export const a = 'p-1 focus:outline-none text-sm';"],
+  ["a hidden focus outline in a template", CARD, "export const a = (b: string) => `outline-none ${b}`;"],
   ["an abort controller in the page", PAGE, "export const a = new AbortController();"],
   ["a timer in the page", PAGE, "setTimeout(() => {}, 100);"],
 ];
@@ -33,6 +35,7 @@ const ALLOWED: [string, string, string][] = [
   ["api.ts's fetch", "src/lib/api.ts", "export const a = () => fetch('/v1/me');"],
   ["the decoder", "src/lib/search-stream.ts", "export const a = new TextDecoder();"],
   ["Array.from", CARD, "export const a = Array.from([1]);"],
+  ["a replaced focus outline", CARD, "export const a = 'focus-visible:outline-none focus-visible:ring-2';"],
   ["an issue number", CARD, "export const a = 'issue #265';"],
 ];
 
