@@ -3,8 +3,7 @@ SPCK, 1923; 5.6a, the expansion sweep's section 5), pp. 60-93, read from the sca
 `bishopsarapionsp0000john` (OCR work `wordsworth-sarapion`). The sweep names the first edition, of
 1899; Wordsworth corrected the second.
 
-One document, a section for each of its thirty prayers, in the translator's order (the manuscript has
-15 to 30 before 1 to 14). A prayer opens with its title and the headings the translator supplies in
+One document, a section for each of its thirty prayers, as the book numbers them. A prayer opens with its title and the headings the translator supplies in
 square brackets; his English words in round brackets are kept. Left out: the introduction, the
 notes, and, inside the prayers, the Greek words, literal renderings and Scripture references he puts
 in round brackets.
@@ -34,6 +33,7 @@ TITLE = "Bishop Sarapion's Prayer-Book"
 AUTHOR = "Sarapion of Thmuis"
 COUNT = 30              # its prayers
 PARAGRAPHS = 48         # their paragraphs, without the headings
+HEADINGS = 28           # the headings over them, their titles aside
 # The pages of the print that open with a paragraph: the one before it ends on the page before.
 TOPS = (62, 64, 65, 74, 75, 79, 84, 85, 92)
 # The supplied headings that say what follows a prayer; the others open the next.
@@ -91,8 +91,11 @@ def prayers(data: dict) -> list[Prayer]:
             out[-1].pages.append(page)
             body += 1
         last = max(page, ends[para.source])
-    if waiting or (len(out), body) != (COUNT, PARAGRAPHS):
-        raise ValueError(f"{WORK}: prayers and paragraphs {(len(out), body)}, not {(COUNT, PARAGRAPHS)}")
+    counts = len(out), body, sum(len(p.paragraphs) for p in out) - body - len(out)
+    if waiting or counts != (COUNT, PARAGRAPHS, HEADINGS):
+        raise ValueError(f"{WORK}: prayers, paragraphs and headings {counts}, not {(COUNT, PARAGRAPHS, HEADINGS)}")
+    if lost := set(_CLOSES) - {text for prayer in out for text in prayer.paragraphs[len(prayer.heads):]}:
+        raise ValueError(f"{WORK}: no heading {sorted(lost)} at a prayer's end")
     # A paragraph ends where the next one opens, or on the page before if that is at a page's top.
     opens = [page for prayer in out for page in prayer.pages]
     ends_on = [after - (after in TOPS and after > page) for page, after in zip(opens, opens[1:])] + [last]

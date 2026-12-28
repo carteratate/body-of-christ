@@ -862,7 +862,8 @@ DOCUMENTS["church-fathers/bishopsarapionsp0000john-prayer-book"] = {
     "attribution_note": "Authorship disputed: two of the prayers bear Sarapion's name, and Quasten gives him them all; "
                         "a later study finds several hands, with Sarapion perhaps the compiler.",
     "basis": "Quasten II (Spanish), pp. 88-90; M. E. Johnson, The Prayers of Sarapion of Thmuis "
-             "(1995), as reviewed by B. D. Spinks, Journal of Theological Studies, October 1997"}
+             "(1995), as reviewed by B. D. Spinks, Journal of Theological Studies, October 1997; Quasten "
+             "also lists B. Botte, L'Eucologe de Sérapion est-il authentique? (1964)"}
 # Adomnán's Life of St. Columba (Reeves, 1874; the sweep, section 5).
 DOCUMENTS["church-fathers/lifesaintcolumb00adamgoog-life-of-columba"] = {
     "certainty": "genuine", "basis": "Quasten IV (Spanish), pp. 577-579"}
