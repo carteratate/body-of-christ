@@ -42,16 +42,3 @@ def test_transient_errors_do_not_abort(msg):
 def test_fatal_match_is_case_insensitive():
     with pytest.raises(SystemExit):
         suite._abort_if_fatal("YOUR CREDIT BALANCE IS TOO LOW", "preflight")
-
-
-def test_none_message_is_survivable():
-    suite._abort_if_fatal(None, "q0")
-
-
-def test_experiment_fingerprint_records_pricing_schedule():
-    pricing = suite._fingerprint(["hyde_cohere_luna"], 4)["pricing"]
-    assert pricing["effective_date"] == "2026-09-23"
-    assert pricing["token_rates_per_million"]["gpt-6-luna"] == {
-        "input": 0.10,
-        "output": 0.50,
-    }

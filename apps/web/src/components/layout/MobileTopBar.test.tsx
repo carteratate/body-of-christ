@@ -14,13 +14,6 @@ vi.mock("@/lib/analytics", () => ({ trackNavigationSelected: vi.fn() }));
 afterEach(cleanup);
 
 describe("MobileTopBar", () => {
-  it("keeps the TheoCorpus brand title on every route", () => {
-    render(<MobileTopBar isOpen={false} onOpenMenu={vi.fn()} />);
-
-    expect(screen.getByText("TheoCorpus")).toBeTruthy();
-    expect(screen.queryByText("Library")).toBeNull();
-  });
-
   it("keeps the shortcut to history scoped to the search page", () => {
     const view = render(<MobileTopBar isOpen={false} onOpenMenu={vi.fn()} />);
     expect(screen.queryByRole("link", { name: "Search history" })).toBeNull();

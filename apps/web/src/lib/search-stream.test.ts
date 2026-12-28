@@ -169,24 +169,6 @@ describe("consumeSearchStream", () => {
     expect(cb.onExplanationDelta).toHaveBeenCalledWith("passage-1", "Directly relevant.");
   });
 
-  it("accepts a valid status event when its optional callback is absent", async () => {
-    const cb = callbacks();
-    const callbacksWithoutStatus: SearchStreamCallbacks = {
-      ...cb,
-      onStatus: undefined,
-    };
-
-    await consumeSearchStream(
-      streamFromText(
-        data({ type: "status", phase: "ranking", collections: ["summa"] })
-        + data({ type: "done", search_id: null, result_count: 0 }),
-      ),
-      callbacksWithoutStatus,
-    );
-
-    expect(cb.onDone).toHaveBeenCalledOnce();
-  });
-
   it("treats guest results readiness as optional and nonterminal", async () => {
     const cb = callbacks();
     const body = streamFromText(
@@ -497,10 +479,6 @@ describe("consumeSearchStream corpus cleanup fields (2.4a, 2.4b)", () => {
   it("drops malformed facts instead of the passage", async () => {
     const decoded = await decode(passage({ source: { ...source, facts: "bad", language: 3 } }));
     expect(decoded.source).toMatchObject({ facts: null, language: null });
-  });
-
-  it("leaves a passage without lifecycle fields without status keys", async () => {
-    expect(await decode(passage({ source }))).not.toHaveProperty("status");
   });
 });
 

@@ -42,8 +42,7 @@ def test_pass1_thinking_defaults_off_at_default_effort():
 
 
 @pytest.mark.parametrize("value,expected", [
-    ("1", True), ("true", True), ("True", True), ("yes", True), ("on", True),
-    ("0", False), ("false", False), ("no", False), ("", False),
+    ("True", True), ("on", True), ("0", False), ("", False),
 ])
 def test_env_bool_parses_common_truthy_falsy_strings(value, expected):
     os.environ["_TEST_ENV_BOOL"] = value

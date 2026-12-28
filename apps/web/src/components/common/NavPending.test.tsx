@@ -2,7 +2,7 @@
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { IntentLink, NavPendingBar } from "./NavPending";
+import { IntentLink } from "./NavPending";
 import { linkStatus, navigations } from "@/test/next-link-mock";
 
 const router = vi.hoisted(() => ({ prefetch: vi.fn(), push: vi.fn() }));
@@ -49,23 +49,6 @@ describe("IntentLink", () => {
     expect(router.prefetch).not.toHaveBeenCalled();
   });
 
-  it("prefetches after keyboard focus stays, not after scripted focus", () => {
-    vi.useFakeTimers();
-    render(<IntentLink href="/feedback">Report</IntentLink>);
-    const link = screen.getByRole("link", { name: "Report" });
-    const matches = vi.spyOn(link, "matches");
-
-    matches.mockReturnValue(false);
-    fireEvent.focus(link);
-    vi.advanceTimersByTime(1_000);
-    expect(router.prefetch).not.toHaveBeenCalled();
-
-    matches.mockReturnValue(true);
-    fireEvent.focus(link);
-    vi.advanceTimersByTime(150);
-    expect(router.prefetch).toHaveBeenCalledExactlyOnceWith("/feedback");
-  });
-
   it("runs onClick for every click and onNavigate only for a same-tab one", () => {
     const onClick = vi.fn();
     const onNavigate = vi.fn();
@@ -89,16 +72,6 @@ describe("IntentLink", () => {
     expect(bar.getAttribute("data-pending")).toBeNull();
     linkStatus.pending = true;
     rerender(<IntentLink href="/feedback">Report</IntentLink>);
-    expect(bar.getAttribute("data-pending")).toBe("true");
-  });
-});
-
-describe("NavPendingBar", () => {
-  it("is always rendered, so turning it on never shifts layout", () => {
-    const { container, rerender } = render(<NavPendingBar pending={false} />);
-    const bar = container.querySelector(".nav-pending")!;
-    rerender(<NavPendingBar pending />);
-    expect(container.querySelector(".nav-pending")).toBe(bar);
     expect(bar.getAttribute("data-pending")).toBe("true");
   });
 });

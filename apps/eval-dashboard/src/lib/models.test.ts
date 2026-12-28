@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import sample from "./contract/models.json";
-import { AXES, PROBLEM, plotted, ranked, tradeoff } from "./models";
+import { plotted, ranked, tradeoff } from "./models";
 import type { ModelRow } from "./types";
 
 const row = (key: string, q: number | null, seconds: number | null, cost: number | null, more: Partial<ModelRow> = {}) =>
@@ -29,10 +29,5 @@ describe("models", () => {
     expect(tradeoff(row("a", 1, 1, 1, { beaten_by: [] }), t)).toBe("yes");
     expect(tradeoff(row("a", 1, 1, 1, { beaten_by: null }), t)).toContain("not enough");
     expect(tradeoff(row("a", 1, 1, 1, { kind: "saved", beaten_by: null }), t)).toContain("earlier");
-  });
-  it("has a value to draw for every axis, and words for every failure in the sample", () => {
-    const m = sample.models.models[0] as unknown as ModelRow;
-    for (const [k, a] of Object.entries(AXES)) if (k !== "slow") expect(typeof a.get(m), k).toBe("number");
-    for (const x of sample.models.models) for (const k of Object.keys(x.reliability.kinds)) expect(PROBLEM[k], k).toBeTruthy();
   });
 });

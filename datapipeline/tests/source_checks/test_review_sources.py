@@ -29,10 +29,6 @@ def test_review_defects_do_not_grow(failing):
     assert grown == {}
 
 
-def test_every_review_check_id_has_a_collection():
-    assert [k for k in KNOWN_REVIEW if report.check_scope(k) not in report.COLLECTIONS] == []
-
-
 @pytest.mark.parametrize("check_id", known_defect_params(KNOWN_REVIEW, KNOWN))
 def test_known_review_defect(failing, check_id):
     assert check_id not in failing, failing.get(check_id)

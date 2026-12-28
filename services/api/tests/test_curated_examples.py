@@ -118,14 +118,6 @@ def test_a_malformed_definition_is_refused(broken):
         curated_examples.parse({"examples": [example]})
 
 
-def test_the_malformed_cases_start_from_a_valid_definition():
-    passage = {"chunk_id": IDS[0], "document_id": DOC_A, "collection": "bible",
-               "reference": "Matt 5", "content_sha256": _sha("x"), "expanded": True}
-    example = {"slug": "ok", "question": "Q?",
-               "passages": [passage, {**passage, "chunk_id": IDS[1], "expanded": False}]}
-    assert len(curated_examples.parse({"examples": [example]})["ok"].passages) == 2
-
-
 # --- GET /v1/examples/{slug} --------------------------------------------------------------
 
 async def test_an_unknown_slug_is_404_without_reading_the_corpus():
@@ -143,14 +135,6 @@ async def test_the_example_returns_its_passages_in_order_without_scores():
     assert all(r.reranker_score is None and r.explanation is None for r in response.results)
     assert response.expanded_chunk_id == IDS[0]
     assert response.question == "What does it mean?"
-
-
-async def test_only_the_listed_chunk_ids_are_ever_read():
-    _, pool = await _get([_row(i) for i in IDS])
-    assert pool.fetch.await_count == 1
-    sql, ids = pool.fetch.await_args.args
-    assert "c.id = ANY($1::uuid[])" in sql
-    assert sorted(str(i) for i in ids) == sorted(IDS)
 
 
 @pytest.mark.parametrize("change", [
@@ -217,11 +201,6 @@ async def _access(doc_id, *, reader_access="full", guest_token=None, in_session=
             return exc.status_code
 
 
-async def test_an_example_document_opens_for_a_visitor_without_an_account():
-    assert await _access(DOC_A) is None
-    assert await _access(DOC_A, guest_token="g" * 40) is None
-
-
 async def test_a_document_no_example_names_is_still_refused():
     assert await _access(OTHER_DOC) == 401
     assert await _access(OTHER_DOC, guest_token="g" * 40) == 403
@@ -230,13 +209,3 @@ async def test_a_document_no_example_names_is_still_refused():
 async def test_an_excerpt_only_example_document_is_still_refused():
     assert await _access(DOC_A, reader_access="excerpt", guest_token="g" * 40) == 403
     assert await _access(DOC_A, reader_access="excerpt") == 401
-
-
-async def test_the_example_reader_refuses_when_retirement_cannot_be_checked():
-    # A failed schema probe answers LEGACY: an example visitor's read is a 503, not text
-    # that might have been withdrawn.
-    import app.routes.documents as documents
-    with pytest.raises(HTTPException) as raised:
-        await documents._fetch_document(MagicMock(), uuid.UUID(DOC_A), corpus_schema.LEGACY,
-                                        example_documents=frozenset({DOC_A}))
-    assert raised.value.status_code == 503

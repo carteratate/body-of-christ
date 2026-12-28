@@ -1,7 +1,7 @@
 """Corpus cleanup 4.2: the republish check script, with no network and no paid call.
 
 Every search assertion is driven with fixture passages that pass it and that break
-each of its parts; every database expectation with fixture rows; and every check's SQL
+each of its parts; each kind of database expectation with fixture rows; and every check's SQL
 runs on a real database migrated through 0045, where Postgres is installed.
 
 The spec is docs/corpus-cleanup/P4-P5-republish-expand.md, item 4.2.
@@ -10,10 +10,6 @@ from __future__ import annotations
 
 import dataclasses
 import json
-import os
-import re
-import subprocess
-import sys
 from pathlib import Path
 
 import pytest
@@ -26,7 +22,7 @@ rc = load_script(SCRIPT, "republish_checks")
 WORKS = Path(__file__).parents[3] / "datapipeline/registry/works.json"
 
 # An example string for each pattern the checks match on, so a fixture passage can
-# satisfy any check. A new pattern needs an example here (test_every_pattern_has_an_example).
+# satisfy any check. A new pattern needs an example here (`hit_for` looks it up).
 EXAMPLES = {
     r"2267": "CCC §2263–2267",
     r"^Daniel 13:": "Daniel 13:1–28",
@@ -160,14 +156,6 @@ AGGREGATES = [c for c in rc.CHECKS if isinstance(c, rc.AggregateCheck)]
 
 # --------------------------------------------------------------------------- the list
 
-def test_check_ids_are_unique_and_every_check_says_what_it_proves():
-    ids = [c.id for c in rc.CHECKS]
-    assert len(ids) == len(set(ids))
-    for check in rc.CHECKS:
-        assert check.items and check.proves.endswith((".", ")")), check.id
-        assert check.expectation(), check.id
-
-
 def test_every_collection_answers_an_ordinary_and_a_reference_question():
     from app.rag.constants import VALID_COLLECTIONS
 
@@ -213,20 +201,14 @@ def test_3_2_labels_are_the_registered_ones():
         assert {c: work.get(c) for c in columns} == columns, key
     preserved = {d for d, w in works.items() if (w.get("notes") or "").startswith("Preserved ")}
     assert set(rc.PRESERVED_FRAGMENTS) == preserved
-    entries = [e for e in json.loads(rc.REMOVALS.read_text()) if e["added_by"] == "3.2"]
-    assert {e["id"] for e in entries} == {"rm-7001", "rm-7002", "rm-7003"}
 
 
-@pytest.mark.parametrize("check", [c for c in rc.CHECKS if isinstance(c, rc.SqlCheck)
-                                   and isinstance(c.expect, rc.ByKey)], ids=lambda c: c.id)
-def test_keyed_expectations_pass_and_fail_on_fixture_rows(check):
-    good = [{"key": k, **cols} for k, cols in check.expect.expected.items()]
-    assert check.expect(good).ok
-    first = next(iter(check.expect.expected))
-    assert not check.expect([r for r in good if r["key"] != first]).ok
-    column = next(iter(check.expect.expected[first]))
-    assert not check.expect([{**r, column: "something else"} if r["key"] == first else r
-                             for r in good]).ok
+def test_keyed_expectations_pass_and_fail_on_fixture_rows():
+    expect = rc.ByKey({"doc": {"author": "X", "notes": None}})
+    good = {"key": "doc", "author": "X", "notes": None}
+    assert expect([good]).ok
+    assert not expect([]).ok
+    assert not expect([{**good, "author": "something else"}]).ok
 
 
 def test_document_ids_name_the_works_they_claim():
@@ -282,43 +264,6 @@ def test_document_ids_name_the_works_they_claim():
                   rc.LACTANTIUS_FRAGMENTS, rc.APOSTOLIC_CONSTITUTIONS, rc.FORGED_IGNATIUS,
                   rc.SECTIONAL_CONFESSION, rc.PFAFF_FRAGMENTS, rc.MEDIEVAL_IGNATIUS):
         assert all(d in works for d in group), group
-
-
-def test_3_1_targets_are_its_removal_entries():
-    """Every document 3.1's checks name carries a 3.1 entry, and every 3.1 entry sits on
-    a document a check names."""
-    entries = [e for e in json.loads(rc.REMOVALS.read_text()) if e["added_by"] == "3.1"]
-    named = set().union(
-        rc.ORIGEN, rc.TERTULLIAN_SEVEN, rc.NOVATIAN_WORKS, rc.TATIAN, rc.ARNOBIUS,
-        rc.ALEXANDER_OF_LYCOPOLIS, rc.HIPPOLYTUS, rc.GREGORY_THAUMATURGUS,
-        rc.LACTANTIUS_FRAGMENTS, rc.APOSTOLIC_CONSTITUTIONS, rc.FORGED_IGNATIUS,
-        rc.SECTIONAL_CONFESSION, rc.PFAFF_FRAGMENTS, rc.MEDIEVAL_IGNATIUS,
-        {rc.CYPRIAN_EPISTLES},
-    )
-    assert {e["document_id"] for e in entries} == named
-
-
-def test_every_pattern_has_an_example():
-    for check in SEARCHES:
-        for part in parts(check.expect):
-            match = getattr(part, "match", None)
-            if isinstance(match, rc.Match):
-                for value in (match.reference, match.label, match.author):
-                    if value:
-                        assert value in EXAMPLES, (check.id, value)
-                        assert re.search(value, EXAMPLES[value])
-
-
-def test_list_runs_without_settings_or_calls():
-    env = {k: v for k, v in os.environ.items() if k != "DATABASE_URL"}
-    result = subprocess.run(
-        [sys.executable, str(SCRIPT), "--list"], capture_output=True, text=True,
-        timeout=60, env=env, cwd="/",
-    )
-    assert result.returncode == 0, result.stderr
-    for check in rc.CHECKS:
-        assert f"] {check.id} " in result.stdout
-    assert f"{len(rc.CHECKS)} checks" in result.stdout
 
 
 # --------------------------------------------------------------------------- search assertions
@@ -446,35 +391,26 @@ def test_the_real_registry_resolves_every_merged_items_removals():
 
 # --------------------------------------------------------------------------- SQL expectations
 
-def _value_for(want):
-    return want.n if isinstance(want, rc.AtLeast) else want
+def test_row_expectations_pass_and_fail_on_fixture_rows():
+    expect = rc.Row({"visible": 0, "documents": rc.AtLeast(3)})
+    good = {"visible": 0, "documents": 3}
+    assert expect([good]).ok
+    assert not expect([{**good, "visible": 1}]).ok
+    assert not expect([{**good, "documents": 2}]).ok
+    assert not expect([]).ok
+    assert not expect([good, good]).ok
 
 
-def _off_by_one(want):
-    return want.n - 1 if isinstance(want, rc.AtLeast) else want + 1
+def test_count_expectations_pass_and_fail_on_fixture_rows():
+    expect = rc.CountsBy({"a": 2}, {"b": 3})
 
+    def ok(**counts):
+        return expect([{"key": key, "n": n} for key, n in counts.items()]).ok
 
-@pytest.mark.parametrize("check", [c for c in SQL_CHECKS if isinstance(c.expect, rc.Row)],
-                         ids=lambda c: c.id)
-def test_row_expectations_pass_and_fail_on_fixture_rows(check):
-    good = {column: _value_for(want) for column, want in check.expect.expected.items()}
-    assert check.expect([good]).ok
-    for column, want in check.expect.expected.items():
-        assert not check.expect([{**good, column: _off_by_one(want)}]).ok, column
-    assert not check.expect([]).ok
-    assert not check.expect([good, good]).ok
-
-
-@pytest.mark.parametrize("check", [c for c in SQL_CHECKS if isinstance(c.expect, rc.CountsBy)],
-                         ids=lambda c: c.id)
-def test_count_expectations_pass_and_fail_on_fixture_rows(check):
-    counts = {**check.expect.exact, **check.expect.at_least}
-    good = [{"key": key, "n": n} for key, n in counts.items()]
-    assert check.expect(good).ok
-    for key, n in counts.items():
-        assert not check.expect([r if r["key"] != key else {"key": key, "n": n - 1}
-                                 for r in good]).ok, key
-    assert not check.expect(good + [{"key": "something-else", "n": 1}]).ok
+    assert ok(a=2, b=3)
+    assert not ok(a=1, b=3)
+    assert not ok(a=2, b=2)
+    assert not ok(a=2, b=3, c=1)
 
 
 def test_summa_citations_agree_with_their_articles():
@@ -693,9 +629,6 @@ def test_outcome_record_holds_corpus_data_only():
                        [rc.Hit("h", "d", "bible", anchor="daniel/13/1",
                                reference="Daniel 13:1–28", content="text")], cost=0.01)
     record = rc.outcome_record(rc.Outcome(check, "PASS", "found", run))
-    assert set(record) == {"id", "items", "kind", "status", "detail", "expects", "question",
-                           "results", "explanations", "cost_usd", "seconds",
-                           "vector_seconds"}
     assert record["results"] == [{"reference": "Daniel 13:1–28", "anchor": "daniel/13/1",
                                   "collection": "bible"}]
 

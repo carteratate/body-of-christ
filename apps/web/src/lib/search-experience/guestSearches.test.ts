@@ -191,13 +191,6 @@ describe("guest searches kept in this browser", () => {
     expect(keptKeys()).toEqual([`${PREFIX}new-run`]);
   });
 
-  it("finds a search by its key, showing an explanation that never arrived as absent", () => {
-    saveGuestSearch(search("a", "doc-a"));
-    expect(readGuestSearch()?.passages[0].explanation).toBeNull();
-    expect(findGuestSearch("a")?.passages[0].explanation).toBe("");  // not as still streaming
-    expect(findGuestSearch("missing")).toBeNull();
-  });
-
   function guestRuntime() {
     const runs: SearchTransportCallbacks[] = [];
     const runtime = createSearchExperience({
@@ -229,19 +222,6 @@ describe("guest searches kept in this browser", () => {
     };
     return { runtime, showResults };
   }
-
-  it("keeps a search left for a new one while its explanations were still arriving", () => {
-    const { runtime, showResults } = guestRuntime();
-    const first = showResults("first", ["f1"]);
-    first.onExplanationDelta("f1", "Partial");
-    showResults("second", ["s1"]);
-
-    expect(runtime.read()).toMatchObject({ request: { query: "second" } });
-    const summaries = guestSearchSummaries();
-    expect(summaries.map((s) => s.query)).toEqual(["first", "second"]);
-    expect(findGuestSearch(summaries[0].key)!.passages.map((p) => p.explanation)).toEqual(["Partial"]);
-    expect([...guestSearchDocumentIds()].sort()).toEqual(["doc-f1", "doc-s1"]);
-  });
 
   it("keeps one entry per search when it completes after its results were shown", () => {
     const { showResults } = guestRuntime();

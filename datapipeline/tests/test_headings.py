@@ -144,6 +144,11 @@ def _h(at, end, level=3, **flags):
     ("One\n\nThree\n\n" + BODY, [_h(0, 3, level=1), _h(5, 10, level=3)], "skips a level"),
     ("Article 1\n\n" + BODY, [_h(0, 9, level=1, pairs_next=True)], "pairs_next"),
     ("Title\n\n" + BODY, "nope", "not a list"),
+    # True == 1 in Python, so a loose check would let these through.
+    ("Title\n\n" + BODY, [_h(0, 5, level=True)], "a heading's level"),
+    ("Title\n\n" + BODY, [_h(0, 5, level=2.0)], "a heading's level"),
+    ("Title\n\n" + BODY, [_h(0, 5, level=2, pairs_next="yes")], "are booleans"),
+    ("Title\n\n" + BODY, [_h(0, 5, level=1, chapter_title=1)], "are booleans"),
 ])
 def test_problems_names_each_broken_rule(content, marks, expected):
     found = headings.problems(content, marks)
@@ -267,24 +272,30 @@ def test_hold_headings_moves_a_heading_a_splitter_cut_inside():
     assert headings.split_marks(content.text, held, content.marks)[1][0]["at"] == 0
 
 
-@pytest.mark.parametrize("entry", [
-    {"level": True}, {"level": 2.0}, {"level": 2, "pairs_next": "yes"},
-    {"level": 1, "chapter_title": 1},
-])
-def test_problems_refuses_non_integer_levels_and_non_boolean_flags(entry):
-    content = "Title\n\n" + BODY
-    assert headings.problems(content, [{"at": 0, "end": 5, "role": "heading", **entry}])
-
-
 def test_h7_blocks_a_piece_that_holds_only_an_unmarked_title(opted_in):
     assert _rules(_doc(_passage("Chapter 2.—On the Difference in the Health of Twins."))) \
         == ["H7_unmarked_heading"]
 
 
-def test_h8_strips_only_a_division_prefix():
-    assert headings.repeats_label("CHAPTER ONE: WHAT IS HAPPENING", "What is happening")
-    assert headings.repeats_label("Article 1 THE REVELATION OF GOD", "The Revelation of God")
-    assert not headings.repeats_label("Introduction", "A Historical Introduction")
+_BREADCRUMB = "Part Three, Section Two, Chapter Two, Article 5, The Fifth Commandment"
+
+
+@pytest.mark.parametrize("heading, label, same", [
+    # Only a division prefix is dropped.
+    ("CHAPTER ONE: WHAT IS HAPPENING", "What is happening", True),
+    ("Article 1 THE REVELATION OF GOD", "The Revelation of God", True),
+    ("Introduction", "A Historical Introduction", False),
+    # Two numbers never repeat each other.
+    ("Article 1 The Church", "Article 2 The Church", False),
+    # A bare section number may be dropped, but not a word.
+    ("Christian Education", "2. Christian Education", True),
+    ("Society", "Civil Society", False),
+    # A pair matches the last division of a breadcrumb label.
+    ("Article 5 The Fifth Commandment", _BREADCRUMB, True),
+    ("Article 4 The Fifth Commandment", _BREADCRUMB, False),
+])
+def test_repeats_label(heading, label, same):
+    assert headings.repeats_label(heading, label) is same
 
 
 def test_hold_headings_reads_a_cut_that_keeps_its_whitespace():
@@ -296,21 +307,11 @@ def test_hold_headings_reads_a_cut_that_keeps_its_whitespace():
         == [BODY + "\n\n", BODY]
 
 
-def test_two_numbers_never_repeat_each_other():
-    assert not headings.repeats_label("Article 1 The Church", "Article 2 The Church")
-
-
 def test_a_sentence_opening_with_a_division_is_not_a_title():
     assert not headings.looks_like_division(
         "Article 1 of the Constitution sets out the rights of the faithful in detail.")
     assert not headings.looks_like_division("Article 1 of the Constitution sets out…")
     assert headings.looks_like_division("CHAPTER ONE: WHAT IS HAPPENING TO OUR COMMON HOME")
-
-
-def test_a_pair_matches_the_last_division_of_a_breadcrumb_label():
-    label = "Part Three, Section Two, Chapter Two, Article 5, The Fifth Commandment"
-    assert headings.repeats_label("Article 5 The Fifth Commandment", label)
-    assert not headings.repeats_label("Article 4 The Fifth Commandment", label)
 
 
 def test_a_pairs_title_cannot_open_another_pair():
@@ -331,8 +332,3 @@ def test_a_document_can_opt_in_before_its_collection(monkeypatch):
     other = Document(id="doc-2", collection="medieval", title="Another",
                      passages=[_passage(content)])
     assert _rules(other) == []
-
-
-def test_a_bare_section_number_may_be_dropped_but_not_a_word():
-    assert headings.repeats_label("Christian Education", "2. Christian Education")
-    assert not headings.repeats_label("Society", "Civil Society")

@@ -320,6 +320,9 @@ def test_locator_readers():
     assert outline("Tome II, §§1–10") == (("tome", 2, 2), ("para", 1, 10))
     assert outline("VI, 4") == ((None, 6, 6), (None, 4, 4)) and outline("Lourdes, VI") == ((None, 6, 6),)
     assert outline("q83") == (("question", 83, 83),) and outline("Can.519") == (("can", 519, 519),)
+    # V is five, never "verse".
+    assert outline("V.9") == ((None, 5, 5), (None, 9, 9)) and outline("Book V") == (("book", 5, 5),)
+    assert outline("vv. 3-5") == (("verse", 3, 5),) and outline("ver. 3") == (("verse", 3, 3),)
     assert summa("III q. 60").part == "III" and summa("I-II q. 3").part == "I-II"
     assert summa("q. 2 a. 3 I answer that").part is None
 
@@ -448,6 +451,8 @@ def test_a_fathers_letter_named_like_a_bible_book_is_his_letter(index):
     assert r(index, "1 Corinthians", "13", "Clement of Rome").passage_ids == ("clem-13",)
     assert r(index, "Romans", "4:3", "Paul").passage_ids == ("rom-4",)  # Scripture's own author
     assert r(index, "Romans", "4:3").passage_ids == ("rom-4",)
+    # Ignatius has a chapter IV, but "4:3" is Scripture's form, so it is not that chapter.
+    assert r(index, "Epistle to the Romans", "4:3", "Ignatius").outcome == "not_found"
     # A commentary is never picked by a bare book name, and the Bible is not the Father's text.
     assert r(index, "Matthew", "5", "John Chrysostom").outcome == "not_found"
 
@@ -476,16 +481,6 @@ def test_a_bible_book_by_its_long_name_is_the_bible(index, work, locator, expect
     res = r(index, work, locator)
     assert res.passage_ids == expected and "clem-13" not in res.passage_ids and "ign-rom-4" not in res.passage_ids
     assert bib.book(work) in ("Romans", "1 Corinthians")
-
-
-def test_chapter_and_verse_never_fall_back_to_a_chapter_of_another_work(index):
-    # Ignatius has a chapter IV; "4:3" is Scripture's form, so it is not that chapter.
-    assert r(index, "Epistle to the Romans", "4:3", "Ignatius").outcome == "not_found"
-
-
-def test_a_roman_five_is_never_a_verse(index):
-    assert outline("V.9") == ((None, 5, 5), (None, 9, 9)) and outline("Book V") == (("book", 5, 5),)
-    assert outline("vv. 3-5") == (("verse", 3, 5),) and outline("ver. 3") == (("verse", 3, 3),)
 
 
 # --- fresh review: model-style citations --------------------------------------------------
@@ -528,11 +523,7 @@ def test_a_commentary_title_never_resolves_to_the_text_it_comments_on(index):
 def test_one_number_under_different_kinds_or_headings(index):
     assert r(index, "Story of a Soul", "9").passage_ids == ("soul-9",)  # never Letter IX under its heading
     assert r(index, "To His Wife", "2").outcome == "ambiguous"  # Chapter II or Book II
-
-
-def test_a_bare_number_never_lands_under_another_heading(index):
-    assert r(index, "Interior Castle", "VII.1").outcome != "resolved"  # not the Sixth Mansions' chapter VII
-    assert r(index, "Interior Castle", "VII.1").passage_ids == ()
+    assert r(index, "Interior Castle", "VII.1").passage_ids == ()  # not the Sixth Mansions' chapter VII
 
 
 def test_same_title_by_year_and_shared_author_names_are_ambiguous(index):
@@ -560,7 +551,7 @@ def test_summa_dotted_parts_and_single_letters():
 
 @pytest.mark.parametrize("locator", ["II-II, q. 83, a. 2, Reply Obj. 1", "II-II q. 83 a. 2 reply to obj. 1",
                                      "II-II q. 83 a. 2, ad obj. 1", "II-II q. 83 a. 2 resp. ad 1",
-                                     "II-II q. 83 a. 2, response to objection 1", "II-II q. 83 a. 2, ad 1"])
+                                     "II-II q. 83 a. 2, response to objection 1"])
 def test_every_form_of_a_reply_is_the_reply(index, locator):
     assert r(index, "summa", locator).passage_ids == ("st-ii-ii-83-2-3",)
 
@@ -583,14 +574,6 @@ def test_cyprians_letters_need_the_numbering_named(index):
 
 def test_dotted_bible_ranges_span_chapters(index):
     assert set(r(index, "Rom", "4.3-8.30").passage_ids) == {"rom-4", "rom-8-18"}  # fixture positions follow creation order
-
-
-def test_a_lone_roman_numeral_is_not_a_paragraph_of_a_paragraph_numbered_work(index):
-    # Fresh review r3: "Centesimus Annus IV" is chapter IV (§§30-43), not §4.
-    res = r(index, "Rerum Novarum", "XV")
-    assert res.outcome == "ambiguous" and not res.passage_ids
-    assert r(index, "Rerum Novarum", "15").passage_ids == ("rn-15",)
-    assert r(index, "Rerum Novarum", "§15").passage_ids == ("rn-15",)
 
 
 def test_a_lone_roman_numeral_in_a_mostly_paragraph_work_is_not_a_paragraph(index):

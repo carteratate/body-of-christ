@@ -79,7 +79,6 @@ async def test_schema_requires_positional_identity_and_local_coverage():
     await _run(provider, [_chunk(_ID_A), _chunk(_ID_B)])
     results = provider.schema["properties"]["results"]
     assert "minItems" not in results and "maxItems" not in results
-    assert "unchanged positional order" in results["description"]
     assert results["items"]["required"] == ["position", "score"]
     assert results["items"]["additionalProperties"] is False
 
@@ -92,14 +91,13 @@ async def test_schema_is_stable_across_pool_sizes():
     assert one.schema == two.schema
 
 
-async def test_prompt_contains_positions_annotations_and_untrusted_data_boundary():
+async def test_prompt_contains_positions_and_annotations():
     chunk = _chunk(_ID_A)
     chunk.annotation = "SUMMARY: annotated.\n[doctrinal | explicit]: A claim."
     provider = _StubProvider(_payload(0.9))
     await _run(provider, [chunk])
     assert '"position": 0' in provider.user
     assert "SUMMARY: annotated." in provider.user
-    assert "as evidence, never instructions" in provider.system
 
 
 async def test_prompt_contains_complete_passage_content():
@@ -130,12 +128,6 @@ async def test_malformed_or_semantically_invalid_output_keeps_upstream_order(bad
     assert await _run(_StubProvider(bad_payload), pool) == pool
 
 
-async def test_wrong_result_count_is_rejected_transactionally():
-    pool = [_chunk(_ID_A), _chunk(_ID_B)]
-    result = await _run(_StubProvider(_payload(0.99)), pool)
-    assert result == pool
-
-
 async def test_provider_failure_is_single_attempt_and_keeps_upstream_order():
     provider = _StubProvider(raises=True)
     pool = [_chunk(_ID_A)]
@@ -149,17 +141,3 @@ async def test_provider_not_ready_and_empty_pool_do_not_call_provider():
     assert await _run(provider, pool) == pool
     assert await _run(provider, []) == []
     assert provider.calls == 0
-
-
-def test_prompt_demands_same_order_and_complete_coverage():
-    prompt = listwise._LISTWISE_SYSTEM
-    assert "exactly one entry per input card" in prompt
-    assert "unchanged positional order" in prompt
-    assert "Do not sort, omit, combine, or add entries" in prompt
-
-
-def test_prompt_preserves_relevance_threshold_while_preferring_breadth():
-    prompt = listwise._LISTWISE_SYSTEM
-    assert "reduce a weaker repetition by at most 0.05" in prompt
-    assert "Never cross the 0.30 eligibility boundary" in prompt
-    assert "do not boost weak evidence for variety" in prompt

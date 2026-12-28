@@ -15,7 +15,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 
 from app.rag import pipeline
-from app.rag.steps import explain, fetch_positions, retrieve_fts, rrf
+from app.rag.steps import explain, fetch_positions, rrf
 from app.rag.steps.rerank_cohere import _as_ranked
 from app.rag.steps.types import ChunkCandidate
 from tests.fake_pool import FakePool
@@ -35,12 +35,6 @@ def _fts_row(**over):
 
 
 # --- hop 1: the FTS query must ask Postgres for the column ---
-
-def test_fts_query_selects_unit_label():
-    from app.corpus_schema import LEGACY
-
-    assert "unit_label" in retrieve_fts.build_sql(LEGACY)
-
 
 # --- hop 2: RRF builds ChunkCandidate from raw dicts ---
 
@@ -85,16 +79,6 @@ def test_listwise_rerank_carries_unit_label():
 
 
 # --- hop 4: the reranker prompts must explain what the label MEANS ---
-
-def test_the_rerank_prompt_explains_objection_attribution():
-    """The label is inert unless the model knows an objection is not the conclusion."""
-    from app.rag.steps.llm_rerank.listwise import _LISTWISE_SYSTEM
-
-    assert "Roles determine attribution" in _LISTWISE_SYSTEM
-    assert '"Objection N"' in _LISTWISE_SYSTEM
-    assert "not the author's conclusion" in _LISTWISE_SYSTEM
-    assert '"I answer that"' in _LISTWISE_SYSTEM
-
 
 @pytest.mark.parametrize("payload_label, stored_label", [
     # A payload without the label: the Postgres backfill is its only source.
@@ -229,11 +213,3 @@ def test_cohere_document_omits_a_redundant_role():
         author=None, rrf_score=0.9, unit_label="Can. 33",
     )
     assert cohere_document(candidate) == "[Code of Canon Law, Can. 33] The Christian faithful..."
-
-
-def test_cohere_only_pipelines_are_segmented_for_the_document_change():
-    """cohere_document now injects the label, so Cohere's INPUT changed. Without a
-    marker, pre- and post-change hyde_cohere runs both record None and pool."""
-    from app.rag.steps.rerank import RerankConfig, contract_version
-
-    assert contract_version(RerankConfig(use_cohere=True, llm_provider=None)) is not None

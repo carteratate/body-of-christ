@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import pytest
 
-from card_notes import card_translator
 from ingest import gregory_moralia as gm
 
 
@@ -99,9 +98,3 @@ def test_a_passage_carries_the_pages_of_its_own_paragraphs():
     out = gm.sections(_text(*_volume()))
     assert out[0][3] == ["2", "3"]          # one page per paragraph, not per section
     assert len(out[2][3]) == len(out[2][2])
-
-
-def test_the_card_names_a_translation_credited_to_its_series():
-    # The Library of the Fathers names no translator of the Morals.
-    credit = "Translated in the Library of the Fathers (Oxford, 1844–1850)"
-    assert card_translator(credit, None) == credit

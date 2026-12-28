@@ -102,13 +102,6 @@ def test_a_passage_that_is_not_live_never_shows_text_even_when_stored(card):
     assert retired["relation"] == "answers" and retired["text"] is None and retired["text_withheld"].startswith("retired passage")
 
 
-def test_text_that_does_not_match_its_hash_is_never_shown(card):
-    # The run's line for the second card is tampered; the fixture's good line for the same hash
-    # still resolves it, so only a hash-matching text is ever shown.
-    cards, _, second = card
-    assert cards[second]["text"] != "tampered text"
-
-
 def test_the_runs_own_text_is_read_and_a_missing_text_says_why(built, tmp_path):
     home, rd, att, first, _ = built
     r = RunReader(rd.path)

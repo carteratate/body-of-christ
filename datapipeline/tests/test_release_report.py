@@ -177,13 +177,6 @@ def test_missing_registry_files_count_as_empty(tmp_path):
     assert registry.enforce_redirects and registry.supersedes == {"old-doc": "new-doc"}
 
 
-def test_release_check_ids_have_their_own_scope():
-    assert checks_report.check_scope("release.stability:summa/abc") == "summa"
-    assert checks_report.check_scope("release.removed:canon-law/abc") == "canon-law"
-    # 0.1a judges only the prefixes it computes.
-    assert not "release.removed:summa/x".startswith(checks_report.REPORT_PREFIXES)
-
-
 def test_report_lists_contents_trees_with_unreached_chapters_and_errors(tmp_path, no_known):
     snapshot, index, new = scenario(tmp_path)
     [document] = new["councils"]

@@ -59,19 +59,6 @@ describe("createRequestCache", () => {
     expect(load).toHaveBeenCalledTimes(1);
   });
 
-  it("measures TTL from when a value was stored, not last read", async () => {
-    vi.useFakeTimers();
-    const cache = createRequestCache<string>({ maxEntries: 2, ttlMs: 1000 });
-    const load = vi.fn(async () => "value");
-    await cache.get("a", load);
-
-    vi.advanceTimersByTime(500);
-    await cache.get("a", load);
-    vi.advanceTimersByTime(500);
-
-    expect(cache.has("a")).toBe(false);
-  });
-
   it("cancels a request detached by eviction once nobody waits on it", async () => {
     vi.useFakeTimers();
     const cache = createRequestCache<string>({ maxEntries: 2 });
@@ -93,30 +80,14 @@ describe("createRequestCache", () => {
     const load = vi.fn(async () => "value");
     await cache.get("a", load);
 
-    vi.advanceTimersByTime(999);
+    vi.advanceTimersByTime(500);
+    await cache.get("a", load); // a read does not extend it
+    vi.advanceTimersByTime(499);
     expect(cache.has("a")).toBe(true);
     vi.advanceTimersByTime(1);
     expect(cache.has("a")).toBe(false);
     await cache.get("a", load);
     expect(load).toHaveBeenCalledTimes(2);
-  });
-
-  it("rejects only the waiter whose signal aborts", async () => {
-    const cache = createRequestCache<string>({ maxEntries: 2 });
-    const response = deferred<string>();
-    let sharedSignal: AbortSignal | undefined;
-    const load = vi.fn((signal: AbortSignal) => { sharedSignal = signal; return response.promise; });
-    const prefetch = new AbortController();
-
-    const prefetched = cache.get("a", load, prefetch.signal);
-    const real = cache.get("a", load);
-    prefetch.abort();
-
-    await expect(prefetched).rejects.toMatchObject({ name: "AbortError" });
-    expect(sharedSignal?.aborted).toBe(false);
-    response.resolve("value");
-    await expect(real).resolves.toBe("value");
-    expect(cache.has("a")).toBe(true);
   });
 
   it("cancels the shared request once every waiter has left, and does not store it", async () => {

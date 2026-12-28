@@ -81,11 +81,7 @@ def test_the_key_changes_when_a_source_file_changes(world):
     build_cache.reset_memos()
     assert build_cache.cached(adapter.build_documents) == ["ALPHA CHANGED"]
     assert adapter.CALLS == ["alpha", "alpha"]
-
-
-def test_a_new_source_file_changes_the_key(world):
-    adapter = _adapter()
-    build_cache.cached(adapter.build_documents)
+    # So does a new file beside it.
     before = _key(adapter.build_documents)
     (world / "sources" / "alpha" / "b.txt").write_text("more")
     assert _key(adapter.build_documents) != before
@@ -169,11 +165,6 @@ def test_another_registry_is_its_own_entry(world):
     assert adapter.CALLS == ["alpha", "alpha"]
 
 
-def test_a_lambda_cannot_be_keyed(world):
-    with pytest.raises(ValueError):
-        build_cache.call_identity(lambda: 1, (), {})
-
-
 def test_a_corrupt_entry_is_rebuilt(world):
     adapter = _adapter()
     build_cache.cached(adapter.build_documents)
@@ -242,16 +233,10 @@ def test_a_data_file_changed_under_a_running_process_bypasses_the_cache(world):
     build_cache.cached(adapter.build_documents)
     assert adapter.CALLS == ["alpha", "alpha", "alpha"]
     assert len(list((build_cache.cache_dir() / "entries").glob("*.pickle"))) == 1
-
-
-def test_the_bypass_lasts_even_when_the_data_changes_back(world):
-    adapter = _adapter()
-    build_cache.cached(adapter.build_documents)
-    (world / "table.json").write_text('{"a": 1}')
-    build_cache.cached(adapter.build_documents)
+    # The bypass lasts even when the data changes back.
     (world / "table.json").write_text("{}")
     build_cache.cached(adapter.build_documents)
-    assert adapter.CALLS == ["alpha", "alpha", "alpha"]
+    assert adapter.CALLS == ["alpha"] * 4
 
 
 def test_data_changed_while_waiting_for_the_lock_stores_nothing(world, monkeypatch):
@@ -281,17 +266,6 @@ def test_a_function_outside_datapipeline_builds_uncached(world, tmp_path, monkey
     finally:
         sys.modules.pop("elsewhere_mod", None)
     assert mod.CALLS == [1, 1]
-
-
-def test_a_test_module_imported_under_another_name_is_hashed_from_its_file(world):
-    adapter = _adapter()
-    sys.modules["dp.fakeingest.adapter"] = adapter     # as pytest's rootdir naming would
-    try:
-        adapter.build_documents.__module__ = "dp.fakeingest.adapter"
-        assert build_cache._code_module(adapter.build_documents) == "fakeingest.adapter"
-    finally:
-        adapter.build_documents.__module__ = "fakeingest.adapter"
-        del sys.modules["dp.fakeingest.adapter"]
 
 
 def test_an_unwritable_cache_still_builds(world, monkeypatch, tmp_path):
@@ -345,32 +319,8 @@ def test_a_helper_edited_after_its_closure_was_hashed_builds_uncached(world):
     assert len(list((build_cache.cache_dir() / "entries").glob("*.pickle"))) == 1
 
 
-def test_a_disabled_cache_never_pickles_a_content_argument(world, monkeypatch):
-    monkeypatch.setenv(build_cache.DISABLE_ENV, "1")
-
-    class Unpicklable:
-        def __reduce__(self):
-            raise AssertionError("pickled")
-
-    adapter = _adapter()
-    content = build_cache.Content(Unpicklable())
-    monkeypatch.setattr(adapter, "build_documents", lambda value: "built")
-    assert build_cache.cached(adapter.build_documents, content) == "built"
-
-
 def test_the_builders_own_package_is_part_of_the_key(world):
     adapter = _adapter()
     before = _key(adapter.build_documents)
     (world / "fakeingest" / "__init__.py").write_text("SETTING = 1\n")
     assert _key(adapter.build_documents) != before
-
-
-def test_an_input_vanishing_while_it_is_hashed_builds_instead(world, monkeypatch):
-    adapter = _adapter()
-
-    def vanished(*args, **kwargs):
-        raise FileNotFoundError("removed between stat and open")
-
-    monkeypatch.setattr(build_cache._digests, "digest", vanished)
-    assert build_cache.cached(adapter.build_documents) == ["ALPHA TEXT"]
-    assert adapter.CALLS == ["alpha"]

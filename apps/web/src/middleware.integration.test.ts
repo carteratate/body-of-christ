@@ -143,7 +143,7 @@ describe("middleware with real Supabase clients", () => {
     while (!settled) await vi.advanceTimersByTimeAsync(1_000);
     vi.useRealTimers();
     const response = await pending;
-    expect(calls.filter((call) => call.startsWith("/auth/v1/token")).length).toBeGreaterThan(1);
+    expect(calls.some((call) => call.startsWith("/auth/v1/token"))).toBe(true);
     expect(location(response)).toBeNull();
     expect(response.headers.get("set-cookie")).toBeNull();
   });

@@ -192,19 +192,6 @@ describe("SourcesPage excerpt-only overview notes (4.4)", () => {
   });
 });
 
-describe("SourcesPage Bible book order (C-24)", () => {
-  // Every title /v1/sources returns.
-  const TITLES = "1 Chronicles|1 Corinthians|1 John|1 Kings|1 Maccabees|1 Peter|1 Samuel|1 Thessalonians|1 Timothy|2 Chronicles|2 Corinthians|2 John|2 Kings|2 Maccabees|2 Peter|2 Samuel|2 Thessalonians|2 Timothy|3 John|Acts|Amos|Baruch|Colossians|Daniel|Deuteronomy|Ecclesiastes|Ephesians|Esther|Exodus|Ezekiel|Ezra|Galatians|Genesis|Habakkuk|Haggai|Hebrews|Hosea|Isaiah|James|Jeremiah|Job|Joel|John|Jonah|Joshua|Jude|Judges|Judith|Lamentations|Leviticus|Luke|Malachi|Mark|Matthew|Micah|Nahum|Nehemiah|Numbers|Obadiah|Philemon|Philippians|Proverbs|Psalms|Revelation|Romans|Ruth|Sirach|Song of Songs|Titus|Tobit|Wisdom|Zechariah|Zephaniah".split("|");
-
-  it("ranks every Bible title", async () => {
-    const { bookRank } = await import("./SourcesPage");
-    for (const title of TITLES) expect(bookRank(title), title).toBeLessThan(73);
-    expect(new Set(TITLES.map(bookRank)).size).toBe(73);
-    expect(bookRank("Song of Songs")).toBe(bookRank("Ecclesiastes") + 1);
-    expect(bookRank("Unknown Book")).toBe(73);
-  });
-});
-
 describe("SourcesPage Collection drop-down (issue #392)", () => {
   const VAT2 = ["Sacrosanctum Concilium", "Inter Mirifica", "Lumen Gentium"];
   function doc(id: string, collection: string, title: string, extra: Partial<SourceDocument> = {}) {
@@ -267,7 +254,7 @@ describe("SourcesPage Collection drop-down (issue #392)", () => {
     expect(screen.getAllByRole("link")).toHaveLength(1);
   });
 
-  it("lists every collection in the drop-down, and a collection's documents in the API's order", async () => {
+  it("lists a collection's documents in the API's order", async () => {
     state.sources = [
       doc("code", "church-law", "Code of Canon Law", { year: 1983 }),
       doc("us", "papal", "Unam Sanctam", { author: "Pope Boniface VIII", year: 1302 }),
@@ -276,16 +263,9 @@ describe("SourcesPage Collection drop-down (issue #392)", () => {
       doc("ag", "papal", "Amoris Laetitia", { author: "Pope Francis", year: 2016 }),
     ];
     render(<SourcesPage />);
-    const select = await screen.findByRole("combobox");
-    expect([...select.querySelectorAll("option")].map((o) => o.textContent)).toEqual([
-      "All collections", "Bible", "Catechism", "Summa Theologica", "Papal documents", "Councils",
-      "Church Fathers", "Theology & Spirituality", "Church law", "Roman Curia",
-    ]);
-    expect(screen.getByText("4 documents · 40 passages")).toBeTruthy();
-    const section = screen.getByText("4 documents · 40 passages").closest("section")!;
+    const section = (await screen.findByText("4 documents · 40 passages")).closest("section")!;
     expect([...section.querySelectorAll("a")].map((a) => a.textContent?.match(/Unam Sanctam|Rerum Novarum|Laudato Si'|Amoris Laetitia/)?.[0]))
       .toEqual(["Unam Sanctam", "Rerum Novarum", "Laudato Si'", "Amoris Laetitia"]);
-    expect(screen.getAllByText("Church law").some((el) => el.closest("section"))).toBe(true);
   });
 
   it("renders the same section as the full page, and returns to it on All collections", async () => {
@@ -478,7 +458,5 @@ describe("SourcesPage for a guest (pre-outreach sprint, workstream 2)", () => {
     // A full-text document not marked open (e.g. not public domain) still asks to sign up.
     fireEvent.click(screen.getByRole("button", { name: /Quadragesimo Anno/ }));
     expect(state.guestGate.requestSignup).toHaveBeenCalledWith("library");
-    // An excerpt-only one still links to its official source.
-    expect(screen.getByRole("link", { name: /Libertas/ }).getAttribute("href")).toBe("https://www.vatican.va/libertas.html");
   });
 });

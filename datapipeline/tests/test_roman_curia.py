@@ -53,16 +53,15 @@ def test_numbered_paragraph_keeps_unnumbered_continuation():
     assert [n for n, _ in paras] == [1, None, 2]
 
 
-def test_bracketed_notes_are_cut_even_without_note_one():
-    body = [f"{n}. {LONG}" for n in range(1, 6)]
-    notes = [f"[{n}] Cf. Catechism of the Catholic Church, no. {n}." for n in range(2, 9)]
-    kept = cut_notes(body + notes)
-    assert kept == body
-
-
-def test_plain_numbered_notes_after_unnumbered_body_are_cut():
-    body = [LONG] * 6
-    notes = ["1. Cf. Rom 8:2.", "2. Rom 6:12.", "3. Cf. I Cor 10:13."]
+@pytest.mark.parametrize("body, notes", [
+    ([LONG] * 6, ["1. Cf. Rom 8:2.", "2. Rom 6:12.", "3. Cf. I Cor 10:13."]),
+    ([f"{n}. {LONG}" for n in range(1, 6)],
+     ["1 Cf. John Paul II, Fides et ratio, 13.", "2 Ibid., 22.", "3 Cf. DS 3074."]),
+    # Bracketed notes, even without note 1.
+    ([f"{n}. {LONG}" for n in range(1, 6)],
+     [f"[{n}] Cf. Catechism of the Catholic Church, no. {n}." for n in range(2, 9)]),
+], ids=["point", "bare", "bracketed"])
+def test_endnotes_after_the_body_are_cut(body, notes):
     assert cut_notes(body + notes) == body
 
 
@@ -95,12 +94,6 @@ def test_numbered_section_title_is_a_heading_not_a_paragraph():
     toks = _toks(f"1. {LONG}", "1. A Growing Awareness of the Centrality of Human Dignity",
                  f"2. {LONG}")
     assert [(k, n) for k, n, _ in toks] == [("para", 1), ("section", None), ("para", 2)]
-
-
-def test_bare_numbered_notes_are_cut():
-    body = [f"{n}. {LONG}" for n in range(1, 6)]
-    notes = ["1 Cf. John Paul II, Fides et ratio, 13.", "2 Ibid., 22.", "3 Cf. DS 3074."]
-    assert cut_notes(body + notes) == body
 
 
 def test_question_keeps_its_answer_and_short_reply_joins():
@@ -275,10 +268,10 @@ def test_paragraph_numbers_are_real():
 
 
 @needs_sources
-def test_the_sixty_documents_carry_their_facts_and_registered_ids():
+def test_the_documents_carry_their_facts_and_registered_ids():
     docs = build_documents()
     reg = registry.current()
-    assert len(docs) == 97 == len({d.id for d in docs})
+    assert len({d.id for d in docs}) == len(docs)
     for d in docs:
         key = d.metadata["source_key"]
         assert reg.document_by_key[("roman-curia", key)] == d.id, d.title
@@ -335,11 +328,6 @@ def test_a_numbered_question_heading_opens_its_numbered_unit():
     assert [(k, n) for k, n, _ in toks] == [
         ("para", 1), ("numhead", 2), ("para", None),
         ("section", None), ("para", None), ("numhead", 1), ("para", None)]
-
-
-def test_a_section_title_that_breaks_the_numbering_stays_a_section():
-    toks = _toks(f"9. {LONG}", "1. A Growing Awareness of Human Dignity", f"10. {LONG}")
-    assert [(k, n) for k, n, _ in toks] == [("para", 9), ("section", None), ("para", 10)]
 
 
 @pytest.mark.parametrize("lines, office", [
@@ -413,11 +401,6 @@ def test_each_office_has_its_issuer_slug():
 
 def test_bracketed_paragraph_numbers_are_read():
     assert [(k, n) for k, n, _ in _toks(f"[1.] {LONG}", f"[2.] {LONG}")] == [("para", 1), ("para", 2)]
-
-
-def test_a_contents_list_with_ranges_is_dropped():
-    toks = _toks("INDEX", "Preamble [1-13]", "Chapter I [14-18]", "Preamble", f"[1.] {LONG}")
-    assert [t for _, _, t in toks if "[1-13]" in t] == []
 
 
 def test_a_subsection_title_numbered_1_inside_running_numbers_is_a_section():
@@ -570,14 +553,6 @@ def test_the_directory_prints_no_double_encoded_characters():
     assert "submitted to God’s plan of salvation" in by_unit["§101"]
     assert "the Son of God “who” was rich" in by_unit["§108"]
     assert "the Christian’s faith" in by_unit["§246"]
-
-
-def test_a_numbered_answer_is_the_one_labelled():
-    toks = _toks(LONG, "FIRST QUESTION", "Did the Council change the doctrine on the Church?",
-                 "RESPONSE", f"1. {LONG}", "SECOND QUESTION", f"Whether that is so. {LONG}",
-                 "RESPONSE", LONG)
-    paras = [t for k, _, t in toks if k == "para"]
-    assert [t.startswith("Response: ") for t in paras] == [False, False, True, False, True]
 
 
 def test_an_answer_heading_with_no_answer_labels_nothing_in_the_next_question():

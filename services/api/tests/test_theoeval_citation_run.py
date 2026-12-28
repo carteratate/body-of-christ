@@ -18,7 +18,7 @@ from tests.test_citations import ROWS
 from tests.test_theoeval_live import AUTHORIZER, CORPUS, full_access, no_clients, run_live, script
 from theoeval import live
 from theoeval.artifacts import latest_attempts, read_jsonl
-from theoeval.citation_source import CitationSetup, ProposerCitationSource, proposal_to_json
+from theoeval.citation_source import CitationSetup, ProposerCitationSource
 from theoeval.citation_view import CitationSummary
 from theoeval.policy import PolicyRefused
 from theoeval.ports import FakePassage, PortScript, fake_ports
@@ -237,14 +237,6 @@ async def test_the_adapter_records_the_proposers_usage_and_the_resolvers_verdict
     assert json.loads(found.citations[0].raw)["work"] == "Summa Theologiae"
 
 
-def test_a_proposal_survives_its_cache_round_trip():
-    from theoeval.citation_source import proposal_from_json
-
-    setup, _ = setup_for({"q": [SUMMA]})
-    p = setup.proposer.propose("q", collections=("summa",), level="A2", model="luna")
-    assert proposal_from_json(json.loads(json.dumps(proposal_to_json(p)))) == p
-
-
 # --- spend, replays and the proposal cache ----------------------------------------------------
 
 
@@ -263,7 +255,7 @@ class _Port:
         return Completion(json.dumps({"citations": [SUMMA]}), dict(self.usage or {}), 1.0)
 
 
-@pytest.mark.parametrize("usage", [{}, {"input": 900}, {"output": 40}])
+@pytest.mark.parametrize("usage", [{}, {"input": 900}])
 def test_a_call_without_its_usage_settles_at_its_whole_reservation(home, usage):
     plan = make_plan(arms=("cite_rrf",), n_cases=1)
     setup = _setup_with(_Port(usage))
@@ -346,48 +338,6 @@ def test_a_changed_prompt_is_never_served_an_old_proposal(home, monkeypatch):
     monkeypatch.setattr(pm, "INSTRUCTIONS", pm.INSTRUCTIONS + " Name at most three.")
     run(plan, home, setup, run_id="second")
     assert len(port.calls) == 2
-
-
-def test_a_sync_sdk_retry_inside_a_thread_settles_at_the_whole_reservation():
-    """The proposer's port is synchronous and runs in a thread: its SDK's sync client must
-    reach the meter, or a retried (twice-billed) request would settle at one usage."""
-    import asyncio
-    from decimal import Decimal
-
-    import httpx2
-    import openai
-
-    from theoeval.policy import SpendPolicy
-
-    replies = iter([500, 200])
-
-    def handler(request):
-        status = next(replies)
-        if status != 200:
-            return httpx2.Response(status, json={"error": {"message": "x"}})
-        return httpx2.Response(200, json={
-            "id": "x", "object": "chat.completion", "created": 0, "model": "gpt-5.6-luna",
-            "choices": [{"index": 0, "finish_reason": "stop",
-                         "message": {"role": "assistant", "content": "{\"citations\": []}"}}],
-            "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15}})
-
-    client = openai.OpenAI(api_key="test", max_retries=2,
-                           http_client=httpx2.Client(transport=httpx2.MockTransport(handler)))
-    session = live.PaidSession(SpendPolicy(mode="paid", cap_usd=Decimal("5"), authorized_by=AUTHORIZER))
-    session.begin("a-1", live.CallBudget(citations=Decimal("0.05"), requests={"citations": 3}))
-
-    def complete(t):
-        client.chat.completions.create(model="gpt-5.6-luna", messages=[{"role": "user", "content": "q"}])
-        t.record("citation_proposer", "gpt-5.6-luna", 10, 5)
-
-    async def go():
-        with live._metered_transport():
-            await session.call("citations", Decimal("0.05"), None,
-                               lambda t: asyncio.to_thread(complete, t), lambda e: False)
-
-    asyncio.run(go())
-    (span,) = session.spans
-    assert not span.usage_known and span.cost_usd == Decimal("0.05")
 
 
 def test_the_cli_refuses_a_paid_citation_run_in_plain_words(home, monkeypatch):

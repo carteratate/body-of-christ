@@ -7,13 +7,6 @@ def _p(pos, content, anchor):
                    chapter_key="john/3", chapter_label="John 3", position=pos)
 
 
-def test_embedding_input_adds_neighbor_context_within_chapter():
-    ps = [_p(0, "Aaa.", "john/3/1"), _p(1, "Bbb.", "john/3/2"), _p(2, "Ccc.", "john/3/3")]
-    out = build_embedding_input(ps, 1, k_prev=10, k_next=10, prefix="[John 3] ")
-    assert out.startswith("[John 3] ")
-    assert "Bbb." in out and "Aaa." in out and "Ccc." in out
-
-
 def test_embedding_input_does_not_cross_chapter():
     a = _p(0, "Aaa.", "john/3/1")
     b = Passage(content="Bbb.", reference="r", anchor="john/4/1",

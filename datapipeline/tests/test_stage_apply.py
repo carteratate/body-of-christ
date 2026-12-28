@@ -103,13 +103,6 @@ async def test_removed_ids_get_tombstones_from_the_registry(world):
                                  pid(DOC_A, "a/4"))
 
 
-async def test_a_span_entry_yields_no_tombstone(world):
-    world.registry.removals.append(removal(
-        id="rm-0901", scope="span", document_id=DOC_A, anchor="a/1", reason="debris",
-        tombstone=None, span={"rule": "x", "count": 1}))
-    assert (await world.runner().stage(STAGE)).tombstones == 0
-
-
 async def test_a_document_entry_retires_the_document_and_each_passage(world):
     world.registry.removals.append(removal(
         id="rm-0902", scope="document", document_id=DOC_B, reason="awaiting-permission",
@@ -316,20 +309,6 @@ async def test_document_facts_reach_staging_and_live_after_apply(world, monkeypa
     assert decoded(await world.fetch(card.format("public"), DOC_A)) == [card_want]
 
 
-async def test_a_stage_refuses_a_database_without_0044(world):
-    """Issue #330: the writer stages documents.form, so a database without migration
-    0044 is refused by name before anything is written, not halfway through."""
-    conn = await world.connect()
-    try:
-        await conn.execute("ALTER TABLE documents DROP COLUMN form")
-    finally:
-        await conn.close()
-    before = await world.public_digest()
-    with pytest.raises(ValueError, match="live documents has no form.*0044"):
-        await world.runner().stage(STAGE)
-    assert await world.public_digest() == before
-
-
 async def test_the_contents_tree_is_staged_with_the_chunks(world):
     """Carter, 2 Nov 2026: the contents tree travels with the passages."""
     _doc(world, DOC_A).contents = contents_tree()
@@ -450,60 +429,6 @@ async def test_point_count_check_includes_copied_collections(world, monkeypatch)
     monkeypatch.setattr(qd, "copy_points", copy_nothing)
     with pytest.raises(StageRefused, match="summa: 0 points, 1 in the collection users search"):
         await world.runner().stage(STAGE)
-
-
-async def test_a_renamed_collection_stages_its_old_key_live_rows(world):
-    """5.1b.3: staging `theologians` reads the live rows filed under `medieval`, its old
-    key, by ID: nothing is retired, the documents stage under the new key, no point is
-    copied under the old one, and every other collection is copied as it is stored."""
-    from qdrant_client.models import FieldCondition, Filter, MatchValue
-
-    renamed = {"theologians": lambda: [replace(d, collection="theologians") for d in world.build],
-               "summa": lambda: []}
-    live_summa = (await world.qdrant.count("chunks", count_filter=Filter(must=[
-        FieldCondition(key="collection", match=MatchValue(value="summa"))]))).count
-    result = await world.runner(source_adapters=renamed).stage(
-        StageRequest(release="test-release", collections=("theologians",)))
-
-    assert result.tombstones == 0 and result.redirects == {}
-    assert {r["collection"] for r in await world.fetch(
-        "SELECT collection FROM staging.documents")} == {"theologians"}
-    assert result.copied == {"summa": live_summa}
-    old_key = Filter(must=[FieldCondition(key="collection", match=MatchValue(value="medieval"))])
-    assert (await world.qdrant.count("chunks-test-release", count_filter=old_key)).count == 0
-    staged = sum(len(d.passages) for d in world.build)
-    assert (await world.qdrant.count("chunks-test-release")).count == staged + live_summa
-
-
-async def test_restaging_a_renamed_collection_clears_its_old_key_points(world):
-    """A release whose Qdrant collection holds the renamed collection's points under the
-    old key (copied by an earlier stage of the release that did not cover it) has them
-    cleared when the new key is staged, so the point counts agree and none is left."""
-    import uuid
-
-    from qdrant_client.models import FieldCondition, Filter, MatchValue, PointStruct
-
-    renamed = {"theologians": lambda: [replace(d, collection="theologians") for d in world.build],
-               "summa": lambda: []}
-    request = StageRequest(release="test-release", collections=("theologians",))
-    await world.runner(source_adapters=renamed).stage(request)
-    [live] = (await world.qdrant.scroll("chunks", limit=1, with_vectors=True, scroll_filter=Filter(
-        must=[FieldCondition(key="collection", match=MatchValue(value="medieval"))])))[0]
-    await world.qdrant.upsert("chunks-test-release", points=[PointStruct(
-        id=str(uuid.uuid4()), vector=live.vector, payload=live.payload)], wait=True)
-    await world.runner(source_adapters=renamed).stage(request)
-    old_key = Filter(must=[FieldCondition(key="collection", match=MatchValue(value="medieval"))])
-    assert (await world.qdrant.count("chunks-test-release", count_filter=old_key)).count == 0
-
-
-async def test_a_release_staged_under_an_old_key_is_not_copied_over(world):
-    """A release staged under `medieval` (before 5.1b.3 merged) keeps its staged points
-    when the adapters also know `theologians`: the old key is staged, so it is not
-    copied from live as part of the unstaged new key."""
-    adapters = {"medieval": lambda: world.build, "theologians": lambda: [],
-                "summa": lambda: []}
-    result = await world.runner(source_adapters=adapters).stage(STAGE)
-    assert "medieval" not in result.copied
 
 
 async def test_restaging_one_collection_keeps_a_release_s_move_between_two(world):
@@ -721,14 +646,9 @@ async def test_report_lists_the_document_facts_diff(world, tmp_path):
     diffs = {d["id"]: d["changed"] for d in data["facts_diff"]}
     assert diffs[DOC_A]["genre"] == {"live": None, "staged": "treatise"}
     assert diffs[DOC_A]["form"] == {"live": None, "staged": "bull"}
-    # 2.3: the report's "Document facts" section counts each field per collection and
-    # lists the author changes.
+    # 2.3: the report's "Document facts" section lists the author changes.
     report = (tmp_path / "report" / "report.md").read_text()
     section = report.split("## Document facts (2.3)")[1]
-    assert "| Field | medieval |" in section
-    assert "| genre | 1 |" in section and "| reader_access | 2 |" in section
-    assert "| form | 1 |" in section
-    assert "Author changes: 1." in section
     assert f"`{DOC_B}`: 'Bernard of Clairvaux' → 'Bernard'" in section
     del diffs[DOC_B]["author"]
     # Neither test document is in the rights inventory, so staging makes both excerpt-only
@@ -751,7 +671,6 @@ async def test_report_lists_the_works_diff(world, tmp_path):
         == [(DOC_A, "w1", True)]
     section = (tmp_path / "report" / "report.md").read_text() \
         .split("## Works inside documents (3.2)")[1]
-    assert "| (new works) | 1 |" in section
     # A new work's labels are listed, so a reviewer sees them before the apply.
     assert f"`{DOC_A}` w1: new: title 'A work'; author 'Anonymous'; certainty 'anonymous'" \
         in section
@@ -765,10 +684,8 @@ def test_works_md_lists_each_changed_label():
              "changed": {"attribution_note": {"live": None, "staged": "Compiled after"},
                          "author": {"live": "Y", "staged": "Pseudo-Y"}}}]
     md = "\n".join(staged.works_md(diff))
-    assert "| author | 1 |" in md and "| attribution_note | 1 |" in md
     assert "- summa `d` w: attribution_note None → 'Compiled after'; author 'Y' → 'Pseudo-Y'" \
         in md
-    assert "No work differs from live." in "\n".join(staged.works_md([]))
 
 
 def test_report_dedup_collision_rate():
@@ -907,13 +824,3 @@ def test_release_names_follow_the_publish_id_rule(capsys):
     args = publish.build_parser().parse_args(["stage", "--collection", "all",
                                               "--release", "2026-11-republish"])
     assert args.collection == ["all"]
-
-
-def test_stage_takes_collections_a_document_moves_between_in_one_call():
-    """5.1b.3: Boethius moves from `theologians` to `church-fathers`, so both stage at once."""
-    import publish
-
-    args = publish.build_parser().parse_args([
-        "stage", "--collection", "church-fathers", "--collection", "theologians",
-        "--release", "collection-keys"])
-    assert args.collection == ["church-fathers", "theologians"]

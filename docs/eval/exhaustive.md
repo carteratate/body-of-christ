@@ -15,7 +15,7 @@ scores and timings are the same with it on or off.
 |---|---|
 | `beyond_depth_far` | ranked more than twice as deep as the search looks (50 per path today) |
 | `beyond_depth_near` | ranked just below that depth |
-| `below_threshold` | ranked within that depth, but under the vector search's similarity floor |
+| `below_threshold` | only in runs from before 28 Dec 2026: ranked within that depth, but under the 0.50 similarity floor the vector search then had |
 | `fuse` | was found, but left out when the lists were merged |
 | `collection_trim`, `cohere`, `seat_trim`, `listwise`, ... | was cut by that later stage |
 | `displayed` | was shown: the yardstick |

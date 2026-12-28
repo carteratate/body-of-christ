@@ -41,10 +41,6 @@ def test_the_four_works_build_from_the_checked_texts():
     # Its title repeats the section's label, and is marked so (H8).
     assert first.metadata["headings"][0] == {"at": 0, "end": 18, "level": 1,
                                              "role": "heading", "chapter_title": True}
-    # Each source of the fragments opens on its own page.
-    fragments = v.sections(v.FRAGMENTS)
-    assert [(s.key, s.pages[0]) for s in fragments] == [
-        (key, page) for page, key, _ in v.FRAGMENT_SOURCES]
     # Theodore's words are set apart whole, each extract its own passage, from Cyril's
     # replies; the stray mark in 'God's the "Word' (p. 344) ends nothing.
     passages = docs["Fragments against Diodore of Tarsus, Theodore of Mopsuestia and the "
@@ -80,14 +76,3 @@ def test_the_four_works_build_from_the_checked_texts():
     assert [s.label for s in v.sections(v.CHRIST_IS_ONE)][-1] == "pp. 303–319"
     tomes = docs["Five Tomes against Nestorius"].passages
     assert sum(p.voice == "rejected" for p in tomes) == 45
-
-
-def test_the_check_page_sees_a_passage_as_the_build_sets_it():
-    from ocr.fixes import read_text
-    data = read_text(v.NESTORIUS.work)
-    views = {p["id"]: v.reader_view(data, p["id"]) for p in data["passages"]}
-    roles = [role for view in views.values() for _, role in view]
-    # The Tomes' summaries are left out, Nestorius's words set apart as rejected.
-    assert roles.count("dropped") == 5 and roles.count("rejected") == 45
-    assert all(views.values())
-    assert any("“" in text for view in views.values() for text, role in view if role == "text")

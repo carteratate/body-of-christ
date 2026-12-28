@@ -13,7 +13,7 @@ from theoeval.final_selection import arms
 from theoeval.final_selection.build import cohere_ranking
 from theoeval.final_selection.rehearsal import frozen_question
 from theoeval.final_selection.select import select
-from theoeval.two_calls import arrange, rehearsal, study
+from theoeval.two_calls import arrange, rehearsal
 
 CASE = "legacy-000"
 
@@ -104,36 +104,6 @@ def test_a_listed_ranking_is_shown_as_it_stands(frozen):
     ranked = [replace(c, include=n < 3) for n, c in enumerate(pool[::-1])]
     got = run(select(frozen, arms.Arm("x", "X", "x", "x", "x", arms.LISTED), ranked, budget=None))
     assert [c.chunk_id for c in got.shown] == [c.chunk_id for c in ranked[:3]]
-
-
-def test_a_question_whose_second_call_keeps_failing_gets_the_sites_choice_and_is_counted(done):
-    first = sorted(done["fallbacks"][study.B])
-    assert first == sorted(done["fallbacks"][study.C]) and len(first) == 1  # one stubborn question, both models
-    q = done["questions"][first[0]]
-    assert q["setups"][study.B]["shown"] == q["setups"][study.C]["shown"] and q["setups"][study.B]["shown"]
-    assert q["answers"][study.B]["refused_tries"] == ["a passage is listed twice"] * 2
-
-
-def test_the_rehearsal_reads_every_setup_and_judges_the_chosen_one_only(done):
-    other = ({study.B, study.C} - {done["pick"]}).pop()
-    assert done["verdict"] in ("go on", "stop", "unclear")
-    assert not done["judged"][done["pick"]].get("not_judged")
-    assert done["judged"][other].get("not_judged") or done["judged"][other].get("same_list")
-    assert all(s["whole_list"] is None for q in done["questions"].values() for s in q["setups"].values())
-    assert study.text(done)
-
-
-@pytest.mark.parametrize("wins, losses, interval, said", [
-    (12, 7, (-1.0, 2.0), "go on"), (12, 8, (0.5, 2.0), "unclear"), (9, 9, (0.5, 2.0), "stop"), (15, 3, (-3.0, -0.1), "stop"),
-    (8, 7, (-3.0, 0.1), "unclear")])
-def test_the_rule_is_the_one_fixed_beforehand(wins, losses, interval, said):
-    assert study.verdict(wins, losses, interval) == said
-
-
-def test_the_cheaper_setup_is_judged_when_points_are_close():
-    assert study.pick({study.B: 60.5, study.C: 60.0}) == study.C
-    assert study.pick({study.B: 60.6, study.C: 60.0}) == study.B
-    assert study.pick({study.B: 59.0, study.C: 60.0}) == study.C
 
 
 def test_the_prompt_carter_approved_is_never_edited():

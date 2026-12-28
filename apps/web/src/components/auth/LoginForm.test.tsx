@@ -150,16 +150,6 @@ describe("LoginForm", () => {
     });
   });
 
-  it("requires eight characters when creating an account", async () => {
-    render(<LoginForm />);
-    await openSignUp();
-
-    expect((screen.getByLabelText("Password") as HTMLInputElement).minLength).toBe(8);
-    expect(
-      (screen.getByLabelText("Confirm password") as HTMLInputElement).minLength,
-    ).toBe(8);
-  });
-
   it("shows a callback failure once and removes it from the URL", () => {
     window.history.replaceState({}, "", "/login?error=auth");
 

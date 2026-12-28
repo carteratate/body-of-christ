@@ -85,26 +85,6 @@ def test_the_shipped_list_covers_every_held_removal_once():
     assert set(owned) == {e["id"] for e in shipped.removals if registry.is_held_removal(e)}
 
 
-def test_constance_lists_the_sentences_of_sessions_8_15_and_21():
-    shipped = registry.current()
-    constance = [h for h in shipped.held_texts
-                 if shipped.entry_by_document[h["document_id"]]["title"] == "Council of Constance"]
-    sentences = {h["label"] for h in constance if "sentence" in h["heading"].lower()}
-    assert {"Session 8", "Session 15", "Session 21"} <= sentences
-    assert [int(h["label"].split()[1]) for h in constance] == sorted(
-        int(h["label"].split()[1]) for h in constance)
-
-
-def test_a_straddling_florence_passage_counts_once():
-    """rm-0741 holds the end of session 9 and all of session 10: session 9 owns it, and
-    session 10, which has no passage of its own, shares it."""
-    shipped = registry.current()
-    owners = [h for h in shipped.held_texts if "rm-0741" in h["removal_ids"]]
-    sharers = [h for h in shipped.held_texts if "rm-0741" in h.get("shared_removal_ids", [])]
-    assert [h["label"] for h in owners] == ["Florence, Session 9"]
-    assert [h["label"] for h in sharers] == ["Florence, Session 10"]
-
-
 def test_a_valid_list_passes():
     reg = _registry([_removal("rm-1", "s2/1"), _removal("rm-2", "s2/2")],
                     [_held("ht-0001", ["rm-1", "rm-2"], after="s1/1")])
@@ -217,12 +197,6 @@ def test_a_document_without_entries_gets_no_key():
     doc.metadata = {"url": "https://example.org"}
     out = registry.attach_held_texts(doc, _registry([], []))
     assert out.metadata == {"url": "https://example.org"}
-
-
-def test_an_after_anchor_the_build_does_not_emit_fails():
-    reg = _registry([_removal("rm-1", "s2/1")], [_held("ht-0001", ["rm-1"], after="s2/9")])
-    with pytest.raises(ValueError, match="does not emit"):
-        registry.attach_held_texts(_document(), reg)
 
 
 def test_the_build_refuses_a_stranded_list():

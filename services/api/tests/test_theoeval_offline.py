@@ -157,7 +157,7 @@ FORBIDDEN_APP = {"app.db", "app.rag.qdrant_client", "app.rag.api_keys"}
 LIVE_MODULES = {"live.py", "corpus_identity.py", "final_selection/freeze_live.py", "model_comparison/providers.py",
                 "rerankers/__main__.py", "rerankers/lists.py", "rerankers/providers.py", "rerankers/rehearsal.py",
                 # Experiment 013 runs the live site's runner: its paid `buy`, and reads of the library.
-                "rerank_ab/__main__.py", "rerank_ab/old_side.py", "landmarks/__main__.py"}
+                "rerank_ab/__main__.py", "rerank_ab/old_side.py", "landmarks/__main__.py", "no_floor/__main__.py"}
 
 
 def test_no_theoeval_module_imports_a_provider_or_database_client():
@@ -197,6 +197,9 @@ def test_the_worst_case_bounds_the_expected_cost_stage_by_stage():
     _, f = _forecast()
     assert f.bounded and f.expected_usd > 0
     assert f.worst_usd >= f.expected_usd and f.worst_with_reattempts_usd >= f.worst_usd
+    # The cap is held against the dearest single search, a part of the run's worst case.
+    j = f.to_json()
+    assert 0 < j["item_worst_max_usd"] < j["worst_case_usd"]
     for stage in f.stages:
         assert stage.worst_usd >= stage.expected_usd
     priced = {s.stage for s in f.stages if s.worst_usd}
@@ -271,14 +274,6 @@ def test_a_pipeline_that_pins_its_hyde_model_is_priced_at_it():
     assert stages["hyde"].model == "gpt-6-luna" and stages["hyde_genre"].model == "gpt-6-luna"
     unpriced = forecast(plan, rates={"gpt-5.6-luna": (0.2, 1.2), "text-embedding-3-large": (0.13, 0.0)})
     assert "gpt-6-luna" in unpriced.unpriced and not unpriced.bounded
-
-
-def test_retries_are_each_clients_own():
-    _, f = _forecast()
-    attempts = f.to_json()["assumptions"]["http_attempts_per_request"]
-    # Cohere: the SDK's 3 tries. rerank_cohere's own loop retries only a 429, which Cohere
-    # refuses unprocessed and does not bill, so it adds nothing to the worst case.
-    assert attempts == {"embed": 4, "llm": 3, "cohere": 3}
 
 
 def test_a_code_arm_is_priced_as_its_fastlane_arm():

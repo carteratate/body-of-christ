@@ -10,7 +10,6 @@ The acceptance checks are docs/corpus-cleanup/P2-P3-schema-reader-policy.md, ite
 import pytest
 
 from app.corpus_lifecycle import CorpusLifecycleError
-from app.routes.bookmarks import list_bookmarks
 from app.routes.documents import get_document_reader
 from app.routes.search import get_search_results
 from tests.test_corpus_facts_migration import corpus_cluster
@@ -127,14 +126,6 @@ async def test_restore_carries_the_labels(db):
     assert _labels(results[P_UNOFFICIAL].source) == (None, "unofficial_english", LATIN_1108)
     assert _labels(results[P_SCANNED].source) == ("ocr", None, None)
     assert _labels(results[P_PLAIN].source) == (None, None, None)
-
-
-async def test_bookmarks_carry_the_labels(db):
-    bookmarks = {b.chunk_id: b for b in (await list_bookmarks(user=_user())).bookmarks}
-    assert _labels(bookmarks[P_UNOFFICIAL].chunk.source) == (
-        None, "unofficial_english", LATIN_1108)
-    assert _labels(bookmarks[P_SCANNED].chunk.source) == ("ocr", None, None)
-    assert _labels(bookmarks[P_PLAIN].chunk.source) == (None, None, None)
 
 
 async def test_an_amended_canons_tombstone_links_to_its_latin(db):

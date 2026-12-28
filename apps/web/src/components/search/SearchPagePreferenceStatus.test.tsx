@@ -97,15 +97,6 @@ describe("search default save status", () => {
     expect(await screen.findByText("Saving default…")).toBeTruthy();
     await act(async () => finishSave());
     expect(await screen.findByText("Default saved")).toBeTruthy();
-  });
-
-  it("briefly confirms a saved default beside the pills", async () => {
-    apiMocks.updatePreferences.mockImplementation(async (_token, value) => ({ ...value, theme: "dark" }));
-    render(<SearchPage />);
-
-    fireEvent.click(screen.getByRole("button", { name: "Catechism" }));
-
-    expect(await screen.findByText("Default saved")).toBeTruthy();
     await waitFor(() => expect(screen.queryByText("Default saved")).toBeNull(), { timeout: 2500 });
   });
 

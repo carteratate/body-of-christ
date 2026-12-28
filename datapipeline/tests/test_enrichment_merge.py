@@ -16,14 +16,10 @@ def _cls(kinds, grounding="explicit"):
 
 def test_merge_zips_parallel_arrays():
     m = merge(_identified(2), _cls(["doctrinal", "typological"]), "SUMMARY: x")
+    assert [f.id for f in m.facets] == ["f1", "f2"]
     assert [f.kind for f in m.facets] == ["doctrinal", "typological"]
     assert m.facets[0].text == "t0" and m.facets[1].question == "q1"
     assert m.annotation == "SUMMARY: x"
-
-
-def test_merge_carries_facet_id():
-    m = merge(_identified(2), _cls(["doctrinal", "typological"]), "SUMMARY: x")
-    assert [f.id for f in m.facets] == ["f1", "f2"]
 
 
 def test_merge_text_is_the_takeaway_not_the_working_text():
@@ -45,11 +41,6 @@ def test_merge_carries_kind_secondary_when_present():
                     {"facet_id": "f2", "grounding": "explicit", "evidence": "e1", "kind": "moral"}]})
     m = merge(_identified(2), cls, "SUMMARY: x")
     assert m.facets[0].kind_secondary == "moral"
-
-
-def test_merge_kind_secondary_defaults_to_none():
-    m = merge(_identified(2), _cls(["doctrinal", "moral"]), "SUMMARY: x")
-    assert m.facets[0].kind_secondary is None
 
 
 def test_merge_length_mismatch_raises():

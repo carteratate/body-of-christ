@@ -10,7 +10,6 @@ from unittest import mock
 
 import pytest
 
-from app.rag.steps import retrieve_vector
 from tests.test_theoeval_live import CORPUS, _arms, _latest, plan_suite, run, script
 from theoeval.artifacts import RunDir
 from theoeval.cli_ops import frozen_pool_for
@@ -115,31 +114,6 @@ def by_stage(rd, stage):
     return {d.passage.passage_id for d in rd.iter(DiscardedPassage) if d.stage == stage}
 
 
-def run_floored(home, script, keep, where):
-    """A run whose similarity floor leaves ``keep`` rows of each list ``where(collection, label)`` names."""
-    real = FakePorts.search_vector
-
-    async def floored(self, scope, vec, limit, label, params=None, scores=None):
-        rows = await real(self, scope, vec, limit, label, params, scores)
-        return rows[:keep] if where(scope.collection, label) and retrieve_vector._QDRANT_SCORE_THRESHOLD > 0 else rows
-    with mock.patch.object(FakePorts, "search_vector", floored):
-        rd, _ = run(plan(), home, ports_script=script)
-    return rd
-
-
-def test_a_floor_below_the_searchs_depth_costs_nothing(home):
-    rd = run_floored(home, deep_script(), 60, lambda collection, label: True)
-    assert not by_stage(rd, "below_threshold") and "bible-query70" in by_stage(rd, "beyond_depth")
-
-
-def test_each_hyde_list_is_read_by_its_own_floor(home):
-    s = deep_script()
-    s = dataclasses.replace(s, hyde={**s.hyde, "bible": 2},
-                            vector={**s.vector, ("bible", "hyde_1"): s.fts["bible"]})
-    rd = run_floored(home, s, 20, lambda collection, label: (collection, label) == ("bible", "hyde"))
-    assert by_stage(rd, "below_threshold") == {f"bible-hyde{n}" for n in range(20, 50)}
-
-
 @pytest.mark.parametrize("failures", [1, 9])
 def test_a_deeper_list_that_fails_is_tried_again_then_nothing_is_claimed(home, failures):
     real, left = FakePorts.search_vector, [failures]
@@ -189,16 +163,6 @@ def test_what_was_never_looked_at_is_not_reported_as_nothing_cut(home):
     prepare_loss_sample("live-test", run_id="losses", home=home, model="m", effort=None, suite_cases=cases())
     stages = {r["stage"] for r in loss_report(RunDir.open("losses", home))["stages"]}
     assert "beyond_depth_near" in stages and "beyond_depth_far" not in stages
-
-
-def test_what_the_similarity_floor_held_back_is_its_own_stage(home):
-    rd = run_floored(home, deep_script(), 30, lambda collection, label: (collection, label) == ("bible", "query"))
-    (probe,) = rd.iter(DepthProbe)
-    below = by_stage(rd, "below_threshold")
-    # Only what ranked within the search's depth: the rest would have been out of reach anyway.
-    assert below == {f"bible-query{n}" for n in range(30, probe.k)}
-    assert by_stage(rd, "beyond_depth") >= {f"bible-query{probe.k}", f"bible-query{probe.depth - 1}"}
-    assert not any(d.index_miss for d in rd.iter(DiscardedPassage))
 
 
 def test_a_probe_that_fails_says_so_and_leaves_the_search_alone(home, monkeypatch):

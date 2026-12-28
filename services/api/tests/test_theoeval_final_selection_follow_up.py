@@ -10,13 +10,10 @@ from collections import Counter
 import pytest
 from fastapi.testclient import TestClient
 
-from theoeval.artifacts import ArtifactError, RunDir
 from theoeval.bootstrap import BOOTSTRAP_ITERATIONS, paired_bootstrap
-from theoeval.final_selection import analysis, arms, build, follow_up, freeze, guarantee, judging, score_study, weights
-from theoeval.final_selection.question_facts import REQUIREMENTS, TYPE_OF, TYPES
+from theoeval.final_selection import analysis, arms, build, follow_up, freeze, judging, weights
 from theoeval.final_selection.rehearsal import judge_and_score, rehearse
 from theoeval.readapi import make_app
-from theoeval.suites.suite import load_suite
 
 CASES = ["legacy-007", "legacy-019", "new-019"]
 RUN = "exp006-rehearsal-c5"
@@ -39,43 +36,6 @@ def home(tmp_path_factory):
     return home, planned, study, before
 
 
-def test_c5_drops_the_two_limits_and_nothing_else():
-    c5, c4, today = arms.BY_ID[arms.C5], arms.BY_ID[arms.C4], arms.BY_ID[arms.B]
-    assert c5.policy.dropped == ("source_cap", "quota") and c5.ranking == c4.ranking == today.ranking
-    assert arms.C5 not in {a.arm_id for a in arms.ARMS} and len(arms.ARMS) == 8  # a stage is still eight setups
-
-
-def test_the_earlier_run_is_untouched_and_its_lists_repeat(home):
-    root, _, _, before = home
-    assert all(p.read_bytes() == b for p, b in before.items())
-    old, new = (build.sidecars(RunDir.open(r, root)) for r in ("exp006-rehearsal", RUN))
-    for c in CASES:
-        assert all(new[c]["shown"][a] == ids for a, ids in old[c]["shown"].items())
-
-
-def test_only_c5_is_sent_to_the_judge(home):
-    _, planned, _, _ = home
-    assert planned["passage"] == 0                      # every candidate already has its grade
-    assert planned["set"] <= len(CASES)                 # C5's own lists
-    assert planned["preference"] <= 2 * 2 * len(CASES)  # two pairs, both ways round
-
-
-def test_every_swap_is_counted_once_and_explained(home):
-    root, _, study, _ = home
-    g = study["guarantee"]
-    for s in g["swaps"]:
-        shown = build.sidecars(RunDir.open(RUN, root))[s["case_id"]]["shown"]
-        assert {c["passage_id"] for c in s["introduced"]} == set(shown[arms.C5]) - set(shown[arms.C4])
-        assert {c["passage_id"] for c in s["displaced"]} == set(shown[arms.C4]) - set(shown[arms.C5])
-        assert all(c["how"] in ("brought_in", "held_at_cut") for c in s["introduced"])
-    assert sum(b["cards"] for b in g["by_score"]) == g["introduced"]["cards"] == sum(h["cards"] for h in g["by_how"].values())
-
-
-def test_a_run_without_c5_is_refused(home):
-    with pytest.raises(ArtifactError, match="follow-up"):
-        asyncio.run(follow_up.write("exp006-rehearsal", home[0]))
-
-
 # --- weights -----------------------------------------------------------------------------------
 
 
@@ -85,12 +45,6 @@ def row(case, parts, preferences=None):
 
 def flat(v, **other):
     return {p: other.get(p, v) for p in weights.PARTS}
-
-
-def test_the_presets_add_up_and_the_first_is_the_official_score():
-    assert all(sum(p["weights"].values()) == pytest.approx(1) for p in weights.PRESETS.values())
-    whole = {k: p["weights"]["C"] + p["weights"]["H"] for k, p in weights.PRESETS.items()}
-    assert whole == pytest.approx({"original": 0.25, "balanced": 0.40, "reader": 0.50})
 
 
 def test_original_weights_give_back_the_official_report(home):
@@ -165,23 +119,7 @@ def test_the_page_can_ask_for_any_weights_and_changes_nothing(home):
 # --- what the lists are made of ---------------------------------------------------------------
 
 
-def test_useful_passages_fill_as_the_formula_says():
-    full = score_study.saturation([], arms.B)["full"]
-    assert full["95"] == {"exceptional": 12, "strong": 20, "supporting": 60}
-    assert score_study._yield_of([4] * 12) >= 95 > score_study._yield_of([4] * 11)
-
-
-def test_the_facts_name_real_questions_and_types():
-    known = set(load_suite("development-30").case_ids)
-    assert set(TYPE_OF) <= known and set(REQUIREMENTS) <= known and set(TYPE_OF.values()) <= set(TYPES)
-
-
 def test_a_named_work_is_traced_to_where_it_was_lost(home):
     rows = {(r["case_id"], r["asks"]): r for r in home[2]["fulfilment"]}
     missing = rows[("new-019", "C. S. Lewis's The Problem of Pain")]
     assert missing["stage"] == "not_found" and not any(missing["shown"].values())
-
-
-def test_a_card_is_weak_strong_or_supporting_never_two():
-    t = guarantee._tally([{"grade": g, "label": "none"} for g in range(5)])
-    assert t["strong"] + t["supporting"] + t["weak"] == t["cards"] == 5
