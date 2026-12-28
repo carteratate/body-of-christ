@@ -1,8 +1,8 @@
 # Experiment 017: two new ways to get better passages in front of the ranking
 
-**Answer, 27 Dec 2026: neither is worth adding.** Naming passages brought one more exceptional passage to the ranking across 30 questions; searching from three more angles brought two more. Either could easily be luck, so by the rule neither went on to the comparison of finished lists. The live site is unchanged.
+**Answer, 27 Dec 2026: neither helps while Cohere's cut stays as it is.** Naming passages brought one more exceptional passage to the ranking across 30 questions; searching from three more angles brought two more. Either could easily be luck, so by the rule neither went on to the comparison of finished lists. The live site is unchanged.
 
-**What we learned:** the search is not the main thing in the way. Terra named 24 strong or exceptional passages that today's search never read, but Cohere turned 17 of them away.
+**What we learned:** naming does find good passages; the way we added them wastes most. Named passages got no special treatment after Cohere read them, by design, so this says nothing about letting them skip that cut. Terra named 24 strong or exceptional passages that today's search never read, but Cohere turned 17 of them away.
 
 ## What was tested
 
@@ -63,7 +63,7 @@ The rule, committed before buying (`rules.moves_on`): more exceptional passages,
 
 ## Where the good named passages went
 
-Cohere read all 24. In a nine-collection search it passes on its best 10 per collection. Seven made it; 17 did not, including three of the four exceptional ones.
+Cohere read all 24. Cohere scores everything it reads, and our own rule then passes on the best 10 per collection in a nine-collection search (25 with three collections or one). Those 10 are what filled the ranking in 389 of 397 collection lists of today's nine-collection searches. Seven made it; 17 did not, including three of the four exceptional ones.
 
 - **For 10 of the 17, at least six of the ten passages Cohere kept had lower grades.** All three exceptional ones are here: Aquinas on when almsgiving is a duty (two passages) and Teresa of Avila in *The Way of Perfection*.
 - For 4 of the 17, nothing Cohere kept was graded lower, so it was right to turn them away. For the other 3, two were.
