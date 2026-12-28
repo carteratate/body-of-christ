@@ -88,6 +88,8 @@ class WorkConfig:
     # The OCR lost the hyphens the print sets at line ends ("Noth" / "ing"): join such a
     # break where the parts read as one word (`furniture._lost_hyphen`).
     lost_hyphens: bool = False
+    # The OCR reads a page's running head and the page number on its row as two lines.
+    split_head: bool = False
     max_paragraph_words: int | None = None   # cut longer paragraphs at a sentence end
     paragraph_opens: tuple[str, ...] = ()   # lines that open a paragraph the clean-up misses
     rule_lines: tuple[str, ...] = ()   # printed rules the OCR reads as letters, one line each

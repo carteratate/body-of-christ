@@ -104,6 +104,10 @@ def _fact_as_is(show: str, kind: str | None, *texts: str) -> dict[str, tuple[Not
 # build carries must be here: the check refuses one
 # that is not, so a new note is given its kind before it ships.
 PASSAGE_NOTES: dict[str, Note | None] = {
+    # 5.6c: the prayers on the Passion in St. Bridget's Revelations.
+    "The fifteen prayers of this chapter have long gone under the saint's name, but are "
+    "probably not hers.": caution(
+        "authorship", "Long published under the saint's name, but probably not by her."),
     # 5.6b: Campion's Tenth Reason, one sentence of which Rickaby paraphrased.
     **_as_is("card", "wording", "The translator paraphrases one sentence of this chapter."),
     # 5.6a: Ambrose's Letter XXIII (Quasten III).
@@ -241,6 +245,58 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     **_fact_as_is("overview", None,
         "Written between 1875 and 1889 and first published in 1918, in Robert Bridges's "
         "edition."),
+    # 5.6c's Life and Revelations of Saint Gertrude (`ingest.scanned_books.GERTRUDE_NOTE`).
+    **_fact_as_is("overview", "incomplete",
+        "Gertrude wrote Part II herself; the nuns of her monastery compiled Parts III to V. "
+        "The translator left out some chapters and passages; Part I, the translator's own life of "
+        "her, is not included here."),
+    # 5.6c's Spiritual Doctrine (`ingest.scanned_books.LALLEMANT_NOTE`).
+    **_fact_as_is("overview", "authorship",
+        "Father Lallemant's teaching as Fathers John Rigoleu and John Joseph Seurin wrote it down; "
+        "Father Peter Champion published it in 1694."),
+    # 5.6c's Letters of John of Avila (`ingest.scanned_books.AVILA_NOTE`).
+    **_fact_as_is("overview", "incomplete",
+        "Twenty-five of his letters, chosen from the whole collection by the Benedictines of "
+        "Stanbrook."),
+    # 5.6c's Praise of Glory (`ingest.scanned_books.ELIZABETH_NOTE`).
+    **_fact_as_is("overview", "incomplete",
+        "Her own writings only: two retreats, her prayer to the Trinity, and letters. The book prints "
+        "them after her prioress's life of her, which is not included here."),
+    # 5.6c's Thoughts of the Curé of Ars (`ingest.scanned_books.VIANNEY_THOUGHTS_NOTE`).
+    **_fact_as_is("overview", "authorship",
+        "His sayings, as those who heard him wrote them down, in a selection whose preface is dated "
+        "1867."),
+    # 5.6c's Spirit of the Curé of Ars (`ingest.scanned_books.VIANNEY_SPIRIT_NOTE`).
+    **_fact_as_is("overview", "incomplete",
+        "His words as others recorded them: the catechisms and homilies in Alfred Monnin's book, the "
+        "exhortations in a French book of 1856. Monnin's introductions and his portrait of the saint "
+        "are not included here."),
+    # 5.6c's Dialogue of Catherine of Siena (`ingest.scanned_books.CATHERINE_NOTE`).
+    **_fact_as_is("overview", "incomplete",
+        "This edition leaves out a later group of chapters on God's providence, 135 to 153 in the "
+        "usual numbering. Its chapters 135 to 148, on obedience, are the usual 154 to 167."),
+    # 5.6c's Revelations of St. Bridget (`ingest.scanned_books.BRIDGET_NOTE`).
+    "Extracts, chosen from her collected revelations for what they say of the life and Passion "
+    "of Christ and the life of his Mother. They are private revelations: the Church permits them "
+    "to be read but does not require anyone to believe them. Where no speaker is named, it is "
+    "usually the Blessed Virgin.": (
+        overview("Extracts, chosen from her collected revelations for what they say of the life "
+                 "and Passion of Christ and the life of his Mother.", "incomplete"),
+        overview("They are private revelations: the Church permits them to be read but does not "
+                 "require anyone to believe them. Where no speaker is named, it is usually the "
+                 "Blessed Virgin.", "authority")),
+    "First published in 1877; this is the third edition (1890), to which Patmore added "
+    "Amelia and his other poems in the same verse.": (
+        overview("First published in 1877; this is the third edition (1890), to which "
+                 "Patmore added Amelia and his other poems in the same verse."),),
+    "Only the six poems first collected here, after his death; the rest of the selection is "
+    "in his Poems, Sister Songs and New Poems.": (
+        overview("Only the six poems first collected here, after his death; the rest of the "
+                 "selection is in his Poems, Sister Songs and New Poems.", "incomplete"),),
+    "Written between 1875 and 1889 and first published in 1918, in Robert Bridges's "
+    "edition.": (
+        overview("Written between 1875 and 1889 and first published in 1918, in Robert "
+                 "Bridges's edition."),),
     # 5.6c's Divine Office (`ingest.alphonsus_scans.DIVINE_OFFICE_NOTE`).
     **_fact_as_is("overview", None,
         "The psalms are numbered as in the Vulgate, for most of the Psalter one lower than in "
@@ -789,6 +845,11 @@ _TRANSLATIONS_AS_IS = frozenset({
     "Anonymous translation (Revell, about 1895)",
     "Anonymous translation (Burns Oates & Washbourne, about 1910)",
     "Anonymous translation (Christian Press Association, 1907)",
+    "Anonymous translation (D. & J. Sadlier, 1862)",
+    "Anonymous translation (Burns, Lambert, and Oates, 1865)",
+    "Anonymous translation (Burns & Lambert, 1855)",
+    "Anonymous translation (Burns and Lambert, 1863)",
+    "Anonymous translation (Burns & Oates, about 1870)",
     # The Catena Aurea's Oxford translation names no single translator (5.6b; R6).
     "Oxford translation, edited by John Henry Newman (1842)",
     # The Statues' Oxford translation names no translator in NPNF1-09 (5.6a).
@@ -843,6 +904,10 @@ WRITTEN_IN_ENGLISH = frozenset({
     "9b979088-9281-5c1d-93d5-8802b1e44852",   # Selected Poems of Francis Thompson
     "928c3580-57d8-5fed-8379-32a6b8163fd8",   # The Unknown Eros
     "210db2cb-b9b9-5550-be1b-4ca40934e0a8",   # Principle in Art
+    "9c2ad2a0-0e2a-53d9-8065-d50cc4eb9541",   # Growth in Holiness
+    "43f97e9a-4002-51a9-ac6c-740be8eaf6a2",   # All for Jesus
+    "42198974-41b9-52eb-bbc6-9327113e931a",   # The Belief of Catholics
+    "0e895033-8789-5e24-b476-65b6cfba52b7",   # The Thing: Why I Am a Catholic
 })
 
 

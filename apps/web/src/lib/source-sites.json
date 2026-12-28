@@ -5218,6 +5218,11 @@
      "collection": "medieval"
     },
     {
+     "document_id": "43f97e9a-4002-51a9-ac6c-740be8eaf6a2",
+     "title": "All for Jesus",
+     "collection": "medieval"
+    },
+    {
      "document_id": "0b818002-e5d2-59b8-aeee-c47ff0918617",
      "title": "Catena Aurea: Gospel of John",
      "collection": "medieval"
@@ -5270,6 +5275,16 @@
     {
      "document_id": "bf78a3b8-5381-5ad6-b64a-f4331dd8077d",
      "title": "Grace, Actual and Habitual",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "9c2ad2a0-0e2a-53d9-8065-d50cc4eb9541",
+     "title": "Growth in Holiness",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "828712a3-c518-5ac0-9cb8-7e2e11e88508",
+     "title": "Letters of Blessed John of Avila",
      "collection": "medieval"
     },
     {
@@ -5353,6 +5368,11 @@
      "collection": "medieval"
     },
     {
+     "document_id": "4505e1f3-3b06-5a9b-b8e4-dc590fefe1f4",
+     "title": "Revelations of St. Bridget on the Life and Passion of Our Lord",
+     "collection": "medieval"
+    },
+    {
      "document_id": "c1c4a2d5-e093-51c6-9e04-c1f01f02bc78",
      "title": "Sermons on the Canticle of Canticles",
      "collection": "medieval"
@@ -5368,6 +5388,29 @@
      "collection": "medieval"
     },
     {
+     "document_id": "efe306e3-2d39-5227-aa51-40502d3605e3",
+     "title": "Summa Contra Gentiles, Book I",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "34b39448-cb87-56e2-bb7f-9db973c66854",
+     "title": "Summa Contra Gentiles, Book II",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "4d65a652-0990-509e-8a22-23e51865c3c5",
+     "title": "Summa Contra Gentiles, Book III",
+     "collection": "medieval",
+     "texts": [
+      "chapters LXXXIV to CLXIII (Part II, printed as a separate volume)"
+     ]
+    },
+    {
+     "document_id": "73944058-a5dc-5b71-9fab-08b58ec75140",
+     "title": "Symbolism",
+     "collection": "medieval"
+    },
+    {
      "document_id": "2d5b7529-6528-5900-a874-672ed0490c83",
      "title": "The Art of Dying Well",
      "collection": "medieval"
@@ -5375,6 +5418,16 @@
     {
      "document_id": "d28b5fff-a191-5d03-82c9-00341c628cb0",
      "title": "The Ascent of Mount Carmel",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "d9c7197c-f766-50cb-8b8b-17827330c5f6",
+     "title": "The Ascent of the Mind to God",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "42198974-41b9-52eb-bbc6-9327113e931a",
+     "title": "The Belief of Catholics",
      "collection": "medieval"
     },
     {
@@ -5393,6 +5446,11 @@
      "collection": "medieval"
     },
     {
+     "document_id": "73f981ec-c032-5be0-be4c-0dbd67619868",
+     "title": "The Dialogue of the Seraphic Virgin Catherine of Siena",
+     "collection": "medieval"
+    },
+    {
      "document_id": "0bafd4ef-20a8-5836-a9db-02a98a77fbe5",
      "title": "The Divine Office: Explanation of the Psalms and Canticles",
      "collection": "medieval"
@@ -5405,6 +5463,21 @@
     {
      "document_id": "cdf55667-33d2-52c3-8e4c-63cabb47ce2b",
      "title": "The Eternal Happiness of the Saints",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "7611a9c7-9a66-5212-8067-e399f48234b1",
+     "title": "The Exercises of Saint Gertrude",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "7ce7ed34-9573-5b67-aacf-6ff6ec5f3c0c",
+     "title": "The Glories of Divine Grace",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "5082bdb8-2b8a-5313-a408-d88feb3d69e4",
+     "title": "The Golden Epistle",
      "collection": "medieval"
     },
     {
@@ -5433,8 +5506,18 @@
      "collection": "medieval"
     },
     {
+     "document_id": "1e5c8eb4-5cbd-56cb-8df0-c1038f9d4690",
+     "title": "The Life and Revelations of Saint Gertrude",
+     "collection": "medieval"
+    },
+    {
      "document_id": "904e6cf6-8d43-5007-9f7f-1ccc9d487104",
      "title": "The Life of Saint Francis",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "724d137d-f640-5335-aed6-a78171ef4e71",
+     "title": "The Little Flowers of Saint Francis",
      "collection": "medieval"
     },
     {
@@ -5445,6 +5528,11 @@
     {
      "document_id": "9d751546-86ea-5ac6-94d1-4765dcd92cb2",
      "title": "The Passion and the Death of Jesus Christ",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "4eed3d71-2e49-5a19-ab0b-2442a19fc368",
+     "title": "The Praise of Glory",
      "collection": "medieval"
     },
     {
@@ -5473,6 +5561,21 @@
      "collection": "medieval"
     },
     {
+     "document_id": "5bb0dd3b-e1de-54fa-9de5-ad2bd259f1c3",
+     "title": "The Spirit of the Curé of Ars",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "a6967cdf-010e-5cfb-9c3f-65b4a27de4eb",
+     "title": "The Spiritual Doctrine of Father Louis Lallemant",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "0e895033-8789-5e24-b476-65b6cfba52b7",
+     "title": "The Thing: Why I Am a Catholic",
+     "collection": "medieval"
+    },
+    {
      "document_id": "7128bd15-6daa-550f-a7c8-dfafb445134b",
      "title": "The True Spouse of Jesus Christ",
      "collection": "medieval"
@@ -5485,6 +5588,16 @@
     {
      "document_id": "54a57b83-126f-5c69-8aa6-1863ff0c2e3f",
      "title": "The Way of Salvation and of Perfection",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "ffef4b60-5ecf-5c94-a97b-9a5732eaee2a",
+     "title": "The Writings of Saint Francis of Assisi",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "2e3819fa-9a6f-54b5-8a61-7070016bf667",
+     "title": "Thoughts of the Curé of Ars",
      "collection": "medieval"
     },
     {

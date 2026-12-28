@@ -1,0 +1,2565 @@
+[
+ {
+  "passage": "0001",
+  "find": "Library at Florence and of the Municipal Library at Assisi,1 have been used. Those at St. Isidore's, Rome, and Ognissanti, Florence, have also been consulted, besides the editions of the Admonitions found in the Monumenta Ordinis Minorum (Salamanca, 151 1, tract. 11, fol. 276 r), the Firmamento, Trium Ordinum2 (Paris, 151 2, P. I, fol. 19 r), and the Liber Conformi-tatum of Bartholomew of Pisa (Milan, 15 10, fruct. XII, P. 11). But for the titles and paragraphing, which differ more or less in different codices, the Laurentian codex has been followed.3\n\nSo much by way of preface to the",
+  "replace": "ADMONITIONS.",
+  "why": "p. 5: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "ADMONITIONS.",
+  "replace": "ADMONITIONS.\n\n1. Of the Lord’s Body.\n\nThe Lord Jesus said to His disciples: “I am the Way, and the Truth, and the Life. No man cometh to the Father, but by Me. If you had known Me you would, without doubt, have known My Father also: and from henceforth you shall",
+  "why": "p. 5: the side heading and the first lines of the first Admonition, filed with the page's notes, put back. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "continues": true,
+  "why": "p. 6: 'know Him, and you have seen Him' continues 0001's paragraph from the foot of p. 5. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "ADMONITIONS. know Him,",
+  "replace": "know Him,",
+  "why": "p. 6: the title repeated from the page before. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "Lord,show us the Father,and",
+  "replace": "Lord, show us the Father, and",
+  "why": "p. 6: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "the Father? \" 1 The",
+  "replace": "the Father?”1 The",
+  "why": "p. 6: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "inaccessible,\" 2 and",
+  "replace": "inaccessible,”2 and",
+  "why": "p. 6: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "prof-iteth",
+  "replace": "profiteth",
+  "why": "p. 6: a word broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "life.\" 1",
+  "replace": "life.”1",
+  "why": "p. 7: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": " 2. C$f ©fail\n\nT^he Lord God said to Adam: of Seltaoill*\n\n* \"Of every tree of paradise\n\nthou shalt",
+  "replace": "\n\n2. The Evil of Self-will.\n\nThe Lord God said to Adam: “Of every tree of paradise thou shalt",
+  "why": "p. 8: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "not eat.\" 1 Adam",
+  "replace": "not eat.”1 Adam",
+  "why": "p. 8: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "3. flDf perfect T^he Lord says in the Gospel: anti imperfect * he \"that doth not renounce fDbetnence* all that he possesseth cannot be \"\n\n\" 3 and \" he that will\n\na \" disciple save his life, shall lose it.\" 4 That",
+  "replace": "3. Of Perfect and Imperfect Obedience.\n\nThe Lord says in the Gospel: he “that doth not renounce all that he possesseth cannot be” a “disciple”3 and “he that will save his life, shall lose it.”4 That",
+  "why": "p. 8: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "4. €%at no\n\ndid \"not come to be minis-\n\n1 tered unto, but to minister,\" one gioititi take\n\nJSuperiorje^ip\n\nsays the Lord.4 Let those who upon Irimjself*\n\nare set",
+  "replace": "4. That no one should take Superiorship upon himself.\n\nI did “not come to be ministered unto, but to minister,” says the Lord.4 Let those who are set",
+  "why": "p. 9: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "glory in\n\nthis",
+  "replace": "glory in this",
+  "why": "p. 9: a line of the narrow measure beside the heading split off as a paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "washing feet, so much IO",
+  "replace": "washing feet, so much",
+  "why": "p. 10: the page number of p. 10 run into the text. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "continues": true,
+  "why": "p. 10: 'the more do they lay up treasures' continues 0004's paragraph from the foot of p. 9. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "WRITINGS OF ST FRANCIS.\n\n",
+  "replace": "",
+  "why": "p. 10: running head. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "5. ^atnoonr jsfjoulti (jlorp sabe in ti)t Cross of Lord has placed you because ti)t Horn*\n\nHe has created and formed you\n\nto the image",
+  "replace": "5. That no one should glory save in the Cross of the Lord.\n\nConsider, O man, how great the excellence in which the Lord has placed you because He has created and formed you to the image",
+  "why": "p. 10: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph; the first two lines, 'Consider, O man, how great the excellence in which the', lost by the OCR, put back. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "T et us all, brothers, consider 6. AM t£e\n\nthe Good Shepherd who to Snutatton of t£e\n\nHortu\n\nsave His sheep",
+  "replace": "6. Of the Imitation of the Lord.\n\nLet us all, brothers, consider the Good Shepherd who to save His sheep",
+  "why": "p. 11: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "continues": true,
+  "why": "p. 11: 'of the Cross. The sheep of the Lord' continues 0005's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "other ways; 1 and",
+  "replace": "other ways;1 and",
+  "why": "p. 11: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "7. Stmt (Soon T^he Apostle says, \"the letter WiniH 0f)outt)\n\neneth.\" 2 They are killed by accompany\n\nthe letter who seek only to know\n\nthe words",
+  "replace": "7. That Good Works should accompany Knowledge.\n\nThe Apostle says, “the letter killeth, but the spirit quickeneth.”2 They are killed by the letter who seek only to know the words",
+  "why": "p. 11: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph; the line 'killeth, but the spirit quick-', lost by the OCR, put back. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "8. flDf sbotti* T^he Apostle affirms that \" no ine tyt §in of * man can say the Lord Jesus «nbg* but by the Holy Ghost/' 1 and\n\n\" there is none that doth good, no not one.\" 2 Whosoever",
+  "replace": "8. Of avoiding the Sin of Envy.\n\nThe Apostle affirms that “no man can say the Lord Jesus but by the Holy Ghost,”1 and “there is none that doth good, no not one.”2 Whosoever",
+  "why": "p. 12: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "9. flDf llobe* T^he Lord says in the Gospel,\n\n* \" Love your enemies/' etc.3",
+  "replace": "9. Of Love.\n\nThe Lord says in the Gospel, “Love your enemies,” etc.3",
+  "why": "p. 12: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "10. flDf Stoffe TThere are many who if they fortification* ' commit sin",
+  "replace": "10. Of Bodily Mortification.\n\nThere are many who if they commit sin",
+  "why": "p. 12: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "continues": true,
+  "why": "p. 12: 'often blame their enemy' continues 0006's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "11. 3ft>at one HTo the servant of God nothing xamt not he * should be displeasing save tenuteti ht Bau sin. And no matter in what (Example*1 way any one may sin, if the\n\nservant",
+  "replace": "11. That one must not be seduced by Bad Example.\n\nTo the servant of God nothing should be displeasing save sin. And no matter in what way any one may sin, if the servant",
+  "why": "p. 13: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "\" to Caesar the things that are Caesar's and to God the things that are God's/'3",
+  "replace": "“to Cæsar the things that are Cæsar’s and to God the things that are God’s.”3",
+  "why": "p. 13: quotation mark and note call misread; the print has the ligature in 'Cæsar'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "12. M T^hus may the servant of God j&notoms t£e * know if he has the Spirit of Spirit of <8otu God: if when the Lord works\n\nsome good",
+  "replace": "12. Of Knowing the Spirit of God.\n\nThus may the servant of God know if he has the Spirit of God: if when the Lord works some good",
+  "why": "p. 13: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "than other men. 4 13. w m*\n\nTTow much interior patience\n\nA * and humility a servant of ttence*\n\nGod may have",
+  "replace": "than other men.4\n\n13. Of Patience.\n\nHow much interior patience and humility a servant of God may have",
+  "why": "p. 14: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "14. Df ©Ob* ertp of Spirit*",
+  "replace": "14. Of Poverty of Spirit.\n\n“Blessed are the poor in spirit: for theirs is the kingdom of heaven.”2 Many",
+  "why": "p. 14: the side heading (black letter in the margin) garbled; the first three lines of the Admonition, lost by the OCR, put back. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "continues": true,
+  "why": "p. 14: 'apply themselves to prayers' continues 0007's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "15. £Df UDeaee* * * Olessed are the peacemakers: makers* for they shall be called the\n\nThey are\n\nchildren of God. truly",
+  "replace": "15. Of Peacemakers.\n\n“Blessed are the peacemakers: for they shall be called the children of God.”4 They are truly",
+  "why": "p. 14: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": " 16. Df £Iean* Olessed are the clean of nci3!3 $eart* ^ heart: for they shall see\n\nGod.\" 1 They",
+  "replace": "\n\n16. Of Cleanness of Heart.\n\n“Blessed are the clean of heart: for they shall see God.”1 They",
+  "why": "p. 15: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "17. flW ti>e Olessed is that servant who is gamble ^erbant not more puffed up because of <£ofc* of the good the Lord says and\n\nworks",
+  "replace": "17. Of the Humble Servant of God.\n\nBlessed is that servant who is not more puffed up because of the good the Lord says and works",
+  "why": "p. 15: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "Olessed is the man who bears 18. flDf\n\nCompanion\n\nwith his neighbor according\n\nto the frailty of his nature as tonarti one's\n\nmuch as he would wish to be jfèexspor*\n\nborne",
+  "replace": "18. Of Compassion toward one’s Neighbor.\n\nBlessed is the man who bears with his neighbor according to the frailty of his nature as much as he would wish to be borne",
+  "why": "p. 15: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "19. ffl tyc Olessed is the servant who $appp anti gives up all his goods to the 2*ni>app£ ^erbant* Lord God",
+  "replace": "19. Of the Happy and Unhappy Servant.\n\nBlessed is the servant who gives up all his goods to the Lord God",
+  "why": "p. 15: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "continues": true,
+  "why": "p. 15: 'anything for himself' continues 0008's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "\" his Lord's money,\" 2 and",
+  "replace": "“his Lord’s money,”2 and",
+  "why": "p. 15: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "from him.\"8 20. Df tj?e Dlessed is the servant who does (goon ant) fumble ^ not regard himself as better EUItBum** when he",
+  "replace": "from him.”3\n\n20. Of the Good and Humble Religious.\n\nBlessed is the servant who does not regard himself as better when he",
+  "why": "p. 16: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph; note call 3 of p. 15 misread as 8. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "21. flDf tyz Dlessed is that religious who $app£ anli tye feels no pleasure or joy save Pain delicious* in most holy conversation and\n\nthe works",
+  "replace": "21. Of the Happy and the Vain Religious.\n\nBlessed is that religious who feels no pleasure or joy save in most holy conversation and the works",
+  "why": "p. 16: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "men to laughter. wisely foresees",
+  "replace": "men to laughter.\n\n22. Of the Frivolous and Talkative Religious.\n\nBlessed is that servant who does not speak through hope of reward and who does not manifest everything and is not “hasty to speak,”4 but who wisely foresees",
+  "why": "p. 16: the side heading and the first five lines of the twenty-second Admonition, filed with the page's notes, put back. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "23. M 3True Olessed is the servant who Correction* U bears discipline, accusation,\n\nand blame",
+  "replace": "23. Of True Correction.\n\nBlessed is the servant who bears discipline, accusation, and blame",
+  "why": "p. 17: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "24. ADfUtnie Olessed is he2 who shall be fyumilitv*1 M found",
+  "replace": "24. Of True Humility.\n\nBlessed is he2 who shall be found",
+  "why": "p. 17: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "continues": true,
+  "why": "p. 17: 'subjects as if he were among his masters' continues 0009's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "wise servant \" 3 who",
+  "replace": "wise servant”3 who",
+  "why": "p. 17: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "satisfaction. 25. WQLxuz Olessed is that brother who ÌUbe* would love his brother as\n\nmuch",
+  "replace": "satisfaction.\n\n25. Of True Love.\n\nBlessed is that brother who would love his brother as much",
+  "why": "p. 18: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "oehind his back",
+  "replace": "behind his back",
+  "why": "p. 18: OCR 'oehind' for 'behind' (the b's stem did not print). Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "26, ®£st tyz Olessed is the servant of God Nerbante of *-J wh0 exhibits confidence in <g>o& gemili ixmor clerics who live uprightly accord-Clerics* ing to the form of the holy\n\nRoman",
+  "replace": "26. That the Servants of God should honor Clerics.\n\nBlessed is the servant of God who exhibits confidence in clerics who live uprightly according to the form of the holy Roman",
+  "why": "p. 18: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "this world. 27. flDf t£e Vlfhere there is charity and Virtues putting wisdom there is neither fear #tcej5 to nor ignorance. Where there is tli&U patience and",
+  "replace": "this world.\n\n27. Of the Virtues putting Vices to flight.\n\nWhere there is charity and wisdom there is neither fear nor ignorance. Where there is patience and",
+  "why": "p. 19: the side heading (black letter in the margin) garbled and mixed into the text: set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "\n\nSalutation of the Virtues.\n\nnomas of Celano, St. Francis' earliest biographer, * bears witness to the authenticity of this exquisite Salutation in his Second Life, written about 1247.1 It is found in the codices of Assisi, Berlin, Florence (Ognissanti MS.), Foligno, Liegnitz, Naples, Paris (Mazarin MSS. and MS. of Prot. theol. fac), and Rome (Vatican MSS.), above mentioned,2 as well as at Dusseldorf (Royal arch. cod. B. 132), and is given by Bartholomew of Pisa in his Liber Conformita-tum* (fruct. XII, P. 11, Cap. 38). This Salutation was also published in the Speculum Vitae B. Francisci et Sociorum Ejus (fol. 126 v)4 and by Wadding,5 who followed the Assisian codex. This codex, which is the oldest one containing the Salutation, has been used for the Quaracchi edition, which I have here followed, as well as the Ognissanti MS. and the version given in the Conformities.\n\nNow follows the\n\n",
+  "replace": "\n\n",
+  "why": "p. 20: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "continues": true,
+  "why": "p. 19: 'neither anger nor worry' continues 0010's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "hard-heartedness.\n\nsalutation of the virtues.6",
+  "replace": "hard-heartedness.\n\n28. Of hiding Good lest it be lost.\n\nBlessed is the servant who treasures up in heaven2 the good things which the Lord shows him and who does not wish to manifest them to men through the hope of reward, for the Most High will Himself manifest his works to whomsoever He may please. Blessed is the servant who keeps the secrets of the Lord in his heart.3\n\nSALUTATION OF THE VIRTUES.",
+  "why": "p. 20: the twenty-eighth Admonition (p. 19), heading and text, filed with that page's notes, put back; the title of the next writing (p. 20) is printed in capitals and stands without its note's figure. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "been used as well as the codices of St. Antony's and St. Isidore's at Rome. The text is as follows:\n\n",
+  "replace": "\n\n",
+  "why": "p. 23: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "wick-ednesses",
+  "replace": "wickednesses",
+  "why": "p. 21: a word broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "BODY AND ON\n\nTHE CLEANLINESS",
+  "replace": "BODY AND ON THE CLEANLINESS",
+  "why": "p. 23: a title printed over two lines joined. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "when he says: 1 ' Some things were afterwards omitted for the sake of brevity from the Rule approved by Pope Innocent before it was confirmed by the bull of Pope Honorius. \" 1\n\nFor the rest, M. Sabatier's assertion that the \" Spiritual' ' friars at the beginning of the fourteenth century did not dream of using the first Rule2 can hardly be admitted. To refute it, it suffices to cite Angelo Clareno, the leader of the * ' Spiritual \" friars, who so very often mentions the first Rule in his exposition and whose citations prove that in the k first quarter of the fourteenth century there was no memory of any other Rule, even in the camp of the rigorists. In a word, ' ' the opposition which the distinguished French critic would fain set up between the two Rules, does not exist, and Chapter XV of his Life of St. Francis is not at all consonant with history.\" Such is the assertion of the Quaracchi editors. Its truth will be best demonstrated by an examination of the text of both Rules, which now follow:",
+  "replace": "",
+  "why": "p. 31: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "without a Bull? In the Name",
+  "replace": "without a Bull.\n\nIn the Name",
+  "why": "p. 31: the italic line under the title run into the text, its stop and note call misread as '?'. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "i. — That the Brothers ought to live in Obedience\n\nwithout Property",
+  "replace": "1.—That the Brothers ought to live in Obedience, without Property",
+  "why": "p. 32: a chapter heading printed over two lines joined, its numeral misread and its comma dropped. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "namelys to live",
+  "replace": "namely, to live",
+  "why": "p. 32: OCR 'namelys' for 'namely,'. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "follow Me; \" 3",
+  "replace": "follow Me;”3",
+  "why": "p. 32: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "\n\nthe Florentine codex at Ognissanti were used, besides the versions of this Rule found in the Speculum, Minorum, Monumenta, and Firmamenta (see Introduction for description of these codices and editions). The expositions of the Rule by Hugo de Digne and Angelo Clareno, already mentioned, have often been consulted, as well as the Conformities of Bartholomew of Pisa. The text of the first Rule, given in part in the Conformities, often agrees with the MSS. of Ognissanti and St. Isidore's.\n\n1 This last sentence is omitted in Mon. and Firm., also by Wadding.",
+  "replace": "",
+  "why": "p. 32: page-foot notes run into the text. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "continues": true,
+  "why": "p. 33: 'in like manner' continues 0015's sentence from the foot of p. 32. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "2 Matt. 19: 31. a Matt. 16: 24. in like manner",
+  "replace": "in like manner",
+  "why": "p. 33: page-foot notes of p. 32 run into the text. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "My disciple/'1 \" And",
+  "replace": "My disciple.”1 “And",
+  "why": "p. 33: quotation mark and note call misread. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "everlasting.\" 2",
+  "replace": "everlasting.”2",
+  "why": "p. 33: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "2. — Of the Reception",
+  "replace": "2.—Of the Reception",
+  "why": "p. 33: the heading's dash closed up as printed. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "received by them-And if",
+  "replace": "received by them. And if",
+  "why": "p. 33: the stop at the line end misread as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "beyond obedience/' according",
+  "replace": "beyond obedience,” according",
+  "why": "p. 34: comma and quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "3. — Of the Divine",
+  "replace": "3.—Of the Divine",
+  "why": "p. 35: the heading's dash closed up as printed. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "prayer \"; 1 and",
+  "replace": "prayer”;1 and",
+  "why": "p. 35: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "sad.\" 2 For",
+  "replace": "sad.”2 For",
+  "why": "p. 35: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "4. — Of the Ministers and the other Brothers: how\n\nthey shall",
+  "replace": "4.—Of the Ministers and the other Brothers: how they shall",
+  "why": "p. 36: a chapter heading printed over two lines joined. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "to others.\" 3 And",
+  "replace": "to others.”3 And",
+  "why": "p. 36: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "5. — Of the Correction",
+  "replace": "5.—Of the Correction",
+  "why": "p. 37: the heading's dash closed up as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "says,5\n\nMatt. 20: 25. 1 See Matt. 9:12.\n\n4 See Luke 22: 26. 3 See Matt. 23: 11. See Ps. 118: 21. they are cursed",
+  "replace": "says,5 they are cursed",
+  "why": "p. 39: page-foot notes of p. 38 run into the text and a false paragraph break. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "blessed by God,\n\n6. — Of the Recourse of the Brothers to their Ministers and that no Brother may be called Prior,",
+  "replace": "blessed by God.\n\n6.—Of the Recourse of the Brothers to their Ministers and that no Brother may be called Prior.",
+  "why": "p. 39: two stops misread as commas; the heading's dash closed up as printed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "7. — Of the Manner",
+  "replace": "7.—Of the Manner",
+  "why": "p. 39: the heading's dash closed up as printed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "with thee \"; 1 and",
+  "replace": "with thee”;1 and",
+  "why": "p. 40: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "let him eat.\" 2 And",
+  "replace": "let him eat.”2 And",
+  "why": "p. 40: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "occupied; \" 4 and",
+  "replace": "occupied;”4 and",
+  "why": "p. 40: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "8. — That",
+  "replace": "8.—That",
+  "why": "p. 41: the heading's dash closed up as printed. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "this life.\" 3 Therefore",
+  "replace": "this life.”3 Therefore",
+  "why": "p. 41: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "all is vanity.\" 5 And",
+  "replace": "all is vanity.”5 And",
+  "why": "p. 41: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "for alms 1 or cause",
+  "replace": "for alms1 or cause",
+  "why": "p. 42: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "9. — Of asking",
+  "replace": "9.—Of asking",
+  "why": "p. 42: the heading's dash closed up as printed. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "content.2 \" And",
+  "replace": "content.”2 And",
+  "why": "p. 42: the note call, printed inside the quotation mark, moved after it so that the mark closes on its word. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "with the poor and\n\nJ O., Is. and Pis. read \"money for alms;\" Clar. and Spec, read \"alms of money;\" An., Mon. and Wadding read \" money or alms.\"\n\n- I Tim. 6: 8. the weak",
+  "replace": "with the poor and the weak",
+  "why": "p. 43: page-foot notes of p. 42 run into the text and a false paragraph break. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "whole earth/'3 And",
+  "replace": "whole earth.”3 And",
+  "why": "p. 44: stop and quotation mark misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "io. — Of the sick Brothers,",
+  "replace": "10.—Of the sick Brothers.",
+  "why": "p. 44: a chapter heading's numeral and stop misread. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "or well; forali whom",
+  "replace": "or well; for all whom",
+  "why": "p. 44: OCR 'forali' for 'for all'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "ii. — That the Brothers ought not to speak evil\n\nor detract",
+  "replace": "11.—That the Brothers ought not to speak evil or detract",
+  "why": "p. 45: a chapter heading printed over two lines joined, its numeral misread. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "servants.\" 5 And",
+  "replace": "servants.”5 And",
+  "why": "p. 45: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "loved you.1\" And",
+  "replace": "loved you.”1 And",
+  "why": "p. 46: the note call, printed inside the quotation mark, moved after it so that the mark closes on its word. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "works 2 they",
+  "replace": "works2 they",
+  "why": "p. 46: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "in truth/' 3 Let",
+  "replace": "in truth.”3 Let",
+  "why": "p. 46: stop and quotation mark misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "their soul. 7 And",
+  "replace": "their soul.7 And",
+  "why": "p. 46: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "find it!\" 9",
+  "replace": "find it!”9",
+  "why": "p. 46: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "12. — Of avoiding tmbecomiiig Looks and the\n\nCompany",
+  "replace": "12.—Of avoiding unbecoming Looks and the Company",
+  "why": "p. 46: a chapter heading printed over two lines joined; OCR 'tmbecomiiig' for 'unbecoming'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "whatsoever be re-i John 15: 12. 2 Jas. 2\": 18.:iI John 3: 18. 4 Tit. 3: 2. 5 Rom. 1: 29-30. °Tit. 3: 2. 7 Is. 3S: 15. « Luke 13: 24. y Matt. 7: 14. 1\" See above, p. 29. ceived",
+  "replace": "whatsoever be received",
+  "why": "p. 47: page-foot notes of p. 46 run into the text in the middle of 'received', broken at the page's end. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "in his heart/'2",
+  "replace": "in his heart.”2",
+  "why": "p. 47: stop and quotation mark misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "13. — Of the",
+  "replace": "13.—Of the",
+  "why": "p. 47: the heading's dash closed up as printed. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "14. — How the Brothers should go through the\n\nWorld.",
+  "replace": "14.—How the Brothers should go through the World.",
+  "why": "p. 47: a chapter heading printed over two lines joined. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "to this house/' and",
+  "replace": "to this house,” and",
+  "why": "p. 47: comma and quotation mark misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "let them not 4S\n\nWRITINGS OF ST. FRANCIS.\n\nforbid",
+  "replace": "let them not forbid",
+  "why": "p. 48: page number and running head. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "15. — That the Brothers may not keep Beasts nor\n\nride.",
+  "replace": "15.—That the Brothers may not keep Beasts nor ride.",
+  "why": "p. 48: a chapter heading printed over two lines joined. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "16. — Of those zvho go among the Saracens and\n\nother Infidels.",
+  "replace": "16.—Of those who go among the Saracens and other Infidels.",
+  "why": "p. 48: a chapter heading printed over two lines joined; OCR 'zvho' for 'who'. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "the Creater of all",
+  "replace": "the Creator of all",
+  "why": "p. 49: a printer's slip: the print has 'Creater' (p. 54 has 'the Creator of all'). Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "kingdom of God.\" 2",
+  "replace": "kingdom of God.”2",
+  "why": "p. 49: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "holy angels.\" 4",
+  "replace": "holy angels.”4",
+  "why": "p. 49: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "save it\"6 in",
+  "replace": "save it”5 in",
+  "why": "p. 49: note call 5 misread as 6. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "kingdom of heaven/'1",
+  "replace": "kingdom of heaven.”1",
+  "why": "p. 50: stop and quotation mark misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "to another. 3 ",
+  "replace": "to another.3 ",
+  "why": "p. 50: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "My sake.\" 4 \"Be",
+  "replace": "My sake.”4 “Be",
+  "why": "p. 50: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "in heaven. \" 5 \"I",
+  "replace": "in heaven.”5 “I",
+  "why": "p. 50: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "can do.\" 6 \" See",
+  "replace": "can do.”6 “See",
+  "why": "p. 50: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "troubled.\" 7 \" In",
+  "replace": "troubled.”7 “In",
+  "why": "p. 50: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "be saved.\" 9",
+  "replace": "be saved.”9",
+  "why": "p. 50: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "17. — Of",
+  "replace": "17.—Of",
+  "why": "p. 50: the heading's dash closed up as printed. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "which God is 10 all",
+  "replace": "which God is10 all",
+  "why": "p. 50: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "subject unto you/'1",
+  "replace": "subject unto you.”1",
+  "why": "p. 51: stop and quotation mark misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "temptations,\" 2 and",
+  "replace": "temptations,”2 and",
+  "why": "p. 51: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "reward.\" 3 But",
+  "replace": "reward.”3 But",
+  "why": "p. 51: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "1 8. — How",
+  "replace": "18.—How",
+  "why": "p. 52: a chapter heading's numeral split. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "minister mav assemble",
+  "replace": "minister may assemble",
+  "why": "p. 52: OCR 'mav' for 'may'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "ministers wTho are",
+  "replace": "ministers who are",
+  "why": "p. 52: OCR 'wTho' for 'who'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "19. — That all tiie Brothers must live in a Catholic\n\nway.",
+  "replace": "19.—That all the Brothers must live in a Catholic way.",
+  "why": "p. 52: a chapter heading printed over two lines joined; OCR 'tiie' for 'the'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "20. — Of the Confession of the Brothers and of\n\nthe Reception of the Body and Blood\n\nof onr Lord J e sits Chnst.",
+  "replace": "20.—Of the Confession of the Brothers and of the Reception of the Body and Blood of our Lord Jesus Christ.",
+  "why": "p. 53: a chapter heading printed over three lines joined; OCR 'onr Lord J e sits Chnst'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "their sinsto priests",
+  "replace": "their sins to priests",
+  "why": "p. 53: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "one another; \" 1 but",
+  "replace": "one another;”1 but",
+  "why": "p. 53: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "everlasting life; \" 1 and",
+  "replace": "everlasting life;”1 and",
+  "why": "p. 54: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "of Me.\" 2",
+  "replace": "of Me.”2",
+  "why": "p. 54: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "21. — Of the Praise and Exhortation which all\n\nthe",
+  "replace": "21.—Of the Praise and Exhortation which all the",
+  "why": "p. 54: a chapter heading printed over two lines joined. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "give thanks 3 and",
+  "replace": "give thanks3 and",
+  "why": "p. 54: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "penance,\"4 brin forth",
+  "replace": "penance,\"4 bring forth",
+  "why": "p. 54: the last letter of 'bring' did not print. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "know that w must",
+  "replace": "know that we must",
+  "why": "p. 54: the last letter of 'we' did not print clearly. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "given U you; \" 6 \" Forgive",
+  "replace": "given to you;”6 “Forgive",
+  "why": "p. 54: 'to', faintly printed, misread as 'U'; the note call closed up. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "be forgiven/' 7 And",
+  "replace": "be forgiven.”7 And",
+  "why": "p. 54: stop and quotation mark misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "\n\ni John 6: 55. Luke 22: 19. » I Thess. 5: 18. Matt. 3: 2. b Luke 3: 8. Luke 6: 38. 7 Luke 6: 37. See Mark 11: 26. 9 See James 5: 16. See John 8: 44.\n\n22. — Of",
+  "replace": "\n\n22.—Of",
+  "why": "p. 54: page-foot notes run into the text; the heading's dash closed up as printed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "His cru-cifiers",
+  "replace": "His crucifiers",
+  "why": "p. 55: a word broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "forni-cations",
+  "replace": "fornications",
+  "why": "p. 55: a word broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "their dead.\" c And",
+  "replace": "their dead.”2 And",
+  "why": "p. 56: note call 2 misread as 'c'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "by wordly business",
+  "replace": "by worldly business",
+  "why": "p. 57: a printer's slip: the print has 'wordly'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "hewalk-eth through",
+  "replace": "he walketh through",
+  "why": "p. 57: words run together and a word broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "' I will return into my house whence I came out/ And",
+  "replace": "‘I will return into my house whence I came out.’ And",
+  "why": "p. 57: stop and closing quotation mark misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "than the first/'1",
+  "replace": "than the first.”1",
+  "why": "p. 57: stop and quotation mark misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "to come, 5S\n\nWRITINGS OF ST. FRANCIS.",
+  "replace": "to come,",
+  "why": "p. 58: page number and running head. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "continues": true,
+  "why": "p. 58: 'and to stand before the Son of Man' continues 0038's sentence from the foot of p. 57. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "Son of Man/'1",
+  "replace": "Son of Man.”1",
+  "why": "p. 58: stop and quotation mark misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "art in heaven/' And",
+  "replace": "art in heaven.” And",
+  "why": "p. 58: stop and quotation mark misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "to faint,\" 3 for",
+  "replace": "to faint,”3 for",
+  "why": "p. 58: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "our souls,\" 5 who",
+  "replace": "our souls,”5 who",
+  "why": "p. 58: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "Christ.\" 7 \" If",
+  "replace": "Christ.”7 “If",
+  "why": "p. 58: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "unto you.\" 8 \" Where",
+  "replace": "unto you.”8 “Where",
+  "why": "p. 58: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "of the world.\" 10 \"The",
+  "replace": "of the world.”10 “The",
+  "why": "p. 58: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "and life.\" 11 \" I",
+  "replace": "and life.”11 “I",
+  "why": "p. 58: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "continues": true,
+  "why": "p. 59: 'us His Name' continues 0039's sentence from the foot of p. 58. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "i Luke 2i: 36. 2 See Mark 11: 25. 3 Luke 18: 1. 4 John 4: 24. 6 I Peter 2: 25. See John 10: 11 and 15. 7 See Matt. 23: 8-10. 8 John 15: 7. 9 Matt. 18: 20. 10 Matt. 28: 20. John 6: 64. John 14: 6. us His Name",
+  "replace": "us His Name",
+  "why": "p. 59: page-foot notes of p. 58 run into the text. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "23. — Prayer, Praise, and Thanksgiving?",
+  "replace": "23.—Prayer, Praise, and Thanksgiving.",
+  "why": "p. 60: the heading's stop misread as '?'; its dash closed up as printed. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "likeness 3 in",
+  "replace": "likeness3 in",
+  "why": "p. 60: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "ever- Virgin",
+  "replace": "ever-Virgin",
+  "why": "p. 60: a stray space inside the hyphened word. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "of the world.\" 6",
+  "replace": "of the world.”5",
+  "why": "p. 60: the raised note call 5 misread as 6, and closed up. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "\n\ni See Deut. 6: 5; Mark 12: 30 and 33; Luke 10: 27.",
+  "replace": "",
+  "why": "p. 62: a page-foot note run into the text. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "8 See Luke 18: 19. ",
+  "replace": "",
+  "why": "p. 62: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "continues": true,
+  "why": "p. 63: 'all grace, all glory' continues 0043's paragraph; no new paragraph is printed there. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "in everyplace,",
+  "replace": "in every place,",
+  "why": "p. 63: two words run together. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "is inmutable,",
+  "replace": "is immutable,",
+  "why": "p. 63: the printer's slip 'inmutable' corrected. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "SECOND RULE OF THE FRIARS MINOR.1",
+  "replace": "SECOND RULE OF THE FRIARS MINOR.",
+  "why": "p. 64: the title's raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "1. — In the Name of the Lord begins the life of\n\nthe Minor BrotJiers.",
+  "replace": "1.—In the Name of the Lord begins the life of the Minor Brothers.",
+  "why": "p. 64: a heading printed over more than one line joined, with 'Brothers' misread. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "and his successors. vincial ministers,",
+  "replace": "and his successors.\n\n2.—Of those who wish to embrace this Life and how they ought to be received.\n\nIf any wish to embrace this life and come to our brothers, let them send them to their provincial ministers,",
+  "why": "p. 64: the heading of chapter 2 and its first two lines, dropped at the foot of the page, restored. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "Lord Pope 1 in",
+  "replace": "Lord Pope1 in",
+  "why": "p. 66: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "kingdom of God/'2",
+  "replace": "kingdom of God.”2",
+  "why": "p. 66: stop and quotation mark misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "3. — Of the Divine Office, and of Fasting; and\n\nhow the Brothers must go through\n\nthe world.",
+  "replace": "3.—Of the Divine Office, and of Fasting; and how the Brothers must go through the world.",
+  "why": "p. 66: a heading printed over more than one line joined. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "before them.8 6S\n\nWRITINGS OF ST. FRANCIS.\n\n4. — That",
+  "replace": "before them.3\n\n4.—That",
+  "why": "p. 68: the note call 3 misread as 8; running head and page number run into the text; the heading's dash closed up as printed. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "5. — Of the manner",
+  "replace": "5.—Of the manner",
+  "why": "p. 68: the heading's dash closed up as printed. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "most holy poverty\n",
+  "replace": "most holy poverty.\n",
+  "why": "p. 68: the paragraph's closing stop, dropped by the printer, supplied. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "6. — That the Brothers shall appropriate nothing\n\nto themselves: and of seeking Alms and\n\nof the Sick Brothers.",
+  "replace": "6.—That the Brothers shall appropriate nothing to themselves: and of seeking Alms and of the Sick Brothers.",
+  "why": "p. 68: a heading printed over more than one line joined. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "living; 2 cleaving",
+  "replace": "living;2 cleaving",
+  "why": "p. 69: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "7. — Of the Penance to be imposed on Brothers\n\nwho sin.",
+  "replace": "7.—Of the Penance to be imposed on Brothers who sin.",
+  "why": "p. 69: a heading printed over more than one line joined. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "brothers that 7o\n\nWRITINGS OF ST. FRANCIS.\n\nrecourse",
+  "replace": "brothers that recourse",
+  "why": "p. 70: running head and page number run into the text. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "8. — Of the Election of the Minister General of\n\nthis Brotherhood, and of the WJiitsun\n\nChapter.",
+  "replace": "8.—Of the Election of the Minister General of this Brotherhood, and of the Whitsun Chapter.",
+  "why": "p. 70: a heading printed over more than one line joined, with 'Whitsun' misread. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "9. —Of Preachers.",
+  "replace": "9.—Of Preachers.",
+  "why": "p. 71: the heading's dash closed up as printed. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "pure 1 for",
+  "replace": "pure1 for",
+  "why": "p. 71: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "10. — Of the Admonition and Correction of\n\nthe Brothers.",
+  "replace": "10.—Of the Admonition and Correction of the Brothers.",
+  "why": "p. 71: a heading printed over more than one line joined. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "heaven.\" 1 \" But",
+  "replace": "heaven.”1 “But",
+  "why": "p. 73: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "be saved.\" 2",
+  "replace": "be saved.”2",
+  "why": "p. 73: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "1 1. — That the Brothers",
+  "replace": "11.—That the Brothers",
+  "why": "p. 73: the chapter number split; the heading's dash closed up as printed. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "\n\ni See Col. i: 23. my sisters, voluntarily promised him obedience. But, seeing that we feared no poverty, toil, sorrow, abasement and contempt of the world, nay rather that we held them in great delight, the blessed father, moved by compassion, wrote us a rule of life 1 in this form … \" Then follows the first of the two fragments given below. Further on in the same chapter of her Rule, the holy abbess adds: 1 ' To the end that we and also those who might come after us should never fall away from the most holy poverty which we had undertaken, he again wrote to us shortly before his death 2 his last wish, saying …\"3 Then follows the second of the two fragments here given.",
+  "replace": "",
+  "why": "p. 77: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "12. — Of those who go among the Saracens and\n\nother Infidels.",
+  "replace": "12.—Of those who go among the Saracens and other Infidels.",
+  "why": "p. 73: a heading printed over more than one line joined. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "Both these pieces, which Wadding took for letters4 addressed to St. Clare, are here translated according to the text of the Rule contained in the original bull of Innocent IV.5 They are as follows:\n\n",
+  "replace": "",
+  "why": "p. 77: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "\n\nthe formula itself, and believe that the text of the latter, now lost, was also inserted originally in the sixth chapter of St. Clare's Rule. Be this as it may, it is certain that this chapter has been completely changed in several editions. In the vernacular versions of it, based on Wadding, the two fragments here given do not appear at all. See Fr. Van Ortroy, S.J., in Anal. Boll., t. xxiv, fase, hi, p. 412.",
+  "replace": "",
+  "why": "p. 78: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "I. FORM OF LIFE WHICH ST. FRANCIS WROTE FOR\n\nST. CLARE.6",
+  "replace": "1. FORM OF LIFE WHICH ST. FRANCIS WROTE FOR ST. CLARE.",
+  "why": "p. 77: a heading printed over more than one line joined; the figure 1 misread as I; the title's raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "as for them. 1",
+  "replace": "as for them.1",
+  "why": "p. 78: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "2. LAST WISH WHICH ST. FRANCIS WROTE TO\n\nST. CLARE.",
+  "replace": "2. LAST WISH WHICH ST. FRANCIS WROTE TO ST. CLARE.",
+  "why": "p. 78: a heading printed over more than one line joined. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "1 See 2 Cel. 3, 132. wit, those at Assisi,1 Berlin, Florence (Ognissanti MSS.), St. Floriano, Liegnitz, Paris (Nat. lib. and Mazarin MSS. 989), Prague and Rome (St. Antony's and both Vatican MSS.), as well as in a fifteenth century MS. at the Hague (Municip. lib. cod. K. 54, fol. 3 v). The text here translated is that of the Assisi codex collated with those of Ognissanti, Florence, and St. Antony's, Rome, and with the versions of the Testament contained in the Monumenta (fol. 274 v) and Firmamento,1 (fol. 16 v). Here begins the:\n\n",
+  "replace": "",
+  "why": "p. 81: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "uWe adore",
+  "replace": "“We adore",
+  "why": "p. 82: opening quotation mark misread as 'u'. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "here 1 and",
+  "replace": "here1 and",
+  "why": "p. 82: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "they 8 were",
+  "replace": "they3 were",
+  "why": "p. 83: the raised note call 3 misread as 8, and closed up. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "churches6 willingly",
+  "replace": "churches5 willingly",
+  "why": "p. 83: the raised note call 5 misread as 6. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "peace/'1",
+  "replace": "peace.”1",
+  "why": "p. 84: stop and quotation mark misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "be bound by So\n\nWRITINGS OF ST. FRANCIS.",
+  "replace": "be bound by",
+  "why": "p. 86: running head and page number run into the text. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "opuscule on hermitages is preferably separated from them, as it is in the Assisian codex and that of St. Isidore's, Rome (MS. V73). The text which follows is based on the Assisi MS., which has been collated with that of Ognissanti and those at St. Isidore's and with the version of this Regulation given by Bartholomew of Pisa in his Conformities.l Here is the text:\n\n",
+  "replace": "\n\n",
+  "why": "p. 89: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "continues": true,
+  "why": "p. 86: 'obedience not to add' continues 0056's paragraph; the page turns inside the sentence. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "Amen.4 \n",
+  "replace": "Amen.4\n",
+  "why": "p. 86: a stray space at the end of the paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "edition). He has also distributed the letter into twelve chapters with separate titles. No doubt he was justified in doing so by the example of some codices, but the Quaracchi editors, following the best MSS., have omitted this division and it will not be found in the present translation.1",
+  "replace": "",
+  "why": "p. 98: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "let them 9o\n\nseek first",
+  "replace": "let them seek first",
+  "why": "p. 90: page number run into the text and a false paragraph break. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "the office. of mothers",
+  "replace": "the office of mothers",
+  "why": "p. 90: a speck in the margin read as a stop. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "The letter to all the Faithful may be found entire in seventeen of the codices mentioned above, to wit, those at Assisi (fol. 23); Berlin (fol. 105); Florence (Ognissanti MS., fol. 7); St, Floriano (fol. 36); Foligno (fol. 25); Lemberg (fol. 341); Liegnitz (fol. 136); Munich (fol. 31); Oxford (fol. 98); Paris (Maz. MS. 1743, fol. 137; Maz. MS. 989, fol. 193; Prot. theol. fac. MS., fol. 88); Rome (St. Isidore's MSS. Y25, fol. 18 and y7, fol. 15; Vatican MSS. 4354, fol. 43, and 7650, fol. 16), and at Dusseldorf (cod. B 132, fol. not numbered).\n\nFragments of the letter may also be found in the codices at Luttich (fol. 158); Naples (F. 24, fol. 107), and Volterra (fol. 148).2 For the text contained in the Quaracchi edition, the editors took as a basis the MSS. of Assisi and Ognissanti, collating these with the codices at St. Isidore's and with the versions ot the letter given in the Monumenta (tract II, fol. 278 r) and the Conformities (fruct. XII, P. n).3 It is the Quaracchi text that I have here translated as follows:\n\n",
+  "replace": "",
+  "why": "p. 98: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "I. — LETTER",
+  "replace": "1.—LETTER",
+  "why": "p. 98: the figure 1 misread as I; the heading's dash closed up as printed. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "message 2 to",
+  "replace": "message2 to",
+  "why": "p. 99: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "spirit and life.\" 8",
+  "replace": "spirit and life.”3",
+  "why": "p. 99: the raised note call 3 misread as 8, and closed up. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "Mary 4 in",
+  "replace": "Mary4 in",
+  "why": "p. 99: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "rich6 above",
+  "replace": "rich5 above",
+  "why": "p. 99: the raised note call 5 misread as 6. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "remission of IOO\n\nWRITINGS OF ST. FRANCIS.\n\nsins.1",
+  "replace": "remission of sins.1",
+  "why": "p. 100: running head and page number run into the text. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "from Me.\" 2 \" And",
+  "replace": "from Me.”2 “And",
+  "why": "p. 100: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "were made,\" 6 but",
+  "replace": "were made,”6 but",
+  "why": "p. 100: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "Lord is 10 and",
+  "replace": "Lord is10 and",
+  "why": "p. 100: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "commandments.\" 12 But",
+  "replace": "commandments.”12 But",
+  "why": "p. 100: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "as thyself 1 Let",
+  "replace": "as thyself.”1 Let",
+  "why": "p. 101: the stop and closing quotation mark lost before the note call. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "in truth/'2 For",
+  "replace": "in truth.”2 For",
+  "why": "p. 101: the stop and closing quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "in truth. \" 3 And",
+  "replace": "in truth.”3 And",
+  "why": "p. 101: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "faint.\" 4",
+  "replace": "faint.”4",
+  "why": "p. 101: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "of God. 6 Let",
+  "replace": "of God.6 Let",
+  "why": "p. 101: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "Lord,\" 7 — that",
+  "replace": "Lord,”7—that",
+  "why": "p. 101: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "sins 5 and",
+  "replace": "sins5 and",
+  "why": "p. 102: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "undone.\" 1",
+  "replace": "undone.”1",
+  "why": "p. 103: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "flesh \" 5 and",
+  "replace": "flesh”5 and",
+  "why": "p. 103: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "people.\" 1 We",
+  "replace": "people.”1 We",
+  "why": "p. 104: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "the Lord 3 shall",
+  "replace": "the Lord3 shall",
+  "why": "p. 104: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "in them/ and",
+  "replace": "in them,4 and",
+  "why": "p. 104: the comma and raised note call 4 misread as a stroke. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "Father6 whose",
+  "replace": "Father5 whose",
+  "why": "p. 104: the raised note call 5 misread as 6. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "0 how glorious",
+  "replace": "O how glorious",
+  "why": "p. 104: OCR 0 for O. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "heaven! 7 O",
+  "replace": "heaven!7 O",
+  "why": "p. 104: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "for His saying: Father",
+  "replace": "for His sheep,8 and who has prayed for us to the Father, saying: Father",
+  "why": "p. 104: the last line of the page was filed as a note: put back. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "in man.\" 1 And",
+  "replace": "in man.”1 And",
+  "why": "p. 107: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "men.\" 2 He",
+  "replace": "men.”2 He",
+  "why": "p. 107: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "words 3 of",
+  "replace": "words3 of",
+  "why": "p. 108: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "on the ground? the",
+  "replace": "on the ground;4 the",
+  "why": "p. 111: the semicolon and raised note call 4 misread as a question mark. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "priests 10 of",
+  "replace": "priests10 of",
+  "why": "p. 112: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "continues": true,
+  "why": "p. 113: the page opens inside the sentence begun in 0068 (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "i See Acts 2: 14. 2 See Isa. 55: 3. 3 See Ps. 135: 1. * See Tob. 13: 6. & Cod. An. reads: \"you may make all stand dumbfounded who oppose Him in word or deed.\"\n\n6 See Tob. 13:4. 7 See Heb. 12: 7. » See Heb. 12: 7. 9 See Col. 1: 20. 10 The word priests is added in Cod. As., and by Ubertino. of the Body",
+  "replace": "of the Body",
+  "why": "p. 112: the page-foot notes run into the text. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "Me;\" 3 if",
+  "replace": "Me;”3 if",
+  "why": "p. 113: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "Judas 4 and",
+  "replace": "Judas4 and",
+  "why": "p. 113: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "grace.\" 7 For",
+  "replace": "grace.”7 For",
+  "why": "p. 113: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "works, he ii4\n\nWRITINGS OF ST. FRANCIS.\n\neither",
+  "replace": "works, he either",
+  "why": "p. 114: running head and page number run into the text. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "blessings/' 2",
+  "replace": "blessings.”2",
+  "why": "p. 114: the stop and closing quotation mark misread, and the note call closed up. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "0 humble",
+  "replace": "O humble",
+  "why": "p. 115: OCR 0 for O. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "Him,,, 1 and",
+  "replace": "Him,”1 and",
+  "why": "p. 115: the comma and closing quotation mark misread, and the note call closed up. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "of God/'1 we",
+  "replace": "of God,”1 we",
+  "why": "p. 116: the comma and closing quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "published by Fr. Edouard d' Alencon, Archivist General of the Capuchins, in his Spicilegium Francis-cantimi next by M. Sabatier in his edition of Bar-tholi,2 and again by Dr. Lempp in his monograph on Elias.3 Besides these we have now the versions of Professor Boehmer and the Quaracchi edition. The latter text, which I have here rendered into English, is based on the MSS. of Ognissanti and St. Isidore's (cod. Y25) which have been collated with the Neapolitan MS. already referred to and the editions of the letter published by Fr. Edouard d' Alencon and M. Sabatier.\n\nNow for the text of the letter\n\n",
+  "replace": "\n\n",
+  "why": "p. 121: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "seduously",
+  "replace": "sedulously",
+  "why": "p. 118: the print has the slip “seduously” for “sedulously”. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "MINISTER.4",
+  "replace": "MINISTER.",
+  "why": "p. 121: the raised note call dropped from the heading. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "bless\n\nthee.",
+  "replace": "bless thee.",
+  "why": "p. 121: one line of the superscription, turned over in print, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "mercy,5 and",
+  "replace": "mercy,3 and",
+  "why": "p. 122: the raised note call 3 misread as 5. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "appears 1 before",
+  "replace": "appears1 before",
+  "why": "p. 123: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "\n\nTo the Rulers of the People.\n\nThis letter is known to us only by the testimony of the",
+  "replace": "",
+  "why": "p. 125: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "sins 2 we",
+  "replace": "sins2 we",
+  "why": "p. 123: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "Ven. Francis Gonzaga, O.F.M.,1 who, speaking of the Province of Aragon in his work on the origin of the Seraphic Order,2 mentions that Bl. John Parenti, first Minister General after St. Francis (1227 — 1232), brought a copy of the letter into Spain. On the good faith of Gonzaga, Wadding included this letter in his edition of the Opuscula, where it figures as Epist. XV. As the style of the letter and the ideas it embodies corresponded so admirably with the writings of St. Francis, the Quaracchi editors and Professor Goetz,3 have not hesitated to accept it as genuine. No copy of the letter other than that transcribed by Wadding has so far been found, and it is according to his text of 1623 that it is here translated: —\n\n",
+  "replace": "",
+  "why": "p. 125: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "podestds",
+  "replace": "podestàs",
+  "why": "p. 125: OCR misread the accented a as d. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "TO ALL THE CUSTODES.\n\nadding seems to have known of this letter indi-V V rectly. At least he gives us a shorter letter addressed to the custodes. The beginning of the epistle he numbers XIV is similar to the one which is translated here and seems to be an incomplete summary of the latter. It is difficult, however, to decide conclusively, since the original form of the letter, which Wadding translated from the Spanish, is wanting. The solution of the question would be to ascertain from what source this Spanish letter was drawn.\n\nThe letter was first published in its present form by M. Sabatier in 1900 from a fourteenth century MS. in the Guarnacci library at Volterra.1 The Quaracchi text is also based on this codex, than which no other version of the letter is known to exist. Internal arguments might, however, be adduced to establish the authenticity of the letter, which is as follows: —\n\n",
+  "replace": "",
+  "why": "p. 127: the translator's introduction, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "proper place,",
+  "replace": "proper place.",
+  "why": "p. 128: a stop misread as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "of the Saint mentioned by Eccleston, in which there was faulty Latin. 1 A French critic2 thinks we might perhaps be justified in identifying the letter referred to by Eccleston with the one to Brother Leo now under consideration. Be this as it may, the context of the present letter leads one to suppose that at the time it was written Brother Leo was not yet habitually with St. Francis. In this hypothesis, we must fix the date of its composition not later than 1 220. 3 It need not be wondered at if, after nearly seven centuries, some words in the autograph letter preserved at Spoleto are difficult to read. Hence some trifling variants occur in the texts published by Wadding4 and Faloci.5 The Quaracchi text which I have here translated is edited after the original: —\n\n",
+  "replace": "\n\n",
+  "why": "p. 132: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "\n\nble in them to be erased, though they were often superfluous or unsuitably placed. (See 1 Cel. 82.)",
+  "replace": "",
+  "why": "p. 132: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "1 See Eccleston: De Adventu Minorimi in Angliam {Mon. Germ, hist., Scriptores, t. XXVIII, p. 563), although another reading is given in the Anal. Franc, t. I, p. 232, and by Fr. Cuthbert, O.S.F.C., The Friars, etc., p. 167. 2 Fr. Ubald d'Alencon, Opuscules, p. 23. 3 See Spec. Per/, (ed. Sabatier), p. lxiv, note 3. 4 Opuscula, Epist. XVI.\n\n6 Misc. Franc, t. VI, p. 39. ",
+  "replace": "",
+  "why": "p. 132: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "continues": true,
+  "why": "p. 133: 'footsteps and poverty' continues the sentence begun in 0079 (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "come! 1",
+  "replace": "come!1",
+  "why": "p. 133: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "Give ms this day",
+  "replace": "Give us this day",
+  "why": "p. 140: OCR ms for us. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "our daily bread. Thy Beloved",
+  "replace": "our daily bread, Thy Beloved",
+  "why": "p. 140: a comma misread as a stop. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "sudden or continuous. But deliver",
+  "replace": "sudden or continuous.\n\nBut deliver",
+  "why": "p. 141: a new paragraph in print, run on. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "\n\nH3\n\nII.\n\nSalutation of the Blessed Virgin.\n\nhis little prayer enjoys the same title to authenticity 1 as the preceding opuscule, and Professor Boehmer1 and M. Sabatier2 are in complete accord with the Quaracchi editors as to its genuinity. With the exception of the Assisi codex, it is found in all the early MS. collections containing the Praises. The text here translated is based on the MS. at Ognissanti and St. Isidore's (Y25), which were collated by the Quaracchi editors with the versions given in the Conformities (fruct. xii, P. 11, c. v.) and the Speculum B. Francisci (ed. 1 and 2, fol. 127 r).\n\n",
+  "replace": "\n\n",
+  "why": "p. 143: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "little and great.8 Let",
+  "replace": "little and great.6 Let",
+  "why": "p. 141: the raised note call 6 misread as 8. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "salutation of the blessed virgins",
+  "replace": "SALUTATION OF THE BLESSED VIRGIN.",
+  "why": "p. 143: the title is printed in capitals; the OCR read its stop and raised note call as s. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "\n\n3 The text of the Conformities and Wadding here add the second part of the antiphon given below in the Office of the Passion beginning \" Mother of our most Holy Lord Jesus Christ,\" etc. In the Speculum (ed. Morin, 1509) this Salutation is followed by another prayer to the Blessed Virgin (see Sabatier, Opuscules, fase, x, p. 164); but from the beginning of the seventeenth century, the second prayer is no longer found in the text of the Speculum (see the edition of Spoelberch, P. I, pp. 176-178, and Wadding, Opusc, p. 107). In the opinion of Professor Boehmer this Salutation ought to follow immediately after the Salutation of the Virtues given above (p. 20). See his Analekten, pp. vi and xxviii. They are found in this order in the Spec. Vitae of 1504 and the Vatican MS. 4354.\n\nPrayer to Obtain Divine Love.\n\nThe authenticity of this prayer, accepted by the\n\nQuaracchi editors, rests on the authority of St. Bernardine of Siena1 and Ubertino da Casale,2 both of whom are quoted in its behalf by Wadding. The prayer is here translated according to the text given by Ubertino in his Arbor Vitae Crucifixae composed on La Verna in 1305.3 It follows: —\n\n",
+  "replace": "\n\n",
+  "why": "p. 144: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "His palace! 4 Hail",
+  "replace": "His palace!4 Hail",
+  "why": "p. 143: the raised note call closed up to the word. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "His tabernacle.! 5 Hail",
+  "replace": "His tabernacle!5 Hail",
+  "why": "p. 143: the print has a stray stop before the exclamation mark (“tabernacle.!”); the raised note call closed up. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "holy Virgin Mary until the September feast of St. Michael. And the hand of the Lord was laid upon him; after the vision and speech of the Seraph and the impression of the Stigmata of Christ in his body he made and wrote with his own hand the Praises written on the other side of the sheet, giving thanks to the Lord for the benefits conferred on him.\"\n\nAn examination of the original autograph shows that, while the side of the sheet containing the Blessing is excellently preserved, the other one on which the Praises are written, is, for the most part, illegible and in consequence some variants are to be found in different MS. versions of it. After a careful collation of these MSS. with the autograph, the Quaracchi editors found the Assisi codex 344 more conformable to the original than any other. It is after this fourteenth century MS. of the library of the Sacro Con-vento and which appears to have been copied from the autograph, that the Quaracchi editors published the text which I now translate: —\n\n",
+  "replace": "\n\n",
+  "why": "p. 148: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "\n\nAfter this expression of the mystical ardors which consumed the Poverello comes: —\n\n",
+  "replace": "\n\n",
+  "why": "p. 149: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "given in the Conformities (pars. 2, fol. ii)1 differs only by some unimportant variants. The following is an attempt to render literally into English the naif rhythm of the original Italian, which necessarily disappears in any formal rhymed translation:\n\n",
+  "replace": "\n\n",
+  "why": "p. 152: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "Almighty-King",
+  "replace": "Almighty King",
+  "why": "p. 148: the print has no hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "LeTo8 may",
+  "replace": "LeTo3 may",
+  "why": "p. 149: the raised note call 3 misread as 8. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "THE CREATURES\n\nWHICH THE BLESSED FRANCIS MADE TO THE\n\nPRAISE AND HONOR OF GOD WHILE HE WAS ILL AT ST. damian's:",
+  "replace": "THE CREATURES WHICH THE BLESSED FRANCIS MADE TO THE PRAISE AND HONOR OF GOD WHILE HE WAS ILL AT ST. DAMIAN’S:",
+  "why": "p. 152: the title, over four lines in capitals, joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "Most high, omnipotent, good Lord, Praise, glory and honor and benediction\n\nall, are Thine.\n\nTo Thee alone do they belong, most High, And there is no man",
+  "replace": "Most high, omnipotent, good Lord,\nPraise, glory and honor and benediction all, are Thine.\nTo Thee alone do they belong, most High,\nAnd there is no man",
+  "why": "p. 152: the Canticle’s lines set as printed, a turned-over end joined to its line. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "Thy creatures,\n\nEspecially to my worshipful brother sun, The which lights up the day, and through him\n\ndost Thou brightness give;\n\nAnd beautiful is he and radiant with splendor\n\ngreat;\n\nOf Thee",
+  "replace": "Thy creatures,\nEspecially to my worshipful brother sun,\nThe which lights up the day, and through him dost Thou brightness give;\nAnd beautiful is he and radiant with splendor great;\nOf Thee",
+  "why": "p. 152: the Canticle’s lines set as printed, a turned-over end joined to its line. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "for the\n\nstars,\n\nIn heaven Thou hast formed them clear and",
+  "replace": "for the stars,\nIn heaven Thou hast formed them clear and precious and fair.",
+  "why": "p. 152: the Canticle’s lines set as printed; the end of the stanza, “precious and fair.”, brought from the head of 0086. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "found in MSS. at Oxford,1 Berlin,2 and Liegnitz3 already described.4 It has never before, so far as I know, been translated into English. Here it is: —\n\n",
+  "replace": "\n\n",
+  "why": "p. 155: the translator's introduction or notes, set in smaller type than the text: left out (rule G). Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "precious and fair. Praised be my Lord for brother wind And for the air and clouds and fair and every\n\nkind of weather,\n\nBy the which Thou givest to Thy creatures\n\nnourishment.\n\nPraised be my Lord for sister water, The which is greatly helpful and humble and\n\nprecious and pure.\n\nPraised be my Lord for brother fire,\n\nBy the which Thou lightest up the dark. And fair is he and gay and mighty and strong.\n\nPraised be my Lord for our sister, mother earthy The which sustains and keeps us ( And brings forth diverse fruits with grass and\n\nflowers bright._J\n\nPraised be my Lord for those who for Thy love\n\nforgive\n\nAnd weakness bear and tribulation. Blessed those who shall in peace endure, For by Thee, most High, shall they be crowned.\n\nPraised be my Lord for our sister, the bodily\n\ndeath,\n\nFrom the which no living man can flee. Woe to them who die in mortal sin; Blessed those who shall find themselves in Thy\n\nmost holy will,\n\nFor the second death shall do them no ill.\n\nPraise ye and bless ye my Lord, and give Him\n\nthanks,\n\nAnd be subject unto Him with great humility. ",
+  "replace": "Praised be my Lord for brother wind\nAnd for the air and clouds and fair and every kind of weather,\nBy the which Thou givest to Thy creatures nourishment.\nPraised be my Lord for sister water,\nThe which is greatly helpful and humble and precious and pure.\n\nPraised be my Lord for brother fire,\nBy the which Thou lightest up the dark.\nAnd fair is he and gay and mighty and strong.\n\nPraised be my Lord for our sister, mother earth,\nThe which sustains and keeps us\nAnd brings forth diverse fruits with grass and flowers bright.\n\nPraised be my Lord for those who for Thy love forgive\nAnd weakness bear and tribulation.\nBlessed those who shall in peace endure,\nFor by Thee, most High, shall they be crowned.\n\nPraised be my Lord for our sister, the bodily death,\nFrom the which no living man can flee.\nWoe to them who die in mortal sin;\nBlessed those who shall find themselves in Thy most holy will,\nFor the second death shall do them no ill.\n\nPraise ye and bless ye my Lord, and give Him thanks,\nAnd be subject unto Him with great humility. ",
+  "why": "p. 153: the Canticle’s lines set as printed; a reader’s pencil strokes read as letters and marks. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "most holy? with",
+  "replace": "most holy,5 with",
+  "why": "p. 155: the comma and raised note call 5 misread as a question mark. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "Holy, Holy, Holy.10 When",
+  "replace": "Holy, Holy, Holy.6 When",
+  "why": "p. 155: the raised note call 6 misread as 10. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "I. — AT COMPLINE.",
+  "replace": "1.—AT COMPLINE.",
+  "why": "p. 155: the hour’s figure 1 misread as I., and its dash closed up. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "Psalm. Ps. 55: 9. O God, I have declared to Thee my life; Thou hast set my tears in Thy sight. Ps. 40: 8. All my enemies devised evils against\n\nme.",
+  "replace": "Psalm.\n\nPs. 55:9. O God, I have declared to Thee my life; Thou hast set my tears in Thy sight.\n\nPs. 40:8. All my enemies devised evils against me.",
+  "why": "p. 155: headings, antiphon, psalm and verses set one to a paragraph as printed. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "Ps. 70: 10. They have consulted together. Ps. 108: 5. And they have repaid me evil\n\nfor good and hatred for my love. Ps. 108: 4. Instead of making me a return of\n\nlove they detracted me; but I gave myself to prayer.",
+  "replace": "Ps. 70:10. They have consulted together.\n\nPs. 108:5. And they have repaid me evil for good and hatred for my love.\n\nPs. 108:4. Instead of making me a return of love they detracted me; but I gave myself to prayer.",
+  "why": "p. 156: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "Ps. 21: 12. My holy Father, King of heaven and earth, depart not from me; for tribulation is near and there is none to help.",
+  "replace": "Ps. 21:12. My holy Father, King of heaven and earth, depart not from me; for tribulation is near and there is none to help.",
+  "why": "p. 156: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "Ps. 55: 10. When I cry unto Thee, then shall mine enemies be turned back; behold I know that thou art my God. Ps. 37: 12. My friends and my neighbors have drawn near and stood against me; and they that were near me stood afar off.",
+  "replace": "Ps. 55:10. When I cry unto Thee, then shall mine enemies be turned back; behold I know that thou art my God.\n\nPs. 37:12. My friends and my neighbors have drawn near and stood against me; and they that were near me stood afar off.",
+  "why": "p. 156: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "Ps. 87: 9. Thou hast put away my acquaintance far from me; they have set me an abomination to them; I was delivered up and came not forth.",
+  "replace": "Ps. 87:9. Thou hast put away my acquaintance far from me; they have set me an abomination to them; I was delivered up and came not forth.",
+  "why": "p. 156: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "Ps. 21: 20. Holy Father, remove not Thy help far from me: My God, look toward my help.",
+  "replace": "Ps. 21:20. Holy Father, remove not Thy help far from me: My God, look toward my help.",
+  "why": "p. 156: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "Ps. 37: 23. Attend unto my help, O Lord, the God of my salvation, — Glory be. Holy Virgin Mary, there is none like unto Thee born in the world maid of the most high King, the heavenly Father! Mother of our most holy Lord Jesus Christ, Spouse of the Holy Ghost; pray for us, with St. Michael Archangel, and all the Virtues of heaven, and all the Saints, to thy most holy, beloved Son, our Lord and Master. Glory be to the Father and to the Son and to the Holy Ghost. As it was in the beginning is now and ever shall be world without end.\n\nAmen.",
+  "replace": "Ps. 37:23. Attend unto my help, O Lord, the God of my salvation,—Glory be.\n\nHoly Virgin Mary, there is none like unto Thee born in the world among women, daughter and handmaid of the most high King, the heavenly Father! Mother of our most holy Lord Jesus Christ, Spouse of the Holy Ghost; pray for us, with St. Michael Archangel, and all the Virtues of heaven, and all the Saints, to thy most holy, beloved Son, our Lord and Master. Glory be to the Father and to the Son and to the Holy Ghost. As it was in the beginning is now and ever shall be world without end. Amen.",
+  "why": "p. 156: the page’s last line, filed as a note, put back; the reference and the antiphon set apart as printed. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "Ps. 87: 2. O Lord, the God of my salvation, I have cried in the day and night\n\nbefore Thee.",
+  "replace": "Ps. 87:2. O Lord, the God of my salvation, I have cried in the day and night before Thee.",
+  "why": "p. 157: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "Ps. 87: 3. Let my prayer come in before Thee; incline Thy ear to my petition. Ps. 68: 19. Attend to my soul and deliver\n\nit: save me because of my enemies. Ps. 21: io. For Thou art He that hast drawn\n\nme out of the womb; my hope from the breasts of my mother; Ps. 21: li. I was cast upon Thee from the\n\nwomb. From my mother's womb\n\nThou art my God;\n\nPs. 2i: 12. Depart not from me.\n\nPs. 68: 20. Thou knowest my reproach and\n\nmy confusion and my shame. Ps. 68: 21. In Thy sight are all they that afflict me: my heart hath expected reproach and misery.",
+  "replace": "Ps. 87:3. Let my prayer come in before Thee; incline Thy ear to my petition.\n\nPs. 68:19. Attend to my soul and deliver it: save me because of my enemies.\n\nPs. 21:10. For Thou art He that hast drawn me out of the womb; my hope from the breasts of my mother;\n\nPs. 21:11. I was cast upon Thee from the womb. From my mother's womb Thou art my God;\n\nPs. 21:12. Depart not from me.\n\nPs. 68:20. Thou knowest my reproach and my confusion and my shame.\n\nPs. 68:21. In Thy sight are all they that afflict me: my heart hath expected reproach and misery.",
+  "why": "p. 157: verses and references set as in the print’s table, one verse to a paragraph, and OCR misreads corrected. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "And I looked for one that would grieve together with me, but there was none, and for one that would comfort me and I found none. Ps. 85: 14. O God, the wicked are risen up against me and the assembly of the mighty have sought my soul; and they have not set Thee before their eyes.",
+  "replace": "And I looked for one that would grieve together with me, but there was none, and for one that would comfort me and I found none.\n\nPs. 85:14. O God, the wicked are risen up against me and the assembly of the mighty have sought my soul; and they have not set Thee before their eyes.",
+  "why": "p. 158: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "Ps. 87: 5.I am counted among them that go down to the pit; I am become as a man without help,",
+  "replace": "Ps. 87:5. I am counted among them that go down to the pit; I am become as a man without help,",
+  "why": "p. 158: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "Ps. 87: 6. free among the dead. Thou art my Father, most holy, my king and my God. Ps. 37: 23. Attend unto my help, O Lord God of my salvation.",
+  "replace": "Ps. 87:6. free among the dead.\n\nThou art my Father, most holy, my king and my God.\n\nPs. 37:23. Attend unto my help, O Lord God of my salvation.",
+  "why": "p. 158: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "Ps. 56: 1. Have mercy on me, O God, have mercy on me; for my soul trusteth\n\nin Thee.",
+  "replace": "Ps. 56:1. Have mercy on me, O God, have mercy on me; for my soul trusteth in Thee.",
+  "why": "p. 159: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "Ps. 56: 2. And in the shadow of Thy wings will I hope, until iniquity pass away. Ps. 56: 3. I will cry to my most holy Father,\n\nthe Most High: to God, who hath done good to me;",
+  "replace": "Ps. 56:2. And in the shadow of Thy wings will I hope, until iniquity pass away.\n\nPs. 56:3. I will cry to my most holy Father, the Most High: to God, who hath done good to me;",
+  "why": "p. 159: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "Ps. 56: 4. He hath sent from heaven and delivered me; He hath made them a reproach that trod upon me. God hath sent His power and His truth.",
+  "replace": "Ps. 56:4. He hath sent from heaven and delivered me; He hath made them a reproach that trod upon me.\n\nGod hath sent His power and His truth.",
+  "why": "p. 159: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "Ps. 17: 18. He delivered me from my strongest enemies and from them that hated me; for they were too strong for me.",
+  "replace": "Ps. 17:18. He delivered me from my strongest enemies and from them that hated me; for they were too strong for me.",
+  "why": "p. 159: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "Ps. 56: 7. They prepared a snare for my feet; and they bowed down my soul; they dug a pit before my face; and they are fallen into it. Ps. 56: 8. My heart is ready, O God, my heart is ready; I will sing, and rehearse a psalm.",
+  "replace": "Ps. 56:7. They prepared a snare for my feet; and they bowed down my soul; they dug a pit before my face; and they are fallen into it.\n\nPs. 56:8. My heart is ready, O God, my heart is ready; I will sing, and rehearse a psalm.",
+  "why": "p. 159: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "Ps. 56: 9. Arise, O my glory, arise psaltery and harp; I will arise early. ióo\n\nWRITINGS OF ST. FRANCIS.\n\nPs. 56: 10. I will give praise to Thee, 0\n\nLord, among the people; I will\n\nsing a psalm to Thee among the nations;\n\nPs. 56: 11. For Thy mercy is magnified even to the heavens; and Thy truth unto the clouds.",
+  "replace": "Ps. 56:9. Arise, O my glory, arise psaltery and harp;\n\nI will arise early.\n\nPs. 56:10. I will give praise to Thee, O Lord, among the people; I will sing a psalm to Thee among the nations;\n\nPs. 56:11. For Thy mercy is magnified even to the heavens; and Thy truth unto the clouds.",
+  "why": "p. 159: running head and page number run into the text; the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "Ps. 56: 12. Be Thou exalted, O God, above the heavens; and Thy glory above all the earth.",
+  "replace": "Ps. 56:12. Be Thou exalted, O God, above the heavens; and Thy glory above all the earth.",
+  "why": "p. 160: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "Ps. 55: 2. Have mercy on me, O God, for man hath trodden me under foot; all the day long he hath afflicted me, fighting against me.",
+  "replace": "Ps. 55:2. Have mercy on me, O God, for man hath trodden me under foot; all the day long he hath afflicted me, fighting against me.",
+  "why": "p. 160: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "Ps. 55: 3. My enemies have trodden on me all the day long; for they are many\n\nthat make war against me. Ps. 40: 8. All my enemies devised evil against\n\nme;",
+  "replace": "Ps. 55:3. My enemies have trodden on me all the day long; for they are many that make war against me.\n\nPs. 40:8. All my enemies devised evil against me;",
+  "why": "p. 160: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "Ps. 70: 10. they have taken counsel together. Ps. 40: 7. They went out and spoke to the\n\nsame purpose.",
+  "replace": "Ps. 70:10. they have taken counsel together.\n\nPs. 40:7. They went out and spoke to the same purpose.",
+  "why": "p. 160: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "Ps. 21: 8. All they that saw me have laughed\n\nme to scorn; they have spoken\n\nwith the lips and wagged the head. Ps. 21: 7. But I am a worm and no man, a reproach of men and outcast of the people.",
+  "replace": "Ps. 21:8. All they that saw me have laughed me to scorn; they have spoken with the lips and wagged the head.\n\nPs. 21:7. But I am a worm and no man, a reproach of men and outcast of the people.",
+  "why": "p. 160: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "Ps. 30: 12. I am become a reproach among all my enemies and very much to my neighbors; and a fear to my acquaintance.",
+  "replace": "Ps. 30:12. I am become a reproach among all my enemies and very much to my neighbors; and a fear to my acquaintance.",
+  "why": "p. 161: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "Ps. 21: 20. Holy Father, remove not Thy help far from me; my God, look toward my defense.",
+  "replace": "Ps. 21:20. Holy Father, remove not Thy help far from me; my God, look toward my defense.",
+  "why": "p. 161: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "Ps. 37: 23. Attend unto my help, O Lord God of my salvation. Glory be, etc.",
+  "replace": "Ps. 37:23. Attend unto my help, O Lord God of my salvation. Glory be, etc.",
+  "why": "p. 161: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "2. I cried to the Lord, with my voice; Ps. 141:\n\nwith my voice I made my supplication to the Lord. 3. I pour out my prayer in His sight; Ps. 141:\n\nand before Him I declare my\n\ntrouble.\n\n4. When my spirit failed me, then Ps. 141:\n\nThou knewest my paths. In this\n\nway wherein I walked, they have\n\nhidden a snare for me.\n\n5. I looked on my right-hand, and Ps. 141: beheld, and there was no one that would know me. Flight hath failed me; and there is no one that hath regard to my soul. IÓ2\n\nWRITINGS OF ST FRANCIS.\n\nPs. 68: 8. Because for Thy sake I have borne\n\nreproach; shame hath covered my\n\nface.\n\nPs. 68: 9. I am become a stranger to my brethren; and an alien to the sons of my mother.",
+  "replace": "Ps. 141:2. I cried to the Lord, with my voice; with my voice I made my supplication to the Lord.\n\nPs. 141:3. I pour out my prayer in His sight; and before Him I declare my trouble.\n\nPs. 141:4. When my spirit failed me, then Thou knewest my paths. In this way wherein I walked, they have hidden a snare for me.\n\nPs. 141:5. I looked on my right-hand, and beheld, and there was no one that would know me. Flight hath failed me; and there is no one that hath regard to my soul.\n\nPs. 68:8. Because for Thy sake I have borne reproach; shame hath covered my face.\n\nPs. 68:9. I am become a stranger to my brethren; and an alien to the sons of my mother.",
+  "why": "p. 161: running head and page number run into the text; the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Ps. 68: 10. Holy Father, the zeal of Thy house hath eaten me up; and the reproaches of them that reproached Thee are fallen upon me.",
+  "replace": "Ps. 68:10. Holy Father, the zeal of Thy house hath eaten me up; and the reproaches of them that reproached Thee are fallen upon me.",
+  "why": "p. 162: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Ps. 34: 15. And they rejoiced against me and gathered together; scourges were gathered together upon me and I knew not.",
+  "replace": "Ps. 34:15. And they rejoiced against me and gathered together; scourges were gathered together upon me and I knew not.",
+  "why": "p. 162: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Ps. 68: 5. They are multiplied above the hairs of my head who hate me without cause;",
+  "replace": "Ps. 68:5. They are multiplied above the hairs of my head who hate me without cause;",
+  "why": "p. 162: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Ps. 34: 11. Unjust witnesses rising up, have\n\nasked me things I knew not. Ps. 34: 12. They repaid me evil for good\n\nand",
+  "replace": "Ps. 34:11. Unjust witnesses rising up, have asked me things I knew not.\n\nPs. 34:12. They repaid me evil for good and",
+  "why": "p. 162: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Ps. 37: 21. detracted me; because I followed\n\ngoodness.",
+  "replace": "Ps. 37:21. detracted me; because I followed goodness.",
+  "why": "p. 162: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Thou art my Father, most holy; my King and my God. Ps. 37: 23. Attend unto my help, O Lord God of my salvation.",
+  "replace": "Thou art my Father, most holy; my King and my God.\n\nPs. 37:23. Attend unto my help, O Lord God of my salvation.",
+  "why": "p. 162: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Lam. 1: 12. O all ye that pass by, attend and see if there be any sorrow like to my sorrow.",
+  "replace": "Lam. 1:12. O all ye that pass by, attend and see if there be any sorrow like to my sorrow.",
+  "why": "p. 163: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Ps. 21: 17. For many dogs have encompassed\n\nme; the council of the malignant\n\nhath besieged me.",
+  "replace": "Ps. 21:17. For many dogs have encompassed me; the council of the malignant hath besieged me.",
+  "why": "p. 163: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Ps. 21: 18. They looked and stared upon me; Ps. 21: 19. they parted my garments among\n\nthem and upon my vesture cast lots. Ps. 21: 17. They have dug my hands and my\n\nfeet;",
+  "replace": "Ps. 21:18. They looked and stared upon me;\n\nPs. 21:19. they parted my garments among them and upon my vesture cast lots.\n\nPs. 21:17. They have dug my hands and my feet;",
+  "why": "p. 163: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Ps. 21: 18. they numbered all my bones. Ps. 21: 14. They have opened their mouth\n\nagainst me: as a lion ravening and\n\nroaring.",
+  "replace": "Ps. 21:18. they numbered all my bones.\n\nPs. 21:14. They have opened their mouth against me: as a lion ravening and roaring.",
+  "why": "p. 163: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Ps. 21: 15. I am poured out like water and all my bones are scattered.",
+  "replace": "Ps. 21:15. I am poured out like water and all my bones are scattered.",
+  "why": "p. 163: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "And my heart is become like melting wax in the midst of my bowels. Ps. 21: 16. My strength is dried up like a potsherd; and my tongue hath cleaved to my jaws.",
+  "replace": "And my heart is become like melting wax in the midst of my bowels.\n\nPs. 21:16. My strength is dried up like a potsherd; and my tongue hath cleaved to my jaws.",
+  "why": "p. 163: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Ps. 68: 22. And they gave me gall for my food: and in my thirst they gave me vinegar to drink.",
+  "replace": "Ps. 68:22. And they gave me gall for my food: and in my thirst they gave me vinegar to drink.",
+  "why": "p. 163: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Ps. 21: 16. And Thou hast brought me into the dust of death; Ps. 68: 27. and they have added to the grief of my wounds.",
+  "replace": "Ps. 21:16. And Thou hast brought me into the dust of death;\n\nPs. 68:27. and they have added to the grief of my wounds.",
+  "why": "p. 163: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "Ps. 72: 24. Holy Father, Thou hast held my right hand; and by Thy will Thou hast conducted me and hast received me with glory.",
+  "replace": "Ps. 72:24. Holy Father, Thou hast held my right hand; and by Thy will Thou hast conducted me and hast received me with glory.",
+  "why": "p. 164: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "Ps. 72: 25. For what have I in heaven; and besides Thee what do I desire upon earth?",
+  "replace": "Ps. 72:25. For what have I in heaven; and besides Thee what do I desire upon earth?",
+  "why": "p. 164: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "Ps. 45: 11. Be still and see that I am God, saith the Lord; I will be exalted among the nations and I will be exalted in the earth.",
+  "replace": "Ps. 45:11. Be still and see that I am God, saith the Lord; I will be exalted among the nations and I will be exalted in the earth.",
+  "why": "p. 164: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "Blessed is the Lord God of Israel, Ps. 33: 23. who has redeemed the souls of His servants with His own most holy Blood; and none of them that trust in Him shall offend. Ps. 95: 13. And we know that He cometh; for He will come to judge justice.",
+  "replace": "Blessed is the Lord God of Israel,\n\nPs. 33:23. who has redeemed the souls of His servants with His own most holy Blood; and none of them that trust in Him shall offend.\n\nPs. 95:13. And we know that He cometh; for He will come to judge justice.",
+  "why": "p. 164: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "Ps. 46: 2. O clap your hands, all ye nations, shout unto God with the voice of joy. Ps. 46: 3. For the Lord is high, terrible: He is a great king over all the earth.",
+  "replace": "Ps. 46:2. O clap your hands, all ye nations, shout unto God with the voice of joy.\n\nPs. 46:3. For the Lord is high, terrible: He is a great king over all the earth.",
+  "why": "p. 164: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "Ps. 73: 12. and hath wrought salvation in the midst of the earth.",
+  "replace": "Ps. 73:12. and hath wrought salvation in the midst of the earth.",
+  "why": "p. 165: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "Ps. 95: 11. Let the heavens rejoice and let the\n\nearth be glad, let the sea be moved\n\nand the fulness thereof: Ps. 95: 12. the fields and all that are in them\n\nshall be joyful.",
+  "replace": "Ps. 95:11. Let the heavens rejoice and let the earth be glad, let the sea be moved and the fulness thereof:\n\nPs. 95:12. the fields and all that are in them shall be joyful.",
+  "why": "p. 165: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "Ps. 95: 1. Sing unto Him a new canticle; sing\n\nunto the Lord, all the earth. Ps. 95: 4. For the Lord is great and exceedingly to be praised;",
+  "replace": "Ps. 95:1. Sing unto Him a new canticle; sing unto the Lord, all the earth.\n\nPs. 95:4. For the Lord is great and exceedingly to be praised;",
+  "why": "p. 165: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "He is to be feared above all gods. Ps. 95: 7. Bring to the Lord, O ye kindreds of the gentiles, bring to the Lord glory and honor.",
+  "replace": "He is to be feared above all gods.\n\nPs. 95:7. Bring to the Lord, O ye kindreds of the gentiles, bring to the Lord glory and honor.",
+  "why": "p. 165: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "Ps. 95: 8. Bring to the Lord glory unto His Name.",
+  "replace": "Ps. 95:8. Bring to the Lord glory unto His Name.",
+  "why": "p. 165: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "Ps. 95: 9. Let all the earth be moved at His presence; Ps. 95: 10. say among the gentiles that the\n\nLord hath reigned. i66\n\nWRITINGS OF ST. FRANCIS.",
+  "replace": "Ps. 95:9. Let all the earth be moved at His presence;\n\nPs. 95:10. say among the gentiles that the Lord hath reigned.",
+  "why": "p. 165: running head and page number run into the text; the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "And He ascended unto heaven;\n\nand sitteth on the right-hand of the most Holy Father in heaven. Ps. 56: 12. Be Thou exalted, O God, above the heavens; and Thy glory above all\n\nthe earth.",
+  "replace": "And He ascended unto heaven; and sitteth on the right-hand of the most Holy Father in heaven.\n\nPs. 56:12. Be Thou exalted, O God, above the heavens; and Thy glory above all the earth.",
+  "why": "p. 166: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "Ps. 95: 13. And we know that He cometh: for\n\nHe will come to judge justice.",
+  "replace": "Ps. 95:13. And we know that He cometh: for He will come to judge justice.",
+  "why": "p. 166: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "Ps. 69: 2. O God, etc. (Ps. 69), as in the\n\nPsalter.",
+  "replace": "Ps. 69:2. O God, etc. (Ps. 69), as in the Psalter.",
+  "why": "p. 166: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "It is said daily at Compline until the octave of Pentecost. EASTER SUNDAY AT MATINS.",
+  "replace": "It is said daily at Compline until the octave of Pentecost.\n\nEASTER SUNDAY AT MATINS.",
+  "why": "p. 166: headings, antiphon, psalm and verses set one to a paragraph as printed. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "Ps. 97: 1. Sing ye to the Lord a new canticle: for He hath done wonderful things. His right hand hath sanctified His Son; and His arm is holy.",
+  "replace": "Ps. 97:1. Sing ye to the Lord a new canticle: for He hath done wonderful things. His right hand hath sanctified His Son; and His arm is holy.",
+  "why": "p. 167: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "Ps. 97: 2. The Lord hath made known His salvation; He hath revealed His justice in the sight of the gentiles. Ps. 41: 9. In the day time the Lord hath commanded His mercy: and a canticle to Him in the night.",
+  "replace": "Ps. 97:2. The Lord hath made known His salvation; He hath revealed His justice in the sight of the gentiles.\n\nPs. 41:9. In the day time the Lord hath commanded His mercy: and a canticle to Him in the night.",
+  "why": "p. 167: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "Ps. 117: 24. This is the day which the Lord hath made: let us rejoice and be\n\nglad in it.",
+  "replace": "Ps. 117:24. This is the day which the Lord hath made: let us rejoice and be glad in it.",
+  "why": "p. 167: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "Ps. 117: 26. Blessed be He that cometh in the\n\nname of the Lord. Ps. 117: 27. The Lord is God and He hath\n\nshone upon us.",
+  "replace": "Ps. 117:26. Blessed be He that cometh in the name of the Lord.\n\nPs. 117:27. The Lord is God and He hath shone upon us.",
+  "why": "p. 167: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "Ps. 95: 1 1. Let the heavens rejoice and let the\n\nearth be glad: let the sea be moved\n\nand the fulness thereof.",
+  "replace": "Ps. 95:11. Let the heavens rejoice and let the earth be glad: let the sea be moved and the fulness thereof.",
+  "why": "p. 167: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "Ps. 95: 12. The fields shall rejoice and all that are in them.",
+  "replace": "Ps. 95:12. The fields shall rejoice and all that are in them.",
+  "why": "p. 167: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "Ps. 95: 7. Bring to the Lord, O ye kindreds\n\nof the gentiles, bring to the Lord glory and honor:",
+  "replace": "Ps. 95:7. Bring to the Lord, O ye kindreds of the gentiles, bring to the Lord glory and honor:",
+  "why": "p. 167: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "Ps. 95: 8. bring to the Lord glory unto His Name. i68\n\nWRITINGS OF ST. FRANCIS.",
+  "replace": "Ps. 95:8. bring to the Lord glory unto His Name.",
+  "why": "p. 167: running head and page number run into the text; the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "Ps. 67: 33. Sing ye to God, ye kingdoms of\n\nthe earth: sing ye to the Lord:\n\nsing ye to God,",
+  "replace": "Ps. 67:33. Sing ye to God, ye kingdoms of the earth: sing ye to the Lord: sing ye to God,",
+  "why": "p. 168: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "Ps. 67: 34. who mounteth above the heaven of heavens to the east. Behold He will give to His voice the voice of power:",
+  "replace": "Ps. 67:34. who mounteth above the heaven of heavens to the east. Behold He will give to His voice the voice of power:",
+  "why": "p. 168: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "Ps. 67: 35. give ye glory to God for Israel: His magnificence and His power is in the clouds.",
+  "replace": "Ps. 67:35. give ye glory to God for Israel: His magnificence and His power is in the clouds.",
+  "why": "p. 168: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "Ps. 67: 36. God is wonderful in His saints: the God of Israel is He who will\n\ngive power and strength to His\n\npeople. Blessed be God.",
+  "replace": "Ps. 67:36. God is wonderful in His saints: the God of Israel is He who will give power and strength to His people. Blessed be God.",
+  "why": "p. 168: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "Ant Holy Mary. Psalm. Have mercy on me, etc. — as above, p. 1 59.",
+  "replace": "Ant. Holy Mary.\n\nPsalm. Have mercy on me, etc.—as above, p. 159.",
+  "why": "p. 168: headings, antiphon, psalm and verses set one to a paragraph as printed. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "AT TIERCE, SEXT AND NONES. Psalm, Sing ye to the Lord, etc. — as above, p. 167.",
+  "replace": "AT TIERCE, SEXT AND NONES.\n\nPsalm. Sing ye to the Lord, etc.—as above, p. 167.",
+  "why": "p. 169: headings, antiphon, psalm and verses set one to a paragraph as printed. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "Psalm. O clap your hands, etc. — as above, p. 164.",
+  "replace": "Psalm. O clap your hands, etc.—as above, p. 164.",
+  "why": "p. 169: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "Ant. Holy Mary. Psalm. O God, etc, (Ps. 69), — as it is in the Psalter.",
+  "replace": "Ant. Holy Mary.\n\nPsalm. O God, etc. (Ps. 69),—as it is in the Psalter.",
+  "why": "p. 169: headings, antiphon, psalm and verses set one to a paragraph as printed. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "Ant. Holy Mary. Psalm. Sing ye to the Lord, etc., — as above, p. 167.",
+  "replace": "Ant. Holy Mary.\n\nPsalm. Sing ye to the Lord, etc.,—as above, p. 167.",
+  "why": "p. 169: headings, antiphon, psalm and verses set one to a paragraph as printed. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "Ant. Holy Mary. Psalm. Have mercy on me, etc., — as above, p. 1 59.",
+  "replace": "Ant. Holy Mary.\n\nPsalm. Have mercy on me, etc.,—as above, p. 159.",
+  "why": "p. 169: headings, antiphon, psalm and verses set one to a paragraph as printed. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "Ps. 65: 1.\n\nShout with joy to God, all the earth. Ps. 65: 2.\n\nSing ye a Psalm to His name: give glory to His praise.",
+  "replace": "Ps. 65:1. Shout with joy to God, all the earth.\n\nPs. 65:2. Sing ye a Psalm to His name: give glory to His praise.",
+  "why": "p. 169: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "Ps. 65: 3.\n\nSay unto God, How terrible are Thy works, O Lord: in the multitude of Thy strength Thy enemies shall lie to Thee.",
+  "replace": "Ps. 65:3. Say unto God, How terrible are Thy works, O Lord: in the multitude of Thy strength Thy enemies shall lie to Thee.",
+  "why": "p. 169: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "Ps. 65: 4. Let all the earth adore Thee and sing to Thee: let it sing a psalm to Thy Name.",
+  "replace": "Ps. 65:4. Let all the earth adore Thee and sing to Thee: let it sing a psalm to Thy Name.",
+  "why": "p. 170: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "Ps. 65: 16. Come and hear, all ye that fear God, and I will tell you what great\n\nthings He hath done for my soul. Ps. 65: 17. I cried to Him with my mouth: and I extolled Him with my tongue. Ps. 17: 7. And He heard my voice from His\n\nholy temple: and my cry came before Him.",
+  "replace": "Ps. 65:16. Come and hear, all ye that fear God, and I will tell you what great things He hath done for my soul.\n\nPs. 65:17. I cried to Him with my mouth: and I extolled Him with my tongue.\n\nPs. 17:7. And He heard my voice from His holy temple: and my cry came before Him.",
+  "why": "p. 170: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "Ps. 65: 8. O bless our God, ye gentiles: and make the voice of His praise to be heard.",
+  "replace": "Ps. 65:8. O bless our God, ye gentiles: and make the voice of His praise to be heard.",
+  "why": "p. 170: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "Ps. 71: 17. And in him shall all the tribes of the earth be blessed: all nations\n\nshall magnify Him.",
+  "replace": "Ps. 71:17. And in him shall all the tribes of the earth be blessed: all nations shall magnify Him.",
+  "why": "p. 170: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "Ps. 71: 18. Blessed be the Lord God of Israel, who only doth wonderful things. Ps. 71: 19. And blessed be the Name of His majesty forever: and the whole earth shall be filled with His majesty. Amen. Amen.",
+  "replace": "Ps. 71:18. Blessed be the Lord God of Israel, who only doth wonderful things.\n\nPs. 71:19. And blessed be the Name of His majesty forever: and the whole earth shall be filled with His majesty. Amen. Amen.",
+  "why": "p. 170: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "Ant Holy Mary.",
+  "replace": "Ant. Holy Mary.",
+  "why": "p. 170: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "Psalm. Ps. 19: 2. May the Lord hear thee in the day of tribulation: may the Name of the God of Jacob protect thee: may He Ps. 19: 3. send thee help from the sanctuary\n\nand defend thee out of Sion: Ps. 19: 4. be mindful of all thy sacrifices, and\n\nmay thy whole burnt-offering be\n\nmade fat;",
+  "replace": "Psalm.\n\nPs. 19:2. May the Lord hear thee in the day of tribulation: may the Name of the God of Jacob protect thee: may He\n\nPs. 19:3. send thee help from the sanctuary and defend thee out of Sion:\n\nPs. 19:4. be mindful of all thy sacrifices, and may thy whole burnt-offering be made fat;",
+  "why": "p. 170: headings, antiphon, psalm and verses set one to a paragraph as printed. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "Ps. 19: 5. Give thee according to thy own heart, and confirm all thy counsels. Ps. 19: 6. We will rejoice in thy salvation;\n\nand in the Name of our God we shall be exalted.",
+  "replace": "Ps. 19:5. Give thee according to thy own heart, and confirm all thy counsels.\n\nPs. 19:6. We will rejoice in thy salvation; and in the Name of our God we shall be exalted.",
+  "why": "p. 171: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "Ps. 19: 7. The Lord fulfil all thy petitions: now I know that the Lord hath\n\nsent Jesus Christ His Son,",
+  "replace": "Ps. 19:7. The Lord fulfil all thy petitions: now I know that the Lord hath sent Jesus Christ His Son,",
+  "why": "p. 171: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "Ps. 9: 9. and will judge the people with justice.",
+  "replace": "Ps. 9:9. and will judge the people with justice.",
+  "why": "p. 171: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "Ps. 9: 10. And the Lord is become a refuge\n\nfor the poor: a helper in due time\n\nof tribulation.",
+  "replace": "Ps. 9:10. And the Lord is become a refuge for the poor: a helper in due time of tribulation.",
+  "why": "p. 171: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "Ps. 9: 11. And let them trust in Thee who\n\nknow Thy Name.",
+  "replace": "Ps. 9:11. And let them trust in Thee who know Thy Name.",
+  "why": "p. 171: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "Ps. 143: x. Blessed be the Lord my God: Ps. 58: 17. for Thou art become my support and",
+  "replace": "Ps. 143:1. Blessed be the Lord my God:\n\nPs. 58:17. for Thou art become my support and",
+  "why": "p. 171: verses and references set as in the print’s table, one verse to a paragraph, and OCR misreads corrected. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "continues": true,
+  "why": "p. 171: 'refuge in the day of my trouble' continues Ps. 58:17, begun in 0096. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "refuge in the day of my trouble. Ps. 58: 18. Unto Thee, O my helper, will I sing: for God is my defence, my God, my mercy.",
+  "replace": "refuge in the day of my trouble.\n\nPs. 58:18. Unto Thee, O my helper, will I sing: for God is my defence, my God, my mercy.",
+  "why": "p. 171: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "Psalm. Ps. 70: 1. In Thee, O Lord, have I hoped, let me never be put to confusion. Ps. 70: 2. Deliver me in Thy justice and rescue me: incline Thine ear unto and save me.\n\nPs. 70: 3. Be Thou unto me, O God, a protector and a place of strength: that\n\nThou mayest make me safe. Ps. 70: 5. For Thou art my patience, O Lord; my hope, O Lord, from my youth. Ps. 70: 6. By Thee have I been confirmed\n\nfrom the womb, from my mother's womb Thou art my protector: of Thee I shall continually sing. Ps. 70: 8. Let my mouth be filled with praise, that I may sing Thy glory; Thy greatness all the day long. Ps. 68: 17. Hear me, O Lord, for Thy mercy is kind; look upon me according to the multitude of Thy tender mercies. Ps. 68: 18. And turn not away Thy face from\n\nThy servant; for I am in trouble,\n\nhear me speedily.\n\nPs. 143: 1. Blessed be the Lord my God. Ps. 58: 17. For Thou art become my support\n\nand refuge in the day of my trouble. Ps. 58: 18. Unto Thee, O my helper, will I sing; for God is my defence, my God, my mercy.",
+  "replace": "Psalm.\n\nPs. 70:1. In Thee, O Lord, have I hoped, let me never be put to confusion.\n\nPs. 70:2. Deliver me in Thy justice and rescue me: incline Thine ear unto me and save me.\n\nPs. 70:3. Be Thou unto me, O God, a protector and a place of strength: that Thou mayest make me safe.\n\nPs. 70:5. For Thou art my patience, O Lord; my hope, O Lord, from my youth.\n\nPs. 70:6. By Thee have I been confirmed from the womb, from my mother's womb Thou art my protector: of Thee I shall continually sing.\n\nPs. 70:8. Let my mouth be filled with praise, that I may sing Thy glory; Thy greatness all the day long.\n\nPs. 68:17. Hear me, O Lord, for Thy mercy is kind; look upon me according to the multitude of Thy tender mercies.\n\nPs. 68:18. And turn not away Thy face from Thy servant; for I am in trouble, hear me speedily.\n\nPs. 143:1. Blessed be the Lord my God.\n\nPs. 58:17. For Thou art become my support and refuge in the day of my trouble.\n\nPs. 58:18. Unto Thee, O my helper, will I sing; for God is my defence, my God, my mercy.",
+  "why": "p. 171: the print drops a word (“incline Thine ear unto and save me”): me supplied. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "Ant. Holy Mary. Psalm. O clap your hands … as above, p.",
+  "replace": "Ant. Holy Mary.\n\nPsalm. O clap your hands … as above, p. 164.",
+  "why": "p. 172: verses and references set as in the print’s table, one verse to a paragraph, and OCR misreads corrected. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "Ant. Holy Mary. Psalm. How long, O Lord (Ps. 12), as it is found in the Psalter.",
+  "replace": "Ant. Holy Mary.\n\nPsalm. How long, O Lord (Ps. 12), as it is found in the Psalter.",
+  "why": "p. 173: headings, antiphon, psalm and verses set one to a paragraph as printed. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "Ps. 85: 12. I will praise Thee, O Lord, most\n\nHoly Father, King of heaven and\n\nearth; because",
+  "replace": "Ps. 85:12. I will praise Thee, O Lord, most Holy Father, King of heaven and earth; because",
+  "why": "p. 173: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "Ps. 85: 17. Thou hast comforted me. Ps. 24: 5. Thou art God my Saviour. Ps. 1 1: 6. I will deal confidently and will not\n\nfear.",
+  "replace": "Ps. 85:17. Thou hast comforted me.\n\nPs. 24:5. Thou art God my Saviour.\n\nPs. 11:6. I will deal confidently and will not fear.",
+  "why": "p. 173: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "Ps. 117: 14. The Lord is my strength and my\n\npraise; and is become my salvation. Exod. 15:6. Thy right hand, O Lord, is magnified in strength;",
+  "replace": "Ps. 117:14. The Lord is my strength and my praise; and is become my salvation.\n\nExod. 15:6. Thy right hand, O Lord, is magnified in strength;",
+  "why": "p. 173: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "Ps. 68: 33. Let the poor see and rejoice: seek ye God and your soul shall live. Ps. 68: 35. Let the heavens and the earth\n\npraise Him: the sea and everything that creepeth therein.",
+  "replace": "Ps. 68:33. Let the poor see and rejoice: seek ye God and your soul shall live.\n\nPs. 68:35. Let the heavens and the earth praise Him: the sea and everything that creepeth therein.",
+  "why": "p. 173: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "Ps. 68: 36. For God will save Sion and the cities of Juda shall be built up. And they shall dwell there: and acquire it by inheritance. Ps. 68: 37. And the seed of His servants shall possess it: and they that love His Name shall dwell therein.",
+  "replace": "Ps. 68:36. For God will save Sion and the cities of Juda shall be built up.\n\nAnd they shall dwell there: and acquire it by inheritance.\n\nPs. 68:37. And the seed of His servants shall possess it: and they that love His Name shall dwell therein.",
+  "why": "p. 174: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "AT PRIME. Ant. Holy Mary. Psalm. Have mercy on me, etc. — as above, p. 1 59.",
+  "replace": "AT PRIME.\n\nAnt. Holy Mary.\n\nPsalm. Have mercy on me, etc.—as above, p. 159.",
+  "why": "p. 174: headings, antiphon, psalm and verses set one to a paragraph as printed. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "AT TIERCE. Ant. Holy Mary. Psalm. Shout with joy, etc. — as above, p. 169.",
+  "replace": "AT TIERCE.\n\nAnt. Holy Mary.\n\nPsalm. Shout with joy, etc.—as above, p. 169.",
+  "why": "p. 174: headings, antiphon, psalm and verses set one to a paragraph as printed. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "AT SEXT. Ant. Holy Mary. Psalm. May the Lord hear thee in the day, etc. — as above] p. 170.",
+  "replace": "AT SEXT.\n\nAnt. Holy Mary.\n\nPsalm. May the Lord hear thee in the day, etc.—as above, p. 170.",
+  "why": "p. 174: headings, antiphon, psalm and verses set one to a paragraph as printed. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "AT NONES. A?it. Holy Mary. Psalm. In Thee, O Lord, have I hoped — as above, p. 171.",
+  "replace": "AT NONES.\n\nAnt. Holy Mary.\n\nPsalm. In Thee, O Lord, have I hoped—as above, p. 171.",
+  "why": "p. 174: verses and references set as in the print’s table, one verse to a paragraph, and OCR misreads corrected. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "Ant. Holy Mary. Psalm. O clap your hands, etc. — as above, p. 164.",
+  "replace": "Ant. Holy Mary.\n\nPsalm. O clap your hands, etc.—as above, p. 164.",
+  "why": "p. 174: headings, antiphon, psalm and verses set one to a paragraph as printed. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "Ps. 80: 2. Rejoice to God our helper. Ps. 46: 2. Shout unto God, living and true,",
+  "replace": "Ps. 80:2. Rejoice to God our helper.\n\nPs. 46:2. Shout unto God, living and true,",
+  "why": "p. 175: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "continues": true,
+  "why": "p. 175: 'with the voice of triumph' continues Ps. 46:2, begun in 0098. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "with the voice of triumph. Ps. 46: 3. For the Lord is high, terrible: a great king over all the earth. For the most holy Father of heaven, our king, before ages sent His Beloved Son from on high and He was born of the Blessed Virgin, holy Mary.",
+  "replace": "with the voice of triumph.\n\nPs. 46:3. For the Lord is high, terrible: a great king over all the earth.\n\nFor the most holy Father of heaven, our king, before ages sent His Beloved Son from on high and He was born of the Blessed Virgin, holy Mary.",
+  "why": "p. 175: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "Ps. 88: 27. He shall cry out to me: Thou art my Father;",
+  "replace": "Ps. 88:27. He shall cry out to me: Thou art my Father;",
+  "why": "p. 175: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "Ps. 88: 28. And I will make Him My Firstborn, high above the kings of the earth.",
+  "replace": "Ps. 88:28. And I will make Him My Firstborn, high above the kings of the earth.",
+  "why": "p. 175: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "Ps. 41: 9. In the day time the Lord hath commanded His mercy: and a canticle to Him in the night.",
+  "replace": "Ps. 41:9. In the day time the Lord hath commanded His mercy: and a canticle to Him in the night.",
+  "why": "p. 175: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "Ps. 117:24. This is the day which the Lord-hath made: let us rejoice and be glad in it.",
+  "replace": "Ps. 117:24. This is the day which the Lord hath made: let us rejoice and be glad in it.",
+  "why": "p. 175: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "For the beloved and most holy Child has been given to us and born for us by the wayside. Luke 2: 7. And laid in a manger because He\n\nhad no room in the inn.",
+  "replace": "For the beloved and most holy Child has been given to us and born for us by the wayside.\n\nLuke 2:7. And laid in a manger because He had no room in the inn.",
+  "why": "p. 175: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "Luke 2: 14. Glory to God in the highest; and\n\non earth peace to men of good will. Ps. 95: 11. Let the heavens rejoice and the\n\nearth be glad, and let the sea be\n\nmoved and the fulness thereof. Ps. 95: 12. The fields shall rejoice and all that\n\nare in them.",
+  "replace": "Luke 2:14. Glory to God in the highest; and on earth peace to men of good will.\n\nPs. 95:11. Let the heavens rejoice and the earth be glad, and let the sea be moved and the fulness thereof.\n\nPs. 95:12. The fields shall rejoice and all that are in them.",
+  "why": "p. 176: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "Ps. 95: 1. Sing to Him a new canticle; sing\n\nto the Lord, all the earth. Ps. 95: 4. For the Lord is great and exceedingly to be praised: He is to be feared above all gods.",
+  "replace": "Ps. 95:1. Sing to Him a new canticle; sing to the Lord, all the earth.\n\nPs. 95:4. For the Lord is great and exceedingly to be praised: He is to be feared above all gods.",
+  "why": "p. 176: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "Ps. 95: 7. Bring to the Lord, O ye kindreds of the gentiles, bring to the Lord glory and honor.",
+  "replace": "Ps. 95:7. Bring to the Lord, O ye kindreds of the gentiles, bring to the Lord glory and honor.",
+  "why": "p. 176: spacing of the reference or dash closed up, and stops set as printed. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "Ps. 95: 8. Bring to the Lord glory unto His Name. Bring your own bodies and bear His holy cross and follow His\n\nmost holy precepts even unto the end.",
+  "replace": "Ps. 95:8. Bring to the Lord glory unto His Name. Bring your own bodies and bear His holy cross and follow His most holy precepts even unto the end.",
+  "why": "p. 176: the psalm’s verses set one to a paragraph, reference first, as in the print’s table. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "ior's] ",
+  "replace": "ior’s] ",
+  "why": "The apostrophe set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0004",
+  "find": "one's n",
+  "replace": "one’s n",
+  "why": "The apostrophe set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0004",
+  "find": "God's s",
+  "replace": "God’s s",
+  "why": "The apostrophe set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0006",
+  "find": "her's] ",
+  "replace": "her’s] ",
+  "why": "The apostrophe set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0012",
+  "find": "one's b",
+  "replace": "one’s b",
+  "why": "The apostrophe set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0012",
+  "find": "ORD'S B",
+  "replace": "ORD’S B",
+  "why": "The apostrophe set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0030",
+  "find": "God's s",
+  "replace": "God’s s",
+  "why": "The apostrophe set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0063",
+  "find": "God's s",
+  "replace": "God’s s",
+  "why": "The apostrophe set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0085",
+  "find": "er LeTo3 ma",
+  "replace": "er Leo ma",
+  "why": "p. 149: Leo’s name, printed with St. Francis’s thau sign through it, which the letters “LeTo” do not say."
+ },
+ {
+  "passage": "0088",
+  "find": "her's w",
+  "replace": "her’s w",
+  "why": "The apostrophe set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0095",
+  "find": ".—as above, p. 159.\n\nAT TIER",
+  "replace": ".—as above.\n\nAT TIER",
+  "why": "A reference to a page of the printed book, which the reader does not see; “as above” stays."
+ },
+ {
+  "passage": "0095",
+  "find": "s above, p. 167.\n\nAT V",
+  "replace": "s above.\n\nAT V",
+  "why": "A reference to a page of the printed book, which the reader does not see; “as above” stays."
+ },
+ {
+  "passage": "0095",
+  "find": "ove, p. 164.\n\n",
+  "replace": "ove.\n\n",
+  "why": "A reference to a page of the printed book, which the reader does not see; “as above” stays."
+ },
+ {
+  "passage": "0095",
+  "find": "s above, p. 167.\n\nAT P",
+  "replace": "s above.\n\nAT P",
+  "why": "A reference to a page of the printed book, which the reader does not see; “as above” stays."
+ },
+ {
+  "passage": "0095",
+  "find": ",—as above, p. 159.\n\nAT TIER",
+  "replace": ",—as above.\n\nAT TIER",
+  "why": "A reference to a page of the printed book, which the reader does not see; “as above” stays."
+ },
+ {
+  "passage": "0097",
+  "find": "her's w",
+  "replace": "her’s w",
+  "why": "The apostrophe set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0097",
+  "find": "ove, p. 164.\n\n",
+  "replace": "ove.\n\n",
+  "why": "A reference to a page of the printed book, which the reader does not see; “as above” stays."
+ },
+ {
+  "passage": "0098",
+  "find": "ove, p. 159.\n\n",
+  "replace": "ove.\n\n",
+  "why": "A reference to a page of the printed book, which the reader does not see; “as above” stays."
+ },
+ {
+  "passage": "0098",
+  "find": "ove, p. 169.\n\n",
+  "replace": "ove.\n\n",
+  "why": "A reference to a page of the printed book, which the reader does not see; “as above” stays."
+ },
+ {
+  "passage": "0098",
+  "find": "ove, p. 170.\n\n",
+  "replace": "ove.\n\n",
+  "why": "A reference to a page of the printed book, which the reader does not see; “as above” stays."
+ },
+ {
+  "passage": "0098",
+  "find": "ove, p. 171.\n\n",
+  "replace": "ove.\n\n",
+  "why": "A reference to a page of the printed book, which the reader does not see; “as above” stays."
+ },
+ {
+  "passage": "0098",
+  "find": "ove, p. 164.\n\n",
+  "replace": "ove.\n\n",
+  "why": "A reference to a page of the printed book, which the reader does not see; “as above” stays."
+ },
+ {
+  "passage": "0031",
+  "find": "justice' sake",
+  "replace": "justice’ sake",
+  "why": "The apostrophe set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0050",
+  "find": "justice' sake",
+  "replace": "justice’ sake",
+  "why": "The apostrophe set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0056",
+  "find": "is master protector, and",
+  "replace": "is master, protector, and",
+  "why": "p. 85: the comma the print leaves out; p. 73 has the same list with it (“governor, protector, and corrector”)."
+ }
+]

@@ -1133,6 +1133,27 @@ def test_bounded_text_keeps_its_quotes_when_asked():
     assert '"' not in dropped and kept == 'He wrote: "Mirari vos" is cited.'
 
 
+def test_narrow_columns_cuts_the_lines_the_ocr_ran_across_the_gutter():
+    from ocr.layout import NarrowColumns
+
+    def line(top, *words):
+        """A line of (text, left, right) words, 45 pixels high."""
+        return Line(" ".join(w for w, _, _ in words), words[0][1], top, words[-1][2], top + 45,
+                    edges=tuple((a, b) for _, a, b in words),
+                    spans=tuple((top, top + 45) for _ in words))
+
+    lines = [line(266, ("v.]", 319, 410), ("ACTS", 592, 940), ("109", 1450, 1530)),
+             # A heading centred on the page: a word stands on the gutter.
+             line(340, ("SIXTH", 700, 850), ("EXERCISE.", 870, 1130))]
+    for k in range(4):
+        left, right = ("left", 317, 780), (f"{k}", 803, 915)
+        lines.append(line(420 + 60 * k, left, right, ("right", 964, 1148), (f"{k}", 1422, 1578)))
+    lines += [line(660, ("left", 317, 780), ("4", 803, 915)), line(662, ("right", 964, 1300))]
+    kept = [ln.text for ln in NarrowColumns().reading_order(Page(0, 1813, 2840, lines))]
+    assert kept == ["v.] ACTS 109", "SIXTH EXERCISE.", *(f"left {k}" for k in range(5)),
+                    *(f"right {k}" for k in range(4)), "right"]
+
+
 def test_two_column_reads_the_head_then_left_then_right_by_row():
     lines = [Line("ROMAN CATHOLIC CHURCH.", 1035, 302, 1925, 340), Line("689", 2586, 314, 2679, 350)]
     for k in range(6):
@@ -1783,3 +1804,16 @@ def test_a_note_running_on_from_the_page_before_is_left_out_by_its_closer_lines(
     # An introduction is set as close, under its psalm's title.
     title = Line("PSALM III., WHICH IS PSALM XX. OF THE PSALTER.", 500, 2020, 1500, 2060)
     assert _read(*text[:19], title, *rest) == [ln.text for ln in [*text[:19], title, *rest]]
+
+
+def test_a_running_head_split_from_its_page_number_is_joined_and_taken_out():
+    """Growth in Holiness's scan reads "14" and "TRUE SIGNS OF PROGRESS", on one row, as two
+    lines (5.6c). Without the option the head stays in the text."""
+    lines = [Line("14", 200, 100, 260, 140), Line("TRUE SIGNS OF PROGRESS", 500, 102, 1400, 141),
+             Line("desire, provided it be not inordinate.", 200, 220, 1900, 270)]
+    page = Page(leaf=19, number="14", width=2100, height=3200, lines=lines)
+    joined = clean_pages([page], split_head=True)
+    assert [p.text for p in joined.paragraphs] == ["desire, provided it be not inordinate."]
+    assert [(r.kind, r.text) for r in joined.removals] == [
+        ("running_head", "14 TRUE SIGNS OF PROGRESS")]
+    assert "TRUE SIGNS OF PROGRESS" in [p.text for p in clean_pages([page]).paragraphs]
