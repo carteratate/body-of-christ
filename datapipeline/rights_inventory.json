@@ -3428,7 +3428,7 @@
   "author": "Basil",
   "collection": "church-fathers",
   "source_path": "church-fathers/essaysonstudyuse00plutrich/",
-  "document_id": null,
+  "document_id": "fd8a7e95-555f-5efc-9d3b-de6164272972",
   "edition": "Essays on the Study and Use of Poetry by Plutarch and Basil the Great, translated from the Greek with an introduction by Frederick Morgan Padelford, Yale Studies in English 15 (New York: Henry Holt and Company, 1902), pp. 97–120; Internet Archive scan essaysonstudyuse00plutrich. Text from Roger Pearse's transcription (tertullian.org, public domain), checked against the scan",
   "translator": "F. M. Padelford",
   "first_published": 1902,
@@ -3439,7 +3439,7 @@
   "credit_line": "Translated by F. M. Padelford (1902)",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "Five Tomes against Nestorius",
@@ -6935,7 +6935,7 @@
   "author": "Possidius",
   "collection": "church-fathers",
   "source_path": "church-fathers/sanctiaugustiniv00poss/",
-  "document_id": null,
+  "document_id": "ef21d155-b4b7-572c-b332-13bbff7aecd3",
   "edition": "Sancti Augustini Vita scripta a Possidio episcopo, edited with revised text, introduction, notes, and an English version by Herbert T. Weiskotten, a dissertation of Princeton University (Princeton: Princeton University Press; London: Humphrey Milford, 1919), the English of pp. 39–145; Internet Archive scan sanctiaugustiniv00poss. Text from Roger Pearse's transcription (tertullian.org, public domain), checked against the scan",
   "translator": "Herbert T. Weiskotten",
   "first_published": 1919,
@@ -6946,7 +6946,7 @@
   "credit_line": "Translated by Herbert T. Weiskotten (1919)",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "A Plea for the Christians",
@@ -7172,7 +7172,7 @@
   "author": "Ambrose",
   "collection": "church-fathers",
   "source_path": "church-fathers/stambroseonmyste00ambr/",
-  "document_id": null,
+  "document_id": "574bc53f-d1fb-52a7-b6d8-2c53f003c10f",
   "edition": "St. Ambrose “On the Mysteries” and the Treatise On the Sacraments by an unknown author, translated by T. Thompson, edited with introduction and notes by J. H. Srawley (Translations of Christian Literature, Series III: Liturgical Texts; London: Society for Promoting Christian Knowledge; New York: Macmillan, 1919), pp. 75–140; Internet Archive scan stambroseonmyste00ambr",
   "translator": "T. Thompson",
   "first_published": 1919,
@@ -7183,7 +7183,7 @@
   "credit_line": "Translated by T. Thompson, edited by J. H. Srawley (1919)",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "Apologia against Those Who Decry Holy Images",
