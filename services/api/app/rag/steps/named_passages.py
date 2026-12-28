@@ -46,6 +46,9 @@ logger = logging.getLogger(__name__)
 STEP = "named_passages"
 CLOSEST = 3          # passages kept of a place that covers more, the closest to the question
 MOST_PASSAGES = 30   # in one search
+# A place covering more is not a place ("Can. 1-1752"), and reading its vectors would stall
+# the server. The widest of Experiment 017's 75 searches covered 15.
+WIDEST_PLACE = 50
 MAX_OUTPUT_TOKENS = 2_500
 SCORE_SOURCE = "named"
 
@@ -172,7 +175,7 @@ def _places(
     used: dict[str, int] = {}
     for citation in named:
         found = resolve(citation, index, scope=frozenset(collections))
-        if not found.passage_ids or found.work_key is None:
+        if not 0 < len(found.passage_ids) <= WIDEST_PLACE or found.work_key is None:
             continue
         first = index.works[found.work_key].rows[0]  # genre, issuer and document are the work's
         if (not _in_scope(first, scopes.get(first.collection))
@@ -195,6 +198,16 @@ async def _passages(ids: Sequence[str]) -> list[RankedChunk]:
             for i in ids if i in rows]
 
 
+# Strong references: a call given up on finishes stopping after its search has moved on.
+_RUNNING: set[asyncio.Task] = set()
+
+
+def _finished(task: asyncio.Task) -> None:
+    _RUNNING.discard(task)
+    if not task.cancelled():
+        task.exception()  # retrieved, so asyncio does not log it as lost
+
+
 class Names:
     """One search's names, asked for in the background from `start` to `join` or `close`."""
 
@@ -205,6 +218,8 @@ class Names:
         self.timings: list[StepTiming] = []
         self._task = asyncio.create_task(
             self._find(config, index, query, collections, scopes, cost_tracker))
+        _RUNNING.add(self._task)
+        self._task.add_done_callback(_finished)
 
     def give_vector(self, vector: Sequence[float]) -> None:
         """The question's embedding, which the search makes anyway."""
@@ -244,8 +259,12 @@ class Names:
         """`pool` and the named passages not in it; `pool` itself when there are none in time."""
         started = time.perf_counter()
         try:
-            async with asyncio.timeout(settings.naming_wait_s):
-                found = await self._task
+            # Not asyncio.timeout: it would also wait for the cancelled call to clean up.
+            await asyncio.wait({self._task}, timeout=settings.naming_wait_s)
+            if not self._task.done():
+                self.close()
+                raise TimeoutError(f"no names within {settings.naming_wait_s} s")
+            found = self._task.result()
         except Exception as exc:
             logger.warning("%s: searching without names (%s: %s)", STEP, type(exc).__name__, exc)
             degradation.record_recovery(
@@ -261,13 +280,9 @@ class Names:
         _trace(pool, joined)
         return joined
 
-    async def close(self) -> None:
-        """Stop the call if nobody will use its answer (the search failed or was left)."""
-        if not self._task.done():
-            self._task.cancel()
-            await asyncio.wait({self._task})
-        if not self._task.cancelled():
-            self._task.exception()  # retrieved, so asyncio does not log it as lost
+    def close(self) -> None:
+        """Stop the call if nobody will use its answer: late, or the search failed or was left."""
+        self._task.cancel()
 
 
 @stage_trace.guarded

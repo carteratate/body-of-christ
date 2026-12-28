@@ -94,6 +94,12 @@ def test_a_place_we_do_not_hold_is_skipped_and_each_collection_has_a_limit():
     assert _places([("Rerum Novarum", "19")], ["bible"]) == []
 
 
+def test_a_range_too_wide_to_be_a_place_is_skipped_and_uses_up_no_limit(monkeypatch):
+    monkeypatch.setattr(named_passages, "WIDEST_PLACE", 5)
+    assert _places([("Romans", "8:1-8"), *[("Romans", f"8:{v}") for v in range(1, 5)]]) == [
+        (f"Romans-{v}",) for v in range(1, 5)]
+
+
 @pytest.mark.parametrize("excluded, kept", [
     ({"excluded_genres": {"encyclical"}}, False), ({"excluded_issuers": {"leo-xiii"}}, False),
     ({"excluded_documents": {"d2"}}, False), ({"excluded_genres": {"motu-proprio"}}, True),
@@ -205,6 +211,24 @@ async def test_a_search_without_usable_names_is_todays_search(namer, reason, mon
     assert (event["reason"], event["action"]) == (reason, "searched_without_names")
 
 
+async def test_a_call_slow_to_stop_does_not_hold_the_search(monkeypatch):
+    released = asyncio.Event()
+
+    async def stubborn():
+        try:
+            await asyncio.sleep(60)
+        finally:
+            await released.wait()
+
+    monkeypatch.setattr(settings, "naming_wait_s", 0.05)
+    result, _ = await asyncio.wait_for(_search(stubborn), 5)
+    assert result.chunks and named_passages._RUNNING
+    released.set()
+    for _ in range(5):
+        await asyncio.sleep(0)
+    assert not named_passages._RUNNING
+
+
 async def test_before_the_table_has_loaded_nobody_is_asked():
     result, seen = await _search(_names(("Romans", "8:1")), index=None)
     assert seen.named == 0 and result.chunks
@@ -239,6 +263,8 @@ async def test_a_reader_who_leaves_stops_the_call():
     task.cancel()
     with pytest.raises(asyncio.CancelledError):
         await task
+    for _ in range(5):
+        await asyncio.sleep(0)
     assert stopped.is_set()
 
 

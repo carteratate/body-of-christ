@@ -764,7 +764,7 @@ async def _run(
         ranked, all_scored = await _timed_async("rerank", rerank_coro)
     finally:
         if names is not None:
-            await names.close()
+            names.close()
     if names is not None:
         timings.extend(names.timings)
     dedup_coro = (
