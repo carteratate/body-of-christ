@@ -20,7 +20,7 @@ def _changed(old, new):
 @built
 @pytest.mark.parametrize("old, new, stops", [
     ("III. Of calling", "Of calling", "Chapter 4 where 3 is due"),
-    ("72. And never to despair of the mercy of God.", "", "274 paragraphs, not 275"),
+    ("72. And never to despair of the mercy of God.", "", "272 paragraphs, not 273"),
 ])
 def test_a_lost_chapter_or_paragraph_stops_the_build(old, new, stops):
     with pytest.raises(ValueError, match=stops):
