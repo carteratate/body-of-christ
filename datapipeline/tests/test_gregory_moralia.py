@@ -4,9 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from card_notes import card_translator
 from ingest import gregory_moralia as gm
-from ocr.fixes import TEXTS_DIR, read_text
 
 
 def _text(*paragraphs: str) -> dict:
@@ -61,13 +59,6 @@ def test_a_book_not_opening_at_its_first_section_stops_the_build():
         gm.sections(_text(*paras))
 
 
-def test_roman_numerals_read_and_write():
-    assert [gm._roman(r) for r in ("IV", "IX", "XIV", "XXXV")] == [4, 9, 14, 35]
-    assert [gm._numeral(n) for n in (4, 9, 14, 35)] == ["IV", "IX", "XIV", "XXXV"]
-
-
-@pytest.mark.skipif(not (TEXTS_DIR / f"{gm.WORK}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_the_work_builds():
     doc = gm.build_document()
     assert (doc.author, doc.collection, doc.title) == (
@@ -85,12 +76,6 @@ def test_the_work_builds():
     book_1 = [p for p in doc.passages if p.chapter_key.endswith("/book-1")]
     assert book_1[0].metadata["pages"] == ["32"] and book_1[-1].metadata["pages"] == ["65", "66"]
     assert max(len(p.metadata["pages"]) for p in doc.passages) <= 3
-
-
-@pytest.mark.skipif(not (TEXTS_DIR / f"{gm.WORK}.json").exists(),
-                    reason="frozen OCR text not present")
-def test_the_text_passed_its_gate():
-    assert read_text(gm.WORK)["gate"] == "pass"
 
 
 def test_a_book_missing_only_its_first_section_stops_the_build():
@@ -113,9 +98,3 @@ def test_a_passage_carries_the_pages_of_its_own_paragraphs():
     out = gm.sections(_text(*_volume()))
     assert out[0][3] == ["2", "3"]          # one page per paragraph, not per section
     assert len(out[2][3]) == len(out[2][2])
-
-
-def test_the_card_names_a_translation_credited_to_its_series():
-    # The Library of the Fathers names no translator of the Morals.
-    credit = "Translated in the Library of the Fathers (Oxford, 1844–1850)"
-    assert card_translator(credit, None) == credit

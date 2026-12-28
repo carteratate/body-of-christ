@@ -1,7 +1,8 @@
-import datetime
 import json
 import logging
+import math
 import re
+from datetime import date, datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import StreamingResponse
@@ -17,6 +18,7 @@ from app.models.evaluate import (
     ExplainRequest,
 )
 import app.rag.steps.rerank_haiku as _rerank_mod
+from app.routes.common import require_pool, seconds_until_utc_midnight
 
 logger = logging.getLogger(__name__)
 
@@ -48,13 +50,13 @@ _EVALUATE_SYSTEM = (
     "rooted in Scripture, prayer/devotion from Psalms and wisdom, Jesus's "
     "direct teachings and parables, Pauline theology, Old Testament typology, "
     "prophetic and apocalyptic literature.\n\n"
-    '2. "catechism" — The complete Catechism of the Catholic Church (CCC), '
-    "paragraphs §1–§2865. Organized into four pillars: the Profession of Faith "
+    '2. "catechism" — Three catechisms: the complete Catechism of the Catholic Church '
+    "(CCC), paragraphs §1–§2865; its Compendium (2005), in short questions and answers; and the "
+    "Roman Catechism, or Catechism of the Council of Trent (1566). All follow the "
+    "four pillars: the Profession of Faith "
     "(Creed), the Celebration of the Christian Mystery (Sacraments), Life in "
     "Christ (Moral teaching and the Commandments), and Christian Prayer "
-    "(including commentary on the Our Father). Each chunk is a page-level "
-    "section containing numbered CCC paragraphs with cross-references to "
-    "Scripture and the Church Fathers.\n"
+    "(including commentary on the Our Father).\n"
     'STRONGEST FOR: "What does the Church teach about X?" questions, systematic '
     "doctrinal definitions, sacramental theology, moral theology organized by "
     "the Commandments, the theological virtues, and prayer.\n\n"
@@ -72,23 +74,25 @@ _EVALUATE_SYSTEM = (
     "sacramental theology grounded in metaphysics, questions that benefit from "
     "systematic dialectical reasoning using act/potency, form/matter, "
     "essence/existence distinctions.\n\n"
-    '4. "papal" — 123 papal documents spanning 1302–2026, from Boniface VIII '
-    "through Pope Leo XIV: 71 encyclicals (Rerum Novarum on labor and social "
+    '4. "papal" — Several hundred papal documents, 1302–2026, from Boniface VIII '
+    "through Pope Leo XIV, most of them from Pius IX onward and Leo XIII the most "
+    "numerous. Mainly encyclicals (Rerum Novarum on labor and social "
     "justice, Humanae Vitae on marriage and contraception, Fides et Ratio on faith "
     "and reason, Laudato Si' on creation care, Veritatis Splendor on moral "
     "theology, Evangelium Vitae on the sanctity of life, Deus Caritas Est on love, "
     "Mit Brennender Sorge against Nazism, Mystici Corporis Christi on the Church as "
-    "Body of Christ, Mediator Dei on the liturgy); 32 post-synodal apostolic "
+    "Body of Christ, Mediator Dei on the liturgy); also apostolic "
     "exhortations (Familiaris Consortio on the family, Evangelii Gaudium on the joy "
     "of the Gospel, Amoris Laetitia on love in the family, Christifideles Laici on "
     "the lay faithful, Pastores Dabo Vobis on priestly formation, Gaudete et "
-    "Exsultate on holiness); 14 apostolic letters (Salvifici Doloris on suffering, "
+    "Exsultate on holiness); apostolic letters (Salvifici Doloris on suffering, "
     "Mulieris Dignitatem on the dignity of women, Ordinatio Sacerdotalis on "
     "ordination, Dies Domini on the Lord's Day, Rosarium Virginis Mariae on the "
-    "Rosary); 4 apostolic constitutions (the bulls Unam Sanctam on papal "
+    "Rosary, Apostolicae Curae on Anglican orders); apostolic constitutions (the bulls Unam Sanctam on papal "
     "authority and Exsurge Domine against Luther; Ineffabilis Deus and "
     "Munificentissimus Deus, defining the Immaculate Conception and the "
-    "Assumption); a motu proprio (Porta Fidei); and the Syllabus of Errors.\n"
+    "Assumption, Indulgentiarum Doctrina on indulgences); and the Syllabus of Errors. "
+    "Most papal legislation is in church-law instead.\n"
     "STRONGEST FOR: Catholic social teaching, papal responses to modern moral "
     "questions, faith and reason, marriage and family, economic justice, dignity of "
     "human life, pastoral guidance on Christian living, evangelization, priestly "
@@ -104,47 +108,66 @@ _EVALUATE_SYSTEM = (
     "liberty, liturgical reform, the nature of the Church, responses to "
     "historical heresies (Arianism, Nestorianism, Pelagianism, Protestant "
     "Reformation doctrines).\n\n"
-    '6. "church-fathers" — Works from the Ante-Nicene and Nicene/Post-Nicene '
-    "Fathers series (CCEL editions). Includes major works by Augustine "
-    "(Confessions, City of God, On the Holy Trinity), Athanasius (On the "
-    "Incarnation), and other patristic authors from the ANF/NPNF volumes, "
-    "with Boethius (Consolation of Philosophy). "
+    '6. "church-fathers" — Some three hundred works by the Fathers and other early '
+    "Christian writers, from about 96 to the eighth century: the Apostolic Fathers (Clement of Rome, "
+    "Ignatius, Polycarp, the Didache), apologists (Justin Martyr, Irenaeus Against "
+    "Heresies, Tertullian), Augustine (Confessions, City of God, On the Holy Trinity, "
+    "the Psalms, letters), John Chrysostom's homilies on the Gospels and Epistles, "
+    "Athanasius (On the Incarnation), Cyril of Alexandria, Cyril of Jerusalem, Basil, the "
+    "two Gregories, Ambrose, Jerome, Hilary, Leo the Great, Gregory the Great, John Cassian "
+    "on the monastic life, John of Damascus (On the Orthodox Faith, holy images), Cyprian, Clement of Alexandria, "
+    "Ephrem, Pseudo-Dionysius (mystical theology), Boethius (Consolation of "
+    "Philosophy), and the church historians Socrates, Sozomen, Theodoret and Bede. "
     "Dense with Scripture quotation and theological interpretation.\n"
     "STRONGEST FOR: early Church interpretation of Scripture, patristic "
     "theology of the Trinity and Incarnation, development of doctrine in the "
     "first centuries, anti-heretical arguments, spiritual and devotional "
-    "writings from the Fathers, Augustinian theology (grace, original sin, "
+    "writings from the Fathers, monasticism, early Church history, Augustinian theology (grace, original sin, "
     "the two cities, the Trinity).\n\n"
-    '7. "theologians" — Theology & Spirituality: theologians and spiritual '
-    "writers after the age of the Fathers. For now it holds medieval works from "
-    "the CCEL collection. Includes authors such as Anselm (Proslogion, Cur Deus Homo, "
-    "Monologion), Bernard of Clairvaux, "
-    "and Thomas à Kempis (Imitation of Christ). Ranges from rigorous "
-    "philosophical theology (ontological argument, divine attributes) to "
-    "affective devotional writing (love of God, prayer, spiritual life).\n"
-    "STRONGEST FOR: medieval philosophical theology, the ontological argument "
-    "for God's existence, atonement theory, devotional spirituality, mystical "
-    "theology, the relationship between faith and reason in the medieval "
-    "period.\n\n"
+    '7. "theologians" — Theology & Spirituality: more than a hundred works by '
+    "theologians and spiritual writers after the age of the Fathers, from the eleventh "
+    "century to the early twentieth. Medieval: Anselm (Proslogion, Cur Deus Homo, "
+    "Monologion), Bernard of Clairvaux, Aquinas's Catena Aurea (the Fathers' comments on "
+    "the four Gospels), Julian of Norwich, Catherine of Siena and Thomas à Kempis "
+    "(Imitation of Christ). Later: Ignatius of Loyola (Spiritual Exercises), Teresa of "
+    "Avila, John of the Cross, Francis de Sales, Alphonsus Liguori, Louis de Montfort, "
+    "Thérèse of Lisieux, Newman (Development of Christian Doctrine, Grammar of Assent), "
+    "Pascal and Chesterton, with the dogmatic theology manuals of Pohle and Preuss and "
+    "the moral theology of Koch and Preuss.\n"
+    "STRONGEST FOR: prayer, contemplation and mystical theology, devotion and the "
+    "spiritual life, holiness in daily life, Marian devotion, the ontological argument "
+    "for God's existence, atonement theory, systematic dogmatic and moral theology, "
+    "apologetics, conversion, faith and reason, Gospel commentary.\n\n"
     '8. "church-law" — Church law: the complete 1983 Code of Canon Law (Codex Iuris '
-    "Canonici), canons 1–1752, organized into 7 books: General Norms, The "
+    "Canonici), canons 1–1752, in 7 books: General Norms, The "
     "People of God, The Teaching Function, The Sanctifying Function, Temporal "
-    "Goods, Sanctions, and Processes. One passage per canon. Prescriptive "
-    "legal language defining rights, duties, and procedures.\n"
+    "Goods, Sanctions, and Processes; and the popes' laws beside it, 1897–2023 "
+    "(apostolic constitutions and motu proprios): the Roman Curia (Pastor Bonus, Praedicate "
+    "Evangelium), papal elections (Universi Dominici Gregis), the older Latin Mass "
+    "(Ecclesia Dei, Summorum Pontificum, Traditionis Custodes), sexual abuse and grave "
+    "crimes (Vos Estis Lux Mundi, Sacramentorum Sanctitatis Tutela), marriage nullity "
+    "(Mitis Iudex Dominus Iesus), Catholic universities (Ex Corde Ecclesiae), "
+    "Anglican ordinariates (Anglicanorum Coetibus), permanent deacons, and lay "
+    "ministries. Prescriptive legal language defining rights, duties, and procedures.\n"
     "STRONGEST FOR: Church law and governance, sacramental requirements "
     "(marriage validity, baptism, ordination), rights and obligations of the "
-    "faithful, ecclesiastical offices, penal law, tribunal procedures, "
-    "religious life regulations.\n\n"
-    '9. "roman-curia" — Roman Curia: 60 doctrinal documents of the Dicastery (until 2022 '
+    "faithful, ecclesiastical offices, penal law, abuse procedures, the rules for the "
+    "Latin Mass, tribunal procedures, papal elections, religious life regulations.\n\n"
+    '9. "roman-curia" — Roman Curia: documents of the Dicastery (until 2022 '
     "the Congregation) for the Doctrine of the Faith, 1966–2026: declarations (Persona "
-    "Humana, Iura et Bona, Dominus Iesus, Dignitas Infinita), instructions (Donum Vitae, "
+    "Humana, Iura et Bona, Dominus Iesus, Dignitas Infinita, Fiducia Supplicans), instructions "
+    "(Donum Vitae, "
     "Donum Veritatis, Libertatis Nuntius, Dignitas Personae), doctrinal notes, letters "
     "(Placuit Deo, Samaritanus Bonus, Orationis Formas) and formal responses to questions "
-    "(dubia). Precise and authoritative; many expressly approved by the Pope.\n"
+    "(dubia); and from the worship congregation Redemptionis Sacramentum, on abuses in "
+    "celebrating Mass, and the Directory on Popular Piety and the Liturgy. Precise and "
+    "authoritative; many expressly approved by the Pope.\n"
     "STRONGEST FOR: bioethics (IVF, embryos, end-of-life care, artificial nutrition and "
     "hydration), human dignity, sexual ethics, Catholics in political life, ecumenism and "
     "other religions, the priesthood and ordination, liberation theology, blessings, "
-    "Freemasonry, apparitions, artificial intelligence.\n\n"
+    "Freemasonry, apparitions, artificial intelligence, liturgical norms, validity of "
+    "baptism, popular piety, abortion, cremation and ashes, the death penalty, same-sex "
+    "unions, Communion for the divorced and remarried, Marian titles.\n\n"
     "SCORING GUIDELINES — use the FULL 0.0–1.0 range:\n"
     "  0.9–1.0: This collection almost certainly contains passages that directly "
     "and substantively answer the question. Reserve for collections where the "
@@ -189,17 +212,58 @@ _EXPLAIN_USER_TEMPLATE = (
 )
 
 
-def _extract_scores(text: str) -> list[dict]:
+def _extract_scores(text: str) -> list[CollectionScore]:
+    """The model's scores, best first. Raises on anything that is not a list of
+    collections with finite scores: a clamp alone turns NaN into a perfect match."""
     match = re.search(r"\[.*\]", text, re.DOTALL)
     if not match:
         raise ValueError("No JSON array found in evaluate response")
-    return json.loads(match.group(0))
+    scores = []
+    for item in json.loads(match.group(0)):
+        score = float(item.get("score", 0.0))
+        if not math.isfinite(score):
+            raise ValueError("Evaluate response has a score that is not a number")
+        scores.append(CollectionScore(
+            collection=str(item.get("collection", "")), score=max(0.0, min(1.0, score))))
+    return sorted(scores, key=lambda s: s.score, reverse=True)
+
+
+def _explanation_event(line: str) -> str | None:
+    """The SSE event for one JSONL line, or None for a blank, unreadable or incomplete one."""
+    try:
+        data = json.loads(line.strip())
+    except json.JSONDecodeError:
+        return None
+    if "collection" in data and "explanation" in data:
+        return f"event: explanation\ndata: {json.dumps(data)}\n\n"
+    return None
+
+
+# Explanations started today, by user. In memory, so a restart clears it: production runs
+# one process, and a stored count would need a migration.
+_explain_counts: dict[str, int] = {}
+_explain_day: date | None = None
+
+
+def _check_explain_rate_limit(user_id: str) -> None:
+    """One explanation stream for each evaluation a day allows."""
+    global _explain_day
+    today = datetime.now(timezone.utc).date()
+    if today != _explain_day:
+        _explain_counts.clear()
+        _explain_day = today
+    count = _explain_counts.get(user_id, 0)
+    if count >= _DAILY_EVALUATE_LIMIT:
+        raise HTTPException(
+            status_code=429,
+            detail="Daily explanation limit reached",
+            headers={"Retry-After": str(seconds_until_utc_midnight())},
+        )
+    _explain_counts[user_id] = count + 1
 
 
 async def _check_evaluate_rate_limit(user_id: str) -> int:
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    pool = require_pool(get_pool())
 
     try:
         row = await pool.fetchrow(
@@ -223,15 +287,10 @@ async def _check_evaluate_rate_limit(user_id: str) -> int:
 
     count = row["evaluate_count"]
     if count > _DAILY_EVALUATE_LIMIT:
-        now = datetime.datetime.now(datetime.timezone.utc)
-        midnight = (now + datetime.timedelta(days=1)).replace(
-            hour=0, minute=0, second=0, microsecond=0
-        )
-        retry_after = str(max(1, int((midnight - now).total_seconds())))
         raise HTTPException(
             status_code=429,
             detail="Daily evaluation limit reached",
-            headers={"Retry-After": retry_after},
+            headers={"Retry-After": str(seconds_until_utc_midnight())},
         )
     return count
 
@@ -267,21 +326,10 @@ async def evaluate_collections(
             getattr(usage, "output_tokens", 0),
         )
         raw_text = response.content[0].text
-        scored = _extract_scores(raw_text)
-    except HTTPException:
-        raise
+        scores = _extract_scores(raw_text)
     except Exception as exc:
         logger.error("evaluate LLM call failed: %s", exc)
         raise HTTPException(status_code=500, detail="Evaluation failed. Please try again.") from exc
-
-    scores = [
-        CollectionScore(
-            collection=str(item.get("collection", "")),
-            score=max(0.0, min(1.0, float(item.get("score", 0.0)))),
-        )
-        for item in scored
-    ]
-    scores.sort(key=lambda s: s.score, reverse=True)
 
     return EvaluateResponse(
         query=body.query,
@@ -298,6 +346,7 @@ async def explain_collections(
     """Phase 2 — stream explanations for each collection, highest score first."""
     if _rerank_mod._client is None:
         raise HTTPException(status_code=503, detail="LLM client not available")
+    _check_explain_rate_limit(user.user_id)
 
     score_lines = "\n".join(
         f"- {item.collection}: {item.score:.2f}"
@@ -325,23 +374,11 @@ async def explain_collections(
                     buffer += text
                     while "\n" in buffer:
                         line, buffer = buffer.split("\n", 1)
-                        line = line.strip()
-                        if not line:
-                            continue
-                        try:
-                            data = json.loads(line)
-                            if "collection" in data and "explanation" in data:
-                                yield f"event: explanation\ndata: {json.dumps(data)}\n\n"
-                        except json.JSONDecodeError:
-                            pass
-                # flush remaining buffer
-                if buffer.strip():
-                    try:
-                        data = json.loads(buffer.strip())
-                        if "collection" in data and "explanation" in data:
-                            yield f"event: explanation\ndata: {json.dumps(data)}\n\n"
-                    except json.JSONDecodeError:
-                        pass
+                        if event := _explanation_event(line):
+                            yield event
+                # the last line may end without a newline
+                if event := _explanation_event(buffer):
+                    yield event
             yield "event: done\ndata: {}\n\n"
         except Exception as exc:
             logger.error("explain stream failed: %s", exc)

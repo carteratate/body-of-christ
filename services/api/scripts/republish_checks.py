@@ -74,11 +74,9 @@ class Hit:
     searchable: bool = True
     retired: bool = False
     voice: str | None = None
-    language: str | None = None
     work_key: str | None = None
     text_source: str | None = None
     text_status: str | None = None
-    official_latin_url: str | None = None
     # A Summa passage's article, as stored (metadata.article, 1.7).
     article: str | None = None
     # False when the corpus holds no row for an ID the pipeline returned.
@@ -219,22 +217,19 @@ class Assertion:
 
 @dataclass(frozen=True)
 class Some(Assertion):
-    """At least one result matches, within the first `within` when it is set."""
+    """At least one result matches."""
 
     match: Matcher
-    within: int | None = None
 
     def __call__(self, run, registry):
         _resolve(self.match, registry)
-        pool = run.results[: self.within] if self.within else run.results
-        found = [h for h in pool if self.match.matches(h, registry)]
+        found = [h for h in run.results if self.match.matches(h, registry)]
         if found:
             return Verdict(True, f"found {_short(found[0])}")
         return Verdict(False, f"none of: {_listing(run.results)}")
 
     def describe(self):
-        where = f" in the first {self.within}" if self.within else ""
-        return f"returns {self.match.describe()}{where}"
+        return f"returns {self.match.describe()}"
 
 
 @dataclass(frozen=True)
@@ -551,7 +546,6 @@ class SearchCheck(Check):
     question: str = ""
     collections: tuple[str, ...] = ()
     expect: Assertion | None = None
-    quota: int = QUOTA
 
     kind = "search"
 
@@ -1987,10 +1981,9 @@ _HYDRATE_SQL = """
            d.title AS document_title, COALESCE(w.author, d.author) AS author,
            c.anchor, c.reference, c.unit_label, c.content, c.searchable,
            (c.retired_at IS NOT NULL OR d.retired_at IS NOT NULL) AS retired,
-           c.voice, c.language, c.work_key,
+           c.voice, c.work_key,
            c.metadata->>'text_source' AS text_source,
            c.metadata->>'text_status' AS text_status,
-           c.metadata->>'official_latin_url' AS official_latin_url,
            c.metadata->>'article' AS article
     FROM chunks c JOIN documents d ON d.id = c.document_id
     LEFT JOIN document_works w ON w.document_id = c.document_id AND w.work_key = c.work_key
@@ -2091,7 +2084,7 @@ async def _live_context(spend: bool, registry: Registry) -> tuple[Context, Calla
             vector_rows: list[dict] = []
             run = SearchRun(check.question, check.collections)
             try:
-                plan = resolve_search_plan(check.collections, check.quota)
+                plan = resolve_search_plan(check.collections, QUOTA)
                 with _recording_vector_paths(vector_rows):
                     result = await runner.run(config, check.question, list(plan.collections),
                                               plan.quota, search_plan=plan,

@@ -36,10 +36,11 @@ from dataclasses import dataclass, field
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from headings import mark, paragraphs, with_headings  # noqa: E402
-from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
-from ingest.cyril_scans import AUTHOR, MAX_CHARS, MAX_SECTION_CHARS, SOURCE, SHORT, _pieces, numeral, quoted  # noqa: E402
-from ingest.pieces import piece_reference  # noqa: E402
+from identity import anchor as make_anchor  # noqa: E402
+from ingest.cyril_scans import AUTHOR, MAX_SECTION_CHARS, SOURCE, SHORT, _pieces, quoted  # noqa: E402
+from ingest.pieces import piece_anchors, piece_reference  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.roman import to_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -177,13 +178,13 @@ def sections(treatise: Treatise, data: dict | None = None,
         for para in paras:
             if para.setting == "quote small":      # a Tome's summary: a Tome opens
                 tome += 1
-                out.append(_Section(f"tome-{tome}", f"Tome {numeral(tome)}"))
+                out.append(_Section(f"tome-{tome}", f"Tome {to_roman(tome)}"))
                 dropped.append(para)
                 continue
             section = out[-1]
             m = _SECTION.match(para.text)
             if m and len("\n\n".join(section.paragraphs)) > MAX_SECTION_CHARS:
-                section = _Section(f"tome-{tome}/s{m.group(1)}", f"Tome {numeral(tome)}")
+                section = _Section(f"tome-{tome}/s{m.group(1)}", f"Tome {to_roman(tome)}")
                 out.append(section)
             text = quoted(para.text, para.italics)
             if para.setting == "quote":
@@ -327,12 +328,8 @@ def build_document(treatise: Treatise, data: dict | None = None) -> Document:
         for lo, hi, rejected in _runs(section):
             pieces += [(lo + first, text, rejected)
                        for first, text in _pieces(section.paragraphs[lo:hi], held)]
-        seen: dict[int, int] = {}
-        for k, (first, body, rejected) in enumerate(pieces, 1):
-            seen[first] = seen.get(first, 0) + 1
-            anchor = chapter_key if k == 1 else (
-                f"{chapter_key}{PIECE_MARK}p{first + 1}"
-                + (f"-{seen[first]}" if seen[first] > 1 else ""))
+        anchors = piece_anchors(chapter_key, pieces)
+        for k, (anchor, (first, body, rejected)) in enumerate(zip(anchors, pieces), 1):
             # Each paragraph cleaned alone, so no heading runs into its neighbour (p. 330).
             content = "\n\n".join(clean_text(q) for q in body.split("\n\n"))
             # A scholion's title repeats its section's label: `chapter_title` (H8).
@@ -382,6 +379,3 @@ def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:
 
 def build_documents() -> list[Document]:
     return [build_document(t) for t in TREATISES]
-
-
-__all__ = ["MAX_CHARS", "TREATISES", "build_document", "build_documents", "sections"]

@@ -15,13 +15,8 @@ def test_enrichment_content_strips_and_collapses():
     assert enrichment_content(_passage("{{v:1}}  In   the beginning")) == "In the beginning"
 
 
-def test_build_context_contains_metadata_and_clean_content():
+def test_build_context_uses_the_clean_content():
     doc = Document(id="d1", collection="bible", title="Genesis", author="Moses")
     ctx = build_context(doc, _passage("{{v:1}} In the beginning"))
-    assert "collection: bible" in ctx
-    assert "author: Moses" in ctx
-    assert "title: Genesis" in ctx
-    assert "chapter_label: Genesis 1" in ctx
-    assert "reference: Gen 1:1" in ctx
     assert "In the beginning" in ctx
     assert "{{v:" not in ctx

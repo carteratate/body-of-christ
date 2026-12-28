@@ -89,6 +89,7 @@ class FakePassage:
         return {**self.vector_row(), "position": self.position, "annotation": self.annotation}
 
 
+EMBEDDING_DIMS = 4
 Answer = list[str] | BaseException
 
 
@@ -111,11 +112,9 @@ class PortScript:
     hyde_error: BaseException | None = None
     embed_error: BaseException | None = None
     cohere: dict[str, dict[str, float] | BaseException] = field(default_factory=dict)
-    cohere_units: int = 1
     listwise: dict[str, float] | str | BaseException | None = None
     positions_error: BaseException | None = None
     articles: dict[tuple[str, str], list[str]] = field(default_factory=dict)
-    embedding_dims: int = 4
 
     @classmethod
     def of(cls, passages: list[FakePassage], **kw: Any) -> PortScript:
@@ -123,6 +122,25 @@ class PortScript:
         if len(set(ids)) != len(ids):
             raise ValueError("passage ids must be unique")
         return cls(passages={p.chunk_id: p for p in passages}, **kw)
+
+
+def healthy_script(text: str) -> PortScript:
+    """Four passages in every fresh-visitor collection, every provider healthy. ``text`` is
+    each passage's text, with ``{}`` for its id."""
+    from theoeval.suites.defaults import recorded
+
+    passages, vector, fts, cohere = [], {}, {}, {}
+    for col in recorded()["collections"]:
+        ids = [f"{col}-{n}" for n in range(4)]
+        passages += [FakePassage(i, col, f"doc-{col}", f"Work {col}", text.format(i), position=10 * n,
+                                 chapter_key=f"{col}.{n}") for n, i in enumerate(ids)]
+        vector[(col, "query")] = ids
+        vector[(col, "hyde")] = ids[::-1]
+        fts[col] = ids[:2]
+        cohere[col] = {i: round(0.9 - 0.1 * n, 2) for n, i in enumerate(ids)}
+    return PortScript.of(passages, vector=vector, fts=fts, cohere=cohere,
+                         listwise={p.chunk_id: 0.8 for p in passages},
+                         hyde={c: 1 for c in recorded()["collections"]})
 
 
 def _ids_in(text: str) -> list[str]:
@@ -146,7 +164,7 @@ class FakePorts:
             ports.calls.append(("embed", input))
             if ports.script.embed_error is not None:
                 raise ports.script.embed_error
-            vec = [0.1 * (i + 1) for i in range(ports.script.embedding_dims)]
+            vec = [0.1 * (i + 1) for i in range(EMBEDDING_DIMS)]
             return SimpleNamespace(
                 data=[SimpleNamespace(embedding=vec)],
                 usage=SimpleNamespace(prompt_tokens=max(1, len(input) // 4)),
@@ -165,7 +183,7 @@ class FakePorts:
         for col in collections:
             n = self.script.hyde.get(col, 0)
             if n:
-                out[col] = [[float(i + 2)] * self.script.embedding_dims for i in range(n)]
+                out[col] = [[float(i + 2)] * EMBEDDING_DIMS for i in range(n)]
         return out
 
     # --- vector search ---------------------------------------------------------------
@@ -247,8 +265,7 @@ class FakePorts:
             results.sort(key=lambda r: r.relevance_score, reverse=True)
             return SimpleNamespace(
                 results=results,
-                meta=SimpleNamespace(billed_units=SimpleNamespace(
-                    search_units=ports.script.cohere_units)),
+                meta=SimpleNamespace(billed_units=SimpleNamespace(search_units=1)),
             )
 
         return SimpleNamespace(rerank=rerank)
@@ -301,18 +318,8 @@ class FakePorts:
         out = {}
         for key, ids in self.script.articles.items():
             if key[1] in chapter_keys:
-                out[key] = [_to_chunk(self._context_row(self.script.passages[i])) for i in ids]
+                out[key] = [_to_chunk({**self.script.passages[i].fts_row(), "chunk_id": i}) for i in ids]
         return out
-
-    @staticmethod
-    def _context_row(p: FakePassage) -> dict[str, Any]:
-        return {
-            "chunk_id": p.chunk_id, "content": p.content, "reference": p.reference,
-            "collection": p.collection, "document_id": p.document_id,
-            "document_title": p.document_title, "author": p.author, "anchor": p.anchor,
-            "chapter_key": p.chapter_key, "position": p.position,
-            "unit_label": p.unit_label, "voice": p.voice, "annotation": p.annotation,
-        }
 
 
 class _NoThrottle:

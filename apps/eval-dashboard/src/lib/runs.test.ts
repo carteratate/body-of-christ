@@ -29,6 +29,8 @@ describe("runs listing", () => {
           mode: "offline",
           notes: [],
   final_selection: false,
+  model_comparison: false,
+  threshold_study: false,
         },
       },
     ];

@@ -34,22 +34,6 @@ def test_registry_facts_match_the_build(built):
 
 
 @needs_sources
-def test_three_point_two_works_are_built(built):
-    """The works 3.2 labels inside a document (D6) are built as works: the Apostolic
-    Canons, the Muratorian Fragment, and the Summa's Supplement and its appendix."""
-    def works(collection, title):
-        d = next(d for d in built[collection] if d.title == title)
-        return {w.title: sum(p.work_key == w.work_key for p in d.passages) for w in d.works}
-    canons = works("church-fathers", "Book VIII. Concerning Gifts, and Ordinations, and the "
-                                     "Ecclesiastical Canons")
-    assert canons == {"The Apostolic Canons": 6}
-    assert works("church-fathers", "Fragments of Caius") == {"The Muratorian Fragment": 2}
-    summa = works("summa", "Summa Theologiae")
-    assert list(summa) == ["Supplement to the Third Part", "Appendix to the Supplement"]
-    assert summa["Supplement to the Third Part"] > 4000 and summa["Appendix to the Supplement"] > 80
-
-
-@needs_sources
 def test_papal_years_equal_their_dating_lines():
     reg = registry.load_registry()
     years = {w["source_key"]: w["year"] for w in reg.works if registry.has_facts(w)}

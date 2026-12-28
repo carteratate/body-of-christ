@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, Suspense } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useAppContext } from "@/components/layout/AppShell";
 import { BottomBar } from "@/components/search/BottomBar";
@@ -9,8 +9,7 @@ import { SearchResults } from "@/components/search/SearchResults";
 import { LoadingAnimation } from "@/components/search/LoadingAnimation";
 import { SearchFailureScreen } from "@/components/search/SearchFailureScreen";
 import { IntentLink, RateLimitModal } from "@/components/common";
-import { updatePreferences } from "@/lib/api";
-import { createPreferenceWriter } from "@/lib/preference-writer";
+import { useHydrated } from "@/lib/useHydrated";
 import {
   getGuestPreferenceDraft, GUEST_SEARCH_LIMIT, guestSearchesLeftLabel, saveGuestPreferenceDraft,
 } from "@/lib/trial";
@@ -18,12 +17,13 @@ import {
   createSearchDraft,
   DEFAULT_GUEST_SEARCH_PREFERENCES,
   transitionSearchDraft,
+  type ScopeEvent,
   type SearchDraft,
-  type SearchDraftEvent,
 } from "@/lib/search-draft";
 import { useGuestGate } from "@/components/layout/guestGate";
 import { saveFeedbackContext } from "@/lib/feedbackContext";
-import { trackCollectionToggled, trackQuotaChanged } from "@/lib/analytics";
+import { trackCollectionToggled } from "@/lib/analytics";
+import type { AnimationMilestone } from "@/lib/search-experience/types";
 import { useAuthenticatedSearchRoute } from "@/lib/search-experience/useAuthenticatedSearchRoute";
 import {
   findGuestSearch,
@@ -40,7 +40,7 @@ function SearchPageInner({
 }) {
   const guestGate = useGuestGate();
   const {
-    token, userId, preferences, setPreferences,
+    token, userId, preferences, saveSearchDefault, searchDefaultPhase,
     searchKey,
     searches,
     setActiveSearchId,
@@ -55,25 +55,16 @@ function SearchPageInner({
   const [guestPreferences] = useState(() => !isGuest
     ? null
     : readGuestStorage ? getGuestPreferenceDraft() : DEFAULT_GUEST_SEARCH_PREFERENCES);
-  const [preferenceSaveStatus, setPreferenceSaveStatus] = useState<{
-    phase: "pending" | "saving" | "saved" | "failed" | null;
-    revision: number;
-  }>({ phase: null, revision: 0 });
 
   // ── State ─────────────────────────────────────────────────────────────────
 
   const [draft, setDraft] = useState(() => createSearchDraft(
     isGuest
       ? guestPreferences!
-      : preferences ?? {
-          ...DEFAULT_GUEST_SEARCH_PREFERENCES,
-          default_quota: 4,
-          last_standard_quota: 4,
-        },
+      : preferences ?? DEFAULT_GUEST_SEARCH_PREFERENCES,
   ));
   const activeCollections = draft.collections;
   const translation = draft.translation;
-  const quota = draft.quota;
   const [searchValue, setSearchValue] = useState<string>("");
   const [visibleCollections, setVisibleCollections] = useState<string[]>(
     () => [...(restoredGuestSearch?.visibleCollections ?? [])],
@@ -84,41 +75,7 @@ function SearchPageInner({
   const [showFirstSearchHint, setShowFirstSearchHint] = useState(false);
   const [showFirstContextHint, setShowFirstContextHint] = useState(false);
 
-  // ── Abort in-flight streams on unmount ───────────────────────────────────
-
   const bubbleRef = useRef<HTMLDivElement>(null);
-  const preferenceWriter = useMemo(() => createPreferenceWriter({
-    write: () => Promise.reject(new Error("Authentication unavailable")),
-    onSaved: (saved) => {
-      setPreferences(saved);
-      setPreferenceSaveStatus((current) => ({ ...current, phase: "saved" }));
-    },
-    onFailure: () => setPreferenceSaveStatus((current) => ({ ...current, phase: "failed" })),
-  }), [setPreferences]);
-
-  useEffect(() => {
-    if (preferenceSaveStatus.phase !== "pending" && preferenceSaveStatus.phase !== "saved") return;
-    const delay = preferenceSaveStatus.phase === "pending" ? 350 : 1500;
-    const timeout = setTimeout(() => {
-      setPreferenceSaveStatus((current) => ({
-        ...current,
-        phase: current.phase === "pending" ? "saving" : current.phase === "saved" ? null : current.phase,
-      }));
-    }, delay);
-    return () => clearTimeout(timeout);
-  }, [preferenceSaveStatus.phase, preferenceSaveStatus.revision]);
-
-  useEffect(() => {
-    preferenceWriter.setWrite((value) => token
-      ? updatePreferences(token, value)
-      : Promise.reject(new Error("Authentication unavailable")));
-    preferenceWriter.resume();
-    return () => preferenceWriter.dispose();
-  }, [preferenceWriter, token]);
-
-  // ── Pending sidebar slot ──────────────────────────────────────────────────
-  // Tracks the ID of the current "New Search" placeholder. null = no placeholder
-  // (either a real search was submitted and completed, or we're in a restored view).
 
   const {
     experience,
@@ -130,7 +87,6 @@ function SearchPageInner({
     token,
     userId,
     searches,
-    quota,
     restoredGuestSearch,
     guestGate,
     pendingHistory: {
@@ -192,65 +148,42 @@ function SearchPageInner({
 
   // ── Search ────────────────────────────────────────────────────────────────
 
-  const handleSearch = useCallback(
-    async (queryOverride?: string) => {
-      const query = queryOverride ?? searchValue;
-      if (activeCollections.length === 0 || !query.trim()) return;
-      setSearchValue("");
-      setVisibleCollections([...activeCollections]);
-      experience.send({
-        type: "submit",
-        request: {
-          query,
-          collections: activeCollections,
-          translation,
-          quota,
-          ...(draft.scopes ? { scopes: draft.scopes } : {}),
-        },
-      });
-    },
-    [activeCollections, draft.scopes, experience, quota, searchValue, translation]
-  );
-
-  // ── Animation ─────────────────────────────────────────────────────────────
-
-  function handleAnimReadyToShow(requestId: number) {
+  function handleSearch(queryOverride?: string) {
+    const query = queryOverride ?? searchValue;
+    if (activeCollections.length === 0 || !query.trim()) return;
+    setSearchValue("");
+    setVisibleCollections([...activeCollections]);
     experience.send({
-      type: "animation",
-      runId: requestId,
-      milestone: "ready-to-reveal",
+      type: "submit",
+      request: {
+        query,
+        collections: activeCollections,
+        translation,
+        ...(draft.scopes ? { scopes: draft.scopes } : {}),
+      },
     });
   }
 
-  function handleAnimFiltersReady(requestId: number) {
-    experience.send({
-      type: "animation",
-      runId: requestId,
-      milestone: "filters-ready",
-    });
-  }
-
-  function handleAnimFadeComplete(requestId: number) {
-    experience.send({
-      type: "animation",
-      runId: requestId,
-      milestone: "fade-complete",
-    });
+  // Named after this render's run, so a callback from an older animation is rejected.
+  function sendMilestone(milestone: AnimationMilestone) {
+    experience.send({ type: "animation", runId: searchView.animationRunId, milestone });
   }
 
   // ── Handlers ──────────────────────────────────────────────────────────────
 
   // Save complete snapshots for deliberate selector changes, never for effect replay.
-  // The writer confirms only its newest queued snapshot.
+  // AppShell's writer outlives this page and confirms only its newest queued snapshot.
   function saveDefault(next: SearchDraft) {
     if (!next.preferences) return;
     if (isGuest) {
       saveGuestPreferenceDraft(next.preferences);
       return;
     }
-    if (!token) return;
-    setPreferenceSaveStatus((current) => ({ phase: "pending", revision: current.revision + 1 }));
-    preferenceWriter.save(next.preferences);
+    // The account's defaults never loaded: this draft started from the built-in ones, and
+    // saving a complete snapshot of it would replace what the account has. The choice
+    // still applies to this page's searches.
+    if (!token || !preferences) return;
+    saveSearchDefault(next.preferences);
   }
 
   function handleToggleCollection(c: string) {
@@ -259,8 +192,6 @@ function SearchPageInner({
     trackCollectionToggled({
       collection: c,
       enabled: next.collections.includes(c),
-      focusedEligible: next.focusedEligible,
-      focusedSelected: next.quota === 10,
     });
     saveDefault(next);
     setDraft(next);
@@ -277,23 +208,9 @@ function SearchPageInner({
     }
   }
 
-  function handleQuotaChange(q: number) {
-    if (q !== 3 && q !== 4 && q !== 5 && q !== 10) return;
-    const next = transitionSearchDraft(draft, { type: "quota-selected", quota: q });
-    if (next === draft) return;
-    trackQuotaChanged({
-      from: quota,
-      to: next.quota,
-      focusedEligible: next.focusedEligible,
-      focusedSelected: next.quota === 10,
-    });
-    saveDefault(next);
-    setDraft(next);
-  }
-
   // Genre and issuer filters (5.1a) live in the draft only: they are not saved as a
   // default (a follow-up would need a migration).
-  function handleScopeEvent(event: Extract<SearchDraftEvent, { readonly collection: string }>) {
+  function handleScopeEvent(event: ScopeEvent) {
     const next = transitionSearchDraft(draft, event);
     if (next !== draft) setDraft(next);
   }
@@ -333,12 +250,12 @@ function SearchPageInner({
           <LoadingAnimation
             key={searchView.animationRunId}
             collections={searchView.submittedCollections.length > 0 ? [...searchView.submittedCollections] : [...activeCollections]}
-            quota={searchView.submittedQuota ?? quota}
             isQueryDone={searchView.queryDone}
             retrievalStarted={searchView.retrievalStarted}
-            onFiltersReady={() => handleAnimFiltersReady(searchView.animationRunId)}
-            onReadyToShow={() => handleAnimReadyToShow(searchView.animationRunId)}
-            onFadeComplete={() => handleAnimFadeComplete(searchView.animationRunId)}
+            ranking={searchView.phase === "ranking"}
+            onFiltersReady={() => sendMilestone("filters-ready")}
+            onReadyToShow={() => sendMilestone("ready-to-reveal")}
+            onFadeComplete={() => sendMilestone("fade-complete")}
             reservedTopRight={bubbleSize}
           />
         )}
@@ -366,7 +283,6 @@ function SearchPageInner({
             loading={searchView.loading}
             searchId={searchView.searchId}
             token={token ?? ""}
-            phase={searchView.phase}
             submittedCollections={[...searchView.submittedCollections]}
             visibleCollections={visibleCollections}
             outcome={searchView.outcome}
@@ -440,9 +356,7 @@ function SearchPageInner({
         onToggleCollection={handleToggleCollection}
         excluded={draft.excluded}
         onScopeEvent={handleScopeEvent}
-        quota={searchView.loading && searchView.submittedQuota !== null ? searchView.submittedQuota : quota}
-        onQuotaChange={handleQuotaChange}
-        preferenceSaveStatus={isGuest ? null : preferenceSaveStatus.phase}
+        preferenceSaveStatus={isGuest ? null : searchDefaultPhase}
         searchValue={searchValue}
         onSearchChange={setSearchValue}
         onSearch={() => handleSearch(searchValue)}
@@ -451,7 +365,6 @@ function SearchPageInner({
         submittedCollections={searchView.showAnimation ? [...searchView.submittedCollections] : filterBarCollections}
         visibleCollections={visibleCollections}
         onToggleVisible={handleToggleVisible}
-        searchDisabled={false}
       />
       {searchView.rateLimit && (
         <RateLimitModal
@@ -467,15 +380,11 @@ function SearchPageInner({
   );
 }
 
-function subscribeToNothing(): () => void {
-  return () => {};
-}
-
 export function SearchPage({ isGuest = false }: { isGuest?: boolean }) {
   // A guest's draft and last search live in browser storage, which the server
   // cannot read. Until hydration the guest page renders the defaults, as the
   // server did, then remounts on the saved state, so the two never disagree (#287).
-  const hydrated = useSyncExternalStore(subscribeToNothing, () => true, () => false);
+  const hydrated = useHydrated();
   const readGuestStorage = !isGuest || hydrated;
   return (
     <Suspense>

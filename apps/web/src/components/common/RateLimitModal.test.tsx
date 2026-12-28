@@ -43,7 +43,7 @@ describe("RateLimitModal", () => {
     const onDismiss = vi.fn();
     render(<RateLimitModal limitType="daily" retryAfter={18} onDismiss={onDismiss} />);
 
-    expect(screen.getByText(/daily limit of 30 searches/)).toBeTruthy();
+    expect(screen.getByText(/daily limit of 30 searches.*Resets at midnight UTC\./)).toBeTruthy();
     act(() => vi.advanceTimersByTime(5_000));
     expect(screen.getByText(/daily limit of 30 searches/)).toBeTruthy();
 

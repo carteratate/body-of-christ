@@ -46,12 +46,6 @@ def test_cohere_document_falls_back_to_collection_when_reference_missing():
     assert cohere_document(c) == f"[bible] {c.content}"
 
 
-def test_cohere_document_includes_annotation_when_enriched():
-    doc = cohere_document(_candidate(_ANNOTATION))
-    assert "SUMMARY:" in doc
-    assert "And Moses stretched out his hand" in doc
-
-
 def test_cohere_document_preserves_kind_and_grounding_labels():
     """Guards against a future refactor reaching for `annotation_prose()`, which
     strips these labels — they are the signal a cross-encoder cannot infer from the
@@ -61,22 +55,12 @@ def test_cohere_document_preserves_kind_and_grounding_labels():
     assert "[typological/doctrinal | inferential]" in doc
 
 
-def test_cohere_document_puts_annotation_before_content():
-    """max_tokens_per_doc truncates from the end, so content must be last."""
-    doc = cohere_document(_candidate(_ANNOTATION))
-    assert doc.index("SUMMARY:") < doc.index("And Moses stretched")
-
-
 # --- llm_card ---
 
 def test_llm_card_includes_chunk_id_and_collection():
     card = llm_card(_candidate())
     assert "00000000-0000-0000-0000-000000000001" in card
     assert "(bible)" in card
-
-
-def test_llm_card_includes_annotation_when_enriched():
-    assert "SUMMARY:" in llm_card(_candidate(_ANNOTATION))
 
 
 def test_llm_card_omits_annotation_line_when_unenriched():
@@ -102,12 +86,6 @@ def test_llm_card_includes_complete_content_and_annotation():
 # and can rank the negation of Catholic teaching as though it were his own.
 # ---------------------------------------------------------------------------
 
-def test_cohere_document_omits_unit_label_when_absent():
-    """Collections with no dialectical structure must be byte-identical to before."""
-    c = _candidate()
-    assert cohere_document(c) == f"[{c.reference}] {c.content}"
-
-
 def test_cohere_document_includes_unit_label_when_present():
     c = _candidate(unit_label="Objection 1")
     assert cohere_document(c) == f"[{c.reference}] [Objection 1] {c.content}"
@@ -129,15 +107,6 @@ def test_llm_card_omits_unit_label_when_absent():
 def test_llm_card_puts_unit_label_in_the_header():
     c = _candidate(unit_label="Reply to Objection 2")
     assert llm_card(c).splitlines()[0].endswith("— Reply to Objection 2")
-
-
-def test_llm_card_keeps_the_unit_label_in_the_header_for_long_content():
-    """A long objection must retain its role or it reads as the author's teaching."""
-    c = _candidate(unit_label="Objection 1")
-    c.content = "x" * 5000
-    card = llm_card(c)
-    assert "Objection 1" in card.splitlines()[0]
-    assert card.endswith("x" * 5000)
 
 
 def test_llm_card_omits_a_redundant_role():

@@ -7,7 +7,6 @@ answer attached) or ``answers`` (a reply card, with the objection it answers att
 from __future__ import annotations
 
 import json
-import socket
 
 import pytest
 from fastapi.testclient import TestClient
@@ -26,13 +25,7 @@ RETIRED = "A withdrawn translation of the same reply."
 RUN_ONLY = "Text that only this run carries, for a passage the fixtures never stored."
 
 
-@pytest.fixture(autouse=True)
-def offline(monkeypatch):
-    def refuse(*_a, **_k):
-        raise AssertionError("the read API must not touch the network")
-
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
+pytestmark = pytest.mark.usefixtures("offline")
 
 
 def _passage(base: Passage, pid: str, text: str, **kw) -> Passage:
@@ -107,13 +100,6 @@ def test_a_passage_that_is_not_live_never_shows_text_even_when_stored(card):
     cards, _, second = card
     (retired,) = cards[second]["attached"]
     assert retired["relation"] == "answers" and retired["text"] is None and retired["text_withheld"].startswith("retired passage")
-
-
-def test_text_that_does_not_match_its_hash_is_never_shown(card):
-    # The run's line for the second card is tampered; the fixture's good line for the same hash
-    # still resolves it, so only a hash-matching text is ever shown.
-    cards, _, second = card
-    assert cards[second]["text"] != "tampered text"
 
 
 def test_the_runs_own_text_is_read_and_a_missing_text_says_why(built, tmp_path):

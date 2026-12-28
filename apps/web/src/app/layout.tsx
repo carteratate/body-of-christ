@@ -4,6 +4,8 @@ import { cookies } from "next/headers";
 import "./globals.css";
 import { PostHogProvider } from "@/components/layout/PostHogProvider";
 import { AuthenticatedRouteShell } from "@/components/layout/AuthenticatedRouteShell";
+import { SITE_TAGLINE } from "@/lib/site-description";
+import { THEME_COOKIE } from "@/lib/theme-cookie";
 
 // Brand heading font, set in capitals by .font-brand in globals.css.
 const judson = Judson({
@@ -24,8 +26,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "TheoCorpus",
-  description:
-    "Search Scripture, Church teaching, and two thousand years of Catholic writing. Find relevant passages and read them in context.",
+  description: SITE_TAGLINE,
 };
 
 export default async function RootLayout({
@@ -34,7 +35,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const cookieStore = await cookies();
-  const theme = cookieStore.get("theocorpus-theme")?.value;
+  const theme = cookieStore.get(THEME_COOKIE)?.value;
 
   return (
     <html

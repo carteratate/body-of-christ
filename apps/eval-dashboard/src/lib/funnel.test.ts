@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { band, bar, groupReasons, keptLine, lanes, limitText, partHelp, partName, problemText, percent, scaleOf, slices, WIDTH } from "./funnel";
+import { band, bar, groupReasons, keptLine, lanes, limitText, partHelp, problemText, percent, scaleOf, slices, WIDTH } from "./funnel";
 import type { FunnelCounts, FunnelPart } from "./types";
 
 const grades = { "4": 0, "3": 0, "2": 0, "1": 0, "0": 0, unjudged: 0 };
@@ -95,9 +95,5 @@ describe("the funnel's words", () => {
     expect(problemText(p, "path:query", "bible")).toBeNull();
     expect(problemText(p, "path:query", null)).toContain("in Summa");
     expect(problemText(p, "path:fts", "summa")).toBeNull();
-  });
-  it("names every search", () => {
-    expect(partName("path:hyde")).toBe("Sample-answer search (HyDE)");
-    expect(partName("path:citations")).toBe("AI-named passages");
   });
 });

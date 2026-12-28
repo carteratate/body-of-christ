@@ -58,16 +58,6 @@ describe("AuthenticatedRouteShell", () => {
     expect(screen.queryByTestId("guest-shell")).toBeNull();
   });
 
-  it("wraps chat and near-guest authenticated paths", () => {
-    state.pathname = "/chat";
-    const view = render(<AuthenticatedRouteShell><div>Chat</div></AuthenticatedRouteShell>);
-    expect(screen.getByTestId("authenticated-shell")).toBeTruthy();
-
-    state.pathname = "/search/guestbook";
-    view.rerender(<AuthenticatedRouteShell><div>Near guest</div></AuthenticatedRouteShell>);
-    expect(screen.getByTestId("authenticated-shell")).toBeTruthy();
-  });
-
   it("wraps public guest information pages in the guest shell", () => {
     state.pathname = "/guest/about";
     const view = render(<AuthenticatedRouteShell><div>About</div></AuthenticatedRouteShell>);

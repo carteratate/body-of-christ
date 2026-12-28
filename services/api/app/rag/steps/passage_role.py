@@ -107,11 +107,6 @@ def voice_note(voice: str | None, unit_label: str | None) -> str | None:
     return rejected_note(voice, unit_label) or condemned_note(voice, unit_label)
 
 
-def any_rejected(chunks: Iterable) -> bool:
-    """Whether a request needs `REJECTED_INSTRUCTION`."""
-    return any(getattr(chunk, "voice", None) == REJECTED for chunk in chunks)
-
-
 def voice_instructions(chunks: Iterable) -> str | None:
     """The instructions a request needs for the voices its passages carry, rejected
     first, or None when no passage carries one."""
