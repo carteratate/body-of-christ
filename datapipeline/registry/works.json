@@ -8253,6 +8253,48 @@
   "card_translator": "Translated by F. Allen (1869)"
  },
  {
+  "work_id": "church-fathers/historyoffranks0002greg-history-of-the-franks",
+  "document_id": "8a72708b-f1ef-5357-9ee5-6527670e3d42",
+  "collection": "church-fathers",
+  "source_key": "church-fathers/historyoffranks0002greg/history-of-the-franks",
+  "title": "The History of the Franks",
+  "author": "Gregory of Tours",
+  "frozen_on": "2026-12-28",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": "genuine",
+   "clavis": null,
+   "basis": "the work's own Preface and Book 10, Chapter 31",
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "other",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 594,
+  "date_display": "594",
+  "translation": "",
+  "source_credit": "Translated by O. M. Dalton (1927)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by O. M. Dalton (1927)"
+ },
+ {
   "work_id": "church-fathers/incarnation",
   "document_id": "cf235300-e37d-5a7a-a421-f50efff38355",
   "collection": "church-fathers",
