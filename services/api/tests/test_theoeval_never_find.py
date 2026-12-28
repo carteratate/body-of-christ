@@ -12,7 +12,7 @@ import numpy as np
 import pytest
 
 from theoeval.artifacts import ArtifactError
-from theoeval.never_find import bible, embedders, hunt, library, server
+from theoeval.never_find import bible, embedders, hunt, library, server, trace
 from theoeval.never_find.desk import TOOLS, Desk, Library
 from theoeval.never_find.prompts import HUNT
 from theoeval.policy import BudgetExhausted, PolicyRefused, SpendPolicy
@@ -162,14 +162,23 @@ def test_finds_are_saved_as_they_come_and_a_shown_passage_is_refused(desk, tmp_p
 
 
 def test_the_server_speaks_the_protocol(desk):
+    async def ready():
+        return desk
+
+    async def one(message):
+        task = asyncio.ensure_future(ready())
+        said = await server.answer(task, message)
+        await task
+        return said
+
     def ask(method, **params):
-        return asyncio.run(server.answer(desk, {"id": 1, "method": method, "params": params}))
+        return asyncio.run(one({"id": 1, "method": method, "params": params}))
 
     assert ask("initialize", protocolVersion="z")["result"]["protocolVersion"] == "z"
     assert len(ask("tools/list")["result"]["tools"]) == len(TOOLS)
     assert ask("tools/call", name="read", arguments={"ids": ["nope"]})["result"]["isError"]
     assert "error" in ask("something/else")
-    assert asyncio.run(server.answer(desk, {"method": "notifications/initialized"})) is None
+    assert asyncio.run(one({"method": "notifications/initialized"})) is None
 
 
 def test_only_an_isolated_subscription_session_may_hunt():
@@ -189,3 +198,11 @@ def test_a_message_split_over_events_is_counted_once():
 
 def test_the_prompt_has_exactly_its_two_blanks():
     assert HUNT.count("{question}") == HUNT.count("{shown}") == 1 and HUNT.count("{") == 2
+
+
+def test_each_passage_is_traced_to_the_last_step_it_reached():
+    run = {"key": "k", "candidates": {"bible": list("abcdefg")}, "cohere": [{"collection": "bible", "documents": 6}], "card_orders": [list("bcde") + ["named"], ["d", "e"]],
+           "calls": [{"text": json.dumps({"results": [{"position": n, "score": s} for n, s in enumerate((0.1, 0.5, 0.6, 0.9, 0.2))]})}], "shown": [{"chunk_id": "e"}]}
+    got = trace.where(run, ["z", "g", "a", "b", "named", "c", "d", "e"])
+    assert list(got.values()) == [trace.NEVER, trace.UNREAD, trace.NOT_PASSED, trace.RATED_LOW, trace.RATED_LOW, trace.OFF_SHORTLIST, trace.LEFT_OUT, trace.SHOWN]
+    assert set(got.values()) == set(trace.STEPS)

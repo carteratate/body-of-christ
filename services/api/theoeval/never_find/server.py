@@ -9,7 +9,7 @@ import asyncio
 import json
 import os
 import sys
-from collections.abc import Mapping
+from collections.abc import Awaitable, Mapping
 from decimal import Decimal
 from functools import partial
 from pathlib import Path
@@ -26,8 +26,8 @@ API = Path(__file__).resolve().parents[2]
 OPENAI_PER_MILLION = Decimal("0.13")
 
 
-async def answer(desk: Desk, asked: Mapping[str, Any]) -> dict[str, Any] | None:
-    """One protocol message's reply; None for a notice, which gets none."""
+async def answer(ready: Awaitable[Desk], asked: Mapping[str, Any]) -> dict[str, Any] | None:
+    """One protocol message's reply; None for a notice, which gets none. Only a tool waits for the library to be read in."""
     method, params = asked.get("method"), asked.get("params") or {}
     if "id" not in asked:
         return None
@@ -36,7 +36,7 @@ async def answer(desk: Desk, asked: Mapping[str, Any]) -> dict[str, Any] | None:
     elif method == "tools/list":
         result = {"tools": list(TOOLS)}
     elif method == "tools/call":
-        said, bad = await desk.call(params["name"], params.get("arguments") or {})
+        said, bad = await (await ready).call(params["name"], params.get("arguments") or {})
         result = {"content": [{"type": "text", "text": said}], "isError": bad}
     elif method == "ping":
         result = {}
@@ -65,12 +65,14 @@ async def serve(folder: Path) -> None:
     setup = json.loads((folder / "hunt.json").read_text("utf-8"))
     buyer = embedders.Buyer(embedders.store(), SpendPolicy("paid", ALLOWANCE, setup["authorized_by"]))
     init_embed()
-    lib = await asyncio.to_thread(Library.load, (library.OURS, *embedders.ALL))
-    desk = Desk(lib, setup["shown"], partial(vectors_of, buyer), folder)
-    loop = asyncio.get_running_loop()
+
+    async def open_library() -> Desk:
+        return Desk(await asyncio.to_thread(Library.load, (library.OURS, *embedders.ALL)), setup["shown"], partial(vectors_of, buyer), folder)
+
+    loop, ready = asyncio.get_running_loop(), asyncio.create_task(open_library())
 
     async def reply(line: str) -> None:
-        if (said := await answer(desk, json.loads(line))) is not None:
+        if (said := await answer(ready, json.loads(line))) is not None:
             sys.stdout.write(json.dumps(said, ensure_ascii=False) + "\n")
             sys.stdout.flush()
 

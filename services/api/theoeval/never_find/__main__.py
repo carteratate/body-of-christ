@@ -27,6 +27,21 @@ async def _embeddings(a: argparse.Namespace) -> None:
         print(f"${store.spent():.4f} spent in all")
 
 
+async def _grade_hunt(name: str, keys: list[str]) -> None:
+    from theoeval.artifacts import ArtifactError
+    from theoeval.live import production_providers
+    from theoeval.more_ways import grading
+    from theoeval.never_find import EXPERIMENT, hunt
+
+    wanted = {}
+    for k in keys:
+        if (got := hunt.finds(k)) is None:
+            raise ArtifactError(f"{k}: its hunt has not finished")
+        wanted[k] = [f["id"] for f in got]
+    async with production_providers():
+        await grading.queue(f"hunt-{name}", wanted, experiment=EXPERIMENT)
+
+
 def main() -> None:
     p = argparse.ArgumentParser(prog="theoeval.never_find")
     sub = p.add_subparsers(dest="command", required=True)
@@ -38,6 +53,9 @@ def main() -> None:
     h.add_argument("--authorized-by", required=True)
     h.add_argument("--max-tokens", type=int, required=True)
     h.add_argument("--extra-usage-off-confirmed", required=True, type=date.fromisoformat, metavar="YYYY-MM-DD")
+    g = sub.add_parser("grade-hunt", help="prepare the run that grades the finds, blind; sends nothing")
+    g.add_argument("name")
+    g.add_argument("keys", nargs="+")
     a = p.parse_args()
     if a.command == "hunt":
         from theoeval.never_find import hunt
@@ -45,7 +63,9 @@ def main() -> None:
         hunt.confirm_no_extra_usage(a.extra_usage_off_confirmed)
         hunt.hunt(a.keys, a.authorized_by, a.max_tokens)
         return
-    if a.command == "library":
+    if a.command == "grade-hunt":
+        asyncio.run(_grade_hunt(a.name, a.keys))
+    elif a.command == "library":
         from theoeval.live import production_providers
         from theoeval.never_find import library
 

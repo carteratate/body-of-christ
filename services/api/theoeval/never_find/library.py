@@ -140,7 +140,7 @@ def vectors(model: str, home: Path | None = None) -> np.ndarray:
 
 def closest(matrix: np.ndarray, rows: np.ndarray, query: np.ndarray, k: int) -> list[tuple[int, float]]:
     """The ``k`` rows nearest the query among ``rows``, exactly, nearest first."""
-    scores = matrix[rows] @ (query / np.linalg.norm(query))
+    scores = (matrix @ (query / np.linalg.norm(query)).astype(matrix.dtype))[rows]  # picking rows first would copy the whole file
     top = np.argsort(-scores, kind="stable")[:k]
     return [(int(rows[i]), float(scores[i])) for i in top]
 

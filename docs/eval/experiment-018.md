@@ -1,6 +1,6 @@
 # Experiment 018: what do we never find?
 
-**Status, 28 Dec 2026: approved by Carter and being built. No results yet.** This page holds the whole plan, so no part of it is lost as pieces are added.
+**Status, 28 Dec 2026: approved by Carter. The Bible check is done; the library is being embedded; then the three-question trial.** This page holds the whole plan, so no part of it is lost as pieces are added.
 
 The study asks which great passages readers never see, in every collection, and **where each one dies**. The same work says whether a newer embedding model would find more.
 
@@ -21,6 +21,26 @@ Questions: `fresh-30`, over all nine collections. "What readers see" is Experime
 
 - **Bible check.** A new model is clearly worse if it puts fewer of the 85 expected passages in its best 50 for the question alone, with less than a 1 in 10 chance of luck (exact sign flip, each question once).
 - **Embedding models.** A new model earns a test on finished lists only if its best 10 per collection hold more exceptional passages than ours, with less than a 1 in 10 chance of luck, each question counted once.
+
+## Fixed before the trial
+
+- **Trial questions**, drawn at random (seed 18) from the 30: providence and whether God governs everything; mortal and venial sin; confessing the same sins again.
+- The hunter is Claude Opus 5.6 at high effort, like the judge, with seven tools and nothing else. A hunt stops for safety at 3 million tokens, counting text it reads again, or three hours. What it submits is saved as it goes.
+- Its tools read the saved copy of the library, as live on 28 Dec 2026. A document the site only shows in excerpts can be searched, but not paged through.
+
+## Results so far
+
+**The library copy:** 117,985 passages. Every one's text matches the fingerprint stored with our own vectors.
+
+**The Bible check** ($0.29): of 85 expected passages, how many come near the top of the whole Bible for the question alone.
+
+| | In the best 10 | In the best 50 (the rule) | In the best 100 |
+|---|---|---|---|
+| Ours (OpenAI) | 25 | 43 | 53 |
+| Cohere Embed 5 Pro | 23 | 45 | 54 |
+| Voyage 4 Large | 19 | 37 | 50 |
+
+Against ours, Cohere is better on 7 questions and worse on 4 (luck gives a gap this big 79% of the time); Voyage is better on 4 and worse on 9 (21%). Neither is clearly worse, so both go on.
 
 ## Limits
 
