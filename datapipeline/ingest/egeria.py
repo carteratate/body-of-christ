@@ -99,7 +99,7 @@ def sections(data: dict) -> list[Section]:
         if not services and text in JOURNEYS:
             if text != JOURNEYS[len(out)]:
                 raise ValueError(f"{WORK}: {text!r} where {JOURNEYS[len(out)]!r} is due")
-            opens(text, text, text, page)
+            opens(text, text.replace("Æ", "Ae").replace("æ", "ae"), text, page)     # labels carry no ligature
         elif text == SERVICES:
             if len(out) != len(JOURNEYS):
                 raise ValueError(f"{WORK}: {SERVICES} after {len(out)} titles, not {len(JOURNEYS)}")
