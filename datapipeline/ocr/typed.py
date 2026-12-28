@@ -21,6 +21,9 @@ The reader `lectionary` reads Lectionary Central's transcriptions (Gregory's Mor
 5.6a; `ocr/lectionary.py`), which carry no page markers: each paragraph's page comes from
 aligning its words with the scan's OCR, so the config's `leaf_pages` range must cover the
 files' text.
+
+The reader `ecw` reads Early Christian Writings' text of Connolly's Didascalia (5.6a;
+`ocr/ecw.py`), which gives the print's page numbers in brackets.
 """
 from __future__ import annotations
 
@@ -37,6 +40,7 @@ from ocr.words import english_words, fold
 
 PEARSE = "pearse"
 LECTIONARY = "lectionary"     # Lectionary Central (ocr/lectionary.py)
+ECW = "ecw"                   # Early Christian Writings (ocr/ecw.py)
 
 
 @dataclass(frozen=True)
@@ -259,6 +263,12 @@ def _in_marker(node) -> bool:
 def read_typed(source: TypedSource, sources: Path, config) -> list[TypedParagraph]:
     if source.reader == LECTIONARY:
         return read_lectionary_typed(source, sources, config)
+    if source.reader == ECW:
+        from ocr.ecw import read_ecw
+
+        return [TypedParagraph(text, source.volume, pages, italics=italics)
+                for rel in source.files
+                for text, pages, italics in read_ecw(sources / rel, int(config.pages[0]))]
     if source.reader != PEARSE:
         raise ValueError(f"no reader {source.reader!r}")
     out: list[TypedParagraph] = []
