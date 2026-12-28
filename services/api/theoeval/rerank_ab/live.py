@@ -67,11 +67,15 @@ def capture_of(f: Frozen, home: Path | None = None) -> Any:
     return runner.Retrieved.from_json(json.loads(found[0].read_text("utf-8"))["value"])
 
 
+def rerank_5_worst(query: str, documents: list[str]) -> Decimal:
+    return sum((Decimal(len(d.encode()) + len(query.encode()) + 100) for d in documents), Decimal(0)) * Decimal("0.05") / 1_000_000
+
+
 @contextlib.contextmanager
-def watched(seen: Seen, session: PaidSession | None) -> Iterator[None]:
-    """Note every provider call; with a ``session``, hold its worst case first and settle it after."""
+def watched(seen: Seen, session: PaidSession | None, cohere_worst: Callable[[str, list[str]], Decimal] | None = None) -> Iterator[None]:
+    """Note every provider call; with a ``session``, hold its worst case first and settle it after.
+    ``cohere_worst`` (question, documents) prices a reranker call; without it, Rerank 5 Pro's price by the token."""
     from app.rag.steps import arrange, rerank_cohere
-    from app.rag.steps.cost_tracker import _COHERE_PER_MTOK
     from app.rag.steps.llm_rerank import listwise
 
     one, pooled, ask = rerank_cohere._rerank_one_collection, listwise.rerank_pool, listwise.call_provider
@@ -98,8 +102,8 @@ def watched(seen: Seen, session: PaidSession | None) -> Iterator[None]:
         else:
             from app.rag.steps.rerank_docs import cohere_document
 
-            size = sum(len(cohere_document(c).encode()) + len(query.encode()) + 100 for c in candidates)
-            worst = Decimal(size) * TRIES * Decimal(str(_COHERE_PER_MTOK)) / 1_000_000
+            documents = [cohere_document(c) for c in candidates]
+            worst = (cohere_worst or rerank_5_worst)(query, documents) * TRIES
             got = await session.call("cohere", worst, tracker, run, lambda e: e.stage == "rerank_cohere" and e.scope == collection)
         row["ended"] = time.perf_counter()
         return got
