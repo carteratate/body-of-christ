@@ -788,5 +788,24 @@ DOCUMENTS["church-fathers/didascaliaaposto0000unse-didascalia-apostolorum"] = {
     "basis": f"Quasten, Patrología I (BAC), pp. 453-455; {PLAN}, Labels for works that stay "
              "(the Didache)"}
 
+# Basil's Ascetic Works (Clarke, 1925; the sweep, section 5).
+_ASCETIC = "church-fathers/spckbasil-"
+CLARKE_BASIL = "Clarke (1925), pp. 9-12"
+QUASTEN_ASCETIC = "Quasten, Patrología II (BAC 1978), pp. 232-234"
+for _slug in ("on-the-judgment-of-god", "concerning-faith", "the-morals", "the-longer-rules",
+              "the-shorter-rules"):
+    DOCUMENTS[_ASCETIC + _slug] = {
+        "certainty": "genuine", "basis": f"{QUASTEN_ASCETIC}; {CLARKE_BASIL}"}
+DOCUMENTS[_ASCETIC + "preliminary-sketch"] = {
+    "certainty": "disputed",
+    "attribution_note": "Its attribution to Basil is disputed: some modern scholars have rejected it, but "
+                        "this edition's translator, among others, holds it his.",
+    "basis": f"{CLARKE_BASIL} (against Morison and Batiffol); {QUASTEN_ASCETIC} (Gribomont)"}
+DOCUMENTS[_ASCETIC + "ascetic-discourses"] = {
+    "certainty": "pseudonymous",
+    "attribution_note": "Handed down among Basil's ascetic works, but scholars now generally hold that "
+                        "others wrote them.",
+    "basis": f"{CLARKE_BASIL}; {QUASTEN_ASCETIC} (Gribomont)"}
+
 # Fields the registry's `attribution` object takes from DOCUMENTS; the rest are facts.
 ATTRIBUTION_KEYS = ("credited_as", "certainty", "clavis", "basis")

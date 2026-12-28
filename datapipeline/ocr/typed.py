@@ -24,6 +24,10 @@ files' text.
 
 The reader `ecw` reads Early Christian Writings' text of Connolly's Didascalia (5.6a;
 `ocr/ecw.py`), which gives the print's page numbers in brackets.
+
+The reader `collated` reads a text made by collating two scans' OCR of one printing (Basil's
+*Ascetic Works*, 5.6a): paragraphs with blank lines between them, and "[[14]]" where page 14
+opens.
 """
 from __future__ import annotations
 
@@ -41,6 +45,7 @@ from ocr.words import english_words, fold
 PEARSE = "pearse"
 LECTIONARY = "lectionary"     # Lectionary Central (ocr/lectionary.py)
 ECW = "ecw"                   # Early Christian Writings (ocr/ecw.py)
+COLLATED = "collated"       # two scans of one printing, collated
 
 
 @dataclass(frozen=True)
@@ -270,6 +275,9 @@ def read_typed(source: TypedSource, sources: Path, config) -> list[TypedParagrap
                 for rel in source.files
                 for text, pages, italics in read_ecw(
                     sources / rel, int(config.pages[0]), source.unmarked)]
+    if source.reader == COLLATED:
+        return [para for rel in source.files
+                for para in read_collated(sources / rel, source.volume)]
     if source.reader != PEARSE:
         raise ValueError(f"no reader {source.reader!r}")
     out: list[TypedParagraph] = []
@@ -292,6 +300,29 @@ def read_typed(source: TypedSource, sources: Path, config) -> list[TypedParagrap
             if len(para.pages) > 1:
                 break
         out[at - 1].pages.append(page)
+    return out
+
+
+_TURN = re.compile(r"\[\[(\d+)\]\]\s?")
+
+
+def read_collated(path: Path, volume: int = 1) -> list[TypedParagraph]:
+    """The file's paragraphs, each with the printed pages it runs over. A page number out of
+    order stops the read."""
+    out, page = [], None
+    for block in re.split(r"\n\s*\n", path.read_text(encoding="utf-8").strip()):
+        pages: list[str] = []
+        turns = list(_TURN.finditer(block))
+        if page is None and not (turns and turns[0].start() == 0):
+            raise ValueError(f"{path.name}: the text opens on no page")
+        if not (turns and turns[0].start() == 0):
+            pages.append(page)
+        for turn in turns:
+            if page is not None and int(turn[1]) <= int(page):
+                raise ValueError(f"{path.name}: page {turn[1]} after page {page}")
+            page = turn[1]
+            pages.append(page)
+        out.append(TypedParagraph(" ".join(_TURN.sub("", block).split()), volume, pages))
     return out
 
 

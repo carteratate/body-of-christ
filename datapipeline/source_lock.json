@@ -12944,5 +12944,38 @@
   "hashed_on": "2026-12-27",
   "role": "vendored-unregistered",
   "note": "Early Christian Writings' transcription of Connolly's Didascalia Apostolorum (1929), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/SPCKBasil/SPCKBasil_djvu.xml",
+  "sha256": "8c361b1f33ac924e3f2c876c2fdac3a36bd993c160d5f53bd2783ced34dd4ffa",
+  "bytes": 12370070,
+  "url": "https://archive.org/download/SPCKBasil/SPCKBasil_djvu.xml",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Clarke's Ascetic Works of Saint Basil, 1925): the OCR the collated text is checked against (1.2f)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/asceticworksofsa0000basi/asceticworksofsa0000basi_djvu.xml",
+  "sha256": "2ad6b95d958763b6be8a92004927607dc05ae3b7ac7a0d5fc045262b039dcfa9",
+  "bytes": 12030021,
+  "url": "https://archive.org/download/asceticworksofsa0000basi/asceticworksofsa0000basi_djvu.xml",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan of the same printing: the second OCR of the collation"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/collated-basil-ascetic/text.txt",
+  "sha256": "834ffccb491d9bc651543135968a0aa9f4cc9e3a30f7667ce3137fab2f396524",
+  "bytes": 570909,
+  "url": "https://archive.org/details/SPCKBasil",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "the text of Clarke's Ascetic Works of Saint Basil (1925) collated from the two scans' OCR, The Morals typed from the page images (ocr/typed.py, reader `collated`)"
  }
 ]

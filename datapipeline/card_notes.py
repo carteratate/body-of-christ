@@ -424,6 +424,13 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     **_fact_as_is("card", "authorship",
         "Written in the name of the twelve apostles by an unknown bishop, probably in northern "
         "Syria, and known whole only in Syriac; the Greek is lost but for a fragment."),
+    # 5.6a: Basil's Ascetic Works (Clarke, 1925).
+    **_fact_as_is("card", "authorship",
+        "Its attribution to Basil is disputed: some modern scholars have rejected it, but "
+        "this edition's translator, among others, holds it his."),
+    **_fact_as_is("card", "authorship",
+        "Handed down among Basil's ascetic works, but scholars now generally hold that "
+        "others wrote them."),
     # 5.6a: Boethius's De fide catholica. The header names Boethius.
     "Its attribution to Boethius is disputed: the best manuscripts give it no title or "
     "author, though they hold it among his theological works.": (caution(

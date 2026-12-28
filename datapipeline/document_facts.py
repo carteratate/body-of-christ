@@ -429,6 +429,13 @@ FATHERS_DATES = {
     # 3rd century.
     _CF + "didascaliaaposto0000unse-didascalia-apostolorum": (
         None, "early 3rd century", "I (Spanish), Didascalia, p. 453"),
+    # 5.6a: Basil's Ascetic Works (Clarke, 1925). The Morals, with the two discourses that open
+    # them, from his years in Pontus; the Rules grew from his first answers to the monks.
+    **{_CF + f"spckbasil-{k}": (363, "c. 363", "Clarke (1925), pp. 14-16; II (Spanish), Basil, "
+                                                  "p. 233")
+       for k in ("on-the-judgment-of-god", "concerning-faith", "the-morals")},
+    **{_CF + f"spckbasil-{k}": (358, "c. 358 to 378", "II (Spanish), Basil, pp. 233-234")
+       for k in ("the-longer-rules", "the-shorter-rules")},
     # 5.6a: Possidius's Life of St. Augustine (Weiskotten, 1919).
     _CF + "sanctiaugustiniv00poss-life-of-augustine": (
         431, "431 to 439", "III (Spanish), Augustine, p. 409"),
@@ -538,6 +545,10 @@ FATHERS_GENRES = {
     _CF + "lausiachistoryof00palluoft-the-lausiac-history": "other",   # 5.6a
     _CF + "sanctiaugustiniv00poss-life-of-augustine": "other",
     _CF + "stambroseonmyste00ambr-on-the-sacraments": "sermon",
+    **{_CF + f"spckbasil-{k}": v for k, v in (   # 5.6a
+        ("preliminary-sketch", "treatise"), ("ascetic-discourses", "sermon"),
+        ("on-the-judgment-of-god", "treatise"), ("concerning-faith", "treatise"),
+        ("the-morals", "rule"), ("the-longer-rules", "rule"), ("the-shorter-rules", "rule"))},
     _CF + "didascaliaaposto0000unse-didascalia-apostolorum": "manual",
     _CF + "moralsonbookofj01greg-morals-on-the-book-of-job": "commentary",   # 5.6a
     _CF + "commentaryluke01cyriuoft-commentary-on-luke": "commentary",   # 5.6a
