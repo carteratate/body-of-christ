@@ -1220,5 +1220,113 @@
   "find": "Thou art my son: this day",
   "replace": "Thou art my son: I this day",
   "why": "a word the transcription lost; the print has it (p. 93)"
+ },
+ {
+  "passage": "0034",
+  "find": "forgiven,'",
+  "replace": "forgiven',",
+  "why": "the stop stands outside the quotation mark in the print"
+ },
+ {
+  "passage": "0038",
+  "find": "Lord,'",
+  "replace": "Lord',",
+  "why": "the stop stands outside the quotation mark in the print"
+ },
+ {
+  "passage": "0059",
+  "find": "hand;'",
+  "replace": "hand';",
+  "why": "the stop stands outside the quotation mark in the print"
+ },
+ {
+  "passage": "0088",
+  "find": "she:'",
+  "replace": "she':",
+  "why": "the stop stands outside the quotation mark in the print"
+ },
+ {
+  "passage": "0096",
+  "find": "altar.'",
+  "replace": "altar'.",
+  "why": "the stop stands outside the quotation mark in the print"
+ },
+ {
+  "passage": "0098",
+  "find": "know;'",
+  "replace": "know';",
+  "why": "the stop stands outside the quotation mark in the print"
+ },
+ {
+  "passage": "0101",
+  "find": "man:'",
+  "replace": "man':",
+  "why": "the stop stands outside the quotation mark in the print"
+ },
+ {
+  "passage": "0123",
+  "find": "lead you.'",
+  "replace": "lead you'.",
+  "why": "the stop stands outside the quotation mark in the print"
+ },
+ {
+  "passage": "0149",
+  "find": "'cords.'",
+  "replace": "'cords'.",
+  "why": "the stop stands outside the quotation mark in the print"
+ },
+ {
+  "passage": "0149",
+  "find": "'bonds;'",
+  "replace": "'bonds';",
+  "why": "the stop stands outside the quotation mark in the print"
+ },
+ {
+  "passage": "0068",
+  "find": "fellow?'",
+  "replace": "fellow?',",
+  "why": "the print's comma"
+ },
+ {
+  "passage": "0008",
+  "find": "My Son, keep",
+  "replace": "My son, keep",
+  "why": "the print's capital or small letter, both scans"
+ },
+ {
+  "passage": "0046",
+  "find": "god to pharaoh",
+  "replace": "god to Pharaoh",
+  "why": "the print's capital or small letter, both scans"
+ },
+ {
+  "passage": "0040",
+  "find": ", and first fruits, and ",
+  "replace": ", and firstfruits, and ",
+  "why": "one word in the print"
+ },
+ {
+  "passage": "0043",
+  "find": "s and first fruits to Ch",
+  "replace": "s and firstfruits to Ch",
+  "why": "one word in the print"
+ },
+ {
+  "passage": "0043",
+  "find": " were first fruits and t",
+  "replace": " were firstfruits and t",
+  "why": "one word in the print"
+ },
+ {
+  "passage": "0098",
+  "find": ", the first fruits and o",
+  "replace": ", the firstfruits and o",
+  "why": "one word in the print"
+ },
+ {
+  "passage": "0133",
+  "find": "that is, with fire the Lord",
+  "replace": "that is, With fire the Lord",
+  "why": "the capital the print has (p. 197)"
  }
 ]

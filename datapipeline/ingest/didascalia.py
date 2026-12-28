@@ -60,6 +60,7 @@ def clean(text: str) -> str:
     text = re.sub(r"[{}*]", "", text.translate(str.maketrans("“”‘’", "\"\"''")))
     text = re.sub(r"\s*-{2,}\s*|\s*—\s*", "—", text)
     text = re.sub(r"\s+([,;:?!)]|\.(?! ?\.))", r"\1", text)
+    text = re.sub(r"\[\s*([ivx]+\.)\s*(\d+)\s*\]", r"[\1 \2]", text)      # Funk's numbers
     text = re.sub(r"(?<=[:,] ')\s+(?=\w)", "", text)
     return re.sub(r" {2,}", " ", text).strip()
 
