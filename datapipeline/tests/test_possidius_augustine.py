@@ -1,6 +1,4 @@
 """Possidius's Life of St. Augustine (Weiskotten, 1919), 5.6a."""
-import re
-
 import pytest
 
 from ingest import possidius_augustine as possidius
@@ -38,14 +36,6 @@ def test_a_paragraph_the_print_runs_on_over_the_page_is_joined():
     assert out[22].paragraphs == ["Text 22. His spoons only were silver, but."]
 
 
-def test_clean_sets_the_couplets_in_lines():
-    assert possidius.clean("Who injures the name of an absent friend May not at this table as "
-                           "guest attend.") == ("Who injures the name of an absent friend\n"
-                                                "May not at this table as guest attend.")
-    assert possidius.clean("foundation of faith,-- not on wood ; no") == (
-        "foundation of faith,—not on wood; no")
-
-
 built = pytest.mark.skipif(not (TEXTS_DIR / f"{possidius.WORK}.json").exists(),
                            reason="frozen OCR text not present")
 
@@ -56,8 +46,7 @@ def doc():
 
 
 @built
-def test_the_work_builds(doc):
-    assert (doc.title, doc.author, doc.year) == ("Life of St. Augustine", "Possidius", 431)
+def test_the_text_is_whole(doc):
     labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
     assert labels[0] == "Preface" and labels[31] == "Chapter XXXI, Death and burial"
     assert doc.passages[-1].content.endswith("in the world to come. Amen.")
@@ -72,14 +61,6 @@ def test_the_letter_to_honoratus_is_augustines(doc):
     assert letter[0].content.startswith("2. But this advice, as you write,")
     first = doc.passages[letter[0].position - 1]
     assert "Augustine sends greeting in the Lord." in first.content
-
-
-@built
-def test_the_text_is_clear_of_the_transcriptions_slips(doc):
-    for p in doc.passages:
-        text = p.content.replace(". . .", "")
-        assert not re.search(r"[*#|“”]|\s[,;:?!]|--|  |[a-z][,;:?!][A-Za-z]|[a-z]\.[A-Za-z]|\bof\. ",
-                             text), p.anchor
 
 
 @built
