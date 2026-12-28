@@ -10,7 +10,6 @@ import health
 from checks import content, report, structure, unit_coverage
 from checks.coverage import match_key, split_sentences
 from checks.source_text import SourceUnit, usfm_units
-from checks import sequence as seq
 from model import Document, Passage, Work
 from release import outline
 
@@ -45,14 +44,26 @@ def test_r9_trailing_heading():
     [v] = [v for v in health.check_documents("encyclicals", [bad])
            if v.rule == "R9_trailing_heading"]
     assert v.severity == "block"       # since 1.3a
-    # A last line with final punctuation, a passage with one line, the last passage, and
-    # a collection outside the papal three are silent.
+    address = "TO THE PATRIARCHS, PRIMATES, ARCHBISHOPS, BISHOPS, AND OTHER ORDINARIES.\n\n"
+    # Spes Non Confundit's intitulation, then its address and blessing in capitals.
+    preamble = ("FRANCIS BISHOP OF ROME SERVANT OF THE SERVANTS OF GOD\n\n"
+                "TO ALL WHO READ THIS LETTER MAY HOPE FILL YOUR HEARTS")
+    # A last line with final punctuation, a passage with one line, the last passage, a
+    # collection outside the papal three, a salutation after an address, and a preamble
+    # ending in its address are silent.
     for good in (_doc(_p(PROSE + "\n\nAnd so it ends.", anchor="a"), _p(anchor="b")),
                  _doc(_p("Dark Clouds Over a Closed World", anchor="a"), _p(anchor="b")),
                  _doc(_p(anchor="a"), _p(PROSE + "\n\nDark Clouds", anchor="b")),
                  _doc(_p(PROSE + "\n\nDark Clouds", anchor="a"), _p(anchor="b"),
-                      collection="summa")):
+                      collection="summa"),
+                 _doc(_p(address + "Venerable Brethren, Health and The Apostolic Benediction"),
+                      _p(anchor="b")),
+                 _doc(_p(preamble, anchor="x/preamble"), _p(anchor="b"))):
         assert "R9_trailing_heading" not in _rules(good)
+    # The two exceptions are for a salutation and for a preamble only.
+    for bad in (_doc(_p(address + "The Duties of Bishops"), _p(anchor="b")),
+                _doc(_p(preamble, anchor="x/1"), _p(anchor="b"))):
+        assert "R9_trailing_heading" in _rules(bad)
 
 
 def test_r10_site_boilerplate_blocks():
@@ -456,9 +467,18 @@ def test_unique_reference():
     pieces = _doc(_p(anchor="a", reference="T, Chapter I (part 1 of 2)"),
                   _p(anchor="a/from-p3", reference="T, Chapter I (part 2 of 2)"))
     assert content.unique_references("medieval", [pieces]) == {}
-    # The Summa and the Catechism join once 1.7 and 1.6 cite their pieces.
-    assert not any(k.startswith("labels.unique_reference")
-                   for k in content.run("catechism", [twice], works=[]))
+    def failing(source_key, *references):
+        passages = ([_p(anchor=f"a{i}", reference=r) for i, r in enumerate(references)]
+                    or twice.passages)
+        document = _doc(*passages, metadata={"source_key": source_key})
+        return [k for k in content.run("catechism", [document], works=[])
+                if k.startswith("labels.unique_reference")]
+    assert failing("catechism") and failing("catechism/compendium")
+    # The Roman Catechism is excused its two known shared references, as often as they occur.
+    roman = "catechism/roman-catechism"
+    scripture = "Roman Catechism, Sacraments, The Eucharist, Proof from Scripture"
+    assert failing(roman) and not failing(roman, *[scripture] * 3)
+    assert failing(roman, *[scripture] * 4)
 
 
 def test_reference_author_consistent():
@@ -519,18 +539,6 @@ USFM = (r"\id PSA" "\n" r"\c 3" "\n" r"\d A Psalm by David, when he fled from hi
         r"\v 2 Many are those who rise up against me." "\n")
 
 
-def test_usfm_psalm_title_is_body_and_not_a_verse(tmp_path, monkeypatch):
-    path = tmp_path / "20-PSA.usfm"
-    path.write_text(USFM)
-    units = usfm_units(str(path))
-    assert ("PSA/3/d", "body") in [(u.unit_id, u.region) for u in units]
-    # The verse check reads only numbered units: the title neither raises nor is "missing"
-    # (no documents are placed here, so both verses are).
-    monkeypatch.setattr(seq, "documents_by_file", lambda c, docs, files, *a: {f: [] for f in files})
-    result = seq.bible_verses([], units)
-    assert result.missing == ["PSA/3/1", "PSA/3/2"] and not result.out_of_range
-
-
 def test_bible_superscriptions(tmp_path):
     path = tmp_path / "20-PSA.usfm"
     path.write_text(USFM)
@@ -543,7 +551,6 @@ def test_bible_superscriptions(tmp_path):
     held = _doc(_p("A Psalm by David, when he fled from his son. " + verses, anchor="psalms/3/1",
                    chapter_key="psalms/3"), title="Psalms", collection="bible")
     assert unit_coverage.bible_superscriptions([held], units) == {}
-
 
 
 PSALM_119 = (r"\id PSA" "\n" r"\c 119" "\n" r"\d ALEPH" "\n" r"\q1" "\n"
@@ -570,16 +577,6 @@ def test_bible_superscriptions_later_letters_head_their_verse(tmp_path):
                       "{{v:2}} How can a young man keep his way pure?")
     assert unit_coverage.bible_superscriptions([elsewhere], units) == {
         "coverage.bible.superscriptions": ["PSA/119"]}
-
-
-def test_bible_verses_skip_a_prologue(monkeypatch):
-    units = [SourceUnit("46-SIR.usfm", "SIR/1/1", "All wisdom comes from the Lord.", "body")]
-    doc = _doc(_p("Whereas many things.", anchor="sirach/prologue", reference="Sirach, Prologue"),
-               _p("All wisdom comes from the Lord.", anchor="sirach/1/1", reference="Sirach 1"),
-               title="Sirach", collection="bible")
-    monkeypatch.setattr(seq, "documents_by_file", lambda c, docs, files, *a: {f: [doc] for f in files})
-    result = seq.bible_verses([doc], units)
-    assert not result.missing and not result.out_of_range
 
 
 def test_ccc_1471_definition_by_hash(monkeypatch):
@@ -692,20 +689,3 @@ def test_failing_checks_include_review_failures():
     result.review["structure.summa.one-disputation-per-article:summa"].append("SS_Q66_A5")
     assert report.grown_defects(report.failing_checks(result), known) == {
         "structure.summa.one-disputation-per-article:summa": ["SS_Q66_A5"]}
-
-
-def test_r9_allows_a_salutation_after_an_address():
-    text = ("TO THE PATRIARCHS, PRIMATES, ARCHBISHOPS, BISHOPS, AND OTHER ORDINARIES.\n\n"
-            "Venerable Brethren, Health and The Apostolic Benediction")
-    assert "R9_trailing_heading" not in _rules(_doc(_p(text), _p(anchor="b")))
-    heading = text.replace("Venerable Brethren, Health and The Apostolic Benediction",
-                           "The Duties of Bishops")
-    assert "R9_trailing_heading" in _rules(_doc(_p(heading), _p(anchor="b")))
-
-
-def test_r9_allows_a_preamble_ending_in_its_address():
-    # Spes Non Confundit's intitulation, then its address and blessing in capitals.
-    text = ("FRANCIS BISHOP OF ROME SERVANT OF THE SERVANTS OF GOD\n\n"
-            "TO ALL WHO READ THIS LETTER MAY HOPE FILL YOUR HEARTS")
-    assert "R9_trailing_heading" not in _rules(_doc(_p(text, anchor="x/preamble"), _p(anchor="b")))
-    assert "R9_trailing_heading" in _rules(_doc(_p(text, anchor="x/1"), _p(anchor="b")))

@@ -1,38 +1,9 @@
 """Diff Qdrant chunk payloads against Postgres, the source of truth.
 
-The two stores can drift because they are written by SEPARATE pipeline targets:
-`reader_writer` writes Postgres (`--target reader`) and `search_writer` writes
-Qdrant (`--target search`). Running one without the other, or changing an ingest
-adapter between the two runs, leaves the vector store serving text that no longer
-matches the row the reader and search-history restore from.
-
-That is not hypothetical — it is the live state as of 2026-08-19:
-
-  summa                  26,750 pts, 26,599 content drift (99.4%; a further 21 rows
-                         hold content='' in Postgres and are never written).
-                         `ingest/summa.py` used to
-                         emit "Objection 1 It would seem..." with the dialectical
-                         marker inline; commit 16f6d27 moved the marker into
-                         `unit_label` and stripped it from `content`. Postgres was
-                         rewritten 38 minutes later; Qdrant never was.
-  apostolic-exhortations  2,922 pts vs 3,024 rows — 102 absent, plus 79 drifts of
-                         which 78 are stale chunks from an older chunking (a footnote
-                         fragment "2 Cor. 11:28." where Postgres now holds prose).
-                         Those 78 were EMBEDDED from the footnote, so only a re-embed
-                         fixes them — see the content hazard in the CLI's docstring.
-  councils                2,173 pts, 15 drifts, all trailing-boilerplate strips
-                         (" Want to be automatically notified of new documents? …").
-                         Same passage, valid vector — safely fixed by a payload sync.
-  encyclicals             5,941 pts vs 6,110 rows — 169 absent, 2 trailer strips.
-  papal-documents           476 pts vs   485 rows —   9 absent, 2 trailer strips.
-
-Classifying all 26,697 content drifts (2026-08-19): 26,581 summa prefix strips,
-20 trailer strips, 10 summa edits — all the same passage, safely synced — and 86
-where Qdrant holds UNRELATED text (apostolic-exhortations 78, summa 8) whose vectors
-need re-embedding rather than a payload write.
-
-`unit_label` and `chapter_key` are absent from ALL 53,747 points because
-`writers/search_writer.build_point` never wrote them.
+The two stores are written separately, so an ingest change or an interrupted run can leave
+the vector store serving text that no longer matches the row the reader and
+search-history restore from. The drift of August 2026 that this was written for, and its
+repair, are in docs/archive/2026-08-20-retrieval-integrity-work.md.
 
 This module is pure: it computes what WOULD change. `scripts/reconcile_qdrant_payloads.py`
 does the I/O and the optional write. Splitting them is what makes the decision
@@ -43,12 +14,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 # Payload fields this module reconciles. `content` is what search reranks and
-# displays. `chapter_key` is read by retrieve_vector but normally supplied by
-# fetch_positions' Postgres backfill, so writing it here is insurance for the
-# degraded path rather than a fix for the healthy one. `unit_label` is read by
-# nothing in services/api today — it is inert until the step-3 plumbing through
-# ChunkCandidate, retrieve_fts and the rerank cards lands. build_point emitted
-# neither.
+# displays. `chapter_key` and `unit_label` are read by retrieve_vector but normally
+# supplied by fetch_positions' Postgres backfill, so the payload's copies serve the
+# degraded path, where the backfill is skipped.
 #
 # `position` is deliberately NOT here. `fetch_positions` treats `position is None`
 # as its signal to query Postgres, and that query is also what detects orphaned
@@ -182,10 +150,8 @@ def build_report(
     POINT ID, an unvectorised row needs an embed run, and silently doing either from
     a payload-reconcile tool would hide a broken ingest rather than surface it.
 
-    ⚠️  Do NOT use collection publication's `--reset-search-index` to clear orphans —
-    it deletes EVERY point in the collection, which for summa means all 26,750 vectors
-    and a full re-embed. The repo has no per-id delete path; orphan ids are reported
-    here so they can be removed deliberately.
+    The repo has no per-id delete path; orphan ids are reported here so they can be
+    removed deliberately.
     """
     report = ReconcileReport(
         collection=collection,

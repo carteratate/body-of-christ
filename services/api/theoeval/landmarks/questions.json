@@ -1,0 +1,1014 @@
+[
+ {
+  "question": "Do I have to forgive someone who isn't sorry?",
+  "expected": [
+   {
+    "wanted": "Matthew 18:21-35",
+    "why": "the unforgiving servant",
+    "passages": [
+     {
+      "id": "05d02c25-b264-5c36-8c47-77b9011d30ce",
+      "reference": "Matthew 18:21–35"
+     }
+    ]
+   },
+   {
+    "wanted": "Luke 23:34",
+    "why": "\"Father, forgive them\"",
+    "passages": [
+     {
+      "id": "1f39f3f6-1fa4-567b-b262-fba7d01c3137",
+      "reference": "Luke 23:26–49"
+     }
+    ]
+   },
+   {
+    "wanted": "Matthew 6:14-15",
+    "why": "if you do not forgive others",
+    "passages": [
+     {
+      "id": "5dbb9e91-45f5-518f-a2b9-b5e1333f9ffa",
+      "reference": "Matthew 6:5–15"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Will God take me back after years away from the Church?",
+  "expected": [
+   {
+    "wanted": "Luke 15:11-32",
+    "why": "the prodigal son",
+    "passages": [
+     {
+      "id": "05e96674-cedb-5663-b026-2194f0d0c07b",
+      "reference": "Luke 15:11–32"
+     }
+    ]
+   },
+   {
+    "wanted": "Luke 15:4-7",
+    "why": "the lost sheep",
+    "passages": [
+     {
+      "id": "0fbc3ef8-d19e-5591-9ba7-3fe816e9de6c",
+      "reference": "Luke 15:1–7"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Why does God let good people suffer?",
+  "expected": [
+   {
+    "wanted": "Job 1:6-22",
+    "why": "Job loses everything",
+    "passages": [
+     {
+      "id": "0fe6e388-9ae4-524b-8e16-e24845c0b0e1",
+      "reference": "Job 1:6–12"
+     },
+     {
+      "id": "baf7c98a-224c-5380-a664-f926bf9a7702",
+      "reference": "Job 1:13–22"
+     }
+    ]
+   },
+   {
+    "wanted": "Job 38:1-7",
+    "why": "God answers from the whirlwind",
+    "passages": [
+     {
+      "id": "6be23be1-0235-50e6-b797-2a054c679b5f",
+      "reference": "Job 38:1–28"
+     }
+    ]
+   },
+   {
+    "wanted": "John 9:1-3",
+    "why": "the man born blind",
+    "passages": [
+     {
+      "id": "768e9fd9-f6ac-5dad-8c2a-b066767fd8b7",
+      "reference": "John 9:1–12"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Why does God seem silent when I pray?",
+  "expected": [
+   {
+    "wanted": "1 Kings 19:11-13",
+    "why": "Elijah and the still small voice",
+    "passages": [
+     {
+      "id": "bce69b57-5975-501b-b1f1-3f28c747fd27",
+      "reference": "1 Kings 19:9–18"
+     }
+    ]
+   },
+   {
+    "wanted": "Psalms 22:1-2",
+    "why": "\"My God, my God, why have you forsaken me\"",
+    "passages": [
+     {
+      "id": "1970f570-0098-5fa1-b812-9e3d6c035653",
+      "reference": "Psalms 22:1–31"
+     }
+    ]
+   },
+   {
+    "wanted": "Luke 18:1-8",
+    "why": "the persistent widow",
+    "passages": [
+     {
+      "id": "f785c8f1-b57c-5591-8d3a-03beb1b27189",
+      "reference": "Luke 18:1–8"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Do I really have to help strangers and people I dislike?",
+  "expected": [
+   {
+    "wanted": "Luke 10:25-37",
+    "why": "the Good Samaritan",
+    "passages": [
+     {
+      "id": "bf494b21-aa5e-5940-96fd-2e206bd1ff0c",
+      "reference": "Luke 10:25–37"
+     }
+    ]
+   },
+   {
+    "wanted": "Matthew 5:43-48",
+    "why": "love your enemies",
+    "passages": [
+     {
+      "id": "79c56a33-7dd6-5337-8d8a-8183ac7574f0",
+      "reference": "Matthew 5:38–48"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Is it a sin to have doubts about the faith?",
+  "expected": [
+   {
+    "wanted": "John 20:24-29",
+    "why": "doubting Thomas",
+    "passages": [
+     {
+      "id": "fdb2c628-7a84-599e-80a1-63f1424c4304",
+      "reference": "John 20:24–29"
+     }
+    ]
+   },
+   {
+    "wanted": "Mark 9:23-24",
+    "why": "\"help my unbelief\"",
+    "passages": [
+     {
+      "id": "350a16e1-806d-5dee-b89a-8492f155fbec",
+      "reference": "Mark 9:14–29"
+     }
+    ]
+   },
+   {
+    "wanted": "Matthew 14:28-31",
+    "why": "Peter sinks",
+    "passages": [
+     {
+      "id": "bf3dd7a3-dda0-5117-9ea4-240869ac49cd",
+      "reference": "Matthew 14:22–33"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Is it wrong not to use the gifts God gave me?",
+  "expected": [
+   {
+    "wanted": "Matthew 25:14-30",
+    "why": "the talents",
+    "passages": [
+     {
+      "id": "3482f874-69c3-59cb-b427-443f1ae9127f",
+      "reference": "Matthew 25:14–30"
+     }
+    ]
+   },
+   {
+    "wanted": "1 Peter 4:10-11",
+    "why": "use your gifts to serve",
+    "passages": [
+     {
+      "id": "41919e68-c45c-53b9-ad11-b1fa50ffc6a0",
+      "reference": "1 Peter 4:1–11"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Does God care more about what I do or what is in my heart?",
+  "expected": [
+   {
+    "wanted": "Luke 18:9-14",
+    "why": "the Pharisee and the tax collector",
+    "passages": [
+     {
+      "id": "c13b8ced-0036-5b2e-b9a9-2b6031bc477f",
+      "reference": "Luke 18:9–14"
+     }
+    ]
+   },
+   {
+    "wanted": "1 Samuel 16:7",
+    "why": "the Lord looks on the heart",
+    "passages": [
+     {
+      "id": "10330bfe-5c4f-5d6c-af6c-dd121a38f3c4",
+      "reference": "1 Samuel 16:1–13"
+     }
+    ]
+   },
+   {
+    "wanted": "Mark 12:41-44",
+    "why": "the widow's mite",
+    "passages": [
+     {
+      "id": "f2dbc470-2c89-5959-b88c-39ddceedd293",
+      "reference": "Mark 12:41–44"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "How do I stop worrying about everything?",
+  "expected": [
+   {
+    "wanted": "Matthew 6:25-34",
+    "why": "the lilies of the field",
+    "passages": [
+     {
+      "id": "ac5e4e2d-4303-5eb3-8653-9e775c905fe3",
+      "reference": "Matthew 6:25–34"
+     }
+    ]
+   },
+   {
+    "wanted": "Philippians 4:6-7",
+    "why": "do not be anxious",
+    "passages": [
+     {
+      "id": "7de85d5a-bb0d-5188-b7a7-281ae495a525",
+      "reference": "Philippians 4:1–9"
+     }
+    ]
+   },
+   {
+    "wanted": "Luke 10:38-42",
+    "why": "Martha and Mary",
+    "passages": [
+     {
+      "id": "183815dc-2f5a-5d81-bd50-fc455a645c9d",
+      "reference": "Luke 10:38–42"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Is it ever too late to turn to God?",
+  "expected": [
+   {
+    "wanted": "Luke 23:39-43",
+    "why": "the good thief",
+    "passages": [
+     {
+      "id": "1f39f3f6-1fa4-567b-b262-fba7d01c3137",
+      "reference": "Luke 23:26–49"
+     }
+    ]
+   },
+   {
+    "wanted": "Matthew 20:1-16",
+    "why": "the workers in the vineyard",
+    "passages": [
+     {
+      "id": "c65b351f-0d8f-5cbd-b7e3-8ce355142e5a",
+      "reference": "Matthew 20:1–16"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Why do Catholics ask Mary to pray for them?",
+  "expected": [
+   {
+    "wanted": "John 2:1-11",
+    "why": "the wedding at Cana",
+    "passages": [
+     {
+      "id": "5b46bc77-e6c0-5167-ba51-5f2f74fdb18a",
+      "reference": "John 2:1–11"
+     }
+    ]
+   },
+   {
+    "wanted": "John 19:26-27",
+    "why": "\"Behold, your mother\"",
+    "passages": [
+     {
+      "id": "92914be7-a87d-5483-921a-d8776216b0a8",
+      "reference": "John 19:16–27"
+     }
+    ]
+   },
+   {
+    "wanted": "Luke 1:46-49",
+    "why": "all generations will call me blessed",
+    "passages": [
+     {
+      "id": "f6186045-8d74-58ac-9b66-0e7ea29ab355",
+      "reference": "Luke 1:46–56"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Why do Catholics believe the Eucharist is really the body of Christ?",
+  "expected": [
+   {
+    "wanted": "John 6:51-58",
+    "why": "the bread of life",
+    "passages": [
+     {
+      "id": "735313f7-5fa6-5db3-bce7-538354e65d15",
+      "reference": "John 6:51–58"
+     }
+    ]
+   },
+   {
+    "wanted": "1 Corinthians 11:23-29",
+    "why": "\"This is my body\"",
+    "passages": [
+     {
+      "id": "b414acdc-2f9d-51cb-b876-711cf27abcdd",
+      "reference": "1 Corinthians 11:17–34"
+     }
+    ]
+   },
+   {
+    "wanted": "Luke 24:30-31",
+    "why": "known in the breaking of the bread",
+    "passages": [
+     {
+      "id": "a5c298d4-3c9e-5462-8207-6a9a31257206",
+      "reference": "Luke 24:13–35"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Why does the Church baptize babies who cannot believe yet?",
+  "expected": [
+   {
+    "wanted": "Mark 10:13-16",
+    "why": "let the children come",
+    "passages": [
+     {
+      "id": "3c6bfe8b-ee96-59ab-8cef-6705874cda04",
+      "reference": "Mark 10:13–16"
+     }
+    ]
+   },
+   {
+    "wanted": "Acts 16:31-33",
+    "why": "the jailer's whole household",
+    "passages": [
+     {
+      "id": "5b3f3a82-816f-56bf-97f3-9259ddb370c1",
+      "reference": "Acts 16:25–34"
+     }
+    ]
+   },
+   {
+    "wanted": "John 3:3-5",
+    "why": "born of water and the Spirit",
+    "passages": [
+     {
+      "id": "2bcf1f7a-338a-5a24-9776-24772e149a75",
+      "reference": "John 3:1–21"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Why confess to a priest instead of straight to God?",
+  "expected": [
+   {
+    "wanted": "John 20:21-23",
+    "why": "\"whose sins you forgive\"",
+    "passages": [
+     {
+      "id": "a1fd76de-c6e1-5ae0-a171-c38cc9156e07",
+      "reference": "John 20:19–23"
+     }
+    ]
+   },
+   {
+    "wanted": "James 5:16",
+    "why": "confess your sins to one another",
+    "passages": [
+     {
+      "id": "8dabe557-f243-5db8-9523-44cb9942c60c",
+      "reference": "James 5:13–18"
+     }
+    ]
+   },
+   {
+    "wanted": "2 Corinthians 5:18-20",
+    "why": "the ministry of reconciliation",
+    "passages": [
+     {
+      "id": "a3759c53-081e-59ef-b6c0-96174ba689b5",
+      "reference": "2 Corinthians 5:11–21"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Why are most Catholic priests not allowed to marry?",
+  "expected": [
+   {
+    "wanted": "Matthew 19:11-12",
+    "why": "eunuchs for the kingdom",
+    "passages": [
+     {
+      "id": "8e6b7ead-99db-5af9-8f2f-14d83760b74b",
+      "reference": "Matthew 19:1–12"
+     }
+    ]
+   },
+   {
+    "wanted": "1 Corinthians 7:32-35",
+    "why": "the unmarried man's concern",
+    "passages": [
+     {
+      "id": "76107e69-d2d8-5cc5-a3bc-1d4697ed90a7",
+      "reference": "1 Corinthians 7:25–40"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Why does the Church not allow divorce and remarriage?",
+  "expected": [
+   {
+    "wanted": "Matthew 19:3-9",
+    "why": "what God has joined",
+    "passages": [
+     {
+      "id": "8e6b7ead-99db-5af9-8f2f-14d83760b74b",
+      "reference": "Matthew 19:1–12"
+     }
+    ]
+   },
+   {
+    "wanted": "1 Corinthians 7:10-11",
+    "why": "Paul on separation",
+    "passages": [
+     {
+      "id": "0cfc74ef-6cac-549a-bf42-0c100557c9bc",
+      "reference": "1 Corinthians 7:1–16"
+     }
+    ]
+   },
+   {
+    "wanted": "Malachi 2:14-16",
+    "why": "the wife of your youth",
+    "passages": [
+     {
+      "id": "ed1cb4c4-b9d3-58db-b958-891a7f9809d1",
+      "reference": "Malachi 2:10–16"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "What is marriage for?",
+  "expected": [
+   {
+    "wanted": "Genesis 2:18-24",
+    "why": "one flesh",
+    "passages": [
+     {
+      "id": "2947c8a8-716a-5945-ad6b-b6849fc08695",
+      "reference": "Genesis 2:4–25"
+     }
+    ]
+   },
+   {
+    "wanted": "Ephesians 5:25-32",
+    "why": "as Christ loved the Church",
+    "passages": [
+     {
+      "id": "a16013f5-0a86-5828-ab74-76313d12f943",
+      "reference": "Ephesians 5:22–33"
+     }
+    ]
+   },
+   {
+    "wanted": "Tobit 8:5-7",
+    "why": "the prayer of Tobias and Sarah",
+    "passages": [
+     {
+      "id": "2a15e1ba-e8c5-5846-9266-6cd919196236",
+      "reference": "Tobit 8:1–12"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "How could a loving God send anyone to hell?",
+  "expected": [
+   {
+    "wanted": "Luke 16:19-31",
+    "why": "the rich man and Lazarus",
+    "passages": [
+     {
+      "id": "28df3332-613b-5e8c-ac29-5d1a35956bf2",
+      "reference": "Luke 16:19–31"
+     }
+    ]
+   },
+   {
+    "wanted": "Matthew 25:41-46",
+    "why": "depart from me",
+    "passages": [
+     {
+      "id": "ca90a894-f477-56d8-855a-605700ea665c",
+      "reference": "Matthew 25:31–46"
+     }
+    ]
+   },
+   {
+    "wanted": "2 Peter 3:9",
+    "why": "not wishing that any should perish",
+    "passages": [
+     {
+      "id": "b3cdc92e-9f05-5cfe-a7f1-71f239dfa15e",
+      "reference": "2 Peter 3:8–13"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "If God made everything good, where did evil come from?",
+  "expected": [
+   {
+    "wanted": "Genesis 3:1-7",
+    "why": "the serpent and the fruit",
+    "passages": [
+     {
+      "id": "6097b58f-1f98-589e-93ef-16d134cee02d",
+      "reference": "Genesis 3:1–24"
+     }
+    ]
+   },
+   {
+    "wanted": "Wisdom 2:23-24",
+    "why": "through the devil's envy",
+    "passages": [
+     {
+      "id": "44264f46-84c9-5efc-a1fd-6a93de10456f",
+      "reference": "Wisdom 2:21–24"
+     }
+    ]
+   },
+   {
+    "wanted": "Romans 5:12-19",
+    "why": "sin came through one man",
+    "passages": [
+     {
+      "id": "2f7b9f1d-f10d-5367-af89-e30bd28fcd8a",
+      "reference": "Romans 5:12–21"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "How do I know what God wants me to do with my life?",
+  "expected": [
+   {
+    "wanted": "1 Samuel 3:1-10",
+    "why": "the call of Samuel",
+    "passages": [
+     {
+      "id": "0353ce36-778c-5b5b-9355-fcc9ba84ae5e",
+      "reference": "1 Samuel 3:1–14"
+     }
+    ]
+   },
+   {
+    "wanted": "Jeremiah 1:4-8",
+    "why": "the call of Jeremiah",
+    "passages": [
+     {
+      "id": "a833e934-97d4-5264-b47b-9eea133e1fc6",
+      "reference": "Jeremiah 1:1–19"
+     }
+    ]
+   },
+   {
+    "wanted": "Isaiah 6:8",
+    "why": "\"Here am I, send me\"",
+    "passages": [
+     {
+      "id": "88f70c0d-5684-5712-968a-c20e332d919e",
+      "reference": "Isaiah 6:1–13"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Should a Christian be afraid of dying?",
+  "expected": [
+   {
+    "wanted": "John 14:1-3",
+    "why": "many rooms",
+    "passages": [
+     {
+      "id": "1efde845-515e-5b87-8ba2-db7d6dca991e",
+      "reference": "John 14:1–4"
+     }
+    ]
+   },
+   {
+    "wanted": "Psalms 23:4",
+    "why": "the valley of the shadow",
+    "passages": [
+     {
+      "id": "75164c55-26ac-5d2d-b267-8c12c9f28dbd",
+      "reference": "Psalms 23:1–6"
+     }
+    ]
+   },
+   {
+    "wanted": "Philippians 1:21-23",
+    "why": "to die is gain",
+    "passages": [
+     {
+      "id": "0f876a8a-bf5b-5cde-ab49-dc8d4a90d003",
+      "reference": "Philippians 1:21–26"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Why did Jesus have to die?",
+  "expected": [
+   {
+    "wanted": "Isaiah 53:3-7",
+    "why": "the suffering servant",
+    "passages": [
+     {
+      "id": "990a3d10-5e84-56a0-8acb-953f837e3733",
+      "reference": "Isaiah 53:1–12"
+     }
+    ]
+   },
+   {
+    "wanted": "John 3:14-17",
+    "why": "the serpent lifted up",
+    "passages": [
+     {
+      "id": "2bcf1f7a-338a-5a24-9776-24772e149a75",
+      "reference": "John 3:1–21"
+     }
+    ]
+   },
+   {
+    "wanted": "Romans 5:6-10",
+    "why": "while we were still sinners",
+    "passages": [
+     {
+      "id": "5c765eca-c680-5cd9-9b02-eec010fee66f",
+      "reference": "Romans 5:6–11"
+     }
+    ]
+   },
+   {
+    "wanted": "Matthew 26:39",
+    "why": "the agony in the garden",
+    "passages": [
+     {
+      "id": "e1c3096d-b2f4-5a2a-aa3e-447aa672e8d1",
+      "reference": "Matthew 26:36–46"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Is it ever right to judge other people?",
+  "expected": [
+   {
+    "wanted": "Matthew 7:1-5",
+    "why": "the speck and the log",
+    "passages": [
+     {
+      "id": "5367c203-f813-502d-a69b-37b280a0ebf9",
+      "reference": "Matthew 7:1–6"
+     }
+    ]
+   },
+   {
+    "wanted": "John 8:3-11",
+    "why": "the woman caught in adultery",
+    "passages": [
+     {
+      "id": "9aabca44-76a2-5f8a-bfe0-2980f1d22681",
+      "reference": "John 8:1–11"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "What does a good leader look like?",
+  "expected": [
+   {
+    "wanted": "John 13:3-15",
+    "why": "Jesus washes their feet",
+    "passages": [
+     {
+      "id": "5673409f-c956-565a-92f5-fee2c858508c",
+      "reference": "John 13:1–17"
+     }
+    ]
+   },
+   {
+    "wanted": "Mark 10:42-45",
+    "why": "whoever would be first",
+    "passages": [
+     {
+      "id": "a6e1f7a7-58aa-5645-a233-1c7f663dab00",
+      "reference": "Mark 10:35–45"
+     }
+    ]
+   },
+   {
+    "wanted": "1 Kings 3:7-12",
+    "why": "Solomon asks for wisdom",
+    "passages": [
+     {
+      "id": "a9ca4530-7e0c-5cb4-9e5d-27a9d80756aa",
+      "reference": "1 Kings 3:1–15"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "How do I resist temptation?",
+  "expected": [
+   {
+    "wanted": "Matthew 4:1-11",
+    "why": "Jesus in the desert",
+    "passages": [
+     {
+      "id": "4fe2d657-c03b-5be3-951f-6d5126aeb23e",
+      "reference": "Matthew 4:1–11"
+     }
+    ]
+   },
+   {
+    "wanted": "1 Corinthians 10:12-13",
+    "why": "a way of escape",
+    "passages": [
+     {
+      "id": "1c6e1d71-99fc-59d3-8c9c-6fb93fc0b666",
+      "reference": "1 Corinthians 10:1–13"
+     }
+    ]
+   },
+   {
+    "wanted": "Genesis 39:7-12",
+    "why": "Joseph flees Potiphar's wife",
+    "passages": [
+     {
+      "id": "19b761d5-5cdc-54f3-9e14-77578306313f",
+      "reference": "Genesis 39:1–23"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "What makes envy so destructive?",
+  "expected": [
+   {
+    "wanted": "Genesis 4:3-8",
+    "why": "Cain and Abel",
+    "passages": [
+     {
+      "id": "38c1a531-711b-53db-a82e-0973629c5d4a",
+      "reference": "Genesis 4:1–26"
+     }
+    ]
+   },
+   {
+    "wanted": "Genesis 37:3-11",
+    "why": "Joseph and his brothers",
+    "passages": [
+     {
+      "id": "bd04299b-66fc-525c-92b8-a92260fad324",
+      "reference": "Genesis 37:1–11"
+     }
+    ]
+   },
+   {
+    "wanted": "1 Samuel 18:6-9",
+    "why": "Saul envies David",
+    "passages": [
+     {
+      "id": "1b20507c-e71f-5764-b5d2-75588b13c70b",
+      "reference": "1 Samuel 18:5–16"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "What is so bad about pride?",
+  "expected": [
+   {
+    "wanted": "Genesis 11:1-9",
+    "why": "the tower of Babel",
+    "passages": [
+     {
+      "id": "65d9c0de-bbb5-5496-94f8-b0a5f557c7fa",
+      "reference": "Genesis 11:1–9"
+     }
+    ]
+   },
+   {
+    "wanted": "Daniel 4:28-33",
+    "why": "Nebuchadnezzar humbled",
+    "passages": [
+     {
+      "id": "d1948a4c-bb02-5428-8e60-6935baccd898",
+      "reference": "Daniel 4:25–30"
+     },
+     {
+      "id": "bd60fbc8-29b9-51b5-b78c-e5cc08098b3b",
+      "reference": "Daniel 4:31–34"
+     }
+    ]
+   },
+   {
+    "wanted": "Philippians 2:5-8",
+    "why": "Christ emptied himself",
+    "passages": [
+     {
+      "id": "08bf868c-66b8-5ae3-b543-26f614df1513",
+      "reference": "Philippians 2:5–11"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Is it wrong to be angry at God when someone I love dies?",
+  "expected": [
+   {
+    "wanted": "John 11:32-36",
+    "why": "Jesus weeps",
+    "passages": [
+     {
+      "id": "d7e98f4c-4c29-502a-a561-49014ec02188",
+      "reference": "John 11:17–37"
+     }
+    ]
+   },
+   {
+    "wanted": "Job 3:1-11",
+    "why": "Job curses his birth",
+    "passages": [
+     {
+      "id": "ff4bc621-5106-5d36-a3d7-5d14bea3ad60",
+      "reference": "Job 3:1–26"
+     }
+    ]
+   },
+   {
+    "wanted": "Lamentations 3:17-26",
+    "why": "his mercies never end",
+    "passages": [
+     {
+      "id": "f8fe79b6-8981-5ded-bb8c-ced6a798efe5",
+      "reference": "Lamentations 3:1–18"
+     },
+     {
+      "id": "e29c7d36-e442-5250-9e53-5a6dede1e45c",
+      "reference": "Lamentations 3:19–36"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Don't Catholic statues break the commandment against idols?",
+  "expected": [
+   {
+    "wanted": "Exodus 20:4-5",
+    "why": "no graven image",
+    "passages": [
+     {
+      "id": "a6e5a269-94ea-53f6-acdb-23d0b195b19c",
+      "reference": "Exodus 20:1–17"
+     }
+    ]
+   },
+   {
+    "wanted": "Exodus 25:18-20",
+    "why": "the golden cherubim",
+    "passages": [
+     {
+      "id": "b9b15931-240b-5055-b5a3-f1d0536dcbff",
+      "reference": "Exodus 25:17–22"
+     }
+    ]
+   },
+   {
+    "wanted": "Numbers 21:8-9",
+    "why": "the bronze serpent",
+    "passages": [
+     {
+      "id": "6c9b917c-7d97-5432-9249-43d8a3d53cf4",
+      "reference": "Numbers 21:4–9"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Is a child in the womb already a person to God?",
+  "expected": [
+   {
+    "wanted": "Psalms 139:13-16",
+    "why": "knit together in the womb",
+    "passages": [
+     {
+      "id": "f6b8ce1a-ecff-54a4-8fa3-29d9e0285eb5",
+      "reference": "Psalms 139:1–24"
+     }
+    ]
+   },
+   {
+    "wanted": "Jeremiah 1:5",
+    "why": "before I formed you",
+    "passages": [
+     {
+      "id": "a833e934-97d4-5264-b47b-9eea133e1fc6",
+      "reference": "Jeremiah 1:1–19"
+     }
+    ]
+   },
+   {
+    "wanted": "Luke 1:41-44",
+    "why": "John leaps in the womb",
+    "passages": [
+     {
+      "id": "0a4dec65-a850-59e4-a9cd-f06f200363d7",
+      "reference": "Luke 1:39–45"
+     }
+    ]
+   }
+  ]
+ }
+]

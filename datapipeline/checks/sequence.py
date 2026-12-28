@@ -198,13 +198,11 @@ def canons(documents: list[Document]) -> SequenceResult:
 
 # --------------------------------------------------------------------------- Summa
 
-def summa_articles(documents: list[Document], units: list[SourceUnit],
-                   articles: list[tuple[str, str, str, str]]) -> SequenceResult:
+def summa_articles(documents: list[Document], articles: list[str]) -> SequenceResult:
     """Every article in summa.xml built exactly once, and no built article the source
-    lacks. `articles` is (id, part title, question title, article title) for every div4,
-    for every question div3 that holds its text directly ("one article" questions such
-    as FP_Q71), whose article title is "", and for the three articles R7 found inside
-    another article's div (C-07), under the ids its corrections file gives them.
+    lacks. `articles` is the id of every div4, of every question div3 that holds its text
+    directly ("one article" questions such as FP_Q71), and of the three articles R7 found
+    inside another article's div (C-07), under the ids its corrections file gives them.
 
     A built article is the passages whose `metadata["article"]` names it (1.7): its
     objections, sed contra, answer, replies and split pieces. A source article no
@@ -218,7 +216,7 @@ def summa_articles(documents: list[Document], units: list[SourceUnit],
             article = (p.metadata or {}).get("article")
             if article:
                 chapters[article].add(p.chapter_key)
-    ids: Counter = Counter(a[0] for a in articles)
+    ids: Counter = Counter(articles)
     result = SequenceResult()
     result.missing = [a for a in dict.fromkeys(ids) if a not in chapters]
     result.duplicated = [a for a in dict.fromkeys(ids)
@@ -232,29 +230,27 @@ def summa_articles(documents: list[Document], units: list[SourceUnit],
 _SUMMA_QUESTION_ID = re.compile(r"^(FP|FS|SS|TP|XP|AP1|AP2)_Q\d+$")
 
 
-def summa_article_list(path: str) -> list[tuple[str, str, str, str]]:
-    """(id, part, question, article) for the Summa's articles, read from the ThML, and
-    the three R7 split out of another article's div (C-07)."""
+def summa_article_list(path: str) -> list[str]:
+    """The ids of the Summa's articles, read from the ThML, repeats kept, and the three R7
+    split out of another article's div (C-07)."""
     from checks.source_text import _read_thml
 
     root = _read_thml(path)
     out = []
     for div1 in root.iter("div1"):
-        part = div1.get("title") or ""
         for div3 in div1.iter("div3"):
             div4s = list(div3.iter("div4"))
             if div4s:
-                out += [(d.get("id") or "", part, div3.get("title") or "", d.get("title") or "")
-                        for d in div4s]
+                out += [d.get("id") or "" for d in div4s]
             elif _SUMMA_QUESTION_ID.match(div3.get("id") or "") and any(
                     len("".join(p.itertext()).strip()) >= THML_CHAPTER_MIN_CHARS
                     for p in div3.iter("p")):
-                out.append((div3.get("id") or "", part, div3.get("title") or "", ""))
+                out.append(div3.get("id") or "")
     from checks.structure import load_summa_corrections
 
     for art_id, facts in load_summa_corrections().get("articles", {}).items():
         if facts.get("from_div"):
-            out.append((art_id, "", "", ""))
+            out.append(art_id)
     return out
 
 
@@ -362,15 +358,13 @@ def numbered_paragraphs(document: Document, units: list[SourceUnit]) -> Sequence
     # and restarted note numbers aside: a built number found here is not invented.
     in_source = {int(u.unit_id) for u in units
                  if u.region == "body" and u.unit_id and u.unit_id.isdigit()}
-    latin = LATIN_NUMBERS.get((document.metadata or {}).get("source_key", "").rsplit("/", 1)[-1],
-                              set())
+    latin = LATIN_NUMBERS.get(slug, set())
     in_source |= latin
     top = max(source + sorted(latin), default=0)
     # A source numbering from 2 prints its first paragraph without a number (1.3a).
     if document.collection in PAPAL_COLLECTIONS:
         if source[:1] == [2]:
             in_source.add(1)
-        slug = (document.metadata or {}).get("source_key", "").rsplit("/", 1)[-1]
         in_source |= MISPRINTED_NUMBERS.get(slug, set())
         in_source |= {int(m.group(1)) for u in units if u.region == "body"
                       for text in [" ".join(u.text.split())]

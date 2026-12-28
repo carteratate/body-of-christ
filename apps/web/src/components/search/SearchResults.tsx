@@ -8,7 +8,6 @@ import {
 import { getCollectionMeta } from "@/lib/collections";
 import { ChunkCard } from "./ChunkCard";
 import { ResultsSkeleton } from "./ResultsSkeleton";
-import { SearchProgress } from "./SearchProgress";
 import { NoResultsScreen } from "./NoResultsScreen";
 
 interface SearchResultsProps {
@@ -16,7 +15,6 @@ interface SearchResultsProps {
   loading: boolean;
   searchId: string | null;
   token: string;
-  phase?: "searching" | "ranking" | null;
   submittedCollections: string[];
   visibleCollections: string[];
   outcome: SearchOutcome | null;
@@ -65,7 +63,6 @@ export function SearchResults({
   loading,
   searchId,
   token,
-  phase = null,
   submittedCollections,
   visibleCollections,
   outcome,
@@ -83,9 +80,8 @@ export function SearchResults({
   onDismissFirstContextHint,
 }: SearchResultsProps) {
   if (loading && results.length === 0) {
-    return isRestoring
-      ? <ResultsSkeleton />
-      : <SearchProgress phase={phase} collections={submittedCollections} />;
+    // A search in progress shows LoadingAnimation, over this whole area.
+    return isRestoring ? <ResultsSkeleton /> : null;
   }
 
   const emptyCollections = !loading
@@ -146,7 +142,7 @@ export function SearchResults({
             Only {deliveredCount} Passages met this search&apos;s relevance and diversity rules. We did not add weaker matches to fill the list.
           </div>
         )}
-      {!loading && submittedQuota === 10 && deliveryOutcome === "minimum_floor"
+      {!loading && (submittedQuota === null || submittedQuota === 10) && deliveryOutcome === "minimum_floor"
         && results.length > 0 && (
           <div role="status" className="rounded-lg border border-brand-accent/50 bg-brand-accent/10 px-4 py-3 text-sm text-brand-primary">
             No Passages met the usual relevance threshold. These are the closest matches we found, so read them with extra care.

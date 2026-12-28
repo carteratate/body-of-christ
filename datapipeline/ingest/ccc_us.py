@@ -78,8 +78,6 @@ def _walk(node: Tag, out: _Text, markers: list[dict]) -> None:
         if isinstance(child, NavigableString):
             out.add(str(child))
             continue
-        if not isinstance(child, Tag):
-            continue
         name = child.name.lower()
         if name == "a":
             marker = _MARKER_ID.match(child.get("id", ""))
@@ -173,14 +171,13 @@ def parse_page(html: str) -> tuple[list[dict], dict[str, str]]:
         text, markers = _plain(body)
         items.append({"kind": "paragraph", "n": n, "text": text, "footnotes": markers})
         for note in block.select("div.footnotes > div.note"):
-            printed_with = n
             note_id = _NOTE_ID.match(note.get("id", ""))
             if not note_id:
                 raise ValueError(f"note with unexpected id {note.get('id')!r}")
             key = f"{note_id.group(1)}:{note_id.group(2)}"
             if key in notes:
                 raise ValueError(f"note {key} printed twice")
-            notes[key] = {"text": _note_text(note.find("div", class_="text")), "printed_with": printed_with}
+            notes[key] = {"text": _note_text(note.find("div", class_="text")), "printed_with": n}
     return items, notes
 
 

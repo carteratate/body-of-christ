@@ -25,8 +25,6 @@ from model import Document, Passage
 OUTCOMES = ("same", "moved", "split", "merged", "renumbered", "removed")
 # The outcomes a redirect may declare (D11). `same` and `removed` are report outcomes only.
 REDIRECT_KINDS = ("moved", "split", "merged", "renumbered")
-# The evidence an outcome rests on, in the order they are tried.
-METHODS = ("id", "redirect", "text_hash", "containment", "union", "jaccard")
 # Build passages that are no old passage's successor are reported as `new`; it is not an
 # outcome, because no old passage takes it.
 NEW = "new"
@@ -90,9 +88,6 @@ class Registry:
     # Once 2.1 lands, every outcome other than `same` must be a declared redirect or a
     # removal entry; computed matches are then only the evidence a reviewer checks.
     enforce_redirects: bool = False
-    # Once 2.1's passage registry exists, stability compares each passage ID's text on
-    # its own (C-10), instead of joining a unit's display pieces.
-    per_piece: bool = False
     # Passage ID → reason, from registry/kept_text.json: passages a review found still
     # hold their live text though they score under the threshold (live text that was
     # mostly the notes 1.10b removed). Declared like a text replacement, and listed.
@@ -437,8 +432,7 @@ def remap(old: list[OldPassage], new: list[Document], registry: Registry | None 
 
     # Stability first: a passage that keeps its ID holds its own text there only when it
     # keeps at least the threshold of it (a shifted Summa part does not).
-    check = _piece_stability if registry.per_piece else _stability
-    stable, replacements, scores = check(
+    stable, replacements, scores = _piece_stability(
         old, [rows.get(o.id) or _removed(o, None) for o in old], by_document)
 
     # One target holding text from two or more old passages is a merge; else a move.
@@ -569,71 +563,12 @@ def _redirect_row(o: OldPassage, declared: list[dict], by_id: dict[str, NewPassa
 
 # --------------------------------------------------------------------------- D1 checks
 
-def _stability(old: list[OldPassage], rows: list[RemapRow],
-               by_document: dict[str, list[NewPassage]]
-               ) -> tuple[list[Failure], list[dict], dict[str, float]]:
-    """Every unit that keeps a passage ID must keep at least ANCHOR_STABILITY_THRESHOLD of
-    its text, judged unit by unit: the display pieces on each side are joined, because a
-    piece is a slice of one unit and piece boundaries move when text is restored."""
-    outcome = {r.old_id: r for r in rows}
-    new_unit: dict[str, tuple[str, int]] = {}
-    new_units: dict[str, list[list[NewPassage]]] = {}
-    for document_id, passages in by_document.items():
-        new_units[document_id] = units(passages)
-        for k, unit in enumerate(new_units[document_id]):
-            for p in unit:
-                new_unit[p.id] = (document_id, k)
-
-    old_by_document: dict[str, list[OldPassage]] = defaultdict(list)
-    for o in old:
-        old_by_document[o.document_id].append(o)
-
-    failures: list[Failure] = []
-    scores: dict[tuple[str, int], float] = {}
-    passage_scores: dict[str, float] = {}
-    for document_id, olds in old_by_document.items():
-        for unit in units(olds):
-            kept = [o for o in unit if outcome[o.id].outcome == "same"]
-            if not kept:
-                continue
-            keys = sorted({new_unit[o.id] for o in kept}, key=lambda k: (k[0], k[1]))
-            successors = [p for key in keys for p in new_units[key[0]][key[1]]]
-            score = similarity(" ".join(o.content for o in unit),
-                               " ".join(p.content for p in successors))
-            for key in keys:
-                scores[key] = min(scores.get(key, 1.0), score)
-            for o in kept:
-                passage_scores[o.id] = score
-            if score >= ANCHOR_STABILITY_THRESHOLD:
-                continue
-            if any(p.text_replaced for p in successors):
-                continue
-            first = kept[0]
-            failures.append(Failure(
-                "stability", first.collection, document_id, first.id, first.anchor, score,
-                f"unit of {len(unit)} live passage{'s' * (len(unit) != 1)} "
-                f"({unit[0].anchor} to {unit[-1].anchor}) keeps {score:.2f} of its text "
-                f"in {len(successors)} build passage{'s' * (len(successors) != 1)}"))
-
-    replacements = []
-    for document_id, document_units in sorted(new_units.items()):
-        for k, unit in enumerate(document_units):
-            for p in unit:
-                if p.text_replaced:
-                    replacements.append({
-                        "collection": p.collection, "document_id": document_id,
-                        "passage_id": p.id, "anchor": p.anchor, "reason": p.text_replaced,
-                        "score": None if (document_id, k) not in scores
-                        else round(scores[(document_id, k)], 4)})
-    return failures, replacements, passage_scores
-
-
 def _piece_stability(old: list[OldPassage], rows: list[RemapRow],
                      by_document: dict[str, list[NewPassage]]
                      ) -> tuple[list[Failure], list[dict], dict[str, float]]:
-    """2.1's per-piece mode (C-10): every passage that keeps its ID must keep at least
-    ANCHOR_STABILITY_THRESHOLD of its own text, compared on its own, so text sliding
-    from one piece to the next is seen. A failing display piece (a live unit of two or
+    """Every passage that keeps its ID must keep at least ANCHOR_STABILITY_THRESHOLD of its
+    own text, compared on its own and not joined to its unit's (C-10), so text sliding from
+    one piece to the next is seen. A failing display piece (a live unit of two or
     more passages) is `piece_stability`; a failing whole unit stays `stability`."""
     outcome = {r.old_id: r for r in rows}
     new_by_id = {p.id: p for passages in by_document.values() for p in passages}

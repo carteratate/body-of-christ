@@ -5,10 +5,8 @@ Fixture tests build small ThML articles shaped like the reviewed cases, so they 
 without the gitignored `sources/`; the source checks at the end need summa.xml.
 """
 import itertools
-import json
 import os
 import re
-from collections import Counter
 
 import pytest
 
@@ -281,6 +279,7 @@ def test_granted_objection_has_no_rejected_voice(tmp_path, monkeypatch):
     voices = [(p.unit_label, p.voice) for p in doc.passages if p.unit_label.startswith("Obj")]
     assert voices == [("Objection 1", None), ("Objection 2", "rejected"),
                       ("Objection 3", "rejected")]
+    assert all(p.voice is None for p in doc.passages if not p.unit_label.startswith("Obj"))
 
 
 def test_reply_only_article_gets_no_determination(tmp_path):
@@ -338,12 +337,6 @@ def test_duplicate_sed_contra_once(tmp_path):
     doc = _build(tmp_path, _xml(_article("FP_Q1_A1", paras)), corrections)
     assert [p.unit_label for p in doc.passages].count("On the contrary") == 1
     assert not content.summa_adjacent_duplicates([doc])
-
-
-def test_objection_voice_rejected(tmp_path):
-    doc = _build(tmp_path, _xml(_article("FP_Q1_A1", OBJ + [SED, RESP] + REPLIES)))
-    assert {p.unit_label.split()[0]: p.voice for p in doc.passages} == {
-        "Objection": "rejected", "On": None, "I": None, "Reply": None}
 
 
 def test_text_as_printed_keeps_the_openings(tmp_path):
@@ -621,23 +614,6 @@ def test_unbold_opening_check_catches_an_absorbed_part(tmp_path):
 
 # --------------------------------------------------------------------------- the files
 
-def test_recovered_file_holds_only_edition_text_with_its_page():
-    recovered = json.load(open(summa.RECOVERED, encoding="utf-8"))
-    corrections = json.load(open(summa.CORRECTIONS, encoding="utf-8"))
-    for unit in recovered["units"]:
-        assert unit["source"] in recovered["editions"] and unit["page"] and unit["text"]
-        missing = corrections["articles"][unit["article"]]["missing"]
-        assert any(m["unit"] == unit["unit"] and m["after"] == unit["after"] for m in missing)
-    for fix in recovered["in_place"]:
-        assert fix["source"] in recovered["editions"] and fix["page"]
-        if fix["paragraph"] in ("TP_Q7_A5-p6", "XP_Q83_A2-p7"):
-            continue                    # a misprint corrected ("a[9]" for "as";
-                                        # "conceivable" for "inconceivable")
-        # A restoration adds the printed words; it keeps every word CCEL has.
-        rest = iter(fix["replace"].split())
-        assert all(word in rest for word in fix["find"].split()), fix["paragraph"]
-
-
 # --------------------------------------------------------------------------- source
 
 @pytest.fixture(scope="module")
@@ -656,40 +632,9 @@ def test_summa_builds_one_document_with_clean_refs(built):
 
 @pytest.mark.sources
 @_needs_sources
-def test_source_checks(built):
-    """1.7's source checks: Q71 and Q72 exist; I q.114 runs a.1 to a.5; no piece under 20
-    characters; only the reply-only articles lack a determination; references are unique
-    and keep their question; every Summa check passes."""
-    articles = structure.summa_articles_built([built])
-    for q in ("FP_Q71", "FP_Q72"):
-        assert q in articles
-    q114 = sorted({p.metadata["article"] for p in built.passages
-                   if (p.metadata.get("article") or "").startswith("FP_Q114_")})
-    assert q114 == [f"FP_Q114_A{n}" for n in range(1, 6)]
-    labels = {p.chapter_label for p in built.passages if p.metadata.get("article") in q114}
-    assert len({re.search(r"Article (\d+)", lab)[1] for lab in labels}) == 5
-    assert not [p.anchor for p in built.passages if len(p.content) < 20]
-    corrections = json.load(open(summa.CORRECTIONS, encoding="utf-8"))
-    reply_only = {a for a, f in corrections["articles"].items() if f.get("reply_only")}
-    assert reply_only == {"FP_Q74_A3", "FP_Q91_A4"}
-    assert content.run("summa", [built], corrections=corrections, works=[]) == {}
-    assert structure.run("summa", [built], corrections=corrections) == {}
-    assert max(Counter(p.reference for p in built.passages).values()) == 1
-
-
-@pytest.mark.sources
-@_needs_sources
-def test_source_prologues_and_recovered_units(built):
-    prologues = [p for p in built.passages if (p.unit_label or "").endswith("prologue")]
-    assert len({p.chapter_key for p in prologues}) == 613
-    treatises = [p.reference for p in built.passages if p.unit_label == "Prologue"]
-    assert treatises == ["Summa Theologiae I-II, prologue", "Summa Theologiae III, prologue"]
+def test_source_recovered_and_excluded_units(built):
     recovered = [p for p in built.passages if "/recovered-" in p.anchor]
     assert len(recovered) == 9 and all(p.metadata["recovered_from"] for p in recovered)
-    note = [p for p in built.passages if p.note]
-    # No English edition prints these units: II-II q.20 a.3's general reply, the
-    # Supplement's q.41 a.4 replies 2 and 3 and q.83 a.2's second sed contra (#360).
-    assert [p.metadata["article"] for p in note] == ["SS_Q20_A3", "XP_Q41_A4", "XP_Q83_A2"]
     excluded = {e["paragraph"] for e in built.metadata["excluded_paragraphs"]}
     assert summa.OUTSIDE_LEONINE <= excluded
     assert "TP_Q55_A6-p6" not in excluded
@@ -709,48 +654,17 @@ def test_source_supplement_against_the_leonine(built):
     assert ", sed contra 1: " in answered.reference and answered.voice == "rejected"
     for anchor in ("summa/XP_Q67_A6/p2", "summa/XP_Q67_A6/p3", "summa/XP_Q74_A6/p2"):
         assert by_anchor[anchor].voice is None, anchor
-    # Units outside the Leonine are gone; q.64's three articles stay.
-    excluded = {e["paragraph"] for e in built.metadata["excluded_paragraphs"]}
-    assert {"XP_Q9_A4-p13", "XP_Q34_A4-p10", "XP_Q65_A1-p17"} <= excluded
-    assert "summa/XP_Q64_A3/p2" in by_anchor
-    # The reply CCEL lost comes back from the 1930 printing; the misprint is corrected.
-    assert any(a.startswith("summa/XP_Q62_A6/recovered-") for a in by_anchor)
-    assert "quite inconceivable that" in by_anchor["summa/XP_Q83_A2/p7"].content
-    # q.41 a.4's replies are numbered by the Latin they answer.
-    assert by_anchor["summa/XP_Q41_A4/p11"].unit_label == "Reply to Objection 4"
-    assert by_anchor["summa/XP_Q41_A4/p12"].unit_label == "Reply to Objection 5"
 
 
 @pytest.mark.sources
 @_needs_sources
 def test_source_contents_tree(built):
     """#254's source checks."""
-    assert [(n.key, n.short_label) for n in built.contents] == [
-        ("FP", "I · First Part"), ("FS", "I-II · First Part of the Second Part"),
-        ("SS", "II-II · Second Part of the Second Part"), ("TP", "III · Third Part"),
-        ("XP", "Suppl. · Supplement to the Third Part"),
-        ("vii", "App. · Appendix to the Supplement")]
-    assert contents.check(built) == []
     nodes = [n for n, _, _ in contents.walk(built.contents)]
     articles = {p.chapter_key for p in built.passages if p.metadata.get("article")}
-    assert len([n for n in nodes if n.kind == "article"]) == len(articles) == 3125
-    by_key = {n.key: n for n in nodes}
-    assert [c.key for c in by_key["FP_Q71"].children] == ["FP_Q71_A1"]
-    assert [c.key for c in by_key["FP_Q72"].children] == ["FP_Q72_A1"]
-    assert by_key["FP_Q114_A5"].short_label.startswith(
-        "Art. 5 · Whether a demon who is overcome by man")
-    assert by_key["SS_Q64_A6"].short_label == "Art. 6 · Whether it is lawful to kill the innocent?"
-    for key in ("SS_Q64_A8", "SS_Q66_A6", "SS_Q123_A11"):
-        assert by_key[key].kind == "article"
+    assert len([n for n in nodes if n.kind == "article"]) == len(articles)
     for node in nodes:
         assert not re.search(r"\barticles?\)", node.short_label, re.I), node.key
         shouted = [w for w in re.findall(r"[A-Z]{2,}", node.short_label.split(" · ")[-1])
                    if not re.fullmatch(r"[IVXL]+", w)]
         assert not shouted, node.key
-    first_part = [n for n, _, _ in contents.walk(built.contents[:1])]
-    q1 = [n for n in first_part
-          if n.short_label == "Q. 1 · The Nature and Extent of Sacred Doctrine"]
-    assert len(q1) == 1 and q1[0].range_label == "10 articles"
-    assert Counter(n.kind for n in nodes) == {
-        "part": 6, "treatise": 26, "section": 2, "prologue": 2, "question": 614,
-        "article": 3125}

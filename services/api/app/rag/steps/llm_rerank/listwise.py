@@ -4,6 +4,7 @@ from __future__ import annotations
 import logging
 import random
 import json
+from collections.abc import Callable
 
 from app.config import settings
 from app.rag.steps import degradation
@@ -101,8 +102,10 @@ async def rerank_pool(
     cost_tracker: CostTracker,
     provider: RerankProvider,
     step: str = "rerank_listwise",
+    prompt: Callable[[list[RankedChunk]], str] | None = None,
 ) -> list[RankedChunk]:
-    """Rank the pool once; retain the complete upstream order on any failure."""
+    """Rank the pool once; retain the complete upstream order on any failure. `prompt`
+    replaces `system_prompt` (the rating call of `steps/arrange.py`)."""
     if not pool or not provider.is_ready():
         logger.warning("%s: provider not ready or empty pool; keeping upstream order", step)
         if pool:
@@ -124,7 +127,7 @@ async def rerank_pool(
     try:
         result = await call_provider(
             provider,
-            system_prompt(shuffled),
+            (prompt or system_prompt)(shuffled),
             user_message,
             settings.llm_rerank_max_tokens,
             score_schema(len(shuffled)),
@@ -144,6 +147,8 @@ async def rerank_pool(
         step, provider.model_id,
         input_tokens=result.input_tokens,
         output_tokens=result.output_tokens,
+        cached_tokens=result.cached_tokens,
+        cache_write_tokens=result.cache_write_tokens,
     )
     if getattr(result, "completion_error", None):
         reason = getattr(result, "completion_reason", None) or "completion_incomplete"

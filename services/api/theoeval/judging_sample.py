@@ -28,13 +28,13 @@ from theoeval.hashing import sha256
 from theoeval.judge.jobs import JobEvent, JudgeJob
 from theoeval.judge.pilot import prepare_fixture_run
 from theoeval.judge.pools import Candidate, PoolStore, Provenance, extend_pool
+from theoeval.judgeview import SYNTHETIC_POOL_PREFIX
 from theoeval.records import Judgment, ProviderSpan
 from theoeval.sample import run_sample
 
 MODEL = "claude-opus-5-6"
-# Pools whose name starts with this are synthetic; the dashboard labels them. The real
-# pilot's pool is "prayer-pool": the sample never writes a version of it.
-SYNTHETIC_POOL_PREFIX = "synthetic-"
+# The dashboard labels a pool with this prefix synthetic. The real pilot's pool is
+# "prayer-pool": the sample never writes a version of it.
 POOL_NAME = f"{SYNTHETIC_POOL_PREFIX}prayer-pool"
 T0 = datetime(2026, 12, 20, 9, 0, tzinfo=UTC)
 
@@ -150,7 +150,6 @@ def run_judging_sample(home: Path | None = None, run_id: str = "sample-judging")
         "detail": "subscription usage limit reached (synthetic)", "dispatched": dispatches, "run_dispatched": dispatches,
         "limits": {"concurrency": 1, "max_tries": 3, "max_jobs": None, "max_tokens": 200_000},
     }, indent=2) + "\n")
-    (run.path / "derived").mkdir(exist_ok=True)
     atomic_write_text(run.path / "derived" / "calibration_agreement.json", json.dumps(synthetic_agreement(run_id), indent=1) + "\n")
     atomic_write_text(run.path / "forecast.md", "# Calibration forecast (synthetic)\n\n"
                       "No calibration was planned; this text stands in for `forecast.md`.\n")

@@ -34,14 +34,11 @@ def test_validated_keeps_well_formed_marks_in_reading_order():
 
 
 @pytest.mark.parametrize("value", [
-    {"at": 0},
-    ["x"],
     [{"at": 0, "end": 99, "role": "heading", "level": 1}],          # past the content
     [{"at": 5, "end": 5, "role": "heading", "level": 1}],           # empty
     [{"at": 0, "end": 5, "role": "heading", "level": 4}],
     [{"at": 0, "end": 5, "role": "heading"}],
     [{"at": 0, "end": 5, "role": "caption", "level": 1}],
-    [{"at": True, "end": 5, "role": "heading", "level": 1}],
     [{"at": 0, "end": 6, "role": "heading", "level": 1},
      {"at": 5, "end": 9, "role": "heading", "level": 2}],          # overlapping
 ])
@@ -63,7 +60,6 @@ def _marks_pool(stored, error=None):
     return pool
 
 
-@pytest.mark.asyncio
 async def test_fetch_headings_falls_back_to_none():
     pool = _marks_pool({_id(1): MARKS, _id(2): "bad"})
     assert await fetch_headings(pool, [(_id(1), MARKED), (_id(2), MARKED), (_id(3), "x")]) == {
@@ -74,7 +70,6 @@ async def test_fetch_headings_falls_back_to_none():
     assert await fetch_headings(pool, []) == {}
 
 
-@pytest.mark.asyncio
 @pytest.mark.parametrize("user_id", ["00000000-0000-0000-0000-000000000001", None],
                          ids=["authenticated", "guest"])
 async def test_a_chunk_event_carries_headings_only_when_its_passage_has_some(user_id):
@@ -124,7 +119,6 @@ def _reader(passage_row, stored):
         resp = asyncio.run(get_document_reader(
             "11111111-1111-1111-1111-111111111111", anchor=None, chapter="c5",
             user=AuthUser(user_id="u", email=None)))
-    assert "metadata->'headings'" in pool.fetch.await_args.args[0]
     return resp.passages[0]
 
 

@@ -1,18 +1,14 @@
 """St. Alphonsus Liguori's *Preparation for Death* from its scanned edition (5.6c): the
-adapter, `ingest/liguori_scans.py`. The last test reads the frozen text and skips without
-it."""
+adapter, `ingest/liguori_scans.py`. The last test reads the frozen text."""
+from functools import partial
+
 import pytest
 
 from headings import EPIGRAPH, problems
 from ingest import liguori_scans as L
-from ocr.fixes import TEXTS_DIR
+from tests.scan_world import frozen_text
 
-
-def _data(*paragraphs, continues=()):
-    return {"work": L.WORK, "metadata": {"scan_id": "scan"},
-            "passages": [{"id": f"{k:04d}", "pages": [str(k)], "text": "\n\n".join(group),
-                          **({"continues": True} if k in continues else {})}
-                         for k, group in enumerate(paragraphs, 1)]}
+_data = partial(frozen_text, work=L.WORK)
 
 
 def _book():
@@ -75,8 +71,6 @@ def test_a_consideration_out_of_order_is_refused():
         L.sections(_data(["SECOND CONSIDERATION.", "TITLE.", "Text."]), considerations=1)
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / f"{L.WORK}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_preparation_for_death_builds_from_its_checked_text():
     doc = L.build_document()
     assert doc.author == "Alphonsus Liguori" and doc.title == "Preparation for Death"

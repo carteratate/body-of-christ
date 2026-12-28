@@ -4,7 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { IntentLink } from "@/components/common";
 import { ExamplePageSkeleton } from "@/components/common/PageSkeletons";
 import { getCuratedExample, type CuratedExample } from "@/lib/api";
-import { trackExampleSearchStarted, trackExampleViewed, type ExampleSlug } from "@/lib/analytics";
+import { trackExampleSearchStarted, trackExampleViewed } from "@/lib/analytics";
 import { DEFAULT_EXAMPLE_SLUG } from "@/lib/curated-example-slug";
 import { GOLD_LIFT } from "@/lib/lift";
 import { ChunkCard } from "./ChunkCard";
@@ -26,19 +26,18 @@ type LoadState =
  * scores and no AI explanations. The visitor's own search is one tap away at the
  * bottom, where the search page keeps its search bar.
  */
-export function ExamplePage({ slug = DEFAULT_EXAMPLE_SLUG, initialExample = null }: {
-  slug?: ExampleSlug;
+export function ExamplePage({ initialExample = null }: {
   /** The example as the server rendered it; null makes the page load it here. */
   initialExample?: CuratedExample | null;
 }) {
   return (
     <Suspense fallback={<ExamplePageSkeleton />}>
-      <ExamplePageInner slug={slug} initialExample={initialExample} />
+      <ExamplePageInner initialExample={initialExample} />
     </Suspense>
   );
 }
 
-function ExamplePageInner({ slug, initialExample }: { slug: ExampleSlug; initialExample: CuratedExample | null }) {
+function ExamplePageInner({ initialExample }: { initialExample: CuratedExample | null }) {
   const [state, setState] = useState<LoadState>(
     initialExample ? { status: "ready", example: initialExample } : { status: "loading" });
   const [attempt, setAttempt] = useState(0);
@@ -46,28 +45,28 @@ function ExamplePageInner({ slug, initialExample }: { slug: ExampleSlug; initial
   useEffect(() => {
     // Rendered with its passages: count the view once, nothing to load.
     if (initialExample && attempt === 0) {
-      trackExampleViewed({ slug, available: true, passageCount: initialExample.results.length });
+      trackExampleViewed({ slug: DEFAULT_EXAMPLE_SLUG, available: true, passageCount: initialExample.results.length });
       return;
     }
     const controller = new AbortController();
-    getCuratedExample(slug, controller.signal)
+    getCuratedExample(DEFAULT_EXAMPLE_SLUG, controller.signal)
       .then((example) => {
         if (controller.signal.aborted) return;
         if (example && example.results.length > 0) {
           setState({ status: "ready", example });
-          trackExampleViewed({ slug, available: true, passageCount: example.results.length });
+          trackExampleViewed({ slug: DEFAULT_EXAMPLE_SLUG, available: true, passageCount: example.results.length });
         } else {
           setState({ status: "unavailable" });
-          trackExampleViewed({ slug, available: false, passageCount: 0 });
+          trackExampleViewed({ slug: DEFAULT_EXAMPLE_SLUG, available: false, passageCount: 0 });
         }
       })
       .catch(() => {
         if (controller.signal.aborted) return;
         setState({ status: "unavailable" });
-        trackExampleViewed({ slug, available: false, passageCount: 0 });
+        trackExampleViewed({ slug: DEFAULT_EXAMPLE_SLUG, available: false, passageCount: 0 });
       });
     return () => controller.abort();
-  }, [slug, attempt, initialExample]);
+  }, [attempt, initialExample]);
 
   if (state.status === "loading") return <ExamplePageSkeleton />;
 
@@ -93,7 +92,7 @@ function ExamplePageInner({ slug, initialExample }: { slug: ExampleSlug; initial
         <div className="flex justify-center">
           <IntentLink
             href={OWN_SEARCH_HREF}
-            onClick={() => trackExampleSearchStarted(slug)}
+            onClick={() => trackExampleSearchStarted(DEFAULT_EXAMPLE_SLUG)}
             className={`font-brand inline-flex min-h-12 w-full max-w-sm items-center justify-center rounded-lg bg-brand-accent px-8 text-lg font-semibold text-brand-bg ${GOLD_LIFT} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg`}
           >
             <span className="brand-caps-trim">Try Your Own Search</span>

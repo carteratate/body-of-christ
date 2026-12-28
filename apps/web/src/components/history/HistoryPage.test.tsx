@@ -6,6 +6,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { SearchHistoryPage, SearchSummaryV2 } from "@/lib/api";
 import { __resetClientCachesForTests } from "@/lib/client-cache";
 import { HistoryPage } from "./HistoryPage";
+import { deferred } from "@/test/deferred";
+import { stubMatchMedia } from "@/test/match-media";
 
 const api = vi.hoisted(() => ({
   getSearchHistoryPage: vi.fn(),
@@ -23,13 +25,6 @@ vi.mock("@/lib/api", async (importOriginal) => ({
 vi.mock("@/components/layout/AppShell", () => ({ useAppContext: () => shell.value }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }) }));
 vi.mock("@/lib/analytics", () => ({ trackHistoryRestored: vi.fn(), trackSearchDeleted: vi.fn() }));
-
-function deferred<T>() {
-  let resolve!: (value: T) => void;
-  let reject!: (reason?: unknown) => void;
-  const promise = new Promise<T>((res, rej) => { resolve = res; reject = rej; });
-  return { promise, resolve, reject };
-}
 
 const HOUR_AGO = new Date(Date.now() - 60 * 60 * 1000).toISOString();
 const MINUTE_AGO = Date.now() - 60_000;
@@ -56,10 +51,6 @@ function context(overrides: Record<string, unknown> = {}) {
   };
 }
 
-function hoverCapable(matches: boolean) {
-  vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
-}
-
 function row(id: string) {
   return screen.getByRole("link", { name: `query ${id}` });
 }
@@ -73,7 +64,7 @@ beforeEach(() => {
   api.getSearchResults.mockImplementation(async (_token: string, searchId: string) => ({ search_id: searchId, query: searchId, results: [] }));
   api.deleteSearch.mockReset();
   api.deleteSearch.mockResolvedValue(undefined);
-  hoverCapable(true);
+  stubMatchMedia(true);
 });
 
 afterEach(() => {
@@ -179,10 +170,16 @@ describe("HistoryPage loading", () => {
     await act(async () => { await Promise.resolve(); });
     api.getSearchHistoryPage.mockReturnValueOnce(filtered.promise);
 
-    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "grace" } });
+    const box = screen.getByRole("searchbox");
+    box.focus();
+    fireEvent.change(box, { target: { value: "grace" } });
     await act(async () => { vi.advanceTimersByTime(250); });
 
-    expect(screen.queryByRole("searchbox")).toBeNull();
+    // The same box, still focused, over a loading list rather than the old rows.
+    expect(screen.getByRole("searchbox")).toBe(box);
+    expect(document.activeElement).toBe(box);
+    expect(screen.getByRole("status").textContent).toBe("Loading searches…");
+    expect(screen.queryByRole("link", { name: "query old" })).toBeNull();
     expect(api.getSearchHistoryPage).toHaveBeenLastCalledWith("token", { query: "grace" });
     await act(async () => { filtered.resolve(page(["match"])); });
     expect(row("match")).toBeTruthy();
@@ -215,24 +212,6 @@ describe("HistoryPage rows", () => {
 });
 
 describe("HistoryPage and searches that finish while it is open", () => {
-  it("adds a search the shell loaded after this page opened, marked Current", async () => {
-    shell.value = context({ searches: page(["s1", "s2"]).searches, searchHistoryLoadedAt: Date.now() });
-    const view = render(<HistoryPage />);
-    await screen.findByRole("link", { name: "query s1" });
-    expect(screen.queryByRole("link", { name: "query s0" })).toBeNull();
-
-    shell.value = context({
-      searches: page(["s0", "s1", "s2"]).searches,
-      searchHistoryLoadedAt: Date.now() + 1,
-      activeSearchId: "s0",
-    });
-    view.rerender(<HistoryPage />);
-
-    expect(row("s0").getAttribute("aria-current")).toBe("true");
-    expect(screen.getAllByRole("link", { name: /^query s/ }).map((link) => link.textContent?.slice(0, 8)))
-      .toEqual(["query s0", "query s1", "query s2"]);
-  });
-
   it("keeps a search the shell loaded after this page's own refresh began", async () => {
     // Seeded data older than SEED_FRESH_MS makes the page refresh in the background.
     const stale = Date.now() - 60_000;
@@ -318,30 +297,12 @@ describe("HistoryPage restore prefetch", () => {
     expect(api.getSearchResults.mock.calls.map((call) => call[1])).toEqual(["s2"]);
   });
 
-  it("does not warm a row that receives focus without the keyboard", async () => {
-    await renderSeeded([summary("s1")]);
-
-    act(() => { row("s1").focus(); });
-    act(() => { vi.advanceTimersByTime(500); });
-
-    expect(api.getSearchResults).not.toHaveBeenCalled();
-  });
-
   it("never prefetches on a device without hover", async () => {
-    hoverCapable(false);
+    stubMatchMedia(false);
     await renderSeeded([summary("s1")]);
 
     fireEvent.pointerEnter(row("s1"), { pointerType: "mouse" });
     act(() => { row("s1").focus(); });
-    act(() => { vi.advanceTimersByTime(500); });
-
-    expect(api.getSearchResults).not.toHaveBeenCalled();
-  });
-
-  it("ignores touch pointers", async () => {
-    await renderSeeded([summary("s1")]);
-
-    fireEvent.pointerEnter(row("s1"), { pointerType: "touch" });
     act(() => { vi.advanceTimersByTime(500); });
 
     expect(api.getSearchResults).not.toHaveBeenCalled();
@@ -397,21 +358,5 @@ describe("HistoryPage restore prefetch", () => {
     await act(async () => { await vi.runOnlyPendingTimersAsync(); });
 
     expect(signals[0].aborted).toBe(true);
-  });
-
-  it("forgets a prefetched search when it is deleted", async () => {
-    await renderSeeded([summary("s1")]);
-    fireEvent.pointerEnter(row("s1"), { pointerType: "mouse" });
-    act(() => { vi.advanceTimersByTime(150); });
-    await act(async () => { await Promise.resolve(); });
-    vi.useRealTimers();
-
-    fireEvent.click(screen.getByRole("button", { name: "Show delete option for query s1" }));
-    fireEvent.click(await screen.findByRole("button", { name: "Delete search: query s1" }));
-    await waitFor(() => expect(api.deleteSearch).toHaveBeenCalledWith("token", "s1"));
-
-    const { loadSavedSearchResults } = await import("@/lib/saved-search-cache");
-    await loadSavedSearchResults("token", "s1");
-    expect(api.getSearchResults).toHaveBeenCalledTimes(2);
   });
 });

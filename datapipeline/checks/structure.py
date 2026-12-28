@@ -276,11 +276,9 @@ def summa_role(label: str | None) -> str | None:
     return None
 
 
-def load_summa_corrections(path: str = SUMMA_CORRECTIONS) -> dict:
+def load_summa_corrections() -> dict:
     """R7's reviewed corrections file (docs/research/R7-summa-structure.md, section 8)."""
-    if not os.path.exists(path):
-        return {"paragraphs": {}, "articles": {}}
-    with open(path, encoding="utf-8") as f:
+    with open(SUMMA_CORRECTIONS, encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -380,9 +378,8 @@ def embedded_work_labelled(collection: str, documents: list[Document]) -> Failur
 
 # --------------------------------------------------------------------------- report only
 
-def large_chapters(collection: str, documents: list[Document],
-                   limit: int = CHAPTER_SIZE_LIMIT) -> list[dict]:
-    """Report only: chapters over `limit` characters, largest first."""
+def large_chapters(collection: str, documents: list[Document]) -> list[dict]:
+    """Report only: chapters over `CHAPTER_SIZE_LIMIT` characters, largest first."""
     sizes: dict[tuple[str, str], list[int]] = {}
     for d in documents:
         for p in d.passages:
@@ -391,7 +388,7 @@ def large_chapters(collection: str, documents: list[Document],
             entry[1] += 1
     rows = [{"collection": collection, "document_id": doc, "chapter_key": key,
              "characters": chars, "passages": n}
-            for (doc, key), (chars, n) in sizes.items() if chars > limit]
+            for (doc, key), (chars, n) in sizes.items() if chars > CHAPTER_SIZE_LIMIT]
     return sorted(rows, key=lambda r: -r["characters"])
 
 

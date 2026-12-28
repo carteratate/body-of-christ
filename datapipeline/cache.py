@@ -276,6 +276,9 @@ class Cache:
         return pickle.loads(row["vector"]) if row else None
 
     def put_embedding(self, input_hash: str, model: str, dimensions: int, vector) -> None:
+        if len(vector) != dimensions:
+            raise ValueError(f"refusing to cache a vector of {len(vector)} values as "
+                             f"{dimensions} dimensions")
         self.conn.execute(
             "INSERT OR REPLACE INTO embeddings "
             "(input_hash, model, dimensions, vector, created_at) VALUES (?,?,?,?,?)",

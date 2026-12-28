@@ -65,34 +65,18 @@ export function getCollectionMeta(key: string): CollectionMeta | undefined {
     ?? UNRELEASED_COLLECTIONS.find((c) => c.key === canonical);
 }
 
-/** Keys in today's vocabulary, in order, each once; unknown keys are kept for the caller to drop. */
-export function canonicalCollectionKeys(keys: readonly string[]): string[] {
-  return [...new Set(keys.map(canonicalCollectionKey))];
-}
-
-/**
- * Documents in today's collection vocabulary: until 5.1b.3 rewrites them, documents
- * carry old keys, so the three papal collections arrive as three runs. Sorted as the
- * API orders them (collection, then year with undated last, then title), so a merged
- * collection lists its documents by date.
- */
-export function canonicalDocuments<T extends {
-  readonly collection: string; readonly year: number | null; readonly title: string;
-}>(documents: readonly T[]): T[] {
-  return documents
-    .map((doc) => {
-      const collection = canonicalCollectionKey(doc.collection);
-      return collection === doc.collection ? doc : { ...doc, collection };
-    })
-    .sort((a, b) => a.collection.localeCompare(b.collection)
-      || (a.year ?? Number.MAX_SAFE_INTEGER) - (b.year ?? Number.MAX_SAFE_INTEGER)
-      || a.title.localeCompare(b.title));
-}
-
 export function hexToRgb(hex: string): string {
   if (!hex.startsWith("#") || hex.length < 7) return "196,151,42";
   const r = parseInt(hex.slice(1, 3), 16);
   const g = parseInt(hex.slice(3, 5), 16);
   const b = parseInt(hex.slice(5, 7), 16);
   return `${r},${g},${b}`;
+}
+
+/** A collection's pill, on or off: the search options and the results filter look alike. */
+export function collectionPillStyle(collection: CollectionMeta, active: boolean) {
+  const rgb = hexToRgb(collection.hex);
+  return active
+    ? { background: `rgba(${rgb},0.40)`, border: `1px solid rgba(${rgb},0.7)`, color: collection.hex }
+    : { background: `rgba(${rgb},0.08)`, border: `1px solid rgba(${rgb},0.15)`, color: `rgba(${rgb},0.65)` };
 }

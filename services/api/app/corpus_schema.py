@@ -114,16 +114,18 @@ async def probe(conn=None) -> CorpusSchema:
 
 
 async def current(conn=None) -> CorpusSchema:
-    """The cached schema, probed again after the TTL. A failed probe answers `LEGACY`
-    for this call without caching it, so every query falls back to today's SQL."""
+    """The cached schema, probed again after the TTL. A failed probe keeps the last
+    answer: `LEGACY` would drop the filters that hide withdrawn passages. Only a process
+    with no answer yet reads as `LEGACY`, for this call and without caching it."""
     if _cached is not None and time.monotonic() - _cached_at < _TTL_SECONDS:
         return _cached
     try:
         return await probe(conn)
     except Exception as exc:
-        logger.warning("corpus schema probe failed (%s); reading as before 0042",
-                       exc.__class__.__name__)
-        return LEGACY
+        logger.warning("corpus schema probe failed (%s); %s", exc.__class__.__name__,
+                       "keeping the last answer" if _cached is not None
+                       else "reading as before 0042")
+        return _cached if _cached is not None else LEGACY
 
 
 def invalidate() -> None:

@@ -20,7 +20,7 @@ export { analyticsPath, campaignSlug, readLinkMarkers } from "@/lib/analytics-ru
  * - Never `identify`. Events stay on PostHog's anonymous browser ID and are never
  *   linked to an account; signups and guest claims are events on that ID.
  * - Every event and every property is declared in `EVENTS` below. A property is a
- *   value from a closed set (collection keys, quotas, outcome codes, surfaces), a
+ *   value from a closed set (collection keys, outcome codes, surfaces), a
  *   flag, or a bounded count. Anything else is dropped before it is sent, so query
  *   text, passage text, notes, document IDs, emails, tokens and URLs cannot leave.
  * - Analytics never block or break the app: capture is synchronous, never awaited,
@@ -45,11 +45,10 @@ const collection = { kind: "collection" } as const;
 const collections = { kind: "collections" } as const;
 
 const AUDIENCE = oneOf(["guest", "signed_in"]);
-const QUOTA = oneOf([3, 4, 5, 10]);
 const RANK = count(100);
 const DURATION_MS = count(10 * 60 * 1000);
 const SEARCH_NUMBER = count(1000);
-const SIGNUP_REASON = oneOf(["limit", "library", "saved", "history", "notes", "feature"]);
+const SIGNUP_REASON = oneOf(["limit", "library", "saved", "history", "feature"]);
 // The curated examples' slugs (services/api/app/curated_examples.json; a test keeps
 // them equal). A slug names a fixed question, never anything a visitor typed.
 export const EXAMPLE_SLUGS = ["why-pray"] as const;
@@ -59,12 +58,12 @@ const EXAMPLE_SLUG = oneOf(EXAMPLE_SLUGS);
 export const EVENTS = {
   // Search funnel. "Started" is a submitted search, never a restored one.
   search_started: {
-    audience: AUDIENCE, collections, collection_count: count(20), quota: QUOTA,
-    focused: flag, narrowed: flag, guest_search_number: SEARCH_NUMBER,
+    audience: AUDIENCE, collections, collection_count: count(20),
+    narrowed: flag, guest_search_number: SEARCH_NUMBER,
   },
   search_completed: {
     audience: AUDIENCE, outcome: oneOf(["success", "degraded_success", "no_candidates"]),
-    result_count: RANK, quota: QUOTA, focused: flag, collection_count: count(20),
+    result_count: RANK, collection_count: count(20),
     wait_ms: DURATION_MS, guest_search_number: SEARCH_NUMBER,
   },
   search_failed: {
@@ -84,7 +83,7 @@ export const EVENTS = {
   passage_saved: { audience: AUDIENCE, collection, rank: RANK },
   passage_unsaved: { audience: AUDIENCE, collection },
   document_opened: {
-    audience: AUDIENCE, collection, surface: oneOf(["chunk_card", "saved", "reader_nav", "library"]),
+    audience: AUDIENCE, collection, surface: oneOf(["chunk_card", "saved"]),
     example: flag,
   },
 
@@ -105,8 +104,7 @@ export const EVENTS = {
   guest_claim_failed: { reason: oneOf(["auth_required", "ownership_conflict", "failed"]) },
 
   // Controls and navigation.
-  collection_toggled: { collection, enabled: flag, focused_eligible: flag, focused_selected: flag },
-  quota_changed: { from: QUOTA, to: QUOTA, focused_eligible: flag, focused_selected: flag },
+  collection_toggled: { collection, enabled: flag },
   navigation_selected: {
     destination: oneOf([
       "/search", "/sources", "/bookmarks", "/history", "/settings", "/about", "/feedback", "/discover",
@@ -122,8 +120,8 @@ export const EVENTS = {
   },
   rate_limit_hit: { limit_type: oneOf(["per_minute", "daily"]) },
   error_occurred: {
-    page: oneOf(["search", "route", "unknown"]),
-    error_type: oneOf(["auth_error", "network_error", "server_error", "render_error"]),
+    page: oneOf(["route", "unknown"]),
+    error_type: oneOf(["render_error"]),
   },
 } as const satisfies Record<string, Record<string, Spec>>;
 
@@ -205,10 +203,7 @@ function allowedEvent(event: string) {
 
 /** One outgoing property bag, reduced to what the allowlist names. */
 export function allowlistProperties(event: string, properties: Record<string, unknown>): Record<string, unknown> {
-  const declared = Object.hasOwn(EVENTS, event)
-    ? sanitizeEventProperties(event, properties) ?? {}
-    : {};
-  const kept: Record<string, unknown> = { ...declared };
+  const kept = sanitizeEventProperties(event, properties) ?? {};
   for (const [key, value] of Object.entries(properties)) {
     if (SDK_PROPERTIES.has(key)) {
       if (["string", "number", "boolean"].includes(typeof value)) kept[key] = value;
@@ -449,7 +444,7 @@ export function audienceOf(isGuest: boolean): AnalyticsAudience {
 
 export function trackDocumentOpened(params: {
   collection: string;
-  source: "chunk_card" | "reader_nav" | "saved" | "library";
+  source: "chunk_card" | "saved";
   isGuest?: boolean;
   example?: boolean;
 }) {
@@ -483,10 +478,6 @@ export function trackPassageCopied(params: { collection: string; isGuest: boolea
 
 export type ExampleSlug = (typeof EXAMPLE_SLUGS)[number];
 
-export function isExampleSlug(slug: string): slug is ExampleSlug {
-  return (EXAMPLE_SLUGS as readonly string[]).includes(slug);
-}
-
 export function trackExampleViewed(params: { slug: ExampleSlug; available: boolean; passageCount: number }) {
   capture("example_viewed", { slug: params.slug, available: params.available, passage_count: params.passageCount });
 }
@@ -506,30 +497,10 @@ export function trackExternalSourceOpened(params: { surface: "result_card" | "re
 export function trackCollectionToggled(params: {
   collection: string;
   enabled: boolean;
-  focusedEligible: boolean;
-  focusedSelected: boolean;
 }) {
   capture("collection_toggled", {
     collection: params.collection,
     enabled: params.enabled,
-    focused_eligible: params.focusedEligible,
-    focused_selected: params.focusedSelected,
-  });
-}
-
-type Quota = EventProperties<"quota_changed">["from"];
-
-export function trackQuotaChanged(params: {
-  from: number;
-  to: number;
-  focusedEligible: boolean;
-  focusedSelected: boolean;
-}) {
-  capture("quota_changed", {
-    from: params.from as Quota,
-    to: params.to as Quota,
-    focused_eligible: params.focusedEligible,
-    focused_selected: params.focusedSelected,
   });
 }
 
@@ -537,11 +508,8 @@ export function trackRateLimitHit(params: { limitType: "per_minute" | "daily" })
   capture("rate_limit_hit", { limit_type: params.limitType });
 }
 
-export function trackErrorOccurred(params: {
-  page: "search" | "route" | "unknown";
-  errorType: "auth_error" | "network_error" | "server_error" | "render_error";
-}) {
-  capture("error_occurred", { page: params.page, error_type: params.errorType });
+export function trackErrorOccurred(params: { page: "route" | "unknown" }) {
+  capture("error_occurred", { page: params.page, error_type: "render_error" });
 }
 
 /** The chip's position in the suggestion list; the question itself is never sent. */
@@ -563,14 +531,11 @@ export function trackSearchDeleted(params: { surface: "sidebar" | "history_page"
   capture("search_deleted", params);
 }
 
-export function trackFeedbackSubmitted(params: {
-  category: "bug" | "content" | "feature" | "general";
-  origin: "navigation" | "search_result" | "search_error" | "reader";
-}) {
+export function trackFeedbackSubmitted(params: Required<EventProperties<"feedback_submitted">>) {
   capture("feedback_submitted", params);
 }
 
-type SignupReason = "limit" | "library" | "saved" | "history" | "notes" | "feature";
+export type SignupReason = NonNullable<EventProperties<"signup_prompt_shown">["reason"]>;
 
 export function trackSignupPromptShown(reason: SignupReason) {
   capture("signup_prompt_shown", { reason });

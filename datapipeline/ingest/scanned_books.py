@@ -34,9 +34,9 @@ from dataclasses import dataclass, field
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from headings import mark, paragraphs, with_headings  # noqa: E402
-from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
+from identity import anchor as make_anchor  # noqa: E402
 from ingest.alphonsus_scans import _Para, _pieces, read_paragraphs  # noqa: E402
-from ingest.pieces import piece_reference  # noqa: E402
+from ingest.pieces import piece_anchors, piece_reference  # noqa: E402
 from ingest.teresa_scans import strip_marks  # noqa: E402
 from ingest.thml_doc import LABEL_MAX_CHARS  # noqa: E402
 from model import Document, Passage  # noqa: E402
@@ -459,12 +459,8 @@ def build_document(book: Book, data: dict | None = None,
         heads = {clean_text(section.paragraphs[j]): lv for j, lv in section.heads.items()}
         pieces = _pieces(section.paragraphs, frozenset(section.heads))
         label = clip_label(section.label)
-        seen: dict[int, int] = {}
-        for n, (first, body) in enumerate(pieces, 1):
-            seen[first] = seen.get(first, 0) + 1
-            anchor = chapter_key if n == 1 else (
-                f"{chapter_key}{PIECE_MARK}p{first + 1}"
-                + (f"-{seen[first]}" if seen[first] > 1 else ""))
+        anchors = piece_anchors(chapter_key, pieces)
+        for n, (anchor, (first, body)) in enumerate(zip(anchors, pieces), 1):
             content = "\n\n".join(clean_text(q) for q in body.split("\n\n"))
             marks = [mark(a, b, level=heads[content[a:b]])
                      for a, b in paragraphs(content) if content[a:b] in heads]
