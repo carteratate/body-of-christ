@@ -436,6 +436,8 @@ FATHERS_DATES = {
        for k in ("on-the-judgment-of-god", "concerning-faith", "the-morals")},
     **{_CF + f"spckbasil-{k}": (358, "c. 358 to 378", "II (Spanish), Basil, pp. 233-234")
        for k in ("the-longer-rules", "the-shorter-rules")},
+    # 5.6a: Gregory the Great's Dialogues (1608, ed. Gardner, 1911).
+    _CF + "dialoguesofsaint00greg-dialogues": (593, "593", "Gardner (1911), p. xix"),
     # 5.6a: the Rule of St. Benedict (Hunter Blair, 1906).
     _CF + "ruleofstbenedict00bene_1-the-rule": (535, "c. 535", "Hunter Blair (1906), p. vii"),
     # 5.6a: Possidius's Life of St. Augustine (Weiskotten, 1919).
@@ -552,6 +554,7 @@ FATHERS_GENRES = {
         ("on-the-judgment-of-god", "treatise"), ("concerning-faith", "treatise"),
         ("the-morals", "rule"), ("the-longer-rules", "rule"), ("the-shorter-rules", "rule"))},
     _CF + "ruleofstbenedict00bene_1-the-rule": "rule",
+    _CF + "dialoguesofsaint00greg-dialogues": "treatise",
     _CF + "didascaliaaposto0000unse-didascalia-apostolorum": "manual",
     _CF + "moralsonbookofj01greg-morals-on-the-book-of-job": "commentary",   # 5.6a
     _CF + "commentaryluke01cyriuoft-commentary-on-luke": "commentary",   # 5.6a

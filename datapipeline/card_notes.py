@@ -653,6 +653,9 @@ DOCUMENT_NOTES: dict[str, tuple[Note, ...]] = {
     # Its translator "revised, rearranged, and … abridged" it (Introduction, 1883; 5.6c).
     "medieval/theologians-sinnersguide00luis-sinners-guide": (caution(
         "incomplete", "This translation is revised and abridged."),),
+    # Gregory's Dialogues in the English of 1608 (5.6a).
+    "church-fathers/dialoguesofsaint00greg-dialogues": (caution(
+        "wording", "A translation of 1608: it calls St. Benedict \"Bennet\"."),),
 }
 
 # The translator of each scanned edition a council takes passages from (the passage's

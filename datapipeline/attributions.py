@@ -812,5 +812,9 @@ DOCUMENTS["church-fathers/ruleofstbenedict00bene_1-the-rule"] = {
     "certainty": "genuine",
     "basis": "Hunter Blair (1906), pp. v-ix; Gregory the Great, Dialogues II, 36"}
 
+# Gregory the Great's Dialogues (1608, ed. Gardner, 1911; the sweep, section 5).
+DOCUMENTS["church-fathers/dialoguesofsaint00greg-dialogues"] = {
+    "certainty": "genuine", "basis": "Gardner (1911), p. xix, from Gregory's Letters III, 5"}
+
 # Fields the registry's `attribution` object takes from DOCUMENTS; the rest are facts.
 ATTRIBUTION_KEYS = ("credited_as", "certainty", "clavis", "basis")

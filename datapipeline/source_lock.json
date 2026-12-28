@@ -13021,5 +13021,60 @@
   "hashed_on": "2026-12-28",
   "role": "vendored-unregistered",
   "note": "the text of Hunter Blair's Rule of St. Benedict (2nd edition, 1906) voted from three scans' OCR (ocr/typed.py, reader `collated`)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/dialoguesofsaint00greg/dialoguesofsaint00greg_djvu.xml",
+  "sha256": "654b48323722db6d31b0201e58fe4dde4303b6da0bfa9c2fe770031d4f973f5e",
+  "bytes": 8380619,
+  "url": "https://archive.org/download/dialoguesofsaint00greg/dialoguesofsaint00greg_djvu.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Gregory's Dialogues, ed. Gardner, 1911): the OCR the typed text is checked against (1.2f)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-gregory-dialogues/gregory_01_dialogues_book1.htm",
+  "sha256": "db40dba2a70ad2e38339c1760083daec1e3288e7eb408b19a5d38fb1515fe26e",
+  "bytes": 101613,
+  "url": "https://www.tertullian.org/fathers/gregory_01_dialogues_book1.htm",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Gregory's Dialogues (1911), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-gregory-dialogues/gregory_02_dialogues_book2.htm",
+  "sha256": "3e0032ef2d739faeb813ad87ec914e70a03a2ea4fb368fb6b4f35147db99d54b",
+  "bytes": 126822,
+  "url": "https://www.tertullian.org/fathers/gregory_02_dialogues_book2.htm",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Gregory's Dialogues (1911), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-gregory-dialogues/gregory_03_dialogues_book3.htm",
+  "sha256": "14ca2128ed57c26bc545735506d0c4c44270d411bccf481eb54ca8b18366eadc",
+  "bytes": 166116,
+  "url": "https://www.tertullian.org/fathers/gregory_03_dialogues_book3.htm",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Gregory's Dialogues (1911), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-gregory-dialogues/gregory_04_dialogues_book4.htm",
+  "sha256": "c0fcbac5f0d6cbf6a192398f793368cf85d2e26253db4a40d0edd116c43698b1",
+  "bytes": 202560,
+  "url": "https://www.tertullian.org/fathers/gregory_04_dialogues_book4.htm",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Gregory's Dialogues (1911), public domain: the typed text (ocr/typed.py)"
  }
 ]

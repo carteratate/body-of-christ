@@ -2092,6 +2092,24 @@
   "planned_for": null
  },
  {
+  "work": "The Dialogues of St. Gregory the Great",
+  "author": "Gregory the Great",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/dialoguesofsaint00greg/",
+  "document_id": null,
+  "edition": "The Dialogues of Saint Gregory, surnamed the Great, translated into our English tongue by P. W. and printed at Paris in 1608, re-edited with an introduction and notes by Edmund G. Gardner (London: Philip Lee Warner, 1911), pp. 3–258; Roger Pearse's transcription (tertullian.org) checked against Internet Archive scan dialoguesofsaint00greg",
+  "translator": "P. W.",
+  "first_published": 1608,
+  "source_url": "https://archive.org/details/dialoguesofsaint00greg",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by P. W. (1608), edited by Edmund G. Gardner (1911)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": "5.6a"
+ },
+ {
   "work": "The Rule of St. Benedict",
   "author": "Benedict of Nursia",
   "collection": "church-fathers",
