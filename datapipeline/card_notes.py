@@ -397,6 +397,28 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     # 5.6a: Salvian's On the Government of God (`ingest.salvian_government.NOTE`): the
     # whole work is cut short, so the overview says so once.
     **_fact_as_is("overview", "incomplete", "The surviving text breaks off in Book VIII."),
+    # 5.6a: the ANF volumes' whole works (1.8e).
+    "Not by Methodius: no ancient writer mentions it.": (
+        caution("authorship", "No ancient writer mentions it."),),
+    "Not by Julius Africanus; an apocryphal legend.": (
+        caution("authorship", "An apocryphal legend."),),
+    "The manuscripts give it to Julius Africanus, but no ancient writer does.": (caution(
+        "authorship", "The manuscripts give it to Julius Africanus, but no ancient writer "
+                      "does."),),
+    **_fact_as_is("card", "authorship",
+        "A later legend of Peter of Alexandria's martyrdom, not an authentic record of his "
+        "trial. The end is lost.",
+        "Not by Tertullian. The poems are by several unknown writers, most of them later than "
+        "he.",
+        "Not a letter and not by Clement of Rome: a homily, the oldest Christian sermon that "
+        "survives."),
+    **_fact_as_is("overview", None,
+        "The ancient liturgy of Jerusalem, named after the apostle James; the text grew over "
+        "centuries.",
+        "The ancient liturgy of Alexandria, named after the evangelist Mark; the text grew "
+        "over centuries.",
+        "The East Syrian liturgy named after Addai and Mari, held to be the apostles of "
+        "Mesopotamia."),
     "Not by Justin Martyr.": (),
     "Not by Justin Martyr. Riedweg (1994) proposes Marcellus of Ancyra, with a question "
     "mark.": (caution("authorship", "Riedweg (1994) proposes Marcellus of Ancyra as the "

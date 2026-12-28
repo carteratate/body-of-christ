@@ -178,6 +178,11 @@ FATHERS_DATES = {
     _CF + "second-century/ii.iv": (140, "c. 140 to 150", "I, The Shepherd of Hermas"),
     _CF + "second-century/iv.ii": (180, "shortly after 180", "I, Theophilus"),
     _CF + "second-century/v.ii": (177, "c. 177", "I, Athenagoras, the Plea"),
+    # 5.6a: the ANF volumes' whole works (1.8e).
+    _CF + "third-century/vi.vi": (240, "c. 240", "I (Spanish), Julius Africanus"),
+    _CF + "third-fourth-century/iv.i": (None, "6th century",
+                                        "ANF VII, note to On Easter: Venantius Fortunatus"),
+    _CF + "third-fourth-century/x.iii": (150, "c. 150", "I (Spanish), Second Clement, p. 64"),
     _CF + "third-fourth-century/viii.iii": (None, "1st century", "I, The Didache"),
     _CF + "third-century/iii.v": (200, "200 to 206", "II, Tertullian, To His Wife"),
     _CF + "third-century-2/iv.iv": (249, "249 to 258", "II, Cyprian, his episcopate"),
@@ -672,6 +677,15 @@ FATHERS_GENRES = {
     # Theodoret: the History a chronicle (other), the Eranistes dialogues (a treatise).
     _CF + "npnf203/iv.viii": "other", _CF + "npnf203/iv.ix": "treatise",
     _CF + "npnf203/iv.x": "letter",
+    # The ANF volumes' whole works (5.6a, 1.8e); the liturgies are service books (manual).
+    **{_CF + k: "sermon" for k in ("second-century/vi.v", "third-century-3/xi.viii",
+                                   "third-fourth-century/x.iii")},
+    **{_CF + k: "treatise" for k in ("third-century-3/xi.iv", "third-fourth-century/vi.i")},
+    **{_CF + k: "poem" for k in ("third-century/iii.xi", "third-fourth-century/iv.i")},
+    **{_CF + k: "other" for k in ("third-century-2/iv.iii", "third-century-3/ix.iii",
+                                  "third-century-3/v.iv", "third-century-3/v.vi")},
+    **{_CF + f"third-fourth-century/xii.{k}": "manual" for k in ("ii", "iii", "iv")},
+    _CF + "third-century/vi.vi": "letter",
     # NPNF2-05 (5.6a part 2): the treatises addressed to one person (To Eustathius, To
     # Ablabius, To Simplicius, On Pilgrimages) are letters; On the Soul and the Resurrection
     # is a dialogue.

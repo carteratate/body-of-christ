@@ -55,9 +55,9 @@ ADAPTERS = (
     "bernard_scans", "bonaventure_scans", "catena_scans", "de_sales_scans", "granada_scans",
     "john_of_the_cross", "liguori_scans", "montfort_scans", "preuss_scans", "teresa_scans",
     # Church Fathers (`sources/church-fathers/`)
-    "adomnan", "ambrose_letters", "ambrose_sacraments", "basil_address", "basil_ascetic",
-    "benedict_rule", "budge_paradise", "chrysostom_lazarus", "cyril_luke", "cyril_scans",
-    "cyril_vol47", "didascalia", "egeria", "ephrem_burgess", "ephrem_morris",
+    "adomnan", "ambrose_letters", "ambrose_sacraments", "anf_whole_works", "basil_address",
+    "basil_ascetic", "benedict_rule", "budge_paradise", "chrysostom_lazarus", "cyril_luke",
+    "cyril_scans", "cyril_vol47", "didascalia", "egeria", "ephrem_burgess", "ephrem_morris",
     "ephrem_refutations", "eugippius_severinus", "gregory_dialogues", "gregory_macrina",
     "gregory_moralia", "gregory_tours", "optatus_donatists", "pacian", "palladius_dialogue",
     "palladius_lausiac", "patrick", "possidius_augustine", "salvian_government",
@@ -76,8 +76,10 @@ def register(reg: registry.WorkRegistry, document, today: str) -> bool:
 
 
 def scan_path(document) -> str:
-    """The source path of a scanned work's rights row: its source key without the slug."""
-    return document.metadata["source_key"].rsplit("/", 1)[0] + "/"
+    """The source path of a work's rights row: its source key without the slug, or without
+    the div of a ThML volume."""
+    key = document.metadata["source_key"]
+    return key.split("#")[0] if "#" in key else key.rsplit("/", 1)[0] + "/"
 
 
 def mark_built(rows: list[dict], document, path: str, by_title: bool = True) -> bool:
