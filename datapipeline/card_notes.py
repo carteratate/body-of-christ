@@ -418,6 +418,10 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         "extracts in medieval Greek commentaries, some of which may not be Cyril's."),
     # Ambrose's Letters (Library of the Fathers 45, 5.6a).
     **_fact_as_is("overview", None, "Letter XXIII is thought not to be Ambrose's."),
+    # The Dialogue on the Life of Chrysostom (5.6a): its "Palladius" is spoken of in it.
+    **_fact_as_is("overview", None,
+        "The work names no author and is generally attributed to Palladius, Bishop of "
+        "Helenopolis; the bishop who speaks in it is unnamed."),
     "Written by Hegemonius; Archelaus is the bishop who debates Mani in it.": (
         overview("Archelaus is the bishop who debates Mani in it."),),
     "This is Jerome's revision of the commentary: he replaced Victorinus's comments on the "

@@ -486,6 +486,10 @@ FATHERS_DATES = {
     # years at Edessa, 363 to 373. The discourse On Virginity is not dated.
     _CF + "proserefutations01ephruoft-prose-refutations": (
         363, "363 to 373", "GEDSH, Ephrem (Brock)"),
+    # 5.6a: Palladius's Dialogue on the Life of Chrysostom (Moore, 1921), written about 408,
+    # in exile at Syene.
+    _CF + "thedialogueofpal00mooruoft-dialogue-on-the-life-of-chrysostom": (
+        408, "c. 408", "II (Spanish), Palladius, p. 196"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -615,6 +619,7 @@ FATHERS_GENRES = {
     _CF + "proserefutations01ephruoft-prose-refutations": "treatise",   # 5.6a
     _CF + "cu31924092341670-on-virginity": "sermon",
     _CF + "essaysonstudyuse00plutrich-address-to-young-men": "treatise",
+    _CF + "thedialogueofpal00mooruoft-dialogue-on-the-life-of-chrysostom": "other",   # 5.6a
     **{_CF + f"fivetomesagainst47cyri-{k}": "treatise"
        for k in ("five-tomes-against-nestorius", "scholia-on-the-incarnation",
                  "that-christ-is-one", "against-diodore-and-theodore")},

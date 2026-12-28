@@ -59827,6 +59827,48 @@
   "card_translator": "Translated by Mary H. Allies (1898)"
  },
  {
+  "work_id": "church-fathers/thedialogueofpal00mooruoft-dialogue-on-the-life-of-chrysostom",
+  "document_id": "814abc47-3be7-50f2-8669-e71dfa12a09e",
+  "collection": "church-fathers",
+  "source_key": "church-fathers/thedialogueofpal00mooruoft/dialogue-on-the-life-of-chrysostom",
+  "title": "Dialogue on the Life of Chrysostom",
+  "author": "Palladius",
+  "frozen_on": "2026-12-14",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": "genuine",
+   "clavis": null,
+   "basis": "Herbert Moore's introduction to the translation (S.P.C.K., 1921), pp. xiv–xix",
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "other",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 408,
+  "date_display": "c. 408",
+  "translation": "",
+  "source_credit": "Translated by Herbert Moore (1921)",
+  "attribution_note": "The work names no author and is generally attributed to Palladius, Bishop of Helenopolis; the bishop who speaks in it is unnamed.",
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by Herbert Moore (1921)"
+ },
+ {
   "work_id": "church-fathers/stpatrickhiswrit00whituoft-confession",
   "document_id": "a0411b4b-ac50-5494-8e0d-f5bc8e77ec8e",
   "collection": "church-fathers",
