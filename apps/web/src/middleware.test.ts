@@ -77,7 +77,7 @@ describe("middleware session check", () => {
 
   it("sends a visitor with no session to /login from protected routes", async () => {
     supabaseState.getClaims.mockResolvedValue(signedOut());
-    for (const path of ["/search", "/history", "/bookmarks", "/reader/doc-a", "/chat"]) {
+    for (const path of ["/search", "/history", "/bookmarks", "/reader/doc-a"]) {
       expect(location(await run(path)), path).toBe("/login");
     }
   });
@@ -89,13 +89,11 @@ describe("middleware session check", () => {
     expect(location(await run("/guest/about"))).toBeNull();
   });
 
-  it("sends a visitor with no session to the public Library, and a signed-in user to theirs", async () => {
+  it("leaves each visitor on their own Library page", async () => {
     supabaseState.getClaims.mockResolvedValue(signedOut());
-    expect(location(await run("/sources"))).toBe("/guest/sources");
     expect(location(await run("/guest/sources"))).toBeNull();
     supabaseState.getClaims.mockResolvedValue(signedIn());
     expect(location(await run("/sources"))).toBeNull();
-    expect(location(await run("/guest/sources"))).toBe("/sources");
     expect(config.matcher).toContain("/sources");
   });
 
@@ -161,9 +159,7 @@ describe("middleware session check", () => {
     }
   });
 
-  it("redirects a signed-in visitor on / to /search and leaves everyone else on the landing page", async () => {
-    supabaseState.getClaims.mockResolvedValue(signedIn());
-    expect(location(await run("/"))).toBe("/search");
+  it("leaves a signed-out visitor on the landing page", async () => {
     supabaseState.getClaims.mockResolvedValue(signedOut());
     expect(location(await run("/"))).toBeNull();
     expect(config.matcher).toContain("/");

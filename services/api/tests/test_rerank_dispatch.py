@@ -1,7 +1,6 @@
 """Rerank dispatcher: mode selection, pool slicing, and the all_scored contract."""
 from __future__ import annotations
 
-import logging
 from unittest.mock import AsyncMock, patch
 
 import pytest
@@ -68,24 +67,6 @@ def test_production_seats_ten_to_twenty_five_per_collection_from_eighty():
 
 
 # --- cohere_only ---
-
-async def test_cohere_only_returns_all_scored_leaving_dedup_room_to_work():
-    """Previously this asserted `len(ranked) == 4`, pinning a real bug as intended
-    behaviour: dedup and quota_cap run AFTER rerank and can only shrink the list, so
-    pre-slicing to quota made the pipeline under-deliver. quota_cap applies the real
-    per-collection limit downstream."""
-    per_col = {"bible": [_ranked(i, 0.9 - i * 0.05) for i in range(10)]}
-    with patch("app.rag.steps.rerank_cohere.run_per_collection",
-               new=AsyncMock(return_value=per_col)):
-        ranked, all_scored = await rerank.run(
-            RerankConfig(use_cohere=True, llm_provider=None),
-            {"bible": [_cand(i) for i in range(10)]}, "q", 4, CostTracker(),
-        )
-    assert len(ranked) == 10
-    assert len(all_scored) == 10
-    scores = [r.reranker_score for r in ranked]
-    assert scores == sorted(scores, reverse=True)
-
 
 # --- both ---
 
@@ -165,17 +146,6 @@ async def test_focused_budget_takes_precedence_over_a_seat_rule():
     assert len(pool) == 25
 
 
-async def test_both_focused_mode_sends_twenty_five_terminal_candidates(caplog):
-    per_col = {"bible": [_ranked(i, 0.9 - i / 1000) for i in range(30)]}
-    with caplog.at_level(logging.INFO):
-        pool, _ = await _terminal_pool(_HAIKU, per_col, 10, terminal_candidate_budget=25)
-
-    assert len(pool) == 25
-    assert "focused terminal rerank: candidates=25" in caplog.text
-    assert "duration_seconds=" in caplog.text
-    assert "cost=$" in caplog.text
-
-
 async def test_both_excludes_candidates_below_the_keep_floor():
     floor = settings.cohere_keep_score_floor
     per_col = {"bible": [_ranked(0, floor + 0.1), _ranked(1, floor - 0.1)]}
@@ -239,33 +209,6 @@ async def test_llm_rejected_chunk_is_not_resurrected_at_its_cohere_score():
         f"reranker-rejected chunk resurfaced at rank 1: "
         f"{[(r.collection, r.reranker_score) for r in final]}"
     )
-
-
-async def test_guarantee_candidates_use_terminal_reranker_scores_only():
-    floor = settings.cohere_keep_score_floor
-    per_col = {
-        "bible": [_ranked(0, 0.90, "bible")],
-        "church-law": [_ranked(1, floor - 0.02, "church-law")],  # below keep floor
-    }
-
-    async def _listwise(pool, query, tracker, provider, step="x"):
-        return [
-            _ranked(0, 0.80, "bible"),
-            _ranked(1, 0.20, "church-law"),
-        ]
-
-    with (
-        patch("app.rag.steps.rerank_cohere.run_per_collection",
-              new=AsyncMock(return_value=per_col)),
-        patch("app.rag.steps.llm_rerank.listwise.rerank_pool", new=_listwise),
-    ):
-        _r, all_scored = await rerank.run(
-            RerankConfig(use_cohere=True, llm_provider="haiku"),
-            {"bible": [_cand(0)], "church-law": [_cand(1, "church-law")]}, "q", 4,
-            CostTracker(),
-        )
-    assert "church-law" in {r.collection for r in all_scored}
-    assert next(r for r in all_scored if r.collection == "church-law").reranker_score == 0.20
 
 
 def test_llm_pool_is_globally_score_sorted():

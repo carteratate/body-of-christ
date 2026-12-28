@@ -270,19 +270,6 @@ def test_control_is_production_and_111_is_the_control():
         fastlane_arm("112")
 
 
-def test_fastlane_arms_toggle_one_stage_per_bit():
-    for bits, arm in FASTLANE_ARMS.items():
-        hyde, cohere, llm = (b == "1" for b in bits)
-        assert arm.retrieval.hyde is hyde
-        assert arm.retrieval.fts and arm.retrieval.fts_mode == "min_match"
-        assert arm.rerank.use_cohere is cohere
-        assert (arm.rerank.llm_provider == "luna") is llm
-        assert arm.rerank.mode == {
-            (False, False): "fusion_only", (False, True): "listwise_only",
-            (True, False): "cohere_only", (True, True): "both"}[(cohere, llm)]
-        assert isinstance(arm.rerank, FastlaneRerankConfig) is (not cohere)
-
-
 def test_production_still_refuses_a_pipeline_without_cohere():
     with pytest.raises(ValueError, match="must enable Cohere"):
         RerankConfig(use_cohere=False, llm_provider=None)

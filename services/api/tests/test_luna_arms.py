@@ -13,7 +13,7 @@ import pytest
 from app.config import settings
 from app.rag.compare import shared_runner
 from app.rag.pipelines import runner
-from app.rag.pipelines.registry import PIPELINES, RetrievalConfig
+from app.rag.pipelines.registry import PIPELINES
 from app.rag.steps import hyde_luna, hyde_s25
 from app.rag.steps.cost_tracker import CostTracker
 from app.rag.steps.llm_rerank import openai_provider
@@ -33,11 +33,6 @@ def test_production_pipeline_pins_no_overrides():
     assert provider is openai_provider.PROVIDER
     assert provider.model_id == settings.rerank_luna_model
     assert (provider.model_id, provider.reasoning_effort) == ("gpt-6-luna", "medium")
-
-
-def test_genre_pick_model_is_a_separate_setting_defaulting_to_5_6():
-    assert settings.hyde_genre_luna_model == "gpt-5.6-luna"
-    assert settings.hyde_luna_model == "gpt-5.6-luna"
 
 
 # --- rerank config validation and provider overrides -------------------------
@@ -125,24 +120,6 @@ async def test_genre_override_is_called_and_costed_as_that_model():
     assert client.chat.completions.create.await_args.kwargs["model"] == "gpt-6-luna"
     assert tracker.breakdown()["hyde_genre_select"] == pytest.approx(
         (10 * 0.10 + 20 * 0.50) / 1e6)
-
-
-def test_hyde_overrides_only_include_what_a_pipeline_pins():
-    assert runner.hyde_overrides(RetrievalConfig()) == {}
-    assert runner.hyde_overrides(PIPELINES["hyde6_cohere_luna"].retrieval) == {
-        "passage_model": "gpt-6-luna", "genre_model": "gpt-5.6-luna",
-    }
-    assert runner.hyde_overrides(PIPELINES["hyde6_cohere_luna6"].retrieval) == {
-        "passage_model": "gpt-6-luna", "genre_model": "gpt-6-luna",
-    }
-
-
-def test_hybrid_arm_keeps_its_pinned_genre_pick_and_reranker():
-    arm = PIPELINES["hyde6_cohere_luna"]
-    provider = arm.rerank.provider()
-    assert (provider.model_id, provider.reasoning_effort) == ("gpt-5.6-luna", "medium")
-    assert arm.retrieval.hyde_genre_luna_model == settings.hyde_genre_luna_model
-    assert arm.rerank.use_cohere is True
 
 
 # --- shared evaluation capture ----------------------------------------------

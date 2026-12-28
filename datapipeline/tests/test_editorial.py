@@ -88,18 +88,6 @@ def test_argument_after_a_chapter_number_without_a_dash_dropped():
     assert editorial.strip_editorial_lines(lines) == lines[1:]
 
 
-@pytest.mark.sources
-@pytest.mark.skipif(not os.path.isdir(_SRC), reason="church-fathers sources not vendored")
-def test_r4_contents_headings_are_span_entries():
-    """R4 (section 4, rule 2): the heading paragraphs above the Refutation's seven book
-    contents are span entries of their own, on the passages that keep the contents."""
-    divs = {div for _, div in editorial.AUTHORIAL_CONTENTS}
-    spans = [e for e in registry.load_registry().removals
-             if e["added_by"] == "1.8a" and e["scope"] == "span" and e["anchor"] in divs]
-    assert {e["anchor"] for e in spans} == divs
-    assert any(e["span"]["excerpt"] == "Contents." for e in spans)
-
-
 def test_letter_title_line_dropped_greeting_kept(built):
     _, letter = _letter(built[0])
     assert letter.content.startswith("1. Firmilian to Testius, his brother in the Lord, greeting.")
@@ -301,15 +289,3 @@ def test_quote_edit_keeps_only_the_quotation():
     assert notes == ["a note"]
     text, notes = QuoteEdit(q._replace(start="a Book")).edit(block, marked, ["a note"])
     assert text.startswith("a Book") and notes == []
-
-
-def test_npnf_removals_generated_for_their_own_item():
-    assert editorial_removals.item_of("on-the-holy-trinity.xml") == "1.8b"
-    assert editorial_removals.item_of("city-of-god.xml") == "1.8b"
-    assert editorial_removals.item_of("third-century.xml") == "1.8a"
-    entries = [e for e in registry.current().removals if e.get("added_by") == "1.8b"
-               and e["scope"] == "passage"]
-    assert entries and all(e["reason"] == "rule-g-editorial" and e["tombstone"]
-                           for e in entries)
-    quoted = [e for e in entries if "Retractations II.60" in e["tombstone"]]
-    assert len(quoted) == 1

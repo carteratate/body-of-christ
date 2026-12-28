@@ -4,6 +4,7 @@ from functools import partial
 
 import pytest
 
+import registry
 from headings import problems
 from ingest import catena_scans as C
 from tests.scan_world import frozen_text
@@ -82,36 +83,19 @@ def test_john_sets_a_verse_printed_again_as_a_heading():
     assert [t for _, t in one.groups[1].paras][-1].startswith("And he said he was not Elias")
 
 
-def test_luke_builds_from_its_checked_text():
-    doc = C.build_document()
-    assert doc.author == "Thomas Aquinas (compiler)"
-    assert len({p.anchor for p in doc.passages}) == len(doc.passages)
-    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
-    assert labels == ["Preface"] + [f"Chapter {n}" for n in range(1, 25)]
+@pytest.mark.parametrize("w, required", [
+    (C.LUKE, {C.PSEUDO_CHRYSOSTOM, "Isidore of Pelusium"}),
+    (C.JOHN, {"Alcuin of York", "Didymus the Blind", "Council of Ephesus"}),
+], ids=["luke", "john"])
+def test_each_gospel_builds_from_its_checked_text(w, required):
+    doc = C.build_document(w=w)
+    active = [r["anchor"] for r in registry.current().passages
+              if r["document_id"] == doc.id and r["status"] == "active"]
+    assert sorted(p.anchor for p in doc.passages) == sorted(active)
+    assert len(set(active)) == len(active)
     authors = {p.passage_author for p in doc.passages}
-    assert not authors & C.LUKE.excluded
-    assert C.PSEUDO_CHRYSOSTOM in authors and "Isidore of Pelusium" in authors
+    assert not authors & w.excluded
+    assert required <= authors
     for p in doc.passages:
         assert not problems(p.content, (p.metadata or {}).get("headings", [])), p.anchor
-        assert p.reference.startswith(f"{C.LUKE.title}, {p.chapter_label}")
-    # The p. 514 paragraph the margin gives to Gregory.
-    assert any(p.passage_author == "Gregory the Great"
-               and p.content.startswith("Because then the proud refuse to come")
-               for p in doc.passages)
-
-
-def test_john_builds_from_its_checked_text():
-    doc = C.build_document(w=C.JOHN)
-    assert len({p.anchor for p in doc.passages}) == len(doc.passages)
-    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
-    assert labels == [f"Chapter {n}" for n in range(1, 22)]
-    authors = {p.passage_author for p in doc.passages}
-    assert not authors & C.JOHN.excluded
-    assert {"Alcuin of York", "Didymus the Blind", "Council of Ephesus"} <= authors
-    for p in doc.passages:
-        assert not problems(p.content, (p.metadata or {}).get("headings", [])), p.anchor
-        assert p.reference.startswith(f"{C.JOHN.title}, {p.chapter_label}")
-    # p. 623's paragraph the margin gives to Augustine.
-    assert any(p.passage_author == "Augustine"
-               and "He saith to him again the second time" in p.content
-               for p in doc.passages)
+        assert p.reference.startswith(f"{w.title}, {p.chapter_label}")

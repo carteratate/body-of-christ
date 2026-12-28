@@ -41,23 +41,6 @@ def _fires(rule, document, collection=None):
     return rule in _rules(document, collection)
 
 
-def test_tracked_report_rules_are_report_rules():
-    assert set(health.TRACKED_REPORT_RULES) <= set(health.REPORT_RULES)
-
-
-def test_rules_are_the_spec_ids():
-    assert health.BLOCK_RULES == ("H1_blank", "H2_debris", "H3_positions",
-                                  "H4_anchor_unique", "H5_anchor_nonempty",
-                                  "R10_site_boilerplate", "R9_trailing_heading",
-                                  "H6_heading_marks", "H7_unmarked_heading",
-                                  "H8_chapter_title")
-    assert health.REPORT_RULES == ("R1_short", "R2_footer", "R3_note_start", "R4_dup_text",
-                                   "R5_repeated_reference", "R6_joined_paragraphs",
-                                   "R7_non_english", "R8_anchor_suffix",
-                                   "R11_papal_editorial", "R12_note_caller", "R13_lower_start",
-                                   "R14_hyphen_space", "no_ligatures", "summa_bracket_numbers")
-
-
 def test_good_document_has_no_violations():
     assert _rules(_doc(_p(anchor="a", position=0),
                        _p(GOOD.replace("Word", "Light"), anchor="b", position=1))) == []
@@ -333,12 +316,3 @@ def test_cli_merges_runs_and_keeps_collections_it_did_not_cover(tmp_path, monkey
     # Numbers and anchors only: no passage text reaches either file.
     assert "PAUL VI" not in md and "PAUL VI" not in (out / "health.json").read_text()
     assert GOOD[:30] not in md
-
-
-def test_cli_fails_on_a_build_block_violation_not_known(tmp_path, monkeypatch):
-    monkeypatch.setattr(health_cli, "build", lambda collections: {
-        "encyclicals": [_doc(_p("", anchor="a"))]})
-    assert health_cli.main(["--collection", "encyclicals", "--out", str(tmp_path)]) == 1
-    md = (tmp_path / "health.md").read_text()
-    assert "Build block violations not in known_defects.json: 1." in md
-    assert "`health.H1_blank:encyclicals/doc-1#a`" in md

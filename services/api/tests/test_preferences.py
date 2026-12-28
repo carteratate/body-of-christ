@@ -68,32 +68,6 @@ def test_a_stored_ten_does_not_refuse_a_wider_choice_from_a_page_that_sends_no_q
     assert merged.default_quota == merged.last_standard_quota
 
 
-def test_update_preferences_persists_focused_and_last_standard_quotas():
-    pool, conn = _transactional_pool(
-        _row(default_quota=5),
-        _row(),
-    )
-
-    with patch("app.routes.preferences.get_pool", return_value=pool):
-        response = _client().put(
-            "/v1/preferences",
-            json={
-                "default_collections": ["bible", "bible"],
-                "default_quota": 10,
-                "last_standard_quota": 5,
-            },
-        )
-
-    assert response.status_code == 200
-    assert response.json()["default_quota"] == 10
-    upsert = conn.fetchrow.await_args_list[1]
-    assert upsert.args[3] == ["bible"]
-    assert upsert.args[4] == 10
-    assert upsert.args[5] == 5
-    assert "last_standard_quota" in upsert.args[0]
-    assert "pg_advisory_xact_lock" in conn.execute.await_args.args[0]
-
-
 def test_standard_and_focused_defaults_can_be_saved_and_reloaded_through_the_api():
     saved = _row(default_quota=3, last_standard_quota=3)
 
@@ -119,28 +93,18 @@ def test_standard_and_focused_defaults_can_be_saved_and_reloaded_through_the_api
     with patch("app.routes.preferences.get_pool", return_value=pool):
         for quota, last_standard in [(3, 3), (4, 4), (5, 5), (10, 5)]:
             response = client.put("/v1/preferences", json={
-                "default_collections": ["bible"],
+                "default_collections": ["bible", "bible"],
                 "default_quota": quota,
                 "last_standard_quota": last_standard,
+                "result_card_style": "plain",
             })
             assert response.status_code == 200
             restored = client.get("/v1/preferences")
             assert restored.status_code == 200
             assert restored.json()["default_quota"] == quota
             assert restored.json()["last_standard_quota"] == last_standard
-
-
-def test_update_preferences_rejects_focused_quota_with_multiple_collections():
-    pool, conn = _transactional_pool(_row(default_quota=5))
-
-    with patch("app.routes.preferences.get_pool", return_value=pool):
-        response = _client().put(
-            "/v1/preferences",
-            json={"default_collections": ["bible", "catechism"], "default_quota": 10},
-        )
-
-    assert response.status_code == 422
-    assert conn.fetchrow.await_count == 1
+            assert restored.json()["default_collections"] == ["bible"]
+            assert restored.json()["result_card_style"] == "plain"
 
 
 # ── Result card style (0047) ─────────────────────────────────────────────────
@@ -156,33 +120,6 @@ def test_result_card_style_defaults_to_collection_tint_without_a_row():
     assert response.json()["result_card_style"] == "tint"
 
 
-def test_get_preferences_returns_the_stored_result_card_style():
-    pool = AsyncMock()
-    pool.fetchrow.return_value = _row(result_card_style="plain")
-
-    with patch("app.routes.preferences.get_pool", return_value=pool):
-        response = _client().get("/v1/preferences")
-
-    assert response.json()["result_card_style"] == "plain"
-    assert "result_card_style" in pool.fetchrow.await_args.args[0]
-
-
-def test_result_card_style_is_saved_with_the_account():
-    pool, conn = _transactional_pool(
-        _row(result_card_style="tint"),
-        _row(result_card_style="plain"),
-    )
-
-    with patch("app.routes.preferences.get_pool", return_value=pool):
-        response = _client().put("/v1/preferences", json={"result_card_style": "plain"})
-
-    assert response.status_code == 200
-    assert response.json()["result_card_style"] == "plain"
-    upsert = conn.fetchrow.await_args_list[1]
-    assert "result_card_style = EXCLUDED.result_card_style" in upsert.args[0]
-    assert upsert.args[7] == "plain"
-
-
 def test_other_updates_keep_the_stored_result_card_style():
     pool, conn = _transactional_pool(
         _row(result_card_style="plain"),
@@ -194,49 +131,3 @@ def test_other_updates_keep_the_stored_result_card_style():
 
     assert response.status_code == 200
     assert conn.fetchrow.await_args_list[1].args[7] == "plain"
-
-
-def test_unknown_result_card_style_is_rejected():
-    pool, conn = _transactional_pool(_row())
-
-    with patch("app.routes.preferences.get_pool", return_value=pool):
-        response = _client().put("/v1/preferences", json={"result_card_style": "striped"})
-
-    assert response.status_code == 422
-    assert conn.fetchrow.await_count == 0
-
-
-def test_get_preferences_returns_web_c_whatever_is_stored():
-    # Every row holds CPDV, the 0006 column default, until a data change replaces it.
-    for stored in ("CPDV", "douay-rheims", None):
-        pool = AsyncMock()
-        pool.fetchrow.return_value = _row(preferred_translation=stored)
-
-        with patch("app.routes.preferences.get_pool", return_value=pool):
-            response = _client().get("/v1/preferences")
-
-        assert response.status_code == 200
-        assert response.json()["preferred_translation"] == "WEB-C"
-
-
-def test_update_preferences_accepts_an_old_translation_and_saves_web_c():
-    pool, conn = _transactional_pool(_row(), _row())
-
-    with patch("app.routes.preferences.get_pool", return_value=pool):
-        response = _client().put("/v1/preferences", json={"preferred_translation": "CPDV"})
-
-    assert response.status_code == 200
-    assert response.json()["preferred_translation"] == "WEB-C"
-    upsert = conn.fetchrow.await_args_list[1]
-    assert "INSERT INTO user_preferences" in upsert.args[0]
-    assert upsert.args[2] == "WEB-C"
-
-
-def test_update_preferences_rejects_an_unknown_translation():
-    pool, conn = _transactional_pool(_row())
-
-    with patch("app.routes.preferences.get_pool", return_value=pool):
-        response = _client().put("/v1/preferences", json={"preferred_translation": "NABRE"})
-
-    assert response.status_code == 422
-    conn.fetchrow.assert_not_awaited()

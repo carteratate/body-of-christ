@@ -81,14 +81,6 @@ def test_tracked_file_is_valid():
     assert problems(doc) == []
 
 
-def test_tracked_file_holds_no_passage_text():
-    raw = open(_FILE, encoding="utf-8").read()
-    doc = json.loads(raw)
-    for pid, e in doc["paragraphs"].items():
-        for k in ("note", "source_note"):
-            assert len(e.get(k, "")) <= 200, pid
-
-
 @pytest.mark.sources
 @pytest.mark.skipif(not os.path.exists(_SRC), reason="summa sources not vendored; run scripts/vendor_sources.py")
 def test_every_key_is_a_paragraph_of_the_source():

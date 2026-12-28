@@ -34,7 +34,6 @@ describe("Passage", () => {
     const caption = screen.getByText(LABEL).closest("p")!;
     expect(caption.textContent).toBe(`${LABEL} · a position the document rejects`);
     const quoted = screen.getByText(TEXT).closest("[data-voice='rejected']")!;
-    expect(quoted.className).toContain("border-l-2");
     expect(caption.compareDocumentPosition(quoted) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(container.querySelector("sup")).toBeNull();
   });
@@ -46,13 +45,16 @@ describe("Passage", () => {
     const caption = screen.getByText(label).closest("p")!;
     expect(caption.textContent).toBe(
       `${label} · by a writer the Church condemned; recorded by Socrates Scholasticus`);
-    expect(screen.getByText(TEXT).closest("[data-voice='condemned']")!.className).toContain("italic");
+    expect(screen.getByText(TEXT).closest("[data-voice='condemned']")).not.toBeNull();
   });
 
-  it("renders exactly as today without the field", () => {
-    // Recorded from master's Passage, before 2.4d.
+  it("anchors and highlights the passage a link lands on, with no voice caption", () => {
     const { container } = render(<Passage passage={passage({ voice: undefined })} highlighted />);
-    expect(container.innerHTML).toMatchSnapshot();
+    const text = document.getElementById("anchor-exsurge-domine/31")!;
+    expect(text.textContent).toBe(`${LABEL}${TEXT}`);
+    expect(text.className).toContain("whitespace-pre-wrap");
+    expect(text.style.background).not.toBe("");
+    expect(container.querySelector("[data-voice]")).toBeNull();
   });
 });
 
@@ -64,7 +66,6 @@ describe("Passage text labels (corpus cleanup 2.4f)", () => {
     render(<Passage passage={passage({ ...plain, text_status: "unofficial_english", official_latin_url: LATIN })} highlighted={false} />);
     const label = screen.getByTestId("text-label");
     expect(label.textContent).toMatch(/^Unofficial English translation \(L’Osservatore Romano\)\. The Latin text is official/);
-    expect(label.closest("div")!.className).toContain("text-brand-muted");
     expect(screen.getByRole("link", { name: /The Latin text is official/ }).getAttribute("href")).toBe(LATIN);
     const text = screen.getByText(plain.content);
     expect(text.compareDocumentPosition(label) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

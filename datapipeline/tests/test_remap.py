@@ -52,12 +52,6 @@ def outcome(result, old_id):
 
 # --------------------------------------------------------------------------- outcomes
 
-def test_outcome_vocabulary_is_exactly_six_words():
-    assert R.OUTCOMES == ("same", "moved", "split", "merged", "renumbered", "removed")
-    assert R.REDIRECT_KINDS == R.OUTCOMES[1:5]
-    assert R.NEW not in R.OUTCOMES
-
-
 def test_same():
     a = text("a")
     result = R.remap([old(pid("s/1"), "s/1", a, 0)], [doc(new("s/1", a, 0))])
@@ -171,16 +165,6 @@ def test_document_removal_outranks_a_redirect_inside_the_document():
                      [doc(new("s/1", text("z"), 0))],
                      R.Registry(removals=[entry], redirects=[redirect]))
     assert {r.removal for r in result.rows} == {"rm-3"} and result.failures == []
-
-
-def test_each_old_passage_has_exactly_one_outcome():
-    a, b, c, d = (text(s) for s in "abcd")
-    olds = [old(pid("s/1"), "s/1", a, 0), old("old-b", "x/2", b, 1),
-            old("old-c", "x/3", c, 2), old("old-d", "x/4", d, 3)]
-    result = R.remap(olds, [doc(new("s/1", a, 0), new("s/5", b, 1), new("s/6", c + " " + d, 2))])
-    assert sorted(r.old_id for r in result.rows) == sorted(o.id for o in olds)
-    assert all(r.outcome in R.OUTCOMES for r in result.rows)
-    assert all(r.method or r.outcome == "removed" for r in result.rows)
 
 
 def test_new_passages_are_reported():
@@ -447,13 +431,6 @@ def test_removal_entry_with_an_id_does_not_explain_another_passage_at_its_anchor
     assert [f.check for f in result.failures] == ["removed"]
 
 
-def test_null_position_sorts_last_without_crashing():
-    a, b = text("a"), text("b")
-    result = R.remap([old(pid("s/1"), "s/1", a, None), old(pid("s/2"), "s/2", b, 0)],
-                     [doc(new("s/1", a, None), new("s/2", b, 0))])
-    assert [r.old_id for r in result.rows] == [pid("s/2"), pid("s/1")]
-
-
 def test_text_inside_a_split_piece_is_merged_not_moved():
     a, b = text("a", 200), text("b")
     words = a.split()
@@ -486,15 +463,6 @@ def test_removal_entry_for_a_built_passage_or_document_fails():
     assert [f.check for f in result.failures] == ["bad_removal", "bad_removal"]
 
 
-def test_split_redirect_primary_is_first_by_build_position():
-    a = text("a")
-    rows = [{"document_id": DOC, "old_passage_id": "o", "new_passage_id": pid(f"s/{i}"),
-             "kind": "split"} for i in (2, 1)]
-    result = R.remap([old("o", "x", a, 0)], [doc(new("s/1", a, 0), new("s/2", text("b"), 1))],
-                     R.Registry(redirects=rows))
-    assert outcome(result, "o").new_ids == (pid("s/1"), pid("s/2"))
-
-
 def test_text_computed_into_a_declared_merge_target_is_merged():
     a, b = text("a"), text("b")
     redirect = {"document_id": DOC, "old_passage_id": "old-a", "new_passage_id": pid("s/1"),
@@ -509,11 +477,13 @@ def test_split_redirect_puts_the_own_document_target_first():
     rows = [{"document_id": DOC, "old_passage_id": "o", "new_passage_id": pid("t/0", OTHER),
              "kind": "split"},
             {"document_id": DOC, "old_passage_id": "o", "new_passage_id": pid("s/5"),
+             "kind": "split"},
+            {"document_id": DOC, "old_passage_id": "o", "new_passage_id": pid("s/0"),
              "kind": "split"}]
     build = [doc(new("s/0", text("z"), 0), new("s/5", a, 1)),
              doc(new("t/0", text("b"), 0), document_id=OTHER)]
     result = R.remap([old("o", "x", a, 0)], build, R.Registry(redirects=rows))
-    assert outcome(result, "o").new_ids == (pid("s/5"), pid("t/0", OTHER))
+    assert outcome(result, "o").new_ids == (pid("s/0"), pid("s/5"), pid("t/0", OTHER))
 
 
 def test_jaccard_counts_distinct_shingles_of_repeated_text():

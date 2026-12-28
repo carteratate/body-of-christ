@@ -16,7 +16,7 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 from qdrant_client.models import (
-    FieldCondition, Filter, MatchValue,
+    FieldCondition, MatchValue,
 )
 
 from app import corpus_schema
@@ -72,18 +72,6 @@ def test_papal_issuers_cover_the_registry():
 
 # --- Without scopes, today's filters -----------------------------------------------
 
-@pytest.mark.parametrize("must_not", [
-    None, [FieldCondition(key="searchable", match=MatchValue(value=False))],
-])
-def test_a_whole_collection_gives_todays_qdrant_filter(must_not):
-    before = Filter(
-        must=[FieldCondition(key="collection", match=MatchValue(value="papal"))],
-        must_not=must_not,
-    )
-    after = CollectionScope("papal").to_qdrant_filter(must_not)
-    assert after.model_dump_json() == before.model_dump_json()
-
-
 @pytest.mark.parametrize("key", sorted(BEFORE))
 def test_a_whole_collection_gives_todays_sql(key):
     schema, mode = key.split("/")
@@ -127,12 +115,6 @@ def test_excluded_values_become_must_not_and_null_safe_sql():
     assert "(d.genre IS NULL OR d.genre <> ALL($4::text[]))" in sql
     assert "(d.issuer IS NULL OR d.issuer <> ALL($5::text[]))" in sql
     assert args == [["apostolic-letter", "other"], ["pope-pius-ix"]]
-
-
-def test_an_issuer_alone_takes_the_first_free_parameter():
-    sql, args = CollectionScope("papal", excluded_issuers=frozenset({"pope-leo-xiii"})
-                                ).to_sql("d", 4)
-    assert "$4::text[]" in sql and "$5" not in sql and args == [["pope-leo-xiii"]]
 
 
 def test_the_searchable_condition_is_kept_beside_the_scope():
@@ -238,15 +220,6 @@ def test_an_invalid_issuer_is_a_422_with_its_code_for_guests(caplog):
     assert response.json()["detail"]["code"] == "invalid_issuer"
     assert "guest search refused: code=invalid_issuer" in caplog.text
     assert "grace" not in caplog.text
-
-
-def test_the_older_codes_keep_their_plain_detail():
-    from app.routes.search import router
-
-    body = {"query": "grace", "quota": 10, "filters": {"collections": ["bible", "summa"]}}
-    response = route_client(router).post("/v1/search", json=body)
-    assert response.status_code == 422
-    assert response.json()["detail"] == "Quota 10 requires exactly one collection."
 
 
 def test_a_restore_returns_the_stored_selection():

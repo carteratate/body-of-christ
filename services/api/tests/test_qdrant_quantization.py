@@ -49,12 +49,12 @@ def test_defaults_are_oversampling_four_with_rescore():
 
 
 def test_oversampling_below_one_is_refused():
-    for bad in (0.5, float("nan"), float("inf")):
-        with pytest.raises(ValueError, match="qdrant_oversampling"):
-            RetrievalConfig(qdrant_oversampling=bad)
-        with pytest.raises(ValidationError, match="QDRANT_OVERSAMPLING"):
-            Settings.model_validate({**settings.model_dump(by_alias=False),
-                                     "qdrant_oversampling": bad})
+    bad = 0.5
+    with pytest.raises(ValueError, match="qdrant_oversampling"):
+        RetrievalConfig(qdrant_oversampling=bad)
+    with pytest.raises(ValidationError, match="QDRANT_OVERSAMPLING"):
+        Settings.model_validate({**settings.model_dump(by_alias=False),
+                                 "qdrant_oversampling": bad})
 
 
 def test_the_eval_fingerprint_records_the_defaults(monkeypatch):
@@ -79,8 +79,8 @@ def test_production_does_not_pin_the_params():
 
 async def test_every_vector_query_carries_the_settings(monkeypatch):
     client = _RecordingClient()
-    monkeypatch.setattr(settings, "qdrant_oversampling", 4.0)
-    monkeypatch.setattr(settings, "qdrant_rescore", True)
+    monkeypatch.setattr(settings, "qdrant_oversampling", 2.0)  # neither is the default
+    monkeypatch.setattr(settings, "qdrant_rescore", False)
     monkeypatch.setattr(qdrant_client, "_searchable_indexed", True)
     monkeypatch.setattr(qdrant_client, "_searchable_checked_at", float("inf"))
     with patch.object(retrieve_vector, "get_qdrant_client", return_value=client):
@@ -90,20 +90,8 @@ async def test_every_vector_query_carries_the_settings(monkeypatch):
     assert len(client.calls) == 4
     for call in client.calls:
         q = _quantization(call)
-        assert (q.oversampling, q.rescore) == (4.0, True)
+        assert (q.oversampling, q.rescore) == (2.0, False)
         assert not q.ignore
-
-
-async def test_settings_changes_reach_the_query(monkeypatch):
-    client = _RecordingClient()
-    monkeypatch.setattr(settings, "qdrant_oversampling", 2.0)
-    monkeypatch.setattr(settings, "qdrant_rescore", False)
-    monkeypatch.setattr(qdrant_client, "_searchable_indexed", True)
-    monkeypatch.setattr(qdrant_client, "_searchable_checked_at", float("inf"))
-    with patch.object(retrieve_vector, "get_qdrant_client", return_value=client):
-        await retrieve_vector.run([0.1], {}, ["bible"], 4)
-    q = _quantization(client.calls[0])
-    assert (q.oversampling, q.rescore) == (2.0, False)
 
 
 async def test_explicit_params_override_the_settings(monkeypatch):

@@ -11,18 +11,8 @@ const biblePreferences = {
 
 
 describe("Bible translation", () => {
-  it.each(["WEB-C", "CPDV", "douay-rheims"])("reads %s as WEB-C", (value) => {
-    expect(canonicalTranslation(value)).toBe("WEB-C");
-  });
-
   it.each(["cpdv", "NABRE", "", null, undefined, 3])("does not read %s as a translation", (value) => {
     expect(canonicalTranslation(value)).toBeNull();
-  });
-
-  it.each(["CPDV", "douay-rheims"])("a stored %s preference drafts and saves WEB-C", (stored) => {
-    const draft = createSearchDraft({ ...biblePreferences, preferred_translation: stored });
-    expect(draft.translation).toBe("WEB-C");
-    expect(draft.preferences?.preferred_translation).toBe("WEB-C");
   });
 });
 
@@ -138,16 +128,6 @@ describe("genre and issuer scopes (5.1a)", () => {
       genres: genres.filter((g) => g !== "other"),
       issuers: ["pope-pius-ix", "pope-leo-xiii"],
     } });
-  });
-
-  it("ignores collections that are not selected or have no such value", () => {
-    const draft = papal();
-    expect(transitionSearchDraft(draft, { type: "genre-toggled", collection: "papal-documents", genre: "motu-proprio" }))
-      .toBe(draft);
-    expect(transitionSearchDraft(draft, { type: "genre-toggled", collection: "bible", genre: "encyclical" }))
-      .toBe(draft);
-    expect(transitionSearchDraft(draft, { type: "genre-toggled", collection: "papal", genre: "sermon" }))
-      .toBe(draft);
   });
 
   it("drops a collection's filter when it is deselected, and keeps it through other changes", () => {

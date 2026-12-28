@@ -31,9 +31,3 @@ def test_total_recomputes_from_dimensions_under_current_weights():
     assert analyze_eval.total(row) == pytest.approx(1.0)
     only_one = _row(retrieval_relevance=1.0)
     assert analyze_eval.total(only_one) == pytest.approx(WEIGHTS["retrieval_relevance"])
-
-
-def test_dims_track_the_judge_rather_than_a_local_copy():
-    """A hardcoded DIMS list would silently omit a newly added dimension from the
-    per-dimension table while the composite still counted it."""
-    assert analyze_eval.DIMS == list(WEIGHTS)

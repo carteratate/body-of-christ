@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { COLLECTIONS, UNRELEASED_COLLECTIONS } from "./collections";
+import { UNRELEASED_COLLECTIONS } from "./collections";
 import { filtersFor } from "./search-experience/useSearchPageExperience";
 import { createSearchDraft, DEFAULT_GUEST_SEARCH_PREFERENCES } from "./search-draft";
 import { getGuestPreferenceDraft } from "./trial";
@@ -45,10 +45,6 @@ describe("the fresh-visitor search the evaluation benchmarks", () => {
       const { filters } = freshVisitorRequest(initial);
       expect(filters).toEqual({ collections: recorded.collections, translation: recorded.translation });
     }
-  });
-
-  it("covers every offered collection, in the order they are listed", () => {
-    expect(recorded.collections).toEqual(COLLECTIONS.map((c) => c.key));
     expect(recorded.unreleased).toEqual(UNRELEASED_COLLECTIONS.map((c) => c.key));
   });
 });

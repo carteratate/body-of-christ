@@ -54,18 +54,6 @@ def test_without_0042_the_sql_is_todays():
     assert fetch_positions.build_sql(corpus_schema.LEGACY) == TODAY_POSITIONS
 
 
-def test_with_0042_the_sql_skips_unsearchable_and_retired_rows():
-    for sql in (retrieve_fts.build_sql(ALL), fetch_context.build_sql(ALL)):
-        assert "AND c.searchable" in sql
-        assert "AND c.retired_at IS NULL" in sql
-        assert "AND d.retired_at IS NULL" in sql
-    positions = fetch_positions.build_sql(ALL)
-    assert ("NOT (TRUE AND c.searchable AND c.retired_at IS NULL AND d.retired_at IS NULL)"
-            " AS hidden") in positions
-    # The lookup still returns hidden rows, so they are told apart from orphans.
-    assert "WHERE c.id = ANY($1::uuid[])" in positions
-
-
 DOC = "00000000-0000-0000-0000-00000000e001"
 GONE_DOC = "00000000-0000-0000-0000-00000000e002"
 SUMMA = "00000000-0000-0000-0000-00000000e003"

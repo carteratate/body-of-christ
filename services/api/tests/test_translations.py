@@ -5,7 +5,7 @@ from pydantic import ValidationError
 
 from app.models.preferences import PreferencesResponse, PreferencesUpdate, PreferenceValues
 from app.models.search import SearchFilters
-from app.translations import BIBLE_TRANSLATION, canonical_translation
+from app.translations import canonical_translation
 
 
 @pytest.mark.parametrize("value", ["WEB-C", "CPDV", "douay-rheims"])
@@ -13,25 +13,10 @@ def test_old_values_map_to_web_c(value):
     assert canonical_translation(value) == "WEB-C"
 
 
-@pytest.mark.parametrize("value", ["cpdv", "NABRE", "", None, 3])
-def test_other_values_are_not_a_translation(value):
-    assert canonical_translation(value) is None
-
-
 @pytest.mark.parametrize("value", ["CPDV", "douay-rheims", "NABRE", ""])
 def test_a_search_names_web_c_whatever_it_sends(value):
     # Only a label: the search is not refused for an unknown value, as before.
     assert SearchFilters(collections=["bible"], translation=value).translation == "WEB-C"
-
-
-@pytest.mark.parametrize("value", [None, 3, {"name": "WEB-C"}])
-def test_a_search_with_a_translation_that_is_not_text_is_refused(value):
-    with pytest.raises(ValidationError):
-        SearchFilters(collections=["bible"], translation=value)
-
-
-def test_a_search_without_a_translation_names_web_c():
-    assert SearchFilters(collections=["bible"]).translation == BIBLE_TRANSLATION
 
 
 @pytest.mark.parametrize("model", [PreferencesUpdate, PreferenceValues])

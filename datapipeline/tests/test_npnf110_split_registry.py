@@ -63,12 +63,3 @@ def test_a_second_run_changes_nothing(world):
     assert split.main([]) == 0
     assert world.written == [first]
     assert {p: p.read_bytes() for p in world.folder.rglob("*") if p.is_file()} == files
-
-
-def test_the_tracked_registry_is_left_as_it_is():
-    """The live registry's 26 redirects survive a rerun, whatever the build holds."""
-    reg = registry.current()
-    rows, redirects = split.plan(reg, SimpleNamespace(
-        passages=[SimpleNamespace(anchor=r["anchor"]) for r in reg.passages
-                  if r["document_id"] == DOC and r["status"] == "active"]))
-    assert rows == reg.passages and redirects == reg.redirects

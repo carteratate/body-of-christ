@@ -1,27 +1,26 @@
-"""The collection keys 5.1b.3 renamed, where the publish tools still meet them: a snapshot
-filed under either key, a source published in part."""
+"""The collection keys 5.1b.3 renamed, where the publish tools still meet them: a source
+published in part, and the live rows a publish covers."""
 from __future__ import annotations
 
 import json
 
 
-def test_the_live_snapshot_reads_a_publish_under_either_key(tmp_path):
-    """A release report reads the live rows a publish covers whichever key they are
-    filed under: an old key's rows for a publish of the old key (a release staged
-    before 5.1b.3 merged) and of its new key, and only those."""
+def test_the_live_snapshot_keeps_only_the_collections_a_publish_covers(tmp_path):
+    """A release report reads the live rows of the collections a publish covers, and only
+    those, so it is never judged against another collection's documents."""
     import gzip
 
     from checks.health import SNAPSHOT_FILE, load_snapshot
 
-    rows = [{"id": "p1", "document_id": "unregistered-1", "collection": "medieval", "title": "T",
+    rows = [{"id": "p1", "document_id": "unregistered-1", "collection": "theologians", "title": "T",
              "anchor": "a", "position": 0, "content": "x"},
             {"id": "p2", "document_id": "unregistered-2", "collection": "summa", "title": "S",
              "anchor": "a", "position": 0, "content": "y"}]
     with gzip.open(tmp_path / SNAPSHOT_FILE, "wt", encoding="utf-8") as f:
         f.writelines(json.dumps(r) + "\n" for r in rows)
-    for published in (("medieval",), ("theologians",)):
-        assert {c: [d.id for d in ds] for c, ds in load_snapshot(
-            str(tmp_path), None, published=published).items()} == {"medieval": ["unregistered-1"]}
+    assert {c: [d.id for d in ds] for c, ds in load_snapshot(
+        str(tmp_path), None, published=("theologians",)).items()} == {
+            "theologians": ["unregistered-1"]}
     assert load_snapshot(str(tmp_path), None, published=("papal",)) == {}
 
 

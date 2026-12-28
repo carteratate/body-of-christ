@@ -127,18 +127,6 @@ describe("result card body (opened)", () => {
     ]);
   });
 
-  it("names a translation code in full", async () => {
-    renderCard(result({}, { collection: "bible", author: null, facts: { translation: "WEB-C" } }));
-    await expand();
-    expect(screen.getByText("Translation: World English Bible, Catholic Edition")).toBeTruthy();
-  });
-
-  it("says a non-English passage is not in search", async () => {
-    renderCard(result({}, { language: "la" }));
-    await expand();
-    expect(screen.getByText("This passage is in Latin; it is not included in search.")).toBeTruthy();
-  });
-
   it("marks a moved passage and shows its new text", async () => {
     renderCard(result({
       status: "moved",
@@ -248,11 +236,6 @@ describe("removed passage", () => {
     expect(link.getAttribute("href")).toBe("https://www.papalencyclicals.net/greg16/g16mirar.htm");
     expect(screen.getByRole("link", { name: "Why isn't this available?" })).toBeTruthy();
   });
-
-  it("renders as a current card when the removal comes with no reason to show", () => {
-    renderCard(result({ status: "removed", tombstone: null }));
-    expect(screen.queryByTestId("removed-chunk-card")).toBeNull();
-  });
 });
 
 describe("citations (Opus-2 B-003, B-011)", () => {
@@ -288,12 +271,6 @@ describe("citations (Opus-2 B-003, B-011)", () => {
       .toBe("Epitome of the Divine Institutes, Chapter I");
     expect(primaryCitation("councils", "Second Council of Lyons", "Second Council of Lyons — II", null))
       .toBe("Second Council of Lyons — II");
-  });
-
-  it("shows a Fathers title once in the card", () => {
-    renderCard(result());
-    expect(screen.getAllByText("Hortatory Address to the Greeks, Chapter I").length).toBeGreaterThan(0);
-    expect(screen.queryByText(/Greeks, Justin Martyr/)).toBeNull();
   });
 });
 

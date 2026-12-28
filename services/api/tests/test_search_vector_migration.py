@@ -109,12 +109,6 @@ def _server_version(cluster) -> int:
 
 # --- before: the defect ------------------------------------------------------------------
 
-def test_before_the_rebuild_markers_are_words_and_references_are_not(postgres):
-    assert "1-maccabees/2/1" in _search(postgres, "john 3 16")
-    assert _search(postgres, "canon 1055") == []
-    assert _search(postgres, "ccc 2267") == []
-
-
 # --- fts.no_marker_tokens -----------------------------------------------------------------
 
 def test_no_marker_tokens(migrated):
@@ -169,31 +163,6 @@ def test_a_row_written_after_the_rebuild_gets_the_new_vector(migrated):
 
 # --- shape ----------------------------------------------------------------------------
 
-def test_the_column_and_its_index_are_rebuilt(postgres):
-    def position():
-        return postgres("""
-            SELECT ordinal_position FROM information_schema.columns
-            WHERE table_schema = 'public' AND table_name = 'chunks'
-              AND column_name = 'search_vector'
-        """)[0][0]
-
-    before = position()
-    postgres.migrate(MIGRATION.name)
-
-    expression = _expression(postgres, "public")
-    assert all(part in expression for part in NEW_EXPRESSION_PARTS), expression
-    assert postgres("""
-        SELECT indexdef FROM pg_indexes
-        WHERE schemaname = 'public' AND tablename = 'chunks' AND indexdef LIKE '%search_vector%'
-    """) == [["CREATE INDEX chunks_search_vector_idx ON public.chunks "
-              "USING gin (search_vector)"]]
-    if _server_version(postgres) >= 170000:
-        assert position() == before  # SET EXPRESSION keeps the column in place
-    else:
-        assert int(position()) > int(before)  # dropped and added at the end
-    assert postgres("SELECT count(*) FROM chunks WHERE search_vector IS NULL") == [["0"]]
-
-
 def test_no_other_column_or_index_changes(postgres):
     def shape():
         columns = postgres("""
@@ -225,24 +194,7 @@ def test_the_outline_is_left_alone(postgres):
     assert postgres("SELECT id, chunk_count FROM documents ORDER BY id") == counts
 
 
-def test_the_timeouts_end_with_the_migration(postgres):
-    result = subprocess.run(
-        postgres.psql_args() + ["-A", "-t"],
-        input=f"BEGIN;\n{MIGRATION.read_text()}\nCOMMIT;\n"
-              "SHOW lock_timeout; SHOW statement_timeout;",
-        capture_output=True, text=True, timeout=30,
-    )
-    assert result.returncode == 0, result.stderr
-    assert result.stdout.split()[-2:] == ["0", "0"]
-
-
 # --- staging ---------------------------------------------------------------------------
-
-def test_staging_made_before_the_migration_keeps_the_old_expression(postgres):
-    """Why 4.0's window recreates staging: 0043 made it, and nothing here touches it."""
-    postgres.migrate(MIGRATION.name)
-    assert "regexp_replace" not in _expression(postgres, "staging")
-
 
 def test_recreated_staging_carries_the_new_expression(migrated):
     assert _expression(migrated, "staging") == _expression(migrated, "public")

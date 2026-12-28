@@ -60,7 +60,6 @@ def test_a_repeat_counts_as_found_only_when_the_passage_is_the_first(tmp_path):
     assert outcomes == {"gs22": "found", "n8": "found", "n16": "repeated", "gone": "missing",
                         "short": "no-fragment", "heading": "found", "nopage": "no-page"}
     assert sum(by_document["Gaudium et Spes"].values()) == 7
-    assert "miss rate" in SL.report(outcomes, by_document)
 
     out = tmp_path / "misses.json"
     # A run missing a vendored page must not replace the list.
@@ -81,13 +80,6 @@ def test_a_repeat_whose_places_tie_keeps_the_plain_url():
     assert not SL.first_is_passage([question, question], question[:30],
                                    "319. What are the effects of this sacrament?\n\nThe grace")
     assert SL.first_is_passage([question], question[:30], "310. " + question)
-
-
-def test_the_check_uses_the_api_rule():
-    # Loaded by path from services/api/app, so the two cannot drift apart.
-    assert SL.source_links.__file__.endswith("services/api/app/source_links.py")
-    assert SL.source_links.fragment_text("22. The truth is that only in the mystery of man") \
-        == "The truth is that only in the mystery"
 
 
 def test_a_build_run_changes_only_its_documents_entries_and_a_live_run_keeps_them(tmp_path):

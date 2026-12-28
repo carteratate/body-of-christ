@@ -30,11 +30,6 @@ def test_rrf_shared_chunk_gets_higher_score():
     assert merged["bible"][0].rrf_score > 1 / (settings.rrf_k + 1)  # higher than single-list score
 
 
-def test_rrf_empty_inputs_returns_empty():
-    merged = rrf.run({}, {}, quota=4)
-    assert merged == {}
-
-
 def test_bible_hyde_genres_share_one_best_rank_vote():
     shared = _make_row("shared")
     paths = [

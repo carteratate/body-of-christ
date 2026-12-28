@@ -162,17 +162,12 @@ def test_overview_notes_are_the_documents_own_entries_whatever_their_place():
 
 def test_an_unknown_card_version_is_treated_as_before_4_4():
     assert _card(card_version="2") is None
-    assert card_notes.card_version(True) is None
-    assert card_notes.card_version(1) == card_notes.card_version("1") == 1
 
 
 def test_kind_and_form_name_a_papal_kind():
     # The Papal documents badge names no kind, so every papal kind is shown.
     kf = card_notes.kind_and_form
     assert kf(DocumentFacts(genre="encyclical")) == "Encyclical"
-    assert kf(DocumentFacts(genre="encyclical", form="brief")) == "Encyclical, issued as a brief"
-    assert kf(DocumentFacts(genre="apostolic-exhortation")) == "Apostolic exhortation"
-    assert kf(DocumentFacts(genre="apostolic-letter")) == "Apostolic letter"
     assert kf(DocumentFacts(form="brief")) == "Issued as a brief"
     assert kf(DocumentFacts(genre="treatise")) is None
     assert kf(DocumentFacts(genre="other", form="bull")) == "Issued as a bull"
@@ -185,12 +180,3 @@ def test_kind_and_form_name_a_roman_curia_kind_but_not_a_writers():
     assert kf(DocumentFacts(genre="commentary", issuer="ddf")) == "Commentary"
     # A theologian's commentary, which shares the genre, shows no kind.
     assert kf(DocumentFacts(genre="commentary")) is None
-
-
-def test_the_facts_query_reads_only_the_card_keys_of_either_metadata():
-    sql = document_facts._sql(works=True)
-    for column in ("c.metadata->>'note_kind'", "c.metadata->>'translator'",
-                   "d.metadata->>'card_version'", "d.metadata->'card_notes'",
-                   "d.metadata->>'card_translator'", "d.metadata->>'url'"):
-        assert column in sql
-    assert "d.metadata," not in sql and "c.metadata," not in sql

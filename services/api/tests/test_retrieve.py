@@ -56,17 +56,6 @@ def _scored_point(chunk_id: str, collection: str = "bible", score: float = 0.9):
 # _rrf_merge
 # ---------------------------------------------------------------------------
 
-def test_rrf_merge_basic():
-    """Top chunk from each list should appear in merged results."""
-    list_a = [_row("aaa"), _row("bbb")]
-    list_b = [_row("bbb"), _row("ccc")]
-    merged = _rrf_merge([RetrievalPath("query", list_a), RetrievalPath("fts", list_b)], top_n=3, k=settings.rrf_k)
-    ids = [m["chunk_id"] for m in merged]
-    assert "bbb" in ids  # ranked in both lists → highest RRF
-    assert "aaa" in ids
-    assert "ccc" in ids
-
-
 def test_rrf_merge_deduplicates():
     """A chunk appearing in multiple lists must only appear once in the output."""
     shared = _row("shared-id")
@@ -98,11 +87,6 @@ def test_rrf_merge_empty_lists():
     merged = _rrf_merge([RetrievalPath("query", []), RetrievalPath("fts", [_row("aaa")])], top_n=5, k=settings.rrf_k)
     assert len(merged) == 1
     assert merged[0]["chunk_id"] == "aaa"
-
-
-def test_rrf_merge_all_empty():
-    merged = _rrf_merge([RetrievalPath("query", []), RetrievalPath("fts", [])], top_n=5, k=settings.rrf_k)
-    assert merged == []
 
 
 # ---------------------------------------------------------------------------
@@ -228,39 +212,25 @@ async def test_search_vector_raises_when_client_not_initialised():
 
 
 async def test_search_vector_skips_malformed_point_keeps_good_ones():
-    """A point with an incomplete payload must be dropped individually, not take
+    """A point with an incomplete payload, or none, must be dropped individually, not take
     down the whole strategy's result list."""
     good = _scored_point("aaaaaaaa-0000-0000-0000-000000000001", "bible")
     malformed = MagicMock()
     malformed.id = "bbbbbbbb-0000-0000-0000-000000000002"
     malformed.score = 0.8
     malformed.payload = {"collection": "bible"}  # missing content/document_id/document_title
+    empty = MagicMock()
+    empty.id = "cccccccc-0000-0000-0000-000000000003"
+    empty.score = 0.7
+    empty.payload = None
 
     mock_client = AsyncMock()
-    mock_client.query_points = AsyncMock(return_value=_mock_query_response([good, malformed]))
+    mock_client.query_points = AsyncMock(return_value=_mock_query_response([good, malformed, empty]))
 
     with patch("app.rag.steps.retrieve_vector.get_qdrant_client", return_value=mock_client):
         rows = await _search_vector(CollectionScope("bible"), [0.1] * 1536, limit=5, label="query")
 
-    ids = [r["id"] for r in rows]
-    assert "aaaaaaaa-0000-0000-0000-000000000001" in ids
-    assert "bbbbbbbb-0000-0000-0000-000000000002" not in ids
-
-
-async def test_search_vector_handles_none_payload():
-    """A point with no payload at all must be skipped, not raise."""
-    pt = MagicMock()
-    pt.id = "cccccccc-0000-0000-0000-000000000003"
-    pt.score = 0.7
-    pt.payload = None
-
-    mock_client = AsyncMock()
-    mock_client.query_points = AsyncMock(return_value=_mock_query_response([pt]))
-
-    with patch("app.rag.steps.retrieve_vector.get_qdrant_client", return_value=mock_client):
-        rows = await _search_vector(CollectionScope("bible"), [0.1] * 1536, limit=5, label="query")
-
-    assert rows == []
+    assert [r["id"] for r in rows] == ["aaaaaaaa-0000-0000-0000-000000000001"]
 
 
 # ---------------------------------------------------------------------------
@@ -308,39 +278,6 @@ async def test_retrieve_vector_preserves_query_family_after_hyde_path_failure():
     assert [(path.family, [row["id"] for row in path.rows]) for path in paths["bible"]] == [
         ("query", ["query-only"]),
     ]
-
-
-async def test_retrieve_fts_run_returns_results_without_vector():
-    """retrieve_fts.run should return results even when vector search is absent."""
-    chunk_id = "dddddddd-0000-0000-0000-000000000001"
-    fts_row = {
-        "id": chunk_id,
-        "content": "FTS result",
-        "reference": "Test 1:1",
-        "collection": "catechism",
-        "document_id": "00000000-0000-0000-0000-000000000099",
-        "document_title": "CCC",
-        "author": None,
-        "anchor": None,
-        "position": 5,
-        "annotation": None,
-    }
-
-    mock_pool = FakePool()
-    mock_pool.conn.fetch = AsyncMock(return_value=[fts_row])
-
-    with (
-        patch("app.rag.steps.retrieve_fts.get_pool", return_value=mock_pool),
-        patch("app.rag.steps.retrieve_fts.settings") as mock_settings,
-    ):
-        mock_settings.candidate_multiplier = 3
-        fts_raw = await retrieve_fts("test", ["catechism"], 4, "00000000-0000-0000-0000-000000000001")
-
-    assert mock_pool.released == 1
-    merged = rrf_run({}, fts_raw, quota=4)
-    assert "catechism" in merged
-    assert merged["catechism"][0].chunk_id == chunk_id
-    assert merged["catechism"][0].position == 5, "a keyword row's position reaches its candidate"
 
 
 async def test_retrieve_fts_reacquires_after_transient_connection_loss():

@@ -33,9 +33,6 @@ def test_sources_returns_real_document_ids():
     cf = [s for s in resp.sources if s.collection == "church-fathers"][0]
     assert ":" not in cf.id   # plain document id, no synthetic "id:author:work"
     assert pool.acquire_timeouts == [POOL_ACQUIRE_TIMEOUT_SECONDS]
-    # The precomputed count, falling back to counting only when it is NULL.
-    sql = pool.conn.fetch.await_args_list[0].args[0]
-    assert "COALESCE(d.chunk_count" in sql and "GROUP BY" not in sql
 
 
 # ── The public Library (pre-outreach sprint, workstream 2) ──────────────────────────

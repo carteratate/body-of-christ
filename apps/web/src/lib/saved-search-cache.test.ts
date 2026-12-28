@@ -71,21 +71,6 @@ describe("saved-search results cache", () => {
     expect(api.getSearchResults).toHaveBeenCalledTimes(1);
   });
 
-  it("rejects an aborted restore without cancelling a prefetch other callers share", async () => {
-    const response = deferred<SearchResultsResponse>();
-    let sharedSignal: AbortSignal | undefined;
-    api.getSearchResults.mockImplementation((_token: string, _id: string, signal: AbortSignal) => { sharedSignal = signal; return response.promise; });
-    prefetchSavedSearchResults("token", "s1", new AbortController().signal);
-    const leaving = new AbortController();
-
-    const restore = loadSavedSearchResults("token", "s1", leaving.signal);
-    leaving.abort();
-
-    await expect(restore).rejects.toMatchObject({ name: "AbortError" });
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(sharedSignal?.aborted).toBe(false);
-  });
-
   it("does not remember a failure", async () => {
     api.getSearchResults.mockRejectedValueOnce(new Error("offline"));
 

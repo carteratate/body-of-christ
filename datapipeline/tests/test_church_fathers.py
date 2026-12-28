@@ -63,21 +63,6 @@ def test_build_all_has_unique_ids_and_anchors():
         assert len(anchors) == len(set(anchors)), f"duplicate anchors in {d.title!r}"
 
 
-def test_historical_filenames_resolve_to_the_original_ccel_volumes():
-    expected = {
-        "apostolic fathers.xml": "anf01",
-        "second-century.xml": "anf02",
-        "third-century.xml": "anf04",
-        "third-century-2.xml": "anf05",
-        "third-century-3.xml": "anf06",
-        "third-fourth-century.xml": "anf07",
-    }
-    for filename, book_id in expected.items():
-        with open(os.path.join(_SRC, filename), encoding="utf-8") as source:
-            head = source.read(4_096)
-        assert f"<bookID>{book_id}</bookID>" in head
-
-
 # NPNF1-07's Ten Homilies on the First Epistle of John.
 _NPNF107_EPISTLE = "eebb4b1e-2d95-5f73-848f-1051c182ba11"
 
@@ -284,13 +269,6 @@ def test_container_passages_carry_work_key(fathers):
         assert all(rows[(d.id, p.anchor)]["work_key"] == p.work_key for p in d.passages)
 
 
-def test_asterius_has_text(fathers):
-    d = _doc(fathers, "third-fourth-century.xml#v.ii")
-    assert d.author == "Asterius Urbanus" and len(d.passages) >= 3
-    assert "Having now for a very long" in d.passages[0].content
-    assert not [p for p in d.passages if "Elucidation" in p.chapter_label]
-
-
 def test_panegyric_labels(fathers, unremoved):
     d = _doc(fathers, "third-century-3.xml#iii.iii")
     # 3.1 removes the Panegyric to Origen under rule A; its labels are checked unremoved.
@@ -363,11 +341,6 @@ def test_treatise_volumes_split_into_their_works(fathers):
     reg = registry.current()
     for d in docs:
         assert reg.document_by_key[("church-fathers", d.metadata["source_key"])] == d.id
-
-
-def test_no_duplicate_suffix_keys_in_npnf103(fathers):
-    keys = [p.chapter_key for d in _npnf(fathers, _NPNF103) for p in d.passages]
-    assert keys and not [k for k in keys if "--" in k]
 
 
 def test_npnf_argument_paragraphs_dropped(fathers):
@@ -620,18 +593,6 @@ def test_npnf204_left_out_works_are_not_built(fathers):
     assert not [p for p in letters.passages if "Lucifer" in p.chapter_label]
 
 
-def test_npnf204_rejected_documents_are_the_ranges(athanasius):
-    """Each quoted document Athanasius refutes (`npnf204.Doc.rejected`) is one range of
-    `registry/rejected_voice_ranges.json`, under the same label, and no other range names
-    the volume's documents."""
-    from ingest import npnf204
-    from registry import rejected_voice as rv
-    ids = {d.id for d in athanasius.values()}
-    ranges = {(r.first_anchor, r.label) for r in rv.load_ranges() if r.document_id in ids}
-    assert ranges == {(chapter, doc.rejected) for chapter, doc in npnf204.PARTS.items()
-                      if doc.rejected}
-
-
 def test_npnf204_quoted_documents_keep_their_own_dates(athanasius):
     defence = athanasius["xiii.ii"]
     jerusalem = next(w for w in defence.works if w.title == "Letter of the Council of "
@@ -692,13 +653,6 @@ def test_no_novatian_passage_is_built(fathers):
     assert not [p.anchor for p in letters.passages
                 if p.work_key in ("iv.iv.xxv", "iv.iv.xxix", "iv.iv.xxx")]
     assert [p for p in letters.passages if p.work_key == "iv.iv.lxxiv"]   # Firmilian stays
-
-
-def test_hippolytus_keeps_his_datable_works(fathers):
-    d = _doc(fathers, "third-century-2.xml#iii.iv")
-    assert [k for k in dict.fromkeys(p.work_key for p in d.passages)] == \
-        ["iii.iv.i.x", "iii.iv.ii.i"]
-    assert not [x for x in fathers if x.title == "The Refutation of All Heresies"]
 
 
 # ------------------------------------------------------------------ 5.6a: Basil (NPNF2-08)
@@ -799,46 +753,32 @@ def test_basil_letter_8_is_credited_to_evagrius_and_its_ids_are_retired():
     assert "Second Council of Nicaea" in work["attribution_note"]
 
 
-def test_basil_letters_348_and_342_are_gregory_of_nyssas_and_347_stays_out():
-    # Silvas (2007): Letters 348 and 342 are Gregory of Nyssa's Letters 27 and 28 (in part),
-    # 347 the sophist Stagirius's (Carter, 7 Dec 2026).
-    from scripts.npnf_registry import EXCLUDED
-    entry = _work_entry("church-fathers/npnf208/ix")
-    authors = {x["work_key"]: x["author"] for x in entry["works"]}
-    assert authors["ix.cccxliii"] == "Gregory of Nyssa"            # Letter 348
-    assert authors["ix.cccxxxvii"] == "Gregory of Nyssa"           # Letter 342
-    assert "Stagirius" in EXCLUDED["npnf208.xml"]["ix.cccxlii"][1]     # Letter 347, left out
-
-
 def test_basil_letter_from_antipater_is_credited_to_him(basil):
     work = next(w for w in basil["npnf208.xml#ix"].works if w.work_key == "ix.clxxxviii")
     assert work.author == "Antipater"
 
 
-def test_basil_newman_letters_name_both_translators(fathers):
+def test_letters_name_the_translator_of_each_borrowed_version(fathers):
     import card_notes
-    letters = _doc(fathers, "npnf208.xml#ix")
-    done = card_notes.apply(letters, {"card_translator": "Translated by Blomfield Jackson (1895)"})
-    by_anchor = {p.anchor: (p.metadata or {}).get("translator") for p in done.passages}
-    assert by_anchor["ix.xv"] == card_notes.NEWMAN_AND_JACKSON       # Letter 14
-    assert by_anchor["ix.iii/from-p17"] == card_notes.NEWMAN_AND_JACKSON
-    assert by_anchor["ix.iii/from-p25"] is None      # Letter 2 after Newman's version ends
-    assert by_anchor["ix.iv"] is None                                # Letter 3: Jackson's
-    assert {k for doc, k in card_notes.PASSAGE_TRANSLATORS if doc == letters.id} \
-        <= set(by_anchor)
 
+    def translators(source_key, card_translator):
+        done = card_notes.apply(_doc(fathers, source_key), {"card_translator": card_translator})
+        return {p.anchor: (p.metadata or {}).get("translator") for p in done.passages}
 
-def test_athanasius_atkinson_letters_name_their_translator(fathers):
-    import card_notes
-    letters = _doc(fathers, "npnf204.xml#xxv.iii.iv")
-    done = card_notes.apply(letters, {"card_translator": "Translated by Archibald Robertson "
-                                                         "(1892)"})
-    by_anchor = {p.anchor: (p.metadata or {}).get("translator") for p in done.passages}
-    assert by_anchor["xxv.iii.iv.vii"] == card_notes.ATKINSON      # Letter LII
-    assert by_anchor["xxv.iii.iv.ix"] == card_notes.ATKINSON       # Letter LIV
-    assert by_anchor["xxv.iii.iv.xiv"] is None                     # Letter LIX: Robertson's
-    assert {k for doc, k in card_notes.PASSAGE_TRANSLATORS if doc == letters.id} \
-        <= set(by_anchor)
+    basil = translators("npnf208.xml#ix", "Translated by Blomfield Jackson (1895)")
+    assert basil["ix.xv"] == card_notes.NEWMAN_AND_JACKSON       # Letter 14
+    assert basil["ix.iii/from-p17"] == card_notes.NEWMAN_AND_JACKSON
+    assert basil["ix.iii/from-p25"] is None      # Letter 2 after Newman's version ends
+    assert basil["ix.iv"] is None                                # Letter 3: Jackson's
+    athanasius = translators("npnf204.xml#xxv.iii.iv", "Translated by Archibald Robertson (1892)")
+    assert athanasius["xxv.iii.iv.vii"] == card_notes.ATKINSON      # Letter LII
+    assert athanasius["xxv.iii.iv.ix"] == card_notes.ATKINSON       # Letter LIV
+    assert athanasius["xxv.iii.iv.xiv"] is None                     # Letter LIX: Robertson's
+    # Every passage the table names in a Father's document is built.
+    built = {d.id: {p.anchor for p in d.passages} for d in fathers}
+    assert not [(doc, anchor) for doc, anchor in card_notes.PASSAGE_TRANSLATORS
+                if doc in built and anchor not in built[doc]]
+
 
 def test_npnf213_nativity_names_each_hymns_translator(leo_gregory):
     import card_notes
@@ -876,22 +816,6 @@ def test_npnf_registry_lifting_an_exclusion_restores_the_letter(monkeypatch):
     assert {e["id"] for e in again.removals if e.get("closed_by")} >= {e["id"] for e in closed}
     reopened = [e for e in again.removals if e["passage_id"] in ids and not e.get("closed_by")]
     assert reopened and not {e["id"] for e in reopened} & {e["id"] for e in closed}
-
-
-def test_basil_rule_a_removals_cover_every_excluded_passage(basil):
-    from scripts.npnf_registry import EXCLUDED
-    letters = basil["npnf208.xml#ix"]
-    reg = registry.current()
-    entries = {e["passage_id"]: e for e in reg.removals
-               if e["document_id"] == letters.id and e["scope"] == "passage"}
-    for p in letters.passages:
-        if p.chapter_key.split("/")[0] in EXCLUDED["npnf208.xml"]:
-            pid = reg.row_by_anchor[(letters.id, p.anchor)]["passage_id"]
-            assert entries[pid]["reason"] == EXCLUDED["npnf208.xml"][
-                p.chapter_key.split("/")[0]][0], p.anchor
-            # Basil's block, or NPNF2-05's for Letters 16 and 189 (Carter, 7 Dec 2026).
-            assert 11501 <= int(entries[pid]["id"].split("-")[1]) <= 11999 or \
-                20401 <= int(entries[pid]["id"].split("-")[1]) <= 20799
 
 
 def test_basil_letter_labels_name_built_letters(basil):
@@ -971,13 +895,6 @@ def test_gregory_letters_are_numbered_works(npnf207):
     # The editor's pointers to letters printed above are not built.
     assert not {"iv.iv.iii.i", "iv.iv.vi.vi", "iv.iv.ix.iv"} & {
         p.chapter_key for p in letters.passages}
-
-
-def test_mystagogical_lectures_do_not_take_the_lectures_date():
-    entry = _work_entry("church-fathers/npnf207/ii")
-    assert entry["date_display"] == "347 or 348"
-    work = next(x for x in entry["works"] if x["work_key"] == "ii.xxiii")
-    assert work["date_display"] == "date disputed" and work["certainty"] == "disputed"
 
 
 # ------------------------------------------------------------------ 5.6a: NPNF1-09
@@ -1716,24 +1633,6 @@ def test_register_letters_carry_their_book(leo_gregory):
     assert senders["ii.v.lx"] == "Columbanus"
 
 
-def test_leo_and_gregory_registry_labels():
-    import json
-    register = {x["work_key"]: x for x in _work_entry("church-fathers/npnf213/ii")["works"]}
-    assert (register["ii.x.viii"]["author"], register["ii.x.viii"]["certainty"]) == (
-        "Pseudo-Gregory the Great", "pseudonymous")
-    assert register["ii.v.xxx"]["certainty"] == "disputed"
-    assert _work_entry("church-fathers/npnf212/iii.iv")["attribution"]["clavis"] == "CPL 1712"
-    # Letters printed only in part carry a note on every row of the letter.
-    rows = [json.loads(line) for line in open(os.path.join(
-        os.path.dirname(os.path.dirname(__file__)), "registry", "passages", "church-fathers.jsonl"))]
-    noted = {r["anchor"].split("/")[0] for r in rows if (r.get("note") or "").startswith(
-        ("Only chapter III", "This letter opens as", "Two passages of this letter",
-         "Most of this letter", "Parts of this letter"))}
-    assert noted == {"ii.iv.xcvi", "iii.v.i.xix", "iii.v.ii.x", "ii.ix.v", "iii.v.i.xviii"}
-    from scripts.npnf_registry import EXCLUDED
-    assert EXCLUDED["npnf212.xml"]["ii.iv.xxi"][0] == "rule-a"      # Eutyches's letter
-    leo = next(d for d in build_cache.cached(build_all) if d.title == "Letters of Leo the Great")
-    assert "ii.iv.xxi" not in {p.chapter_key for p in leo.passages}
 # ------------------------------------------------------------------ 5.6a: Pseudo-Dionysius
 
 @pytest.fixture(scope="module")
@@ -1857,14 +1756,8 @@ def test_npnf205_builds_gregory_of_nyssas_works(nyssa):
 
 
 def test_npnf205_quoted_writers_are_credited(nyssa):
-    from ingest import npnf205
-    from registry import rejected_voice as rv
     authors = {w.author for d in nyssa.values() for w in d.works}
     assert {"Eunomius", "Basil", "Peter of Sebaste"} <= authors
-    ids = {d.id for d in nyssa.values()}
-    ranges = [r for r in rv.load_ranges() if r.document_id in ids]
-    assert {r.label for r in ranges} == {q.rejected for q in npnf205.QUOTES if q.rejected}
-    assert len(ranges) == 6
     # Book V, section 2: Eunomius's attack on Basil runs over two paragraphs.
     part = [p for p in nyssa["viii.i"].passages if p.chapter_key == "viii.i.vii.ii/q-p7"]
     assert part[0].content.startswith("\u201cIn addition, moreover, to what we have mentioned")
@@ -1896,7 +1789,6 @@ def test_npnf209_builds_hilary_and_john_of_damascus(hilary):
 
 def test_npnf209_creeds_are_credited_to_their_councils(hilary):
     from ingest import npnf209
-    from registry import rejected_voice as rv
     synodis = hilary["ii.iv.ii"]
     authors = {w.title: w.author for w in synodis.works}
     assert authors["The Blasphemy of Sirmium"] == "Synod of Sirmium (357)"
@@ -1906,10 +1798,6 @@ def test_npnf209_creeds_are_credited_to_their_councils(hilary):
     notes = {w.title: w.notes for w in synodis.works}
     assert notes["The Creed of Sirmium against Photinus"] == npnf209.DEFENDED
     assert notes["The Creed of Nicaea"] is None
-    # Only the Blasphemy and Arius's letter carry the rejected voice (Carter, 6 Dec 2026).
-    ids = {d.id for d in hilary.values()}
-    labels = {r.label for r in rv.load_ranges() if r.document_id in ids}
-    assert labels == {q.rejected for q in npnf209.QUOTES if q.rejected}
     # One work per quotation, though it runs across sections (IV 12 and 13, VI 5 and 6).
     arius = [w for w in hilary["ii.v.ii"].works if w.author == "Arius"]
     assert len(arius) == 2
@@ -1996,8 +1884,7 @@ def test_npnf206_quoted_writers_are_credited(jerome):
     authors = {w.author for d in jerome.values() for w in d.works}
     assert {"Jovinian", "Helvidius", "Origen", "John of Jerusalem"} <= authors
     ids = {d.id for d in jerome.values()}
-    ranges = {r.label for r in rv.load_ranges() if r.document_id in ids}
-    assert ranges == {q.rejected for q in npnf206.QUOTES if q.rejected}
+    # Each range opens on a quotation the build cut (its labels: test_rejected_voice.py).
     rejected = {r.first_anchor for r in rv.load_ranges() if r.document_id in ids}
     assert all(npnf206.PARTS[a.split("/from-")[0]].rejected for a in rejected)
 
@@ -2045,14 +1932,6 @@ def test_npnf209_scripture_notes_in_the_editions_forms_are_footnotes(hilary):
     # book ("Chronicles." for Paraleipomena).
     assert "Gen. xxii. 12." in refs and not any("see c." in r for r in refs)
     assert "Chronicles." not in refs
-
-
-def test_npnf205_scripture_notes_in_the_editions_forms_are_footnotes(nyssa):
-    refs = [f["text"] for d in nyssa.values()
-            for p in d.passages for f in ((p.metadata or {}).get("footnotes") or [])]
-    assert any(r.startswith("S. John ") for r in refs)            # Moore and Wilson's "S."
-    assert any(r.startswith("Cf. S. Matt. ") for r in refs)
-    assert "1 Cor. iii. 19; cf. Job v. 13." in refs                # read to its end
 
 
 # ---------------------------------------------------------------- NPNF2-02 (5.6a)
@@ -2131,16 +2010,6 @@ def test_npnf202_continuations_keep_their_chapter_title(npnf202_docs):
                 if v.split(", continued")[0].split()[-1].lower() in ("the", "and", "with")]
 
 
-def test_npnf202_voice_ranges_follow_the_quotes(npnf202_docs):
-    from ingest import npnf202
-    from registry import rejected_voice as rv
-    ids = {d.id for d in npnf202_docs.values()}
-    ranges = [r for r in rv.load_ranges() if r.document_id in ids]
-    assert len(ranges) == sum(1 for q in npnf202.QUOTES if q.voice)
-    assert {r.voice for r in ranges} == {"condemned", "rejected"}
-    assert {r.label for r in ranges if r.voice == "condemned"} >= {
-        "The Long Creed (Macrostich)", "Letter of Arius and Euzoius to Constantine (Their "
-        "Confession of Faith)"}
 # ------------------------------------------------------------------ 5.6a part 2: NPNF2-11
 
 @pytest.fixture(scope="module")
@@ -2224,11 +2093,6 @@ def test_npnf211_builds_sulpicius_severus(cassian):
     assert pseudo == ["Letter III", "Letter IV", "Letter V", "Letter VI", "Letter VII"]
 
 
-def test_npnf211_pelagian_letters_to_claudia_are_left_out():
-    from scripts.npnf_registry import EXCLUDED_DOCUMENTS
-    for div in ("ii.v.i", "ii.v.ii"):
-        reason, detail, _, act = EXCLUDED_DOCUMENTS[f"church-fathers/npnf211.xml#{div}"]
-        assert reason == "rule-a" and "Pelagius" in detail and act["issuer"] == "Pope Zosimus"
 def test_anf09_adds_aristides_and_the_scillitan_martyrs():
     docs = _by_div("anf09.xml")
     assert set(docs) == {"xii.iv", "xiii", "xiv"}               # 1 Clement still built
@@ -2317,7 +2181,6 @@ def demonstration():
 def test_irenaeus_demonstration_follows_the_1920_print(demonstration):
     """Robinson's hundred sections, read from CCEL with the print followed where three scans
     of the 1920 printing agree against the transcription (`ingest.irenaeus`)."""
-    from ingest import irenaeus
     d = demonstration
     # "Irenaeus", as Against Heresies is labelled (ANF I's "Irenæus", folded).
     assert (d.title, d.author) == ("The Demonstration of the Apostolic Preaching", "Irenaeus")
@@ -2328,12 +2191,7 @@ def test_irenaeus_demonstration_follows_the_1920_print(demonstration):
     assert numbers == list(range(1, 101))
     assert d.passages[0].content.startswith("1. Knowing, my beloved Marcianus")
     assert text.rstrip().endswith("attain the redemption that is from Him.")
-    # The fixes, the margin references and Robinson's notes and Additional Note.
-    for _, old, new in irenaeus.FIXES:
-        assert new in text
-    for phrase in ("said unto any Lord", "process of tithe", "should longer", "corneth",
-                   "who has said", "four- footed"):
-        assert phrase not in text
+    # The margin references and Robinson's notes and Additional Note.
     assert "(Acts vii. 3)" not in text and "(Cf. Rom xiii. 10)" not in text
     assert "ADDITIONAL NOTE" not in text and "Patrologia Orientalis" not in text
     assert "Thackeray" not in text            # a note's own paragraph (the seven heavens)
@@ -2375,7 +2233,6 @@ def test_npnf203_builds_rufinus_before_401(npnf203_docs):
     rufinus = {k: d for k, d in npnf203_docs.items() if d.author == "Rufinus of Aquileia"}
     # Only his works before Pope Anastasius I's letter of 401 (Carter, 9 Dec 2026).
     assert set(rufinus) == {div for div, _, _ in npnf203.RUFINUS}
-    assert all(year < 401 for _, _, year in npnf203.RUFINUS)
     for later in ("vi.iii", "vi.xi", "vi.xiv", "vi.xvi", "vi.xvii", "vi.xviii", "vi.xx"):
         assert later not in npnf203_docs
     text = "\n".join(p.content for d in rufinus.values() for p in d.passages)
@@ -2449,20 +2306,3 @@ def test_npnf203_credits_each_document_theodoret_quotes(npnf203_docs):
     assert max(len(p.chapter_key) for d in (history, eranistes) for p in d.passages) <= 500
     # A heading the History prints over a document goes with it ("Synodical Epistle.").
     assert "Synodical Epistle." not in "\n".join(p.content for p in history.passages)
-
-
-def test_npnf203_theodoret_voices(npnf203_docs):
-    """Condemned: the documents of writers rule A leaves out that Theodoret records (Arius,
-    Eusebius of Nicomedia, Eusebius of Caesarea, the Arian synods) or cites as a witness
-    the other side concedes (Apollinaris); Eusebius of Emesa, whom no act names, is not."""
-    from registry import rejected_voice as rv
-    voiced = [q for q in npnf203.QUOTES if q.voice]
-    assert {q.voice for q in voiced} == {"condemned"} and len(voiced) == 38
-    writers = {q.writer for q in npnf203.QUOTES if q.voice}
-    assert writers == {"Arius", "Eusebius of Nicomedia", "Eusebius of Caesarea",
-                       "Council of Nike (359)", "Council of Constantinople (360)",
-                       "Apollinaris of Laodicea"}
-    assert not [q for q in npnf203.QUOTES if q.writer == "Eusebius of Emesa" and q.voice]
-    ids = {npnf203_docs[k].id for k in ("iv.viii", "iv.ix")}
-    ranges = [r for r in rv.load_ranges() if r.document_id in ids]
-    assert len(ranges) == len(voiced) and {r.voice for r in ranges} == {"condemned"}

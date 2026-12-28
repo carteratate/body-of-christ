@@ -1,7 +1,7 @@
 import pytest
 
 from app.config import settings
-from app.rag.search_plan import SearchPlan, SearchPlanError, resolve_search_plan
+from app.rag.search_plan import SearchPlanError, resolve_search_plan
 
 
 @pytest.mark.parametrize("quota", [3, 4, 5])
@@ -56,13 +56,6 @@ def test_unknown_collections_are_ignored_when_a_valid_collection_remains():
     assert plan.collections == ("bible",)
 
 
-def test_search_plan_cannot_be_constructed_with_focused_multi_collection_state():
-    with pytest.raises(SearchPlanError) as exc_info:
-        SearchPlan(collections=("bible", "catechism"), quota=10)
-
-    assert exc_info.value.code == "focused_collection_count"
-
-
 @pytest.mark.parametrize(
     ("collections", "quota", "expected_code"),
     [([], 4, "no_valid_collections"), (["papal", "bible"], 10, "focused_collection_count")],
@@ -76,3 +69,10 @@ def test_a_wrong_selection_is_reported_before_a_wrong_genre(
         resolve_search_plan(collections, quota, {"papal": {"genres": ["no-such-genre"]}})
 
     assert exc_info.value.code == expected_code
+
+
+@pytest.mark.parametrize("collections, quota, in_depth", [
+    (["bible"], 10, True), (["bible"], None, True), (["bible"], 3, False), (["bible", "papal"], None, False)])
+def test_only_a_focused_or_site_chosen_single_collection_is_searched_in_depth(collections, quota, in_depth):
+    """In depth means a HyDE passage for every Bible genre: paid work a mixed search must not do."""
+    assert resolve_search_plan(collections, quota).one_collection_in_depth is in_depth

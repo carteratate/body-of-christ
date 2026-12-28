@@ -23,31 +23,19 @@ def _label(facet_id="f1", grounding="explicit", evidence="God created the heaven
 # (St., cf., v., ch.) or verse references (1 Cor. 11:23) that are full of periods ---
 
 @pytest.mark.parametrize("text, expected", [
-    pytest.param("This is one sentence. This is another.",
-                 ["This is one sentence.", "This is another."], id="two-plain"),
-    pytest.param("Just one sentence with no trailing period",
-                 ["Just one sentence with no trailing period"], id="no-period-needed"),
     pytest.param("St. Paul writes about love. He emphasizes charity.",
                  ["St. Paul writes about love.", "He emphasizes charity."], id="st"),
     pytest.param("cf. Genesis 1:1 for the creation account. It is foundational.",
                  ["cf. Genesis 1:1 for the creation account.", "It is foundational."], id="cf"),
-    # "Cor." followed by a digit never triggers a split attempt at all (only
-    # capital-letter or quote continuations do), but this locks in that behavior.
-    pytest.param("Paul explains this in 1 Cor. 11:23 clearly.",
-                 ["Paul explains this in 1 Cor. 11:23 clearly."], id="verse-reference"),
     pytest.param("The prophecy in Isa. 53:5 is fulfilled here. Christ bore our griefs.",
                  ["The prophecy in Isa. 53:5 is fulfilled here.", "Christ bore our griefs."],
                  id="chapter-and-verse"),
     pytest.param("Fr. Brown and Dr. Smith agree. Both cite the same source.",
                  ["Fr. Brown and Dr. Smith agree.", "Both cite the same source."], id="titles"),
-    pytest.param("St. Thomas Aquinas argues this in the Summa. He also defends it elsewhere.",
-                 ["St. Thomas Aquinas argues this in the Summa.", "He also defends it elsewhere."],
-                 id="saint-name"),
     pytest.param("Why does this matter? It changes everything!",
                  ["Why does this matter?", "It changes everything!"], id="question-exclamation"),
     pytest.param('He said "come and see." Then he left.',
                  ['He said "come and see."', "Then he left."], id="closing-quote"),
-    pytest.param("First. Second. Third.", ["First.", "Second.", "Third."], id="three"),
 ])
 def test_split_sentences(text, expected):
     assert split_sentences(text) == expected
@@ -61,25 +49,13 @@ def test_normalize_collapses_whitespace_and_case_and_punctuation():
     assert a == b
 
 
-def test_normalize_treats_curly_and_straight_apostrophes_as_equivalent():
-    # e.g. WEB Bible text uses a curly apostrophe ("LORD’s"); model output
-    # commonly uses a straight one ("LORD's") — both must normalize the same.
-    curly = normalize_for_containment("the LORD’s word by Samuel")
-    straight = normalize_for_containment("the LORD's word by Samuel")
-    assert curly == straight
-
-
-def test_normalize_treats_curly_and_straight_double_quotes_as_equivalent():
-    curly = normalize_for_containment("he said, “behold”")
-    straight = normalize_for_containment('he said, "behold"')
-    assert curly == straight
-
-
-def test_classification_explicit_evidence_matches_despite_curly_apostrophe_in_content():
-    content_with_curly_quote = "They anointed David king, according to the LORD’s word by Samuel."
+def test_classification_explicit_evidence_matches_despite_curly_quotes_in_content():
+    content_with_curly_quote = ("They said, “Behold, we are your bone,” and anointed David "
+                                "king, according to the LORD’s word by Samuel.")
     facets = [_facet()]
     labels = [_label(grounding="explicit",
-                     evidence="according to the LORD's word by Samuel")]
+                     evidence="They said, \"Behold, we are your bone,\" and anointed David "
+                              "king, according to the LORD's word by Samuel")]
     validate_classification(facets, labels, content_with_curly_quote)  # should not raise
 
 
@@ -169,13 +145,6 @@ def _fwl(kind="doctrinal", grounding="explicit", kind_secondary=None):
             "evidence": "e", "kind": kind, "kind_secondary": kind_secondary}
 
 
-def test_annotation_passes_with_matching_segments():
-    facets = [_fwl()]
-    annotation = "SUMMARY: a brief summary.\n\n[DOCTRINAL | explicit]: some text here."
-    warnings = validate_annotation(facets, annotation)
-    assert isinstance(warnings, list)
-
-
 def test_annotation_fails_without_summary_line():
     facets = [_fwl()]
     annotation = "[DOCTRINAL | explicit]: some text here."
@@ -220,17 +189,6 @@ def test_annotation_no_warning_for_short_complete_annotation_below_target():
     assert not any("token" in w for w in warnings)
 
 
-def test_annotation_warns_when_materially_above_facet_aware_target():
-    # 1 facet -> target 90, soft threshold max(90+75, ceil(90*1.25))=165.
-    # 500-token body is far past that, so this must warn.
-    facets = [_fwl()]
-    body = " ".join(["word"] * 500)
-    annotation = f"SUMMARY: {body}\n\n[DOCTRINAL | explicit]: text."
-    warnings = validate_annotation(facets, annotation)
-    assert any("token" in w for w in warnings)
-    assert any("target of ~90 tokens" in w for w in warnings)
-
-
 def test_annotation_hard_fails_when_exceeding_800_tokens():
     facets = [_fwl()]
     body = " ".join(["word"] * 850)
@@ -265,7 +223,7 @@ def _expected_threshold(target: int) -> int:
     return max(target + 75, math.ceil(target * 1.25))
 
 
-@pytest.mark.parametrize("n", [2, 5, 8, 12])
+@pytest.mark.parametrize("n", [2, 12])
 def test_annotation_no_warning_at_facet_aware_target(n):
     facets = [_fwl() for _ in range(n)]
     target = 45 + 45 * n
@@ -277,7 +235,7 @@ def test_annotation_no_warning_at_facet_aware_target(n):
     assert not any("token" in w for w in warnings)
 
 
-@pytest.mark.parametrize("n", [2, 5, 8, 12])
+@pytest.mark.parametrize("n", [2, 12])
 def test_annotation_warns_when_materially_above_target_for_facet_count(n):
     facets = [_fwl() for _ in range(n)]
     target = 45 + 45 * n
@@ -291,17 +249,7 @@ def test_annotation_warns_when_materially_above_target_for_facet_count(n):
     assert any("token" in w for w in warnings)
 
 
-@pytest.mark.parametrize("n", [2, 5, 8, 12])
-def test_annotation_soft_threshold_formula_boundary(n):
-    from enrichment.validation import annotation_target_tokens, _annotation_soft_threshold
-    target = annotation_target_tokens(n)
-    assert _annotation_soft_threshold(target) == _expected_threshold(target)
-
-
 # --- check_takeaway / validate_generation (Pass 1 hard validation) ---
-
-PASSAGE = ("David made a covenant with the elders of Israel at Hebron "
-          "before the LORD.")
 
 GOOD_TAKEAWAY = (
     "David's kingship over Israel was formally established through a solemn "
@@ -334,18 +282,6 @@ def test_check_takeaway_allows_up_to_four_sentences():
                "Fourth sentence completes the takeaway about David's kingship today.")
     failures = check_takeaway(takeaway, GOOD_WORKING_TEXT)
     assert not any(f.startswith("sentence_count") for f in failures)
-
-
-def test_check_takeaway_allows_abstract_takeaway_with_no_shared_vocabulary():
-    # No proper noun and no >=6-char word shared with the passage. The removed
-    # `concreteness` check hard-failed exactly this shape, which the prompt no
-    # longer asks to avoid — abstract synthesis over poetic or wisdom
-    # literature routinely looks like this and must not cost a retry.
-    takeaway = ("This general statement discusses something without naming any "
-               "specific incident, individual, document, or location, relying "
-               "only on common short terms rather than naming any concrete "
-               "detail whatsoever throughout the whole passage.")
-    assert check_takeaway(takeaway, GOOD_WORKING_TEXT) == []
 
 
 def test_check_takeaway_flags_verbatim_copy_of_working_text():

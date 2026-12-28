@@ -42,15 +42,6 @@ def test_list_progress_is_owned_bounded_and_recent_first():
     assert limit == 5
 
 
-def test_get_progress_rejects_invalid_document_id_without_db_call():
-    pool = AsyncMock()
-    with patch("app.routes.reading_progress.get_pool", return_value=pool):
-        response = _client().get("/v1/reading-progress/not-a-uuid")
-
-    assert response.status_code == 422
-    pool.fetchrow.assert_not_awaited()
-
-
 def test_put_progress_validates_chapter_and_anchor_relationship():
     pool = AsyncMock()
     pool.fetchrow.return_value = None

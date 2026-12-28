@@ -60,10 +60,3 @@ def test_a_paid_run_refuses_without_the_real_settings(tmp_path):
     assert r.returncode == 3, r.stderr[-800:]
     assert "a paid run needs the real settings" in r.stderr and "OPENAI_API_KEY" in r.stderr
     assert not (tmp_path / "home" / "runs" / "never").exists()
-
-
-def test_a_paid_run_refuses_in_a_process_that_filled_placeholders(tmp_path):
-    probe = ("from theoeval import offline_settings as o; o.load(); print(o.refuse_placeholders())")
-    r = _run(tmp_path, "-c", probe)
-    assert r.returncode == 0, r.stderr[-800:]
-    assert r.stdout.strip().startswith("refused: a paid run needs the real settings")

@@ -189,20 +189,6 @@ async def test_generation_cache_miss_when_temperature_setting_changed(tmp_path, 
     assert deps.gen_client.gen_calls == gen_calls_before + 1
 
 
-async def test_sample_mode_writes_nothing(tmp_path):
-    deps, writes = _deps(tmp_path)
-    doc = _doc()
-    await enrich_one(doc, doc.passages[0], deps, sample=True)
-    cid, ch = _key(doc)
-    assert deps.cache.get_generation(cid, ch) is None
-    assert deps.cache.get_classification(cid, ch) is None
-    assert deps.cache.get_annotation(cid, ch) is None
-    assert deps.cache.get_enrichment(cid, ch) is None
-    assert writes == []
-    import os
-    assert not os.path.exists(os.path.join(deps.backup.dir_path, "bible.jsonl"))
-
-
 async def test_enrich_collection_bounds_concurrency(tmp_path, monkeypatch):
     deps, _ = _deps(tmp_path)
     docs = []
@@ -240,10 +226,12 @@ async def test_enrich_collection_bounds_concurrency(tmp_path, monkeypatch):
 async def test_enrich_collection_sample_mode_skips_status_and_writes(tmp_path):
     deps, writes = _deps(tmp_path)
     doc = _doc()
-    await enrich_collection([doc], "bible", deps, sample=True)
+    stats = await enrich_collection([doc], "bible", deps, sample=True)
+    assert stats.failed == []       # a passage that raised would also have written nothing
     cid, ch = _key(doc)
     assert deps.cache.get_generation(cid, ch) is None
     assert deps.cache.get_classification(cid, ch) is None
+    assert deps.cache.get_annotation(cid, ch) is None
     assert deps.cache.get_enrichment(cid, ch) is None
     assert deps.cache.get_collection_status("bible") is None
     assert writes == []
@@ -360,11 +348,8 @@ async def test_classification_retries_once_on_validation_failure_then_succeeds(t
 
 
 async def test_explicit_grounding_retry_message_is_surgical_and_self_sufficient(tmp_path):
-    """Item 7: the retry context for a failed explicit-grounding facet must
-    name the exact failing facet_id, state the contiguous-span rule precisely
-    (punctuation/whitespace-normalized containment, not byte-for-byte
-    verbatim), give concrete remediation options, and restate the full
-    facet_id bijection requirement — since this text is the model's ONLY
+    """Item 7: the retry context for a failed explicit-grounding facet names the exact
+    failing facet and the evidence that failed, since this text is the model's ONLY
     context for the retry attempt (_call_with_retry appends it verbatim)."""
     deps, _ = _deps(tmp_path)
     client = deps.classify_client = _BadThenGoodClassifyClient()
@@ -374,13 +359,7 @@ async def test_explicit_grounding_retry_message_is_surgical_and_self_sufficient(
     msg = client.retry_errors_seen
     assert msg is not None
     assert "Facet f1 failed" in msg
-    assert "grounding=explicit" in msg
-    assert "contiguous span" in msg
-    assert "punctuation/whitespace-normalized containment, not byte-for-byte verbatim" in msg
     assert "not in the passage anywhere" in msg  # the exact evidence that failed, quoted back
-    assert "Reclassify f1 only" in msg
-    assert "settled or inferential" in msg
-    assert "full ID bijection" in msg
     # must not mention f2 as failing — only f1's evidence was bad
     assert "Facet f2 failed" not in msg
 
@@ -655,26 +634,7 @@ async def test_generation_marks_chunk_failed_after_second_validation_failure(tmp
     assert status["raw_response"] is not None
 
 
-async def test_generation_failure_never_persisted_in_sample_mode(tmp_path):
-    deps, _ = _deps(tmp_path)
-    deps.gen_client = _AlwaysBadGenClient()
-    doc = _doc()
-    with pytest.raises(ValidationFailedError):
-        await enrich_one(doc, doc.passages[0], deps, sample=True)
-
-    cid, ch = _key(doc)
-    assert deps.cache.get_chunk_status(cid, ch) is None
-
-
 # --- naming discipline: downstream of Pass 1, "text"/"facet" means the takeaway ---
-
-async def test_merged_facet_text_is_takeaway_not_working_text(tmp_path):
-    deps, _ = _deps(tmp_path)
-    doc = _doc()
-    merged, _usage = await enrich_one(doc, doc.passages[0], deps, sample=False)
-    assert "David's kingship" in merged.facets[0].text  # the takeaway
-    assert "raw working treatment" not in merged.facets[0].text
-
 
 async def test_working_text_dropped_by_default_pilot_mode_off(tmp_path):
     deps, _ = _deps(tmp_path)

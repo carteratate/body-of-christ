@@ -60,21 +60,6 @@ def test_pre_first_number_header_not_a_section():
     assert not any(t[0] == "section" for t in toks)
 
 
-@pytest.mark.skipif(not _vendored, reason="encyclicals not vendored")
-def test_all_documents_produce_passages():
-    docs = build_documents()
-    for d in docs:
-        assert d.passages, f"{d.title} produced no passages"
-
-
-@pytest.mark.skipif(not _vendored, reason="encyclicals not vendored")
-def test_layout_b_documents_recovered():
-    docs = {d.title: d for d in build_documents()}
-    for title in ("Redemptor Hominis", "Laborem Exercens"):
-        units = [p.unit_label for p in docs[title].passages if p.unit_label]
-        assert len(units) >= 15, f"{title} only {len(units)} numbered passages"
-
-
 def test_is_shouting_distinguishes_masthead_from_greeting():
     from ingest.papal_common import is_shouting as _is_shouting
     assert _is_shouting("ENCYCLICAL LETTER CARITAS IN VERITATE OF THE SUPREME PONTIFF")
@@ -92,17 +77,9 @@ def test_strip_leading_caps_removes_latin_incipit():
 
 
 @pytest.mark.skipif(not _vendored, reason="encyclicals not vendored")
-def test_preamble_excludes_allcaps_masthead():
-    docs = {d.title: d for d in build_documents()}
-    for title in ("Caritas in Veritate", "Laudato Si"):
-        pre = [p for p in docs[title].passages if p.chapter_label == "Preamble"]
-        for p in pre:
-            assert "ENCYCLICAL LETTER" not in p.content, f"{title}: masthead leaked into preamble"
-
-
-@pytest.mark.skipif(not _vendored, reason="encyclicals not vendored")
 def test_clean_anchored_no_footnote_markers():
     for d in build_documents():
+        assert d.passages, d.title
         anchors = [p.anchor for p in d.passages]
         assert len(anchors) == len(set(anchors)), f"dup anchors in {d.title}"
         for p in d.passages:

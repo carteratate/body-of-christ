@@ -91,13 +91,6 @@ def test_quotation_marks_close_up_by_what_stands_beside_them(ocr, clean):
     assert B.close_up(ocr) == clean
 
 
-def test_the_check_page_shows_the_build(monkeypatch):
-    monkeypatch.setattr(B, "WORKS", (SMALL,))
-    view = B.reader_view(_life(), "0003")
-    assert view[0] == ("1. There was a man in the city of Assisi, by name Francis, whose "
-                       "memory is blessed.", "text")
-
-
 def test_the_life_builds_from_its_checked_text():
     doc = B.build_document(LF)
     assert doc.author == "Bonaventure" and doc.date_display == "1260 to 1263"

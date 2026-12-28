@@ -4,6 +4,8 @@ The floor runs only when the normal pipeline (rerank -> dedup -> guarantee ->
 quota_cap) produced zero results. It surfaces the best-effort top candidates so a
 borderline query returns *something* instead of a silent "no results".
 """
+import pytest
+
 from app.rag.steps import min_floor
 from app.rag.steps.types import RankedChunk
 from tests.helpers import ranked_chunk
@@ -16,10 +18,6 @@ def _chunk(cid: str, score: float, title: str = "Doc", include: bool = False,
         chunk_id=cid, collection=collection, document_id=document_id or cid,
         document_title=title, reranker_score=score, include=include, chapter_key=chapter_key,
     )
-
-
-def test_empty_ranked_returns_empty():
-    assert min_floor.run([], quota=6) == []
 
 
 def test_surfaces_top_scored_even_when_all_excluded():
@@ -35,23 +33,16 @@ def test_surfaces_top_scored_even_when_all_excluded():
     assert result[0].reranker_score == 0.22
 
 
-def test_caps_at_floor_limit():
-    """Never returns more than the floor cap even if quota is large."""
+@pytest.mark.parametrize("quota,expected", [(50, min_floor._FLOOR_N), (2, 2)])
+def test_caps_at_floor_limit(quota, expected):
+    """Never returns more than the floor cap even if quota is large, nor more than a
+    smaller quota."""
     ranked = [
         _chunk(f"00000000-0000-0000-0000-0000000000{i:02x}", 0.3 - i * 0.01, title=f"T{i}")
         for i in range(20)
     ]
-    result = min_floor.run(ranked, quota=50)
-    assert len(result) == min_floor._FLOOR_N
-
-
-def test_respects_quota_when_smaller_than_floor():
-    ranked = [
-        _chunk(f"00000000-0000-0000-0000-0000000000{i:02x}", 0.3 - i * 0.01, title=f"T{i}")
-        for i in range(20)
-    ]
-    result = min_floor.run(ranked, quota=2)
-    assert len(result) == 2
+    result = min_floor.run(ranked, quota=quota)
+    assert len(result) == expected
 
 
 def test_one_per_work_for_variety():
@@ -143,46 +134,6 @@ def test_floor_output_is_score_descending():
 
     scores = [c.reranker_score for c in result]
     assert scores == sorted(scores, reverse=True)
-
-
-def test_floor_degraded_is_not_more_diverse_than_healthy():
-    """Nulling a chapter_key must not IMPROVE the floor."""
-    healthy = [
-        _chunk(f"00000000-0000-0000-0000-0000000004{i:02x}", 0.30 - i * 0.001,
-               title="Summa Theologiae", collection="summa",
-               chapter_key=f"summa/q{i}/a1")
-        for i in range(6)
-    ] + [
-        _chunk("00000000-0000-0000-0000-0000000004f1", 0.20, title="Gospel of John",
-               collection="bible", chapter_key="john/3"),
-    ]
-    degraded = [
-        _chunk(c.chunk_id, c.reranker_score, title=c.document_title,
-               collection=c.collection,
-               chapter_key=(None if c.collection == "summa" else c.chapter_key))
-        for c in healthy
-    ]
-
-    n_healthy = len({c.collection for c in min_floor.run(healthy, quota=5)})
-    n_degraded = len({c.collection for c in min_floor.run(degraded, quota=5)})
-
-    assert n_degraded <= n_healthy
-
-
-def test_focused_bible_floor_fills_from_distinct_psalms():
-    """Issue #105's defect in the floor path: the Psalter is one document."""
-    ranked = [
-        _chunk(
-            f"psalm-{index}", 1 - index / 10,
-            title="Psalms", collection="bible",
-            chapter_key=f"psalms/{index}", document_id="bible-psalms",
-        )
-        for index in range(6)
-    ]
-
-    result = min_floor.run(ranked, quota=10)
-
-    assert len(result) == 5, "bounded by _FLOOR_N"
 
 
 def test_floor_degraded_bible_is_not_more_diverse_than_healthy():

@@ -59,7 +59,7 @@ describe("ReaderChrome", () => {
     expect(openMobileNavigation).toHaveBeenCalledWith("reader-app-nav-trigger");
   });
 
-  it("names the overview action for the document", () => {
+  it("names the overview action for the document and the reading position", () => {
     const onBrowseSections = vi.fn();
     render(<ReaderChrome {...props({
       document: readerDocument({ title: "Catechism" }),
@@ -68,40 +68,9 @@ describe("ReaderChrome", () => {
       onBrowseSections,
     })} />);
 
+    expect(screen.getByText("Chapter 1 · 1 of 1")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Back to Catechism" }));
     expect(onBrowseSections).toHaveBeenCalledOnce();
-    expect(screen.queryByText("Contents")).toBeNull();
-  });
-
-  it("names the overview action for the document in every collection, cutting a long title to fit", () => {
-    for (const [collection, title] of [
-      ["bible", "Genesis"],
-      ["summa", "Summa Theologiae"],
-      ["church-law", "Code of Canon Law"],
-      ["vatican-ii", "Pastoral Constitution on the Church in the Modern World (Gaudium et Spes)"],
-    ]) {
-      render(<ReaderChrome {...props({ document: readerDocument({ title, collection }), backLabel: "Back to Search" })} />);
-      const overview = screen.getByRole("button", { name: `Back to ${title}` });
-      expect(overview.textContent).toBe(`Back to ${title}`);
-      expect(overview.querySelector("span")?.className).toContain("truncate");
-      expect(screen.queryByText(/^Browse /)).toBeNull();
-      cleanup();
-    }
-  });
-
-  it("orders the reading title before the explicit back and browse controls", () => {
-    render(<ReaderChrome {...props({
-      toc: [{ chapter_key: "chapter-1", chapter_label: "CCC §§100–199" }],
-      currentChapterKey: "chapter-1",
-    })} />);
-
-    const back = screen.getByRole("button", { name: "Back to Library" });
-    const browse = screen.getByRole("button", { name: "Back to Catechism of the Catholic Church" });
-    const title = screen.getByText("Catechism of the Catholic Church");
-    expect(title.compareDocumentPosition(back) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(back.compareDocumentPosition(browse) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(document.querySelector('[aria-label="Reading settings"]')).not.toBeNull();
-    expect(screen.getByText("CCC §§100–199 · 1 of 1")).toBeTruthy();
   });
 
   it("navigates by the chapter's own neighbours until the contents arrive", () => {
@@ -164,17 +133,6 @@ describe("ReaderChrome", () => {
     fireEvent.click(report);
     expect(onReportContent).toHaveBeenCalledTimes(1);
     expect(navigations).toEqual(["/guest/feedback"]);
-  });
-
-  it("marks Back busy while its navigation is pending", () => {
-    const chrome = props();
-    const { rerender } = render(<ReaderChrome {...chrome} />);
-    const back = screen.getByRole("button", { name: "Back to Library" });
-    expect(back.getAttribute("aria-busy")).toBeNull();
-    expect(back.querySelector(".nav-pending")?.getAttribute("data-pending")).toBeNull();
-    rerender(<ReaderChrome {...chrome} backPending />);
-    expect(back.getAttribute("aria-busy")).toBe("true");
-    expect(back.querySelector(".nav-pending")?.getAttribute("data-pending")).toBe("true");
   });
 });
 

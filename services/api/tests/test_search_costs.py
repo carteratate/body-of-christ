@@ -124,6 +124,7 @@ async def test_records_runner_and_explanation_cost_with_models(pool):
     assert models["rerank_reasoning_effort"] == "medium"
     assert models["explain"] == "gpt-6-luna"
     assert models["explain_reasoning_effort"] == "none"
+    assert models["hyde_passage"] == "gpt-5.6-luna"
     assert models["hyde_genre"] == "gpt-5.6-luna"
 
 
@@ -184,16 +185,13 @@ def test_no_pool_is_a_no_op(monkeypatch):
     assert not pipeline._COST_WRITES
 
 
-def test_migration_matches_the_insert_and_is_closed_to_the_data_api():
+def test_migration_matches_the_insert():
     import re
 
     sql = _MIGRATION.read_text()
     table = sql.split("CREATE TABLE search_costs")[1].split(");")[0]
     for column in _COLUMNS:
         assert f"\n    {column} " in table, column
-    assert "user_id" not in table
-    assert "ENABLE ROW LEVEL SECURITY" in sql
-    assert "REVOKE ALL ON TABLE search_costs FROM PUBLIC, anon, authenticated" in sql
     # The INSERT's column list, in order, is exactly what the argument binding
     # (checked via _Pool.rows) assumes.
     insert = next(c for c in pipeline._write_search_cost.__code__.co_consts

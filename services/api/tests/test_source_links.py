@@ -1,9 +1,7 @@
 """Passage links into vatican.va (2.4e, #292): an excerpt-only passage links to its
 opening words on the vatican.va page with a text fragment."""
 import asyncio
-import json
 import uuid
-from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -121,16 +119,6 @@ def test_a_listed_miss_keeps_the_plain_url():
                              content=GS22)["source_url"] == GS22_URL
 
 
-def test_the_generated_miss_list_loads():
-    data = json.loads(Path(source_links.__file__).with_name("source_link_misses.json")
-                      .read_text())
-    assert data["chunk_ids"] == sorted(set(data["chunk_ids"]))
-    for chunk_id in data["chunk_ids"]:
-        uuid.UUID(chunk_id)
-    source_links._misses.cache_clear()
-    assert source_links._misses() == frozenset(data["chunk_ids"])
-
-
 def test_no_miss_list_means_no_misses(tmp_path):
     source_links._misses.cache_clear()
     try:
@@ -163,6 +151,8 @@ async def test_search_chunk_events_link_to_the_passage():
 
     [event] = [e for e in events if e["type"] == "chunk"]
     assert event["source"]["source_url"] == GS22_URL
+    assert event["source"]["reader_access"] == "excerpt"
+    assert event["source"]["source_credit"] == reader_access.VATICAN_CREDIT
 
 
 _ROW = {
@@ -198,7 +188,10 @@ def test_bookmarks_link_to_the_passage():
     with patch("app.routes.bookmarks.get_pool", return_value=pool), \
          patch("app.routes.bookmarks.document_access", AsyncMock(return_value=_excerpt())):
         body = route_client(router).get("/v1/bookmarks").json()
-    assert body["bookmarks"][0]["chunk"]["source"]["source_url"] == GS22_URL
+    source = body["bookmarks"][0]["chunk"]["source"]
+    assert source["source_url"] == GS22_URL
+    assert source["reader_access"] == "excerpt"
+    assert source["source_credit"] == reader_access.VATICAN_CREDIT
 
 
 def _doc_row(url=VATICAN, collection="councils"):
@@ -221,7 +214,7 @@ def test_the_reader_refusal_links_to_the_passage_its_anchor_names():
     pool = FakePool()
     pool.conn.fetchrow.side_effect = [_doc_row(), {"id": uuid.UUID(CHUNK), "content": GS22}]
     assert _refusal(pool, "gs-22") == GS22_URL
-    assert "anchor=$2" in pool.conn.fetchrow.await_args.args[0]
+    assert pool.conn.fetchrow.await_args.args[-1] == "gs-22"
 
 
 def test_the_reader_refusal_without_a_passage_links_to_the_document():
@@ -256,4 +249,4 @@ def test_the_refusal_for_a_message_s_chapter_links_to_that_message_s_page():
             asyncio.run(get_document_reader(DOC, anchor=None, chapter="msgs/to-rulers",
                                             user=None))
     assert caught.value.detail["source_url"] == rulers
-    assert "chapter_key=$2" in pool.conn.fetchrow.await_args.args[0]
+    assert pool.conn.fetchrow.await_args.args[-1] == "msgs/to-rulers"

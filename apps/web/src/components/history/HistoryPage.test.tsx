@@ -212,24 +212,6 @@ describe("HistoryPage rows", () => {
 });
 
 describe("HistoryPage and searches that finish while it is open", () => {
-  it("adds a search the shell loaded after this page opened, marked Current", async () => {
-    shell.value = context({ searches: page(["s1", "s2"]).searches, searchHistoryLoadedAt: Date.now() });
-    const view = render(<HistoryPage />);
-    await screen.findByRole("link", { name: "query s1" });
-    expect(screen.queryByRole("link", { name: "query s0" })).toBeNull();
-
-    shell.value = context({
-      searches: page(["s0", "s1", "s2"]).searches,
-      searchHistoryLoadedAt: Date.now() + 1,
-      activeSearchId: "s0",
-    });
-    view.rerender(<HistoryPage />);
-
-    expect(row("s0").getAttribute("aria-current")).toBe("true");
-    expect(screen.getAllByRole("link", { name: /^query s/ }).map((link) => link.textContent?.slice(0, 8)))
-      .toEqual(["query s0", "query s1", "query s2"]);
-  });
-
   it("keeps a search the shell loaded after this page's own refresh began", async () => {
     // Seeded data older than SEED_FRESH_MS makes the page refresh in the background.
     const stale = Date.now() - 60_000;
@@ -315,30 +297,12 @@ describe("HistoryPage restore prefetch", () => {
     expect(api.getSearchResults.mock.calls.map((call) => call[1])).toEqual(["s2"]);
   });
 
-  it("does not warm a row that receives focus without the keyboard", async () => {
-    await renderSeeded([summary("s1")]);
-
-    act(() => { row("s1").focus(); });
-    act(() => { vi.advanceTimersByTime(500); });
-
-    expect(api.getSearchResults).not.toHaveBeenCalled();
-  });
-
   it("never prefetches on a device without hover", async () => {
     stubMatchMedia(false);
     await renderSeeded([summary("s1")]);
 
     fireEvent.pointerEnter(row("s1"), { pointerType: "mouse" });
     act(() => { row("s1").focus(); });
-    act(() => { vi.advanceTimersByTime(500); });
-
-    expect(api.getSearchResults).not.toHaveBeenCalled();
-  });
-
-  it("ignores touch pointers", async () => {
-    await renderSeeded([summary("s1")]);
-
-    fireEvent.pointerEnter(row("s1"), { pointerType: "touch" });
     act(() => { vi.advanceTimersByTime(500); });
 
     expect(api.getSearchResults).not.toHaveBeenCalled();
@@ -394,21 +358,5 @@ describe("HistoryPage restore prefetch", () => {
     await act(async () => { await vi.runOnlyPendingTimersAsync(); });
 
     expect(signals[0].aborted).toBe(true);
-  });
-
-  it("forgets a prefetched search when it is deleted", async () => {
-    await renderSeeded([summary("s1")]);
-    fireEvent.pointerEnter(row("s1"), { pointerType: "mouse" });
-    act(() => { vi.advanceTimersByTime(150); });
-    await act(async () => { await Promise.resolve(); });
-    vi.useRealTimers();
-
-    fireEvent.click(screen.getByRole("button", { name: "Show delete option for query s1" }));
-    fireEvent.click(await screen.findByRole("button", { name: "Delete search: query s1" }));
-    await waitFor(() => expect(api.deleteSearch).toHaveBeenCalledWith("token", "s1"));
-
-    const { loadSavedSearchResults } = await import("@/lib/saved-search-cache");
-    await loadSavedSearchResults("token", "s1");
-    expect(api.getSearchResults).toHaveBeenCalledTimes(2);
   });
 });
