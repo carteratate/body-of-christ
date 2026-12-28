@@ -45,6 +45,7 @@ built = pytest.mark.skipif(not (TEXTS_DIR / f"{basil.WORK}.json").exists(),
 def test_the_work_builds():
     doc, = basil.build_documents()
     assert (doc.title, doc.author) == (basil.TITLE, "Basil")
+    assert doc.passages[0].reference == f"{basil.TITLE}, Sections I–X (part 1 of 11)"
     text = "\n\n".join(p.content for p in doc.passages)
     assert text.startswith("I. Many considerations, young men,")
     assert text.endswith("were you to shun these right counsels!")

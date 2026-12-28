@@ -31,6 +31,7 @@ SOURCE = "church-fathers"
 AUTHOR = "Basil"
 TITLE = "Address to Young Men on the Right Use of Greek Literature"
 SECTIONS = 10
+LABEL = "Sections I–X"
 _SECTION = re.compile(r"^([IVX]+)\. ")
 
 
@@ -74,8 +75,8 @@ def build_documents(data: dict | None = None) -> list[Document]:
     for n, (anchor, (first, body)) in enumerate(zip(piece_anchors(chapter_key, cut), cut), 1):
         after = cut[n][0] if n < len(cut) else len(paras)
         passages.append(label_passage(Passage(
-            content=body, reference=piece_reference(TITLE, None, None, n, len(cut)),
-            anchor=anchor, chapter_key=chapter_key, chapter_label="Address to Young Men",
+            content=body, reference=piece_reference(f"{TITLE}, {LABEL}", None, None, n, len(cut)),
+            anchor=anchor, chapter_key=chapter_key, chapter_label=LABEL,
             position=len(passages), unit_label=None,
             metadata={"pages": [str(x) for x in range(pages[first], pages[after] + 1)]}),
             data["metadata"]["scan_id"]))
