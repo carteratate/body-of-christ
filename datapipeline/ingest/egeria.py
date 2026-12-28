@@ -7,7 +7,7 @@ One document. Each of the translators' titles opens a chapter, cited by its titl
 part, on the services at Jerusalem, a chapter is a numbered title of one of its eight parts
 ("Holy Week and the Festivals at Easter: Good Friday"); titles lettered (a), (b) stay in the text.
 Left out: the introduction, the footnotes, and "(Much is wanting.)" over the first line, where the
-only manuscript begins in mid-sentence. Its other gaps are marked in the text, as printed.
+only manuscript begins in mid-sentence, and the title "Jerusalem" over the second part. Its other gaps are marked in the text, as printed.
 """
 from __future__ import annotations
 
@@ -52,7 +52,7 @@ _NUMBERED = re.compile(r"^(\d+)\. (?=[A-Z\"])")
 _LETTERED = re.compile(r"^\([a-e]\) [A-Z]")
 _GAP = re.compile(r"^\[A leaf is (?:torn out|wanting)\.\]$")
 _ENDS = (".", "?", "!", '"', ":", "…", "]")
-_SLIP = re.compile(r"\d| —|— |  |\.\.|\w [,;:?!.]|[a-z][,;:][a-z]|\" [a-z]+ \"|[{}*/\\^•_|<>]")
+_SLIP = re.compile(r"\d| —|— |  |\.\.|\w [,;:?!.]|[a-z][,;:][a-z]|\" [a-z]+ \"|[a-rt-z]' [a-z]| \"[,;:.]|[{}*/\\^•_|<>]")
 
 
 @dataclass
@@ -68,7 +68,7 @@ class Section:
 def _short(title: str) -> str:
     """A numbered title for a label: without its number, its first lettered part, and what
     follows a dash."""
-    title = _NUMBERED.sub("", title).split(".—")[0]
+    title = _NUMBERED.sub("", title).split("—")[0]
     return title.rstrip(".").split(". ")[0]
 
 

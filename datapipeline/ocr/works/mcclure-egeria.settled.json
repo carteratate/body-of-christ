@@ -57,10 +57,10 @@
  },
  {
   "passage": "0034",
-  "typed": "Mansocrenæ",
+  "typed": "Mansocrenae",
   "ocr": "Mansocrenae 1",
   "before": "at a station called",
-  "why": "the scan's OCR gives a joined letter as two, breaks the word, or takes in a note's number"
+  "why": "the scan's OCR takes in a note's number"
  },
  {
   "passage": "0035",
@@ -99,20 +99,6 @@
  },
  {
   "passage": "0041",
-  "typed": "cicindelæ",
-  "ocr": "cicindelae",
-  "before": "cereofala, or of the",
-  "why": "the scan's OCR gives a joined letter as two, breaks the word, or takes in a note's number"
- },
- {
-  "passage": "0041",
-  "typed": "lucernæ",
-  "ocr": "lucernae",
-  "before": "cicindelæ, or of the",
-  "why": "the scan's OCR gives a joined letter as two, breaks the word, or takes in a note's number"
- },
- {
-  "passage": "0041",
   "typed": "3. Octave of the Festival",
   "ocr": "",
   "before": "to the daily use.",
@@ -127,16 +113,9 @@
  },
  {
   "passage": "0043",
-  "typed": "Eortæ",
-  "ocr": "Eortae",
-  "before": "which they call here",
-  "why": "the scan's OCR gives a joined letter as two, breaks the word, or takes in a note's number"
- },
- {
-  "passage": "0043",
-  "typed": "Quadragesimæ.\n\n1",
+  "typed": "Quadragesimae.\n\n1",
   "ocr": "Quadragesimae I",
-  "before": "here Eortæ, that is",
+  "before": "here Eortae, that is",
   "why": "the scan's OCR misreads the word; read on the page image"
  },
  {
@@ -225,7 +204,7 @@
  },
  {
   "passage": "0070",
-  "typed": "feminæ), with",
+  "typed": "feminae), with",
   "ocr": "femtnae ywith",
   "before": "and if females (",
   "why": "the scan's OCR misreads the word; read on the page image"
