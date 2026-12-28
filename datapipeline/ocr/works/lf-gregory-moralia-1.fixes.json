@@ -1972,5 +1972,11 @@
   "find": "V er. 17.",
   "replace": "Ver. 17.",
   "why": "p. 453: \"Ver.\" (Sol review round 2; read on a crop of the page image)"
+ },
+ {
+  "passage": "0188",
+  "find": "the eternal only, As though",
+  "replace": "the eternal only. As though",
+  "why": "the print has a full stop (the final read before the December 2026 publish)"
  }
 ]
