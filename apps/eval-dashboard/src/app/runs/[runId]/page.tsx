@@ -5,7 +5,7 @@ import { Fig } from "@/components/Fig";
 import { FilterBar } from "@/components/FilterBar";
 import { Pareto } from "@/components/Pareto";
 import { Suspense } from "react";
-import { toQuery } from "@/components/RunNav";
+import { type RunPageProps, toQuery } from "@/components/RunNav";
 import { Explain } from "@/components/Explain";
 import { plainExclusion, questionText } from "@/lib/plain";
 import { ViewShell } from "@/components/ViewShell";
@@ -13,12 +13,7 @@ import { cohortArms, num } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
-type Props = {
-  params: Promise<{ runId: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-};
-
-export default async function OverviewPage({ params, searchParams }: Props) {
+export default async function OverviewPage({ params, searchParams }: RunPageProps) {
   const { runId } = await params;
   const query = toQuery(await searchParams);
   let v, o, defs;

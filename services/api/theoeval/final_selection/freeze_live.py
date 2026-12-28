@@ -54,12 +54,12 @@ class Found:
                 if e.stage == "cohere" and e.raw_score is not None and e.score_source == "cohere"}
 
 
-def _captures(home: Path | None) -> dict[str, list[tuple[str, dict[str, Any]]]]:
-    out: dict[str, list[tuple[str, dict[str, Any]]]] = defaultdict(list)
+def _captures(home: Path | None) -> dict[tuple[str, tuple[str, ...]], list[tuple[str, dict[str, Any]]]]:
+    out: dict[tuple[str, tuple[str, ...]], list[tuple[str, dict[str, Any]]]] = defaultdict(list)
     base = StageCache(home).root / "retrieval"
     for path in sorted(base.glob("*/*.json")):
         entry = json.loads(path.read_text("utf-8"))
-        out[entry["inputs"]["question"]].append((path.stem, entry["value"]))
+        out[(entry["inputs"]["question"], tuple(entry["inputs"]["search"]["collections"]))].append((path.stem, entry["value"]))
     return out
 
 
@@ -78,7 +78,7 @@ def find(runs: Sequence[str], home: Path | None = None) -> list[Found]:
             if a.completion != "completed" or a.degradations or corpus_doubtful(a) or a.case_id not in questions:
                 continue
             scored = {e.passage_id for e in events[a.attempt_id] if e.stage == "cohere"}
-            fits = [(k, v) for k, v in stored[questions[a.case_id]]
+            fits = [(k, v) for k, v in stored[(questions[a.case_id], tuple(a.collections or ()))]
                     if scored and {c["chunk_id"] for cs in v["merged"].values() for c in cs} >= scored]
             if len(fits) == 1:
                 out.append(Found(run_id, a, rd.manifest(), tuple(events[a.attempt_id]), *fits[0]))
@@ -216,12 +216,16 @@ def _seat_code() -> dict[str, str]:
     return {rel: sha256((API_ROOT / rel).read_text("utf-8"))}
 
 
-async def freeze_all(todo: Sequence[tuple[Found, str]], home: Path | None = None) -> list[str]:
+async def freeze_all(todo: Sequence[tuple[Found, str]], home: Path | None = None, *, experiment: str | None = None) -> list[str]:
     """Rebuild and save each (search, folder). Returns what was saved."""
     from app.db import close_pool, init_pool
     from app.rag.qdrant_client import close_qdrant, init_qdrant
     from theoeval import corpus_identity
+    from theoeval.final_selection.live_steps import check_corpus
 
+    for found, folder in todo:  # before anything is opened: a set never holds two corpora
+        if folder == "frozen":
+            check_corpus(_corpus(found.manifest), home, experiment=experiment)
     questions = {c.case_id: c.question for c in load_suite("full-100").cases}
     built: list[tuple[Frozen, str]] = []
     await init_pool()
@@ -237,16 +241,17 @@ async def freeze_all(todo: Sequence[tuple[Found, str]], home: Path | None = None
     finally:
         await close_qdrant()
         await close_pool()
-    return [str(write(f, home, folder)) for f, folder in built]
+    return [str(write(f, home, folder, experiment=experiment)) for f, folder in built]
 
 
-def choose(found: Sequence[Found], graded: dict[str, set[str]], home: Path | None = None) -> list[Found]:
+def choose(found: Sequence[Found], graded: dict[str, set[str]], home: Path | None = None, *,
+           experiment: str | None = None) -> list[Found]:
     """One search per question not frozen yet: the one with the most passages already graded
     (how many, never how well), then the earliest."""
     best: dict[str, tuple[int, int, Found]] = {}
     for n, f in enumerate(found):
         case = f.attempt.case_id
-        if path_for(case, home).exists():
+        if path_for(case, home, experiment=experiment).exists():
             continue
         seated = {e.passage_id for e in f.events if e.stage == "seat_trim" and e.decision == "kept"}
         rank = (len(seated & graded.get(case, set())), -n)

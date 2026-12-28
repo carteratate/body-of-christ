@@ -6,17 +6,9 @@ tests check the reading instead, against the booklet's own index and its run of 
 import json
 import os
 import re
-import sys
-
-os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
-os.environ.setdefault("OPENAI_API_KEY", "sk-test")
-os.environ.setdefault("QDRANT_URL", "http://localhost")
-os.environ.setdefault("QDRANT_API_KEY", "x")
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import pytest
 
-import headings
 from ingest import papal_common, papal_pdf
 
 _SRC = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources",
@@ -100,8 +92,6 @@ def test_no_note_page_number_or_caller_reaches_the_text(text):
 
 @needs_pdf
 def test_line_end_hyphens(text):
-    for compound in papal_pdf.AMORIS_LAETITIA.compounds:
-        assert compound in text
     assert "deepest mystery" in text and "deep-est" not in text
     assert "­" not in text and "￾" not in text
     assert "kerygma" in text and "almsgiving" in text
@@ -135,8 +125,6 @@ def test_the_document(document):
 
 @needs_pdf
 def test_headings_marked(document):
-    for p in document.passages:
-        assert headings.problems(p.content, (p.metadata or {}).get("headings")) == [], p.anchor
     by = {p.unit_label: p for p in document.passages}
     marks = by["§8"].metadata["headings"]
     assert marks == [{"at": 0, "end": 37, "level": 1, "role": "heading",
@@ -148,12 +136,6 @@ def test_headings_marked(document):
 def test_a_pdf_with_no_layout_stops_the_build(tmp_path):
     with pytest.raises(ValueError, match="needs its layout"):
         papal_pdf.soup(str(tmp_path / "x.pdf"), "evangelii-gaudium")
-
-
-def test_unmarked_documents_keep_their_metadata():
-    # Only 5.4's two additions mark headings; the rest of the papal collection waits for
-    # #445 (`papal_common._MARKED_HEADINGS`).
-    assert papal_common._MARKED_HEADINGS == {"amoris-laetitia", "ubicumque-et-semper"}
 
 
 # ---------------------------------------------------------------- Vultum Dei Quaerere

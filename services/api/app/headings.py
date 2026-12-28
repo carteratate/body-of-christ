@@ -15,15 +15,11 @@ the passage none and is logged.
 """
 from __future__ import annotations
 
-import asyncio
 import logging
 
-logger = logging.getLogger(__name__)
+from app.passage_metadata import fetch_marks
 
-_HEADINGS_SQL = """
-    SELECT id::text AS id, metadata->'headings' AS headings
-    FROM chunks WHERE id = ANY($1::uuid[])
-"""
+logger = logging.getLogger(__name__)
 
 # Headings are optional, so a slow lookup must not hold up the response it decorates.
 # The facts lookup's bound (`document_facts.TIMEOUT_SECONDS`): run beside it after a
@@ -81,23 +77,5 @@ def checked(value, content: str, chunk_id: str) -> list[dict]:
 async def fetch_headings(pool, items: list[tuple[str, str]]) -> dict[str, list[dict]]:
     """The headings of each `(chunk_id, content)`, keyed by chunk id. Offsets are checked
     against the content the caller holds. `pool` may be a pool or a connection."""
-    items = [(str(chunk_id), content or "") for chunk_id, content in items]
-    if not items:
-        return {}
-    if pool is None:
-        return {chunk_id: [] for chunk_id, _ in items}
-    try:
-        async with asyncio.timeout(_TIMEOUT_SECONDS):
-            rows = await pool.fetch(
-                _HEADINGS_SQL, sorted({chunk_id for chunk_id, _ in items}),
-            )
-        stored = {str(row["id"]): row["headings"] for row in rows}
-    except Exception as exc:
-        logger.warning(
-            "headings: query failed (%s); passages shown without headings",
-            exc.__class__.__name__,
-        )
-        return {chunk_id: [] for chunk_id, _ in items}
-
-    return {chunk_id: checked(stored.get(chunk_id), content, chunk_id)
-            for chunk_id, content in items}
+    return await fetch_marks(pool, items, "headings", checked, timeout=_TIMEOUT_SECONDS,
+                             logger=logger, noun="headings")

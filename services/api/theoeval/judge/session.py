@@ -11,6 +11,7 @@ measurement names one account.
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import tempfile
@@ -27,6 +28,23 @@ from theoeval.records import Case, Passage
 
 PREFLIGHT = "judge_preflight.json"  # the passing preflight of the account that judges the run
 PREFLIGHT_FAILED = "judge_preflight_failed.json"
+
+
+def add_judging_options(p: argparse.ArgumentParser) -> None:
+    """The options of every command that judges on the subscription."""
+    p.add_argument("--extra-usage-off-confirmed", type=date.fromisoformat, default=None)
+    p.add_argument("--refusal-checked", metavar="STOP", default=None,
+                   help="the billing or isolation stop you checked (the time the refusal names): extra usage off, session isolated")
+    p.add_argument("--max-jobs", type=int, default=None)
+    p.add_argument("--max-tokens", type=int, default=None)
+    p.add_argument("--concurrency", type=int, default=1)
+
+
+def show_checks(report: PreflightReport, out: Callable[[str], None] = print) -> None:
+    for c in report.checks:
+        out(f"{'ok ' if c.ok else 'NO '} {c.name:12} {c.detail}")
+    for line in report.canary_unrecognised:
+        out(f"    unrecognised: {line}")
 
 
 def record_preflight(run_path: Path, report: PreflightReport) -> str | None:
@@ -71,10 +89,7 @@ def judge_session(
     env = dict(os.environ)  # one copy: the account the preflight checks is the one the backend uses
     report = preflight(port, workdir, invocation=inv, parent_env=env,
                        extra_usage_off_confirmed=extra_usage_off_confirmed)
-    for c in report.checks:
-        out(f"{'ok ' if c.ok else 'NO '} {c.name:12} {c.detail}")
-    for line in report.canary_unrecognised:
-        out(f"    unrecognised: {line}")
+    show_checks(report, out)
     refused = record_preflight(run.path, report)
     if refused:
         out(f"refused: {refused}")

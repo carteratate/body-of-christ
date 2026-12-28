@@ -48,8 +48,8 @@ Audience is `guest` or `signed_in`.
 | Event | Properties | When |
 |---|---|---|
 | `$pageview` | path only | every route change |
-| `search_started` | audience, collections, collection_count, quota, focused, narrowed, guest_search_number | a submitted search begins (never a restore, a reload of guest results, or a return to a held search) |
-| `search_completed` | audience, outcome, result_count, quota, focused, collection_count, wait_ms, guest_search_number | the stream finished |
+| `search_started` | audience, collections, collection_count, narrowed, guest_search_number | a submitted search begins (never a restore, a reload of guest results, or a return to a held search) |
+| `search_completed` | audience, outcome, result_count, collection_count, wait_ms, guest_search_number | the stream finished |
 | `search_failed` | audience, error_type, after_results, guest_search_number | it failed (once per search), including a guest search the server refused for the used-up trial (`trial_exhausted`) |
 | `search_results_revealed` | audience, result_count, wait_ms, guest_search_number | passages first shown (the fade's start), once per run; only when there are passages. A guest's can come before `search_completed` |
 | `suggested_query_clicked` | audience, suggestion_index | a suggestion chip (its position, not its words) |
@@ -65,7 +65,7 @@ Audience is `guest` or `signed_in`.
 | `signup_prompt_shown` / `signup_prompt_clicked` | reason | the guest signup dialog |
 | `signup_completed` | method | the auth callback saw a new account's first sign-in (`last_sign_in_at` within a minute of the email confirmation, or of `created_at` for Google; a later sign-in never counts; signing out and back in within that minute can count twice) and left the method in a short-lived cookie; or an email signup signed in at once |
 | `guest_claim_succeeded` / `guest_claim_failed` | reason (failed) | the claim moved trial work into the account (a repeat claim that moved nothing is not counted) |
-| `collection_toggled`, `quota_changed`, `navigation_selected`, `history_restored`, `search_deleted`, `feedback_submitted`, `rate_limit_hit`, `error_occurred` | closed sets | as named |
+| `collection_toggled`, `navigation_selected`, `history_restored`, `search_deleted`, `feedback_submitted`, `rate_limit_hit`, `error_occurred` | closed sets | as named |
 
 ## Funnels and reports to build in PostHog
 

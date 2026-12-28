@@ -129,7 +129,8 @@ def postgres_unavailable(reason: str) -> None:
     pytest.skip(reason)
 
 
-def start() -> tuple[CorpusCluster, callable]:
+def start_server() -> tuple[CorpusCluster, callable]:
+    """An empty throwaway PostgreSQL, and what stops it."""
     if os.geteuid() == 0:
         postgres_unavailable("initdb cannot run as root")
     if not all(shutil.which(command) for command in ("initdb", "pg_ctl", "psql")):
@@ -147,14 +148,20 @@ def start() -> tuple[CorpusCluster, callable]:
           "-l", str(root / "server.log"), "-w", "start"])
     cluster = CorpusCluster(socket)
     cluster.log = root / "server.log"
-    cluster.psql("postgres", "CREATE DATABASE corpus_template")
-    cluster.psql("corpus_template", PRODUCTION_SCHEMA)
-    for name in APPLIED:
-        cluster.psql("corpus_template", (MIGRATIONS / name).read_text(), single=True)
 
     def stop():
         _run(["pg_ctl", "-D", str(root / "data"), "-m", "immediate", "-w", "stop"])
         shutil.rmtree(directory, ignore_errors=True)
+    return cluster, stop
+
+
+def start() -> tuple[CorpusCluster, callable]:
+    """`start_server` with the corpus schema in `corpus_template`."""
+    cluster, stop = start_server()
+    cluster.psql("postgres", "CREATE DATABASE corpus_template")
+    cluster.psql("corpus_template", PRODUCTION_SCHEMA)
+    for name in APPLIED:
+        cluster.psql("corpus_template", (MIGRATIONS / name).read_text(), single=True)
     return cluster, stop
 
 

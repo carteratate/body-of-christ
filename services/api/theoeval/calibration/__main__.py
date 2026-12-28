@@ -22,7 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import UTC, date, datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
 from theoeval.artifacts import RunDir, atomic_write_text, default_home
@@ -31,24 +31,22 @@ from theoeval.calibration.plan import (
     BATCH_SIZES,
     MANIFEST_FILE,
     REPEATS,
-    forecast,
     load_plan,
-    pilot_usage,
     prepare_calibration_run,
-    render_forecast,
+    open_forecast,
 )
 from theoeval.calibration.sources import TEXTS, JsonlTextStore, Source
 from theoeval.judge.backend import DEFAULT_EFFORT, DEFAULT_MODEL
+from theoeval.judge.session import add_judging_options
 from theoeval.records import Case
 
 
 def _cases(*runs: RunDir) -> dict[str, Case]:
     """The suite's cases, plus any case a given run records that the suite lacks (a fixture
     run carries its own question, such as the prayer example's). The suite's wins."""
-    from theoeval.suites.suite import load_cases
+    from theoeval.suites.suite import cases_by_id
 
-    out = {c.case_id: c for c in load_cases("cases")}
-    out.update({c.case_id: c for c in load_cases("diagnostics")})
+    out = cases_by_id()
     for run in runs:
         for c in run.iter(Case):
             out.setdefault(c.case_id, c)
@@ -65,19 +63,11 @@ def _manifest(name: str) -> CalibrationManifest:
 
 
 def _forecast_md(run: RunDir, pilot: str | None, tpw: int | None) -> str:
-    from theoeval.judge.jobs import TERMINAL
-    from theoeval.judge.queue import JobBook, Limits
+    from theoeval.judge.queue import JobBook
 
     plan = load_plan(run)
     book = JobBook.load(run)
-    usage = pilot_usage(RunDir.open(pilot)) if pilot else None
-    # What the queue would still send: before judging, every job; after, what is left.
-    # Unjudgeable jobs are closed when planned; they stay in so the forecast still counts them.
-    open_jobs = [j for jid, j in book.jobs.items() if not j.jobable or (
-        book.state(jid) not in TERMINAL and book.tries(jid) < Limits().max_tries)]
-    f = forecast(open_jobs, plan["conditions"], pilot=usage, tokens_per_window=tpw)
-    f.used_tokens = book.tokens_used()
-    md = render_forecast(f)
+    md, _ = open_forecast(book, plan["conditions"], pilot, tpw)
     if pilot:
         theirs = {(j.model, j.effort) for j in JobBook.load(RunDir.open(pilot)).jobs.values()}
         ours = {(j.model, j.effort) for j in book.jobs.values()}
@@ -117,12 +107,7 @@ def main(argv: list[str] | None = None) -> int:
     x.add_argument("--tokens-per-window", type=int)
     j = sub.add_parser("judge")  # the model and effort are the ones the run was planned with
     j.add_argument("--run", required=True)
-    j.add_argument("--extra-usage-off-confirmed", type=date.fromisoformat, default=None)
-    j.add_argument("--refusal-checked", metavar="STOP", default=None,
-                   help="the billing or isolation stop you checked (the time the refusal names): extra usage off, session isolated")
-    j.add_argument("--max-jobs", type=int, default=None)
-    j.add_argument("--max-tokens", type=int, default=None)
-    j.add_argument("--concurrency", type=int, default=1)
+    add_judging_options(j)
     r = sub.add_parser("report")
     r.add_argument("--run", required=True)
     a = ap.parse_args(argv)

@@ -1,18 +1,16 @@
-import base64
 import json
 from typing import Any
 
 import jwt
-from cryptography import x509
 from fastapi import HTTPException
+from jwt.algorithms import ECAlgorithm, RSAAlgorithm
 
 from app.auth.jwks import get_jwks
 from app.config import settings
 from app.models.auth import AuthUser
 
 
-_ALLOWED_ALGORITHMS = ["RS256", "ES256"]
-
+_ALGORITHM_BY_KEY_TYPE = {"RSA": "RS256", "EC": "ES256"}
 
 def _issuer() -> str:
     return f"{settings.supabase_project_url}/auth/v1"
@@ -30,16 +28,10 @@ def _public_key_from_jwk(jwk: dict[str, Any]) -> Any:
     jwk_json = json.dumps(jwk)
 
     if kty == "RSA":
-        return jwt.algorithms.RSAAlgorithm.from_jwk(jwk_json)
+        return RSAAlgorithm.from_jwk(jwk_json)
 
     if kty == "EC":
-        if "x" in jwk and "y" in jwk:
-            return jwt.algorithms.ECAlgorithm.from_jwk(jwk_json)
-        if "x5c" in jwk:
-            der = base64.b64decode(jwk["x5c"][0])
-            cert = x509.load_der_x509_certificate(der)
-            return cert.public_key()
-        raise HTTPException(status_code=401, detail="EC key missing coordinates and x5c")
+        return ECAlgorithm.from_jwk(jwk_json)
 
     raise HTTPException(status_code=401, detail="Unsupported signing key type")
 
@@ -47,13 +39,13 @@ def _public_key_from_jwk(jwk: dict[str, Any]) -> Any:
 async def verify_supabase_jwt(token: str) -> AuthUser:
     try:
         header = jwt.get_unverified_header(token)
-    except jwt.exceptions.DecodeError:
+    except jwt.PyJWTError:
         raise HTTPException(status_code=401, detail="Invalid token format")
 
     kid: str | None = header.get("kid")
     alg: str = header.get("alg", "")
 
-    if alg not in _ALLOWED_ALGORITHMS:
+    if alg not in _ALGORITHM_BY_KEY_TYPE.values():
         raise HTTPException(status_code=401, detail="Unsupported token algorithm")
 
     if not kid:
@@ -79,7 +71,9 @@ async def verify_supabase_jwt(token: str) -> AuthUser:
         payload: dict[str, Any] = jwt.decode(
             token,
             public_key,  # type: ignore[arg-type]
-            algorithms=_ALLOWED_ALGORITHMS,
+            # Only this key's own algorithm: PyJWT raises a TypeError, not a refusal, for
+            # a token that names the other one.
+            algorithms=[_ALGORITHM_BY_KEY_TYPE[jwk["kty"]]],
             audience=settings.supabase_jwt_audience,
             issuer=_issuer(),
         )

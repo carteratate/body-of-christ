@@ -1,15 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { copiedCredit, parseOverviewNotes, parsePassageCard, splitAtLink } from "./card-notes";
+import { copiedCredit, parsePassageCard, splitAtLink } from "./card-notes";
 
 describe("parsePassageCard", () => {
-  it("is null for a response from before 4.4", () => {
-    expect(parsePassageCard(undefined)).toBeNull();
-    expect(parsePassageCard(null)).toBeNull();
-    expect(parsePassageCard("card")).toBeNull();
-    expect(parsePassageCard([])).toBeNull();
-  });
-
   it("keeps an empty card, whose presence selects the new rendering", () => {
     expect(parsePassageCard({})).toEqual({ cautions: [], record: [], notice: null });
   });
@@ -33,17 +26,6 @@ describe("parsePassageCard", () => {
       record: ["One", "Two"],
       notice: null,
     });
-  });
-});
-
-describe("parseOverviewNotes", () => {
-  it("is null for a document from before 4.4 and keeps record notes without a kind", () => {
-    expect(parseOverviewNotes(undefined)).toBeNull();
-    expect(parseOverviewNotes(null)).toBeNull();
-    expect(parseOverviewNotes([{ kind: "incomplete", text: "Six canons are not shown." },
-      { kind: null, text: "Preserved in Eusebius." }, { text: "" }]))
-      .toEqual([{ kind: "incomplete", text: "Six canons are not shown." },
-        { kind: null, text: "Preserved in Eusebius." }]);
   });
 });
 

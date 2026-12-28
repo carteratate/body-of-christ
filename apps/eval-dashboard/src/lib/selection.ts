@@ -1,4 +1,4 @@
-import type { SelectionCandidate, SelectionFate, SelectionPlace, SelectionReport } from "./types";
+import type { SelectionCandidate, SelectionFate, SelectionPlace, SelectionReport, WeightView } from "./types";
 
 // The final-selection view's own logic, kept apart from what it draws.
 
@@ -91,6 +91,14 @@ export const VERDICT_TEXT: Record<Verdict, string> = {
   few: `too few questions to say (under ${FEW})`,
   none: "nothing graded yet",
 };
+
+/** How often the score agreed with the list the judge preferred, over every pair of setups. */
+export function agreementTotals(view: WeightView): { same: number; opposite: number; level: number } {
+  return Object.values(view.agreement).reduce(
+    (t, a) => ({ same: t.same + a.same, opposite: t.opposite + a.opposite, level: t.level + a.score_level }),
+    { same: 0, opposite: 0, level: 0 },
+  );
+}
 
 export function signed(v: number | null | undefined, digits = 1): string {
   if (v === null || v === undefined) return "—";

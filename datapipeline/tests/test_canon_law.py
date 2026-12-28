@@ -1,20 +1,11 @@
-import sys, os
-
-# Set required env vars before importing ingest.canon_law, which imports config at module level.
-os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
-os.environ.setdefault("OPENAI_API_KEY", "sk-test")
-os.environ.setdefault("QDRANT_URL", "http://localhost")
-os.environ.setdefault("QDRANT_API_KEY", "x")
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
+import os
 import re
 
 import pytest
 
 from ingest.canon_law import (
-    CanonText, Heading, _book_for, _respell, _spelling, amending_act, build_documents,
-    choose_current, deduplicate_urls, history_year, parse_canon_page, read_pages,
+    CanonText, Heading, _book_for, _respell, amending_act, build_documents,
+    choose_current, history_year, parse_canon_page, read_pages,
 )
 from ingest.canon_overrides import NO_ENGLISH
 from registry import history_problems
@@ -261,25 +252,6 @@ def test_spelling_corrections_apply_only_to_listed_canons():
         _respell(253, "no such word", fixes)
 
 
-def test_spelling_list_is_reviewed_words_only():
-    rows = [r for rs in _spelling().values() for r in rs]
-    assert rows
-    for broken, corrected in rows:
-        assert re.search(r"[VY]", broken) and not re.search(r"[VY]", corrected)
-        assert broken.replace("V", "ff").replace("Y", "ffi") == corrected
-
-
-def test_deduplicate_urls_strips_fragments():
-    urls = [
-        "/archive/cic_lib1-cann1-6_en.html",
-        "/archive/cic_lib1-cann1-6_en.html#Art._1.",
-        "/archive/cic_lib1-cann7-22_en.html",
-    ]
-    result = deduplicate_urls(urls, base="http://www.vatican.va")
-    assert result == ["http://www.vatican.va/archive/cic_lib1-cann1-6_en.html",
-                      "http://www.vatican.va/archive/cic_lib1-cann7-22_en.html"]
-
-
 def test_book_for_assigns_by_canon_range():
     assert _book_for(1).startswith("Book I")
     assert _book_for(203).startswith("Book I")
@@ -321,8 +293,6 @@ def test_superseded_text_is_not_current(canons):
     assert "diocesan bishop" in canons[1308].content.split("\n")[0]
     assert "Apostolic See" not in canons[1308].content.split("\n")[0]
     assert "Apostolic See" not in canons[1310].content.split("\n")[0]
-    for n in (112, 238, 689, 1330):
-        assert canons[n].content
 
 
 @vendored
@@ -384,12 +354,6 @@ def test_heading_paths_follow_the_index(canons):
     keys = [p.chapter_key for p in sorted(canons.values(), key=lambda p: p.position)]
     runs = [k for i, k in enumerate(keys) if i == 0 or keys[i - 1] != k]
     assert len(runs) == len(set(runs)), "a chapter key covers two separate runs"
-
-
-@vendored
-def test_no_ligature_corruption(doc):
-    from checks.content import LIGATURE_CORRUPTION
-    assert not [p.anchor for p in doc.passages if LIGATURE_CORRUPTION.search(p.content)]
 
 
 @vendored

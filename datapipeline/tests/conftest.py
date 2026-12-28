@@ -95,3 +95,13 @@ def write_collection(monkeypatch):
 
     monkeypatch.setattr(qd, "settings", replace(qd.settings, QDRANT_WRITE_COLLECTION="chunks-test"))
     return "chunks-test"
+
+
+@pytest.fixture(scope="module")
+def cluster():
+    """A module's own PostgreSQL with the production corpus schema (`pg_corpus`)."""
+    from tests import pg_corpus
+
+    cluster, stop = pg_corpus.start()
+    yield cluster
+    stop()

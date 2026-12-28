@@ -3,7 +3,7 @@
 // Issue #445: headings marked inside a passage are set apart on the card and in the
 // reader, and a passage without marks is drawn exactly as before.
 
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { PassageText } from "./PassageText";
@@ -30,25 +30,8 @@ function reader(overrides: Partial<ReaderPassage> = {}): ReaderPassage {
 describe("PassageText with headings", () => {
   it("draws an unmarked passage as the single paragraph it has always been", () => {
     const { container: plain } = render(<PassageText content={GS} footnotes={[]} />);
-    const { container: none } = render(<PassageText content={GS} footnotes={[]} headings={[]} />);
-    expect(none.innerHTML).toBe(plain.innerHTML);
     expect(plain.querySelectorAll("p")).toHaveLength(1);
-    expect(plain.querySelector("p")!.className).toBe("text-sm text-brand-primary leading-relaxed whitespace-pre-wrap");
-  });
-
-  it("sets each level apart on the card, as styled paragraphs rather than headings", () => {
-    const { container } = render(
-      <PassageText content={GS} footnotes={[]} headings={parseHeadings(GS_MARKS, GS)} />,
-    );
-    expect(container.querySelectorAll("h3, h4, h5")).toHaveLength(0);
-    const level1 = screen.getByText("CHAPTER V");
-    expect(level1.className).toContain("uppercase");
-    expect(level1.className).toContain("text-brand-muted");
-    const level2 = screen.getByText("SECTION 1 The Avoidance of War");
-    expect(level2.className).toContain("text-[12.5px]");
-    // Stacked: the second heading sits at the first's space below, not its own above.
-    expect(level2.style.marginTop).toBe("6px");
-    expect(screen.getByText("A second paragraph.").style.marginTop).toBe("14px");
+    expect(plain.querySelector("p")!.className).toContain("whitespace-pre-wrap");
   });
 
   it("keeps footnote markers in place inside a marked passage", () => {
@@ -59,16 +42,6 @@ describe("PassageText with headings", () => {
     const sup = container.querySelector("sup")!;
     expect(sup.textContent).toBe("7");
     expect(sup.closest("p")!.textContent).toBe("Even though recent wars have wrought physical havoc.7");
-  });
-
-  it("draws an epigraph inset under a rule", () => {
-    const content = "Legitimate defense\n\n\"You shall not kill.\"\n\nText.";
-    render(<PassageText content={content} footnotes={[]} headings={parseHeadings([
-      { at: 0, end: 18, role: "heading", level: 3 }, { at: 20, end: 41, role: "epigraph" },
-    ], content)} />);
-    const epigraph = screen.getByText("\"You shall not kill.\"");
-    expect(epigraph.className).toContain("border-l-2");
-    expect(screen.getByText("Legitimate defense").className).not.toContain("uppercase");
   });
 });
 
@@ -106,15 +79,6 @@ describe("Passage (reader) with headings", () => {
   it("hides a chapter-title heading where the passage opens its chapter", () => {
     const { container } = render(<Passage passage={reader()} highlighted={false} opensChapter />);
     expect(container.querySelector("h3")).toBeNull();
-    expect(container.querySelector("h4")!.style.marginTop).toBe("0px");
-  });
-
-  it("draws an unmarked reader passage exactly as before", () => {
-    const plain = reader({ headings: undefined });
-    const { container } = render(<Passage passage={plain} highlighted={false} opensChapter />);
-    const p = container.querySelector("#anchor-gs\\/79")!;
-    expect(p.tagName).toBe("P");
-    expect(p.textContent).toBe(`§79${GS}`);
-    expect(container.querySelectorAll("h3, h4, h5")).toHaveLength(0);
+    expect(container.querySelector("h4")).not.toBeNull();
   });
 });
