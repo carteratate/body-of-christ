@@ -12977,5 +12977,49 @@
   "hashed_on": "2026-12-27",
   "role": "vendored-unregistered",
   "note": "the text of Clarke's Ascetic Works of Saint Basil (1925) collated from the two scans' OCR, The Morals typed from the page images (ocr/typed.py, reader `collated`)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/ruleofstbenedict00bene_1/ruleofstbenedict00bene_1_djvu.xml",
+  "sha256": "76957301dda74e18f36616e260f74b3ba249d5738a900ee7b4eee34ddebc8cc4",
+  "bytes": 3854131,
+  "url": "https://archive.org/download/ruleofstbenedict00bene_1/ruleofstbenedict00bene_1_djvu.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Hunter Blair's Rule of St. Benedict, 2nd edition, 1906): the OCR the voted text is checked against (1.2f)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/TheRuleOfStBenedict/TheRuleOfStBenedict_djvu.xml",
+  "sha256": "ccdc912ed101335b4cbc45d1c2ccc6c65a66aaecef5d9f7b025cfd2b0b9fa8d7",
+  "bytes": 2883423,
+  "url": "https://archive.org/download/TheRuleOfStBenedict/TheRuleOfStBenedict_djvu.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan of the same edition (printed 1907): the second OCR of the vote"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/ruleofstbenedict0000unse_h4o5/ruleofstbenedict0000unse_h4o5_djvu.xml",
+  "sha256": "e8c4d3f4b60e06c287968a74bc6c69ba9e56f8dd7ce56539342102770100344f",
+  "bytes": 3774345,
+  "url": "https://archive.org/download/ruleofstbenedict0000unse_h4o5/ruleofstbenedict0000unse_h4o5_djvu.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan of the third edition (1914): the third OCR of the vote"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/collated-benedict-rule/text.txt",
+  "sha256": "ad1b05fe1ec32208d28756665207ee1243504d4bb561f810b7726e5beda828a8",
+  "bytes": 110156,
+  "url": "https://archive.org/details/ruleofstbenedict00bene_1",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "the text of Hunter Blair's Rule of St. Benedict (2nd edition, 1906) voted from three scans' OCR (ocr/typed.py, reader `collated`)"
  }
 ]
