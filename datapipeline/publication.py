@@ -81,6 +81,7 @@ SOURCE_BUILDS: dict[str, SourceAdapter] = {
         "cyril_luke",
         "ambrose_letters",
         "optatus_donatists",
+        "patrick",
         "pacian",
         "ephrem_refutations",
         "basil_address",

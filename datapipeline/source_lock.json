@@ -13230,5 +13230,27 @@
   "hashed_on": "2026-12-28",
   "role": "vendored-unregistered",
   "note": "Roger Pearse's transcription of Optatus (1917), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/stpatrickhiswrit00whituoft/stpatrickhiswrit00whituoft_djvu.xml",
+  "sha256": "3bdacb22c3cd8e4119bd3be28f1f6e61902b53024010343cf1bac338d1677b02",
+  "bytes": 4199945,
+  "url": "https://archive.org/download/stpatrickhiswrit00whituoft/stpatrickhiswrit00whituoft_djvu.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Patrick, White, 1920): the OCR the collated text is checked against (1.2f)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/collated-patrick/text.txt",
+  "sha256": "5b6de206af370f4a24bc23921588fe754f60702c74b511840abff97a1e3a220f",
+  "bytes": 46345,
+  "url": "https://archive.org/details/stpatrickhiswrit00whituoft",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "the text of White's Patrick (1920) collated from two scans' OCR (ocr/typed.py, reader `collated`)"
  }
 ]

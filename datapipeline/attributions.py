@@ -825,6 +825,11 @@ DOCUMENTS["church-fathers/ldpd-11899093-000-life-of-st-macrina"] = {
 # Optatus, Against the Donatists (Vassall-Phillips, 1917; the sweep, section 5).
 DOCUMENTS["church-fathers/theworkofstoptat00philuoft-against-the-donatists"] = {
     "certainty": "genuine", "basis": "Quasten III (Spanish), pp. 141-142, Book 7 included"}
+# Patrick's Confession and Letter (White, 1920; the sweep, section 5).
+DOCUMENTS["church-fathers/stpatrickhiswrit00whituoft-confession"] = {
+    "certainty": "genuine", "basis": "Quasten IV (Spanish), pp. 549-550"}
+DOCUMENTS["church-fathers/stpatrickhiswrit00whituoft-letter-to-the-soldiers-of-coroticus"] = {
+    "certainty": "genuine", "basis": "Quasten IV (Spanish), pp. 547-549"}
 
 # Fields the registry's `attribution` object takes from DOCUMENTS; the rest are facts.
 ATTRIBUTION_KEYS = ("credited_as", "certainty", "clavis", "basis")

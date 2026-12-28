@@ -1,0 +1,20 @@
+[
+ {
+  "passage": "0002",
+  "find": "I wish my brethen",
+  "replace": "I wish my brethren",
+  "why": "the print has a slip, \"brethen\" (p. 33)"
+ },
+ {
+  "passage": "0028",
+  "find": "beloved brethen",
+  "replace": "beloved brethren",
+  "why": "the print has a slip, \"brethen\" (p. 58)"
+ },
+ {
+  "passage": "0029",
+  "find": "everlasting fire Not",
+  "replace": "everlasting fire. Not",
+  "why": "the print lacks the full stop (p. 59)"
+ }
+]
