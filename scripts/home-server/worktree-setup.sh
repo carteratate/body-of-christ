@@ -54,6 +54,8 @@ node_deps() {  # node_deps <app directory>
 }
 
 python_deps() {  # python_deps <directory> <lock file>
+  # A borrowed environment (a link to another worktree's) is let go, never rebuilt in place.
+  [ ! -L "$wt/$1/.venv" ] || rm "$wt/$1/.venv"
   "$uv" venv -q --clear --seed --python "$(command -v python3)" "$wt/$1/.venv"
   "$uv" pip install -q --python "$wt/$1/.venv/bin/python" --require-hashes -r "$wt/$1/$2"
 }
