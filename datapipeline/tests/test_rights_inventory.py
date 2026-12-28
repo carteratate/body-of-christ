@@ -8,7 +8,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "be65483ca63a27dcf9f36da9dd554bb9"   # 1139: Marmion's Christ in His Mysteries (5.6c)
+LIVE_DOCUMENT_IDS_MD5 = "b3d423e251e513b1451afef4c935dfb4"   # 1154: the ANF volumes' fifteen whole works (5.6a, 1.8e)
 
 
 def test_every_entry_has_required_fields_and_known_status():

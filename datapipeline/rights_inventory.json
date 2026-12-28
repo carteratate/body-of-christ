@@ -6992,7 +6992,7 @@
   "author": "Clement of Alexandria",
   "collection": "church-fathers",
   "source_path": "church-fathers/second-century.xml",
-  "document_id": null,
+  "document_id": "8b4964cf-c8cc-580a-9a8d-2c759fb0d24a",
   "edition": "Ante-Nicene Fathers, vol. 2, ed. Alexander Roberts and James Donaldson, American edition by A. Cleveland Coxe (Christian Literature Publishing Co., 1885-1886)",
   "translator": null,
   "first_published": null,
@@ -7003,7 +7003,7 @@
   "credit_line": "Sourced via CCEL.org",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "Apologia against Those Who Decry Holy Images",
@@ -7058,24 +7058,6 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
- },
- {
-  "work": "Acts and Records of the Famous Controversy About the Baptism of Heretics",
-  "author": "Anonymous",
-  "collection": "church-fathers",
-  "source_path": "church-fathers/third-century-2.xml",
-  "document_id": null,
-  "edition": "Ante-Nicene Fathers, vol. 5, ed. Alexander Roberts and James Donaldson, American edition by A. Cleveland Coxe (Christian Literature Publishing Co., 1885-1886)",
-  "translator": null,
-  "first_published": null,
-  "source_url": "https://ccel.org/ccel/s/schaff/anf05.xml",
-  "status": "pd-us-pre-1931",
-  "rights_holder": null,
-  "renewal_search": null,
-  "credit_line": "Sourced via CCEL.org",
-  "checked_by": null,
-  "checked_on": null,
-  "planned_for": "5.6a"
  },
  {
   "work": "Anonymous Treatise Against the Heretic Novatian",
@@ -7208,7 +7190,7 @@
   "author": "Pontius the Deacon",
   "collection": "church-fathers",
   "source_path": "church-fathers/third-century-2.xml",
-  "document_id": null,
+  "document_id": "c648c9ed-1d5a-5823-9a35-13c1be9ad5ff",
   "edition": "Ante-Nicene Fathers, vol. 5, ed. Alexander Roberts and James Donaldson, American edition by A. Cleveland Coxe (Christian Literature Publishing Co., 1885-1886)",
   "translator": null,
   "first_published": null,
@@ -7219,7 +7201,7 @@
   "credit_line": "Sourced via CCEL.org",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "The Refutation of All Heresies",
@@ -7370,7 +7352,7 @@
   "author": "Methodius",
   "collection": "church-fathers",
   "source_path": "church-fathers/third-century-3.xml",
-  "document_id": null,
+  "document_id": "31388f9d-c795-5001-a760-7ef477d4524c",
   "edition": "Ante-Nicene Fathers, vol. 6, ed. Alexander Roberts and James Donaldson, American edition by A. Cleveland Coxe (Christian Literature Publishing Co., 1885-1886)",
   "translator": null,
   "first_published": null,
@@ -7381,7 +7363,7 @@
   "credit_line": "Sourced via CCEL.org",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "Dubious or Spurious Writings",
@@ -7529,10 +7511,10 @@
  },
  {
   "work": "Narrative of Events Happening in Persia on the Birth of Christ",
-  "author": "Julius Africanus",
+  "author": "Pseudo-Julius Africanus",
   "collection": "church-fathers",
   "source_path": "church-fathers/third-century-3.xml",
-  "document_id": null,
+  "document_id": "a53bc099-e554-59eb-9e4a-fdd122dc362c",
   "edition": "Ante-Nicene Fathers, vol. 6, ed. Alexander Roberts and James Donaldson, American edition by A. Cleveland Coxe (Christian Literature Publishing Co., 1885-1886)",
   "translator": null,
   "first_published": null,
@@ -7543,7 +7525,7 @@
   "credit_line": "Sourced via CCEL.org",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "Of the Manichaeans",
@@ -7565,10 +7547,10 @@
  },
  {
   "work": "Oration Concerning Simeon and Anna",
-  "author": "Methodius",
+  "author": "Pseudo-Methodius",
   "collection": "church-fathers",
   "source_path": "church-fathers/third-century-3.xml",
-  "document_id": null,
+  "document_id": "7eead997-866e-552f-a550-637bd648eb84",
   "edition": "Ante-Nicene Fathers, vol. 6, ed. Alexander Roberts and James Donaldson, American edition by A. Cleveland Coxe (Christian Literature Publishing Co., 1885-1886)",
   "translator": null,
   "first_published": null,
@@ -7579,7 +7561,7 @@
   "credit_line": "Sourced via CCEL.org",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "Oration on the Palms",
@@ -7762,11 +7744,11 @@
   "planned_for": null
  },
  {
-  "work": "The Genuine Acts of Peter",
-  "author": "Peter of Alexandria",
+  "work": "The Genuine Acts of Peter of Alexandria",
+  "author": "Anonymous",
   "collection": "church-fathers",
   "source_path": "church-fathers/third-century-3.xml",
-  "document_id": null,
+  "document_id": "b3a251e5-251a-583c-98ef-517abb7937ee",
   "edition": "Ante-Nicene Fathers, vol. 6, ed. Alexander Roberts and James Donaldson, American edition by A. Cleveland Coxe (Christian Literature Publishing Co., 1885-1886)",
   "translator": null,
   "first_published": null,
@@ -7777,14 +7759,14 @@
   "credit_line": "Sourced via CCEL.org",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "The Passion of St. Symphorosa and Her Seven Sons",
-  "author": "Julius Africanus",
+  "author": "Anonymous",
   "collection": "church-fathers",
   "source_path": "church-fathers/third-century-3.xml",
-  "document_id": null,
+  "document_id": "1cfb7f18-87c8-5fdf-9c60-60fbe38bb358",
   "edition": "Ante-Nicene Fathers, vol. 6, ed. Alexander Roberts and James Donaldson, American edition by A. Cleveland Coxe (Christian Literature Publishing Co., 1885-1886)",
   "translator": null,
   "first_published": null,
@@ -7795,7 +7777,7 @@
   "credit_line": "Sourced via CCEL.org",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "The Seven Books of Arnobius Against the Heathen. (Adversus Gentes.)",
@@ -7906,11 +7888,11 @@
   "planned_for": null
  },
  {
-  "work": "A Letter to Origen from Africanus About the History of Susanna",
+  "work": "A Letter to Origen About the History of Susanna",
   "author": "Julius Africanus",
   "collection": "church-fathers",
   "source_path": "church-fathers/third-century.xml",
-  "document_id": null,
+  "document_id": "b6982664-3189-5c95-a475-123efb7a02c7",
   "edition": "Ante-Nicene Fathers, vol. 4, ed. Alexander Roberts and James Donaldson, American edition by A. Cleveland Coxe (Christian Literature Publishing Co., 1885-1886)",
   "translator": null,
   "first_published": null,
@@ -7921,7 +7903,7 @@
   "credit_line": "Sourced via CCEL.org",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "De Fuga in Persecutione",
@@ -8104,11 +8086,11 @@
   "planned_for": null
  },
  {
-  "work": "Poems ascribed to Tertullian (the Appendix: Jonah, Sodom, Genesis, the Judgment of the Lord, and the five books against Marcion)",
-  "author": "Pseudo-Tertullian",
+  "work": "Poems Formerly Ascribed to Tertullian",
+  "author": "Anonymous",
   "collection": "church-fathers",
   "source_path": "church-fathers/third-century.xml",
-  "document_id": null,
+  "document_id": "71aef860-5f28-5153-b54d-6f2c55127948",
   "edition": "Ante-Nicene Fathers, vol. 4, ed. Alexander Roberts and James Donaldson, American edition by A. Cleveland Coxe (Christian Literature Publishing Co., 1885-1886)",
   "translator": null,
   "first_published": null,
@@ -8119,7 +8101,7 @@
   "credit_line": "Sourced via CCEL.org",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "The Instructions of Commodianus",
@@ -8192,24 +8174,6 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
- },
- {
-  "work": "Against the Sabellians",
-  "author": "Dionysius of Rome",
-  "collection": "church-fathers",
-  "source_path": "church-fathers/third-fourth-century.xml",
-  "document_id": null,
-  "edition": "Ante-Nicene Fathers, vol. 7, ed. Alexander Roberts and James Donaldson, American edition by A. Cleveland Coxe (Christian Literature Publishing Co., 1885-1886)",
-  "translator": null,
-  "first_published": null,
-  "source_url": "https://ccel.org/ccel/s/schaff/anf07.xml",
-  "status": "pd-us-pre-1931",
-  "rights_holder": null,
-  "renewal_search": null,
-  "credit_line": "Sourced via CCEL.org",
-  "checked_by": null,
-  "checked_on": null,
-  "planned_for": "5.6a"
  },
  {
   "work": "Book I. Concerning the Laity",
@@ -8411,10 +8375,10 @@
  },
  {
   "work": "On Easter",
-  "author": "Venantius",
+  "author": "Venantius Fortunatus",
   "collection": "church-fathers",
   "source_path": "church-fathers/third-fourth-century.xml",
-  "document_id": null,
+  "document_id": "2487241a-46a1-581a-9cb9-439e4fe5a3eb",
   "edition": "Ante-Nicene Fathers, vol. 7, ed. Alexander Roberts and James Donaldson, American edition by A. Cleveland Coxe (Christian Literature Publishing Co., 1885-1886)",
   "translator": null,
   "first_published": null,
@@ -8425,14 +8389,14 @@
   "credit_line": "Sourced via CCEL.org",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "On the Creation of the World",
   "author": "Victorinus",
   "collection": "church-fathers",
   "source_path": "church-fathers/third-fourth-century.xml",
-  "document_id": null,
+  "document_id": "ce60a451-739f-5be4-9d74-8a3294be1f12",
   "edition": "Ante-Nicene Fathers, vol. 7, ed. Alexander Roberts and James Donaldson, American edition by A. Cleveland Coxe (Christian Literature Publishing Co., 1885-1886)",
   "translator": null,
   "first_published": null,
@@ -8443,7 +8407,7 @@
   "credit_line": "Sourced via CCEL.org",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "On the Workmanship of God, or the Formation of Man",
@@ -8462,24 +8426,6 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
- },
- {
-  "work": "Second Clement (The Homily)",
-  "author": "Anonymous",
-  "collection": "church-fathers",
-  "source_path": "church-fathers/third-fourth-century.xml",
-  "document_id": null,
-  "edition": "Ante-Nicene Fathers, vol. 7, ed. Alexander Roberts and James Donaldson, American edition by A. Cleveland Coxe (Christian Literature Publishing Co., 1885-1886)",
-  "translator": null,
-  "first_published": null,
-  "source_url": "https://ccel.org/ccel/s/schaff/anf07.xml",
-  "status": "pd-us-pre-1931",
-  "rights_holder": null,
-  "renewal_search": null,
-  "credit_line": "Sourced via CCEL.org",
-  "checked_by": null,
-  "checked_on": null,
-  "planned_for": "5.6a"
  },
  {
   "work": "The Divine Institutes",
@@ -8504,7 +8450,7 @@
   "author": "Anonymous",
   "collection": "church-fathers",
   "source_path": "church-fathers/third-fourth-century.xml",
-  "document_id": null,
+  "document_id": "27dd9a38-2139-5093-90dd-40228adf9eae",
   "edition": "Ante-Nicene Fathers, vol. 7, ed. Alexander Roberts and James Donaldson, American edition by A. Cleveland Coxe (Christian Literature Publishing Co., 1885-1886)",
   "translator": null,
   "first_published": null,
@@ -8515,14 +8461,14 @@
   "credit_line": "Sourced via CCEL.org",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "The Divine Liturgy of Mark",
   "author": "Anonymous",
   "collection": "church-fathers",
   "source_path": "church-fathers/third-fourth-century.xml",
-  "document_id": null,
+  "document_id": "104d1a44-9395-5c50-96aa-e4adbca6107c",
   "edition": "Ante-Nicene Fathers, vol. 7, ed. Alexander Roberts and James Donaldson, American edition by A. Cleveland Coxe (Christian Literature Publishing Co., 1885-1886)",
   "translator": null,
   "first_published": null,
@@ -8533,7 +8479,7 @@
   "credit_line": "Sourced via CCEL.org",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "The Extant Writings of Asterius Urbanus",
@@ -8558,7 +8504,7 @@
   "author": "Anonymous",
   "collection": "church-fathers",
   "source_path": "church-fathers/third-fourth-century.xml",
-  "document_id": null,
+  "document_id": "56a0233c-74c9-5219-a1b9-5a9cd0b5b3b7",
   "edition": "Ante-Nicene Fathers, vol. 7, ed. Alexander Roberts and James Donaldson, American edition by A. Cleveland Coxe (Christian Literature Publishing Co., 1885-1886)",
   "translator": null,
   "first_published": null,
@@ -8569,14 +8515,14 @@
   "credit_line": "Sourced via CCEL.org",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
-  "work": "The Nicene Creed",
-  "author": "First Council of Nicaea",
+  "work": "The Second Epistle of Clement",
+  "author": "Anonymous",
   "collection": "church-fathers",
   "source_path": "church-fathers/third-fourth-century.xml",
-  "document_id": null,
+  "document_id": "a62b186b-3321-56f4-9c14-e86ad1f5075c",
   "edition": "Ante-Nicene Fathers, vol. 7, ed. Alexander Roberts and James Donaldson, American edition by A. Cleveland Coxe (Christian Literature Publishing Co., 1885-1886)",
   "translator": null,
   "first_published": null,
@@ -8587,7 +8533,7 @@
   "credit_line": "Sourced via CCEL.org",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "The Teaching of the Twelve Apostles",

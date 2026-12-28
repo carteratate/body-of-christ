@@ -57,6 +57,8 @@ ADAPTERS = (
     # Church Fathers (`sources/church-fathers/`)
     "chrysostom_lazarus", "cyril_scans", "cyril_vol47", "gregory_moralia",
     "palladius_lausiac", "salvian_government",
+    # The ANF volumes' whole works, whose rows are filed under the volume (1.8e).
+    "anf_whole_works",
 )
 BY_PATH_ALONE = ("alphonsus_scans", "preuss_scans")
 
@@ -71,8 +73,10 @@ def register(reg: registry.WorkRegistry, document, today: str) -> bool:
 
 
 def scan_path(document) -> str:
-    """The source path of a scanned work's rights row: its source key without the slug."""
-    return document.metadata["source_key"].rsplit("/", 1)[0] + "/"
+    """The source path of a work's rights row: its source key without the slug, or without
+    the div of a ThML volume."""
+    key = document.metadata["source_key"]
+    return key.split("#")[0] if "#" in key else key.rsplit("/", 1)[0] + "/"
 
 
 def mark_built(rows: list[dict], document, path: str, by_title: bool = True) -> bool:

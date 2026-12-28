@@ -86,6 +86,67 @@ DOCUMENTS: dict[str, dict] = {
     "church-fathers/third-century-3/vi.ix": {
         "certainty": "disputed", "attribution_note": _DOUBTFUL.format("Pamphilus"),
         "basis": f"{PLAN}, Labels for works that stay"},
+    # The whole works of the ANF volumes (1.8e, added under 5.6a, 28 Dec 2026).
+    "church-fathers/second-century/vi.v": {
+        "certainty": "genuine", "basis": "Quasten I (Spanish), Clement of Alexandria, pp. 330-331"},
+    "church-fathers/third-century-2/iv.iii": {
+        "certainty": "genuine", "basis": "Quasten I (Spanish), Cyprian, the Vita Cypriani"},
+    "church-fathers/third-century-3/xi.iv": {
+        "certainty": "genuine", "basis": "Quasten I (Spanish), Methodius, On Free Will"},
+    "church-fathers/third-century-3/xi.viii": {
+        "certainty": "pseudonymous",
+        "attribution_note": "Not by Methodius: no ancient writer mentions it.",
+        "basis": "ANF 6, the editor's notice (Dupin); not among Methodius's works in "
+                 "Quasten I (Spanish)"},
+    "church-fathers/third-century-3/ix.iii": {
+        "certainty": "anonymous",
+        "attribution_note": "A later legend of Peter of Alexandria's martyrdom, not an "
+                            "authentic record of his trial. The end is "
+                            "lost.",
+        "basis": "Quasten I (Spanish), Peter of Alexandria, pp. 422-426"},
+    "church-fathers/third-century-3/v.iv": {
+        "certainty": "pseudonymous",
+        "attribution_note": "Not by Julius Africanus; an apocryphal legend.",
+        "basis": "ANF 6, the editors' notice; not among Africanus's works in Quasten I "
+                 "(Spanish)"},
+    "church-fathers/third-century-3/v.vi": {
+        "certainty": "anonymous",
+        "attribution_note": "The manuscripts give it to Julius Africanus, but no ancient "
+                            "writer does.",
+        "basis": "ANF 6, the Introductory Notice to Julius Africanus"},
+    "church-fathers/third-century/vi.vi": {
+        "certainty": "genuine", "basis": "Quasten I (Spanish), Julius Africanus"},
+    "church-fathers/third-century/iii.xi": {
+        "certainty": "anonymous",
+        "attribution_note": "Not by Tertullian. The poems are by several unknown writers, "
+                            "most of them later than he.",
+        "basis": "Quasten I (Spanish), pp. 615-616 (Against Marcion, On the Judgment of the "
+                 "Lord); III (Spanish), pp. 370-375 (Genesis, Sodom, Jonah)"},
+    "church-fathers/third-fourth-century/vi.i": {
+        "credited_as": "Victorinus of Pettau", "certainty": "genuine",
+        "basis": "Quasten I (Spanish), Victorinus of Pettau"},
+    "church-fathers/third-fourth-century/iv.i": {
+        "certainty": "genuine", "basis": "ANF 7, the editors' notices to On Easter"},
+    "church-fathers/third-fourth-century/x.iii": {
+        "certainty": "anonymous",
+        "attribution_note": "Not a letter and not by Clement of Rome: a homily, the oldest "
+                            "Christian sermon that survives.",
+        "basis": "Quasten I (Spanish), The Second Epistle of Clement, pp. 63-64"},
+    "church-fathers/third-fourth-century/xii.ii": {
+        "certainty": "anonymous",
+        "attribution_note": "The ancient liturgy of Jerusalem, named after the apostle James; "
+                            "the text grew over centuries.",
+        "basis": "ANF 7, the Introductory Notice to the Early Liturgies"},
+    "church-fathers/third-fourth-century/xii.iii": {
+        "certainty": "anonymous",
+        "attribution_note": "The ancient liturgy of Alexandria, named after the evangelist "
+                            "Mark; the text grew over centuries.",
+        "basis": "ANF 7, the Introductory Notice to the Early Liturgies"},
+    "church-fathers/third-fourth-century/xii.iv": {
+        "certainty": "anonymous",
+        "attribution_note": "The East Syrian liturgy named after Addai and Mari, held to be "
+                            "the apostles of Mesopotamia.",
+        "basis": "ANF 7, the Introductory Notice to the Early Liturgies"},
     # Notes on works that stay as credited (plan, "Labels"; D10).
     "church-fathers/apostolic-fathers/v.xxv": {
         "attribution_note": "A legendary account.",

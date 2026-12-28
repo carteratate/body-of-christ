@@ -23,6 +23,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "b6982664-3189-5c95-a475-123efb7a02c7",
+     "title": "A Letter to Origen About the History of Susanna",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "419ab97d-8237-5a73-a5cf-9d9ee125a1cc",
      "title": "A Plea for the Christians",
      "collection": "church-fathers"
@@ -230,6 +235,11 @@
     {
      "document_id": "3ff1f1d7-da63-5b47-afff-6473e8b50410",
      "title": "Concerning Faith of Things Not Seen",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "31388f9d-c795-5001-a760-7ef477d4524c",
+     "title": "Concerning Free-Will",
      "collection": "church-fathers"
     },
     {
@@ -693,6 +703,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "a53bc099-e554-59eb-9e4a-fdd122dc362c",
+     "title": "Narrative of Events Happening in Persia on the Birth of Christ",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "37a98c7b-a494-586b-9c2f-5ea0897d8d10",
      "title": "Of Holy Virginity",
      "collection": "church-fathers"
@@ -735,6 +750,11 @@
     {
      "document_id": "f39c025e-78a6-5737-a94f-7896c84fc857",
      "title": "On Continence",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "2487241a-46a1-581a-9cb9-439e4fe5a3eb",
+     "title": "On Easter",
      "collection": "church-fathers"
     },
     {
@@ -820,6 +840,11 @@
     {
      "document_id": "74d752e6-92eb-5fa0-a504-a84e227a79b2",
      "title": "On the Councils of Ariminum and Seleucia",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "ce60a451-739f-5be4-9d74-8a3294be1f12",
+     "title": "On the Creation of the World",
      "collection": "church-fathers"
     },
     {
@@ -993,6 +1018,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "7eead997-866e-552f-a550-637bd648eb84",
+     "title": "Oration Concerning Simeon and Anna",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "2ac6445a-0528-500f-8574-0e62ef1d4b9e",
      "title": "Oration on the Palms",
      "collection": "church-fathers"
@@ -1020,6 +1050,11 @@
     {
      "document_id": "bb35c577-ee5b-546e-abb6-41a0764cd6a7",
      "title": "Pierius of Alexandria",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "71aef860-5f28-5153-b54d-6f2c55127948",
+     "title": "Poems Formerly Ascribed to Tertullian",
      "collection": "church-fathers"
     },
     {
@@ -1193,6 +1228,16 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "27dd9a38-2139-5093-90dd-40228adf9eae",
+     "title": "The Divine Liturgy of James",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "104d1a44-9395-5c50-96aa-e4adbca6107c",
+     "title": "The Divine Liturgy of Mark",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
      "title": "The Ecclesiastical History of Socrates Scholasticus",
      "collection": "church-fathers"
@@ -1253,6 +1298,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "b3a251e5-251a-583c-98ef-517abb7937ee",
+     "title": "The Genuine Acts of Peter of Alexandria",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "d59e29e0-ab4c-591d-9eae-b8c3c97fa0f0",
      "title": "The Great Catechism",
      "collection": "church-fathers"
@@ -1293,6 +1343,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "c648c9ed-1d5a-5823-9a35-13c1be9ad5ff",
+     "title": "The Life and Passion of Cyprian, Bishop and Martyr",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "c93e5b84-c68c-523a-9ba0-0c440a287b41",
      "title": "The Life of Malchus, the Captive Monk",
      "collection": "church-fathers"
@@ -1310,6 +1365,11 @@
     {
      "document_id": "80f9c905-264e-598c-8e55-9751e5f11960",
      "title": "The Life of St. Martin",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "56a0233c-74c9-5219-a1b9-5a9cd0b5b3b7",
+     "title": "The Liturgy of the Blessed Apostles",
      "collection": "church-fathers"
     },
     {
@@ -1340,6 +1400,11 @@
     {
      "document_id": "9e93f3ef-cd33-598f-9aac-f2a5886d3e21",
      "title": "The Octavius of Minucius Felix",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "1cfb7f18-87c8-5fdf-9c60-60fbe38bb358",
+     "title": "The Passion of St. Symphorosa and Her Seven Sons",
      "collection": "church-fathers"
     },
     {
@@ -1380,6 +1445,11 @@
     {
      "document_id": "1d63d229-1283-53b8-91d1-2d79e06e7628",
      "title": "The Second Apology",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "a62b186b-3321-56f4-9c14-e86ad1f5075c",
+     "title": "The Second Epistle of Clement",
      "collection": "church-fathers"
     },
     {
@@ -1490,6 +1560,11 @@
     {
      "document_id": "f858b0f8-316a-5ed0-81b0-cf01acf27863",
      "title": "Two Homilies on Eutropius",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "8b4964cf-c8cc-580a-9a8d-2c759fb0d24a",
+     "title": "Who Is the Rich Man That Shall Be Saved?",
      "collection": "church-fathers"
     },
     {
