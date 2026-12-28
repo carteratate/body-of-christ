@@ -55,7 +55,7 @@ export interface AppContextValue {
   // Separate pending slot — never conflicts with the DB list
   pendingSearch: { id: string; query: string } | null;
   setPendingSearch: (id: string, query: string) => void;
-  clearPendingSearch: (expectedId?: string) => void;
+  clearPendingSearch: (expectedId: string) => void;
   /** The saved search the search page holds (History's "Current"). Derived from
    *  the search runtime's snapshot by `currentSearchId`; only that sets it. */
   activeSearchId: string | null;
@@ -259,11 +259,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setPendingSearchState({ id, query });
   }, []);
 
-  const clearPendingSearch = useCallback((expectedId?: string) => {
-    setPendingSearchState((current) => {
-      if (expectedId && current?.id !== expectedId) return current;
-      return null;
-    });
+  const clearPendingSearch = useCallback((expectedId: string) => {
+    // A stale run must not clear the row of the run that replaced it.
+    setPendingSearchState((current) => (current?.id === expectedId ? null : current));
   }, []);
 
   const setBookmarkForChunk = useCallback((chunkId: string, bookmarkId: string | null) => {

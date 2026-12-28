@@ -3,7 +3,7 @@
 The two stores are written separately, so an ingest change or an interrupted run can leave
 the vector store serving text that no longer matches the row the reader and
 search-history restore from. The drift of August 2026 that this was written for, and its
-repair, are in docs/archive/2026-08-20-retrieval-integrity-work.md.
+repair, are in docs/archive/2026-08-20-retrieval-integrity-work.md in Git history (deleted Dec 2026).
 
 This module is pure: it computes what WOULD change. `scripts/reconcile_qdrant_payloads.py`
 does the I/O and the optional write. Splitting them is what makes the decision

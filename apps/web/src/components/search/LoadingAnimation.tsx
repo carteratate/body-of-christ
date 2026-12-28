@@ -1,6 +1,6 @@
 "use client";
 import { useState, useRef, useEffect, useLayoutEffect, useCallback } from "react";
-import { getCollectionMeta, hexToRgb } from "@/lib/collections";
+import { FALLBACK_HEX, getCollectionMeta, hexToRgb } from "@/lib/collections";
 
 // ── Helpers ───────────────────────────────────────────────────────────────
 
@@ -28,10 +28,8 @@ const INITIALS: Record<string, string> = {
   "roman-curia": "RC",
 };
 
-const ACCENT = "#C4972A";
-
 function sourceHex(key: string): string {
-  return getCollectionMeta(key)?.hex ?? ACCENT;
+  return getCollectionMeta(key)?.hex ?? FALLBACK_HEX;
 }
 const N_CHUNKS: number = 15;
 // How many of a source's passages light up. Only a picture: the site decides how many it
@@ -256,7 +254,7 @@ export function LoadingAnimation({ collections, isQueryDone, retrievalStarted, r
     const seqEnd = 1550 + act.length * perSource;
 
     // After sequential: gold BoC pulse (0.5s fade-in + 800ms hold + 0.5s fade-out), sources gone, return line
-    at(() => setQPulse(ACCENT), seqEnd);
+    at(() => setQPulse(FALLBACK_HEX), seqEnd);
     at(() => setSourcesGone(true), seqEnd + 800);
     at(() => { setQPulse(null); setReturnLineDone(true); }, seqEnd + 1300); // return line (1.25s CSS), arrives seqEnd+2550
 
@@ -398,7 +396,7 @@ export function LoadingAnimation({ collections, isQueryDone, retrievalStarted, r
             1.25s, then fades when searchGone fires at 1.45s.                  */}
         <line
           x1={BOC_X} y1={H} x2={BOC_X} y2={SL_Y2}
-          stroke={ACCENT} strokeWidth={1.5} strokeLinecap="round"
+          stroke={FALLBACK_HEX} strokeWidth={1.5} strokeLinecap="round"
           strokeDasharray={SL_LEN}
           opacity={searchLineDone && !searchGone ? 1 : 0}
           style={{
@@ -417,7 +415,7 @@ export function LoadingAnimation({ collections, isQueryDone, retrievalStarted, r
           return (
             <line key={`qs-${s.key}`}
               x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-              stroke={ACCENT} strokeWidth={1.5} strokeLinecap="round"
+              stroke={FALLBACK_HEX} strokeWidth={1.5} strokeLinecap="round"
               strokeDasharray={len}
               opacity={phase >= 2 && phase < 5 && !sourcesGone ? 1 : 0}
               style={{
@@ -437,7 +435,7 @@ export function LoadingAnimation({ collections, isQueryDone, retrievalStarted, r
           return (
             <line key={`sc-${c.id}`}
               x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-              stroke={ACCENT} strokeWidth={0.9} strokeLinecap="round"
+              stroke={FALLBACK_HEX} strokeWidth={0.9} strokeLinecap="round"
               strokeDasharray={len}
               opacity={phase >= 3 && phase < 5 && !sourcesGone ? 1 : 0}
               style={{
@@ -499,7 +497,7 @@ export function LoadingAnimation({ collections, isQueryDone, retrievalStarted, r
         {/* ── Return line: BoC top → SVG top edge ──────────────────────── */}
         <line
           x1={BOC_X} y1={RL_Y1} x2={BOC_X} y2={0}
-          stroke={ACCENT} strokeWidth={1.5} strokeLinecap="round"
+          stroke={FALLBACK_HEX} strokeWidth={1.5} strokeLinecap="round"
           strokeDasharray={RL_LEN}
           opacity={returnLineDone && !bocGone ? 1 : 0}
           style={{
@@ -564,9 +562,9 @@ export function LoadingAnimation({ collections, isQueryDone, retrievalStarted, r
         {/* ── TheoCorpus — center node: pulsing circle + static logo inside ─── */}
         {(() => {
           const pulsing  = qPulse !== null || openingPulse;
-          const color    = qPulse ?? ACCENT;
+          const color    = qPulse ?? FALLBACK_HEX;
           // Opening pulse: 0.75s fade-in, 0.75s fade-out. Final gold pulse
-          // (qPulse===ACCENT): 0.5s fade-in, 0.5s fade-out. Colored per-source
+          // (qPulse===FALLBACK_HEX): 0.5s fade-in, 0.5s fade-out. Colored per-source
           // pulses: 0.25s fade-in, 0.25s fade-out (see perSource/dwell above).
           // returnLineDone flips true in the same timer that ends the final
           // pulse, and sourcesReady is still false only during the opening
@@ -574,7 +572,7 @@ export function LoadingAnimation({ collections, isQueryDone, retrievalStarted, r
           // has already gone null (same shared state at that point otherwise).
           const bocTrans = openingPulse
             ? "0.75s ease-out"
-            : qPulse === ACCENT ? "0.5s ease-out"
+            : qPulse === FALLBACK_HEX ? "0.5s ease-out"
             : qPulse !== null ? "0.25s ease-in-out"
             : returnLineDone ? "0.5s ease-in-out"
             : !sourcesReady ? "0.75s ease-in-out"
@@ -620,7 +618,7 @@ export function LoadingAnimation({ collections, isQueryDone, retrievalStarted, r
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          boxShadow: `inset 0 0 0 8px ${ACCENT}`,
+          boxShadow: `inset 0 0 0 8px ${FALLBACK_HEX}`,
           opacity: borderFlash ? 1 : 0,
           transition: `opacity ${borderFlash ? "0.5s ease-in" : "1.5s ease-out"}`,
         }}

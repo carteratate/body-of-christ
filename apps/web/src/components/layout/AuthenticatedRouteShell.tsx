@@ -4,7 +4,8 @@ import { usePathname } from "next/navigation";
 import { AppShell } from "./AppShell";
 import { GuestShell } from "./GuestShell";
 
-const AUTHENTICATED_ROUTES = [
+/** Routes drawn inside AppShell. route-coverage.test.ts fails until a new page is classified. */
+export const AUTHENTICATED_ROUTES = [
   "/search",
   "/bookmarks",
   "/history",

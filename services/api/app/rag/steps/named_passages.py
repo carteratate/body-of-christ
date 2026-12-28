@@ -17,6 +17,9 @@ Places are looked up in a table of every searchable passage's reference, held in
 Until the first load, searches run without names. A stale table shows nothing it should not:
 `_passages` reads every passage from Postgres again, with search's visibility rule.
 
+Evaluation: a replay (`runner.run(retrieved=)`) names nothing, and an in-process run gets no
+names unless it calls `load()` first.
+
 Results: docs/eval/experiment-017.md.
 """
 from __future__ import annotations
