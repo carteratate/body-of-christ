@@ -37,7 +37,8 @@ YEAR = 431      # between 431 and 439 (Quasten III, Spanish, p. 409)
 CHAPTERS = 31
 LETTER_CHAPTER = 30
 # The paragraphs of the Preface and each chapter of the frozen text.
-PARAGRAPHS = ()
+PARAGRAPHS = (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2, 2, 3, 1, 1, 1, 3, 1, 3, 1, 1,
+               3, 3, 1, 17, 4)
 _PRINT_TITLE = "LIFE OF SAINT AUGUSTINE WRITTEN BY THE BISHOP POSSIDIUS"
 _CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\. (.+)$")
 # Paragraphs the transcription begins at a page's head and the print runs on.
