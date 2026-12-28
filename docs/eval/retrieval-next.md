@@ -2,7 +2,9 @@
 
 Written 27 Dec 2026 at Carter's request. **Nothing here is approved to run.** The final step was checked first and is fine: [`experiment-016.md`](experiment-016.md).
 
-## Next: getting better passages into the pool (steps 1 to 3)
+**Ideas 1 and 2 below were tested on 27 Dec 2026 and neither is worth adding:** [`experiment-017.md`](experiment-017.md). Next is the last section, and it should also record at which step each great passage is lost, because Cohere turned away 17 of the 24 good passages idea 1 found.
+
+## Getting better passages into the pool (steps 1 to 3)
 
 1. **Search:** each collection is searched by the question, by made-up answers and by keywords, 50 results each.
 2. **Merge:** the lists become about 100 per collection.
