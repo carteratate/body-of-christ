@@ -134,13 +134,6 @@
  },
  {
   "passage": "0015",
-  "typed": "Eutropes",
-  "ocr": "Eu tropes",
-  "before": "hundred and twentieth king.",
-  "why": "the scan's OCR breaks one word in two at the line end or within it"
- },
- {
-  "passage": "0015",
   "typed": "When the city of Lyons was founded",
   "ocr": "",
   "before": "of the Romans. 18.",
@@ -215,13 +208,6 @@
   "ocr": "",
   "before": "days of Trajan. 28.",
   "why": "the chapter's title, from the list of chapters printed before the Book (read on the page image); the print's chapter opens with its number alone"
- },
- {
-  "passage": "0021",
-  "typed": "martyrdoms",
-  "ocr": "martyr doms",
-  "before": "the emperor. After these",
-  "why": "the scan's OCR breaks one word in two at the line end or within it"
  },
  {
   "passage": "0021",
@@ -455,20 +441,6 @@
   "why": "the chapter's title, from the list of chapters printed before the Book (read on the page image); the print's chapter opens with its number alone"
  },
  {
-  "passage": "0054",
-  "typed": "Charbonnière",
-  "ocr": "Carbonniére",
-  "before": "in the forest of",
-  "why": "corrected from the print's own list of errata (vol. II)"
- },
- {
-  "passage": "0055",
-  "typed": "Castinus",
-  "ocr": "Castinius",
-  "before": "'At the same time",
-  "why": "corrected from the print's own list of errata (vol. II)"
- },
- {
   "passage": "0056",
   "typed": "What the prophets of the Lord write concerning idols",
   "ocr": "",
@@ -603,13 +575,6 @@
  },
  {
   "passage": "0072",
-  "typed": "Novempopulana",
-  "ocr": "Novem populana",
-  "before": "chiefly the cities of",
-  "why": "the scan's OCR breaks one word in two at the line end or within it"
- },
- {
-  "passage": "0072",
   "typed": "Of the death of the holy Perpetuus, and of the episcopate of Volusianus and Virus",
   "ocr": "",
   "before": "persecutor himself perished. 26.",
@@ -649,13 +614,6 @@
   "ocr": "",
   "before": "31.",
   "why": "the chapter's title, from the list of chapters printed before the Book (read on the page image); the print's chapter opens with its number alone"
- },
- {
-  "passage": "0079",
-  "typed": "Lanthechild",
-  "ocr": "Lanthe child",
-  "before": "was converted, by name",
-  "why": "the scan's OCR breaks one word in two at the line end or within it"
  },
  {
   "passage": "0080",
@@ -705,13 +663,6 @@
   "ocr": "",
   "before": "containing his life. 37.",
   "why": "the chapter's title, from the list of chapters printed before the Book (read on the page image); the print's chapter opens with its number alone"
- },
- {
-  "passage": "0087",
-  "typed": "Zülpich",
-  "ocr": "Ziilpich",
-  "before": "in the fight at",
-  "why": "the scan's OCR misreads the word; another scan reads as the text"
  },
  {
   "passage": "0087",
@@ -827,13 +778,6 @@
  },
  {
   "passage": "0103",
-  "typed": "Zülpich",
-  "ocr": "Ziilpich",
-  "before": "of the city of",
-  "why": "the scan's OCR misreads the word; another scan reads as the text"
- },
- {
-  "passage": "0103",
   "typed": "How Childebert went to Auvergne",
   "ocr": "",
   "before": "in the deed. 9.",
@@ -842,9 +786,16 @@
  {
   "passage": "0103",
   "typed": "Of the death of Alaric",
-  "ocr": "",
+  "ocr": "When Hildebert",
   "before": "out of Thuringia. 10.",
   "why": "the chapter's title, from the list of chapters printed before the Book (read on the page image); the print's chapter opens with its number alone"
+ },
+ {
+  "passage": "0104",
+  "typed": "When Childebert",
+  "ocr": "",
+  "before": "",
+  "why": "the scan's OCR puts the chapter's first words or a short closing line out of order or drops them; they are in both other scans"
  },
  {
   "passage": "0104",
@@ -882,25 +833,11 @@
   "why": "the chapter's title, from the list of chapters printed before the Book (read on the page image); the print's chapter opens with its number alone"
  },
  {
-  "passage": "0111",
-  "typed": "tis",
-  "ocr": "is",
-  "before": "other then said: 'Sunday",
-  "why": "the scan's OCR misreads the word; another scan reads as the text"
- },
- {
   "passage": "0112",
   "typed": "Of Sigivald",
   "ocr": "",
   "before": "16.",
   "why": "the chapter's title, from the list of chapters printed before the Book (read on the page image); the print's chapter opens with its number alone"
- },
- {
-  "passage": "0112",
-  "typed": "Bongheat",
-  "ocr": "Bougéat",
-  "before": "manner the estate of",
-  "why": "corrected from the print's own list of errata (vol. II)"
  },
  {
   "passage": "0112",
@@ -1197,25 +1134,11 @@
   "why": "the chapter's title, from the list of chapters printed before the Book (read on the page image); the print's chapter opens with its number alone"
  },
  {
-  "passage": "0149",
-  "typed": "Romagnat",
-  "ocr": "Roma gnat",
-  "before": "reached the plain of",
-  "why": "the scan's OCR breaks one word in two at the line end or within it"
- },
- {
   "passage": "0150",
   "typed": "Of the death of King Lothar",
   "ocr": "",
   "before": "all perished together. 21.",
   "why": "the chapter's title, from the list of chapters printed before the Book (read on the page image); the print's chapter opens with its number alone"
- },
- {
-  "passage": "0151",
-  "typed": "Welladay",
-  "ocr": "Well aday",
-  "before": "fever, and cried: '",
-  "why": "the scan's OCR breaks one word in two at the line end or within it"
  },
  {
   "passage": "0151",
@@ -1316,13 +1239,6 @@
   "why": "the chapter's title, from the list of chapters printed before the Book (read on the page image); the print's chapter opens with its number alone"
  },
  {
-  "passage": "0164",
-  "typed": "cori",
-  "ocr": "cov",
-  "before": "the barn, about three",
-  "why": "the scan's OCR misreads the word; read on the page image"
- },
- {
   "passage": "0165",
   "typed": "Of the episcopate of Abitus of Clermont",
   "ocr": "",
@@ -1384,13 +1300,6 @@
   "ocr": "",
   "before": "43.",
   "why": "the chapter's title, from the list of chapters printed before the Book (read on the page image); the print's chapter opens with its number alone"
- },
- {
-  "passage": "0176",
-  "typed": "orcae",
-  "ocr": "orvcae",
-  "before": "the kind known as",
-  "why": "the scan's OCR misreads the word; read on the page image"
  },
  {
   "passage": "0177",
@@ -1789,7 +1698,7 @@
   "typed": "Δ",
   "ocr": "4",
   "before": "signs: ω Ψ Z",
-  "why": "the scan's OCR misreads small capitals"
+  "why": "the scan's OCR reads the Greek letter as a figure; read on the page image"
  },
  {
   "passage": "0247",
@@ -1842,17 +1751,17 @@
  },
  {
   "passage": "0257",
+  "typed": "",
+  "ocr": "Of Chilperic’s envoys returned from the East Of the envoys sent by Childebert to Chilperic How Lupus was forced to fly Childebert’s kingdom My dispute with a Jew Of the holy Hospicius the anchorite his abstinence and his miracles Of the passing of Ferreolus bishop of Uzés Of Eparchius the anchorite",
+  "before": "the flight of Mummolus.",
+  "why": "the scan's OCR takes in the list of chapters before the Book, which the text leaves out"
+ },
+ {
+  "passage": "0257",
   "typed": "Of Chilperic's envoys, returned from the East",
   "ocr": "",
   "before": "the present discords. 2.",
   "why": "the chapter's title, from the list of chapters printed before the Book (read on the page image); the print's chapter opens with its number alone"
- },
- {
-  "passage": "0258",
-  "typed": "ROMANORUM",
-  "ocr": "RomANoruUM",
-  "before": "with the legend: GLORIA",
-  "why": "the scan's OCR misreads small capitals"
  },
  {
   "passage": "0258",
@@ -2556,20 +2465,6 @@
  },
  {
   "passage": "0364",
-  "typed": "responsorium",
-  "ocr": "rvesponsorium",
-  "before": "who had sung the",
-  "why": "the scan's OCR misreads the word; another scan reads as the text"
- },
- {
-  "passage": "0364",
-  "typed": "responsorium",
-  "ocr": "rvesponsorium",
-  "before": "each man sang the",
-  "why": "the scan's OCR misreads the word; another scan reads as the text"
- },
- {
-  "passage": "0364",
   "typed": "The praise of King Childebert",
   "ocr": "",
   "before": "and the poor.' 4.",
@@ -3038,13 +2933,6 @@
   "why": "the chapter's title, from the list of chapters printed before the Book (read on the page image); the print's chapter opens with its number alone"
  },
  {
-  "passage": "0431",
-  "typed": "Vendôme",
-  "ocr": "Vendéme",
-  "before": "the castles of Châteaudun,",
-  "why": "the scan's OCR misreads the word; another scan reads as the text"
- },
- {
   "passage": "0435",
   "typed": "Of the almsgiving and the goodness of this king",
   "ocr": "",
@@ -3195,7 +3083,7 @@
   "passage": "0462",
   "typed": "Copy of the letter sent by the holy Radegund to the bishops",
   "ocr": "",
-  "before": "to greet you. 42.",
+  "before": "to greet you.' 42.",
   "why": "the chapter's title, from the list of chapters printed before the Book (read on the page image); the print's chapter opens with its number alone"
  },
  {
@@ -3234,11 +3122,18 @@
   "why": "the lines that open or close a Book, which the text leaves out; the text's BOOK, PREFACE and PROLOGUE stand for them"
  },
  {
-  "passage": "0471",
-  "typed": "Marcellinus",
-  "ocr": "Marcel linus",
-  "before": "of the holy martyrs",
-  "why": "the scan's OCR breaks one word in two at the line end or within it"
+  "passage": "0469",
+  "typed": "",
+  "ocr": "marched to Italy How the emperor Maurice sent the murderers of the envoys to Gaul How Chuppa invaded Touraine Of the prisoners at Clermont How Childebert remitted the taxes of the clergy in that city Of Eulalius and Tetradia his wife Of King Guntram’s army which marched into Brittany Of the death of Chundo the king’s chamberlain Of the sickness of Lothar the younger Of the malice of Berthegund A dispute concerning the Resurrection Of the murder of Theudulf the deacon IN THE NAME OF",
+  "before": "year of King Childebert,",
+  "why": "the scan's OCR takes in the list of chapters before the Book, which the text leaves out"
+ },
+ {
+  "passage": "0469",
+  "typed": "",
+  "ocr": "N the fifteenth year of King Childebert our deacon",
+  "before": "the saints, related that",
+  "why": "the scan's OCR sets the Book's first line, with its ornamental capital, out of order"
  },
  {
   "passage": "0472",
@@ -3260,13 +3155,6 @@
   "ocr": "",
   "before": "3.",
   "why": "the chapter's title, from the list of chapters printed before the Book (read on the page image); the print's chapter opens with its number alone"
- },
- {
-  "passage": "0475",
-  "typed": "Canini",
-  "ocr": "Canim",
-  "before": "in the lowlands called",
-  "why": "the scan's OCR misreads the word; read on the page image"
  },
  {
   "passage": "0477",

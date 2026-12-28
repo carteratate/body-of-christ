@@ -44,6 +44,9 @@ _CHAPTER = re.compile(r"^(\d+)\. ([A-Z][^.]+\.(?: And of all that Antestius did\
 INNER_HEADS = ("Copy of the Pact.", "Copy of the Letter.", "[Address of Gregory to the People.]",
                "Copy of the Judgement.", "Fasts.", "Vigils.")
 _ENDS = re.compile(r"[.?!:][\"')\]]*$")
+# Slips the collation is prone to: no space after a stop, an apostrophe lost, a quotation closed
+# without its stop, a note's number read as a mark.
+_SLIP = re.compile(r"[a-z][,;:.][a-z]|\b\w+ s\b|\w[\"']+ (?=[A-Z])|\s[\"'](?=\s)|[?!][a-z]")
 LABEL_CHARS = 110
 
 
@@ -98,6 +101,8 @@ def sections(data: dict) -> list[Section]:
             out.append(Section(book, 0))
         elif text[0].islower() or not _ENDS.search(text):
             raise ValueError(f"{WORK}: a paragraph cut short on p. {page}: {text[:60]!r}")
+        elif slip := _SLIP.search(text):
+            raise ValueError(f"{WORK}: a slip on p. {page}: {text[max(0, slip.start() - 20):slip.end() + 10]!r}")
         elif chapter:
             due = 1 + sum(s.book == book and s.number > 0 for s in out)
             if int(chapter[1]) != due:
