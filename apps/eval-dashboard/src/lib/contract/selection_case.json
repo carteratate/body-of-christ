@@ -90,12 +90,15 @@
     "ranking": "production"
    }
   ],
+  "baseline": "B-production",
   "fates": {
    "display_budget": "The places were full before its turn cam",
    "near_duplicate": "It is nearly the same text as a neighbou",
    "other": "Left out",
    "quota_cap": "Its collection already had 3 passages",
    "score_floor": "The ranking scored it too low to show",
+   "second_call": "It was not on the shortlist, or the seco",
+   "site_choice": "The site had stronger passages to show",
    "source_cap": "Its work already had 2 passages"
   },
   "judges": [
@@ -238,6 +241,14 @@
     "plain": "The ranking score for the first three ca",
     "unit": "points"
    },
+   "ndcg5": {
+    "better": "up",
+    "formula": "100 × nDCG@5",
+    "label": "Ranking, top 5",
+    "margin": 0.5,
+    "plain": "The ranking score for the first five car",
+    "unit": "points"
+   },
    "regret": {
     "better": "down",
     "formula": "best possible passage points − this setu",
@@ -302,6 +313,7 @@
    "claude-subscription"
   ],
   "mode": "offline",
+  "model_comparison": false,
   "notes": [
    "Replayed: the searches repeat a recorded"
   ],
@@ -309,7 +321,8 @@
   "sources": [
    "replay"
   ],
-  "synthetic_judgments": false
+  "synthetic_judgments": false,
+  "threshold_study": false
  },
  "question": {
   "answers": {
@@ -568,15 +581,6 @@
      3,
      3
     ],
-    "demoted": [
-     "legacy-007-catechism-6",
-     "legacy-007-church-law-4"
-    ],
-    "promoted": [
-     "legacy-007-councils-7",
-     "legacy-007-papal-2",
-     "legacy-007-church-fathers-2"
-    ],
     "removed": [
      "legacy-007-bible-0",
      "legacy-007-church-law-0",
@@ -599,8 +603,6 @@
      3,
      2
     ],
-    "demoted": [],
-    "promoted": [],
     "removed": [
      "legacy-007-catechism-6",
      "legacy-007-theologians-4"
@@ -615,8 +617,6 @@
    "B-production>C2-no-guarantee": {
     "added": [],
     "added_grades": [],
-    "demoted": [],
-    "promoted": [],
     "removed": [
      "legacy-007-roman-curia-2"
     ],
@@ -635,12 +635,6 @@
      3,
      3
     ],
-    "demoted": [
-     "legacy-007-papal-3",
-     "legacy-007-summa-6",
-     "legacy-007-catechism-6"
-    ],
-    "promoted": [],
     "removed": [
      "legacy-007-theologians-4",
      "legacy-007-bible-3"
@@ -663,12 +657,6 @@
      3,
      3
     ],
-    "demoted": [
-     "legacy-007-church-fathers-5",
-     "legacy-007-summa-4",
-     "legacy-007-papal-3"
-    ],
-    "promoted": [],
     "removed": [
      "legacy-007-church-law-3",
      "legacy-007-theologians-4",
@@ -692,16 +680,6 @@
      3,
      3,
      3
-    ],
-    "demoted": [
-     "legacy-007-papal-4",
-     "legacy-007-councils-7",
-     "legacy-007-catechism-0"
-    ],
-    "promoted": [
-     "legacy-007-theologians-2",
-     "legacy-007-catechism-1",
-     "legacy-007-church-law-4"
     ],
     "removed": [
      "legacy-007-church-law-1",
@@ -727,16 +705,6 @@
      3,
      3
     ],
-    "demoted": [
-     "legacy-007-papal-4",
-     "legacy-007-councils-7",
-     "legacy-007-summa-3"
-    ],
-    "promoted": [
-     "legacy-007-theologians-2",
-     "legacy-007-catechism-1",
-     "legacy-007-church-law-4"
-    ],
     "removed": [
      "legacy-007-church-law-1",
      "legacy-007-church-fathers-2",
@@ -760,16 +728,6 @@
      3,
      3,
      2
-    ],
-    "demoted": [
-     "legacy-007-papal-4",
-     "legacy-007-councils-7",
-     "legacy-007-catechism-0"
-    ],
-    "promoted": [
-     "legacy-007-theologians-2",
-     "legacy-007-catechism-1",
-     "legacy-007-church-law-4"
     ],
     "removed": [
      "legacy-007-church-law-1",
@@ -795,12 +753,6 @@
      3,
      2
     ],
-    "demoted": [
-     "legacy-007-summa-4",
-     "legacy-007-theologians-0",
-     "legacy-007-papal-3"
-    ],
-    "promoted": [],
     "removed": [
      "legacy-007-bible-2",
      "legacy-007-theologians-4",
@@ -1206,6 +1158,7 @@
     "first_strong": 1,
     "length": 19,
     "ndcg3": 100.0,
+    "ndcg5": 100.0,
     "strong": 16,
     "strong_precision": 100.0,
     "supporting": 0,
@@ -1245,6 +1198,7 @@
      "first_strong": 3,
      "length": 24,
      "ndcg3": 32.51409936060684,
+     "ndcg5": 28.719626935251064,
      "regret": 38.82050486026141,
      "repeats": 0,
      "strong": 6,
@@ -1272,6 +1226,7 @@
      "first_strong": 3,
      "length": 24,
      "ndcg3": 32.51409936060684,
+     "ndcg5": 28.719626935251064,
      "strong": 6,
      "strong_precision": 29.166666666666668,
      "supporting": 5,
@@ -1299,6 +1254,7 @@
      "first_strong": 3,
      "length": 10,
      "ndcg3": 32.51409936060684,
+     "ndcg5": 28.719626935251064,
      "strong": 1,
      "strong_precision": 20.0,
      "supporting": 2,
@@ -1461,6 +1417,7 @@
      "first_strong": 1,
      "length": 25,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 84.20497635955174,
      "regret": 6.808217937036616,
      "repeats": 0,
      "strong": 13,
@@ -1488,6 +1445,7 @@
      "first_strong": 1,
      "length": 25,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 84.20497635955174,
      "strong": 13,
      "strong_precision": 64.0,
      "supporting": 7,
@@ -1515,6 +1473,7 @@
      "first_strong": 1,
      "length": 10,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 84.20497635955174,
      "strong": 7,
      "strong_precision": 100.0,
      "supporting": 0,
@@ -1681,6 +1640,7 @@
      "first_strong": 1,
      "length": 25,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 84.20497635955174,
      "regret": 6.295547998934083,
      "repeats": 0,
      "strong": 14,
@@ -1708,6 +1668,7 @@
      "first_strong": 1,
      "length": 25,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 84.20497635955174,
      "strong": 14,
      "strong_precision": 68.0,
      "supporting": 6,
@@ -1735,6 +1696,7 @@
      "first_strong": 1,
      "length": 10,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 84.20497635955174,
      "strong": 7,
      "strong_precision": 100.0,
      "supporting": 0,
@@ -1900,6 +1862,7 @@
      "first_strong": 1,
      "length": 24,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 84.20497635955174,
      "regret": 6.158217937036611,
      "repeats": 0,
      "strong": 13,
@@ -1927,6 +1890,7 @@
      "first_strong": 1,
      "length": 24,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 84.20497635955174,
      "strong": 13,
      "strong_precision": 66.66666666666667,
      "supporting": 7,
@@ -1954,6 +1918,7 @@
      "first_strong": 1,
      "length": 10,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 84.20497635955174,
      "strong": 7,
      "strong_precision": 100.0,
      "supporting": 0,
@@ -2116,6 +2081,7 @@
      "first_strong": 1,
      "length": 25,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 84.20497635955174,
      "regret": 5.346324012289088,
      "repeats": 0,
      "strong": 15,
@@ -2143,6 +2109,7 @@
      "first_strong": 1,
      "length": 32,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 84.20497635955174,
      "strong": 15,
      "strong_precision": 56.25,
      "supporting": 11,
@@ -2170,6 +2137,7 @@
      "first_strong": 1,
      "length": 10,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 84.20497635955174,
      "strong": 7,
      "strong_precision": 100.0,
      "supporting": 0,
@@ -2334,6 +2302,7 @@
      "first_strong": 1,
      "length": 25,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 84.20497635955174,
      "regret": 4.417885736709778,
      "repeats": 0,
      "strong": 16,
@@ -2361,6 +2330,7 @@
      "first_strong": 1,
      "length": 43,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 84.20497635955174,
      "strong": 16,
      "strong_precision": 44.18604651162791,
      "supporting": 16,
@@ -2388,6 +2358,7 @@
      "first_strong": 1,
      "length": 10,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 84.20497635955174,
      "strong": 7,
      "strong_precision": 100.0,
      "supporting": 0,
@@ -2552,6 +2523,7 @@
      "first_strong": 1,
      "length": 25,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 75.99299066946344,
      "regret": 6.289495760135267,
      "repeats": 0,
      "strong": 17,
@@ -2579,6 +2551,7 @@
      "first_strong": 1,
      "length": 43,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 75.99299066946344,
      "strong": 17,
      "strong_precision": 44.18604651162791,
      "supporting": 16,
@@ -2606,6 +2579,7 @@
      "first_strong": 1,
      "length": 10,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 75.99299066946344,
      "strong": 8,
      "strong_precision": 100.0,
      "supporting": 0,
@@ -2773,6 +2747,7 @@
      "first_strong": 1,
      "length": 25,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 75.99299066946344,
      "regret": 8.72087955632496,
      "repeats": 0,
      "strong": 14,
@@ -2800,6 +2775,7 @@
      "first_strong": 1,
      "length": 25,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 75.99299066946344,
      "strong": 14,
      "strong_precision": 64.0,
      "supporting": 7,
@@ -2827,6 +2803,7 @@
      "first_strong": 1,
      "length": 10,
      "ndcg3": 71.69486538788036,
+     "ndcg5": 75.99299066946344,
      "strong": 8,
      "strong_precision": 100.0,
      "supporting": 0,

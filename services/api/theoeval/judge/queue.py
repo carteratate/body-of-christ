@@ -37,7 +37,6 @@ from __future__ import annotations
 import bisect
 import fcntl
 import json
-import threading
 import time
 from collections import Counter
 from collections.abc import Callable, Iterable
@@ -49,23 +48,17 @@ from pathlib import Path
 from theoeval.artifacts import RunDir, atomic_write_text
 from theoeval.hashing import passage_subject_hash
 from theoeval.judge.anonymity import Ineligible, LeakError, TextStore, assert_no_leaks, identities, judge_item
-from theoeval.judge.backend import CallResult, JudgeBackend
+from theoeval.judge.backend import CallResult, JudgeBackend, clean_env
 from theoeval.judge.jobs import COUNTS_AS_TRY, TERMINAL, JobEvent, JudgeJob
 from theoeval.judge.preflight import PreflightReport
 from theoeval.judge.rubrics import SYSTEM_PROMPT, render
 from theoeval.judge.validation import Shown, unjudgeable, validate
 from theoeval.policy import PolicyRefused, SpendPolicy
-from theoeval.records import Billing, Case, Judgment, Passage, ProviderSpan
+from theoeval.records import Case, Judgment, Passage, ProviderSpan
 
 
 class QueueRefused(RuntimeError):
     pass
-
-
-@dataclass
-class _ProviderView:
-    name: str
-    billing: Billing
 
 
 QUEUE_SESSION = "judge_queue.json"  # the last session's report and limits (judgeview reads it)
@@ -160,6 +153,14 @@ class JobBook:
     def tries(self, job_id: str) -> int:
         return sum(1 for e in self.events.get(job_id, []) if e.state in COUNTS_AS_TRY or e.state in TERMINAL)
 
+    def sendable(self, job_id: str, max_tries: int = Limits.max_tries) -> bool:
+        """Not finished, and with tries left: what a queue would still send."""
+        return self.state(job_id) not in TERMINAL and self.tries(job_id) < max_tries
+
+    def exhausted(self, job_id: str, max_tries: int = Limits.max_tries) -> bool:
+        """Not finished, and out of tries."""
+        return self.state(job_id) not in TERMINAL and self.tries(job_id) >= max_tries
+
     def complete_batches(self) -> dict[str, int]:
         """Each completed try's batch ID and item count: the tries whose judgments count
         (``pools.PoolGrades``). A try a crash left partly stored is not among them."""
@@ -173,6 +174,11 @@ class JobBook:
 
     def next_try(self, job_id: str) -> int:
         return max((e.try_no for e in self.events.get(job_id, [])), default=0) + 1
+
+
+def judging_runs(runs: Path) -> list[Path]:
+    """The run folders under ``runs`` that hold judge jobs, in name order."""
+    return sorted(p for p in runs.iterdir() if (p / "judge_jobs.jsonl").exists()) if runs.exists() else []
 
 
 def add_jobs(run: RunDir, jobs: Iterable[JudgeJob]) -> int:
@@ -230,7 +236,7 @@ class JudgeQueue:
         manifest = self.run.manifest()
         policy = SpendPolicy.from_manifest(manifest)
         try:
-            policy.check(_ProviderView(self.backend.name, self.backend.billing))
+            policy.check(self.backend)
         except PolicyRefused as e:
             raise QueueRefused(str(e)) from e
         if manifest.mode != "subscription":
@@ -243,10 +249,8 @@ class JudgeQueue:
             raise QueueRefused("the preflight was made for a different judge command")
         # The account the preflight checked is the one every request runs on: the backend's
         # child gets exactly CLAUDE_CONFIG_DIR from its parent environment.
-        checked = getattr(self.preflight, "config_dir", None)
+        checked = self.preflight.config_dir
         if checked is not None:
-            from theoeval.judge.backend import clean_env
-
             parent = getattr(self.backend, "parent_env", None)
             named = clean_env(parent).get("CLAUDE_CONFIG_DIR") if parent is not None else None
             if named is None or Path(named).resolve() != Path(checked).resolve():
@@ -360,7 +364,7 @@ class JudgeQueue:
         self._reconcile(book)
         missing = sorted({
             job_id for job_id, job in book.jobs.items()
-            if book.state(job_id) not in TERMINAL and book.tries(job_id) < self.limits.max_tries and (
+            if book.sendable(job_id, self.limits.max_tries) and (
                 job.case_id not in self.cases
                 or any(it.passage_id not in self.passages for it in (*job.items, *job.items_b))
             )
@@ -375,15 +379,12 @@ class JudgeQueue:
         report.run_dispatched, report.run_tokens_used = prior_jobs, prior_tokens
         queue: list[JudgeJob] = []
         for jid, j in book.jobs.items():
-            if book.state(jid) in TERMINAL:
-                continue
-            if book.tries(jid) >= self.limits.max_tries:
-                report.exhausted.append(jid)
-            else:
+            if book.sendable(jid, self.limits.max_tries):
                 queue.append(j)
+            elif book.exhausted(jid, self.limits.max_tries):
+                report.exhausted.append(jid)
 
         rank = {j.job_id: i for i, j in enumerate(queue)}  # planning order, the order of judge_jobs.jsonl
-        lock = threading.Lock()
         reserved = 0
         stop: list[str] = []
         inflight: dict[Future, tuple[JudgeJob, int, int]] = {}
@@ -411,11 +412,10 @@ class JudgeQueue:
             # A try that never reached the backend spent nothing; unknown usage counts as the
             # whole reservation, so a ceiling never under-counts.
             spent = 0 if res is None else used if used is not None else held
-            with lock:
-                reserved -= held
-                report.tokens_used += spent
-                report.run_tokens_used += spent
-                report.tokens_unknown_tries += res is not None and used is None
+            reserved -= held
+            report.tokens_used += spent
+            report.run_tokens_used += spent
+            report.tokens_unknown_tries += res is not None and used is None
             if state == "unjudgeable":
                 closed = job.model_copy(update={"unjudgeable_reason": f"at dispatch: {detail}"})
                 for jd in unjudgeable(closed, self.backend.name):
@@ -455,20 +455,18 @@ class JudgeQueue:
                         stop.append("job_ceiling")
                         break
                     job = queue[0]
-                    with lock:
-                        if self.limits.max_tokens is not None and (
-                            report.run_tokens_used + reserved + job.est_tokens > self.limits.max_tokens
-                        ):
-                            stop.append("token_ceiling")
-                            break
-                        reserved += job.est_tokens
+                    if self.limits.max_tokens is not None and (
+                        report.run_tokens_used + reserved + job.est_tokens > self.limits.max_tokens
+                    ):
+                        stop.append("token_ceiling")
+                        break
+                    reserved += job.est_tokens
                     try_no = book.next_try(job.job_id)
                     try:
                         append_event(JobEvent(job_id=job.job_id, run_id=job.run_id, try_no=try_no,
                                               state="dispatched", at=_now(), reserved_tokens=job.est_tokens))
                     except Exception as e:  # noqa: BLE001 - the job stays pending; the tries in flight drain
-                        with lock:
-                            reserved -= job.est_tokens
+                        reserved -= job.est_tokens
                         stop.append("record_failed")
                         hard_detail.setdefault("record_failed", f"could not record the dispatch of {job.job_id}: "
                                                                 f"{type(e).__name__}")

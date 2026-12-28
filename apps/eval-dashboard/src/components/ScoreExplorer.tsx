@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { COMPONENT_KEYS, DEFAULT_EXPLORE, type ExploreParams, exploreQuery, isDefault, num } from "@/lib/format";
 import { EXPLORING_NOTE, PART, STANDARD_NOTE } from "@/lib/plain";
+import { read } from "@/lib/read";
 import type { Explore } from "@/lib/types";
 
 type Frozen = { arm_id: string; label: string; original: number | null; position: number | null };
@@ -10,7 +11,7 @@ type Frozen = { arm_id: string; label: string; original: number | null; position
 // Local, exploratory reweighting. Nothing is saved: the state lives in this page only, the
 // read API recomputes from the same judgments with the same code as the frozen scores, and
 // no model is called. Reset returns to the frozen profile.
-export function ScoreExplorer({ runId, frozen, caseId }: { runId: string; frozen: Frozen[]; caseId?: string }) {
+export function ScoreExplorer({ runId, frozen, caseId }: { runId: string; frozen: Frozen[]; caseId: string }) {
   const [params, setParams] = useState<ExploreParams>(DEFAULT_EXPLORE);
   const [yieldText, setYieldText] = useState(String(DEFAULT_EXPLORE.yieldScale));
   // Answers are kept with the query they answer, so a stale one is never shown.
@@ -26,10 +27,8 @@ export function ScoreExplorer({ runId, frozen, caseId }: { runId: string; frozen
     const ctrl = new AbortController();
     const t = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/runs/${encodeURIComponent(runId)}/explore?${query}`, { signal: ctrl.signal });
-        const body = await res.json();
-        if (!res.ok) throw new Error(typeof body.detail === "string" ? body.detail : res.statusText);
-        setAnswer({ query, data: body as Explore });
+        const data = await read<Explore>(`/api/runs/${encodeURIComponent(runId)}/explore?${query}`, ctrl.signal);
+        setAnswer({ query, data });
       } catch (e) {
         if (!ctrl.signal.aborted) setAnswer({ query, error: e instanceof Error ? e.message : String(e) });
       }
@@ -42,8 +41,7 @@ export function ScoreExplorer({ runId, frozen, caseId }: { runId: string; frozen
 
   const value = (armId: string): number | null => {
     if (!result) return null;
-    if (caseId) return result.cases.find((c) => c.arm_id === armId && c.case_id === caseId)?.value ?? null;
-    return result.arms.find((a) => a.arm_id === armId)?.value ?? null;
+    return result.cases.find((c) => c.arm_id === armId && c.case_id === caseId)?.value ?? null;
   };
   const ranked = [...frozen].sort((a, b) => (value(b.arm_id) ?? -1) - (value(a.arm_id) ?? -1));
   const sum = COMPONENT_KEYS.reduce((s, k) => s + params.weights[k], 0);

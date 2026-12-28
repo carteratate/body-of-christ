@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -74,12 +75,8 @@ def _account(text: str) -> str:
     """``trial show --account``: ``a`` or ``b`` for Carter's two accounts, or a full path
     (``/...`` or ``$HOME/...``). Anything else would print a CLAUDE_CONFIG_DIR the preflight
     refuses, so it is refused here."""
-    import argparse
-
     if text in ("a", "b"):
         return f"$HOME/.claude-{text}"
-    import re
-
     rest = text.removeprefix("$HOME")
     # Printed unquoted into a shell command: a space or shell character would split or change it.
     if rest.startswith("/") and re.fullmatch(r"[\w./+-]+", rest):
@@ -116,8 +113,6 @@ def cmd_trial(args) -> int:
         print(r.render() + "\n")
         failed += not r.ok
         if r.ok:  # a passing rehearsal's throwaway folder goes; a failing one stays to look at
-            import shutil
-
             shutil.rmtree(r.home, ignore_errors=True)
     return 1 if failed else 0
 

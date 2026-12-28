@@ -5,7 +5,6 @@ convention (steps/embed.py and steps/explain.py each hold their own).
 """
 from __future__ import annotations
 
-import logging
 from typing import Any
 
 import openai
@@ -13,11 +12,9 @@ import openai
 from app.config import settings
 from app.rag.steps.llm_rerank.base import ScoreResult
 
-logger = logging.getLogger(__name__)
-
-# Pinned rather than inherited: GPT-5.6 Luna ran here with no reasoning_effort,
-# i.e. the model default of "medium", and that is the configuration the round-3
-# eval measured. Naming it keeps a model swap from silently changing effort.
+# Pinned rather than inherited, so a model swap cannot silently change effort. Medium is
+# what Experiment 010 chose for GPT-6 Luna (docs/eval/experiment-010.md), and what
+# GPT-5.6 Luna ran at before it.
 REASONING_EFFORT = "medium"
 
 _client: openai.AsyncOpenAI | None = None
@@ -47,11 +44,12 @@ class OpenAIProvider:
     a pipeline config may override either for an evaluation arm (`with_overrides`).
     Overrides share the module client, so readiness and lifecycle are unchanged."""
 
-    name = "luna"
-
-    def __init__(self, model: str | None = None, reasoning_effort: str | None = None) -> None:
+    def __init__(self, model: str | None = None, reasoning_effort: str | None = None, *,
+                 name: str = "luna", schema_name: str = "rerank_scores") -> None:
         self._model = model
         self._reasoning_effort = reasoning_effort
+        self.name = name
+        self._schema_name = schema_name
 
     def with_overrides(
         self, model: str | None, reasoning_effort: str | None,
@@ -84,7 +82,7 @@ class OpenAIProvider:
             {
                 "type": "json_schema",
                 "json_schema": {
-                    "name": "rerank_scores",
+                    "name": self._schema_name,
                     "strict": True,
                     "schema": output_schema,
                 },
@@ -114,12 +112,15 @@ class OpenAIProvider:
             completion_error = "OpenAI rerank refused the structured-output request"
             completion_reason = "completion_refused"
         usage = response.usage
+        details = getattr(usage, "prompt_tokens_details", None)
         return ScoreResult(
             text=choice.message.content or "",
             input_tokens=usage.prompt_tokens if usage else 0,
             output_tokens=usage.completion_tokens if usage else 0,
             completion_error=completion_error,
             completion_reason=completion_reason,
+            cached_tokens=getattr(details, "cached_tokens", None) or 0,
+            cache_write_tokens=getattr(details, "cache_write_tokens", None) or 0,
         )
 
 

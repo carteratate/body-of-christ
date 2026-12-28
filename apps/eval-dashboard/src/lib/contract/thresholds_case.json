@@ -1,0 +1,232 @@
+{
+ "guide": {
+  "grid": [
+   0.0,
+   0.01,
+   0.02
+  ],
+  "losses": {
+   "duplicate": "Merged into a neighbouring passage that ",
+   "ranking": "The ranking: a weaker passage was put ab",
+   "rules": "The site's limits: its places went to pa",
+   "threshold": "The cut-off: with no cut-off this passag"
+  },
+  "place_kept_from": 0.25,
+  "titles": {
+   "gpt-5.6-luna-medium": "GPT-5.6 Luna, medium (production)",
+   "gpt-6-luna-none": "GPT-6 Luna, no reasoning"
+  }
+ },
+ "indicators": {
+  "billing": [],
+  "final_selection": true,
+  "fixture": false,
+  "judge_backends": [
+   "claude-subscription"
+  ],
+  "mode": "offline",
+  "model_comparison": true,
+  "notes": [
+   "Three kinds of number: a model's answers"
+  ],
+  "replay": true,
+  "sources": [
+   "replay"
+  ],
+  "synthetic_judgments": false,
+  "threshold_study": true
+ },
+ "question": {
+  "case_id": "legacy-007",
+  "passages": [
+   {
+    "collection": "bible",
+    "grade": 1,
+    "passage_id": "legacy-007-bible-0",
+    "reference": "bible 0.0",
+    "scores": {
+     "gpt-5.6-luna-medium": 0.25,
+     "gpt-6-luna-none": 0.41
+    },
+    "work": "Work 0 of bible"
+   },
+   {
+    "collection": "catechism",
+    "grade": 2,
+    "passage_id": "legacy-007-catechism-6",
+    "reference": "catechism 1.6",
+    "scores": {
+     "gpt-5.6-luna-medium": 0.37,
+     "gpt-6-luna-none": 0.55
+    },
+    "work": "Work 1 of catechism"
+   },
+   {
+    "collection": "church-law",
+    "grade": 4,
+    "passage_id": "legacy-007-church-law-4",
+    "reference": "church-law 1.4",
+    "scores": {
+     "gpt-5.6-luna-medium": 0.89,
+     "gpt-6-luna-none": 0.93
+    },
+    "work": "Work 1 of church-law"
+   }
+  ],
+  "question": "What does the Church teach about killing",
+  "setups": {
+   "gpt-5.6-luna-medium": {
+    "cutoff": 0.3,
+    "lost": {
+     "0": "rules",
+     "1": "rules"
+    },
+    "points": [
+     65.6360341814246,
+     65.6360341814246,
+     65.6360341814246
+    ],
+    "steps": [
+     {
+      "from": 0.0,
+      "guaranteed": [],
+      "shown": [
+       2,
+       16,
+       29
+      ],
+      "why": {
+       "0": "source_cap",
+       "1": "quota_cap"
+      }
+     },
+     {
+      "from": 0.02,
+      "guaranteed": [],
+      "shown": [
+       2,
+       16,
+       29
+      ],
+      "why": {
+       "0": "source_cap",
+       "1": "quota_cap"
+      }
+     },
+     {
+      "from": 0.04,
+      "guaranteed": [],
+      "shown": [
+       2,
+       16,
+       29
+      ],
+      "why": {
+       "0": "source_cap",
+       "1": "quota_cap"
+      }
+     },
+     {
+      "from": 0.27,
+      "guaranteed": [
+       64
+      ],
+      "shown": [
+       2,
+       16,
+       29
+      ],
+      "why": {
+       "0": "score_floor",
+       "1": "quota_cap"
+      }
+     }
+    ]
+   },
+   "gpt-6-luna-none": {
+    "cutoff": 0.3,
+    "lost": {
+     "0": "rules",
+     "10": "duplicate"
+    },
+    "points": [
+     68.9553232908034,
+     68.9553232908034,
+     68.9553232908034
+    ],
+    "steps": [
+     {
+      "from": 0.0,
+      "guaranteed": [],
+      "shown": [
+       59,
+       37,
+       2
+      ],
+      "why": {
+       "0": "source_cap",
+       "10": "near_duplicate"
+      }
+     },
+     {
+      "from": 0.01,
+      "guaranteed": [],
+      "shown": [
+       59,
+       37,
+       2
+      ],
+      "why": {
+       "0": "source_cap",
+       "10": "near_duplicate"
+      }
+     },
+     {
+      "from": 0.03,
+      "guaranteed": [],
+      "shown": [
+       59,
+       37,
+       2
+      ],
+      "why": {
+       "0": "source_cap",
+       "10": "near_duplicate"
+      }
+     },
+     {
+      "from": 0.4,
+      "guaranteed": [
+       64
+      ],
+      "shown": [
+       59,
+       37,
+       2
+      ],
+      "why": {
+       "0": "source_cap",
+       "10": "score_floor"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "run": {
+  "collection_order": [
+   "bible",
+   "catechism",
+   "summa"
+  ],
+  "corpus_publication": "rehearsal",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "exported_at": "2026-01-01T00:00:00+00:00",
+  "git_sha": "0000000",
+  "judge_version": null,
+  "metric_version": null,
+  "mode": "offline",
+  "run_id": "exp007-rehearsal",
+  "suite": "development-30"
+ }
+}

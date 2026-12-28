@@ -4,12 +4,6 @@ from __future__ import annotations
 from typing import Literal
 from pydantic import BaseModel, Field
 
-GROUNDING_VALUES: tuple[str, ...] = ("explicit", "settled", "inferential")
-KIND_VALUES: tuple[str, ...] = (
-    "doctrinal", "scriptural", "typological", "philosophical",
-    "moral", "historical", "devotional", "juridical",
-)
-
 Grounding = Literal["explicit", "settled", "inferential"]
 Kind = Literal[
     "doctrinal", "scriptural", "typological", "philosophical",
@@ -100,15 +94,3 @@ class MergedFacet(BaseModel):
 class MergedEnrichment(BaseModel):
     facets: list[MergedFacet]
     annotation: str
-
-
-def generation_tool_schema() -> dict:
-    return GenerationOutput.model_json_schema()
-
-
-def classification_tool_schema() -> dict:
-    return ClassificationOutput.model_json_schema()
-
-
-def annotation_tool_schema() -> dict:
-    return AnnotationOutput.model_json_schema()

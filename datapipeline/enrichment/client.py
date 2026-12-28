@@ -11,6 +11,7 @@ import asyncio
 import json
 import logging
 from dataclasses import dataclass
+from typing import TypeVar
 
 import anthropic
 import pydantic
@@ -18,10 +19,11 @@ import pydantic
 from config import settings
 from enrichment.schema import (
     GenerationOutput, ClassificationOutput, AnnotationOutput,
-    generation_tool_schema, classification_tool_schema, annotation_tool_schema,
 )
 
 logger = logging.getLogger(__name__)
+
+_Output = TypeVar("_Output", bound=pydantic.BaseModel)
 
 _GEN_TOOL = "emit_enrichment"
 _CLS_TOOL = "emit_labels"
@@ -31,25 +33,8 @@ _ANN_TOOL = "emit_annotation"
 def _repair_stringified_labels(data: dict) -> dict:
     """Pass 2 occasionally returns `labels` as a JSON-encoded string instead of
     a native array (a known tool-use quirk, more common on passages with heavy
-    nested quotation). This repairs exactly that one shape — nothing else —
-    before Pydantic ever sees the payload:
-
-    - `labels` already a list, or `data` missing `labels`: returned unchanged.
-    - `labels` a string whose trimmed value doesn't look like a JSON array
-      (doesn't start with '[' and end with ']'): returned unchanged, so a
-      genuinely malformed response (a stringified object/scalar, garbage
-      text) still fails normal schema validation and retries as before.
-    - `labels` a string that looks like a JSON array: decoded once with
-      `json.loads`. If decoding fails, or succeeds but produces anything
-      other than a list, the original `data` is returned unchanged (no
-      recursive decoding, no `eval`, no other coercion) and normal
-      validation failure/retry handling takes over.
-    - On a successful repair, the decoded list is substituted for `labels`
-      and passed through the exact same strict `ClassificationOutput`
-      validation as a natively-returned list — a repaired-but-otherwise-
-      invalid payload (e.g. a bad enum value inside a label) still fails
-      normally.
-    """
+    nested quotation). This decodes exactly that shape; any other is returned unchanged,
+    so schema validation and the retry handle it."""
     if not isinstance(data, dict):
         return data
     labels = data.get("labels")
@@ -79,8 +64,8 @@ class Usage:
 
 
 class SchemaValidationError(Exception):
-    """Raised when a Pass 2/3 tool-use response doesn't match its Pydantic schema
-    (bad enum value, missing field, wrong type). Carries the raw tool-call dict
+    """Raised when a tool-use response doesn't match its Pydantic schema (bad enum value,
+    missing field, wrong type) or holds no tool call. Carries the raw tool-call dict
     and usage so the caller can retry and, on a second failure, persist the raw
     response for the classification_failed/annotation_failed record."""
 
@@ -89,6 +74,13 @@ class SchemaValidationError(Exception):
         self.usage = usage
         self.original = original
         super().__init__(str(original))
+
+
+def _is_transient(exc: anthropic.APIError) -> bool:
+    """Whether the same request may succeed later: anything but a 4xx answer other than
+    a timeout, a conflict or a rate limit."""
+    return (not isinstance(exc, anthropic.APIStatusError) or exc.status_code >= 500
+            or exc.status_code in (408, 409, 429))
 
 
 class EnrichmentClient:
@@ -142,29 +134,43 @@ class EnrichmentClient:
                         messages=[{"role": "user", "content": user}],
                         **optional,
                     )
-                    block = next(b for b in resp.content if getattr(b, "type", None) == "tool_use")
                     usage = Usage(resp.usage.input_tokens, resp.usage.output_tokens)
+                    block = next((b for b in resp.content
+                                  if getattr(b, "type", None) == "tool_use"), None)
+                    if block is None:            # a refusal: billed all the same
+                        reason = getattr(resp, "stop_reason", None)
+                        raise SchemaValidationError(
+                            {"stop_reason": reason}, usage,
+                            ValueError(f"no {tool_name} call in the answer (stop reason {reason})"))
                     return block.input, usage
-                except anthropic.APIError as exc:  # transient — retry
+                except anthropic.APIError as exc:
                     last_exc = exc
-                    if attempt == 2:
+                    if attempt == 2 or not _is_transient(exc):
                         raise
                     await asyncio.sleep(2 ** (attempt + 1))
         raise RuntimeError("unreachable") from last_exc
+
+    async def _call_validated(self, system: str, user: str, tool_name: str, model: type[_Output],
+                              temperature: float | None, retry_errors: str | None,
+                              repair=None, **options) -> tuple[_Output, Usage]:
+        if retry_errors:
+            user = f"{user}\n\nYour previous response was invalid:\n{retry_errors}\nPlease correct it."
+        data, usage = await self._call(system, user, tool_name, model.model_json_schema(),
+                                       temperature, **options)
+        if repair is not None:
+            data = repair(data)
+        try:
+            return model.model_validate(data), usage
+        except pydantic.ValidationError as exc:
+            raise SchemaValidationError(data, usage, exc) from exc
 
     async def generate(self, system: str, context: str, temperature: float | None,
                        retry_errors: str | None = None,
                        thinking: bool = False, effort: str | None = None,
                        ) -> tuple[GenerationOutput, Usage]:
-        user = context
-        if retry_errors:
-            user = f"{user}\n\nYour previous response was invalid:\n{retry_errors}\nPlease correct it."
-        data, usage = await self._call(system, user, _GEN_TOOL, generation_tool_schema(),
-                                       temperature, thinking=thinking, effort=effort)
-        try:
-            return GenerationOutput.model_validate(data), usage
-        except pydantic.ValidationError as exc:
-            raise SchemaValidationError(data, usage, exc) from exc
+        return await self._call_validated(system, context, _GEN_TOOL, GenerationOutput,
+                                          temperature, retry_errors,
+                                          thinking=thinking, effort=effort)
 
     async def classify(self, system: str, context: str,
                         facets: list[tuple[str, str, str]], temperature: float,
@@ -175,32 +181,21 @@ class EnrichmentClient:
             for fid, text, question in facets
         )
         user = f"{context}\n\nFACETS TO CLASSIFY:\n{numbered}"
-        if retry_errors:
-            user = f"{user}\n\nYour previous response was invalid:\n{retry_errors}\nPlease correct it."
-        data, usage = await self._call(system, user, _CLS_TOOL, classification_tool_schema(), temperature)
-        data = _repair_stringified_labels(data)
-        try:
-            return ClassificationOutput.model_validate(data), usage
-        except pydantic.ValidationError as exc:
-            raise SchemaValidationError(data, usage, exc) from exc
+        return await self._call_validated(system, user, _CLS_TOOL, ClassificationOutput,
+                                          temperature, retry_errors,
+                                          repair=_repair_stringified_labels)
 
     async def assemble_annotation(self, system: str, context: str,
                                    facets_with_labels: list[dict], temperature: float,
                                    retry_errors: str | None = None) -> tuple[AnnotationOutput, Usage]:
         """`facets_with_labels` is a list of dicts with facet id/text/question plus
-        their final Pass 2 labels (grounding, evidence, kind, kind_secondary). Falls
-        back to positional numbering if a dict predates facet ids (`id` absent)."""
+        their final Pass 2 labels (grounding, evidence, kind, kind_secondary)."""
         numbered = "\n".join(
-            f"[{f.get('id', i)}] {f['text']}\n    QUESTION: {f['question']}\n"
+            f"[{f['id']}] {f['text']}\n    QUESTION: {f['question']}\n"
             f"    LABEL: {f['kind']}"
             f"{'/' + f['kind_secondary'] if f.get('kind_secondary') else ''} | {f['grounding']}"
-            for i, f in enumerate(facets_with_labels)
+            for f in facets_with_labels
         )
         user = f"{context}\n\nFACETS WITH FINAL LABELS (in order):\n{numbered}"
-        if retry_errors:
-            user = f"{user}\n\nYour previous response was invalid:\n{retry_errors}\nPlease correct it."
-        data, usage = await self._call(system, user, _ANN_TOOL, annotation_tool_schema(), temperature)
-        try:
-            return AnnotationOutput.model_validate(data), usage
-        except pydantic.ValidationError as exc:
-            raise SchemaValidationError(data, usage, exc) from exc
+        return await self._call_validated(system, user, _ANN_TOOL, AnnotationOutput,
+                                          temperature, retry_errors)

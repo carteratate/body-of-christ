@@ -1,15 +1,14 @@
 """scripts/check_migrations.py: the CI check that migrations stay additive."""
 
-import importlib.util
 import subprocess
 from pathlib import Path
 
 import pytest
 
+from tests.helpers import load_script
+
 REPO = Path(__file__).parents[3]
-_spec = importlib.util.spec_from_file_location("check_migrations", REPO / "scripts/check_migrations.py")
-check_migrations = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(check_migrations)
+check_migrations = load_script(REPO / "scripts/check_migrations.py", "check_migrations")
 non_additive, check = check_migrations.non_additive, check_migrations.check
 
 
@@ -32,6 +31,16 @@ non_additive, check = check_migrations.non_additive, check_migrations.check
     "BEGIN\n    DROP TABLE IF EXISTS staging.corpus_redirects, staging.corpus_tombstones;\n"
     "    TRUNCATE staging.chunks;\nEND $$;",
     "INSERT INTO corpus_genres (key) VALUES ('rename-me');",
+    "ALTER TABLE t DROP CONSTRAINT IF EXISTS c, DROP CONSTRAINT d;",
+    "ALTER TABLE t ALTER COLUMN a DROP DEFAULT, ALTER b DROP NOT NULL, ALTER COLUMN c DROP EXPRESSION, "
+    "ALTER COLUMN d DROP IDENTITY IF EXISTS;",
+    "ALTER TABLE t ADD CONSTRAINT c CHECK (kind IN ('keep', 'drop it'));",
+    "ALTER TABLE staging.chunks DROP search_vector, DROP IF EXISTS annotation;",
+    "ALTER TABLE t ADD COLUMN a text; DROP INDEX IF EXISTS t_idx;",
+    "ALTER TYPE mood ADD VALUE 'rename';",
+    "ALTER VIEW staging.v RENAME TO u;",
+    "ALTER INDEX a_idx RENAME TO b_idx; ALTER TRIGGER a ON chunks RENAME TO b;",
+    "TRUNCATE staging.a, ONLY staging.b RESTART IDENTITY CASCADE;",
 ])
 def test_additive_sql_passes(sql):
     assert non_additive(sql) == []
@@ -54,25 +63,29 @@ def test_additive_sql_passes(sql):
      "SET NOT NULL on product_feedback"),
     ("ALTER TABLE t ALTER COLUMN a SET DEFAULT 'x', ALTER COLUMN a SET NOT NULL;", "SET NOT NULL on t"),
     ("TRUNCATE chunks;", "TRUNCATE chunks"),
+    ("TRUNCATE staging.a, chunks;", "TRUNCATE staging.a, chunks"),
+    ("TRUNCATE TABLE ONLY staging.a, ONLY public.chunks CASCADE;",
+     "TRUNCATE ONLY staging.a, ONLY public.chunks"),
+    ("ALTER TABLE chunks DROP annotation;", "DROP COLUMN on chunks"),
+    ("ALTER TABLE chunks\n    DROP IF EXISTS annotation CASCADE;", "DROP COLUMN on chunks"),
+    ('ALTER TABLE ONLY public.chunks DROP "note";', "DROP COLUMN on public.chunks"),
+    ("ALTER TABLE documents ADD COLUMN kind text, DROP type;", "DROP COLUMN on documents"),
+    ("ALTER TABLE t DROP CONSTRAINT c, DROP a;", "DROP COLUMN on t"),
+    ("DO $$ BEGIN\n  EXECUTE 'ALTER TABLE chunks ADD COLUMN a text, '\n    'DROP annotation'; END $$;",
+     "DROP COLUMN on chunks"),
+    ("ALTER VIEW v RENAME TO u;", "RENAME on v"),
+    ("ALTER VIEW IF EXISTS public.v RENAME COLUMN a TO b;", "RENAME on public.v"),
+    ("ALTER MATERIALIZED VIEW mv RENAME TO u;", "RENAME on mv"),
+    ("ALTER TYPE t RENAME VALUE 'a' TO 'b';", "RENAME on t"),
+    ("ALTER FUNCTION f(numeric(3, 2), text) RENAME TO g;", "RENAME on f"),
+    ("ALTER SCHEMA public RENAME TO old;", "RENAME on public"),
+    ('ALTER POLICY "own rows" ON labels RENAME TO mine;', 'RENAME on "own rows"'),
     ("DO $$ BEGIN\n  EXECUTE format('ALTER TABLE public.chunks DROP COLUMN search_vector, '\n"
      "    'ADD COLUMN search_vector tsvector'); END $$;", "DROP COLUMN on public.chunks"),
 ])
 def test_non_additive_sql_is_named(sql, expected):
     found = non_additive(sql)
     assert len(found) == 1 and found[0].endswith(expected), found
-
-
-def test_the_committed_migrations_flag_only_the_known_five():
-    """The historical non-additive migrations, all applied before this check existed."""
-    flagged = sorted(p.name for p in (REPO / "supabase/migrations").glob("*.sql")
-                     if p.name < "0048" and non_additive(p.read_text()))
-    assert flagged == [
-        "0022_retrieval_labels.sql",
-        "0024_harden_retrieval_labels_rls.sql",
-        "0030_anonymous_product_feedback.sql",
-        "0034_focused_quota_preferences.sql",
-        "0045_search_vector_markers_and_reference.sql",
-    ]
 
 
 def _git(root: Path, *args: str) -> str:

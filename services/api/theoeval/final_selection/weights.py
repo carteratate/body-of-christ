@@ -20,8 +20,8 @@ from itertools import combinations
 from statistics import mean
 from typing import Any
 
-from theoeval.bootstrap import _percentile
-from theoeval.final_selection.arms import B, COMPARISONS, FOLLOW_UP_COMPARISONS
+from theoeval.bootstrap import BOOTSTRAP_ITERATIONS, _percentile
+from theoeval.final_selection.arms import B, COMPARISONS, Design, asked as comparisons_of
 from theoeval.scoring import ORIGINAL
 
 PARTS = ("R", "Y", "P", "C", "H")
@@ -34,7 +34,6 @@ PRESETS: dict[str, dict[str, Any]] = {
                "weights": {"R": 0.20, "Y": 0.15, "P": 0.15, "C": 0.25, "H": 0.25}},
 }
 MARGIN = 0.5  # points within which two scores count as level, as in the official report
-ITERATIONS = 5000
 
 Rows = Sequence[Mapping[str, Any]]
 
@@ -73,7 +72,7 @@ def _draws(families: int) -> tuple[tuple[int, ...], ...]:
     """The redraws ``bootstrap.paired_bootstrap`` makes with its default seed, kept because
     every comparison of the same questions makes the same ones."""
     rng = random.Random(0)
-    return tuple(tuple(rng.randrange(families) for _ in range(families)) for _ in range(ITERATIONS))
+    return tuple(tuple(rng.randrange(families) for _ in range(families)) for _ in range(BOOTSTRAP_ITERATIONS))
 
 
 def paired(diffs: Mapping[str, float], families: Mapping[str, str], levels: Sequence[float] = (0.95,)) -> dict[str, Any]:
@@ -122,7 +121,7 @@ def best(parts: Mapping[str, Mapping[str, float]], weights: Mapping[str, float],
     return sorted((a for a, v in scores.items() if v >= top - MARGIN), key=lambda a: -scores[a])
 
 
-def view(data: Rows, arms: Sequence[str], weights: Mapping[str, float]) -> dict[str, Any]:
+def view(data: Rows, arms: Sequence[str], weights: Mapping[str, float], design: Design | None = None) -> dict[str, Any]:
     """Everything the score says under ``weights``, beside what it says officially."""
     w, official = normalised(weights), PRESETS["original"]["weights"]
     # One set of questions for every setup, so two averages never rest on different ones.
@@ -138,7 +137,9 @@ def view(data: Rows, arms: Sequence[str], weights: Mapping[str, float]) -> dict[
         ordered = sorted(arms, key=lambda a: -(average(x[a]) or 0))
         return {a: i for i, a in enumerate(ordered, 1)}
 
-    asked = [c for c in (*COMPARISONS, *FOLLOW_UP_COMPARISONS) if {c[0], c[1]} <= set(arms)]
+    asked = design.comparisons if design else comparisons_of(arms)
+    declared = design.declared if design else COMPARISONS
+    base = design.baseline if design else B
     levels = (0.95, 1 - 0.05 / max(1, len(asked)))
 
     def compare(a: str, b: str) -> dict[str, Any]:
@@ -159,16 +160,16 @@ def view(data: Rows, arms: Sequence[str], weights: Mapping[str, float]) -> dict[
         "setups": [{"arm_id": a, "score": average(value[a]), "official_score": average(was[a]), "place": now[a],
                     "official_place": then[a],
                     "points": {p: w[p] * mean(q["parts"][a][p] for q in data) if data else None for p in PARTS},
-                    "against_production": compare(B, a) if B in arms and a != B else None} for a in arms],
-        "comparisons": [{**compare(a, b), "asks": asks, "exploratory": (a, b, asks) in FOLLOW_UP_COMPARISONS}
+                    "against_production": compare(base, a) if base in arms and a != base else None} for a in arms],
+        "comparisons": [{**compare(a, b), "asks": asks, "exploratory": (a, b, asks) not in declared}
                         for a, b, asks in asked],
         "planned": len(asked), "agreement": agreement(data, w), "winner_changes": moved,
     }
 
 
-def robustness(data: Rows, arms: Sequence[str]) -> dict[str, Any]:
+def robustness(data: Rows, arms: Sequence[str], design: Design | None = None) -> dict[str, Any]:
     """The three named weightings side by side, and which orderings of two setups hold in all."""
-    views = {k: view(data, arms, p["weights"]) for k, p in PRESETS.items()}
+    views = {k: view(data, arms, p["weights"], design) for k, p in PRESETS.items()}
     order = {k: {s["arm_id"]: s["score"] for s in v["setups"]} for k, v in views.items()}
     flips = []
     if data and arms:

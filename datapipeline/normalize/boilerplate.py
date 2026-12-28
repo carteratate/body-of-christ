@@ -12,11 +12,13 @@ import re
 
 # Earliest occurrence of any of these markers ends the real content.
 _CUT = re.compile(
-    r"(?is)\s*(?:"
-    r"last updated\b"                       # papalencyclicals.net (Midstream) footer lead-in
-    r"|©\s*copyright"
-    r"|copyright\s*©"
-    r"|copyright\s*[-–]\s*libreria"
+    r"(?is)(?:"
+    # papalencyclicals.net (Midstream) footer lead-in; it opens a line, so a sentence that
+    # says "last updated" stays.
+    r"(?:\A|\n)\s*last updated\b"
+    r"|\s*©\s*copyright"
+    r"|\s*copyright\s*©"
+    r"|\s*copyright\s*[-–]\s*libreria"
     r")"
 )
 

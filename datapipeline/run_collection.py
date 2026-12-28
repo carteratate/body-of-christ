@@ -1,9 +1,6 @@
 """Build and check one TheoCorpus collection without writing anything (a dry run).
 
-Publishing goes through `publish.py` (2.2w): stage, report, apply. This command no
-longer writes, and its old `--target`, `--wipe-reader`, `--confirm-reader-wipe` and
-`--reset-search-index` flags are gone, since each wrote to or deleted from the live
-stores.
+Publishing goes through `publish.py` (2.2w): stage, report, apply.
 """
 from __future__ import annotations
 
@@ -79,8 +76,8 @@ def main(
 
 
 def _catechism_report() -> int:
-    """The US-edition alignment and live identity report (#279, B4). Exit 1 when it
-    finds something Carter must decide before a publish."""
+    """The US-edition alignment report (#279, B4). Exit 1 when it finds something
+    Carter must decide before a publish."""
     from checks import catechism_us
 
     out, result = catechism_us.write()

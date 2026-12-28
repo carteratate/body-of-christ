@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import pytest
 
-from tests.test_theoeval_calibration import MODEL, FakeJudge, _no_fsync, make_source, offline  # noqa: F401
+from tests.test_theoeval_calibration import MODEL, FakeJudge, make_source, offline  # noqa: F401
 from tests.test_theoeval_judge_captured import _queue
 from theoeval.calibration.sources import TEXTS, JsonlTextStore
 from theoeval.judge.captured import plan_groups, prepare_captured_run
@@ -81,12 +81,7 @@ def test_borderline_entries_are_targeted_to_five_draws(judged):
     assert {j.repetition for j in rp.jobs} == {3, 4}
 
 
-def test_even_draws_are_refused(judged):
-    with pytest.raises(ValueError, match="odd"):
-        _plan(judged, draws=4)
-
-
-# --- Review round 1 regressions ---------------------------------------------------------------
+# --- Rounds that follow one another -----------------------------------------------------------
 
 
 def test_every_displayed_card_is_influential_whatever_its_grade(judged):

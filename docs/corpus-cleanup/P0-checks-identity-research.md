@@ -362,7 +362,7 @@ Conventions used in this file:
     - `--write`: hash every file under `sources/<registered collection>/` (plus `role: vendored-unregistered` rows for unregistered files and directories) and rewrite `source_lock.json`, preserving `url` and `acquired` from existing entries and from each collection's `manifest.json` where present.
     - `--verify`: re-hash, exit 1 on any missing file, changed hash, or unlocked file; print `ok` per collection otherwise. This replaces `vendor_sources.py --verify` in the PR template.
     - `--collection <name>` limits either mode.
-  - `vendor_sources.py`: after writing a manifest, call the lock writer for that collection so a re-vendor updates the tracked lock in the same step; keep `--verify` working for compatibility.
+  - `vendor_sources.py`: after writing a manifest, call the lock writer for that collection so a re-vendor updates the tracked lock in the same step; keep `--verify` working for compatibility (removed 25 Dec 2026: `source_lock.py --verify` covers every file it did).
   - Add a tracked `datapipeline/rights_inventory.json`, one entry per work. A built work's entry is found by `document_id`, its frozen document ID from the 2.1 registry (Decision log "Rights inventory matched by document ID", 31 Oct 2026). Until then it was found by `collection` plus source path plus title plus author, which stays the entries' unique sort key, since title alone is not unique: ANF volume 1 holds both Polycarp's and Ignatius's "Epistle to the Philippians". A work built from many files (the Bible books, the Code of Canon Law) takes its directory as source path:
     ```json
     {"work": "...", "author": "...", "collection": "medieval", "source_path": "medieval/imitation-of-christ.xml",

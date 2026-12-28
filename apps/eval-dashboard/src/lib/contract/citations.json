@@ -2117,6 +2117,7 @@
    "synthetic"
   ],
   "mode": "offline",
+  "model_comparison": false,
   "notes": [
    "Practice data: the passages found, their",
    "Made-up grades: no judge read these pass",
@@ -2126,7 +2127,8 @@
   "sources": [
    "fixture"
   ],
-  "synthetic_judgments": true
+  "synthetic_judgments": true,
+  "threshold_study": false
  },
  "no_comparison": null,
  "outcome_names": {

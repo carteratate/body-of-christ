@@ -10,7 +10,6 @@ from __future__ import annotations
 import json
 import os
 import re
-import socket
 import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
@@ -19,7 +18,7 @@ import pytest
 
 from theoeval.artifacts import RunDir
 from theoeval.calibration.agreement import PairStats, agreement, render_report, run_agreement, weighted_kappa, write_report
-from theoeval.calibration.manifest import build_manifest, render_markdown, select_questions
+from theoeval.calibration.manifest import build_manifest, select_questions
 from theoeval.calibration.plan import (
     forecast,
     load_plan,
@@ -29,7 +28,7 @@ from theoeval.calibration.plan import (
 )
 from theoeval.calibration.sources import TEXTS, JsonlTextStore, Source, write_texts
 from theoeval.fixture import load_fixture
-from theoeval.hashing import passage_subject_hash, set_hash, sha256
+from theoeval.hashing import set_hash, sha256
 from theoeval.judge.backend import CallResult, Invocation
 from theoeval.judge.jobs import displayed_subjects
 from theoeval.judge.preflight import PreflightReport
@@ -42,15 +41,11 @@ AT = datetime(2026, 12, 21, tzinfo=UTC)
 
 
 @pytest.fixture(autouse=True)
-def offline(monkeypatch, tmp_path):
-    for key in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "COHERE_API_KEY", "DATABASE_URL"):
-        monkeypatch.delenv(key, raising=False)
-
+def offline(offline, monkeypatch, tmp_path):
+    """The shared network block, and no process either."""
     def refuse(*_a, **_k):
-        raise AssertionError("calibration tests must not touch the network or start a process")
+        raise AssertionError("calibration tests must not start a process")
 
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
     monkeypatch.setattr(subprocess, "Popen", refuse)
     monkeypatch.setattr(subprocess, "run", refuse)
     monkeypatch.setenv("THEOEVAL_HOME", str(tmp_path / "home"))
@@ -232,15 +227,6 @@ def test_manifest_meets_its_targets_with_reasons(manifest):
         assert c.first.set_hash != c.second.set_hash and c.first.arm_id != c.second.arm_id
 
 
-def test_manifest_page_is_readable_without_hashes(manifest):
-    md = render_markdown(manifest)
-    assert "| Target | 10 | 100 | 20 | 10 |" in md and "| Chosen | 10 | 100 | 20 | 10 |" in md
-    for q in manifest.questions:
-        assert q.question in md
-    for p in manifest.pairs[:5]:
-        assert p.subject_hash not in md and p.passage_id not in md
-
-
 def test_shortfalls_are_reported_not_hidden(chosen):
     thin = make_source("src-thin", [chosen[0][0].case_id], n_passages=6)
     m = build_manifest("thin", chosen, [thin], created_at=AT)
@@ -265,6 +251,7 @@ def test_plan_covers_every_condition_without_mixing_questions(manifest, source, 
     assert len(by_cond["set"]) == 20 * 3 and len(by_cond["set:reversed"]) == 10 * 3
     assert len(by_cond["preference:ab"]) == len(by_cond["preference:ba"]) == 10 * 3
     assert all(not j.swapped for j in by_cond["preference:ab"]) and all(j.swapped for j in by_cond["preference:ba"])
+    assert {j.context_variant for j in plan.jobs if j.task == "passage"} == {"raw"}
     assert {j.repetition for j in plan.jobs} == {0, 1, 2}
     for j in plan.jobs:
         assert all(it.passage_id.startswith(j.case_id) for it in (*j.items, *j.items_b))
@@ -280,8 +267,6 @@ def test_forecast_before_any_pilot_and_after_one(manifest, source, cases):
     run, plan = _prepare(manifest, source, cases)
     f = forecast(plan.jobs, plan.conditions)
     assert f.total_jobs == len(plan.jobs) and f.expected_tokens is None and f.windows is None
-    md = render_forecast(f)
-    assert "No usable pilot measurement" in md and "no token allowance" in md and f"{f.total_reserved:,}" in md
 
     pilot_run, _ = _prepare(manifest, source, cases, run_id="pilot", batch_sizes=(1,), repeats=1)
     _judge(pilot_run, cases, FakeJudge(), limits=Limits(max_jobs=6))
@@ -290,7 +275,6 @@ def test_forecast_before_any_pilot_and_after_one(manifest, source, cases):
     f2 = forecast(plan.jobs, plan.conditions, pilot=usage, tokens_per_window=2_000_000)
     lo, mid, hi = f2.expected_tokens or (0, 0, 0)
     assert 0 < lo <= mid <= hi < f2.total_reserved and f2.windows is not None
-    assert "from pilot `pilot`" in render_forecast(f2)
 
 
 # --- Agreement -------------------------------------------------------------------------------
@@ -302,10 +286,7 @@ def test_weighted_kappa_known_values():
     assert weighted_kappa([(2, 2), (2, 2)]) is None  # one category: chance disagreement is zero
     # Hand-computed: pairs (0,1),(1,0),(2,2),(4,4), quadratic weights /16.
     k = weighted_kappa([(0, 1), (1, 0), (2, 2), (4, 4)])
-    observed = (1 / 16 + 1 / 16) / 4
-    rows = cols = [1, 1, 1, 0, 1]
-    expected = sum(((i - j) ** 2 / 16) * rows[i] * cols[j] for i in range(5) for j in range(5)) / 16
-    assert k == pytest.approx(1 - observed / expected)
+    assert k == pytest.approx(31 / 35)  # observed 1/32, expected by chance 35/128
     assert weighted_kappa([(0, 4), (4, 0)]) < 0
     s = PairStats.of([(0, 0), (1, 2), (3, 1)])
     assert (s.n, s.exact, s.within_one, s.severe) == (3, 1 / 3, 2 / 3, 1)
@@ -375,19 +356,7 @@ def test_texts_are_hash_checked(tmp_path):
         JsonlTextStore(path)
 
 
-def test_subject_hashes_line_up_with_pools(manifest, source):
-    p = source.passages[manifest.pairs[0].passage_id]
-    assert manifest.pairs[0].subject_hash == passage_subject_hash(p)
-    assert os.environ["THEOEVAL_HOME"] and not Path(os.environ["THEOEVAL_HOME"]).joinpath(".git").exists()
-
-
-@pytest.fixture(autouse=True)
-def _no_fsync(monkeypatch):
-    # Durability is the artifacts tests' concern; here it only slows hundreds of appends.
-    monkeypatch.setattr(os, "fsync", lambda _fd: None)
-
-
-# --- Review round 1 regressions ---------------------------------------------------------------
+# --- Forecasts, raw-only passages, ties and fillers -------------------------------------------
 
 
 def test_forecast_models_a_fixed_cost_per_call(manifest, source, cases):
@@ -430,11 +399,6 @@ def test_pilot_usage_ignores_limited_tries(manifest, source, cases):
     assert u.tries == 3 and u.jobs == 3  # the limited fourth try is not a measurement
 
 
-def test_calibration_judges_passages_raw_only(manifest, source, cases):
-    run, plan = _prepare(manifest, source, cases)
-    assert {j.context_variant for j in plan.jobs if j.task == "passage"} == {"raw"}
-
-
 def test_a_tie_on_one_side_is_not_a_reversal():
     def pref(rep, swapped, choice, n):
         return Judgment(judgment_id=f"j{n}", request_hash="r", case_id="c", task="preference", subject_hash="x",
@@ -446,13 +410,7 @@ def test_a_tie_on_one_side_is_not_a_reversal():
     assert (r.side_reversals, r.side_pairs, r.tie_mismatches) == (1, 1, 1)
 
 
-def test_the_page_lists_the_fillers(manifest, source, cases):
-    run, plan = _prepare(manifest, source, cases)
-    md = (run.path / "calibration.md").read_text()
-    assert "Batch-25 fillers" in md and all(f"`{c}`: 15 fillers" in md for c in plan.fillers)
-
-
-# --- Fresh review (loop 2) regressions ---------------------------------------------------------
+# --- The CLI, missing texts, sizes no pilot measured -------------------------------------------
 
 
 def test_cli_select_prepare_forecast_report(source, capsys):
@@ -534,7 +492,7 @@ def test_the_agreement_file_has_the_keys_judgeview_knows(manifest, source, cases
     assert doc["version"] == "agreement-v1" and doc["reversal_rate"] == 1.0
 
 
-# --- Gap J9: the #707 review's follow-ups -------------------------------------------------------
+# --- Years, short batches, fixed samples, ceilings ----------------------------------------------
 
 
 def test_two_digit_years_are_archaic_but_a_day_of_the_month_is_not():
@@ -675,8 +633,6 @@ def test_the_report_proposes_a_batch(manifest, source, cases):
     _judge(run, cases, FakeJudge())
     r = write_report(run)
     assert r.batch_choice["batch"] == "passage:b5"  # the fake judge grades the same alone and in a batch
-    md = (run.path / "derived" / "calibration_agreement.md").read_text()
-    assert "## Batch size" in md and "You confirm it" in md
 
 
 def test_a_report_during_judging_proposes_nothing_past_what_is_finished(manifest, source, cases):

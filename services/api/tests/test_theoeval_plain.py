@@ -72,6 +72,10 @@ def test_every_figure_the_views_build_has_a_definition():
 
     from theoeval.readapi import DEFINITIONS
 
-    src = (Path(__file__).resolve().parents[1] / "theoeval" / "views.py").read_text("utf-8")
+    theoeval = Path(__file__).resolve().parents[1] / "theoeval"
+    src = (theoeval / "views.py").read_text("utf-8")
     keys = set(re.findall(r'fig\(\s*[^,()]*(?:\([^()]*\))?[^,()]*,\s*"([^"]+)"', src))
+    citation_keys = set(re.findall(r'"(cite_[a-z_]+)"', (theoeval / "citation_view.py").read_text("utf-8")))
+    assert citation_keys
+    keys |= citation_keys
     assert keys and not keys - set(DEFINITIONS), sorted(keys - set(DEFINITIONS))

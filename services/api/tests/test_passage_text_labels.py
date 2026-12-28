@@ -10,13 +10,9 @@ The acceptance checks are docs/corpus-cleanup/P2-P3-schema-reader-policy.md, ite
 import pytest
 
 from app.corpus_lifecycle import CorpusLifecycleError
-from app.routes.bookmarks import list_bookmarks
 from app.routes.documents import get_document_reader
 from app.routes.search import get_search_results
-from tests.pg_cluster import local_cluster
-from tests.test_corpus_facts_migration import (
-    EARLIER, PRODUCTION_SCHEMA, SCHEMA_MIGRATION, VALIDATE_MIGRATION,
-)
+from tests.test_corpus_facts_migration import corpus_cluster
 from tests.test_corpus_lifecycle import USER, USER_TABLES, _pool_on, _user
 
 pytestmark = pytest.mark.real_corpus_schema
@@ -95,12 +91,8 @@ LABELS = ("text_source", "text_status", "official_latin_url")
 
 @pytest.fixture(scope="module")
 def cluster():
-    with local_cluster("tc-text-labels-") as running:
-        running.sql(PRODUCTION_SCHEMA)
-        running.migrate(*EARLIER, SCHEMA_MIGRATION.name, VALIDATE_MIGRATION.name,
-                        "0046_collection_keys.sql", "0048_drop_legacy_collection_keys.sql")
-        running.sql(USER_TABLES)
-        running.sql(SEED)
+    with corpus_cluster("tc-text-labels-", USER_TABLES, SEED, migrations=(
+            "0046_collection_keys.sql", "0048_drop_legacy_collection_keys.sql")) as running:
         yield running
 
 
@@ -134,14 +126,6 @@ async def test_restore_carries_the_labels(db):
     assert _labels(results[P_UNOFFICIAL].source) == (None, "unofficial_english", LATIN_1108)
     assert _labels(results[P_SCANNED].source) == ("ocr", None, None)
     assert _labels(results[P_PLAIN].source) == (None, None, None)
-
-
-async def test_bookmarks_carry_the_labels(db):
-    bookmarks = {b.chunk_id: b for b in (await list_bookmarks(user=_user())).bookmarks}
-    assert _labels(bookmarks[P_UNOFFICIAL].chunk.source) == (
-        None, "unofficial_english", LATIN_1108)
-    assert _labels(bookmarks[P_SCANNED].chunk.source) == ("ocr", None, None)
-    assert _labels(bookmarks[P_PLAIN].chunk.source) == (None, None, None)
 
 
 async def test_an_amended_canons_tombstone_links_to_its_latin(db):

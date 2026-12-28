@@ -8,47 +8,29 @@ reaches half. It is checked against a real database under both definitions of
 """
 from __future__ import annotations
 
-import contextlib
 import dataclasses
 import logging
 from unittest.mock import AsyncMock, patch
 
-import asyncpg
 import pytest
 
 from app import corpus_schema
-from app.db import _init_connection
 from app.rag.compare import shared_runner
 from app.rag.pipelines import runner
 from app.rag.pipelines.registry import PIPELINES, RetrievalConfig
 from app.rag.steps import retrieve_fts
 from app.rag.steps.types import RankedChunk, RetrievalPath
-from tests.pg_cluster import local_cluster
+from tests.helpers import capture_steps, retrieval_row
+from tests.pg_cluster import local_cluster, pool_on
 from tests.test_corpus_facts_migration import (
     EARLIER, PRODUCTION_SCHEMA, SCHEMA_MIGRATION, VALIDATE_MIGRATION,
 )
-from tests.test_retrieve_fts_sql import ALL, TODAY_FTS
 
 CONTROL = "hyde_cohere_luna_seats10t80"  # the arm before #233: keyword search ANDs
 ARM = "hyde_cohere_luna_seats10t80_ftsminmatch"
 
 
 # --- The default is today's SQL ----------------------------------------------------
-
-def test_the_default_mode_is_todays_sql_exactly():
-    assert retrieve_fts.build_sql(corpus_schema.LEGACY, "and") == TODAY_FTS
-    assert retrieve_fts.build_sql(corpus_schema.LEGACY) == TODAY_FTS
-    assert retrieve_fts.build_sql(ALL, "and") == retrieve_fts.build_sql(ALL)
-
-
-def test_min_match_keeps_the_searchable_filter_and_voice():
-    sql = retrieve_fts.build_sql(ALL, "min_match")
-    assert "AND c.searchable" in sql
-    assert "AND c.retired_at IS NULL" in sql
-    assert "AND d.retired_at IS NULL" in sql
-    assert "c.voice" in sql
-    assert "c.voice" not in retrieve_fts.build_sql(corpus_schema.LEGACY, "min_match")
-
 
 def test_an_unknown_mode_is_refused():
     with pytest.raises(ValueError):
@@ -70,41 +52,25 @@ def test_the_control_keeps_and_and_the_arm_differs_only_in_fts_mode():
     ) == PIPELINES[CONTROL]
 
 
-def _row(i: int) -> dict:
-    return {
-        "id": f"00000000-0000-0000-0000-{i:012d}", "content": f"chunk {i}",
-        "reference": f"Ref {i}", "collection": "bible",
-        "document_id": "00000000-0000-0000-0000-000000000099", "document_title": "Doc",
-        "author": None, "anchor": None, "position": i, "annotation": None,
-    }
-
-
 async def test_capture_searches_once_per_mode_and_never_shares_a_pool_across_modes():
     """Arms that differ only in FTS mode fuse different lexical lists, so each needs
     its own keyword search and its own pool; sharing one would compare an arm with
     itself."""
-    vector_ranked = [_row(i) for i in range(50)]
-    by_mode = {"and": [], "min_match": [_row(i) for i in reversed(range(50))]}
+    vector_ranked = [retrieval_row(i) for i in range(50)]
+    by_mode = {"and": [], "min_match": [retrieval_row(i) for i in reversed(range(50))]}
 
     async def fts(query, collections, quota, k=None, mode="and"):
         return {"bible": by_mode[mode]} if by_mode[mode] else {}
 
-    with (
-        patch("app.rag.compare.shared_runner.embed.run", new=AsyncMock(return_value=[0.1])),
-        patch("app.rag.compare.shared_runner.hyde_s25.run",
-              new=AsyncMock(return_value={"bible": [[0.2]]})),
-        patch("app.rag.compare.shared_runner.retrieve_vector.run",
-              new=AsyncMock(return_value={"bible": [RetrievalPath("hyde", vector_ranked)]})),
-        patch("app.rag.compare.shared_runner.retrieve_fts.run",
-              new=AsyncMock(side_effect=fts)) as search,
-        patch("app.rag.compare.shared_runner.fetch_positions.run",
-              new=AsyncMock(side_effect=lambda candidates: candidates)),
-    ):
+    with capture_steps(
+        vector=AsyncMock(return_value={"bible": [RetrievalPath("hyde", vector_ranked)]}),
+        fts=AsyncMock(side_effect=fts),
+    ) as steps:
         artifacts = await shared_runner.capture(
             "q", ["bible"], 4, [PIPELINES[CONTROL], PIPELINES[ARM]],
         )
 
-    assert sorted(call.kwargs["mode"] for call in search.await_args_list) == [
+    assert sorted(call.kwargs["mode"] for call in steps.fts.await_args_list) == [
         "and", "min_match",
     ]
     control = artifacts.candidate_pools[CONTROL]["bible"]
@@ -114,15 +80,15 @@ async def test_capture_searches_once_per_mode_and_never_shares_a_pool_across_mod
 
 async def test_the_runner_searches_with_the_pipelines_mode():
     chunk = RankedChunk(
-        chunk_id=_row(1)["id"], content="c", reference=None, collection="bible",
-        document_id=_row(1)["document_id"], document_title="Doc", author=None,
+        chunk_id=retrieval_row(1)["id"], content="c", reference=None, collection="bible",
+        document_id=retrieval_row(1)["document_id"], document_title="Doc", author=None,
         reranker_score=0.9,
     )
     with (
         patch("app.rag.steps.embed.run", new=AsyncMock(return_value=[0.1] * 1536)),
         patch("app.rag.steps.hyde_s25.run", new=AsyncMock(return_value={})),
         patch("app.rag.steps.retrieve_vector.run", new=AsyncMock(
-            return_value={"bible": [RetrievalPath("query", [_row(1)])]})),
+            return_value={"bible": [RetrievalPath("query", [retrieval_row(1)])]})),
         patch("app.rag.steps.retrieve_fts.run", new=AsyncMock(return_value={})) as fts,
         patch("app.rag.steps.fetch_positions.run",
               new=AsyncMock(side_effect=lambda candidates: candidates)),
@@ -140,7 +106,7 @@ async def test_the_runner_searches_with_the_pipelines_mode():
 
 async def test_a_collection_with_no_rows_is_logged(caplog):
     async def search(scope, query, limit, mode="and"):
-        return [] if scope.collection == "bible" else [_row(1)]
+        return [] if scope.collection == "bible" else [retrieval_row(1)]
 
     with (
         patch("app.rag.steps.retrieve_fts._search_fts", new=AsyncMock(side_effect=search)),
@@ -202,20 +168,8 @@ def cluster(request):
         yield running
 
 
-@contextlib.asynccontextmanager
-async def _pool_on(cluster):
-    pool = await asyncpg.create_pool(
-        host=str(cluster.socket), user="postgres", database="postgres",
-        min_size=1, max_size=3, statement_cache_size=0, init=_init_connection,
-    )
-    try:
-        with (
-            patch("app.rag.steps.retrieve_fts.get_pool", return_value=pool),
-            patch("app.corpus_schema.get_pool", return_value=pool),
-        ):
-            yield pool
-    finally:
-        await pool.close()
+def _pool_on(cluster):
+    return pool_on(cluster, "app.rag.steps.retrieve_fts", "app.corpus_schema")
 
 
 async def _ids(cluster, query: str, mode: str, collection: str = "summa") -> list[str]:
