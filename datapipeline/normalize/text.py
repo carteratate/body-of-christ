@@ -48,6 +48,9 @@ def normalize_ellipses(text: str) -> str:
 def repair_sentence_joins(text: str) -> str:
     """Put back the space the source lost between two sentences, or before a section sign.
     Only adds whitespace, and leaves tokens holding a URL or an email address alone."""
+    if not _ADDRESS.search(text):   # no match spans whitespace, so tokens need no splitting
+        return _SECTION_JOIN.sub(r"\1 ", _SENTENCE_JOIN.sub(r"\1 ", text))
+
     def token(m: re.Match) -> str:
         tok = m.group(0)
         if _ADDRESS.search(tok):
@@ -58,7 +61,8 @@ def repair_sentence_joins(text: str) -> str:
 
 def fold_ligatures(text: str) -> str:
     """æ, œ, Æ and Œ spelled out as ae, oe, Ae and Oe, which keyword search can match."""
-    return text.translate(_LIGATURES)
+    # Most texts hold none, and `translate` is slow on text that is not plain ASCII.
+    return text.translate(_LIGATURES) if any(c in text for c in "æœÆŒ") else text
 
 
 @lru_cache(maxsize=1)
@@ -69,6 +73,8 @@ def broken_words() -> tuple[dict[str, str], re.Pattern | None]:
         fixes = {e["broken"]: e["corrected"] for e in json.load(f)}
     if not fixes:
         return fixes, None
+    if odd := [form for form in fixes if "- " not in form]:
+        raise ValueError(f"not broken at a hyphen and a space: {odd}")
     forms = sorted(fixes, key=len, reverse=True)
     pattern = re.compile(r"(?<![A-Za-z])(?:" + "|".join(map(re.escape, forms)) + r")(?![A-Za-z])")
     return fixes, pattern
@@ -79,7 +85,7 @@ def rejoin_broken_words(text: str) -> str:
     the reviewed list only. No pattern rule: a hyphen and a space before a lowercase word
     is as often a lost dash ("action- it") as a broken word."""
     fixes, pattern = broken_words()
-    if pattern is None:
+    if pattern is None or "- " not in text:   # every reviewed form holds one
         return text
     return pattern.sub(lambda m: fixes[m.group(0)], text)
 
