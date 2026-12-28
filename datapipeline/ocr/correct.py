@@ -24,7 +24,7 @@ import math
 import os
 import re
 import uuid
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -222,16 +222,12 @@ def judge(passage: OcrPassage, reply: ModelReply) -> None:
         c.status, c.reason = "accepted", None
 
 
-@dataclass
-class RunResult:
-    run: dict
-    stopped_at_ceiling: bool
-
-
 def run_correction(workdir: WorkDir, corrector: Corrector, ceiling_usd: float,
-                   redo: bool = False) -> RunResult:
+                   redo: bool = False) -> dict:
     """Correct every pending passage (every passage with `redo`), stopping before any
-    call that could take the work's spend past `ceiling_usd`."""
+    call that could take the work's spend past `ceiling_usd`. A redo whose answer cannot be
+    used leaves an accepted correction in place, listed in the run's `kept`. Returns the
+    run's record."""
     passages = workdir.passages()
     if not passages:
         raise RuntimeError(f"{workdir.config.work}: no passages; run the clean-up first")
@@ -248,9 +244,9 @@ def run_correction(workdir: WorkDir, corrector: Corrector, ceiling_usd: float,
         "spent_before_usd": round(spent_before, 6),
         "calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0,
         "stopped": None,
+        "kept": [],
     }
     runs.append(run)
-    stopped = False
     for passage in passages:
         if passage.correction.status != "pending" and not redo:
             continue
@@ -259,10 +255,7 @@ def run_correction(workdir: WorkDir, corrector: Corrector, ceiling_usd: float,
             run["stopped"] = (f"ceiling: passage {passage.id} could cost up to ${worst:.4f}, "
                               f"with ${spent_before + run['cost_usd']:.4f} of "
                               f"${ceiling_usd:.2f} spent")
-            stopped = True
             break
-        passage.correction.status = "pending"
-        passage.corrected = None
         try:
             reply = corrector.correct(passage.cleaned)
         except Exception as exc:  # recorded, then the run stops
@@ -271,16 +264,23 @@ def run_correction(workdir: WorkDir, corrector: Corrector, ceiling_usd: float,
             run["stopped"] = (f"error on passage {passage.id}: {type(exc).__name__}: {exc}; "
                               f"its worst case, ${worst:.4f}, is counted as spent")
             break
+        # Only now: a call that fails keeps the correction already paid for.
+        before = (passage.corrected, replace(passage.correction))
+        passage.corrected = None
         run["calls"] += 1
         run["input_tokens"] += reply.input_tokens
         run["output_tokens"] += reply.output_tokens
         run["cost_usd"] = round(run["cost_usd"] + reply.cost_usd, 6)
         judge(passage, reply)
         passage.correction.run = run["run"]
+        new = passage.correction
+        if before[1].status == "accepted" and new.status not in ("accepted", "unchanged"):
+            run["kept"].append(f"{passage.id}: the redo was {new.status} ({new.reason})")
+            passage.corrected, passage.correction = before
         # Saved after every call, so a stopped run loses nothing it paid for.
         workdir.save_passages(passages)
         workdir.save_runs(runs)
     run["finished"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     workdir.save_passages(passages)
     workdir.save_runs(runs)
-    return RunResult(run, stopped)
+    return run

@@ -26,7 +26,6 @@ from __future__ import annotations
 import random
 import re
 from collections.abc import Sequence
-from dataclasses import dataclass
 from datetime import datetime
 from typing import ClassVar
 
@@ -38,7 +37,6 @@ from theoeval.judge.jobs import displayed_subjects
 from theoeval.hashing import set_hash
 from theoeval.records import Case, Passage, Record
 
-TARGETS = {"questions": 10, "pairs": 100, "sets": 20, "comparisons": 10}
 STRATA = ("late", "archaic", "rejected_voice", "duplicate_translation", "independent_testimony", "displayed", "cut")
 
 
@@ -209,7 +207,7 @@ def choose_pairs(case_id: str, source: Source, *, n: int, rng: random.Random) ->
                 chosen[s.passage.passage_id] = (s, st)
     return [
         CalPair(case_id=case_id, source_run=source.run_id, passage_id=s.passage.passage_id,
-                subject_hash=passage_subject_hash(s.passage.model_copy(update={"context_sha256": None})),
+                subject_hash=passage_subject_hash(s.passage),
                 strata=st, label=_label(s.passage))
         for s, st in chosen.values()
     ]
@@ -240,16 +238,14 @@ def _set_refs(case: Case, sources: Sequence[Source]) -> list[SetRef]:
     return out
 
 
-@dataclass(frozen=True)
-class Counts:
-    pairs_per_question: int = 10
-    sets_per_question: int = 2
-    comparisons_per_question: int = 1
+PAIRS_PER_QUESTION = 10
+SETS_PER_QUESTION = 2
+COMPARISONS_PER_QUESTION = 1
 
 
 def build_manifest(
     name: str, questions: Sequence[tuple[Case, str]], sources: Sequence[Source], *,
-    created_at: datetime, seed: int = 0, counts: Counts = Counts(),
+    created_at: datetime, seed: int = 0,
 ) -> CalibrationManifest:
     rng = random.Random(seed)
     pairs: list[CalPair] = []
@@ -261,25 +257,25 @@ def build_manifest(
         if not holders:
             shortfalls.append(f"{case.case_id}: no source run holds it")
             continue
-        got = choose_pairs(case.case_id, holders[0], n=counts.pairs_per_question, rng=rng)
+        got = choose_pairs(case.case_id, holders[0], n=PAIRS_PER_QUESTION, rng=rng)
         textless = sum(not holders[0].has_text(s.passage) for s in holders[0].sightings(case.case_id).values())
         if textless:
             shortfalls.append(f"{case.case_id}: {textless} passages have no stored text and were not considered")
-        if len(got) < counts.pairs_per_question:
-            shortfalls.append(f"{case.case_id}: {len(got)} of {counts.pairs_per_question} pairs")
+        if len(got) < PAIRS_PER_QUESTION:
+            shortfalls.append(f"{case.case_id}: {len(got)} of {PAIRS_PER_QUESTION} pairs")
         pairs += got
         refs = _set_refs(case, sources)
         probe_given = False
-        for r in refs[: counts.sets_per_question]:
+        for r in refs[: SETS_PER_QUESTION]:
             # Reversing a one-card set changes nothing: probe the first set with two or more.
             probe = not probe_given and r.n_cards >= 2
             probe_given |= probe
             sets.append(CalSet(case_id=case.case_id, set=r, reversed_probe=probe))
-        if refs[: counts.sets_per_question] and not probe_given:
+        if refs[: SETS_PER_QUESTION] and not probe_given:
             shortfalls.append(f"{case.case_id}: no set of two or more cards to judge reversed")
-        if len(refs) < counts.sets_per_question:
-            shortfalls.append(f"{case.case_id}: {len(refs)} of {counts.sets_per_question} distinct sets")
-        for k in range(counts.comparisons_per_question):
+        if len(refs) < SETS_PER_QUESTION:
+            shortfalls.append(f"{case.case_id}: {len(refs)} of {SETS_PER_QUESTION} distinct sets")
+        for k in range(COMPARISONS_PER_QUESTION):
             if len(refs) >= 2 + k:
                 comps.append(CalComparison(case_id=case.case_id, first=refs[0], second=refs[1 + k]))
                 if refs[0].arm_id == refs[1 + k].arm_id:
@@ -291,9 +287,9 @@ def build_manifest(
         questions=tuple(CalQuestion(case_id=c.case_id, question=c.question, category=c.category, why=w)
                         for c, w in questions),
         pairs=tuple(pairs), sets=tuple(sets), comparisons=tuple(comps),
-        targets={"questions": len(questions), "pairs": len(questions) * counts.pairs_per_question,
-                 "sets": len(questions) * counts.sets_per_question,
-                 "comparisons": len(questions) * counts.comparisons_per_question},
+        targets={"questions": len(questions), "pairs": len(questions) * PAIRS_PER_QUESTION,
+                 "sets": len(questions) * SETS_PER_QUESTION,
+                 "comparisons": len(questions) * COMPARISONS_PER_QUESTION},
         shortfalls=tuple(shortfalls),
     )
 

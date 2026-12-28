@@ -10,7 +10,6 @@ interpreted.
 """
 from __future__ import annotations
 
-import inspect
 from typing import Any, Protocol
 
 
@@ -19,17 +18,22 @@ class ScoreResult:
 
     __slots__ = (
         "text", "input_tokens", "output_tokens", "completion_error",
-        "completion_reason",
+        "completion_reason", "cached_tokens", "cache_write_tokens",
     )
 
     def __init__(
         self, text: str, input_tokens: int, output_tokens: int,
         completion_error: str | None = None,
         completion_reason: str | None = None,
+        cached_tokens: int = 0,
+        cache_write_tokens: int = 0,
     ) -> None:
         self.text = text
         self.input_tokens = input_tokens
         self.output_tokens = output_tokens
+        # Parts of `input_tokens` billed at their own rates (cost_tracker).
+        self.cached_tokens = cached_tokens
+        self.cache_write_tokens = cache_write_tokens
         # Providers return billed incomplete/refusal responses so the caller can
         # record usage before rejecting them transactionally.
         self.completion_error = completion_error
@@ -69,13 +73,6 @@ async def call_provider(
     max_tokens: int,
     output_schema: dict[str, Any],
 ) -> ScoreResult:
-    """Call new providers with a schema while retaining legacy stub compatibility.
-
-    Pre-structured-output evaluation harnesses implemented the three-argument
-    ``score`` method. Signature inspection avoids misclassifying a TypeError raised
-    *inside* a provider as an old interface and provides a clean migration bridge.
-    """
-    parameters = inspect.signature(provider.score).parameters
-    if "output_schema" in parameters or len(parameters) >= 4:
-        return await provider.score(system, user, max_tokens, output_schema)
-    return await provider.score(system, user, max_tokens)  # type: ignore[call-arg]
+    """The listwise reranker's one model call. Tests and theoeval's fake ports patch it by
+    name."""
+    return await provider.score(system, user, max_tokens, output_schema)

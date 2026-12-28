@@ -19,21 +19,6 @@ from app.rag.steps import degradation, hyde_luna
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
-# Default prompt (non-Bible, unknown collection)
-# ---------------------------------------------------------------------------
-
-_HYDE_SYSTEM_DEFAULT = (
-    "Write one hypothetical passage of about 100-150 words in the manner of a Catholic "
-    "theological source that directly addresses the question's central subject. Choose one "
-    "source form and develop its most relevant claim or concern; focus on an objection, "
-    "exception, or qualification when the user asks for one. For a broad question, connect "
-    "its main concepts within one coherent passage. Keep names and terms that matter when "
-    "they fit the chosen form. Do not mix Scripture, catechism, and papal styles or invent "
-    "titles, numbers, or exact quotations. Return only the passage, without a citation label "
-    "or heading."
-)
-
-# ---------------------------------------------------------------------------
 # Bible passage generation prompts
 # ---------------------------------------------------------------------------
 
@@ -301,10 +286,7 @@ def papal_hyde_kinds(excluded_genres: frozenset[str] = frozenset()) -> list[str]
 
 
 _BIBLE_SELECTED_GENRE_COUNT = 4
-_BIBLE_VALID_GENRES = {
-    "free", "psalms", "ot-wisdom", "ot-prophets", "ot-stories",
-    "nt-stories", "nt-epistles", "nt-teachings",
-}
+_BIBLE_VALID_GENRES = {"free", *_GENRE_HYDE_PROMPTS}
 _BIBLE_DEFAULT_GENRES = ["free", "nt-epistles", "psalms", "nt-teachings"]
 
 _BIBLE_GENRE_SELECT_CONTEXT = (
@@ -377,13 +359,19 @@ _COLLECTION_MAX_TOKENS: dict[str, int] = {
 # ---------------------------------------------------------------------------
 
 
+def _record_incomplete(cost_tracker: CostTracker | None, step: str, exc: Exception) -> None:
+    """The cost of an answer that was billed but could not be used."""
+    if cost_tracker is not None and isinstance(exc, hyde_luna.IncompleteAnswer):
+        cost_tracker.record(step, exc.model, input_tokens=exc.input_tokens,
+                            output_tokens=exc.output_tokens)
+
+
 async def _generate_single(
     client: anthropic.AsyncAnthropic,
     system: str,
     query: str,
     max_tokens: int,
     cost_tracker: CostTracker | None = None,
-    cost_step: str = "hyde",
     scope: str | None = None,
     passage_provider: HyDEProvider | None = None,
     passage_model: str | None = None,
@@ -412,12 +400,13 @@ async def _generate_single(
             model = settings.hyde_model
         if cost_tracker is not None:
             cost_tracker.record(
-                cost_step, model,
+                "hyde", model,
                 input_tokens=input_tokens,
                 output_tokens=output_tokens,
             )
         return passage
     except Exception as exc:
+        _record_incomplete(cost_tracker, "hyde", exc)
         logger.warning("HyDE passage generation failed: %s", exc)
         degradation.record(
             "hyde", type(exc).__name__, "passage_omitted",
@@ -447,13 +436,12 @@ def _parse_bible_genres(raw: str) -> list[str]:
 async def choose_bible_hyde_genres(
     query: str,
     client: anthropic.AsyncAnthropic,
-    k: int = _BIBLE_SELECTED_GENRE_COUNT,
     cost_tracker: CostTracker | None = None,
     genre_model: str | None = None,
 ) -> list[str]:
-    """Pre-select k bible genres before any HyDE generation (S2.5).
+    """Pre-select four Bible genres before any HyDE generation (S2.5).
 
-    One schema-constrained Luna call normally decides which k genre passages
+    One schema-constrained Luna call normally decides which genre passages
     to generate. The configured Haiku path remains available for rollback.
     """
     try:
@@ -479,29 +467,30 @@ async def choose_bible_hyde_genres(
                 input_tokens=input_tokens, output_tokens=output_tokens,
             )
         selected = _parse_bible_genres(raw)
-        if len(selected) == k:
+        if len(selected) == _BIBLE_SELECTED_GENRE_COUNT:
             return selected
         logger.warning(
             "choose_bible_hyde_genres: expected %d valid genres, got %d; using defaults",
-            k, len(selected),
+            _BIBLE_SELECTED_GENRE_COUNT, len(selected),
         )
         degradation.record(
             "hyde_genre_select", "invalid_response", "defaults_used",
             scope="bible", details={"valid_genre_count": len(selected)},
         )
     except Exception as exc:
+        _record_incomplete(cost_tracker, "hyde_genre_select", exc)
         logger.warning("choose_bible_hyde_genres: failed (%s); using defaults", exc)
         degradation.record(
             "hyde_genre_select", type(exc).__name__, "defaults_used",
             scope="bible",
         )
 
-    return _BIBLE_DEFAULT_GENRES[:k]
+    return list(_BIBLE_DEFAULT_GENRES)
 
 
 async def generate_hyde_passages(
     query: str,
-    collection: str | None,
+    collection: str,
     client: anthropic.AsyncAnthropic,
     semaphore: asyncio.Semaphore,
     selected_genres: list[str] | None = None,
@@ -512,14 +501,14 @@ async def generate_hyde_passages(
 ) -> list[str]:
     """Return hypothetical passages for the given collection, tracking LLM cost.
     `excluded_genres` is the papal genre filter, which decides the papal kinds."""
-    max_tokens = _COLLECTION_MAX_TOKENS.get(collection or "", _DEFAULT_MAX_TOKENS)
+    max_tokens = _COLLECTION_MAX_TOKENS.get(collection, _DEFAULT_MAX_TOKENS)
     provider = passage_provider or settings.hyde_passage_provider
 
     async def _guarded(system: str, tokens: int = max_tokens) -> str | None:
         async def _generate() -> str | None:
             return await _generate_single(
                 client, system, query, tokens,
-                cost_tracker=cost_tracker, cost_step="hyde", scope=collection,
+                cost_tracker=cost_tracker, scope=collection,
                 passage_provider=provider, passage_model=passage_model,
             )
 
@@ -546,8 +535,7 @@ async def generate_hyde_passages(
         ])
         return [r for r in results if r is not None]
 
-    system = _COLLECTION_HYDE_PROMPTS.get(collection or "", _HYDE_SYSTEM_DEFAULT)
-    result = await _guarded(system)
+    result = await _guarded(_COLLECTION_HYDE_PROMPTS[collection])
     return [result] if result is not None else []
 
 

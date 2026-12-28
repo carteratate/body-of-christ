@@ -215,6 +215,193 @@
           }
         }
       }
+    },
+    {
+      "id": "narrow-30",
+      "mode": "narrow",
+      "description": "Experiment 011, part 2: one narrow search for each fresh-30 question, 15 over one collection and 15 over three. Paired by seed before any result (theoeval/two_calls/confirm.py, narrow_pairs); some matches are poor on purpose.",
+      "cases": {
+        "legacy-015": {
+          "collections": [
+            "church-law"
+          ]
+        },
+        "legacy-025": {
+          "collections": [
+            "roman-curia"
+          ]
+        },
+        "legacy-028": {
+          "collections": [
+            "catechism"
+          ]
+        },
+        "legacy-029": {
+          "collections": [
+            "councils"
+          ]
+        },
+        "legacy-032": {
+          "collections": [
+            "papal",
+            "theologians",
+            "roman-curia"
+          ]
+        },
+        "legacy-033": {
+          "collections": [
+            "church-fathers"
+          ]
+        },
+        "legacy-035": {
+          "collections": [
+            "church-fathers"
+          ]
+        },
+        "legacy-036": {
+          "collections": [
+            "catechism",
+            "papal",
+            "roman-curia"
+          ]
+        },
+        "legacy-037": {
+          "collections": [
+            "catechism"
+          ]
+        },
+        "legacy-039": {
+          "collections": [
+            "bible",
+            "church-fathers",
+            "church-law"
+          ]
+        },
+        "legacy-041": {
+          "collections": [
+            "catechism",
+            "summa",
+            "councils"
+          ]
+        },
+        "legacy-044": {
+          "collections": [
+            "bible"
+          ]
+        },
+        "legacy-046": {
+          "collections": [
+            "catechism",
+            "councils",
+            "roman-curia"
+          ]
+        },
+        "legacy-051": {
+          "collections": [
+            "theologians"
+          ]
+        },
+        "legacy-054": {
+          "collections": [
+            "summa",
+            "papal",
+            "church-fathers"
+          ]
+        },
+        "legacy-055": {
+          "collections": [
+            "papal"
+          ]
+        },
+        "legacy-064": {
+          "collections": [
+            "catechism",
+            "church-fathers",
+            "church-law"
+          ]
+        },
+        "legacy-065": {
+          "collections": [
+            "summa"
+          ]
+        },
+        "legacy-066": {
+          "collections": [
+            "bible",
+            "papal",
+            "church-fathers"
+          ]
+        },
+        "legacy-069": {
+          "collections": [
+            "summa",
+            "papal",
+            "councils"
+          ]
+        },
+        "legacy-070": {
+          "collections": [
+            "summa"
+          ]
+        },
+        "legacy-071": {
+          "collections": [
+            "bible",
+            "church-law",
+            "roman-curia"
+          ]
+        },
+        "legacy-072": {
+          "collections": [
+            "councils",
+            "theologians",
+            "church-law"
+          ]
+        },
+        "legacy-074": {
+          "collections": [
+            "catechism",
+            "theologians",
+            "church-law"
+          ]
+        },
+        "legacy-076": {
+          "collections": [
+            "summa",
+            "councils",
+            "theologians"
+          ]
+        },
+        "new-004": {
+          "collections": [
+            "bible",
+            "summa",
+            "church-fathers"
+          ]
+        },
+        "new-006": {
+          "collections": [
+            "bible",
+            "theologians",
+            "roman-curia"
+          ]
+        },
+        "new-010": {
+          "collections": [
+            "papal"
+          ]
+        },
+        "new-016": {
+          "collections": [
+            "theologians"
+          ]
+        },
+        "new-018": {
+          "collections": [
+            "bible"
+          ]
+        }
+      }
     }
   ]
 }

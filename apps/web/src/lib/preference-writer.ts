@@ -11,9 +11,8 @@ interface PreferenceWriterOptions {
 export interface PreferenceWriter {
   save: (preferences: SearchPreferenceDraft) => void;
   whenIdle: () => Promise<void>;
+  /** For good: drops what is queued, sends no retry and reports nothing more. */
   dispose: () => void;
-  resume: () => void;
-  setWrite: (write: PreferenceWriterOptions["write"]) => void;
 }
 
 
@@ -30,7 +29,7 @@ export function createPreferenceWriter(options: PreferenceWriterOptions): Prefer
       let attempts = 0;
       let saved: Preferences | null = null;
 
-      while (attempts < 2) {
+      while (!disposed && attempts < 2) {
         attempts += 1;
         try {
           saved = await options.write(pending.value);
@@ -71,12 +70,6 @@ export function createPreferenceWriter(options: PreferenceWriterOptions): Prefer
     dispose() {
       disposed = true;
       queue = [];
-    },
-    resume() {
-      disposed = false;
-    },
-    setWrite(write) {
-      options.write = write;
     },
   };
 }

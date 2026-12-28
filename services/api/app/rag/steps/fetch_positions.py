@@ -12,6 +12,8 @@ from app.rag.steps.types import ChunkCandidate
 
 logger = logging.getLogger(__name__)
 
+_BACKFILLED = ("annotation", "chapter_key", "unit_label", "voice")
+
 _LEGACY_SQL = (
     "SELECT id::text, position, annotation, chapter_key, unit_label "
     "FROM chunks WHERE id = ANY($1::uuid[])"
@@ -89,13 +91,7 @@ async def run(
                 lambda schema: conn.fetch(build_sql(schema), missing_ids), conn,
             )
             t_queried = time.perf_counter()
-        pos_map = {r["id"]: r["position"] for r in rows}
-        # .get() so a caller mocking this pool need not model every selected
-        # column; test_fetch_positions_populates_annotation covers the real path.
-        ann_map = {r["id"]: r.get("annotation") for r in rows}
-        chapter_map = {r["id"]: r.get("chapter_key") for r in rows}
-        unit_map = {r["id"]: r.get("unit_label") for r in rows}
-        voice_map = {r["id"]: r.get("voice") for r in rows}
+        rows_by_id = {r["id"]: r for r in rows}
         hidden_ids = {r["id"] for r in rows if r.get("hidden")}
         logger.info(
             "fetch_positions: ids=%d acquire=%.3fs query=%.3fs total=%.3fs",
@@ -119,7 +115,7 @@ async def run(
         return candidates
 
     # Any looked-up id NOT returned by the query has no chunks row → orphan.
-    present_ids = set(pos_map)
+    present_ids = set(rows_by_id)
     trace = stage_trace.current()
     filtered: dict[str, list[ChunkCandidate]] = {}
     dropped = 0
@@ -140,23 +136,15 @@ async def run(
                     if trace is not None:
                         trace.note_reason("eligibility", c.chunk_id, "not_searchable")
                     continue
-                c.position = pos_map[c.chunk_id]
-                # Qdrant payloads carry no annotation; FTS rows already have one
-                # (retrieve_fts selects it), which is why this mirrors the
-                # position filter rather than looking up every candidate.
-                if c.annotation is None:
-                    c.annotation = ann_map.get(c.chunk_id)
-                if c.chapter_key is None:
-                    c.chapter_key = chapter_map.get(c.chunk_id)
-                # Same conditional-fill shape as annotation/chapter_key: a payload
-                # that already carries the label (post-reconcile) is left alone, so
-                # this backfill shrinks to nothing as the reconcile rolls out.
-                if c.unit_label is None:
-                    c.unit_label = unit_map.get(c.chunk_id)
-                # Same again for voice (2.4d): a point written before 2.2w set the
-                # field reaches the rerankers with Postgres's value.
-                if c.voice is None:
-                    c.voice = voice_map.get(c.chunk_id)
+                row = rows_by_id[c.chunk_id]
+                c.position = row["position"]
+                # A value the candidate already carries is never overwritten: a Qdrant
+                # payload has no annotation and may lack the others, and this fills them
+                # before the rerankers and the per-source cap read them. .get() because
+                # _LEGACY_SQL selects no voice.
+                for name in _BACKFILLED:
+                    if getattr(c, name) is None:
+                        setattr(c, name, row.get(name))
             kept.append(c)
         filtered[col] = kept
 

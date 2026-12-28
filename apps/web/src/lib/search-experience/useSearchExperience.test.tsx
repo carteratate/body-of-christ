@@ -32,7 +32,6 @@ describe("useSearchExperience", () => {
         query: "grace",
         collections: ["bible"],
         translation: "CPDV",
-        quota: 3,
       },
     }));
     expect(result.current.status).toBe("active-search");

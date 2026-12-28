@@ -24,7 +24,7 @@ if DATAPIPELINE not in sys.path:
 
 import registry  # noqa: E402
 from ingest import boethius_tractates  # noqa: E402
-from scripts.cyril_scans_registry import register  # noqa: E402
+from scripts.scanned_books_registry import register, save  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -32,18 +32,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--today", default=date.today().isoformat())
     args = ap.parse_args(argv)
     reg = registry.load_registry()
-    changed = False
-    for document in boethius_tractates.build_documents():
-        if register(reg, document, args.today):
-            changed = True
-            print(f"registered {document.title} as {document.id}")
-    if changed:
-        problems = registry.validate(reg)
-        if problems:
-            print("\n".join(problems))
-            return 1
-        registry.write_registry(reg)
-    return 0
+    added = [d for d in boethius_tractates.build_documents() if register(reg, d, args.today)]
+    return save(reg if added else None, None)
 
 
 if __name__ == "__main__":

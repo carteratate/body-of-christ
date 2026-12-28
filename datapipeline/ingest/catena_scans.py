@@ -40,8 +40,9 @@ from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest import catena  # noqa: E402
 from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
-from ingest.teresa_scans import MAX_CHARS, roman  # noqa: E402
+from ingest.scan_text import MAX_CHARS, join  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.roman import from_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -176,10 +177,7 @@ def _repeats(text: list[str], printed: list[str]) -> bool:
     match = difflib.SequenceMatcher(None, text, printed, autojunk=False)
     return sum(b.size for b in match.get_matching_blocks()) >= 0.8 * len(text)
 
-# Luke's names, kept for callers that read them from the module.
-WORK, SCAN, SLUG, TITLE, YEAR, GENRE, CHAPTERS = (
-    LUKE.work, LUKE.scan, LUKE.slug, LUKE.title, LUKE.year, LUKE.genre, LUKE.chapters)
-SOURCE_LINE, AUTHORS, EXCLUDED = LUKE.source_line, LUKE.authors, LUKE.excluded
+
 
 
 @dataclass(frozen=True)
@@ -234,16 +232,6 @@ class _Para:
         return passage_id == self.source or passage_id in self.also
 
 
-def _join(paragraph: str, rest: str, hyphenated: frozenset[str] = frozenset()) -> str:
-    """A paragraph and its continuation in the next passage; a word the printer broke
-    across them is joined whole, unless it is one of `hyphenated`."""
-    if re.search(r"[A-Za-z]-$", paragraph) and rest[:1].islower():
-        word = (re.search(r"[A-Za-z]+-$", paragraph).group().lower()
-                + re.match(r"[A-Za-z]+", rest).group().lower())
-        return paragraph + rest if word in hyphenated else paragraph[:-1] + rest
-    return f"{paragraph} {rest}"
-
-
 def read_paragraphs(data: dict, w: Work = LUKE) -> list[_Para]:
     """The work's paragraphs in order; a passage that opens inside the paragraph before it
     (`continues`) is joined to it, and a paragraph holding a second quotation's name is cut
@@ -254,7 +242,7 @@ def read_paragraphs(data: dict, w: Work = LUKE) -> list[_Para]:
             if not q:
                 continue
             if k == 0 and p.get("continues") and out:
-                out[-1].text = _join(out[-1].text, q, w.hyphenated)
+                out[-1].text = join(out[-1].text, q, w.hyphenated)
                 out[-1].also.append(p["id"])
                 out[-1].pages += [pg for pg in p["pages"] if pg not in out[-1].pages]
                 continue
@@ -308,13 +296,6 @@ class Section:
     groups: list[Group] = field(default_factory=list)
 
 
-def _verse_label(numbers: list[str]) -> str | None:
-    if not numbers:
-        return None
-    return f"Ver. {numbers[0]}" if numbers[0] == numbers[-1] else \
-        f"Ver. {numbers[0]}–{numbers[-1]}"
-
-
 def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
              chapters: int | None = None, w: Work | None = None) -> list[Section]:
     """Aquinas's Preface and the Gospel's chapters, in order, each its groups. `trace`, where
@@ -344,7 +325,7 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
             trace.append((para, para.text, "dropped"))
             continue
         if m := _CHAPTER.match(text):
-            if roman(m.group(1)) != chapter + 1:
+            if from_roman(m.group(1)) != chapter + 1:
                 raise ValueError(f"{w.title}: {text!r} after chapter {chapter}")
             chapter += 1
             out.append(Section(f"chapter-{chapter}", f"Chapter {chapter}"))
@@ -407,7 +388,7 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
             trace.append((para, f"[{author}] {text}", "dropped"))
             continue
         if current is None or current.author != author:
-            current = Group(author, _verse_label(numbers), lemma)
+            current = Group(author, catena.verse_label(numbers), lemma)
             lemma = []
             out[-1].groups.append(current)
         current.paras.append((para, text))

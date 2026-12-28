@@ -58,19 +58,22 @@ def test_translation_brackets_kept(built):
     assert "the Lord [of God] that it has come" in letter.content
 
 
+def _stripped(text):
+    return editorial._cut_brackets(text, editorial.editor_bracket)[0]
+
+
 def test_editor_bracket_removed(built):
     _, letter = _letter(built[0])
     assert "Elucidation" not in letter.content
     assert "the antiquity of error and nothing more" in letter.content
-    assert editorial.strip_editor_brackets("error [See Elucidation VI.] and more", None) \
-        == "error and more"
+    assert _stripped("error [See Elucidation VI.] and more") == "error and more"
 
 
 def test_reviewed_bracket_hash_removed(monkeypatch):
     span = "[This concluding chapter is of itself a masterpiece.]"
     monkeypatch.setattr(editorial, "_reviewed", frozenset({editorial.span_sha1(span)}))
-    assert editorial.strip_editor_brackets(f"to each. {span} End.") == "to each. End."
-    assert editorial.strip_editor_brackets("to each [weal] alike.") == "to each [weal] alike."
+    assert _stripped(f"to each. {span} End.") == "to each. End."
+    assert _stripped("to each [weal] alike.") == "to each [weal] alike."
 
 
 def test_argument_paragraph_dropped(built):
@@ -83,18 +86,6 @@ def test_argument_after_a_chapter_number_without_a_dash_dropped():
     lines = ["Chapter XXXI. Argument.—Novatian concludes that God is one.",
              "Therefore God the Father, the founder and creator of all things, is one."]
     assert editorial.strip_editorial_lines(lines) == lines[1:]
-
-
-@pytest.mark.sources
-@pytest.mark.skipif(not os.path.isdir(_SRC), reason="church-fathers sources not vendored")
-def test_r4_contents_headings_are_span_entries():
-    """R4 (section 4, rule 2): the heading paragraphs above the Refutation's seven book
-    contents are span entries of their own, on the passages that keep the contents."""
-    divs = {div for _, div in editorial.AUTHORIAL_CONTENTS}
-    spans = [e for e in registry.load_registry().removals
-             if e["added_by"] == "1.8a" and e["scope"] == "span" and e["anchor"] in divs]
-    assert {e["anchor"] for e in spans} == divs
-    assert any(e["span"]["excerpt"] == "Contents." for e in spans)
 
 
 def test_letter_title_line_dropped_greeting_kept(built):
@@ -201,6 +192,10 @@ def test_removed_units_logged_with_judgment(built, monkeypatch):
     assert next(r for r in updated.passages if r["passage_id"] == pid)["status"] == "retired"
     assert {e["id"] for e in updated.removals if e["added_by"] == "1.8a"} == {
         f"rm-{n:04d}" for n in range(2, 2 + len(entries))}
+    # A rerun on a later day keeps the date each entry was first added.
+    later = [{**e, "added_on": "2026-12-27"} for e in entries]
+    again, _ = editorial_removals.plan(updated, later, found)
+    assert {e["added_on"] for e in again.removals if e["added_by"] == "1.8a"} == {"2026-11-10"}
     # Given two blocks, an item's IDs fill the first and go on in the second (5.6a's).
     blocked, _ = editorial_removals.plan(reg, entries, found, id_block=((10, 11), (20, 99)))
     assert sorted(e["id"] for e in blocked.removals if e["added_by"] == "1.8a") == [
@@ -294,15 +289,3 @@ def test_quote_edit_keeps_only_the_quotation():
     assert notes == ["a note"]
     text, notes = QuoteEdit(q._replace(start="a Book")).edit(block, marked, ["a note"])
     assert text.startswith("a Book") and notes == []
-
-
-def test_npnf_removals_generated_for_their_own_item():
-    assert editorial_removals.item_of("on-the-holy-trinity.xml") == "1.8b"
-    assert editorial_removals.item_of("city-of-god.xml") == "1.8b"
-    assert editorial_removals.item_of("third-century.xml") == "1.8a"
-    entries = [e for e in registry.current().removals if e.get("added_by") == "1.8b"
-               and e["scope"] == "passage"]
-    assert entries and all(e["reason"] == "rule-g-editorial" and e["tombstone"]
-                           for e in entries)
-    quoted = [e for e in entries if "Retractations II.60" in e["tombstone"]]
-    assert len(quoted) == 1

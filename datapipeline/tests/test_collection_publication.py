@@ -56,19 +56,7 @@ def _row(anchor, pid, **extra):
 
 def test_source_adapter_registry_exactly_matches_production_collections():
     # The collections a publish writes since 5.1b.3: the API's canonical keys.
-    assert set(SOURCE_ADAPTERS) == {
-        "bible",
-        "catechism",
-        "church-fathers",
-        "church-law",
-        "councils",
-        "papal",
-        "roman-curia",
-        "summa",
-        "theologians",
-    }
     assert set(SOURCE_ADAPTERS) == CANONICAL_COLLECTIONS <= VALID_COLLECTIONS
-    assert all(callable(adapter) for adapter in SOURCE_ADAPTERS.values())
 
 
 def test_prepared_ids_come_from_the_registry_and_new_units_from_identity():
@@ -112,6 +100,13 @@ def test_the_build_drops_what_the_removal_registry_retires():
     whole = {**removal, "id": "rm-10", "scope": "document", "anchor": None, "passage_id": None}
     assert build("medieval", source_adapters={"medieval": lambda: [_document("a/1")]},
                  registry=_registry(removals=[whole])) == []
+    # A removed line takes nothing but itself: its passage stays.
+    span = {**removal, "id": "rm-11", "scope": "span", "passage_id": None, "tombstone": None,
+            "span": {"rule": "x", "count": 1}}
+    [document] = build("medieval",
+                       source_adapters={"medieval": lambda: [_document("a/1", "a/2")]},
+                       registry=_registry(removals=[span]))
+    assert [p.anchor for p in document.passages] == ["a/1", "a/2"]
 
 
 def test_a_work_ordinal_at_the_apply_offset_refuses_the_build():

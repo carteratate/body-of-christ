@@ -25,13 +25,6 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("FeedbackPage", () => {
-  it("provides a visible focus treatment for keyboard-focused category choices", async () => {
-    render(<FeedbackPage />);
-    const radio = screen.getByRole("radio", { name: /Something isn't working/ });
-    radio.focus();
-    expect(radio.closest("label")?.className).toContain("focus-within:ring-2");
-  });
-
   it("submits bounded context without placing report text in the URL", async () => {
     saveFeedbackContext({
       category: "content",

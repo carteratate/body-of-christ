@@ -17,19 +17,23 @@ from __future__ import annotations
 
 from collections import Counter
 from collections.abc import Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from types import SimpleNamespace
 from typing import Any
 from unittest import mock
 
 from app.rag.pipelines import runner
 from app.rag.pipelines import trace as stage_trace
-from app.rag.steps import collection_guarantee, min_floor, quota_cap
+from app.rag.search_plan import _SITE_STEP_QUOTA, FOCUSED_MAX_PASSAGES_PER_SOURCE
+from app.rag.steps import collection_guarantee, min_floor, quota_cap, site_choice
 from app.rag.steps import dedup as dedup_step
 from app.rag.steps.types import RankedChunk
 
 from theoeval.final_selection.arms import COHERE, Arm, Policy
 from theoeval.final_selection.freeze import Frozen
+
+
+FOCUSED_QUOTA = 10
 
 
 class SelectionError(RuntimeError):
@@ -87,7 +91,8 @@ async def select(frozen: Frozen, arm: Arm, ranked: Sequence[RankedChunk], *, bud
     """``arm``'s list. ``ranked`` is its ranking of the frozen pool, best first."""
     if {c.chunk_id for c in ranked} != set(frozen.pool) or len(ranked) != len(frozen.pool):
         raise SelectionError(f"{frozen.case_id}: the ranking is not over the frozen pool")
-    ranked = list(ranked)
+    floor_at = arm.policy.floor
+    ranked = list(ranked) if floor_at is None else [replace(c, include=c.reranker_score >= floor_at) for c in ranked]
     pool = frozen.pool_chunks()
     trace = stage_trace.StageTrace()
     by_collection: dict[str, list[RankedChunk]] = {}
@@ -119,18 +124,41 @@ async def select(frozen: Frozen, arm: Arm, ranked: Sequence[RankedChunk], *, bud
                      _held_slots(trace, frozen, ranked))
 
 
-async def _shape(frozen: Frozen, ranked: list[RankedChunk], policy: Policy,
-                 vectors: _FrozenVectors) -> tuple[list[RankedChunk], bool]:
-    cap = {} if policy.source_cap else {"per_source_cap": len(ranked) + 1}
+async def merged(ranked: list[RankedChunk], vectors: _FrozenVectors, **cap: Any) -> list[RankedChunk]:
+    """Production's merging of near-duplicates, and its limit per work unless ``cap`` lifts it."""
     with (mock.patch("app.rag.dedup.get_qdrant_client", lambda: vectors),
           mock.patch("app.rag.dedup.read_collection", lambda: "frozen")):
-        deduped = await dedup_step.run(ranked, **cap)
+        return await dedup_step.run(ranked, **cap)
+
+
+async def _shape(frozen: Frozen, ranked: list[RankedChunk], policy: Policy,
+                 vectors: _FrozenVectors) -> tuple[list[RankedChunk], bool]:
+    if policy.chooser == "listed":  # merged, picked and ordered before it got here (``theoeval.two_calls``)
+        final = [c for c in ranked if c.include]
+        if (now := stage_trace.current()) is not None:
+            now.narrow("second_call", ranked, final, reason="not_chosen")
+        return final, False
+    if policy.chooser == "site":  # what the runner does for a search without a quota
+        deduped = await merged(ranked, vectors, per_source_cap=max(1, len(ranked)))
+        final = chosen = site_choice.run(deduped, list(frozen.collections))
+        if not final and ranked:
+            final = min_floor.run(ranked, _SITE_STEP_QUOTA, focused=len(frozen.collections) == 1)
+        runner._trace_result_shaping(ranked, deduped, chosen, chosen, final, None)
+        return final, bool(final) and final is not chosen
+    # Ten passages is production's focused search: one collection, and 4 per work instead of 2.
+    focused = frozen.quota == FOCUSED_QUOTA
+    if focused and len(frozen.collections) != 1:
+        raise SelectionError(f"{frozen.case_id}: ten passages need exactly one collection")
+    cap = {"focused": True, "per_source_cap": FOCUSED_MAX_PASSAGES_PER_SOURCE} if focused else {}
+    if not policy.source_cap:
+        cap["per_source_cap"] = len(ranked) + 1
+    deduped = await merged(ranked, vectors, **cap)
     guaranteed = (collection_guarantee.run(deduped, ranked, list(frozen.collections))
                   if policy.guarantee else deduped)
     capped = quota_cap.run(guaranteed, frozen.quota) if policy.quota else guaranteed
     final, floor = capped, False
     if not final and ranked:
-        final = min_floor.run(ranked, frozen.quota)
+        final = min_floor.run(ranked, frozen.quota, **({"focused": True} if focused else {}))
         floor = bool(final)
     runner._trace_result_shaping(ranked, deduped, guaranteed, capped, final, frozen.quota)
     return final, floor
@@ -145,7 +173,8 @@ def _held_slots(trace: stage_trace.StageTrace, frozen: Frozen, ranked: list[Rank
     for stage in trace.stages:
         kept = [d.passage_id for d in stage.decisions if d.decision in ("kept", "added")]
         if stage.stage == "source_cap":
-            grain = chapter_grain_collections([chunks[d.passage_id] for d in stage.decisions])
+            grain = chapter_grain_collections([chunks[d.passage_id] for d in stage.decisions],
+                                             focused=frozen.quota == FOCUSED_QUOTA)
             for d in stage.decisions:
                 if d.decision == "dropped":
                     key = source_key(chunks[d.passage_id], grain)

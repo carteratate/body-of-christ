@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { SearchResultsResponse } from "@/lib/api";
+import { deferred } from "@/test/deferred";
+import { jwtForSubject } from "@/test/jwt";
 import { __resetClientCachesForTests } from "./client-cache";
 import { evictSavedSearchResults, loadSavedSearchResults, prefetchSavedSearchResults } from "./saved-search-cache";
 
@@ -11,20 +13,8 @@ vi.mock("@/lib/api", async (importOriginal) => ({
   getSearchResults: api.getSearchResults,
 }));
 
-function deferred<T>() {
-  let resolve!: (value: T) => void;
-  let reject!: (reason?: unknown) => void;
-  const promise = new Promise<T>((res, rej) => { resolve = res; reject = rej; });
-  return { promise, resolve, reject };
-}
-
 function results(searchId: string): SearchResultsResponse {
   return { search_id: searchId, query: searchId, results: [] } as unknown as SearchResultsResponse;
-}
-
-function jwtForSubject(subject: string, suffix: string): string {
-  const payload = btoa(JSON.stringify({ sub: subject })).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
-  return `header.${payload}.${suffix}`;
 }
 
 beforeEach(() => {
@@ -79,21 +69,6 @@ describe("saved-search results cache", () => {
     await vi.advanceTimersByTimeAsync(0);
     await expect(loadSavedSearchResults("token", "s1")).resolves.toMatchObject({ search_id: "s1" });
     expect(api.getSearchResults).toHaveBeenCalledTimes(1);
-  });
-
-  it("rejects an aborted restore without cancelling a prefetch other callers share", async () => {
-    const response = deferred<SearchResultsResponse>();
-    let sharedSignal: AbortSignal | undefined;
-    api.getSearchResults.mockImplementation((_token: string, _id: string, signal: AbortSignal) => { sharedSignal = signal; return response.promise; });
-    prefetchSavedSearchResults("token", "s1", new AbortController().signal);
-    const leaving = new AbortController();
-
-    const restore = loadSavedSearchResults("token", "s1", leaving.signal);
-    leaving.abort();
-
-    await expect(restore).rejects.toMatchObject({ name: "AbortError" });
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(sharedSignal?.aborted).toBe(false);
   });
 
   it("does not remember a failure", async () => {

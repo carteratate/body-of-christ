@@ -3,12 +3,10 @@ import {
   certaintyTag,
   factNotes,
   formatAttribution,
-  formatDate,
   formatKind,
   formatTranslation,
   genreLabel,
   parseFacts,
-  siteName,
   sourceCreditOf,
 } from "./attribution";
 
@@ -31,22 +29,6 @@ describe("formatAttribution", () => {
     expect(formatAttribution(null, null, "Chrysostom")).toBe("Chrysostom");
     expect(formatAttribution("Eusebius", null, "Papias", { work: "Church History" }))
       .toBe("Papias, quoted in Eusebius's Church History");
-  });
-
-  it("is today's author without facts", () => {
-    expect(formatAttribution("Augustine")).toBe("Augustine");
-    expect(formatAttribution(null)).toBeNull();
-    expect(formatAttribution("  ")).toBeNull();
-  });
-});
-
-describe("formatDate", () => {
-  it("prefers the display date, then the year", () => {
-    expect(formatDate({ date_display: "397–400", year: 397 })).toBe("397–400");
-    expect(formatDate({ year: 397 })).toBe("397");
-    expect(formatDate(null, 1891)).toBe("1891");
-    expect(formatDate({}, 0)).toBeNull();
-    expect(formatDate(undefined)).toBeNull();
   });
 });
 
@@ -85,15 +67,6 @@ describe("sourceCreditOf", () => {
     expect(sourceCreditOf({ source_credit: "Sourced via CCEL.org" }, null)).toBe("Sourced via CCEL.org");
     expect(sourceCreditOf(null, "USCCB notice")).toBe("USCCB notice");
     expect(sourceCreditOf({ source_credit: " " }, null)).toBeNull();
-  });
-});
-
-describe("siteName", () => {
-  it("names the site without www", () => {
-    expect(siteName("https://www.papalencyclicals.net/greg16/g16mirar.htm")).toBe("papalencyclicals.net");
-    expect(siteName("https://www.vatican.va/x.html")).toBe("vatican.va");
-    expect(siteName("javascript:alert(1)")).toBeNull();
-    expect(siteName("not a url")).toBeNull();
   });
 });
 

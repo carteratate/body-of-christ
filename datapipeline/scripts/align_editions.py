@@ -184,12 +184,12 @@ def outcomes(pairs: list[Pair]) -> list[dict]:
     return rows
 
 
-def units_of(passages, anchor_of, text_of) -> list[Unit]:
+def units_of(passages) -> list[Unit]:
     from identity import unit_anchor
 
     out: dict[str, list[str]] = {}
     for p in passages:
-        out.setdefault(unit_anchor(anchor_of(p)), []).append(text_of(p))
+        out.setdefault(unit_anchor(p.anchor), []).append(p.content)
     return [Unit(a, " ".join(t)) for a, t in out.items()]
 
 
@@ -250,9 +250,9 @@ def main(argv: list[str] | None = None) -> int:
         finally:
             if overrides is not None:
                 papal_common._UNIT_ANCHORS[slug] = overrides
-        old = units_of(before.passages, lambda p: p.anchor, lambda p: p.content)
+        old = units_of(before.passages)
         if after is not None:
-            new = units_of(after.passages, lambda p: p.anchor, lambda p: p.content)
+            new = units_of(after.passages)
         rows = outcomes(align(old, new))
         total += len(rows)
         print(f"{slug}: {len(old)} old units, {len(new)} new, {len(rows)} to review")

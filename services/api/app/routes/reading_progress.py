@@ -1,7 +1,5 @@
 import logging
-import uuid
 
-import asyncpg
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app import corpus_lifecycle, corpus_schema
@@ -14,6 +12,7 @@ from app.models.reading_progress import (
     ReadingProgressListResponse,
     ReadingProgressUpdate,
 )
+from app.routes.common import parse_uuid, require_pool
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -65,20 +64,11 @@ def _select(schema: corpus_schema.CorpusSchema, *, hide_retired: bool) -> str:
 
 
 async def _fetch_readable(fetch, where: str, *args, hide_retired: bool = True):
-    """Run `_SELECT_BASE + where` with excerpt-only documents filtered out, and with
-    retired passages and documents left out unless `hide_retired` is false. On a
-    database without 0041 there is no excerpt filter, and without 0042 nothing is
-    retired, so the query runs without them."""
+    """Run `_SELECT_BASE + where`, leaving out retired passages and documents unless
+    `hide_retired` is false. Without 0042 nothing is retired, so it runs without that."""
     async def run(schema: corpus_schema.CorpusSchema):
         where_ = where.replace("{visible}", schema.visible("d") if hide_retired else "")
-        try:
-            return await fetch(_select(schema, hide_retired=hide_retired)
-                               + where_.replace("{readable}", _READABLE), *args)
-        except asyncpg.UndefinedColumnError as exc:
-            if "reader_access" not in str(exc):
-                raise
-            return await fetch(_select(schema, hide_retired=hide_retired)
-                               + where_.replace("{readable}", ""), *args)
+        return await fetch(_select(schema, hide_retired=hide_retired) + where_, *args)
 
     return await corpus_schema.run_with_fallback(run, get_pool())
 
@@ -106,13 +96,11 @@ async def list_reading_progress(
     limit: int = Query(default=6, ge=1, le=10),
     user: AuthUser = Depends(get_current_user),
 ) -> ReadingProgressListResponse:
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    pool = require_pool(get_pool())
     try:
         rows = await _fetch_readable(
             pool.fetch,
-            " WHERE rp.user_id = $1{readable}{visible} ORDER BY rp.updated_at DESC LIMIT $2",
+            f" WHERE rp.user_id = $1{_READABLE}{{visible}} ORDER BY rp.updated_at DESC LIMIT $2",
             user.user_id,
             limit,
         )
@@ -127,17 +115,12 @@ async def get_reading_progress(
     doc_id: str,
     user: AuthUser = Depends(get_current_user),
 ) -> ReadingProgressItem:
-    try:
-        doc_uuid = uuid.UUID(doc_id)
-    except ValueError:
-        raise HTTPException(status_code=422, detail="Invalid doc_id: must be a UUID")
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    doc_uuid = parse_uuid(doc_id, "doc_id")
+    pool = require_pool(get_pool())
     try:
         row = await _fetch_readable(
             pool.fetchrow,
-            " WHERE rp.user_id = $1 AND rp.document_id = $2{readable}",
+            f" WHERE rp.user_id = $1 AND rp.document_id = $2{_READABLE}",
             user.user_id,
             doc_uuid,
             hide_retired=False,
@@ -170,13 +153,8 @@ async def put_reading_progress(
     body: ReadingProgressUpdate,
     user: AuthUser = Depends(get_current_user),
 ) -> ReadingProgressItem:
-    try:
-        doc_uuid = uuid.UUID(doc_id)
-    except ValueError:
-        raise HTTPException(status_code=422, detail="Invalid doc_id: must be a UUID")
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    doc_uuid = parse_uuid(doc_id, "doc_id")
+    pool = require_pool(get_pool())
 
     try:
         access = (await document_access(pool, [doc_uuid])).get(str(doc_uuid))
@@ -236,13 +214,4 @@ async def put_reading_progress(
 
     if row is None or document is None:
         raise HTTPException(status_code=404, detail="Document not found")
-    return ReadingProgressItem(
-        document_id=str(row["document_id"]),
-        chapter_key=row["chapter_key"],
-        chapter_label=location["chapter_label"],
-        anchor=row["anchor"],
-        updated_at=row["updated_at"].isoformat(),
-        collection=document["collection"],
-        document_title=document["document_title"],
-        author=document["author"],
-    )
+    return _item({**dict(row), **dict(document), "chapter_label": location["chapter_label"]})

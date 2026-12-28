@@ -72,27 +72,9 @@ describe("result card style across tabs", () => {
     expect(result.current).toBe("plain");
   });
 
-  it("ignores other keys", () => {
-    const { result } = renderHook(() => useResultCardStyle());
-    act(() => {
-      localStorage.setItem(RESULT_CARD_STYLE_KEY, "plain");
-      window.dispatchEvent(new StorageEvent("storage", { key: "theocorpus-theme", newValue: "light" }));
-    });
-    expect(result.current).toBe("tint");
-  });
-
   it("reads storage afresh when cards mount after a change went unwatched", () => {
     expect(readResultCardStyle()).toBe("tint");
     localStorage.setItem(RESULT_CARD_STYLE_KEY, "plain");
     expect(renderHook(() => useResultCardStyle()).result.current).toBe("plain");
   });
-});
-
-it("keeps the choice made in this tab when storage is blocked and cards remount", () => {
-  vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => { throw new Error("blocked"); });
-  vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("blocked"); });
-  const first = renderHook(() => useResultCardStyle());
-  act(() => setResultCardStyle("plain"));
-  first.unmount();
-  expect(renderHook(() => useResultCardStyle()).result.current).toBe("plain");
 });

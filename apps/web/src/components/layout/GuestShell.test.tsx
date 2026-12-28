@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GuestShell } from "./GuestShell";
 import { useAppContext } from "./AppShell";
 import type { SourceDocument } from "@/lib/api";
+import { stubMatchMedia } from "@/test/match-media";
 
 const state = vi.hoisted(() => ({
   pathname: "/search/guest",
@@ -28,7 +29,7 @@ function Probe() {
 
 beforeEach(() => {
   state.getPublicLibrary.mockReset();
-  vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+  stubMatchMedia(false);
 });
 
 afterEach(() => {

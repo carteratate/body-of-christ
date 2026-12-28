@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { HeldText, TocEntry } from "@/lib/api";
-import { heldAfter, heldBeforeFirst, heldCountLabel, placeHeldTexts } from "./held-texts";
+import { heldAfter, heldBeforeFirst, placeHeldTexts } from "./held-texts";
 
 const chapters: TocEntry[] = [
   { chapter_key: "s8", chapter_label: "Session 8" },
@@ -54,12 +54,5 @@ describe("heldAfter and heldBeforeFirst", () => {
 
   it("finds the held texts before every passage", () => {
     expect(heldBeforeFirst(list).map((h) => h.key)).toEqual(["s1", "s3"]);
-  });
-});
-
-describe("heldCountLabel", () => {
-  it("counts texts", () => {
-    expect(heldCountLabel(1)).toBe("1 text read online");
-    expect(heldCountLabel(17)).toBe("17 texts read online");
   });
 });

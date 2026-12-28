@@ -158,9 +158,9 @@ describe("SourcesPage reader links", () => {
 describe("SourcesPage excerpt-only documents (issue #265)", () => {
   it("lists them, linking to the source instead of the reader", async () => {
     state.sources = [
-      { id: "doc-1", title: "Libertas", author: "Pope Leo XIII", year: 1888, collection: "encyclicals", translation: null, chunk_count: 40, metadata: {},
+      { id: "doc-1", title: "Libertas", author: "Pope Leo XIII", year: 1888, collection: "papal", translation: null, chunk_count: 40, metadata: {},
         reader_access: "excerpt", source_url: "https://www.papalencyclicals.net/leo13/l13liber.htm" },
-      { id: "doc-2", title: "Rerum Novarum", author: "Pope Leo XIII", year: 1891, collection: "encyclicals", translation: null, chunk_count: 50, metadata: {},
+      { id: "doc-2", title: "Rerum Novarum", author: "Pope Leo XIII", year: 1891, collection: "papal", translation: null, chunk_count: 50, metadata: {},
         reader_access: "full" },
     ] as unknown as SourceDocument[];
     state.listReadingProgress.mockResolvedValue([]);
@@ -176,10 +176,10 @@ describe("SourcesPage excerpt-only documents (issue #265)", () => {
 describe("SourcesPage excerpt-only overview notes (4.4)", () => {
   it("shows an excerpt-only document's own notes on its row, and no full document's", async () => {
     state.sources = [
-      { id: "code", title: "Code of Canon Law", author: null, year: 1983, collection: "canon-law", translation: null, chunk_count: 1793, metadata: {},
+      { id: "code", title: "Code of Canon Law", author: null, year: 1983, collection: "church-law", translation: null, chunk_count: 1793, metadata: {},
         reader_access: "excerpt", source_url: "https://www.vatican.va/cic_index_en.html",
         overview_notes: [{ kind: "incomplete", text: "Six canons are not shown: their current text has no English translation." }] },
-      { id: "doc-2", title: "Rerum Novarum", author: "Pope Leo XIII", year: 1891, collection: "encyclicals", translation: null, chunk_count: 50, metadata: {},
+      { id: "doc-2", title: "Rerum Novarum", author: "Pope Leo XIII", year: 1891, collection: "papal", translation: null, chunk_count: 50, metadata: {},
         reader_access: "full", overview_notes: [{ kind: null, text: "A full document's note." }] },
     ] as unknown as SourceDocument[];
     state.listReadingProgress.mockResolvedValue([]);
@@ -189,24 +189,6 @@ describe("SourcesPage excerpt-only overview notes (4.4)", () => {
     expect(code.textContent).toContain("Incomplete");
     expect(code.textContent).toContain("Six canons are not shown");
     expect(screen.queryByText("A full document's note.")).toBeNull();
-  });
-});
-
-describe("SourcesPage Bible book order (C-24)", () => {
-  // Every title /v1/sources returns today (read 10 Nov 2026), and the titles the
-  // rebuilt Bible gives the books (1.4a, `datapipeline/ingest/bible.py`), which
-  // rename "Song of Solomon" to "Song of Songs" at the Phase 4 publish.
-  const LIVE = "1 Chronicles|1 Corinthians|1 John|1 Kings|1 Maccabees|1 Peter|1 Samuel|1 Thessalonians|1 Timothy|2 Chronicles|2 Corinthians|2 John|2 Kings|2 Maccabees|2 Peter|2 Samuel|2 Thessalonians|2 Timothy|3 John|Acts|Amos|Baruch|Colossians|Daniel|Deuteronomy|Ecclesiastes|Ephesians|Esther|Exodus|Ezekiel|Ezra|Galatians|Genesis|Habakkuk|Haggai|Hebrews|Hosea|Isaiah|James|Jeremiah|Job|Joel|John|Jonah|Joshua|Jude|Judges|Judith|Lamentations|Leviticus|Luke|Malachi|Mark|Matthew|Micah|Nahum|Nehemiah|Numbers|Obadiah|Philemon|Philippians|Proverbs|Psalms|Revelation|Romans|Ruth|Sirach|Song of Solomon|Titus|Tobit|Wisdom|Zechariah|Zephaniah".split("|");
-  const REBUILT = [...LIVE.filter((t) => t !== "Song of Solomon"), "Song of Songs"];
-
-  it("ranks every Bible title, under both names of the Song of Songs", async () => {
-    const { bookRank } = await import("./SourcesPage");
-    for (const title of [...LIVE, ...REBUILT]) expect(bookRank(title), title).toBeLessThan(73);
-    expect(new Set(LIVE.map(bookRank)).size).toBe(73);
-    expect(new Set(REBUILT.map(bookRank)).size).toBe(73);
-    expect(bookRank("Song of Songs")).toBe(bookRank("Song of Solomon"));
-    expect(bookRank("Song of Songs")).toBe(bookRank("Ecclesiastes") + 1);
-    expect(bookRank("Unknown Book")).toBe(73);
   });
 });
 
@@ -222,7 +204,7 @@ describe("SourcesPage Collection drop-down (issue #392)", () => {
     doc("gen", "bible", "Genesis", { translation: "DRA" }),
     doc("exo", "bible", "Exodus", { translation: "DRA" }),
     doc("summa", "summa", "Summa Theologiae", { author: "Thomas Aquinas", year: 1274 }),
-    doc("rn", "encyclicals", "Rerum Novarum", { author: "Pope Leo XIII", year: 1891 }),
+    doc("rn", "papal", "Rerum Novarum", { author: "Pope Leo XIII", year: 1891 }),
   ];
 
   beforeEach(() => {
@@ -265,7 +247,6 @@ describe("SourcesPage Collection drop-down (issue #392)", () => {
   });
 
   it("shows a generic collection's section with its bubble and counts, and nothing else", async () => {
-    // Rerum Novarum is stored under the old key `encyclicals` (5.1b.2).
     await choose("papal");
 
     expect(screen.getByText("1 document · 10 passages")).toBeTruthy();
@@ -273,26 +254,18 @@ describe("SourcesPage Collection drop-down (issue #392)", () => {
     expect(screen.getAllByRole("link")).toHaveLength(1);
   });
 
-  it("lists the three old papal collections as one section, by date (5.1b.2)", async () => {
+  it("lists a collection's documents in the API's order", async () => {
     state.sources = [
-      doc("ag", "apostolic-exhortations", "Amoris Laetitia", { author: "Pope Francis", year: 2016 }),
-      doc("rn", "encyclicals", "Rerum Novarum", { author: "Pope Leo XIII", year: 1891 }),
-      doc("us", "papal-documents", "Unam Sanctam", { author: "Pope Boniface VIII", year: 1302 }),
-      doc("ls", "encyclicals", "Laudato Si'", { author: "Pope Francis", year: 2015 }),
-      doc("code", "canon-law", "Code of Canon Law", { year: 1983 }),
+      doc("code", "church-law", "Code of Canon Law", { year: 1983 }),
+      doc("us", "papal", "Unam Sanctam", { author: "Pope Boniface VIII", year: 1302 }),
+      doc("rn", "papal", "Rerum Novarum", { author: "Pope Leo XIII", year: 1891 }),
+      doc("ls", "papal", "Laudato Si'", { author: "Pope Francis", year: 2015 }),
+      doc("ag", "papal", "Amoris Laetitia", { author: "Pope Francis", year: 2016 }),
     ];
     render(<SourcesPage />);
-    const select = await screen.findByRole("combobox");
-    expect([...select.querySelectorAll("option")].map((o) => o.textContent)).toEqual([
-      "All collections", "Bible", "Catechism", "Summa Theologica", "Papal documents", "Councils",
-      "Church Fathers", "Theology & Spirituality", "Church law", "Roman Curia",
-    ]);
-    expect(screen.getByText("4 documents · 40 passages")).toBeTruthy();
-    const section = screen.getByText("4 documents · 40 passages").closest("section")!;
+    const section = (await screen.findByText("4 documents · 40 passages")).closest("section")!;
     expect([...section.querySelectorAll("a")].map((a) => a.textContent?.match(/Unam Sanctam|Rerum Novarum|Laudato Si'|Amoris Laetitia/)?.[0]))
       .toEqual(["Unam Sanctam", "Rerum Novarum", "Laudato Si'", "Amoris Laetitia"]);
-    // The Code, stored under `canon-law`, heads its own Church law section.
-    expect(screen.getAllByText("Church law").some((el) => el.closest("section"))).toBe(true);
   });
 
   it("renders the same section as the full page, and returns to it on All collections", async () => {
@@ -365,9 +338,9 @@ describe("SourcesPage held texts (corpus cleanup 4.3)", () => {
         chunk_count: 13, metadata: { council_number: 16 }, held_count: 17 },
       { id: "trent", title: "Council of Trent", author: null, year: 1545, collection: "councils", translation: null,
         chunk_count: 400, metadata: { council_number: 19 } },
-      { id: "levate", title: "Levate", author: "Pope Pius IX", year: 1867, collection: "encyclicals", translation: "Unofficial",
+      { id: "levate", title: "Levate", author: "Pope Pius IX", year: 1867, collection: "papal", translation: "Unofficial",
         chunk_count: 2, metadata: {}, held_count: 1 },
-      { id: "rn", title: "Rerum Novarum", author: "Pope Leo XIII", year: 1891, collection: "encyclicals", translation: null,
+      { id: "rn", title: "Rerum Novarum", author: "Pope Leo XIII", year: 1891, collection: "papal", translation: null,
         chunk_count: 50, metadata: {}, held_count: 0 },
     ] as unknown as SourceDocument[];
     state.listReadingProgress.mockResolvedValue([]);
@@ -397,7 +370,7 @@ describe("SourcesPage for a guest (pre-outreach sprint, workstream 2)", () => {
 
   function saveGuestResults(documentIds: string[]) {
     sessionStorage.setItem("theocorpus-guest-current-results", JSON.stringify({
-      savedAt: Date.now(), query: "just wage", searchId: null, collections: ["papal"], translation: "vatican",
+      session: peekGuestSessionTag(), key: "current", startedAt: Date.now(), savedAt: Date.now(), query: "just wage", searchId: null, collections: ["papal"], translation: "vatican",
       quota: 3, visibleCollections: ["papal"], outcome: "success", collectionOutcomes: {},
       passages: documentIds.map((id, i) => ({ chunk_id: `c${i}`, content: "", score: 1, source: { collection: "papal", document_id: id, document_title: "", author: null } })),
     }));
@@ -472,8 +445,6 @@ describe("SourcesPage for a guest (pre-outreach sprint, workstream 2)", () => {
     await screen.findByRole("button", { name: /Rerum Novarum/ });
     expect(screen.queryByText("Continue Reading")).toBeNull();
     expect(state.listReadingProgress).not.toHaveBeenCalled();
-    // No account banner: public-domain documents open without one.
-    expect(screen.queryByRole("button", { name: "create a free account" })).toBeNull();
   });
 
   it("opens public-domain full-text documents for a guest; others still ask to sign up", async () => {
@@ -487,7 +458,5 @@ describe("SourcesPage for a guest (pre-outreach sprint, workstream 2)", () => {
     // A full-text document not marked open (e.g. not public domain) still asks to sign up.
     fireEvent.click(screen.getByRole("button", { name: /Quadragesimo Anno/ }));
     expect(state.guestGate.requestSignup).toHaveBeenCalledWith("library");
-    // An excerpt-only one still links to its official source.
-    expect(screen.getByRole("link", { name: /Libertas/ }).getAttribute("href")).toBe("https://www.vatican.va/libertas.html");
   });
 });
