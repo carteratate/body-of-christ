@@ -196,7 +196,7 @@ def build_document(data: dict | None = None) -> Document:
             opens = [int(x) for x in section.pages[first:after + 1]]
             passages.append(label_passage(Passage(
                 content=body, passage_author=section.author, note=NOTES.get(section.key),
-                reference=piece_reference(f"Letters, {section.label}", None, None, n, len(pieces)),
+                reference=piece_reference(f"{TITLE}, {section.label}", None, None, n, len(pieces)),
                 anchor=anchor, chapter_key=chapter_key, chapter_label=section.label,
                 position=len(passages), unit_label=None,
                 metadata={"pages": [str(x) for x in range(min(opens), max(opens) + 1)]}),
