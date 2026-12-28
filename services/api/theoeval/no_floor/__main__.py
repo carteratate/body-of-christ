@@ -1,6 +1,6 @@
 """Experiment 015's commands, in order. Only ``buy`` spends money.
 
-    python -m theoeval.no_floor buy --shard 0|1|2 --paid --cap USD --authorized-by WHO [--only KEY ...]
+    python -m theoeval.no_floor buy --shard 0|1|2, then 3 for what is left --paid --cap USD --authorized-by WHO [--only KEY ...]
     python -m theoeval.no_floor lists                 the lists side by side, and the judging still to do
     python -m theoeval.no_floor read --json PATH
 
@@ -52,7 +52,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m theoeval.no_floor", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("buy")
-    b.add_argument("--shard", type=int, required=True, choices=(0, 1, 2))
+    b.add_argument("--shard", type=int, required=True, choices=(0, 1, 2, 3))
     b.add_argument("--paid", action="store_true")
     b.add_argument("--cap")
     b.add_argument("--authorized-by")

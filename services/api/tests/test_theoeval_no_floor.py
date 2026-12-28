@@ -75,8 +75,8 @@ def test_the_searches_are_the_75_and_the_30_bible_questions():
 
 
 async def test_buying_refuses_more_than_the_limit(tmp_path):
-    with pytest.raises(PolicyRefused, match="9"):
-        await live.buy(0, cap_usd=Decimal("9.01"), authorized_by="test", home=tmp_path)
+    with pytest.raises(PolicyRefused, match="10"):
+        await live.buy(0, cap_usd=Decimal("10.01"), authorized_by="test", home=tmp_path)
 
 
 Q = [f"q{i}" for i in range(20)]

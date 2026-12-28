@@ -29,9 +29,9 @@ from theoeval.rerankers.providers import TODAY as RERANK_4
 from theoeval.rerankers.providers import worst_case
 from theoeval.suites.partitions import refuse_holdout
 
-CAP = Decimal("9")
+CAP = Decimal("10")  # $9 first; Carter raised it to finish after time-outs, whose worst case is counted as spent
 SHARDS = 3                                       # searches bought at once, each shard with its own ledger and a third of the cap
-HOLD = Decimal("0.60")                           # held for a whole search in the ledger, in case the process dies during it
+HOLD = Decimal("0.45")                           # held for a whole search in the ledger, in case the process dies during it
 EMBED_WORST, HYDE_WORST = Decimal("0.001"), Decimal("0.08")  # one search's; they cost about $0.004 together
 LANDMARKS = "landmarks"
 LANDMARK_COLLECTIONS = ("bible", "catechism", "church-fathers")
@@ -178,18 +178,21 @@ def ledger(shard: int, home: Path | None = None) -> Store:
 
 
 def spent(home: Path | None = None) -> Decimal:
-    return sum((ledger(i, home).spent() for i in range(SHARDS)), Decimal(0))
+    return sum((ledger(i, home).spent() for i in range(SHARDS + 1)), Decimal(0))
 
 
 async def buy(shard: int, *, cap_usd: Decimal, authorized_by: str, home: Path | None = None, only: Sequence[str] | None = None,
               say: Callable[[str], None] = lambda _: None) -> str | None:
     """A shard's searches not saved yet, one at a time. ``cap_usd`` covers the experiment; a shard may spend a third of it.
+    Shard ``SHARDS``, once the others have stopped, takes every search left and may spend what they left of the cap.
     Safe to start again. Returns why it stopped early."""
     if cap_usd > CAP:
         raise PolicyRefused(f"Experiment 015 may spend ${CAP}; ${cap_usd} is more")
-    todo = [k for k in in_order()[shard::SHARDS] if (only is None or k in only) and saved(k, home) is None]
+    rest = shard == SHARDS
+    todo = [k for k in (in_order() if rest else in_order()[shard::SHARDS]) if (only is None or k in only) and saved(k, home) is None]
     refuse_holdout([k.removesuffix(".narrow") for k in todo if searches()[k] != LANDMARKS])
-    store, mine, failed = ledger(shard, home), cap_usd / SHARDS, 0
+    store, failed = ledger(shard, home), 0
+    mine = cap_usd - spent(home) + store.spent() if rest else cap_usd / SHARDS
     with store.alone(), _metered_transport():
         policy = SpendPolicy("paid", mine, authorized_by)
         policy._spent = store.spent()
