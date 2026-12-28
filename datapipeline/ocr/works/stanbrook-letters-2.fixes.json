@@ -9135,5 +9135,11 @@
   "find": "niece or cousin",
   "replace": "niece or cosuin",
   "why": "p. 34: the print's own misprint 'cosuin' (a printing's own misprints stay; checked against the page image)."
+ },
+ {
+  "passage": "0159",
+  "find": "important,except",
+  "replace": "important, except",
+  "why": "the page separates the two words; the space was lost in the transcription"
  }
 ]

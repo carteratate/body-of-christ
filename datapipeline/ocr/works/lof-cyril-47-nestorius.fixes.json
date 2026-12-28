@@ -508,5 +508,53 @@
   "find": "iudicates",
   "replace": "indicates",
   "why": "p. 182 prints 'indicates'; the transcription had 'iudicates' (OCR 'indicates')"
+ },
+ {
+  "passage": "0065",
+  "find": "flesh:for",
+  "replace": "flesh: for",
+  "why": "the page separates the two words; the space was lost in the transcription"
+ },
+ {
+  "passage": "0022",
+  "find": "a Child was horn",
+  "replace": "a Child was born",
+  "why": "the page prints 'a Child was born'; the transcription had 'a Child was horn'"
+ },
+ {
+  "passage": "0026",
+  "find": "works and was astonished.",
+  "replace": "works and was astonied.",
+  "why": "the page prints 'works and was astonied.'; the transcription had 'works and was astonished.'"
+ },
+ {
+  "passage": "0026",
+  "find": "Bat our all-wise",
+  "replace": "But our all-wise",
+  "why": "the page prints 'But our all-wise'; the transcription had 'Bat our all-wise'"
+ },
+ {
+  "passage": "0049",
+  "find": "the Lord, aud then",
+  "replace": "the Lord, and then",
+  "why": "the page prints 'the Lord, and then'; the transcription had 'the Lord, aud then'"
+ },
+ {
+  "passage": "0065",
+  "find": "two sons, aud hereby",
+  "replace": "two sons, and hereby",
+  "why": "the page prints 'two sons, and hereby'; the transcription had 'two sons, aud hereby'"
+ },
+ {
+  "passage": "0127",
+  "find": "fulfilled in its who",
+  "replace": "fulfilled in us who",
+  "why": "the page prints 'fulfilled in us who'; the transcription had 'fulfilled in its who'"
+ },
+ {
+  "passage": "0074",
+  "find": "had been right, of Apolinarius",
+  "replace": "had been right, o Apolinarius",
+  "why": "the page prints 'had been right, o Apolinarius'; the transcription had 'had been right, of Apolinarius'"
  }
 ]
