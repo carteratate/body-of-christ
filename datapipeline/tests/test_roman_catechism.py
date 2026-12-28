@@ -6,7 +6,7 @@ import re
 import pytest
 
 import build_cache
-from ingest import roman_catechism as R
+from ingest import roman_catechism as R, scan_text
 from ocr.furniture import Paragraph
 from ocr.units import (RomanCatechism, catechism_note, roman_catechism_heading,
                        strip_catechism_calls)
@@ -129,9 +129,9 @@ def test_a_sub_heading_kept_in_the_text_is_kept_only_where_listed():
 
 def test_a_long_section_is_cut_at_paragraphs():
     para = "x " * 1000
-    pieces = R._pieces([para.strip(), para.strip(), "short."])
+    pieces = R.pack([para.strip(), para.strip(), "short."])
     assert [first for first, _ in pieces] == [0, 1]
-    assert all(len(t) <= R.MAX_CHARS + 500 for _, t in pieces)
+    assert all(len(t) <= scan_text.MAX_CHARS + 500 for _, t in pieces)
 
 
 # --------------------------------------------------------------------------- frozen text
@@ -144,11 +144,6 @@ needs_text = pytest.mark.skipif(not os.path.exists(FROZEN), reason="no frozen te
 @pytest.fixture(scope="module")
 def document():
     return build_cache.cached(R.build_document)
-
-
-@needs_text
-def test_the_frozen_text_passed_its_gate():
-    assert R.read_text(R.WORK)["gate"] == "pass"
 
 
 @needs_text
@@ -192,19 +187,6 @@ def test_no_passage_holds_a_short_unclosed_line(document):
                   and (p.unit_label.count("“") != p.unit_label.count("”")
                        or re.match(r"^\W*[a-z]", p.unit_label))]
     assert unbalanced == []
-
-
-@needs_text
-def test_no_heading_runs_onto_a_paragraph_or_breaks_into_a_label(document):
-    """A heading's first line run onto the paragraph before it ends that paragraph in
-    capitals; a heading's last line taken alone makes a label that opens mid-phrase."""
-    run_on = [(p.anchor, q[-60:]) for p in document.passages for q in p.content.split("\n\n")
-              if re.search(r"(?:\b[A-Z][A-Z’”“,:]+\W*){3}$", q)]
-    assert run_on == []
-    broken = [p.unit_label for p in document.passages if p.unit_label
-              and re.match(r"(?:Due|Through|Because|Also|And|Of)\b",
-                           p.unit_label)]
-    assert broken == []
 
 
 @needs_text

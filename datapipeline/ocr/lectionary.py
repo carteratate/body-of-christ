@@ -27,8 +27,6 @@ import re
 from difflib import SequenceMatcher
 from pathlib import Path
 
-LECTIONARY = "lectionary"
-
 _TITLE = re.compile(r"^(BOOK [IVXL]+\.|THE (EPISTLE|PREFACE),)")
 _NEXT = re.compile(r"^BOOK [IVXL ]+$")
 _NOTE = re.compile(r"^\[[a-z]\] (?!\[)")

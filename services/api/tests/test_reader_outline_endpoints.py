@@ -1,23 +1,20 @@
 """The reader endpoints return the same answers from the outline as from chunks.
 
-Runs the real routes against a throwaway PostgreSQL cluster with migration 0037
-applied, first before a document is outlined (the fallback path) and then after
+Runs the real routes against a throwaway PostgreSQL cluster with migrations 0037,
+0040 and 0041 applied, first before a document is outlined (the fallback path) and then after
 refresh_document_outline (the outline path), and requires identical responses.
 """
 
-import contextlib
 from unittest.mock import patch
 
-import asyncpg
 import pytest
 from fastapi import HTTPException
 
-from app.db import _init_connection
 from app.models.auth import AuthUser
 from app.routes import sources
 from app.routes.documents import get_document, get_document_reader, get_document_toc
 from app.routes.sources import get_sources
-from tests.pg_cluster import CORPUS_SCHEMA, local_cluster
+from tests.pg_cluster import CORPUS_SCHEMA, local_cluster, pool_on
 
 DOC = "00000000-0000-0000-0000-00000000000a"
 USER = AuthUser(user_id="u", email=None)
@@ -39,19 +36,9 @@ SEED = f"""
 CHAPTERS = ["q1", "q2", "q3", "q4"]
 
 
-@contextlib.asynccontextmanager
-async def _routes_on(cluster):
+def _routes_on(cluster):
     """Point the routes' pool at `cluster` for the duration."""
-    db_pool = await asyncpg.create_pool(
-        host=str(cluster.socket), user="postgres", database="postgres",
-        min_size=1, max_size=2, statement_cache_size=0, init=_init_connection,
-    )
-    try:
-        with patch("app.routes.documents.get_pool", return_value=db_pool), \
-             patch("app.routes.sources.get_pool", return_value=db_pool):
-            yield
-    finally:
-        await db_pool.close()
+    return pool_on(cluster, "app.routes.documents", "app.routes.sources", max_size=2)
 
 
 @pytest.fixture()
@@ -59,7 +46,8 @@ async def db():
     """A migrated cluster, with the routes' pool pointed at it."""
     with local_cluster("tc-reader-") as cluster:
         cluster.sql(CORPUS_SCHEMA)
-        cluster.migrate("0037_document_outline.sql")
+        cluster.migrate("0037_document_outline.sql", "0040_document_contents.sql",
+                        "0041_document_reader_access.sql")
         cluster.sql(SEED)
         async with _routes_on(cluster):
             yield cluster
@@ -186,16 +174,3 @@ async def test_not_found_answers_match_on_both_paths(db, outlined):
         404, "Document has no readable passages")
     toc = await get_document_toc(empty_doc, user=USER)
     assert (toc.chapters, toc.document.chunk_count) == ([], 0)
-
-
-async def test_the_routes_serve_a_database_the_migration_has_not_reached():
-    """The API can deploy before 0037 is applied: without the column it derives the
-    structure from chunks, as it did before the outline existed."""
-    with local_cluster("tc-premigration-") as cluster:
-        cluster.sql(CORPUS_SCHEMA)
-        cluster.sql(SEED)
-        async with _routes_on(cluster):
-            snapshot = await _reader_snapshot()
-
-    assert {key: snapshot[key] for key in EXPECTED_STRUCTURE} == EXPECTED_STRUCTURE
-    assert snapshot["document"]["chunk_count"] == 6

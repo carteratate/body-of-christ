@@ -67,11 +67,6 @@ def cached_image(config: WorkConfig, leaf: int, cache: Path = IMAGE_CACHE) -> Pa
     return path
 
 
-# How a role in the reader view is drawn, and what its tag says.
-_ROLES = {"text": "", "heading": "heading", "epigraph": "epigraph",
-          "rejected": "rejected", "dropped": "dropped"}
-
-
 def reader_view(workdir: WorkDir, passages: list,
                 gate: str | None = None) -> Callable[[str], str] | None:
     """The work's view of a passage as readers will see it, as HTML, where its config
@@ -105,8 +100,8 @@ def _unavailable(exc: Exception) -> str:
 def _view_html(paragraphs: list[tuple[str, str]]) -> str:
     out = []
     for text, role in paragraphs:
-        css = _ROLES.get(role, "")
-        label = f" <small>({role})</small>" if role in ("heading", "epigraph", "rejected", "dropped") else ""
+        css = role if role in ("heading", "epigraph", "rejected", "dropped") else ""
+        label = f" <small>({css})</small>" if css else ""
         out.append(f"<p class='{css}'>{html.escape(text)}{label}</p>")
     return ("<details class=view><summary>How readers will see it</summary>"
             "<p><small>The same words, as the build sets them: quotation marks it adds, "
@@ -136,7 +131,11 @@ def render(workdirs: list[WorkDir]) -> str:
         # to check again, not as its old result.
         stale = set(result.stale)
         for e in check["sample"]:
-            p = passages[e["id"]]
+            p = passages.get(e["id"])
+            if p is None:
+                out.append(f"<h2>{html.escape(e['id'])} <span class=diff>No longer exists: "
+                           "draw the sample again</span></h2>")
+                continue
             state = ""
             if e["result"] != "pending" and e["id"] in stale:
                 state = "<span class=diff>Check again (text changed)</span>"
@@ -168,8 +167,8 @@ def serve(workdirs: list[WorkDir], by: str, port: int) -> None:
     # One check.json per work, read and rewritten whole, under a threaded server.
     recording = threading.Lock()
     for wd in workdirs:
-        for leaf in {leaf for p in wd.passages()
-                     if p.id in {e["id"] for e in start_check(wd)["sample"]} for leaf in p.leaves}:
+        sampled = {e["id"] for e in start_check(wd)["sample"]}
+        for leaf in {leaf for p in wd.passages() if p.id in sampled for leaf in p.leaves}:
             cached_image(wd.config, leaf)
 
     class Handler(BaseHTTPRequestHandler):

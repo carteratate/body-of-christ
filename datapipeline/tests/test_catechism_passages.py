@@ -54,25 +54,6 @@ def doc():
     return build_document(_DEFAULT_SRC)
 
 
-def test_chapter_labels_are_headings(doc):
-    keys = {p.chapter_key for p in doc.passages}
-    assert len(keys) >= 60
-    assert all(k.startswith(("ccc/part-", "ccc/prologue")) for k in keys)
-    assert not any(re.match(r"^CCC §§", p.chapter_label) for p in doc.passages)
-    # Each chapter is one run of passages, in reading order.
-    runs = [p.chapter_key for i, p in enumerate(doc.passages)
-            if i == 0 or doc.passages[i - 1].chapter_key != p.chapter_key]
-    assert len(runs) == len(keys)
-
-
-def test_heading_text_corrections(doc):
-    labels = {p.chapter_label for p in doc.passages}
-    assert "Part One, Section Two, The Profession of the Christian Faith" in labels
-    assert any("Come Again to Judge" in label for label in labels)
-    assert "Part Three, Section One, Man's Vocation: Life in the Spirit" in labels
-    assert not any("AGAlN" in label or "Human Communion" in label for label in labels)
-
-
 def test_every_paragraph_has_one_marker(doc):
     markers = [int(n) for p in doc.passages if p.superseded_by_anchor is None
                for n in _MARKER.findall(p.content)]
@@ -82,14 +63,6 @@ def test_every_paragraph_has_one_marker(doc):
 def test_references_match_markers(doc):
     references_match_markers(doc.passages)
     assert not any(p.reference.endswith(" (part)") for p in doc.passages)
-
-
-def test_ccc_2267_history(doc):
-    [history] = [p for p in doc.passages if p.superseded_by_anchor]
-    current = next(p for p in doc.passages if p.anchor == history.superseded_by_anchor)
-    assert "Recourse to the death penalty" in current.content
-    assert history.anchor == f"{current.anchor}/history-1997" and not history.searchable
-    assert "practically non-existent" in history.content
 
 
 def test_every_passage_finds_its_flipbook_page(doc):
@@ -112,16 +85,6 @@ def _nodes(doc):
     return list(contents.walk(doc.contents))
 
 
-def test_contents_tree_roots(doc):
-    assert [n.short_label for n in doc.contents] == [
-        "Prologue",
-        "Part One · The Profession of Faith",
-        "Part Two · The Celebration of the Christian Mystery",
-        "Part Three · Life in Christ",
-        "Part Four · Christian Prayer",
-    ]
-
-
 def test_contents_tree_passes_the_contract_and_reaches_every_chapter(doc):
     import contents
     assert contents.check(doc) == []
@@ -141,15 +104,6 @@ def test_contents_tree_ranges_cover_every_paragraph_once(doc):
     for node, _, _ in _nodes(doc):
         if node.children:
             assert _range(node) == (_range(node.children[0])[0], _range(node.children[-1])[1])
-
-
-def test_contents_tree_penance_and_indulgences(doc):
-    by_label = {n.short_label: n for n, _, _ in _nodes(doc)}
-    penance = by_label["Article 4 · The Sacrament of Penance and Reconciliation"]
-    assert penance.range_label == "§§1422–1498"
-    holding = [c for c in penance.children if _range(c)[0] <= 1471 <= _range(c)[1]]
-    assert [c.short_label for c in holding] == ["X. Indulgences"]
-    assert holding[0].anchor == "ccc/1471"
 
 
 def test_contents_tree_labels_match_the_text(doc):

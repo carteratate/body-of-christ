@@ -1,4 +1,4 @@
-import type { AttachedContext, CollectionOutcome } from "@/lib/search-stream";
+import type { CollectionOutcome } from "@/lib/search-stream";
 import { classifySearchErrorCode } from "./failure";
 import type {
   ActiveSearchSnapshot,
@@ -50,75 +50,21 @@ function freezeRequest(request: SearchRequest): SearchRequest {
     query: request.query.trim(),
     collections: Object.freeze([...request.collections]),
     translation: request.translation,
-    quota: request.quota,
+    ...(request.quota === undefined ? {} : { quota: request.quota }),
     ...(request.scopes ? { scopes: deepFreeze(structuredClone(request.scopes)) } : {}),
   });
 }
 
-function freezePassage(passage: Passage): Passage {
-  const context: AttachedContext | null = passage.context
-    ? {
-        relation: passage.context.relation,
-        parts: passage.context.parts.map((part) => Object.freeze({ ...part })),
-      }
-    : null;
-  if (context) {
-    Object.freeze(context.parts);
-    Object.freeze(context);
-  }
-  return Object.freeze({
-    ...passage,
-    source: {
-      ...passage.source,
-      facts: passage.source.facts == null
-        ? passage.source.facts
-        : structuredClone(passage.source.facts),
-    },
-    context,
-  });
-}
-
-function freezeOutcomes(
-  outcomes: Record<string, CollectionOutcome>,
-): Readonly<Record<string, CollectionOutcome>> {
-  return Object.freeze({ ...outcomes });
-}
-
-function validatePorts(ports: SearchExperiencePorts): void {
-  const unchecked = ports as SearchExperiencePorts & {
-    readonly credentials?: unknown;
-    readonly savedSearch?: unknown;
-    readonly pendingHistory?: unknown;
-    readonly ids?: unknown;
-    readonly guestAccess?: unknown;
-    readonly guestContinuity?: unknown;
-    readonly time?: unknown;
-  };
-  if (ports.audience.kind === "authenticated") {
-    if (!unchecked.credentials) {
-      throw new Error("Authenticated search experience requires a credential port.");
-    }
-    if (unchecked.guestAccess || unchecked.guestContinuity || unchecked.time) {
-      throw new Error("Authenticated search experience cannot use guest capabilities.");
-    }
-    return;
-  }
-  if (unchecked.credentials || unchecked.savedSearch || unchecked.pendingHistory || unchecked.ids) {
-    throw new Error("Guest search experience cannot use authenticated capabilities.");
-  }
-}
+/** A copy the transport cannot change; `emit` freezes it with the rest of the snapshot. */
+const copyPassage = (passage: Passage): Passage => structuredClone(passage);
 
 function isValidRequest(request: SearchRequest): boolean {
   return request.query.trim().length > 0
     && request.collections.length > 0
-    && request.translation.length > 0
-    && Number.isInteger(request.quota)
-    && request.quota > 0;
+    && request.translation.length > 0;
 }
 
 export function createSearchExperience(ports: SearchExperiencePorts): SearchExperience {
-  validatePorts(ports);
-
   const listeners = new Set<() => void>();
   let generation = 0;
   let userId: string | null = null;
@@ -129,7 +75,6 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
   let snapshot: SearchExperienceSnapshot = deepFreeze({
     status: "idle",
     runId: generation,
-    canRetry: false,
   });
 
   // Which guest search the snapshot shows, so each save updates its own entry.
@@ -146,7 +91,7 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
   ): ActiveSearchSnapshot | null => {
     if (!isValidRequest(continuity.request)) return null;
     const request = freezeRequest(continuity.request);
-    const passages = Object.freeze(continuity.passages.map(freezePassage));
+    const passages = Object.freeze(continuity.passages.map(copyPassage));
     const transport = continuity.outcome === null
       ? {
           status: "ranked-ready" as const,
@@ -158,17 +103,16 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
           searchId: continuity.searchId,
           resultCount: passages.length,
           outcome: continuity.outcome,
-          collectionOutcomes: freezeOutcomes({ ...continuity.collectionOutcomes }),
+          collectionOutcomes: { ...continuity.collectionOutcomes },
           persisted: true,
           deliveryOutcome: continuity.deliveryOutcome ?? null,
         };
     guestVisibleCollections = Object.freeze([
       ...(continuity.visibleCollections ?? continuity.request.collections),
     ]);
-    const startedAt = continuity.startedAt ?? continuity.savedAt;
     guestSearch = {
-      key: continuity.key ?? `guest-${startedAt}`,
-      startedAt,
+      key: continuity.key,
+      startedAt: continuity.startedAt,
       ...(continuity.session ? { session: continuity.session } : {}),
     };
     return {
@@ -180,7 +124,6 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
       presentation: { status: "revealed", filtersReady: true },
       passages,
       saveWarning: null,
-      canRetry: false,
     };
   };
 
@@ -278,7 +221,7 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
   };
 
   const exposeBufferedPassages = (ownedRun: ActiveRun): readonly Passage[] =>
-    Object.freeze(ownedRun.bufferedPassages.map((passage) => freezePassage({
+    Object.freeze(ownedRun.bufferedPassages.map((passage) => copyPassage({
       ...passage,
       explanation: ownedRun.bufferedExplanations[passage.chunk_id] ?? passage.explanation,
     })));
@@ -328,22 +271,14 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
     if (!isCurrent(ownedRun.id)) return;
     ownedRun.terminal = true;
     clearPending(ownedRun);
-    const request = ownedRun.request;
     emit({
       status: "failure",
       runId: ownedRun.id,
-      request,
+      request: ownedRun.request,
       restoreId: ownedRun.restoreId,
       failure,
       canRetry: retryable,
     });
-    if (request && ports.analytics) {
-      bestEffort(() => ports.analytics!.searchFailed({
-        audience: ports.audience.kind,
-        request,
-        code: failure.code,
-      }));
-    }
   };
 
   const preserveGuestCompletionFailure = (
@@ -361,13 +296,6 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
       transport: { ...current.transport, completionFailure: failure },
     };
     emit(next);
-    if (ports.analytics && ownedRun.request) {
-      bestEffort(() => ports.analytics!.searchFailed({
-        audience: "guest",
-        request: ownedRun.request!,
-        code: failure.code,
-      }));
-    }
     saveGuestContinuity(next);
     return true;
   };
@@ -387,16 +315,16 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
       }
       emit({ ...current, transport: { status: "searching", phase } });
     },
-    onPassage(passage) {
+    onChunk(passage) {
       if (!isCurrent(ownedRun.id)) return;
       const current = activeSnapshot(ownedRun.id);
       if (ownedRun.terminal) throw new Error("Passages cannot arrive after a terminal search event.");
       if (current.transport.status === "ranked-ready") {
         throw new Error("Passages cannot arrive after ranked results are ready.");
       }
-      ownedRun.bufferedPassages.push(freezePassage({ ...passage, explanation: null }));
+      ownedRun.bufferedPassages.push(copyPassage({ ...passage, explanation: null }));
     },
-    onPassagesReady(resultCount, trialSearchesUsed) {
+    onResultsReady(resultCount, trialSearchesUsed) {
       if (!isCurrent(ownedRun.id)) return;
       const current = activeSnapshot(ownedRun.id);
       if (ports.audience.kind !== "guest") {
@@ -422,7 +350,7 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
       if (!ownedRun.revealed) return;
       const passages = Object.freeze(current.passages.map((passage) =>
         passage.chunk_id === passageId
-          ? freezePassage({ ...passage, explanation: (passage.explanation ?? "") + delta })
+          ? copyPassage({ ...passage, explanation: (passage.explanation ?? "") + delta })
           : passage
       ));
       const next = { ...current, passages };
@@ -440,7 +368,7 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
         searchId,
         resultCount,
         outcome,
-        collectionOutcomes: freezeOutcomes(collectionOutcomes),
+        collectionOutcomes: { ...collectionOutcomes },
         persisted,
         deliveryOutcome: deliveryOutcome ?? null,
       };
@@ -459,15 +387,6 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
         bestEffort(() => ports.pendingHistory!.refresh());
       }
       recordGuestCompletion(ownedRun, resultCount);
-      const completedRequest = ownedRun.request;
-      if (ports.analytics && completedRequest) {
-        bestEffort(() => ports.analytics!.searchCompleted({
-          audience: ports.audience.kind,
-          request: completedRequest,
-          resultCount,
-          outcome,
-        }));
-      }
       saveGuestContinuity(next);
     },
     onError(message, code, stage, collectionOutcomes) {
@@ -485,7 +404,7 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
         message,
         code: code ?? classifySearchErrorCode(message),
         stage: stage ?? null,
-        collectionOutcomes: freezeOutcomes(collectionOutcomes ?? {}),
+        collectionOutcomes: { ...collectionOutcomes },
         rateLimit: null,
       } as const;
       if (preserveGuestCompletionFailure(ownedRun, current, failure)) return;
@@ -531,7 +450,7 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
     const next: ActiveSearchSnapshot = {
       ...current,
       passages: Object.freeze(current.passages.map((passage) =>
-        passage.explanation === null ? freezePassage({ ...passage, explanation: "" }) : passage)),
+        passage.explanation === null ? copyPassage({ ...passage, explanation: "" }) : passage)),
     };
     emit(next);
     saveGuestContinuity(next);
@@ -541,7 +460,7 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
     abortCurrent();
     clearPreparedPending();
     generation += 1;
-    emit({ status: "idle", runId: generation, canRetry: false });
+    emit({ status: "idle", runId: generation });
   };
 
   const emitPreparingSearch = (ownedRun: ActiveRun, request: SearchRequest) => {
@@ -554,35 +473,15 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
       presentation: { status: "animating", filtersReady: false, resultsReady: false },
       passages: Object.freeze([]),
       saveWarning: null,
-      canRetry: false,
     });
   };
 
   const startSearch = (requestInput: SearchRequest) => {
     if (!isValidRequest(requestInput)) return;
     const request = freezeRequest(requestInput);
-    if (ports.audience.kind === "guest" && ports.guestAccess) {
-      let canSearch: boolean;
-      try {
-        canSearch = ports.guestAccess.canSearch();
-      } catch (error: unknown) {
-        const ownedRun = nextRun(request, null, null);
-        emitPreparingSearch(ownedRun, request);
-        const message = error instanceof Error ? error.message : "Guest access could not be checked.";
-        failSearch(ownedRun, {
-          kind: "search",
-          message,
-          code: classifySearchErrorCode(message),
-          stage: "guest_access",
-          collectionOutcomes: EMPTY_OUTCOMES,
-          rateLimit: null,
-        });
-        return;
-      }
-      if (!canSearch) {
-        bestEffort(() => ports.guestAccess!.requestSignup("limit"));
-        return;
-      }
+    if (ports.audience.kind === "guest" && ports.guestAccess && !ports.guestAccess.canSearch()) {
+      bestEffort(() => ports.guestAccess!.requestSignup("limit"));
+      return;
     }
 
     const pendingEntryId = ports.pendingHistory
@@ -592,19 +491,13 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
     const ownedRun = nextRun(request, null, pendingEntryId);
     if (ports.audience.kind === "guest" && ports.guestContinuity) {
       guestVisibleCollections = Object.freeze([...request.collections]);
-      let startedAt: number;
-      try {
-        startedAt = ports.time?.now() ?? Date.now();
-      } catch {
-        startedAt = Date.now();
-      }
       let session: string | null = null;
       try {
         session = ports.guestContinuity.session?.() ?? null;
       } catch {}
       guestSearch = {
         key: `guest-${randomId()}`,
-        startedAt,
+        startedAt: ports.time?.now() ?? Date.now(),
         // Saves of this search go only to the guest session that ran it.
         ...(session ? { session } : {}),
       };
@@ -660,23 +553,8 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
       status: "restoring",
       runId: ownedRun.id,
       searchId,
-      canRetry: false,
     });
-    let credential: string | null;
-    try {
-      credential = ports.credentials.current();
-    } catch (error: unknown) {
-      const message = error instanceof Error ? error.message : "Authentication could not be checked.";
-      failSearch(ownedRun, {
-        kind: "restore",
-        message,
-        code: classifySearchErrorCode(message),
-        stage: "authentication",
-        collectionOutcomes: EMPTY_OUTCOMES,
-        rateLimit: null,
-      }, false);
-      return;
-    }
+    const credential = ports.credentials.current();
     if (!credential) {
       failSearch(ownedRun, {
         kind: "restore",
@@ -690,12 +568,7 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
     }
     const failRestoration = (error: unknown) => {
       if (!isCurrent(ownedRun.id) || ownedRun.controller.signal.aborted) return;
-      let classified;
-      try {
-        classified = ports.savedSearch!.classifyFailure?.(error);
-      } catch {
-        classified = undefined;
-      }
+      const classified = ports.savedSearch!.classifyFailure?.(error);
       const message = classified?.message
         ?? (error instanceof Error ? error.message : "Saved search could not be loaded.");
       failSearch(ownedRun, {
@@ -721,14 +594,13 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
         runId: ownedRun.id,
         searchId: result.searchId,
         request: freezeRequest(result.request),
-        passages: Object.freeze(result.passages.map(freezePassage)),
+        passages: Object.freeze(result.passages.map(copyPassage)),
         warning: result.warning,
         outcome: result.outcome ?? null,
-        collectionOutcomes: freezeOutcomes(result.collectionOutcomes ?? {}),
+        collectionOutcomes: { ...result.collectionOutcomes },
         deliveryOutcome: result.deliveryOutcome ?? null,
         originalResultCount: result.originalResultCount ?? null,
         historicalOutcomeUnknown: result.historicalOutcomeUnknown ?? false,
-        canRetry: false,
       });
     }).catch((error: unknown) => {
       failRestoration(error);
@@ -877,7 +749,6 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
         if (snapshot.status === "active-search") saveGuestContinuity(snapshot);
         break;
       case "open-guest-search": openGuestSearch(command.key); break;
-      case "cancel": resetToIdle(); break;
       case "reset":
         resetToIdle();
         if (ports.audience.kind === "guest" && ports.guestContinuity) {
@@ -904,7 +775,7 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
         generation += 1;
         disposed = true;
         listeners.clear();
-        snapshot = deepFreeze({ status: "idle", runId: generation, canRetry: false });
+        snapshot = deepFreeze({ status: "idle", runId: generation });
         break;
     }
   };

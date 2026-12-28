@@ -181,9 +181,9 @@ def with_headings(metadata: dict | None, marks: Sequence[dict]) -> dict | None:
 
 # --------------------------------------------------------------------------- splitting
 
-def _piece_starts(text: str, pieces: Sequence[str]) -> list[int]:
-    """Each piece's start in `text`, found moving forward: the splitters keep every
-    word once, in order (`ingest.pieces.piece_spans`)."""
+def piece_starts(text: str, pieces: Sequence[str]) -> list[int]:
+    """Each piece's start in `text`, found moving forward: the splitters
+    (`split_display_passage`) keep every word once, in order."""
     starts, cursor = [], 0
     for piece in pieces:
         start = text.find(piece, cursor)
@@ -203,7 +203,7 @@ def hold_headings(text: str, pieces: Sequence[str], marks: Sequence[dict]) -> li
     adapter's to fix, and the health check blocks it."""
     if len(pieces) < 2 or not marks:
         return list(pieces)
-    starts = _piece_starts(text, pieces)
+    starts = piece_starts(text, pieces)
     spans = [(s, s + len(p)) for s, p in zip(starts, pieces)]
     ordered = sorted(marks, key=lambda m: m["at"], reverse=True)
     out: list[tuple[int, int]] = []
@@ -234,7 +234,7 @@ def split_marks(text: str, pieces: Sequence[str], marks: Sequence[dict]
     """The marks of each piece cut from `text`, with offsets into the piece. A cut
     inside a marked span is refused: headings are whole paragraphs, and the splitters
     prefer paragraph breaks, so one there means the unit's text and its marks disagree."""
-    starts = _piece_starts(text, pieces)
+    starts = piece_starts(text, pieces)
     out: list[list[dict]] = [[] for _ in pieces]
     for m in sorted(marks, key=lambda m: m["at"]):
         for k, (start, piece) in enumerate(zip(starts, pieces)):

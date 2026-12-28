@@ -12,13 +12,11 @@ The acceptance checks are docs/corpus-cleanup/P2-P3-schema-reader-policy.md, ite
 import contextlib
 from unittest.mock import patch
 
-import asyncpg
 import httpx
 import pytest
 from fastapi import HTTPException
 
 from app.corpus_lifecycle import CorpusLifecycleError
-from app.db import _init_connection
 from app.models.auth import AuthUser
 from app.routes import sources
 from app.routes.bookmarks import list_bookmarks
@@ -27,10 +25,8 @@ from app.routes.documents import (
 )
 from app.routes.reading_progress import get_reading_progress, list_reading_progress
 from app.routes.search import get_search_results
-from tests.pg_cluster import local_cluster
-from tests.test_corpus_facts_migration import (
-    EARLIER, PRODUCTION_SCHEMA, SCHEMA_MIGRATION, VALIDATE_MIGRATION,
-)
+from tests.pg_cluster import pool_on
+from tests.test_corpus_facts_migration import corpus_cluster
 
 pytestmark = pytest.mark.real_corpus_schema
 
@@ -173,29 +169,16 @@ ROUTE_MODULES = ("search", "bookmarks", "documents", "sources", "reading_progres
 
 @pytest.fixture(scope="module")
 def cluster():
-    with local_cluster("tc-lifecycle-") as running:
-        running.sql(PRODUCTION_SCHEMA)
-        running.migrate(*EARLIER, SCHEMA_MIGRATION.name, VALIDATE_MIGRATION.name)
-        running.sql(USER_TABLES)
-        running.sql(SEED)
+    with corpus_cluster("tc-lifecycle-", USER_TABLES, SEED) as running:
         yield running
 
 
 @contextlib.asynccontextmanager
 async def _pool_on(cluster):
-    pool = await asyncpg.create_pool(
-        host=str(cluster.socket), user="postgres", database="postgres",
-        min_size=1, max_size=3, statement_cache_size=0, init=_init_connection,
-    )
-    try:
-        with contextlib.ExitStack() as stack:
-            for name in ROUTE_MODULES:
-                stack.enter_context(patch(f"app.routes.{name}.get_pool", return_value=pool))
-            stack.enter_context(patch("app.corpus_schema.get_pool", return_value=pool))
-            stack.enter_context(patch.object(sources, "_sources_cache", None))
+    async with pool_on(cluster, "app.corpus_schema",
+                       *(f"app.routes.{name}" for name in ROUTE_MODULES)) as pool:
+        with patch.object(sources, "_sources_cache", None):
             yield pool
-    finally:
-        await pool.close()
 
 
 @pytest.fixture()

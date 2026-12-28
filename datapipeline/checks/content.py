@@ -86,6 +86,7 @@ from checks.structure import (load_summa_corrections, summa_articles_built,
                               summa_role)
 import registry
 from identity import unit_anchor
+from ingest.editorial import AUTHORIAL_ARGUMENTS, CHAPTER_TITLE_WORKS
 from ingest.pieces import unit_reference
 from model import Document
 from registry import rejected_voice as rv
@@ -239,25 +240,10 @@ def summa_reference_has_question(documents: list[Document]) -> Failures:
 
 # --------------------------------------------------------------------------- editorial
 
+# The patterns are the check's own, apart from the adapter's in `ingest.editorial`; the
+# lists of works are decisions, so it reads the adapter's.
 ARGUMENT_LINE = re.compile(r"^(Chapter [IVXLC]+\.?\s*[—-]*\s*)?Argument\s*[.:—]")
-# R4 (docs/research/R4-refutation.md): the Refutation's book summaries are Hippolytus's own.
-AUTHORIAL_ARGUMENTS = frozenset({"church-fathers/third-century-2.xml#iii.iii"})
 CHAPTER_TITLE_LINE = re.compile(r"^(?:Chapter|Chap\.) [IVXLC\d]+\.?\s*[—–-]+\s*\S")
-# The works whose chapter titles are a later editor's (Decision log "Editors' chapter
-# titles in passage text", 9 Oct 2026), by source key: On the Trinity, the Enchiridion, On
-# the Catechising of the Uninstructed, Faith and the Creed and On Christian Doctrine (NPNF,
-# 1.8b, which split the treatise volume into its works); the Banquet, On the Apparel of
-# Women and To His Wife (ANF, 1.8a). City of God's titles are the ancient capitula and stay.
-CHAPTER_TITLE_WORKS = frozenset({
-    "church-fathers/on-the-holy-trinity.xml#iv.i",
-    "church-fathers/on-the-holy-trinity.xml#iv.ii",
-    "church-fathers/on-the-holy-trinity.xml#iv.iii",
-    "church-fathers/on-the-holy-trinity.xml#iv.iv",
-    "church-fathers/city-of-god.xml#v",
-    "church-fathers/third-century-3.xml#xi.iii",
-    "church-fathers/third-century.xml#iii.iii",
-    "church-fathers/third-century.xml#iii.v",
-})
 PROVENANCE_LINE = re.compile(
     r"(?<![\w\[])(?:Mai|Script\.\s?[Vv]et\.|Gallandi|Galland|Apud|Fabricius|Combefis|Pitra|"
     r"Bandini|Routh|Lambecius|Ex Leontio|Ex Leontii|Spicil\.)(?=\W).*?"
@@ -508,8 +494,6 @@ def narrative_of_author_death(works: list[dict]) -> Failures:
 
 
 def load_works(path: str = WORKS_PATH) -> list[dict]:
-    if not os.path.exists(path):
-        return []
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 
@@ -550,8 +534,12 @@ def roman_case(collection: str, documents: list[Document]) -> Failures:
     return out
 
 
-# Collections whose adapters do not yet cite each piece on its own (1.6).
-UNIQUE_REFERENCE_PENDING = ("catechism",)
+# References known to be shared, by source key, with how many passages carry each: the Roman
+# Catechism prints two headings more than once in its chapter on the Eucharist.
+SHARED_REFERENCES = {"catechism/roman-catechism": {
+    "Roman Catechism, Sacraments, The Eucharist, Proof from Scripture": 3,
+    "Roman Catechism, Sacraments, The Eucharist, Proof from the Teaching of the Church": 2,
+}}
 
 
 # A law's closing holding an article: a numbered paragraph, or this much text.
@@ -590,7 +578,9 @@ def law_closings(collection: str, documents: list[Document]) -> Failures:
 def unique_references(collection: str, documents: list[Document]) -> Failures:
     out: Failures = {}
     for d in documents:
-        shared = sorted(r for r, n in Counter(p.reference for p in d.passages).items() if n > 1)
+        known = SHARED_REFERENCES.get(_source_key(d), {})
+        shared = sorted(r for r, n in Counter(p.reference for p in d.passages).items()
+                        if n > known.get(r, 1))
         if shared:
             out[f"labels.unique_reference:{collection}/{d.id}"] = shared
     return out
@@ -652,8 +642,7 @@ def run(collection: str, documents: list[Document], *, corrections: dict | None 
     if collection == "church-law":
         out.update(law_closings(collection, documents))
     out.update(roman_case(collection, documents))
-    if collection not in UNIQUE_REFERENCE_PENDING:
-        out.update(unique_references(collection, documents))
+    out.update(unique_references(collection, documents))
     out.update(unique_titles(collection, documents))
     out.update(rejected_voice(collection, documents, ranges))
     works = load_works() if works is None else works

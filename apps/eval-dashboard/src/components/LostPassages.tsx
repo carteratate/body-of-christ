@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Grade } from "./Grade";
 import { PassagePath } from "./PassagePath";
 import { DECISION, reasonText, stageName } from "@/lib/plain";
+import { read } from "@/lib/read";
 import type { CaseArm, Cut, PassageTrace } from "@/lib/types";
 
 // The runner records the AI's refusals at the duplicate check; they are the AI's, as the funnel says.
@@ -25,15 +26,11 @@ export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
   useEffect(() => {
     if (!open) return;
     const ctrl = new AbortController();
-    fetch(
+    read<PassageTrace>(
       `/api/runs/${encodeURIComponent(runId)}/attempts/${encodeURIComponent(arm.attempt_id)}/passages/${encodeURIComponent(open)}`,
-      { signal: ctrl.signal },
+      ctrl.signal,
     )
-      .then(async (r) => {
-        const body = await r.json();
-        if (!r.ok) throw new Error(typeof body.detail === "string" ? body.detail : r.statusText);
-        setAnswer({ id: open, trace: body as PassageTrace });
-      })
+      .then((trace) => setAnswer({ id: open, trace }))
       .catch((e) => {
         if (!ctrl.signal.aborted) setAnswer({ id: open, error: e instanceof Error ? e.message : String(e) });
       });

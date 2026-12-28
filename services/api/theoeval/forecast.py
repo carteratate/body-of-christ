@@ -187,18 +187,16 @@ def _listwise_pool(arm: ArmConfig, n_collections: int, quota: int, focused: bool
     if focused:
         return FOCUSED_TERMINAL_CANDIDATE_BUDGET
 
-    def standard(rerank) -> int:
-        if rerank.terminal_seats is not None:
-            # Seats x the collections that returned candidates (the cap never trims). That
-            # product is not monotone in the count, so take the most any count up to n seats.
-            seats = rerank.terminal_seats
-            return max(seats.per_collection(a) * a for a in range(1, n_collections + 1))
-        keep = quota + settings.cohere_keep_extra
-        # The global cap, except that every collection keeps its floor.
-        return min(keep * n_collections,
-                   max(settings.llm_pool_global_cap, settings.llm_pool_floor_per_col * n_collections))
-
-    return standard(_arm_config(arm).rerank)
+    rerank = _arm_config(arm).rerank
+    if rerank.terminal_seats is not None:
+        # Seats x the collections that returned candidates (the cap never trims). That
+        # product is not monotone in the count, so take the most any count up to n seats.
+        seats = rerank.terminal_seats
+        return max(seats.per_collection(a) * a for a in range(1, n_collections + 1))
+    keep = quota + settings.cohere_keep_extra
+    # The global cap, except that every collection keeps its floor.
+    return min(keep * n_collections,
+               max(settings.llm_pool_global_cap, settings.llm_pool_floor_per_col * n_collections))
 
 
 def _listwise_model(rerank) -> str:
@@ -217,11 +215,10 @@ def forecast(
     cached_keys: frozenset[str] = frozenset(),
     max_card_tokens: int = MAX_CARD_TOKENS,
     rates: Mapping[str, tuple[float, float]] | None = None,
-    cohere_per_unit: float | None = None,
     citation_tokens: Callable[[str, tuple[str, ...]], tuple[int, int]] | None = None,
 ) -> Forecast:
-    """Price ``plan``. ``rates`` (model -> $ per million input, output tokens) and
-    ``cohere_per_unit`` default to the pinned production rates.
+    """Price ``plan``. ``rates`` (model -> $ per million input, output tokens)
+    defaults to the pinned production rates.
 
     ``citation_tokens(level, collections)`` bounds one citation-proposer call (#728) as
     (input, output) tokens (``CitationSetup.worst_tokens``, whose input budgets a question of
@@ -233,10 +230,14 @@ def forecast(
     pinned = ct.pricing_snapshot()
     if rates is None:
         rates = {m: (r["input"], r["output"]) for m, r in pinned["token_rates_per_million"].items()}
-    per_unit: float = pinned["cohere_rerank_per_search_unit"] if cohere_per_unit is None else cohere_per_unit
+    per_unit: float = pinned["cohere_rerank_per_search_unit"]
     models = retrieval_models()
     unpriced: set[str] = set()
-    cohere_tries = COHERE_SDK_TRIES  # a 429 is refused unprocessed and unbilled (see above)
+    # The most units one Cohere call can bill: one per query plus 100 document chunks of up to
+    # 500 tokens, with at most cohere_max_pool documents, each cut to cohere_max_tokens_per_doc,
+    # and the question in every chunk.
+    chunks = math.ceil((settings.cohere_max_tokens_per_doc + QUESTION_BOUND) / 500)
+    worst_units = math.ceil(settings.cohere_max_pool * chunks / 100)
 
     def tokens(model: str, n_in: float, n_out: float) -> float | None:
         if model not in rates:
@@ -308,14 +309,9 @@ def forecast(
                 if arm.hyde:
                     counts["retrieve:hyde"] += len(cols)
         if arm.dedicated_rerank:
-            # One call per collection. A call bills one unit per query plus 100 document
-            # chunks of up to 500 tokens: at most cohere_max_pool documents, each cut to
-            # cohere_max_tokens_per_doc, with the question in every chunk.
-            chunks = math.ceil((settings.cohere_max_tokens_per_doc + QUESTION_BOUND) / 500)
-            worst_units = math.ceil(settings.cohere_max_pool * chunks / 100)
-            n = len(cols)
+            n = len(cols)  # one call per collection
             add("cohere", "cohere-rerank", n, n * EXPECTED["cohere_units"] * per_unit,
-                n * worst_units * cohere_tries * per_unit)
+                n * worst_units * COHERE_SDK_TRIES * per_unit)
         if arm.listwise_rerank:
             model = _listwise_model(_arm_config(arm).rerank)
             pool = _listwise_pool(arm, len(cols), item.search.quota, item.search.focused)
@@ -342,11 +338,10 @@ def forecast(
         item_worst.append(sum(worst_usd.values()) - before + this_capture)
 
     # Where the worst case comes from, stage by stage: why it sits above the expected figure.
-    chunks = math.ceil((settings.cohere_max_tokens_per_doc + QUESTION_BOUND) / 500)
     gap_notes = {
         "cohere": (f"expected 1 search unit per call (the packer fills one); worst "
-                   f"{math.ceil(settings.cohere_max_pool * chunks / 100)} units (every document at "
-                   f"{settings.cohere_max_tokens_per_doc} tokens) x {cohere_tries} SDK tries"),
+                   f"{worst_units} units (every document at "
+                   f"{settings.cohere_max_tokens_per_doc} tokens) x {COHERE_SDK_TRIES} SDK tries"),
         "listwise": (f"expected {EXPECTED['listwise_input']:,} input tokens; worst every card at "
                      f"{max_card_tokens:,} tokens and the longest output, x {LLM_TRIES} tries"),
         "hyde": f"expected typical prompt and passage sizes; worst the longest allowed, x {LLM_TRIES} tries",
@@ -378,7 +373,7 @@ def forecast(
             "expected_sizes_tokens": EXPECTED, "prompt_bound_tokens": PROMPT_BOUND,
             "question_bound_tokens": QUESTION_BOUND,
             "max_listwise_card_tokens": max_card_tokens,
-            "http_attempts_per_request": {"embed": EMBED_TRIES, "llm": LLM_TRIES, "cohere": cohere_tries},
+            "http_attempts_per_request": {"embed": EMBED_TRIES, "llm": LLM_TRIES, "cohere": COHERE_SDK_TRIES},
             "max_attempts_per_item": MAX_ATTEMPTS, "cached_captures": dry["cached_captures"],
             "models": models,
         },

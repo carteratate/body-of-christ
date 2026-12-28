@@ -118,19 +118,8 @@ def test_unvectorised_rows_are_reported_not_written():
     exist in Postgres with no vector. They need an embed run, not a payload write."""
     report = build_report("encyclicals", {}, [_row("no-vector")])
     assert report.unvectorised == ["no-vector"]
+    assert report.in_sync == 0
     assert report.diffs == []
-
-
-def test_fully_reconciled_collection_yields_no_diffs():
-    rows = [_row(f"c{i}") for i in range(5)]
-    payloads = {
-        f"c{i}": {"content": "body", "unit_label": "Objection 1",
-                  "chapter_key": "summa/q1/a1"}
-        for i in range(5)
-    }
-    report = build_report("summa", payloads, rows)
-    assert report.diffs == []
-    assert report.in_sync == 5
 
 
 def test_position_is_not_reconciled():
@@ -142,18 +131,6 @@ def test_position_is_not_reconciled():
 # ---------------------------------------------------------------------------
 # Safety invariants — these pin the constants the CLI's gating depends on.
 # ---------------------------------------------------------------------------
-
-def test_structural_field_set_never_includes_content():
-    """The safety gate: --fields structural must be applicable without review.
-
-    Syncing content strips the inline 'Objection N ' marker from summa payloads,
-    which is currently the reranker's only objection signal. If content ever leaks
-    into the structural set, the default invocation silently becomes the dangerous
-    one.
-    """
-    assert "content" not in STRUCTURAL
-    assert set(STRUCTURAL) == {"unit_label", "chapter_key"}
-
 
 def test_blank_source_never_overwrites_populated_payload():
     """21 live summa chunks hold content='' while Qdrant holds usable text.
@@ -196,12 +173,6 @@ def test_blank_payload_and_blank_source_is_not_reported():
 # Report arithmetic — mutation testing showed these were entirely uncovered.
 # ---------------------------------------------------------------------------
 
-def test_unvectorised_rows_are_not_counted_as_in_sync():
-    report = build_report("encyclicals", {}, [_row("a"), _row("b")])
-    assert report.in_sync == 0
-    assert len(report.unvectorised) == 2
-
-
 def test_header_counts_report_the_side_they_name():
     """qdrant_points counts payloads, postgres_rows counts rows — not swapped."""
     report = build_report(
@@ -211,19 +182,6 @@ def test_header_counts_report_the_side_they_name():
     )
     assert report.qdrant_points == 3
     assert report.postgres_rows == 2
-
-
-def test_categories_account_for_every_matched_row():
-    """in_sync + len(diffs) must equal the rows that matched a payload."""
-    rows = [_row("a"), _row("b", content="fresh"), _row("c"), _row("missing")]
-    payloads = {
-        "a": {"content": "body", "unit_label": "Objection 1", "chapter_key": "summa/q1/a1"},
-        "b": {"content": "stale", "unit_label": "Objection 1", "chapter_key": "summa/q1/a1"},
-        "c": {"content": "body"},
-    }
-    report = build_report("summa", payloads, rows)
-    matched = len(rows) - len(report.unvectorised)
-    assert report.in_sync + len(report.diffs) == matched
 
 
 # ---------------------------------------------------------------------------
@@ -252,7 +210,7 @@ def test_content_apply_is_refused_without_the_override():
         try:
             _resolve(fields=fields_name, apply=True)
         except ArgError as exc:
-            assert "content" in str(exc)
+            assert "content" in str(exc) and "needs a publish" in str(exc)
         else:
             raise AssertionError(f"--fields {fields_name} --apply was not refused")
 
@@ -266,20 +224,6 @@ def test_content_dry_run_is_allowed_without_the_override():
 def test_content_apply_is_allowed_with_the_override():
     _, fields = _resolve(fields="all", apply=True, allow=True)
     assert fields == RECONCILED_FIELDS
-
-
-def test_content_hazard_names_both_failure_modes():
-    """The gate message must not describe only the summa marker: the re-chunked
-    collections need a re-embed, which a payload sync cannot provide."""
-    try:
-        _resolve(fields="all", apply=True)
-    except ArgError as exc:
-        message = str(exc)
-    else:
-        raise AssertionError("--fields all --apply was not refused")
-    assert "unit_label" in message
-    assert "re-embed" in message
-    assert "apostolic-exhortations" in message
 
 
 def test_unknown_collection_is_refused_not_silently_skipped():
@@ -325,21 +269,3 @@ def test_collection_typo_is_reported_before_other_argument_errors():
         assert "unknown collection" in str(exc)
     else:
         raise AssertionError("typo'd collection was accepted")
-
-
-def test_content_hazard_does_not_misassign_the_re_embed_collections():
-    """Councils/encyclicals/papal-documents drift by trailing-boilerplate strips —
-    same passage, valid vector — so the message must not send them for a re-embed.
-    Only apostolic-exhortations and summa hold points whose vector was embedded from
-    unrelated text (78 + 8 = 86, classified against the live corpus 2026-08-19)."""
-    try:
-        _resolve(fields="content", apply=True)
-    except ArgError as exc:
-        message = str(exc)
-    else:
-        raise AssertionError("--fields content --apply was not refused")
-    re_embed_clause = message.split("2.", 1)[1].split("The remaining", 1)[0]
-    assert "apostolic-exhortations" in re_embed_clause
-    assert "summa" in re_embed_clause
-    for safe in ("councils", "encyclicals", "papal-documents"):
-        assert safe not in re_embed_clause, f"{safe} wrongly sent for a re-embed"

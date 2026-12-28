@@ -7,6 +7,7 @@ contract spec §2–3.
 from __future__ import annotations
 
 import re
+import unicodedata
 import uuid
 
 # Fixed project namespace — NEVER change. Every document_id derives from this;
@@ -19,6 +20,13 @@ _NON_SLUG = re.compile(r"[^a-z0-9]+")
 def slugify(text: str) -> str:
     """Lowercase, hyphenate, trim to a URL-safe slug."""
     return _NON_SLUG.sub("-", text.strip().lower()).strip("-")
+
+
+def folded_slug(text: str) -> str:
+    """`slugify` that keeps an accented letter's letter ("Allorché" -> "allorche"), for the
+    file names scripts/vendor_sources.py gives. IDs depend on `slugify`, which drops it."""
+    return slugify("".join(c for c in unicodedata.normalize("NFKD", text)
+                           if not unicodedata.combining(c)))
 
 
 def document_id(*parts: object) -> str:

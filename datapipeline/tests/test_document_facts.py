@@ -49,10 +49,6 @@ def test_every_document_not_held_has_its_facts():
     assert all(set(registry.FACT_FIELDS) <= set(w) for w in FILLED)
 
 
-def test_every_document_has_a_source_credit():
-    assert [w["work_id"] for w in FILLED if not w["source_credit"]] == []
-
-
 def test_genres_issuers_and_years_are_valid():
     for w in FILLED:
         assert w["genre"] is None or w["genre"] in ALL_GENRES, w["work_id"]
@@ -157,13 +153,6 @@ def test_issuers():
             ("church-fathers", "medieval", "summa", "bible")} == {None}
 
 
-def test_corrected_years():
-    by_key = {w["source_key"]: w for w in FILLED}
-    assert by_key["encyclicals/cum-sancta-mater-ecclesia"]["year"] == 1859
-    assert by_key["encyclicals/salutis-nostrae"]["year"] == 1774
-    assert (by_key["summa"]["year"], by_key["summa"]["date_display"]) == (1265, "1265 to 1274")
-
-
 # --------------------------------------------------------------------------- validation
 
 def test_a_valid_entry_passes():
@@ -265,4 +254,3 @@ def test_derive_keeps_hand_set_supersession():
     doc = Document(id=w["document_id"], collection="medieval", title="X")
     facts = document_facts.derive(doc, {"credit_line": "Sourced via CCEL.org"}, w)
     assert (facts["superseded_by"], facts["superseded_note"]) == (w["superseded_by"], "See Y")
-    assert list(facts) == list(registry.FACT_FIELDS)

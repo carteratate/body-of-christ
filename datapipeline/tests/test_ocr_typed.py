@@ -71,13 +71,15 @@ def test_the_ocr_is_aligned_to_each_passage_in_order():
     assert align_ocr(texts, ocr) == [texts[0], texts[1]]
 
 
+TYPED = WorkConfig(work="typed", title="Typed", scan="scan", pages=("7", "7"),
+                   baseline=Baseline("b.html", "^S", "^E"),
+                   typed={"reader": "pearse", "files": [], "volume": 1})
+
+
 def _typed_work(tmp_path, settled=None):
     works = tmp_path / "works"
     works.mkdir(parents=True)
-    config = WorkConfig(work="typed", title="Typed", scan="scan", pages=("7", "7"),
-                        baseline=Baseline("b.html", "^S", "^E"),
-                        typed={"reader": "pearse", "files": [], "volume": 1})
-    w = WorkDir(config, root=tmp_path / "work")
+    w = WorkDir(TYPED, root=tmp_path / "work")
     w.save_passages([_passage("The preation of the world.", "The creation of the world.")])
     if settled is not None:
         (works / "typed.settled.json").write_text(json.dumps(settled), encoding="utf-8")
@@ -118,10 +120,7 @@ def test_words_left_out_at_a_passage_break_are_listed():
 def test_a_settlement_covers_one_place_only(tmp_path):
     works = tmp_path / "works"
     works.mkdir()
-    config = WorkConfig(work="typed", title="Typed", scan="scan", pages=("7", "7"),
-                        baseline=Baseline("b.html", "^S", "^E"),
-                        typed={"reader": "pearse", "files": [], "volume": 1})
-    w = WorkDir(config, root=tmp_path / "work")
+    w = WorkDir(TYPED, root=tmp_path / "work")
     w.save_passages([_passage("The preation and the second preation.",
                               "The creation and the second creation.")])
     # Named by the words before it, a settlement holds its place when a fix elsewhere in
@@ -142,11 +141,8 @@ def test_a_settlement_covers_one_place_only(tmp_path):
 
 
 def test_compare_refuses_a_work_not_built(tmp_path):
-    config = WorkConfig(work="typed", title="Typed", scan="scan", pages=("7", "7"),
-                        baseline=Baseline("b.html", "^S", "^E"),
-                        typed={"reader": "pearse", "files": [], "volume": 1})
     with pytest.raises(RuntimeError, match="no passages"):
-        write_compare(WorkDir(config, root=tmp_path / "work"))
+        write_compare(WorkDir(TYPED, root=tmp_path / "work"))
 
 
 def test_an_added_part_is_a_disagreement_and_a_lost_letter_is_not():
@@ -158,10 +154,7 @@ def test_an_added_part_is_a_disagreement_and_a_lost_letter_is_not():
 
 
 def test_a_typed_work_with_no_passages_does_not_pass(tmp_path):
-    config = WorkConfig(work="typed", title="Typed", scan="scan", pages=("7", "7"),
-                        baseline=Baseline("b.html", "^S", "^E"),
-                        typed={"reader": "pearse", "files": [], "volume": 1})
-    result = evaluate(WorkDir(config, root=tmp_path / "work"), baseline=["The world."])
+    result = evaluate(WorkDir(TYPED, root=tmp_path / "work"), baseline=["The world."])
     assert result.status == "pending" and "no passages" in result.reasons[0]
 
 
@@ -197,3 +190,12 @@ def test_after_heading_keeps_a_first_paragraph_set_before_any_page_marker(tmp_pa
     assert [p.text for p in paras] == ["1. Have you seen the rich man?", "And again he says."]
     # The default rule starts one block before the first marker and loses it.
     assert "1. Have you seen the rich man?" not in [p.text for p in read_pearse(path)[0]]
+
+
+def test_a_disagreement_names_the_page_its_paragraph_opens_on():
+    first, second = "The Lord gave light to all.", "He that heareth is mortal as we are."
+    passage = _passage(f"{first}\n\n{second}", f"{first}\n\n{second}".replace("mortal", "immortal"))
+    passage.pages = ["12", "13"]
+    assert [d.page for d in disagreements(passage)] == ["12"]      # pages not recorded
+    passage.paragraph_pages = ["12", "13"]
+    assert [d.page for d in disagreements(passage)] == ["13"]

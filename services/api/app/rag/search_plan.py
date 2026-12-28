@@ -1,7 +1,7 @@
 """Resolve a submitted search into one validated execution plan."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Iterable, Mapping
 
 from app.config import settings
@@ -12,6 +12,9 @@ from app.rag.constants import (
 
 ALLOWED_QUOTAS: frozenset[int] = frozenset({3, 4, 5, 10})
 FOCUSED_QUOTA = 10
+# What the steps that size themselves by a quota read when the site picks the amount.
+# Production's seat rule and retrieval depth ignore it; the last-resort minimum shows 5.
+_SITE_STEP_QUOTA = 5
 FOCUSED_TERMINAL_CANDIDATE_BUDGET = 25
 FOCUSED_MAX_PASSAGES_PER_SOURCE = 4
 STANDARD_MAX_PASSAGES_PER_SOURCE = 2
@@ -41,18 +44,30 @@ def http_detail(exc: SearchPlanError) -> str | dict[str, str]:
 @dataclass(frozen=True)
 class SearchPlan:
     collections: tuple[str, ...]
-    quota: int
+    # Passages per collection, or None: the site picks the amount (`steps/site_choice`).
+    # The web has sent none since the 3/4/5/10 buttons went (Dec 2026); a number still
+    # works, for a page loaded before that and for evaluation.
+    quota: int | None
     # Only collections the user narrowed (5.1a); every other collection is searched
     # whole. A genre or issuer selection never counts as a collection, so it changes
     # nothing about focused search.
     scopes: tuple[CollectionScope, ...] = ()
 
     def __post_init__(self) -> None:
-        if self.quota not in ALLOWED_QUOTAS:
-            raise SearchPlanError("invalid_quota", "Search plan has an invalid quota.")
+        if self.quota is not None and self.quota not in ALLOWED_QUOTAS:
+            raise SearchPlanError(
+                "invalid_quota", f"Quota must be one of {sorted(ALLOWED_QUOTAS)}.",
+            )
+        # Before the empty check: quota 10 with no collection is a focused search asked
+        # for wrongly (422), not an empty selection (400).
+        if self.focused and len(self.collections) != 1:
+            raise SearchPlanError(
+                "focused_collection_count", "Quota 10 requires exactly one collection.",
+            )
         if not self.collections:
             raise SearchPlanError(
-                "no_valid_collections", "Search plan requires at least one collection."
+                "no_valid_collections",
+                f"No valid collections specified. Valid values: {sorted(VALID_COLLECTIONS)}",
             )
         if len(set(self.collections)) != len(self.collections):
             raise SearchPlanError(
@@ -61,11 +76,6 @@ class SearchPlan:
         if set(self.collections) - VALID_COLLECTIONS:
             raise SearchPlanError(
                 "invalid_collections", "Search plan contains an invalid collection."
-            )
-        if self.focused and len(self.collections) != 1:
-            raise SearchPlanError(
-                "focused_collection_count",
-                "Quota 10 requires exactly one collection.",
             )
         scoped = [scope.collection for scope in self.scopes]
         if len(set(scoped)) != len(scoped) or set(scoped) - set(self.collections):
@@ -94,6 +104,20 @@ class SearchPlan:
     @property
     def focused(self) -> bool:
         return self.quota == FOCUSED_QUOTA
+
+    @property
+    def site_chooses(self) -> bool:
+        return self.quota is None
+
+    @property
+    def step_quota(self) -> int:
+        return _SITE_STEP_QUOTA if self.quota is None else self.quota
+
+    @property
+    def one_collection_in_depth(self) -> bool:
+        """Search the one collection in depth: every Bible genre gets its HyDE passage.
+        A focused search, and a site-chosen one over a single collection."""
+        return self.focused or (self.site_chooses and len(self.collections) == 1)
 
     @property
     def terminal_candidate_budget(self) -> int:
@@ -169,32 +193,14 @@ def resolve_scopes(
 
 def resolve_search_plan(
     collections: Iterable[str],
-    quota: int,
+    quota: int | None,
     scope_filters: Mapping[str, Mapping[str, Iterable[str] | None]] | None = None,
 ) -> SearchPlan:
-    """Normalize collections and enforce the focused-search invariant once."""
-    if quota not in ALLOWED_QUOTAS:
-        raise SearchPlanError(
-            "invalid_quota",
-            f"Quota must be one of {sorted(ALLOWED_QUOTAS)}.",
-        )
-
+    """Normalize collections and build the validated plan."""
     normalized = tuple(dict.fromkeys(
         collection for collection in collections if collection in VALID_COLLECTIONS
     ))
-    focused = quota == FOCUSED_QUOTA
-    if focused and len(normalized) != 1:
-        raise SearchPlanError(
-            "focused_collection_count",
-            "Quota 10 requires exactly one collection.",
-        )
-    if not normalized:
-        raise SearchPlanError(
-            "no_valid_collections",
-            f"No valid collections specified. Valid values: {sorted(VALID_COLLECTIONS)}",
-        )
-
-    return SearchPlan(
-        collections=normalized, quota=quota,
-        scopes=resolve_scopes(normalized, scope_filters),
-    )
+    # Without its scopes first, so a wrong quota or collection count is reported before a
+    # wrong genre.
+    plan = SearchPlan(collections=normalized, quota=quota)
+    return replace(plan, scopes=resolve_scopes(normalized, scope_filters))

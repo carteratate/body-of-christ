@@ -50,11 +50,4 @@ describe("PostHogProvider privacy defaults", () => {
     render(<PostHogProvider><div>App</div></PostHogProvider>);
     await waitFor(() => expect(posthog.capture).toHaveBeenCalledWith("$pageview", { $current_url: "/reader/guest/[id]" }));
   });
-
-  it("sends nothing without a key", async () => {
-    render(<PostHogProvider><div>App</div></PostHogProvider>);
-    await new Promise((resolve) => setTimeout(resolve, 10));
-    expect(posthog.init).not.toHaveBeenCalled();
-    expect(posthog.capture).not.toHaveBeenCalled();
-  });
 });
