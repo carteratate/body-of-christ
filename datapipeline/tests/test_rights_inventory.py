@@ -8,7 +8,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "747c0369031a413b5fda04c7988ff03c"   # 1158: The Rule of St. Benedict (Hunter Blair), 5.6a
+LIVE_DOCUMENT_IDS_MD5 = "b6d7f8ae7147a1bde24b5aa1038af529"   # 1159: Gregory's Dialogues (Gardner, 1911), 5.6a
 
 
 def test_every_entry_has_required_fields_and_known_status():

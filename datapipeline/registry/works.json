@@ -7404,6 +7404,48 @@
   "card_translator": "Translated by C. W. Mitchell, A. A. Bevan and F. C. Burkitt (1921)"
  },
  {
+  "work_id": "church-fathers/dialoguesofsaint00greg-dialogues",
+  "document_id": "41d8fa12-1820-54b5-a86d-5f9fbf28892e",
+  "collection": "church-fathers",
+  "source_key": "church-fathers/dialoguesofsaint00greg/dialogues",
+  "title": "The Dialogues of St. Gregory the Great",
+  "author": "Gregory the Great",
+  "frozen_on": "2026-12-28",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": "genuine",
+   "clavis": null,
+   "basis": "Gardner (1911), p. xix, from Gregory's Letters III, 5",
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 593,
+  "date_display": "593",
+  "translation": "",
+  "source_credit": "Translated by P. W. (1608), edited by Edmund G. Gardner (1911)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by P. W. (1608), edited by Edmund G. Gardner (1911)"
+ },
+ {
   "work_id": "church-fathers/didascaliaaposto0000unse-didascalia-apostolorum",
   "document_id": "38cd18f0-6b70-5bfe-a820-7f295f3f697b",
   "collection": "church-fathers",
