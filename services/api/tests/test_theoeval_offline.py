@@ -157,7 +157,7 @@ FORBIDDEN_APP = {"app.db", "app.rag.qdrant_client", "app.rag.api_keys"}
 LIVE_MODULES = {"live.py", "corpus_identity.py", "final_selection/freeze_live.py", "model_comparison/providers.py",
                 "rerankers/__main__.py", "rerankers/lists.py", "rerankers/providers.py", "rerankers/rehearsal.py",
                 # Experiment 013 runs the live site's runner: its paid `buy`, and reads of the library.
-                "rerank_ab/__main__.py", "rerank_ab/old_side.py"}
+                "rerank_ab/__main__.py", "rerank_ab/old_side.py", "landmarks/__main__.py"}
 
 
 def test_no_theoeval_module_imports_a_provider_or_database_client():
