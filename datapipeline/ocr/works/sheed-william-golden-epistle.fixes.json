@@ -1,0 +1,2831 @@
+[
+ {
+  "passage": "0001",
+  "find": "BROTHER WILLIAM",
+  "replace": "Brother William",
+  "why": "p. 3: small capitals opening the paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "Prior and Н: a sabbath of delight.\"",
+  "replace": "Prior and H: a sabbath of delight.1",
+  "why": "p. 3: note call misread: OCR 'Prior and Н: a sabbath of delight.\"' for 'Prior and H: a sabbath of delight.1'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "т. Wellnigh",
+  "replace": "1. Wellnigh",
+  "why": "p. 3: note call misread: OCR 'т. Wellnigh' for '1. Wellnigh'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "other.”",
+  "replace": "other.2",
+  "why": "p. 3: note call misread: OCR 'other.”' for 'other.2'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "also!",
+  "replace": "also1",
+  "why": "p. 4: note call misread: OCR 'also!' for 'also1'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "blasphemy ог but",
+  "replace": "blasphemy or but",
+  "why": "p. 4: OCR 'blasphemy ог but' for 'blasphemy or but'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "tried - concerning",
+  "replace": "tried concerning",
+  "why": "p. 4: OCR 'tried - concerning' for 'tried concerning'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "То whom",
+  "replace": "To whom",
+  "why": "p. 4: OCR 'То whom' for 'To whom'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "the\n\nTHE PREPACE\n\nstrange",
+  "replace": "the strange",
+  "why": "p. 5: running head left in the middle of a sentence removed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "Faith?;",
+  "replace": "Faith2;",
+  "why": "p. 5: note call misread: OCR 'Faith?;' for 'Faith2;'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "І have",
+  "replace": "I have",
+  "why": "p. 5: OCR 'І have' for 'I have'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "mannet of",
+  "replace": "manner of",
+  "why": "p. 5: OCR 'mannet of' for 'manner of'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "soul 3—",
+  "replace": "soul3—",
+  "why": "p. 5: note call closed up to its word. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "from out common",
+  "replace": "from our common",
+  "why": "p. 5: OCR 'from out common' for 'from our common'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "know.* Wherefore",
+  "replace": "know.4 Wherefore",
+  "why": "p. 5: note call misread: OCR 'know.* Wherefore' for 'know.4 Wherefore'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "knowledge Апа in",
+  "replace": "knowledge.1 And in",
+  "why": "p. 6: note call misread: OCR 'knowledge Апа in' for 'knowledge.1 And in'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "showeth knowledge.*",
+  "replace": "showeth knowledge.2",
+  "why": "p. 6: note call misread: OCR 'showeth knowledge.*' for 'showeth knowledge.2'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "of Gad,",
+  "replace": "of God,",
+  "why": "p. 6: OCR 'of Gad,' for 'of God,'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "by\n\nCS AUD Be И е a them, I found him whom ту soul loveth (x11., 4)",
+  "replace": "by them, I found him whom my soul loveth (III., 4)",
+  "why": "p. 6: stray characters splitting the sentence removed; OCR 'ту' for 'my' and 'x11.' for 'III.'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "tor I thought",
+  "replace": "for I thought",
+  "why": "p. 6: OCR 'tor I thought' for 'for I thought'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "sword— - what",
+  "replace": "sword—what",
+  "why": "p. 6: OCR 'sword— - what' for 'sword—what'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "soutces",
+  "replace": "sources",
+  "why": "p. 6: OCR 'soutces' for 'sources'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "book\n\nTHE PREFACE\n\nin",
+  "replace": "book in",
+  "why": "p. 7: running head left in the middle of a sentence removed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "‘There is",
+  "replace": "There is",
+  "why": "p. 7: OCR '‘There is' for 'There is'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "Of zhe",
+  "replace": "Of the",
+  "why": "p. 7: OCR 'Of zhe' for 'Of the'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "сагр",
+  "replace": "carp",
+  "why": "p. 7: OCR 'сагр' for 'carp'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "all men.\"",
+  "replace": "all men.1",
+  "why": "p. 7: note call misread: OCR 'all men.\"' for 'all men.1'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "Scrip-tute",
+  "replace": "Scripture",
+  "why": "p. 8: OCR 'Scrip-tute' for 'Scripture'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "FERVOUR\n\nOF",
+  "replace": "FERVOUR OF",
+  "why": "p. 9: title runs over two lines in print; joined. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "т. То the brethren of the Mount of God,\"",
+  "replace": "1. To the brethren of the Mount of God,1",
+  "why": "p. 9: note call misread: OCR 'т. То the brethren of the Mount of God,\"' for '1. To the brethren of the Mount of God,1'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "religion? are",
+  "replace": "religion2 are",
+  "why": "p. 9: note call misread: OCR 'religion? are' for 'religion2 are'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "and teligion",
+  "replace": "and religion",
+  "why": "p. 9: OCR 'and teligion' for 'and religion'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "found.?",
+  "replace": "found.3",
+  "why": "p. 9: note call misread: OCR 'found.?' for 'found.3'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "eatth",
+  "replace": "earth",
+  "why": "p. 10: OCR 'eatth' for 'earth'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "gawe",
+  "replace": "gave",
+  "why": "p. 10: OCR 'gawe' for 'gave'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "babes ‘Therefore",
+  "replace": "babes.1 Therefore",
+  "why": "p. 10: note call misread: OCR 'babes ‘Therefore' for 'babes.1 Therefore'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "unto you.\"",
+  "replace": "unto you.2",
+  "why": "p. 10: note call misread: OCR 'unto you.\"' for 'unto you.2'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "whete a scribe",
+  "replace": "where a scribe",
+  "why": "p. 10: OCR 'whete a scribe' for 'where a scribe'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "world? 3",
+  "replace": "world?3",
+  "why": "p. 10: note call closed up to its word. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "con-foundeth",
+  "replace": "confoundeth",
+  "why": "p. 11: OCR 'con-foundeth' for 'confoundeth'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "whatso-eyer",
+  "replace": "whatsoever",
+  "why": "p. 11: OCR 'whatso-eyer' for 'whatsoever'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "whatso-evet",
+  "replace": "whatsoever",
+  "why": "p. 11: OCR 'whatso-evet' for 'whatsoever'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "spouse)?",
+  "replace": "spouse)1",
+  "why": "p. 11: note call misread: OCR 'spouse)?' for 'spouse)1'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "countenance *)",
+  "replace": "countenance2)",
+  "why": "p. 11: note call misread: OCR 'countenance *)' for 'countenance2)'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "itis",
+  "replace": "it is",
+  "why": "p. 12: OCR 'itis' for 'it is'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "onet Wherein",
+  "replace": "one.1 Wherein",
+  "why": "p. 12: note call misread: OCR 'onet Wherein' for 'one.1 Wherein'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "your toad",
+  "replace": "your road",
+  "why": "p. 13: OCR 'your toad' for 'your road'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "before you.\"",
+  "replace": "before you.1",
+  "why": "p. 13: note call misread: OCR 'before you.\"' for 'before you.1'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "praisers ог to",
+  "replace": "praisers or to",
+  "why": "p. 13: OCR 'praisers ог to' for 'praisers or to'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "losing іп yout",
+  "replace": "losing in your",
+  "why": "p. 13: OCR 'losing іп yout' for 'losing in your'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "hurt.\n\nPile ТЭ.",
+  "replace": "hurt.",
+  "why": "p. 13: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "BE not",
+  "replace": "Be not",
+  "why": "p. 14: small capitals opening the paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "gteat",
+  "replace": "great",
+  "why": "p. 14: OCR 'gteat' for 'great'. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "the\n\nTHE SECOND CHAPTER\n\nslanderer",
+  "replace": "the slanderer",
+  "why": "p. 15: running head left in the middle of a sentence removed. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "6, Never",
+  "replace": "6. Never",
+  "why": "p. 15: OCR '6, Never' for '6. Never'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "order, Let",
+  "replace": "order. Let",
+  "why": "p. 15: OCR 'order, Let' for 'order. Let'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "in ` the",
+  "replace": "in the",
+  "why": "p. 15: OCR 'in ` the' for 'in the'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "tight hand *)",
+  "replace": "right hand2)",
+  "why": "p. 15: note call misread: OCR 'tight hand *)' for 'right hand2)'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "chief? For",
+  "replace": "chief.3 For",
+  "why": "p. 15: note call misread: OCR 'chief? For' for 'chief.3 For'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "made.\"",
+  "replace": "made.1",
+  "why": "p. 16: note call misread: OCR 'made.\"' for 'made.1'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "wete evetywhere",
+  "replace": "were everywhere",
+  "why": "p. 16: OCR 'wete evetywhere' for 'were everywhere'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "FOR AN\n\nEXAMPLE",
+  "replace": "FOR AN EXAMPLE",
+  "why": "p. 17: title runs over two lines in print; joined. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "RATHER with",
+  "replace": "Rather with",
+  "why": "p. 17: small capitals opening the paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "salvation.\"",
+  "replace": "salvation.1",
+  "why": "p. 17: note call misread: OCR 'salvation.\"' for 'salvation.1'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "as іп you",
+  "replace": "as in you",
+  "why": "p. 17: OCR 'as іп you' for 'as in you'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "they\n\nPBUH: follow",
+  "replace": "they follow",
+  "why": "p. 18: running head left in the middle of a sentence removed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "things ate",
+  "replace": "things are",
+  "why": "p. 18: OCR 'things ate' for 'things are'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "песеѕѕагу",
+  "replace": "necessary",
+  "why": "p. 18: OCR 'песеѕѕагу' for 'necessary'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "yout",
+  "replace": "your",
+  "why": "p. 18: OCR 'yout' for 'your'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "love, · the",
+  "replace": "love, the",
+  "why": "p. 18: OCR 'love, · the' for 'love, the'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "vain.*",
+  "replace": "vain.2",
+  "why": "p. 18: note call misread: OCR 'vain.*' for 'vain.2'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "manner\n\nTHE STHIRD CHAPTER\n\nof men",
+  "replace": "manner of men",
+  "why": "p. 19: running head left in the middle of a sentence removed. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "face;*",
+  "replace": "face;2",
+  "why": "p. 19: note call misread: OCR 'face;*' for 'face;2'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "God.* Не that",
+  "replace": "God.4 He that",
+  "why": "p. 19: note call misread: OCR 'God.* Не that' for 'God.4 He that'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "soul іп vain",
+  "replace": "soul in vain",
+  "why": "p. 19: OCR 'soul іп vain' for 'soul in vain'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "soul.® GT. EDWARD'S НОСЕ С з\n\nLIBRARY\n\nWESTMINSTER",
+  "replace": "soul.5",
+  "why": "p. 20: note call misread; the library stamp on p. 20 (St. Edward's House Library, Westminster) removed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "comet For",
+  "replace": "come.1 For",
+  "why": "p. 20: note call misread: OCR 'comet For' for 'come.1 For'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "thereof.\"",
+  "replace": "thereof.2",
+  "why": "p. 20: note call misread: OCR 'thereof.\"' for 'thereof.2'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "desolate 3;",
+  "replace": "desolate3;",
+  "why": "p. 20: note call closed up to its word. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "and\n\nPor Lime IVs 7,8.\n\n2 п Tim. и. 5 3 Non solitarius sed solus. alone",
+  "replace": "and alone",
+  "why": "p. 21: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "то. Бог he",
+  "replace": "10. For he",
+  "why": "p. 21: note call misread: OCR 'то. Бог he' for '10. For he'. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "he is alone.\"",
+  "replace": "he is alone.1",
+  "why": "p. 21: note call misread: OCR 'he is alone.\"' for 'he is alone.1'. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "cells,?",
+  "replace": "cells,2",
+  "why": "p. 21: note call misread: OCR 'cells,?' for 'cells,2'. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "cell ate akin",
+  "replace": "cell are akin",
+  "why": "p. 21: OCR 'cell ate akin' for 'cell are akin'. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "celle for",
+  "replace": "cellæ for",
+  "why": "p. 22: OCR 'celle for' for 'cellæ for'. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "hell?:",
+  "replace": "hell2:",
+  "why": "p. 22: note call misread: OCR 'hell?:' for 'hell2:'. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "down.?",
+  "replace": "down.3",
+  "why": "p. 22: note call misread: OCR 'down.?' for 'down.3'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "thou Standest is holy ground For",
+  "replace": "thou standest is holy ground.1 For",
+  "why": "p. 23: note call misread: OCR 'thou Standest is holy ground For' for 'thou standest is holy ground.1 For'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "‘The cell",
+  "replace": "The cell",
+  "why": "p. 23: OCR '‘The cell' for 'The cell'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "celebrated.?",
+  "replace": "celebrated.2",
+  "why": "p. 23: note call misread: OCR 'celebrated.?' for 'celebrated.2'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "him!;",
+  "replace": "him1;",
+  "why": "p. 24: note call misread: OCR 'him!;' for 'him1;'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "scourged,?",
+  "replace": "scourged,2",
+  "why": "p. 24: note call misread: OCR 'scourged,?' for 'scourged,2'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "О Israel, turn unto me*;",
+  "replace": "O Israel, turn unto me4;",
+  "why": "p. 24: note call misread: OCR 'О Israel, turn unto me*;' for 'O Israel, turn unto me4;'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "upwards ог he",
+  "replace": "upwards or he",
+  "why": "p. 24: OCR 'upwards ог he' for 'upwards or he'. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "Арыз шд.\n\n2 Proverbs хіх, 25, ЗАРБ Ут, 4 Jeremias rv. т. 5 The Jocus classicus of this argument is St. Betnard’s Letter to Abbot Guarinus (Ep, CCLIV.) Not",
+  "replace": "Not",
+  "why": "p. 24: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "continues": true,
+  "why": "p. 25: 'Not that I have' continues 0016's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "\"Thereafter",
+  "replace": "Thereafter",
+  "why": "p. 25: OCR '\"Thereafter' for 'Thereafter'. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "OF THOSE\n\nADV",
+  "replace": "OF THOSE ADV",
+  "why": "p. 26: title runs over two lines in print; joined. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "brightness,\"",
+  "replace": "brightness,1",
+  "why": "p. 26: note call misread: OCR 'brightness,\"' for 'brightness,1'. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "distinguished\n\nLT COAT",
+  "replace": "distinguished",
+  "why": "p. 26: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "? For this classification, see especially Cant. 477 В and 480 D. Also St. Bernard’s Sermons on the Canticle: XX., XXII., $ 16, XL., $4. The clearest exposition is in that summary of these sermons which has sometimes been attributed to William and beats the secondary title of De triplici statu (P.L. CLXXXIV. 407- 436). Тһе classification was doubtless one which the two friends Ser over together at Clairvaux. It goes back ultimately to St. Paul. by their own p",
+  "replace": "by their own p",
+  "why": "p. 26: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "continues": true,
+  "why": "p. 27: 'by their own proper names' continues 0017's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "apatt",
+  "replace": "apart",
+  "why": "p. 27: OCR 'apatt' for 'apart'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "ot wise.\"",
+  "replace": "or wise.1",
+  "why": "p. 27: note call misread: OCR 'ot wise.\"' for 'or wise.1'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "Gedeon,?",
+  "replace": "Gedeon,2",
+  "why": "p. 27: note call misread: OCR 'Gedeon,?' for 'Gedeon,2'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "on _ the",
+  "replace": "on the",
+  "why": "p. 28: OCR 'on _ the' for 'on the'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "fools}",
+  "replace": "fools.1",
+  "why": "p. 29: note call misread: OCR 'fools}' for 'fools.1'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "called а simple",
+  "replace": "called a simple",
+  "why": "p. 29: OCR 'called а simple' for 'called a simple'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "God.”",
+  "replace": "God.2",
+  "why": "p. 29: note call misread: OCR 'God.”' for 'God.2'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "from\n\nUROTI, 22,",
+  "replace": "from",
+  "why": "p. 29: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "IOP т 2 Unam petii a Domino, hanc requiram, Ps. XXVI. 4. this that",
+  "replace": "this that",
+  "why": "p. 29: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "continues": true,
+  "why": "p. 30: 'this that the will' continues 0020's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "‘Therefore",
+  "replace": "Therefore",
+  "why": "p. 30: OCR '‘Therefore' for 'Therefore'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "hum-bleth",
+  "replace": "humbleth",
+  "why": "p. 30: OCR 'hum-bleth' for 'humbleth'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "‘commandeth",
+  "replace": "commandeth",
+  "why": "p. 30: OCR '‘commandeth' for 'commandeth'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "Shall be towards thy husband His",
+  "replace": "shall be towards thy husband.1 His",
+  "why": "p. 30: note call misread: OCR 'Shall be towards thy husband His' for 'shall be towards thy husband.1 His'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "spirit ог to",
+  "replace": "spirit or to",
+  "why": "p. 30: OCR 'spirit ог to' for 'spirit or to'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "on it, ог",
+  "replace": "on it, or",
+  "why": "p. 30: OCR 'on it, ог' for 'on it, or'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "any\n\nПЕЕ ЕЕН CAPIRE R",
+  "replace": "any",
+  "why": "p. 31: garbled running head removed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "continues": true,
+  "why": "p. 31: 'man. It is for him' continues 0021's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "Не saith",
+  "replace": "He saith",
+  "why": "p. 31: OCR 'Не saith' for 'He saith'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "уе Shall be",
+  "replace": "ye shall be",
+  "why": "p. 31: OCR 'уе Shall be' for 'ye shall be'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "man,” that",
+  "replace": "man,2 that",
+  "why": "p. 31: note call misread: OCR 'man,” that' for 'man,2 that'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "him 3;",
+  "replace": "him3;",
+  "why": "p. 31: note call closed up to its word. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "UNDERSTANDING\n\nTHAT MAY",
+  "replace": "UNDERSTANDING THAT MAY",
+  "why": "p. 32: title runs over two lines in print; joined. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "SCIENCES;\n\nBUT",
+  "replace": "SCIENCES; BUT",
+  "why": "p. 32: title runs over two lines in print; joined. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "things ` of",
+  "replace": "things of",
+  "why": "p. 32: OCR 'things ` of' for 'things of'. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "in them.\"",
+  "replace": "in them.1",
+  "why": "p. 32: note call misread: OCR 'in them.\"' for 'in them.1'. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "who аге called",
+  "replace": "who are called",
+  "why": "p. 33: OCR 'who аге called' for 'who are called'. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "chastity 1;",
+  "replace": "chastity1;",
+  "why": "p. 33: note call closed up to its word. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "them.\" When",
+  "replace": "them.1 When",
+  "why": "p. 34: note call misread: OCR 'them.\" When' for 'them.1 When'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "maketh-—such",
+  "replace": "maketh—such",
+  "why": "p. 35: OCR 'maketh-—such' for 'maketh—such'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "fite",
+  "replace": "fire",
+  "why": "p. 36: OCR 'fite' for 'fire'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "HERMIT,\n\nSHOULD",
+  "replace": "HERMIT, SHOULD",
+  "why": "p. 37: title runs over two lines in print; joined. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "18. Firsr",
+  "replace": "18. First",
+  "why": "p. 37: OCR '18. Firsr' for '18. First'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "God)? an",
+  "replace": "God)2 an",
+  "why": "p. 37: note call misread: OCR 'God)? an' for 'God)2 an'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "other,*",
+  "replace": "other,4",
+  "why": "p. 37: note call misread: OCR 'other,*' for 'other,4'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "Не must",
+  "replace": "He must",
+  "why": "p. 37: OCR 'Не must' for 'He must'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "body.\" Also",
+  "replace": "body.1 Also",
+  "why": "p. 38: note call misread: OCR 'body.\" Also' for 'body.1 Also'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "Апа he",
+  "replace": "And he",
+  "why": "p. 38: OCR 'Апа he' for 'And he'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "not пог be",
+  "replace": "not nor be",
+  "why": "p. 38: OCR 'not пог be' for 'not nor be'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "custom\n\nЖЕТ SEVENTH. CHAPTER\n\nas",
+  "replace": "custom as",
+  "why": "p. 39: running head left in the middle of a sentence removed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "from 1;",
+  "replace": "from1;",
+  "why": "p. 39: note call closed up to its word. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "evil For",
+  "replace": "evil.2 For",
+  "why": "p. 39: note call misread: OCR 'evil For' for 'evil.2 For'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "scruple ог",
+  "replace": "scruple or",
+  "why": "p. 39: OCR 'scruple ог' for 'scruple or'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "is. believed",
+  "replace": "is believed",
+  "why": "p. 40: OCR 'is. believed' for 'is believed'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "SOLI-TARY",
+  "replace": "SOLITARY",
+  "why": "p. 41: OCR 'SOLI-TARY' for 'SOLITARY'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "IDLENESS 1 >; AND\n\nWHAT",
+  "replace": "IDLENESS1; AND WHAT",
+  "why": "p. 41: note call misread; title runs over two lines in print; joined. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "21. Bur",
+  "replace": "21. But",
+  "why": "p. 41: OCR '21. Bur' for '21. But'. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "dissipated;:",
+  "replace": "dissipated;",
+  "why": "p. 42: OCR 'dissipated;:' for 'dissipated;'. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "scemeth",
+  "replace": "seemeth",
+  "why": "p. 42: OCR 'scemeth' for 'seemeth'. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "man.\" Spir",
+  "replace": "man.1 Spir",
+  "why": "p. 42: note call misread: OCR 'man.\" Spir' for 'man.1 Spir'. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "a\n\nI Сот. XI, 9.\n\nTHE EIGHTH CHAPTER\n\nnearer",
+  "replace": "a nearer",
+  "why": "p. 42: a page-foot note and the running head of p. 43 removed from the middle of a sentence. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "consummation!;",
+  "replace": "consummation1;",
+  "why": "p. 43: note call misread: OCR 'consummation!;' for 'consummation1;'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "labour,and",
+  "replace": "labour, and",
+  "why": "p. 43: OCR 'labour,and' for 'labour, and'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "joys а man",
+  "replace": "joys a man",
+  "why": "p. 44: OCR 'joys а man' for 'joys a man'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "because\n\nTHE EIGHTH CHAPTER\n\nof",
+  "replace": "because of",
+  "why": "p. 44: running head left in the middle of a sentence removed. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "sanctification Let",
+  "replace": "sanctification.1 Let",
+  "why": "p. 45: note call misread: OCR 'sanctification Let' for 'sanctification.1 Let'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "fully ` to",
+  "replace": "fully to",
+  "why": "p. 45: OCR 'fully ` to' for 'fully to'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "willeth and runneth,\n\nWik NNER GREER\n\nмах SS",
+  "replace": "willeth and runneth.2",
+  "why": "p. 45: OCR ',' for the full stop and note call; scraps read off the blurred page 46 removed. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "SA. Ne Se wi ant чейн: RRR he Ge\n\nRR eG RAK | ® RE Aa VA B BS эт Qe GGL Ree SB RK резин май se $ Vk KÎ, SN Gt KRÎN Sra Ragen Uae Be xalk T RAP Gee oR Bo well, aad | Be Aa RAEN FV йш e ae GF ame RA BW aide R Fk aa Gaye RA BBL SRR GRE RA SN мый O)\n\nSear BS Ger LAS Gade > be Reh Geen hie AN энш heheh ече We see кыйышы\n\nтты SSS 5 his place and not his mind.1",
+  "replace": "THE NINTH CHAPTER\n\nSTEADFASTNESS IN THE CELL IS PRAISED, AND GUARDIANS ARE SET\n\n25. [. . .] his place and not his mind.1",
+  "why": "p. 46: page 46 (leaf 105) is blurred past reading in the scan and the OCR of it is gibberish. The number line is taken from the running head of p. 47 and the title from the book's own table of contents (p. vi), which agrees with the shape of the blurred lines; the section number from the analytical contents (p. liii). The nineteen lines of section 25 on that page CANNOT BE READ and are marked [. . .]; they need another copy. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "polluted,?",
+  "replace": "polluted,2",
+  "why": "p. 47: note call misread: OCR 'polluted,?' for 'polluted,2'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "thou att whole",
+  "replace": "thou art whole",
+  "why": "p. 48: OCR 'thou att whole' for 'thou art whole'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "blush not evet",
+  "replace": "blush not ever",
+  "why": "p. 48: OCR 'blush not evet' for 'blush not ever'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "thyselfall",
+  "replace": "thyself all",
+  "why": "p. 48: OCR 'thyselfall' for 'thyself all'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "so І bid",
+  "replace": "so I bid",
+  "why": "p. 49: OCR 'so І bid' for 'so I bid'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "to тіпа thou",
+  "replace": "to mind thou",
+  "why": "p. 49: OCR 'to тіпа thou' for 'to mind thou'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "thyself\";",
+  "replace": "thyself1;",
+  "why": "p. 49: note call misread: OCR 'thyself\";' for 'thyself1;'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "рту 228 thyself. In like",
+  "replace": "thyself. In like",
+  "why": "p. 50: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "continues": true,
+  "why": "p. 50: 'thyself. In like' continues 0035's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "DARE also",
+  "replace": "Dare also",
+  "why": "p. 51: small capitals opening the paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "апа to be",
+  "replace": "and to be",
+  "why": "p. 51: OCR 'апа to be' for 'and to be'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "enclosure is a sign\n\nTroe KEBI.",
+  "replace": "enclosure is a sign",
+  "why": "p. 51: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "2 The Latin of this striking passage is: Aa cella tua exterior, alia interior, Exterior est domus, in qua habitat anima tua cum corpore tuo; interior est conscientia tua, quam inhabitare debet omninm interiorum tuorum interior Deus cum spiritu tuo. Saint Catherine of Siena, two centuries later, teaches very much the same docttine. See especially her letter to Monna Alessa dei Saracini (Zr. in Letters of S. Catherine of Siena, by Vida D. Scudder, р. 27). It is not true that St. Catherine’s interior cell was the “ cell of self-knowledge ” alone; for she is particularly emphatic that it must be the “ cell of seif-knowledge and of the knowledge of God.” And we ate told by her biographer that she herself, when excluded from a favourite retreat, was taught by our Lord to make а cell in her heart where she might commune with Him undisturbed. The important thing for her, as for William, is communion with God. The Epistle was translated into Tuscan in the fourteenth century under the title: Pistola di S. Bernardo д Frati de Monte di Dio (printed Bologna, 1867). But the idea seems to have been curtent in Italy earlier than that, if we may accept as genuine the words attributed to St. Francis of Assisi and dated 1217: “ Brother Body is our cell and the soul sits therein like a hermit and thinks on God and prays to him.” That looks like a variation on the same theme. May William count these two Saints among his disciples? We may note, for the question of the authorship, of the door of inward",
+  "replace": "of the door of inward",
+  "why": "p. 52: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "continues": true,
+  "why": "p. 52: 'of the door of inward' continues 0036's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "grace. of",
+  "replace": "grace of",
+  "why": "p. 52: OCR 'grace. of' for 'grace of'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "thee тоге;",
+  "replace": "thee more;",
+  "why": "p. 52: OCR 'thee тоге;' for 'thee more;'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "that the phrase omnium interiorum tuorum interior Deus has a very close counterpart in his Speculum Fidei (382 С): Omnibus enim interioribus nostris interior Deus.. «. thus, thou wilt",
+  "replace": "thus, thou wilt",
+  "why": "p. 53: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "continues": true,
+  "why": "p. 53: 'thus, thou wilt' continues 0038's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "То each",
+  "replace": "To each",
+  "why": "p. 53: OCR 'То each' for 'To each'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "midnight, ate",
+  "replace": "midnight, are",
+  "why": "p. 53: OCR 'midnight, ate' for 'midnight, are'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "and sce,\"",
+  "replace": "and see,2",
+  "why": "p. 53: note call misread: OCR 'and sce,\"' for 'and see,2'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "sacrifice; 3",
+  "replace": "sacrifice;3",
+  "why": "p. 53: note call closed up to its word. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "deceived.*",
+  "replace": "deceived.4",
+  "why": "p. 53: note call misread: OCR 'deceived.*' for 'deceived.4'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "spirit 5",
+  "replace": "spirit5",
+  "why": "p. 53: note call closed up to its word. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "overflowing of His\n\n1 Ps, сҳуги, 164.",
+  "replace": "overflowing of His",
+  "why": "p. 53: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "A Ps. ху 3. 5 Бу scopebam spiritum тент. Ps, LXXVI. 7. sweetness!",
+  "replace": "sweetness1",
+  "why": "p. 54: page-foot notes run into the text removed; OCR '!' for the note call. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "continues": true,
+  "why": "p. 54: 'sweetness1' continues 0039's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "Met Wherein",
+  "replace": "Me.1 Wherein",
+  "why": "p. 55: note call misread: OCR 'Met Wherein' for 'Me.1 Wherein'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "wicked? a",
+  "replace": "wicked2 a",
+  "why": "p. 55: note call misread: OCR 'wicked? a' for 'wicked2 a'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "goodness? of",
+  "replace": "goodness2 of",
+  "why": "p. 55: note call misread: OCR 'goodness? of' for 'goodness2 of'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "and іп the",
+  "replace": "and in the",
+  "why": "p. 55: OCR 'and іп the' for 'and in the'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "are а chosen",
+  "replace": "are a chosen",
+  "why": "p. 55: OCR 'are а chosen' for 'are a chosen'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "wotthy",
+  "replace": "worthy",
+  "why": "p. 55: OCR 'wotthy' for 'worthy'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "Ѕасғаment",
+  "replace": "Sacrament",
+  "why": "p. 56: OCR 'Ѕасғаment' for 'Sacrament'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "to teceive",
+  "replace": "to receive",
+  "why": "p. 56: OCR 'to teceive' for 'to receive'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "certain reading.\"",
+  "replace": "certain reading.1",
+  "why": "p. 56: note call misread: OCR 'certain reading.\"' for 'certain reading.1'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": " andin ",
+  "replace": " and in ",
+  "why": "p. 56: OCR ' andin ' for ' and in '. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "be тоге",
+  "replace": "be more",
+  "why": "p. 57: OCR 'be тоге' for 'be more'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "subdueth alt",
+  "replace": "subdueth all",
+  "why": "p. 57: OCR 'subdueth alt' for 'subdueth all'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "that 15 read",
+  "replace": "that is read",
+  "why": "p. 57: OCR 'that 15 read' for 'that is read'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "A.W, 5 7 H\n\nTHE",
+  "replace": "THE",
+  "why": "p. 57: printer's signature and page number of p. 57 removed. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "FOOD\n\nAND",
+  "replace": "FOOD AND",
+  "why": "p. 58: title runs over two lines in print; joined. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "LET not",
+  "replace": "Let not",
+  "why": "p. 58: small capitals opening the paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "human,\"",
+  "replace": "human,1",
+  "why": "p. 58: note call misread: OCR 'human,\"' for 'human,1'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "just for\n\nTHE ELEVENTH CHAPTER",
+  "replace": "just for",
+  "why": "p. 59: running head left in the middle of a sentence removed. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "continues": true,
+  "why": "p. 59: 'the head to ache' continues 0043's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "ot for the belly",
+  "replace": "or for the belly",
+  "why": "p. 59: OCR 'ot for the belly' for 'or for the belly'. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "things.\" Wherefore",
+  "replace": "things.1 Wherefore",
+  "why": "p. 59: note call misread: OCR 'things.\" Wherefore' for 'things.1 Wherefore'. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "уон.",
+  "replace": "you.3",
+  "why": "p. 59: note call misread: OCR 'уон.' for 'you.3'. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "is а thing",
+  "replace": "is a thing",
+  "why": "p. 59: OCR 'is а thing' for 'is a thing'. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "be done modestly.\n\nL r Tim. ту. 8: Сога, 23 24: 3 Ibid., XIV. 40. 4 Ibid., хт. то.\n\nРе. \"улуну.\n\nГА\n\nGOLDEN EPISTLE OF ABBOT WILLIAM\n\nWEET ud",
+  "replace": "be done modestly.",
+  "why": "p. 59: page-foot notes and the running head of p. 60 removed. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "Lord? in",
+  "replace": "Lord1 in",
+  "why": "p. 60: note call misread: OCR 'Lord? in' for 'Lord1 in'. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "refresh-MEN OI beg bl ment",
+  "replace": "refreshment",
+  "why": "p. 60: OCR 'refresh-MEN OI beg bl ment' for 'refreshment'. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "or some\n\nAAt nia‏ سیو رر Scripture",
+  "replace": "or some Scripture",
+  "why": "p. 60: stray characters splitting the sentence removed. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "upon them a\n\n1 Cor. х. 315\n\nбо\n\nTHE ELEVENTH CHAPTER\n\nperpetual",
+  "replace": "upon them a perpetual",
+  "why": "p. 60: a page-foot note, the page number and the running head of p. 61 removed from the middle of a sentence. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "from out life",
+  "replace": "from our life",
+  "why": "p. 61: OCR 'from out life' for 'from our life'. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "delights Thou",
+  "replace": "delights.1 Thou",
+  "why": "p. 61: note call misread: OCR 'delights Thou' for 'delights.1 Thou'. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "гіѕеѕё",
+  "replace": "risest",
+  "why": "p. 61: OCR 'гіѕеѕё' for 'risest'. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "sober sleep.?",
+  "replace": "sober sleep.2",
+  "why": "p. 61: note call misread: OCR 'sober sleep.?' for 'sober sleep.2'. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "Lethaean",
+  "replace": "Lethæan",
+  "why": "p. 61: OCR 'Lethaean' for 'Lethæan'. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "to call back the\n\nРе CISNA: 020117",
+  "replace": "to call back the",
+  "why": "p. 61: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "2 Of St. Bernard he says: In ipso namque tenuem victum tenuis somnus comitatur, and describes him as exceeding in austerity the severe régime of food and sleep which is here enjoined (Vita Bernardi, $$ 21, 22). See also $$ 36, 37. senses of mind and",
+  "replace": "senses of mind and",
+  "why": "p. 62: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "continues": true,
+  "why": "p. 62: 'senses of mind and' continues 0046's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "scoldeth!",
+  "replace": "scoldeth1",
+  "why": "p. 62: note call misread: OCR 'scoldeth!' for 'scoldeth1'. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "house апа",
+  "replace": "house and",
+  "why": "p. 62: OCR 'house апа' for 'house and'. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "perfect, ot",
+  "replace": "perfect, or",
+  "why": "p. 62: OCR 'perfect, ot' for 'perfect, or'. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "CELL j SUMPTUOUS\n\nB",
+  "replace": "CELL; SUMPTUOUS B",
+  "why": "p. 63: OCR 'j' for ';'; title runs over two lines in print; joined. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "35. Ir is",
+  "replace": "35. It is",
+  "why": "p. 63: small capitals opening the paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "good and evilt Wherein",
+  "replace": "good and evil.1 Wherein",
+  "why": "p. 63: note call misread: OCR 'good and evilt Wherein' for 'good and evil.1 Wherein'. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "God? 2 For",
+  "replace": "God?2 For",
+  "why": "p. 63: note call closed up to its word. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "is proud. ` For",
+  "replace": "is proud. For",
+  "why": "p. 64: stray mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "Buta proud",
+  "replace": "But a proud",
+  "why": "p. 64: OCR 'Buta proud' for 'But a proud'. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "Therefore it is",
+  "replace": "Therefore it is a matter to be weighed carefully and wisely, who shall be admitted to living with himself.1 For he that",
+  "why": "p. 64: the last two lines of page 64, dropped with the foot-note under them, restored. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "ЖЕК ЫШ ELFTH. CHAPTER\n\nliveth with himself",
+  "replace": "liveth with himself",
+  "why": "p. 65: running head of p. 65 removed. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "continues": true,
+  "why": "p. 65: 'liveth with himself' continues 0048's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "no опе",
+  "replace": "no one",
+  "why": "p. 65: OCR 'no опе' for 'no one'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "more-harm",
+  "replace": "more harm",
+  "why": "p. 65: OCR 'more-harm' for 'more harm'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "soever ate not mastets",
+  "replace": "soever are not masters",
+  "why": "p. 65: OCR 'soever ate not mastets' for 'soever are not masters'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "High,?",
+  "replace": "High,2",
+  "why": "p. 65: note call misread: OCR 'High,?' for 'High,2'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "splen-douts",
+  "replace": "splendours",
+  "why": "p. 65: OCR 'splen-douts' for 'splendours'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "crowns!",
+  "replace": "crowns1",
+  "why": "p. 66: note call misread: OCR 'crowns!' for 'crowns1'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "money??",
+  "replace": "money?2",
+  "why": "p. 66: note call misread: OCR 'money??' for 'money?2'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "Го,",
+  "replace": "Lo,",
+  "why": "p. 66: OCR 'Го,' for 'Lo,'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "upon the mount Not",
+  "replace": "upon the mount.3 Not",
+  "why": "p. 66: note call misread: OCR 'upon the mount Not' for 'upon the mount.3 Not'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "their mind * is",
+  "replace": "their mind4 is",
+  "why": "p. 66: note call misread: OCR 'their mind * is' for 'their mind4 is'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "neglect of them. %337. Therefore",
+  "replace": "neglect of them.\n\n37. Therefore",
+  "why": "p. 66: section 37 opens a new paragraph; the marks before the number are a smudge. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "in a сатр;",
+  "replace": "in a camp;",
+  "why": "p. 67: OCR 'in a сатр;' for 'in a camp;'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "to а good intent.?",
+  "replace": "to a good intent.2",
+  "why": "p. 67: note call misread: OCR 'to а good intent.?' for 'to a good intent.2'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "Moreоуег",
+  "replace": "Moreover",
+  "why": "p. 67: OCR 'Moreоуег' for 'Moreover'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "FAITHFUL SOULS,\n\nHE EXHORTETH TO MODESTY, TO SHUNNING OF\n\nIDLENESS",
+  "replace": "FAITHFUL SOULS, HE EXHORTETH TO MODESTY, TO SHUNNING OF IDLENESS",
+  "why": "p. 69: title runs over two lines in print; joined. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "Bur ye",
+  "replace": "But ye",
+  "why": "p. 69: small capitals opening the paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "seeking опе to come,\"",
+  "replace": "seeking one to come,1",
+  "why": "p. 69: note call misread: OCR 'seeking опе to come,\"' for 'seeking one to come,1'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "heavenly.®",
+  "replace": "heavenly.2",
+  "why": "p. 69: note call misread: OCR 'heavenly.®' for 'heavenly.2'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "needy.\"",
+  "replace": "needy.1",
+  "why": "p. 70: note call misread: OCR 'needy.\"' for 'needy.1'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "men ot earthly",
+  "replace": "men or earthly",
+  "why": "p. 70: OCR 'men ot earthly' for 'men or earthly'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "от accotding",
+  "replace": "or according",
+  "why": "p. 70: OCR 'от accotding' for 'or according'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "among yon",
+  "replace": "among you",
+  "why": "p. 71: OCR 'among yon' for 'among you'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "own bread Their",
+  "replace": "own bread.1 Their",
+  "why": "p. 71: note call misread: OCR 'own bread Their' for 'own bread.1 Their'. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "after-watds",
+  "replace": "afterwards",
+  "why": "p. 71: OCR 'after-watds' for 'afterwards'. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "men!;",
+  "replace": "men1;",
+  "why": "p. 72: note call misread: OCR 'men!;' for 'men1;'. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "feat move",
+  "replace": "fear move",
+  "why": "p. 72: OCR 'feat move' for 'fear move'. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "we аге not",
+  "replace": "we are not",
+  "why": "p. 72: OCR 'we аге not' for 'we are not'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "Maker,?",
+  "replace": "Maker,2",
+  "why": "p. 72: note call misread: OCR 'Maker,?' for 'Maker,2'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "we аге not",
+  "replace": "we are not",
+  "why": "p. 73: OCR 'we аге not' for 'we are not'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "ог because",
+  "replace": "or because",
+  "why": "p. 73: OCR 'ог because' for 'or because'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "needful 8;",
+  "replace": "needful3;",
+  "why": "p. 73: OCR 'needful 8;' for 'needful3;'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "То him",
+  "replace": "To him",
+  "why": "p. 73: OCR 'То him' for 'To him'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "God; * wouid",
+  "replace": "God;4 would",
+  "why": "p. 73: note call misread: OCR 'God; * wouid' for 'God;4 would'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "loved much,®",
+  "replace": "loved much,5",
+  "why": "p. 73: note call misread: OCR 'loved much,®' for 'loved much,5'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "faith in merits we may\n\nISPS AXIA A",
+  "replace": "faith in merits we may",
+  "why": "p. 73: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "2 Reading Quamdiu peregrinamur a Domino Deo nostro et a lumine vultus ejus with the four MSS., and against the printed texts. William makes very frequent use of this text (п Cor. v. 6: Dum sumus in corpore peregrinamur a Domino), e.g., Speculum, 365 В and 368 A; Enigma, 400 A, 406 C, 416 B. Mabillon has peregrinatur … nostro … sui; Massuet peregrinatur … SHO‘. ‚йз; Migne follows Mabillon.\n\nPRK 42. SROM тул: 5 Luke уп, 47, be justified by this",
+  "replace": "be justified by this",
+  "why": "p. 74: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "continues": true,
+  "why": "p. 74: 'be justified by this' continues 0054's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "name!",
+  "replace": "name1",
+  "why": "p. 74: note call misread: OCR 'name!' for 'name1'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "free.?",
+  "replace": "free.2",
+  "why": "p. 74: note call misread: OCR 'free.?' for 'free.2'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "NOVICE,\n\nIS TO BE TAUGHT TO DRAW NIGH TO GOD BY LOVE\n\nAND",
+  "replace": "NOVICE, IS TO BE TAUGHT TO DRAW NIGH TO GOD BY LOVE AND",
+  "why": "p. 75: title runs over two lines in print; joined. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "THEREAFTER",
+  "replace": "Thereafter",
+  "why": "p. 75: small capitals opening the paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "He Shall",
+  "replace": "He shall",
+  "why": "p. 75: OCR 'He Shall' for 'He shall'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "to yout For",
+  "replace": "to you.1 For",
+  "why": "p. 75: note call misread: OCR 'to yout For' for 'to you.1 For'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "soul.?",
+  "replace": "soul.2",
+  "why": "p. 75: note call misread: OCR 'soul.?' for 'soul.2'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "‘This is",
+  "replace": "This is",
+  "why": "p. 75: OCR '‘This is' for 'This is'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "Redeemer,!",
+  "replace": "Redeemer,1",
+  "why": "p. 76: note call misread: OCR 'Redeemer,!' for 'Redeemer,1'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "prayer. or",
+  "replace": "prayer or",
+  "why": "p. 76: OCR 'prayer. or' for 'prayer or'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "hard’ scriptures",
+  "replace": "hard scriptures",
+  "why": "p. 76: OCR 'hard’ scriptures' for 'hard scriptures'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "love; Ney and",
+  "replace": "love; and",
+  "why": "p. 77: stray letters removed; nothing is printed there. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "sucha man",
+  "replace": "such a man",
+  "why": "p. 77: OCR 'sucha man' for 'such a man'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "Job, а man",
+  "replace": "Job, a man",
+  "why": "p. 77: OCR 'Job, а man' for 'Job, a man'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "sin’:",
+  "replace": "sin1:",
+  "why": "p. 77: note call misread: OCR 'sin’:' for 'sin1:'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "in man.?",
+  "replace": "in man.2",
+  "why": "p. 77: note call misread: OCR 'in man.?' for 'in man.2'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "cause. |",
+  "replace": "cause.",
+  "why": "p. 78: stray mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "thanksgivings+ For",
+  "replace": "thanksgivings.1 For",
+  "why": "p. 78: note call misread: OCR 'thanksgivings+ For' for 'thanksgivings.1 For'. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "Aor Dimers pleasure of them hitherto",
+  "replace": "pleasure of them hitherto",
+  "why": "p. 79: scraps of the foot-note and running head removed. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "continues": true,
+  "why": "p. 79: 'pleasure of them hitherto' continues 0058's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "‘This is",
+  "replace": "This is",
+  "why": "p. 79: OCR '‘This is' for 'This is'. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "To wll lieth",
+  "replace": "To will lieth",
+  "why": "p. 79: OCR 'To wll lieth' for 'To will lieth'. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "find not*:",
+  "replace": "find not4:",
+  "why": "p. 79: note call misread: OCR 'find not*:' for 'find not4:'. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "for I seek\n\nЕРИСИУ?\n\n2. Eccles. 1.18.\n\n3 Oratio vero est hominis Deo adherentis affectio, et familiaris quedam et pia allocutio, et statio illuminate mentis ad fruendum, quamdiu licet. So does he define his “ pure prayer,” and this is the prayer that he is chiefly interested in. To distinguish it as a species of the genus “ prayer,” it might be called “ communion,” as has been done in the Introduction.",
+  "replace": "for I seek",
+  "why": "p. 79: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "t Кот. vi. 18, to perform the good work",
+  "replace": "to perform the good work",
+  "why": "p. 80: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "continues": true,
+  "why": "p. 80: 'to perform the good work' continues 0059's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "away.\"",
+  "replace": "away.1",
+  "why": "p. 80: note call misread: OCR 'away.\"' for 'away.1'. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "in prayer of thanksgiving",
+  "replace": "in prayer or thanksgiving",
+  "why": "p. 80: OCR 'in prayer of thanksgiving' for 'in prayer or thanksgiving'. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "needful to us.2",
+  "replace": "needful to us.3",
+  "why": "p. 80: OCR 'needful to us.2' for 'needful to us.3'. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "whatsoever is deferred, And TCO SETTING:\n\n2 1 Thess. у. 17, 18.",
+  "replace": "whatsoever is deferred. And",
+  "why": "p. 80: OCR ',' for '.'; foot-note scraps after it removed. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "3 Matt. ут. 8. ^ Fit obsecranti celum aeneum et terra sua ferrea. Cf. Med. 243 С: Fit nobis celum aneum et terra ferrea; and Cant. 545 О: Fit celum aneum et terra ferrea; all describing the same experience. when like the Canaan",
+  "replace": "when like the Canaan",
+  "why": "p. 81: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "continues": true,
+  "why": "p. 81: 'when like the Canaan' continues 0060's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "woman!",
+  "replace": "woman1",
+  "why": "p. 81: note call misread: OCR 'woman!' for 'woman1'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "not 2 without",
+  "replace": "not2 without",
+  "why": "p. 81: note call closed up to its word. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "prayer ot that",
+  "replace": "prayer or that",
+  "why": "p. 81: OCR 'prayer ot that' for 'prayer or that'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "findeth è;",
+  "replace": "findeth3;",
+  "why": "p. 81: note call misread: OCR 'findeth è;' for 'findeth3;'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "unheed-ing",
+  "replace": "unheeding",
+  "why": "p. 81: OCR 'unheed-ing' for 'unheeding'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "sons 5 they",
+  "replace": "sons5 they",
+  "why": "p. 81: note call closed up to its word. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "them} For",
+  "replace": "them.1 For",
+  "why": "p. 82: note call misread: OCR 'them} For' for 'them.1 For'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "hands. |",
+  "replace": "hands.2",
+  "why": "p. 82: note call misread: OCR 'hands. |' for 'hands.2'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "О Lord",
+  "replace": "O Lord",
+  "why": "p. 82: OCR 'О Lord' for 'O Lord'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "a house of peace and\n\nBEDS. US XK TO) Fs\n\n7 2 Judges хт. 23. Some MSS. make a division here and start i Second Book,” which arrangement is followed by Massuet and igne.",
+  "replace": "a house of peace and",
+  "why": "p. 82: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "OPPS EAX 2,54. security; she a nest",
+  "replace": "security; she a nest",
+  "why": "p. 83: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "continues": true,
+  "why": "p. 83: 'security; she a nest' continues 0063's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "lightly, ап",
+  "replace": "lightly, an",
+  "why": "p. 83: OCR 'lightly, ап' for 'lightly, an'. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "found a тоге",
+  "replace": "found a more",
+  "why": "p. 83: OCR 'found a тоге' for 'found a more'. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "The turtledove",
+  "replace": "The turtle-dove",
+  "why": "p. 83: broken at the line end; printed turtle-dove everywhere else. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "vittue",
+  "replace": "virtue",
+  "why": "p. 83: OCR 'vittue' for 'virtue'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "God's",
+  "replace": "God’s",
+  "why": "p. 83: OCR 'God's' for 'God’s'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "charity * —in",
+  "replace": "charity1—in",
+  "why": "p. 84: note call misread: OCR 'charity * —in' for 'charity1—in'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "for. ds for me",
+  "replace": "for. As for me",
+  "why": "p. 84: OCR 'for. ds for me' for 'for. As for me'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "poverty, when I consider Se eae e\n\n1 ЕЕЕ У с Š ee Te\n\nраены $35).",
+  "replace": "poverty,2 when I consider",
+  "why": "p. 84: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "Ш.т. the riches of others,",
+  "replace": "the riches of others,",
+  "why": "p. 85: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "continues": true,
+  "why": "p. 85: 'the riches of others,' continues 0065's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "may have.\"",
+  "replace": "may have.1",
+  "why": "p. 85: note call misread: OCR 'may have.\"' for 'may have.1'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "THAT IS\n\nTHE RATIONAL",
+  "replace": "THAT IS THE RATIONAL",
+  "why": "p. 86: title runs over two lines in print; joined. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "diraweth",
+  "replace": "draweth",
+  "why": "p. 86: OCR 'diraweth' for 'draweth'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "what ог what",
+  "replace": "what or what",
+  "why": "p. 87: OCR 'what ог what' for 'what or what'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "maketh ita man",
+  "replace": "maketh it a man",
+  "why": "p. 87: OCR 'maketh ita man' for 'maketh it a man'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "soul.\" i",
+  "replace": "soul.1",
+  "why": "p. 87: note call misread: OCR 'soul.\" i' for 'soul.1'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "‘This maketh",
+  "replace": "This maketh",
+  "why": "p. 87: OCR '‘This maketh' for 'This maketh'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "members.\"",
+  "replace": "members.1",
+  "why": "p. 88: note call misread: OCR 'members.\"' for 'members.1'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "in doing.?",
+  "replace": "in doing.2",
+  "why": "p. 88: note call misread: OCR 'in doing.?' for 'in doing.2'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "given to us.\"",
+  "replace": "given to us.1",
+  "why": "p. 89: note call misread: OCR 'given to us.\"' for 'given to us.1'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "animal soul? by",
+  "replace": "animal soul2 by",
+  "why": "p. 89: note call misread: OCR 'animal soul? by' for 'animal soul2 by'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "whole тап.",
+  "replace": "whole man.3",
+  "why": "p. 89: note call misread: OCR 'whole тап.' for 'whole man.3'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "define,*",
+  "replace": "define,4",
+  "why": "p. 89: note call misread: OCR 'define,*' for 'define,4'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "ot the very truth",
+  "replace": "or the very truth",
+  "why": "p. 89: OCR 'ot the very truth' for 'or the very truth'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "that ате to",
+  "replace": "that are to",
+  "why": "p. 89: OCR 'that ате to' for 'that are to'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "mind ot spirit",
+  "replace": "mind or spirit",
+  "why": "p. 90: OCR 'mind ot spirit' for 'mind or spirit'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "and are!;",
+  "replace": "and are1;",
+  "why": "p. 90: note call misread: OCR 'and are!;' for 'and are1;'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "unto Him,?",
+  "replace": "unto Him,2",
+  "why": "p. 90: note call misread: OCR 'unto Him,?' for 'unto Him,2'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "_ PPO os fa 25 may be unto Him from whom и dos поя Gepost save by usilikeness4*; that и may be hoy even os Не is hoy; ond that hese it may be blessed even 25 He is blessed. §=Furthexmore, this «Bonn is тлен тэй good, that 2 grew эрии and а good Hold look зимо, wonder Hy, ond sek ster, that Whit i оте и, элй that the devout image should tie to deme to its likeness, For isk is the image 60; 224 бесоње и ts the mage Á God it becometh",
+  "replace": "approach as far as may be unto Him from whom it doth not depart save by unlikeness; that it may be holy even as He is holy; and that hereafter it may be blessed even as He is blessed. Furthermore, this alone is great and good, that a great spirit and a good should look unto, wonder at, and seek after, that which is above it, and that the devout image should [. . .] to cleave to its likeness. For itself is the image of God; and because it is the image of God it becometh [. . .]",
+  "why": "p. 91: page 91 (leaf 150) is broken up by the scan's compression. The words given are the OCR's misreadings set right where its letters and the word-shapes on the image agree; [. . .] marks what CANNOT BE READ. The page needs another copy. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "© ой ett # govenct the body committed to it, yet in the betes post A иы, in memory, understanding, 294 love, И is wont ever to have its conversation in tht goce dnes tt koowdh that и bath received 211 бм it is aad ӘЙ tet и hath, and wherein и may hope Go бл 25 2 man тлу Боре И he neglect not to conforma hits буор to that good Боре) to abide for everlasting\n\n20410 win wits the fll vision of God to the full ` Бом A God. Whither theschore it рал, whence it konge, сигур with men rather that it may pithen them wits the Ше A God unto the vecking ` û mang divine things than that it may make ` бет to live with this morta) and human life, For as ` the Бобу which и. quickencth standeth in its natural\n\nяме wptiggs to heaven, which by nature and place À К cacti bir places aad bolis: so the зрийъй past by nave is wont ever to lift itself towards ` that whith ів most inet among spiritual things, ace 2 Propp Hi ss snika ШИ fri з readers\n\nыр 2А i wi foi … - Gan ds nya\n\nЖ 6, алд 2 е; Рв, асаба латат that is towards God",
+  "replace": "on earth it governeth the body committed to it, yet in the better part of itself, in memory, understanding, and love, it is wont ever to have its conversation in that place whence it knoweth that it hath received all that it is and all that it hath, and wherein it may hope (so far as a man may hope if he neglect not to conform his [. . .] to that good hope) to abide for everlasting and [. . .] with the full vision of God to the full likeness of God. Whither therefore it [. . .], whence it hangeth, [. . .] with men rather that it may quicken them with the life of God unto the seeking and [. . .] divine things than that it may make them to live with this mortal and human life. For as the body which it quickeneth standeth in its natural state upright to heaven, which by nature and place and [. . .] places and [. . .] bodies: so the spiritual part by nature is wont ever to lift itself towards that which is most [. . .] among spiritual things, that is towards God",
+  "why": "p. 91: page 91 (leaf 150) is broken up by the scan's compression. The words given are the OCR's misreadings set right where its letters and the word-shapes on the image agree; [. . .] marks what CANNOT BE READ. The page needs another copy. Foot-note scraps removed. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "continues": true,
+  "why": "p. 91: 'on earth it governeth' continues 0069's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "godly.\"",
+  "replace": "godly.1",
+  "why": "p. 92: note call misread: OCR 'godly.\"' for 'godly.1'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "yet such ` as",
+  "replace": "yet such as",
+  "why": "p. 92: stray mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "the truth.?",
+  "replace": "the truth.2",
+  "why": "p. 92: note call misread: OCR 'the truth.?' for 'the truth.2'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "the Lord,? when accotding",
+  "replace": "the Lord,3 when according",
+  "why": "p. 92: note call misread: OCR 'the Lord,? when accotding' for 'the Lord,3 when according'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "20 all things",
+  "replace": "in all things",
+  "why": "p. 92: OCR '20 all things' for 'in all things'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "and not slain;\n\nPAR PIPTERNTH*CGHAPTER",
+  "replace": "and not slain;",
+  "why": "p. 93: running head of p. 93 removed. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "continues": true,
+  "why": "p. 93: 'as sorrowful' continues 0071's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "all things; + in",
+  "replace": "all things;1 in",
+  "why": "p. 93: note call misread: OCR 'all things; + in' for 'all things;1 in'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "nakedness? These",
+  "replace": "nakedness.2 These",
+  "why": "p. 93: note call misread: OCR 'nakedness? These' for 'nakedness.2 These'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "aposto-lical",
+  "replace": "apostolical",
+  "why": "p. 93: OCR 'aposto-lical' for 'apostolical'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "‘These studies",
+  "replace": "These studies",
+  "why": "p. 93: OCR '‘These studies' for 'These studies'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "crave the test",
+  "replace": "crave the rest",
+  "why": "p. 93: OCR 'crave the test' for 'crave the rest'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "frivolous,?",
+  "replace": "frivolous,3",
+  "why": "p. 93: note call misread: OCR 'frivolous,?' for 'frivolous,3'. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "natute",
+  "replace": "nature",
+  "why": "p. 94: OCR 'natute' for 'nature'. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "heart ог body",
+  "replace": "heart or body",
+  "why": "p. 94: OCR 'heart ог body' for 'heart or body'. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "wise саге",
+  "replace": "wise care",
+  "why": "p. 95: OCR 'wise саге' for 'wise care'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "but тоге of",
+  "replace": "but more of",
+  "why": "p. 95: OCR 'but тоге of' for 'but more of'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "force’;",
+  "replace": "force1;",
+  "why": "p. 95: note call misread: OCR 'force’;' for 'force1;'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "reason.\n\nLVAF л И, ",
+  "replace": "reason. ",
+  "why": "p. 96: scraps of the foot-note removed; the paragraph runs on over the page. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "when. He",
+  "replace": "when He",
+  "why": "p. 96: OCR 'when. He' for 'when He'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "loved ns unto the end» so,",
+  "replace": "loved us unto the end,1 so,",
+  "why": "p. 96: note call misread: OCR 'loved ns unto the end» so,' for 'loved us unto the end,1 so,'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "measure.®",
+  "replace": "measure.2",
+  "why": "p. 96: note call misread: OCR 'measure.®' for 'measure.2'. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "Father* If",
+  "replace": "Father.1 If",
+  "why": "p. 97: note call misread: OCR 'Father* If' for 'Father.1 If'. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "nothing; — و‎ Ј ",
+  "replace": "nothing; ",
+  "why": "p. 97: stray marks removed. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "riches? ате",
+  "replace": "riches2 are",
+  "why": "p. 97: note call misread: OCR 'riches? ате' for 'riches2 are'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "charity.\" Апа",
+  "replace": "charity.1 And",
+  "why": "p. 98: note call misread: OCR 'charity.\" Апа' for 'charity.1 And'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "beginneth,?",
+  "replace": "beginneth,2",
+  "why": "p. 98: note call misread: OCR 'beginneth,?' for 'beginneth,2'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "such use of necessity",
+  "replace": "such use or necessity",
+  "why": "p. 98: OCR 'such use of necessity' for 'such use or necessity'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "satisfied.*",
+  "replace": "satisfied.4",
+  "why": "p. 98: note call misread: OCR 'satisfied.*' for 'satisfied.4'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "of necessity.\"",
+  "replace": "of necessity.1",
+  "why": "p. 99: note call misread: OCR 'of necessity.\"' for 'of necessity.1'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "Dr Cf Pet le ЛЛК М A\n\n58. For there",
+  "replace": "58. For there",
+  "why": "p. 100: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "Тһе will",
+  "replace": "The will",
+  "why": "p. 100: OCR 'Тһе will' for 'The will'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "compelling.\" Hence.arise",
+  "replace": "compelling.1 Hence arise",
+  "why": "p. 100: note call misread: OCR 'compelling.\" Hence.arise' for 'compelling.1 Hence arise'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "without understanding? In",
+  "replace": "without understanding.2 In",
+  "why": "p. 100: note call misread: OCR 'without understanding? In' for 'without understanding.2 In'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "undet-standing",
+  "replace": "understanding",
+  "why": "p. 100: OCR 'undet-standing' for 'understanding'. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "cortupting",
+  "replace": "corrupting",
+  "why": "p. 101: OCR 'cortupting' for 'corrupting'. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "undetr-standeth",
+  "replace": "understandeth",
+  "why": "p. 102: OCR 'undetr-standeth' for 'understandeth'. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "SIXTEENTH CHAPTER\n\nНЕ EAPOORDEITH THE THIRD STATE OF THE RELIGIOUS",
+  "replace": "SIXTEENTH CHAPTER\n\nHE EXPOUNDETH THE THIRD STATE OF THE RELIGIOUS LIFE, THAT IS THE SPIRITUAL",
+  "why": "p. 103: the title's first line is broken up on the image: read from its word-shapes, the OCR and the book's own table of contents, which agree; title runs over two lines in print; joined. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "ІЛҒЕ, THAT 15 THE SPIRITUAL _ бо. Now when 2 man",
+  "replace": "60. Now when a man",
+  "why": "p. 103: the end of the title moved up to it; the section number misread. page 103 (leaf 162) is broken up by the scan's compression; read from the OCR's letters and the word-shapes on the image, which agree. [. . .] marks what CANNOT BE READ for certain. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "ate Ae God от unto",
+  "replace": "are of God or unto",
+  "why": "p. 103: page 103 (leaf 162) is broken up by the scan's compression; read from the OCR's letters and the word-shapes on the image, which agree. [. . .] marks what CANNOT BE READ for certain. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "so `. fas that и becometh",
+  "replace": "so far that it becometh",
+  "why": "p. 103: page 103 (leaf 162) is broken up by the scan's compression; read from the OCR's letters and the word-shapes on the image, which agree. [. . .] marks what CANNOT BE READ for certain. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "Holy Ѕрий infuseth",
+  "replace": "Holy Spirit infuseth",
+  "why": "p. 103: page 103 (leaf 162) is broken up by the scan's compression; read from the OCR's letters and the word-shapes on the image, which agree. [. . .] marks what CANNOT BE READ for certain. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "spirit of Ше;",
+  "replace": "spirit of life;",
+  "why": "p. 103: page 103 (leaf 162) is broken up by the scan's compression; read from the OCR's letters and the word-shapes on the image, which agree. [. . .] marks what CANNOT BE READ for certain. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "things, кле and in",
+  "replace": "things, [. . .] and in",
+  "why": "p. 103: page 103 (leaf 162) is broken up by the scan's compression; read from the OCR's letters and the word-shapes on the image, which agree. [. . .] marks what CANNOT BE READ for certain. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "of hin that",
+  "replace": "of him that",
+  "why": "p. 103: page 103 (leaf 162) is broken up by the scan's compression; read from the OCR's letters and the word-shapes on the image, which agree. [. . .] marks what CANNOT BE READ for certain. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "aftection, And",
+  "replace": "affection. And",
+  "why": "p. 103: page 103 (leaf 162) is broken up by the scan's compression; read from the OCR's letters and the word-shapes on the image, which agree. [. . .] marks what CANNOT BE READ for certain. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "spiritual от heavenly ` sweetness",
+  "replace": "spiritual or heavenly sweetness",
+  "why": "p. 103: page 103 (leaf 162) is broken up by the scan's compression; read from the OCR's letters and the word-shapes on the image, which agree. [. . .] marks what CANNOT BE READ for certain. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "of him ` that",
+  "replace": "of him that",
+  "why": "p. 103: page 103 (leaf 162) is broken up by the scan's compression; read from the OCR's letters and the word-shapes on the image, which agree. [. . .] marks what CANNOT BE READ for certain. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "quickencth",
+  "replace": "quickeneth",
+  "why": "p. 103: page 103 (leaf 162) is broken up by the scan's compression; read from the OCR's letters and the word-shapes on the image, which agree. [. . .] marks what CANNOT BE READ for certain. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "exjoyeth",
+  "replace": "enjoyeth",
+  "why": "p. 103: page 103 (leaf 162) is broken up by the scan's compression; read from the OCR's letters and the word-shapes on the image, which agree. [. . .] marks what CANNOT BE READ for certain. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "compelleth от is compelled, 1 but 211 is",
+  "replace": "compelleth or is compelled,1 but all is",
+  "why": "p. 103: page 103 (leaf 162) is broken up by the scan's compression; read from the OCR's letters and the word-shapes on the image, which agree. [. . .] marks what CANNOT BE READ for certain. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "true ` fefling",
+  "replace": "true feeling",
+  "why": "p. 103: page 103 (leaf 162) is broken up by the scan's compression; read from the OCR's letters and the word-shapes on the image, which agree. [. . .] marks what CANNOT BE READ for certain. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "simplicity ` of",
+  "replace": "simplicity of",
+  "why": "p. 103: page 103 (leaf 162) is broken up by the scan's compression; read from the OCR's letters and the word-shapes on the image, which agree. [. . .] marks what CANNOT BE READ for certain. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "я l 1 See note on р. 100, thinking of God standeth",
+  "replace": "thinking of God standeth",
+  "why": "p. 104: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "continues": true,
+  "why": "p. 104: 'thinking of God standeth' continues 0080's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "a pute affection",
+  "replace": "a pure affection",
+  "why": "p. 104: OCR 'a pute affection' for 'a pure affection'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "Now žbe",
+  "replace": "Now the",
+  "why": "p. 104: OCR 'Now žbe' for 'Now the'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "chastity And",
+  "replace": "chastity.1 And",
+  "why": "p. 104: note call misread: OCR 'chastity And' for 'chastity.1 And'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "Са у22,0225 still* ",
+  "replace": "still.1 ",
+  "why": "p. 105: page-foot notes run into the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "continues": true,
+  "why": "p. 105: 'still.' continues 0081's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "that be willeth",
+  "replace": "that he willeth",
+  "why": "p. 105: 'be' for 'he': worn type or a slip in the print; the sense and the rest of the sentence ('wherefore he willeth it') need 'he'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "butasidle",
+  "replace": "but as idle",
+  "why": "p. 105: OCR 'butasidle' for 'but as idle'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "manner? he",
+  "replace": "manner2 he",
+  "why": "p. 105: note call misread: OCR 'manner? he' for 'manner2 he'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "when now he not опу",
+  "replace": "when now he not only",
+  "why": "p. 105: OCR 'when now he not опу' for 'when now he not only'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "the same.\"",
+  "replace": "the same.1",
+  "why": "p. 106: note call misread: OCR 'the same.\"' for 'the same.1'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "as Heis,",
+  "replace": "as He is,",
+  "why": "p. 106: OCR 'as Heis,' for 'as He is,'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "like Him?;",
+  "replace": "like Him2;",
+  "why": "p. 106: note call misread: OCR 'like Him?;' for 'like Him2;'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "of God,’",
+  "replace": "of God,3",
+  "why": "p. 106: note call misread: OCR 'of God,’' for 'of God,3'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "bliss.*",
+  "replace": "bliss.4",
+  "why": "p. 106: note call misread: OCR 'bliss.*' for 'bliss.4'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "willto",
+  "replace": "will to",
+  "why": "p. 106: OCR 'willto' for 'will to'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "defiled..",
+  "replace": "defiled.",
+  "why": "p. 106: OCR 'defiled..' for 'defiled.'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "soul іп its",
+  "replace": "soul in its",
+  "why": "p. 107: OCR 'soul іп its' for 'soul in its'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "‘unchanging",
+  "replace": "unchanging",
+  "why": "p. 107: OCR '‘unchanging' for 'unchanging'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "yet іп the",
+  "replace": "yet in the",
+  "why": "p. 107: OCR 'yet іп the' for 'yet in the'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "other thing, It is",
+  "replace": "other thing. It is",
+  "why": "p. 107: the stop at the foot of the page did not print; the OCR supplied a comma. A sentence ends here. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "the midst!;",
+  "replace": "the midst1;",
+  "why": "p. 108: note call misread: OCR 'the midst!;' for 'the midst1;'. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "of Сой See",
+  "replace": "of God.3 See",
+  "why": "p. 108: note call misread: OCR 'of Сой See' for 'of God.3 See'. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "For He is the\n\nFHE SESTEENTH CHAPTER\n\nalmighty",
+  "replace": "For He is the almighty",
+  "why": "p. 108: running head left in the middle of a sentence removed. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "vittue",
+  "replace": "virtue",
+  "why": "p. 109: OCR 'vittue' for 'virtue'. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "sweetly.\"",
+  "replace": "sweetly.1",
+  "why": "p. 109: note call misread: OCR 'sweetly.\"' for 'sweetly.1'. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "eyen as",
+  "replace": "even as",
+  "why": "p. 109: OCR 'eyen as' for 'even as'. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "that shail be",
+  "replace": "that shall be",
+  "why": "p. 109: OCR 'that shail be' for 'that shall be'. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "«and",
+  "replace": "and",
+  "why": "p. 109: OCR '«and' for 'and'. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "thereto.*",
+  "replace": "thereto.4",
+  "why": "p. 109: note call misread: OCR 'thereto.*' for 'thereto.4'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "Is,\" from",
+  "replace": "Is,1 from",
+  "why": "p. 110: note call misread: OCR 'Is,\" from' for 'Is,1 from'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "It is? And",
+  "replace": "It is.2 And",
+  "why": "p. 110: note call misread: OCR 'It is? And' for 'It is.2 And'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "Да",
+  "replace": "",
+  "why": "p. 111: stray marks from the foot of page 111; nothing is printed there. The passage is left empty on purpose. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "the Cross,\"",
+  "replace": "the Cross,1",
+  "why": "p. 111: note call misread: OCR 'the Cross,\"' for 'the Cross,1'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "of God,?",
+  "replace": "of God,2",
+  "why": "p. 111: note call misread: OCR 'of God,?' for 'of God,2'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "sweetness 2 in",
+  "replace": "sweetness3 in",
+  "why": "p. 111: OCR 'sweetness 2 in' for 'sweetness3 in'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "of this life. set fast",
+  "replace": "of this life.1\n\n66. This is the intent of the strife of the solitary, this the end, this the prize, this the rest from labours and consolation of pains.2 This is man’s true perfection and very wisdom; embracing and containing in itself all virtues, not gathered in from without, but as it were naturally grafted in itself, unto that likeness of God whereby it is that which it is. For even as God is That Which Is, so with respect to the good of virtue, the estate of a good will is so confirmed and set fast",
+  "why": "p. 112: the opening of section 66, the last nine lines of page 112, had been dropped; restored. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "being а good",
+  "replace": "being a good",
+  "why": "p. 113: OCR 'being а good' for 'being a good'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "of Israel,?",
+  "replace": "of Israel,2",
+  "why": "p. 113: note call misread: OCR 'of Israel,?' for 'of Israel,2'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "Interpreters?",
+  "replace": "Interpreters2",
+  "why": "p. 114: note call misread: OCR 'Interpreters?' for 'Interpreters2'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "evilis",
+  "replace": "evil is",
+  "why": "p. 114: OCR 'evilis' for 'evil is'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "we desite",
+  "replace": "we desire",
+  "why": "p. 114: OCR 'we desite' for 'we desire'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "riddle 3 do",
+  "replace": "riddle3 do",
+  "why": "p. 114: note call closed up to its word. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "wherein we ате.",
+  "replace": "wherein we are.",
+  "why": "p. 114: OCR 'wherein we ате.' for 'wherein we are.'. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "sin.” 1",
+  "replace": "sin.”1",
+  "why": "p. 115: note call closed up to its word. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "eyes ог of",
+  "replace": "eyes or of",
+  "why": "p. 115: OCR 'eyes ог of' for 'eyes or of'. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "life. ` 68. Therefore",
+  "replace": "life.\n\n68. Therefore",
+  "why": "p. 115: section 68 opens a new paragraph; stray mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "life cf God",
+  "replace": "life of God",
+  "why": "p. 116: OCR 'life cf God' for 'life of God'. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "perfection.\"",
+  "replace": "perfection.1",
+  "why": "p. 116: note call misread: OCR 'perfection.\"' for 'perfection.1'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "are опе, so they may be опе in",
+  "replace": "are one, so they may be one in",
+  "why": "p. 116: OCR 'are опе, so they may be опе in' for 'are one, so they may be one in'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "theit own",
+  "replace": "their own",
+  "why": "p. 116: OCR 'theit own' for 'their own'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "the body; of of God",
+  "replace": "the body; or of God",
+  "why": "p. 117: OCR 'the body; of of God' for 'the body; or of God'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "may teach thereto",
+  "replace": "may reach thereto",
+  "why": "p. 118: OCR 'may teach thereto' for 'may reach thereto'. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "то. Yet we ате",
+  "replace": "70. Yet we are",
+  "why": "p. 118: note call misread: OCR 'то. Yet we ате' for '70. Yet we are'. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "pro-ceedeth",
+  "replace": "proceedeth",
+  "why": "p. 119: OCR 'pro-ceedeth' for 'proceedeth'. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "this world+;",
+  "replace": "this world1;",
+  "why": "p. 119: note call misread: OCR 'this world+;' for 'this world1;'. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "to stit his",
+  "replace": "to stir his",
+  "why": "p. 119: OCR 'to stit his' for 'to stir his'. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "weep + and",
+  "replace": "weep1 and",
+  "why": "p. 120: note call misread: OCR 'weep + and' for 'weep1 and'. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "patdon",
+  "replace": "pardon",
+  "why": "p. 120: OCR 'patdon' for 'pardon'. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "the ` love",
+  "replace": "the love",
+  "why": "p. 120: stray mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "him 3 not",
+  "replace": "him3 not",
+  "why": "p. 120: note call closed up to its word. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "25. [. . .] his place",
+  "replace": "25. Now the cell, and steadfast endurance in the cell, are as it were the shop wherein all these good things are fashioned.1 For in it, whosoever agreeth well with his poverty is rich, and whoever hath a good will hath with himself all things necessary for a good life. Nevertheless it is not expedient always to trust to good will, but it is to be governed and it is to be ruled, and that especially in a beginner. Let the rule of holy obedience govern the will, and it the body, teaching it to endure to abide in one place, to suffer the cell, and to tarry with itself; which thing in a beginner is the foundation of a good disposition and a sure proof of good hope. For it is impossible that a man should faithfully fix his mind in one thing except first he have steadfastly fixed his body in one place. For he that seeketh to flee from disease of mind by changing from place to place, is like a man that fleeth from his own body's shadow; he fleeth from himself and beareth himself everywhere with him; he changeth his place",
+  "why": "p. 46: the page is blurred in the scan and the OCR read none of it; transcribed from the full-size page image."
+ },
+ {
+  "passage": "0069",
+  "find": "should [. . .] to cleave",
+  "replace": "should strive to cleave",
+  "why": "p. 91: blurred page, read from the full-size page image."
+ },
+ {
+  "passage": "0069",
+  "find": "it becometh [. . .]",
+  "replace": "it becometh able to understand that it may and ought to cleave unto Him whose image it is. And therefore although",
+  "why": "p. 91: two lines the OCR skipped, read from the full-size page image."
+ },
+ {
+  "passage": "0070",
+  "find": "his [. . .] to that",
+  "replace": "his living to that",
+  "why": "p. 91: blurred page, read from the full-size page image."
+ },
+ {
+  "passage": "0070",
+  "find": "and [. . .] with the full",
+  "replace": "and to attain with the full",
+  "why": "p. 91: blurred page, read from the full-size page image."
+ },
+ {
+  "passage": "0070",
+  "find": "Whither therefore it [. . .], whence it hangeth, [. . .] with men",
+  "replace": "Thither therefore it gazeth, whence it hangeth, tarrying with men",
+  "why": "p. 91: blurred page, read from the full-size page image."
+ },
+ {
+  "passage": "0070",
+  "find": "seeking and [. . .] divine",
+  "replace": "seeking and receiving divine",
+  "why": "p. 91: blurred page, read from the full-size page image."
+ },
+ {
+  "passage": "0070",
+  "find": "place and [. . .] places and [. . .] bodies",
+  "replace": "place and dignity is above all places and all bodies",
+  "why": "p. 91: blurred page, read from the full-size page image."
+ },
+ {
+  "passage": "0070",
+  "find": "most [. . .] among",
+  "replace": "most eminent among",
+  "why": "p. 91: blurred page, read from the full-size page image."
+ },
+ {
+  "passage": "0080",
+  "find": "things, [. . .] and in",
+  "replace": "things, aiding in prayer and in",
+  "why": "p. 103: blurred page, read from the full-size page image."
+ },
+ {
+  "passage": "0033",
+  "find": "body's shadow",
+  "replace": "body’s shadow",
+  "why": "p. 46: apostrophe set as in the rest of the book."
+ },
+ {
+  "passage": "0031",
+  "find": "of the labour, and in the expecting",
+  "replace": "of the labour and in the expecting",
+  "why": "p. 43: the mark after \"labour\" is a raised piece of type, not a comma. Checked against the page image."
+ }
+]

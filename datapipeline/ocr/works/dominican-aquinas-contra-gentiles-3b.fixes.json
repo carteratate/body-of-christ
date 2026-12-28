@@ -1,0 +1,1898 @@
+[
+ {
+  "passage": "0001",
+  "find": "ON OUR\n\nINTELLECT",
+  "replace": "ON OUR INTELLECT",
+  "why": "p. 1: one title printed over two or more lines. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "Metafth",
+  "replace": "Metaph",
+  "why": "p. 3: OCR 'Metafth' for 'Metaph'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "{De Civ",
+  "replace": "(De Civ",
+  "why": "p. 3: OCR '{De Civ' for '(De Civ'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "Consol, v.",
+  "replace": "Consol. v.",
+  "why": "p. 4: OCR 'Consol, v.' for 'Consol. v.'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "( De Con",
+  "replace": "(De Con",
+  "why": "p. 4: the OCR put a space after the opening bracket. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "than the, beasts",
+  "replace": "than the beasts",
+  "why": "p. 4: a speck read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "Orth, vii.",
+  "replace": "Orth. vii.",
+  "why": "p. 5: OCR 'Orth, vii.' for 'Orth. vii.'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "CAUSE OF\n\nOUR WILLING",
+  "replace": "CAUSE OF OUR WILLING",
+  "why": "p. 6: one title printed over two or more lines. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "( De Civ",
+  "replace": "(De Civ",
+  "why": "p. 4, 5, 6: the OCR put a space after the opening bracket. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "( Centil",
+  "replace": "(Centil",
+  "why": "p. 4, 5, 6: the OCR put a space after the opening bracket. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "7 Ethic, iii.",
+  "replace": "7 Ethic. iii.",
+  "why": "p. 6: OCR '7 Ethic, iii.' for '7 Ethic. iii.'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "2 Ethic, i.",
+  "replace": "2 Ethic. i.",
+  "why": "p. 7: OCR '2 Ethic, i.' for '2 Ethic. i.'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "social animal} This",
+  "replace": "social animal.1 This",
+  "why": "p. 8: OCR 'social animal} This' for 'social animal.1 This'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "made according to\n\n1 i Ethic, vii. 2 Ch. lxxi. the order",
+  "replace": "made according to the order",
+  "why": "p. 8-9: two page-foot notes read into the sentence, which runs on from p. 8 to p. 9. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "univeral",
+  "replace": "universal",
+  "why": "p. 9: the print has the misprint 'univeral' for 'universal'. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "( De His",
+  "replace": "(De His",
+  "why": "p. 9: the OCR put a space after the opening bracket. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "Priscil-lianists",
+  "replace": "Priscillianists",
+  "why": "p. 10: broken at a line end; the name has no hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "De Hceresihus A",
+  "replace": "De Hæresibus.4",
+  "why": "p. 10: OCR 'De Hceresihus A' for 'De Hæresibus.' and note call 4. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "( Rhet. ",
+  "replace": "(Rhet. ",
+  "why": "p. 10: the OCR put a space after the opening bracket. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "( Centil",
+  "replace": "(Centil",
+  "why": "p. 10, 11: the OCR put a space after the opening bracket. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "DO NOT\n\nRESULT OF NECESSITY FROM THE ACTION OF THE\n\nHEAVENLY",
+  "replace": "DO NOT RESULT OF NECESSITY FROM THE ACTION OF THE HEAVENLY",
+  "why": "p. 12: one title printed over two or more lines. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "their -nature",
+  "replace": "their nature",
+  "why": "p. 13: a speck read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "Intro ductorium",
+  "replace": "Introductorium",
+  "why": "p. 13: OCR 'Intro ductorium' for 'Introductorium'. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "( Metaph",
+  "replace": "(Metaph",
+  "why": "p. 13, 14: the OCR put a space after the opening bracket. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "cause, hut only",
+  "replace": "cause, but only",
+  "why": "p. 15: OCR 'cause, hut only' for 'cause, but only'. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "Vigil.)3, that",
+  "replace": "Vigil.)3 that",
+  "why": "p. 15: the print has no comma after the note call. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "(i Quadrip.",
+  "replace": "(1 Quadrip.",
+  "why": "p. 16: OCR '(i Quadrip.' for '(1 Quadrip.'. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "IS NOT THE\n\nCAUSE OF OUR CHOOSING BY VIRTUE OF ITS SOUL MOVING\n\nUS, AS",
+  "replace": "IS NOT THE CAUSE OF OUR CHOOSING BY VIRTUE OF ITS SOUL MOVING US, AS",
+  "why": "p. 16: one title printed over two or more lines. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "( Metaph",
+  "replace": "(Metaph",
+  "why": "p. 16, 17: the OCR put a space after the opening bracket. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "DIRECT CAUSES\n\nOF OUR",
+  "replace": "DIRECT CAUSES OF OUR",
+  "why": "p. 18: one title printed over two or more lines. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "3 Ethic, i.,",
+  "replace": "3 Ethic. i.,",
+  "why": "p. 19: OCR '3 Ethic, i.,' for '3 Ethic. i.,'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "Prov. xxi. i:",
+  "replace": "Prov. xxi. 1:",
+  "why": "p. 20: OCR 'Prov. xxi. i:' for 'Prov. xxi. 1:'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "ONLY THE\n\nPOWER",
+  "replace": "ONLY THE POWER",
+  "why": "p. 20: one title printed over two or more lines. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "Peri Arch, i.)",
+  "replace": "Peri Arch. i.)",
+  "why": "p. 20: OCR 'Peri Arch, i.)' for 'Peri Arch. i.)'. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "12): 0 Lord",
+  "replace": "12): O Lord",
+  "why": "p. 21: OCR '12): 0 Lord' for '12): O Lord'. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "works in 1 us",
+  "replace": "works in1 us",
+  "why": "p. 21: the raised figure is a note call, closed up to 'in'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "DIVINE\n\nPROVIDENCE",
+  "replace": "DIVINE PROVIDENCE",
+  "why": "p. 22: one title printed over two or more lines. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "God does. He does",
+  "replace": "God does, He does",
+  "why": "p. 22: OCR 'God does. He does' for 'God does, He does'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "ordered to God in their end",
+  "replace": "ordered to God as their end",
+  "why": "p. 22: the print has the misprint 'in their end' for 'as their end' (Latin: ordinantur in Deum sicut in finem). Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "{10 Ethic, viii.)",
+  "replace": "(10 Ethic. viii.)",
+  "why": "p. 23: OCR '{10 Ethic, viii.)' for '(10 Ethic. viii.)'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "(Lament, iii.",
+  "replace": "(Lament. iii.",
+  "why": "p. 23: OCR '(Lament, iii.' for '(Lament. iii.'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "On Man i1 Providence",
+  "replace": "On Man:1 Providence",
+  "why": "p. 24: OCR 'Man i1' for 'Man:' and note call 1. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "our ■power",
+  "replace": "our power",
+  "why": "p. 24: a speck read as a sign. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "men testify.' — -On",
+  "replace": "men testify. — On",
+  "why": "p. 25: specks read as a quotation mark and a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "HOW HE IS\n\nASSISTED",
+  "replace": "HOW HE IS ASSISTED",
+  "why": "p. 26: one title printed over two or more lines. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "sub j ect",
+  "replace": "subject",
+  "why": "p. 30: OCR 'sub j ect' for 'subject'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "Dei, v., i)",
+  "replace": "Dei, v., 1)",
+  "why": "p. 33: OCR 'Dei, v., i)' for 'Dei, v., 1)'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "anything real.\n\n1 S. Aug. 5 De Civ. Dei, ix. 2 Ch. lxxxiv. seqq.\n\n3 De Consol, iv. 4 Horn, x in Ev.\n\nin. n\n\nCHAPTER",
+  "replace": "anything real.\n\nCHAPTER",
+  "why": "p. 33: four page-foot notes and the printer's signature ('III. ii') read into the text. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "It. follows",
+  "replace": "It follows",
+  "why": "p. 37: OCR 'It. follows' for 'It follows'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "DIVINE PROVIDENCE\n\nDOES",
+  "replace": "DIVINE PROVIDENCE DOES",
+  "why": "p. 40: one title printed over two or more lines. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "the external disposition of His",
+  "replace": "the eternal disposition of His",
+  "why": "p. 40: the print has the misprint 'external' for 'eternal' (Latin: aeterna providentiae dispositio). Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "our. desires",
+  "replace": "our desires",
+  "why": "p. 40: a speck read as a stop. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "but one will} Now",
+  "replace": "but one will.1 Now",
+  "why": "p. 41: OCR 'but one will} Now' for 'but one will.1 Now'. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "to grant pious that asketh",
+  "replace": "to grant pious prayers.\n\nWherefore it is said in the Psalm (cxliv. 19): He will do the will of them that fear Him, and He will hear their prayers and save them: and (Matth. vii. 8) our Lord says: Every one that asketh",
+  "why": "p. 41: the last four lines of the page were filed among the notes: put back. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "1And yet",
+  "replace": "And yet",
+  "why": "p. 42: a raised figure printed before the paragraph's first word (it marks where ch. XCVI begins). Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "Ep. ad Paulin, et Theras.):x",
+  "replace": "Ep. ad Paulin. et Theras.):1",
+  "why": "p. 43: OCR 'Ep. ad Paulin, et Theras.):x' for 'Ep. ad Paulin. et Theras.):1'. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "( Ep. ad",
+  "replace": "(Ep. ad",
+  "why": "p. 42, 43: the OCR put a space after the opening bracket. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "necessity-For",
+  "replace": "necessity. For",
+  "why": "p. 44: OCR 'necessity-For' for 'necessity. For'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "labour eth",
+  "replace": "laboureth",
+  "why": "p. 44: OCR 'labour eth' for 'laboureth'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "merciful … Who know eth",
+  "replace": "merciful. … Who knoweth",
+  "why": "p. 44: OCR 'merciful … Who know eth' for 'merciful. … Who knoweth'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "to he angry",
+  "replace": "to be angry",
+  "why": "p. 46: OCR 'to he angry' for 'to be angry'. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "(i Phys.",
+  "replace": "(1 Phys.",
+  "why": "p. 47: OCR '(i Phys.' for '(1 Phys.'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "prudence. * Thus",
+  "replace": "prudence. Thus",
+  "why": "p. 49: a speck read as a sign. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "species\n\nin. ii 4 resulting from the various degress",
+  "replace": "species resulting from the various degrees",
+  "why": "p. 49-50: the printer's signature ('III. ii 4') read into a sentence that runs on over the page; and the print has the misprint 'degress' for 'degrees'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "(i Arith.",
+  "replace": "(1 Arith.",
+  "why": "p. 50: OCR '(i Arith.' for '(1 Arith.'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "the principle in operative matters must",
+  "replace": "the principle in speculative matters must",
+  "why": "p. 50: the print has the misprint 'operative' for 'speculative' (Latin: Principium etiam in speculativis semper oportet esse necessarium; the sentence opposes it to practical things). Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "it depends^ on",
+  "replace": "it depends on",
+  "why": "p. 50: a speck read as a sign. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "gets deal.\n\n5i",
+  "replace": "gets deal.",
+  "why": "p. 51: the page number of p. 51 read into the text. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "De T rin.",
+  "replace": "De Trin.",
+  "why": "p. 51: OCR 'De T rin.' for 'De Trin.'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "IMPOSSIBLE, FOR\n\nGOD TO DO SOMETHING OUTSIDE THE ORDER OF HIS\n\nPROVIDENCE",
+  "replace": "IMPOSSIBLE, FOR GOD TO DO SOMETHING OUTSIDE THE ORDER OF HIS PROVIDENCE",
+  "why": "p. 52: one title printed over two or more lines. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "unchangeable,6 he",
+  "replace": "unchangeable,5 he",
+  "why": "p. 53: note call 5 read as 6. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "should he changed",
+  "replace": "should be changed",
+  "why": "p. 54: OCR 'should he changed' for 'should be changed'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "(Lament, iii.",
+  "replace": "(Lament. iii.",
+  "why": "p. 54: OCR '(Lament, iii.' for '(Lament. iii.'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "IMPOSED ON\n\nTHINGS, BY PRODUCING EFFECTS WITHOUT THEIR PROXI-MATE",
+  "replace": "IMPOSED ON THINGS, BY PRODUCING EFFECTS WITHOUT THEIR PROXIMATE",
+  "why": "p. 54: one title printed over three lines, 'PROXIMATE' broken at a line end. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "effect is\n\nproper.",
+  "replace": "effect is proper.",
+  "why": "p. 56: the paragraph's last line split off. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "v/ithout",
+  "replace": "without",
+  "why": "p. 57: OCR 'v/ithout' for 'without'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "NATURE IS\n\nNOT",
+  "replace": "NATURE IS NOT",
+  "why": "p. 58: one title printed over two or more lines. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "principal agent, Hence",
+  "replace": "principal agent. Hence",
+  "why": "p. 58: OCR 'principal agent, Hence' for 'principal agent. Hence'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "order in nature. 6o",
+  "replace": "order in nature.",
+  "why": "p. 59-60: the page number of p. 60 read into the text. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "CHAPTER Cl",
+  "replace": "CHAPTER CI",
+  "why": "p. 60: the chapter number read with a letter l. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "( admiramur )",
+  "replace": "(admiramur)",
+  "why": "p. 60: the OCR put spaces inside the brackets. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "walk after being\n\n1 Cb. xJvu. lame, this",
+  "replace": "walk after being lame, this",
+  "why": "p. 60-61: a page-foot note read into a sentence that runs on from p. 60 to p. 61. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "gemis.1",
+  "replace": "genus.1",
+  "why": "p. 63: OCR 'gemis.1' for 'genus.1'. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "HOW-EVER",
+  "replace": "HOWEVER",
+  "why": "p. 64: broken at a line end of the title. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "done.- — Secondly",
+  "replace": "done. — Secondly",
+  "why": "p. 66: a speck read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "a miracle.\n\n6 7\n\nCHAPTER",
+  "replace": "a miracle.\n\nCHAPTER",
+  "why": "p. 67: the page number read into the text. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "ONLY FROM\n\nTHE",
+  "replace": "ONLY FROM THE",
+  "why": "p. 67: one title printed over two or more lines. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "Further. ' The",
+  "replace": "Further. The",
+  "why": "p. 68: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "generate man 'A and",
+  "replace": "generate man:2 and",
+  "why": "p. 69: OCR 'man 'A' for 'man:' and note call 2. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "heavenly-bodies can",
+  "replace": "heavenly bodies can",
+  "why": "p. 72: a page-edge speck after the line's last word read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "EFFICACY\n\nTO THE PRACTICES OF MAGIC IS NOT GOOD ACCORDING\n\nTO VIRTUE",
+  "replace": "EFFICACY TO THE PRACTICES OF MAGIC IS NOT GOOD ACCORDING TO VIRTUE",
+  "why": "p. 74: one title printed over two or more lines. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "malejics",
+  "replace": "malefics",
+  "why": "p. 74: OCR 'malejics' for 'malefics'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "ASSISTANCE\n\nIS EMPLOYED IN THE MAGIC ARTS IS NOT EVIL IN ITS\n\nNATURE",
+  "replace": "ASSISTANCE IS EMPLOYED IN THE MAGIC ARTS IS NOT EVIL IN ITS NATURE",
+  "why": "p. 76: one title printed over two or more lines. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "comes first-Therefore",
+  "replace": "comes first. Therefore",
+  "why": "p. 76: OCR 'comes first-Therefore' for 'comes first. Therefore'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "desire existence A Conse",
+  "replace": "desire existence.1 Conse",
+  "why": "p. 77: OCR 'existence A' for 'existence.' and note call 1. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "(i Tim. iv. 4)",
+  "replace": "(1 Tim. iv. 4)",
+  "why": "p. 78: the numeral 1 read as a letter i. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "TO PROVE. THAT THERE\n\nCAN BE NO SIN",
+  "replace": "TO PROVE THAT THERE CAN BE NO SIN",
+  "why": "p. 79: the chapter title split over its lines, and a speck read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "the will always 8o\n\ntends to",
+  "replace": "the will always tends to",
+  "why": "p. 79-80: the page number of p. 80 read into a sentence that runs on from p. 79. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "(i Jo. iii. 8)",
+  "replace": "(1 Jo. iii. 8)",
+  "why": "p. 82: the numeral 1 read as a letter i. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "the obj ect of which",
+  "replace": "the object of which",
+  "why": "p. 83: a word split in two. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "good of the wilier, namely",
+  "replace": "good of the willer, namely",
+  "why": "p. 83: OCR 'good of the wilier, namely' for 'good of the willer, namely'. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "occur in a wilier whose",
+  "replace": "occur in a willer whose",
+  "why": "p. 83: OCR 'occur in a wilier whose' for 'occur in a willer whose'. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "Such a wilier is God",
+  "replace": "Such a willer is God",
+  "why": "p. 84: OCR 'Such a wilier is God' for 'Such a willer is God'. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "every other wilier, whose",
+  "replace": "every other willer, whose",
+  "why": "p. 84: OCR 'every other wilier, whose' for 'every other willer, whose'. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "in every wilier be to",
+  "replace": "in every willer be to",
+  "why": "p. 84: OCR 'in every wilier be to' for 'in every willer be to'. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "one error about\n\nCHAPTER CIX\n\na principle",
+  "replace": "one error about a principle",
+  "why": "p. 84-85: the running head of p. 85 read into a sentence that runs on from p. 84. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "the wilier is free",
+  "replace": "the willer is free",
+  "why": "p. 85: OCR 'the wilier is free' for 'the willer is free'. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "direct his own will, to his king",
+  "replace": "direct his own will to his king",
+  "why": "p. 85: a comma that is not in the print. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "in every wilier under God",
+  "replace": "in every willer under God",
+  "why": "p. 85: OCR 'in every wilier under God' for 'in every willer under God'. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "to the divine.\n\n1 Ch. cviii.\n\nIt is",
+  "replace": "to the divine.\n\nIt is",
+  "why": "p. 86: a page-foot note read into the text. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "PROVI-DENCE",
+  "replace": "PROVIDENCE",
+  "why": "p. 87: broken at a line end of the title. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "their subj ect matter",
+  "replace": "their subject matter",
+  "why": "p. 88: a word split in two. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "FOR THEIR\n\nOWN SAKE, AND OTHER CREATURES, AS DIRECTED TO\n\nTHEM",
+  "replace": "FOR THEIR OWN SAKE, AND OTHER CREATURES, AS DIRECTED TO THEM",
+  "why": "p. 88: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "other things that have\n\nCHAPTER CXII",
+  "replace": "other things that have",
+  "why": "p. 88-89: the running head of p. 89 read into a sentence that runs on from p. 88. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "continues": true,
+  "why": "p. 88-89: the sentence runs on from p. 88 with no indent. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "cause of himself:x whereas",
+  "replace": "cause of himself:1 whereas",
+  "why": "p. 89: the raised note figure 1 read as x. Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "Therefore\n\n9i whatever is",
+  "replace": "Therefore whatever is",
+  "why": "p. 90-91: the page number of p. 91 read into a sentence that runs on from p. 90. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "TO ITS ACTION\n\nBY GOD NOT ONLY IN ITS RELATION TO THE SPECIES,\n\nBUT ALSO",
+  "replace": "TO ITS ACTION BY GOD NOT ONLY IN ITS RELATION TO THE SPECIES, BUT ALSO",
+  "why": "p. 92: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "is subj ect to",
+  "replace": "is subject to",
+  "why": "p. 94: a word split in two. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "willing the good,\n\n1 8 Phys. v.\n\nin. 11 and above",
+  "replace": "willing the good, and above",
+  "why": "p. 97-98: a page-foot note and the signature read into a sentence that runs on from p. 97 to p. 98. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "(i Tim. i. 5)",
+  "replace": "(1 Tim. i. 5)",
+  "why": "p. 98: the numeral 1 read as a letter i. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "LAW TO THE\n\nLOVE",
+  "replace": "LAW TO THE LOVE",
+  "why": "p. 99: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "social animal f he",
+  "replace": "social animal,1 he",
+  "why": "p. 99: a comma and the raised note figure 1 read as f. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "(Jo- xv. 12)",
+  "replace": "(Jo. xv. 12)",
+  "why": "p. 99: OCR '(Jo- xv. 12)' for '(Jo. xv. 12)'. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "(i Jo. iv. 21)",
+  "replace": "(1 Jo. iv. 21)",
+  "why": "p. 100: the numeral 1 read as a letter i. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "as to His will by loving Him",
+  "replace": "as to his will by loving Him",
+  "why": "p. 100: the print has the misprint \"His\" for \"his\": the will is man's, as \"as to his intellect\" after it shows. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "to err about God,\n\nIOI",
+  "replace": "to err about God,",
+  "why": "p. 100-101: the page number of p. 101 read into a sentence that runs on from p. 100. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "continues": true,
+  "why": "p. 100-101: the sentence runs on from p. 100 with no indent. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "God is a body? knows",
+  "replace": "God is a body, knows",
+  "why": "p. 101: a comma read as a question mark. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "the intellect,2 Now",
+  "replace": "the intellect.2 Now",
+  "why": "p. 101: a full stop read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "Hear, 0 Israel, the Lord thy 4 God",
+  "replace": "Hear, O Israel, the Lord thy4 God",
+  "why": "p. 101: the letter O read as a nought, and the raised note figure closed up to its word. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "BY CERTAIN\n\nSENSIBLE THINGS",
+  "replace": "BY CERTAIN SENSIBLE THINGS",
+  "why": "p. 101: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "( cultus )",
+  "replace": "(cultus)",
+  "why": "p. 102: the OCR put spaces inside the brackets. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "from whom flows His being",
+  "replace": "from whom flows his being",
+  "why": "p. 103: the print has the misprint \"His\" for \"his\": the being is man's. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "others ’to work",
+  "replace": "others to work",
+  "why": "p. 105: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "shalt thou adore? and",
+  "replace": "shalt thou adore,2 and",
+  "why": "p. 108: a comma and the raised note figure 2 read as a question mark. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "to he wise",
+  "replace": "to be wise",
+  "why": "p. 109: OCR 'to he wise' for 'to be wise'. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "( above all things God)",
+  "replace": "(above all things God)",
+  "why": "p. 109: the OCR put a space inside the bracket. Checked against the page image."
+ },
+ {
+  "passage": "0132",
+  "find": "TO REASON\n\nAS REGARDS",
+  "replace": "TO REASON AS REGARDS",
+  "why": "p. 109: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0132",
+  "find": "(Rom. xii. i)",
+  "replace": "(Rom. xii. 1)",
+  "why": "p. 110: the numeral 1 read as a letter i. Checked against the page image."
+ },
+ {
+  "passage": "0132",
+  "find": "(i Thess. iv. 3)",
+  "replace": "(1 Thess. iv. 3)",
+  "why": "p. 110: the numeral 1 read as a letter i. Checked against the page image."
+ },
+ {
+  "passage": "0132",
+  "find": "there is on sin",
+  "replace": "there is no sin",
+  "why": "p. 110: the print has the misprint \"on\" for \"no\". Checked against the page image."
+ },
+ {
+  "passage": "0133",
+  "continues": true,
+  "why": "p. 110: the chapter's title runs over from passage 0132, whose last words are its first line. Checked against the page image."
+ },
+ {
+  "passage": "0133",
+  "find": "IS A SIN I AND",
+  "replace": "IS A SIN: AND",
+  "why": "p. 110: a colon read as a letter I. Checked against the page image."
+ },
+ {
+  "passage": "0133",
+  "find": "by the marriage tie,\n\nhi\n\nor under",
+  "replace": "by the marriage tie, or under",
+  "why": "p. 110-111: the page number of p. 111 read into a sentence that runs on from p. 110. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "good foir everything",
+  "replace": "good for everything",
+  "why": "p. 111: OCR 'good foir everything' for 'good for everything'. Checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "they are bom, but",
+  "replace": "they are born, but",
+  "why": "p. 113: OCR 'they are bom, but' for 'they are born, but'. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "nor Hers with mankind",
+  "replace": "nor liers with mankind",
+  "why": "p. 114: OCR 'nor Hers with mankind' for 'nor liers with mankind'. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "Job iv. 13: Take heed",
+  "replace": "Tob. iv. 13: Take heed",
+  "why": "p. 114: the print has the misprint \"Job\" for \"Tob.\": the words are in the book of Tobias. Checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "the father’s care for his care for his son causes",
+  "replace": "the father’s care for his son should endure to the end of his life. If, then, the father’s care for his son causes",
+  "why": "p. 114-115: the last line of p. 114 was filed among the page-foot notes. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "seemingly. between",
+  "replace": "seemingly between",
+  "why": "p. 115: a speck in the space between the words read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0141",
+  "find": "ONE MAN WITH\n\nONE WOMAN",
+  "replace": "ONE MAN WITH ONE WOMAN",
+  "why": "p. 117: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "CONTRACTED BETWEEN\n\nRELATIVES",
+  "replace": "CONTRACTED BETWEEN RELATIVES",
+  "why": "p. 119: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "not uncovey the",
+  "replace": "not uncover the",
+  "why": "p. 120: OCR 'not uncovey the' for 'not uncover the'. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "the good of one} Lest",
+  "replace": "the good of one.1 Lest",
+  "why": "p. 121: the full stop and note call read as a brace. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "(i Cor. vii. 28)",
+  "replace": "(1 Cor. vii. 28)",
+  "why": "p. 122: OCR '(i Cor. vii. 28)' for '(1 Cor. vii. 28)'. Checked against the page image."
+ },
+ {
+  "passage": "0150",
+  "find": "alone be warned?",
+  "replace": "alone be warmed?",
+  "why": "p. 125: OCR 'alone be warned?' for 'alone be warmed?'. Checked against the page image."
+ },
+ {
+  "passage": "0150",
+  "find": "withstand him.. Therefore",
+  "replace": "withstand him. Therefore",
+  "why": "p. 125: a doubled full stop. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "justice.11 Wherefore",
+  "replace": "justice.4 Wherefore",
+  "why": "p. 126: the note call 4 read as 11. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "commit adultery, or in external",
+  "replace": "commit adultery; or in external",
+  "why": "p. 126: OCR 'commit adultery, or in external' for 'commit adultery; or in external'. Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "defiendeth the whole",
+  "replace": "dependeth the whole",
+  "why": "p. 127: OCR 'defiendeth the whole' for 'dependeth the whole'. Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "to themselves f for they",
+  "replace": "to themselves,1 for they",
+  "why": "p. 127: the comma and note call read as the letter f. Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "to fulfd the law",
+  "replace": "to fulfil the law",
+  "why": "p. 127: OCR 'to fulfd the law' for 'to fulfil the law'. Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "AND NOT\n\nBECAUSE THEY",
+  "replace": "AND NOT BECAUSE THEY",
+  "why": "p. 127: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "For' the divine law",
+  "replace": "For the divine law",
+  "why": "p. 127: a speck read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "natural order\n\n1 Rom. ii. 14.\n\n2 Ch, cxxi. demands that",
+  "replace": "natural order demands that",
+  "why": "p. 127-128: the page-foot notes of p. 127 read into a sentence that runs on to p. 128. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "justified in themselves. Hereby",
+  "replace": "justified in themselves.\n\nHereby",
+  "why": "p. 129: the paragraph break before 'Hereby we refute' was lost. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "not so necessary\n\n1 Ch. xvii., xxv.",
+  "replace": "not so necessary",
+  "why": "p. 129: a page-foot note run into the text. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "continues": true,
+  "why": "p. 130: 'for man’s righteousness' continues 0155's paragraph across the page break. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "in. u for man’s",
+  "replace": "for man’s",
+  "why": "p. 129-130: the printer's signature 'III. ii' of p. 129 read into the text. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "thou wilt he perfect",
+  "replace": "thou wilt be perfect",
+  "why": "p. 130: OCR 'thou wilt he perfect' for 'thou wilt be perfect'. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "go sell all 1 thou",
+  "replace": "go sell all1 thou",
+  "why": "p. 130: the note call set off from its word. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "hut I give",
+  "replace": "but I give",
+  "why": "p. 130: OCR 'hut I give' for 'but I give'. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "(verse 32 sq.)\\ He",
+  "replace": "(verse 32 sq.): He",
+  "why": "p. 130: the colon read as a backslash. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "please God: hut he",
+  "replace": "please God: but he",
+  "why": "p. 130: OCR 'please God: hut he' for 'please God: but he'. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "and he subject to them",
+  "replace": "and be subject to them",
+  "why": "p. 130: OCR 'and he subject to them' for 'and be subject to them'. Checked against the page image."
+ },
+ {
+  "passage": "0157",
+  "find": "in being\n\n1 Vulg., — what. busy about",
+  "replace": "in being busy about",
+  "why": "p. 130-131: the page-foot note of p. 130 read into a sentence that runs on to p. 131. Checked against the page image."
+ },
+ {
+  "passage": "0157",
+  "find": "thou wilt he perfect",
+  "replace": "thou wilt be perfect",
+  "why": "p. 131: OCR 'thou wilt he perfect' for 'thou wilt be perfect'. Checked against the page image."
+ },
+ {
+  "passage": "0157",
+  "find": "(Philip, iii. 7",
+  "replace": "(Philip. iii. 7",
+  "why": "p. 131: OCR '(Philip, iii. 7' for '(Philip. iii. 7'. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "stated above.2\n\n1 See above.\n\n2 Ch. cxix.\n\n",
+  "replace": "stated above.2\n\n",
+  "why": "p. 131: two page-foot notes run into the text. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "WHO CONDEMN\n\nVOLUNTARY",
+  "replace": "WHO CONDEMN VOLUNTARY",
+  "why": "p. 132: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "Vigilan-tius",
+  "replace": "Vigilantius",
+  "why": "p. 132: a word broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "pretending 1 to",
+  "replace": "pretending1 to",
+  "why": "p. 132: the note call set off from its word. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "seek to exist? Now",
+  "replace": "seek to exist.2 Now",
+  "why": "p. 132: the full stop and note call read as a question mark. Checked against the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "THOSE WHO\n\nEMBRACE",
+  "replace": "THOSE WHO EMBRACE",
+  "why": "p. 133: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "renounce ail that",
+  "replace": "renounce all that",
+  "why": "p. 135: OCR 'renounce ail that' for 'renounce all that'. Checked against the page image."
+ },
+ {
+  "passage": "0163",
+  "find": "earthfy things",
+  "replace": "earthly things",
+  "why": "p. 135: OCR 'earthfy things' for 'earthly things'. Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "on the aims of",
+  "replace": "on the alms of",
+  "why": "p. 137: OCR 'on the aims of' for 'on the alms of'. Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "wrould seem",
+  "replace": "would seem",
+  "why": "p. 137: OCR 'wrould seem' for 'would seem'. Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "(i Tim. iv.)1",
+  "replace": "(1 Tim. v. 16)1",
+  "why": "p. 138: the print has '(1 Tim. iv.)', which its page-foot note 1 corrects: 'v. 16. The Vulgate text differs slightly'. Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "minister to hey,",
+  "replace": "minister to her,",
+  "why": "p. 138: OCR 'minister to hey,' for 'minister to her,'. Checked against the page image."
+ },
+ {
+  "passage": "0166",
+  "find": "(Rom. xii):2",
+  "replace": "(1 Thess. v. 22):2",
+  "why": "p. 138: the print has '(Rom. xii)', which its page-foot note 2 corrects: '1 Thess. v. 22'. Checked against the page image."
+ },
+ {
+  "passage": "0167",
+  "find": "(Matth. vi. 25).:",
+  "replace": "(Matth. vi. 25):",
+  "why": "p. 139: the print has a stray full stop before the colon, a slip. Checked against the page image."
+ },
+ {
+  "passage": "0167",
+  "find": "[and drink)2",
+  "replace": "(and drink)2",
+  "why": "p. 139: the round bracket read as a square one. Checked against the page image."
+ },
+ {
+  "passage": "0170",
+  "find": "(6 Moral, xxxvii)",
+  "replace": "(6 Moral. xxxvii)",
+  "why": "p. 141: OCR '(6 Moral, xxxvii)' for '(6 Moral. xxxvii)'. Checked against the page image."
+ },
+ {
+  "passage": "0171",
+  "find": "ABOVE AGAINST\n\nPOVERTY",
+  "replace": "ABOVE AGAINST POVERTY",
+  "why": "p. 142: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0171",
+  "find": "to ourselves f as",
+  "replace": "to ourselves,1 as",
+  "why": "p. 143: the comma and note call read as the letter f. Checked against the page image."
+ },
+ {
+  "passage": "0173",
+  "find": "but also' the",
+  "replace": "but also the",
+  "why": "p. 144: a speck read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0174",
+  "find": "THE VARIOUS\n\nWAYS",
+  "replace": "THE VARIOUS WAYS",
+  "why": "p. 144: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0174",
+  "find": "WHO EMBRACE\n\nVOLUNTARY",
+  "replace": "WHO EMBRACE VOLUNTARY",
+  "why": "p. 144: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0175",
+  "find": "may. freely",
+  "replace": "may freely",
+  "why": "p. 145: a speck read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0175",
+  "find": "— Nor\n\nhi. ii 10 is the fact",
+  "replace": "— Nor is the fact",
+  "why": "p. 145-146: the printer's signature 'III. ii 10' of p. 145 read into a sentence that runs on to p. 146. Checked against the page image."
+ },
+ {
+  "passage": "0177",
+  "find": "… he not weary",
+  "replace": "… be not weary",
+  "why": "p. 147: OCR '… he not weary' for '… be not weary'. Checked against the page image."
+ },
+ {
+  "passage": "0181",
+  "find": "who serve 1 the gospel",
+  "replace": "who serve1 the gospel",
+  "why": "p. 149: the note call set off from its word. Checked against the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "tho\\igh it is",
+  "replace": "though it is",
+  "why": "p. 151: the letter u read as a backslash and i. Checked against the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "WHO CONDEMN\n\nPERPETUAL",
+  "replace": "WHO CONDEMN PERPETUAL",
+  "why": "p. 152: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "concupiscences totahy",
+  "replace": "concupiscences totally",
+  "why": "p. 153: OCR 'concupiscences totahy' for 'concupiscences totally'. Checked against the page image."
+ },
+ {
+  "passage": "0186",
+  "find": "Hov/ever, bearing",
+  "replace": "However, bearing",
+  "why": "p. 153: OCR 'Hov/ever, bearing' for 'However, bearing'. Checked against the page image."
+ },
+ {
+  "passage": "0188",
+  "find": "pleasurable obj ect",
+  "replace": "pleasurable object",
+  "why": "p. 155: a word split in two. Checked against the page image."
+ },
+ {
+  "passage": "0189",
+  "find": "1There were also",
+  "replace": "There were also",
+  "why": "p. 156: the raised figure before the paragraph's first word (it marks where ch. CXXXVII begins) taken off. Checked against the page image."
+ },
+ {
+  "passage": "0191",
+  "find": "for an end., for",
+  "replace": "for an end, for",
+  "why": "p. 157: a stray full stop before the comma. Checked against the page image."
+ },
+ {
+  "passage": "0195",
+  "find": "(i Cor. vii. 38)",
+  "replace": "(1 Cor. vii. 38)",
+  "why": "p. 160: OCR '(i Cor. vii. 38)' for '(1 Cor. vii. 38)'. Checked against the page image."
+ },
+ {
+  "passage": "0196",
+  "find": "little or much.:",
+  "replace": "little or much.",
+  "why": "p. 161: the print has a stray colon after the full stop, a slip. Checked against the page image."
+ },
+ {
+  "passage": "0197",
+  "find": "of the humours\n\nIII. ii 11 beauty in",
+  "replace": "of the humours: beauty in",
+  "why": "p. 161-162: the printer's signature 'III. ii 11' of p. 161 read into a sentence that runs on to p. 162; the print has also lost the colon after 'humours' at the page end (the next clause has 'members: truth'), a slip. Checked against the page image."
+ },
+ {
+  "passage": "0199",
+  "find": "forsake that order\n\nTHE SUMMA CONTRA GENTILES\n\nthrough sin",
+  "replace": "forsake that order through sin",
+  "why": "p. 163-164: the running head of p. 164 read into a sentence that runs across the page break. Checked against the page image."
+ },
+ {
+  "passage": "0201",
+  "find": "and punishes. i66",
+  "replace": "and punishes.",
+  "why": "p. 165: the page number of p. 166 read into the text. Checked against the page image."
+ },
+ {
+  "passage": "0202",
+  "find": "that th^v think that God punr'1'^ not",
+  "replace": "that they think that God punishes not",
+  "why": "p. 167: two words damaged in the print and misread; the letters left, and the sense, give 'they' and 'punishes'. Checked against the page image."
+ },
+ {
+  "passage": "0204",
+  "find": "ARE NOT ALL EQUAL Since",
+  "replace": "ARE NOT ALL EQUAL\n\nSince",
+  "why": "p. 168: the chapter title run into the first line of the chapter. Checked against the page image."
+ },
+ {
+  "passage": "0204",
+  "find": "punishments. For,\n\nCHAPTER CXLII",
+  "replace": "punishments. For,",
+  "why": "p. 169: the running head of p. 169 read into the text. Checked against the page image."
+ },
+ {
+  "passage": "0205",
+  "continues": true,
+  "why": "p. 169: 'otherwise, equality' continues 0204's paragraph across the page break. Checked against the page image."
+ },
+ {
+  "passage": "0206",
+  "find": "VENIAL SIN IN\n\nRELATION",
+  "replace": "VENIAL SIN IN RELATION",
+  "why": "p. 170: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0208",
+  "find": "LAST END FOR\n\nETERNITY",
+  "replace": "LAST END FOR ETERNITY",
+  "why": "p. 172: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "will remain, for ever",
+  "replace": "will remain for ever",
+  "why": "p. 173: a speck read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "for the deed? because",
+  "replace": "for the deed,2 because",
+  "why": "p. 173: the comma and note call read as a question mark. Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "beholdeth the heart? Now",
+  "replace": "beholdeth the heart.3 Now",
+  "why": "p. 173: the full stop and note call read as a question mark. Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "Further. F or the same j ust reason",
+  "replace": "Further. For the same just reason",
+  "why": "p. 174: two words split in two. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "SINNER BEING\n\nSUBJECTED",
+  "replace": "SINNER BEING SUBJECTED",
+  "why": "p. 175: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0213",
+  "find": "last end,. ear not",
+  "replace": "last end, fear not",
+  "why": "p. 176: the f of 'fear' broken off in the print and read as a stop. Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "(i Cor. v. 6)",
+  "replace": "(1 Cor. v. 6)",
+  "why": "p. 178: OCR '(i Cor. v. 6)' for '(1 Cor. v. 6)'. Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "he heareth not the sword",
+  "replace": "he beareth not the sword",
+  "why": "p. 178: OCR 'he heareth not the sword' for 'he beareth not the sword'. Checked against the page image."
+ },
+ {
+  "passage": "0216",
+  "find": "He added:x But",
+  "replace": "He added:1 But",
+  "why": "p. 179: the note call 1 read as x. Checked against the page image."
+ },
+ {
+  "passage": "0216",
+  "find": "IN ORDER\n\nTO OBTAIN",
+  "replace": "IN ORDER TO OBTAIN",
+  "why": "p. 179: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0218",
+  "find": "reach that end.\n\nCHAPTER CXLVII\n\nAgain.",
+  "replace": "reach that end.\n\nAgain.",
+  "why": "p. 180-181: the running head of p. 181 read into the text. Checked against the page image."
+ },
+ {
+  "passage": "0220",
+  "find": "DOES NOT\n\nCOMPEL",
+  "replace": "DOES NOT COMPEL",
+  "why": "p. 182: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0221",
+  "find": "our works in 3 us",
+  "replace": "our works in3 us",
+  "why": "p. 182: the note call set off from its word. Checked against the page image."
+ },
+ {
+  "passage": "0221",
+  "find": "(Philip, ii. 13)",
+  "replace": "(Philip. ii. 13)",
+  "why": "p. 183: OCR '(Philip, ii. 13)' for '(Philip. ii. 13)'. Checked against the page image."
+ },
+ {
+  "passage": "0221",
+  "find": "in us 1 both",
+  "replace": "in us1 both",
+  "why": "p. 183: the note call set off from its word. Checked against the page image."
+ },
+ {
+  "passage": "0221",
+  "find": "not, bj^ His",
+  "replace": "not, by His",
+  "why": "p. 183: OCR 'not, bj^ His' for 'not, by His'. Checked against the page image."
+ },
+ {
+  "passage": "0222",
+  "find": "Lord hath 4 set",
+  "replace": "Lord hath4 set",
+  "why": "p. 183: the note call set off from its word. Checked against the page image."
+ },
+ {
+  "passage": "0222",
+  "find": "given him.\n\nTHE SUMMA CONTRA GENTILES\n\nCHAPTER CXLIX",
+  "replace": "given him.\n\nCHAPTER CXLIX",
+  "why": "p. 184: the running head of p. 184 read into the text. Checked against the page image."
+ },
+ {
+  "passage": "0224",
+  "find": "(Lament, iv.):1",
+  "replace": "(Lament. v. 21):1",
+  "why": "p. 185: the print has '(Lament. iv.)', which its page-foot note 1 corrects: 'v. 21'. Checked against the page image."
+ },
+ {
+  "passage": "0224",
+  "find": "us, 0 Lord",
+  "replace": "us, O Lord",
+  "why": "p. 185: OCR 'us, 0 Lord' for 'us, O Lord'. Checked against the page image."
+ },
+ {
+  "passage": "0224",
+  "find": "Turn ye tome",
+  "replace": "Turn ye to me",
+  "why": "p. 185: OCR 'Turn ye tome' for 'Turn ye to me'. Checked against the page image."
+ },
+ {
+  "passage": "0224",
+  "find": "GRACE; AND\n\nWHAT IS",
+  "replace": "GRACE; AND WHAT IS",
+  "why": "p. 186: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0225",
+  "find": "( grains )",
+  "replace": "(gratus)",
+  "why": "p. 186: OCR '( grains )' for '(gratus)'. Checked against the page image."
+ },
+ {
+  "passage": "0225",
+  "find": "{grains)",
+  "replace": "(gratus)",
+  "why": "p. 187: OCR '{grains)' for '(gratus)'. Checked against the page image."
+ },
+ {
+  "passage": "0226",
+  "find": "that same end.\n\nJ Ch. cxlvii. i88",
+  "replace": "that same end.",
+  "why": "p. 187: a page-foot note and the page number of p. 188 read into the text. Checked against the page image."
+ },
+ {
+  "passage": "0227",
+  "find": "(. gratiam )",
+  "replace": "(gratiam)",
+  "why": "p. 188: OCR '(. gratiam )' for '(gratiam)'. Checked against the page image."
+ },
+ {
+  "passage": "0227",
+  "find": "THE LOVE OF\n\nGOD",
+  "replace": "THE LOVE OF GOD",
+  "why": "p. 188: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0228",
+  "find": "essence, which, vision",
+  "replace": "essence, which vision",
+  "why": "p. 189: a speck read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0229",
+  "find": "a certain igo\n\nlikeness",
+  "replace": "a certain likeness",
+  "why": "p. 189-190: the page number of p. 190 read into a sentence that runs across the page break. Checked against the page image."
+ },
+ {
+  "passage": "0229",
+  "find": "The chanty of God",
+  "replace": "The charity of God",
+  "why": "p. 190: OCR 'The chanty of God' for 'The charity of God'. Checked against the page image."
+ },
+ {
+  "passage": "0232",
+  "find": "words of i Jo. iv. io:",
+  "replace": "words of 1 Jo. iv. 10:",
+  "why": "p. 192: OCR 'words of i Jo. iv. io:' for 'words of 1 Jo. iv. 10:'. Checked against the page image."
+ },
+ {
+  "passage": "0232",
+  "find": "God, hut because",
+  "replace": "God, but because",
+  "why": "p. 192: OCR 'God, hut because' for 'God, but because'. Checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "Since then grace makes",
+  "replace": "Since, then, grace makes",
+  "why": "p. 193: OCR 'Since then grace makes' for 'Since, then, grace makes'. Checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "also ma e him",
+  "replace": "also make him",
+  "why": "p. 193: OCR 'also ma e him' for 'also make him'. Checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "Mow faith which",
+  "replace": "Now, faith which",
+  "why": "p. 193: OCR 'Mow faith which' for 'Now, faith which'. Checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "love of God But the",
+  "replace": "love of God. But the",
+  "why": "p. 193: OCR 'love of God But the' for 'love of God. But the'. Checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "gives rise m man",
+  "replace": "gives rise in man",
+  "why": "p. 193: OCR 'gives rise m man' for 'gives rise in man'. Checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "beatitude m the life",
+  "replace": "beatitude in the life",
+  "why": "p. 193: OCR 'beatitude m the life' for 'beatitude in the life'. Checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "those who are\n\nemg directed",
+  "replace": "those who are being directed",
+  "why": "p. 193: OCR 'those who are /  / emg directed' for 'those who are being directed'. Checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "to health Now, many",
+  "replace": "to health. Now, many",
+  "why": "p. 193: OCR 'to health Now, many' for 'to health. Now, many'. Checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "about difficult things. In order",
+  "replace": "about difficult things.3 In order",
+  "why": "p. 193: the note call 3 lost. Checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "with a fighter heart",
+  "replace": "with a lighter heart",
+  "why": "p. 193: OCR 'with a fighter heart' for 'with a lighter heart'. Checked against the page image."
+ },
+ {
+  "passage": "0234",
+  "find": "(i Pet. i. a, 4)",
+  "replace": "(1 Pet. i. 3, 4)",
+  "why": "p. 193: OCR '(i Pet. i. a, 4)' for '(1 Pet. i. 3, 4)'. Checked against the page image."
+ },
+ {
+  "passage": "0234",
+  "find": "a lively hope. unto",
+  "replace": "a lively hope … unto",
+  "why": "p. 193: OCR 'a lively hope. unto' for 'a lively hope … unto'. Checked against the page image."
+ },
+ {
+  "passage": "0234",
+  "find": "saved by hope.\n\n1 Cf. Ethic, viii. 5. 2 Qh. clii. 3 Ethic ii> 3>\n\nin. ii\n\nCHAPTER CLIV",
+  "replace": "saved by hope.\n\nCHAPTER CLIV",
+  "why": "p. 193: the page-foot notes and printer's signature of p. 193 read into the text. Checked against the page image."
+ },
+ {
+  "passage": "0234",
+  "find": "WHEREIN IT IS\n\nTREATED",
+  "replace": "WHEREIN IT IS TREATED",
+  "why": "p. 194: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0236",
+  "find": "hath filled 1 him",
+  "replace": "hath filled1 him",
+  "why": "p. 195: the note call set off from its word. Checked against the page image."
+ },
+ {
+  "passage": "0237",
+  "find": "that are made? by",
+  "replace": "that are made,2 by",
+  "why": "p. 195: OCR 'that are made? by' for 'that are made,2 by'. Checked against the page image."
+ },
+ {
+  "passage": "0237",
+  "find": "his Knowledge to",
+  "replace": "his knowledge to",
+  "why": "p. 195: OCR 'his Knowledge to' for 'his knowledge to'. Checked against the page image."
+ },
+ {
+  "passage": "0237",
+  "find": "(Isa. 1. 4)",
+  "replace": "(Isa. l. 4)",
+  "why": "p. 195: OCR '(Isa. 1. 4)' for '(Isa. l. 4)'. Checked against the page image."
+ },
+ {
+  "passage": "0237",
+  "find": "gainsay.- — For",
+  "replace": "gainsay. — For",
+  "why": "p. 196: a speck beside the dash read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0241",
+  "find": "corrupt the true of faith",
+  "replace": "corrupt the truth of faith",
+  "why": "p. 198: the print's 'the true of faith' is a misprint for 'the truth of faith'. Checked against the page image."
+ },
+ {
+  "passage": "0243",
+  "find": "made to Him, of the seed",
+  "replace": "made to Him of the seed",
+  "why": "p. 201: a comma the print has not. Checked against the page image."
+ },
+ {
+  "passage": "0244",
+  "find": "to i Jo. iv. i: Believe",
+  "replace": "to 1 Jo. iv. 1: Believe",
+  "why": "p. 202: OCR 'to i Jo. iv. i: Believe' for 'to 1 Jo. iv. 1: Believe'. Checked against the page image."
+ },
+ {
+  "passage": "0244",
+  "find": "Apostle, i Cor. xii.",
+  "replace": "Apostle, 1 Cor. xii.",
+  "why": "p. 202: OCR 'Apostle, i Cor. xii.' for 'Apostle, 1 Cor. xii.'. Checked against the page image."
+ },
+ {
+  "passage": "0245",
+  "find": "— • Likewise",
+  "replace": "— Likewise",
+  "why": "p. 202: a speck read as a bullet. Checked against the page image."
+ },
+ {
+  "passage": "0246",
+  "find": "IN ORDER TO\n\nPERSEVERE",
+  "replace": "IN ORDER TO PERSEVERE",
+  "why": "p. 203: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0249",
+  "find": "(Philip, i. 6)",
+  "replace": "(Philip. i. 6)",
+  "why": "p. 205: OCR '(Philip, i. 6)' for '(Philip. i. 6)'. Checked against the page image."
+ },
+ {
+  "passage": "0250",
+  "find": "BY SIN, CAN\n\nRECOVER",
+  "replace": "BY SIN, CAN RECOVER",
+  "why": "p. 206: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0251",
+  "find": "cannot be bom again",
+  "replace": "cannot be born again",
+  "why": "p. 206: OCR 'cannot be bom again' for 'cannot be born again'. Checked against the page image."
+ },
+ {
+  "passage": "0251",
+  "find": "by means of acts,\n\n20 7 if they be lost",
+  "replace": "by means of acts, if they be lost",
+  "why": "p. 206-207: the page number of p. 207 read into a sentence that runs across the page break. Checked against the page image."
+ },
+ {
+  "passage": "0252",
+  "find": "a potential^ that",
+  "replace": "a potentiality that",
+  "why": "p. 207: OCR 'a potential^ that' for 'a potentiality that'. Checked against the page image."
+ },
+ {
+  "passage": "0252",
+  "find": "SIN SAVE BY\n\nGRACE",
+  "replace": "SIN SAVE BY GRACE",
+  "why": "p. 208: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0255",
+  "find": "arises fiom sin",
+  "replace": "arises from sin",
+  "why": "p. 209: a broken r in the print. Checked against the page image."
+ },
+ {
+  "passage": "0255",
+  "find": "most careful, to keep",
+  "replace": "most careful to keep",
+  "why": "p. 209: a speck read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0256",
+  "find": "(i Cor. xi. 31, 32)",
+  "replace": "(1 Cor. xi. 31, 32)",
+  "why": "p. 210: OCR '(i Cor. xi. 31, 32)' for '(1 Cor. xi. 31, 32)'. Checked against the page image."
+ },
+ {
+  "passage": "0257",
+  "find": "by ourselves.-1 because",
+  "replace": "by ourselves:1 because",
+  "why": "p. 211: OCR 'by ourselves.-1 because' for 'by ourselves:1 because'. Checked against the page image."
+ },
+ {
+  "passage": "0258",
+  "find": "CONVERTED TO GOD\n\nWITHOUT GOD’S GRACE",
+  "replace": "CONVERTED TO GOD WITHOUT GOD’S GRACE",
+  "why": "p. 211: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0258",
+  "find": "REASONABLY IM-PUTED TO HIM",
+  "replace": "REASONABLY IMPUTED TO HIM",
+  "why": "p. 211: a word divided at the line's end. Checked against the page image."
+ },
+ {
+  "passage": "0258",
+  "find": "on him.- — And",
+  "replace": "on him. — And",
+  "why": "p. 212: a stray hyphen beside the dash. Checked against the page image."
+ },
+ {
+  "passage": "0259",
+  "find": "movement of his freewill, to",
+  "replace": "movement of his free-will, to",
+  "why": "p. 212: the hyphen of 'free-will' at the line's end lost. Checked against the page image."
+ },
+ {
+  "passage": "0259",
+  "find": "those alone, are deprived",
+  "replace": "those alone are deprived",
+  "why": "p. 212: a speck read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0259",
+  "find": "SIN WITHOUT\n\nGRACE",
+  "replace": "SIN WITHOUT GRACE",
+  "why": "p. 213: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0261",
+  "find": "(Ixx. 9)",
+  "replace": "(lxx. 9)",
+  "why": "p. 214: OCR '(Ixx. 9)' for '(lxx. 9)'. Checked against the page image."
+ },
+ {
+  "passage": "0261",
+  "find": "temptation, hut deliver",
+  "replace": "temptation, but deliver",
+  "why": "p. 214: OCR 'temptation, hut deliver' for 'temptation, but deliver'. Checked against the page image."
+ },
+ {
+  "passage": "0262",
+  "find": "of the order\n\n2i5",
+  "replace": "of the order",
+  "why": "p. 215: the page number of p. 215 read into the text. Checked against the page image."
+ },
+ {
+  "passage": "0263",
+  "continues": true,
+  "why": "p. 214-215: the sentence runs across the page break: 'independently of the order / implanted in things'. Checked against the page image."
+ },
+ {
+  "passage": "0263",
+  "find": "similarly conditioned. He make",
+  "replace": "similarly conditioned, He make",
+  "why": "p. 215: OCR 'similarly conditioned. He make' for 'similarly conditioned, He make'. Checked against the page image."
+ },
+ {
+  "passage": "0265",
+  "find": "indicate chat, to some",
+  "replace": "indicate that, to some",
+  "why": "p. 217: OCR 'indicate chat, to some' for 'indicate that, to some'. Checked against the page image."
+ },
+ {
+  "passage": "0265",
+  "find": "(ibid, lxiii. 17)",
+  "replace": "(ibid. lxiii. 17)",
+  "why": "p. 217: OCR '(ibid, lxiii. 17)' for '(ibid. lxiii. 17)'. Checked against the page image."
+ },
+ {
+  "passage": "0265",
+  "find": "AND THE DIVINE\n\nELECTION",
+  "replace": "AND THE DIVINE ELECTION",
+  "why": "p. 217: the chapter title split over its lines. Checked against the page image."
+ },
+ {
+  "passage": "0266",
+  "find": "to be directed to\n\n1 Ch. clxi.\n\n2 Ch. lxiv. their last end",
+  "replace": "to be directed to their last end",
+  "why": "p. 217-218: the page-foot notes of p. 217 read into a sentence that runs across the page break. Checked against the page image."
+ },
+ {
+  "passage": "0266",
+  "find": "Esau.- — -By reason",
+  "replace": "Esau. — By reason",
+  "why": "p. 218: stray hyphens beside the dash. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "most akin to His end",
+  "replace": "most akin to his end",
+  "why": "p. 96: the print has the slip \"His\" for \"his\": the end is man's (\"utpote fini propinquiores\"). Read against the page image; checked against the Leonine Latin (corpusthomisticum.org)."
+ },
+ {
+  "passage": "0131",
+  "find": "Exod. xii. 20",
+  "replace": "Exod. xxii. 20",
+  "why": "p. 108: the print has the slip \"xii.\" for \"xxii.\", the chapter of the verse quoted (\"Exod. 22-20: qui immolat diis occidetur\"). Read against the page image; checked against the Leonine Latin (corpusthomisticum.org)."
+ },
+ {
+  "passage": "0200",
+  "find": "things that exceed in due quantity",
+  "replace": "things that exceed the due quantity",
+  "why": "The print has the slip \"in due\" for \"the due\" (\"ea quae debitam quantitatem excedunt\"). Read against the page image; checked against the Leonine Latin (corpusthomisticum.org)."
+ },
+ {
+  "passage": "0263",
+  "find": "similarly conditioned, He make",
+  "replace": "similarly conditioned, he make",
+  "why": "The print has the slip \"He\" for \"he\": the craftsman is meant (\"ex simplici voluntate procedit artificis ut ... quaedam vasa format\"). Read against the page image; checked against the Leonine Latin (corpusthomisticum.org)."
+ },
+ {
+  "passage": "0266",
+  "find": "Malachi 2, 3,",
+  "replace": "Malachi i. 2, 3,",
+  "why": "The print leaves out the chapter (\"Malach. 1-2\"). Read against the page image; checked against the Leonine Latin (corpusthomisticum.org)."
+ },
+ {
+  "passage": "0120",
+  "find": "(Exod. xx.)3",
+  "replace": "(Deut. vi. 4)",
+  "why": "p. 101: the print's own note 3 puts the reference right (\"Deut. vi. 4\"). The page-foot note is left out of the build, so its reference is set in the text."
+ },
+ {
+  "passage": "0267",
+  "find": "WHO HATH FIRST GIVEN HIM, AND RECOMPENSE SHALL BE MADE HIM? FOR OF HIM, AND IN HIM, AND BY HIM ARE ALL THINGS: TO HIM BE HONOUR AND GLORY FOR EVER. AMEN.",
+  "replace": "Who hath first given Him, and recompense shall be made Him? For of Him, and in Him, and by Him are all things: to Him be honour and glory for ever. Amen.",
+  "why": "p. 218: the closing text, printed in italic capitals, set in ordinary type."
+ },
+ {
+  "passage": "0023",
+  "find": "God's p",
+  "replace": "God’s p",
+  "why": "p. 20: straight apostrophe curled like the rest of the text."
+ },
+ {
+  "passage": "0025",
+  "find": "man's w",
+  "replace": "man’s w",
+  "why": "p. 22: straight apostrophe curled like the rest of the text."
+ },
+ {
+  "passage": "0167",
+  "find": "of humility. N",
+  "replace": "of virtue. N",
+  "why": "p. 139: the print has 'eminence of humility', a slip: the Latin is 'altitudini virtutis derogaret' and the sentence before has 'eminence of virtue'."
+ },
+ {
+  "passage": "0173",
+  "find": "man's g",
+  "replace": "man’s g",
+  "why": "p. 143: straight apostrophe curled like the rest of the text."
+ },
+ {
+  "passage": "0234",
+  "find": "man's t",
+  "replace": "man’s t",
+  "why": "p. 193: straight apostrophe curled like the rest of the text."
+ }
+]

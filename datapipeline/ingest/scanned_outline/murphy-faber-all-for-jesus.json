@@ -1,0 +1,222 @@
+[
+ {
+  "kind": "section",
+  "key": "dedication",
+  "level": 1,
+  "label": "Dedication",
+  "short": "Dedication",
+  "paras": [
+   "TO THE FREQUENTERS",
+   "OF THE",
+   "ORATORY OF ST. PHILIP NERI."
+  ],
+  "show": [
+   "To the Frequenters",
+   "of the",
+   "Oratory of St. Philip Neri"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "preface",
+  "level": 1,
+  "label": "Preface",
+  "short": "Preface",
+  "paras": [
+   "PREFACE."
+  ],
+  "show": [
+   "Preface"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "preface-second-edition",
+  "level": 1,
+  "label": "Preface to the Second Edition",
+  "short": "Preface to the Second Edition",
+  "paras": [
+   "PREFACE TO THE SECOND EDITION."
+  ],
+  "show": [
+   "Preface to the Second Edition"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "preface-fourth-edition",
+  "level": 1,
+  "label": "Preface to the Fourth Edition",
+  "short": "Preface to the Fourth Edition",
+  "paras": [
+   "PREFACE TO THE FOURTH EDITION."
+  ],
+  "show": [
+   "Preface to the Fourth Edition"
+  ]
+ },
+ {
+  "kind": "drop",
+  "paras": [
+   "ALL FOR JESUS."
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1",
+  "level": 1,
+  "label": "Chapter 1. The Interests of Jesus",
+  "short": "Chapter 1",
+  "paras": [
+   "CHAPTER I.",
+   "THE INTERESTS OF JESUS."
+  ],
+  "show": [
+   "Chapter I",
+   "The Interests of Jesus"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2",
+  "level": 1,
+  "label": "Chapter 2. Sympathy with Jesus",
+  "short": "Chapter 2",
+  "paras": [
+   "CHAPTER II.",
+   "SYMPATHY WITH JESUS."
+  ],
+  "show": [
+   "Chapter II",
+   "Sympathy with Jesus"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3",
+  "level": 1,
+  "label": "Chapter 3. Love Wounded by Sin",
+  "short": "Chapter 3",
+  "paras": [
+   "CHAPTER III.",
+   "LOVE WOUNDED BY SIN."
+  ],
+  "show": [
+   "Chapter III",
+   "Love Wounded by Sin"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "4",
+  "level": 1,
+  "label": "Chapter 4. Intercessory Prayer",
+  "short": "Chapter 4",
+  "paras": [
+   "CHAPTER IV.",
+   "INTERCESSORY PRAYER."
+  ],
+  "show": [
+   "Chapter IV",
+   "Intercessory Prayer"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5",
+  "level": 1,
+  "label": "Chapter 5. The Riches of Our Poverty",
+  "short": "Chapter 5",
+  "paras": [
+   "CHAPTER V.",
+   "THE RICHES OF OUR POVERTY."
+  ],
+  "show": [
+   "Chapter V",
+   "The Riches of Our Poverty"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "6",
+  "level": 1,
+  "label": "Chapter 6. Minting Money",
+  "short": "Chapter 6",
+  "paras": [
+   "CHAPTER VI.",
+   "MINTING MONEY."
+  ],
+  "show": [
+   "Chapter VI",
+   "Minting Money"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "7",
+  "level": 1,
+  "label": "Chapter 7. Thanksgiving",
+  "short": "Chapter 7",
+  "paras": [
+   "CHAPTER VII.",
+   "THANKSGIVING."
+  ],
+  "show": [
+   "Chapter VII",
+   "Thanksgiving"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "8",
+  "level": 1,
+  "label": "Chapter 8. Praise and Desire",
+  "short": "Chapter 8",
+  "paras": [
+   "CHAPTER VIII.",
+   "PRAISE AND DESIRE."
+  ],
+  "show": [
+   "Chapter VIII",
+   "Praise and Desire"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "9",
+  "level": 1,
+  "label": "Chapter 9. Purgatory",
+  "short": "Chapter 9",
+  "paras": [
+   "CHAPTER IX.",
+   "PURGATORY."
+  ],
+  "show": [
+   "Chapter IX",
+   "Purgatory"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter",
+  "level": 1,
+  "label": "A Letter to the Members of the Confraternity of the Most Precious Blood",
+  "short": "A Letter to the Members of the Confraternity of the Most Precious Blood",
+  "paras": [
+   "A LETTER",
+   "TO",
+   "THE MEMBERS OF THE CONFRATERNITY OF THE MOST PRECIOUS BLOOD."
+  ],
+  "show": [
+   "A Letter",
+   "to",
+   "The Members of the Confraternity of the Most Precious Blood"
+  ]
+ },
+ {
+  "kind": "drop",
+  "paras": [
+   "THE END."
+  ]
+ }
+]

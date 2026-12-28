@@ -1,0 +1,300 @@
+[
+ {
+  "kind": "section",
+  "key": "preface",
+  "level": 1,
+  "label": "Preface",
+  "short": "Preface",
+  "paras": [
+   "PREFACE"
+  ],
+  "show": [
+   "Preface"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-1",
+  "level": 1,
+  "label": "Chapter 1. The Modern Distaste for Religion",
+  "short": "Chapter 1",
+  "paras": [
+   "CHAPTER I.",
+   "The Modern Distaste for Religion"
+  ],
+  "show": [
+   "Chapter 1",
+   "The Modern Distaste for Religion"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-2",
+  "level": 1,
+  "label": "Chapter 2. The Shop Window",
+  "short": "Chapter 2",
+  "paras": [
+   "CHAPTER II.",
+   "The Shop Window"
+  ],
+  "show": [
+   "Chapter 2",
+   "The Shop Window"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-3",
+  "level": 1,
+  "label": "Chapter 3. Telling the First Lie",
+  "short": "Chapter 3",
+  "paras": [
+   "CHAPTER III.",
+   "Telling the First Lie"
+  ],
+  "show": [
+   "Chapter 3",
+   "Telling the First Lie"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-4",
+  "level": 1,
+  "label": "Chapter 4. The God who Hides Himself",
+  "short": "Chapter 4",
+  "paras": [
+   "CHAPTER IV.",
+   "The God who Hides Himself"
+  ],
+  "show": [
+   "Chapter 4",
+   "The God who Hides Himself"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-5",
+  "level": 1,
+  "label": "Chapter 5. The Catholic Notion of God",
+  "short": "Chapter 5",
+  "paras": [
+   "CHAPTER V.",
+   "The Catholic Notion of God"
+  ],
+  "show": [
+   "Chapter 5",
+   "The Catholic Notion of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-6",
+  "level": 1,
+  "label": "Chapter 6. The Seed-ground of Revelation",
+  "short": "Chapter 6",
+  "paras": [
+   "CHAPTER VI.",
+   "The Seed-ground of Revelation"
+  ],
+  "show": [
+   "Chapter 6",
+   "The Seed-ground of Revelation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-7",
+  "level": 1,
+  "label": "Chapter 7. The Christian Evidences",
+  "short": "Chapter 7",
+  "paras": [
+   "CHAPTER VII.",
+   "The Christian Evidences"
+  ],
+  "show": [
+   "Chapter 7",
+   "The Christian Evidences"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-8",
+  "level": 1,
+  "label": "Chapter 8. Our Lord’s Claim Stated",
+  "short": "Chapter 8",
+  "paras": [
+   "CHAPTER VIII.",
+   "Our Lord’s Claim Stated"
+  ],
+  "show": [
+   "Chapter 8",
+   "Our Lord’s Claim Stated"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-9",
+  "level": 1,
+  "label": "Chapter 9. Our Lord’s Claim Justified",
+  "short": "Chapter 9",
+  "paras": [
+   "CHAPTER IX.",
+   "Our Lord’s Claim Justified"
+  ],
+  "show": [
+   "Chapter 9",
+   "Our Lord’s Claim Justified"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-10",
+  "level": 1,
+  "label": "Chapter 10. Where Protestantism goes Wrong",
+  "short": "Chapter 10",
+  "paras": [
+   "CHAPTER X.",
+   "Where Protestantism goes Wrong"
+  ],
+  "show": [
+   "Chapter 10",
+   "Where Protestantism goes Wrong"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-11",
+  "level": 1,
+  "label": "Chapter 11. The Foundation of the Church",
+  "short": "Chapter 11",
+  "paras": [
+   "CHAPTER XI.",
+   "The Foundation of the Church"
+  ],
+  "show": [
+   "Chapter 11",
+   "The Foundation of the Church"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-12",
+  "level": 1,
+  "label": "Chapter 12. The Object and the Act of Faith",
+  "short": "Chapter 12",
+  "paras": [
+   "CHAPTER XII.",
+   "The Object and the Act of Faith"
+  ],
+  "show": [
+   "Chapter 12",
+   "The Object and the Act of Faith"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-13",
+  "level": 1,
+  "label": "Chapter 13. The Air Catholics breathe",
+  "short": "Chapter 13",
+  "paras": [
+   "CHAPTER XIII.",
+   "The Air Catholics breathe"
+  ],
+  "show": [
+   "Chapter 13",
+   "The Air Catholics breathe"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-14",
+  "level": 1,
+  "label": "Chapter 14. The Truths Catholics hold",
+  "short": "Chapter 14",
+  "paras": [
+   "CHAPTER XIV.",
+   "The Truths Catholics hold"
+  ],
+  "show": [
+   "Chapter 14",
+   "The Truths Catholics hold"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-15",
+  "level": 1,
+  "label": "Chapter 15. The Rules Catholics acknowledge",
+  "short": "Chapter 15",
+  "paras": [
+   "CHAPTER XV.",
+   "The Rules Catholics acknowledge"
+  ],
+  "show": [
+   "Chapter 15",
+   "The Rules Catholics acknowledge"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-16",
+  "level": 1,
+  "label": "Chapter 16. The Strength Catholics receive",
+  "short": "Chapter 16",
+  "paras": [
+   "CHAPTER XVI.",
+   "The Strength Catholics receive"
+  ],
+  "show": [
+   "Chapter 16",
+   "The Strength Catholics receive"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-17",
+  "level": 1,
+  "label": "Chapter 17. The Ambitions Catholics honour",
+  "short": "Chapter 17",
+  "paras": [
+   "CHAPTER XVII.",
+   "The Ambitions Catholics honour"
+  ],
+  "show": [
+   "Chapter 17",
+   "The Ambitions Catholics honour"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-18",
+  "level": 1,
+  "label": "Chapter 18. Catholics and those Outside",
+  "short": "Chapter 18",
+  "paras": [
+   "CHAPTER XVIII.",
+   "Catholics and those Outside"
+  ],
+  "show": [
+   "Chapter 18",
+   "Catholics and those Outside"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-19",
+  "level": 1,
+  "label": "Chapter 19. Catholicism and the Future",
+  "short": "Chapter 19",
+  "paras": [
+   "CHAPTER XIX.",
+   "Catholicism and the Future"
+  ],
+  "show": [
+   "Chapter 19",
+   "Catholicism and the Future"
+  ]
+ }
+]

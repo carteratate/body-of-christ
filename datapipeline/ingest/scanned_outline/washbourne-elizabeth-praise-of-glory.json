@@ -1,0 +1,677 @@
+[
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "THE LAST RETREAT OF \"LAUDEM GLORIÆ\"*"
+  ],
+  "show": [
+   "The Last Retreat of “Laudem Gloriæ”"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "last-retreat/1",
+  "level": 2,
+  "label": "The Last Retreat, First Day",
+  "short": "The Last Retreat, First Day",
+  "paras": [
+   "First Day."
+  ],
+  "show": [
+   "First Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "last-retreat/2",
+  "level": 2,
+  "label": "The Last Retreat, Second Day",
+  "short": "The Last Retreat, Second Day",
+  "paras": [
+   "Second Day."
+  ],
+  "show": [
+   "Second Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "last-retreat/3",
+  "level": 2,
+  "label": "The Last Retreat, Third Day",
+  "short": "The Last Retreat, Third Day",
+  "paras": [
+   "Third Day."
+  ],
+  "show": [
+   "Third Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "last-retreat/4",
+  "level": 2,
+  "label": "The Last Retreat, Fourth Day",
+  "short": "The Last Retreat, Fourth Day",
+  "paras": [
+   "Fourth Day."
+  ],
+  "show": [
+   "Fourth Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "last-retreat/5",
+  "level": 2,
+  "label": "The Last Retreat, Fifth Day",
+  "short": "The Last Retreat, Fifth Day",
+  "paras": [
+   "Fifth Day."
+  ],
+  "show": [
+   "Fifth Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "last-retreat/6",
+  "level": 2,
+  "label": "The Last Retreat, Sixth Day",
+  "short": "The Last Retreat, Sixth Day",
+  "paras": [
+   "Sixth Day."
+  ],
+  "show": [
+   "Sixth Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "last-retreat/7",
+  "level": 2,
+  "label": "The Last Retreat, Seventh Day",
+  "short": "The Last Retreat, Seventh Day",
+  "paras": [
+   "Seventh Day."
+  ],
+  "show": [
+   "Seventh Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "last-retreat/8",
+  "level": 2,
+  "label": "The Last Retreat, Eighth Day",
+  "short": "The Last Retreat, Eighth Day",
+  "paras": [
+   "Eighth Day."
+  ],
+  "show": [
+   "Eighth Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "last-retreat/9",
+  "level": 2,
+  "label": "The Last Retreat, Ninth Day",
+  "short": "The Last Retreat, Ninth Day",
+  "paras": [
+   "Ninth Day."
+  ],
+  "show": [
+   "Ninth Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "last-retreat/10",
+  "level": 2,
+  "label": "The Last Retreat, Tenth Day",
+  "short": "The Last Retreat, Tenth Day",
+  "paras": [
+   "Tenth Day."
+  ],
+  "show": [
+   "Tenth Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "last-retreat/11",
+  "level": 2,
+  "label": "The Last Retreat, Eleventh Day",
+  "short": "The Last Retreat, Eleventh Day",
+  "paras": [
+   "Eleventh Day."
+  ],
+  "show": [
+   "Eleventh Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "last-retreat/12",
+  "level": 2,
+  "label": "The Last Retreat, Twelfth Day",
+  "short": "The Last Retreat, Twelfth Day",
+  "paras": [
+   "Twelfth Day."
+  ],
+  "show": [
+   "Twelfth Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "last-retreat/13",
+  "level": 2,
+  "label": "The Last Retreat, Thirteenth Day",
+  "short": "The Last Retreat, Thirteenth Day",
+  "paras": [
+   "Thirteenth Day."
+  ],
+  "show": [
+   "Thirteenth Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "last-retreat/14",
+  "level": 2,
+  "label": "The Last Retreat, Fourteenth Day",
+  "short": "The Last Retreat, Fourteenth Day",
+  "paras": [
+   "Fourteenth Day."
+  ],
+  "show": [
+   "Fourteenth Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "last-retreat/15",
+  "level": 2,
+  "label": "The Last Retreat, Fifteenth Day",
+  "short": "The Last Retreat, Fifteenth Day",
+  "paras": [
+   "Fifteenth Day.*"
+  ],
+  "show": [
+   "Fifteenth Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "last-retreat/16",
+  "level": 2,
+  "label": "The Last Retreat, Sixteenth Day",
+  "short": "The Last Retreat, Sixteenth Day",
+  "paras": [
+   "Sixteenth Day."
+  ],
+  "show": [
+   "Sixteenth Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "prayer",
+  "level": 1,
+  "label": "Prayer of Sister Elizabeth of the Trinity",
+  "short": "Prayer",
+  "paras": [
+   "PRAYER OF SISTER ELIZABETH OF THE TRINITY.*"
+  ],
+  "show": [
+   "Prayer of Sister Elizabeth of the Trinity"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "LETTERS OF SISTER ELIZABETH OF THE TRINITY",
+   "TO A FRIEND.*"
+  ],
+  "show": [
+   "Letters of Sister Elizabeth of the Trinity",
+   "To a Friend"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letters/friend/1",
+  "level": 2,
+  "label": "Letters to a Friend, Letter 1",
+  "short": "Letters to a Friend, Letter 1",
+  "paras": [
+   "Letter 1."
+  ],
+  "show": [
+   "Letter 1"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letters/friend/2",
+  "level": 2,
+  "label": "Letters to a Friend, Letter 2",
+  "short": "Letters to a Friend, Letter 2",
+  "paras": [
+   "Letter 2."
+  ],
+  "show": [
+   "Letter 2"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letters/friend/3",
+  "level": 2,
+  "label": "Letters to a Friend, Letter 3",
+  "short": "Letters to a Friend, Letter 3",
+  "paras": [
+   "Letter 3."
+  ],
+  "show": [
+   "Letter 3"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letters/friend/4",
+  "level": 2,
+  "label": "Letters to a Friend, Letter 4",
+  "short": "Letters to a Friend, Letter 4",
+  "paras": [
+   "Letter 4."
+  ],
+  "show": [
+   "Letter 4"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "LETTERS TO M. LE CHANOINE A——."
+  ],
+  "show": [
+   "Letters to M. le Chanoine A——"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letters/canon/1",
+  "level": 2,
+  "label": "Letters to Canon A——, Letter 1",
+  "short": "Letters to Canon A——, Letter 1",
+  "paras": [
+   "Letter 1."
+  ],
+  "show": [
+   "Letter 1"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letters/canon/2",
+  "level": 2,
+  "label": "Letters to Canon A——, Letter 2",
+  "short": "Letters to Canon A——, Letter 2",
+  "paras": [
+   "Letter 2."
+  ],
+  "show": [
+   "Letter 2"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letters/canon/3",
+  "level": 2,
+  "label": "Letters to Canon A——, Letter 3",
+  "short": "Letters to Canon A——, Letter 3",
+  "paras": [
+   "Letter 3."
+  ],
+  "show": [
+   "Letter 3"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letters/canon/4",
+  "level": 2,
+  "label": "Letters to Canon A——, Letter 4",
+  "short": "Letters to Canon A——, Letter 4",
+  "paras": [
+   "Letter 4."
+  ],
+  "show": [
+   "Letter 4"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letters/canon/5",
+  "level": 2,
+  "label": "Letters to Canon A——, Letter 5",
+  "short": "Letters to Canon A——, Letter 5",
+  "paras": [
+   "Letter 5."
+  ],
+  "show": [
+   "Letter 5"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letters/canon/6",
+  "level": 2,
+  "label": "Letters to Canon A——, Letter 6",
+  "short": "Letters to Canon A——, Letter 6",
+  "paras": [
+   "Letter 6."
+  ],
+  "show": [
+   "Letter 6"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "LETTERS TO MADAME ——."
+  ],
+  "show": [
+   "Letters to Madame ——"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letters/madame/1",
+  "level": 2,
+  "label": "Letters to Madame ——, Letter 1",
+  "short": "Letters to Madame ——, Letter 1",
+  "paras": [
+   "Letter 1."
+  ],
+  "show": [
+   "Letter 1"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letters/madame/2",
+  "level": 2,
+  "label": "Letters to Madame ——, Letter 2",
+  "short": "Letters to Madame ——, Letter 2",
+  "paras": [
+   "Letter 2."
+  ],
+  "show": [
+   "Letter 2"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letters/madame/3",
+  "level": 2,
+  "label": "Letters to Madame ——, Letter 3",
+  "short": "Letters to Madame ——, Letter 3",
+  "paras": [
+   "Letter 3."
+  ],
+  "show": [
+   "Letter 3"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letters/madame/4",
+  "level": 2,
+  "label": "Letters to Madame ——, Letter 4",
+  "short": "Letters to Madame ——, Letter 4",
+  "paras": [
+   "Letter 4."
+  ],
+  "show": [
+   "Letter 4"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letters/madame/5",
+  "level": 2,
+  "label": "Letters to Madame ——, Letter 5",
+  "short": "Letters to Madame ——, Letter 5",
+  "paras": [
+   "Letter 5."
+  ],
+  "show": [
+   "Letter 5"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letters/madame/6",
+  "level": 2,
+  "label": "Letters to Madame ——, Letter 6",
+  "short": "Letters to Madame ——, Letter 6",
+  "paras": [
+   "Letter 6."
+  ],
+  "show": [
+   "Letter 6"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letters/madame/7",
+  "level": 2,
+  "label": "Letters to Madame ——, Letter 7",
+  "short": "Letters to Madame ——, Letter 7",
+  "paras": [
+   "Letter 7."
+  ],
+  "show": [
+   "Letter 7"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "LETTERS TO SOMEONE WHO WISHED TO BECOME A CARMELITE."
+  ],
+  "show": [
+   "Letters to Someone Who Wished to Become a Carmelite"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letters/carmelite/1",
+  "level": 2,
+  "label": "Letters to Someone Who Wished to Become a Carmelite, Letter 1",
+  "short": "Letters to Someone Who Wished to Become a Carmelite, Letter 1",
+  "paras": [
+   "Letter 1."
+  ],
+  "show": [
+   "Letter 1"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letters/carmelite/2",
+  "level": 2,
+  "label": "Letters to Someone Who Wished to Become a Carmelite, Letter 2",
+  "short": "Letters to Someone Who Wished to Become a Carmelite, Letter 2",
+  "paras": [
+   "Letter 2."
+  ],
+  "show": [
+   "Letter 2"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letters/fragments",
+  "level": 1,
+  "label": "Fragments of Letters",
+  "short": "Fragments of Letters",
+  "paras": [
+   "FRAGMENTS OF LETTERS."
+  ],
+  "show": [
+   "Fragments of Letters"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "A SECOND RETREAT OF SISTER ELIZABETH OF THE TRINITY",
+   "HEAVEN ON EARTH"
+  ],
+  "show": [
+   "A Second Retreat of Sister Elizabeth of the Trinity",
+   "Heaven on Earth"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "heaven-on-earth/1",
+  "level": 2,
+  "label": "Heaven on Earth, First Day",
+  "short": "Heaven on Earth, First Day",
+  "paras": [
+   "First Day."
+  ],
+  "show": [
+   "First Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "heaven-on-earth/2",
+  "level": 2,
+  "label": "Heaven on Earth, Second Day",
+  "short": "Heaven on Earth, Second Day",
+  "paras": [
+   "Second Day."
+  ],
+  "show": [
+   "Second Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "heaven-on-earth/3",
+  "level": 2,
+  "label": "Heaven on Earth, Third Day",
+  "short": "Heaven on Earth, Third Day",
+  "paras": [
+   "Third Day."
+  ],
+  "show": [
+   "Third Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "heaven-on-earth/4",
+  "level": 2,
+  "label": "Heaven on Earth, Fourth Day",
+  "short": "Heaven on Earth, Fourth Day",
+  "paras": [
+   "Fourth Day."
+  ],
+  "show": [
+   "Fourth Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "heaven-on-earth/5",
+  "level": 2,
+  "label": "Heaven on Earth, Fifth Day",
+  "short": "Heaven on Earth, Fifth Day",
+  "paras": [
+   "Fifth Day."
+  ],
+  "show": [
+   "Fifth Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "heaven-on-earth/6",
+  "level": 2,
+  "label": "Heaven on Earth, Sixth Day",
+  "short": "Heaven on Earth, Sixth Day",
+  "paras": [
+   "Sixth Day."
+  ],
+  "show": [
+   "Sixth Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "heaven-on-earth/7",
+  "level": 2,
+  "label": "Heaven on Earth, Seventh Day",
+  "short": "Heaven on Earth, Seventh Day",
+  "paras": [
+   "Seventh Day."
+  ],
+  "show": [
+   "Seventh Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "heaven-on-earth/8",
+  "level": 2,
+  "label": "Heaven on Earth, Eighth Day",
+  "short": "Heaven on Earth, Eighth Day",
+  "paras": [
+   "Eighth Day."
+  ],
+  "show": [
+   "Eighth Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "heaven-on-earth/9",
+  "level": 2,
+  "label": "Heaven on Earth, Ninth Day",
+  "short": "Heaven on Earth, Ninth Day",
+  "paras": [
+   "Ninth Day."
+  ],
+  "show": [
+   "Ninth Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "heaven-on-earth/10",
+  "level": 2,
+  "label": "Heaven on Earth, Tenth Day",
+  "short": "Heaven on Earth, Tenth Day",
+  "paras": [
+   "Tenth Day."
+  ],
+  "show": [
+   "Tenth Day"
+  ]
+ }
+]
