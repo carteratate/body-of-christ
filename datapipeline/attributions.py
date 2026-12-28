@@ -780,5 +780,13 @@ DOCUMENTS["church-fathers/stambroseonmyste00ambr-on-the-sacraments"] = {
                         "generally hold it genuine, written down as it was preached.",
     "basis": "Quasten, Patrología III (BAC 1981), p. 200; the edition's title page"}
 
+# The Didascalia (Connolly, 1929): unnamed, as the Didache (the sweep, section 5).
+DOCUMENTS["church-fathers/didascaliaaposto0000unse-didascalia-apostolorum"] = {
+    "credited_as": "Anonymous", "certainty": "anonymous",
+    "attribution_note": "Written in the name of the twelve apostles by an unknown bishop, probably in northern "
+                        "Syria, and known whole only in Syriac; the Greek is lost.",
+    "basis": f"Quasten, Patrología I (BAC), pp. 453-455; {PLAN}, Labels for works that stay "
+             "(the Didache)"}
+
 # Fields the registry's `attribution` object takes from DOCUMENTS; the rest are facts.
 ATTRIBUTION_KEYS = ("credited_as", "certainty", "clavis", "basis")

@@ -3280,6 +3280,24 @@
   "planned_for": "5.6a"
  },
  {
+  "work": "Didascalia Apostolorum",
+  "author": "Anonymous",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/didascaliaaposto0000unse/",
+  "document_id": null,
+  "edition": "Didascalia Apostolorum: the Syriac Version translated and accompanied by the Verona Latin Fragments, with an introduction and notes by R. Hugh Connolly (Oxford: Clarendon Press, 1929), the English of pp. 2–258; Early Christian Writings' transcription checked against Internet Archive scan didascaliaaposto0000unse",
+  "translator": "R. Hugh Connolly",
+  "first_published": 1929,
+  "source_url": "https://archive.org/details/didascaliaaposto0000unse",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by R. Hugh Connolly (1929)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": "5.6a"
+ },
+ {
   "work": "Letters of Dionysius the Areopagite",
   "author": "Pseudo-Dionysius",
   "collection": "church-fathers",

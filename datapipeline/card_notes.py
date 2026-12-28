@@ -420,6 +420,10 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     **_fact_as_is("card", "authorship",
         "Long thought another writer's, as this translation's title has it; scholars now "
         "generally hold it genuine, written down as it was preached."),
+    # 5.6a: the Didascalia (Connolly, 1929).
+    **_fact_as_is("card", "authorship",
+        "Written in the name of the twelve apostles by an unknown bishop, probably in northern "
+        "Syria, and known whole only in Syriac; the Greek is lost."),
     # 5.6a: Boethius's De fide catholica. The header names Boethius.
     "Its attribution to Boethius is disputed: the best manuscripts give it no title or "
     "author, though they hold it among his theological works.": (caution(

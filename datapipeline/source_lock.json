@@ -12922,5 +12922,27 @@
   "hashed_on": "2026-12-27",
   "role": "vendored-unregistered",
   "note": "a 5.6a scan (Thompson and Srawley's On the Mysteries and On the Sacraments, 1919): the OCR the text is read from (1.2f)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/didascaliaaposto0000unse/didascaliaaposto0000unse_djvu.xml",
+  "sha256": "ecf793d392403d0d691ba25f85ff225ea2b5e094b65006c8b7c144ccae96c6f1",
+  "bytes": 11975590,
+  "url": "https://archive.org/download/didascaliaaposto0000unse/didascaliaaposto0000unse_djvu.xml",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Connolly's Didascalia Apostolorum, 1929): the OCR the typed text is checked against (1.2f)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/ecw-didascalia/didascalia.html",
+  "sha256": "f28f18d31a4e18f23fb2cc1a59629a0bf58a581ad11461379737eabf19e36cc3",
+  "bytes": 416302,
+  "url": "https://www.earlychristianwritings.com/text/didascalia.html",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "Early Christian Writings' transcription of Connolly's Didascalia Apostolorum (1929), public domain: the typed text (ocr/typed.py)"
  }
 ]

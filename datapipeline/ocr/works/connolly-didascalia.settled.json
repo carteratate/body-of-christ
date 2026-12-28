@@ -285,5 +285,12 @@
   "ocr": "",
   "before": "when he was fallen",
   "why": "the OCR's misreading or a line it places on the next page; the scan of a second copy (didascaliaaposto0000rhug) reads as typed"
+ },
+ {
+  "passage": "0044",
+  "typed": "28",
+  "ocr": "38",
+  "before": "as he requires. [ii.",
+  "why": "Page image n185: the print has [ii. 28]; the OCR misread the 2."
  }
 ]
