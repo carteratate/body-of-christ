@@ -8,6 +8,8 @@ Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.m
 passages to show, up to 20, with no quota buttons ([`site-choice.md`](site-choice.md)). From 25 Dec until this switch production ranked in one call, GPT-6 Luna at medium reasoning;
 Experiments 006 to 010 call "production" the model before it, GPT-5.6 Luna with medium reasoning.
 
+- **016, does the final step leave out great passages?** (no API money, 30 questions): mostly no. Of 56 exceptional passages left out, two blind readers agreed 9 were clearly worth adding; most repeated the list.
+  Leave the final step alone. [`experiment-016.md`](experiment-016.md). What to study next: [`retrieval-next.md`](retrieval-next.md).
 - **015, no similarity cut-off in the search** ($9.51 counted, 75 judged searches and 30 Bible questions): readers see 37 of 85 expected Bible passages instead of 28, a gap luck gives 1 time in 16, so the rule says keep it; Carter chose to remove it anyway.
   Judge 39 for no cut-off, 28 for now, 8 undecided; points 66.8 to 67.1 of 75 (change −0.6 to +1.3). [`experiment-015.md`](experiment-015.md).
 - **014, the Bible's landmark passages** ($0.21, 30 new questions): with 10 places Rerank 4 Pro sends on 32 of 85 expected passages and Rerank 5 Pro 27, which could be luck (12.5%), so 5 Pro stays.
