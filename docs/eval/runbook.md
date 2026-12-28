@@ -124,7 +124,7 @@ cards on a nine-collection search. Run it again for current figures rather than 
 - **Scenarios.** `scenarios.json` holds fresh visitor, quotas 3/4/5, focused, and work,
   issuer and genre filters. One run measures one scenario.
 - **A new collection.** Adding or releasing a collection fails the fresh-visitor checks
-  until `theoeval/suites/fresh_visitor.json` lists it (root CLAUDE.md §8).
+  until `theoeval/suites/fresh_visitor.json` lists it (a test holds the two equal).
 
 ## The legacy runner
 

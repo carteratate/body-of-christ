@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refuses migrations that are not additive, unless they say why.
 
-Schema changes must be additive (CLAUDE.md §4): the API that is already running has to
+Schema changes must be additive: the API that is already running has to
 keep working while a migration applies. This check compares the branch with a base
 commit and looks only at the migrations the branch adds or changes:
 
@@ -17,7 +17,10 @@ commit and looks only at the migrations the branch adds or changes:
    `-- migration-edit-approved: <reason>`.
 3. **Migration numbers are unique.** A new file's number must not be one the base or
    another new file already uses (0026 and 0027 each have two files from before this
-   check; see CLAUDE.md §4).
+   check), and must come after the base's highest, so files apply in order. 0035 is held
+   for the studies draft (branch draft/studies-schema); 0039 stays unused.
+4. **New tables have row-level security.** A CREATE TABLE outside `staging` needs
+   ALTER TABLE ... ENABLE ROW LEVEL SECURITY in the same file.
 
 Not flagged: DROP INDEX, DROP TRIGGER and DROP CONSTRAINT (the usual way to replace a
 trigger or widen a CHECK constraint), renaming an index or trigger, DELETE and UPDATE (data, not schema).
@@ -34,6 +37,7 @@ from pathlib import Path
 
 MIGRATIONS = "supabase/migrations"
 NAME = re.compile(r"^(\d{4})_[a-z0-9_]+\.sql$")
+RESERVED = {"0035": "0035_studies.sql"}
 NON_ADDITIVE_MARKER = re.compile(r"^\s*--\s*non-additive:[ \t]*\S", re.I | re.M)
 EDIT_MARKER = re.compile(r"^\s*--\s*migration-edit-approved:[ \t]*\S", re.I | re.M)
 
@@ -62,6 +66,10 @@ RENAME_OBJECT = re.compile(
     r"\bALTER\s+(?:VIEW|MATERIALIZED\s+VIEW|FOREIGN\s+TABLE|TYPE|DOMAIN|SCHEMA|SEQUENCE|FUNCTION|"
     r"PROCEDURE|ROUTINE|AGGREGATE|POLICY)\s+(?:IF\s+EXISTS\s+)?(" + IDENT + r")"
     r"(?:\s*\([^;]*?\)|\s+ON\s+" + IDENT + r")?" + GAP + r"\bRENAME\b", re.I)
+CREATE_TABLE = re.compile(
+    r"\bCREATE\s+(?:UNLOGGED\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(" + IDENT + r")", re.I)
+ENABLE_RLS = re.compile(
+    ALTER_TABLE.pattern + r"\s+(?:FORCE\s+ROW\s+LEVEL\s+SECURITY\s*,\s*)?ENABLE\s+ROW\s+LEVEL\s+SECURITY", re.I)
 # TRUNCATE as a statement, not a trigger event (AFTER TRUNCATE ON) or TG_OP = 'TRUNCATE'.
 TRUNCATE = re.compile(r"(?:^|;|\bEXECUTE\s+')\s*TRUNCATE\b(?:\s+TABLE)?\s+"
                       r"((?:ONLY\s+)?" + IDENT + r"(?:\s*\*)?(?:\s*,\s*(?:ONLY\s+)?" + IDENT + r"(?:\s*\*)?)*)",
@@ -128,6 +136,18 @@ def non_additive(sql: str) -> list[str]:
     return sorted(found, key=lambda f: int(f.split()[1].rstrip(":")))
 
 
+def _table(name: str) -> str:
+    return name.replace('"', "").lower().removeprefix("public.")
+
+
+def tables_without_rls(sql: str) -> list[str]:
+    """Tables the migration creates outside staging without enabling row-level security."""
+    text = strip_comments(sql)
+    protected = {_table(m.group(1)) for m in ENABLE_RLS.finditer(text)}
+    created = dict.fromkeys(_table(m.group(1)) for m in CREATE_TABLE.finditer(text))
+    return [t for t in created if t not in protected and not _staging(t)]
+
+
 def git(*args: str, cwd: Path | None = None) -> str:
     return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout
 
@@ -147,6 +167,7 @@ def check(base: str, root: Path) -> list[str]:
         m = NAME.match(name)
         if m:
             used.setdefault(m.group(1), name)
+    highest = max(used, default="0000")
     for name in added:
         m = NAME.match(name)
         if not m:
@@ -156,6 +177,9 @@ def check(base: str, root: Path) -> list[str]:
         if m.group(1) in used:
             problems.append(f"{name}: number {m.group(1)} is already used by {used[m.group(1)]}; "
                             "take the next free number")
+        elif m.group(1) < highest and RESERVED.get(m.group(1)) != name:
+            problems.append(f"{name}: number {m.group(1)} is below the base's highest ({highest}); "
+                            "take the next number after it")
         used.setdefault(m.group(1), name)
 
     for name in touched:
@@ -169,6 +193,9 @@ def check(base: str, root: Path) -> list[str]:
         if not name.endswith(".sql"):
             continue
         sql = (root / MIGRATIONS / name).read_text()
+        for table in tables_without_rls(sql) if name in added else []:
+            problems.append(f"{name}: creates {table} without ALTER TABLE {table} "
+                            "ENABLE ROW LEVEL SECURITY in the same file")
         if NON_ADDITIVE_MARKER.search(sql):
             continue
         for statement in non_additive(sql):
@@ -188,7 +215,7 @@ def main() -> int:
     if problems:
         print(f"\n{len(problems)} migration problem(s). See scripts/check_migrations.py.", file=sys.stderr)
         return 1
-    print("migrations: additive, unedited, numbered uniquely")
+    print("migrations: additive, unedited, numbered in order, new tables with RLS")
     return 0
 
 

@@ -150,13 +150,13 @@ class Case(Record):
     @classmethod
     def _quota(cls, q: int | None) -> int | None:
         if q is not None and q not in (3, 4, 5, 10):
-            raise ValueError("quota must be one of 3, 4, 5, 10 (CLAUDE.md section 18)")
+            raise ValueError("quota must be one of 3, 4, 5, 10")
         return q
 
     @model_validator(mode="after")
     def _focused(self) -> Case:
         if self.quota == 10 and (self.collections is None or len(self.collections) != 1):
-            raise ValueError("quota 10 is focused search: exactly one collection (CLAUDE.md section 18)")
+            raise ValueError("quota 10 is focused search: exactly one collection")
         return self
 
 

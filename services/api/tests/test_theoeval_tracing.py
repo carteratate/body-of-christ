@@ -71,6 +71,8 @@ def _ids(snapshot: dict) -> list[str]:
 # --- 1. tracing changes nothing --------------------------------------------------------
 
 
+@pytest.mark.skipif(sys.version_info[:2] != (3, 11),
+                    reason="the golden costs are Python 3.11's, which CI and production run")
 def test_traced_and_untraced_runs_match_master_golden(tmp_path):
     env = {
         "PATH": os.environ.get("PATH", ""),

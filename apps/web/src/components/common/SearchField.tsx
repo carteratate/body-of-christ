@@ -35,6 +35,7 @@ export function SearchField({ label, value, onChange, placeholder, id, className
           autoComplete: "off",
           spellCheck: false,
         } : {})}
+        // eslint-disable-next-line no-restricted-syntax -- the label's border shows the focus
         className={`min-w-0 flex-1 bg-transparent py-3 text-brand-primary outline-none placeholder:text-brand-muted ${onClear ? "[&::-webkit-search-cancel-button]:hidden" : ""}`}
       />
       {onClear && value && (
