@@ -552,12 +552,12 @@ def unexplained_changes(before: str, after: str, removed: list[str]) -> list[str
     (`after`) other than by the `removed` texts, in reading order: an empty list means
     the author's words are unchanged (1.8a's coverage check). Compared word by word, so
     the spaces a cut closes up don't count, nor the order the removals are listed in."""
-    from difflib import SequenceMatcher
+    from ingest.pieces import WordMatcher
 
     a, b = _words(before), _words(after)
     lost: list[str] = []
     problems: list[str] = []
-    for tag, i1, i2, j1, j2 in SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+    for tag, i1, i2, j1, j2 in WordMatcher(a, b).get_opcodes():
         if tag == "delete":
             lost += a[i1:i2]
         elif tag == "replace" and i2 - i1 == j2 - j1 and all(
