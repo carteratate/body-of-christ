@@ -3208,6 +3208,24 @@
   "planned_for": null
  },
  {
+  "work": "Bishop Sarapion's Prayer-Book",
+  "author": "Sarapion of Thmuis",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/bishopsarapionsp0000john/",
+  "document_id": "9ca50111-b880-5ddd-b420-c59286799f32",
+  "edition": "Bishop Sarapion's Prayer-Book: An Egyptian Sacramentary dated probably about A.D. 350-356, with introduction, notes, and indices by John Wordsworth, second edition, revised (Translations of Christian Literature, Series III; London: Society for Promoting Christian Knowledge, 1923; first edition 1899), pp. 60-93; Internet Archive scan bishopsarapionsp0000john",
+  "translator": "John Wordsworth",
+  "first_published": 1899,
+  "source_url": "https://archive.org/details/bishopsarapionsp0000john",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by John Wordsworth (2nd ed., 1923)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "A Treatise against Eutyches and Nestorius",
   "author": "Boethius",
   "collection": "church-fathers",
@@ -7490,24 +7508,6 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
- },
- {
-  "work": "Bishop Sarapion's Prayer-Book",
-  "author": "Sarapion of Thmuis",
-  "collection": "church-fathers",
-  "source_path": "church-fathers/bishopsarapionsp0000john/",
-  "document_id": null,
-  "edition": "Bishop Sarapion's Prayer-Book: An Egyptian Sacramentary dated probably about A.D. 350-356, with introduction, notes, and indices by John Wordsworth, second edition, revised (Translations of Christian Literature, Series III; London: Society for Promoting Christian Knowledge, 1923; first edition 1899), pp. 60-93; Internet Archive scan bishopsarapionsp0000john",
-  "translator": "John Wordsworth",
-  "first_published": 1899,
-  "source_url": "https://archive.org/details/bishopsarapionsp0000john",
-  "status": "pd-us-pre-1931",
-  "rights_holder": null,
-  "renewal_search": null,
-  "credit_line": "Translated by John Wordsworth (2nd ed., 1923)",
-  "checked_by": null,
-  "checked_on": null,
-  "planned_for": "5.6a"
  },
  {
   "work": "On the Sacraments",

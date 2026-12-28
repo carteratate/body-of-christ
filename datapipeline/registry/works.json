@@ -6942,6 +6942,48 @@
   "card_translator": "Translated by A. M. Sellar, revising J. A. Giles (1907)"
  },
  {
+  "work_id": "church-fathers/bishopsarapionsp0000john-prayer-book",
+  "document_id": "9ca50111-b880-5ddd-b420-c59286799f32",
+  "collection": "church-fathers",
+  "source_key": "church-fathers/bishopsarapionsp0000john/prayer-book",
+  "title": "Bishop Sarapion's Prayer-Book",
+  "author": "Sarapion of Thmuis",
+  "frozen_on": "2026-12-28",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": "disputed",
+   "clavis": null,
+   "basis": "Quasten II (Spanish), pp. 88-90; M. E. Johnson, The Prayers of Sarapion of Thmuis (1995), as reviewed by B. D. Spinks, Journal of Theological Studies, October 1997; Quasten also lists B. Botte, L'Eucologe de Sérapion est-il authentique? (1964)",
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "manual",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 350,
+  "date_display": "c. 350",
+  "translation": "",
+  "source_credit": "Translated by John Wordsworth (2nd ed., 1923)",
+  "attribution_note": "Authorship disputed: two of the prayers bear Sarapion's name, and Quasten gives him them all; a later study finds several hands, with Sarapion perhaps the compiler.",
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by John Wordsworth (2nd ed., 1923)"
+ },
+ {
   "work_id": "church-fathers/boethius-tractates-pg13316-txt/catholic-faith",
   "document_id": "49af3dee-f650-5b22-bca1-a9c34f15f4dd",
   "collection": "church-fathers",
