@@ -1,0 +1,3519 @@
+[
+ {
+  "passage": "0001",
+  "find": "Why instruction on the sacraments was deferred. The \"opening\n\nof the ears. \"\n\n",
+  "replace": "",
+  "why": "p. 75: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "I\n\ni. The sacraments",
+  "replace": "I\n\n1. The sacraments",
+  "why": "p. 75: OCR 'i.' for the section number '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "right; x for",
+  "replace": "right; for",
+  "why": "p. 75: raised note call read as a letter, removed. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "at Rome2 the",
+  "replace": "at Rome the",
+  "why": "p. 75: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "our father Abraham was justified by faith, not by works?",
+  "replace": "“our father Abraham was justified by faith, not by works.”",
+  "why": "p. 75: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "to grace,- had not",
+  "replace": "to grace, had not",
+  "why": "p. 75: a speck read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "a deaf and dumb 1",
+  "replace": "“a deaf and dumb”",
+  "why": "p. 76: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "is, Be opened. The",
+  "replace": "is, “Be opened.” The",
+  "why": "p. 76: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "a sweet savour",
+  "replace": "“a sweet savour”",
+  "why": "p. 76: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "eternal godli-",
+  "replace": "eternal godliness,",
+  "why": "p. 76: a word broken over the passage end, made whole here. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "there-\n\nfore,",
+  "replace": "therefore,",
+  "why": "p. 76: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "opening\"?4 Which",
+  "replace": "opening\"? Which",
+  "why": "p. 75: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "priest 5 touched",
+  "replace": "priest touched",
+  "why": "p. 75: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "servant 2 as",
+  "replace": "servant as",
+  "why": "p. 76: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "continues": true,
+  "why": "p. 76: 'and that thou mayest say' continues 0001's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "ness, and that",
+  "replace": "and that",
+  "why": "p. 76: rest of a word broken over the passage end, now whole in the passage before. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "For we are a sweet savour of Christ unto God,z",
+  "replace": "“For we are a sweet savour of Christ unto God,”",
+  "why": "p. 76: the print sets this quotation in italics, marked with quotation marks; misread words corrected. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "\"priest\" are the same person (cf. §3); and it appears that throughout the book the word \"priest\" is applied only to the bishop. This was the older practice (T.). We find, however, occasionally in earlier times, e.g. in Tertullian, an anticipation of its later application to the presbyter, and this use of the term became generally current in the West towards the close of the fourth century. For the use of terms in de Myst. see note on ii. 6.\n\n1 Mk. vii. 32 f. a Cf. de Myst. i. 4.\n\n3 2 Cor. ii. 15.\n\n",
+  "replace": "",
+  "why": "p. 76: foot-notes run into the text, removed. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "The unction before baptism. Of the renunciations, and the dignity of the office of priests, who were witnesses of their baptismai\n\npromises.\n\n",
+  "replace": "",
+  "why": "p. 77: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "reply? \"I re-",
+  "replace": "reply? \"I renounce.\"",
+  "why": "p. 77: a word broken over the passage end, made whole here. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "some-\n\nthing",
+  "replace": "something",
+  "why": "p. 77: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "thee.1 Thou",
+  "replace": "thee. Thou",
+  "why": "p. 77: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "continues": true,
+  "why": "p. 77: 'Dost thou renounce the world' continues 0002's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "nounce.\" \" Dost",
+  "replace": "\" Dost",
+  "why": "p. 77: rest of a word broken over the passage end, now whole in the passage before. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "Where the body is, there also are the eagles,1",
+  "replace": "“Where the body is, there also are the eagles,”",
+  "why": "p. 78: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "Behold, I send my angel before thy face, and he shall prepare thy way before thee.2",
+  "replace": "“Behold, I send my angel before thy face, and he shall prepare thy way before thee.”",
+  "why": "p. 78: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "For the priest's lips keep knowledge, and they seek the law at his mouth: for he is the angel of God Almighty?",
+  "replace": "“For the priest's lips keep knowledge, and they seek the law at his mouth: for he is the angel of God Almighty.”",
+  "why": "p. 78: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "mindful 2 of",
+  "replace": "mindful of",
+  "why": "p. 77: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "merits.4",
+  "replace": "merits.",
+  "why": "p. 78: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "In the baptismal rite there zuas more than appeared to the\n\noutward eye.\n\n",
+  "replace": "",
+  "why": "p. 79: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "the things which are seen are temporal, the things which are not seen are eternal?",
+  "replace": "“the things which are seen are temporal, the things which are not seen are eternal.”",
+  "why": "p. 79: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "The sacraments of Christians are more divine, and earlier, than\n\nthose of the Jews, The meaning of the Passover. ",
+  "replace": "11. Therefore, let us say this first (hold my words as a pledge, and exact full payment). We marvel at ",
+  "why": "p. 79: the editor's summary removed, and the first two lines of section 11, wrongly filed as a note, put back. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "sacraments cf",
+  "replace": "sacraments of",
+  "why": "p. 80: OCR 'cf' for 'of'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "sacra-\n\nments,",
+  "replace": "sacraments,",
+  "why": "p. 80: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "near;1 thou",
+  "replace": "near; thou",
+  "why": "p. 79: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "all,2 where",
+  "replace": "all, where",
+  "why": "p. 79: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "Jews.1",
+  "replace": "Jews.",
+  "why": "p. 79: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "passed through the sea? 2",
+  "replace": "“passed through the sea?”",
+  "why": "p. 80: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "who passed through all",
+  "replace": "who “passed through” all",
+  "why": "p. 80: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "The story of Naaman, and the baptis?7i of Christ. ",
+  "replace": "13. To resume, “Naaman was a leper.” A certain maid said to his wife, \"If my lord wishes to be cleansed, let him go into the land of Israel, and there he will find him who can take the leprosy from him.\" She spoke to her mistress, the wife spoke to her husband, Naaman spoke to the king of Syria, who sent him as his favourite to the king of Israel. The king of Israel heard that a man had been sent to him to be cured of his leprosy, ",
+  "why": "p. 80: the editor's summary removed, and the opening of section 13, wrongly filed as a note, put back (its italic Scripture in quotation marks). Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "he rent his garment.",
+  "replace": "“he rent his garment.”",
+  "why": "p. 81: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "Wherefore hast thou rent thy garment,",
+  "replace": "‘Wherefore hast thou rent thy garment,’",
+  "why": "p. 81: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "Send him to me\"",
+  "replace": "Send him ‘to me.’\"",
+  "why": "p. 81: the full stop after 'me' lost; the italic words marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "his servants",
+  "replace": "“his servants”",
+  "why": "p. 81: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "over,\"3 therefore,",
+  "replace": "over,\" therefore,",
+  "why": "p. 80: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "came to John;",
+  "replace": "“came to John;”",
+  "why": "p. 81: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "\" / have need",
+  "replace": "\" I have need",
+  "why": "p. 81: OCR '/' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "who did no sin; 3",
+  "replace": "“who did no sin;”",
+  "why": "p. 81: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "the Holy Ghost descended as a dove.1",
+  "replace": "“the Holy Ghost descended as a dove.”",
+  "why": "p. 82: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "but as a dove. Remember",
+  "replace": "but “as a dove.” Remember",
+  "why": "p. 82: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "neces-\n\nsary",
+  "replace": "necessary",
+  "why": "p. 81: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "work,1 the",
+  "replace": "work, the",
+  "why": "p. 81: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "righteousness.\" 2 See",
+  "replace": "righteousness.\" See",
+  "why": "p. 81: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "and the Holy Spirit descended as a dove.",
+  "replace": "“and the Holy Spirit descended as a dove.”",
+  "why": "p. 82: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "Baptism prefigured in the crossing of the Red Sea and in the story\n\nof the Flood.\n\n",
+  "replace": "",
+  "why": "p. 83: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "Red Sea x is",
+  "replace": "Red Sea is",
+  "why": "p. 83: raised note call read as a letter, removed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "that our fathers were all baptized in the cloud and in the sea.2",
+  "replace": "“that our fathers were all baptized in the cloud and in the sea.”",
+  "why": "p. 83: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "Now all these things happened unto them by way of figure; 3",
+  "replace": "“Now all these things happened unto them by way of figure;”",
+  "why": "p. 83: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "exorcism 2 over",
+  "replace": "exorcism over",
+  "why": "p. 82: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "Trinity.3\n\nCHAPTER",
+  "replace": "Trinity.\n\nCHAPTER",
+  "why": "p. 82: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "murmur.4\n\n21.",
+  "replace": "murmur.\n\n21.",
+  "why": "p. 83: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "night in a pillar of",
+  "replace": "night “in a pillar” of",
+  "why": "p. 83: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "in a pillar of cloud.5",
+  "replace": "“in a pillar of cloud.”",
+  "why": "p. 83: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "pillar of cloud,",
+  "replace": "“pillar of cloud,”",
+  "why": "p. 83: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "the pillar of cloud followed,",
+  "replace": "the “pillar of cloud” followed,",
+  "why": "p. 83: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "of baptism.-\n\n2$.",
+  "replace": "of baptism.\n\n2$.",
+  "why": "p. 83: a speck read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "baptism.\n\n2$. As early",
+  "replace": "baptism.\n\n23. As early",
+  "why": "p. 84: OCR '2$.' for the section number '23.'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "font. 'To-morrow,",
+  "replace": "font. To-morrow,",
+  "why": "p. 84: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "\n\nFurther illustration from the story of the Flooa. Of the baptisms\n\nof heathen and Jews.",
+  "replace": "",
+  "why": "p. 85: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "flood 1 there",
+  "replace": "flood there",
+  "why": "p. 84: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "voice 2 and",
+  "replace": "voice and",
+  "why": "p. 84: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "holiness 3 to",
+  "replace": "holiness to",
+  "why": "p. 84: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "i. Yesterday",
+  "replace": "1. Yesterday",
+  "why": "p. 85: OCR 'i.' for the section number '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "one baptism}",
+  "replace": "“one baptism.”",
+  "why": "p. 85: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "The healing of the paralytic at the pool of Bethesda.\n\n",
+  "replace": "",
+  "why": "p. 86: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "yesterday?1 An angel, it",
+  "replace": "yesterday?1 “An angel,” it",
+  "why": "p. 86: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "went down at a certain season into the pool, and,",
+  "replace": "“went down at a certain season into the pool, and,”",
+  "why": "p. 86: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "the water was troubled: and whosoever first descended, was made whole of every disease whatsoever he had.2",
+  "replace": "“the water was troubled: and whosoever first descended, was made whole of every disease whatsoever he had.”",
+  "why": "p. 86: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "Why an angel? Because",
+  "replace": "Why “an angel?” Because",
+  "why": "p. 86: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "Angel of Great Counsel?",
+  "replace": "“Angel of Great Counsel.”",
+  "why": "p. 86: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "At a certain season,",
+  "replace": "“At a certain season,”",
+  "why": "p. 86: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "the water was troubled.",
+  "replace": "“the water was troubled.”",
+  "why": "p. 86: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "faith for believers",
+  "replace": "faith for believers.",
+  "why": "p. 86: the print has lost the full stop at the end of the paragraph (misprint corrected). Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "super-\n\nfluous,",
+  "replace": "superfluous,",
+  "why": "p. 85: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "revived? 1\n\n2.",
+  "replace": "revived?\n\n2.",
+  "why": "p. 85: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "baptisms.3 They",
+  "replace": "baptisms. They",
+  "why": "p. 85: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "yesterday?1 “An",
+  "replace": "yesterday? “An",
+  "why": "p. 86: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "setting.4 Therefore,",
+  "replace": "setting. Therefore,",
+  "why": "p. 86: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "Whosoever first descended, was made whole of every sickness.",
+  "replace": "“Whosoever first descended, was made whole of every sickness.”",
+  "why": "p. 86: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "of first? 5 Does",
+  "replace": "of first? Does",
+  "why": "p. 86: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "it means he who descended first in time",
+  "replace": "it means “he who descended first” in time",
+  "why": "p. 86: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "time was made whole first,",
+  "replace": "time “was made whole” first,",
+  "why": "p. 86: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "means he who descended first in",
+  "replace": "means “he who descended first” in",
+  "why": "p. 86: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "was made whole.",
+  "replace": "“was made whole.”",
+  "why": "p. 86: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "was made whole;",
+  "replace": "“was made whole;”",
+  "why": "p. 86: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "he who first descended",
+  "replace": "“he who first descended”",
+  "why": "p. 86: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "Con-\n\nsider",
+  "replace": "Consider",
+  "why": "p. 87: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "man.\"1 Consider",
+  "replace": "man.\" Consider",
+  "why": "p. 87: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "baptized.2 What",
+  "replace": "baptized. What",
+  "why": "p. 87: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "7. \" / have no man\" he",
+  "replace": "7. \" I have no man,\" he",
+  "why": "p. 87: OCR '/' for 'I', and the comma after 'man' lost. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "since by man came death, by man came also the resurrection of the dead.3",
+  "replace": "“since by man came death, by man came also the resurrection of the dead.”",
+  "why": "p. 87: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "the mediator between God and men, the man Jesus Christ*",
+  "replace": "“the mediator between God and men, the man Jesus Christ,”",
+  "why": "p. 87: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "And the Lord shall send a man who shall save them,5",
+  "replace": "“And the Lord shall send a man who shall save them,”",
+  "why": "p. 87: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "\" / have no man \"",
+  "replace": "\" I have no man \"",
+  "why": "p. 87: OCR '/' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "The interpretation of the \"captive maid\" in the story of Naaman.\n\nSummary of types already indicated. ",
+  "replace": "8. Now look at the types one by one. We said that baptism was prefigured in the Jordan, when Naaman ",
+  "why": "p. 87: the editor's summary removed, and the first two lines of section 8, wrongly filed as a note, put back. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "of it? * For the",
+  "replace": "of it? For the",
+  "why": "p. 88: raised note call read as an asterisk, removed. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "here, ^another in",
+  "replace": "here, another in",
+  "why": "p. 88: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "the water was troubled.",
+  "replace": "“the water was troubled.”",
+  "why": "p. 88: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "Our Lord's command to baptize. Further O.T. types of baptism.\n\n",
+  "replace": "",
+  "why": "p. 88: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "Go, baptize all nations in the name of the Father, and of the Son, and of the Holy Ghost.",
+  "replace": "“Go, baptize all nations in the name of the Father, and of the Son, and of the Holy Ghost.”",
+  "why": "p. 88: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "Ghost.”21 This is",
+  "replace": "Ghost.” This is",
+  "why": "p. 88: raised note call read twice, removed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "up out 'of the",
+  "replace": "up out of the",
+  "why": "p. 88: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "was cut down. The",
+  "replace": "was “cut down.” The",
+  "why": "p. 89: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "he cast in wood,",
+  "replace": "“he cast in wood,”",
+  "why": "p. 89: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "the iron was raised",
+  "replace": "“the iron” was raised",
+  "why": "p. 89: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "Moses cast wood into",
+  "replace": "Moses “cast wood” into",
+  "why": "p. 89: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "sweet.3 sacrament,",
+  "replace": "sweet.\n\n13. What does it mean, but that every creature is subject to corruption, that water is bitter to all. Although it is sweet for a time, although it is pleasant for a time, yet it is bitter, since it cannot take away sin. When thou hast drunk, thou wilt thirst; when thou hast imbibed the sweetness of the draught, thou wilt taste its bitterness. Water, therefore, is bitter. But when thou hast received the cross of Christ, and the heavenly sacrament,",
+  "why": "p. 90: the first eight lines of section 13, wrongly filed as a note, put back; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "\n\nThe presence of the Holy Trinity in baptism is vindicated. The\n\nSpirit at the Baptism of Christ and on the day of Pentecost\n\nmanifested by outward signs to convince unbelievers.",
+  "replace": "",
+  "why": "p. 90: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "There-\n\nfore,",
+  "replace": "Therefore,",
+  "why": "p. 90: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "heaven.3 Elisha",
+  "replace": "heaven. Elisha",
+  "why": "p. 88: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "water.4 Here",
+  "replace": "water. Here",
+  "why": "p. 88: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "thing.1 Therefore",
+  "replace": "thing. Therefore",
+  "why": "p. 89: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "said? 2 When",
+  "replace": "said? When",
+  "why": "p. 89: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "baptize in the name of the Father, and of the Son, and of the Holy Ghost.2",
+  "replace": "“baptize in the name of the Father, and of the Son, and of the Holy Ghost.”",
+  "why": "p. 90: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "descended as a dove.3",
+  "replace": "“descended as a dove.”",
+  "why": "p. 90: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "Why as a dove? That",
+  "replace": "Why “as a dove?” That",
+  "why": "p. 90: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "the begin-ing there",
+  "replace": "the beginning there",
+  "why": "p. 90: the print has the slip 'begin-/ing' over the line end (misprint corrected). Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "were in one place,",
+  "replace": "“were in one place,”",
+  "why": "p. 90: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "And suddenly there came a",
+  "replace": "“And suddenly there came a”",
+  "why": "p. 90: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "great sound as if the",
+  "replace": "great “sound as if” the",
+  "why": "p. 90: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "divided tongues as of fire.*",
+  "replace": "“divided tongues as of fire.”",
+  "why": "p. 90: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "The Fall and its consequences. The redemptive grace of baptism.\n\n",
+  "replace": "",
+  "why": "p. 91: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "Thou earnest to",
+  "replace": "Thou camest to",
+  "why": "p. 91: OCR 'earnest' for 'camest'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "un-\n\nbelievers",
+  "replace": "unbelievers",
+  "why": "p. 91: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "words.1 What",
+  "replace": "words. What",
+  "why": "p. 90: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "font.1 What",
+  "replace": "font. What",
+  "why": "p. 91: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "In the beginning",
+  "replace": "“In the beginning”",
+  "why": "p. 91: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "not surely die? He",
+  "replace": "not “surely die.” He",
+  "why": "p. 91: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "Earth thou art, and, unto earth thou shalt go; 3",
+  "replace": "“Earth thou art, and unto earth thou shalt go;”",
+  "why": "p. 91: the print sets this quotation in italics, marked with quotation marks; misread words corrected; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "man. subject",
+  "replace": "man subject",
+  "why": "p. 91: a speck read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "could notjjbe paid",
+  "replace": "could not be paid",
+  "why": "p. 91: specks read as letters, two words run together. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "nature.1\n\n1 8. Nevertheless,",
+  "replace": "nature.1\n\n18. Nevertheless,",
+  "why": "p. 92: the section number split. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "the Pharisees",
+  "replace": "“the Pharisees”",
+  "why": "p. 92: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "baptized with the baptism of John, rejected the counsel of God.2",
+  "replace": "“baptized with the baptism of John, rejected the counsel of God.”",
+  "why": "p. 92: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "com-\n\nmitted",
+  "replace": "committed",
+  "why": "p. 91: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "condem-\n\nnation,",
+  "replace": "condemnation,",
+  "why": "p. 91: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "nature.1\n\n18.",
+  "replace": "nature.\n\n18.",
+  "why": "p. 92: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "Earth thou art, and unto earth thou shalt go; 3",
+  "replace": "“Earth thou art, and unto earth thou shalt go;”",
+  "why": "p. 92: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "The threefold confession of faith and the threefold immersion in\n\nbaptism described and explained. The unction after baptism.\n\n",
+  "replace": "",
+  "why": "p. 93: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "buried with Christ;2,",
+  "replace": "“buried with Christ;”",
+  "why": "p. 93: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR; misread words corrected. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "buried with Christ,",
+  "replace": "“buried with Christ,”",
+  "why": "p. 93: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "thou was asked",
+  "replace": "thou wast asked",
+  "why": "p. 93: the print has the slip 'was' for 'wast' ('thou wast asked' twice above; misprint corrected). Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "There-\n\nfore",
+  "replace": "Therefore",
+  "why": "p. 92: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "burial.4\n\nCHAPTER",
+  "replace": "burial.\n\nCHAPTER",
+  "why": "p. 92: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "asked,1 \"",
+  "replace": "asked, \"",
+  "why": "p. 93: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "Thou know est,",
+  "replace": "Thou knowest,",
+  "why": "p. 93: a word split in two. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "in the name of the Father, and of the Son, and of the Holy Ghost.",
+  "replace": "“in the name of the Father, and of the Son, and of the Holy Ghost.”",
+  "why": "p. 93: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "must be saved.1",
+  "replace": "“must be saved.”",
+  "why": "p. 94: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "grace of life.2",
+  "replace": "“grace of life.”",
+  "why": "p. 94: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "baptized, is bap-",
+  "replace": "baptized, is “baptized",
+  "why": "p. 94: a word broken over the passage end, made whole here; it opens an italic quotation that runs on into 0017. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "Thee.\" 3 He",
+  "replace": "Thee.\" He",
+  "why": "p. 93: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "absolved.4\n\n22.",
+  "replace": "absolved.\n\n22.",
+  "why": "p. 93: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "continues": true,
+  "why": "p. 94: 'in the death of Jesus' continues 0016's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "tized in the death of Jesus.z",
+  "replace": "in the death of Jesus.”",
+  "why": "p. 94: rest of a word broken over the passage end, now whole in the passage before; the italic quotation closed, the note call read as a letter removed. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "in the death? It",
+  "replace": "“in the death?” It",
+  "why": "p. 94: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "died unto sin,",
+  "replace": "“died unto sin,”",
+  "why": "p. 94: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "liveth unto God,*",
+  "replace": "“liveth unto God,”",
+  "why": "p. 94: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "call thee back. not set",
+  "replace": "call thee back.\n\n24. Therefore thou didst dip, thou camest to the priest. What did he say to thee? \"God the Father Almighty,\" he saith, \"who hath regenerated thee by water and the Holy Ghost, and hath forgiven thee thy sins, himself anoint thee unto eternal life.\" See whereunto thou art anointed; \"unto eternal life,\" he saith. Do not set",
+  "why": "p. 94: the first six lines of section 24, wrongly filed as a note, put back. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "\n\nThe significance of the unction upon the head, and the meaning of \" regeneration.\" The washing of the feet of the newly -baptized\n\nis defended and explained.",
+  "replace": "",
+  "why": "p. 96: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "i. Yesterday",
+  "replace": "1. Yesterday",
+  "why": "p. 96: OCR 'i.' for the section number '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "ointment upon the head.",
+  "replace": "“ointment upon the head.”",
+  "why": "p. 96: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "of a wise man are in his head,3",
+  "replace": "“of a wise man are in his head,”",
+  "why": "p. 96: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "Thou art my son, this day have I begotten thee,",
+  "replace": "“Thou art my son, this day have I begotten thee,”",
+  "why": "p. 96: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "Thou art my Son, this day have I begotten thee.1",
+  "replace": "“Thou art my Son, this day have I begotten thee.”",
+  "why": "p. 97: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "the first-\n\nborn from the dead.2",
+  "replace": "“the firstborn from the dead.”",
+  "why": "p. 97: the print sets this quotation in italics, marked with quotation marks; a word split over a line end joined; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "with-\n\nout",
+  "replace": "without",
+  "why": "p. 97: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "accord-\n\ning",
+  "replace": "according",
+  "why": "p. 97: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "shape; 1 into",
+  "replace": "shape; into",
+  "why": "p. 96: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "myron,2 that",
+  "replace": "myron, that",
+  "why": "p. 96: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "regeneration.4\n\n2.",
+  "replace": "regeneration.\n\n2.",
+  "why": "p. 96: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "Let the earth bring forth from herself fruit that springs up.",
+  "replace": "“Let the earth bring forth from herself fruit that springs up.”",
+  "why": "p. 97: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "Let the waters bring forth living creatures,",
+  "replace": "“Let the waters bring forth living creatures,”",
+  "why": "p. 97: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "This day have I begotten thee;",
+  "replace": "“This day have I begotten thee;”",
+  "why": "p. 97: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "perplexed,3 that",
+  "replace": "perplexed, that",
+  "why": "p. 97: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "born.4 And",
+  "replace": "born. And",
+  "why": "p. 97: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "Thou earnest up",
+  "replace": "Thou camest up",
+  "why": "p. 98: OCR 'earnest' for 'camest'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "He cometh to Peter; 3",
+  "replace": "“He cometh to Peter;”",
+  "why": "p. 98: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "Peter saith to him, Dost thou wash my feet?",
+  "replace": "“Peter saith to him, Dost thou wash my feet?”",
+  "why": "p. 98: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "He cometh to John,",
+  "replace": "“He cometh to John,”",
+  "why": "p. 98: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "\"1 have need to be bap-\n\ntized of thee, and contest",
+  "replace": "\"I have need to be baptized of thee, and comest",
+  "why": "p. 98: OCR '1' for 'I' and 'contest' for 'comest'; a word split over a line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "done no sin?5",
+  "replace": "“done no sin?”",
+  "why": "p. 98: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "all righteousness,6",
+  "replace": "“all righteousness,”",
+  "why": "p. 98: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "Unless I wash thy feet,",
+  "replace": "“Unless I wash thy feet,”",
+  "why": "p. 98: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "thou wilt have no part with me.8",
+  "replace": "“thou wilt have no part with me.”",
+  "why": "p. 98: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "followed? 1 Thou",
+  "replace": "followed? Thou",
+  "why": "p. 98: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "sacrament? 2 Doubtless",
+  "replace": "sacrament? Doubtless",
+  "why": "p. 98: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "\" 4 I",
+  "replace": "\" I",
+  "why": "p. 98: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "sanctification: 7 “Unless",
+  "replace": "sanctification: “Unless",
+  "why": "p. 98: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "sancti-fkation",
+  "replace": "sanctification",
+  "why": "p. 99: OCR 'fkation' for 'fication', broken over the line end. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "Unless I wash thy feet, thou wilt have no part with me.",
+  "replace": "“Unless I wash thy feet, thou wilt have no part with me.”",
+  "why": "p. 99: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "Lord, not my feet only, but also my hands and my head*",
+  "replace": "“Lord, not my feet only, but also my hands and my head.”",
+  "why": "p. 99: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "devotion and faith. therefore, van",
+  "replace": "devotion and faith.\n\n7. Because he had said “my hands and my head,” the Lord answered him, “He that hath washed needeth not to wash again, save to wash his feet only.” Why is this? Because in baptism all guilt is washed away. Guilt, therefore, van",
+  "why": "p. 99: the first four lines of section 7, wrongly filed as a note, put back (its italic Scripture in quotation marks). Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "\n\nThe \" spiritual seal\" and the sevenfold gifts of the Spirit. The",
+  "replace": "",
+  "why": "p. 100: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "re-\n\ninforcement",
+  "replace": "reinforcement",
+  "why": "p. 100: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "numbers.1 There",
+  "replace": "numbers. There",
+  "why": "p. 99: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "sanctification.2 Accordingly,",
+  "replace": "sanctification. Accordingly,",
+  "why": "p. 99: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "usage.3 In",
+  "replace": "usage. In",
+  "why": "p. 99: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "effect of baptism illustrated from the healing of the blind man\n\nin John ix. Those who deny the need of baptism are refuted.\n\n",
+  "replace": "",
+  "why": "p. 100: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "the spirit of wisdom and understanding, the spirit of counsel and strength, the spirit of knowledge and godliness, the spirit of",
+  "replace": "“the spirit of wisdom and understanding, the spirit of counsel and strength, the spirit of knowledge and godliness, the spirit of”",
+  "why": "p. 100: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "sealed; x for",
+  "replace": "sealed; for",
+  "why": "p. 101: raised note call read as a letter, removed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "The wisdom of",
+  "replace": "“The wisdom of”",
+  "why": "p. 101: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "God of hosts; 3",
+  "replace": "“God of hosts;”",
+  "why": "p. 101: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "seal,1 which",
+  "replace": "seal, which",
+  "why": "p. 100: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "\" 2 to",
+  "replace": "\" to",
+  "why": "p. 100: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "fear,3 as",
+  "replace": "fear, as",
+  "why": "p. 100: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "principal.4 For",
+  "replace": "principal. For",
+  "why": "p. 100: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "manifold.2 And,",
+  "replace": "manifold. And,",
+  "why": "p. 101: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "ii. After this",
+  "replace": "11. After this",
+  "why": "p. 101: OCR 'ii.' for the section number '11.'. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "clay, and anointed his eyes, and said unto him,",
+  "replace": "“clay, and anointed his eyes, and said unto him,”",
+  "why": "p. 102: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "to Siloam\" And rising",
+  "replace": "to Siloam.\" And rising",
+  "why": "p. 102: the full stop after 'Siloam' lost. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "And rising he went, and washed, and came seeing.1",
+  "replace": "“And rising he went, and washed, and came seeing.”",
+  "why": "p. 102: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "thou gaves't thy",
+  "replace": "thou gavest thy",
+  "why": "p. 102: a speck read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "took clay, and anointed thine",
+  "replace": "took “clay, and anointed” thine",
+  "why": "p. 102: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "de-\n\nclared",
+  "replace": "declared",
+  "why": "p. 101: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "kins-\n\nman,7",
+  "replace": "kinsman,7",
+  "why": "p. 101: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "altar,4 whither",
+  "replace": "altar, whither",
+  "why": "p. 101: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "Gospel; 5 if,",
+  "replace": "Gospel; if,",
+  "why": "p. 101: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "mystery 6 in",
+  "replace": "mystery in",
+  "why": "p. 101: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "kinsman,7 uttered",
+  "replace": "kinsman, uttered",
+  "why": "p. 101: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "name,2 he",
+  "replace": "name, he",
+  "why": "p. 102: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "sin,3 yet",
+  "replace": "sin, yet",
+  "why": "p. 102: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "Winch is, it",
+  "replace": "“Which is,” it",
+  "why": "p. 103: OCR 'Winch' for 'Which'; the italic words marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "by inter-\n\npretation, Sent.",
+  "replace": "“by interpretation, Sent.”",
+  "why": "p. 103: the print sets this quotation in italics, marked with quotation marks; a word split over a line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "thou earnest",
+  "replace": "thou camest",
+  "why": "p. 103: OCR 'earnest' for 'camest'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "\n\nThe symbolism of the Tabernacle applied to Christian baptism.",
+  "replace": "",
+  "why": "p. 104: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "some 4 —",
+  "replace": "some —",
+  "why": "p. 102: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "washed,1 that",
+  "replace": "washed, that",
+  "why": "p. 103: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "fount 2 wherein",
+  "replace": "fount wherein",
+  "why": "p. 103: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "proclaimed; 3 go",
+  "replace": "proclaimed; go",
+  "why": "p. 103: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "i. Under the",
+  "replace": "1. Under the",
+  "why": "p. 104: OCR 'i.' for the section number '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "Apostle Paul x clearly",
+  "replace": "Apostle Paul clearly",
+  "why": "p. 104: raised note call read as a letter, removed. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "covenant the priests used",
+  "replace": "covenant “the priests” used",
+  "why": "p. 104: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "into the first tabernacle;",
+  "replace": "“into the first tabernacle;”",
+  "why": "p. 104: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "into the second",
+  "replace": "“into the second”",
+  "why": "p. 104: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "tabernacle the high priest entered",
+  "replace": "tabernacle “the high priest” entered",
+  "why": "p. 104: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "once in the year.",
+  "replace": "“once in the year.”",
+  "why": "p. 104: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "the second tabernacle the manna;",
+  "replace": "“the second tabernacle the manna;”",
+  "why": "p. 104: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "the rod of Aaron which",
+  "replace": "“the rod of Aaron which”",
+  "why": "p. 104: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "the second tabernacle,",
+  "replace": "“the second tabernacle,”",
+  "why": "p. 104: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "which the high priest was",
+  "replace": "which “the high priest” was",
+  "why": "p. 104: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "once in the year,",
+  "replace": "“once in the year,”",
+  "why": "p. 104: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "the rod of Aaron blossomed;",
+  "replace": "“the rod of Aaron blossomed;”",
+  "why": "p. 104: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "planted by the rivers of water.1",
+  "replace": "“planted by the rivers of water.”",
+  "why": "p. 105: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "But ye are a chosen generation, a royal priesthood, a holy nation,2",
+  "replace": "“But ye are a chosen generation, a royal priesthood, a holy nation,”",
+  "why": "p. 105: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "In the second tabernacle is",
+  "replace": "In “the second tabernacle” is",
+  "why": "p. 105: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "a sweet savour of Christ; 3",
+  "replace": "“a sweet savour of Christ;”",
+  "why": "p. 105: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "\n\nThe grace of innocence and \"renewal of youth\" resulting from\n\nbaptism.",
+  "replace": "",
+  "why": "p. 105: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "priest-\n\nhood,",
+  "replace": "priesthood,",
+  "why": "p. 105: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "censer.2\n\n2.",
+  "replace": "censer.\n\n2.",
+  "why": "p. 104: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "baptistery,3 where",
+  "replace": "baptistery, where",
+  "why": "p. 104: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "sins,4 any",
+  "replace": "sins, any",
+  "why": "p. 105: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "Who is this that cometh up from the wilderness made white? 5",
+  "replace": "“Who is this that cometh up from the wilderness made white?”",
+  "why": "p. 105: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "which even angels long to see;1",
+  "replace": "“which even angels long to see;”",
+  "why": "p. 105: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "What eye hath not seen, nor ear heard, the things which God hath -prepared for them that love him.2",
+  "replace": "“What eye hath not seen, nor ear heard, the things which God hath prepared for them that love him.”",
+  "why": "p. 106: the print sets this quotation in italics, marked with quotation marks; misread words corrected; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "Thou shalt sprinkle me with hyssop, and I shall be clean; thou shalt wash me, and I shall be made whiter than snow.3",
+  "replace": "“Thou shalt sprinkle me with hyssop, and I shall be clean; thou shalt wash me, and I shall be made whiter than snow.”",
+  "why": "p. 106: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "Thou earnest thus",
+  "replace": "Thou camest thus",
+  "why": "p. 106: OCR 'earnest' for 'camest'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "Thou earnest with",
+  "replace": "Thou camest with",
+  "why": "p. 106: OCR 'earnest' for 'camest'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "And I will go unto the altar of my God, unto God who tnaketk glad my youth*",
+  "replace": "“And I will go unto the altar of my God, unto God who maketh glad my youth.”",
+  "why": "p. 106: the print sets this quotation in italics, marked with quotation marks; misread words corrected. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "Thy youth shall be renewed as the eagle's.5",
+  "replace": "“Thy youth shall be renewed as the eagle's.”",
+  "why": "p. 106: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "where the body is, there also are the eagles. 6",
+  "replace": "“where the body is, there also are the eagles.”",
+  "why": "p. 106: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "\n\nComparison of the Jewish and Christian sacraments. Melchizedek",
+  "replace": "",
+  "why": "p. 107: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "body,7 and",
+  "replace": "body, and",
+  "why": "p. 106: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "a type of Christ.\n\n",
+  "replace": "",
+  "why": "p. 107: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "Thou earnest to",
+  "replace": "Thou camest to",
+  "why": "p. 107: OCR 'earnest' for 'camest'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "creatures; x yet",
+  "replace": "creatures; yet",
+  "why": "p. 107: raised note call read as a letter, removed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "he rained down manna upon them 2",
+  "replace": "‘he rained down manna upon them’",
+  "why": "p. 107: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "mised more?\" was",
+  "replace": "mised more?\"\n\n10. Hear what things I say, namely, that the mysteries of the Christians are older than those of the Jews, and the sacraments of the Christians are more divine than those of the Jews. How? Hear. When did the Jews begin? At the earliest, with Judah, the great-grandson of Abraham; or, if thou preferrest to take this view, with the Law, that is, when the Jews were deemed worthy to receive the Law. Therefore, they were called Jews from the great-grandson of Abraham, or since the time of holy Moses. And if God “rained down manna” from heaven then upon the murmuring Jews, still there was",
+  "why": "p. 107: the first eleven lines of section 10, wrongly filed as a note, put back (its italic Scripture in quotation marks). Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "the men born in his house, three hundred and eighteen, and",
+  "replace": "“the men born in his house, three hundred and eighteen, and”",
+  "why": "p. 108: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "Melchizedek the ■priest",
+  "replace": "“Melchizedek the priest”",
+  "why": "p. 108: the print sets this quotation in italics, marked with quotation marks; misread words corrected. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "bread and wine}",
+  "replace": "“bread and wine.”",
+  "why": "p. 108: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "bread and wine?",
+  "replace": "“bread and wine?”",
+  "why": "p. 108: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "King of righteousness, King of peace.2",
+  "replace": "“King of righteousness, King of peace.”",
+  "why": "p. 108: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "the King of righteousness? Can",
+  "replace": "the “King of righteousness?” Can",
+  "why": "p. 108: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "be King of righteousness? Who",
+  "replace": "be “King of righteousness?” Who",
+  "why": "p. 108: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "the King of righteousness, but",
+  "replace": "the “King of righteousness,” but",
+  "why": "p. 108: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "the Peace of God, the Wisdom [of God 1 3",
+  "replace": "“the Peace of God, the Wisdom of God?”",
+  "why": "p. 108: the closing question mark read as '1', a speck read as a bracket; the italic words marked with quotation marks, note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "My peace I give unto you, my peace I leave with you.4\"",
+  "replace": "“My peace I give unto you, my peace I leave with you.”",
+  "why": "p. 108: the print sets this quotation in italics, marked with quotation marks; note call and a stray mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "ii. Therefore",
+  "replace": "11. Therefore",
+  "why": "p. 108: OCR 'ii.' for the section number '11.'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "offered bread and wine. Who",
+  "replace": "offered “bread and wine.” Who",
+  "why": "p. 108: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "Without father,",
+  "replace": "“Without father,”",
+  "why": "p. 108: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "without mother, without order of generation, having neither begin-\n\nning of days nor end of life;",
+  "replace": "“without mother, without order of generation, having neither beginning of days nor end of life;”",
+  "why": "p. 108: the print sets this quotation in italics, marked with quotation marks; a word split over a line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "without father,",
+  "replace": "“without father,”",
+  "why": "p. 108: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "without mother.",
+  "replace": "“without mother.”",
+  "why": "p. 108: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "The Son of God.",
+  "replace": "“The Son of God.”",
+  "why": "p. 108: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "born without mother in",
+  "replace": "born “without mother” in",
+  "why": "p. 108: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "heavenly genera-",
+  "replace": "heavenly generation,",
+  "why": "p. 108: a word broken over the passage end, made whole here. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "sacra-\n\nments",
+  "replace": "sacraments",
+  "why": "p. 107: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "pro-\n\nmised",
+  "replace": "promised",
+  "why": "p. 107: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "indi-\n\ncated",
+  "replace": "indicated",
+  "why": "p. 108: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "Hebrews.5 He",
+  "replace": "Hebrews. He",
+  "why": "p. 108: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "continues": true,
+  "why": "p. 108: 'because he was born of God' continues 0027's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "tion, because",
+  "replace": "because",
+  "why": "p. 108: rest of a word broken over the passage end, now whole in the passage before. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "without father,",
+  "replace": "“without father,”",
+  "why": "p. 109: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "like to the Son of God.2",
+  "replace": "“like to the Son of God.”",
+  "why": "p. 109: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "Thou art a priest for ever after the order of Melchizedek?",
+  "replace": "“Thou art a priest for ever after the order of Melchizedek.”",
+  "why": "p. 109: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "The bread and wine of the Eucharist become Christ's body and blood in virtue of the words of consecration, which are Christ's own words. Illustrations from the Virgin birth and miracles\n\nof O. T.\n\n",
+  "replace": "",
+  "why": "p. 109: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "rained down manna",
+  "replace": "“rained down manna”",
+  "why": "p. 109: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "consecra-\n\ntion",
+  "replace": "consecration",
+  "why": "p. 110: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "Mary,1 brought",
+  "replace": "Mary, brought",
+  "why": "p. 109: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "is4 of",
+  "replace": "is of",
+  "why": "p. 109: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "rest; 1 when",
+  "replace": "rest; when",
+  "why": "p. 110: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "sacrament.2",
+  "replace": "sacrament.",
+  "why": "p. 110: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "He spake, and they were made: he com-\n\nmanded, and they were created}",
+  "replace": "“He spake, and they were made: he commanded, and they were created.”",
+  "why": "p. 111: the print sets this quotation in italics, marked with quotation marks; a word split over a line end joined; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "created.”\n\n1 6. Therefore,",
+  "replace": "created.”\n\n16. Therefore,",
+  "why": "p. 111: the section number split. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "Christ. He spake, and it",
+  "replace": "Christ. “He spake, and” it",
+  "why": "p. 111: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "made: he commanded, and it",
+  "replace": "made: “he commanded, and” it",
+  "why": "p. 111: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "thou wrast an",
+  "replace": "thou wast an",
+  "why": "p. 111: OCR 'wrast' for 'wast'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "creature? Everyone, it",
+  "replace": "creature? “Everyone,” it",
+  "why": "p. 111: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "in Christ is a new creature.2",
+  "replace": "“in Christ is a new creature.”",
+  "why": "p. 111: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "\n\nOne MS. omits the words altogether. The Roman edition reads tit quae erant in aliud commatentur (\" that the things which were should be changed into something else\"), and the same reading was known to Lanfranc. The variations in reading reflect the controversial use made of the passage. On the other hand, the translation given in the text, which is supported by Cardinal Perronne, appears to be justified on two grounds: —",
+  "replace": "",
+  "why": "p. 111: foot-notes run into the text, removed. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "consecra-\n\ntion,",
+  "replace": "consecration,",
+  "why": "p. 111: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "ordi-\n\nnances",
+  "replace": "ordinances",
+  "why": "p. 111: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "genera-\n\ntion.",
+  "replace": "generation.",
+  "why": "p. 111: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "else?3 The",
+  "replace": "else? The",
+  "why": "p. 110: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "continues": true,
+  "why": "p. 112: 'because the Lord willed it' continues 0029's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "(1) The author has in mind the parallel passage in Ambrose, de My st. ix. 52. \"The word of Christ could make out of nothing that which was not; cannot it then change the things which are into that which they were not? For to give new natures to things is quite as wonderful as to change their natures\" (see notes).\n\n(2) In the present passage the author is arguing that creation out of nothing is an even greater miracle than the conversion of existing things into something else. The greater implies the less. If the word of Christ can effect the one, it can effect the other. The words ut sint are not intended to lay stress on the continued exist-\n\nence of bread and wine as bread and wine, but emphasize the fact that the change effected in them does not involve destruction or a new act of creation. That is probably all that is in the author's mind.\n\n1 Ps. xxxiii. (xxxii. Vulg.), 9. Cf. de Myst. ix. 52.\n\n2 2 Cor. v. 17 (freely quoted). ",
+  "replace": "",
+  "why": "p. 111: foot-notes run into the text, removed. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "the mediator between God and men, the man Christ Jesus.2",
+  "replace": "“the mediator between God and men, the man Christ Jesus.”",
+  "why": "p. 112: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "mys-\n\ntery,1",
+  "replace": "mystery,1",
+  "why": "p. 112: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "mystery,1 Christ",
+  "replace": "mystery, Christ",
+  "why": "p. 112: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "1 8. Hear",
+  "replace": "18. Hear",
+  "why": "p. 112: the section number split. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "Moses cast wood into",
+  "replace": "Moses “cast wood” into",
+  "why": "p. 112: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "The axe head had fallen into the waters;",
+  "replace": "“The axe head had fallen into the waters;”",
+  "why": "p. 112: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "Elisha cast wood; straight-\n\nway",
+  "replace": "Elisha “cast wood;” straight-\n\nway",
+  "why": "p. 112: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "straight-\n\nway the iron rose,",
+  "replace": "straight-\n\nway “the iron” rose,",
+  "why": "p. 112: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "the likeness of the death,2",
+  "replace": "“the likeness of the death,”",
+  "why": "p. 113: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "\n\nThe words with which the priest consecrates the sacrament are\n\nquoted, and the sacrament is shown to be a greater gift than\n\nthat of the manna.",
+  "replace": "",
+  "why": "p. 113: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "straight-\n\nway",
+  "replace": "straightway",
+  "why": "p. 112: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "example.3 The",
+  "replace": "example. The",
+  "why": "p. 112: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "another.4 The",
+  "replace": "another. The",
+  "why": "p. 112: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "example.5 “The",
+  "replace": "example. “The",
+  "why": "p. 112: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "Christ,6 and",
+  "replace": "Christ, and",
+  "why": "p. 112: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "appearance1 of",
+  "replace": "appearance of",
+  "why": "p. 113: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "2 1. Wilt",
+  "replace": "21. Wilt",
+  "why": "p. 113: the section number split. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "suffered took bread in",
+  "replace": "suffered ‘took bread’ in",
+  "why": "p. 113: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "and looked up to heaven to",
+  "replace": "and ‘looked up to heaven’ to",
+  "why": "p. 113: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "giving thanks, he blessed, brake, and",
+  "replace": "‘giving thanks, he blessed, brake, and’",
+  "why": "p. 113: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "to his disciples, saying, Take, and eat",
+  "replace": "‘to his disciples, saying, Take, and eat’",
+  "why": "p. 113: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "this is my body, which shall be broken for many.",
+  "replace": "‘this is my body, which shall be broken for many.’",
+  "why": "p. 113: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "after supper,",
+  "replace": "‘after supper,’",
+  "why": "p. 113: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "took the cup, looked up to heaven",
+  "replace": "‘took the cup, looked up to heaven’",
+  "why": "p. 113: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "and giving thanks, blessed",
+  "replace": "and ‘giving thanks,’ blessed",
+  "why": "p. 114: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "saying, Take, and drink ye all of this; for this is my blood\" Ob",
+  "replace": "‘saying, Take, and drink ye all of this; for this is my blood.’\" Ob",
+  "why": "p. 114: the full stop after 'blood' lost; the italic words marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "Christ; Take, and drink ye all of this; for this is my blood. And",
+  "replace": "Christ; “Take, and drink ye all of this; for this is my blood.” And",
+  "why": "p. 114: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "Who the day before he suffered,",
+  "replace": "“Who the day before he suffered,”",
+  "why": "p. 114: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "in his holy hands took bread.",
+  "replace": "“in his holy hands took bread.”",
+  "why": "p. 114: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "Take and eat ye all of this; for this is my body.",
+  "replace": "“Take and eat ye all of this; for this is my body.”",
+  "why": "p. 114: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "made to be x the blood",
+  "replace": "made to be the blood",
+  "why": "p. 114: raised note call read as a letter, removed. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "ever-\n\nlasting",
+  "replace": "everlasting",
+  "why": "p. 113: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "suf-\n\nfered,",
+  "replace": "suffered,",
+  "why": "p. 113: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "speaks.3 \"",
+  "replace": "speaks. \"",
+  "why": "p. 113: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "who4 the",
+  "replace": "who the",
+  "why": "p. 113: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "ate manna died.",
+  "replace": "“ate manna died.”",
+  "why": "p. 114: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "shall never die.2",
+  "replace": "“shall never die.”",
+  "why": "p. 114: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "receivest] 3 it",
+  "replace": "receivest] it",
+  "why": "p. 114: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "let the heart that4s, T hold fast",
+  "replace": "let the heart hold fast",
+  "why": "p. 115: stray letters (a second reading of 'that is, True') run into the text, removed. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "The sacrament a memorial of Christ's death and a proclamation oj\n\nthe forgiveness of sins.\n\n",
+  "replace": "",
+  "why": "p. 115: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "As often as ye do this, so often will ye make a memorial of me until I come again.2",
+  "replace": "“As often as ye do this, so often will ye make a memorial of me until I come again.”",
+  "why": "p. 115: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "says: 3 Therefore having",
+  "replace": "says: \"Therefore having",
+  "why": "p. 115: the print has lost the opening quotation mark of the prayer, which it closes after 'offered to thee' (misprint corrected); note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "we show remis-",
+  "replace": "we show remission",
+  "why": "p. 116: a word broken over the passage end, made whole here. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "distin-\n\nguish.",
+  "replace": "distinguish.",
+  "why": "p. 114: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "super-\n\nfluous",
+  "replace": "superfluous",
+  "why": "p. 114: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "sacra-\n\nment,",
+  "replace": "sacrament,",
+  "why": "p. 115: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "remem-\n\nbrance",
+  "replace": "remembrance",
+  "why": "p. 115: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "True.1 What",
+  "replace": "True. What",
+  "why": "p. 115: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "offering,4 unbloody",
+  "replace": "offering, unbloody",
+  "why": "p. 115: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "offering,1 this",
+  "replace": "offering, this",
+  "why": "p. 116: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "angels,2 as",
+  "replace": "angels, as",
+  "why": "p. 116: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "continues": true,
+  "why": "p. 116: 'of sins. If, as often' continues 0033's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "sion of sins. If",
+  "replace": "of sins. If",
+  "why": "p. 116: rest of a word broken over the passage end, now whole in the passage before. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "The writer returns to the story of Melchizedek, and gives two reasons\n\nwhy water is mixed with wine in the chalice.\n\n",
+  "replace": "",
+  "why": "p. 117: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "I\n\ni. Yesterday",
+  "replace": "I\n\n1. Yesterday",
+  "why": "p. 117: OCR 'i.' for the section number '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "having neither beginning nor end of days.",
+  "replace": "“having neither beginning nor end of days.”",
+  "why": "p. 117: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "neither beginning nor end of days.2",
+  "replace": "“neither beginning nor end of days.”",
+  "why": "p. 117: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "is the first and last.3",
+  "replace": "“is the first and last.”",
+  "why": "p. 117: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Sunday 3 we",
+  "replace": "Sunday we",
+  "why": "p. 116: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Melchizedek 1 it",
+  "replace": "Melchizedek it",
+  "why": "p. 117: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "mixture of water? Hear",
+  "replace": "mixture of water?\" Hear",
+  "why": "p. 118: the print has lost the closing quotation mark (misprint corrected). Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "But they drank of that spiritual Rock that followed them; and that Rock was Christ.2",
+  "replace": "“But they drank of that spiritual Rock that followed them; and that Rock was Christ.”",
+  "why": "p. 118: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "springs up into eternal life,z",
+  "replace": "“springs up into eternal life,”",
+  "why": "p. 118: the print sets this quotation in italics, marked with quotation marks; misread words corrected. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "\n\nThe blessings of the sacrament illustrated from Canticles.",
+  "replace": "",
+  "why": "p. 119: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "Water.4 But",
+  "replace": "Water. But",
+  "why": "p. 117: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "water,1 as",
+  "replace": "water, as",
+  "why": "p. 118: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "blood.4 Why",
+  "replace": "blood. Why",
+  "why": "p. 118: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "Let her kiss me with the kisses of her mouth.1",
+  "replace": "“Let her kiss me with the kisses of her mouth.”",
+  "why": "p. 119: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "Let her kiss me.",
+  "replace": "“Let her kiss me.”",
+  "why": "p. 119: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "banquet. Let her kiss me with the kisses of her mouth.\n\n7.",
+  "replace": "banquet. “Let her kiss me with the kisses of her mouth.”\n\n7.",
+  "why": "p. 119: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "Let him kiss me with the kisses of his mouth,",
+  "replace": "“Let him kiss me with the kisses of his mouth,”",
+  "why": "p. 119: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "Because thy breasts are better than wine?",
+  "replace": "“Because thy breasts are better than wine.”",
+  "why": "p. 119: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "Thy name is an ointment poured forth, therefore do the virgins love thee.1",
+  "replace": "“Thy name is an ointment poured forth, therefore do the virgins love thee.”",
+  "why": "p. 120: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "Draw us; we will run after the fragrance of thy ointments.2",
+  "replace": "“Draw us; we will run after the fragrance of thy ointments.”",
+  "why": "p. 120: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "When I am lifted up,",
+  "replace": "“When I am lifted up,”",
+  "why": "p. 120: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "I will draw all unto me.z",
+  "replace": "“I will draw all unto me.”",
+  "why": "p. 120: the print sets this quotation in italics, marked with quotation marks; misread words corrected. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "Christ?),2 has",
+  "replace": "Christ?), has",
+  "why": "p. 119: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "The king hath brought me into his chamber*",
+  "replace": "“The king hath brought me into his chamber.”",
+  "why": "p. 120: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "Farther illustrations of the blessings of Connnunionfrom Psalm xxiii.\n\nand from Canticles.\n\n",
+  "replace": "",
+  "why": "p. 120: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "thou has received",
+  "replace": "thou hast received",
+  "why": "p. 120: the print has the slip 'has' for 'hast' (misprint corrected). Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "lacked nothing*",
+  "replace": "“lacked nothing.”",
+  "why": "p. 120: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "The Lord is my shepherd; and I shall not want. In a green pasture, there hath he made me to lie down. He hath tended me by the water of comfort, he convert eth my soul. He hath led me in the paths of righteousness for his name's sake. Yea, though I walk through the valley of the shadow of death, I will fear no evil, for thou art with me. Thy rod and thy staff, they have comforted me.2",
+  "replace": "“The Lord is my shepherd; and I shall not want. In a green pasture, there hath he made me to lie down. He hath tended me by the water of comfort, he converteth my soul. He hath led me in the paths of righteousness for his name's sake. Yea, though I walk through the valley of the shadow of death, I will fear no evil, for thou art with me. Thy rod and thy staff, they have comforted me.”",
+  "why": "p. 121: the print sets this quotation in italics, marked with quotation marks; misread words corrected; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "Thou hast prepared a table before me against them that trouble me. Thou hast anointed my head with oil, and my inebriating cup how glorious it is.3",
+  "replace": "“Thou hast prepared a table before me against them that trouble me. Thou hast anointed my head with oil, and my inebriating cup how glorious it is.”",
+  "why": "p. 121: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "rejoices in the re-",
+  "replace": "rejoices in the redemption",
+  "why": "p. 121: a word broken over the passage end, made whole here. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "pas-\n\nsion",
+  "replace": "passion",
+  "why": "p. 121: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "storehouse5 and",
+  "replace": "storehouse and",
+  "why": "p. 120: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "hunger.7\n\n13.",
+  "replace": "hunger.\n\n13.",
+  "why": "p. 120: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "Psalm 1 and",
+  "replace": "Psalm and",
+  "why": "p. 121: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "continues": true,
+  "why": "p. 121: 'of many and is glad' continues 0037's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "demption of many",
+  "replace": "of many",
+  "why": "p. 121: rest of a word broken over the passage end, now whole in the passage before. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "Let my brother come down into his garden and take the fruit of his fruit-trees.5",
+  "replace": "“Let my brother come down into his garden and take the fruit of his fruit-trees.”",
+  "why": "p. 121: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": " he says,1 into my garden; I have gathered the vintage of myrrh with my ointments. 1 have eaten my bread with my honey and I have drunk my wine with my milk. Eat, he says, my brethren, and be drunk.",
+  "replace": "\n\n15. The Lord Jesus willingly accepts and with heavenly condescension answers to his church. “I am come down,” he says, “into my garden; I have gathered the vintage of myrrh with my ointments. I have eaten my bread with my honey and I have drunk my wine with my milk. Eat,” he says, “my brethren, and be drunk.”",
+  "why": "p. 122: the first two lines of section 15, wrongly filed as a note, put back; OCR '1' for 'I'; the italic words marked with quotation marks, note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "drunk.”\n\n1 6. I have gathered",
+  "replace": "drunk.”\n\n16. I have gathered",
+  "why": "p. 122: the section number split. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "I have gathered the vintage of myrrh with my oint-\n\nments.",
+  "replace": "“I have gathered the vintage of myrrh with my ointments.”",
+  "why": "p. 122: the print sets this quotation in italics, marked with quotation marks; a word split over a line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "Thou hast brought,",
+  "replace": "“Thou hast brought,”",
+  "why": "p. 122: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "a vine out of Egypt,2,",
+  "replace": "“a vine out of Egypt,”",
+  "why": "p. 122: the print sets this quotation in italics, marked with quotation marks; misread words corrected. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "I have gathered the vintage of myrrh with my unguents,",
+  "replace": "“I have gathered the vintage of myrrh with my unguents,”",
+  "why": "p. 122: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "/ have eaten my bread with my honey.",
+  "replace": "“I have eaten my bread with my honey.”",
+  "why": "p. 122: OCR '/' for 'I'; italic quotation marked. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "sweetness? I have drunk my wine with my milk. Dost",
+  "replace": "sweetness? “I have drunk my wine with my milk.” Dost",
+  "why": "p. 122: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "Be not drunk with wine, but be filled with the Holy Spirit.3",
+  "replace": "“Be not drunk with wine, but be filled with the Holy Spirit.”",
+  "why": "p. 122: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "side.4 Thou",
+  "replace": "side. Thou",
+  "why": "p. 121: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "Exposition of the Lord's Prayer. The holy",
+  "replace": "18. Now, what remains save prayer? And think not that it is a matter of little worth, to know how to pray. The holy",
+  "why": "p. 123: the editor's summary removed, and the first two lines of section 18, wrongly filed as a note, put back. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "Lord teach us to pray, as John taught his disciples.1",
+  "replace": "“Lord teach us to pray, as John taught his disciples.”",
+  "why": "p. 123: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "Our Father, which art in heaven, hallowed be thy name; thy kingdom come; thy will be done, as in heaven, so on earth. Give us this day our daily2, bread. And forgive us our debts, as we also forgive our debtors. And let us not be led into temptation? but deliver us from evil.",
+  "replace": "“Our Father, which art in heaven, hallowed be thy name; thy kingdom come; thy will be done, as in heaven, so on earth. Give us this day our daily bread. And forgive us our debts, as we also forgive our debtors. And let us not be led into temptation, but deliver us from evil.”",
+  "why": "p. 123: the print sets this quotation in italics, marked with quotation marks; misread words corrected. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "For by gracz are ye saved,41",
+  "replace": "“For by grace are ye saved,”",
+  "why": "p. 123: the print sets this quotation in italics, marked with quotation marks; misread words corrected. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "say Our Father. A",
+  "replace": "say “Our Father.” A",
+  "why": "p. 123: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "grace, Our Father, that",
+  "replace": "grace, “Our Father,” that",
+  "why": "p. 123: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "boldness5 that,",
+  "replace": "boldness that,",
+  "why": "p. 123: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "Church.1",
+  "replace": "Church.",
+  "why": "p. 124: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "Our Father, which art in heaven.",
+  "replace": "“Our Father, which art in heaven.”",
+  "why": "p. 124: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "is in heaven? Hear",
+  "replace": "is “in heaven?” Hear",
+  "why": "p. 124: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "The Lord is high above all heavens.",
+  "replace": "“The Lord is high above all heavens.”",
+  "why": "p. 124: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "the Lord is above the heaven of heavens,2",
+  "replace": "“the Lord is above the heaven of heavens,”",
+  "why": "p. 124: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "The heavens declare the glory of God*",
+  "replace": "“The heavens declare the glory of God.”",
+  "why": "p. 124: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "Our Father, which art in heaven, hallowed be thy name.",
+  "replace": "“Our Father, which art in heaven, hallowed be thy name.”",
+  "why": "p. 124: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "Ye shall be holy, for I am holy,5",
+  "replace": "“Ye shall be holy, for I am holy,”",
+  "why": "p. 124: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "Our Father, which art in heaven, hallowed be thy name, thy kingdom come.",
+  "replace": "“Our Father, which art in heaven, hallowed be thy name, thy kingdom come.”",
+  "why": "p. 124: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "To this end was I born*",
+  "replace": "“To this end was I born,”",
+  "why": "p. 124: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "Thy kingdom come,",
+  "replace": "“Thy kingdom come,”",
+  "why": "p. 124: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "The kingdom of God is within you?",
+  "replace": "“The kingdom of God is within you.”",
+  "why": "p. 124: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "too,3 but",
+  "replace": "too, but",
+  "why": "p. 124: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "^.23. Thy kingdom",
+  "replace": "23. Thy kingdom",
+  "why": "p. 125: specks read as marks. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "Thy kingdom come; thy will be done, as in heaven, so On earth. Give us this day our daily bread. By the blood of Christ all things are set at peace, whether in heaven or on earth.1",
+  "replace": "“Thy kingdom come; thy will be done, as in heaven, so on earth. Give us this day our daily bread. By the blood of Christ all things are set at peace, whether in heaven or on earth.”",
+  "why": "p. 125: the print sets this quotation in italics, marked with quotation marks; misread words corrected; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "Thy will be done,",
+  "replace": "“Thy will be done,”",
+  "why": "p. 125: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "in heaven. - 24. Give",
+  "replace": "in heaven.\n\n24. Give",
+  "why": "p. 125: section 24 opens a paragraph; a speck read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "heaven.\n\n24. Give us this day our daily bread. I",
+  "replace": "heaven.\n\n24. “Give us this day our daily bread.” I",
+  "why": "p. 125: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "say: Our bread? He",
+  "replace": "say: “Our bread?” He",
+  "why": "p. 125: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "it eVtovVioy,4 that",
+  "replace": "it ἐπιούσιον, that",
+  "why": "p. 125: Greek garbled by the OCR; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "supersub-stantial",
+  "replace": "supersubstantial",
+  "why": "p. 125: a word split over a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "bread of eternal life,5",
+  "replace": "“bread of eternal life,”",
+  "why": "p. 125: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "called l-rnova-Lov.",
+  "replace": "called ἐπιούσιον.",
+  "why": "p. 125: Greek garbled by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "rrjv Ittlovo-olv rj/jiipav",
+  "replace": "τὴν ἐπιοῦσαν ἡμέραν",
+  "why": "p. 125: Greek garbled by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "sub-\n\nstance",
+  "replace": "substance",
+  "why": "p. 125: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "place,2 where",
+  "replace": "place, where",
+  "why": "p. 125: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "Sacraments.3 I",
+  "replace": "Sacraments. I",
+  "why": "p. 125: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "expression,1 the",
+  "replace": "expression, the",
+  "why": "p. 126: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "Give us this day our daily bread.",
+  "replace": "“Give us this day our daily bread.”",
+  "why": "p. 126: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "Thou art my Son, this day have I begotten thee.1",
+  "replace": "“Thou art my Son, this day have I begotten thee.”",
+  "why": "p. 127: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "Yesterday and to-day he himself is,2",
+  "replace": "“Yesterday and to-day he himself is,”",
+  "why": "p. 127: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "The night is far spent, the day is at hand?",
+  "replace": "“The night is far spent, the day is at hand.”",
+  "why": "p. 127: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "Forgive us our debts, as we also forgive our debtors.",
+  "replace": "“Forgive us our debts, as we also forgive our debtors.”",
+  "why": "p. 127: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "but sin? There-",
+  "replace": "but sin? Therefore",
+  "why": "p. 127: a word broken over the passage end, made whole here. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "There-\n\nfore",
+  "replace": "Therefore",
+  "why": "p. 127: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "year,2 as",
+  "replace": "year, as",
+  "why": "p. 126: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "word.3 Therefore",
+  "replace": "word. Therefore",
+  "why": "p. 126: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "signified,4 and",
+  "replace": "signified, and",
+  "why": "p. 126: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "continues": true,
+  "why": "p. 127: 'if thou hadst not borrowed' continues 0042's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "fore if thou",
+  "replace": "if thou",
+  "why": "p. 127: rest of a word broken over the passage end, now whole in the passage before. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "And forgive us our debts, as we also forgive our debtors.",
+  "replace": "“And forgive us our debts, as we also forgive our debtors.”",
+  "why": "p. 127: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "And let us not be led into temptation, but deliver us from evil.",
+  "replace": "“And let us not be led into temptation, but deliver us from evil.”",
+  "why": "p. 127: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "says: And let us not be led into temptation which",
+  "replace": "says: “And let us not be led into temptation” which",
+  "why": "p. 127: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "delivered from evil, that",
+  "replace": "delivered “from evil,” that",
+  "why": "p. 128: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "God is for us, who is against us?1",
+  "replace": "“God is for us, who is against us?”",
+  "why": "p. 128: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "there-\n\nfore,",
+  "replace": "therefore,",
+  "why": "p. 128: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "God.4 Thou",
+  "replace": "God. Thou",
+  "why": "p. 127: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "Adam,5 thou",
+  "replace": "Adam, thou",
+  "why": "p. 127: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "out6 with",
+  "replace": "out with",
+  "why": "p. 127: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "suing 7 that",
+  "replace": "suing that",
+  "why": "p. 127: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "endure.8 He",
+  "replace": "endure. He",
+  "why": "p. 127: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "we cannot endure \") here are explanatory, and not a part of the Lord's Prayer, as the author quotes the full text of that prayer wiihout them in v. 4. 18. But the words are found in some texts of the Lord's Prayer, and are quoted by Jerome, Hilary, and Ps. Aug., Serm. lxxxiv. For the reading \"let us not be led\" {ne patiaris induct nos) see note on v. 4. 18.\n\n1 Rom. viii. 31.\n\n",
+  "replace": "",
+  "why": "p. 128: foot-notes run into the text, removed. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "The reality of the gift of Christ's flesh and blood in the sacrament is\n\nshown and illustrated from John vi.\n\n",
+  "replace": "",
+  "why": "p. 129: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "I\n\ni. As our",
+  "replace": "I\n\n1. As our",
+  "why": "p. 129: OCR 'i.' for the section number '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "Unless a man eat my -flesh and drink my blood, he shall not dwell in me, nor shall he have eternal life2",
+  "replace": "“Unless a man eat my flesh and drink my blood, he shall not dwell in me, nor shall he have eternal life”",
+  "why": "p. 129: the print sets this quotation in italics, marked with quotation marks; misread words corrected. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "Thou hast the words of eternal life, and how shall I withdraw from thee? 4",
+  "replace": "“Thou hast the words of eternal life, and how shall I withdraw from thee?”",
+  "why": "p. 129: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "simili-\n\ntude,",
+  "replace": "similitude,",
+  "why": "p. 130: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "said,1 which",
+  "replace": "said, which",
+  "why": "p. 129: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "forms3 of",
+  "replace": "forms of",
+  "why": "p. 129: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "nature.1",
+  "replace": "nature.",
+  "why": "p. 130: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "4. / am, says",
+  "replace": "4. “I am,” says",
+  "why": "p. 130: OCR '/' for 'I'; italic quotation marked. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "the living bread which came down from heaven.2",
+  "replace": "“the living bread which came down from heaven.”",
+  "why": "p. 130: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "The sacraments show the operation of the Trinity and the equality\n\nof the Three Persons. Refutation of Arian teaching.",
+  "replace": "5. Therefore thou hast been taught about the sacraments, thou hast learnt all things most fully, because thou hast been baptized in the name of the Trinity. In all that we have done the mystery of the Trinity has been preserved. Everywhere Father, Son, and Holy Ghost, one operation, one sanctification, though certain things seem to be as it were special.",
+  "why": "p. 130: the editor's summary removed, and section 5, wrongly filed as a note, put back. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "Thou\n\n1 hast",
+  "replace": "Thou hast",
+  "why": "p. 131: a paragraph wrongly split, a stray note figure removed. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "Set me as a seal in thy heart, as a seal upon thy arms.2,",
+  "replace": "“Set me as a seal in thy heart, as a seal upon thy arms.”",
+  "why": "p. 131: the print sets this quotation in italics, marked with quotation marks; misread words corrected. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "liveih to God?",
+  "replace": "“liveth to God.”",
+  "why": "p. 131: the print sets this quotation in italics, marked with quotation marks; misread words corrected. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "thy old man plunged",
+  "replace": "thy “old man” plunged",
+  "why": "p. 131: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "Now there are",
+  "replace": "“Now there are",
+  "why": "p. 131: the italic quotation, which runs on into 0046, opened. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "diversities of opera-",
+  "replace": "diversities of operations,",
+  "why": "p. 131: a word broken over the passage end, made whole here. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "minis-\n\ntries,",
+  "replace": "ministries,",
+  "why": "p. 131: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "heart.1 Thou",
+  "replace": "heart. Thou",
+  "why": "p. 131: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "God.4\n\n8.",
+  "replace": "God.\n\n8.",
+  "why": "p. 131: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "Christ.5 Then",
+  "replace": "Christ. Then",
+  "why": "p. 131: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "continues": true,
+  "why": "p. 131: 'but it is the same God' continues 0045's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "tions, but it is the same God which worketh all in all.",
+  "replace": "but it is the same God which worketh all in all.”",
+  "why": "p. 131: rest of a word broken over the passage end, now whole in the passage before; the italic quotation closed. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "one and the same Spirit dividing to each as He wills.7",
+  "replace": "“one and the same Spirit dividing to each as He wills.”",
+  "why": "p. 131: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "God of consolation.1",
+  "replace": "“God of consolation.”",
+  "why": "p. 132: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "How and where Christians ought to pray.\n\n",
+  "replace": "",
+  "why": "p. 132: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "III\n\n1 1. Now learn",
+  "replace": "III\n\n11. Now learn",
+  "why": "p. 132: the section number split. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "/ desire that men should pray in every -place, lifting up pure hands without wrath and disputing?",
+  "replace": "“I desire that men should pray in every place, lifting up pure hands without wrath and disputing.”",
+  "why": "p. 132: the print sets this quotation in italics, marked with quotation marks; misread words corrected. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "But thou, when thou pray est, enter into thy chamber, and when thou hast shut the door, pray to thy father?",
+  "replace": "“But thou, when thou prayest, enter into thy chamber, and when thou hast shut the door, pray to thy father.”",
+  "why": "p. 132: the print sets this quotation in italics, marked with quotation marks; misread words corrected. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "Pray in every place,",
+  "replace": "“Pray in every place,”",
+  "why": "p. 132: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "Enter into thy chamber and pray?",
+  "replace": "“Enter into thy chamber and pray?”",
+  "why": "p. 132: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "Para-\n\nclete.",
+  "replace": "Paraclete.",
+  "why": "p. 132: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "contra-\n\ndiction",
+  "replace": "contradiction",
+  "why": "p. 132: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "petition,1 how",
+  "replace": "petition, how",
+  "why": "p. 133: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "Be ye imitators,",
+  "replace": "“Be ye imitators,”",
+  "why": "p. 133: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "of me, as I also of Christ.2",
+  "replace": "“of me, as I also of Christ.”",
+  "why": "p. 133: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "But thou when thou pray est enter into thy chamber.",
+  "replace": "“But thou when thou prayest enter into thy chamber.”",
+  "why": "p. 133: the print sets this quotation in italics, marked with quotation marks; misread words corrected. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "This people honoureth me with their lips, but their heart is far from me*",
+  "replace": "“This people honoureth me with their lips, but their heart is far from me.”",
+  "why": "p. 133: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "hear thee. Lord spake",
+  "replace": "hear thee.\n\n14. “But thou when thou prayest, enter into thy chamber.” In another place thou hast this too: “Go, my people, enter into thy secret places, shut thy door, hide thyself for a little, until the anger of the Lord be overpast.” This the Lord spake",
+  "why": "p. 134: the opening of section 14, wrongly filed as a note, put back; its italic quotations marked with quotation marks, note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "But thou when thou prayest, enter into thy chamber, and, when thou hast shut the door, pray to thy Father.",
+  "replace": "“But thou when thou prayest, enter into thy chamber, and, when thou hast shut the door, pray to thy Father.”",
+  "why": "p. 134: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "retirement.3\n\n13.",
+  "replace": "retirement.\n\n13.",
+  "why": "p. 133: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "careless.5 Let",
+  "replace": "careless. Let",
+  "why": "p. 133: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "this! * Thou",
+  "replace": "this! Thou",
+  "why": "p. 134: raised note call read as a star, removed. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "Lord, set a guard upon my mouth and a door round about my lips.2",
+  "replace": "“Lord, set a guard upon my mouth and a door round about my lips.”",
+  "why": "p. 134: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "That the door of the word may be opened for me, to speak the mystery of Christ.3",
+  "replace": "“That the door of the word may be opened for me, to speak the mystery of Christ.”",
+  "why": "p. 134: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "On prayer in secret. Exposition of 1 Tim. ii. 8.\n\n",
+  "replace": "",
+  "why": "p. 134: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "clamours thinks asking Him",
+  "replace": "clamours thinks that God cannot hear him, unless he clamours. And in asking Him",
+  "why": "p. 134: the last line of the page, lost by the clean-up, put back. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "the searcher of the heart and reins*",
+  "replace": "“the searcher of the heart and reins,”",
+  "why": "p. 135: the print sets this quotation in italics, marked with quotation marks; its closing mark or note call misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "I would that men should fray in every place.2",
+  "replace": "“I would that men should pray in every place.”",
+  "why": "p. 135: the print sets this quotation in italics, marked with quotation marks; misread words corrected; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "words in every place and",
+  "replace": "words “in every place” and",
+  "why": "p. 135: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "/ would that men,",
+  "replace": "“I would that men,”",
+  "why": "p. 135: OCR '/' for 'I'; italic quotation marked. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "should pray in every place, lifting up pure hands.",
+  "replace": "“should pray in every place, lifting up pure hands.”",
+  "why": "p. 135: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "lifting up pure hands?",
+  "replace": "“lifting up pure hands?”",
+  "why": "p. 135: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "I would that men should pray in every place, lifting up pure hands without wrath and disputing.",
+  "replace": "“I would that men should pray in every place, lifting up pure hands without wrath and disputing.”",
+  "why": "p. 135: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "truer. Wrath, it",
+  "replace": "truer. “Wrath,” it",
+  "why": "p. 135: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "destroys even the wise.1",
+  "replace": "“destroys even the wise.”",
+  "why": "p. 135: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "On the modesty which women ought to show in prayer. The parts\n\nof prayer are illustrated from i Tim. ii. i. Application to the\n\nLord's Prayer and Psalm viii. Conclusion.\n\n",
+  "replace": "",
+  "why": "p. 136: the editor's summary under the chapter number removed (not the author's words). Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "Likewise too I would that the women pray, not flaunt-",
+  "replace": "“Likewise too I would that the women pray, not flaunting",
+  "why": "p. 136: a word broken over the passage end, made whole here; the italic quotation, which runs on into 0050, opened. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "sundry?3 That",
+  "replace": "sundry? That",
+  "why": "p. 135: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "piety,4 not",
+  "replace": "piety, not",
+  "why": "p. 135: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "prayer5 effective,",
+  "replace": "prayer effective,",
+  "why": "p. 135: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "day.6 Thou",
+  "replace": "day. Thou",
+  "why": "p. 135: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "other1 of",
+  "replace": "other of",
+  "why": "p. 136: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "continues": true,
+  "why": "p. 136: 'themselves in ornaments or in' continues 0049's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "ing themselves in ornaments or in pearls,",
+  "replace": "themselves in ornaments or in pearls,”",
+  "why": "p. 136: rest of a word broken over the passage end, now whole in the passage before; the italic quotation closed. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "also says3: \"The",
+  "replace": "also says: \"The",
+  "why": "p. 136: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "adorn-\n\nment,",
+  "replace": "“adornment,”",
+  "why": "p. 137: the print sets this quotation in italics, marked with quotation marks; a word split over a line end joined. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "not be in decking of the hair or braided locks, but",
+  "replace": "“not be in decking of the hair or braided locks, but”",
+  "why": "p. 137: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "from a pure heart,",
+  "replace": "“from a pure heart,”",
+  "why": "p. 137: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "the hidden man of the heart, which is always rich in the sight of God.1",
+  "replace": "“the hidden man of the heart, which is always rich in the sight of God.”",
+  "why": "p. 137: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "These are the treasures of righteousness,",
+  "replace": "“These are the treasures of righteousness,”",
+  "why": "p. 137: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "/ beseech, therefore, that first of all prayers, supplications, petitions, giving of thanks be made.4.",
+  "replace": "“I beseech, therefore, that first of all prayers, supplications, petitions, giving of thanks be made.”",
+  "why": "p. 137: the print sets this quotation in italics, marked with quotation marks; misread words corrected. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "Paul.2 The",
+  "replace": "Paul. The",
+  "why": "p. 136: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "said.2\n\n22.",
+  "replace": "said.\n\n22.",
+  "why": "p. 137: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "prayer?3 Prayer,",
+  "replace": "prayer? Prayer,",
+  "why": "p. 137: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "Our Father, which art in heaven.",
+  "replace": "“Our Father, which art in heaven.”",
+  "why": "p. 138: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "Our Father, which art in Heaven, hallowed be thy name.",
+  "replace": "“Our Father, which art in Heaven, hallowed be thy name.”",
+  "why": "p. 138: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "Hallowed be thy name",
+  "replace": "“Hallowed be thy name”",
+  "why": "p. 138: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "Thy kingdom come",
+  "replace": "“Thy kingdom come”",
+  "why": "p. 138: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "Thy will be done on earth, as it is in heaven. Give us this day our daily bread.",
+  "replace": "“Thy will be done on earth, as it is in heaven. Give us this day our daily bread.”",
+  "why": "p. 138: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "And forgive us,",
+  "replace": "“And forgive us,”",
+  "why": "p. 138: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "our debts, as we also forgive our debtors.",
+  "replace": "“our debts, as we also forgive our debtors.”",
+  "why": "p. 138: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "And suffer us not to be led into temptation, but deliver us from evil.",
+  "replace": "“And suffer us not to be led into temptation, but deliver us from evil.”",
+  "why": "p. 138: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "praise.1\n\n24.",
+  "replace": "praise.\n\n24.",
+  "why": "p. 138: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "receive,2 that",
+  "replace": "receive, that",
+  "why": "p. 138: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "Amen.\"3",
+  "replace": "Amen.\"",
+  "why": "p. 138: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "0 Lord, our Lord, how wonderful is thy name in all the earth.1",
+  "replace": "“O Lord, our Lord, how wonderful is thy name in all the earth.”",
+  "why": "p. 139: the print sets this quotation in italics, marked with quotation marks; misread words corrected; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "For I shall behold thy heavens, the works of thy fingers,",
+  "replace": "“For I shall behold thy heavens, the works of thy fingers,”",
+  "why": "p. 139: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "I shall behold the heavens, the moon and the stars which thou hast founded.",
+  "replace": "“I shall behold the heavens, the moon and the stars which thou hast founded.”",
+  "why": "p. 139: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "The moon and the stars which thou hast founded.",
+  "replace": "“The moon and the stars which thou hast founded.”",
+  "why": "p. 139: the print sets this quotation in italics, marked with quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "What is man that thou are mindful",
+  "replace": "“What is man that thou art mindful",
+  "why": "p. 139: the print has the slip 'are' for 'art' (misprint corrected); the italic quotation, which runs on into 0053, opened. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "\n\nA similar doxology forms the conclusion of the Canon, and precedes the Lord's Prayer in the Ambrosian Sacramentary of Biasca (cent, x.), and also occurs in this latter position in the Roman Canon {Gelasian Sacramentary, Wilson, p. 236). In this respect the rite with which the author was familiar corresponded with the Greek rites mentioned above, and the position of the doxology in the Sacramentary of Biasca may be due to a later rearrangement. From its liturgical use the doxology passed into the text of Mt. vi. 13.\n\n1 Psalm viii. i f. With the exposition which follows cf. Ambrose, de Inst. Virg. ii. 9.\n\n2 Or \"the prayer proper comes first,\" oratio signifying the open-",
+  "replace": "",
+  "why": "p. 139: the foot-notes of the page run into the text, removed. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "prayer.2 Then",
+  "replace": "prayer. Then",
+  "why": "p. 139: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "deserved3 celestial",
+  "replace": "deserved celestial",
+  "why": "p. 139: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "stars.4 Then",
+  "replace": "stars. Then",
+  "why": "p. 139: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "continues": true,
+  "why": "p. 140: 'son of man that thou' continues 0052's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "ing of praise. This seems to be the use in de hist. Virg. ii. 9, hactcnus oratio: inde sequitur obsecratio. It must be remembered that oratio would suggest any speech, as well as prayer. 8 merer etur. The reading of the Benedictine edd. mererentur cannot be right. * Cf. Keble, Christian Year (Septuagesima):\n\nThe Moon above, the Church below,\n\nA wondrous race they'run\n\nThe Saints, like stars, around His seat,\n\nPerform their courses still. ",
+  "replace": "",
+  "why": "p. 139: foot-notes run into the text, removed. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "works of thy hands.",
+  "replace": "works of thy hands.”",
+  "why": "p. 140: the italic quotation begun in 0052 closed. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "Thou hast put all things under his feet, all sheep and oxen, yea, and the beasts of the field.1",
+  "replace": "“Thou hast put all things under his feet, all sheep and oxen, yea, and the beasts of the field.”",
+  "why": "p. 140: the print sets this quotation in italics, marked with quotation marks; note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "your-\n\nselves",
+  "replace": "yourselves",
+  "why": "p. 140: a word split over a line or page end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "holiness,2 informed",
+  "replace": "holiness, informed",
+  "why": "p. 140: raised note call removed. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "What is hallowed? Is it",
+  "replace": "What is “hallowed?” Is it",
+  "why": "the word is quoted from the prayer, in italics in the print"
+ }
+]

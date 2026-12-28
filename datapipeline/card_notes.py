@@ -106,6 +106,8 @@ def _fact_as_is(show: str, kind: str | None, *texts: str) -> dict[str, tuple[Not
 PASSAGE_NOTES: dict[str, Note | None] = {
     # 5.6b: Campion's Tenth Reason, one sentence of which Rickaby paraphrased.
     **_as_is("card", "wording", "The translator paraphrases one sentence of this chapter."),
+    # 5.6a: Ambrose's Letter XXIII (Quasten III).
+    **_as_is("card", "authorship", "This letter is thought not to be Ambrose's."),
     "Abridged in Schroeder (1937).": ABRIDGED,
     "Summarised by Schroeder (1937); not the full text of this canon.": SUMMARY,
     "Extract, in R. J. Deferrari's translation of Denzinger, The Sources of Catholic Dogma "
@@ -353,6 +355,13 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "Its attribution to Lactantius is doubtful.": (),
     "Its attribution to Basil is doubtful.": (),
     "Not by Gregory Thaumaturgus.": (),
+    # The Commentary on S. Luke (5.6a): its "(fragments)" sections and parts of other
+    # sermons.
+    **_fact_as_is("overview", None,
+        "Where the Syriac is lost, in whole sermons or parts of them, the text comes from "
+        "extracts in medieval Greek commentaries, some of which may not be Cyril's."),
+    # Ambrose's Letters (Library of the Fathers 45, 5.6a).
+    **_fact_as_is("overview", None, "Letter XXIII is thought not to be Ambrose's."),
     "Written by Hegemonius; Archelaus is the bishop who debates Mani in it.": (
         overview("Archelaus is the bishop who debates Mani in it."),),
     "This is Jerome's revision of the commentary: he replaced Victorinus's comments on the "
@@ -407,6 +416,38 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     **_fact_as_is("card", "authorship",
         "Some manuscripts give these lectures to Cyril's successor, John of Jerusalem; the "
         "Catechism cites them as Cyril's."),
+    # 5.6a: De Sacramentis (Thompson, 1919).
+    **_fact_as_is("card", "authorship",
+        "Long thought another writer's, as this translation's title has it; scholars now "
+        "generally hold it genuine, written down as it was preached."),
+    # 5.6a: the Didascalia (Connolly, 1929).
+    **_fact_as_is("card", "authorship",
+        "Written in the name of the twelve apostles by an unknown bishop, probably in northern "
+        "Syria, and known whole only in Syriac; the Greek is lost but for a fragment."),
+    # 5.6a: Bishop Sarapion's Prayer-Book (Wordsworth, 1923).
+    "Authorship disputed: two of the prayers bear Sarapion's name, and Quasten gives him them all; "
+    "a later study finds several hands, with Sarapion perhaps the compiler.": (caution(
+        "authorship", "Two of the prayers bear his name; Quasten gives him them all, a later study "
+                      "finds several hands and makes him perhaps the compiler."),),
+    # 5.6a: Budge's Paradise of the Holy Fathers (1907).
+    **_fact_as_is("card", "authorship",
+        "Sayings of the monks of the Egyptian desert, first gathered by unknown hands, perhaps "
+        "at the end of the 5th century; some pieces are later, and the order is that of a "
+        "Syriac collection made in the 7th century in the Church of the East.",
+        "Stories of monks and nuns by unknown writers, as a Syriac collection of the 7th "
+        "century, made in the Church of the East, has them; it gave them to Palladius.",
+        "Stories of Pachomius and his monks by an unknown writer, one of several early "
+        "accounts of his life, from a Syriac collection of the 7th century made in the Church "
+        "of the East.",
+        "By an unknown writer, one of seven travellers who visited the monks of Egypt in 394 "
+        "and 395; the Syriac wrongly gives it to Jerome."),
+    # 5.6a: Basil's Ascetic Works (Clarke, 1925).
+    **_fact_as_is("card", "authorship",
+        "Its attribution to Basil is disputed: some modern scholars have rejected it, but "
+        "this edition's translator, among others, holds it his."),
+    **_fact_as_is("card", "authorship",
+        "Handed down among Basil's ascetic works, but scholars now generally hold that "
+        "others wrote them."),
     # 5.6a: Boethius's De fide catholica. The header names Boethius.
     "Its attribution to Boethius is disputed: the best manuscripts give it no title or "
     "author, though they hold it among his theological works.": (caution(
@@ -443,6 +484,18 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "Beck holds only its core to be Ephrem's, the rest a later expansion.": (caution(
         "authorship", "Beck holds only its core to be genuine, the rest a later "
                       "expansion."),),
+    # 5.6a: his Select Metrical Hymns and Homilies (Burgess, 1853).
+    "Authorship disputed: Brock calls the attribution of Hymns 1 to 22 and 26 to Ephrem "
+    "dubious; the others are not among those Beck re-edited.": (caution(
+        "authorship", "Brock calls the attribution of Hymns 1 to 22 and 26 dubious; the "
+                      "others to 34 are not among those Beck re-edited."),),
+    **_fact_as_is("overview", None,
+        "Hymn 35 is Hymn 49 on Faith.",
+        "Homilies 1 and 2 are Hymns 11 and 12 on Paradise; 3, 4, 7, 8 and 9 are Hymns 23, 67, "
+        "42, 29 and 1 on Faith; 5 and 6 are Hymns 14 and 27 against Heresies.",
+        # 5.6a: his Rhythms on the Faith (Morris, 1847).
+        "The first 80 of the 87 Hymns on Faith.",
+        "The six verse homilies on Faith, which the edition translated here divides into three."),
     "The letter of the friend whose questions the Demonstrations answer.": (
         record("The letter of the friend whose questions the Demonstrations answer"),),
     # 5.6a: Cassian's Conference XIII (Carter, 7 Dec 2026: kept, with this note), as the
@@ -629,6 +682,17 @@ DOCUMENT_NOTES: dict[str, tuple[Note, ...]] = {
     # Its translator "revised, rearranged, and … abridged" it (Introduction, 1883; 5.6c).
     "medieval/theologians-sinnersguide00luis-sinners-guide": (caution(
         "incomplete", "This translation is revised and abridged."),),
+    # Gregory's Dialogues in the English of 1608 (5.6a).
+    "church-fathers/dialoguesofsaint00greg-dialogues": (caution(
+        "wording", "A translation of 1608: it calls St. Benedict \"Bennet\"."),),
+    # The title is the edition's; her name is now usually given as Egeria (5.6a).
+    "church-fathers/pilgrimageofethe00mccliala-pilgrimage": (overview(
+        "Etheria is the translators' form of Egeria's name. The only manuscript has lost its "
+        "opening, its end and some leaves between.", "incomplete"),),
+    # The edition calls him Adamnan (5.6a).
+    "church-fathers/lifesaintcolumb00adamgoog-life-of-columba": (overview(
+        "Adamnan is this edition's form of Adomnán's name. The place names and dates in "
+        "brackets are the translation's.", "wording"),),
 }
 
 # The translator of each scanned edition a council takes passages from (the passage's

@@ -346,7 +346,7 @@ def source_letter_lines(document: Document, chapter_key: str) -> list[str] | Non
 
     meta = document.metadata or {}
     path = os.path.join(SOURCES, document.collection, meta.get("source_file") or "")
-    if not meta.get("source_file") or not os.path.exists(path):
+    if not meta.get("source_file") or not os.path.isfile(path):   # a scan's is its folder
         return None
     if path not in _source_roots:
         _source_roots[path] = {el.get("id"): el for el in _read_thml(path).iter()

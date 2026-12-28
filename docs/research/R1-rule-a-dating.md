@@ -411,6 +411,8 @@ Quasten's Latin volume is read in its Spanish edition (*Patrología* III, BAC 19
 | De paenitentia | p. 201 | 384 to 394 |
 | De excessu fratris | p. 202 | 378 |
 | Sermo contra Auxentium, letters | p. 204 | 386; of the 91 letters only Ep. 23 is held not genuine, and NPNF2-10 does not print it |
+**The other writers in the *Letters* of 1881 (5.6a, 27 Dec 2026).** All are included. The Emperor Gratian writes as a Catholic to Ambrose about the faith (379). The Council of Aquileia (3 September 381), whose Proceedings and Letters IX to XII the volume prints, is a Catholic council. Siricius is a pope (384 to 399). The author of the letter on Bonosus (391 or 392) is unknown and writes as a Catholic bishop: presumed in communion.
+
 ## Addendum (5.6a, 28 Nov 2026): Pseudo-Dionysius (Parker's translation)
 
 **Rule A.** The author is unknown, writing at the close of the fifth century under the name of Dionysius the Areopagite ("the first appearance of the pseudo-epigraphical writings cannot be placed earlier than the latter half, in fact at the close, of the fifth century", Catholic Encyclopedia, "Dionysius the Pseudo-Areopagite"). Unknown authors are presumed in communion (Decision log "Unknown authors"), and the corpus is a received work (rule D).
