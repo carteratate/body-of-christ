@@ -4,10 +4,12 @@ Start here. This page says which experiments exist, what each one found, and wha
 Carter. Update it whenever a stage finishes. Setup and commands: [`runbook.md`](runbook.md).
 Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.md`](eval-platform-contracts.md).
 
-**Now (27 Dec 2026): the site is back on Cohere Rerank 4 Pro, by Carter's choice: Rerank 5 Pro leaned slightly worse and saved only about 1 cent a search. Before that, Experiment 013 compared the live site's finished lists before and after the Rerank 5 Pro switch: no clear loss, so its rule says keep it. Experiment 012 (a newer reranker) is closed: Carter chose Cohere Rerank 5 Pro for the site, for cost. Experiment 011 is done and Carter chose to switch the site to its two calls: GPT-6 Luna rates, then GPT-6.1 Terra picks and orders (`rag/steps/arrange.py`).** Since 26 Dec the site also picks how many
+**Now (27 Dec 2026): Experiment 015 tested the search without its 0.50 similarity cut-off: it leans better, but narrowly fails its rule, so the cut-off stays unless Carter decides otherwise. The site is back on Cohere Rerank 4 Pro, by Carter's choice: Rerank 5 Pro leaned slightly worse and saved only about 1 cent a search. Before that, Experiment 013 compared the live site's finished lists before and after the Rerank 5 Pro switch: no clear loss, so its rule says keep it. Experiment 012 (a newer reranker) is closed: Carter chose Cohere Rerank 5 Pro for the site, for cost. Experiment 011 is done and Carter chose to switch the site to its two calls: GPT-6 Luna rates, then GPT-6.1 Terra picks and orders (`rag/steps/arrange.py`).** Since 26 Dec the site also picks how many
 passages to show, up to 20, with no quota buttons ([`site-choice.md`](site-choice.md)). From 25 Dec until this switch production ranked in one call, GPT-6 Luna at medium reasoning;
 Experiments 006 to 010 call "production" the model before it, GPT-5.6 Luna with medium reasoning.
 
+- **015, no similarity cut-off in the search** ($9.51 counted, 75 judged searches and 30 Bible questions): readers see 37 of 85 expected Bible passages instead of 28, a gap luck gives 1 time in 16, so the rule says keep it.
+  Judge 39 for no cut-off, 28 for now, 8 undecided; points 66.8 to 67.1 of 75 (change −0.6 to +1.3). [`experiment-015.md`](experiment-015.md).
 - **014, the Bible's landmark passages** ($0.21, 30 new questions): with 10 places Rerank 4 Pro sends on 32 of 85 expected passages and Rerank 5 Pro 27, which could be luck (12.5%), so 5 Pro stays.
   The search itself never found 46 of the 85 (about 40 on average over later runs), mainly because it drops everything under 0.50 similarity: [`bible-search-misses.md`](bible-search-misses.md). [`experiment-014.md`](experiment-014.md).
 - **013, the switch to Rerank 5 Pro, checked** ($2.37, 45 questions, 75 searches): judge 28 for the new lists, 32 for the old, 15 undecided; points 66.4 to 65.7 of 75 (change −1.7 to +0.3).
@@ -85,6 +87,7 @@ Runs live under `~/.local/share/theoeval/runs/` on the Lenovo and open in the da
 | 27 Dec | `exp012-part-1`, `exp012-part-2-lists-fresh`, `-new`, `-narrow` | Would a newer reranker give readers better lists? | Not better, cheaper: Rerank 5 Pro is about level inside each collection and was chosen for cost. Voyage with places shared across collections passes on 2.0 more exceptional passages a question (0.9 to 3.4), but the lists are level: judge 35 to 30, 10 undecided; points +1.0 of 75 (0.1 to 2.0) |
 | 27 Dec | `exp013-lists-fresh`, `-new`, `-narrow` | Are the live site's lists as good as before the Rerank 5 Pro switch? | No clear loss: judge 28 to 32, 15 undecided; points −0.7 of 75 (−1.7 to +0.3). A drop of up to about 1.7 points is not ruled out |
 | 27 Dec | `exp014` (no judging run) | Does Rerank 5 Pro lose the Bible's landmark passages? | Perhaps a few: 27 sent on against 32, not proven. The search never finds 46 of 85, which matters more |
+| 27 Dec | `exp015-lists-fresh`, `-new`, `-narrow` | Are lists better if the search stops dropping passages under 0.50 similarity? | Leans yes, not proven: judge 39 to 28, 8 undecided; expected Bible passages shown 28 to 37 of 85 (luck 1 in 16) |
 
 ## Known limits of the measures
 
