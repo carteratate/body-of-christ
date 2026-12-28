@@ -8,6 +8,8 @@ Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.m
 passages to show, up to 20, with no quota buttons ([`site-choice.md`](site-choice.md)). From 25 Dec until this switch production ranked in one call, GPT-6 Luna at medium reasoning;
 Experiments 006 to 010 call "production" the model before it, GPT-5.6 Luna with medium reasoning.
 
+- **018, what do we never find?** (being built, 28 Dec): an agent hunts for passages readers miss, two newer embedding models search the whole library, and every great passage is followed to where it was lost.
+  Approved with a $14 limit, three questions first. [`experiment-018.md`](experiment-018.md).
 - **017, passages named by a model** ($3.01, 45 questions, 75 searches): recommended by its rule. GPT-6.1 Terra names passages and the ones we hold skip Cohere. Judge 53 for, 16 for now, 6 undecided; 13 to 2 on questions the prompt was not written from.
   Passage grades level (67.1 to 67.4 of 75). About 0.3 cents more a search. Named passages that had to win a place from Cohere, and three extra search angles, did not help. Carter chose it for every search, with a wait of at most 5 s (28 Dec, PR #905). [`experiment-017.md`](experiment-017.md).
 - **016, does the final step leave out great passages?** (no API money, 30 questions): mostly no. Of 56 exceptional passages left out, two blind readers agreed 9 were clearly worth adding; most repeated the list.
