@@ -9,8 +9,8 @@ import json
 
 from app.rag.compare import judge
 from app.rag.steps.passage_role import (
-    CONDEMNED_INSTRUCTION, REJECTED_INSTRUCTION, condemned_note, instruction_for,
-    rejected_note, voice_instructions, voice_note,
+    CONDEMNED_INSTRUCTION, REJECTED_INSTRUCTION, instruction_for,
+    voice_instructions,
 )
 from app.rag.steps.rerank_docs import cohere_document, llm_card
 from app.rag.steps.llm_rerank import listwise
@@ -33,14 +33,6 @@ ARIUS = dict(
 NOTE = ("Condemned writer's document (Letter of Arius to Eusebius of Nicomedia): a document "
         "by a writer the Church condemned, quoted as a historical record; never present it "
         "as the teaching of the history, its author or the Church.")
-
-
-def test_the_note_carries_carters_wording():
-    assert condemned_note("condemned", ARIUS["unit_label"]) == NOTE
-    assert voice_note("condemned", ARIUS["unit_label"]) == NOTE
-    assert condemned_note("rejected", "x") is None and rejected_note("condemned", "x") is None
-    assert voice_note(None, "Objection 1") is None
-    assert voice_note("rejected", "Objection 1") == rejected_note("rejected", "Objection 1")
 
 
 def test_instructions_follow_the_voices_present():

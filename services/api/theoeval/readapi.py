@@ -22,6 +22,7 @@ import logging
 import math
 import os
 import re
+import threading
 from collections import defaultdict
 from dataclasses import asdict
 from functools import cached_property
@@ -34,11 +35,12 @@ from pydantic import BaseModel
 
 from theoeval import corpus_counts, funnel
 from theoeval.artifacts import default_home
+from theoeval.calibration.sources import TEXTS
 from theoeval.export import TABLES, columns, connect, sql_path
 from theoeval.fixture_build import FIXTURES
 from theoeval.hashing import sha256
 from theoeval.plain import add_plain, arm_meaning
-from theoeval.records import Attempt, Case, Judgment, Manifest, Passage, ProviderSpan, StageEvent
+from theoeval.records import CUTS, Attempt, Case, Judgment, Manifest, Passage, ProviderSpan, StageEvent
 from theoeval.scoring import ORIGINAL, PROFILES, Profile
 from theoeval.scoring_run import (
     case_pools,
@@ -51,7 +53,6 @@ from theoeval.scoring_run import (
 
 logger = logging.getLogger(__name__)
 _RUN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]*$")
-CUTS = ("dropped", "merged", "not_selected")
 
 DEFINITIONS: dict[str, dict[str, str]] = {
     "Q": {"name": "Composite quality", "formula": "Q = wR·R + wY·Y + wP·P + wC·C + wH·H",
@@ -226,7 +227,6 @@ class NotFound(LookupError):
 
 
 SELECTION = Path("derived") / "final_selection"  # final_selection/analysis.py writes it
-TEXTS_FILE = "texts.jsonl"
 
 
 def _read_texts(path: Path, out: dict[str, str], bad: set[str]) -> None:
@@ -255,7 +255,7 @@ def _read_texts(path: Path, out: dict[str, str], bad: set[str]) -> None:
 def _fixture_texts() -> tuple[dict[str, str], set[str]]:
     out: dict[str, str] = {}
     bad: set[str] = set()
-    for path in sorted(FIXTURES.glob(f"*/{TEXTS_FILE}")):
+    for path in sorted(FIXTURES.glob(f"*/{TEXTS}")):
         _read_texts(path, out, bad)
     return out, bad
 
@@ -297,7 +297,12 @@ def profile_from(params: dict[str, Any]) -> Profile:
 
 # The frozen pool a run is scored against, per process: rebuilding it scans every run under the
 # home, so it is kept until the choice or any judgments or judge-jobs file changes.
+# One can take a gigabyte, so only the last few are kept.
 _BASIS_CACHE: dict[tuple[Any, ...], tuple[Any, list[Any], dict[str, Any]]] = {}
+_BASES_KEPT = 2
+_BASIS_LOCK = threading.Lock()  # one is built at a time, for the same reason
+# Who made the grades behind each of them, which is all the run list needs. Small, so all are kept.
+_GRADERS_CACHE: dict[tuple[Any, ...], list[str]] = {}
 
 
 def _judging_stamp(runs: Path) -> tuple[tuple[str, float], ...]:
@@ -315,6 +320,7 @@ class RunReader:
 
     def __init__(self, path: Path):
         self.path = path
+        self._key: tuple[Any, ...] | None = None
         tables = path / "tables"
         self.con = connect()
         try:
@@ -374,8 +380,47 @@ class RunReader:
     def pools(self) -> dict[str, list[str]]:
         return case_pools(self.attempts, self.events, self.passage_records)
 
+    def _basis_key(self, choice: dict[str, Any]) -> tuple[Any, ...]:
+        if self._key is not None:  # one key for the reader's life, so a grade is never filed under a later one
+            return self._key
+        runs = self.path.parent
+        try:
+            pool_stamp = (runs.parent / "pools" / str(choice.get("pool"))).stat().st_mtime
+        except OSError:
+            pool_stamp = None  # a deleted pool is a new key, so the views notice at once
+        self._key = (str(self.path), json.dumps(choice, sort_keys=True), _judging_stamp(runs), pool_stamp)
+        return self._key
+
+    def graders(self, own: list[str]) -> list[str]:
+        """Who made the grades the scores use. ``own`` made the run's own."""
+        from theoeval.cli_ops import read_frozen_choice
+
+        try:
+            choice = read_frozen_choice(self.path)
+        except (OSError, ValueError):
+            return own
+        if choice is None:
+            return own
+        key = (*self._basis_key(choice), (self.path / "tables" / "export.json").stat().st_mtime)
+        if (kept := _GRADERS_CACHE.get(key)) is None:
+            frozen, basis, _ = self.scoring_basis
+            if not frozen:
+                return own
+            # The passage grades the saved list counts, and every set grade (scoring reads set grades
+            # from all the basis judgments, the run's own included), not the run's other own grades.
+            counted = set(frozen.counted)
+            for old in [k for k in list(_GRADERS_CACHE) if k[0] == key[0]]:
+                _GRADERS_CACHE.pop(old, None)
+            got = _GRADERS_CACHE[key] = sorted({str(j.backend) for j in basis if j.judgment_id in counted or j.task == "set"})
+            return got
+        return kept
+
     @cached_property
     def scoring_basis(self) -> tuple[Any, list[Any], dict[str, Any]]:
+        with _BASIS_LOCK:
+            return self._scoring_basis()
+
+    def _scoring_basis(self) -> tuple[Any, list[Any], dict[str, Any]]:
         """Carter's review item 2: what every score of this run is measured against.
         (FrozenPool, or None for the run's own grades, or False when nothing may be scored; the
         judgments that grade; what the page says.) The frozen pool is the one ``theoeval score``
@@ -396,14 +441,8 @@ class RunReader:
                 "note": "Scores use this run's own grades (when it has any). A ranking holds within this run; comparing its "
                         "scores with another run's may mislead, because each run's grades differ. To compare runs, "
                         "rescore them against one fixed set of graded passages (the theoeval score command)."}
-        runs = self.path.parent
-        pool_dir = runs.parent / "pools" / str(choice.get("pool"))
-        try:
-            pool_stamp = pool_dir.stat().st_mtime
-        except OSError:
-            pool_stamp = None  # a deleted pool is a new key, so the views notice at once
-        key = (str(self.path), json.dumps(choice, sort_keys=True), _judging_stamp(runs), pool_stamp)
-        if key not in _BASIS_CACHE:
+        runs, key = self.path.parent, self._basis_key(choice)
+        if (kept := _BASIS_CACHE.get(key)) is None:
             try:
                 frozen, judgments, _ = frozen_pool_for(self.path.name, runs.parent, pool=choice["pool"],
                                                        version=choice["version"], rubric=choice["rubric"])
@@ -424,8 +463,10 @@ class RunReader:
                     "note": f"Scored against a fixed set of graded passages, '{choice['pool']}' (version "
                             f"{choice['version']}). Any other run scored against this same set can be compared with "
                             "this one fairly (the theoeval compare command does it)."})
-            _BASIS_CACHE[key] = basis
-        return _BASIS_CACHE[key]
+            while len(_BASIS_CACHE) >= _BASES_KEPT:
+                _BASIS_CACHE.pop(next(iter(_BASIS_CACHE)), None)
+            kept = _BASIS_CACHE[key] = basis
+        return kept
 
     @cached_property
     def basis_grades(self) -> tuple[dict[tuple[str, str], tuple[int, list[str]]], dict[str, list[str]]]:
@@ -467,10 +508,6 @@ class RunReader:
                             "reason": f"left out for every setup, because these have no score for it: {', '.join(lacking)}"})
         return out
 
-    @cached_property
-    def grades(self) -> dict[tuple[str, str], tuple[int, list[str]]]:
-        return passage_grades(self.judgments)
-
     # -- indicators ------------------------------------------------------------------
 
     def indicators(self) -> dict[str, Any]:
@@ -481,13 +518,7 @@ class RunReader:
                    (SELECT list(DISTINCT billing) FILTER (WHERE billing IS NOT NULL) FROM provider_spans) AS billing
         """)[0]
         sources, backends, billing = (sorted(r[k] or []) for k in ("sources", "backends", "billing"))
-        frozen, basis, _ = self.scoring_basis
-        if frozen:
-            # Scored against a saved grade list: say what made the grades the scores use: the
-            # passage grades that list counts, and every set grade (scoring reads set grades from
-            # all the basis judgments, the run's own included), not the run's other own grades.
-            counted = set(getattr(frozen, "counted", ()))
-            backends = sorted({str(j.backend) for j in basis if j.judgment_id in counted or j.task == "set"})
+        backends = self.graders(backends)
         notes = []
         if "fixture" in sources:
             notes.append("Practice data: the passages found, their scores and the timings are test data (written "
@@ -502,16 +533,29 @@ class RunReader:
                          "as the grades of a whole set of cards) were generated to test with.")
         if billing == ["fake"]:
             notes.append("No real calls: every call to an AI or search service was simulated, and no money was spent.")
+        if (self.path / SELECTION / "models.json").is_file():
+            notes = [n for n in notes if not n.startswith("Replayed")] + [
+                "Three kinds of number: a model's answers, times and costs come from requests to its provider; the lists were "
+                "then chosen offline by production's own rules; a whole search's time and cost are estimates."]
         return {"fixture": "fixture" in sources, "replay": "replay" in sources,
                 "synthetic_judgments": "synthetic" in backends, "sources": sources, "judge_backends": backends,
                 "billing": billing, "mode": self.manifest.mode, "notes": notes,
-                "final_selection": (self.path / SELECTION / "report.json").is_file()}
+                "final_selection": (self.path / SELECTION / "report.json").is_file(),
+                "model_comparison": (self.path / SELECTION / "models.json").is_file(),
+                "threshold_study": (self.path / SELECTION / "thresholds.json").is_file()}
 
     def _selection(self, name: str) -> dict[str, Any]:
         path = self.path / SELECTION / f"{name}.json"
-        if name == "follow_up" and not path.is_file():
-            raise NotFound("this run has no saved follow-up study; build the run with --follow-up, then make it with: "
-                           f"python -m theoeval.final_selection follow-up --run {self.path.name}")
+        if name == "models" and not path.is_file():
+            raise NotFound("this run compares no models; a comparison is made with: python -m theoeval.model_comparison "
+                           "(docs/eval/model-comparison.md)")
+        if name.startswith("thresholds") and not path.is_file():
+            raise NotFound(f"this run has no saved threshold study{'' if name == 'thresholds' else ' for this question'}; make it with: "
+                           f"python -m theoeval.threshold_study study --run {self.path.name}")
+        if name in ("follow_up", "final_study") and not path.is_file():
+            what, flag = ("follow-up study", "follow-up") if name == "follow_up" else ("final study", "final")
+            raise NotFound(f"this run has no saved {what}; build the run with --{flag}, then make it with: "
+                           f"python -m theoeval.final_selection {name.replace('_', '-')} --run {self.path.name}")
         if not path.is_file():
             raise NotFound("this run has no saved final-selection analysis" + ("" if name == "report" else f" for {name}")
                            + f"; make it with: python -m theoeval.final_selection analyse {self.path.name}")
@@ -522,7 +566,39 @@ class RunReader:
         works it out and saves it; this only reads it)."""
         return {"run": self.run_summary(), "indicators": self.indicators(), "report": self._selection("report"),
                 "stability": self._selection("stability") if (self.path / SELECTION / "stability.json").is_file() else None,
-                "follow_up": (self.path / SELECTION / "follow_up.json").is_file()}
+                "follow_up": (self.path / SELECTION / "follow_up.json").is_file(),
+                "final_study": (self.path / SELECTION / "final_study.json").is_file(),
+                "models": (self.path / SELECTION / "models.json").is_file()}
+
+    def selection_thresholds(self, case_id: str | None = None) -> dict[str, Any]:
+        """What ``threshold_study/study.py`` saved: every setup at every cut-off, or one question's passages."""
+        study = self._selection("thresholds")
+        out = {"run": self.run_summary(), "indicators": self.indicators()}
+        if case_id is None:
+            return {**out, "study": study}
+        if case_id not in {q["case_id"] for q in study["questions"]}:
+            raise NotFound(f"the threshold study has no question {case_id}")
+        return {**out, "question": self._selection(f"thresholds/{case_id}"),
+                "guide": {"grid": study["grid"], "place_kept_from": study["place_kept_from"], "losses": study["losses"],
+                          "titles": {s["key"]: s["title"] for s in study["setups"]}}}
+
+    def selection_models(self) -> dict[str, Any]:
+        """The model comparison ``model_comparison/report.py`` saved, with the titles of the cards it names."""
+        saved = self._selection("models")
+        named = {c["passage_id"] for x in saved["comparisons"] for m in (*x["best"], *x["worst"]) for k in ("gained", "lost") for c in m[k]}
+        report = self._selection("report")
+        return {"run": self.run_summary(), "indicators": self.indicators(), "models": saved, "measures": report["measures"],
+                "questions": [{k: q[k] for k in ("case_id", "question", "profile", "scores")} for q in report["questions"]],
+                "references": {i: p.reference for i, p in self.passage_records.items() if i in named}}
+
+    def selection_final_study(self) -> dict[str, Any]:
+        """What ``final_selection/final_study.py`` saved, with the titles of the cards it names."""
+        study = self._selection("final_study")
+        named = {c["passage_id"] for x in study["comparisons"] for m in (*x["best"], *x["worst"]) for k in ("gained", "lost") for c in m[k]}
+        named |= {c["passage_id"] for x in study["comparisons"] for g in x["collections_lost"] for c in g["cards"]}
+        named |= {c["passage_id"] for g in study["guaranteed"].values() for c in g["list"]}
+        return {"run": self.run_summary(), "indicators": self.indicators(), "study": study,
+                "references": {i: p.reference for i, p in self.passage_records.items() if i in named}}
 
     def selection_follow_up(self) -> dict[str, Any]:
         """What ``final_selection/follow_up.py`` saved, with the titles of the cards it names."""
@@ -535,6 +611,7 @@ class RunReader:
         """The study's scores under other weights, worked out on request and never saved. The
         parts come from the saved analysis, so no grade, score or file changes."""
         from theoeval.final_selection import weights
+        from theoeval.final_selection.arms import design_of
 
         report = self._selection("report")
         chosen = dict(weights.PRESETS["original"]["weights"])
@@ -543,7 +620,7 @@ class RunReader:
                 chosen[k] = float(params[k])
         data = weights.rows([self._selection(q["case_id"]) for q in report["questions"] if q["profile"] == "open"])
         arms = [a["arm_id"] for a in report["arms"]]
-        return {"view": weights.view(data, arms, chosen), "rows": data, "presets": weights.PRESETS, "margin": weights.MARGIN}
+        return {"view": weights.view(data, arms, chosen, design_of(self.manifest)), "rows": data, "presets": weights.PRESETS, "margin": weights.MARGIN}
 
     def selection_case(self, case_id: str) -> dict[str, Any]:
         """One question of the study, with every candidate's text. A card's grade is the
@@ -556,7 +633,7 @@ class RunReader:
         return {"run": self.run_summary(), "indicators": self.indicators(), "question": question,
                 "cards": {i: {**self._card(rows[i], case_id), "grade": g, "judgment_ids": []}
                           for i, g in grades.items() if i in rows},
-                "guide": {k: report[k] for k in ("arms", "reference_arm", "measures", "fates", "judges")},
+                "guide": {k: report[k] for k in ("arms", "reference_arm", "measures", "fates", "judges", "baseline") if k in report},
                 "cases": [{k: q[k] for k in ("case_id", "question", "profile", "complete")} for q in report["questions"]]}
 
     def run_summary(self) -> dict[str, Any]:
@@ -587,6 +664,8 @@ class RunReader:
                    list(DISTINCT s.billing) FILTER (WHERE s.billing IS NOT NULL) AS billing
             FROM attempts a LEFT JOIN provider_spans s ON s.attempt_id = a.attempt_id GROUP BY a.arm_id
         """)}
+        from theoeval.views import _p
+
         arms = []
         for arm in self.manifest.arms:
             t = timing.get(arm.arm_id, {})
@@ -603,7 +682,7 @@ class RunReader:
                 "arm_id": arm.arm_id, "label": arm.label, "code": arm.code, "hyde": arm.hyde,
                 "dedicated_rerank": arm.dedicated_rerank, "listwise_rerank": arm.listwise_rerank,
                 "pipeline": arm.pipeline, "scores": by_profile,
-                "latency_ms": {"median": median(lat) if lat else None, "p95": _p95(lat), "n": len(lat)},
+                "latency_ms": {"median": median(lat) if lat else None, "p95": _p(lat, 0.95), "n": len(lat)},
                 "spend_usd": float(sp.get("spend_usd") or 0), "provider_calls": sp.get("calls", 0),
                 "billing": sorted(sp.get("billing") or []),
                 "reliability": {k: t.get(k, 0) for k in ("attempts", "completed", "degraded", "failed", "first_attempts")},
@@ -652,7 +731,7 @@ class RunReader:
         """The run's own texts.jsonl first, then the committed fixtures'."""
         out: dict[str, str] = {}
         bad: set[str] = set()
-        _read_texts(self.path / TEXTS_FILE, out, bad)
+        _read_texts(self.path / TEXTS, out, bad)
         fx, fx_bad = _fixture_texts()
         for h, t in fx.items():
             out.setdefault(h, t)
@@ -714,7 +793,7 @@ class RunReader:
             out.append({"relation": e.relation, "stage": e.stage, **self._card(p, case_id)})
         return out
 
-    def case(self, case_id: str, profile: Profile | None = None) -> dict[str, Any]:
+    def case(self, case_id: str) -> dict[str, Any]:
         attempts = [a for a in self.attempts if a.case_id == case_id]
         if not attempts:
             raise NotFound(f"no case {case_id} in run {self.manifest.run_id}")
@@ -903,18 +982,12 @@ class RunReader:
             FROM stage_events WHERE attempt_id = ? GROUP BY stage_seq, stage, stage_id ORDER BY stage_seq, stage
         """, [attempt_id])
 
-        def hist(ids: list[str]) -> dict[str, int]:
-            h = {str(g): 0 for g in range(5)} | {"unjudged": 0}
-            for pid in dict.fromkeys(ids):
-                g = self.basis_grades[0].get((case_id, pid))
-                h["unjudged" if g is None else str(g[0])] += 1
-            return h
-
+        grades = {pid: g for (c, pid), (g, _) in self.basis_grades[0].items() if c == case_id}
         for r in rows:
             out_ids, cut_ids = r.pop("out_ids") or [], r.pop("cut_ids") or []
             r["out"] = len(set(out_ids))
-            r["out_grades"] = hist(out_ids)
-            r["cut_grades"] = hist(cut_ids)
+            r["out_grades"] = funnel.histogram(dict.fromkeys(out_ids), grades)
+            r["cut_grades"] = funnel.histogram(dict.fromkeys(cut_ids), grades)
         return rows
 
     def passage_trace(self, attempt_id: str, passage_id: str) -> dict[str, Any]:
@@ -963,13 +1036,6 @@ class RunReader:
         }
 
 
-def _p95(values: list[float]) -> float | None:
-    if not values:
-        return None
-    i = max(0, -(-95 * len(values) // 100) - 1)  # nearest rank
-    return sorted(values)[i]
-
-
 def _damaged(e: Exception) -> str:
     """What the run list says about a run it cannot read: the kind of failure only, so
     no exception text (paths, internals) reaches the response; the server logs it."""
@@ -982,6 +1048,7 @@ class RunStore:
 
     def __init__(self, home: Path | None = None):
         self.root = (home or default_home()) / "runs"
+        self._listing = threading.Lock()  # a page that gave up waiting does not stop its request, so they would pile up
 
     def _path(self, run_id: str) -> Path:
         if not _RUN_ID.match(run_id):
@@ -998,6 +1065,10 @@ class RunStore:
         return path
 
     def runs(self) -> list[dict[str, Any]]:
+        with self._listing:
+            return self._runs()
+
+    def _runs(self) -> list[dict[str, Any]]:
         out = []
         if not self.root.exists():
             return out
@@ -1071,6 +1142,22 @@ def make_app(home: Path | None = None) -> FastAPI:
     @app.get("/api/runs/{run_id}/selection/weights")
     def selection_weights(run_id: str, request: Request):
         return with_reader(run_id, lambda r: r.selection_weights(dict(request.query_params)))
+
+    @app.get("/api/runs/{run_id}/selection/final-study")
+    def selection_final_study(run_id: str):
+        return with_reader(run_id, lambda r: r.selection_final_study())
+
+    @app.get("/api/runs/{run_id}/selection/models")
+    def selection_models(run_id: str):
+        return with_reader(run_id, lambda r: r.selection_models())
+
+    @app.get("/api/runs/{run_id}/selection/thresholds")
+    def selection_thresholds(run_id: str):
+        return with_reader(run_id, lambda r: r.selection_thresholds())
+
+    @app.get("/api/runs/{run_id}/selection/thresholds/{case_id}")
+    def selection_thresholds_case(run_id: str, case_id: str):
+        return with_reader(run_id, lambda r: r.selection_thresholds(case_id))
 
     @app.get("/api/runs/{run_id}/selection/follow-up")
     def selection_follow_up(run_id: str):

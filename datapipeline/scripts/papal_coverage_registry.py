@@ -284,7 +284,6 @@ def add_rows(rows: list[dict], docs: list) -> bool:
         rows.append({k: row[k] for k in (*rights_inventory.REQUIRED_FIELDS,
                                           *rights_inventory.OPTIONAL_FIELDS) if k in row})
         changed = True
-    rows.sort(key=lambda r: (*rights_inventory.key(r)[:3], r["author"] or ""))
     return changed
 
 
@@ -325,8 +324,7 @@ def main(argv: list[str] | None = None) -> int:
         print("registry updated")
     rows = rights_inventory.load()
     if add_rows(rows, docs):
-        rights_inventory.INVENTORY_PATH.write_text(
-            json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        rights_inventory.write(rows)
         print("added their rights-inventory rows")
     return 0
 

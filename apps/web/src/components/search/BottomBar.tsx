@@ -1,8 +1,8 @@
 "use client";
 
-import type { ScopeExclusions, SearchDraftEvent } from "@/lib/search-draft";
+import type { ScopeEvent, ScopeExclusions } from "@/lib/search-draft";
+import type { SearchDefaultPhase } from "@/lib/useSearchDefaults";
 import { CollectionToggles } from "./CollectionToggles";
-import { QuotaControl } from "./QuotaControl";
 import { SearchBar } from "./SearchBar";
 import { ResultFilterBar } from "./ResultFilterBar";
 
@@ -11,10 +11,8 @@ interface BottomBarProps {
   activeCollections: readonly string[];
   onToggleCollection: (c: string) => void;
   excluded?: Readonly<Record<string, ScopeExclusions>>;
-  onScopeEvent?: (event: Extract<SearchDraftEvent, { readonly collection: string }>) => void;
-  quota: number;
-  onQuotaChange: (q: number) => void;
-  preferenceSaveStatus?: "pending" | "saving" | "saved" | "failed" | null;
+  onScopeEvent?: (event: ScopeEvent) => void;
+  preferenceSaveStatus?: SearchDefaultPhase;
   searchValue: string;
   onSearchChange: (v: string) => void;
   onSearch: () => void;
@@ -24,11 +22,10 @@ interface BottomBarProps {
   submittedCollections: string[];
   visibleCollections: string[];
   onToggleVisible: (c: string) => void;
-  searchDisabled?: boolean;
 }
 
 // The rule along the bar's top edge (its border-t border-brand-surface). The phone
-// dividers draw the same one, bleeding through the bar's padding to span its width.
+// divider draws the same one, bleeding through the bar's padding to span its width.
 const BAR_RULE = "border-t border-brand-surface";
 
 export function BottomBar({
@@ -36,8 +33,6 @@ export function BottomBar({
   onToggleCollection,
   excluded,
   onScopeEvent,
-  quota,
-  onQuotaChange,
   preferenceSaveStatus = null,
   searchValue,
   onSearchChange,
@@ -47,7 +42,6 @@ export function BottomBar({
   submittedCollections,
   visibleCollections,
   onToggleVisible,
-  searchDisabled = false,
 }: BottomBarProps) {
   if (isSearchActive) {
     return (
@@ -63,9 +57,10 @@ export function BottomBar({
 
   return (
     <div className={`shrink-0 ${BAR_RULE} bg-brand-bg px-4 py-3 pb-4 max-md:pb-[calc(1rem+env(safe-area-inset-bottom))]`}>
-      {/* Laptops: pills and selector share one row, as before. Phones: pills, a rule,
-          the selector centred on its own, a rule, then the search box. */}
-      <div className="mb-2 flex items-center justify-between gap-3 max-md:mb-0 max-md:flex-col max-md:items-stretch max-md:gap-0">
+      {/* Laptops: the save notice sits right of the pills, in space kept for it, so they
+          never reflow. Phones: pills, a rule, then the search box; only a failed save is
+          shown, under the pills, and the rest is read out. */}
+      <div className="mb-2 flex items-start justify-between gap-3 max-md:mb-0 max-md:flex-col max-md:items-stretch max-md:gap-0">
         <CollectionToggles
           activeCollections={activeCollections}
           onToggle={onToggleCollection}
@@ -73,33 +68,24 @@ export function BottomBar({
           onScopeEvent={onScopeEvent}
           scopesLocked={loading}
         />
-        <div aria-hidden className={`-mx-4 mt-3 md:hidden ${BAR_RULE}`} />
-        {/* On phones the selector alone sits on the centre line, its label hanging off
-            its left; the save notice is out of the flow too, so neither moves it. */}
-        <div className="relative flex shrink-0 flex-col items-end gap-1 max-md:items-center max-md:py-3">
-          <QuotaControl
-            value={quota}
-            onChange={onQuotaChange}
-            focusedCollection={activeCollections.length === 1 ? activeCollections[0] : null}
-          />
-          <span
-            role="status"
-            aria-live="polite"
-            className="min-h-4 text-[11px] text-brand-muted max-md:absolute max-md:right-0 max-md:top-1/2 max-md:min-h-0 max-md:max-w-16 max-md:-translate-y-1/2 max-md:text-right max-md:leading-tight"
-          >
-            {preferenceSaveStatus === "failed" ? "Default not saved"
-              : preferenceSaveStatus === "saved" ? "Default saved"
-              : preferenceSaveStatus === "saving" ? "Saving default…" : ""}
-          </span>
-        </div>
-        <div aria-hidden className={`-mx-4 mb-3 md:hidden ${BAR_RULE}`} />
+        <span
+          role="status"
+          aria-live="polite"
+          className={`min-h-4 shrink-0 text-right text-[11px] text-brand-muted md:min-w-24 md:pt-1.5 ${
+            preferenceSaveStatus === "failed" ? "max-md:mt-2" : "max-md:sr-only"}`}
+        >
+          {preferenceSaveStatus === "failed" ? "Default not saved"
+            : preferenceSaveStatus === "saved" ? "Default saved"
+            : preferenceSaveStatus === "saving" ? "Saving default…" : ""}
+        </span>
+        <div aria-hidden className={`-mx-4 my-3 md:hidden ${BAR_RULE}`} />
       </div>
       <SearchBar
         value={searchValue}
         onChange={onSearchChange}
         onSubmit={onSearch}
         loading={loading}
-        disabled={activeCollections.length === 0 || searchDisabled}
+        disabled={activeCollections.length === 0}
       />
     </div>
   );

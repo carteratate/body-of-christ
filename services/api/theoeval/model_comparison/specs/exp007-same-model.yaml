@@ -1,0 +1,13 @@
+# How far apart are two answers of the same model? Production's model three times, from answers
+# Experiment 006 saved. Asks nothing and costs nothing: a difference between two models that is
+# no bigger than these is not worth believing.
+experiment: exp007
+title: The same model asked three times
+questions: stability-10
+baseline: gpt-5.6-luna-medium-saved-exp006
+models:
+  - {provider: openai, model: gpt-5.6-luna, reasoning: medium, saved_answers: exp006, label: "GPT-5.6 Luna, medium, first answer"}
+  - {provider: openai, model: gpt-5.6-luna, reasoning: medium, saved_answers: exp006, saved_repeat: 1, label: "GPT-5.6 Luna, medium, second answer"}
+  - {provider: openai, model: gpt-5.6-luna, reasoning: medium, saved_answers: exp006, saved_repeat: 2, label: "GPT-5.6 Luna, medium, third answer"}
+judge: {side_by_side: none}
+limits: {max_usd: 0.01}

@@ -104,24 +104,6 @@ def run(
             top_n if top_n is not None else quota * settings.candidate_multiplier
         )
         merged = _rrf_merge(paths, top_n=effective_top_n, k=effective_k)
-        output[col] = [
-            ChunkCandidate(
-                chunk_id=e["chunk_id"],
-                content=e["content"],
-                reference=e.get("reference"),
-                collection=e["collection"],
-                document_id=e["document_id"],
-                document_title=e["document_title"],
-                author=e.get("author"),
-                rrf_score=e["rrf_score"],
-                anchor=e.get("anchor"),
-                chapter_key=e.get("chapter_key"),
-                position=e.get("position"),
-                annotation=e.get("annotation"),
-                unit_label=e.get("unit_label"),
-                voice=e.get("voice"),
-            )
-            for e in merged
-        ]
+        output[col] = [ChunkCandidate(**e) for e in merged]
 
     return output

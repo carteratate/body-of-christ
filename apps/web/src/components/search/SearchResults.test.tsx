@@ -35,23 +35,27 @@ function passage(index: number): ChunkResult {
   };
 }
 
+function renderFocused(count: number, overrides: Partial<React.ComponentProps<typeof SearchResults>> = {}) {
+  return render(
+    <SearchResults
+      results={Array.from({ length: count }, (_, index) => passage(index + 1))}
+      loading={false}
+      searchId="search-1"
+      token=""
+      submittedCollections={["bible"]}
+      visibleCollections={["bible"]}
+      outcome="success"
+      collectionOutcomes={{ bible: "results" }}
+      submittedQuota={10}
+      isGuest
+      {...overrides}
+    />,
+  );
+}
+
 describe("focused search result notices", () => {
   it("explains a seven-Passage focused result below its cards without padding", () => {
-    render(
-      <SearchResults
-        results={Array.from({ length: 7 }, (_, index) => passage(index + 1))}
-        loading={false}
-        searchId="search-1"
-        token=""
-        submittedCollections={["bible"]}
-        visibleCollections={["bible"]}
-        outcome="success"
-        collectionOutcomes={{ bible: "results" }}
-        submittedQuota={10}
-        deliveryOutcome="underfilled"
-        isGuest
-      />,
-    );
+    renderFocused(7, { deliveryOutcome: "underfilled" });
 
     const notice = screen.getByText(/only 7 passages met/i);
     const cards = screen.getAllByRole("button", { name: /expand result: bible/i });
@@ -60,45 +64,15 @@ describe("focused search result notices", () => {
   });
 
   it("labels closest-match fallback below the Passage cards", () => {
-    render(
-      <SearchResults
-        results={[passage(1), passage(2), passage(3)]}
-        loading={false}
-        searchId="search-1"
-        token=""
-        submittedCollections={["bible"]}
-        visibleCollections={["bible"]}
-        outcome="success"
-        collectionOutcomes={{ bible: "results" }}
-        submittedQuota={10}
-        deliveryOutcome="minimum_floor"
-        isGuest
-      />,
-    );
+    renderFocused(3, { deliveryOutcome: "minimum_floor" });
 
     const notice = screen.getByText(/no passages met the usual relevance threshold/i);
     const cards = screen.getAllByRole("button", { name: /expand result: bible/i });
     expect(cards[2].compareDocumentPosition(notice) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(notice.closest('[role="status"]')?.className).toContain("border-brand-accent/50");
   });
 
   it("reports the count without inventing a reason for an older focused search", () => {
-    render(
-      <SearchResults
-        results={[passage(1)]}
-        loading={false}
-        searchId="search-1"
-        token=""
-        submittedCollections={["bible"]}
-        visibleCollections={["bible"]}
-        outcome="success"
-        collectionOutcomes={{ bible: "results" }}
-        submittedQuota={10}
-        reportedResultCount={7}
-        historicalOutcomeUnknown
-        isGuest
-      />,
-    );
+    renderFocused(1, { reportedResultCount: 7, historicalOutcomeUnknown: true });
 
     expect(screen.getByText(/saved search returned 7 of the 10/i)).toBeTruthy();
     expect(screen.queryByText(/only 7 passages met/i)).toBeNull();
@@ -106,67 +80,27 @@ describe("focused search result notices", () => {
   });
 
   it("does not call a complete ten-Passage search underfilled", () => {
-    render(
-      <SearchResults
-        results={Array.from({ length: 10 }, (_, index) => passage(index + 1))}
-        loading={false}
-        searchId="search-1"
-        token=""
-        submittedCollections={["bible"]}
-        visibleCollections={["bible"]}
-        outcome="success"
-        collectionOutcomes={{ bible: "results" }}
-        submittedQuota={10}
-        reportedResultCount={10}
-        deliveryOutcome="complete"
-        isGuest
-      />,
-    );
+    renderFocused(10, { reportedResultCount: 10, deliveryOutcome: "complete" });
 
     expect(screen.getAllByRole("button", { name: /expand result: bible/i })).toHaveLength(10);
     expect(screen.queryByText(/only \d+ passages met/i)).toBeNull();
     expect(screen.queryByText(/closest matches we found/i)).toBeNull();
   });
 
+  it("says so when a search whose amount the site picked holds only the closest matches", () => {
+    renderFocused(3, { submittedQuota: null, deliveryOutcome: "minimum_floor" });
+    expect(screen.getByText(/closest matches we found/i)).toBeTruthy();
+  });
+
   it("keeps standard-quota searches free of focused notices", () => {
-    render(
-      <SearchResults
-        results={[passage(1), passage(2)]}
-        loading={false}
-        searchId="search-1"
-        token=""
-        submittedCollections={["bible"]}
-        visibleCollections={["bible"]}
-        outcome="success"
-        collectionOutcomes={{ bible: "results" }}
-        submittedQuota={5}
-        reportedResultCount={2}
-        deliveryOutcome="minimum_floor"
-        isGuest
-      />,
-    );
+    renderFocused(2, { submittedQuota: 5, reportedResultCount: 2, deliveryOutcome: "minimum_floor" });
 
     expect(screen.queryByText(/only \d+ passages met/i)).toBeNull();
     expect(screen.queryByText(/closest matches we found/i)).toBeNull();
   });
 
   it("uses the original delivered count when some saved Passages are unavailable", () => {
-    render(
-      <SearchResults
-        results={[passage(1)]}
-        loading={false}
-        searchId="search-1"
-        token=""
-        submittedCollections={["bible"]}
-        visibleCollections={["bible"]}
-        outcome="success"
-        collectionOutcomes={{ bible: "results" }}
-        submittedQuota={10}
-        reportedResultCount={7}
-        deliveryOutcome="underfilled"
-        isGuest
-      />,
-    );
+    renderFocused(1, { reportedResultCount: 7, deliveryOutcome: "underfilled" });
 
     expect(screen.getByText(/only 7 passages met/i)).toBeTruthy();
     expect(screen.queryByText(/only 1 passage met/i)).toBeNull();

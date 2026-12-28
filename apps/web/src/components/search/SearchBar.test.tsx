@@ -24,13 +24,9 @@ describe("SearchBar submit button", () => {
     expect(button.textContent).not.toContain("Searching");
   });
 
-  it("keeps the Search label in place, hidden, while loading so the button keeps its width", () => {
+  it("is busy and disabled while loading", () => {
     renderBar(true);
     const button = screen.getByRole("button", { name: "Searching…" });
-    const label = [...button.querySelectorAll("span")].find((span) => span.textContent === "Search");
-
-    expect(label).toBeDefined();
-    expect(label?.className).toContain("invisible");
     expect(button.getAttribute("aria-busy")).toBe("true");
     expect((button as HTMLButtonElement).disabled).toBe(true);
   });

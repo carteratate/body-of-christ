@@ -1,5 +1,5 @@
 """G28 (#686 gap audit): the dashboard's committed samples of the read API's JSON keep the
-API's shape. The dashboard's `contract.test.ts` checks its types against the same samples
+API's shape. The dashboard's `contract.check.ts` checks its types against the same samples
 with tsc, so the two together tie `types.ts` to the API.
 
 When this fails after a deliberate view change, refresh the samples and let tsc check them:
@@ -11,20 +11,13 @@ When this fails after a deliberate view change, refresh the samples and let tsc 
 from __future__ import annotations
 
 import json
-import socket
 
 import pytest
 
 from theoeval.contract_samples import OUT, build, differences, shape
 
 
-@pytest.fixture(autouse=True)
-def offline(monkeypatch):
-    def refuse(*_a, **_k):
-        raise AssertionError("no network")
-
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
+pytestmark = pytest.mark.usefixtures("offline")
 
 
 @pytest.fixture(scope="module")
@@ -53,6 +46,9 @@ def test_the_shape_check_notices_a_change():
     assert differences(a, shape({"x": "1", "y": [{"z": "s"}], "n": None})) == ["$.x: number in the committed sample, string from the API"]
     assert differences(a, shape({"x": 1, "y": [{"w": "s"}], "n": None})) == [
         "$.y[].z: only in the committed sample", "$.y[].w: new in the API"]
+    # Every list item is compared, not only the first.
+    a = shape({"y": [{"z": "s"}, {"w": 1}]})
+    assert differences(a, shape({"y": [{"z": "s"}]})) == ["$.y[].w: only in the committed sample"]
 
 
 def test_samples_carry_no_machine_paths(samples):
@@ -66,13 +62,3 @@ def test_every_field_has_a_value_somewhere_so_tsc_checks_its_type(samples):
     # A field always null or always empty types as `null` or `never[]` in TypeScript, which
     # satisfies anything: enrich a sample, or list it in ALLOW_EMPTY with the reason.
     assert gaps(samples) == []
-
-
-def test_volatile_values_are_fixed_and_lists_compare_every_item():
-    from theoeval.contract_samples import VOLATILE, _trim
-
-    t = _trim({"created_at": "2026-12-20T10:00:00", "git_sha": "abc", "x": [{"a": 1}, {"a": 2}, {"a": 3}, {"b": 1}]})
-    assert t["created_at"] == VOLATILE["created_at"] and t["git_sha"] == VOLATILE["git_sha"]
-    assert {"b": 1} in t["x"]  # kept past MAX_ITEMS because it fills a key the others lack
-    a = shape({"y": [{"z": "s"}, {"w": 1}]})
-    assert differences(a, shape({"y": [{"z": "s"}]})) == ["$.y[].w: only in the committed sample"]

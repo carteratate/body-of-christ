@@ -29,23 +29,15 @@ import { ReaderChrome, type ReaderFontSize, type ReaderSpacing } from "./ReaderC
 import { saveFeedbackContext } from "@/lib/feedbackContext";
 import { ReaderChapterSkeleton, ReaderOverviewSkeleton, ReaderPageSkeleton } from "@/components/common/PageSkeletons";
 import { DocumentOverview } from "./DocumentOverview";
-import { isReaderReturnKey, movedReaderHref, parseReaderOrigin, READER_BACK_TARGET } from "@/lib/readerNavigation";
+import { isReaderReturnKey, movedReaderHref, parseReaderOrigin, READER_BACK_TARGET, readerHref } from "@/lib/readerNavigation";
 import { NavPendingBar } from "@/components/common/NavPending";
 import { useReaderBack } from "./useReaderBack";
 import { getGuestSessionToken } from "@/lib/trial";
+import { whenIdle } from "@/lib/whenIdle";
 import { ReaderMobileStatusHeader } from "./ReaderMobileStatusHeader";
 import { ReaderRestrictedNotice } from "./ReaderRestrictedNotice";
 import { ReaderRemovedNotice } from "./ReaderRemovedNotice";
 
-
-function whenIdle(callback: () => void): () => void {
-  if (typeof window.requestIdleCallback === "function") {
-    const handle = window.requestIdleCallback(callback, { timeout: 2000 });
-    return () => window.cancelIdleCallback(handle);
-  }
-  const handle = window.setTimeout(callback, 200);
-  return () => window.clearTimeout(handle);
-}
 
 function saveDataRequested(): boolean {
   return (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
@@ -270,7 +262,7 @@ function Inner({ docId, isGuest = false }: { docId: string; isGuest?: boolean })
     if (!access.token && !access.guestToken) return;
     if (isChapterCached(access, docId, nextKey) || saveDataRequested()) return;
     const controller = new AbortController();
-    const cancel = whenIdle(() => prefetchChapter(access, docId, nextKey, controller.signal));
+    const cancel = whenIdle(() => prefetchChapter(access, docId, nextKey, controller.signal), 2000, 200);
     return () => {
       cancel();
       controller.abort();
@@ -395,7 +387,9 @@ function Inner({ docId, isGuest = false }: { docId: string; isGuest?: boolean })
     const element = event.currentTarget;
     if (!replacePendingRef.current && element.scrollHeight - element.scrollTop - element.clientHeight < 600) {
       const last = chapters[chapters.length - 1];
-      if (last?.next_chapter_key && !chapters.some((chapter) => chapter.chapter_key === last.next_chapter_key)) {
+      // A chapter that failed to append waits for its Retry button, not the next scroll.
+      const failed = chapterError?.mode === "append" && chapterError.key === last?.next_chapter_key;
+      if (last?.next_chapter_key && !failed && !chapters.some((chapter) => chapter.chapter_key === last.next_chapter_key)) {
         void loadChapter(last.next_chapter_key, "append");
       }
     }
@@ -414,14 +408,17 @@ function Inner({ docId, isGuest = false }: { docId: string; isGuest?: boolean })
   }
 
   function browseSections() {
-    const next = new URLSearchParams({ from: origin });
-    if (isReaderReturnKey(returnKey)) next.set("returnKey", returnKey);
-    if (isGuest && params.get("preview") === "1") next.set("preview", "1");
-    if (isGuest && params.get("guideBack") === "1") next.set("guideBack", "1");
     // Overview and chapter are one route that differs only in its search params,
     // so switch with the History API: Next syncs useSearchParams without a
     // server round trip, which router.replace would make.
-    window.history.replaceState(null, "", `${isGuest ? "/reader/guest" : "/reader"}/${encodeURIComponent(docId)}?${next.toString()}`);
+    window.history.replaceState(null, "", readerHref({
+      docId,
+      origin,
+      returnKey: isReaderReturnKey(returnKey) ? returnKey : null,
+      guest: isGuest,
+      guideBack: params.get("guideBack") === "1",
+      preview: params.get("preview") === "1",
+    }));
   }
 
   function reportContent() {

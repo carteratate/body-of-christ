@@ -2,7 +2,7 @@
 """Named pipeline configurations.
 
 Naming:
-`<hyde|nohyde|hyde6>[_nolex]_<rerank>[_rrf<k>][_seats<min>[t<total>]][_ftsminmatch]`.
+`<hyde|nohyde|hyde6>[_nolex]_<rerank>[_rrf<k>][_seats<min>[t<total>]][_ftsminmatch][_arranged]`.
 The axes configured here — which retrieval paths run and how keyword search matches,
 which rerankers (and, for Luna, which model and reasoning effort), how the paths are
 fused, and how many candidates reach the terminal listwise call — let the eval harness (`scripts/run_eval_suite.py`) A/B
@@ -18,6 +18,7 @@ import dataclasses
 import math
 from dataclasses import dataclass
 
+from app.rag.steps.arrange import ArrangeConfig
 from app.rag.steps.budget import TerminalSeats
 from app.rag.steps.citation_retrieval import CitationConfig
 from app.rag.steps.retrieve_fts import FTS_MODES, FtsMode
@@ -29,9 +30,7 @@ class RetrievalConfig:
     """Which retrieval paths contribute candidate lists to RRF.
 
     `fts` exists to answer one question — how much does the lexical path contribute?
-    — which is what should decide whether the Qdrant sparse-BM25 migration (a named-
-    vector schema change plus a full corpus re-embed) is worth doing. It is an
-    ablation control, not a production option.
+    It is an ablation control, not a production option.
     """
 
     hyde: bool = True
@@ -100,6 +99,14 @@ class PipelineConfig:
     rerank: RerankConfig
     # Evaluation only (#728): citation-directed retrieval. None in every PIPELINES entry.
     citation: CitationConfig | None = None
+    # Two-call ranking (Experiment 011), for a search where the site picks the amount: the
+    # listwise call only rates, and a second call picks and orders the list. A search that
+    # sends a quota ignores it and ranks as the same pipeline without it.
+    two_calls: ArrangeConfig | None = None
+
+    def __post_init__(self) -> None:
+        if self.two_calls is not None and self.rerank.llm_provider != "luna":
+            raise ValueError(f"{self.name}: two-call ranking needs the Luna listwise call")
 
 
 def _p(name: str, *, hyde: bool = True, fts: bool = True,
@@ -110,7 +117,8 @@ def _p(name: str, *, hyde: bool = True, fts: bool = True,
        llm_model: str | None = None, effort: str | None = None,
        seats: TerminalSeats | None = None,
        oversampling: float | None = None,
-       rescore: bool | None = None) -> PipelineConfig:
+       rescore: bool | None = None,
+       two_calls: ArrangeConfig | None = None) -> PipelineConfig:
     return PipelineConfig(
         name=name,
         retrieval=RetrievalConfig(
@@ -124,6 +132,7 @@ def _p(name: str, *, hyde: bool = True, fts: bool = True,
             llm_model=llm_model, llm_reasoning_effort=effort,
             terminal_seats=seats,
         ),
+        two_calls=two_calls,
     )
 
 
@@ -153,7 +162,8 @@ PIPELINES: dict[str, PipelineConfig] = {
     "hyde_cohere_luna_hydesample": _p(
         "hyde_cohere_luna_hydesample", cohere=True, llm="luna", hyde_sample=1,
     ),
-    # HyDE passages on 6; genre pick and reranker held at today's production values.
+    # HyDE passages on 6; genre pick and reranker held at what production ran until
+    # its reranker moved to gpt-6-luna.
     "hyde6_cohere_luna": _p(
         "hyde6_cohere_luna", cohere=True, llm="luna", hyde_model="gpt-6-luna",
         genre_model="gpt-5.6-luna", llm_model="gpt-5.6-luna", effort="medium",
@@ -170,15 +180,11 @@ PIPELINES: dict[str, PipelineConfig] = {
     # Issue #235: production's quota+3 keep and 40-seat cap leave about 4-6 Cohere
     # candidates per collection for the listwise ranker on a 6-10 collection search.
     # seats10t80 is the chosen candidate: 80 seats split across the collections,
-    # 10 to 25 each (1-3 collections: 25, 6: 13, 8-10: 10). seats10 is the fixed
-    # comparison. In the depth study seats10t80 seated 89% of the deep run's final
-    # picks and seats10 87%, against production's 65%. The study seated at most 16
+    # 10 to 25 each (1-3 collections: 25, 6: 13, 8-10: 10). In the depth study it
+    # seated 89% of the deep run's final picks and a fixed 10 per collection 87%,
+    # against production's 65%. The study seated at most 16
     # per collection, so the 17-25 seats given to 1-3 collection searches are
     # unmeasured (and cheap: such pools stayed near 25 under the 0.30 keep floor).
-    "hyde_cohere_luna_seats10": _p(
-        "hyde_cohere_luna_seats10", cohere=True, llm="luna",
-        seats=TerminalSeats(minimum=10),
-    ),
     "hyde_cohere_luna_seats10t80": _p(
         "hyde_cohere_luna_seats10t80", cohere=True, llm="luna",
         seats=TerminalSeats(minimum=10, total=80, maximum=25),
@@ -189,14 +195,22 @@ PIPELINES: dict[str, PipelineConfig] = {
         "hyde_cohere_luna_seats10t80_hydesample", cohere=True, llm="luna",
         seats=TerminalSeats(minimum=10, total=80, maximum=25), hyde_sample=1,
     ),
-    # Issue #233, production since: seats10t80 with keyword search matching at least
+    # Issue #233, production until Dec 2026, and still what production runs for a search
+    # that sends a quota: seats10t80 with keyword search matching at least
     # half a question's terms instead of all of them. Made production without a judged
     # run (Carter, 13 Nov 2026); the coverage measurement is on the issue.
     "hyde_cohere_luna_seats10t80_ftsminmatch": _p(
         "hyde_cohere_luna_seats10t80_ftsminmatch", cohere=True, llm="luna",
         seats=TerminalSeats(minimum=10, total=80, maximum=25), fts_mode="min_match",
     ),
-    # Production with its own HyDE draw: the noise floor any change to production
+    # Experiment 011, production since: Luna rates every candidate without reasoning, then
+    # Terra picks and orders the list (`steps/arrange.py`).
+    "hyde_cohere_luna_seats10t80_ftsminmatch_arranged": _p(
+        "hyde_cohere_luna_seats10t80_ftsminmatch_arranged", cohere=True, llm="luna",
+        seats=TerminalSeats(minimum=10, total=80, maximum=25), fts_mode="min_match",
+        two_calls=ArrangeConfig(),
+    ),
+    # The quota-sending pipeline with its own HyDE draw: the noise floor any change to it
     # must clear. The two seats10t80 arms above are the pre-#233 pair.
     "hyde_cohere_luna_seats10t80_ftsminmatch_hydesample": _p(
         "hyde_cohere_luna_seats10t80_ftsminmatch_hydesample", cohere=True, llm="luna",
@@ -222,26 +236,20 @@ PIPELINES: dict[str, PipelineConfig] = {
 # depth from its path count, as `nohyde_cohere` does.
 FASTLANE_LLM_SEATS = TerminalSeats(minimum=10, total=80, maximum=25)
 
-# Production, pinned: the control every Fastlane comparison is read against. A test
-# holds it equal to `PIPELINES[_PRODUCTION_PIPELINE]`, so moving production fails
-# until this is re-pinned on purpose, and holds "111" equal to it.
+# Production, pinned: the control every Fastlane comparison is read against. These arms
+# always send a quota, for which production ignores its second ranking call, so the control
+# is production without it. A test holds the two equal, so moving production fails until
+# this is re-pinned on purpose, and holds "111" equal to it.
 FASTLANE_CONTROL = PIPELINES["hyde_cohere_luna_seats10t80_ftsminmatch"]
 
 
 def _fastlane(bits: str) -> PipelineConfig:
     hyde, cohere, listwise = (b == "1" for b in bits)
     retrieval = RetrievalConfig(hyde=hyde, fts=True, fts_mode="min_match")
-    rerank: RerankConfig
-    if cohere:
-        rerank = RerankConfig(
-            use_cohere=True, llm_provider="luna" if listwise else None,
-            terminal_seats=FASTLANE_LLM_SEATS if listwise else None,
-        )
-    else:
-        rerank = FastlaneRerankConfig(
-            use_cohere=False, llm_provider="luna" if listwise else None,
-            terminal_seats=FASTLANE_LLM_SEATS if listwise else None,
-        )
+    rerank = (RerankConfig if cohere else FastlaneRerankConfig)(
+        use_cohere=cohere, llm_provider="luna" if listwise else None,
+        terminal_seats=FASTLANE_LLM_SEATS if listwise else None,
+    )
     return PipelineConfig(name=f"fastlane_{bits}", retrieval=retrieval, rerank=rerank)
 
 
@@ -307,16 +315,8 @@ _CITE_MODES = {"alone": "alone", "rrf": "rrf", "cohere": "cohere_pool", "seats":
 _CITE_PLACEMENTS = {"expand": "expand", "sub": "substitute"}
 
 
-def _alone_rerank(downstream: str) -> RerankConfig:
-    """Configuration 1's four downstream choices, as the Fastlane arms build them."""
-    if downstream == "both":
-        return FASTLANE_CONTROL.rerank
-    if downstream == "cohere":
-        return RerankConfig(use_cohere=True, llm_provider=None)
-    return FastlaneRerankConfig(
-        use_cohere=False, llm_provider="luna" if downstream == "llm" else None,
-        terminal_seats=FASTLANE_LLM_SEATS if downstream == "llm" else None,
-    )
+# Configuration 1's four downstream choices, as the Fastlane arms that rerank that way.
+_ALONE_ARMS = {"none": "000", "llm": "001", "cohere": "010", "both": "111"}
 
 
 def citation_arm_name(citation: CitationConfig) -> str:
@@ -331,7 +331,8 @@ def citation_arm_name(citation: CitationConfig) -> str:
 
 
 def citation_pipeline(citation: CitationConfig) -> PipelineConfig:
-    rerank = _alone_rerank(citation.downstream) if citation.downstream is not None else FASTLANE_CONTROL.rerank
+    rerank = (FASTLANE_ARMS[_ALONE_ARMS[citation.downstream]] if citation.downstream is not None
+              else FASTLANE_CONTROL).rerank
     return dataclasses.replace(FASTLANE_CONTROL, name=citation_arm_name(citation), rerank=rerank,
                                citation=citation)
 

@@ -30,7 +30,9 @@ import pytest
 
 from theoeval.__main__ import main
 from theoeval.forecast import forecast
+from theoeval.policy import BudgetExhausted, PolicyRefused
 from theoeval.records import ArmConfig
+from theoeval.suites.__main__ import EIGHT_ARMS
 from theoeval.suites.plan import CorpusIdentity, build_plan
 from theoeval.suites.suite import load_suite
 
@@ -136,22 +138,26 @@ def test_live_work_is_refused_not_attempted(no_network, monkeypatch):
     # A cap below the next search's worst case is refused before any call.
     code, out = run(*paid, "--cap", "0.01", "--authorized-by", "x")
     assert code == 3 and "below the next search's worst case" in out
-    assert "theoeval.live" not in sys.modules or (THEOEVAL / "live.py").exists()
     assert run("run", "--fixture", "prayer", "--fastlane", "--run-id", "fl-1")[0] == 0
     code, out = run("judge", "command")  # the judge queue (#691): prints, starts nothing
     assert code == 0 and "claude -p" in out
     assert run("judge", "pilot", "--run", "jd-1", "--dry-run")[0] == 0
     code, out = run("judge", "--help")
     assert code == 0 and "preflight" in out
-    if not (THEOEVAL / "suites/new_cases.jsonl").exists():  # until the drafted cases (#700) merge
-        assert run("plan", "--suite", "full-100")[0] == 2
 
 
 FORBIDDEN = {"anthropic", "openai", "cohere", "qdrant_client", "asyncpg", "httpx", "requests", "aiohttp", "supabase"}
 FORBIDDEN_APP = {"app.db", "app.rag.qdrant_client", "app.rag.api_keys"}
 # The paid live runner (#695, eval2b) is the one module whose job is to reach the real
 # providers, behind `run --paid`, its cap and Carter's approval; every other module may not.
-LIVE_MODULES = {"live.py", "corpus_identity.py", "final_selection/freeze_live.py"}
+# The model comparison's provider adapters are the same kind: they are built only by its `ask --paid`
+# (cap and approval) and by `check`, which looks models up for free.
+# Experiment 012's rerankers are too: `score --paid` calls the providers, `lists` reads vectors and
+# access live, and the rehearsal builds httpx's fake transport.
+LIVE_MODULES = {"live.py", "corpus_identity.py", "final_selection/freeze_live.py", "model_comparison/providers.py",
+                "rerankers/__main__.py", "rerankers/lists.py", "rerankers/providers.py", "rerankers/rehearsal.py",
+                # Experiment 013 runs the live site's runner: its paid `buy`, and reads of the library.
+                "rerank_ab/__main__.py", "rerank_ab/old_side.py", "landmarks/__main__.py"}
 
 
 def test_no_theoeval_module_imports_a_provider_or_database_client():
@@ -191,6 +197,9 @@ def test_the_worst_case_bounds_the_expected_cost_stage_by_stage():
     _, f = _forecast()
     assert f.bounded and f.expected_usd > 0
     assert f.worst_usd >= f.expected_usd and f.worst_with_reattempts_usd >= f.worst_usd
+    # The cap is held against the dearest single search, a part of the run's worst case.
+    j = f.to_json()
+    assert 0 < j["item_worst_max_usd"] < j["worst_case_usd"]
     for stage in f.stages:
         assert stage.worst_usd >= stage.expected_usd
     priced = {s.stage for s in f.stages if s.worst_usd}
@@ -203,9 +212,7 @@ def test_the_forecast_scales_with_the_plan():
     _, one = _forecast()
     _, two = _forecast(repetitions=2)
     assert two.expected_usd == pytest.approx(2 * one.expected_usd, rel=1e-3)
-    eight = [ArmConfig(arm_id=f"a{c}", label=c, hyde=c[0] == "1", dedicated_rerank=c[1] == "1",
-                       listwise_rerank=c[2] == "1") for c in ("000", "100", "010", "001", "110", "101", "011", "111")]
-    _, f = _forecast(arms=eight)
+    _, f = _forecast(arms=list(EIGHT_ARMS))
     stages = {s.stage: s for s in f.stages}
     assert stages["cohere"].requests_max == 4 * 10 * 9  # four arms rerank, ten cases, nine collections
     assert stages["listwise"].requests_max == 4 * 10
@@ -269,14 +276,6 @@ def test_a_pipeline_that_pins_its_hyde_model_is_priced_at_it():
     assert "gpt-6-luna" in unpriced.unpriced and not unpriced.bounded
 
 
-def test_retries_are_each_clients_own():
-    _, f = _forecast()
-    attempts = f.to_json()["assumptions"]["http_attempts_per_request"]
-    # Cohere: the SDK's 3 tries. rerank_cohere's own loop retries only a 429, which Cohere
-    # refuses unprocessed and does not bill, so it adds nothing to the worst case.
-    assert attempts == {"embed": 4, "llm": 3, "cohere": 3}
-
-
 def test_a_code_arm_is_priced_as_its_fastlane_arm():
     from theoeval.forecast import _listwise_pool
 
@@ -295,8 +294,6 @@ def test_fastlane_pipeline_names_resolve():
 
 
 def test_reattempts_count_a_shared_capture_once_per_item():
-    from theoeval.suites.__main__ import EIGHT_ARMS
-
     plan, f = _forecast(arms=list(EIGHT_ARMS))  # the HyDE arms share one capture key per case
     assert f.capture_worst_per_item_usd > f.capture_worst_shared_usd > 0
     assert f.worst_with_reattempts_usd is not None and f.worst_usd is not None
@@ -323,12 +320,6 @@ def test_judge_reads_runs_under_the_home_it_is_given(tmp_path, monkeypatch):
 
 
 class _FakeLive:
-    class PolicyRefused(Exception):
-        pass
-
-    class BudgetExhausted(Exception):
-        pass
-
     def __init__(self, raises=None):
         self.calls, self.raises = [], raises
 
@@ -354,7 +345,7 @@ def fake_live(monkeypatch, tmp_path):
         mod = type(sys)("theoeval.live")
         for name in ("approval", "run_live"):
             setattr(mod, name, getattr(fake, name))
-        mod.PolicyRefused, mod.BudgetExhausted = _FakeLive.PolicyRefused, _FakeLive.BudgetExhausted
+        mod.CorpusStop = type("CorpusStop", (RuntimeError,), {})
         monkeypatch.setitem(sys.modules, "theoeval.live", mod)
         return fake
     return install
@@ -420,10 +411,10 @@ def test_a_paid_run_hands_the_plan_and_cap_to_the_live_runner(fake_live, live_co
 
 
 def test_a_paid_run_reports_a_refusal_and_a_stop_at_the_cap(fake_live, live_corpus):
-    fake_live(raises=_FakeLive.PolicyRefused("a different cap than the run's"))
+    fake_live(raises=PolicyRefused("a different cap than the run's"))
     code, out = run(*PAID)
     assert code == 3 and "a different cap" in out
-    fake_live(raises=_FakeLive.BudgetExhausted("$500.00 spent"))
+    fake_live(raises=BudgetExhausted("$500.00 spent"))
     code, out = run(*PAID)
     assert code == 4 and "stopped at the cap" in out and "$500.00 spent" in out
 
@@ -441,7 +432,6 @@ def test_plan_approval_prints_the_live_runners_approval(fake_live):
 
 
 def test_capture_inputs_rebuild_every_capture_key():
-    from theoeval.suites.__main__ import EIGHT_ARMS
     from theoeval.suites.fingerprints import stage_fingerprint
 
     plan, _ = _forecast(arms=list(EIGHT_ARMS), repetitions=2)

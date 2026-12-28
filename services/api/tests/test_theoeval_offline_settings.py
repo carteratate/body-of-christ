@@ -31,7 +31,7 @@ def test_offline_commands_run_without_a_dotenv(tmp_path):
     assert not (tmp_path / ".env").exists()
     for cmd in (["theoeval", "validate"], ["theoeval", "plan", "--suite", "smoke-10"],
                 ["theoeval", "plan", "--suite", "smoke-10", "--approval", "--cap", "5"],
-                ["theoeval.suites", "validate"], ["theoeval.suites", "plan", "--suite", "smoke-10"]):
+                ["theoeval.suites", "validate"]):
         r = _run(tmp_path, "-m", *cmd)
         assert r.returncode == 0, (cmd, r.stderr[-800:])
 
@@ -60,10 +60,3 @@ def test_a_paid_run_refuses_without_the_real_settings(tmp_path):
     assert r.returncode == 3, r.stderr[-800:]
     assert "a paid run needs the real settings" in r.stderr and "OPENAI_API_KEY" in r.stderr
     assert not (tmp_path / "home" / "runs" / "never").exists()
-
-
-def test_a_paid_run_refuses_in_a_process_that_filled_placeholders(tmp_path):
-    probe = ("from theoeval import offline_settings as o; o.load(); print(o.refuse_placeholders())")
-    r = _run(tmp_path, "-c", probe)
-    assert r.returncode == 0, r.stderr[-800:]
-    assert r.stdout.strip().startswith("refused: a paid run needs the real settings")

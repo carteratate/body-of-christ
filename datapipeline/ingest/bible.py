@@ -9,8 +9,8 @@ text lands in exactly one passage.
   - The deuterocanonical books have no pericopes (1.4c): the USFM's paragraphs (\\p), or
     stanzas (\\b) in Wisdom and Sirach, are grouped into passages of about 600 to 1,800
     characters (`group_paragraphs`). They carry no title and are cited by verse range.
-  - A Psalm title (\\d) opens the verse it precedes; Sirach's prologue is its own
-    passage, `sirach/prologue`.
+  - A Psalm title (\\d), or the line above Sirach 51, opens the verse it precedes;
+    Sirach's prologue is its own passage, `sirach/prologue`.
 
 Numbering (1.4b): WEB-C follows the KJV's verse numbers. `bible_versification.csv` moves
 the verses where the Nova Vulgata, which the Catechism and the Lectionary cite, numbers
@@ -153,7 +153,8 @@ class BookVerses:
     testament: str          # "OT" | "NT"
     verses: list[Verse] = field(default_factory=list)
     usfm_path: str = ""     # absolute path to source .usfm file
-    # A Psalm title (\\d) by the verse it precedes: Psalm 119's letter headings too.
+    # A Psalm title (\\d) by the verse it precedes: Psalm 119's letter headings and
+    # Sirach 51's title too.
     titles: dict[tuple[int, int], str] = field(default_factory=dict)
     prologue: str = ""      # Sirach's prologue (\\ip after \\is1 ... Prologue)
     # Renumbering (1.4b): each moved verse's WEB-C (chapter, verse) by its new one, and
@@ -174,94 +175,81 @@ _XREF_RE = re.compile(r"\\x\s.*?\\x\*", re.DOTALL)
 #   \w  word|strong="H1234"\w*   (regular)
 #   \+w word|strong="G1234"\+w*  (nested, used inside \wj ... \wj*)
 _STRONGS_RE = re.compile(r"\\\+?w\s+([^|\\]+?)\s*\|[^*\\]*\\\+?w\*")
-_MARKER_RE = re.compile(r"\\[a-zA-Z0-9*+]+\s*")
+# A character marker takes no room of its own: an opening one ends at its first space, a
+# closing one ("\wj*") has none, so a quotation mark after it stays on its word.
+_MARKER_RE = re.compile(r"\\\+?[a-zA-Z0-9]+(?:\*|\s?)")
+# "\v 15-16": WEB-C leaves both verses out and says so in a note. Read as its first verse.
+_VERSE_RE = re.compile(r"^\\v\s+(\d+)(?:-\d+)?\s*(.*)")
+# A line whose text is a heading, a title or a speaker's name ("\sp Friends"), not verse
+# text. The verse goes on after it, as it does after a stanza break ("\b").
+_NOT_VERSE_TEXT_RE = re.compile(r"^\\(id|ide|h|toc\d*|mt\d*|imt\d*|ms\d*|mr|s\d*|sr|r|d|sp|cl)\b")
+_RULE_RE = re.compile(r"—{3,}")     # a printed rule between sections (2 Maccabees 2:18)
 _WS_RE = re.compile(r"\s+")
+
+
+def _note_gap(note: re.Match) -> str:
+    """What a removed note leaves: nothing, or a space where it was all that stood between
+    two words (Esther 1:1, 8:13) or a word's punctuation and the next word (1 Macc 4:40)."""
+    before, after = note.string[:note.start()][-1:], note.string[note.end():][:1]
+    ends_a_word = before.isalpha() or before in tuple(",;:.!?")
+    return " " if ends_a_word and after.isalpha() else ""
 
 
 def _clean_usfm_text(raw: str) -> str:
     """Strip all USFM markup from a raw line fragment, returning plain text."""
     # Remove footnotes and cross-references (including their content).
-    text = _FOOTNOTE_RE.sub("", raw)
+    text = _FOOTNOTE_RE.sub(_note_gap, raw)
     text = _XREF_RE.sub("", text)
     # Expand Strong's markup to just the word.
     text = _STRONGS_RE.sub(r"\1", text)
     # Strip all remaining backslash markers.
-    text = _MARKER_RE.sub(" ", text)
+    text = _MARKER_RE.sub("", text)
     return _WS_RE.sub(" ", text).strip()
 
 
 def parse_usfm_file(path: str) -> dict[tuple[int, int], str]:
     """Parse one USFM file and return a dict of {(chapter, verse): cleaned_text}.
 
-    Multi-line verses are joined with a single space.
-    Lines that carry no verse data (\\p, \\q1, chapter markers, etc.) are ignored
-    unless they are continuation lines for the current verse.
+    A verse runs to the next verse or chapter marker: its lines, across paragraph, poetry
+    and stanza breaks, are joined with a single space. Headings, titles, speaker names and
+    printed rules are left out.
     """
     verses: dict[tuple[int, int], str] = {}
-    current_chapter: int = 0
-    current_verse: int | None = None
+    chapter = 0
+    key: tuple[int, int] | None = None
 
     with open(path, encoding="utf-8", errors="replace") as fh:
-        for raw_line in fh:
-            line = raw_line.rstrip("\n\r")
-
-            # Chapter marker: \c N
-            c_match = re.match(r"^\\c\s+(\d+)", line)
-            if c_match:
-                current_chapter = int(c_match.group(1))
-                current_verse = None
-                continue
-
-            # Verse marker: \v N text...
-            v_match = re.match(r"^\\v\s+(\d+)\s*(.*)", line)
-            if v_match and current_chapter > 0:
-                current_verse = int(v_match.group(1))
-                rest = v_match.group(2)
-                text = _clean_usfm_text(rest)
-                key = (current_chapter, current_verse)
-                verses[key] = text
-                continue
-
-            # Continuation line for current verse (non-empty, not a new marker block).
-            # Lines starting with a backslash marker that introduce structure (\\p, \\q*)
-            # may still carry text after the marker tag — we only skip if they produce
-            # no text at all after cleaning.
-            if current_verse is not None and current_chapter > 0:
-                # Skip pure structural markers with no text payload.
-                # A line is continuation if it's not a new \\c / \\v / \\id header.
-                # A numbered heading (\\s1, \\ms1) is structural too: WEB-C's
-                # "THE SONG OF THE THREE HOLY CHILDREN" followed Daniel 3:23 (1.4a).
-                if re.match(r"^\\(id|ide|h|toc|mt|imt|ms\d*|mr|s\d*|sr|r|d|sp|b|li|lim|cls)\b",
-                            line):
-                    # These are always structural — reset verse context.
-                    current_verse = None
-                    continue
-                cleaned = _clean_usfm_text(line)
-                if cleaned:
-                    key = (current_chapter, current_verse)
-                    if key in verses:
-                        verses[key] = verses[key] + " " + cleaned
-                    else:
-                        verses[key] = cleaned
-
+        for line in fh:
+            if m := re.match(r"^\\c\s+(\d+)", line):
+                chapter, key = int(m.group(1)), None
+            elif chapter and (m := _VERSE_RE.match(line)):
+                key = (chapter, int(m.group(1)))
+                verses[key] = _clean_usfm_text(m.group(2))
+            elif key is not None and not _NOT_VERSE_TEXT_RE.match(line):
+                text = _clean_usfm_text(line)
+                if text and not _RULE_RE.fullmatch(text):
+                    verses[key] = f"{verses[key]} {text}".strip()
     return verses
 
 
 def parse_usfm_titles(path: str) -> dict[tuple[int, int], str]:
-    """Each \\d line's cleaned text, keyed by the (chapter, verse) of the next verse."""
+    """Each \\d line's cleaned text, and a \\p line's that stands between a chapter's number
+    and its first verse (Sirach 51 only), keyed by the (chapter, verse) of the next verse."""
     titles: dict[tuple[int, int], str] = {}
-    chapter, pending = 0, []
+    chapter, opening, pending = 0, False, []
     with open(path, encoding="utf-8", errors="replace") as fh:
         for line in fh:
             if m := re.match(r"^\\c\s+(\d+)", line):
-                chapter = int(m.group(1))
-            elif re.match(r"^\\d\b", line):
+                chapter, opening = int(m.group(1)), True
+            elif re.match(r"^\\d\b", line) or (opening and re.match(r"^\\p\s+\S", line)):
                 pending.append(_clean_usfm_text(line[2:]))
-            elif (m := re.match(r"^\\v\s+(\d+)", line)) and pending:
-                titles[(chapter, int(m.group(1)))] = " ".join(t for t in pending if t)
-                pending = []
+            elif m := re.match(r"^\\v\s+(\d+)", line):
+                opening = False
+                if pending:
+                    titles[(chapter, int(m.group(1)))] = " ".join(t for t in pending if t)
+                    pending = []
     if pending:
-        raise ValueError(f"{path}: a \\d title with no verse after it")
+        raise ValueError(f"{path}: a title with no verse after it")
     return titles
 
 
@@ -310,7 +298,7 @@ def parse_usfm_paragraph_starts(path: str) -> set[tuple[int, int]]:
                 continue
             if not chapter:
                 continue
-            if m := re.match(r"^\\v\s+(\d+)\s*(.*)", line):
+            if m := _VERSE_RE.match(line):
                 if verse is not None and close_verse():
                     pending = True
                 verse = int(m.group(1))
@@ -805,7 +793,7 @@ def _pieces(book: str, chapter: int, verses: list[tuple[int, int, str]], content
 
 def _with_titles(book: BookVerses) -> list[Verse]:
     """The book's verses, a Psalm title opening the verse it precedes (C-11, Carter
-    9 Oct 2026): no marker or number of its own."""
+    9 Oct 2026; Sirach 51's, 25 Dec 2026): no marker or number of its own."""
     return [Verse(v.book, v.chapter, v.verse,
                   f"{book.titles[(v.chapter, v.verse)]} {v.text}".strip()
                   if (v.chapter, v.verse) in book.titles else v.text)
