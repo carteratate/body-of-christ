@@ -3,7 +3,7 @@ import type { CuratedExample } from "./api";
 /**
  * The curated example fetched on the server, so /guest/example arrives with its passages
  * in the HTML instead of loading them after the page (pre-outreach WS5). It calls the API
- * directly, as the `/v1` proxy does (CLAUDE.md §1): server-side `API_URL` and the
+ * directly, as the `/v1` proxy does: server-side `API_URL` and the
  * internal secret, never from the browser. Not cached here: the API caches the example
  * for five minutes, and a cache here would keep serving an example the API has withdrawn
  * (a 404 does not replace a cached 200). Any failure returns null and the page loads the

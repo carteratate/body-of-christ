@@ -53,6 +53,9 @@ export const LEGACY_COLLECTIONS: Readonly<Record<string, LegacyCollection>> = {
   medieval: { key: "theologians" },
 };
 
+/** The brand accent, for a collection the app does not know. */
+export const FALLBACK_HEX = "#C4972A";
+
 /** The collection key in today's vocabulary: an old key's new one, any other unchanged. */
 export function canonicalCollectionKey(key: string): string {
   return Object.hasOwn(LEGACY_COLLECTIONS, key) ? LEGACY_COLLECTIONS[key].key : key;

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import dataclasses
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, patch
 
 from app.rag.compare import shared_runner
 from app.rag.pipelines.registry import PIPELINES
@@ -82,3 +82,30 @@ async def test_capture_does_not_share_one_pool_across_differing_rrf_k():
     at_20 = artifacts.candidate_pools["hyde_cohere_luna"]["bible"]
     at_60 = artifacts.candidate_pools["hyde_cohere_luna_rrf60"]["bible"]
     assert [c.rrf_score for c in at_20] != [c.rrf_score for c in at_60]
+
+
+# A value other than the default for every retrieval setting. A new RetrievalConfig field
+# fails the test below until it is added here, and then until the pool key includes it.
+_OTHER_VALUE = {
+    "fts": False, "retrieval_k_override": 12, "rrf_k": 60, "hyde_luna_model": "other-model",
+    "hyde_genre_luna_model": "other-model", "hyde_sample": 1, "fts_mode": "min_match",
+    "qdrant_oversampling": 2.0, "qdrant_rescore": False,
+}
+# Paths the shared capture refuses to switch off, or that no shared arm switches off.
+_NOT_SHARED = {"hyde", "query"}
+
+
+async def test_every_retrieval_setting_gets_its_own_pool():
+    """Two arms that differ in one setting must never share a cached candidate pool."""
+    fields = {f.name for f in dataclasses.fields(PIPELINES["hyde_cohere_luna"].retrieval)}
+    assert fields == set(_OTHER_VALUE) | _NOT_SHARED
+    ranked = {"bible": [RetrievalPath("hyde", [retrieval_row(0)])]}
+    for name, value in _OTHER_VALUE.items():
+        base = dataclasses.replace(PIPELINES["hyde_cohere_luna"], name="base")
+        with capture_steps(
+            vector=AsyncMock(return_value=ranked),
+            fts=AsyncMock(return_value={"bible": [retrieval_row(0)]}),
+        ), patch.object(shared_runner.fetch_positions, "run", AsyncMock(side_effect=lambda m: m)) as built:
+            await shared_runner.capture(
+                "q", ["bible"], 4, [base, _variant("hyde_cohere_luna", "arm", **{name: value})])
+        assert built.await_count == 2, f"{name} is missing from the pool's shape key"

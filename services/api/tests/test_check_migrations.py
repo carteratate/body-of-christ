@@ -171,18 +171,42 @@ def test_an_applied_migration_must_not_be_deleted_or_renamed(repo):
 
 
 def test_a_new_migration_cannot_reuse_a_number(repo):
-    _add(repo, "0002_preferences.sql", "CREATE TABLE preferences (id uuid);\n")
+    _add(repo, "0002_preferences.sql", "ALTER TABLE documents ADD COLUMN p text;\n")
     [problem] = check("master~1", repo)
     assert "number 0002 is already used by 0002_genre.sql" in problem
 
 
 def test_two_new_migrations_cannot_share_a_number(repo):
-    _add(repo, "0003_a.sql", "CREATE TABLE a (id uuid);\n")
-    _add(repo, "0003_b.sql", "CREATE TABLE b (id uuid);\n")
+    _add(repo, "0003_a.sql", "ALTER TABLE documents ADD COLUMN a text;\n")
+    _add(repo, "0003_b.sql", "ALTER TABLE documents ADD COLUMN b text;\n")
     [problem] = check("master~2", repo)
     assert problem.startswith("0003_b.sql: number 0003 is already used by 0003_a.sql")
 
 
+def test_a_new_migration_comes_after_the_highest(repo):
+    _add(repo, "0050_late.sql", "ALTER TABLE documents ADD COLUMN a text;\n")
+    _add(repo, "0039_early.sql", "ALTER TABLE documents ADD COLUMN b text;\n")
+    _add(repo, "0035_studies.sql", "ALTER TABLE documents ADD COLUMN c text;\n")
+    [problem] = check("master~2", repo)
+    assert problem.startswith("0039_early.sql: number 0039 is below the base's highest (0050)")
+
+
+@pytest.mark.parametrize("sql,missing", [
+    ("CREATE TABLE notes (id uuid);", ["notes"]),
+    ("CREATE TABLE IF NOT EXISTS public.notes (id uuid);\n"
+     "ALTER TABLE notes ENABLE ROW LEVEL SECURITY;", []),
+    ("CREATE TABLE a (id uuid); CREATE TABLE b (id uuid);\n"
+     "ALTER TABLE public.a ENABLE ROW LEVEL SECURITY;", ["b"]),
+    ("CREATE TABLE a (id uuid);\n-- ALTER TABLE a ENABLE ROW LEVEL SECURITY;", ["a"]),
+    ("CREATE TABLE staging.documents (id uuid);", []),
+])
+def test_a_new_table_needs_row_level_security(repo, sql, missing):
+    _add(repo, "0003_t.sql", sql + "\n")
+    assert check("master~1", repo) == [
+        f"0003_t.sql: creates {t} without ALTER TABLE {t} ENABLE ROW LEVEL SECURITY in the same file"
+        for t in missing]
+
+
 def test_a_badly_named_migration_fails(repo):
-    _add(repo, "3_Notes.sql", "CREATE TABLE notes (id uuid);\n")
+    _add(repo, "3_Notes.sql", "ALTER TABLE documents ADD COLUMN notes text;\n")
     assert check("master~1", repo) == ["3_Notes.sql: name it NNNN_lowercase_words.sql"]

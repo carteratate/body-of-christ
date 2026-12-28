@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { getCollectionMeta } from "@/lib/collections";
+import { FALLBACK_HEX, getCollectionMeta } from "@/lib/collections";
 import type { CollectionScore } from "@/lib/api";
 
 interface RelevanceChartProps {
@@ -31,7 +31,7 @@ export function RelevanceChart({ scores, explanations, explanationsDone }: Relev
       {scores.map((s, i) => {
         const meta = getCollectionMeta(s.collection);
         const label = meta?.label ?? s.collection;
-        const color = meta?.hex ?? "#C4972A";
+        const color = meta?.hex ?? FALLBACK_HEX;
         const isOpen = expanded === s.collection;
         const barWidth = animated ? (s.score / maxScore) * 100 : 0;
         const explanation = explanations[s.collection];

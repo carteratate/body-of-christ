@@ -21,7 +21,7 @@ import {
 } from "@/lib/analytics";
 import { AttachedPassage } from "./AttachedPassage";
 import { RelevanceExplanation } from "./RelevanceExplanation";
-import { canonicalCollectionKey, getCollectionMeta, hexToRgb } from "@/lib/collections";
+import { FALLBACK_HEX, canonicalCollectionKey, getCollectionMeta, hexToRgb } from "@/lib/collections";
 import { displayRole, opensWithRole, voiceCaption } from "@/lib/passageRole";
 import { RejectedVoice, RoleCaption } from "@/components/common/RejectedVoice";
 import { isUuid } from "@/lib/uuid";
@@ -147,7 +147,7 @@ function RemovedChunkCard({ result, tombstone, isGuest = false }: {
   const { source, chunk_id } = result;
   const collectionMeta = getCollectionMeta(source.collection);
   const color = collectionMeta?.color ?? "var(--color-brand-accent)";
-  const rgb = hexToRgb(collectionMeta?.hex ?? "#C4972A");
+  const rgb = hexToRgb(collectionMeta?.hex ?? FALLBACK_HEX);
   const title = tombstone.title || source.document_title;
   const author = tombstone.author ?? source.author;
   const displayAuthor = author?.trim() === "Catholic Church" ? null : author;
@@ -229,7 +229,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
 
   const collectionMeta = getCollectionMeta(collection);
   const color = collectionMeta?.color ?? "var(--color-brand-accent)";
-  const hex = collectionMeta?.hex ?? "#C4972A";
+  const hex = collectionMeta?.hex ?? FALLBACK_HEX;
   const rgb = hexToRgb(hex);
 
   // Who wrote it (2.4b): the registry's attribution ("Pseudo-Justin"), a quoted
