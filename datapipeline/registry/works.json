@@ -59336,6 +59336,48 @@
   "card_translator": "Translated by Mary H. Allies (1898)"
  },
  {
+  "work_id": "church-fathers/theworkofstoptat00philuoft-against-the-donatists",
+  "document_id": "f65130c4-caf6-5be9-a383-41682529302c",
+  "collection": "church-fathers",
+  "source_key": "church-fathers/theworkofstoptat00philuoft/against-the-donatists",
+  "title": "Against the Donatists",
+  "author": "Optatus of Milevis",
+  "frozen_on": "2026-12-28",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": "genuine",
+   "clavis": null,
+   "basis": "Quasten III (Spanish), pp. 141-142, Book 7 included",
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 370,
+  "date_display": "370 to 374, revised 385 to 390",
+  "translation": "",
+  "source_credit": "Translated by O. R. Vassall-Phillips (1917)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by O. R. Vassall-Phillips (1917)"
+ },
+ {
   "work_id": "church-fathers/third-century-2/iii.iii",
   "document_id": "c7a1cced-c7f1-57aa-b0ea-da3a99edcc33",
   "collection": "church-fathers",
