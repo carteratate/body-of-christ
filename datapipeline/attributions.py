@@ -808,9 +808,9 @@ DOCUMENTS[_ASCETIC + "ascetic-discourses"] = {
     "basis": f"{CLARKE_BASIL}; {QUASTEN_ASCETIC} (Gribomont)"}
 
 # The Rule of St. Benedict (Hunter Blair, 1906; the sweep, section 5).
-DOCUMENTS["church-fathers/ruleofstbenedict00bene_1-the-rule"] = {
+DOCUMENTS["church-fathers/ruleofstbenedict00bene-1-the-rule"] = {
     "certainty": "genuine",
-    "basis": "Hunter Blair (1906), pp. v-ix; Gregory the Great, Dialogues II, 36"}
+    "basis": "Hunter Blair (1906), pp. vii-ix; Gregory the Great, Dialogues II, 36"}
 
 # Fields the registry's `attribution` object takes from DOCUMENTS; the rest are facts.
 ATTRIBUTION_KEYS = ("credited_as", "certainty", "clavis", "basis")

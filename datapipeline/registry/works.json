@@ -57500,12 +57500,25 @@
   },
   "attribution": {
    "credited_as": null,
-   "certainty": null,
+   "certainty": "genuine",
    "clavis": null,
-   "basis": null,
+   "basis": "Hunter Blair (1906), pp. vii-ix; Gregory the Great, Dialogues II, 36",
    "editorial_judgments": []
   },
-  "works": []
+  "works": [],
+  "genre": "rule",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 535,
+  "date_display": "c. 535",
+  "translation": "",
+  "source_credit": "Translated by D. Oswald Hunter Blair (1906)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by D. Oswald Hunter Blair (1906)"
  },
  {
   "work_id": "church-fathers/sanctiaugustiniv00poss-life-of-augustine",

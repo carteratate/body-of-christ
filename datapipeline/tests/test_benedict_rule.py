@@ -21,8 +21,10 @@ def _changed(old, new):
 @pytest.mark.parametrize("old, new, stops", [
     ("III. Of calling", "Of calling", "Chapter 4 where 3 is due"),
     ("72. And never to despair of the mercy of God.", "", "272 paragraphs, not 273"),
+    (" our true king.", " our true king,\n\n", "a paragraph cut short on p. 3"),
+    ("16. To visit the sick.", "17. To visit the sick.", "out of order"),
 ])
-def test_a_lost_chapter_or_paragraph_stops_the_build(old, new, stops):
+def test_lost_or_cut_text_stops_the_build(old, new, stops):
     with pytest.raises(ValueError, match=stops):
         rule.sections(_changed(old, new))
 

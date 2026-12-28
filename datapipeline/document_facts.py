@@ -440,7 +440,7 @@ FATHERS_DATES = {
     _CF + "spckbasil-the-shorter-rules": (
         370, "c. 370 to 378", "Clarke (1925), p. 17; II (Spanish), Basil, pp. 233-234"),
     # 5.6a: the Rule of St. Benedict (Hunter Blair, 1906).
-    _CF + "ruleofstbenedict00bene_1-the-rule": (535, "c. 535", "Hunter Blair (1906), p. vii"),
+    _CF + "ruleofstbenedict00bene-1-the-rule": (535, "c. 535", "Hunter Blair (1906), p. vii"),
     # 5.6a: Possidius's Life of St. Augustine (Weiskotten, 1919).
     _CF + "sanctiaugustiniv00poss-life-of-augustine": (
         431, "431 to 439", "III (Spanish), Augustine, p. 409"),
@@ -554,7 +554,7 @@ FATHERS_GENRES = {
         ("preliminary-sketch", "treatise"), ("ascetic-discourses", "sermon"),
         ("on-the-judgment-of-god", "treatise"), ("concerning-faith", "treatise"),
         ("the-morals", "rule"), ("the-longer-rules", "rule"), ("the-shorter-rules", "rule"))},
-    _CF + "ruleofstbenedict00bene_1-the-rule": "rule",
+    _CF + "ruleofstbenedict00bene-1-the-rule": "rule",
     _CF + "didascaliaaposto0000unse-didascalia-apostolorum": "manual",
     _CF + "moralsonbookofj01greg-morals-on-the-book-of-job": "commentary",   # 5.6a
     _CF + "commentaryluke01cyriuoft-commentary-on-luke": "commentary",   # 5.6a
