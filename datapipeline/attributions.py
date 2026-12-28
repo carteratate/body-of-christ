@@ -838,10 +838,9 @@ WORKS.update({
         "basis": f"{_GUIDE} (Necrosima and Paraenetica), with Burgess's references to the Roman edition"},
     ("church-fathers/selectmetricalhy00ephrrich-metrical-hymns", "hymn-35"): {
         "author": "Ephrem the Syrian", "certainty": "genuine",
-        "basis": f"{_GEDSH}; Burgess's reference (Hymns on Faith 49)"},
+        "notes": "Hymn 35 is Hymn 49 on Faith.",
+        "basis": f"{_GEDSH}; Burgess's reference to the Roman edition (Hymns on Faith 49)"},
 })
-DOCUMENTS["church-fathers/selectmetricalhy00ephrrich-metrical-hymns"] = {
-    "notes": "Hymn 35 is Hymn 49 on Faith.", "basis": "Burgess's reference to the Roman edition"}
 DOCUMENTS["church-fathers/selectmetricalhy00ephrrich-metrical-homilies"] = {
     "certainty": "genuine",
     "notes": "Homilies 1 and 2 are Hymns 11 and 12 on Paradise; 3, 4, 7, 8 and 9 are Hymns 23, 67, "
