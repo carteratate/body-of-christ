@@ -456,6 +456,15 @@ FATHERS_DATES = {
     _CF + "selectworksofsep41ephr-three-rhythms-concerning-the-faith": (None, "before 363", "Brock, Brief Guide, Chronology"),
     # 5.6a: Bishop Sarapion's Prayer-Book (Wordsworth, 1923).
     _CF + "bishopsarapionsp0000john-prayer-book": (350, "c. 350", "Quasten II (Spanish), p. 88"),
+    # 5.6a: Budge's Paradise of the Holy Fathers (1907).
+    _CF + "paradiseorgarden02ann-the-sayings-of-the-holy-fathers":
+        (None, "perhaps late 5th century", "Quasten II (Spanish), p. 204"),
+    _CF + "paradiseorgarden01ann-the-second-book-of-the-histories":
+        (None, "by the 7th century", "Budge 1907, I, pp. xxvii-xxviii: in the collection arranged for the Patriarch George"),
+    _CF + "paradiseorgarden01ann-the-asketikon-of-the-monks-of-tabenna":
+        (None, "by the 7th century", "Budge 1907, I, pp. xxvii-xxviii; Quasten II (Spanish), p. 172, on the Lives"),
+    _CF + "paradiseorgarden01ann-the-histories-of-the-monks-of-egypt":
+        (400, "c. 400", "Quasten II (Spanish), p. 194"),
     # 5.6a: Adomnán's Life of St. Columba (Reeves, 1874).
     _CF + "lifesaintcolumb00adamgoog-life-of-columba": (692, "c. 692 to 697", "Quasten IV, Spanish, p. 579: probably"),
     # 5.6a: Egeria's Pilgrimage (McClure and Feltoe, 1919).
@@ -593,6 +602,10 @@ FATHERS_GENRES = {
     _CF + "stpatrickhiswrit00whituoft-letter-to-the-soldiers-of-coroticus": "letter",
     _CF + "didascaliaaposto0000unse-didascalia-apostolorum": "manual",
     _CF + "bishopsarapionsp0000john-prayer-book": "manual",
+    _CF + "paradiseorgarden02ann-the-sayings-of-the-holy-fathers": "other",
+    _CF + "paradiseorgarden01ann-the-second-book-of-the-histories": "other",
+    _CF + "paradiseorgarden01ann-the-asketikon-of-the-monks-of-tabenna": "other",
+    _CF + "paradiseorgarden01ann-the-histories-of-the-monks-of-egypt": "other",
     _CF + "moralsonbookofj01greg-morals-on-the-book-of-job": "commentary",   # 5.6a
     _CF + "commentaryluke01cyriuoft-commentary-on-luke": "commentary",   # 5.6a
     _CF + "lettersofsambros45ambr-letters": "letter",   # 5.6a

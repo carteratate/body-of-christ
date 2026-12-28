@@ -864,6 +864,32 @@ DOCUMENTS["church-fathers/bishopsarapionsp0000john-prayer-book"] = {
     "basis": "Quasten II (Spanish), pp. 88-90; M. E. Johnson, The Prayers of Sarapion of Thmuis "
              "(1995), as reviewed by B. D. Spinks, Journal of Theological Studies, October 1997; Quasten "
              "also lists B. Botte, L'Eucologe de Sérapion est-il authentique? (1964)"}
+# Budge's Paradise of the Holy Fathers (1907; the sweep, section 5): four anonymous works.
+DOCUMENTS["church-fathers/paradiseorgarden02ann-the-sayings-of-the-holy-fathers"] = {
+    "certainty": "anonymous",
+    "attribution_note": "Sayings of the monks of the Egyptian desert, first gathered by unknown "
+                        "hands, perhaps at the end of the 5th century; the order is that of a "
+                        "Syriac collection made in the 7th century in the Church of the East.",
+    "basis": "Quasten II (Spanish), pp. 204-206, which lists this Syriac collection; Budge "
+             "1907, I, pp. xxvii-xxviii"}
+DOCUMENTS["church-fathers/paradiseorgarden01ann-the-second-book-of-the-histories"] = {
+    "certainty": "anonymous",
+    "attribution_note": "Stories of monks and nuns by unknown writers, as a Syriac collection of "
+                        "the 7th century, made in the Church of the East, has them; it gave them "
+                        "to Palladius.",
+    "basis": "Budge 1907, I, pp. xxvii-xxviii and lxi"}
+DOCUMENTS["church-fathers/paradiseorgarden01ann-the-asketikon-of-the-monks-of-tabenna"] = {
+    "certainty": "anonymous",
+    "attribution_note": "Stories of Pachomius and his monks by an unknown writer, one of several "
+                        "early accounts of his life, from a Syriac collection of the 7th century "
+                        "made in the Church of the East.",
+    "basis": "Quasten II (Spanish), p. 172, on the Lives of Pachomius; Budge 1907, I, pp. "
+             "xxvii-xxviii"}
+DOCUMENTS["church-fathers/paradiseorgarden01ann-the-histories-of-the-monks-of-egypt"] = {
+    "certainty": "anonymous",
+    "attribution_note": "By an unknown writer, one of seven travellers who visited the monks of "
+                        "Egypt in 394 and 395; the Syriac wrongly gives it to Jerome.",
+    "basis": "Quasten II (Spanish), p. 194; Budge 1907, I, introduction"}
 # Adomnán's Life of St. Columba (Reeves, 1874; the sweep, section 5).
 DOCUMENTS["church-fathers/lifesaintcolumb00adamgoog-life-of-columba"] = {
     "certainty": "genuine", "basis": "Quasten IV (Spanish), pp. 577-579"}

@@ -13362,5 +13362,49 @@
   "hashed_on": "2026-12-28",
   "role": "vendored-unregistered",
   "note": "the text of the prayers of Bishop Sarapion's Prayer-Book (1923): typed from the page images and compared word by word with the OCR of two scans, bishopsarapionsp0000john and bishopsarapionsp0000sara (ocr/typed.py, reader `collated`)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/collated-budge-paradise-1/text.txt",
+  "sha256": "5f95b76f50809df902eec497c6787a773af38b35d9de7f908ebdb04462baeb49",
+  "bytes": 480048,
+  "url": "https://archive.org/details/paradiseorgarden01ann",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "the text of Budge's Paradise (1907), vol. I, the Second Book of the Histories, the \"Asketikon\" and the Histories of the Monks of Egypt, pp. 197–382: collated word by word from the OCR of the Internet Archive's scans (ocr/typed.py, reader `collated`)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/collated-budge-paradise-2/text.txt",
+  "sha256": "51f8b6db0870e4f36e618a1caa687053e498d767864877a3d90c3d3114b02bc6",
+  "bytes": 727568,
+  "url": "https://archive.org/details/paradiseorgarden02ann",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "the text of Budge's Paradise (1907), vol. II, the Sayings of the Holy Fathers, pp. 3–283: collated word by word from the OCR of the Internet Archive's scans (ocr/typed.py, reader `collated`)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/paradiseorgarden02ann/paradiseorgarden02ann_djvu.xml",
+  "sha256": "d36ef17470d8b3a6cd8e311df0d60df241329879816138c881a9a58107a23915",
+  "bytes": 14220714,
+  "url": "https://archive.org/download/paradiseorgarden02ann/paradiseorgarden02ann_djvu.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Budge's Paradise, vol. II, 1907): the OCR the collated text is checked against (1.2f)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/paradiseorgarden01ann/paradiseorgarden01ann_djvu.xml",
+  "sha256": "fa686c23e250c825b5ad6e7cbddac18b3fb5804f6ee6c9a80a028c694e21b4d4",
+  "bytes": 17198196,
+  "url": "https://archive.org/download/paradiseorgarden01ann/paradiseorgarden01ann_djvu.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Budge's Paradise, vol. I, 1907): the OCR the collated text is checked against (1.2f)"
  }
 ]

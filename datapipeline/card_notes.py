@@ -429,6 +429,18 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "a later study finds several hands, with Sarapion perhaps the compiler.": (caution(
         "authorship", "Two of the prayers bear his name; Quasten gives him them all, a later study "
                       "finds several hands and makes him perhaps the compiler."),),
+    # 5.6a: Budge's Paradise of the Holy Fathers (1907).
+    **_fact_as_is("card", "authorship",
+        "Sayings of the monks of the Egyptian desert, first gathered by unknown hands, perhaps "
+        "at the end of the 5th century; the order is that of a Syriac collection made in the "
+        "7th century in the Church of the East.",
+        "Stories of monks and nuns by unknown writers, as a Syriac collection of the 7th "
+        "century, made in the Church of the East, has them; it gave them to Palladius.",
+        "Stories of Pachomius and his monks by an unknown writer, one of several early "
+        "accounts of his life, from a Syriac collection of the 7th century made in the Church "
+        "of the East.",
+        "By an unknown writer, one of seven travellers who visited the monks of Egypt in 394 "
+        "and 395; the Syriac wrongly gives it to Jerome."),
     # 5.6a: Basil's Ascetic Works (Clarke, 1925).
     **_fact_as_is("card", "authorship",
         "Its attribution to Basil is disputed: some modern scholars have rejected it, but "
