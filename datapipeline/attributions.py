@@ -819,6 +819,9 @@ DOCUMENTS["church-fathers/dialoguesofsaint00greg-dialogues"] = {
 # Gregory of Tours, the History of the Franks (Dalton, 1927; the sweep, section 5).
 DOCUMENTS["church-fathers/historyoffranks0002greg-history-of-the-franks"] = {
     "certainty": "genuine", "basis": "the work's own Preface and Book 10, Chapter 31"}
+# Gregory of Nyssa, the Life of St. Macrina (Clarke, 1916; the sweep, section 5).
+DOCUMENTS["church-fathers/ldpd-11899093-000-life-of-st-macrina"] = {
+    "certainty": "genuine", "basis": "Quasten II (Spanish), pp. 306-307"}
 
 # Fields the registry's `attribution` object takes from DOCUMENTS; the rest are facts.
 ATTRIBUTION_KEYS = ("credited_as", "certainty", "clavis", "basis")

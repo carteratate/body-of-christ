@@ -13120,5 +13120,27 @@
   "hashed_on": "2026-12-28",
   "role": "vendored-unregistered",
   "note": "Roger Pearse's transcription of Gregory's Dialogues (1911), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/ldpd_11899093_000/ldpd_11899093_000_djvu.xml",
+  "sha256": "1262291b488e662fcc4934988e45488c09a89c21da70bdadc77233670a98df81",
+  "bytes": 920025,
+  "url": "https://archive.org/download/ldpd_11899093_000/ldpd_11899093_000_djvu.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Gregory of Nyssa's Life of St. Macrina, Clarke, 1916): the OCR the typed text is checked against (1.2f)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-gregory-macrina/gregory_macrina_1_life.htm",
+  "sha256": "6f7c639d1930b6c1315798338ba7f4e2c726d7c6fc69e6560995b4d3f5c9069e",
+  "bytes": 72589,
+  "url": "https://www.tertullian.org/fathers/gregory_macrina_1_life.htm",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of the Life of St. Macrina (1916), public domain: the typed text (ocr/typed.py)"
  }
 ]

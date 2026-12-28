@@ -2108,7 +2108,8 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": "5.6a"
- }, {
+ },
+ {
   "work": "The History of the Franks",
   "author": "Gregory of Tours",
   "collection": "church-fathers",
@@ -2126,7 +2127,24 @@
   "checked_on": null,
   "planned_for": "5.6a"
  },
-
+ {
+  "work": "The Life of St. Macrina",
+  "author": "Gregory of Nyssa",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/ldpd_11899093_000/",
+  "document_id": null,
+  "edition": "St. Gregory of Nyssa, The Life of St. Macrina, translated by W. K. Lowther Clarke (Early Church Classics; London: Society for Promoting Christian Knowledge, 1916), pp. 17–79; Roger Pearse's transcription (tertullian.org) checked against Internet Archive scan ldpd_11899093_000",
+  "translator": "W. K. Lowther Clarke",
+  "first_published": 1916,
+  "source_url": "https://archive.org/details/ldpd_11899093_000",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by W. K. Lowther Clarke (1916)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": "5.6a"
+ },
  {
   "work": "Preliminary Sketch of the Ascetic Life",
   "author": "Basil",
