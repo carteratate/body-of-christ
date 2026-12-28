@@ -4,12 +4,14 @@
 
 This follows [Experiment 014](experiment-014.md), whose 30 questions and 85 expected passages it uses.
 
+**This describes the Bible searched together with other collections.** A Bible-only search already writes all eight kinds of imagined passage, not four, so it misses less: about 60 of the 85 are found with the cut-off and 63 without it (same replay). The first version of this report missed that difference.
+
 ## How the search works
 
 For the Bible, the site searches in three ways and merges the results into at most about 100 passages for Cohere to rank:
 
 1. **The reader's question,** by meaning.
-2. **Imagined passages.** A model picks four of eight kinds of Bible writing, writes a made-up passage of each kind, and the site looks for real ones like it.
+2. **Imagined passages.** When other collections are searched too, a model picks four of eight kinds of Bible writing, writes a made-up passage of each kind, and the site looks for real ones like it.
 3. **Keywords.**
 
 Each search takes its best 50. The first two then drop anything under 0.50.
@@ -59,7 +61,7 @@ The site's own merging, replayed on the saved searches:
 | Cut-off at 0.40 | 58 | 99 |
 | Cut-off at 0.30 | 60 | 100 |
 | **No cut-off** | **61** | 100 |
-| Write all eight kinds of imagined passage, keep the cut-off | 60 | 92 |
+| Write all eight kinds of imagined passage, keep the cut-off (a Bible-only search today) | 60 | 92 |
 | No cut-off and all eight kinds | 63 | 100 |
 | No cut-off, up to 150 passages to Cohere | 65 | 147 |
 | No keyword search, keep the cut-off | 43 | 58 |
@@ -76,6 +78,7 @@ It reported 46 of 85 never found, from one search per question. The search varie
 
 ## Limits
 
+- Experiment 014's searches and these used the four-kind way, though 014 called them Bible searches.
 - Found is not shown. The reranker and two model calls still choose, and dropping the cut-off also lets in weaker passages.
 - The 30 questions and expected passages are one draft, approved by Carter.
 

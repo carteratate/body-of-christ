@@ -7,7 +7,7 @@
 ## What was done
 
 - 30 new questions with 85 expected passages, approved by Carter and committed before either model scored anything (`services/api/theoeval/landmarks/questions.json`).
-- One Bible search per question, through the site's own search steps. Both models ranked every passage found, each with its own cut-off (0.30 and 0.02).
+- One Bible search per question, through the site's own search steps as they run when the Bible is searched with other collections. **Correction:** a Bible-only search writes eight kinds of imagined passage instead of four and finds more, so the 25-place column below is not quite a Bible-only search. Both models ranked every passage found, each with its own cut-off (0.30 and 0.02).
 - Where the library splits an expected passage, either half counts.
 
 **The rule, set beforehand:** recommend Rerank 4 Pro for the Bible only if it sends on more, with less than a 1 in 20 chance of luck at 10 places (exact sign-flip test, each question counted once).
