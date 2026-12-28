@@ -35,7 +35,7 @@ def test_two_documents_a_section_to_each_discourse():
         "Prose Refutations of Mani, Marcion, and Bardaisan, First Discourse to Hypatius, "
         "Against the False Teachers")
     assert refutations.passages[0].content == "Look at this."
-    assert virginity.passages[0].reference == "On Virginity"
+    assert virginity.passages[0].reference == "Discourse on Virginity, Stanzas I–LV"
 
 
 def test_a_missing_section_or_stanza_stops_the_build():
@@ -88,7 +88,7 @@ def docs():
 def test_the_works_build(docs):
     assert [(d.title, d.author) for d in docs] == [
         ("Prose Refutations of Mani, Marcion, and Bardaisan", "Ephrem the Syrian"),
-        ("On Virginity", "Ephrem the Syrian")]
+        ("Discourse on Virginity", "Ephrem the Syrian")]
     assert len({p.anchor for d in docs for p in d.passages}) == sum(len(d.passages) for d in docs)
     # The print's stanza numbers run on: a lost stanza keeps its number, or shares its neighbour's.
     for section, last in (("bardaisan", 96), ("discourse", 55)):
