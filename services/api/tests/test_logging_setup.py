@@ -60,16 +60,6 @@ def test_levels_map_to_railway_severities(level, expected):
     assert railway_level(level) == expected
 
 
-def test_json_line_carries_level_message_and_logger():
-    line = JsonFormatter().format(_record(logging.WARNING))
-
-    entry = json.loads(line)
-    assert entry["level"] == "warn"
-    assert entry["message"] == "hello world"
-    assert entry["logger"] == "app.test"
-    assert entry["timestamp"].endswith("+00:00")
-
-
 def test_a_traceback_stays_on_one_line():
     try:
         raise ValueError("boom")
@@ -103,6 +93,7 @@ def test_configure_logging_writes_json_to_the_stream():
     entry = json.loads(stream.getvalue())
     assert entry == {**entry, "level": "info", "message": "pipeline timing: runner=1.50s",
                      "logger": "app.rag.pipeline"}
+    assert entry["timestamp"].endswith("+00:00")
 
 
 def test_a_terminal_gets_text_unless_json_is_forced():

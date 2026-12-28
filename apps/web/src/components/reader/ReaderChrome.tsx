@@ -2,7 +2,8 @@
 
 import { ChevronLeft, ChevronRight, Flag, Settings2 } from "lucide-react";
 import type { DocumentInfo, ReaderChapter, TocEntry } from "@/lib/api";
-import { IntentLink, NavPendingBar } from "@/components/common/NavPending";
+import { ReaderBackButton } from "./ReaderBackButton";
+import { IntentLink } from "@/components/common/NavPending";
 import { ReaderMobileStatusHeader } from "./ReaderMobileStatusHeader";
 
 export type ReaderFontSize = "small" | "medium" | "large";
@@ -94,17 +95,7 @@ export function ReaderChrome({
               <span className="block pr-3">Return to your search to explore the other passages TheoCorpus found.</span>
             </div>
           )}
-          <button
-            type="button"
-            onClick={onBack}
-            aria-busy={backPending || undefined}
-            className="relative flex min-h-9 items-center gap-1 rounded-md border border-brand-accent px-3 text-xs font-semibold text-brand-accent transition-colors hover:bg-brand-accent hover:text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
-            aria-label={backLabel}
-          >
-            <ChevronLeft size={16} aria-hidden="true" />
-            {backLabel}
-            <NavPendingBar pending={backPending} />
-          </button>
+          <ReaderBackButton label={backLabel} onClick={onBack} pending={backPending} />
         </div>
 
         {/* The overview and settings buttons wrap as one, so settings is never left on

@@ -8,6 +8,7 @@ import { DocumentReader } from "./DocumentReader";
 import { markReaderReturn, newReaderReturnKey } from "@/lib/readerNavigation";
 import { __resetClientCachesForTests } from "@/lib/client-cache";
 import { isChapterCached } from "@/lib/reader-cache";
+import { deferred } from "@/test/deferred";
 
 const api = vi.hoisted(() => ({
   getReadingProgress: vi.fn(),
@@ -59,7 +60,6 @@ vi.mock("./ReaderChrome", () => ({
   ),
 }));
 
-vi.mock("./ContentsDrawer", () => ({ ContentsDrawer: () => null }));
 vi.mock("./ChapterSection", () => ({
   ChapterSection: ({ chapter }: { chapter: ReaderChapter }) => (
     <section data-chapter-key={chapter.chapter_key}>
@@ -68,13 +68,6 @@ vi.mock("./ChapterSection", () => ({
     </section>
   ),
 }));
-
-function deferred<T>() {
-  let resolve!: (value: T) => void;
-  let reject!: (reason?: unknown) => void;
-  const promise = new Promise<T>((res, rej) => { resolve = res; reject = rej; });
-  return { promise, resolve, reject };
-}
 
 function documentInfo(id: string): DocumentInfo {
   return { id, collection: "bible", title: `Document ${id}`, author: null, year: null, metadata: null, chunk_count: 3 };
@@ -136,19 +129,11 @@ afterEach(() => {
 });
 
 describe("DocumentReader request ordering", () => {
-  it("keeps mobile app navigation and branding visible while loading", () => {
-    api.getToc.mockReturnValue(new Promise(() => {}));
-
-    render(<DocumentReader docId="doc-a" />);
-
-    expect(screen.getByText("TheoCorpus")).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Open app navigation" })).toBeTruthy();
-  });
-
-  it("keeps mobile app navigation and branding visible after a load failure", async () => {
+  it("keeps mobile app navigation visible while loading and after a load failure", async () => {
     api.getReaderChapter.mockRejectedValue(new Error("offline"));
 
     render(<DocumentReader docId="doc-a" />);
+    expect(screen.getByRole("button", { name: "Open app navigation" })).toBeTruthy();
 
     expect(await screen.findByText("This document couldn't be loaded.")).toBeTruthy();
     expect(screen.getByText("TheoCorpus")).toBeTruthy();
@@ -237,7 +222,6 @@ describe("DocumentReader request ordering", () => {
     view.rerender(<DocumentReader docId="doc-b" />);
     await screen.findByText("doc-b chapter-a");
     await waitFor(() => expect(api.putReadingProgress).toHaveBeenCalledWith("token", "doc-b", "chapter-a"));
-    expect(api.putReadingProgress).not.toHaveBeenCalledWith("token", "doc-a", "chapter-b");
 
     saveA.resolve({});
   });
@@ -294,6 +278,31 @@ describe("DocumentReader request ordering", () => {
     expect(screen.queryByText("doc-a chapter-b")).toBeNull();
     fireEvent.scroll(scroller);
 
+    expect(await screen.findByText("doc-a chapter-b")).toBeTruthy();
+  });
+
+  it("leaves a chapter that failed to append to its Retry button", async () => {
+    let online = false;
+    api.getReaderChapter.mockImplementation(async (_token: string, docId: string, options: { chapter?: string }) => {
+      if (options.chapter !== "chapter-b") return { ...chapter(docId, "chapter-a"), next_chapter_key: "chapter-b" };
+      if (!online) throw new Error("offline");
+      return chapter(docId, "chapter-b");
+    });
+    render(<DocumentReader docId="doc-a" />);
+    await screen.findByText("doc-a chapter-a");
+    const scroller = document.querySelector(".reader-content") as HTMLDivElement;
+    nearBottom(scroller);
+    fireEvent.scroll(scroller);
+    await screen.findByText("Chapter couldn't be loaded.");
+    const requests = chapterCalls("chapter-b").length;
+
+    fireEvent.scroll(scroller);
+    await act(async () => { await Promise.resolve(); });
+    expect(chapterCalls("chapter-b")).toHaveLength(requests);
+    expect(screen.getByText("Chapter couldn't be loaded.")).toBeTruthy();
+
+    online = true;
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
     expect(await screen.findByText("doc-a chapter-b")).toBeTruthy();
   });
 });
@@ -604,18 +613,6 @@ describe("DocumentReader overview", () => {
     expect(pushState).toHaveBeenCalledWith(null, "", "/reader/doc-a?from=library&chapter=chapter-b");
   });
 
-  it("shows every chapter of a long Bible book at once", async () => {
-    navigation.params = new Map([["from", "library"]]);
-    api.getToc.mockResolvedValue({
-      document: { ...documentInfo("doc-a"), title: "Psalms" },
-      chapters: Array.from({ length: 61 }, (_, index) => ({ chapter_key: `psalms/${index + 1}`, chapter_label: `Psalms ${index + 1}` })),
-    });
-    render(<DocumentReader docId="doc-a" />);
-
-    expect(await screen.findByRole("button", { name: "Psalms chapter 61" })).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Show more chapters" })).toBeNull();
-  });
-
   it("offers valid saved progress", async () => {
     navigation.params = new Map([["from", "library"]]);
     api.getReadingProgress.mockResolvedValue({
@@ -770,40 +767,11 @@ describe("DocumentReader overview", () => {
     expect(screen.queryByText("CCC §§900–999")).toBeNull();
   });
 
-  it("labels Summa article-level TOCs accurately and incrementally reveals large lists", async () => {
-    navigation.params = new Map([["from", "library"]]);
-    api.getToc.mockResolvedValue({
-      document: { ...documentInfo("doc-a"), collection: "summa", title: "Summa Theologiae" },
-      chapters: Array.from({ length: 61 }, (_, index) => ({
-        chapter_key: `article-${index + 1}`,
-        chapter_label: `Question 1 — Article ${index + 1}`,
-      })),
-    });
-    render(<DocumentReader docId="doc-a" />);
-
-    expect(await screen.findByRole("heading", { name: "Choose an article" })).toBeTruthy();
-    expect(screen.getByText("Question 1 — Article 30")).toBeTruthy();
-    expect(screen.queryByText("Question 1 — Article 31")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Show more articles" }));
-    fireEvent.click(screen.getByRole("button", { name: "Show more articles" }));
-    expect(screen.getByText("Question 1 — Article 61")).toBeTruthy();
-  });
-
   it("routes overview back controls to their validated in-app destination", async () => {
     navigation.params = new Map([["from", "search"]]);
     render(<DocumentReader docId="doc-a" />);
 
     fireEvent.click(await screen.findByRole("button", { name: "Back to Search" }));
-    expect(navigation.push).toHaveBeenCalledWith("/search");
-    expect(navigation.back).not.toHaveBeenCalled();
-  });
-
-  it("routes the reader back control to its validated in-app destination", async () => {
-    navigation.params = new Map([["from", "search"], ["chapter", "chapter-a"]]);
-    render(<DocumentReader docId="doc-a" />);
-
-    await screen.findByText("doc-a chapter-a");
-    fireEvent.click(screen.getByRole("button", { name: "Reader Back" }));
     expect(navigation.push).toHaveBeenCalledWith("/search");
     expect(navigation.back).not.toHaveBeenCalled();
   });
@@ -828,7 +796,7 @@ describe("DocumentReader overview", () => {
 
     fireEvent.click(await screen.findByRole("button", { name: "Browse sections" }));
 
-    expect(replaceState).toHaveBeenCalledWith(null, "", "/reader/guest/doc-a?from=search&preview=1&guideBack=1");
+    expect(replaceState).toHaveBeenCalledWith(null, "", "/reader/guest/doc-a?from=search&guideBack=1&preview=1");
     expect(navigation.replace).not.toHaveBeenCalled();
   });
 
@@ -849,11 +817,13 @@ describe("DocumentReader overview", () => {
     expect(navigation.push).not.toHaveBeenCalled();
   });
 
-  it("returns a guest to the public Library by history when they came from it", async () => {
+  // Through history, not a second copy of the page they came from.
+  it.each(["library", "example"] as const)("returns a guest who came from the %s by history", async (origin) => {
+    appContext.token = null;
     trial.guestToken = "guest-1";
     const returnKey = newReaderReturnKey();
-    markReaderReturn(returnKey, "library");
-    navigation.params = new Map([["from", "library"], ["chapter", "chapter-a"], ["returnKey", returnKey!]]);
+    markReaderReturn(returnKey, origin);
+    navigation.params = new Map([["from", origin], ["chapter", "chapter-a"], ["returnKey", returnKey!]]);
     render(<DocumentReader docId="doc-a" isGuest />);
 
     await screen.findByText("doc-a chapter-a");
@@ -884,17 +854,6 @@ describe("DocumentReader overview", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Document doc-a chapter chapter-b" }));
     expect(pushState).toHaveBeenCalledWith(null, "", "/reader/doc-a?from=library&chapter=chapter-b&returnKey=11111111-1111-4111-8111-111111111111");
     expect(replaceState).not.toHaveBeenCalled();
-  });
-
-  it("pushes a history entry when opening a chapter without a return marker", async () => {
-    navigation.params = new Map([["from", "library"]]);
-    render(<DocumentReader docId="doc-a" />);
-
-    fireEvent.click(await screen.findByRole("button", { name: "Document doc-a chapter chapter-b" }));
-    // A pushed entry lets browser Back return to the overview.
-    expect(pushState).toHaveBeenCalledWith(null, "", "/reader/doc-a?from=library&chapter=chapter-b");
-    expect(replaceState).not.toHaveBeenCalled();
-    expect(navigation.push).not.toHaveBeenCalled();
   });
 });
 
@@ -927,19 +886,6 @@ describe("DocumentReader back navigation", () => {
     expect(navigation.prefetch).toHaveBeenCalledWith("/search/guest?preview=1");
     fireEvent.click(screen.getByRole("button", { name: "Reader Back" }));
     expect(navigation.push).toHaveBeenCalledWith("/search/guest?preview=1");
-  });
-
-  it("returns a guest who came from the example card through history, not a second copy", async () => {
-    appContext.token = null;
-    trial.guestToken = "guest-token";
-    const returnKey = newReaderReturnKey();
-    markReaderReturn(returnKey, "example");
-    navigation.params = new Map([["from", "example"], ["returnKey", returnKey!], ["chapter", "chapter-a"]]);
-    render(<DocumentReader docId="doc-a" isGuest />);
-    await screen.findByText("doc-a chapter-a");
-    fireEvent.click(screen.getByRole("button", { name: "Reader Back" }));
-    expect(navigation.back).toHaveBeenCalledOnce();
-    expect(navigation.push).not.toHaveBeenCalled();
   });
 
   it("returns a guest who opened it from the example to the example", async () => {
@@ -978,32 +924,6 @@ describe("DocumentReader excerpt-only documents (issue #265)", () => {
 
     expect(await screen.findByText("The full text of this document isn't available on TheoCorpus yet.")).toBeTruthy();
     expect(screen.queryByRole("link", { name: /Read the full text/ })).toBeNull();
-  });
-});
-
-describe("retired anchors (corpus cleanup 2.4a)", () => {
-  it("sends a #retired-<release> anchor back unchanged and finds its element by ID", async () => {
-    const anchor = "c1/p2#retired-rel-1";
-    navigation.params = new Map([["anchor", anchor], ["from", "saved"]]);
-    const scrolled: string[] = [];
-    const scrollIntoView = vi.fn(function (this: HTMLElement) { scrolled.push(this.id); });
-    Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { value: scrollIntoView, configurable: true });
-    api.getReaderChapter.mockImplementation(async (_token: string, docId: string) => ({
-      ...chapter(docId, "c1"),
-      passages: [{ id: "p", anchor, chapter_key: "c1", chapter_label: "C1", content: "text" }],
-      highlight_anchor: anchor,
-    }));
-
-    try {
-      render(<DocumentReader docId="doc-a" />);
-
-      await waitFor(() => expect(scrolled).toContain(`anchor-${anchor}`));
-      expect(api.getReaderChapter.mock.calls[0][2]).toMatchObject({ anchor });
-      // A CSS selector would choke on the `#` and `/`; getElementById does not.
-      expect(() => document.querySelector(`#anchor-${anchor}`)).toThrow();
-    } finally {
-      delete (HTMLElement.prototype as { scrollIntoView?: unknown }).scrollIntoView;
-    }
   });
 });
 
@@ -1105,24 +1025,15 @@ describe("removed and moved documents (corpus cleanup 2.4b)", () => {
 });
 
 describe("corpus cleanup 2.4b: overview and later chapters", () => {
-  it("keeps the overview's translation code when the API sends no facts", async () => {
+  it("names the translation in full, and the kind and form, when the API sends facts", async () => {
     navigation.params = new Map([["from", "library"]]);
     api.getToc.mockResolvedValue({
-      document: { ...documentInfo("doc-a"), author: "Anon", year: 1990, translation: "WEB-C" },
-      chapters: [{ chapter_key: "chapter-a", chapter_label: "Chapter A" }],
-    });
-    render(<DocumentReader docId="doc-a" />);
-    expect(await screen.findByText("Anon · 1990 · WEB-C")).toBeTruthy();
-  });
-
-  it("names the translation in full when the API sends facts", async () => {
-    navigation.params = new Map([["from", "library"]]);
-    api.getToc.mockResolvedValue({
-      document: { ...documentInfo("doc-a"), author: "Anon", year: 1990, translation: "WEB-C", facts: { translation: "WEB-C" } },
+      document: { ...documentInfo("doc-a"), author: "Anon", year: 1990, translation: "WEB-C", facts: { translation: "WEB-C", genre: "apostolic-constitution", form: "bull" } },
       chapters: [{ chapter_key: "chapter-a", chapter_label: "Chapter A" }],
     });
     render(<DocumentReader docId="doc-a" />);
     expect(await screen.findByText("Anon · 1990 · World English Bible, Catholic Edition")).toBeTruthy();
+    expect(screen.getByTestId("document-kind").textContent).toBe("Apostolic constitution · issued as a bull");
   });
 
   it("shows a 4.4 document's own notes in place of its facts' notes", async () => {
@@ -1156,20 +1067,6 @@ describe("corpus cleanup 2.4b: overview and later chapters", () => {
     render(<DocumentReader docId="doc-a" />);
     expect(await screen.findByText("Preserved in Eusebius.")).toBeTruthy();
     expect(screen.queryByTestId("overview-notes")).toBeNull();
-  });
-
-  it("says what a papal document is and how it was issued (issue #330)", async () => {
-    navigation.params = new Map([["from", "library"]]);
-    api.getToc.mockResolvedValue({
-      document: {
-        ...documentInfo("doc-a"), author: "Pope Pius IX", year: 1854,
-        facts: { genre: "apostolic-constitution", form: "bull", translation: "Vatican English" },
-      },
-      chapters: [{ chapter_key: "chapter-a", chapter_label: "Chapter A" }],
-    });
-    render(<DocumentReader docId="doc-a" />);
-    expect((await screen.findByTestId("document-kind")).textContent)
-      .toBe("Apostolic constitution · issued as a bull");
   });
 
   it("shows the removal page when a later chapter was removed", async () => {

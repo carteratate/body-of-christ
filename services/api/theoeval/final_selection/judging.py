@@ -13,25 +13,25 @@ run each came from, so the pool can count them and nobody mistakes them for new 
 from __future__ import annotations
 
 import json
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 from theoeval.artifacts import ArtifactError, RunDir, atomic_write_text, default_home
 from theoeval.calibration.sources import TEXTS, Source, write_texts
-from theoeval.final_selection import EXPERIMENT
-from theoeval.final_selection.arms import FOLLOW_UP_HEAD_TO_HEAD, HEAD_TO_HEAD
+from theoeval.final_selection import EXPERIMENT, is_experiment_run
+from theoeval.final_selection.arms import FINAL_HEAD_TO_HEAD, design_of, side_by_side
 from theoeval.final_selection.build import SIDECAR, sidecars
 from theoeval.hashing import passage_subject_hash, request_hash
 from theoeval.judge.captured import (PreparedJudging, _held, _judged_elsewhere, create_judging_run, pool_version_for,
                                      prepare_captured_run)
 from theoeval.judge.jobs import JobEvent, JobItem, JudgeJob, _job_id
 from theoeval.judge.pools import PoolStore, candidates_from_run
-from theoeval.judge.queue import JobBook
+from theoeval.judge.queue import JobBook, judging_runs
 from theoeval.judge.rubrics import RUBRICS
 from theoeval.judge.splitting import Budget
-from theoeval.records import Case, Judgment, Passage
+from theoeval.records import Case, Judgment
 
 POOL = f"{EXPERIMENT}-pool"
 MODEL, EFFORT = "claude-opus-5-6", "high"  # what every earlier grade was made with
@@ -49,8 +49,7 @@ class Earlier:
 
 
 def _judging_runs(home: Path | None) -> list[Path]:
-    root = (home or default_home()) / "runs"
-    return sorted(p for p in root.iterdir() if (p / "judge_jobs.jsonl").exists()) if root.exists() else []
+    return judging_runs((home or default_home()) / "runs")
 
 
 def earlier_grades(home: Path | None = None) -> dict[str, Earlier]:
@@ -86,7 +85,7 @@ def held_requests(home: Path | None = None) -> set[str]:
     """Whole-list and head-to-head requests this experiment already has a valid answer to."""
     out: set[str] = set()
     for path in _judging_runs(home):
-        if path.name.startswith(EXPERIMENT):
+        if is_experiment_run(path.name):
             out |= {j.request_hash for j in RunDir(path).iter(Judgment)
                     if j.task != "passage" and j.status == "valid"}
     return out
@@ -160,25 +159,35 @@ def _list_grades(home: Path | None) -> dict[str, tuple[str, Judgment]]:
     """request hash -> (run, valid grade of a whole list) this experiment's judging gave."""
     out: dict[str, tuple[str, Judgment]] = {}
     for path in _judging_runs(home):
-        if path.name.startswith(EXPERIMENT):
+        if is_experiment_run(path.name):
             for j in RunDir(path).iter(Judgment):
                 if j.task == "set" and j.status == "valid" and not any(f.startswith("reused:") for f in j.flags):
                     out.setdefault(j.request_hash, (path.name, j))
     return out
 
 
+def pairs_for(arms: Collection[str], *, uncut: bool) -> list[tuple[str, str]]:
+    """The pairs a run puts side by side. The final study's are asked once, on the uncut lists."""
+    return [p for p in side_by_side(arms) if (p in FINAL_HEAD_TO_HEAD) == uncut]
+
+
 def plan(source_run: str, home: Path | None = None, *, at: datetime | None = None,
-         pairs: Sequence[tuple[str, str]] = (*HEAD_TO_HEAD, *FOLLOW_UP_HEAD_TO_HEAD)) -> PreparedJudging:
-    """Plan everything still ungraded for ``source_run`` into ``<run>-judge``. Sends nothing."""
+         pairs: Sequence[tuple[str, str]] | None = None, sets: bool = True, passages: bool = True) -> PreparedJudging:
+    """Plan everything still ungraded for ``source_run`` into ``<run>-judge``. Sends nothing.
+    ``pairs`` defaults to ``pairs_for`` its setups. ``sets=False`` asks for no grade of a list by itself, ``passages=False`` for none of a passage."""
     if not (RunDir.open(source_run, home).path / SIDECAR).is_dir():
         raise ArtifactError(f"{source_run} is not a final-selection run")
     arms = {a.arm_id for a in RunDir.open(source_run, home).manifest().arms}
+    if pairs is None and "design" in (m := RunDir.open(source_run, home).manifest()).scope:
+        pairs = design_of(m).head_to_head
+    elif pairs is None:
+        pairs = pairs_for(arms, uncut=RunDir.open(source_run, home).manifest().scope.get("length") == "natural")
     if any(a.get("draw") for s in sidecars(RunDir.open(source_run, home)).values() for a in s["answers"].values()):
         pairs = ()  # a repeat measures the answers' variation: its lists are graded, never put head to head
     return prepare_captured_run(
         source_run, run_id=f"{source_run}-judge", home=home, model=MODEL, effort=EFFORT, pool_name=POOL,
         scope="all", preferences=[p for p in pairs if set(p) <= arms], budget=ALONE, created_at=at,
-        both_orders=True, skip_requests=held_requests(home))
+        both_orders=True, sets=sets, passages=passages, skip_requests=held_requests(home))
 
 
 def summary(prepared: PreparedJudging) -> dict[str, dict[str, int]]:
@@ -220,7 +229,7 @@ def passage_notes(home: Path | None = None) -> dict[tuple[str, str], dict]:
     judging runs."""
     out: dict[tuple[str, str], dict] = {}
     for path in _judging_runs(home):
-        if not path.name.startswith(EXPERIMENT):
+        if not is_experiment_run(path.name):
             continue
         for j in RunDir(path).iter(Judgment):
             if j.task == "passage" and j.status == "valid" and (j.case_id, j.subject_hash) not in out:
@@ -230,11 +239,3 @@ def passage_notes(home: Path | None = None) -> dict[tuple[str, str], dict]:
                     "context_sufficient": j.context_sufficient, "fit": j.historical_authority_fit,
                     "reused_from": next((f.split(":", 1)[1] for f in j.flags if f.startswith("reused:")), None)}
     return out
-
-
-def _passage_key(p: Passage) -> str:
-    return passage_subject_hash(p.model_copy(update={"context_sha256": None}))
-
-
-def dump(value: object) -> str:
-    return json.dumps(value, ensure_ascii=False, sort_keys=True)

@@ -85,10 +85,6 @@ def _range(nums: list[int]) -> str:
     return f"{nums[0]}-{nums[-1]}" + (" (some missing)" if gaps else "") if len(nums) > 1 else str(nums[0])
 
 
-def _eligible(row: PassageRow) -> bool:
-    return row.searchable and not row.retired and not row.document_retired
-
-
 # The first number in a place's words, Arabic or Roman, and the words before it ("Hymn",
 # "Dei Filius, Chapter", "Book").
 _NUMBER = re.compile(r"(?<![A-Za-z0-9])(\d+|[IVXLCDM]+)(?![A-Za-z0-9])")
@@ -181,7 +177,7 @@ def _named(index: CitationIndex, work: Work, rows: list[PassageRow]) -> list[str
 def _entry(work: Work, index: CitationIndex) -> _Entry | None:
     """What A2 shows for a work, every form checked against the resolver. None when no
     citation could reach an eligible passage of it."""
-    rows = [(r, p) for r, p in zip(work.rows, work.places, strict=True) if _eligible(r)]
+    rows = [(r, p) for r, p in zip(work.rows, work.places, strict=True) if r.eligible]
     if not rows:
         return None
     if work.scheme == "summa":

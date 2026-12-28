@@ -16,7 +16,7 @@ from identity import anchor as make_anchor, slugify
 from ingest.pieces import Segment, name_pieces, pack_text, piece_reference
 from model import Passage
 from normalize.text import clean_text
-from ocr.fixes import read_text
+from ocr.fixes import joined_texts, read_text
 
 SCAN_URL = "https://archive.org/details/matthewparisseng02pari"
 TRANSLATION = "J. A. Giles (1853)"
@@ -31,7 +31,6 @@ WORKS = {
     )),
 }
 
-_PART = re.compile(r"^(.+?)(?:-\d{2})?$")
 # The shared splitter reads "St." as a sentence end and can cut "St. / Peter".
 _LAST_WORD_ABBREVIATION = re.compile(r"\b(?:St|SS?)\.\s*$")
 
@@ -48,18 +47,6 @@ def _abbreviations_kept(pieces: list[str]) -> list[str]:
     return pieces
 
 
-def _texts(frozen: dict) -> dict[str, tuple[str, list[str]]]:
-    """Each OCR unit's whole text and pages, its passages joined back: a passage that
-    `continues` was cut from its paragraph only for correction and the check."""
-    out: dict[str, tuple[str, list[str]]] = {}
-    for unit in frozen["passages"]:
-        name = _PART.match(unit["id"]).group(1)
-        text, pages = out.get(name, ("", []))
-        sep = "" if not text else " " if unit.get("continues") else "\n\n"
-        out[name] = (text + sep + unit["text"], pages + [p for p in unit["pages"] if p])
-    return out
-
-
 def passages(council: str, year: int) -> tuple[list[Passage], list[Passage]]:
     """The council's Giles passages placed before its canons, and those after them.
     Positions are the caller's to set."""
@@ -67,7 +54,7 @@ def passages(council: str, year: int) -> tuple[list[Passage], list[Passage]]:
         return [], []
     work, placed = WORKS[council]
     frozen = read_text(work)
-    texts = _texts(frozen)
+    texts = joined_texts(frozen)
     slug = slugify(council)
     before: list[Passage] = []
     after: list[Passage] = []

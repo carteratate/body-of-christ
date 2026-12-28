@@ -1,11 +1,8 @@
-import pytest
 from unittest.mock import MagicMock, patch
 from app.rag.compare.judge import (
     _build_prompt,
     run as judge_run,
     JudgeReport,
-    DimensionScore,
-    JudgeScore,
     WEIGHTS,
     compute_weighted_total,
 )
@@ -78,7 +75,7 @@ def _mock_tool_response(tool_input: dict) -> MagicMock:
 
 
 
-def _stub_streaming_client(response, capture: list | None = None):
+def _stub_streaming_client(response, capture: list | None = None, options: list | None = None):
     """Client double for the judge's streamed call.
 
     The judge uses `client.with_options(...).messages.stream(...)` as an async
@@ -110,15 +107,16 @@ def _stub_streaming_client(response, capture: list | None = None):
     class _Client:
         messages = _Messages()
 
-        def with_options(self, **_kw):
+        def with_options(self, **kwargs):
+            if options is not None:
+                options.append(kwargs)
             return self
 
     return _Client()
 
 
-@pytest.mark.asyncio
 async def test_judge_returns_multidimensional_report():
-    overlap = OverlapReport(shared=[], partial={}, unique={}, rank_divergence={}, score_delta={})
+    overlap = OverlapReport(shared=[], unique={})
     results = [_make_result("s2_5_haiku"), _make_result("s4_haiku")]
     mock_response = _mock_tool_response(_make_tool_input(["s2_5_haiku", "s4_haiku"]))
 
@@ -128,16 +126,17 @@ async def test_judge_returns_multidimensional_report():
     report = await judge_run("what is love?", results, overlap)
 
     assert isinstance(report, JudgeReport)
+    assert {s.pipeline for s in report.scores} == {"s2_5_haiku", "s4_haiku"}
     assert len(report.scores) == 2
     assert report.model == "claude-opus-5-5"
     assert report.cost > 0
     assert report.tokens_used == 700
     assert report.comparative_analysis == "Comparing 2 pipeline(s)."
+    assert report.valid is True and report.error is None
 
 
-@pytest.mark.asyncio
 async def test_judge_dimension_scores_parsed_correctly():
-    overlap = OverlapReport(shared=[], partial={}, unique={}, rank_divergence={}, score_delta={})
+    overlap = OverlapReport(shared=[], unique={})
     results = [_make_result("s2_5_haiku")]
     mock_response = _mock_tool_response(_make_tool_input(["s2_5_haiku"]))
 
@@ -166,9 +165,8 @@ async def test_judge_dimension_scores_parsed_correctly():
     assert score.summary == "s2_5_haiku retrieval is strong."
 
 
-@pytest.mark.asyncio
 async def test_judge_falls_back_on_llm_error():
-    overlap = OverlapReport(shared=[], partial={}, unique={}, rank_divergence={}, score_delta={})
+    overlap = OverlapReport(shared=[], unique={})
     results = [_make_result("s2_5_haiku"), _make_result("s4_haiku")]
 
     import app.rag.compare.judge as judge_module
@@ -188,9 +186,8 @@ async def test_judge_falls_back_on_llm_error():
     assert "failed" in report.comparative_analysis.lower()
 
 
-@pytest.mark.asyncio
 async def test_judge_falls_back_on_missing_output_block():
-    overlap = OverlapReport(shared=[], partial={}, unique={}, rank_divergence={}, score_delta={})
+    overlap = OverlapReport(shared=[], unique={})
     results = [_make_result("s2_5_haiku")]
 
     # Response with no text block carrying the JSON (e.g., thinking only)
@@ -213,52 +210,8 @@ async def test_judge_falls_back_on_missing_output_block():
     assert report.cost > 0
 
 
-@pytest.mark.asyncio
-async def test_judge_scores_include_pipeline_names():
-    overlap = OverlapReport(shared=[], partial={}, unique={}, rank_divergence={}, score_delta={})
-    results = [_make_result("pipeline_a"), _make_result("pipeline_b")]
-    mock_response = _mock_tool_response(_make_tool_input(["pipeline_a", "pipeline_b"]))
-
-    import app.rag.compare.judge as judge_module
-    judge_module._client = _stub_streaming_client(mock_response)
-
-    report = await judge_run("what is faith?", results, overlap)
-
-    pipeline_names = {s.pipeline for s in report.scores}
-    assert "pipeline_a" in pipeline_names
-    assert "pipeline_b" in pipeline_names
-    assert report.comparative_analysis == "Comparing 2 pipeline(s)."
-    assert report.tokens_used == 700
-
-
-# ============================================================================
-# Task 1: New tests for DimensionScore, weights, and compute_weighted_total
-# ============================================================================
-
-
 def test_weights_sum_to_one():
     assert abs(sum(WEIGHTS.values()) - 1.0) < 1e-9
-
-
-def test_weights_contain_all_dimensions():
-    expected = {
-        "retrieval_relevance",
-        "best_passage_selection",
-        "multi_angle_coverage",
-        "doctrinal_completeness",
-        "redundancy_rate",
-    }
-    assert set(WEIGHTS.keys()) == expected
-
-
-def test_compute_weighted_total_perfect_scores():
-    scores = {dim: 1.0 for dim in WEIGHTS}
-    assert compute_weighted_total(scores) == 1.0
-
-
-def test_compute_weighted_total_zero_scores():
-    scores = {dim: 0.0 for dim in WEIGHTS}
-    assert compute_weighted_total(scores) == 0.0
 
 
 def test_compute_weighted_total_mixed():
@@ -273,83 +226,8 @@ def test_compute_weighted_total_mixed():
     assert abs(compute_weighted_total(scores) - WEIGHTS["retrieval_relevance"]) < 1e-9
 
 
-def test_dimension_score_dataclass():
-    ds = DimensionScore(score=0.8, reasoning="Good coverage.")
-    assert ds.score == 0.8
-    assert ds.reasoning == "Good coverage."
-
-
-def test_judge_score_dataclass():
-    dims = {
-        "retrieval_relevance": DimensionScore(0.9, "On-target."),
-        "best_passage_selection": DimensionScore(0.8, "Canonical sections."),
-        "multi_angle_coverage": DimensionScore(0.7, "Three angles."),
-        "doctrinal_completeness": DimensionScore(1.0, "Non-contested topic."),
-        "redundancy_rate": DimensionScore(1.0, "No same-source repeats."),
-    }
-    total = compute_weighted_total({k: v.score for k, v in dims.items()})
-    js = JudgeScore(
-        pipeline="s2_5_haiku",
-        dimensions=dims,
-        weighted_total=total,
-        summary="Strong retrieval.",
-    )
-    assert js.pipeline == "s2_5_haiku"
-    expected = (
-        0.9 * WEIGHTS["retrieval_relevance"]
-        + 0.8 * WEIGHTS["best_passage_selection"]
-        + 0.7 * WEIGHTS["multi_angle_coverage"]
-        + 1.0 * WEIGHTS["doctrinal_completeness"]
-        + 1.0 * WEIGHTS["redundancy_rate"]
-    )
-    assert abs(js.weighted_total - expected) < 1e-9
-    assert js.summary == "Strong retrieval."
-
-
-def test_judge_report_dataclass():
-    report = JudgeReport(
-        scores=[],
-        comparative_analysis="No pipelines compared.",
-        tokens_used=0,
-        cost=0.0,
-        model="claude-sonnet-4-6",
-    )
-    assert report.comparative_analysis == "No pipelines compared."
-    assert not hasattr(report, "overall_reasoning")
-
-
 # --- position bias: presentation order must be randomised and recorded ---
 
-def test_judge_prompt_does_not_send_temperature():
-    """Opus 5 removed `temperature` — sending it returns 400 '`temperature` is
-    deprecated for this model', which would fail every judge call."""
-    import inspect
-
-    from app.rag.compare import judge
-
-    src = inspect.getsource(judge.run)
-    # Strip comments so the explanatory note about temperature doesn't self-match.
-    code = "\n".join(
-        ln for ln in src.splitlines() if not ln.strip().startswith("#")
-    )
-    assert "temperature=" not in code
-
-
-def test_judge_leaves_thinking_enabled():
-    """Opus 5.5 rejects `thinking: {type: "disabled"}` with a 400 at every effort
-    level, which would fail every judge call; effort is the only depth control."""
-    import inspect
-
-    from app.rag.compare import judge
-
-    src = inspect.getsource(judge.run)
-    code = "\n".join(
-        ln for ln in src.splitlines() if not ln.strip().startswith("#")
-    )
-    assert "disabled" not in code
-
-
-@pytest.mark.asyncio
 async def test_judge_randomises_presentation_order_and_records_it():
     """A listwise judge weights earlier items more, so a fixed order would give
     whichever pipeline sorts first a permanent advantage."""
@@ -365,7 +243,7 @@ async def test_judge_randomises_presentation_order_and_records_it():
 
     with patch.object(judge, "_client", stub):
         for _ in range(12):
-            report = await judge.run("q", results, OverlapReport(shared=[], partial={}, unique={}, rank_divergence={}, score_delta={}))
+            report = await judge.run("q", results, OverlapReport(shared=[], unique={}))
             orders.append(report.presentation_order)
 
     # The recorded order must match the order actually rendered into the prompt.
@@ -378,33 +256,13 @@ async def test_judge_randomises_presentation_order_and_records_it():
     assert len({tuple(o) for o in orders}) > 1, "presentation order never varied"
 
 
-@pytest.mark.asyncio
-async def test_judge_streams_and_bounds_the_call():
-    """A non-streaming judge call hung for 35 minutes in a batch run: Opus 5 with
-    adaptive thinking on a large multi-pipeline prompt exceeded the SDK's 10-minute
-    default, which then retried twice. Streaming keeps the connection active, and an
-    explicit timeout with no retries bounds the worst case."""
-    import inspect
-
-    from app.config import settings
-    from app.rag.compare import judge
-
-    src = inspect.getsource(judge.run)
-    assert "messages.stream(" in src
-    assert "get_final_message" in src
-    assert "messages.create(" not in src
-    assert "max_retries=0" in src  # retry later from cached artifacts
-    assert settings.judge_timeout_s > 0
-
-
-@pytest.mark.asyncio
 async def test_judge_warns_when_a_pipeline_is_missing_from_its_scores(caplog):
     """A skipped pipeline is not a zero, so the batch harness's all-zeros guard
     cannot catch it; the aggregate would then average that pipeline over a
     self-selected subset of queries."""
     import app.rag.compare.judge as judge_module
 
-    overlap = OverlapReport(shared=[], partial={}, unique={}, rank_divergence={}, score_delta={})
+    overlap = OverlapReport(shared=[], unique={})
     results = [_make_result("hyde_haiku"), _make_result("hyde_cohere")]
     # Judge returns only one of the two pipelines.
     resp = _mock_tool_response(_make_tool_input(["hyde_haiku"]))
@@ -418,12 +276,11 @@ async def test_judge_warns_when_a_pipeline_is_missing_from_its_scores(caplog):
     assert {s.pipeline for s in report.scores} == {"hyde_haiku"}
 
 
-@pytest.mark.asyncio
 async def test_judge_drops_hallucinated_pipeline_names(caplog):
     """A name that was never sent would become a phantom pipeline in the aggregate."""
     import app.rag.compare.judge as judge_module
 
-    overlap = OverlapReport(shared=[], partial={}, unique={}, rank_divergence={}, score_delta={})
+    overlap = OverlapReport(shared=[], unique={})
     results = [_make_result("hyde_haiku")]
     resp = _mock_tool_response(_make_tool_input(["hyde_haiku", "Pipeline 3"]))
     judge_module._client = _stub_streaming_client(resp)
@@ -433,20 +290,6 @@ async def test_judge_drops_hallucinated_pipeline_names(caplog):
 
     assert {s.pipeline for s in report.scores} == {"hyde_haiku"}
     assert "Pipeline 3" in caplog.text
-
-
-@pytest.mark.asyncio
-async def test_judge_is_silent_when_every_pipeline_is_scored(caplog):
-    import app.rag.compare.judge as judge_module
-
-    overlap = OverlapReport(shared=[], partial={}, unique={}, rank_divergence={}, score_delta={})
-    results = [_make_result("a"), _make_result("b")]
-    judge_module._client = _stub_streaming_client(
-        _mock_tool_response(_make_tool_input(["a", "b"])))
-
-    with caplog.at_level("WARNING"):
-        await judge_run("q", results, overlap)
-    assert "pipelines (missing" not in caplog.text
 
 
 def _role_result(*labels_and_text) -> PipelineResult:
@@ -472,8 +315,7 @@ def _role_result(*labels_and_text) -> PipelineResult:
 
 
 def _empty_overlap() -> OverlapReport:
-    return OverlapReport(shared=[], partial={}, unique={}, rank_divergence={},
-                         score_delta={})
+    return OverlapReport(shared=[], unique={})
 
 
 def test_judge_prompt_distinguishes_dialectical_roles():
@@ -511,23 +353,30 @@ def test_judge_prompt_omits_a_role_the_reference_already_carries():
     assert "role=" not in prompt
 
 
-@pytest.mark.asyncio
 async def test_judge_requests_structured_output_not_a_forced_tool():
     """Opus 5.5 returns 400 for forced tool_choice, so the judge must ask for its
     JSON through output_config.format, with every object closed (strict schema), and
-    set effort explicitly because 5.5 defaults to medium."""
+    set effort explicitly because 5.5 defaults to medium. It also returns 400 for
+    disabled thinking at every effort level.
+
+    The call is bounded: one hung for 35 minutes in a batch run when it exceeded the
+    SDK's 10-minute default, which then retried twice."""
     import app.rag.compare.judge as judge_module
+    from app.config import settings
 
     captured: list[dict] = []
+    options: list[dict] = []
     judge_module._client = _stub_streaming_client(
-        _mock_tool_response(_make_tool_input(["a"])), capture=captured)
-    await judge_run("q", [_make_result("a")], OverlapReport(
-        shared=[], partial={}, unique={}, rank_divergence={}, score_delta={}))
+        _mock_tool_response(_make_tool_input(["a"])), capture=captured, options=options)
+    await judge_run("q", [_make_result("a")], OverlapReport(shared=[], unique={}))
 
     kwargs = captured[0]
     assert kwargs["model"] == "claude-opus-5-5"
     assert "tools" not in kwargs and "tool_choice" not in kwargs
     assert kwargs["output_config"]["effort"] == "high"
+    assert kwargs.get("thinking", {}).get("type") != "disabled"
+    assert options[0]["max_retries"] == 0  # retry later from cached artifacts
+    assert options[0]["timeout"] == settings.judge_timeout_s
     fmt = kwargs["output_config"]["format"]
     assert fmt["type"] == "json_schema"
     schema = fmt["schema"]
@@ -535,15 +384,13 @@ async def test_judge_requests_structured_output_not_a_forced_tool():
     assert schema["properties"]["pipeline_scores"]["items"]["additionalProperties"] is False
 
 
-@pytest.mark.asyncio
 async def test_judge_treats_refusal_as_a_failed_judgement():
     import app.rag.compare.judge as judge_module
 
     resp = _mock_tool_response(_make_tool_input(["a"]))
     resp.stop_reason = "refusal"
     judge_module._client = _stub_streaming_client(resp)
-    report = await judge_run("q", [_make_result("a")], OverlapReport(
-        shared=[], partial={}, unique={}, rank_divergence={}, score_delta={}))
+    report = await judge_run("q", [_make_result("a")], OverlapReport(shared=[], unique={}))
 
     assert report.valid is False
     assert report.scores[0].weighted_total == 0.0

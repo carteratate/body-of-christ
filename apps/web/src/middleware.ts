@@ -56,9 +56,10 @@ export default async function middleware(request: NextRequest) {
     return auth === "signed-in" ? redirect("/search") : supabaseResponse;
   }
 
+  const isDevelopmentPreview = process.env.NODE_ENV === "development" && request.nextUrl.searchParams.get("preview") === "1";
+
   // ── Guest search page rules ──────────────────────────────────────────────
   if (pathname.startsWith("/search/guest")) {
-    const isDevelopmentPreview = process.env.NODE_ENV === "development" && request.nextUrl.searchParams.get("preview") === "1";
     if (isDevelopmentPreview) return supabaseResponse;
     if (auth === "signed-in") {
       // Logged-in users get the full experience
@@ -68,7 +69,6 @@ export default async function middleware(request: NextRequest) {
   }
 
   if (pathname.startsWith("/reader/guest/")) {
-    const isDevelopmentPreview = process.env.NODE_ENV === "development" && request.nextUrl.searchParams.get("preview") === "1";
     if (isDevelopmentPreview) return supabaseResponse;
     if (auth === "signed-in") return redirect(pathname.replace("/reader/guest/", "/reader/") + request.nextUrl.search);
     return supabaseResponse;

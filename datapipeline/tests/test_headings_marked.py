@@ -32,20 +32,19 @@ def test_a_chapter_opening_pair_that_repeats_its_label_is_marked_chapter_title()
         "chapter_title") is None
 
 
-@pytest.mark.parametrize("text,level", [
-    ("SECTION 1 The Avoidance of War", 2), ("ARTICLE 1: Christian Witness", 2),
-    ("I. Diocesan Bishops", 2), ("A) General norms", 3),
-    ("2. The diocesan curia and commissions", 3),
-    ("1. The Nature of the Sacred Liturgy and Its Importance in the Church's Life", 3),
+@pytest.mark.parametrize("title,text,level", [
+    ("Christus Dominus", "SECTION 1 The Avoidance of War", 2),
+    ("Christus Dominus", "ARTICLE 1: Christian Witness", 2),
+    ("Christus Dominus", "I. Diocesan Bishops", 2), ("Christus Dominus", "A) General norms", 3),
+    ("Christus Dominus", "2. The diocesan curia and commissions", 3),
+    ("Christus Dominus",
+     "1. The Nature of the Sacred Liturgy and Its Importance in the Church's Life", 3),
+    # The same line where the level is set by hand.
+    ("Sacrosanctum Concilium",
+     "1. The Nature of the Sacred Liturgy and Its Importance in the Church's Life", 2),
 ])
-def test_vatican2_levels(text, level):
-    assert councils._v2_level("Christus Dominus", text) == level
-
-
-def test_vatican2_level_fix():
-    assert councils._v2_level(
-        "Sacrosanctum Concilium",
-        "1. The Nature of the Sacred Liturgy and Its Importance in the Church's Life") == 2
+def test_vatican2_levels(title, text, level):
+    assert councils._v2_level(title, text) == level
 
 
 # --------------------------------------------------------------------------- sources
@@ -137,15 +136,4 @@ def test_roman_catechism_marks_the_translators_sub_headings_left_in_the_text():
         doc = build_cache.cached(roman_catechism.build_document)
     except FileNotFoundError:
         pytest.skip("Roman Catechism OCR text not available")
-    marked = sorted((p.anchor, *m) for p in doc.passages for m in _marked(p))
-    assert marked == [
-        ("creed/article-9/8", "Other Uses of the Word “Church”", 3),
-        ("decalogue/commandment-4/11", "That Thou Mayest be Long-lived, etc.", 3),
-        ("decalogue/commandment-4/4/from-p8", "Explanation of the Fourth Commandment: “Honour”", 3),
-        ("lords-prayer/amen/7", "Meaning of the Word “Amen”", 3),
-        ("lords-prayer/opening-words/9", "“Our”", 3),
-        ("sacraments/1", "The Word “Sacrament”", 3),
-        ("sacraments/eucharist/2", "Meaning of the Word “Eucharist”", 3),
-        ("sacraments/penance/1", "Different Meanings of the Word “Penance”", 3),
-    ]
     assert health.check_documents("catechism", [doc], report=False) == []

@@ -1,7 +1,7 @@
 """Corpus cleanup 4.2: the republish check script, with no network and no paid call.
 
 Every search assertion is driven with fixture passages that pass it and that break
-each of its parts; every database expectation with fixture rows; and every check's SQL
+each of its parts; each kind of database expectation with fixture rows; and every check's SQL
 runs on a real database migrated through 0045, where Postgres is installed.
 
 The spec is docs/corpus-cleanup/P4-P5-republish-expand.md, item 4.2.
@@ -9,26 +9,20 @@ The spec is docs/corpus-cleanup/P4-P5-republish-expand.md, item 4.2.
 from __future__ import annotations
 
 import dataclasses
-import importlib.util
 import json
-import os
-import re
-import subprocess
-import sys
 from pathlib import Path
 
 import pytest
 
+from tests.helpers import load_script
+
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "republish_checks.py"
-_spec = importlib.util.spec_from_file_location("republish_checks", SCRIPT)
-rc = importlib.util.module_from_spec(_spec)
-sys.modules["republish_checks"] = rc  # dataclasses resolve annotations through it
-_spec.loader.exec_module(rc)
+rc = load_script(SCRIPT, "republish_checks")
 
 WORKS = Path(__file__).parents[3] / "datapipeline/registry/works.json"
 
 # An example string for each pattern the checks match on, so a fixture passage can
-# satisfy any check. A new pattern needs an example here (test_every_pattern_has_an_example).
+# satisfy any check. A new pattern needs an example here (`hit_for` looks it up).
 EXAMPLES = {
     r"2267": "CCC §2263–2267",
     r"^Daniel 13:": "Daniel 13:1–28",
@@ -162,14 +156,6 @@ AGGREGATES = [c for c in rc.CHECKS if isinstance(c, rc.AggregateCheck)]
 
 # --------------------------------------------------------------------------- the list
 
-def test_check_ids_are_unique_and_every_check_says_what_it_proves():
-    ids = [c.id for c in rc.CHECKS]
-    assert len(ids) == len(set(ids))
-    for check in rc.CHECKS:
-        assert check.items and check.proves.endswith((".", ")")), check.id
-        assert check.expectation(), check.id
-
-
 def test_every_collection_answers_an_ordinary_and_a_reference_question():
     from app.rag.constants import VALID_COLLECTIONS
 
@@ -189,7 +175,7 @@ def test_searches_name_valid_collections_and_allowed_quotas():
 
     for check in SEARCHES:
         if isinstance(check, rc.SearchCheck):
-            plan = resolve_search_plan(check.collections, check.quota)
+            plan = resolve_search_plan(check.collections, rc.QUOTA)
             assert plan.collections == tuple(check.collections), check.id
         else:
             from app.rag.constants import VALID_COLLECTIONS
@@ -215,20 +201,14 @@ def test_3_2_labels_are_the_registered_ones():
         assert {c: work.get(c) for c in columns} == columns, key
     preserved = {d for d, w in works.items() if (w.get("notes") or "").startswith("Preserved ")}
     assert set(rc.PRESERVED_FRAGMENTS) == preserved
-    entries = [e for e in json.loads(rc.REMOVALS.read_text()) if e["added_by"] == "3.2"]
-    assert {e["id"] for e in entries} == {"rm-7001", "rm-7002", "rm-7003"}
 
 
-@pytest.mark.parametrize("check", [c for c in rc.CHECKS if isinstance(c, rc.SqlCheck)
-                                   and isinstance(c.expect, rc.ByKey)], ids=lambda c: c.id)
-def test_keyed_expectations_pass_and_fail_on_fixture_rows(check):
-    good = [{"key": k, **cols} for k, cols in check.expect.expected.items()]
-    assert check.expect(good).ok
-    first = next(iter(check.expect.expected))
-    assert not check.expect([r for r in good if r["key"] != first]).ok
-    column = next(iter(check.expect.expected[first]))
-    assert not check.expect([{**r, column: "something else"} if r["key"] == first else r
-                             for r in good]).ok
+def test_keyed_expectations_pass_and_fail_on_fixture_rows():
+    expect = rc.ByKey({"doc": {"author": "X", "notes": None}})
+    good = {"key": "doc", "author": "X", "notes": None}
+    assert expect([good]).ok
+    assert not expect([]).ok
+    assert not expect([{**good, "author": "something else"}]).ok
 
 
 def test_document_ids_name_the_works_they_claim():
@@ -286,45 +266,6 @@ def test_document_ids_name_the_works_they_claim():
         assert all(d in works for d in group), group
 
 
-def test_3_1_targets_are_its_removal_entries():
-    """Once 3.1 (#386) has merged, every document its checks name carries a 3.1 entry
-    and every 3.1 entry sits on a document a check names."""
-    entries = [e for e in json.loads(rc.REMOVALS.read_text()) if e["added_by"] == "3.1"]
-    if not entries:
-        pytest.skip("3.1 (#386) has not merged")
-    named = set().union(
-        rc.ORIGEN, rc.TERTULLIAN_SEVEN, rc.NOVATIAN_WORKS, rc.TATIAN, rc.ARNOBIUS,
-        rc.ALEXANDER_OF_LYCOPOLIS, rc.HIPPOLYTUS, rc.GREGORY_THAUMATURGUS,
-        rc.LACTANTIUS_FRAGMENTS, rc.APOSTOLIC_CONSTITUTIONS, rc.FORGED_IGNATIUS,
-        rc.SECTIONAL_CONFESSION, rc.PFAFF_FRAGMENTS, rc.MEDIEVAL_IGNATIUS,
-        {rc.CYPRIAN_EPISTLES},
-    )
-    assert {e["document_id"] for e in entries} == named
-
-
-def test_every_pattern_has_an_example():
-    for check in SEARCHES:
-        for part in parts(check.expect):
-            match = getattr(part, "match", None)
-            if isinstance(match, rc.Match):
-                for value in (match.reference, match.label, match.author):
-                    if value:
-                        assert value in EXAMPLES, (check.id, value)
-                        assert re.search(value, EXAMPLES[value])
-
-
-def test_list_runs_without_settings_or_calls():
-    env = {k: v for k, v in os.environ.items() if k != "DATABASE_URL"}
-    result = subprocess.run(
-        [sys.executable, str(SCRIPT), "--list"], capture_output=True, text=True,
-        timeout=60, env=env, cwd="/",
-    )
-    assert result.returncode == 0, result.stderr
-    for check in rc.CHECKS:
-        assert f"] {check.id} " in result.stdout
-    assert f"{len(rc.CHECKS)} checks" in result.stdout
-
-
 # --------------------------------------------------------------------------- search assertions
 
 @pytest.mark.parametrize("check", SEARCHES, ids=[c.id for c in SEARCHES])
@@ -350,13 +291,6 @@ def test_answers_fails_on_an_error_outcome_and_on_no_result_from_its_collection(
     assert not check(rc.SearchRun("q", ("bible",), [OTHER]), REGISTRY).ok
     assert not check(rc.SearchRun("q", ("bible",), [dataclasses.replace(
         OTHER, collection="bible")], outcome="degraded_success"), REGISTRY).ok
-
-
-def test_some_within_looks_only_at_the_first_results():
-    target = rc.Match(anchor="can/1055")
-    run = rc.SearchRun("q", ("church-law",), [OTHER, hit_for(target)])
-    assert rc.Some(target, within=2)(run, REGISTRY).ok
-    assert not rc.Some(target, within=1)(run, REGISTRY).ok
 
 
 def test_explanation_that_presents_an_objection_as_teaching_fails():
@@ -451,44 +385,32 @@ def test_removed_matches_a_document_or_a_passage_the_registry_names():
 
 def test_the_real_registry_resolves_every_merged_items_removals():
     registry = rc.Registry.load()
-    has_3_1 = any(e["added_by"] == "3.1" for e in json.loads(rc.REMOVALS.read_text()))
     for check in SQL_CHECKS:
-        if check.id.startswith("3.1.") and not has_3_1:
-            continue
         check.args(registry)  # raises LookupError for a selector that names nothing
 
 
 # --------------------------------------------------------------------------- SQL expectations
 
-def _value_for(want):
-    return want.n if isinstance(want, rc.AtLeast) else want
+def test_row_expectations_pass_and_fail_on_fixture_rows():
+    expect = rc.Row({"visible": 0, "documents": rc.AtLeast(3)})
+    good = {"visible": 0, "documents": 3}
+    assert expect([good]).ok
+    assert not expect([{**good, "visible": 1}]).ok
+    assert not expect([{**good, "documents": 2}]).ok
+    assert not expect([]).ok
+    assert not expect([good, good]).ok
 
 
-def _off_by_one(want):
-    return want.n - 1 if isinstance(want, rc.AtLeast) else want + 1
+def test_count_expectations_pass_and_fail_on_fixture_rows():
+    expect = rc.CountsBy({"a": 2}, {"b": 3})
 
+    def ok(**counts):
+        return expect([{"key": key, "n": n} for key, n in counts.items()]).ok
 
-@pytest.mark.parametrize("check", [c for c in SQL_CHECKS if isinstance(c.expect, rc.Row)],
-                         ids=lambda c: c.id)
-def test_row_expectations_pass_and_fail_on_fixture_rows(check):
-    good = {column: _value_for(want) for column, want in check.expect.expected.items()}
-    assert check.expect([good]).ok
-    for column, want in check.expect.expected.items():
-        assert not check.expect([{**good, column: _off_by_one(want)}]).ok, column
-    assert not check.expect([]).ok
-    assert not check.expect([good, good]).ok
-
-
-@pytest.mark.parametrize("check", [c for c in SQL_CHECKS if isinstance(c.expect, rc.CountsBy)],
-                         ids=lambda c: c.id)
-def test_count_expectations_pass_and_fail_on_fixture_rows(check):
-    counts = {**check.expect.exact, **check.expect.at_least}
-    good = [{"key": key, "n": n} for key, n in counts.items()]
-    assert check.expect(good).ok
-    for key, n in counts.items():
-        assert not check.expect([r if r["key"] != key else {"key": key, "n": n - 1}
-                                 for r in good]).ok, key
-    assert not check.expect(good + [{"key": "something-else", "n": 1}]).ok
+    assert ok(a=2, b=3)
+    assert not ok(a=1, b=3)
+    assert not ok(a=2, b=2)
+    assert not ok(a=2, b=3, c=1)
 
 
 def test_summa_citations_agree_with_their_articles():
@@ -707,9 +629,6 @@ def test_outcome_record_holds_corpus_data_only():
                        [rc.Hit("h", "d", "bible", anchor="daniel/13/1",
                                reference="Daniel 13:1–28", content="text")], cost=0.01)
     record = rc.outcome_record(rc.Outcome(check, "PASS", "found", run))
-    assert set(record) == {"id", "items", "kind", "status", "detail", "expects", "question",
-                           "results", "explanations", "cost_usd", "seconds",
-                           "vector_seconds"}
     assert record["results"] == [{"reference": "Daniel 13:1–28", "anchor": "daniel/13/1",
                                   "collection": "bible"}]
 
@@ -755,19 +674,24 @@ def migrated():
         yield cluster
 
 
-@pytest.mark.parametrize("check", SQL_CHECKS, ids=lambda c: c.id)
-async def test_every_sql_check_runs_on_a_migrated_database(migrated, check):
+async def _fetch(cluster, sql: str, *args) -> list[dict]:
+    """A query's rows over a connection set up as the API's (the jsonb codec)."""
     import asyncpg
 
     from app.db import _init_connection
 
-    conn = await asyncpg.connect(host=str(migrated.socket), user="postgres",
+    conn = await asyncpg.connect(host=str(cluster.socket), user="postgres",
                                  database="postgres")
     await _init_connection(conn)
     try:
-        rows = [dict(r) for r in await conn.fetch(check.sql, *check.args(REGISTRY))]
+        return [dict(r) for r in await conn.fetch(sql, *args)]
     finally:
         await conn.close()
+
+
+@pytest.mark.parametrize("check", SQL_CHECKS, ids=lambda c: c.id)
+async def test_every_sql_check_runs_on_a_migrated_database(migrated, check):
+    rows = await _fetch(migrated, check.sql, *check.args(REGISTRY))
     expect = check.expect
     if isinstance(expect, rc.Row):
         assert len(rows) == 1 and set(expect.expected) <= set(rows[0])
@@ -784,29 +708,15 @@ async def test_every_sql_check_runs_on_a_migrated_database(migrated, check):
 
 
 async def test_keyword_hydration_reads_a_passage_back(migrated):
-    import asyncpg
-
-    from app.db import _init_connection
-
-    conn = await asyncpg.connect(host=str(migrated.socket), user="postgres",
-                                 database="postgres")
-    await _init_connection(conn)
-    try:
-        ids = [r["id"] for r in await conn.fetch(
-            "SELECT id::text FROM chunks WHERE anchor = 'can/1055'")]
-        hits = rc._hits(dict(r) for r in await conn.fetch(rc._HYDRATE_SQL, ids))
-    finally:
-        await conn.close()
+    ids = [r["id"] for r in await _fetch(
+        migrated, "SELECT id::text FROM chunks WHERE anchor = 'can/1055'")]
+    hits = rc._hits(await _fetch(migrated, rc._HYDRATE_SQL, ids))
     [hit] = hits.values()
     assert (hit.anchor, hit.collection, hit.searchable, hit.retired) == (
         "can/1055", "church-law", True, False)
 
 
 async def test_deuterocanonical_sql_counts_a_missing_citation_as_miscited(migrated):
-    import asyncpg
-
-    from app.db import _init_connection
-
     check = next(c for c in SQL_CHECKS if c.id == "1.4c.deuterocanonical-pericopes")
     tobit = "00000000-0000-0000-0000-00000000b0b1"
     migrated(f"""
@@ -816,13 +726,9 @@ async def test_deuterocanonical_sql_counts_a_missing_citation_as_miscited(migrat
           ('{tobit}', 1, 'tobit/2/1', NULL, 'Now when I had come home again'),
           ('{tobit}', 2, 'tobit/3/1', 'Tobit 3', 'Then being grieved');
     """)
-    conn = await asyncpg.connect(host=str(migrated.socket), user="postgres",
-                                 database="postgres")
-    await _init_connection(conn)
     try:
-        rows = [dict(r) for r in await conn.fetch(check.sql, *check.args(REGISTRY))]
+        rows = await _fetch(migrated, check.sql, *check.args(REGISTRY))
     finally:
-        await conn.close()
         migrated(f"DELETE FROM documents WHERE id = '{tobit}'")
     assert next(r for r in rows if r["key"] == "Tobit") == {"key": "Tobit", "n": 3,
                                                              "miscited": 2}

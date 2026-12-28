@@ -70,30 +70,16 @@ def test_no_writer_names_the_chunks_collection():
             for hit in hits(path.read_text(), relative)] == []
 
 
-def test_the_refusals_are_the_only_definition():
-    source = (ROOT / "writers/qdrant.py").read_text()
-    assert 'PRE_ALIAS_COLLECTION = "chunks"' in source
-    assert hits(source, "writers/qdrant.py") == []
-
-
-@pytest.mark.parametrize("line", [
-    'QDRANT_COLLECTION = "chunks"',
-    'CHUNKS = "chunks"',
-    'client.scroll(collection_name="chunks")',
-    'upsert_points(client, "chunks", points)',
-    'x = "chunks"',
+@pytest.mark.parametrize("line, module", [
+    ('QDRANT_COLLECTION = "chunks"', "writers/apply.py"),
+    ('CHUNKS = "chunks"', "writers/apply.py"),
+    ('client.scroll(collection_name="chunks")', "writers/apply.py"),
+    ('upsert_points(client, "chunks", points)', "writers/apply.py"),
+    # Outside the table-name modules, any use counts.
+    ('x = "chunks"', "stages/embed.py"),
 ])
-def test_the_search_finds_each_way_of_naming_it(line):
-    assert hits(line, "stages/embed.py") == ["stages/embed.py:1"]
-
-
-@pytest.mark.parametrize("line", [
-    'QDRANT_COLLECTION = "chunks"',
-    'client.scroll(collection_name="chunks")',
-    'upsert_points(client, "chunks", points)',
-])
-def test_a_table_name_module_may_not_name_it_either(line):
-    assert hits(line, "writers/apply.py") == ["writers/apply.py:1"]
+def test_a_table_name_module_may_not_name_it_either(line, module):
+    assert hits(line, module) == [f"{module}:1"]
 
 
 def test_a_table_name_module_keeps_its_table():

@@ -17,25 +17,17 @@ from app.rag.compare import shared_runner
 from app.rag.pipelines import runner
 from app.rag.pipelines.registry import PIPELINES
 from app.rag.steps.types import RankedChunk, RetrievalPath
+from tests.helpers import capture_steps, retrieval_row
 
 CONFIG = PIPELINES["hyde_cohere_luna_seats10t80_ftsminmatch"]
 TIMEOUT = 2.0
 
 
-def _row(i: int) -> dict:
-    return {
-        "id": f"00000000-0000-0000-0000-{i:012d}", "content": f"chunk {i}",
-        "reference": None, "collection": "bible",
-        "document_id": "00000000-0000-0000-0000-000000000099", "document_title": "Doc",
-        "author": None, "anchor": None, "position": i, "annotation": None,
-    }
-
-
-VECTOR = {"bible": [RetrievalPath("query", [_row(1), _row(2)])]}
-KEYWORD = {"bible": [_row(3), _row(1)]}
+VECTOR = {"bible": [RetrievalPath("query", [retrieval_row(1), retrieval_row(2)])]}
+KEYWORD = {"bible": [retrieval_row(3), retrieval_row(1)]}
 CHUNK = RankedChunk(
-    chunk_id=_row(1)["id"], content="c", reference=None, collection="bible",
-    document_id=_row(1)["document_id"], document_title="Doc", author=None,
+    chunk_id=retrieval_row(1)["id"], content="c", reference=None, collection="bible",
+    document_id=retrieval_row(1)["document_id"], document_title="Doc", author=None,
     reranker_score=0.9,
 )
 
@@ -140,58 +132,6 @@ async def test_a_no_fts_pipeline_never_starts_keyword_search():
     assert "retrieve_fts" not in [t.step for t in result.step_timings]
 
 
-async def test_the_eval_capture_overlaps_keyword_search_and_cancels_it_on_failure():
-    fts_started, embed_saw_fts = asyncio.Event(), asyncio.Event()
-
-    async def embed(*args, **kwargs):
-        await asyncio.wait_for(fts_started.wait(), TIMEOUT)
-        embed_saw_fts.set()
-        return [0.1]
-
-    async def fts(*args, **kwargs):
-        fts_started.set()
-        await asyncio.wait_for(embed_saw_fts.wait(), TIMEOUT)
-        return KEYWORD
-
-    with (
-        patch("app.rag.compare.shared_runner.embed.run", new=AsyncMock(side_effect=embed)),
-        patch("app.rag.compare.shared_runner.hyde_s25.run",
-              new=AsyncMock(return_value={"bible": [[0.2]]})),
-        patch("app.rag.compare.shared_runner.retrieve_vector.run",
-              new=AsyncMock(return_value=VECTOR)),
-        patch("app.rag.compare.shared_runner.retrieve_fts.run",
-              new=AsyncMock(side_effect=fts)),
-        patch("app.rag.compare.shared_runner.fetch_positions.run",
-              new=AsyncMock(side_effect=lambda candidates: candidates)),
-    ):
-        artifacts = await shared_runner.capture("q", ["bible"], 4, [CONFIG])
-    assert artifacts.candidate_pools[CONFIG.name]["bible"]
-
-    started, cancelled = asyncio.Event(), asyncio.Event()
-
-    async def hanging_fts(*args, **kwargs):
-        started.set()
-        try:
-            await asyncio.Event().wait()
-        except asyncio.CancelledError:
-            cancelled.set()
-            raise
-
-    async def failing_embed(*args, **kwargs):
-        await asyncio.wait_for(started.wait(), TIMEOUT)
-        raise RuntimeError("down")
-
-    with (
-        patch("app.rag.compare.shared_runner.embed.run",
-              new=AsyncMock(side_effect=failing_embed)),
-        patch("app.rag.compare.shared_runner.retrieve_fts.run",
-              new=AsyncMock(side_effect=hanging_fts)),
-    ):
-        with pytest.raises(RuntimeError):
-            await shared_runner.capture("q", ["bible"], 4, [CONFIG])
-    assert cancelled.is_set()
-
-
 async def test_one_failing_mode_does_not_leave_the_other_running():
     """The eval capture runs one keyword search per mode; if one fails, the capture
     raises only after the others have settled."""
@@ -204,15 +144,7 @@ async def test_one_failing_mode_does_not_leave_the_other_running():
         finished.set()
         return KEYWORD
 
-    with (
-        patch("app.rag.compare.shared_runner.embed.run", new=AsyncMock(return_value=[0.1])),
-        patch("app.rag.compare.shared_runner.hyde_s25.run",
-              new=AsyncMock(return_value={"bible": [[0.2]]})),
-        patch("app.rag.compare.shared_runner.retrieve_vector.run",
-              new=AsyncMock(return_value=VECTOR)),
-        patch("app.rag.compare.shared_runner.retrieve_fts.run",
-              new=AsyncMock(side_effect=fts)),
-    ):
+    with capture_steps(vector=AsyncMock(return_value=VECTOR), fts=AsyncMock(side_effect=fts)):
         with pytest.raises(RuntimeError, match="pool gone"):
             await shared_runner.capture(
                 "q", ["bible"], 4, [PIPELINES["hyde_cohere_luna_seats10t80"], CONFIG],

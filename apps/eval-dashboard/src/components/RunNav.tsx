@@ -10,28 +10,35 @@ const TABS = [
   ["/reliability", "Reliability"],
   ["/citations", "Citations"],
   ["/selection", "Selection"],
+  ["/models", "Models"],
+  ["/thresholds", "Thresholds"],
 ] as const;
 
 export type Tab = (typeof TABS)[number][1];
 
 // The views. The scoring profile and baseline travel in the query string, so a
 // reweighting follows you from view to view, and Reset (or dropping the query) ends it.
-// The Selection tab appears only on a run that has a saved final-selection study.
+// The Selection, Models and Thresholds tabs appear only on a run that has such a study saved.
 export function RunNav({
   runId,
   active,
   query,
   selection = false,
+  models = false,
+  thresholds = false,
 }: {
   runId: string;
   active: Tab;
   query: string;
   selection?: boolean;
+  models?: boolean;
+  thresholds?: boolean;
 }) {
+  const saved: Partial<Record<Tab, boolean>> = { Selection: selection, Models: models, Thresholds: thresholds };
   const base = `/runs/${encodeURIComponent(runId)}`;
   return (
     <nav className="tabs" aria-label="Views">
-      {TABS.filter(([, label]) => label !== "Selection" || selection).map(([path, label]) => (
+      {TABS.filter(([, label]) => saved[label] ?? true).map(([path, label]) => (
         <Link
           key={label}
           href={`${base}${path}${query ? `?${query}` : ""}`}
@@ -44,6 +51,12 @@ export function RunNav({
     </nav>
   );
 }
+
+/** What Next hands each view of a run. */
+export type RunPageProps = {
+  params: Promise<{ runId: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
 // Turns Next's searchParams into the query string the read API takes.
 export function toQuery(sp: Record<string, string | string[] | undefined>): string {

@@ -44,3 +44,14 @@ class FakePool:
     async def release(self, conn):
         assert conn is self.conn
         self.released += 1
+
+
+def mock_pool(conn) -> MagicMock:
+    """A pool whose `acquire()` yields `conn`, with an empty `conn.transaction()`. Both are
+    MagicMocks, so a test can assert on the calls."""
+    conn.transaction = MagicMock(return_value=AsyncMock(
+        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
+    pool = MagicMock()
+    pool.acquire = MagicMock(return_value=AsyncMock(
+        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False)))
+    return pool

@@ -15,6 +15,7 @@ import string
 
 import tiktoken
 
+from config import settings
 from enrichment.schema import GenFacet, IdentifiedFacet, Label
 
 _TOKENIZER = tiktoken.get_encoding("cl100k_base")
@@ -98,7 +99,7 @@ def _word_count(text: str) -> int:
     return len(text.translate(_PUNCTUATION_TABLE).split())
 
 
-def check_takeaway(takeaway: str, working_text: str, passage_content: str) -> list[str]:
+def check_takeaway(takeaway: str, working_text: str) -> list[str]:
     """Returns a list of failed-check descriptions (empty if the takeaway passes
     every check). Each description starts with one of the fixed tags —
     sentence_count, anti_copy — which the pilot diff-report script parses to
@@ -135,11 +136,15 @@ def check_takeaway(takeaway: str, working_text: str, passage_content: str) -> li
     return failures
 
 
-def validate_generation(facets: list[GenFacet], passage_content: str) -> None:
-    """Raises ValidationFailedError if any facet's takeaway fails check_takeaway()."""
+def validate_generation(facets: list[GenFacet]) -> None:
+    """Raises ValidationFailedError if the facet count is outside the bounds merge()
+    enforces, or any facet's takeaway fails check_takeaway()."""
     errors: list[str] = []
+    if not settings.MIN_FACETS <= len(facets) <= settings.MAX_FACETS:
+        errors.append(f"facet_count: {len(facets)} facets, outside "
+                      f"{settings.MIN_FACETS} to {settings.MAX_FACETS}")
     for i, f in enumerate(facets):
-        for failure in check_takeaway(f.takeaway, f.text, passage_content):
+        for failure in check_takeaway(f.takeaway, f.text):
             errors.append(f"facet[{i}] {failure}")
     if errors:
         raise ValidationFailedError(errors)

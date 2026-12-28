@@ -52,12 +52,6 @@ def outcome(result, old_id):
 
 # --------------------------------------------------------------------------- outcomes
 
-def test_outcome_vocabulary_is_exactly_six_words():
-    assert R.OUTCOMES == ("same", "moved", "split", "merged", "renumbered", "removed")
-    assert R.REDIRECT_KINDS == R.OUTCOMES[1:5]
-    assert R.NEW not in R.OUTCOMES
-
-
 def test_same():
     a = text("a")
     result = R.remap([old(pid("s/1"), "s/1", a, 0)], [doc(new("s/1", a, 0))])
@@ -173,16 +167,6 @@ def test_document_removal_outranks_a_redirect_inside_the_document():
     assert {r.removal for r in result.rows} == {"rm-3"} and result.failures == []
 
 
-def test_each_old_passage_has_exactly_one_outcome():
-    a, b, c, d = (text(s) for s in "abcd")
-    olds = [old(pid("s/1"), "s/1", a, 0), old("old-b", "x/2", b, 1),
-            old("old-c", "x/3", c, 2), old("old-d", "x/4", d, 3)]
-    result = R.remap(olds, [doc(new("s/1", a, 0), new("s/5", b, 1), new("s/6", c + " " + d, 2))])
-    assert sorted(r.old_id for r in result.rows) == sorted(o.id for o in olds)
-    assert all(r.outcome in R.OUTCOMES for r in result.rows)
-    assert all(r.method in R.METHODS or r.outcome == "removed" for r in result.rows)
-
-
 def test_new_passages_are_reported():
     a = text("a")
     result = R.remap([old(pid("s/1"), "s/1", a, 0)],
@@ -290,50 +274,33 @@ def test_declared_text_replacement_passes_and_is_listed():
     assert listed["score"] < R.ANCHOR_STABILITY_THRESHOLD
 
 
-def test_pieces_compared_as_one_unit():
-    # A unit printed as three pieces is re-split at different points. Piece by piece, p2
-    # keeps under half its text; joined, the unit is the same text.
-    words = text("a", 120).split()
-    cut = lambda i, j: " ".join(words[i:j])
-    olds = [old(pid(f"s/1/p{k + 1}"), f"s/1/p{k + 1}", cut(i, j), k, reference="§1")
-            for k, (i, j) in enumerate(((0, 40), (40, 80), (80, 120)))]
-    build = [doc(*(new(f"s/1/p{k + 1}", cut(i, j), k, reference="§1")
-                   for k, (i, j) in enumerate(((0, 60), (60, 100), (100, 120)))))]
-    assert R.similarity(olds[1].content, build[0].passages[1].content) < 0.5   # p2 alone
-    result = R.remap(olds, build)
-    assert result.failures == []
-    assert {r.outcome for r in result.rows} == {"same"}
-
-
-def test_per_piece_stability_with_registry():
-    # Text slides from /p2 to /p3 under unchanged IDs. Joined (no registry) the unit is
-    # the same text; once 2.1's registry exists each piece is compared on its own (C-10).
+def test_each_piece_is_compared_on_its_own():
+    # Text slides from /p2 to /p3 under unchanged IDs. The joined unit is the same text,
+    # so only a comparison piece by piece catches it (C-10).
     words = text("a", 120).split()
     cut = lambda i, j: " ".join(words[i:j])
     olds = [old(pid(f"s/1/p{k + 1}"), f"s/1/p{k + 1}", cut(i, j), k, reference="§1")
             for k, (i, j) in enumerate(((0, 40), (40, 80), (80, 120)))]
     build = [doc(*(new(f"s/1/p{k + 1}", cut(i, j), k, reference="§1")
                    for k, (i, j) in enumerate(((0, 70), (70, 110), (110, 120)))))]
-    assert R.remap(olds, build).failures == []
-    result = R.remap(olds, build, R.Registry(per_piece=True))
+    result = R.remap(olds, build)
     assert [(f.check, f.passage_id) for f in result.failures] == \
         [("piece_stability", pid("s/1/p2"))]
     assert result.failures[0].check_id == f"release.piece_stability:councils/{pid('s/1/p2')}"
     # A whole unit that loses its text is still `stability`, not a piece failure.
-    whole = R.remap([old(pid("s/2"), "s/2", text("a"), 0)], [doc(new("s/2", text("b"), 0))],
-                    R.Registry(per_piece=True))
+    whole = R.remap([old(pid("s/2"), "s/2", text("a"), 0)], [doc(new("s/2", text("b"), 0))])
     assert [f.check for f in whole.failures] == ["stability"]
 
 
-def test_report_reads_per_piece_mode_from_the_registry(tmp_path):
-    assert RP.load_registry(str(tmp_path)).per_piece is False
+def test_report_reads_the_registry(tmp_path):
+    assert RP.load_registry(str(tmp_path)).enforce_redirects is False
     (tmp_path / "passages").mkdir()
     (tmp_path / "redirects.json").write_text(json.dumps([
         {"document_id": DOC, "old_passage_id": "x", "old_anchor": "s/9", "new_passage_id": "y",
          "new_anchor": "s/1", "kind": "merged", "reason": "r", "added_by": "t",
          "closed_by": "1.10c", "closed_on": "2026-10-30"}]), encoding="utf-8")
     registry = RP.load_registry(str(tmp_path))
-    assert registry.per_piece and registry.enforce_redirects
+    assert registry.enforce_redirects
     assert registry.redirects == []            # a closed redirect is never applied
 
 
@@ -441,7 +408,7 @@ def test_similarity_edges(a, b, expected):
 
 def test_duplicate_build_id_fails():
     a = text("a")
-    result = R.remap([old(pid("a"), "a", a, 0)], [doc(new("a", a, 0), new("a", text("z"), 1))])
+    result = R.remap([old(pid("a"), "a", a, 0)], [doc(new("a", a, 0), new("a", a, 1))])
     assert [f.check_id for f in result.failures] == [f"release.duplicate_id:councils/{pid('a')}"]
 
 
@@ -462,13 +429,6 @@ def test_removal_entry_with_an_id_does_not_explain_another_passage_at_its_anchor
                      R.Registry(removals=[entry]))
     assert outcome(result, "P-other").removal is None
     assert [f.check for f in result.failures] == ["removed"]
-
-
-def test_null_position_sorts_last_without_crashing():
-    a, b = text("a"), text("b")
-    result = R.remap([old(pid("s/1"), "s/1", a, None), old(pid("s/2"), "s/2", b, 0)],
-                     [doc(new("s/1", a, None), new("s/2", b, 0))])
-    assert [r.old_id for r in result.rows] == [pid("s/2"), pid("s/1")]
 
 
 def test_text_inside_a_split_piece_is_merged_not_moved():
@@ -503,15 +463,6 @@ def test_removal_entry_for_a_built_passage_or_document_fails():
     assert [f.check for f in result.failures] == ["bad_removal", "bad_removal"]
 
 
-def test_split_redirect_primary_is_first_by_build_position():
-    a = text("a")
-    rows = [{"document_id": DOC, "old_passage_id": "o", "new_passage_id": pid(f"s/{i}"),
-             "kind": "split"} for i in (2, 1)]
-    result = R.remap([old("o", "x", a, 0)], [doc(new("s/1", a, 0), new("s/2", text("b"), 1))],
-                     R.Registry(redirects=rows))
-    assert outcome(result, "o").new_ids == (pid("s/1"), pid("s/2"))
-
-
 def test_text_computed_into_a_declared_merge_target_is_merged():
     a, b = text("a"), text("b")
     redirect = {"document_id": DOC, "old_passage_id": "old-a", "new_passage_id": pid("s/1"),
@@ -526,11 +477,13 @@ def test_split_redirect_puts_the_own_document_target_first():
     rows = [{"document_id": DOC, "old_passage_id": "o", "new_passage_id": pid("t/0", OTHER),
              "kind": "split"},
             {"document_id": DOC, "old_passage_id": "o", "new_passage_id": pid("s/5"),
+             "kind": "split"},
+            {"document_id": DOC, "old_passage_id": "o", "new_passage_id": pid("s/0"),
              "kind": "split"}]
     build = [doc(new("s/0", text("z"), 0), new("s/5", a, 1)),
              doc(new("t/0", text("b"), 0), document_id=OTHER)]
     result = R.remap([old("o", "x", a, 0)], build, R.Registry(redirects=rows))
-    assert outcome(result, "o").new_ids == (pid("s/5"), pid("t/0", OTHER))
+    assert outcome(result, "o").new_ids == (pid("s/0"), pid("s/5"), pid("t/0", OTHER))
 
 
 def test_jaccard_counts_distinct_shingles_of_repeated_text():

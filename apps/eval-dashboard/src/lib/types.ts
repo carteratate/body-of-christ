@@ -11,6 +11,8 @@ export type Indicators = {
   mode: string;
   notes: string[];
   final_selection: boolean;
+  model_comparison: boolean;
+  threshold_study: boolean;
 };
 
 export type RunSummary = {
@@ -804,6 +806,8 @@ export type SelectionMeasure = {
   unit: string;
 };
 export type SelectionGuide = {
+  /** The setup the others are read against. Absent in older runs: production. */
+  baseline?: string;
   arms: SelectionArm[];
   reference_arm: { arm_id: string; letter: string; label: string; plain: string };
   measures: Record<string, SelectionMeasure>;
@@ -933,6 +937,9 @@ export type SelectionRule = {
 export type SelectionReport = SelectionGuide & {
   run_id: string;
   experiment: string;
+  /** "natural": each list as its setup's own rules leave it. "matched", or absent in older
+   * reports: every list cut to production's number of cards. */
+  length?: "natural" | "matched";
   pool: string | null;
   prompts: Record<string, { text: string; sha256: string; words: number }>;
   prompt_diff: string[];
@@ -944,7 +951,6 @@ export type SelectionReport = SelectionGuide & {
     passages: number;
     graded: number;
     left_out: { case_id: string; why: string }[];
-    no_whole_list_grade: Record<string, string[]>;
   };
   averages: Record<string, Record<string, { mean: number | null; n: number }>>;
   natural: Record<string, Record<string, { mean: number | null; n: number }>>;
@@ -957,7 +963,6 @@ export type SelectionReport = SelectionGuide & {
     exploratory?: boolean;
     measures: Record<string, PairedDifference>;
     strict_interval: number[] | null;
-    same_length: number;
     at_natural_length: Record<string, PairedDifference>;
     top10: Record<string, PairedDifference>;
   }[];
@@ -1030,6 +1035,10 @@ export type SelectionView = {
   stability: SelectionStability | null;
   /** Whether the run also holds the follow-up study (setup C5 and what the lists are made of). */
   follow_up: boolean;
+  /** Whether the run holds the final study (setups that keep the reader's limit, uncut). */
+  final_study: boolean;
+  /** Whether the run compares models for the final ranking step. */
+  models: boolean;
 };
 
 export type PartValues = Record<ComponentKey, number>;
@@ -1118,7 +1127,7 @@ export type SwapTally = {
   useful_and_different: number;
   redundant: number;
   grades: Record<string, number>;
-  labels: Record<string, number>;
+  labels: Partial<Record<string, number>>;
 };
 export type MadeOf = Record<string, number | null>;
 export type FollowUp = {
@@ -1217,6 +1226,98 @@ export type FollowUp = {
     }[];
   };
 };
+type Effect = { mean: number | null; interval: number[] | null };
+export type MovedCard = {
+  passage_id: string;
+  grade: number | null;
+  collection: string;
+  work: string;
+  label: string | null;
+  ai_score: number;
+};
+export type CardTally = {
+  cards: number;
+  exceptional: number;
+  strong: number;
+  supporting: number;
+  weak: number;
+  mean_grade: number | null;
+  labels: Partial<Record<string, number>>;
+};
+export type StudyMove = {
+  case_id: string;
+  question: string;
+  change: Record<string, number | null>;
+  judge: string | null;
+  gained: MovedCard[];
+  lost: MovedCard[];
+  collections_lost: string[];
+  collections_gained: string[];
+  lengths: number[];
+};
+export type StudyComparison = {
+  first: string;
+  second: string;
+  asks: string;
+  measures: Record<string, Omit<PairedDifference, "per_question">>;
+  strict_interval: number[] | null;
+  changed: number;
+  questions: number;
+  gained: CardTally;
+  lost: CardTally;
+  collections_lost: { case_id: string; question: string; change: number | null; judge: string | null; collection: string; cards: MovedCard[] }[];
+  collections_gained: number;
+  best: StudyMove[];
+  worst: StudyMove[];
+  judge?: SelectionReport["preferences"][number];
+  counts?: Record<string, Effect & { n: number }>;
+};
+export type StudyArm = {
+  arm_id: string;
+  letter: string;
+  label: string;
+  plain: string;
+  ranking: string;
+  source_cap: boolean;
+  guarantee: boolean;
+  quota: boolean;
+  shippable: boolean;
+  here: boolean;
+};
+export type FinalStudy = {
+  run_id: string;
+  matched_run: string | null;
+  questions: number;
+  quota: number[];
+  arms: StudyArm[];
+  averages: Record<string, Record<string, number | null>>;
+  comparisons: StudyComparison[];
+  factorials: Record<
+    string,
+    {
+      first: string;
+      second: string;
+      cells: string[];
+      measures: Record<
+        string,
+        { n: number; cells: Record<string, number | null>; first_alone: Effect; second_alone: Effect; both: Effect; interaction: Effect }
+      >;
+    }
+  >;
+  guaranteed: Record<string, CardTally & { questions: number; list: (MovedCard & { case_id: string; question: string })[] }>;
+  composition: FollowUp["composition"];
+  fulfilment: FollowUp["fulfilment"];
+  weights: { profiles: Record<string, WeightView> };
+  repeats: { questions: number; answers: number; comparisons: { first: string; second: string; asks: string; means: number[]; switched: number }[] } | null;
+  matched: { averages: Record<string, Record<string, number | null>>; comparisons: StudyComparison[] } | null;
+  special: { case_id: string; question: string; profile: string; lengths: Record<string, number> }[];
+};
+export type FinalStudyView = {
+  run: RunSummary;
+  indicators: Indicators;
+  study: FinalStudy;
+  references: Record<string, string | null>;
+};
 export type FollowUpView = {
   run: RunSummary;
   indicators: Indicators;
@@ -1282,4 +1383,180 @@ export type SelectionMethods = {
 export type SelectionContext = {
   setups: Record<string, { cards: number; attached: number; questions: number }>;
   comparisons: { first: string; second: string; range: { lowest: number; highest: number } | null }[];
+};
+
+// The model comparison (services/api/theoeval/model_comparison/report.py).
+export type ModelRow = {
+  key: string;
+  title: string;
+  provider: string;
+  model: string;
+  reasoning: string;
+  max_output_tokens: number;
+  params: Record<string, unknown>;
+  /** "measured": asked for this comparison. "saved": answers of an earlier experiment. */
+  kind: string;
+  saved_from: string | null;
+  baseline: boolean;
+  facts: {
+    source: string;
+    context: number;
+    max_output: number;
+    prices: { up_to: number | null; input: string; cached: string; cache_write: string; output: string }[];
+  };
+  scores: Record<string, number | null>;
+  profiles: Record<string, number | null>;
+  change: (Omit<PairedDifference, "per_question"> & { strict_interval: number[] | null }) | null;
+  speed: {
+    n: number;
+    left_out: number;
+    over_production_limit: number;
+    median: number | null;
+    mean: number | null;
+    min: number | null;
+    max: number | null;
+    p90: number | null;
+    p95: number | null;
+    each: { case_id: string; seconds: number; draw: number }[];
+    lost_to_failed_tries: number;
+  };
+  cost: {
+    spent_usd: number;
+    per_answer_usd: number | null;
+    search_usd: number | null;
+    at: Record<string, { step: number; search: number } | null>;
+    unknown_bills: number;
+    search_vs_baseline: number | null;
+    step_vs_baseline: number | null;
+  };
+  tokens: Record<"prompt" | "cached" | "cache_write" | "output" | "reasoning", number | null>;
+  reliability: {
+    questions: number;
+    tries: number;
+    first_try: number;
+    after_retry: number;
+    failed: number;
+    outside: number;
+    too_slow: number;
+    never_reached: number;
+    kinds: Partial<Record<string, number>>;
+    problems: { case_id: string; draw: number; try_no: number; kind: string | null; problem: string | null }[];
+  };
+  answered_as: string[];
+  search_seconds: number | null;
+  request: { case_id: string; body: unknown; system: string };
+  beaten_by: string[] | null;
+};
+export type ModelComparison = {
+  run_id: string;
+  experiment: string;
+  title: string;
+  baseline: string;
+  fingerprint: string;
+  config: { spec: Record<string, unknown>; prompt: { name: string; sha256: string }; catalog: { version: string; checked: string } };
+  questions: { asked: string[]; scored: string[]; left_out: Record<string, string[]>; special: string[] };
+  rest_of_search: { usd: number; usd_source: string; seconds: number; seconds_source: string };
+  volumes: number[];
+  models: ModelRow[];
+  comparisons: StudyComparison[];
+  composition: {
+    averages: Record<string, Record<string, number | null>>;
+    types: { type: string; label: string; cases: string[]; change: Record<string, Record<string, unknown>> }[];
+  };
+  fulfilment: { case_id: string; question: string; asks: string; found: number; seated: number; shown: Record<string, number> }[];
+  equal_length: { key: string; mean: number | null; interval: number[] | null; n: number }[];
+  repeats: { key: string; questions: number; spread: number | null; same_cards: number }[];
+};
+export type ModelsView = {
+  run: RunSummary;
+  indicators: Indicators;
+  models: ModelComparison;
+  measures: Record<string, SelectionMeasure>;
+  questions: { case_id: string; question: string; profile: string; scores: Record<string, Record<string, number | null>> }[];
+  references: Record<string, string | null>;
+};
+
+// The threshold study (theoeval/threshold_study/study.py).
+export type LossKind = "threshold" | "ranking" | "rules" | "duplicate";
+export type ThresholdMeasure = { label: string; better: string; unit: string; plain: string };
+export type ThresholdSetup = {
+  key: string;
+  title: string;
+  baseline: boolean;
+  /** The threshold the run itself used for this setup. */
+  cutoff: number;
+  /** One value per entry of the grid, for each measure. */
+  curves: Record<string, (number | null)[]>;
+  against_own: Record<string, { mean: number; interval: number[] | null }>;
+  choice: {
+    best: number;
+    at_best: number;
+    now: number;
+    at_now: number;
+    level: number[];
+    level_within: number;
+    left_out: { mean: number; interval: number[] | null } | null;
+    halves: { gain: number; better: number; picked: number[] } | null;
+    perfect: number;
+    other_weights: Record<string, number>;
+  };
+  again: { answer: number; questions: number; points: number[]; best: number }[];
+  ability: { supporting?: number; strong?: number; exceptional?: number; different_scores: number };
+  meaning: {
+    bars: Record<string, number[]>;
+    bands: { from: number; to: number; n: number; grade: number | null; supporting: number | null; strong: number | null; exceptional: number | null }[];
+    grades: { grade: number; n: number; median: number | null; low: number | null; high: number | null }[];
+  };
+  admitted: {
+    from: number;
+    to: number;
+    cards: number;
+    a_list: number | null;
+    grades: Record<string, number>;
+    gone: number;
+    grade: number | null;
+    worth_reading: number | null;
+    strong: number | null;
+  }[];
+  lost: Record<string, { offered: number; shown: number; why: Record<LossKind, number> }>;
+  /** Candidates a question scoring at least each threshold, before the site's limits. */
+  passing: number[];
+  as_long: number | null;
+};
+export type ThresholdStudy = {
+  run_id: string;
+  grid: number[];
+  site_cutoff: number;
+  place_kept_from: number;
+  baseline: string;
+  measures: Record<string, ThresholdMeasure>;
+  losses: Record<LossKind, string>;
+  questions: { case_id: string; question: string }[];
+  left_out: string[];
+  setups: ThresholdSetup[];
+  possible: Record<string, number | null>;
+  offered: Record<string, number>;
+};
+export type ThresholdsView = { run: RunSummary; indicators: Indicators; study: ThresholdStudy };
+export type ThresholdPassage = {
+  passage_id: string;
+  grade: number;
+  collection: string;
+  work: string;
+  reference: string | null;
+  scores: Record<string, number>;
+};
+export type ThresholdQuestionSetup = {
+  cutoff: number;
+  points: number[];
+  /** Passages (by place in `passages`) not shown at the run's own threshold, and why. */
+  lost: Record<string, string>;
+  /** The list from each threshold where it changes, in rising order. */
+  steps: { from: number; shown: number[]; guaranteed: number[]; why: Record<string, string> }[];
+};
+export type ThresholdsCaseView = {
+  run: RunSummary;
+  indicators: Indicators;
+  question: { case_id: string; question: string; passages: ThresholdPassage[]; setups: Record<string, ThresholdQuestionSetup> };
+  guide: { grid: number[]; place_kept_from: number; losses: Record<LossKind, string>; titles: Record<string, string> };
 };

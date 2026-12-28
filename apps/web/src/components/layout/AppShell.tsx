@@ -1,18 +1,22 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { claimGuestSession, getBookmarks, getPreferences, getSearchHistoryPage, getSources, GuestClaimHttpError, type Preferences, type SearchSummaryV2, type SourceDocument } from "@/lib/api";
+import { claimGuestSession, getBookmarks, getPreferences, getSearchHistoryPage, getSources, GuestClaimHttpError, type Preferences, type SearchPreferenceDraft, type SearchSummaryV2, type SourceDocument } from "@/lib/api";
 import { clearGuestSession, getGuestPreferenceDraft, getGuestSavedChunkIds, peekGuestSessionToken } from "@/lib/trial";
 import { clearFeedbackContext } from "@/lib/feedbackContext";
 import { trackGuestClaim } from "@/lib/analytics";
+import { whenIdle } from "@/lib/whenIdle";
 import { claimMovedWork } from "@/lib/analytics-rules";
+import { useSearchDefaults, type SearchDefaultPhase } from "@/lib/useSearchDefaults";
 import { parseResultCardStyle, setResultCardStyle } from "@/lib/result-card-style";
-import { MobileTopBar } from "./MobileTopBar";
+import { writeThemeCookie } from "@/lib/theme-cookie";
+import { ShellFrame } from "./ShellFrame";
 import { useMobileNavigationDrawer } from "./useMobileNavigationDrawer";
-import { PageErrorState, PageLoadingState } from "@/components/common/PageStates";
+import { DestinationPageSkeleton } from "@/components/common/PageSkeletons";
+import { PageErrorState } from "@/components/common/PageStates";
 import {
   createSearchExperienceSlot,
   disposeSearchExperienceSlot,
@@ -31,7 +35,13 @@ export interface AppContextValue {
   userId: string | null;
   ready: boolean;
   preferences: Preferences | null;
-  setPreferences: (p: Preferences) => void;
+  /** Merge what you changed into the current value; a whole server answer can be older
+   *  than a search default still being saved. */
+  setPreferences: Dispatch<SetStateAction<Preferences | null>>;
+  /** Save the account's search defaults (lib/useSearchDefaults.ts): in `preferences` at
+   *  once, then to the server in order, whichever page is open. */
+  saveSearchDefault: (defaults: SearchPreferenceDraft) => void;
+  searchDefaultPhase: SearchDefaultPhase;
   preferencesError: boolean;
   // Real DB-backed search history
   searches: SearchSummaryV2[];
@@ -42,7 +52,6 @@ export interface AppContextValue {
   searchHistoryLoadedAt: number | null;
   refreshSearches: () => void;
   removeSearch: (id: string) => void;
-  restoreSearch: (search: SearchSummaryV2, index: number) => void;
   // Separate pending slot — never conflicts with the DB list
   pendingSearch: { id: string; query: string } | null;
   setPendingSearch: (id: string, query: string) => void;
@@ -62,7 +71,6 @@ export interface AppContextValue {
   sourcesReady: boolean;
   sourcesError: boolean;
   reloadSources: () => void;
-  corpusPassages: number | null;
   bookmarkIds: Record<string, string>;
   setBookmarkForChunk: (chunkId: string, bookmarkId: string | null) => void;
   mobileNavigationOpen: boolean;
@@ -75,13 +83,14 @@ export const AppContext = createContext<AppContextValue>({
   ready: false,
   preferences: null,
   setPreferences: () => {},
+  saveSearchDefault: () => {},
+  searchDefaultPhase: null,
   preferencesError: false,
   searches: [],
   searchHistoryCursor: null,
   searchHistoryLoadedAt: null,
   refreshSearches: () => {},
   removeSearch: () => {},
-  restoreSearch: () => {},
   pendingSearch: null,
   setPendingSearch: () => {},
   clearPendingSearch: () => {},
@@ -94,7 +103,6 @@ export const AppContext = createContext<AppContextValue>({
   sourcesReady: false,
   sourcesError: false,
   reloadSources: () => {},
-  corpusPassages: null,
   bookmarkIds: {},
   setBookmarkForChunk: () => {},
   mobileNavigationOpen: false,
@@ -133,6 +141,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [token, setToken] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
   const [preferences, setPreferences] = useState<Preferences | null>(null);
+  const { phase: searchDefaultPhase, save: saveSearchDefault, stop: stopSearchDefaults } = useSearchDefaults(token, setPreferences);
   const [preferencesError, setPreferencesError] = useState(false);
   const [searches, setSearches] = useState<SearchSummaryV2[]>([]);
   const [searchHistoryCursor, setSearchHistoryCursor] = useState<string | null>(null);
@@ -149,8 +158,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [sourcesLoading, setSourcesLoading] = useState(false);
   const [sourcesReady, setSourcesReady] = useState(false);
   const [sourcesError, setSourcesError] = useState(false);
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [mobileNavTriggerId, setMobileNavTriggerId] = useState("mobile-nav-trigger");
   const [bookmarkIds, setBookmarkIds] = useState<Record<string, string>>({});
   const [guestTransferStatus, setGuestTransferStatus] = useState<"idle" | "transferring" | "failed" | "auth-required" | "auth-renewal-failed" | "ownership-conflict">("idle");
   // A claim that ends short of success, once per attempt (success is counted where it happens).
@@ -162,19 +169,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const guestTransferPromiseRef = useRef<Promise<boolean> | null>(null);
   const guestTransferAbortRef = useRef<AbortController | null>(null);
   const searchHistoryRequestGeneration = useRef(0);
+  // A page of history requested before a deletion can still hold the deleted search.
+  const deletedSearchIdsRef = useRef(new Set<string>());
   const userResourceGeneration = useRef(0);
   const sourcesRequestGeneration = useRef(0);
   const authUserIdRef = useRef<string | null>(null);
   const authRecoveryTargetRef = useRef<string | null>(null);
 
-  const closeMobileNav = useCallback(() => setMobileNavOpen(false), []);
-  useMobileNavigationDrawer(mobileNavOpen, closeMobileNav, mobileNavTriggerId);
+  const menu = useMobileNavigationDrawer();
 
-  const openMobileNavigation = useCallback((triggerId = "mobile-nav-trigger") => {
-    setMobileNavTriggerId(triggerId);
-    setMobileNavOpen(true);
-  }, []);
-
+  /** Sign out here and go to `target`, which `onAuthStateChange` reads too. */
+  function signOutTo(target: string) {
+    authRecoveryTargetRef.current = target;
+    void createClient().auth.signOut({ scope: "local" })
+      .then(({ error }) => {
+        if (error) {
+          authRecoveryTargetRef.current = null;
+          setGuestTransferStatus("auth-renewal-failed");
+          return;
+        }
+        window.location.replace(target);
+      })
+      .catch(() => {
+        authRecoveryTargetRef.current = null;
+        setGuestTransferStatus("auth-renewal-failed");
+      });
+  }
 
   function newSearch() {
     setSearchKey((k) => k + 1);
@@ -212,7 +232,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     try {
       const page = await getSearchHistoryPage(requestToken);
       if (generation !== searchHistoryRequestGeneration.current) return;
-      setSearches(page.searches);
+      setSearches(page.searches.filter((search) => !deletedSearchIdsRef.current.has(search.id)));
       setSearchHistoryCursor(page.next_cursor);
       setSearchHistoryLoadedAt(Date.now());
     } catch {
@@ -231,18 +251,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [loadSearchHistory, searchExperienceSlot, token]);
 
   const removeSearch = useCallback((id: string) => {
-    searchHistoryRequestGeneration.current += 1;
+    deletedSearchIdsRef.current.add(id);
     setSearches((prev) => prev.filter((s) => s.id !== id));
-  }, []);
-
-  const restoreSearch = useCallback((search: SearchSummaryV2, index: number) => {
-    searchHistoryRequestGeneration.current += 1;
-    setSearches((prev) => {
-      if (prev.some((item) => item.id === search.id)) return prev;
-      const next = [...prev];
-      next.splice(Math.min(index, next.length), 0, search);
-      return next;
-    });
   }, []);
 
   const setPendingSearch = useCallback((id: string, query: string) => {
@@ -361,23 +371,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 continue;
               }
 
-              // Do not sign out a newer session that arrived after the rejected
-              // claim. Its next mount/manual retry can safely resume the transfer.
-              let confirmedAccessToken: string | null;
-              try {
-                const { data: confirmed, error: sessionError } = await getSessionWithTimeout(createClient());
-                if (sessionError) throw sessionError;
-                if (confirmed.session?.user.id !== initiatingUserId) {
-                  transferController.abort();
-                  return false;
-                }
-                confirmedAccessToken = confirmed.session?.access_token ?? null;
-              } catch {
-                if (stillOwnsTransfer()) setGuestTransferStatus("failed");
-                return false;
-              }
-              if (!stillOwnsTransfer()) return false;
-              if (confirmedAccessToken && confirmedAccessToken !== claimAccessToken) {
+              if (latestAccessToken && latestAccessToken !== claimAccessToken) {
+                // The one retry is spent, and the session has a newer token still: the
+                // claim failed, but the sign-in has not expired.
                 setGuestTransferStatus("failed");
                 return false;
               }
@@ -464,11 +460,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               })
               .catch(() => {});
           };
-          if ("requestIdleCallback" in window) {
-            window.requestIdleCallback(warmCaches, { timeout: 1500 });
-          } else {
-            setTimeout(warmCaches, 0);
-          }
+          whenIdle(warmCaches, 1500, 0);
           // Keep transfer-dependent pages behind the destination loading state
           // until guest history and saved passages have either been claimed or
           // the user has been given the visible retry state.
@@ -492,6 +484,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         clearFeedbackContext();
         userResourceGeneration.current += 1;
         searchHistoryRequestGeneration.current += 1;
+        stopSearchDefaults();
         setToken(null);
         setUserId(null);
         setPreferences(null);
@@ -530,13 +523,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       guestTransferPromiseRef.current = null;
       subscription.unsubscribe();
     };
-  }, [loadSearchHistory, searchExperienceSlot, transferGuestActivity]);
+  }, [loadSearchHistory, searchExperienceSlot, stopSearchDefaults, transferGuestActivity]);
 
+  // The account's theme, whichever device chose it, and the cookie copy the server render
+  // reads (app/layout.tsx), so this browser's next page load starts in it.
   useEffect(() => {
     const theme = preferences?.theme;
     if (!theme) return;
     document.documentElement.setAttribute("data-theme", theme);
-    try { localStorage.setItem("theocorpus-theme", theme); } catch {}
+    writeThemeCookie(theme);
   }, [preferences?.theme]);
 
   // The account's result card style is what the cards read (lib/result-card-style.ts).
@@ -547,130 +542,76 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setResultCardStyle(parseResultCardStyle(cardStyle));
   }, [preferences?.result_card_style]);
 
-  useEffect(() => {
-    const mql = window.matchMedia("(min-width: 768px)");
-    function handleChange(e: MediaQueryListEvent) {
-      if (e.matches) setMobileNavOpen(false);
-    }
-    mql.addEventListener("change", handleChange);
-    return () => mql.removeEventListener("change", handleChange);
-  }, []);
-
   return (
     <AppContext.Provider value={{
-      token, userId, ready, preferences, setPreferences, preferencesError,
-      searches, searchHistoryCursor, searchHistoryLoadedAt, refreshSearches, removeSearch, restoreSearch,
+      token, userId, ready, preferences, setPreferences, saveSearchDefault, searchDefaultPhase, preferencesError,
+      searches, searchHistoryCursor, searchHistoryLoadedAt, refreshSearches, removeSearch,
       pendingSearch, setPendingSearch, clearPendingSearch,
       activeSearchId, setActiveSearchId, searchExperienceSlot,
       searchKey, newSearch,
       sources, sourcesLoading, sourcesReady, sourcesError, reloadSources,
-      corpusPassages: sources.length > 0 ? sources.reduce((sum, s) => sum + s.chunk_count, 0) : null,
       bookmarkIds, setBookmarkForChunk,
-      mobileNavigationOpen: mobileNavOpen,
-      openMobileNavigation,
+      mobileNavigationOpen: menu.open,
+      openMobileNavigation: menu.openMenu,
     }}>
-      <div className="flex h-full bg-brand-bg text-brand-primary">
-        <Sidebar isMobileOpen={mobileNavOpen} onCloseMobile={closeMobileNav} />
-        {mobileNavOpen && (
-          <div
-            className="max-md:fixed max-md:inset-0 max-md:z-30 max-md:bg-black/50"
-            onClick={closeMobileNav}
-            aria-hidden="true"
-          />
+      <ShellFrame Sidebar={Sidebar} menu={menu} banner={guestTransferStatus !== "idle" && (
+        <div role="status" className={`flex items-center justify-center gap-3 border-b px-4 py-2 text-sm ${guestTransferStatus !== "transferring" ? "border-brand-danger/30 bg-brand-danger/10 text-brand-primary" : "border-brand-accent/30 bg-brand-accent/10 text-brand-muted"}`}>
+          <span>
+            {guestTransferStatus === "auth-renewal-failed"
+              ? "We couldn't reopen sign-in. Your trial activity is still safe in this browser."
+              : guestTransferStatus === "ownership-conflict"
+                ? "This trial activity was already added to another account. Sign in with that account to view it; the browser copy has not been deleted."
+              : guestTransferStatus === "auth-required"
+              ? "Your session needs to be renewed before your trial activity can transfer. It is still safe in this browser."
+              : guestTransferStatus === "failed"
+              ? "Your trial activity has not transferred yet. It is still safe in this browser."
+              : "Adding your trial searches and saved passages to your account…"}
+          </span>
+          {guestTransferStatus === "failed" && token && (
+            <button
+              type="button"
+              onClick={() => {
+                void transferGuestActivity(token).then((transferred) => {
+                  if (!transferred) return;
+                  // The History and Saved Passages screens own their displayed
+                  // lists. Reload the current destination after a manual retry
+                  // so those screens fetch the newly transferred records too.
+                  window.location.reload();
+                });
+              }}
+              className="shrink-0 font-semibold text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+            >
+              Retry transfer
+            </button>
+          )}
+          {(guestTransferStatus === "auth-required" || guestTransferStatus === "auth-renewal-failed") && (
+            <button
+              type="button"
+              onClick={() => signOutTo("/login?reason=session-expired")}
+              className="shrink-0 font-semibold text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+            >
+              Sign in again
+            </button>
+          )}
+          {guestTransferStatus === "ownership-conflict" && (
+            <button
+              type="button"
+              onClick={() => signOutTo("/login?reason=trial-other-account")}
+              className="shrink-0 font-semibold text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+            >
+              Switch account
+            </button>
+          )}
+        </div>
+      )}>
+        {!ready ? (
+          <DestinationPageSkeleton />
+        ) : authResolutionError ? (
+          <PageErrorState reset={() => window.location.reload()} />
+        ) : (
+          children
         )}
-        <main inert={mobileNavOpen ? true : undefined} className="flex flex-1 min-h-0 min-w-0 flex-col overflow-hidden">
-          {!pathname.startsWith("/reader/") && (
-            <MobileTopBar isOpen={mobileNavOpen} onOpenMenu={() => openMobileNavigation()} />
-          )}
-          {guestTransferStatus !== "idle" && (
-            <div role="status" className={`flex items-center justify-center gap-3 border-b px-4 py-2 text-sm ${guestTransferStatus !== "transferring" ? "border-brand-danger/30 bg-brand-danger/10 text-brand-primary" : "border-brand-accent/30 bg-brand-accent/10 text-brand-muted"}`}>
-              <span>
-                {guestTransferStatus === "auth-renewal-failed"
-                  ? "We couldn't reopen sign-in. Your trial activity is still safe in this browser."
-                  : guestTransferStatus === "ownership-conflict"
-                    ? "This trial activity was already added to another account. Sign in with that account to view it; the browser copy has not been deleted."
-                  : guestTransferStatus === "auth-required"
-                  ? "Your session needs to be renewed before your trial activity can transfer. It is still safe in this browser."
-                  : guestTransferStatus === "failed"
-                  ? "Your trial activity has not transferred yet. It is still safe in this browser."
-                  : "Adding your trial searches and saved passages to your account…"}
-              </span>
-              {guestTransferStatus === "failed" && token && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    void transferGuestActivity(token).then((transferred) => {
-                      if (!transferred) return;
-                      // The History and Saved Passages screens own their displayed
-                      // lists. Reload the current destination after a manual retry
-                      // so those screens fetch the newly transferred records too.
-                      window.location.reload();
-                    });
-                  }}
-                  className="shrink-0 font-semibold text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
-                >
-                  Retry transfer
-                </button>
-              )}
-              {(guestTransferStatus === "auth-required" || guestTransferStatus === "auth-renewal-failed") && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    authRecoveryTargetRef.current = "/login?reason=session-expired";
-                    void createClient().auth.signOut({ scope: "local" })
-                      .then(({ error }) => {
-                        if (error) {
-                          authRecoveryTargetRef.current = null;
-                          setGuestTransferStatus("auth-renewal-failed");
-                          return;
-                        }
-                        window.location.replace("/login?reason=session-expired");
-                      })
-                      .catch(() => {
-                        authRecoveryTargetRef.current = null;
-                        setGuestTransferStatus("auth-renewal-failed");
-                      });
-                  }}
-                  className="shrink-0 font-semibold text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
-                >
-                  Sign in again
-                </button>
-              )}
-              {guestTransferStatus === "ownership-conflict" && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    authRecoveryTargetRef.current = "/login?reason=trial-other-account";
-                    void createClient().auth.signOut({ scope: "local" })
-                      .then(({ error }) => {
-                        if (error) {
-                          authRecoveryTargetRef.current = null;
-                          setGuestTransferStatus("auth-renewal-failed");
-                          return;
-                        }
-                        window.location.replace("/login?reason=trial-other-account");
-                      })
-                      .catch(() => {
-                        authRecoveryTargetRef.current = null;
-                        setGuestTransferStatus("auth-renewal-failed");
-                      });
-                  }}
-                  className="shrink-0 font-semibold text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
-                >
-                  Switch account
-                </button>
-              )}
-            </div>
-          )}
-          {!ready ? (
-            <PageLoadingState />
-          ) : authResolutionError ? (
-            <PageErrorState reset={() => window.location.reload()} />
-          ) : (
-            children
-          )}
-        </main>
-      </div>
+      </ShellFrame>
     </AppContext.Provider>
   );
 }

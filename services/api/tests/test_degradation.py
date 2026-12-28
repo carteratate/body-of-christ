@@ -17,15 +17,13 @@ from app.rag.steps import degradation, rerank_cohere
 from app.rag.steps.cost_tracker import CostTracker
 from app.rag.steps.llm_rerank import listwise
 from app.rag.steps.llm_rerank.base import ScoreResult
-from app.rag.steps.types import ChunkCandidate, RankedChunk
+from app.rag.steps.types import ChunkCandidate
+from tests.helpers import chunk_candidate, ranked_chunk
 
 
 def _cand(i: int, collection: str, content: str = "text") -> ChunkCandidate:
-    return ChunkCandidate(
-        chunk_id=f"00000000-0000-0000-0000-{i:012d}", content=content, reference=None,
-        collection=collection, document_id="d1", document_title="T", author=None,
-        rrf_score=0.5,
-    )
+    return chunk_candidate(chunk_id=f"00000000-0000-0000-0000-{i:012d}", content=content,
+                           collection=collection)
 
 
 class _Res:
@@ -38,12 +36,6 @@ class _Resp:
         self.meta = type("M", (), {"billed_units": type("B", (), {"search_units": 1})()})()
 
 
-def test_accounting_starts_empty():
-    degradation.begin_degradation_accounting()
-    assert degradation.degradations() == []
-
-
-@pytest.mark.asyncio
 async def test_partial_cohere_failure_is_recorded_even_though_cost_is_present():
     """4-of-5 collections succeeding leaves `rerank_cohere` in the cost breakdown, so
     the old cost-based flag reported this query as healthy."""
@@ -56,11 +48,15 @@ async def test_partial_cohere_failure_is_recorded_even_though_cost_is_present():
     degradation.begin_degradation_accounting()
     tracker = CostTracker()
     with patch.object(rerank_cohere, "_client", _PartialClient()):
-        await rerank_cohere.run_per_collection(
+        out = await rerank_cohere.run_per_collection(
             {"bible": [_cand(0, "bible")],
              "summa": [_cand(1, "summa", "POISON")]},
             "q", 4, tracker,
         )
+    # summa degrades to RRF order rather than disappearing.
+    assert len(out["bible"]) == 1
+    assert len(out["summa"]) == 1
+    assert out["summa"][0].score_source == "rrf_fallback"
     # Cost IS present from the collection that succeeded...
     assert "rerank_cohere" in tracker.breakdown()
     # ...but the failure is still recorded.
@@ -70,7 +66,6 @@ async def test_partial_cohere_failure_is_recorded_even_though_cost_is_present():
     assert event.action == "rrf_fallback_used"
 
 
-@pytest.mark.asyncio
 async def test_healthy_cohere_run_records_nothing():
     class _OK:
         async def rerank(self, **kw):
@@ -99,14 +94,9 @@ class _StubProvider:
 
 
 def _chunk(i):
-    return RankedChunk(
-        chunk_id=f"00000000-0000-0000-0000-{i:012d}", content="c", reference=None,
-        collection="bible", document_id="d1", document_title="T", author=None,
-        reranker_score=0.5,
-    )
+    return ranked_chunk(chunk_id=f"00000000-0000-0000-0000-{i:012d}", reranker_score=0.5)
 
 
-@pytest.mark.asyncio
 async def test_listwise_malformed_response_is_recorded_even_though_cost_is_present():
     """Listwise records cost BEFORE extracting JSON, so a malformed response still
     bills — the pipeline silently becomes cohere_only for that query."""
@@ -120,7 +110,6 @@ async def test_listwise_malformed_response_is_recorded_even_though_cost_is_prese
     assert len(out) == 1, "upstream order must be preserved"
 
 
-@pytest.mark.asyncio
 async def test_listwise_wrong_coverage_is_recorded():
     degradation.begin_degradation_accounting()
     payload = json.dumps({"results": []})
@@ -128,7 +117,6 @@ async def test_listwise_wrong_coverage_is_recorded():
     assert any("structured_contract_failed" in d for d in degradation.degradations())
 
 
-@pytest.mark.asyncio
 async def test_listwise_transport_failure_is_recorded():
     degradation.begin_degradation_accounting()
     await listwise.rerank_pool([_chunk(0)], "q", CostTracker(),
@@ -136,7 +124,6 @@ async def test_listwise_transport_failure_is_recorded():
     assert any("provider_call_failed" in d for d in degradation.degradations())
 
 
-@pytest.mark.asyncio
 async def test_listwise_not_ready_is_recorded():
     degradation.begin_degradation_accounting()
     await listwise.rerank_pool([_chunk(0)], "q", CostTracker(),
@@ -144,7 +131,6 @@ async def test_listwise_not_ready_is_recorded():
     assert any("provider_not_ready" in d for d in degradation.degradations())
 
 
-@pytest.mark.asyncio
 async def test_healthy_listwise_records_nothing():
     degradation.begin_degradation_accounting()
     payload = json.dumps({"results": [{"position": 0, "score": 0.9}]})

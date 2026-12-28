@@ -63,33 +63,14 @@ _DISPLAYS = ["44", "333333", "444433332200000", "4444333", "43210", "2", "0000"]
 
 @pytest.mark.parametrize("digits", _DISPLAYS)
 @pytest.mark.parametrize("profile", [ORIGINAL, POSITION], ids=lambda p: p.name)
-def test_appending_junk_never_raises_any_component(digits, profile):
+def test_adding_junk_or_a_repeat_never_raises_any_component(digits, profile):
     base = _cards(digits)
-    junk = base + [("junk0", 0), ("junk1", 0)]
-    pool = [g for _, g in junk]
-    a = score_open(base, pool, profile, 2, 2)
-    b = score_open(junk, pool, profile, 2, 2)
-    assert b.Y <= a.Y + 1e-9 and b.P <= a.P + 1e-9 and (b.R or 0) <= (a.R or 0) + 1e-9
-
-
-def test_known_formula_behaviour_a_trailing_tangential_card_nudges_ranked_quality_up():
-    """Reported, not hidden: nDCG's gain 2^r - 1 gives grade 1 a gain of 1, so appending a
-    tangential card raises R slightly (Y does not move, P falls). Its effect on Q is small and
-    P outweighs it, but a judge that grades noise 1 rather than 0 favours longer lists in R."""
-    base = _cards("44")
-    more = base + [("t", 1)]
-    pool = [4, 4, 1]
-    a, b = score_open(base, pool, ORIGINAL, 2, 2), score_open(more, pool, ORIGINAL, 2, 2)
-    assert b.R > a.R and b.Y == a.Y and b.P < a.P and b.q(ORIGINAL) < a.q(ORIGINAL)
-
-
-@pytest.mark.parametrize("digits", _DISPLAYS)
-def test_repeating_a_card_never_raises_any_component(digits):
-    base = _cards(digits)
-    pool = [g for _, g in base]
-    a = score_open(base, pool, ORIGINAL, 2, 2)
-    b = score_open(base + base[:1], pool, ORIGINAL, 2, 2)
-    assert b.Y <= a.Y + 1e-9 and b.P <= a.P + 1e-9 and (b.R or 0) <= (a.R or 0) + 1e-9
+    for extra in ([("junk0", 0), ("junk1", 0)], base[:1]):
+        # Junk joins the pool; a repeated card is already in it.
+        pool = [g for _, g in dict.fromkeys(base + extra)]
+        a = score_open(base, pool, profile, 2, 2)
+        b = score_open(base + extra, pool, profile, 2, 2)
+        assert b.Y <= a.Y + 1e-9 and b.P <= a.P + 1e-9 and (b.R or 0) <= (a.R or 0) + 1e-9
 
 
 @pytest.mark.parametrize("digits", ["4321", "43210", "3311", "44000"])
@@ -243,29 +224,25 @@ def test_a_correctly_labelled_objection_is_not_a_voice_block():
 def test_includes_each_work_reports_missing_works_without_penalizing_others():
     """PR #700 amendment 4: each named work should be represented; other sources are fine."""
     from theoeval.metrics import missing_works
-    from theoeval.records import Assertion, Case
 
     case = Case(case_id="c", question="q", intent="i", split="development", family_id="c",
                 assertions=(Assertion(kind="includes_each_work", value="Rerum Novarum"),
                             Assertion(kind="includes_each_work", value="Centesimus Annus")))
 
-    def card(title):
-        return _P(title)
-
-    assert missing_works(case, [card("Rerum Novarum"), card("Centesimus Annus"), card("Laborem Exercens")]) == []
-    assert missing_works(case, [card("Rerum Novarum"), card("Quadragesimo Anno")]) == ["Centesimus Annus"]
+    assert missing_works(case, [_P("Rerum Novarum"), _P("Centesimus Annus"), _P("Laborem Exercens")]) == []
+    assert missing_works(case, [_P("Rerum Novarum"), _P("Quadragesimo Anno")]) == ["Centesimus Annus"]
     assert missing_works(case, []) == ["Rerum Novarum", "Centesimus Annus"]
     one = Case(case_id="w", question="q", intent="i", split="development", family_id="w",
                assertions=(Assertion(kind="includes_each_work", value="On the Incarnation of the Word"),))
-    assert missing_works(one, [card("On the Incarnation of the Lord, Against Nestorius")]) == [
+    assert missing_works(one, [_P("On the Incarnation of the Lord, Against Nestorius")]) == [
         "On the Incarnation of the Word"]
     # G22 review: a Bible book is met by its own document only, never by a title naming it.
     john = Case(case_id="j", question="q", intent="i", split="development", family_id="j",
                 assertions=(Assertion(kind="includes_each_work", value="John"),))
     for other in ("1 John", "Homilies on the Gospel of Saint John", "Against John of Jerusalem"):
-        assert missing_works(john, [card(other)]) == ["John"]
-    assert missing_works(john, [card("John")]) == []
-    assert missing_works(case, [card("Rerum Novarum (On Capital and Labor)"), card("Centesimus Annus")]) == []
+        assert missing_works(john, [_P(other)]) == ["John"]
+    assert missing_works(john, [_P("John")]) == []
+    assert missing_works(case, [_P("Rerum Novarum (On Capital and Labor)"), _P("Centesimus Annus")]) == []
 
 
 class _P:

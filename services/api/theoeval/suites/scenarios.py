@@ -6,8 +6,10 @@ and a case with several variants never counts more than once in one score.
 
 - ``standard`` scenarios apply to every case. What the case leaves unset comes from the
   scenario, then from the fresh-visitor defaults (``defaults.fresh_visitor``).
-- ``focused`` and ``scoped`` scenarios apply only to the cases they list, each with its
-  own collection or filter. The other cases are reported as not applicable.
+- ``focused``, ``scoped`` and ``narrow`` scenarios apply only to the cases they list, each with
+  its own collections or filter. ``narrow`` is a reader who picked some of the collections and no
+  amount. One collection alone is recorded as quota 10, which retrieves exactly what the site
+  does then: every Bible genre, 25 candidates for the final step (tests/test_theoeval_confirm.py). The other cases are reported as not applicable.
 
 Every resolved search goes through the API's ``resolve_search_plan``, so a scenario can
 only ask for what a visitor could: an unknown genre, a second focused collection or a
@@ -28,7 +30,7 @@ from theoeval.suites.defaults import SearchSpec
 HERE = Path(__file__).resolve().parent
 SCENARIOS = HERE / "scenarios.json"
 
-Mode = Literal["standard", "focused", "scoped"]
+Mode = Literal["standard", "focused", "scoped", "narrow"]
 
 
 class ScenarioError(ValueError):
@@ -66,14 +68,14 @@ def load_scenarios() -> dict[str, Scenario]:
         sc = Scenario(s["id"], s["mode"], s.get("description", ""), s.get("quota"), s.get("cases", {}))
         if sc.scenario_id in out:
             raise ScenarioError(f"scenario {sc.scenario_id} defined twice")
-        if sc.mode not in ("standard", "focused", "scoped"):
+        if sc.mode not in ("standard", "focused", "scoped", "narrow"):
             raise ScenarioError(f"scenario {sc.scenario_id}: unknown mode {sc.mode!r}")
         if sc.per_case != bool(sc.cases):
-            raise ScenarioError(f"scenario {sc.scenario_id}: only focused and scoped scenarios list cases")
+            raise ScenarioError(f"scenario {sc.scenario_id}: only focused, scoped and narrow scenarios list cases")
         if sc.mode == "focused" and sc.quota != 10:
             raise ScenarioError(f"scenario {sc.scenario_id}: focused search is quota 10")
         for case_id, entry in sc.cases.items():
-            allowed = {"collections"} if sc.mode == "focused" else {"scopes"}
+            allowed = {"scopes"} if sc.mode == "scoped" else {"collections"}
             if set(entry) != allowed:
                 raise ScenarioError(f"{sc.scenario_id}/{case_id}: a {sc.mode} entry gives exactly {sorted(allowed)}")
         out[sc.scenario_id] = sc
@@ -104,6 +106,8 @@ def resolve(case: Case, sc: Scenario, defaults: SearchSpec) -> SearchSpec | NotA
             return NotApplicable(case.case_id, sc.scenario_id, "the case fixes its own search settings")
         if sc.mode == "focused":
             spec = SearchSpec(tuple(entry["collections"]), 10, None)
+        elif sc.mode == "narrow":
+            spec = SearchSpec(tuple(entry["collections"]), 10 if len(entry["collections"]) == 1 else defaults.quota, None)
         else:
             spec = SearchSpec(defaults.collections, defaults.quota, _tuple_scopes(entry["scopes"]))
     else:
