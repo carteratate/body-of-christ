@@ -47,8 +47,8 @@ Church Fathers and medieval (`:<collection>/<document_id>`, units are anchors):
   resolved display author (C-15, Opus-2 B-003).
 - `labels.unique_reference`: no two passages of a document share a reference (1.10c).
   Split pieces cite their own text, so a shared reference is two units cited alike: two
-  chapters with one label, or a paragraph number the adapter reads twice. Not run on the
-  Catechism until 1.6 adopts the piece citations. Units: the shared references.
+  chapters with one label, or a paragraph number the adapter reads twice.
+  Units: the shared references.
 - `labels.roman_case`: no Roman numeral title-cased ("Ii", "Vi") in a chapter or unit label
   (C-22, Opus A-022). Run on every collection.
 
@@ -534,14 +534,6 @@ def roman_case(collection: str, documents: list[Document]) -> Failures:
     return out
 
 
-# References known to be shared, by source key, with how many passages carry each: the Roman
-# Catechism prints two headings more than once in its chapter on the Eucharist.
-SHARED_REFERENCES = {"catechism/roman-catechism": {
-    "Roman Catechism, Sacraments, The Eucharist, Proof from Scripture": 3,
-    "Roman Catechism, Sacraments, The Eucharist, Proof from the Teaching of the Church": 2,
-}}
-
-
 # A law's closing holding an article: a numbered paragraph, or this much text.
 LAW_CLOSING_MAX = 1500
 # The numbering the parser reads as an article or an item: "§ 2.", "3.", "3)", "a)", "(a)",
@@ -578,9 +570,8 @@ def law_closings(collection: str, documents: list[Document]) -> Failures:
 def unique_references(collection: str, documents: list[Document]) -> Failures:
     out: Failures = {}
     for d in documents:
-        known = SHARED_REFERENCES.get(_source_key(d), {})
         shared = sorted(r for r, n in Counter(p.reference for p in d.passages).items()
-                        if n > known.get(r, 1))
+                        if n > 1)
         if shared:
             out[f"labels.unique_reference:{collection}/{d.id}"] = shared
     return out

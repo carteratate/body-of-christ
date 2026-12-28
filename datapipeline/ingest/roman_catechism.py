@@ -233,6 +233,31 @@ def label(headings: list[str]) -> str | None:
     return re.sub(r"(?<=“)[a-z]", lambda m: m.group().upper(), _title(text))
 
 
+# The chapter on the Eucharist sets the same sub-headings over the proofs of several topics,
+# so a reference made of the chapter and the sub-heading would name more than one passage.
+# These name their topic too, after the translators' heading over it ("The Mystery of
+# Transubstantiation" shortened; "The Mass Is a True Sacrifice", p. 256, whole). Each is held with the unit label its section must have: `topics`
+# refuses the build when an anchor opens some other section. Unit labels are not changed.
+_REFERENCE_TOPICS = {
+    "sacraments/eucharist/26": ("Proof from Scripture", "The Real Presence"),
+    "sacraments/eucharist/27": ("Proof from the Teaching of the Church", "The Real Presence"),
+    "sacraments/eucharist/40": ("Proof from Scripture", "Transubstantiation"),
+    "sacraments/eucharist/48": ("Proof from the Teaching of the Church",
+                                "The Accidents without a Subject"),
+    "sacraments/eucharist/77": ("Proof from Scripture", "The Mass Is a True Sacrifice"),
+}
+
+
+def topics(labels: dict[str, str | None]) -> dict[str, str]:
+    """The topic each listed section's reference names, by the section's anchor. `labels` is
+    every section's unit label by anchor; one that is not the expected sub-heading is refused."""
+    for anchor, (expected, _) in _REFERENCE_TOPICS.items():
+        if labels.get(anchor) != expected:
+            raise ValueError(f"roman catechism: {anchor} is headed {labels.get(anchor)!r}, not "
+                             f"{expected!r}: its reference would name the wrong topic")
+    return {anchor: topic for anchor, (_, topic) in _REFERENCE_TOPICS.items()}
+
+
 # The translators' sub-headings the OCR units left inside a section's text, rather than
 # over it (issue #445), found against their contents in the vendored Fordham transcription: marked where they stand, at level 3 under the section's own
 # heading (its unit label). "Meaning of the Word “Amen”" (p. 588) stands over FIRST
@@ -267,26 +292,29 @@ def build_document(text: dict | None = None) -> Document:
     sections = _sections(data["passages"])
     starts = _chapter_starts(sections)
     did = resolve_document_id("catechism", SOURCE_KEY, ("catechism", "roman-catechism"))
+    ends = [*starts[1:], len(sections)]
+    placed = [(chapter, make_anchor(*chapter.key.split("/"), n), section)
+              for chapter, start, end in zip(CHAPTERS, starts, ends)
+              for n, section in enumerate(sections[start:end], 1)]
+    topic = topics({base: label(section.headings) for _, base, section in placed})
     passages: list[Passage] = []
-    for c, chapter in enumerate(CHAPTERS):
-        end = starts[c + 1] if c + 1 < len(CHAPTERS) else len(sections)
-        for n, section in enumerate(sections[starts[c]:end], 1):
-            unit_label = label(section.headings)
-            base = make_anchor(*chapter.key.split("/"), n)
-            pieces = pack(section.paragraphs)
-            anchors = piece_anchors(base, pieces)
-            for k, (anchor, (_, body)) in enumerate(zip(anchors, pieces), 1):
-                ref = f"Roman Catechism, {chapter.short}" + (f", {unit_label}" if unit_label else "")
-                content = clean_text(body)
-                passage = Passage(
-                    content=content,
-                    reference=piece_reference(ref, None, None, k, len(pieces)),
-                    anchor=anchor, chapter_key=make_anchor("roman-catechism", *chapter.key.split("/")),
-                    chapter_label=chapter.label, position=len(passages), unit_label=unit_label,
-                    metadata=headings.with_headings(
-                        {"pages": section.pages, "ocr_unit": section.unit},
-                        _heading_marks(content)))
-                passages.append(label_passage(passage, data["metadata"]["scan_id"]))
+    for chapter, base, section in placed:
+        unit_label = label(section.headings)
+        pieces = pack(section.paragraphs)
+        anchors = piece_anchors(base, pieces)
+        for k, (anchor, (_, body)) in enumerate(zip(anchors, pieces), 1):
+            ref = ", ".join(part for part in ("Roman Catechism", chapter.short,
+                                              topic.get(base), unit_label) if part)
+            content = clean_text(body)
+            passage = Passage(
+                content=content,
+                reference=piece_reference(ref, None, None, k, len(pieces)),
+                anchor=anchor, chapter_key=make_anchor("roman-catechism", *chapter.key.split("/")),
+                chapter_label=chapter.label, position=len(passages), unit_label=unit_label,
+                metadata=headings.with_headings(
+                    {"pages": section.pages, "ocr_unit": section.unit},
+                    _heading_marks(content)))
+            passages.append(label_passage(passage, data["metadata"]["scan_id"]))
     return Document(
         id=did, collection="catechism", title=TITLE, author=None, year=YEAR,
         notes=NOTE,
