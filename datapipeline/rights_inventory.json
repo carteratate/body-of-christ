@@ -3266,7 +3266,7 @@
   "author": "Ephrem the Syrian",
   "collection": "church-fathers",
   "source_path": "church-fathers/cu31924092341670/",
-  "document_id": null,
+  "document_id": "9755f58c-b36b-5167-9529-2e7e5c1f2c6b",
   "edition": "S. Ephraim's Prose Refutations of Mani, Marcion, and Bardaisan, transcribed from the palimpsest B.M. Add. 14623 by C. W. Mitchell, vol. II: The Discourse called 'Of Domnus' and six other writings, completed by A. A. Bevan and F. C. Burkitt (London: Williams and Norgate, 1921); Internet Archive scan cu31924092341670. Text from Roger Pearse's transcription (tertullian.org, public domain), checked against the scan",
   "translator": "C. W. Mitchell, A. A. Bevan and F. C. Burkitt",
   "first_published": 1921,
@@ -3277,7 +3277,7 @@
   "credit_line": "Translated by C. W. Mitchell, A. A. Bevan and F. C. Burkitt (1921)",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "Letters of Dionysius the Areopagite",
@@ -6917,7 +6917,7 @@
   "author": "Ephrem the Syrian",
   "collection": "church-fathers",
   "source_path": "church-fathers/proserefutations01ephruoft/",
-  "document_id": null,
+  "document_id": "27e34f84-d7f7-5406-8ea1-038c9c9b929b",
   "edition": "S. Ephraim's Prose Refutations of Mani, Marcion, and Bardaisan, transcribed from the palimpsest B.M. Add. 14623 by C. W. Mitchell, vol. I: The Discourses addressed to Hypatius (London: Williams and Norgate, 1912); vol. II: The Discourse called 'Of Domnus' and six other writings, completed by A. A. Bevan and F. C. Burkitt (London: Williams and Norgate, 1921); Internet Archive scan proserefutations01ephruoft (vol. I) and cu31924092341670 (vol. II). Text from Roger Pearse's transcription (tertullian.org, public domain), checked against the scan",
   "translator": "C. W. Mitchell, A. A. Bevan and F. C. Burkitt",
   "first_published": 1921,
@@ -6928,7 +6928,7 @@
   "credit_line": "Translated by C. W. Mitchell, A. A. Bevan and F. C. Burkitt (1912–1921)",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "Life of St. Augustine",
