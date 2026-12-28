@@ -4716,6 +4716,11 @@
      "collection": "catechism"
     },
     {
+     "document_id": "fd8a7e95-555f-5efc-9d3b-de6164272972",
+     "title": "Address to Young Men on the Right Use of Greek Literature",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "ea834db9-fe46-54a2-8c93-d82009fa5e2e",
      "title": "Apologia against Those Who Decry Holy Images",
      "collection": "church-fathers"
@@ -4733,6 +4738,11 @@
     {
      "document_id": "a27e4ea6-bf08-5196-b51d-ee5ff03ff56a",
      "title": "Discourse on Baptism",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "9755f58c-b36b-5167-9529-2e7e5c1f2c6b",
+     "title": "Discourse on Virginity",
      "collection": "church-fathers"
     },
     {
@@ -4774,6 +4784,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "ef21d155-b4b7-572c-b332-13bbff7aecd3",
+     "title": "Life of St. Augustine",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "61c78e9f-3edf-5205-98e8-d9a688349496",
      "title": "Morals on the Book of Job",
      "collection": "church-fathers"
@@ -4781,6 +4796,16 @@
     {
      "document_id": "66111561-a95b-519d-92c3-9d921bf56800",
      "title": "On the Government of God",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "574bc53f-d1fb-52a7-b6d8-2c53f003c10f",
+     "title": "On the Sacraments",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "27e34f84-d7f7-5406-8ea1-038c9c9b929b",
+     "title": "Prose Refutations of Mani, Marcion, and Bardaisan",
      "collection": "church-fathers"
     },
     {
