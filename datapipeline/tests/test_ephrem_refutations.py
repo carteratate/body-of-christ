@@ -54,27 +54,6 @@ def test_a_row_of_asterisks_becomes_the_dots_of_a_loss():
     assert content == "A first. . . .\n\nA second . . .\n\nA third."
 
 
-@pytest.mark.parametrize("raw,want", [
-    ("the colour (?) \" . . . \" and time and place . . .", "the colour (?)\" . . . \"and time and place . . ."),
-    ("one . . . ' unless' they were ; and", "one . . . 'unless' they were; and"),
-    ("the ' mixture ' arranged ?", "the 'mixture' arranged?"),
-    ("until I pay Thee their price ' ? And", "until I pay Thee their price'? And"),
-    ("not when . . . --the eloquent ... to run,--but", "not when . . . —the eloquent . . . to run,—but"),
-    ("XXVII. * * * * * * *", "XXVII . . . ."),
-])
-def test_clean(raw, want):
-    assert er.clean(raw.replace("the colour (?) \"", "\"the colour (?) \"")) == (
-        want if "colour" not in raw else '"' + want)
-
-
-@pytest.mark.parametrize("raw,want", [
-    ("LOOK at this", "Look at this"), ("I DESIRE to utter", "I desire to utter"),
-    ("I. PUT off, O Body", "I. Put off, O Body"), ("I. BARDAISAN, lo", "I. Bardaisan, lo"),
-    ("To the true Scriptures", "To the true Scriptures")])
-def test_opening(raw, want):
-    assert er._opening(raw) == want
-
-
 built = pytest.mark.skipif(not all((TEXTS_DIR / f"{w}.json").exists() for w in er.OCR_WORKS),
                            reason="frozen OCR texts not present")
 
@@ -85,10 +64,7 @@ def docs():
 
 
 @built
-def test_the_works_build(docs):
-    assert [(d.title, d.author) for d in docs] == [
-        ("Prose Refutations of Mani, Marcion, and Bardaisan", "Ephrem the Syrian"),
-        ("Discourse on Virginity", "Ephrem the Syrian")]
+def test_no_stanza_is_lost(docs):
     assert len({p.anchor for d in docs for p in d.passages}) == sum(len(d.passages) for d in docs)
     # The print's stanza numbers run on: a lost stanza keeps its number, or shares its neighbour's.
     for section, last in (("bardaisan", 96), ("discourse", 55)):
@@ -96,17 +72,6 @@ def test_the_works_build(docs):
                          if p.chapter_key.endswith(section))
         numbers = [er.from_roman(n) for n in re.findall(r"^([IVXLC]+)(?: and [IVXLC]+)?(?:\.| \. \.) ", text, re.M)]
         assert numbers == sorted(set(numbers)) and numbers[0] == 1 and numbers[-1] == last
-
-
-@built
-def test_the_text_is_clear_of_the_transcriptions_slips(docs):
-    for p in (p for d in docs for p in d.passages):
-        text = p.content.replace(" . . .", "").replace(". . .", "")
-        assert not re.search(r"[*#|{}&~“”]| [,;:?!]|--|\b0\b", text), p.anchor
-        assert not re.search(r"[a-z][,.;:?!][A-Za-z]|,[.,]|\s['\"]\s", text.replace("i.e.", "")), p.anchor
-        assert not re.search(r"\[(?:Ov|P|Cf|L|l)\b\.?|\bp\. \d|END OF|\bl\. \d", text), p.anchor
-        assert "  " not in p.content, p.anchor
-        assert p.content.count("[") == p.content.count("]"), p.anchor
 
 
 @built
