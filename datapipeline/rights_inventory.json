@@ -22095,6 +22095,24 @@
   "planned_for": null
  },
  {
+  "work": "Poems of Sister Teresa",
+  "author": "Thérèse of Lisieux",
+  "collection": "medieval",
+  "source_path": "theologians/therese-poems.xml",
+  "document_id": "1f6dbabb-7b72-5990-98ef-64591f85f185",
+  "edition": "Poems of Sr. Teresa, Carmelite of Lisieux, known as the \"Little Flower of Jesus\", trans. S. L. Emery (Boston: Angel Guardian Press for the Carmelite Convent; copyright 1907); CCEL file, read against the Internet Archive scan poemsofsrteresac00thrs",
+  "translator": "Susan L. Emery",
+  "first_published": 1907,
+  "source_url": "https://ccel.org/ccel/t/therese/poems.xml",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Sourced via CCEL.org",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "The Way of Perfection",
   "author": "Teresa of Avila",
   "collection": "medieval",

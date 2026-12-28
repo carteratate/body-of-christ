@@ -13937,6 +13937,16 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/therese-poems.xml",
+  "sha256": "7079ee6c9aa9450b47401d203ce01d28e2a6b7d81b840756adbfca22ebbdfacf",
+  "bytes": 355923,
+  "url": "https://ccel.org/ccel/t/therese/poems.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/thewayofperfecti00tereuoft/thewayofperfecti00tereuoft.pdf",
   "sha256": "169b98a21d01214be77b689afbb656c46a67383220d34f5c0c81650ec8ca99ea",
   "bytes": 22616611,
