@@ -26,12 +26,13 @@ def _data(cut=()):
 def test_a_piece_opens_where_the_numbers_start_again():
     docs = pacian.build_documents(_data())
     assert [d.title for d in docs] == [
-        "Letters to Sympronian", "Exhortation to Penance", "On Baptism"]
+        "Letters to Sympronian", "Exhortation to Penance", "Discourse on Baptism"]
     letters = docs[0].passages
     assert [p.reference for p in letters][0] == "Letters to Sympronian, Letter I, Of the Catholic Name"
     assert letters[0].content == ("Pacian to Sympronian his brother, greeting.\n\n1. The first."
                                   "\n\n15. The last.")
-    assert docs[2].passages[0].reference == "On Baptism"
+    assert docs[2].passages[0].reference == (
+        "Discourse on Baptism, To the Faithful and the Catechumens")
 
 
 def test_pages_run_to_where_the_next_piece_opens():
@@ -97,8 +98,8 @@ def test_the_works_build(docs):
     assert [list(dict.fromkeys(p.chapter_label for p in d.passages)) for d in docs] == [
         ["Letter I, Of the Catholic Name", "Letter II, Concerning Novatian's Letter",
          "Letter III, Against the Treatise of the Novatians"],
-        ["The Paraenesis, or Treatise of Exhortation unto Penance"],
-        ["Discourse on Baptism, to the Faithful and the Catechumens"]]
+        ["Paraenesis"],
+        ["To the Faithful and the Catechumens"]]
     text = docs[0].passages[1].content + docs[0].passages[2].content
     assert [d.passages[-1].metadata["pages"][-1] for d in docs] == ["363", "377", "384"]
     assert "Christian is my name, but Catholic my surname." in text
