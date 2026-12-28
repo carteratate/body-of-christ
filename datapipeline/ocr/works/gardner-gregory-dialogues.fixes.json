@@ -396,12 +396,6 @@
   "why": "both scans of the print read so"
  },
  {
-  "passage": "0228",
-  "find": "ere complete.",
-  "replace": "ere complete?",
-  "why": "both scans of the print read so"
- },
- {
   "passage": "0229",
   "find": "s, which is on the Appian way",
   "replace": "s, which is in the way called Appia",
@@ -1561,9 +1555,9 @@
  },
  {
   "passage": "0135",
-  "find": " sting thee.",
+  "find": " sting thee.''",
   "replace": " sting thee.\"",
-  "why": "both scans of the print read so"
+  "why": "the page image has one closing quotation mark"
  },
  {
   "passage": "0041",
@@ -1692,12 +1686,6 @@
   "why": "both scans of the print read so"
  },
  {
-  "passage": "0228",
-  "find": "ere complete?",
-  "replace": "ere complete.",
-  "why": "both scans of the print read so"
- },
- {
   "passage": "0195",
   "find": "sible things:",
   "replace": "sible things;",
@@ -1714,5 +1702,179 @@
   "find": " unto them: \"Unless I do go away, the Comforter will not come:\"",
   "replace": " unto them: Unless I do go away, the Comforter will not come:",
   "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0101",
+  "find": "God s hands",
+  "replace": "God's hands",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0242",
+  "find": "father s house",
+  "replace": "father's house",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0191",
+  "find": "towards an) end",
+  "replace": "towards an end",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0016",
+  "find": "called 'Equitius",
+  "replace": "called Equitius",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0220",
+  "find": "she' beheld",
+  "replace": "she beheld",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0263",
+  "find": "lived.a secular",
+  "replace": "lived a secular",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0122",
+  "find": "Straight ways was he",
+  "replace": "Straightways was he",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0223",
+  "find": "To whom straight ways",
+  "replace": "To whom straightways",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0073",
+  "find": "at all,which",
+  "replace": "at all, which",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0132",
+  "find": "so,leaving",
+  "replace": "so, leaving",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0132",
+  "find": "Eleutherius,who",
+  "replace": "Eleutherius, who",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0197",
+  "find": "state,inferior",
+  "replace": "state, inferior",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0205",
+  "find": "appearing:truly",
+  "replace": "appearing: truly",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0261",
+  "find": "light:and",
+  "replace": "light: and",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0261",
+  "find": "thee:which",
+  "replace": "thee: which",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0041",
+  "find": "re-doundeth",
+  "replace": "redoundeth",
+  "why": "the print breaks the word at the line end; it is one word"
+ },
+ {
+  "passage": "0067",
+  "find": "back-bite",
+  "replace": "backbite",
+  "why": "the print breaks the word at the line end; it is one word"
+ },
+ {
+  "passage": "0136",
+  "find": "mis-like",
+  "replace": "mislike",
+  "why": "the print breaks the word at the line end; it is one word"
+ },
+ {
+  "passage": "0146",
+  "find": "Quadra-gesimus",
+  "replace": "Quadragesimus",
+  "why": "the print breaks the word at the line end; it is one word"
+ },
+ {
+  "passage": "0200",
+  "find": "straight-ways",
+  "replace": "straightways",
+  "why": "the print breaks the word at the line end; it is one word"
+ },
+ {
+  "passage": "0275",
+  "find": "sooth-sayings",
+  "replace": "soothsayings",
+  "why": "the print breaks the word at the line end; it is one word"
+ },
+ {
+  "passage": "0051",
+  "find": "a-weeping",
+  "replace": "a weeping",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0072",
+  "find": "a-reviling",
+  "replace": "a reviling",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0074",
+  "find": "a-working",
+  "replace": "a working",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0101",
+  "find": "a-trembling",
+  "replace": "a trembling",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0086",
+  "find": "bosom ?\"",
+  "replace": "bosom?\"",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0087",
+  "find": "himself: \" Who",
+  "replace": "himself: \"Who",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0102",
+  "find": "father, \" but",
+  "replace": "father, \"but",
+  "why": "the page image or both scans of the print read so"
+ },
+ {
+  "passage": "0237",
+  "find": "he, \" my wife",
+  "replace": "he, \"my wife",
+  "why": "the page image or both scans of the print read so"
  }
 ]

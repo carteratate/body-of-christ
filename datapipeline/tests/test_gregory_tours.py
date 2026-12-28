@@ -23,6 +23,7 @@ def _changed(old, new):
     ("Vigils.\n\n", "", "1155 paragraphs, not 1156"),
     ("Purposing to record the wars of kings", "purposing to record the wars of kings",
      "a paragraph cut short on p. 5"),
+    ("out of the land of Egypt'? There", "out of the land of Egypt' There", "a slip on p. "),
 ])
 def test_lost_or_cut_text_stops_the_build(old, new, stops):
     with pytest.raises(ValueError, match=stops):

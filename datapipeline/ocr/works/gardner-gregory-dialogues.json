@@ -277,7 +277,7 @@
   ],
   "volume": 1
  },
- "check_note": "Each passage is about 350 words of Gregory's Dialogues, typed from Roger Pearse's transcription and checked against this scan. Left out on purpose: running heads, page numbers, note numbers and the plates. The chapter titles and the speakers' names (GREGORY, PETER) are printed in black letter. Judge only the words of the text and its headings.",
+ "check_note": "Each passage is about 350 words of Gregory's Dialogues, typed from Roger Pearse's transcription and checked against this scan. Left out on purpose: running heads, page numbers, note numbers and the plates. The chapter titles and the speakers' names (GREGORY, PETER) are printed in black letter. Two of the print's slips are put right: \"requsite\" (p. 71) and \"con-conferring\" (p. 221). Judge only the words of the text and its headings.",
  "model": "claude-sonnet-5-5",
  "ceiling_usd": 2.0,
  "sample": {

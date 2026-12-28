@@ -23,8 +23,9 @@ def _changed(old, new):
      "Chapter Forty where 39 is due"),
     ("\n\nThe Third Book", "", "Chapter One where 39 is due"),
     ("PETER. It is most true that you say.\n\n", "", "639 paragraphs, not 640"),
+    ("by prayer he obtained at God's hands", "by prayer he obtained at God s hands", "a slip on p. "),
 ])
-def test_a_lost_book_chapter_or_paragraph_stops_the_build(old, new, stops):
+def test_lost_text_or_a_slip_stops_the_build(old, new, stops):
     with pytest.raises(ValueError, match=stops):
         dialogues.sections(_changed(old, new))
 
@@ -38,6 +39,8 @@ def test_the_dialogues_are_cited_by_book_and_chapter():
     purgatory = by_chapter["dialogues/book-4/chapter-39"]
     assert purgatory.reference.startswith("The Dialogues of St. Gregory the Great, Book 4, Chapter 39")
     assert purgatory.metadata["pages"][0] == "232"
+    # Book 1 ends on p. 48; Book 2's title page is p. 51.
+    assert [p for p in doc.passages if "/book-1/" in p.chapter_key][-1].metadata["pages"] == ["47", "48"]
 
 
 @built
