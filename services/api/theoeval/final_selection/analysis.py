@@ -28,15 +28,15 @@ from statistics import mean, median, stdev
 from typing import Any
 
 from theoeval.artifacts import RunDir, atomic_write_text
-from theoeval.bootstrap import paired_bootstrap
+from theoeval.bootstrap import BOOTSTRAP_ITERATIONS, paired_bootstrap
 from theoeval.calibration.sources import Source
-from theoeval.final_selection import EXPERIMENT, methods, prompts
-from theoeval.final_selection.arms import (B, BY_ID, C1, C2, C3, COHERE, COMPARISONS, D, FACTORIAL, FOLLOW_UP_COMPARISONS,
-                                           FOLLOW_UP_HEAD_TO_HEAD, HEAD_TO_HEAD, WITH_FOLLOW_UP)
+from theoeval.final_selection import is_experiment_run, methods, prompts
+from theoeval.final_selection.arms import B, C1, C2, C3, COHERE, D, FACTORIAL, design_of
 from theoeval.final_selection.build import sidecars
 from theoeval.final_selection.freeze import Frozen, read
-from theoeval.final_selection.judging import POOL, _judging_runs, _passage_key, passage_notes, pool_version
+from theoeval.final_selection.judging import POOL, _judging_runs, passage_notes, pool_version
 from theoeval.final_selection.oracle import ORACLE, best_points, oracle
+from theoeval.hashing import passage_subject_hash
 from theoeval.metrics import gap_report, score_exact
 from theoeval.records import Case, Judgment, StageEvent
 from theoeval.scoring import ORIGINAL, score_open
@@ -44,7 +44,6 @@ from theoeval.scoring_run import displayed_grades, lost_at, set_grades
 
 VERSION = 2
 GRADES = (4, 3, 2, 1, 0)
-ITERATIONS = 5000
 STRONG = 3
 
 # name -> (label, plain meaning, formula, better direction, tie margin, unit)
@@ -65,6 +64,8 @@ MEASURES: dict[str, dict[str, Any]] = {
              "formula": "0.30 R + 0.25 Y + 0.20 P (out of 75)", "better": "up", "margin": 0.5, "unit": "points"},
     "ndcg3": {"label": "Ranking, top 3", "plain": "The ranking score for the first three cards only.",
               "formula": "100 × nDCG@3", "better": "up", "margin": 0.5, "unit": "points"},
+    "ndcg5": {"label": "Ranking, top 5", "plain": "The ranking score for the first five cards only.",
+              "formula": "100 × nDCG@5", "better": "up", "margin": 0.5, "unit": "points"},
     "exceptional_recall": {"label": "Exceptional passages shown", "plain": "Of the exceptional passages available, the share shown.",
                            "formula": "100 × exceptional shown ÷ exceptional in the pool; no value when there are none",
                            "better": "up", "margin": 0.5, "unit": "%"},
@@ -101,6 +102,8 @@ FATES = {
     "source_cap": "Its work already had 2 passages",
     "quota_cap": "Its collection already had 3 passages",
     "display_budget": "The places were full before its turn came",
+    "site_choice": "The site had stronger passages to show",
+    "second_call": "It was not on the shortlist, or the second call left it out",
     "other": "Left out",
 }
 
@@ -123,7 +126,7 @@ def measures(shown: Sequence[str], grades: Mapping[str, int], *, count: int | No
     n4 = sum(x == 4 for x in g)
     places = min(have[4], count or len(shown))
     return {
-        "Q": c.q(ORIGINAL), "R": c.R, "Y": c.Y, "P": c.P, "C": c.C, "H": c.H, "ndcg3": c.ndcg3,
+        "Q": c.q(ORIGINAL), "R": c.R, "Y": c.Y, "P": c.P, "C": c.C, "H": c.H, "ndcg3": c.ndcg3, "ndcg5": c.ndcg5,
         "base": None if c.R is None else c.base(ORIGINAL),
         "exceptional_recall": 100 * n4 / have[4] if have[4] else None,
         "exceptional_retention": 100 * n4 / places if places else None,
@@ -148,7 +151,11 @@ class _Evidence:
         self.source = Source.load(run_id, home)
         self.cases = {c.case_id: c for c in self.run.iter(Case)}
         self.side = sidecars(self.run)
+        self.design = design_of(self.run.manifest())
         self.arms = [a.arm_id for a in self.run.manifest().arms]
+        self.candidates = self.run.manifest().scope.get("candidates")  # another experiment's frozen inputs, when it says so
+        # Lists as each setup's own rules leave them, not cut to production's length.
+        self.uncut = self.run.manifest().scope.get("length") == "natural"
         self.version = pool_version(run_id, home)
         self.grades: dict[str, dict[str, int]] = defaultdict(dict)
         self.judgments: list[Judgment] = []
@@ -174,7 +181,7 @@ class _Evidence:
 
     def frozen_for(self, case_id: str) -> Frozen:
         if case_id not in self.frozen:
-            f = read(case_id, self.home)
+            f = read(case_id, self.home, experiment=self.candidates)
             if f.digest != self.side[case_id]["frozen"]:
                 raise ValueError(f"{case_id}: the frozen input is not the one the run was built from")
             self.frozen[case_id] = f
@@ -193,7 +200,7 @@ def _set_notes(judgments: Sequence[Judgment]) -> dict[str, dict[str, Any]]:
 def _preferences(home: Path | None) -> dict[tuple[str, frozenset[str]], list[Judgment]]:
     out: dict[tuple[str, frozenset[str]], dict[str, Judgment]] = defaultdict(dict)
     for path in _judging_runs(home):
-        if path.name.startswith(EXPERIMENT):
+        if is_experiment_run(path.name):
             for j in RunDir(path).iter(Judgment):
                 if j.task == "preference" and j.status == "valid" and j.subject_hash_b:
                     out[(j.case_id, frozenset((j.subject_hash, j.subject_hash_b)))].setdefault(j.request_hash, j)
@@ -209,8 +216,11 @@ async def question(ev: _Evidence, case_id: str) -> dict[str, Any]:
     attempts = {a.arm_id: a for a in ev.source.attempts if a.case_id == case_id}
     ranks = {name: {row[0]: {"rank": i, "score": row[1], "fit": row[2]} for i, row in enumerate(rows, 1)}
              for name, rows in side["rankings"].items()}
-    notes = {i: ev.notes.get((case_id, _passage_key(passages[i])), {}) for i in pool}
-    best = best_points(sorted(grades.values(), reverse=True), list(grades.values()), count) if whole_pool else None
+    notes = {i: ev.notes.get((case_id, passage_subject_hash(passages[i])), {}) for i in pool}
+    # What the most earning list of ``n`` cards could score. Uncut lists are each held to their own length.
+    best_of = {n: best_points(sorted(grades.values(), reverse=True), list(grades.values()), n)
+               for n in ({count} | {len(s) for s in side["shown"].values()} if ev.uncut else {count})} if whole_pool else {}
+    best = best_of.get(count)
 
     setups: dict[str, dict[str, Any]] = {}
     fates: dict[str, dict[str, dict[str, Any]]] = {}
@@ -221,17 +231,19 @@ async def question(ev: _Evidence, case_id: str) -> dict[str, Any]:
         lost = {pid: e for pid, e in lost_at(events, a.attempt_id).items() if pid in ranks[COHERE]}
         fates[arm] = {pid: {"fate": fate(e), "held_by": side["held_slots"][arm].get(pid, [])} for pid, e in lost.items()}
         s = ev.sets.get(a.displayed_set_hash or "")
-        m = measures(shown, grades, count=count, whole=(s[0], s[1]) if s else None) if whole_pool else None
+        places = len(shown) if ev.uncut else count
+        m = measures(shown, grades, count=places, whole=(s[0], s[1]) if s else None) if whole_pool else None
         labels = ev.set_notes.get(a.displayed_set_hash or "", {})
         if m is not None:
             floor = min((grades[i] for i in shown), default=-1)
             m["avoidable_misses"] = sum(1 for i in pool if i not in shown and grades[i] >= STRONG and grades[i] > floor)
-            m["regret"] = None if best is None or m["base"] is None else best[0] - m["base"]
+            most = best_of.get(places)
+            m["regret"] = None if most is None or m["base"] is None else most[0] - m["base"]
             m["collections"] = len({passages[i].collection for i in shown})
             m["cautions"] = sum(1 for i in shown if notes[i].get("voice_risk") or notes[i].get("misleading_attribution"))
             m["repeats"] = sum(1 for x in labels["labels"].values() if x["label"] == "repetition") if labels else None
         setups[arm] = {
-            "shown": shown, "natural": natural, "short_by": max(0, count - len(shown)),
+            "shown": shown, "natural": natural, "short_by": 0 if ev.uncut else max(0, count - len(shown)),
             "measures": m, "set_hash": a.displayed_set_hash,
             "natural_measures": measures(natural, grades, count=None) if whole_pool else None,
             "top10_measures": measures(shown[:10], grades, count=10) if whole_pool else None,
@@ -271,12 +283,10 @@ async def question(ev: _Evidence, case_id: str) -> dict[str, Any]:
         "attached": [i for i in pool if i in side.get("attached", {})],
         "complete": whole_pool, "candidates": candidates, "setups": setups, "reference": reference,
         "answers": side["answers"], "cohere_only_product": side["cohere_only_product"], "source": side["source"],
-        "stages": {arm: _stage_table(pool, grades, ranks, BY_ID[arm].ranking, setups[arm]["shown"]) for arm in ev.arms},
+        "stages": {arm: _stage_table(pool, grades, ranks, ev.design.by_id[arm].ranking, setups[arm]["shown"]) for arm in ev.arms},
         "missed": {arm: _missed(pool, grades, setups[arm]["shown"], fates[arm]) for arm in ev.arms},
-        "changes": {f"{a}>{b}": _change(setups, ranks, a, b, grades) for a, b, _ in (*COMPARISONS, *FOLLOW_UP_COMPARISONS)
-                    if {a, b} <= set(ev.arms)},
-        "preferences": {f"{a}>{b}": _preference(ev, case_id, setups, a, b) for a, b in (*HEAD_TO_HEAD, *FOLLOW_UP_HEAD_TO_HEAD)
-                        if {a, b} <= set(ev.arms)},
+        "changes": {f"{a}>{b}": _change(setups, ranks, a, b, grades) for a, b, _ in ev.design.comparisons},
+        "preferences": {f"{a}>{b}": _preference(ev, case_id, setups, a, b) for a, b in ev.design.head_to_head},
     }
     if case.profile == "exact_lookup":
         out["special"] = {arm: asdict(score_exact(case, [passages[i] for i in setups[arm]["shown"]])) for arm in ev.arms}
@@ -354,12 +364,10 @@ def _missed(pool: Sequence[str], grades: Mapping[str, int], shown: Sequence[str]
 
 
 def _change(setups: Mapping[str, Any], ranks: Mapping[str, Any], a: str, b: str, grades: Mapping[str, int]) -> dict[str, Any]:
-    """What going from setup ``a`` to ``b`` adds, removes and moves."""
+    """What going from setup ``a`` to ``b`` adds and removes."""
     x, y = setups[a]["shown"], setups[b]["shown"]
     added, removed = [i for i in y if i not in x], [i for i in x if i not in y]
-    moved = {i: x.index(i) - y.index(i) for i in x if i in y and x.index(i) != y.index(i)}
     return {"same_set": not added and not removed, "same_order": x == y, "added": added, "removed": removed,
-            "promoted": [i for i, n in moved.items() if n > 0], "demoted": [i for i, n in moved.items() if n < 0],
             "added_grades": [grades.get(i) for i in added], "removed_grades": [grades.get(i) for i in removed]}
 
 
@@ -396,7 +404,7 @@ def _paired(rows: Sequence[Mapping[str, Any]], a: str, b: str, name: str, *, of:
     chosen = [q for q in rows if only is None or only(q)]
     x = {q["case_id"]: (q["setups"][a][of] or {}).get(name) for q in chosen}
     y = {q["case_id"]: (q["setups"][b][of] or {}).get(name) for q in chosen}
-    r = paired_bootstrap(x, y, families={q["case_id"]: q["family"] for q in chosen}, iterations=ITERATIONS,
+    r = paired_bootstrap(x, y, families={q["case_id"]: q["family"] for q in chosen}, iterations=BOOTSTRAP_ITERATIONS,
                          level=level, tie_margin=MEASURES[name]["margin"])
     diffs = {c: y[c] - x[c] for c in x if x[c] is not None and y[c] is not None}
     values = list(diffs.values())
@@ -428,7 +436,7 @@ def _interaction(rows: Sequence[Mapping[str, Any]], name: str) -> dict[str, Any]
     with_rules = {c: cells["new_rules"][c] - cells["today_rules"][c] for c in ids}
     without = {c: cells["new_free"][c] - cells["today_free"][c] for c in ids}
     r = paired_bootstrap(with_rules, without, families={q["case_id"]: q["family"] for q in rows},
-                         iterations=ITERATIONS, tie_margin=MEASURES[name]["margin"])
+                         iterations=BOOTSTRAP_ITERATIONS, tie_margin=MEASURES[name]["margin"])
     return {"n": len(ids), "cells": {k: mean(v.values()) if v else None for k, v in cells.items()},
             "prompt_with_rules": mean(with_rules.values()) if ids else None,
             "prompt_without_rules": mean(without.values()) if ids else None,
@@ -478,14 +486,13 @@ def report(ev: _Evidence, questions: Sequence[Mapping[str, Any]]) -> dict[str, A
     open_q = [q for q in questions if q["profile"] == "open"]
     complete = [q for q in open_q if q["complete"]]
     arms = ev.arms
-    has = [c for c in (*COMPARISONS, *FOLLOW_UP_COMPARISONS) if {c[0], c[1]} <= set(arms)]
-    # The nine declared before any result, and any the follow-up added.
-    planned = max(len(COMPARISONS), len(has))
+    has, planned, base = ev.design.comparisons, ev.design.planned, ev.design.baseline
     names = [m for m in MEASURES if m not in ("length", "collections")]
     out: dict[str, Any] = {
-        "version": VERSION, "run_id": ev.run.path.name, "pool": ev.label, "experiment": EXPERIMENT,
+        "version": VERSION, "run_id": ev.run.path.name, "pool": ev.label, "experiment": ev.design.experiment, "baseline": base,
+        "length": "natural" if ev.uncut else "matched",
         "arms": [{"arm_id": a.arm_id, "letter": a.letter, "label": a.label, "plain": a.plain,
-                  "ranking": a.ranking, "dropped": list(a.policy.dropped)} for a in WITH_FOLLOW_UP if a.arm_id in arms],
+                  "ranking": a.ranking, "dropped": list(a.policy.dropped)} for a in ev.design.arms],
         "reference_arm": {"arm_id": D, "letter": "D", "label": ORACLE.label, "plain": ORACLE.plain},
         "measures": MEASURES, "fates": FATES,
         "judges": sorted({f"{j.backend}: {j.model}" for j in ev.judgments if j.status == "valid"}),
@@ -495,17 +502,15 @@ def report(ev: _Evidence, questions: Sequence[Mapping[str, Any]]) -> dict[str, A
             "special": [q["case_id"] for q in questions if q["profile"] != "open"],
             "passages": sum(q["pool"]["size"] for q in questions), "graded": sum(q["pool"]["graded"] for q in questions),
             "left_out": [{"case_id": q["case_id"], "why": f"{q['pool']['size'] - q['pool']['graded']} of "
-                          f"{q['pool']['size']} candidates have no grade yet"} for q in open_q if not q["complete"]],
-            "no_whole_list_grade": {a: [q["case_id"] for q in complete if (q["setups"][a]["measures"] or {}).get("C") is None]
-                                    for a in arms}},
+                          f"{q['pool']['size']} candidates have no grade yet"} for q in open_q if not q["complete"]]},
         "averages": {a: _average(complete, a) for a in arms},
         "natural": {a: _average(complete, a, "natural_measures") for a in arms},
         "top10": {a: _average(complete, a, "top10_measures") for a in arms},
-        "comparisons": [{"first": a, "second": b, "asks": why, "exploratory": (a, b, why) in FOLLOW_UP_COMPARISONS, "measures": {m: _paired(complete, a, b, m) for m in names},
-                         # With nine comparisons, one 95% range in about two sets of nine misses
-                         # by chance. This range is wide enough for all of them at once.
+        "comparisons": [{"first": a, "second": b, "asks": why, "exploratory": (a, b, why) not in ev.design.declared or (ev.uncut and ev.design.experiment == "exp006"),
+                         "measures": {m: _paired(complete, a, b, m) for m in names},
+                         # With several comparisons, one 95% range can miss by chance. This range
+                         # is wide enough for all of them at once.
                          "strict_interval": _paired(complete, a, b, "Q", level=1 - 0.05 / planned)["interval"],
-                         "same_length": sum(1 for q in complete if len(q["setups"][a]["shown"]) == len(q["setups"][b]["shown"])),
                          "at_natural_length": {m: _paired(complete, a, b, m, of="natural_measures") for m in ("base", "R", "Y", "P")},
                          "top10": {m: _paired(complete, a, b, m, of="top10_measures") for m in ("base", "R", "Y", "P")}}
                         for a, b, why in has],
@@ -513,7 +518,7 @@ def report(ev: _Evidence, questions: Sequence[Mapping[str, Any]]) -> dict[str, A
                   if {arm, B} <= set(arms) and complete},
         "interaction": {m: _interaction(complete, m) for m in ("Q", "base", "R", "Y", "P")}
         if set(FACTORIAL.values()) <= set(arms) and complete else None,
-        "preferences": [_preference_totals(open_q, a, b) for a, b in (*HEAD_TO_HEAD, *FOLLOW_UP_HEAD_TO_HEAD) if {a, b} <= set(arms)],
+        "preferences": [_preference_totals(open_q, a, b) for a, b in ev.design.head_to_head],
         "losses": {a: _losses(complete, a) for a in arms},
         "stages": {a: _sum_tables([q["stages"][a] for q in questions if q["profile"] == "open"]) for a in arms},
         "reference": _reference(complete),
@@ -521,11 +526,11 @@ def report(ev: _Evidence, questions: Sequence[Mapping[str, Any]]) -> dict[str, A
         "lengths": {q["case_id"]: {"matched": q["matched_count"], **{a: len(q["setups"][a]["shown"]) for a in arms}}
                     for q in questions},
         "online_cost": _online(questions),
-        "context": _context(questions, arms, has), "methods": methods.report(questions, B) if B in arms else None,
+        "context": _context(questions, arms, has), "methods": methods.report(questions, base) if base in arms else None,
         "cohere_only": {"questions": len(questions),
                         "outside_pool": [q["case_id"] for q in questions if q["cohere_only_product"]["outside_pool"]],
                         "passages": sum(len(q["cohere_only_product"]["outside_pool"]) for q in questions)},
-        "questions": [_line(q, arms) for q in questions],
+        "questions": [_line(q, arms, base) for q in questions],
     }
     return out
 
@@ -557,7 +562,7 @@ def _online(questions: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     """What the final AI step costs and takes with each prompt, from the provider's own
     token counts. The replays cost nothing and their run time means nothing."""
     out = {}
-    for p in prompts.PROMPTS:
+    for p in dict.fromkeys(p for q in questions for p in q["answers"]):
         got = [q["answers"][p] for q in questions if p in q["answers"]]
         if got:
             secs = sorted(a["seconds"] for a in got)
@@ -568,12 +573,12 @@ def _online(questions: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     return out
 
 
-def _line(q: Mapping[str, Any], arms: Sequence[str]) -> dict[str, Any]:
+def _line(q: Mapping[str, Any], arms: Sequence[str], base: str) -> dict[str, Any]:
     """One question's row in the experiment's list."""
-    b = q["setups"][B]["measures"] if B in arms else None
+    b = q["setups"][base]["measures"] if base in arms else None
     return {k: q[k] for k in ("case_id", "question", "profile", "difficulty", "complete", "matched_count", "pool")} | {
         "scores": {a: {m: (q["setups"][a]["measures"] or {}).get(m) for m in ("Q", "base")} for a in arms},
-        "missed_exceptional": sum(1 for m in q["missed"][B] if m["grade"] == 4) if b else None,
+        "missed_exceptional": sum(1 for m in q["missed"][base] if m["grade"] == 4) if b else None,
         "avoidable": b["avoidable_misses"] if b else None,
         "changed": {k: not c["same_set"] for k, c in q["changes"].items()}}
 
@@ -587,10 +592,14 @@ async def analyse(run_id: str, home: Path | None = None) -> tuple[dict[str, Any]
     return report(ev, list(questions.values())), questions
 
 
+def save(run_id: str, home: Path | None, name: str, value: Any) -> None:
+    atomic_write_text(RunDir.open(run_id, home).path / "derived" / FOLDER / f"{name}.json",
+                      json.dumps(value, ensure_ascii=False, sort_keys=True) + "\n")
+
+
 async def write(run_id: str, home: Path | None = None) -> dict[str, Any]:
     """Analyse and save beside the run: ``derived/final_selection/{report,<case>}.json``."""
     whole, questions = await analyse(run_id, home)
-    base = RunDir.open(run_id, home).path / "derived" / FOLDER
     for name, value in {"report": whole, **questions}.items():
-        atomic_write_text(base / f"{name}.json", json.dumps(value, ensure_ascii=False, sort_keys=True) + "\n")
+        save(run_id, home, name, value)
     return whole

@@ -120,11 +120,6 @@ def voiced(documents: list[Document], ranges: list[Range]
     return out
 
 
-def labels(documents: list[Document], ranges: list[Range]) -> dict[tuple[str, str], str]:
-    """(document ID, anchor) → label, as `voiced` without the voice."""
-    return {k: label for k, (_, label) in voiced(documents, ranges).items()}
-
-
 # Documents whose adapter marks its rejected passages (Carter, 5 Dec 2026): Cyril's Five
 # Tomes against Nestorius and his Fragments against Diodore and Theodore.
 ADAPTER_MARKED = {

@@ -5,12 +5,12 @@ import { useEffect, useMemo, useState } from "react";
 import { Explain } from "./Explain";
 import { COMPONENT_KEYS, num } from "@/lib/format";
 import { EXPLORING_NOTE, PART, PART_MATH } from "@/lib/plain";
-import { VERDICT_TEXT, range, signed, verdict } from "@/lib/selection";
+import { read } from "@/lib/read";
+import { VERDICT_TEXT, agreementTotals, range, signed, verdict } from "@/lib/selection";
 import type { SelectionWeights, WeightView } from "@/lib/types";
 import { changes, comparable, presetOf, scaled, standings, totalOf, type Weights } from "@/lib/weights";
 
 const WAIT = 400; // ms after the last change before the ranges are worked out
-const TODAY = "B-production";
 const percent = (w: Weights) => scaled(w, 100, 0);
 
 // The overall score under weights the reader chooses. Scores and places follow every movement;
@@ -20,11 +20,14 @@ export function WeightsPanel({
   data,
   arms,
   start,
+  baseline: TODAY = "B-production",
 }: {
   runId: string;
   data: SelectionWeights;
   arms: { arm_id: string; label: string }[];
   start: string | null;
+  /** The setup every other is compared with. */
+  baseline?: string;
 }) {
   const official = data.presets.original.weights;
   const [raw, setRaw] = useState<Weights>(() => percent((data.presets[start ?? ""] ?? data.presets.original).weights));
@@ -53,10 +56,8 @@ export function WeightsPanel({
     const ctrl = new AbortController();
     const t = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/runs/${encodeURIComponent(runId)}/selection/weights?${query}`, { signal: ctrl.signal });
-        const body = await res.json();
-        if (!res.ok) throw new Error(typeof body.detail === "string" ? body.detail : res.statusText);
-        setAnswer({ query, view: (body as SelectionWeights).view });
+        const body = await read<SelectionWeights>(`/api/runs/${encodeURIComponent(runId)}/selection/weights?${query}`, ctrl.signal);
+        setAnswer({ query, view: body.view });
       } catch (e) {
         if (!ctrl.signal.aborted) setAnswer({ query, error: e instanceof Error ? e.message : String(e) });
       }
@@ -69,12 +70,7 @@ export function WeightsPanel({
   const settled = exploring ? (answer?.query === query ? answer : null) : { view: data.view, error: undefined };
   const view = settled?.view ?? null;
   const against = new Map(view?.setups.map((s) => [s.arm_id, s.against_production]) ?? []);
-  const agree = view
-    ? Object.values(view.agreement).reduce(
-        (t, a) => ({ same: t.same + a.same, opposite: t.opposite + a.opposite, level: t.level + a.score_level }),
-        { same: 0, opposite: 0, level: 0 },
-      )
-    : null;
+  const agree = view ? agreementTotals(view) : null;
   const set = (k: keyof Weights, v: number) =>
     setRaw((r) => ({ ...r, [k]: Number.isFinite(v) ? Math.min(100, Math.max(0, Math.round(v))) : 0 }));
 
@@ -155,7 +151,7 @@ export function WeightsPanel({
               <th>Setup</th>
               <th className="n">Score with these weights</th>
               {exploring && <th className="n">Official score (place)</th>}
-              <th className="n">Against production</th>
+              <th className="n">Against {ids.includes(TODAY) && TODAY !== "B-production" ? label(TODAY) : "production"}</th>
               <th>How sure</th>
               <th>Where the points come from</th>
             </tr>

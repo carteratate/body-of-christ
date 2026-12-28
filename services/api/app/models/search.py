@@ -39,16 +39,17 @@ class SearchFilters(BaseModel):
 class SearchRequest(BaseModel):
     query: str = Field(..., min_length=1, max_length=1000)
     filters: SearchFilters
-    quota: SearchQuota = 4
+    # None: the site picks how many passages to show. Pages loaded before Dec 2026 send one.
+    quota: SearchQuota | None = None
 
 
-class ChunkSource(BaseModel):
+class PassageSource(BaseModel):
+    """Where a passage comes from: the fields a search result and a bookmark share."""
     collection: str
     document_title: str
     author: Optional[str] = None
     reference: Optional[str] = None
     document_id: str
-    position: Optional[int] = None
     anchor: Optional[str] = None
     chapter_key: Optional[str] = None
     # The passage's role in its document ("Objection 1", "I answer that", "Can. 6 §2").
@@ -81,6 +82,10 @@ class ChunkSource(BaseModel):
     # The notes under the opened passage (4.4, `app/card_notes.py`), only for a passage
     # whose document a 4.4 publish wrote. Absent, clients show the fields above as before.
     card: Optional[PassageCard] = None
+
+
+class ChunkSource(PassageSource):
+    position: Optional[int] = None
 
 
 class ContextPart(BaseModel):
@@ -154,11 +159,6 @@ class ChunkResult(BaseModel):
     status: PassageStatus = "current"
     tombstone: Optional[Tombstone] = None
     redirect: Optional[Redirect] = None
-
-
-class SearchDoneResponse(BaseModel):
-    search_id: str
-    result_count: int
 
 
 class SearchSummary(BaseModel):

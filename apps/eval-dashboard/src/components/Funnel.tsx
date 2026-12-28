@@ -215,7 +215,7 @@ export function Funnel({ runId, arms, corpus }: { runId: string; arms: CaseArm[]
             {a.repetition ? ` · repeat ${a.repetition}` : ""}
           </button>
         ))}
-        <span className="small muted">{arm.meaning ?? arm.label}</span>
+        <span className="small muted">{arm.meaning}</span>
       </div>
       <p className="small fkey">
         Colour is the judge&apos;s grade:{" "}

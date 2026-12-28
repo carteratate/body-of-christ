@@ -187,7 +187,9 @@ def write_misses(outcomes: dict[str, str], path: str = MISSES,
     else:
         built = {"generated": date.today().isoformat(),
                  "source_keys": sorted(set(built["source_keys"]) | set(build_keys)),
-                 "counts": dict(sorted(Counter(outcomes.values()).items())),
+                 # This run's alone: the lists above and below gather every run's.
+                 "last_run": {"source_keys": sorted(build_keys),
+                              "counts": dict(sorted(Counter(outcomes.values()).items()))},
                  "chunk_ids": sorted(set(built["chunk_ids"]) - set(outcomes) | found)}
         counts = previous.get("counts", {})
         live = set(previous.get("chunk_ids", [])) - set(previous.get("from_build", {})

@@ -96,10 +96,6 @@ def access_for(document_id: str, table: dict[str, str] | None = None) -> str:
     return resolve(document_id, table)[0]
 
 
-def access_for_document(doc) -> str:
-    return access_for(doc.id)
-
-
 def stricter(a: str, b: str) -> str:
     """The more closed of two reader access values."""
     return EXCERPT if EXCERPT in (a, b) else FULL

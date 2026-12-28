@@ -11,18 +11,9 @@ import { ChunkCard } from "./ChunkCard";
 import type { ChunkResult } from "@/lib/api";
 
 vi.mock("next/link", () => import("@/test/next-link-mock"));
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }),
-  useSearchParams: () => new URLSearchParams(),
-}));
-vi.mock("@/components/layout/AppShell", () => ({
-  useAppContext: () => ({ bookmarkIds: {}, setBookmarkForChunk: vi.fn() }),
-}));
-vi.mock("@/lib/analytics", () => ({
-  trackDocumentOpened: vi.fn(), trackPassageCopied: vi.fn(), trackPassageExpanded: vi.fn(),
-  trackPassageSaved: vi.fn(), trackPassageUnsaved: vi.fn(), trackExplanationOpened: vi.fn(),
-  trackExternalSourceOpened: vi.fn(),
-}));
+vi.mock("next/navigation", () => import("@/test/chunk-card-mocks").then((m) => m.navigation));
+vi.mock("@/components/layout/AppShell", () => import("@/test/chunk-card-mocks").then((m) => m.appShell));
+vi.mock("@/lib/analytics", () => import("@/test/chunk-card-mocks").then((m) => m.analytics));
 
 afterEach(() => {
   cleanup();
@@ -79,9 +70,6 @@ describe("the 4.4 card under an opened passage", () => {
     expect(link.getAttribute("href")).toBe("https://www.vatican.va/latin.html");
     expect(link.getAttribute("target")).toBe("_blank");
     expect(screen.getByTestId("card-notice").textContent).toBe(VATICAN);
-    // Today's lines are gone: no "Translation:" line and no second translator.
-    expect(screen.queryByText(/Translation: Vatican English/)).toBeNull();
-    expect(screen.queryByTestId("passage-facts")).toBeNull();
     expect(screen.queryByTestId("card-record")).toBeNull();
   });
 

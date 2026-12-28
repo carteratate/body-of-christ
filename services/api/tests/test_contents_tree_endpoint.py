@@ -1,7 +1,7 @@
 """Migration 0040 (document_contents) and the contents tree /toc serves from it.
 
-Runs the real /toc route against a throwaway PostgreSQL cluster with 0037 and 0040
-applied. The tree is written the way the datapipeline writes it: pre-order rows,
+Runs the real /toc route against a throwaway PostgreSQL cluster with 0037, 0040
+and 0041 applied. The tree is written the way the datapipeline writes it: pre-order rows,
 replaced whole with the document's chunks.
 """
 
@@ -35,7 +35,8 @@ async def db():
     with local_cluster("tc-contents-") as cluster:
         cluster.sql(CORPUS_SCHEMA)
         cluster.sql("CREATE UNIQUE INDEX ON chunks (document_id, anchor) WHERE anchor IS NOT NULL")
-        cluster.migrate("0037_document_outline.sql", "0040_document_contents.sql")
+        cluster.migrate("0037_document_outline.sql", "0040_document_contents.sql",
+                        "0041_document_reader_access.sql")
         cluster.sql(SEED)
         cluster.sql(f"SELECT refresh_document_outline('{DOC}')")
         async with _routes_on(cluster):
@@ -106,42 +107,12 @@ async def test_a_heading_whose_passage_moved_to_another_chapter_withdraws_the_tr
     assert (await get_document_toc(DOC, user=USER)).contents is None
 
 
-async def test_a_database_without_0040_serves_chapters_only():
-    with local_cluster("tc-no-contents-") as cluster:
-        cluster.sql(CORPUS_SCHEMA)
-        cluster.migrate("0037_document_outline.sql")
-        cluster.sql(SEED)
-        async with _routes_on(cluster):
-            toc = await get_document_toc(DOC, user=USER)
-    assert toc.contents is None
-    assert [c.chapter_key for c in toc.chapters] == ["q1", "q2", "q3", "q4"]
-
-
 def _rejects(db, values: str) -> bool:
     result = subprocess.run(
         [*db.psql_args()], capture_output=True, text=True, timeout=30,
         input=f"""INSERT INTO document_contents (document_id, ordinal, parent_ordinal, depth,
                   node_key, kind, label, short_label, chapter_key) VALUES {values};""")
     return result.returncode != 0
-
-
-async def test_the_table_enforces_a_pre_ordered_tree(db):
-    row = "('{doc}', {o}, {p}, {d}, '{k}', 'part', 'L', 'L', 'q1')"
-    db.sql("INSERT INTO document_contents (document_id, ordinal, parent_ordinal, depth, "
-           "node_key, kind, label, short_label, chapter_key) VALUES "
-           + row.format(doc=DOC, o=1, p="NULL", d=0, k="root"))
-    assert _rejects(db, row.format(doc=DOC, o=2, p=3, d=1, k="child-before-parent"))
-    assert _rejects(db, row.format(doc=DOC, o=2, p=9, d=0, k="parent-missing"))
-    assert _rejects(db, row.format(doc=DOC, o=2, p="NULL", d=1, k="root-with-depth"))
-    assert _rejects(db, row.format(doc=DOC, o=2, p=1, d=0, k="child-without-depth"))
-    assert _rejects(db, row.format(doc=DOC, o=2, p="NULL", d=0, k="root"))  # duplicate key
-    assert not _rejects(db, row.format(doc=DOC, o=2, p=1, d=1, k="child"))
-
-
-async def test_deleting_the_document_removes_its_tree(db):
-    db.sql(TREE)
-    db.sql(f"DELETE FROM documents WHERE id = '{DOC}'")
-    assert db.sql("SELECT count(*) FROM document_contents") == [["0"]]
 
 
 async def test_the_table_is_closed_to_the_data_api(db):

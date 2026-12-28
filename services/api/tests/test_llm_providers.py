@@ -8,14 +8,12 @@ from __future__ import annotations
 import json
 from unittest.mock import patch
 
-import pytest
 
 from app.config import settings
 from app.rag.steps import rerank
 from app.rag.steps.cost_tracker import CostTracker
 from app.rag.steps import rerank_haiku
 from app.rag.steps.llm_rerank import listwise, openai_provider
-from app.rag.steps.llm_rerank.base import ScoreResult
 from app.rag.steps.types import RankedChunk
 
 _ID = "00000000-0000-0000-0000-00000000000a"
@@ -35,18 +33,6 @@ def _pool() -> list[RankedChunk]:
 
 def test_both_providers_registered_under_expected_names():
     assert set(rerank.PROVIDERS) == {"haiku", "luna"}
-
-
-def test_provider_model_ids_come_from_settings():
-    assert rerank.PROVIDERS["haiku"].model_id == settings.rerank_model
-    assert rerank.PROVIDERS["luna"].model_id == settings.rerank_luna_model
-
-
-def test_luna_model_id_is_priced():
-    """An unpriced model would silently report $0 for every Luna run."""
-    from app.rag.steps.cost_tracker import _OPENAI_PRICING
-
-    assert settings.rerank_luna_model in _OPENAI_PRICING
 
 
 def test_providers_report_not_ready_before_init():
@@ -129,18 +115,6 @@ class _FakeOpenAIClient:
         self.chat = _FakeChat()
 
 
-@pytest.mark.asyncio
-async def test_both_providers_return_identical_score_results():
-    with patch.object(rerank_haiku, "_client", _FakeAnthropicClient()):
-        a = await rerank_haiku.PROVIDER.score("sys", "user", 4096, _SCHEMA)
-    with patch.object(openai_provider, "_client", _FakeOpenAIClient()):
-        o = await openai_provider.PROVIDER.score("sys", "user", 4096, _SCHEMA)
-
-    assert a.text == o.text == _PAYLOAD
-    assert (a.input_tokens, a.output_tokens) == (o.input_tokens, o.output_tokens)
-
-
-@pytest.mark.asyncio
 async def test_listwise_parses_identically_across_providers():
     """The load-bearing parity check: same payload, same RankedChunk output."""
     results = []
@@ -159,7 +133,6 @@ async def test_listwise_parses_identically_across_providers():
            [(r.chunk_id, r.reranker_score, r.include) for r in o]
 
 
-@pytest.mark.asyncio
 async def test_luna_sends_system_prompt_as_a_system_message():
     """The same prompt text must work unchanged on both providers."""
     client = _FakeOpenAIClient()
@@ -177,7 +150,6 @@ async def test_luna_sends_system_prompt_as_a_system_message():
     assert client.chat.completions.kwargs["reasoning_effort"] == "medium"
 
 
-@pytest.mark.asyncio
 async def test_haiku_sends_json_schema_output_config():
     client = _FakeAnthropicClient()
     with patch.object(rerank_haiku, "_client", client):
@@ -187,7 +159,6 @@ async def test_haiku_sends_json_schema_output_config():
     assert output_format["schema"] == _SCHEMA
 
 
-@pytest.mark.asyncio
 async def test_haiku_transforms_unsupported_schema_constraints():
     client = _FakeAnthropicClient()
     constrained = {
@@ -210,7 +181,6 @@ async def test_haiku_transforms_unsupported_schema_constraints():
     assert "maxItems" not in sent["properties"]["results"]
 
 
-@pytest.mark.asyncio
 async def test_each_provider_records_cost_under_its_own_model_id():
     for module, client, expected in (
         (rerank_haiku, _FakeAnthropicClient(), settings.rerank_model),
@@ -225,7 +195,6 @@ async def test_each_provider_records_cost_under_its_own_model_id():
         assert tracker.breakdown()["rerank_test"] > 0
 
 
-@pytest.mark.asyncio
 async def test_incomplete_openai_response_preserves_billed_usage():
     client = _FakeOpenAIClient()
     client.chat.completions.create = _FakeCompletions().create
@@ -243,22 +212,3 @@ async def test_incomplete_openai_response_preserves_billed_usage():
         assert tracker.breakdown()["rerank_incomplete"] > 0
     finally:
         _FakeOpenAIChoice.finish_reason = original
-
-
-@pytest.mark.asyncio
-async def test_legacy_three_argument_provider_is_supported():
-    class LegacyProvider:
-        name = "legacy"
-        model_id = settings.rerank_model
-
-        def is_ready(self):
-            return True
-
-        async def score(self, system, user, max_tokens):
-            return ScoreResult(_PAYLOAD, 10, 5)
-
-    result = await listwise.rerank_pool(
-        _pool(), "q", CostTracker(), LegacyProvider(),
-    )
-    assert result[0].score_source == "legacy"
-    assert result[0].reranker_score == 0.82

@@ -1,5 +1,5 @@
-import { PageLoadingState } from "@/components/common/PageStates";
+import { DestinationPageSkeleton } from "@/components/common/PageSkeletons";
 
 export default function SourcesLoading() {
-  return <PageLoadingState />;
+  return <DestinationPageSkeleton />;
 }

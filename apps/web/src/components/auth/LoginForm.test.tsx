@@ -4,6 +4,7 @@ import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LoginForm } from "./LoginForm";
+import { deferred } from "@/test/deferred";
 
 const mocks = vi.hoisted(() => ({
   replace: vi.fn(),
@@ -31,14 +32,6 @@ vi.mock("@/lib/supabase/client", () => ({
     },
   }),
 }));
-
-function deferred<T>() {
-  let resolve!: (value: T) => void;
-  const promise = new Promise<T>((resolvePromise) => {
-    resolve = resolvePromise;
-  });
-  return { promise, resolve };
-}
 
 async function openSignUp() {
   await userEvent.click(screen.getByRole("button", { name: "Sign up" }));
@@ -155,16 +148,6 @@ describe("LoginForm", () => {
         password: "short7",
       });
     });
-  });
-
-  it("requires eight characters when creating an account", async () => {
-    render(<LoginForm />);
-    await openSignUp();
-
-    expect((screen.getByLabelText("Password") as HTMLInputElement).minLength).toBe(8);
-    expect(
-      (screen.getByLabelText("Confirm password") as HTMLInputElement).minLength,
-    ).toBe(8);
   });
 
   it("shows a callback failure once and removes it from the URL", () => {

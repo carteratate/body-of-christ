@@ -1,7 +1,7 @@
 """Draft held-text entries for `registry/held_texts.json` (corpus-cleanup 4.3).
 
     cd datapipeline
-    python3 scripts/held_texts.py --draft [--out PATH] [--today YYYY-MM-DD]
+    python3 scripts/held_texts.py [--out PATH] [--today YYYY-MM-DD]
 
 Proposes one entry per held text for every held removal (`registry.is_held_removal`) that
 no entry of `held_texts.json` owns yet, and writes the proposals, never the file itself, to
@@ -203,8 +203,6 @@ def draft(reg: registry.WorkRegistry, documents: list, today: str) -> list[dict]
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--draft", action="store_true", required=True,
-                        help="propose entries for held removals no entry owns")
     parser.add_argument("--out", default="held_texts.draft.json")
     parser.add_argument("--today", default=date.today().isoformat())
     args = parser.parse_args(argv)

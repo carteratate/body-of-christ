@@ -12,6 +12,7 @@ import { excerptSourceUrl, READER_RESTRICTED_CODE, type ReaderAccess } from "./r
 import type { Footnote } from "./footnotes";
 import type { ScopeSelection } from "./collection-scopes";
 import type { DocumentFacts, WorkInfo } from "./attribution";
+import { withRestoreTimeout } from "./restore-timeout";
 import type { ResultCardStyle } from "./result-card-style";
 import {
   parseRedirect,
@@ -23,14 +24,11 @@ import {
 } from "./corpus-lifecycle";
 
 export {
-  SearchStreamProtocolError,
   type AttachedContext,
   type ChunkResult,
   type ChunkSource,
   type CollectionOutcome,
-  type ContextPart,
   type DeliveryOutcome,
-  type PassageTextLabels,
   type PassageVoice,
   type SearchOutcome,
   type SearchStreamCallbacks,
@@ -39,6 +37,26 @@ export {
 } from "./search-stream";
 
 const API_URL = "";
+
+/** A signed-in JSON call whose every failure status is the same "API error". Endpoints
+ *  that read a status or an error body make their own request. */
+async function authedJson<T>(
+  token: string,
+  path: string,
+  { method, body, signal }: { method?: string; body?: unknown; signal?: AbortSignal } = {},
+): Promise<T> {
+  const res = await fetch(`${API_URL}${path}`, {
+    ...(method ? { method } : {}),
+    headers: {
+      ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+      Authorization: `Bearer ${token}`,
+    },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    ...(signal ? { signal } : {}),
+  });
+  if (!res.ok) throw new Error(`API error ${res.status}`);
+  return res.json() as Promise<T>;
+}
 
 // ── V2 Search ──────────────────────────────────────────────────────────────
 
@@ -258,17 +276,17 @@ export interface Bookmark {
 export interface Preferences {
   preferred_translation: string;
   default_collections: string[];
-  default_quota: number;
-  last_standard_quota: 3 | 4 | 5;
+  /** Stored from when readers chose an amount per collection; nothing here reads them. */
+  default_quota?: number;
+  last_standard_quota?: number;
   theme: "dark" | "light";
-  /** Null or absent when the API cannot store it yet (0047 unapplied, or an older API):
-   *  this browser's own choice stands (lib/result-card-style.ts). */
+  /** Null after a guest claim that created the account's settings: this browser's own choice stands (lib/result-card-style.ts). */
   result_card_style?: ResultCardStyle | null;
 }
 
 export type SearchPreferenceDraft = Pick<
   Preferences,
-  "preferred_translation" | "default_collections" | "default_quota" | "last_standard_quota"
+  "preferred_translation" | "default_collections"
 >;
 export type GuestPreferenceDraft = SearchPreferenceDraft;
 
@@ -276,7 +294,6 @@ export async function streamSearch(
   token: string,
   query: string,
   filters: SearchFilters,
-  quota: number,
   callbacks: SearchStreamCallbacks,
   signal?: AbortSignal,
 ): Promise<void> {
@@ -288,7 +305,7 @@ export async function streamSearch(
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify({ query, filters, quota }),
+      body: JSON.stringify({ query, filters }),
       signal,
     });
   } catch (err) {
@@ -316,7 +333,6 @@ export async function streamGuestSearch(
   sessionToken: string,
   query: string,
   filters: SearchFilters,
-  quota: number,
   callbacks: SearchStreamCallbacks,
   signal?: AbortSignal,
 ): Promise<void> {
@@ -325,7 +341,7 @@ export async function streamGuestSearch(
     res = await fetch(`${API_URL}/v1/search/guest`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ query, filters, quota, session_token: sessionToken }),
+      body: JSON.stringify({ query, filters, session_token: sessionToken }),
       signal,
     });
   } catch (err) {
@@ -370,7 +386,12 @@ export async function claimGuestSession(
   const res = await fetch(`${API_URL}/v1/guest/claim`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ session_token: sessionToken, saved_chunk_ids: savedChunkIds, preferences }),
+    body: JSON.stringify({
+      session_token: sessionToken,
+      saved_chunk_ids: savedChunkIds,
+      // An API from before the amount selector went refuses preferences without these two.
+      preferences: preferences && { ...preferences, default_quota: 3, last_standard_quota: 3 },
+    }),
     signal,
   });
   if (!res.ok) {
@@ -393,11 +414,7 @@ export async function getSearchHistoryPage(
   if (options.limit) params.set("limit", String(options.limit));
   if (options.query?.trim()) params.set("q", options.query.trim());
   const query = params.toString();
-  const res = await fetch(`${API_URL}/v1/searches${query ? `?${query}` : ""}`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  if (!res.ok) throw new Error(`API error ${res.status}`);
-  const data = await res.json() as SearchHistoryPage;
+  const data = await authedJson<SearchHistoryPage>(token, `/v1/searches${query ? `?${query}` : ""}`);
   return { searches: data.searches, next_cursor: data.next_cursor ?? null };
 }
 
@@ -425,20 +442,10 @@ export async function getSearchResults(
   signal?: AbortSignal,
   timeoutMs = 10_000,
 ): Promise<SearchResultsResponse> {
-  const controller = new AbortController();
-  let timedOut = false;
-  const forwardAbort = () => controller.abort(signal?.reason);
-  if (signal?.aborted) forwardAbort();
-  else signal?.addEventListener("abort", forwardAbort, { once: true });
-  const timeout = setTimeout(() => {
-    timedOut = true;
-    controller.abort();
-  }, timeoutMs);
-
-  try {
+  return withRestoreTimeout(signal, timeoutMs, async (requestSignal) => {
     const res = await fetch(`${API_URL}/v1/searches/${searchId}/results`, {
       headers: { Authorization: `Bearer ${token}` },
-      signal: controller.signal,
+      signal: requestSignal,
     });
     if (!res.ok) {
       const body = await res.json().catch(() => ({})) as { detail?: unknown };
@@ -446,25 +453,7 @@ export async function getSearchResults(
       throw new SearchRestoreHttpError(res.status, detail);
     }
     return await res.json() as SearchResultsResponse;
-  } catch (error) {
-    if (timedOut) {
-      const timeoutError = new Error("This saved search took too long to load. Please try again.");
-      timeoutError.name = "TimeoutError";
-      throw timeoutError;
-    }
-    throw error;
-  } finally {
-    clearTimeout(timeout);
-    signal?.removeEventListener("abort", forwardAbort);
-  }
-}
-
-export async function getDocument(token: string, docId: string): Promise<DocumentInfo> {
-  const res = await fetch(`${API_URL}/v1/documents/${docId}`, {
-    headers: { Authorization: `Bearer ${token}` },
   });
-  if (!res.ok) throw new Error(`API error ${res.status}`);
-  return res.json() as Promise<DocumentInfo>;
 }
 
 function readerHeaders(token: string, guestToken?: string): HeadersInit {
@@ -563,12 +552,7 @@ export interface ReadingProgress {
 }
 
 export async function listReadingProgress(token: string, limit = 6, signal?: AbortSignal): Promise<ReadingProgress[]> {
-  const res = await fetch(`${API_URL}/v1/reading-progress?limit=${limit}`, {
-    headers: { Authorization: `Bearer ${token}` },
-    signal,
-  });
-  if (!res.ok) throw new Error(`API error ${res.status}`);
-  const data = await res.json() as { items: ReadingProgress[] };
+  const data = await authedJson<{ items: ReadingProgress[] }>(token, `/v1/reading-progress?limit=${limit}`, { signal });
   return data.items;
 }
 
@@ -592,13 +576,10 @@ export async function putReadingProgress(
   chapterKey: string,
   anchor?: string | null,
 ): Promise<ReadingProgress> {
-  const res = await fetch(`${API_URL}/v1/reading-progress/${docId}`, {
+  return authedJson(token, `/v1/reading-progress/${docId}`, {
     method: "PUT",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ chapter_key: chapterKey, anchor: anchor ?? null }),
+    body: { chapter_key: chapterKey, anchor: anchor ?? null },
   });
-  if (!res.ok) throw new Error(`API error ${res.status}`);
-  return res.json() as Promise<ReadingProgress>;
 }
 
 // ── Product feedback ───────────────────────────────────────────────────────
@@ -693,25 +674,11 @@ export async function getBookmarks(token: string, forceRefresh = false): Promise
     await Promise.allSettled([...activeMutations]);
     return getBookmarks(token, forceRefresh);
   }
-  if (bookmarksCacheScope !== scope) {
-    bookmarksCache = null;
-    bookmarksRequest = null;
-    bookmarksRequestScope = null;
+  if (bookmarksCacheScope !== scope || forceRefresh) {
+    invalidateBookmarksCache();
     bookmarksCacheScope = scope;
-    bookmarksCacheUpdatedAt = 0;
-    bookmarksCacheGeneration += 1;
-  } else if (forceRefresh) {
-    bookmarksCache = null;
-    bookmarksRequest = null;
-    bookmarksRequestScope = null;
-    bookmarksCacheUpdatedAt = 0;
-    bookmarksCacheGeneration += 1;
   }
-  if (
-    !forceRefresh
-    && bookmarksCache
-    && Date.now() - bookmarksCacheUpdatedAt < BOOKMARKS_CACHE_TTL_MS
-  ) return bookmarksCache;
+  if (bookmarksCache && Date.now() - bookmarksCacheUpdatedAt < BOOKMARKS_CACHE_TTL_MS) return bookmarksCache;
   if (bookmarksRequest && bookmarksRequestScope === scope) return bookmarksRequest;
   const generation = bookmarksCacheGeneration;
   const request = fetchBookmarks(token).then((bookmarks) => {
@@ -823,21 +790,11 @@ export async function submitLabel(
 }
 
 export async function getPreferences(token: string): Promise<Preferences> {
-  const res = await fetch(`${API_URL}/v1/preferences`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  if (!res.ok) throw new Error(`API error ${res.status}`);
-  return res.json() as Promise<Preferences>;
+  return authedJson(token, "/v1/preferences");
 }
 
 export async function updatePreferences(token: string, update: Partial<Preferences>): Promise<Preferences> {
-  const res = await fetch(`${API_URL}/v1/preferences`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-    body: JSON.stringify(update),
-  });
-  if (!res.ok) throw new Error(`API error ${res.status}`);
-  return res.json() as Promise<Preferences>;
+  return authedJson(token, "/v1/preferences", { method: "PUT", body: update });
 }
 
 // ── V2 Sources ─────────────────────────────────────────────────────────────
@@ -882,11 +839,7 @@ let sourcesCache: SourceDocument[] | null = null;
 let sourcesRequest: Promise<SourceDocument[]> | null = null;
 
 async function fetchSources(token: string): Promise<SourceDocument[]> {
-  const res = await fetch(`${API_URL}/v1/sources`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  if (!res.ok) throw new Error(`API error ${res.status}`);
-  const data = await res.json() as { sources: SourceDocument[] };
+  const data = await authedJson<{ sources: SourceDocument[] }>(token, "/v1/sources");
   return data.sources;
 }
 

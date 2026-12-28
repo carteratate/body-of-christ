@@ -97,9 +97,8 @@ def _rows_sql(table: str, columns: tuple[str, ...], where: str) -> str:
     return f"SELECT {', '.join(columns)} FROM public.{table} t WHERE {where}"
 
 
+# The tables a document's own rows are snapshotted from, besides documents and chunks.
 SNAPSHOT_TABLES = {
-    "documents": rw.DOCUMENT_COLUMNS,
-    "chunks": rw.CHUNK_COLUMNS,
     "document_works": rw.WORK_COLUMNS,
     "document_contents": rw.CONTENTS_COLUMNS,
     "document_chapters": ("document_id", "ordinal", "chapter_key", "chapter_label"),
@@ -126,11 +125,6 @@ SNAPSHOT_REDIRECTS_SQL = f"""
              UNION SELECT old_id FROM staging.corpus_redirects WHERE entity = 'document'))"""
 
 
-def _document_scope(collections: list[str] | None, document_ids: list[str] | None) -> str:
-    return ("t.collection = ANY($1::text[])" if collections is not None
-            else "t.id = ANY($1::uuid[])")
-
-
 async def read_snapshot_rows(conn, collections: list[str] | None = None,
                              document_ids: list[str] | None = None,
                              *, staged: bool = True) -> dict[str, list[dict]]:
@@ -138,16 +132,17 @@ async def read_snapshot_rows(conn, collections: list[str] | None = None,
     rows of the staged collections (or of `document_ids`), and the tombstone and redirect
     rows the apply deletes (only when `staged`)."""
     arg = collections if collections is not None else document_ids
-    scope = _document_scope(collections, document_ids)
+    scope = ("t.collection = ANY($1::text[])" if collections is not None
+             else "t.id = ANY($1::uuid[])")
     documents = f"SELECT t.id FROM public.documents t WHERE {scope} AND t.retired_at IS NULL"
     out = {"documents": [dict(r) for r in await conn.fetch(
         _rows_sql("documents", rw.DOCUMENT_COLUMNS, f"{scope} AND t.retired_at IS NULL"), arg)]}
     out["chunks"] = [dict(r) for r in await conn.fetch(
         _rows_sql("chunks", rw.CHUNK_COLUMNS,
                   f"t.document_id IN ({documents}) AND t.retired_at IS NULL"), arg)]
-    for table in ("document_works", "document_contents", "document_chapters"):
+    for table, columns in SNAPSHOT_TABLES.items():
         out[table] = [dict(r) for r in await conn.fetch(
-            _rows_sql(table, SNAPSHOT_TABLES[table], f"t.document_id IN ({documents})"), arg)]
+            _rows_sql(table, columns, f"t.document_id IN ({documents})"), arg)]
     out["corpus_tombstones"], out["corpus_redirects"] = [], []
     out["retired_chunks"] = []
     if staged:
@@ -170,11 +165,8 @@ def snapshot_dir(release: str, root: str = SNAPSHOT_ROOT) -> str:
 
 
 def _sha256(path: str) -> str:
-    h = hashlib.sha256()
     with open(path, "rb") as f:
-        for block in iter(lambda: f.read(1 << 20), b""):
-            h.update(block)
-    return h.hexdigest()
+        return hashlib.file_digest(f, "sha256").hexdigest()
 
 
 def write_snapshot(rows: dict[str, list[dict]], directory: str, *,
@@ -416,8 +408,8 @@ class ApplyResult:
 
 
 async def apply(conn, release: str, *, remap: UserDataRemap | None = None,
-                root: str = SNAPSHOT_ROOT, fail_after_retire=None) -> ApplyResult:
-    """Snapshot, then the apply transaction. `fail_after_retire` is a test hook."""
+                root: str = SNAPSHOT_ROOT) -> ApplyResult:
+    """Snapshot, then the apply transaction."""
     from release.staged import staged_content_sha256
 
     async with conn.transaction():
@@ -454,8 +446,6 @@ async def apply(conn, release: str, *, remap: UserDataRemap | None = None,
         if unexplained:
             raise ApplyRefused(f"REFUSING: {len(unexplained)} retirements are unexplained "
                                f"(D4), first {unexplained[0]}")
-        if fail_after_retire is not None:
-            await fail_after_retire(conn)
 
         # 5. Tombstones and redirects, replacing any older row for the same old anchor.
         await conn.execute(
@@ -513,9 +503,6 @@ async def switch(conn, qdrant, release: str, alias: str) -> tuple[str | None, st
     """Point `alias` at the publish's collection in one alias call; record the old one.
     Holds the publish lock throughout, and records the old target before the alias moves,
     so a retry after a lost response keeps it."""
-    from qdrant_client.models import (CreateAlias, CreateAliasOperation, DeleteAlias,
-                                      DeleteAliasOperation)
-
     from writers.qdrant import alias_target
 
     await conn.execute("SELECT pg_advisory_lock(hashtext($1))", PUBLISH_LOCK_KEY)
@@ -531,11 +518,7 @@ async def switch(conn, qdrant, release: str, alias: str) -> tuple[str | None, st
                 """UPDATE corpus_publishes
                    SET previous_qdrant_collection = coalesce(previous_qdrant_collection, $2)
                    WHERE id = $1""", release, old)
-            operations = ([DeleteAliasOperation(delete_alias=DeleteAlias(alias_name=alias))]
-                          if old is not None else [])
-            operations.append(CreateAliasOperation(create_alias=CreateAlias(
-                collection_name=new, alias_name=alias)))
-            await qdrant.update_collection_aliases(change_aliases_operations=operations)
+            await _move_alias(qdrant, alias, old, new)
         await conn.execute("UPDATE corpus_publishes SET alias_switched_at = now() WHERE id = $1",
                            release)
     finally:
@@ -543,20 +526,24 @@ async def switch(conn, qdrant, release: str, alias: str) -> tuple[str | None, st
     return old, new
 
 
-async def point_alias(qdrant, alias: str, collection: str) -> None:
+async def _move_alias(qdrant, alias: str, current: str | None, collection: str) -> None:
+    """Move `alias` from `current` (None when it does not exist) in one alias call."""
     from qdrant_client.models import (CreateAlias, CreateAliasOperation, DeleteAlias,
                                       DeleteAliasOperation)
 
-    from writers.qdrant import alias_target
-
-    current = await alias_target(qdrant, alias)
-    if current == collection:
-        return
     operations = ([DeleteAliasOperation(delete_alias=DeleteAlias(alias_name=alias))]
                   if current is not None else [])
     operations.append(CreateAliasOperation(create_alias=CreateAlias(
         collection_name=collection, alias_name=alias)))
     await qdrant.update_collection_aliases(change_aliases_operations=operations)
+
+
+async def point_alias(qdrant, alias: str, collection: str) -> None:
+    from writers.qdrant import alias_target
+
+    current = await alias_target(qdrant, alias)
+    if current != collection:
+        await _move_alias(qdrant, alias, current, collection)
 
 
 # --------------------------------------------------------------------------- rollback
@@ -802,12 +789,60 @@ def _flipped(directory: str) -> list[str]:
         return json.load(f)
 
 
+async def _hide_points(qdrant, collection: str, passages: list[str], directory: str) -> None:
+    """The Qdrant step of a retire-only publish: mark the passages' points not searchable.
+    Only points that were searchable are flipped and recorded, so rollback never makes a
+    point searchable that was not before. Repeatable: the record is written whole before
+    any point changes, and a rerun flips what it names instead of reading the points
+    again, when some may be flipped already."""
+    path = os.path.join(directory, FLIPPED_POINTS)
+    if not os.path.exists(path):
+        ids = []
+        for start in range(0, len(passages), 256):
+            points = await qdrant.retrieve(collection, ids=passages[start:start + 256],
+                                           with_payload=["searchable"])
+            ids += [str(p.id) for p in points if (p.payload or {}).get("searchable") is not False]
+        with open(f"{path}.tmp", "w", encoding="utf-8") as f:
+            json.dump(ids, f)
+        os.replace(f"{path}.tmp", path)
+    await set_searchable(qdrant, collection, _flipped(directory), False)
+
+
+async def _finish_retire_only(conn, qdrant, row, *, alias: str, root: str) -> dict:
+    """Repeat the Qdrant step of a retire-only publish whose database step committed (the
+    step may have failed the first time), unless live has moved on from it."""
+    from writers.qdrant import alias_target
+
+    release, target = row["id"], row["qdrant_collection"]
+    # A later staged publish has its own Qdrant collection, and may have brought the
+    # documents back. A later retire-only one touches other documents of this collection.
+    moved_on = await conn.fetchval(
+        """SELECT id FROM corpus_publishes WHERE id <> $1 AND staged_at IS NOT NULL
+           AND (applied_at > $2 OR rolled_back_at > $2) LIMIT 1""", release, row["applied_at"])
+    if moved_on is not None:
+        raise ApplyRefused(f"REFUSING: publish '{moved_on}' changed live after '{release}' "
+                           "was applied; nothing to finish")
+    if await alias_target(qdrant, alias) != target:
+        raise ApplyRefused(f"REFUSING: the alias '{alias}' no longer points at '{target}', "
+                           f"where '{release}' left its points; nothing to finish")
+    # The snapshot folder also holds the record of flipped points: without it, points an
+    # earlier attempt flipped could not be told from ones never searchable.
+    directory = snapshot_dir(release, root)
+    expected = row["snapshot_sha256"]
+    rows = read_snapshot(directory, json.loads(expected) if isinstance(expected, str)
+                         else expected)
+    await _hide_points(qdrant, target, [c["id"] for c in rows["chunks"]], directory)
+    return {"documents": len(rows["documents"]), "passages": len(rows["chunks"]),
+            "collection": target}
+
+
 async def retire_only(conn, qdrant, release: str, collection: str, *, alias: str,
                       registry: reg.WorkRegistry | None = None,
                       root: str = SNAPSHOT_ROOT) -> dict:
     """Retire the live documents an open `document` removal entry names in `collection`,
     with their passages, and nothing else (the On the Incarnation procedure, D7). No
-    staging and no new Qdrant collection: the points stay, marked not searchable."""
+    staging and no new Qdrant collection: the points stay, marked not searchable. Run again
+    after its Qdrant step failed, it finishes that step."""
     from datetime import datetime, timezone
 
     from writers.qdrant import alias_target
@@ -825,6 +860,15 @@ async def retire_only(conn, qdrant, release: str, collection: str, *, alias: str
            WHERE collection = ANY($1::text[]) AND retired_at IS NULL AND id = ANY($2::uuid[])""",
         collection_keys.live_keys([published]), list(entries))
     if not live:
+        # Its documents are retired already when an earlier run of this release committed.
+        async with conn.transaction():
+            await lock_publishes(conn)
+            row = await conn.fetchrow(
+                """SELECT * FROM corpus_publishes WHERE id = $1 AND staged_at IS NULL
+                   AND applied_at IS NOT NULL AND rolled_back_at IS NULL""", release)
+            if row is not None and [collection_keys.canonical(c) for c in row["collections"]] \
+                    == [published]:
+                return await _finish_retire_only(conn, qdrant, row, alias=alias, root=root)
         raise ApplyRefused(f"REFUSING: no live document of '{collection}' has an open "
                            "document removal entry")
     target = await alias_target(qdrant, alias)
@@ -890,15 +934,5 @@ async def retire_only(conn, qdrant, release: str, collection: str, *, alias: str
         await _refresh(conn, documents)
         await conn.execute("UPDATE corpus_publishes SET applied_at = now() WHERE id = $1", release)
 
-    # Only points that were searchable are flipped and recorded, so rollback never makes
-    # a point searchable that was not before.
-    ids = []
-    for start in range(0, len(passages), 256):
-        points = await qdrant.retrieve(target, ids=[p["id"] for p in passages[start:start + 256]],
-                                       with_payload=["searchable"])
-        ids += [str(p.id) for p in points if (p.payload or {}).get("searchable") is not False]
-    directory = snapshot_dir(release, root)
-    with open(os.path.join(directory, FLIPPED_POINTS), "w", encoding="utf-8") as f:
-        json.dump(ids, f)
-    await set_searchable(qdrant, target, ids, False)
+    await _hide_points(qdrant, target, [p["id"] for p in passages], snapshot_dir(release, root))
     return {"documents": len(documents), "passages": len(passages), "collection": target}

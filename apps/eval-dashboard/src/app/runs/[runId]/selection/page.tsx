@@ -3,12 +3,13 @@ import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Explain } from "@/components/Explain";
 import { Grade } from "@/components/Grade";
-import { Indicators } from "@/components/Indicators";
+import { Indicators, RehearsalNotice } from "@/components/Indicators";
 import { ContextCheck, ScoreChecks, Stability } from "@/components/SelectionChecks";
+import { Rulebook } from "@/components/Rulebook";
 import { RunNav } from "@/components/RunNav";
 import { WeightsPanel } from "@/components/WeightsPanel";
 import { MeasureName } from "@/components/MeasureName";
-import { num } from "@/lib/format";
+import { COMPONENT_KEYS, num, plural } from "@/lib/format";
 import { GRADE_HELP, TAB_LABEL, VIEW_INTRO } from "@/lib/plain";
 import { FEW, GRADE_ROWS, VERDICT_TEXT, range, signed, swings, verdict } from "@/lib/selection";
 import type { PairedDifference, SelectionReport, SelectionRule, SelectionView, SelectionWeights } from "@/lib/types";
@@ -26,13 +27,10 @@ const RULE_ACT: Record<string, string> = {
   quota: "passages it stopped",
 };
 const PROMPT_NAME: Record<string, string> = { production: "Today's prompt", "holistic-v2": "The new prompt" };
-const PARTS = ["R", "Y", "P", "C", "H"];
 const AVERAGES = [
-  "Q", ...PARTS, "base", "ndcg3", "exceptional", "strong", "supporting", "weak", "exceptional_retention", "first_exceptional",
+  "Q", ...COMPONENT_KEYS, "base", "ndcg3", "exceptional", "strong", "supporting", "weak", "exceptional_retention", "first_exceptional",
   "avoidable_misses", "regret", "repeats", "cautions",
 ];
-
-const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
 
 function Diff({ d }: { d: PairedDifference }) {
   return (
@@ -55,7 +53,7 @@ function Comparisons({ r }: { r: SelectionReport }) {
               <th className="n">Change in overall score</th>
               <th>How sure</th>
               <th className="n">Better / same / worse</th>
-              {PARTS.map((p) => (
+              {COMPONENT_KEYS.map((p) => (
                 <th key={p} className="n">
                   {r.measures[p].label}
                 </th>
@@ -89,7 +87,7 @@ function Comparisons({ r }: { r: SelectionReport }) {
                   <td className="n">
                     {q.wins} / {q.ties} / {q.losses}
                   </td>
-                  {PARTS.map((p) => (
+                  {COMPONENT_KEYS.map((p) => (
                     <Diff key={p} d={c.measures[p]} />
                   ))}
                   <Diff d={c.measures.exceptional} />
@@ -424,14 +422,15 @@ export default async function SelectionPage({
   const intro = VIEW_INTRO.Selection;
   const has = (id: string) => r.arms.some((a) => a.arm_id === id);
   const label = (id: string) => r.arms.find((a) => a.arm_id === id)?.label ?? id;
-  const rival = has("E-holistic-relaxed") ? "E-holistic-relaxed" : "C4-relaxed";
-  const top = has("B-production") && has(rival) ? swings(r, "B-production", rival) : [];
+  const uncut = r.length === "natural";
+  const today = r.baseline ?? "B-production";
+  const rival = !has("B-production") ? (r.comparisons[0]?.second ?? today) : uncut && has("G-holistic-quota-only") ? "G-holistic-quota-only" : has("E-holistic-relaxed") ? "E-holistic-relaxed" : "C4-relaxed";
+  const top = has(today) && has(rival) ? swings(r, today, rival) : [];
   const missed = r.questions
     .filter((q) => (q.avoidable ?? 0) > 0)
     .sort((a, b) => b.avoidable! - a.avoidable!)
     .slice(0, 5);
   const to = (id: string, q = "") => `/runs/${run}/selection/${encodeURIComponent(id)}${q}`;
-  const madeUp = v.run.corpus_publication === "rehearsal";
   return (
     <>
       <p className="small">
@@ -455,11 +454,32 @@ export default async function SelectionPage({
         <p>{GRADE_HELP}</p>
       </Explain>
       <Indicators ind={v.indicators} />
-      {madeUp && c.graded > 0 && (
-        <p className="empty">Rehearsal: these passages and grades are invented, so the numbers mean nothing.</p>
-      )}
-      <RunNav runId={v.run.run_id} active="Selection" query="" selection />
+      {c.graded > 0 && <RehearsalNotice run={v.run} />}
+      <RunNav runId={v.run.run_id} active="Selection" query="" selection models={v.models} thresholds={v.indicators.threshold_study} />
 
+      <h2>Which rules each setup keeps</h2>
+      <Rulebook arms={r.arms.map((a) => ({ ...a, source_cap: !a.dropped.includes("source_cap"), guarantee: !a.dropped.includes("guarantee"), quota: !a.dropped.includes("quota") }))} />
+      <p className="small" data-testid="length-note">
+        {uncut ? (
+          <>
+            <strong>Uncut lists.</strong> Every list is as long as its setup&apos;s own rules leave it: what a reader would get. Lengths may
+            differ between setups.
+          </>
+        ) : (
+          <>
+            <strong>Lists at equal length.</strong> Every list is cut to production&apos;s number of cards for the question. A reader would not
+            get exactly these lists.
+          </>
+        )}
+      </p>
+
+      {v.final_study && (
+        <p>
+          <Link href={`/runs/${run}/selection/final-study`} data-testid="final-study-link">
+            Final study: are the site&apos;s own two rules, and the new prompt, worth having?
+          </Link>
+        </p>
+      )}
       {v.follow_up && (
         <p>
           <Link href={`/runs/${run}/selection/follow-up`} data-testid="follow-up-link">
@@ -490,7 +510,7 @@ export default async function SelectionPage({
             The overall score is one opinion about what matters. Move the weights to see which results depend on it. Everything else on this
             page keeps the official score.
           </p>
-          <WeightsPanel runId={v.run.run_id} data={w} arms={r.arms} start={typeof start === "string" ? start : null} />
+          <WeightsPanel runId={v.run.run_id} data={w} arms={r.arms} start={typeof start === "string" ? start : null} baseline={today} />
 
           <h2>Setups in full</h2>
           <Averages r={r} />
@@ -519,13 +539,21 @@ export default async function SelectionPage({
           </p>
           <Losses r={r} />
 
-          <h2>What production&apos;s three rules do</h2>
-          <Rules r={r} />
+          {Object.keys(r.rules).length > 0 && (
+            <>
+              <h2>What production&apos;s three rules do</h2>
+              <Rules r={r} />
+            </>
+          )}
         </>
       )}
 
-      <h2>Does the new prompt make the rules unnecessary?</h2>
-      <Interaction r={r} />
+      {!uncut && (
+        <>
+          <h2>Does the new prompt make the rules unnecessary?</h2>
+          <Interaction r={r} />
+        </>
+      )}
 
       {r.preferences.length > 0 && (
         <>
@@ -536,7 +564,7 @@ export default async function SelectionPage({
           </p>
           <ul>
             {r.preferences.map((p) => (
-              <li key={p.second}>
+              <li key={`${p.first}>${p.second}`}>
                 {p.not_judged === c.open ? (
                   <>
                     &ldquo;{label(p.first)}&rdquo; or &ldquo;{label(p.second)}&rdquo;: not judged yet.
@@ -575,12 +603,12 @@ export default async function SelectionPage({
             {top.length > 0 && (
               <section className="panel">
                 <h3>
-                  Biggest score changes from &ldquo;{label("B-production")}&rdquo; to &ldquo;{label(rival)}&rdquo;
+                  Biggest score changes from &ldquo;{label(today)}&rdquo; to &ldquo;{label(rival)}&rdquo;
                 </h3>
                 <ul>
                   {top.map((q) => (
                     <li key={q.case_id}>
-                      <Link href={to(q.case_id, `?setup=${rival}&against=B-production`)}>{q.question}</Link> ({signed(q.by)}
+                      <Link href={to(q.case_id, `?setup=${rival}&against=${today}`)}>{q.question}</Link> ({signed(q.by)}
                       {!q.whole && ", passages only"})
                     </li>
                   ))}
@@ -658,8 +686,9 @@ export default async function SelectionPage({
             show up here as missed.
           </li>
           <li>
-            Every setup is cut to production&apos;s number of cards for each question, so that a longer list cannot win by
-            length. Without that cut some setups would show more.
+            {uncut
+              ? "Lists may differ in length. A longer list can earn more for useful passages and lose on precision, so read the number of cards beside the score."
+              : "Every setup is cut to production's number of cards for each question, so that a longer list cannot win by length. Without that cut some setups would show more."}
           </li>
           <li>One AI judge made all the grades. It can be consistently wrong in ways these ranges do not show.</li>
           <li>

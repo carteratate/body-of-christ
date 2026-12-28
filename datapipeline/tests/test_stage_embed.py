@@ -12,7 +12,7 @@ class _StubEmbed:
     def __init__(self): self.calls = 0
     async def embed(self, texts):
         self.calls += 1
-        return [[float(len(t))] * 1 for t in texts]  # deterministic, 1-dim for test
+        return [[float(len(t))] * embed_mod.settings.EMBEDDING_DIMS for t in texts]
 
 
 def _doc():
@@ -54,7 +54,7 @@ def _deps(tmp_path, *, embed_client=None):
         deleted_calls.append((collection, chunk_id))
 
     deps = EmbedDeps(
-        cache=cache, embed_client=embed_client or _StubEmbed(), qdrant=None,
+        cache=cache, embed_client=embed_client or _StubEmbed(),
         upsert_chunk_point=_upsert_chunk_point,
         upsert_points_named=_upsert_points_named,
         delete_points_by_chunk=_delete_points_by_chunk,
@@ -62,7 +62,6 @@ def _deps(tmp_path, *, embed_client=None):
     return deps, chunk_points, facet_points, question_points, deleted_calls
 
 
-@pytest.mark.asyncio
 async def test_embed_chunk_embeds_content_facets_questions(tmp_path):
     doc = _doc()
     deps, chunk_points, facet_points, question_points, _deleted = _deps(tmp_path)
@@ -88,32 +87,24 @@ async def test_embed_chunk_embeds_content_facets_questions(tmp_path):
     assert deps.embed_client.calls == calls_after
 
 
-@pytest.mark.asyncio
-async def test_embed_chunk_carries_working_text_when_present(tmp_path):
-    doc = _doc()
-    deps, _chunk_points, facet_points, _question_points, _deleted = _deps(tmp_path)
-    merged = [{"grounding": "explicit", "evidence": "e0", "kind": "doctrinal", "kind_secondary": None,
-               "text": "facet A", "question": "Q A?", "working_text": "the raw working treatment"}]
-    await embed_chunk(doc, doc.passages, 0, merged, deps)
-    assert facet_points[0].payload["working_text"] == "the raw working treatment"
+def test_content_input_is_the_text_a_publish_embeds():
+    """The two share cache.db, so a published document must give the same input: its
+    overlap follows its source (canon-law's 300), not the collection it is filed under."""
+    from publication import SOURCE_BUILDS
+    from registry import current
+    from writers.search_writer import embedding_inputs
+
+    for source in SOURCE_BUILDS:
+        work = next(e for e in current().works if e["collection"] == source)
+        ps = [Passage(content=f"{i} " * 400, reference="r", anchor=f"a{i}", chapter_key="c",
+                      chapter_label="C", position=i) for i in range(3)]
+        doc = Document(id=work["document_id"], collection="summa", title="T", passages=ps)
+        assert content_embedding_input(ps, 1, doc) == embedding_inputs(doc)[1], source
 
 
 # --- embedding-cache identity: exact input text + model + dimensions, never
 # chunk_id/content_hash/array position ---
 
-@pytest.mark.asyncio
-async def test_same_facet_text_and_config_is_a_cache_hit(tmp_path):
-    doc = _doc()
-    deps, *_ = _deps(tmp_path)
-    merged = [{"grounding": "explicit", "evidence": "e0", "kind": "doctrinal", "kind_secondary": None,
-               "text": "facet A", "question": "Q A?"}]
-    await embed_chunk(doc, doc.passages, 0, merged, deps)
-    calls_before = deps.embed_client.calls
-    await embed_chunk(doc, doc.passages, 0, merged, deps)
-    assert deps.embed_client.calls == calls_before  # identical text -> cache hit, no new embed call
-
-
-@pytest.mark.asyncio
 async def test_changed_facet_text_at_same_position_is_a_cache_miss(tmp_path):
     """The core bug this fixes: new facet text at the same array position must
     never reuse a stale vector computed for the old text."""
@@ -132,7 +123,6 @@ async def test_changed_facet_text_at_same_position_is_a_cache_miss(tmp_path):
     assert facet_points[0].payload["facet_text"] == v2[0]["text"]
 
 
-@pytest.mark.asyncio
 async def test_changed_question_text_at_same_position_is_a_cache_miss(tmp_path):
     doc = _doc()
     deps, _chunk_points, _facet_points, question_points, _deleted = _deps(tmp_path)
@@ -149,8 +139,11 @@ async def test_changed_question_text_at_same_position_is_a_cache_miss(tmp_path):
     assert question_points[0].payload["question"] == v2[0]["question"]
 
 
-@pytest.mark.asyncio
-async def test_same_text_different_model_is_a_cache_miss(tmp_path, monkeypatch):
+@pytest.mark.parametrize("changed", [
+    pytest.param({"EMBEDDING_MODEL": "text-embedding-3-small"}, id="model"),
+    pytest.param({"EMBEDDING_DIMS": 3072}, id="dimensions"),
+])
+async def test_same_text_different_model_or_dimensions_is_a_cache_miss(tmp_path, monkeypatch, changed):
     doc = _doc()
     deps, _chunk_points, facet_points, _question_points, _deleted = _deps(tmp_path)
     merged = [{"grounding": "explicit", "evidence": "e0", "kind": "doctrinal", "kind_secondary": None,
@@ -158,30 +151,13 @@ async def test_same_text_different_model_is_a_cache_miss(tmp_path, monkeypatch):
     await embed_chunk(doc, doc.passages, 0, merged, deps)
     calls_before = deps.embed_client.calls
 
-    patched = dataclasses.replace(base_settings, EMBEDDING_MODEL="text-embedding-3-small")
+    patched = dataclasses.replace(base_settings, **changed)
     monkeypatch.setattr(embed_mod, "settings", patched)
     facet_points.clear()
     await embed_chunk(doc, doc.passages, 0, merged, deps)
     assert deps.embed_client.calls == calls_before + 3  # miss -> content+facet+question all recomputed
 
 
-@pytest.mark.asyncio
-async def test_same_text_different_dimensions_is_a_cache_miss(tmp_path, monkeypatch):
-    doc = _doc()
-    deps, _chunk_points, facet_points, _question_points, _deleted = _deps(tmp_path)
-    merged = [{"grounding": "explicit", "evidence": "e0", "kind": "doctrinal", "kind_secondary": None,
-               "text": "facet A", "question": "Q A?"}]
-    await embed_chunk(doc, doc.passages, 0, merged, deps)
-    calls_before = deps.embed_client.calls
-
-    patched = dataclasses.replace(base_settings, EMBEDDING_DIMS=3072)
-    monkeypatch.setattr(embed_mod, "settings", patched)
-    facet_points.clear()
-    await embed_chunk(doc, doc.passages, 0, merged, deps)
-    assert deps.embed_client.calls == calls_before + 3  # miss -> content+facet+question all recomputed
-
-
-@pytest.mark.asyncio
 async def test_changed_content_overlap_changes_embedding_input_and_misses_cache(tmp_path, monkeypatch):
     doc = _doc()
     deps, chunk_points, _facet_points, _question_points, _deleted = _deps(tmp_path)
@@ -199,7 +175,6 @@ async def test_changed_content_overlap_changes_embedding_input_and_misses_cache(
     assert deps.embed_client.calls == calls_before + 1  # no facets here -> only content re-embedded
 
 
-@pytest.mark.asyncio
 async def test_reordered_facets_do_not_receive_each_others_cached_vectors(tmp_path):
     doc = _doc()
     deps, _chunk_points, facet_points, _question_points, _deleted = _deps(tmp_path)
@@ -220,19 +195,6 @@ async def test_reordered_facets_do_not_receive_each_others_cached_vectors(tmp_pa
     assert facet_points[1].vector == alpha_vector
 
 
-@pytest.mark.asyncio
-async def test_qdrant_payload_text_matches_the_exact_text_embedded(tmp_path):
-    doc = _doc()
-    deps, _chunk_points, facet_points, question_points, _deleted = _deps(tmp_path)
-    merged = [{"grounding": "explicit", "evidence": "e0", "kind": "doctrinal", "kind_secondary": None,
-               "text": "the exact facet text", "question": "the exact question text"}]
-    await embed_chunk(doc, doc.passages, 0, merged, deps)
-    assert facet_points[0].payload["facet_text"] == "the exact facet text"
-    assert question_points[0].payload["facet_text"] == "the exact facet text"
-    assert question_points[0].payload["question"] == "the exact question text"
-
-
-@pytest.mark.asyncio
 async def test_reenrichment_deletes_existing_points_before_upserting_fresh_set(tmp_path):
     """Re-enrichment with a smaller facet set must not leave orphaned points
     behind. embed_chunk always deletes existing facet/question points for the

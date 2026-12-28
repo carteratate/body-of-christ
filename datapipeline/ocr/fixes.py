@@ -16,6 +16,7 @@ passed is kept in the repository and not only in the gitignored work directory.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from ocr.gate import evaluate
@@ -182,3 +183,18 @@ def freeze(workdir: WorkDir, texts_dir: Path = TEXTS_DIR) -> Path:
 
 def read_text(work: str, texts_dir: Path = TEXTS_DIR) -> dict:
     return json.loads((texts_dir / f"{work}.json").read_text(encoding="utf-8"))
+
+
+_PART = re.compile(r"^(.+?)(?:-\d{2})?$")
+
+
+def joined_texts(frozen: dict) -> dict[str, tuple[str, list[str]]]:
+    """Each OCR unit's whole text and pages, its passages (`<unit>-NN`) joined back: a passage
+    that `continues` was cut from its paragraph only for correction and the check."""
+    out: dict[str, tuple[str, list[str]]] = {}
+    for unit in frozen["passages"]:
+        name = _PART.match(unit["id"]).group(1)
+        text, pages = out.get(name, ("", []))
+        sep = "" if not text else " " if unit.get("continues") else "\n\n"
+        out[name] = (text + sep + unit["text"], pages + [p for p in unit["pages"] if p])
+    return out

@@ -47,14 +47,12 @@ from pathlib import Path
 from typing import Any
 from unittest import mock
 
-from theoeval.artifacts import RunDir
-from theoeval.export import export_run
+from theoeval.artifacts import RunDir, git_sha
 from theoeval.fixture import Fixture, load_fixture
 from theoeval.hashing import passage_subject_hash, set_hash
 from theoeval.ports import FakePassage, PortScript, fake_ports
 from theoeval.records import ArmConfig, Attempt, Judgment, Manifest, ProviderSpan, StageEvent
-from theoeval.scoring import PROFILES
-from theoeval.scoring_run import score_run
+from theoeval.scoring_run import displayed
 from theoeval.trace_adapter import stage_events
 
 CONTROL = "control"
@@ -301,8 +299,6 @@ def _attempt(run: ArmRun, run_id: str, fx: Fixture, quota: int, started: datetim
     if r is None:
         return Attempt(**common, completion="failed", finished_at=started, reason=run.error,
                        quality_eligible=False, latency_eligible=False)
-    shown = sorted((e for e in events if e.stage == "display" and e.decision == "kept"),
-                   key=lambda e: e.output_rank or 0)
     degraded = bool(r.degradations)
     return Attempt(
         **common, completion="degraded" if degraded else "completed",
@@ -313,17 +309,13 @@ def _attempt(run: ArmRun, run_id: str, fx: Fixture, quota: int, started: datetim
         # The fake clock measures calls, not time (module docstring).
         latency_eligible=False, cost_eligible=r.cost_eligible,
         displayed_set_hash=set_hash(fx.case.case_id,
-                                    [passage_subject_hash(fx.passages[e.passage_id]) for e in shown]),
+                                    [passage_subject_hash(fx.passages[p]) for p in displayed(events, attempt_id)]),
     )
-
-
-def default_run_id(fixture: str, now: datetime) -> str:
-    return f"fastlane-{fixture}-{now.strftime('%Y%m%dT%H%M%S%fZ')}"
 
 
 def run_fastlane(fixture: str = "prayer", home: Path | None = None, run_id: str | None = None) -> RunDir:
     """Run, check and write the acceptance run; AcceptanceError before writing if it fails."""
-    from theoeval.sample import _git_sha
+    from theoeval.sample import as_running, score_and_export
 
     fx = load_fixture(fixture)
     quota = search_quota(fx)
@@ -333,9 +325,9 @@ def run_fastlane(fixture: str = "prayer", home: Path | None = None, run_id: str 
         raise AcceptanceError("; ".join(problems))
 
     now = datetime.now(UTC)
-    run_id = run_id or default_run_id(fixture, now)
+    run_id = run_id or f"fastlane-{fixture}-{now.strftime('%Y%m%dT%H%M%S%fZ')}"
     manifest = Manifest.model_validate({
-        **fx.manifest.model_dump(), "run_id": run_id, "created_at": now, "git_sha": _git_sha(),
+        **fx.manifest.model_dump(), "run_id": run_id, "created_at": now, "git_sha": git_sha(),
         "suite": f"fastlane-{fixture}", "arms": [a.model_dump() for a in arms()],
         "metric_version": "scoring-v1", "judge_version": "synthetic",
         "seeds": {"listwise_shuffle": LISTWISE_SEED},
@@ -354,9 +346,7 @@ def run_fastlane(fixture: str = "prayer", home: Path | None = None, run_id: str 
         if unknown:
             raise AcceptanceError(f"{r.arm.arm_id} traced passages the fixture lacks: {sorted(unknown)}")
         attempt = _attempt(r, run_id, fx, quota, now, events)
-        rd.append(attempt.model_copy(update={
-            "completion": "running", "finished_at": None, "outcome": None,
-            "collection_outcomes": {}, "displayed_set_hash": None}))
+        rd.append(as_running(attempt))
         for e in events:
             rd.append(e)
         for s in _spans(r, attempt_id, clock):
@@ -370,9 +360,5 @@ def run_fastlane(fixture: str = "prayer", home: Path | None = None, run_id: str 
         rd.append(j)
     for a in attempts:
         rd.append(a)
-    for profile in PROFILES.values():
-        rd.write_derived(f"scores-{profile.name}",
-                         score_run(manifest, attempts, all_events, judgments, profile, fx.passages,
-                                   {fx.case.case_id: fx.case}))
-    export_run(rd)
+    score_and_export(rd, manifest, attempts, all_events, judgments, fx.passages, {fx.case.case_id: fx.case})
     return rd
