@@ -46,7 +46,7 @@ class Book:
 
 
 BOOKS = (
-    Book("METRICAL HYMNS.", "metrical-hymns", "Select Metrical Hymns", "Hymn", 35, 271, 1643,
+    Book("METRICAL HYMNS.", "metrical-hymns", "Select Metrical Hymns", "Hymn", 35, 271, 1642,
          (("hymns-1-34", "Hymns 1 to 34", 34), ("hymn-35", "Hymn 35", 35))),
     Book("METRICAL HOMILIES.", "metrical-homilies", "Select Metrical Homilies", "Homily", 9, 115, 987),
 )
@@ -65,18 +65,23 @@ class Section:
     heads: list[str]                                    # its title and subtitle
     paragraphs: list[str] = field(default_factory=list)
     pages: list[int] = field(default_factory=list)      # the page each opens on
+    end: int = 0
 
 
 def sections(data: dict) -> dict[str, list[Section]]:
     """Each book's pieces by its slug; raises unless every one is there, in order, with its
     strophes and lines."""
+    pages_of = {p["id"]: p["pages"] for p in data["passages"]}
+    verse_pages: set[int] = set()
     out: dict[str, list[Section]] = {}
     left = list(BOOKS)
+    opens: list[int] = []
     pieces: list[Section] = []
     for para in read_paragraphs(data):
         text, page = para.text.strip(), int(para.page)
         if slip := _SLIP.search(text.replace(_LOST, "")):
             raise ValueError(f"{WORK}: a slip on p. {page}: {text[max(0, slip.start() - 20):slip.end() + 20]!r}")
+        verse_pages.update(int(p) for p in pages_of[para.source])
         if left and text == left[0].opens:
             pieces = out[left.pop(0).slug] = []
         elif not out:
@@ -84,6 +89,7 @@ def sections(data: dict) -> dict[str, list[Section]]:
         elif (m := _PIECE.match(text)) and "\n" not in text:
             if from_roman(m[1]) != len(pieces) + 1:
                 raise ValueError(f"{WORK}: piece {m[1]} where {len(pieces) + 1} is due")
+            opens.append(page)
             pieces.append(Section(len(pieces) + 1, m[2], [f"{m[2]}."], [f"{m[2]}."], [page]))
         else:
             piece = pieces[-1]
@@ -93,6 +99,9 @@ def sections(data: dict) -> dict[str, list[Section]]:
                 piece.heads.append(text)
             piece.paragraphs.append(text)
             piece.pages.append(page)
+    # Its last page of verse: the last before the next piece opens, on a page of its own.
+    for piece, after in zip((s for found in out.values() for s in found), opens[1:] + [10**4]):
+        piece.end = max(p for p in verse_pages if p < after)
     for book in BOOKS:
         found = out.get(book.slug, [])
         strophes = [p for s in found for p in s.paragraphs if p not in s.heads]
@@ -110,6 +119,7 @@ def build_document(book: Book, found: list[Section], scan: str) -> Document:
         name = f"{book.unit} {section.number}"
         chapter_key = make_anchor(book.slug, f"{book.unit.lower()}-{section.number}")
         cut = _pieces(section.paragraphs, section.heads)
+        pages = section.pages + [section.end]
         for n, (anchor, (first, body)) in enumerate(zip(piece_anchors(chapter_key, cut), cut), 1):
             after = cut[n][0] if n < len(cut) else len(section.paragraphs)
             passages.append(label_passage(Passage(
@@ -117,7 +127,7 @@ def build_document(book: Book, found: list[Section], scan: str) -> Document:
                 anchor=anchor, chapter_key=chapter_key, chapter_label=f"{name}, {section.title}",
                 position=len(passages), unit_label=None,
                 work_key=next((key for key, _, to in book.works if section.number <= to), None),
-                metadata={"pages": [str(x) for x in sorted(set(section.pages[first:after]))]}), scan))
+                metadata={"pages": [str(x) for x in range(pages[first], pages[after] + 1)]}), scan))
     return Document(
         id=resolve_document_id(SOURCE, source_key, (SOURCE, SCAN, book.slug)),
         collection=SOURCE, title=book.title, author=AUTHOR, year=None,

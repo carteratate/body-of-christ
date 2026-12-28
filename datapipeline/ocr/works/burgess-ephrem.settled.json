@@ -95,7 +95,7 @@
   "typed": "",
   "ocr": "Paradise was",
   "before": "On the Funeral of",
-  "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
+  "why": "the scan's OCR takes in part of a note or of a remark on the metre; neither is part of the text"
  },
  {
   "passage": "0012",
@@ -123,7 +123,7 @@
   "typed": "",
   "ocr": "the hymns",
   "before": "On the Death of",
-  "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
+  "why": "the scan's OCR takes in part of a note or of a remark on the metre; neither is part of the text"
  },
  {
   "passage": "0014",
@@ -144,7 +144,7 @@
   "typed": "",
   "ocr": "five verses the last being antiphonal c As Thy command hath decreed The reiteration of this verse in the last strophe is",
   "before": "On the Death of",
-  "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
+  "why": "the scan's OCR takes in part of a note or of a remark on the metre; neither is part of the text"
  },
  {
   "passage": "0015",
@@ -242,7 +242,7 @@
   "typed": "",
   "ocr": "arrangement The division of the printed copy has been followed in preference to any conjectural emendation Even if the",
   "before": "A Hymn of the",
-  "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
+  "why": "the scan's OCR takes in part of a note or of a remark on the metre; neither is part of the text"
  },
  {
   "passage": "0024",
@@ -281,23 +281,16 @@
  },
  {
   "passage": "0029",
-  "typed": "adapted to the human",
+  "typed": "adapted to man's",
   "ocr": "A",
   "before": "The revelations of God",
-  "why": "a title in black letter or small capitals, or its number, which the scan's OCR breaks up or drops, taking in the note above it"
+  "why": "the scan's OCR misreads, breaks or drops the words; both other scans read as the text"
  },
  {
   "passage": "0031",
   "typed": "II",
   "ocr": "This piece and",
   "before": "the children of men.",
-  "why": "a title in black letter or small capitals, or its number, which the scan's OCR breaks up or drops, taking in the note above it"
- },
- {
-  "passage": "0031",
-  "typed": "Subtilty",
-  "ocr": "following one are taken from twelve homilies De Paradiso Eden which are printed in the sixth volume",
-  "before": "of men. II. The",
   "why": "a title in black letter or small capitals, or its number, which the scan's OCR breaks up or drops, taking in the note above it"
  },
  {

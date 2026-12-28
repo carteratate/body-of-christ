@@ -469,9 +469,9 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                       "expansion."),),
     # 5.6a: his Select Metrical Hymns and Homilies (Burgess, 1853).
     "Authorship disputed: Brock calls the attribution of Hymns 1 to 22 and 26 to Ephrem "
-    "dubious; the others have no modern critical edition.": (caution(
+    "dubious; the others are not among those Beck re-edited.": (caution(
         "authorship", "Brock calls the attribution of Hymns 1 to 22 and 26 dubious; the "
-                      "others to 34 have no modern critical edition."),),
+                      "others to 34 are not among those Beck re-edited."),),
     **_fact_as_is("overview", None,
         "Hymn 35 is Hymn 49 on Faith.",
         "Homilies 1 and 2 are Hymns 11 and 12 on Paradise; 3, 4, 7, 8 and 9 are Hymns 23, 67, "

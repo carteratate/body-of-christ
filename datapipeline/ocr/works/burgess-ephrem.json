@@ -264,7 +264,7 @@
   ],
   "volume": 1
  },
- "check_note": "Each passage is about 350 words of Burgess's Select Metrical Hymns and Homilies of Ephraem Syrus (1853), pp. 1–177, collated from three scans of this printing. Each line of verse stands on its own line. Left out on purpose: running heads, page numbers, the references to the Roman edition under each title, the small letters that mark a note, Burgess's notes and remarks on the metre. The titles are printed in black letter; words he supplies are printed in italics. The row of asterisks on p. 137 is the print's, for a lost verse. Quotation marks stand as printed: a speech may run over several strophes, with no closing mark at the end of each.",
+ "check_note": "Each passage is about 350 words of Burgess's Select Metrical Hymns and Homilies of Ephraem Syrus (1853), pp. 1–177, collated from three scans of this printing. Each line of verse stands on its own line; one the print turns over for width is joined. Left out on purpose: running heads, page numbers, the references to the Roman edition under each title, the small letters that mark a note, Burgess's notes and remarks on the metre. The titles are printed in black letter; words he supplies are printed in italics, and the first words of some pieces in small capitals. The row of asterisks on p. 137 is the print's, for a lost verse. Quotation marks stand as printed: a speech may run over several strophes, with no closing mark at the end of each.",
  "model": "claude-sonnet-5-5",
  "ceiling_usd": 2.0,
  "sample": {
