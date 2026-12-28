@@ -5,6 +5,7 @@ from __future__ import annotations
 import dataclasses
 from collections.abc import Iterable, Mapping
 from pathlib import Path
+from unittest import mock
 
 from app.rag.steps.types import ChunkCandidate
 from theoeval.artifacts import ArtifactError
@@ -13,6 +14,7 @@ from theoeval.more_ways import EXPERIMENT, library
 from theoeval.rerank_ab.live import frozen_of
 from theoeval.rerankers import lists as exp012
 from theoeval.rerankers import study
+from theoeval.two_calls import confirm
 
 
 def run_of(name: str) -> str:
@@ -38,7 +40,8 @@ async def queue(name: str, wanted: Mapping[str, Iterable[str]], home: Path | Non
             todo[k] = (dataclasses.replace(s, frozen=dataclasses.replace(base, access=dict(sorted(look.access.items())))), left)
     n = sum(len(i) for _, i in todo.values())
     if todo:
-        run = await study.grading_run(run_of(name), todo)
+        with mock.patch.object(study, "SUITE", confirm.SUITE):  # fresh-30 alone there; the questions asked here may be others
+            run = await study.grading_run(run_of(name), todo)
         print(f"{study.plan_grading(run.path.name, home).run.path.name}: {n} grades, about {n * study.JUDGE_EACH / 1e6:.2f}M tokens")
     else:
         print("every passage has a grade")

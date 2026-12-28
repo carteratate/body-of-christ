@@ -2,7 +2,7 @@
 
 Written 27 Dec 2026 at Carter's request. **Nothing here is approved to run.** The final step was checked first and is fine: [`experiment-016.md`](experiment-016.md).
 
-**Ideas 1 and 2 below were tested on 27 Dec 2026 and neither is worth adding:** [`experiment-017.md`](experiment-017.md). Next is the last section, and it should also record at which step each great passage is lost, because Cohere turned away 17 of the 24 good passages idea 1 found.
+**Ideas 1 and 2 below were tested in Experiment 017** ([report](experiment-017.md)): idea 1 works when named passages skip Cohere; idea 2 did not help. The last section waits until what is found can reach readers (Carter, 27 Dec 2026).
 
 ## Getting better passages into the pool (steps 1 to 3)
 

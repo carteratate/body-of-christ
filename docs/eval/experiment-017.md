@@ -1,6 +1,8 @@
 # Experiment 017: two new ways to get better passages in front of the ranking
 
-**Answer, 27 Dec 2026: neither helps while Cohere's cut stays as it is.** Naming passages brought one more exceptional passage to the ranking across 30 questions; searching from three more angles brought two more. Either could easily be luck, so by the rule neither went on to the comparison of finished lists. The live site is unchanged.
+**Answer, 28 Dec 2026: add named passages, and let them skip Cohere.** GPT-6.1 Terra names passages, and the ones we hold go straight to GPT-6 Luna's rating. The judge preferred those lists 53 to 16 over 75 searches, and 13 to 2 on questions the prompt was not written from. Passage grades are level. See the second test at the end. Nothing is live yet.
+
+**First test, 27 Dec 2026: neither idea helps while Cohere's cut stays as it is.** Naming passages brought one more exceptional passage to the ranking across 30 questions; searching from three more angles brought two more. Either could easily be luck, so by the rule neither went on to the comparison of finished lists. The live site is unchanged.
 
 **What we learned:** naming does find good passages; the way we added them wastes most. Named passages got no special treatment after Cohere read them, by design, so this says nothing about letting them skip that cut. Terra named 24 strong or exceptional passages that today's search never read, but Cohere turned 17 of them away.
 
@@ -77,10 +79,54 @@ This looks only at good passages Cohere refused, so it says nothing about how of
 - These rules are about exceptional passages. The angles' +12 strong and exceptional was not a pass condition and was not tested for luck in advance.
 - One run of each prompt; another run would give somewhat different names and angles.
 
-Counted spending: $1.15 of $7, about 10 cents of it the worst case for one interrupted call. Judging took 0.85 million of 7 million Claude subscription tokens. `holdout-25` stays closed. Commands: `python -m theoeval.more_ways --help`.
+First test's counted spending: $1.15, about 10 cents of it the worst case for one interrupted call. Judging took 0.85 million Claude subscription tokens. `holdout-25` stays closed. Commands: `python -m theoeval.more_ways --help`.
 
 ## Second test: named passages skip Cohere (approved 27 Dec 2026)
 
 Carter's point: 24 good finds are worth using, so named passages should not have to win a place from Cohere. Terra names passages with a second prompt (`theoeval/more_ways/better.py`) that says what the library holds and allows up to 4 per collection and 20 in all. The passages we hold, at most 30 a search, join what GPT-6 Luna rates; nothing of today's is removed, and they get no special treatment after that.
 
 **Rule, committed before buying** (`rules.recommend`): recommend it if the judge prefers its lists with less than a 1 in 10 chance of luck, counting each question once, and the 95% range for the change in points is not wholly below zero. 75 searches: our 30 questions over nine collections, the same 30 over three or one, and 15 other questions over nine. The prompt was improved from mistakes on the 30, so the 15 are the fairer check and are also reported alone.
+
+### Result: recommended by the rule
+
+| Searches | With named passages | Now | Undecided |
+|---|---|---|---|
+| Nine collections, our 30 questions | 23 | 5 | 2 |
+| Nine collections, 15 other questions | 13 | 2 | 0 |
+| Three collections | 8 | 7 | 0 |
+| One collection | 9 | 2 | 4 |
+| **All** | **53** | **16** | **6** |
+
+- Counting each question once, luck gives a lean this large about 1 time in 270,000. On the 15 other questions alone, 1 in 135. On the three- and one-collection searches alone, 1 in 6: not proven there.
+- **The gain comes from the named passages.** Where the new list showed at least one, it won 38 to 4. Where it showed none, 15 to 12 with 6 undecided, which is what chance looks like.
+- The judge usually called its preference modest. About 11 of 16 passages are the same in both lists.
+
+Passage grades, average per nine-collection list (45 searches):
+
+| | Now | With named passages | Change, 95% range |
+|---|---|---|---|
+| Points of 75 | 67.1 | 67.4 | −0.4 to +1.0 |
+| Exceptional | 5.5 | 5.6 | −0.2 to +0.3 |
+| Strong | 7.5 | 7.7 | −0.2 to +0.7 |
+| Fair | 2.7 | 2.8 | −0.3 to +0.5 |
+| Weak or useless | 0.1 | 0.1 | −0.1 to +0.2 |
+| Shown | 15.7 | 16.1 | −0.2 to +1.0 |
+
+So single passages are about as good as before; the lists as wholes are preferred. The judge's reasons are mostly about a missing side of the question being covered.
+
+**What Terra added** (45 nine-collection searches): 410 places named, 376 held; 250 passages were new to Luna, about 5.6 a search; 62 were shown: 11 exceptional, 35 strong, 15 fair, 1 weak.
+
+- **Helped:** City of God XIX, 19, on why someone would withdraw from the world; Clement of Rome 44 on apostolic succession; Spe Salvi 47 on purgatory; Athanasius, *On the Incarnation* 9; Aquinas on Christ's two natures (III, q. 2, a. 2).
+- **Did not help:** on wealth and the poor, four good additions, two of them exceptional, but the judge preferred today's list because it answered "is wanting wealth wrong?" better. On the soul after death, two more Catechism passages repeated what was there. On private property, *Rerum Novarum* 6 and two others came in and two papal texts it liked better were gone.
+
+**Shown per collection, 45 nine-collection searches (now, new):** Bible 54, 58; Catechism 115, 121; Church Fathers 100, 102; Church law 15, 12; Councils 82, 93; Papal 99, 100; Roman Curia 36, 32; Summa 76, 80; Theologians 130, 127.
+
+**Did saying what the library holds help?** Somewhat. Fathers rose from 0.3 to 0.6 places a search, but theologians only from 0.13 to 0.18, and all eight theologians' places were works the prompt names. Bible and Catechism still lead.
+
+**Cost and time, nine collections:** 0.3 cents more on about 5.2 (6%). Naming takes 5.5 s, longest 8.5 s, alongside the existing search, which reaches the rating after about 6.4 s. By that estimate 11 of 45 searches would wait longer, 2.7 s at worst. With three collections or one, 26 of 30 would wait: typically about a second, at worst 4.4 s and 9.2 s. Not timed live.
+
+**Limits.** The prompt and skipping Cohere changed together, so this does not say how much each did. Today's lists were made the day before the new ones; the even score where nothing was added suggests that does not matter.
+
+**Before it could go live:** the site needs the lookup table in memory (about 160 MB on this machine, 9 s to load), a time limit so a slow answer is skipped, and a check of the saved wait on real searches.
+
+Whole experiment: $3.01 of $7 and 5.3 million of 7 million Claude subscription tokens. One judging run was briefly started with a wrong date on the extra-usage confirmation; it was stopped and resumed with the right one.

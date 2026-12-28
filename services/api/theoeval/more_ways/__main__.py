@@ -78,18 +78,22 @@ async def _straight(a, cap) -> int:
     return 1 if stopped else 0
 
 
-async def _straight_lists() -> int:
+async def _straight_lists(grades_only: bool) -> int:
     from theoeval.final_selection import judging
     from theoeval.live import production_providers
     from theoeval.more_ways import STRAIGHT, grading, lists
     from theoeval.rerankers import lists as exp012
+    from theoeval.two_calls.confirm import keys
 
     async with production_providers():
-        for g in lists.GROUPS:
+        for g in [] if grades_only else lists.GROUPS:
             await lists.build(STRAIGHT, g)
             n = judging.summary(lists.judge_plan(STRAIGHT, g)).get("preference", {"requests": 0})["requests"]
             print(f"{lists.run_of(STRAIGHT, g)}-judge: {n} comparisons, about {n * exp012.JUDGE_EACH / 1e6:.2f}M tokens")
-        return await grading.queue("straight-shown", lists.shown_wide(STRAIGHT))
+        wide = lists.shown_wide(STRAIGHT)
+        for g in lists.WIDE:  # one run holds one version of the library's record, and the two sets have different ones
+            await grading.queue(f"straight-shown-{g}", {k: wide[k] for k in keys(g)})
+        return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -114,7 +118,7 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("--paid", action="store_true")
     t.add_argument("--cap")
     t.add_argument("--authorized-by")
-    sub.add_parser("straight-lists")
+    sub.add_parser("straight-lists").add_argument("--grades-only", action="store_true")
     sub.add_parser("straight-read").add_argument("--json", type=Path, required=True)
     a = ap.parse_args(argv)
 
@@ -148,7 +152,7 @@ def main(argv: list[str] | None = None) -> int:
             _gentle()
             return asyncio.run(_straight(a, cap))
         if a.cmd == "straight-lists":
-            return asyncio.run(_straight_lists())
+            return asyncio.run(_straight_lists(a.grades_only))
         if a.cmd == "straight-read":
             from theoeval.more_ways import STRAIGHT, lists
 
