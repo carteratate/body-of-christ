@@ -143,3 +143,13 @@ def test_the_text_is_clear_of_the_transcriptions_slips():
                    "lf-ambrose-letters); drop this mark when the text is refrozen at pass")
 def test_the_text_passed_its_gate():
     assert read_text(al.WORK)["gate"] == "pass"
+
+
+@built
+def test_the_source_checks_read_the_letters():
+    from checks import content
+    doc, = al.build_documents()
+    assert all(p.reference.startswith(f"{doc.title}, ") for p in doc.passages)
+    # Its source is a scan's folder, no file of letters: the passages are read instead.
+    assert content.source_letter_lines(doc, doc.passages[0].chapter_key) is None
+    assert content.letter_senders("church-fathers", [doc]) == {}

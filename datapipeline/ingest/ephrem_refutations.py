@@ -77,8 +77,8 @@ WORKS = (
         Section(2, "AGAINST MARCION III.", "marcion-3", "Third Discourse Against Marcion"),
         Section(2, "AGAINST BARDAISAN.", "bardaisan", "Discourse Against Bardaisan", 96),
         Section(2, "AGAINST MANI.", "mani", "Discourse Against Mani"))),
-    Work("on-virginity", "On Virginity", "sermon", (
-        Section(2, "ON VIRGINITY.", "discourse", "Discourse on Virginity", 55),)),
+    Work("on-virginity", "Discourse on Virginity", "sermon", (
+        Section(2, "ON VIRGINITY.", "discourse", "Stanzas I–LV", 55),)),
 )
 _GAP = re.compile(r"\s*(?:\*\s*){5,}")
 _STANZA = re.compile(r"^([IVXLC]+)(?: and [IVXLC]+)?\. ")
@@ -194,7 +194,7 @@ def build_documents(texts: list[dict] | None = None) -> list[Document]:
             paras, pages = read[section.key]
             chapter_key = make_anchor(work.slug, section.key)
             cut = _pieces(paras, ())
-            base = f"{work.title}, {section.label}" if len(work.sections) > 1 else work.title
+            base = f"{work.title}, {section.label}"
             for n, (anchor, (first, body)) in enumerate(
                     zip(piece_anchors(chapter_key, cut), cut), 1):
                 after = cut[n][0] if n < len(cut) else len(paras)
