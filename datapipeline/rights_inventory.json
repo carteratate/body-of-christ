@@ -2108,7 +2108,25 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": "5.6a"
+ }, {
+  "work": "The History of the Franks",
+  "author": "Gregory of Tours",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/historyoffranks0002greg/",
+  "document_id": null,
+  "edition": "The History of the Franks by Gregory of Tours, translated with an introduction by O. M. Dalton, vol. II, Text (Oxford: Clarendon Press, 1927), pp. 2–478; Internet Archive scans historyoffranks0002greg, historyoffranks0002omda and historyoffranksb0002omda, collated",
+  "translator": "O. M. Dalton",
+  "first_published": 1927,
+  "source_url": "https://archive.org/details/historyoffranks0002greg",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by O. M. Dalton (1927)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": "5.6a"
  },
+
  {
   "work": "Preliminary Sketch of the Ascetic Life",
   "author": "Basil",

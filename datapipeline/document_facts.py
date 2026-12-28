@@ -441,6 +441,8 @@ FATHERS_DATES = {
         370, "c. 370 to 378", "Clarke (1925), p. 17; II (Spanish), Basil, pp. 233-234"),
     # 5.6a: Gregory the Great's Dialogues (1608, ed. Gardner, 1911).
     _CF + "dialoguesofsaint00greg-dialogues": (593, "593", "Gardner (1911), p. xix"),
+    # 5.6a: Gregory of Tours, the History of the Franks (Dalton, 1927).
+    _CF + "historyoffranks0002greg-history-of-the-franks": (594, "594", "the closing dates of Book 10, Chapter 31"),
     # 5.6a: the Rule of St. Benedict (Hunter Blair, 1906).
     _CF + "ruleofstbenedict00bene_1-the-rule": (535, "c. 535", "Hunter Blair (1906), p. vii"),
     # 5.6a: Possidius's Life of St. Augustine (Weiskotten, 1919).
@@ -558,6 +560,7 @@ FATHERS_GENRES = {
         ("the-morals", "rule"), ("the-longer-rules", "rule"), ("the-shorter-rules", "rule"))},
     _CF + "ruleofstbenedict00bene_1-the-rule": "rule",
     _CF + "dialoguesofsaint00greg-dialogues": "treatise",
+    _CF + "historyoffranks0002greg-history-of-the-franks": "other",
     _CF + "didascaliaaposto0000unse-didascalia-apostolorum": "manual",
     _CF + "moralsonbookofj01greg-morals-on-the-book-of-job": "commentary",   # 5.6a
     _CF + "commentaryluke01cyriuoft-commentary-on-luke": "commentary",   # 5.6a

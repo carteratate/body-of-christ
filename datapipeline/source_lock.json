@@ -13024,6 +13024,50 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/collated-gregory-tours/text.txt",
+  "sha256": "7bff3a4195c45186522db46bfb1090f83a6a6d00fcb3f6fd734d597226fc6d4c",
+  "bytes": 999205,
+  "url": "https://archive.org/details/historyoffranks0002greg",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "the text of Dalton's History of the Franks (1927) voted from three scans' OCR (ocr/typed.py, reader `collated`)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/historyoffranks0002greg/historyoffranks0002greg_djvu.xml",
+  "sha256": "e998ecd125e178d8aadd21adc5edecf2041fc779dd496ea688888a06f2bb0a8f",
+  "bytes": 22266105,
+  "url": "https://archive.org/download/historyoffranks0002greg/historyoffranks0002greg_djvu.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Gregory of Tours, tr. Dalton, 1927): the OCR the collated text is checked against (1.2f)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/historyoffranks0002omda/historyoffranks0002omda_djvu.xml",
+  "sha256": "1b119f43418b8587985e80ad5d743f567d4fb6faed4d7c1a4270b2b76ff31f8e",
+  "bytes": 22323715,
+  "url": "https://archive.org/download/historyoffranks0002omda/historyoffranks0002omda_djvu.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Gregory of Tours, tr. Dalton, 1927): one of the three scans voted"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/historyoffranksb0002omda/historyoffranksb0002omda_djvu.xml",
+  "sha256": "a5e24ff3167431f8dd091b6f8f3a3a3851a24fbe07247eee48d6206c1c7f6e7c",
+  "bytes": 22197303,
+  "url": "https://archive.org/download/historyoffranksb0002omda/historyoffranksb0002omda_djvu.xml",
+  "acquired": "2026-12-28",
+  "hashed_on": "2026-12-28",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Gregory of Tours, tr. Dalton, 1927): one of the three scans voted"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/dialoguesofsaint00greg/dialoguesofsaint00greg_djvu.xml",
   "sha256": "654b48323722db6d31b0201e58fe4dde4303b6da0bfa9c2fe770031d4f973f5e",
   "bytes": 8380619,

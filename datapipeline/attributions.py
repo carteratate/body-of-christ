@@ -816,5 +816,9 @@ DOCUMENTS["church-fathers/ruleofstbenedict00bene_1-the-rule"] = {
 DOCUMENTS["church-fathers/dialoguesofsaint00greg-dialogues"] = {
     "certainty": "genuine", "basis": "Gardner (1911), p. xix, from Gregory's Letters III, 5"}
 
+# Gregory of Tours, the History of the Franks (Dalton, 1927; the sweep, section 5).
+DOCUMENTS["church-fathers/historyoffranks0002greg-history-of-the-franks"] = {
+    "certainty": "genuine", "basis": "the work's own Preface and Book 10, Chapter 31"}
+
 # Fields the registry's `attribution` object takes from DOCUMENTS; the rest are facts.
 ATTRIBUTION_KEYS = ("credited_as", "certainty", "clavis", "basis")
