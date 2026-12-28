@@ -57,11 +57,6 @@ def test_a_book_not_opening_at_its_first_section_stops_the_build():
     paras.insert(paras.index("BOOK II.") + 2, "An unnumbered paragraph.")
     with pytest.raises(ValueError, match="Book II opens"):
         gm.sections(_text(*paras))
-    # Its first section alone missing: a later numbered one does not open it.
-    paras = _volume()
-    paras.remove("1. Book 3 opens.")
-    with pytest.raises(ValueError, match="Book III opens"):
-        gm.sections(_text(*paras))
 
 
 def test_the_work_builds():
@@ -81,6 +76,13 @@ def test_the_work_builds():
     book_1 = [p for p in doc.passages if p.chapter_key.endswith("/book-1")]
     assert book_1[0].metadata["pages"] == ["32"] and book_1[-1].metadata["pages"] == ["65", "66"]
     assert max(len(p.metadata["pages"]) for p in doc.passages) <= 3
+
+
+def test_a_book_missing_only_its_first_section_stops_the_build():
+    paras = _volume()
+    paras.remove("1. Book 3 opens.")
+    with pytest.raises(ValueError, match="Book III opens"):
+        gm.sections(_text(*paras))
 
 
 def test_a_printed_rule_is_no_paragraph():

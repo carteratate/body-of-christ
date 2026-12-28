@@ -6,6 +6,9 @@ import pytest
 import rights_inventory as R
 
 ENTRIES = R.load()
+# md5 of the sorted document IDs of a master build, joined with commas: the 421 live
+# documents as of 0.2. A PR that changes the published document set updates it on purpose.
+LIVE_DOCUMENT_IDS_MD5 = "be65483ca63a27dcf9f36da9dd554bb9"   # 1139: Marmion's Christ in His Mysteries (5.6c)
 
 
 def test_every_entry_has_required_fields_and_known_status():
@@ -81,6 +84,8 @@ def test_built_rows_have_a_unique_document_id_and_planned_rows_none():
 @pytest.mark.skipif(not (R.SOURCES / "bible").is_dir(),
                     reason="needs the gitignored datapipeline/sources/")
 def test_inventory_matches_the_built_works_exactly():
+    import hashlib
+
     import build_cache
     from publication import SOURCE_BUILDS
 
@@ -91,6 +96,8 @@ def test_inventory_matches_the_built_works_exactly():
     # until the apply, and its row stays for its return.
     import registry
     held = registry.removed_document_ids()
+    assert hashlib.md5(",".join(sorted(set(ids) | held)).encode()).hexdigest() \
+        == LIVE_DOCUMENT_IDS_MD5
     rows = R.by_document_id(ENTRIES)
     # Planned rows (R6) describe works not built yet and have no ID; the PR that builds
     # one clears its planned_for and fills in its document_id.
