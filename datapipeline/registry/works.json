@@ -57647,6 +57647,48 @@
   "card_translator": "Translated by Eva M. Sanford (1930)"
  },
  {
+  "work_id": "church-fathers/saintseverinus00eugiuoft-life-of-saint-severinus",
+  "document_id": "64bb0187-b135-560c-8f9b-8d1b7efbc2a4",
+  "collection": "church-fathers",
+  "source_key": "church-fathers/saintseverinus00eugiuoft/life-of-saint-severinus",
+  "title": "The Life of Saint Severinus",
+  "author": "Eugippius",
+  "frozen_on": "2026-12-27",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "other",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 511,
+  "date_display": "511",
+  "translation": "",
+  "source_credit": "Translated by George W. Robinson (1914)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by George W. Robinson (1914)"
+ },
+ {
   "work_id": "church-fathers/paradiseorgarden01ann-the-asketikon-of-the-monks-of-tabenna",
   "document_id": "2cb0f6cc-ecd6-5455-8da2-dae1c2b3534d",
   "collection": "church-fathers",

@@ -358,6 +358,9 @@ FATHERS_DATES = {
        for slug in ("trinity", "father-son-spirit", "how-substances-are-good")},
     _CF + "boethius-tractates-pg13316-txt/eutyches-nestorius": (
         512, "about 512", "Quasten, Patrología IV (BAC 2000), p. 257"),
+    # 5.6a: Eugippius's Life of Severinus (Robinson, 1914), finished in 511.
+    _CF + "saintseverinus00eugiuoft-life-of-saint-severinus": (
+        511, "511", "IV (Spanish), Eugippius, p. 240"),
     # NPNF2-09 (5.6a part 2): Quasten vol. IV, read in the Spanish edition (Patrología III,
     # BAC 1981): De Trinitate written in exile (356 to 360), De Synodis early in 359, the
     # Homilies on the Psalms after his return. John of Damascus's Exposition, the third part
@@ -628,6 +631,8 @@ FATHERS_GENRES = {
     **{f"{_CF}boethius-tractates-pg13316-txt/{slug}": "treatise"
        for slug in ("trinity", "father-son-spirit", "how-substances-are-good",
                     "catholic-faith", "eutyches-nestorius")},
+    # A saint's Life, as the Life of Antony.
+    _CF + "saintseverinus00eugiuoft-life-of-saint-severinus": "other",
     **{_CF + k: "sermon" for k in ("on-the-holy-trinity/iv.vii", "third-century-3/xi.ix",
                                    "third-century-3/xi.x", "npnf208/viii", "npnf207/ii",
                                    "npnf207/iii", "npnf210/iv.iii", "npnf212/ii.v", "npnf106/vii",

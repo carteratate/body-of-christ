@@ -100,6 +100,7 @@ SOURCE_BUILDS: dict[str, SourceAdapter] = {
         "possidius_augustine",
         "ambrose_sacraments",
         "didascalia",
+        "eugippius_severinus",
     ),
     # Universal law outside the Code: Universi Dominici Gregis and its history (5.4), then
     # the popes' laws since 1947 (papal coverage plan, phase 3).

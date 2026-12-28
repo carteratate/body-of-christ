@@ -58,9 +58,10 @@ ADAPTERS = (
     "adomnan", "ambrose_letters", "ambrose_sacraments", "basil_address", "basil_ascetic",
     "benedict_rule", "budge_paradise", "chrysostom_lazarus", "cyril_luke", "cyril_scans",
     "cyril_vol47", "didascalia", "egeria", "ephrem_burgess", "ephrem_morris",
-    "ephrem_refutations", "gregory_dialogues", "gregory_macrina", "gregory_moralia",
-    "gregory_tours", "optatus_donatists", "pacian", "palladius_dialogue", "palladius_lausiac",
-    "patrick", "possidius_augustine", "salvian_government", "sarapion_prayers",
+    "ephrem_refutations", "eugippius_severinus", "gregory_dialogues", "gregory_macrina",
+    "gregory_moralia", "gregory_tours", "optatus_donatists", "pacian", "palladius_dialogue",
+    "palladius_lausiac", "patrick", "possidius_augustine", "salvian_government",
+    "sarapion_prayers",
 )
 BY_PATH_ALONE = ("alphonsus_scans", "preuss_scans")
 
