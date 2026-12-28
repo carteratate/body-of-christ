@@ -434,8 +434,11 @@ FATHERS_DATES = {
     **{_CF + f"spckbasil-{k}": (363, "c. 363", "Clarke (1925), pp. 14-16; II (Spanish), Basil, "
                                                   "p. 233")
        for k in ("on-the-judgment-of-god", "concerning-faith", "the-morals")},
-    **{_CF + f"spckbasil-{k}": (358, "c. 358 to 378", "II (Spanish), Basil, pp. 233-234")
-       for k in ("the-longer-rules", "the-shorter-rules")},
+    _CF + "spckbasil-the-longer-rules": (
+        358, "c. 358 to 378", "II (Spanish), Basil, pp. 233-234"),
+    # The Shorter Rules were given in his episcopate, from 370.
+    _CF + "spckbasil-the-shorter-rules": (
+        370, "c. 370 to 378", "Clarke (1925), p. 17; II (Spanish), Basil, pp. 233-234"),
     # 5.6a: Possidius's Life of St. Augustine (Weiskotten, 1919).
     _CF + "sanctiaugustiniv00poss-life-of-augustine": (
         431, "431 to 439", "III (Spanish), Augustine, p. 409"),
