@@ -290,6 +290,12 @@ a document whose adapter stops emitting a tree loses its staged rows.
 
 ## Narrow repair commands
 
+Any write that changes chunks outside `publish.py` must call `refresh_document_outline(doc)`
+for each document it touches and write the document's contents tree with its chunks: a stale
+tree still shows its old labels. After any publish that touches a curated example's documents,
+check its passages against `services/api/app/curated_examples.json`; the API drops one that
+differs, and a changed passage needs Carter's review.
+
 Prefer a publish for a change to a collection's text or structure: it writes Postgres
 and Qdrant from one staging build. This tool fixes Qdrant payload drift in place. It
 changes no vector: a missing or wrong one needs a publish. It dry-runs by default, and a

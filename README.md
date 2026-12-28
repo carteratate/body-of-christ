@@ -76,7 +76,7 @@ Railway ─ services/api ─ FastAPI (Docker)
 The pipeline spans **three LLM providers** — do not assume Anthropic-only. Every model is
 env-overridable; `services/api/app/config.py` is the source of truth.
 
-Non-negotiable boundaries (see `CLAUDE.md` for the full list):
+Non-negotiable boundaries, held by lints and tests:
 
 - **The frontend never talks to the database or the API host directly.** All data access
   goes through FastAPI, and the browser only ever hits the Vercel proxy at
@@ -166,9 +166,8 @@ datapipeline/        Standalone corpus publication tools (run locally/CI, not de
   stages/            SQLite-cached V5 experiment, separate from the above
 
 docs/                Design notes, specs, and the architecture review
-CLAUDE.md            Architectural invariants and project rules (authoritative).
+CLAUDE.md            The few rules no lint or test can catch.
                      AGENTS.md is a symlink to it.
-CONTEXT.md           Domain vocabulary — the words this project uses on purpose
 ```
 
 ---
@@ -391,20 +390,13 @@ The codebase is documented in-repo. Start here:
 
 | File | What it covers |
 |---|---|
-| `CLAUDE.md` | Authoritative repo-wide invariants: architecture, auth, data model, focused search, collections. **The root `AGENTS.md` is a symlink to it** — one file, no drift. |
-| `apps/web/AGENTS.md` | Frontend rules: networking, the modules that own behavior, the search runtime and stream, AppContext, shells, styling, CSP. |
-| `services/api/AGENTS.md` | Backend rules: schema-tolerant reads, corpus reads, search scopes, evaluation, focused-search details. |
-| `datapipeline/AGENTS.md` | Corpus build and publishing rules; `datapipeline/README.md` holds the procedures. |
-| `apps/web/CLAUDE.md`, `services/api/CLAUDE.md`, `datapipeline/CLAUDE.md` | One line each, `@AGENTS.md`, so Claude Code loads the folder's rules. |
-| `CONTEXT.md` | Domain vocabulary: the terms this project uses deliberately, and what to avoid |
+| `CLAUDE.md` | The few rules no check can catch. The root `AGENTS.md` is a symlink to it. |
+| `scripts/check.sh` | CI's checks for what you changed, in one command. Lints and tests hold the architecture rules: `apps/web/eslint.config.mjs`, `services/api/tests/test_architecture.py`, `scripts/check_migrations.py` |
 | `datapipeline/README.md` | Supported collection publication, repair, reset, and wipe commands |
 | `datapipeline/SOURCES.md` | Corpus source provenance and re-ingestion per collection |
 | `docs/architecture/` | The August 2026 production architecture review (items 4–6 open) |
-| `docs/agents/` | Issue tracker, triage labels, and domain-doc conventions for agents |
-| `docs/archive/` | Finished or superseded plans, specs and notes, including the old `docs/superpowers/` and `PROGRESS.md` |
 | `docs/eval/` | Retrieval evaluation round 3 — `ROUND3_REPORT.md` and its final run data. `.gitignore:37` excludes `docs/eval/*` with these two as the only exceptions, so the working directory holds far more than the repo does. |
 | `docs/research/` | Corpus expansion candidates — ranked gaps, with the rights and licensing constraints on each |
-| `docs/ci-cd-plan.md` | A **draft** CI/CD proposal (2026-09-09), unimplemented and pending decisions — not a description of the current pipeline |
 
 Dated files under `docs/` are point-in-time records. Several carry a "superseded"
 banner pointing at the doc that replaced them — trust the banner.

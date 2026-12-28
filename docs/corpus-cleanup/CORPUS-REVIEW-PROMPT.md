@@ -20,7 +20,6 @@ The corpus today: 54,568 live passages in 421 documents, across 10 collections (
 
 Read these first:
 - `CLAUDE.md`: architecture, the data model, the search pipeline, the routes, focused search.
-- `CONTEXT.md`: the domain vocabulary (Passage, Source adapter, Reader store, Search index, My Passages, Study).
 - `docs/2026-09-28-corpus-cleanup-plan.md`: the cleanup plan. Read all of it: the Inclusion rules A to H (what may be in the corpus at all), the Decision log, the "Verified corpus problems" section, and D1 to D11.
 - `docs/corpus-cleanup/README.md` and the five spec files in `docs/corpus-cleanup/` (P0, P1a, P1b, P2-P3, P4-P5): every planned fix, item by item.
 - `docs/corpus-cleanup/NEEDS-CARTER.md`: what is still waiting on Carter.
@@ -76,9 +75,6 @@ Earlier findings live in:
 - `docs/research/2026-09-28-rule-1-authorship-verification.md`
 - `docs/research/2026-10-04-*.md`
 - `docs/research/R1` to `R6`
-- `docs/archive/2026-06-10-codebase-issue-inventory.md`
-- `docs/archive/2026-08-20-retrieval-integrity-work.md`
-- `docs/archive/2026-08-22-summa-reingest-scope.md`
 - the long docstring of `datapipeline/scripts/reconcile_qdrant_payloads.py`, which records 86 Qdrant points embedded from text unrelated to their Postgres row, and a stale Summa `"Objection 1"` prefix still in Qdrant payloads.
 
 What the existing checks cannot see is your main hunting ground:
