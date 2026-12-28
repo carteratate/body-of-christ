@@ -57563,6 +57563,48 @@
   "card_translator": "Translated by Eva M. Sanford (1930)"
  },
  {
+  "work_id": "church-fathers/pilgrimageofethe00mccliala-pilgrimage",
+  "document_id": "1f293df0-a0bc-52db-8818-8a0147f790ae",
+  "collection": "church-fathers",
+  "source_key": "church-fathers/pilgrimageofethe00mccliala/pilgrimage",
+  "title": "The Pilgrimage of Etheria",
+  "author": "Egeria",
+  "frozen_on": "2026-12-28",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": "genuine",
+   "clavis": null,
+   "basis": "Quasten III (Spanish), pp. 678-681",
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "other",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 384,
+  "date_display": "c. 384",
+  "translation": "",
+  "source_credit": "Translated by M. L. McClure and C. L. Feltoe (1919)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by M. L. McClure and C. L. Feltoe (1919)"
+ },
+ {
   "work_id": "church-fathers/proserefutations01ephruoft-prose-refutations",
   "document_id": "27e34f84-d7f7-5406-8ea1-038c9c9b929b",
   "collection": "church-fathers",
