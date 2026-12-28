@@ -57479,6 +57479,35 @@
   "card_translator": "Translated by C. W. Mitchell, A. A. Bevan and F. C. Burkitt (1912–1921)"
  },
  {
+  "work_id": "church-fathers/ruleofstbenedict00bene-1-the-rule",
+  "document_id": "5daa4c44-2e19-538b-9323-6fbcf4c08479",
+  "collection": "church-fathers",
+  "source_key": "church-fathers/ruleofstbenedict00bene_1/the-rule",
+  "title": "The Rule of St. Benedict",
+  "author": "Benedict of Nursia",
+  "frozen_on": "2026-12-28",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": []
+ },
+ {
   "work_id": "church-fathers/sanctiaugustiniv00poss-life-of-augustine",
   "document_id": "ef21d155-b4b7-572c-b332-13bbff7aecd3",
   "collection": "church-fathers",
