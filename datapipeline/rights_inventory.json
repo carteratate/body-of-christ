@@ -3262,6 +3262,24 @@
   "planned_for": null
  },
  {
+  "work": "Discourse on Virginity",
+  "author": "Ephrem the Syrian",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/cu31924092341670/",
+  "document_id": null,
+  "edition": "S. Ephraim's Prose Refutations of Mani, Marcion, and Bardaisan, transcribed from the palimpsest B.M. Add. 14623 by C. W. Mitchell, vol. II: The Discourse called 'Of Domnus' and six other writings, completed by A. A. Bevan and F. C. Burkitt (London: Williams and Norgate, 1921); Internet Archive scan cu31924092341670. Text from Roger Pearse's transcription (tertullian.org, public domain), checked against the scan",
+  "translator": "C. W. Mitchell, A. A. Bevan and F. C. Burkitt",
+  "first_published": 1921,
+  "source_url": "https://archive.org/details/cu31924092341670",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by C. W. Mitchell, A. A. Bevan and F. C. Burkitt (1921)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": "5.6a"
+ },
+ {
   "work": "Letters of Dionysius the Areopagite",
   "author": "Pseudo-Dionysius",
   "collection": "church-fathers",
@@ -3352,42 +3370,6 @@
   "planned_for": null
  },
  {
-<<<<<<< HEAD
-  "work": "Discourse on Virginity",
-  "author": "Ephrem the Syrian",
-  "collection": "church-fathers",
-  "source_path": "church-fathers/cu31924092341670/",
-  "document_id": null,
-  "edition": "S. Ephraim's Prose Refutations of Mani, Marcion, and Bardaisan, transcribed from the palimpsest B.M. Add. 14623 by C. W. Mitchell, vol. II: The Discourse called 'Of Domnus' and six other writings, completed by A. A. Bevan and F. C. Burkitt (London: Williams and Norgate, 1921); Internet Archive scan cu31924092341670. Text from Roger Pearse's transcription (tertullian.org, public domain), checked against the scan",
-  "translator": "C. W. Mitchell, A. A. Bevan and F. C. Burkitt",
-  "first_published": 1921,
-  "source_url": "https://archive.org/details/cu31924092341670",
-  "status": "pd-us-pre-1931",
-  "rights_holder": null,
-  "renewal_search": null,
-  "credit_line": "Translated by C. W. Mitchell, A. A. Bevan and F. C. Burkitt (1921)",
-  "checked_by": null,
-  "checked_on": null,
-  "planned_for": "5.6a"
- },
- {
-  "work": "Prose Refutations of Mani, Marcion, and Bardaisan",
-  "author": "Ephrem the Syrian",
-  "collection": "church-fathers",
-  "source_path": "church-fathers/proserefutations01ephruoft/",
-  "document_id": null,
-  "edition": "S. Ephraim's Prose Refutations of Mani, Marcion, and Bardaisan, transcribed from the palimpsest B.M. Add. 14623 by C. W. Mitchell, vol. I: The Discourses addressed to Hypatius (London: Williams and Norgate, 1912); vol. II: The Discourse called 'Of Domnus' and six other writings, completed by A. A. Bevan and F. C. Burkitt (London: Williams and Norgate, 1921); Internet Archive scan proserefutations01ephruoft (vol. I) and cu31924092341670 (vol. II). Text from Roger Pearse's transcription (tertullian.org, public domain), checked against the scan",
-  "translator": "C. W. Mitchell, A. A. Bevan and F. C. Burkitt",
-  "first_published": 1921,
-  "source_url": "https://archive.org/details/proserefutations01ephruoft",
-  "status": "pd-us-pre-1931",
-  "rights_holder": null,
-  "renewal_search": null,
-  "credit_line": "Translated by C. W. Mitchell, A. A. Bevan and F. C. Burkitt (1912–1921)",
-  "checked_by": null,
-  "checked_on": null,
-  "planned_for": "5.6a"
-=======
   "work": "Discourse on Baptism",
   "author": "Pacian of Barcelona",
   "collection": "church-fathers",
@@ -3404,7 +3386,6 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
->>>>>>> feat/5.6a-pacian
  },
  {
   "work": "Exhortation to Penance",
@@ -6912,6 +6893,24 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": null
+ },
+ {
+  "work": "Prose Refutations of Mani, Marcion, and Bardaisan",
+  "author": "Ephrem the Syrian",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/proserefutations01ephruoft/",
+  "document_id": null,
+  "edition": "S. Ephraim's Prose Refutations of Mani, Marcion, and Bardaisan, transcribed from the palimpsest B.M. Add. 14623 by C. W. Mitchell, vol. I: The Discourses addressed to Hypatius (London: Williams and Norgate, 1912); vol. II: The Discourse called 'Of Domnus' and six other writings, completed by A. A. Bevan and F. C. Burkitt (London: Williams and Norgate, 1921); Internet Archive scan proserefutations01ephruoft (vol. I) and cu31924092341670 (vol. II). Text from Roger Pearse's transcription (tertullian.org, public domain), checked against the scan",
+  "translator": "C. W. Mitchell, A. A. Bevan and F. C. Burkitt",
+  "first_published": 1921,
+  "source_url": "https://archive.org/details/proserefutations01ephruoft",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by C. W. Mitchell, A. A. Bevan and F. C. Burkitt (1912–1921)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": "5.6a"
  },
  {
   "work": "A Plea for the Christians",
