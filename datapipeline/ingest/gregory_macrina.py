@@ -28,7 +28,7 @@ SCAN = "ldpd_11899093_000"
 SOURCE = "church-fathers"
 SLUG, TITLE, AUTHOR = "life-of-st-macrina", "The Life of St. Macrina", "Gregory of Nyssa"
 SOURCE_KEY = f"{SOURCE}/{SCAN}/{SLUG}"
-PARAGRAPHS = 137      # in the frozen text, the titles with them
+PARAGRAPHS = 139      # in the frozen text, the titles with them
 TITLES = (
     "Introduction",
     "Macrina's Parents",

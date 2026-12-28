@@ -260,7 +260,7 @@
  {
   "passage": "0006",
   "find": "father---- a",
-  "replace": "father— a",
+  "replace": "father—a",
   "why": "the print has one long dash"
  },
  {
@@ -272,7 +272,7 @@
  {
   "passage": "0008",
   "find": "duties---- for",
-  "replace": "duties— for",
+  "replace": "duties—for",
   "why": "the print has one long dash"
  },
  {
@@ -296,13 +296,13 @@
  {
   "passage": "0013",
   "find": "worldliness---- had",
-  "replace": "worldliness— had",
+  "replace": "worldliness—had",
   "why": "the print has one long dash"
  },
  {
   "passage": "0015",
   "find": "lad---- father,",
-  "replace": "lad— father,",
+  "replace": "lad—father,",
   "why": "the print has one long dash"
  },
  {
@@ -356,7 +356,7 @@
  {
   "passage": "0021",
   "find": "true---- the",
-  "replace": "true— the",
+  "replace": "true—the",
   "why": "the print has one long dash"
  },
  {
@@ -421,20 +421,20 @@
  },
  {
   "passage": "0032",
-  "find": "----for",
-  "replace": "—for",
+  "find": "ring\" ----for",
+  "replace": "ring\"—for",
   "why": "the print has one long dash"
  },
  {
   "passage": "0032",
   "find": "again---- \"You",
-  "replace": "again— \"You",
+  "replace": "again—\"You",
   "why": "the print has one long dash"
  },
  {
   "passage": "0037",
   "find": "we---- myself,",
-  "replace": "we— myself,",
+  "replace": "we—myself,",
   "why": "the print has one long dash"
  },
  {
@@ -526,5 +526,41 @@
   "find": "gates of .hell",
   "replace": "gates of hell",
   "why": "the transcription has a stray mark; read on the page image"
+ },
+ {
+  "passage": "0024",
+  "find": "in his own hand.",
+  "replace": "in his own land.",
+  "why": "the transcription differs from the print; read on the page image"
+ },
+ {
+  "passage": "0023",
+  "find": "blessing. My father's parents",
+  "replace": "blessing.\n\nMy father's parents",
+  "why": "the transcription differs from the print; read on the page image"
+ },
+ {
+  "passage": "0032",
+  "find": "of this too. Looking at it",
+  "replace": "of this too.\n\nLooking at it",
+  "why": "the transcription differs from the print; read on the page image"
+ },
+ {
+  "passage": "0032",
+  "find": "to me again—\"You have made",
+  "replace": "to me again—\n\n\"You have made",
+  "why": "the transcription differs from the print; read on the page image"
+ },
+ {
+  "passage": "0032",
+  "find": "unnoticed,\"she",
+  "replace": "unnoticed,\" she",
+  "why": "the transcription differs from the print; read on the page image"
+ },
+ {
+  "passage": "0039",
+  "find": "she cried.\n\n'How could",
+  "replace": "she cried. 'How could",
+  "why": "the transcription differs from the print; read on the page image"
  }
 ]
