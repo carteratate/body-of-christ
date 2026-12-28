@@ -496,5 +496,47 @@
   "find": "called them ἀσώματα.\n\n* *",
   "replace": "called them ἀσώματα\n\n* *",
   "why": "the scan prints no stop: the text breaks off"
+ },
+ {
+  "passage": "0088",
+  "find": " LXVI. Lo",
+  "replace": "\n\nLXVI. Lo",
+  "why": "the print opens the stanza on a line of its own"
+ },
+ {
+  "passage": "0088",
+  "find": " LXXII. For",
+  "replace": "\n\nLXXII. For",
+  "why": "the print opens the stanza on a line of its own"
+ },
+ {
+  "passage": "0091",
+  "find": " LXXXIV. He",
+  "replace": "\n\nLXXXIV. He",
+  "why": "the print opens the stanza on a line of its own"
+ },
+ {
+  "passage": "0088",
+  "find": "it is refined--, . . .",
+  "replace": "it is refined-- . . .",
+  "why": "the print has no comma"
+ },
+ {
+  "passage": "0054",
+  "find": "Beloved,'whom",
+  "replace": "Beloved,' whom",
+  "why": "spacing"
+ },
+ {
+  "passage": "0060",
+  "find": "him—' Did",
+  "replace": "him—'Did",
+  "why": "spacing"
+ },
+ {
+  "passage": "0089",
+  "find": "--\" Our Lord also",
+  "replace": "--\"Our Lord also",
+  "why": "spacing"
  }
 ]

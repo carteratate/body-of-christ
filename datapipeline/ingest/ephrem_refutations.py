@@ -14,7 +14,11 @@ editors' line that Against Mani breaks off.
 The one manuscript is a palimpsest, washed and written over, and much of volume II is lost.
 The editors' marks stay: dots where words are lost, square brackets round words they restored,
 round ones round words the translator supplied. A row of asterisks, a longer loss, becomes the
-same dots, at the end of the paragraph before it.
+same dots, at the end of the paragraph before it, or before a discourse's first words where
+its opening is lost.
+
+Volume II ends with the editors' corrections to volume I's translation (pp. 235-237); the
+frozen text of volume I holds them, each a tracked fix.
 """
 from __future__ import annotations
 
@@ -81,7 +85,9 @@ WORKS = (
         Section(2, "ON VIRGINITY.", "discourse", "Stanzas I–LV", 55),)),
 )
 _GAP = re.compile(r"\s*(?:\*\s*){5,}")
-_STANZA = re.compile(r"^([IVXLC]+)(?: and [IVXLC]+)?\. ")
+_STANZA = re.compile(r"^([IVXLC]+)(?: and ([IVXLC]+))?(?:\.| \. \. \.)(?= |$)")
+# The paragraphs of each section of the frozen texts, in the order of WORKS.
+PARAGRAPHS = (52, 41, 43, 42, 70, 56, 40, 15, 16, 94, 44, 55)
 _NOT_PRESERVED = "The end of this Discourse is not preserved"
 
 
@@ -148,7 +154,7 @@ def sections(texts: list[dict]) -> dict[str, tuple[list[str], list[int]]]:
         heads = {s.head: s for w in WORKS for s in w.sections if s.volume == volume}
         ends = {p["id"]: int(p["pages"][-1]) for p in data["passages"]}
         now: tuple[list[str], list[int]] | None = None
-        end = 0
+        end, lost = 0, False
         for para in read_paragraphs(data):
             text = para.text.strip()
             if text in heads:
@@ -162,11 +168,15 @@ def sections(texts: list[dict]) -> dict[str, tuple[list[str], list[int]]]:
                 raise ValueError(f"{OCR_WORKS[volume - 1]}: text before the first head: {text[:60]!r}")
             end = ends[para.source]
             if _GAP.fullmatch(text):
-                if now[0] and not now[0][-1].endswith(". . ."):
+                if not now[0]:
+                    lost = True
+                elif not now[0][-1].endswith(". . ."):
                     now[0][-1] += " . . ."
                 continue
             text = clean(text)
-            now[0].append(text if now[0] else _opening(text))
+            now[0].append(text if now[0] or lost else _opening(text))
+            if lost:
+                now[0][-1], lost = f". . . {text}", False
             now[1].append(int(para.page))
         assert now
         now[1].append(end)
@@ -174,9 +184,11 @@ def sections(texts: list[dict]) -> dict[str, tuple[list[str], list[int]]]:
     if missing:
         raise ValueError(f"sections missing: {missing}")
     for section in (s for w in WORKS for s in w.sections if s.stanzas):
-        last = [m[1] for p in out[section.key][0] if (m := _STANZA.match(p))][-1]
-        if from_roman(last) != section.stanzas:
-            raise ValueError(f"{section.key}: ends at stanza {last}, not {section.stanzas}")
+        read = [from_roman(n) for p in out[section.key][0] if (m := _STANZA.match(p))
+                for n in m.groups() if n]
+        if read != list(range(1, section.stanzas + 1)):
+            lacking = sorted(set(range(1, section.stanzas + 1)) - set(read))
+            raise ValueError(f"{section.key}: stanzas lost or out of order: {lacking or read}")
     return out
 
 
@@ -185,8 +197,12 @@ def source_key(work: Work) -> str:
 
 
 def build_documents(texts: list[dict] | None = None) -> list[Document]:
-    texts = texts if texts is not None else [read_text(w) for w in OCR_WORKS]
+    frozen = texts is None
+    texts = [read_text(w) for w in OCR_WORKS] if texts is None else texts
     read = sections(texts)
+    found = tuple(len(read[s.key][0]) for w in WORKS for s in w.sections)
+    if frozen and found != PARAGRAPHS:
+        raise ValueError(f"paragraphs lost or added: {found}, not {PARAGRAPHS}")
     out = []
     for work in WORKS:
         passages: list[Passage] = []
@@ -197,7 +213,7 @@ def build_documents(texts: list[dict] | None = None) -> list[Document]:
             base = f"{work.title}, {section.label}"
             for n, (anchor, (first, body)) in enumerate(
                     zip(piece_anchors(chapter_key, cut), cut), 1):
-                after = cut[n][0] if n < len(cut) else len(paras)
+                after = max(cut[n][0], first + 1) if n < len(cut) else len(paras)
                 passages.append(label_passage(Passage(
                     content=body, reference=piece_reference(base, None, None, n, len(cut)),
                     anchor=anchor, chapter_key=chapter_key, chapter_label=section.label,

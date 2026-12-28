@@ -36,6 +36,8 @@ AUTHOR = "Possidius"
 YEAR = 431      # between 431 and 439 (Quasten III, Spanish, p. 409)
 CHAPTERS = 31
 LETTER_CHAPTER = 30
+# The paragraphs of the Preface and each chapter of the frozen text.
+PARAGRAPHS = ()
 _PRINT_TITLE = "LIFE OF SAINT AUGUSTINE WRITTEN BY THE BISHOP POSSIDIUS"
 _CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\. (.+)$")
 # Paragraphs the transcription begins at a page's head and the print runs on.
@@ -99,14 +101,19 @@ def source_key() -> str:
 
 
 def build_documents(data: dict | None = None) -> list[Document]:
-    data = data if data is not None else read_text(WORK)
+    frozen = data is None
+    data = read_text(WORK) if data is None else data
+    read = sections(data)
+    found = tuple(len(s.paragraphs) for s in read)
+    if frozen and found != PARAGRAPHS:
+        raise ValueError(f"{WORK}: paragraphs lost or added: {found}, not {PARAGRAPHS}")
     passages: list[Passage] = []
-    for section in sections(data):
+    for section in read:
         chapter_key = make_anchor(SLUG, section.key)
         paras, pages = section.paragraphs, section.pages
         cut = _pieces(paras, ())
         for n, (anchor, (first, body)) in enumerate(zip(piece_anchors(chapter_key, cut), cut), 1):
-            after = cut[n][0] if n < len(cut) else len(paras)
+            after = max(cut[n][0], first + 1) if n < len(cut) else len(paras)
             letter = section.key == f"chapter-{LETTER_CHAPTER}" and n > 1
             passages.append(label_passage(Passage(
                 content=body, passage_author="Augustine" if letter else None,
