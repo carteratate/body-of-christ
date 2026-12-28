@@ -12970,11 +12970,11 @@
  {
   "collection": "church-fathers",
   "path": "church-fathers/collated-basil-ascetic/text.txt",
-  "sha256": "f595046db22746fd68637edccb3fc66b1b589ce19a663ac414f3ad8c1fb37208",
-  "bytes": 570908,
+  "sha256": "1c8b27a67d153e8b894b6d0360188460982a27b9447e28c10afc0cbad75bf74b",
+  "bytes": 571593,
   "url": "https://archive.org/details/SPCKBasil",
   "acquired": "2026-12-27",
-  "hashed_on": "2026-12-27",
+  "hashed_on": "2026-12-28",
   "role": "vendored-unregistered",
   "note": "the text of Clarke's Ascetic Works of Saint Basil (1925) collated from the two scans' OCR, The Morals typed from the page images (ocr/typed.py, reader `collated`)"
  },
