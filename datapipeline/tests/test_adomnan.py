@@ -15,6 +15,7 @@ built = pytest.mark.skipif(not (TEXTS_DIR / f"{adomnan.WORK}.json").exists(),
     ("CHAPTER XX. ", "", "where Chapter 20 is due"),
     ("CHAPTER XI.\n\n", "", "where Chapter 11 is due"),
     ("Of Cronan the Bishop.\n\n", "", "329 paragraphs and 16 inner titles"),
+    ('"Ring the bell', "Ring the bell", "a quotation mark lost or misplaced on p. 12"),
     ("But it came to", "But it^came to", "a slip on p. 86"),
 ])
 def test_lost_text_or_a_slip_stops_the_build(old, new, stops):

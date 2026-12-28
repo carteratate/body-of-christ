@@ -6,7 +6,7 @@ three scans of that printing; the comparison runs against `lifesaintcolumb00adam
 
 One document: the two prefaces and three books. A chapter is a section, cited by its book and
 number ("The Life of St. Columba, Book 2, Chapter 27"); its title, and a book's title over the
-first chapter, stand in its text. The titles without a number inside Chapters 8, 9, 29 and 35 of
+first chapter, stand in its text. The titles without a number inside Chapters 7, 8, 29 and 35 of
 Book 1 and Chapter 8 of Book 2 stay in the text too. Five chapters have no title in the print.
 Left out: Reeves's introduction, the Latin text and his notes.
 """
@@ -47,9 +47,19 @@ SUBTITLES = 17
 _ENDS = (".", "?", "!", '"', ":—", ":", "'")
 # Slips of the scans: figures and stray marks, a stray space, a quotation mark on the wrong side.
 _FIGURES = re.compile(r"\(fought A\.D\. 561\)|\(Magh Rath, fought 637\)|44th Psalm|33d Psalm \(Eng\. Vers\. Ps\. 34\)")
-_SLIP = re.compile(r"\d| —|— |  |\.\.|\w [,;:?!.]|[a-z][,;:.][a-z]|[?!.,] \"(?= |$)|[a-z]\"[a-z]|\w \"(?= )|\w- |[{}*/\\^•_|<>\[\]]")
+_SLIP = re.compile(r"\d| —|— |  |\.\.|\w [,;:?!.]|[a-z][,;:.][a-z]|[?!.,] \"(?= |$)|[a-z]\"[a-z]|\w \"(?= )|\w- |[{}*/\\^•_|<>\[\]]"
+                   r"|\)[,;:.]\w|,' (?=th)|\w '(?=[?!.,;:])|[a-z] (?:Soon|Then)\b|\bto(?:day|morrow)\b")
 LABEL_CHARS = 110
 SHORT_TAIL = 200
+
+
+def _misquoted(text: str) -> bool:
+    """Whether a double quotation mark is lost, or stands on the wrong side of a space."""
+    marks = [m.start() for m in re.finditer('"', text)]
+    padded = f"{text} "
+    return len(marks) % 2 > 0 or any(
+        (at and text[at - 1] not in " (—'") or padded[at + 1] == " " if n % 2 == 0
+        else text[at - 1] == " " or padded[at + 1].isalnum() for n, at in enumerate(marks))
 
 
 @dataclass
@@ -91,6 +101,8 @@ def sections(data: dict) -> list[Section]:
         count += 1
         if slip := _SLIP.search(_FIGURES.sub("x", text)):
             raise ValueError(f"{WORK}: a slip on p. {page}: {text[max(0, slip.start() - 20):slip.end() + 20]!r}")
+        if _misquoted(text):
+            raise ValueError(f"{WORK}: a quotation mark lost or misplaced on p. {page}: {text[:60]!r}")
         if text in PREFACES:
             if text != prefaces[len(out)]:
                 raise ValueError(f"{WORK}: {text!r} out of its place")

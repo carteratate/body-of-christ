@@ -14,11 +14,11 @@
   "why": "this scan's OCR misreads or drops the word; the OCR of both other scans of this printing has it as typed"
  },
  {
-  "passage": "0010",
-  "typed": "Clonmacnoise",
-  "ocr": "Clonmac noise",
-  "before": "Ceran's monastery, Clon (",
-  "why": "the scan's OCR breaks the word or loses a mark"
+  "passage": "0008",
+  "typed": "Columb",
+  "ocr": "Columba",
+  "before": "is meet and right,\"",
+  "why": "a slip of the print, put right; the check note names it"
  },
  {
   "passage": "0015",
@@ -42,20 +42,6 @@
   "why": "this scan's OCR misreads or drops the word; the OCR of both other scans of this printing has it as typed"
  },
  {
-  "passage": "0016",
-  "typed": "Cluaith",
-  "ocr": "Cluatth",
-  "before": "on the Rock of",
-  "why": "this scan's OCR misreads or drops the word; the OCR of both other scans of this printing has it as typed"
- },
- {
-  "passage": "0021",
-  "typed": "Lathreginden",
-  "ocr": "Lathregin den",
-  "before": "in the Scotic tongue",
-  "why": "the scan's OCR breaks the word or loses a mark"
- },
- {
   "passage": "0023",
   "typed": "pardon",
   "ocr": "on",
@@ -70,25 +56,11 @@
   "why": "the scan's OCR breaks the word or loses a mark"
  },
  {
-  "passage": "0034",
-  "typed": "Cruthinian",
-  "ocr": "Cru thinian",
-  "before": "royal family, and a",
-  "why": "the scan's OCR breaks the word or loses a mark"
- },
- {
-  "passage": "0039",
-  "typed": "Erc Mocudruidi",
-  "ocr": "Ere Mocu druidi",
-  "before": "man regarding the robber",
-  "why": "the scan's OCR misreads the word; read on the page image"
- },
- {
-  "passage": "0040",
-  "typed": "sandhills",
-  "ocr": "sand hills",
-  "before": "hide himself among the",
-  "why": "the scan's OCR breaks the word or loses a mark"
+  "passage": "0033",
+  "typed": "Of",
+  "ocr": "O",
+  "before": "that night. CHAPTER XXIX.",
+  "why": "a slip of the print, put right; the check note names it"
  },
  {
   "passage": "0040",
@@ -96,20 +68,6 @@
   "ocr": "urial",
   "before": "over were used at",
   "why": "this scan's OCR misreads or drops the word; the OCR of both other scans of this printing has it as typed"
- },
- {
-  "passage": "0043",
-  "typed": "Munstermen",
-  "ocr": "Munster men",
-  "before": "the province of the",
-  "why": "the scan's OCR breaks the word or loses a mark"
- },
- {
-  "passage": "0045",
-  "typed": "Sallachan",
-  "ocr": "Sal lachan",
-  "before": "tongue Coire Salchain (Corrie",
-  "why": "the scan's OCR breaks the word or loses a mark"
  },
  {
   "passage": "0045",
@@ -154,13 +112,6 @@
   "why": "this scan's OCR misreads or drops the word; the OCR of both other scans of this printing has it as typed"
  },
  {
-  "passage": "0055",
-  "typed": "Nemandon",
-  "ocr": "Neman don",
-  "before": "named Silnan, son of",
-  "why": "the scan's OCR breaks the word or loses a mark"
- },
- {
   "passage": "0060",
   "typed": "Saint's",
   "ocr": "Saints",
@@ -194,6 +145,13 @@
   "ocr": "",
   "before": "untouched, and he who",
   "why": "this scan's OCR misreads or drops the word; the OCR of both other scans of this printing has it as typed"
+ },
+ {
+  "passage": "0088",
+  "typed": "the",
+  "ocr": "",
+  "before": "and the skiff of",
+  "why": "a slip of the print, put right; the check note names it"
  },
  {
   "passage": "0089",
@@ -294,20 +252,6 @@
   "why": "this scan's OCR misreads or drops the word; the OCR of both other scans of this printing has it as typed"
  },
  {
-  "passage": "0117",
-  "typed": "Brecc",
-  "ocr": "Brece",
-  "before": "637), in which Domnall",
-  "why": "this scan's OCR misreads or drops the word; the OCR of both other scans of this printing has it as typed"
- },
- {
-  "passage": "0117",
-  "typed": "Ainmuireg",
-  "ocr": "Ain muireg",
-  "before": "Domnall, the grandson of",
-  "why": "the scan's OCR breaks the word or loses a mark"
- },
- {
   "passage": "0118",
   "typed": "Ulster",
   "ocr": "",
@@ -333,13 +277,6 @@
   "typed": "engaged",
   "ocr": "e",
   "before": "in his little cell",
-  "why": "this scan's OCR misreads or drops the word; the OCR of both other scans of this printing has it as typed"
- },
- {
-  "passage": "0127",
-  "typed": "Cnoc",
-  "ocr": "Onoc",
-  "before": "and is in Scotic",
   "why": "this scan's OCR misreads or drops the word; the OCR of both other scans of this printing has it as typed"
  },
  {
@@ -383,20 +320,6 @@
   "ocr": "",
   "before": "which in the Scotic",
   "why": "this scan's OCR misreads or drops the word; the OCR of both other scans of this printing has it as typed"
- },
- {
-  "passage": "0140",
-  "typed": "Muirbulcmar",
-  "ocr": "Muirbulemar",
-  "before": "in the hermitage of",
-  "why": "this scan's OCR misreads or drops the word; the OCR of both other scans of this printing has it as typed"
- },
- {
-  "passage": "0141",
-  "typed": "Drumhome",
-  "ocr": "Drum home",
-  "before": "Ridge of Tomma (now",
-  "why": "the scan's OCR breaks the word or loses a mark"
  },
  {
   "passage": "0143",

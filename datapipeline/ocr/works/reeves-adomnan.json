@@ -544,7 +544,7 @@
   ],
   "volume": 1
  },
- "check_note": "Each passage is about 350 words of the English translation in Reeves's Life of Saint Columba (1874), pp. 1–102, collated from three scans of this printing. Left out on purpose: running heads, page numbers, and the capitals that open each chapter. The titles are printed in italics. Slips of the print put right: “ot a few years” (p. 34) for “of”; a closing quotation mark supplied on pp. 7, 11, 21, 60, 76 and 85, and a single one made double on p. 33 after “(Loch Creran).” Words in round brackets are the translation's own.",
+ "check_note": "Each passage is about 350 words of the English translation in Reeves's Life of Saint Columba (1874), pp. 1–102, collated from three scans of this printing. Left out on purpose: running heads, page numbers, and the capitals that open each chapter. The titles are printed in italics. Slips of the print put right: “ot a few years” (p. 34) for “of”; “Columba said to Finten” (p. 7), where Columb is meant; “O Gallan” (p. 26, a title) for “Of”; “the skiff of blessed man” (p. 61), which lacks “the”; a closing quotation mark supplied on pp. 7, 11, 21, 60, 76 and 85, and a single one made double on p. 33 after “(Loch Creran).” Words in round brackets are the translation's own.",
  "model": "claude-sonnet-5-5",
  "ceiling_usd": 2.0,
  "sample": {

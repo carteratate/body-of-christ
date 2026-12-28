@@ -662,7 +662,7 @@ DOCUMENT_NOTES: dict[str, tuple[Note, ...]] = {
         "opening, its end and some leaves between.", "incomplete"),),
     # The edition calls him Adamnan (5.6a).
     "church-fathers/lifesaintcolumb00adamgoog-life-of-columba": (overview(
-        "Adamnan is the older form of Adomnán's name. The modern place names and dates in "
+        "Adamnan is this edition's form of Adomnán's name. The place names and dates in "
         "brackets are the translation's.", "wording"),),
 }
 
