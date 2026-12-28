@@ -72,17 +72,24 @@ class Section:
         return f"{self.name}, {title}" if title else self.name
 
 
+def _printed(data: dict) -> set[int]:
+    """The pages the text stands on: the print has plates and blank pages between the books."""
+    return {int(x) for p in data["passages"] for x in p["pages"]}
+
+
 def sections(data: dict) -> list[Section]:
     """The Preface, the Prologues and the chapters; raises unless every one is there, in order."""
     ends = {p["id"]: int(p["pages"][-1]) for p in data["passages"]}
+    printed = _printed(data)
     out: list[Section] = []
     book = count = last = 0
     for para in read_paragraphs(data):
         text, page = para.text.strip(), int(para.page)
         count += 1
         opens, chapter = _BOOK.match(text), _CHAPTER.match(text)
-        if (opens or chapter or text == "PROLOGUE") and out:
-            out[-1].end = min(last, page)
+        if (opens or chapter or text == "PROLOGUE") and out and out[-1].book == book:
+            # A book closes before the title page and the list of chapters of the next.
+            out[-1].end = max(x for x in printed if x < page) if opens else min(last, page)
         if opens:
             book += 1
             if int(opens[1]) != book:
@@ -119,6 +126,7 @@ def sections(data: dict) -> list[Section]:
 def build_documents(data: dict | None = None) -> list[Document]:
     data = read_text(WORK) if data is None else data
     passages: list[Passage] = []
+    printed = _printed(data)
     for section in sections(data):
         place = [f"book-{section.book}"] if section.book else []
         place.append(f"chapter-{section.number}" if section.number
@@ -134,7 +142,8 @@ def build_documents(data: dict | None = None) -> list[Document]:
                 reference=piece_reference(f"{TITLE}, {section.name}", None, None, n, len(cut)),
                 anchor=anchor, chapter_key=chapter_key, chapter_label=section.label,
                 position=len(passages), unit_label=None,
-                metadata={"pages": [str(x) for x in range(pages[first], pages[after] + 1)]}),
+                metadata={"pages": [str(x) for x in range(pages[first], pages[after] + 1)
+                                    if x in printed]}),
                 data["metadata"]["scan_id"]))
     return [Document(
         id=resolve_document_id(SOURCE, SOURCE_KEY, (SOURCE, SCAN, SLUG)),

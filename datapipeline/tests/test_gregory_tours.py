@@ -38,6 +38,8 @@ def test_the_history_is_cited_by_the_usual_chapter_numbers():
     assert baptism.reference.startswith("The History of the Franks, Book 2, Chapter 31")
     assert "Then the queen commanded the holy Remigius" in baptism.content
     assert doc.passages[0].reference == "The History of the Franks, Preface"
+    # Book 1 ends on p. 30; the list of Book 2's chapters stands on pp. 31-34.
+    assert [p for p in doc.passages if "/book-1/" in p.chapter_key][-1].metadata["pages"] == ["30"]
 
 
 @built
