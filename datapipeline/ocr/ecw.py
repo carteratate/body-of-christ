@@ -19,7 +19,7 @@ from pathlib import Path
 _START = "THE CATHOLIC DIDASCALIA"
 _PAGE = re.compile(r"\[\[(\d+)\]\]")
 _LAGARDE = re.compile(r"\(p[.,;]*\s*;?\s*\d+\??\)")
-_FUNK = re.compile(r"\[\s*([ivx]+)\.?\s*(\d+|I)\s*\]")
+_FUNK = re.compile(r"\[\s*([ivx]+)\.?\s*(\d+|I)\.?\s*\]")
 _BRACKET = re.compile(r"\[([^\[\]]*)\]")
 _REFERENCE = re.compile(r"\d|^ref\. ?\?$|^Agraphon$")
 
@@ -29,10 +29,13 @@ _REFERENCE = re.compile(r"\d|^ref\. ?\?$|^Agraphon$")
 def _drops(text: str) -> list[tuple[int, int]]:
     """What the print's text does not have, as (start, end) in `text`."""
     out = [m.span() for p in (_PAGE, _LAGARDE) for m in p.finditer(text)]
+    out += [(m.end() - 2, m.end() - 1) for m in _FUNK.finditer(text) if m[0][-2] == "."]
     blank = _PAGE.sub(lambda m: " " * len(m[0]), text)
     out += [m.span() for m in _BRACKET.finditer(blank)
             if _REFERENCE.search(m[1]) and not _FUNK.fullmatch(m[0])]
-    out += [m.span() for m in re.finditer(r"(?<=[:;.,])\s?\?+|\?+(?=\s?[a-z])|(?<=\?)\?+", blank)]
+    out += [m.span() for m in re.finditer(
+        r"(?<=[:;.,\]])\s*\?+|(?<=[.,]')\s*\?+|\?+(?=\s?[a-z])|(?<=\?)\s?\?+|(?<=\?')\s?\?+"
+        r"|^\s*\?+|(?<=\bthe )\?(?= )", blank)]
     # The Septuagint's verse numbers, set small in the print: "4And say", " 18 Come".
     out += [m.span() for m in re.finditer(r"(?<![\d(\[.])(?<!p\. )\b\d{1,2}\s?(?=[A-Za-z]{1,})", blank)]
     # A pair of daggers: the closing mark, where the opening one stood on a word.
@@ -71,7 +74,7 @@ def read_ecw(path: Path, first_page: int) -> list[tuple[str, list[str], list[tup
                 pages.append(str(page))
         # A dropped mark leaves a space, which `_normalized` closes up.
         text, italics = _normalized([" " if g else c for c, g in zip(flat, gone)], flags)
-        text = _FUNK.sub(lambda m: f"[{m[1]}. {'1' if m[2] == 'I' else m[2]}]", text)
+        text = re.sub(r"(?<=\[iii\. )I(?=\])", "1", text)
         if text:
             out.append((text, pages, italics))
         page = max([page, *turns.values()])
