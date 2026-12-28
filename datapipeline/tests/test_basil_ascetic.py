@@ -34,6 +34,7 @@ def _changed(old, new):
     ("THE LONGER RULES.", "THE RULES.", "heading missing|text outside a section|where"),
     ("What is the mark of a Christian? To see the Lord always before him.\n\n", "",
      "The Morals: 559 paragraphs"),
+    ("To see the Lord always before him.", "To see the Lord always", "cut short on p. 13"),
 ])
 def test_a_lost_rule_heading_or_paragraph_stops_the_build(old, new, stops):
     with pytest.raises(ValueError, match=stops):

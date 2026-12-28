@@ -999,5 +999,12 @@
   "ocr": "May i",
   "before": "this Rule, in order",
   "why": "read one by one: the scan's OCR misreads the print here (an ornamental capital, a date in the margin, CHAPTER or CAPUT, a page turn), and two other scans read as the text; or a printer's slip corrected from the third edition"
+ },
+ {
+  "passage": "0035",
+  "typed": "If any Brother, who through his",
+  "ocr": "",
+  "before": "to be received again.",
+  "why": "the page reads as the text: the scan misreads a mark or takes in the margin's date"
  }
 ]

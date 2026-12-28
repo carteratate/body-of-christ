@@ -34,7 +34,7 @@ SOURCE = "church-fathers"
 SLUG, TITLE, AUTHOR = "the-rule", "The Rule of St. Benedict", "Benedict of Nursia"
 SOURCE_KEY = f"{SOURCE}/{SCAN}/{SLUG}"
 PROLOGUE = "PROLOGUE OF OUR MOST HOLY FATHER SAINT BENEDICT TO HIS RULE."
-CHAPTERS, PARAGRAPHS = 73, 275       # in the frozen text, the titles with them
+CHAPTERS, PARAGRAPHS = 73, 273       # in the frozen text, the titles with them
 _CHAPTER = re.compile(r"^([IVXLC]+)\. ((?:At|How|If|In|Of|That|What|Whether) .+\.)$")
 
 

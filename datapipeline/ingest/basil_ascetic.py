@@ -71,14 +71,15 @@ WORKS = (
     Work("concerning-faith", "Concerning Faith", "treatise", 18, parts=(
         ("CONCERNING FAITH.", "faith", "Statement of Faith"),)),
     Work("the-morals", "The Morals", "rule", 560, rules=80, parts=(("THE MORALS.", "", ""),)),
-    Work("the-longer-rules", "The Longer Rules", "rule", 195, rules=55, parts=(
+    Work("the-longer-rules", "The Longer Rules", "rule", 194, rules=55, parts=(
         ("THE LONGER RULES.", "", ""),)),
-    Work("the-shorter-rules", "The Shorter Rules", "rule", 635, rules=313, parts=(
+    Work("the-shorter-rules", "The Shorter Rules", "rule", 634, rules=313, parts=(
         ("THE SHORTER RULES.", "", ""),)),
 )
 _OPENS = {heading: (work, key, label) for work in WORKS for heading, key, label in work.parts}
 _RULE = re.compile(r"^([IVXLC]+)\.(?: (.+))?$", re.S)
 _REFERENCES = re.compile(r"^(?:[1-3] )?[A-Z][a-z]+\.? [ivxl]+\. \d[\d\sivxlA-Za-z.,;–]*$")
+_ENDS = re.compile(r"[.?!:][\"')]*$")
 _CAPITAL = {"god": "God", "god's": "God's", "lord": "Lord", "lord's": "Lord's",
             "christian": "Christian", "superior": "Superior", "superiors": "Superiors"}
 LABEL_CHARS = 110
@@ -122,6 +123,8 @@ def sections(data: dict) -> dict[str, list[Section]]:
     for para in read_paragraphs(data):
         text, page = para.text.strip(), int(para.page)
         opens = _OPENS.get(text)
+        if text[0].islower() or not _ENDS.search(text):
+            raise ValueError(f"{WORK}: a paragraph cut short on p. {page}: {text[:60]!r}")
         rule = _RULE.match(text) if work and work.rules else None
         if opens or rule or text == "PREFACE.":
             if here:
