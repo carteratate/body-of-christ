@@ -12,7 +12,7 @@ import numpy as np
 import pytest
 
 from theoeval.artifacts import ArtifactError
-from theoeval.never_find import bible, embedders, hunt, library, server, trace
+from theoeval.never_find import bible, embedders, hunt, library, server, sweep, trace
 from theoeval.never_find.desk import TOOLS, Desk, Library
 from theoeval.never_find.prompts import HUNT
 from theoeval.policy import BudgetExhausted, PolicyRefused, SpendPolicy
@@ -207,3 +207,29 @@ def test_each_passage_is_traced_to_the_last_step_it_reached():
     assert list(got.values()) == [trace.NEVER, trace.UNREAD, trace.NOT_PASSED, trace.RATED_LOW, trace.RATED_LOW, trace.OFF_SHORTLIST, trace.LEFT_OUT, trace.SHOWN]
     assert set(got.values()) == set(trace.STEPS)
     assert trace.where(run, ["z"], ["z"]) == {"z": trace.UNREAD}  # found by one search, then cut when they were merged
+
+
+def test_the_merge_counts_each_kind_of_search_once_at_its_best_place():
+    lists = [("query", ["a", "b"]), ("hyde", ["c", "a"]), ("hyde", ["b", "c"])]
+    # a: 1/21 + 1/22, b: 1/22 + 1/21, c: 1/21 once, though two made-up answers found it
+    assert sweep.merge(lists, 20) == ["a", "b", "c"] and sweep.merge(lists, 20, 1) == ["a"]
+
+
+def test_every_passage_is_dealt_to_one_call_of_the_sites_size():
+    ids = [str(n) for n in range(205)]
+    calls = sweep.deal("k", ids)
+    assert sorted(i for c in calls for i in c) == sorted(ids) and [len(c) for c in calls] == [69, 68, 68]
+
+
+def test_the_searches_are_the_question_the_angles_and_each_collections_made_up_answers():
+    texts, plan = sweep.searches({"question": "q", "collections": ["bible", "papal"]}, {"bible": ["m", "n"], "papal": ["o"]}, ["x"])
+    assert texts == ["q", "x", "m", "n", "o"]
+    assert plan["bible"] == [("query", 0), ("angle", 1), ("hyde", 2), ("hyde", 3)] and plan["papal"][-1] == ("hyde", 4)
+
+
+def test_openai_has_a_limit_of_its_own(tmp_path):
+    with pytest.raises(PolicyRefused):
+        sweep.openai_policy(tmp_path, "test", Decimal("5.01"))
+    sweep.openai_store(tmp_path).log(id="x", state="reserved", usd="4.5")
+    with pytest.raises(BudgetExhausted):
+        sweep.openai_policy(tmp_path, "test").reserve(Decimal("0.6"))

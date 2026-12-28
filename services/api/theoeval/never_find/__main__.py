@@ -27,6 +27,15 @@ async def _embeddings(a: argparse.Namespace) -> None:
         print(f"${store.spent():.4f} spent in all")
 
 
+async def _sweep(command: str, authorized_by: str) -> None:
+    from theoeval.live import production_providers
+    from theoeval.never_find import sweep
+    from theoeval.two_calls.confirm import FRESH, keys
+
+    async with production_providers():
+        await (sweep.search_all if command == "search" else sweep.rate_all)(keys(FRESH), authorized_by)
+
+
 async def _grade_hunt(name: str, keys: list[str]) -> None:
     from theoeval.artifacts import ArtifactError
     from theoeval.live import production_providers
@@ -53,6 +62,8 @@ def main() -> None:
     h.add_argument("--authorized-by", required=True)
     h.add_argument("--max-tokens", type=int, required=True)
     h.add_argument("--extra-usage-off-confirmed", required=True, type=date.fromisoformat, metavar="YYYY-MM-DD")
+    for name in ("search", "rate"):
+        sub.add_parser(name).add_argument("--authorized-by", required=True)
     g = sub.add_parser("grade-hunt", help="prepare the run that grades the finds, blind; sends nothing")
     g.add_argument("name")
     g.add_argument("keys", nargs="+")
@@ -65,6 +76,8 @@ def main() -> None:
         return
     if a.command == "grade-hunt":
         asyncio.run(_grade_hunt(a.name, a.keys))
+    elif a.command in ("search", "rate"):
+        asyncio.run(_sweep(a.command, a.authorized_by))
     elif a.command == "library":
         from theoeval.live import production_providers
         from theoeval.never_find import library

@@ -1,6 +1,6 @@
 # Experiment 018: what do we never find?
 
-**Status, 28 Dec 2026: approved by Carter. The library is embedded and the three-question trial is done. The other 27 questions and the sweep wait for Carter's yes on their cost.** This page holds the whole plan, so no part of it is lost as pieces are added.
+**Status, 28 Dec 2026: approved by Carter. The library is embedded and the three-question trial is done. Carter approved the rest on 28 Dec: at most $5 more at OpenAI and 70 million Claude tokens in all, text read again included. It is running.** This page holds the whole plan, so no part of it is lost as pieces are added.
 
 The study asks which great passages readers never see, in every collection, and **where each one dies**. The same work says whether a newer embedding model would find more.
 
@@ -27,6 +27,14 @@ Questions: `fresh-30`, over all nine collections. "What readers see" is Experime
 - **Trial questions**, drawn at random (seed 18) from the 30: providence and whether God governs everything; mortal and venial sin; confessing the same sins again.
 - The hunter is Claude Opus 5.6 at high effort, like the judge, with seven tools and nothing else. A hunt stops for safety at 3 million tokens, counting text it reads again, or three hours. What it submits is saved as it goes.
 - Its tools read the saved copy of the library, as live on 28 Dec 2026. A document the site only shows in excerpts can be searched, but not paged through.
+
+## Fixed before the sweep
+
+- Every search goes 100 deep in each collection, exactly (no approximate index). A model's searches are merged the way the site merges its own (question, made-up answers and extra angles each count once, at their best place; no keywords), and the best 100 of each collection are kept.
+- Luna rates everything the models, the site or the hunts found, with the site's own rating prompt, 80 passages or fewer a call, mixed at random.
+- Graded: every model's best 10 of each collection; everything else Luna rates 0.90 or higher ("directly answers"); and 300 drawn at random from all that Luna rates lower and nobody has graded, to estimate what its rating hides. If that would pass the token limit, the 0.90 is raised before any grade is seen.
+- What each model finds that ours does not is counted twice: in the best 10 (the rule) and in the best 100.
+- OpenAI has its own ledger, with its own $5 stop, checked before each request.
 
 ## Results so far
 
@@ -68,8 +76,8 @@ Of the 4 exceptional ones never found, the question alone puts 1 in Cohere's and
 
 ## Limits
 
-- **$14** for the embeddings and the three-question trial, approved. The sweep's Luna ratings (about $4 to $5) are priced with the trial's results; if the whole no longer fits, ask.
-- **12 million** Claude subscription tokens. No paid judging, no extra usage.
+- **$14** for the embeddings and searches at Cohere and Voyage; **$5** more at OpenAI for the sweep.
+- **70 million** Claude subscription tokens, text read again included. No paid judging, no extra usage.
 - Nothing on the live site changes. No holdout question.
 
 ## What it cannot show
