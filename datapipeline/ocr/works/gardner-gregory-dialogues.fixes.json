@@ -1588,5 +1588,131 @@
   "find": " importance. PETER.",
   "replace": " importance.\n\nPETER.",
   "why": "a speaker opens a line in the print"
+ },
+ {
+  "passage": "0058",
+  "find": "ther's house",
+  "replace": "ther's house,",
+  "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0076",
+  "find": "y of another",
+  "replace": "y of another,",
+  "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0076",
+  "find": "urther again he wa",
+  "replace": "urther again, he wa",
+  "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0079",
+  "find": "d to rise up",
+  "replace": "d to rise up,",
+  "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0082",
+  "find": "ith our Lord are n",
+  "replace": "ith our Lord, are n",
+  "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0086",
+  "find": " much amazed",
+  "replace": " much amazed:",
+  "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0096",
+  "find": "an came back",
+  "replace": "an came back,",
+  "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0096",
+  "find": "eeded so far",
+  "replace": "eeded so far,",
+  "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0097",
+  "find": "l upon earth",
+  "replace": "l upon earth,",
+  "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0099",
+  "find": "pitiful case",
+  "replace": "pitiful case,",
+  "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0099",
+  "find": "refore it is",
+  "replace": "refore it is,",
+  "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0101",
+  "find": "on the earth",
+  "replace": "on the earth,",
+  "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0101",
+  "find": "of his monks",
+  "replace": "of his monks,",
+  "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0229",
+  "find": " soul itself",
+  "replace": " soul itself,",
+  "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0011",
+  "find": "the desolate,",
+  "replace": "the desolate",
+  "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0013",
+  "find": "at he stroke,",
+  "replace": "at he stroke",
+  "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0288",
+  "find": "er her tears,",
+  "replace": "er her tears",
+  "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0228",
+  "find": "ere complete?",
+  "replace": "ere complete.",
+  "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0195",
+  "find": "sible things:",
+  "replace": "sible things;",
+  "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0113",
+  "find": "o not depart the C",
+  "replace": "o not depart, the C",
+  "why": "both scans of the print read so"
+ },
+ {
+  "passage": "0113",
+  "find": " unto them: \"Unless I do go away, the Comforter will not come:\"",
+  "replace": " unto them: Unless I do go away, the Comforter will not come:",
+  "why": "both scans of the print read so"
  }
 ]
