@@ -2,7 +2,7 @@
 
 **Answer, 27 Dec 2026: probably a few, but not proven, so by the rule the site keeps Rerank 5 Pro.** With 10 places, Rerank 4 Pro sent on 32 expected passages and Rerank 5 Pro 27. Luck alone would give a gap like that 12.5% of the time; the rule asked for less than 5%.
 
-**The larger problem is earlier.** The search never found 46 of the 85 expected passages, so neither model could send them on.
+**The larger problem is earlier.** The search never found 46 of the 85 expected passages, so neither model could send them on. Later runs found more, about 40 missed on average; the main cause is a similarity cut-off ([`bible-search-misses.md`](bible-search-misses.md)).
 
 ## What was done
 
@@ -39,7 +39,7 @@ Every passage the two treated differently, as rank among the Bible passages, sco
 
 ## What the search never found
 
-Seven questions had none of their expected passages found, and eight had all of them. All of the passages are in the library and in the vector store, marked searchable, and no search step failed. Why the search misses them was not investigated.
+Seven questions had none of their expected passages found, and eight had all of them. All of the passages are in the library and in the vector store, marked searchable, and no search step failed. Why is in [`bible-search-misses.md`](bible-search-misses.md).
 
 | Question | Never found |
 |---|---|

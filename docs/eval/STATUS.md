@@ -9,7 +9,7 @@ passages to show, up to 20, with no quota buttons ([`site-choice.md`](site-choic
 Experiments 006 to 010 call "production" the model before it, GPT-5.6 Luna with medium reasoning.
 
 - **014, the Bible's landmark passages** ($0.21, 30 new questions): with 10 places Rerank 4 Pro sends on 32 of 85 expected passages and Rerank 5 Pro 27, which could be luck (12.5%), so 5 Pro stays.
-  The search itself never finds 46 of the 85. [`experiment-014.md`](experiment-014.md).
+  The search itself never found 46 of the 85 (about 40 on average over later runs), mainly because it drops everything under 0.50 similarity: [`bible-search-misses.md`](bible-search-misses.md). [`experiment-014.md`](experiment-014.md).
 - **013, the switch to Rerank 5 Pro, checked** ($2.37, 45 questions, 75 searches): judge 28 for the new lists, 32 for the old, 15 undecided; points 66.4 to 65.7 of 75 (change −1.7 to +0.3).
   Not proof they are equal. The 0.02 cut-off sometimes leaves the Bible or Church law with one passage. [`experiment-013.md`](experiment-013.md).
 - **012, a newer reranker** ($4.92, 45 questions; closed): inside each collection no newer model ranks better than Rerank 4 Pro. Rerank 5 Pro is about level and costs $12.47 instead of $22.50 per 1,000 nine-collection searches,
