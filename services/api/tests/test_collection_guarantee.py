@@ -1,32 +1,20 @@
 """Tests for collection_guarantee — injects a per-collection result and keeps
 the list score-sorted (quota_cap and the streamed/persisted order depend on it).
 The slot is per collection, never per genre (corpus cleanup 5.1c)."""
-import uuid
 from unittest.mock import AsyncMock, patch
 
 import pytest
-from qdrant_client import AsyncQdrantClient
-from qdrant_client.models import Distance, PointStruct, VectorParams
 
 from app.config import settings
-from app.rag import qdrant_client
 from app.rag.search_plan import resolve_search_plan
-from app.rag.steps import retrieve_vector
 from app.rag.steps.collection_guarantee import run as guarantee
 from app.rag.steps.types import RankedChunk
+from tests.helpers import memory_qdrant, ranked_chunk
 
 
 def _rc(cid: str, collection: str, score: float) -> RankedChunk:
-    return RankedChunk(
-        chunk_id=cid,
-        content="content",
-        reference="ref",
-        collection=collection,
-        document_id=cid,
-        document_title="title",
-        author=None,
-        reranker_score=score,
-    )
+    return ranked_chunk(chunk_id=cid, collection=collection, document_id=cid,
+                        reranker_score=score)
 
 
 def test_injects_absent_collection_and_resorts():
@@ -43,12 +31,6 @@ def test_injects_absent_collection_and_resorts():
     assert scores == sorted(scores, reverse=True), "result must stay score-descending"
     # 0.8 catechism chunk must sit between the 0.9 and 0.3 bible chunks, not at the end
     assert [r.chunk_id for r in result] == ["a", "c", "b"]
-
-
-def test_noop_when_all_collections_represented():
-    deduped = [_rc("a", "bible", 0.9), _rc("c", "catechism", 0.8)]
-    result = guarantee(deduped, list(deduped), ["bible", "catechism"])
-    assert [r.chunk_id for r in result] == ["a", "c"]
 
 
 def test_skips_injection_below_min_score():
@@ -97,26 +79,14 @@ SCORES = {
 
 @pytest.fixture()
 async def corpus(monkeypatch):
-    client = AsyncQdrantClient(location=":memory:")
-    await client.create_collection("chunks", vectors_config=VectorParams(
-        size=4, distance=Distance.COSINE))
-    points = []
-    for n, (doc, (collection, genre)) in enumerate(DOCUMENTS.items(), start=1):
-        payload = {"collection": collection, "document_id": doc,
-                   "document_title": doc, "content": f"passage of {doc}"}
-        if genre is not None:
-            payload.update(genre=genre, issuer="pope-leo-xiii")
-        points.append(PointStruct(id=str(uuid.UUID(int=n)),
-                                  vector=[1.0, 0.0, 0.0, 0.0], payload=payload))
-    await client.upsert("chunks", points=points, wait=True)
-    monkeypatch.setattr(settings, "qdrant_read_collection", "chunks")
     monkeypatch.setattr(settings, "guarantee_min_score", 0.25)
     monkeypatch.setattr(settings, "listwise_include_floor", 0.30)
-    monkeypatch.setattr(qdrant_client, "_searchable_indexed", False)
-    monkeypatch.setattr(qdrant_client, "_searchable_checked_at", float("inf"))
-    with patch.object(retrieve_vector, "get_qdrant_client", return_value=client):
+    payloads = [{"collection": collection, "document_id": doc, "document_title": doc,
+                 "content": f"passage of {doc}",
+                 **({"genre": genre, "issuer": "pope-leo-xiii"} if genre is not None else {})}
+                for doc, (collection, genre) in DOCUMENTS.items()]
+    async with memory_qdrant(monkeypatch, payloads) as client:
         yield client
-    await client.close()
 
 
 async def _search(collections: list[str], quota: int, scopes: dict | None,

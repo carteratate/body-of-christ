@@ -4,9 +4,9 @@ CCEL's `npnf214.xml` prints each council's texts among Percival's introductions,
 extracts from the acts and commentary. Only the divs in `COUNCILS` are read, an allowlist
 taken from the 1.2a inventory (`docs/research/council-translation-inventory.md`): the
 creeds, definitions, canons, anathemas, letters and decrees it marks "yes" (Carter, 4 Nov
-2026), so an unrecognised div is dropped by default. Chalcedon's canons 29 and 30, the
-anathemas against Origen and the iconoclast definition are left out (Decision log
-"Percival's extra texts (1.2c)").
+2026), so an unrecognised div is dropped by default. Chalcedon's canons 29 and 30 are
+built, each with a note in the registry (Carter, 10 Nov 2026); the anathemas against Origen
+and the iconoclast definition are left out (Decision log "Percival's extra texts (1.2c)").
 
 Inside an allowed div the council's text runs from its first paragraph to the one before
 "Notes." or "Note.": from there on are the Ancient Epitome, the commentators and Percival's
@@ -32,14 +32,11 @@ from dataclasses import dataclass
 
 import defusedxml.ElementTree as ET
 
-from config import settings
 from identity import anchor as make_anchor, slugify
 from ingest.common import _NOTE_MARK, _block_text, _unmark
-from ingest.pieces import Segment, name_pieces, pack_units, piece_reference
-from ingest.thml_doc import footnotes, notes_per_piece
+from ingest.thml_doc import annotated_passages
 from model import Document, Passage
-from normalize.text import clean_text
-from ocr.fixes import read_text
+from ocr.fixes import joined_texts, read_text
 from registry import ANCHOR_SCHEME
 
 SOURCE_FILE = "npnf214.xml"            # under sources/councils/
@@ -255,19 +252,13 @@ def _corrected(pid: str, body: str, marks: list[int]) -> tuple[str, list[int]]:
     return body, marks
 
 
-_PART = re.compile(r"^(.+?)(?:-\d{2})?$")
-
-
 def _ocr_paragraphs(work: str) -> tuple[list[_Paragraph], dict]:
     """A frozen OCR work's paragraphs, its passages for correction and the check joined
     back, and its metadata (`text_source`, `scan_id`) and pages."""
     frozen = read_text(work)
-    joined = ""
-    pages: list[str] = []
-    for unit in frozen["passages"]:
-        sep = "" if not joined else " " if unit.get("continues") else "\n\n"
-        joined += sep + unit["text"]
-        pages += [p for p in unit["pages"] if p]
+    units = joined_texts(frozen).values()
+    joined = "\n\n".join(text for text, _ in units)
+    pages = [p for _, pages in units for p in pages]
     paragraphs = [_Paragraph(f"p{k}", p.strip(), [])
                   for k, p in enumerate(joined.split("\n\n"), 1) if p.strip()]
     meta = frozen["metadata"]
@@ -286,29 +277,12 @@ def _passages(council: str, year: int, root_divs: dict) -> list[Passage]:
             paragraphs = _paragraphs(root_divs[text.div], text)
             meta = {"council": council, "year": year, "url": f"{URL}/npnf214.{text.div}.html",
                     "text_replaced": TEXT_REPLACED}
-        raw = "\n\n".join(p.text for p in paragraphs)
-        notes: list[tuple[int, str]] = []
-        at = 0
-        for p in paragraphs:
-            notes += [(at + k, t) for k, t in p.notes]
-            at += len(p.text) + 2
-        segments = [Segment(p.pid, p.text) for p in paragraphs]
-        parts = [p.text for p in pack_units([(None, p.text) for p in paragraphs],
-                                            settings.MAX_PASSAGE_CHARS)]
-        unit_anchor = make_anchor(slug, *text.tail.split("/"))
-        reference = f"{council}, {text.label}"
-        for k, (part, (anchor, held), part_notes) in enumerate(zip(
-                parts, name_pieces(unit_anchor, raw, parts, segments),
-                notes_per_piece(raw, parts, notes)), 1):
-            content = clean_text(part)
-            refs = footnotes(part, content, part_notes)
-            out.append(Passage(content=content,
-                               reference=piece_reference(reference, None, None, k, len(parts)),
-                               anchor=anchor, chapter_key=make_anchor(slug, text.chapter),
-                               chapter_label=text.chapter_label, position=len(out),
-                               unit_label=text.label,
-                               metadata={**meta, "footnotes": refs} if refs else meta,
-                               source_units=held))
+        out += annotated_passages(
+            [(p.pid, p.text, p.notes) for p in paragraphs],
+            anchor=make_anchor(slug, *text.tail.split("/")),
+            reference=f"{council}, {text.label}", chapter_key=make_anchor(slug, text.chapter),
+            chapter_label=text.chapter_label, unit_label=text.label, meta=meta,
+            position=len(out))
     return out
 
 

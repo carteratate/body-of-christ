@@ -29,10 +29,9 @@ from theoeval.calibration.agreement import PairStats, _rep_pairs
 from theoeval.hashing import sha256
 from theoeval.judge.anonymity import TextStore
 from theoeval.judge.captured import PLAN, plan_groups
-from theoeval.judge.jobs import TERMINAL
 from theoeval.judge.jobs import JudgeJob, plan_passage_jobs
 from theoeval.judge.pools import Graded, PoolGrades, PoolStore
-from theoeval.judge.queue import JobBook, Limits, add_jobs
+from theoeval.judge.queue import JobBook, add_jobs
 from theoeval.judge.splitting import Budget
 from theoeval.records import Case, Judgment
 
@@ -82,11 +81,9 @@ def plan_repeats(
 
     # Draws still to come: items of open raw passage jobs that have tries left. A second
     # `repeat` before judging must not plan them again.
-    cap = Limits().max_tries
     pending: dict[tuple[str, str], int] = defaultdict(int)
     for jid, j in book.jobs.items():
-        if (j.task == "passage" and j.context_variant == "raw" and book.state(jid) not in TERMINAL
-                and book.tries(jid) < cap):
+        if j.task == "passage" and j.context_variant == "raw" and book.sendable(jid):
             for it in j.items:
                 pending[(j.case_id, it.subject_hash)] += 1
     members = _members(run)
@@ -209,7 +206,6 @@ def render_repeats(r: RepeatReport) -> str:
 
 def write_repeat_report(run: RunDir) -> RepeatReport:
     r = repeat_report(run)
-    (run.path / "derived").mkdir(exist_ok=True)
     atomic_write_text(run.path / "derived" / f"{REPORT}.json", r.to_json() + "\n")
     atomic_write_text(run.path / "derived" / f"{REPORT}.md", render_repeats(r) + "\n")
     return r

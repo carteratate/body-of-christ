@@ -158,7 +158,7 @@ def retrieval_shape(arm: ArmConfig) -> dict[str, Any] | InvalidArm:
         if actual != claimed:
             code = "".join("1" if b else "0" for b in actual)
             return InvalidArm(arm.arm_id, f"{arm.pipeline} is arm {code}, the arm says {arm.code}")
-        citation = getattr(config, "citation", None)
+        citation = config.citation
         if citation is not None and citation.mode == "alone":
             # #728 configuration 1 retrieves nothing: its candidates are its citations.
             return {"citation_alone": dataclasses.asdict(citation)}

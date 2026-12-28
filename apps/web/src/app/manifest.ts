@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
+import { SITE_TAGLINE } from "@/lib/site-description";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "TheoCorpus",
     short_name: "TheoCorpus",
-    description:
-      "Search Scripture, Church teaching, and two thousand years of Catholic writing. Find relevant passages and read them in context.",
+    description: SITE_TAGLINE,
     start_url: "/",
     display: "standalone",
     background_color: "#0D1828",

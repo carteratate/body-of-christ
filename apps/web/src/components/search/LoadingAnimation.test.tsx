@@ -6,7 +6,6 @@ import { LoadingAnimation } from "./LoadingAnimation";
 
 const baseProps = {
   collections: ["bible"],
-  quota: 3,
   onFiltersReady: vi.fn(),
   onReadyToShow: vi.fn(),
   onFadeComplete: vi.fn(),
@@ -24,42 +23,25 @@ describe("LoadingAnimation presentation milestones", () => {
     vi.useRealTimers();
   });
 
-  it("shows the dark Classical Serif cathedral in the center node", () => {
-    const view = render(
-      <LoadingAnimation
-        {...baseProps}
-        retrievalStarted={false}
-        isQueryDone={false}
-      />,
-    );
+  it("tells a screen reader what is running until the results appear", () => {
+    const props = { ...baseProps, collections: ["bible", "papal"], retrievalStarted: true };
+    const view = render(<LoadingAnimation {...props} isQueryDone={false} />);
+    const status = view.getByRole("status");
+    expect(status.textContent).toBe("Searching in Bible, Papal documents…");
 
-    const logo = view.container.querySelector("image[data-query-logo]");
-    expect(logo?.getAttribute("href")).toBe("/query-logo-classical-serif-dark.png");
-    expect(logo?.getAttribute("clip-path")).not.toBeNull();
-    expect(logo?.getAttribute("aria-hidden")).toBe("true");
-    expect(view.queryByText("TC")).toBeNull();
+    view.rerender(<LoadingAnimation {...props} ranking isQueryDone={false} />);
+    expect(status.textContent).toBe("Refining the top matches in Bible, Papal documents…");
+
+    act(() => vi.advanceTimersByTime(30_000));
+    view.rerender(<LoadingAnimation {...props} isQueryDone />);
+    act(() => vi.advanceTimersByTime(200));
+    expect(status.textContent).toBe("");
   });
 
-  it("marks ten distinct winner bubbles in focused mode", () => {
+  it("keeps its distinct winners through the result-reveal choreography", () => {
     const view = render(
       <LoadingAnimation
         {...baseProps}
-        quota={10}
-        retrievalStarted={false}
-        isQueryDone={false}
-      />,
-    );
-
-    const winners = [...view.container.querySelectorAll("circle[data-winner='true']")];
-    expect(winners).toHaveLength(10);
-    expect(new Set(winners.map((winner) => winner.getAttribute("data-chunk-id"))).size).toBe(10);
-  });
-
-  it("keeps ten distinct winners through the result-reveal choreography", () => {
-    const view = render(
-      <LoadingAnimation
-        {...baseProps}
-        quota={10}
         retrievalStarted
         isQueryDone={false}
       />,
@@ -69,7 +51,6 @@ describe("LoadingAnimation presentation milestones", () => {
     view.rerender(
       <LoadingAnimation
         {...baseProps}
-        quota={10}
         retrievalStarted
         isQueryDone
       />,
@@ -78,45 +59,12 @@ describe("LoadingAnimation presentation milestones", () => {
     expect(baseProps.onReadyToShow).toHaveBeenCalledOnce();
 
     const winners = [...view.container.querySelectorAll("circle[data-winner='true']")];
-    expect(winners).toHaveLength(10);
-    expect(new Set(winners.map((winner) => winner.getAttribute("data-chunk-id"))).size).toBe(10);
-  });
-
-  it("centers the Classical Serif monogram within the center node", () => {
-    const view = render(
-      <LoadingAnimation
-        {...baseProps}
-        retrievalStarted={false}
-        isQueryDone={false}
-      />,
-    );
-
-    const logo = view.container.querySelector("image[data-query-logo]");
-    const circle = logo?.parentElement?.querySelector("circle");
-    const logoCenterY = Number(logo?.getAttribute("y")) + Number(logo?.getAttribute("height")) / 2;
-    const circleCenterY = Number(circle?.getAttribute("cy"));
-    const circleRadius = Number(circle?.getAttribute("r"));
-
-    expect(logoCenterY).toBeCloseTo(circleCenterY - circleRadius * 0.1, 5);
-  });
-
-  it("shows the light Classical Serif cathedral in the center node", () => {
-    document.documentElement.setAttribute("data-theme", "light");
-
-    const view = render(
-      <LoadingAnimation
-        {...baseProps}
-        retrievalStarted={false}
-        isQueryDone={false}
-      />,
-    );
-
-    const logo = view.container.querySelector("image[data-query-logo]");
-    expect(logo?.getAttribute("href")).toBe("/query-logo-classical-serif-light.png");
-    expect(view.queryByText("TC")).toBeNull();
+    expect(winners).toHaveLength(5);
+    expect(new Set(winners.map((winner) => winner.getAttribute("data-chunk-id"))).size).toBe(5);
   });
 
   it("updates the cathedral when the active theme changes", async () => {
+    document.documentElement.setAttribute("data-theme", "light");
     const view = render(
       <LoadingAnimation
         {...baseProps}
@@ -126,14 +74,27 @@ describe("LoadingAnimation presentation milestones", () => {
     );
 
     const logo = view.container.querySelector("image[data-query-logo]");
-    expect(logo?.getAttribute("href")).toBe("/query-logo-classical-serif-dark.png");
+    expect(logo?.getAttribute("href")).toBe("/query-logo-classical-serif-light.png");
 
     await act(async () => {
-      document.documentElement.setAttribute("data-theme", "light");
+      document.documentElement.setAttribute("data-theme", "dark");
       await Promise.resolve();
     });
 
-    expect(logo?.getAttribute("href")).toBe("/query-logo-classical-serif-light.png");
+    expect(logo?.getAttribute("href")).toBe("/query-logo-classical-serif-dark.png");
+  });
+
+  it("follows its container when the window is resized", () => {
+    const size = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect");
+    size.mockReturnValue({ width: 390, height: 700 } as DOMRect);
+    const view = render(<LoadingAnimation {...baseProps} retrievalStarted={false} isQueryDone={false} />);
+    const svg = view.container.querySelector("svg")!;
+    expect(svg.getAttribute("viewBox")).toBe("0 0 390 700");
+
+    size.mockReturnValue({ width: 800, height: 300 } as DOMRect);
+    act(() => { window.dispatchEvent(new Event("resize")); });
+    expect(svg.getAttribute("viewBox")).toBe("0 0 800 300");
+    size.mockRestore();
   });
 
   it("announces filters-ready at exactly 3.2 seconds", () => {

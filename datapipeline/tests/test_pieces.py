@@ -1,15 +1,7 @@
 """Split pieces cite their own text (corpus-cleanup 1.10c): `pack_units`, `piece_reference`
 and the adapters that use them."""
-import os
 import random
 import re
-import sys
-
-os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
-os.environ.setdefault("OPENAI_API_KEY", "sk-test")
-os.environ.setdefault("QDRANT_URL", "http://localhost:6333")
-os.environ.setdefault("QDRANT_API_KEY", "test")
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from ingest.common import DISPLAY_PASSAGE_MAX_OVERSHOOT, split_display_passage
 from ingest.pieces import Segment, cut_at_units, pack_text, pack_units, piece_reference
@@ -87,11 +79,7 @@ def test_split_display_passage_never_cuts_a_kept_span():
     text = "\n\n".join(paras)
     starts = [text.index(p) for p in paras]
     keep = [(s, s + len(p)) for s, p in zip(starts, paras)]
-    for piece in split_display_passage(text, CAP, keep):
-        assert piece in paras or all(p in piece or p not in text for p in paras)
-        start = text.index(piece)
-        for a, b in keep:
-            assert not (a < start < b) and not (a < start + len(piece) < b)
+    assert split_display_passage(text, CAP, keep) == paras
 
 
 def test_cut_at_units_keeps_an_opening_quote_with_its_paragraph():

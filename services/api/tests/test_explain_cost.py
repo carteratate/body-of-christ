@@ -24,7 +24,6 @@ class _Stream:
         return iterate()
 
 
-@pytest.mark.asyncio
 async def test_explanation_stream_records_reported_token_cost():
     captured = {}
     tracker = CostTracker()

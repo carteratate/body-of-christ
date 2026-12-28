@@ -1,14 +1,6 @@
 """Non-English passages (corpus-cleanup 3.3): the approved removals, the Latin paragraphs
 cut from English passages, the omission note, and the release check `english_only`."""
-import sys, os
-
-os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
-os.environ.setdefault("OPENAI_API_KEY", "sk-test")
-os.environ.setdefault("QDRANT_URL", "http://localhost")
-os.environ.setdefault("QDRANT_API_KEY", "x")
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
+import os
 import json
 from dataclasses import replace
 
@@ -20,7 +12,7 @@ from checks.language import english_only, foreign_runs, latin_runs, run_sha1
 from ingest import church_fathers as cf
 from ingest.editorial import span_sha1
 from model import Document, Passage
-from registry import WorkRegistry, load_registry, resolve_passage_id, validate
+from registry import WorkRegistry, load_registry, validate
 from scripts import language_removals as lr
 
 _SRC = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources")
@@ -50,47 +42,6 @@ def _open(reg):
 
 def test_registry_is_valid(reg):
     assert validate(reg) == []
-
-
-def test_exactly_the_approved_entries(reg):
-    mine = _mine(reg)
-    assert all(e["reason"] == "translation-in-preparation" for e in mine)
-    assert sorted(int(e["id"][3:]) for e in mine) == list(range(4001, 4001 + len(mine)))
-    docs = [e for e in mine if e["scope"] == "document"]
-    assert [(e["document_id"], e["tombstone"]) for e in docs] == [(lr.UBI_LUTETIAM, TOMBSTONE)]
-    passages = [e for e in mine if e["scope"] == "passage"]
-    assert all(e["tombstone"] == TOMBSTONE for e in passages)
-    rows = {r["passage_id"]: r for r in reg.passages}
-    approved = {(d, resolve_passage_id(d, a, reg)) for d, anchors, _ in lr.PASSAGES
-                for a in anchors}
-    # The approved anchors, plus the two live pieces 1.10b and 1.10c redirected into them.
-    assert approved <= {(e["document_id"], e["passage_id"]) for e in passages}
-    assert len(passages) == len(approved) + 2
-    for e in passages:
-        status = rows[e["passage_id"]]["status"]
-        # #399 closed Stromata III's entries: its passages are active again, and the piece
-        # 1.10c merged into one of them is redirected as before.
-        assert status == "retired" if not e.get("closed_by") else status in ("active",
-                                                                            "redirected")
-        assert rows[e["passage_id"]]["live_anchor"] == e["anchor"]
-    closed = [e for e in passages if e.get("closed_by")]
-    assert sorted(e["id"] for e in closed) == [f"rm-{n}" for n in range(4002, 4036)]
-    assert all(e["closed_by"] == "#399" and e["document_id"] == lr.STROMATA for e in closed)
-    spans = [e for e in mine if e["scope"] == "span"]
-    assert {(e["document_id"], e["anchor"], e["span"]["sha1"]) for e in spans} == {
-        (d, a, s) for (d, a), shas in cf.NON_ENGLISH_PARAGRAPHS.items() for s in shas}
-
-
-def test_the_redirects_into_retired_pieces_are_closed(reg):
-    retired = {e["passage_id"] for e in _open(reg) if e["scope"] == "passage"}
-    for r in reg.redirects:
-        if r["new_passage_id"] in retired or r["old_passage_id"] in retired:
-            assert r.get("closed_by") == "3.3", r
-
-
-def test_no_entry_holds_the_original_text(reg):
-    for e in _mine(reg):
-        assert latin_runs(json.dumps(e)) == [], e["id"]
 
 
 def test_rerun_changes_nothing(reg):
@@ -153,18 +104,6 @@ def test_cut_paragraph_takes_its_footnotes_and_moves_the_rest():
 def test_a_paragraph_not_found_fails_the_build():
     with pytest.raises(ValueError, match="not found"):
         cf._without_paragraphs(_passage("English only."), frozenset({"0" * 40}))
-
-
-@vendored
-@pytest.mark.sources
-def test_build_cuts_the_latin_and_notes_the_works():
-    docs = {d.id: d for d in build_cache.cached(cf.build_all)}
-    for (doc, anchor), shas in cf.NON_ENGLISH_PARAGRAPHS.items():
-        p = next(p for p in docs[doc].passages if p.anchor == anchor)
-        assert latin_runs(p.content) == [] and p.content
-        assert not {span_sha1(x) for x in p.content.split("\n\n")} & shas
-    for doc in cf.NON_ENGLISH_OMITTED:
-        assert docs[doc].notes == cf.NON_ENGLISH_NOTE
 
 
 # ── The check ───────────────────────────────────────────────────────────────

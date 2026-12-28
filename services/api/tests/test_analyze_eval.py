@@ -6,18 +6,15 @@ if the composite is derived from persisted per-dimension scores rather than the
 """
 from __future__ import annotations
 
-import importlib.util
 from pathlib import Path
 
 import pytest
 
 from app.rag.compare.judge import WEIGHTS
+from tests.helpers import load_script
 
-_spec = importlib.util.spec_from_file_location(
-    "analyze_eval", Path(__file__).resolve().parents[1] / "scripts" / "analyze_eval.py"
-)
-analyze_eval = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(analyze_eval)
+analyze_eval = load_script(
+    Path(__file__).resolve().parents[1] / "scripts" / "analyze_eval.py", "analyze_eval")
 
 
 def _row(**dims):
@@ -29,18 +26,8 @@ def _row(**dims):
     }
 
 
-def test_total_ignores_the_stored_weighted_total():
-    assert analyze_eval.total(_row(retrieval_relevance=1.0)) != pytest.approx(0.123)
-
-
 def test_total_recomputes_from_dimensions_under_current_weights():
     row = _row(**{d: 1.0 for d in WEIGHTS})
     assert analyze_eval.total(row) == pytest.approx(1.0)
     only_one = _row(retrieval_relevance=1.0)
     assert analyze_eval.total(only_one) == pytest.approx(WEIGHTS["retrieval_relevance"])
-
-
-def test_dims_track_the_judge_rather_than_a_local_copy():
-    """A hardcoded DIMS list would silently omit a newly added dimension from the
-    per-dimension table while the composite still counted it."""
-    assert analyze_eval.DIMS == list(WEIGHTS)

@@ -1,20 +1,17 @@
 import Link from "next/link";
 import { api } from "@/lib/api";
+import { ArmTable } from "@/components/ArmTable";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Explain } from "@/components/Explain";
 import { Fig } from "@/components/Fig";
 import { Grade } from "@/components/Grade";
-import { toQuery } from "@/components/RunNav";
+import { type RunPageProps, toQuery } from "@/components/RunNav";
 import { ViewShell } from "@/components/ViewShell";
+import { plural } from "@/lib/format";
 import { CITATION_HELP, questionText, reasonText, stageName, DECISION } from "@/lib/plain";
 import type { CitationArmData, CitationsView, Definition } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
-
-type Props = {
-  params: Promise<{ runId: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-};
 
 const BUDGET_INTRO: Record<string, string> = {
   "same budget":
@@ -25,10 +22,6 @@ const BUDGET_INTRO: Record<string, string> = {
     "These add candidates on top of production's, so they cost more. Judge them on what they add for that cost, " +
     "never against the same-budget list.",
 };
-
-function plural(n: number, one: string, many = `${one}s`): string {
-  return `${n} ${n === 1 ? one : many}`;
-}
 
 function tokens(t: Partial<Record<string, number>>): string {
   const parts = Object.entries(t)
@@ -192,7 +185,7 @@ function CountTable({
   );
 }
 
-export default async function CitationsPage({ params, searchParams }: Props) {
+export default async function CitationsPage({ params, searchParams }: RunPageProps) {
   const { runId } = await params;
   const query = toQuery(await searchParams);
   let v: CitationsView, defs: Record<string, Definition>;
@@ -314,38 +307,29 @@ export default async function CitationsPage({ params, searchParams }: Props) {
             against production had production answered in those searches instead. The score uses only the questions both
             setups answered, so its count can be smaller.
           </p>
-          <div className="scroll">
-            <table data-testid="cite-fallback">
-              <thead>
-                <tr>
-                  <th>Setup</th>
-                  {v.thresholds.map((t) => (
-                    <th className="n" key={t}>
-                      Fewer than {t}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {v.arms_data.map((a) => (
-                  <tr key={a.arm_id}>
-                    <td>{a.arm_id}</td>
-                    {a.fallback.map((f) => (
-                      <td className="n wrap" key={f.threshold}>
-                        <span className="small">
-                          {f.questions_below} of {f.questions}
-                          {f.exact > 0 ? ` (${f.exact_below} of ${f.exact})` : ""}
-                        </span>
-                        <div>
-                          <Fig f={f.q_delta_with_fallback} defs={defs} />
-                        </div>
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ArmTable
+            testid="cite-fallback"
+            cellClass="n wrap"
+            arms={v.arms_data}
+            columns={v.thresholds.map((t, i) => ({
+              key: t,
+              label: `Fewer than ${t}`,
+              cell: (a: CitationArmData) => {
+                const f = a.fallback[i];
+                return (
+                  <>
+                    <span className="small">
+                      {f.questions_below} of {f.questions}
+                      {f.exact > 0 ? ` (${f.exact_below} of ${f.exact})` : ""}
+                    </span>
+                    <div>
+                      <Fig f={f.q_delta_with_fallback} defs={defs} />
+                    </div>
+                  </>
+                );
+              },
+            }))}
+          />
 
           <h3>Questions that name their passage</h3>
           <div className="scroll">

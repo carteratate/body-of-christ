@@ -3,10 +3,8 @@ import { describe, expect, it } from "vitest";
 import type { ContentsNode } from "@/lib/api";
 import {
   ancestorKeys,
-  countByKind,
   indexContents,
   matchingKeys,
-  nodeForChapter,
   opensOwnContent,
   pathKeys,
   visibleRows,
@@ -112,12 +110,5 @@ describe("contents tree logic", () => {
     const shared = node("part-1", "c1", [node("section-1", "c1", [], { anchor: "ccc/26" })], { anchor: "ccc/26" });
     expect(opensOwnContent(shared)).toBe(false);
     expect(opensOwnContent({ ...shared, anchor: "ccc/25" })).toBe(true);
-  });
-
-  it("finds the reader's place and counts kinds", () => {
-    expect(nodeForChapter(SUMMA, "i/q1/a1")?.key).toBe("I/q1/a1");
-    expect(nodeForChapter(CATECHISM, "ccc/a4")?.key).toBe("article-4");
-    expect(nodeForChapter(SUMMA, "nowhere")).toBeNull();
-    expect([...countByKind(SUMMA)]).toEqual([["part", 2], ["question", 2], ["article", 3]]);
   });
 });

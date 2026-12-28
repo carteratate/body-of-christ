@@ -13,6 +13,7 @@ from app.models.auth import AuthUser
 from app.routes import sources
 from app.routes.documents import get_document, get_document_reader, get_document_toc
 from tests.fake_pool import FakePool
+from tests.helpers import route_client
 
 DOC = "11111111-1111-1111-1111-111111111111"
 URL = "https://www.papalencyclicals.net/leo13/l13liber.htm"
@@ -67,38 +68,15 @@ def test_document_metadata_names_the_access_and_the_source():
     assert resp.source_url == URL
 
 
-def test_without_migration_0041_every_document_reads_as_full():
+@pytest.mark.parametrize("route", [get_document, get_document_toc])
+def test_a_missing_column_never_opens_a_document(route):
+    """A document whose access cannot be read is not served."""
     pool = FakePool()
-    pool.conn.fetchrow.side_effect = [
-        asyncpg.UndefinedColumnError('column d.reader_access does not exist'), _doc_row("full")]
-    with patch("app.routes.documents.get_pool", return_value=pool):
-        resp = asyncio.run(get_document(DOC, user=USER))
-    assert resp.reader_access == "full"
-    first, second = [c.args[0] for c in pool.conn.fetchrow.await_args_list]
-    assert "d.reader_access" in first
-    assert "'full' AS reader_access" in second and "d.chunk_count" in second
-
-
-def test_a_missing_outline_never_switches_off_the_access_check():
-    """Without 0037 the row falls back for the outline only, so an excerpt-only
-    document stays refused."""
-    pool = FakePool()
-    pool.conn.fetchrow.side_effect = [
-        asyncpg.UndefinedColumnError('column d.chunk_count does not exist'), _doc_row("excerpt")]
+    pool.conn.fetchrow.side_effect = asyncpg.UndefinedColumnError(
+        "column d.reader_access does not exist")
     with patch("app.routes.documents.get_pool", return_value=pool):
         with pytest.raises(HTTPException) as caught:
-            asyncio.run(get_document_toc(DOC, user=USER))
-    assert caught.value.status_code == 403
-    second = pool.conn.fetchrow.await_args_list[1].args[0]
-    assert "d.reader_access" in second and "d.chunk_count" not in second
-
-
-def test_an_unrelated_missing_column_is_not_swallowed():
-    pool = FakePool()
-    pool.conn.fetchrow.side_effect = asyncpg.UndefinedColumnError('column d.metadata does not exist')
-    with patch("app.routes.documents.get_pool", return_value=pool):
-        with pytest.raises(HTTPException) as caught:
-            asyncio.run(get_document(DOC, user=USER))
+            asyncio.run(route(DOC, user=USER))
     assert caught.value.status_code == 503
     assert pool.conn.fetchrow.await_count == 1
 
@@ -145,7 +123,7 @@ def test_a_full_document_carries_no_credit():
         "reader_access": "full", "source_url": None, "source_credit": None}
 
 
-def test_document_access_maps_each_id_and_tolerates_a_missing_column():
+def test_document_access_maps_each_id():
     excerpt = uuid.UUID(DOC)
     pool = AsyncMock()
     pool.fetch.return_value = [
@@ -158,9 +136,6 @@ def test_document_access_maps_each_id_and_tolerates_a_missing_column():
     assert access[DOC].source_credit == reader_access.CATECHISM_NOTICE
     assert reader_access.access_fields(access, "unknown-id") == {
         "reader_access": "full", "source_url": None, "source_credit": None}
-
-    pool.fetch.side_effect = asyncpg.UndefinedColumnError("reader_access")
-    assert asyncio.run(reader_access.document_access(pool, [DOC])) == {}
 
 
 def _source(doc_id, title):
@@ -186,14 +161,15 @@ def test_sources_marks_excerpt_documents_from_a_fresh_read_past_the_cache():
     assert pool.conn.fetch.await_count == 3
 
 
-def test_sources_without_migration_0041_reads_as_full():
+def test_the_signed_in_library_still_lists_when_reader_access_cannot_be_read():
+    # The reader refuses an excerpt-only document itself; the public list refuses (503).
     pool = FakePool()
     pool.conn.fetch.side_effect = [[_source("a", "Libertas")],
                                    asyncpg.UndefinedColumnError("reader_access")]
     with (patch("app.routes.sources.get_pool", return_value=pool),
           patch.object(sources, "_sources_cache", None)):
         resp = asyncio.run(sources.get_sources(user=USER))
-    assert resp.sources[0].reader_access == "full"
+    assert [s.id for s in resp.sources] == ["a"]
 
 
 # ── Passage sources: every surface learns which documents are excerpt-only ──────
@@ -203,39 +179,6 @@ def _excerpt_for(doc_id):
         str(doc_id): reader_access.DocumentAccess("excerpt", URL, reader_access.VATICAN_CREDIT)})
 
 
-@pytest.mark.asyncio
-async def test_search_chunk_events_carry_reader_access():
-    from unittest.mock import MagicMock
-
-    from app.rag.pipeline import run_search_pipeline
-    from app.rag.search_plan import resolve_search_plan
-    from app.rag.steps.types import RankedChunk
-
-    chunk = RankedChunk(chunk_id="00000000-0000-0000-0000-000000000001", content="x",
-                        reference="Libertas 1", collection="papal", document_id=DOC,
-                        document_title="Libertas", author="Pope Leo XIII", reranker_score=0.9)
-    result = MagicMock(chunks=[chunk], outcome="success", total_cost=0.0, context={},
-                       collection_outcomes={"papal": "results"}, delivery_outcome=None)
-
-    async def no_explanation(*args, **kwargs):
-        return
-        yield
-
-    with patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=result)), \
-         patch("app.rag.pipeline.get_pool", return_value=MagicMock()), \
-         patch("app.rag.pipeline.document_access", _excerpt_for(DOC)), \
-         patch("app.rag.pipeline.stream_explanation", no_explanation):
-        events = [e async for e in run_search_pipeline(
-            query="liberty", collections=["papal"], translation="CPDV", quota=3,
-            user_id=None, search_plan=resolve_search_plan(["papal"], 3))]
-
-    [event] = [e for e in events if e["type"] == "chunk"]
-    assert event["source"]["reader_access"] == "excerpt"
-    assert event["source"]["source_url"] == URL
-    assert event["source"]["source_credit"] == reader_access.VATICAN_CREDIT
-
-
-@pytest.mark.asyncio
 async def test_a_failed_access_lookup_degrades_to_the_reader_link():
     from unittest.mock import MagicMock
 
@@ -246,40 +189,6 @@ async def test_a_failed_access_lookup_degrades_to_the_reader_link():
         assert await _document_access_for([MagicMock(document_id=DOC)]) == {}
 
 
-def _client(router):
-    from fastapi import FastAPI
-    from fastapi.testclient import TestClient
-
-    from app.deps.auth import get_current_user
-
-    app = FastAPI()
-    app.include_router(router, prefix="/v1")
-    app.dependency_overrides[get_current_user] = lambda: AuthUser(user_id="u", email=None)
-    return TestClient(app)
-
-
-def test_bookmarks_carry_reader_access():
-    from datetime import datetime, timezone
-
-    from app.routes.bookmarks import router
-
-    pool = AsyncMock()
-    pool.fetch.return_value = [{
-        "id": "00000000-0000-0000-0000-0000000000b1",
-        "chunk_id": "00000000-0000-0000-0000-0000000000c1",
-        "created_at": datetime(2026, 10, 16, tzinfo=timezone.utc), "note": None,
-        "content": "Liberty, the highest of natural endowments...", "reference": "Libertas 1",
-        "anchor": "a1", "chapter_key": "c1", "unit_label": None, "document_id": DOC,
-        "collection": "papal", "document_title": "Libertas", "author": "Pope Leo XIII",
-    }]
-    with patch("app.routes.bookmarks.get_pool", return_value=pool), \
-         patch("app.routes.bookmarks.document_access", _excerpt_for(DOC)):
-        body = _client(router).get("/v1/bookmarks").json()
-    source = body["bookmarks"][0]["chunk"]["source"]
-    assert (source["reader_access"], source["source_url"]) == ("excerpt", URL)
-    assert source["source_credit"] == reader_access.VATICAN_CREDIT
-
-
 # ── Reading progress ─────────────────────────────────────────────────────────
 
 def test_reading_progress_is_not_written_for_an_excerpt_only_document():
@@ -288,7 +197,7 @@ def test_reading_progress_is_not_written_for_an_excerpt_only_document():
     pool = AsyncMock()
     with patch("app.routes.reading_progress.get_pool", return_value=pool), \
          patch("app.routes.reading_progress.document_access", _excerpt_for(DOC)):
-        resp = _client(router).put(f"/v1/reading-progress/{DOC}",
+        resp = route_client(router).put(f"/v1/reading-progress/{DOC}",
                                    json={"chapter_key": "c1", "anchor": None})
     assert resp.status_code == 403
     assert resp.json()["detail"]["code"] == "reader_restricted"
@@ -304,7 +213,7 @@ def test_reading_progress_filters_excerpt_documents_before_the_limit():
     pool.fetch.return_value = []
     pool.fetchrow.return_value = None
     with patch("app.routes.reading_progress.get_pool", return_value=pool):
-        client = _client(router)
+        client = route_client(router)
         client.get("/v1/reading-progress?limit=3")
         single = client.get(f"/v1/reading-progress/{DOC}")
     list_sql, _, limit = pool.fetch.await_args.args
@@ -314,27 +223,10 @@ def test_reading_progress_filters_excerpt_documents_before_the_limit():
     assert single.status_code == 404
 
 
-def test_reading_progress_without_migration_0041_lists_everything():
-    from datetime import datetime, timezone
-
-    from app.routes.reading_progress import router
-
-    row = {"document_id": DOC, "chapter_key": "c1", "chapter_label": "C1", "anchor": None,
-           "updated_at": datetime(2026, 10, 16, tzinfo=timezone.utc),
-           "collection": "papal", "document_title": "T", "author": None}
-    pool = AsyncMock()
-    pool.fetch.side_effect = [
-        asyncpg.UndefinedColumnError("column d.reader_access does not exist"), [row]]
-    with patch("app.routes.reading_progress.get_pool", return_value=pool):
-        items = _client(router).get("/v1/reading-progress").json()["items"]
-    assert [i["document_id"] for i in items] == [DOC]
-    assert "reader_access" not in pool.fetch.await_args_list[1].args[0]
-
-
 def test_a_part_links_to_its_own_page():
-    from app.reader_access import DocumentAccess, access_fields
     rulers = "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-governanti.html"
     fathers = "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651208_epilogo-concilio-padri.html"
-    access = {"d": DocumentAccess("excerpt", fathers, "credit", {"To Rulers": rulers})}
-    assert access_fields(access, "d", "To Rulers")["source_url"] == rulers
-    assert access_fields(access, "d", "To the Council Fathers")["source_url"] == fathers
+    access = {"d": reader_access.DocumentAccess("excerpt", fathers, "credit", {"To Rulers": rulers})}
+    assert reader_access.access_fields(access, "d", "To Rulers")["source_url"] == rulers
+    assert reader_access.access_fields(
+        access, "d", "To the Council Fathers")["source_url"] == fathers

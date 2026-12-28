@@ -51,7 +51,6 @@ import registry  # noqa: E402
 ITEM = "3.1"
 FIRST_ID = 5001
 LAST_ID = 6999
-NOTE_RULE = "common._p_text_without_notes"
 R1_FILE = os.path.join(registry.REGISTRY_DIR, "rule_a_R1.json")
 
 # --------------------------------------------------------------------------- Church acts
@@ -308,10 +307,17 @@ def apply(reg: registry.WorkRegistry, entries: list[dict], today: str) -> None:
     reg.removals[:] = sorted(
         entries + [e for e in reg.removals if e.get("added_by") != ITEM],
         key=lambda e: (e["collection"], e["document_id"], e.get("anchor") or ""))
+    retire(reg, retiring, ITEM, today)
+
+
+def retire(reg: registry.WorkRegistry, retiring: set[str], item: str, today: str) -> None:
+    """Drop the kept-text entries of the `retiring` passages (one says a passage still holds
+    its live text; a retired one holds none), close their redirects for `item`, and set
+    their rows `retired`."""
     reg.kept_text[:] = [e for e in reg.kept_text if e["passage_id"] not in retiring]
     for r in reg.redirects:
         if r["old_passage_id"] in retiring and not r.get("closed_by"):
-            r["closed_by"], r["closed_on"] = ITEM, today
+            r["closed_by"], r["closed_on"] = item, today
     for r in reg.passages:
         if r["passage_id"] in retiring:
             if r["status"] not in ("active", "retired", "redirected"):
@@ -323,18 +329,21 @@ def sync_note_counts(reg: registry.WorkRegistry, entries: list[dict], documents,
                      today: str) -> None:
     """Keep 1.10b's note counts in step: a removed document's count closes (`closed_by`
     3.1), and a document that loses passages counts the notes its built passages still
-    hold. `documents`: the Church Fathers build, with these entries applied."""
+    hold, its entry closing when none is left. `documents`: the Church Fathers build, with these entries applied."""
     removed = {e["document_id"] for e in entries if e["scope"] == "document"}
     touched = {e["document_id"] for e in entries if e["scope"] == "passage"}
     counts = {d.id: sum((p.metadata or {}).get("editor_note_count", 0) for p in d.passages)
               for d in documents if d.id in touched}
     for e in reg.removals:
-        if e["scope"] != "class" or (e.get("span") or {}).get("rule") != NOTE_RULE:
+        if e["scope"] != "class" or (e.get("span") or {}).get("rule") != registry.NOTE_RULE:
             continue
         if e["document_id"] in removed and e.get("closed_by") in (None, ITEM):
             e["closed_by"], e["closed_on"] = ITEM, e.get("closed_on") or today
         elif e["document_id"] in counts and not e.get("closed_by"):
-            e["span"]["count"] = counts[e["document_id"]]
+            if counts[e["document_id"]]:
+                e["span"]["count"] = counts[e["document_id"]]
+            else:
+                e["closed_by"], e["closed_on"] = ITEM, today
 
 
 def main() -> None:

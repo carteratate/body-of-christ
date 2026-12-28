@@ -116,7 +116,7 @@ def analyse(run_id: str, home: Path | None = None, *, judged: str | None = None,
     for e in rd.iter(StageEvent):
         if e.attempt_id in keep:
             events[e.attempt_id].append(e)
-    subject = {p.passage_id: passage_subject_hash(p.model_copy(update={"context_sha256": None}))
+    subject = {p.passage_id: passage_subject_hash(p)
                for p in rd.iter(Passage)}
     kept: dict[tuple[str, str], list[str]] = {}
     for a in attempts:

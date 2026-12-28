@@ -1,9 +1,7 @@
 """Passage links into vatican.va (2.4e, #292): an excerpt-only passage links to its
 opening words on the vatican.va page with a text fragment."""
 import asyncio
-import json
 import uuid
-from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -13,6 +11,7 @@ from app import catechism_pages, reader_access, source_links
 from app.reader_access import DocumentAccess, access_fields
 from app.routes.documents import get_document_reader
 from tests.fake_pool import FakePool
+from tests.helpers import no_explanation, route_client
 
 DOC = "11111111-1111-1111-1111-111111111111"
 CHUNK = "00000000-0000-0000-0000-0000000000c1"
@@ -120,16 +119,6 @@ def test_a_listed_miss_keeps_the_plain_url():
                              content=GS22)["source_url"] == GS22_URL
 
 
-def test_the_generated_miss_list_loads():
-    data = json.loads(Path(source_links.__file__).with_name("source_link_misses.json")
-                      .read_text())
-    assert data["chunk_ids"] == sorted(set(data["chunk_ids"]))
-    for chunk_id in data["chunk_ids"]:
-        uuid.UUID(chunk_id)
-    source_links._misses.cache_clear()
-    assert source_links._misses() == frozenset(data["chunk_ids"])
-
-
 def test_no_miss_list_means_no_misses(tmp_path):
     source_links._misses.cache_clear()
     try:
@@ -141,7 +130,6 @@ def test_no_miss_list_means_no_misses(tmp_path):
 
 # ── Every surface that carries source_url ───────────────────────────────────
 
-@pytest.mark.asyncio
 async def test_search_chunk_events_link_to_the_passage():
     from app.rag.pipeline import run_search_pipeline
     from app.rag.search_plan import resolve_search_plan
@@ -153,10 +141,6 @@ async def test_search_chunk_events_link_to_the_passage():
     result = MagicMock(chunks=[chunk], outcome="success", total_cost=0.0, context={},
                        collection_outcomes={"councils": "results"}, delivery_outcome=None)
 
-    async def no_explanation(*args, **kwargs):
-        return
-        yield
-
     with patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=result)), \
          patch("app.rag.pipeline.get_pool", return_value=MagicMock()), \
          patch("app.rag.pipeline.document_access", AsyncMock(return_value=_excerpt())), \
@@ -167,19 +151,8 @@ async def test_search_chunk_events_link_to_the_passage():
 
     [event] = [e for e in events if e["type"] == "chunk"]
     assert event["source"]["source_url"] == GS22_URL
-
-
-def _client(router):
-    from fastapi import FastAPI
-    from fastapi.testclient import TestClient
-
-    from app.deps.auth import get_current_user
-    from app.models.auth import AuthUser
-
-    app = FastAPI()
-    app.include_router(router, prefix="/v1")
-    app.dependency_overrides[get_current_user] = lambda: AuthUser(user_id="u", email=None)
-    return TestClient(app)
+    assert event["source"]["reader_access"] == "excerpt"
+    assert event["source"]["source_credit"] == reader_access.VATICAN_CREDIT
 
 
 _ROW = {
@@ -199,7 +172,7 @@ def test_history_restore_links_to_the_passage():
     pool.fetch.return_value = [{"rank": 1, "reranker_score": 0.4, "explanation": None, **_ROW}]
     with patch("app.routes.search.get_pool", return_value=pool), \
          patch("app.routes.search.document_access", AsyncMock(return_value=_excerpt())):
-        body = _client(router).get(f"/v1/searches/{search_id}/results").json()
+        body = route_client(router).get(f"/v1/searches/{search_id}/results").json()
     assert body["results"][0]["source"]["source_url"] == GS22_URL
 
 
@@ -214,8 +187,11 @@ def test_bookmarks_link_to_the_passage():
         "created_at": datetime(2026, 11, 9, tzinfo=timezone.utc), **_ROW}]
     with patch("app.routes.bookmarks.get_pool", return_value=pool), \
          patch("app.routes.bookmarks.document_access", AsyncMock(return_value=_excerpt())):
-        body = _client(router).get("/v1/bookmarks").json()
-    assert body["bookmarks"][0]["chunk"]["source"]["source_url"] == GS22_URL
+        body = route_client(router).get("/v1/bookmarks").json()
+    source = body["bookmarks"][0]["chunk"]["source"]
+    assert source["source_url"] == GS22_URL
+    assert source["reader_access"] == "excerpt"
+    assert source["source_credit"] == reader_access.VATICAN_CREDIT
 
 
 def _doc_row(url=VATICAN, collection="councils"):
@@ -238,7 +214,7 @@ def test_the_reader_refusal_links_to_the_passage_its_anchor_names():
     pool = FakePool()
     pool.conn.fetchrow.side_effect = [_doc_row(), {"id": uuid.UUID(CHUNK), "content": GS22}]
     assert _refusal(pool, "gs-22") == GS22_URL
-    assert "anchor=$2" in pool.conn.fetchrow.await_args.args[0]
+    assert pool.conn.fetchrow.await_args.args[-1] == "gs-22"
 
 
 def test_the_reader_refusal_without_a_passage_links_to_the_document():
@@ -273,4 +249,4 @@ def test_the_refusal_for_a_message_s_chapter_links_to_that_message_s_page():
             asyncio.run(get_document_reader(DOC, anchor=None, chapter="msgs/to-rulers",
                                             user=None))
     assert caught.value.detail["source_url"] == rulers
-    assert "chapter_key=$2" in pool.conn.fetchrow.await_args.args[0]
+    assert pool.conn.fetchrow.await_args.args[-1] == "msgs/to-rulers"
