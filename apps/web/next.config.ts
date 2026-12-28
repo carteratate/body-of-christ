@@ -21,7 +21,9 @@ const nextConfig: NextConfig = {
   // Without this, `next dev` writes its own apps/web/AGENTS.md whenever an agent runs it.
   agentRules: false,
   ...(process.env.NODE_ENV === "development"
-    ? { allowedDevOrigins: ["127.0.0.1"] }
+    ? // `lenovo` is the home server's Tailscale name. A page opened from a host missing here
+      // loads but never becomes interactive: `next dev` refuses it its scripts.
+      { allowedDevOrigins: ["127.0.0.1", "lenovo"] }
     : {}),
   async headers() {
     return [

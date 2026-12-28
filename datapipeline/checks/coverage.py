@@ -40,22 +40,34 @@ def _drop_marker(m: re.Match) -> str:
     return " "
 
 
-_WS = re.compile(r"\s+")
-_NON_ALNUM = re.compile(r"[\W_]+")
+class _AlnumOnly(dict):
+    """A `str.translate` table that deletes every character but letters and digits, filled
+    as characters are met. Several times faster than a regular expression here."""
+
+    def __missing__(self, code: int) -> int | None:
+        self[code] = code if chr(code).isalnum() else None
+        return self[code]
+
+
+_ALNUM_ONLY = _AlnumOnly()
 # A sentence also ends at a bracketed note caller after its stop ("a flock.[10] This", the
 # vatican.va pages of Pius XI's encyclicals), which `normalize` then drops, and at a closing
 # quotation mark after its stop ('they asked, "If aught is wanting, instruct us." Then',
 # Paterna Caritas, papal coverage plan phase 2).
-_SENTENCE_END = re.compile(r"(?:(?<=[.!?])|(?<=[.!?]\[\d\])|(?<=[.!?]\[\d\d\])|(?<=[.!?]\[\d\d\d\])"
-                           r"|(?<=[.!?][\"”’']))"
-                           r"\s+(?=[A-Z])")
+# The pattern opens with the whitespace so the scan jumps from space to space; each
+# lookbehind therefore ends with that first space.
+_SENTENCE_END = re.compile(r"\s(?:(?<=[.!?]\s)|(?<=[.!?]\[\d\]\s)|(?<=[.!?]\[\d\d\]\s)"
+                           r"|(?<=[.!?]\[\d\d\d\]\s)|(?<=[.!?][\"”’']\s))"
+                           r"\s*(?=[A-Z])")
 
 
 def normalize(text: str) -> str:
     """NFKC, lowercase, curly quotes to straight, ligatures spelled out, markers removed,
     whitespace collapsed."""
-    text = _MARKERS.sub(_drop_marker, unicodedata.normalize("NFKC", text))
-    return _WS.sub(" ", text.lower().translate(_QUOTES)).strip()
+    text = unicodedata.normalize("NFKC", text)
+    if "[" in text or "{{" in text:
+        text = _MARKERS.sub(_drop_marker, text)
+    return " ".join(text.lower().translate(_QUOTES).split())
 
 
 def match_key(normalized: str) -> str:
@@ -64,7 +76,7 @@ def match_key(normalized: str) -> str:
     (`get_text(" ")` puts a space between "<i>Gentium</i>" and ","), print ellipses
     differently, and move markers such as "Objection 1:" into a label, so spacing and
     punctuation are not evidence either way."""
-    return _NON_ALNUM.sub("", normalized)
+    return normalized.translate(_ALNUM_ONLY)
 
 
 def measurable(sentence: str) -> bool:
