@@ -106,7 +106,7 @@ async def ask(option: str, question: str, collections: Sequence[str], index: Cit
         return r
 
     began = time.perf_counter()
-    r = await session.call("naming", worst, None, run, lambda e: False)
+    r = await session.call("citations", worst, None, run, lambda e: False)
     out = {"option": option, "model": how.model, "reasoning": how.reasoning, "seconds": time.perf_counter() - began, "text": r.text, "error": r.completion_error,
            "input_tokens": r.input_tokens, "output_tokens": r.output_tokens, "cached_tokens": r.cached_tokens, "cache_write_tokens": r.cache_write_tokens,
            "usd": str(session.spans[-1].cost_usd), "fresh_usd": str((r.input_tokens * p.input + r.output_tokens * p.output) / Decimal(1_000_000)), "system": system if not how.sees_works else None}
@@ -142,7 +142,7 @@ async def buy(*, options: Sequence[str] = OPTIONS, todo: Sequence[str] | None = 
     async def one(k: str, session: PaidSession) -> None:
         nonlocal failed
         question, collections = exp015.asked(k, home)
-        session.begin(f"naming:{k}", CallBudget(requests={"embed": 4, "naming": TRIES}))
+        session.begin(f"naming:{k}", CallBudget(requests={"embed": 4, "citations": TRIES}))
         mark, got = f"naming:{k}:{time.time_ns()}", {}
         ledger.log(id=mark, state="reserved", usd=str(HOLD))
         try:
