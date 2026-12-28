@@ -1949,3 +1949,20 @@ def test_patmores_unknown_eros_and_principle_in_art():
     # The verse an essay quotes keeps its lines.
     assert "You must love him ere to you\nHe will seem worthy of your love," in _text(
         docs["Principle in Art"])                      # Wordsworth, in Poetical Integrity
+
+
+# --------------------------------------------------------------- Thérèse's Poems
+
+
+def test_therese_poems_keep_the_print_and_leave_the_editors_out():
+    doc = _built()["Poems of Sister Teresa"]
+    text = _text(doc)
+    # CCEL's misreadings, read against the 1907 print.
+    assert "Is here the star that guides my way;\nThy countenance" in text
+    assert "I dwell in this blest place" in text and "O Chastity, my sword" in text
+    # Emery's note, the editors' line, stanza numbers and rules are not in the text.
+    assert "varying metres" not in text and "drawn by Sister Teresa" not in text
+    assert "* * * * *" not in text and "\u00ad" not in text
+    bethany = next(p for p in doc.passages if p.chapter_label == "Jesus at Bethany")
+    assert {bethany.content[h["at"]:h["end"]].rstrip(".") for h in bethany.metadata["headings"]} \
+        >= {"MARY MAGDALENE", "OUR LORD"}
