@@ -1172,5 +1172,53 @@
   "find": "teaching us: Are ye fasting",
   "replace": "teaching us: 'Are ye fasting",
   "why": "the opening quotation mark the print has (p. 183)"
+ },
+ {
+  "passage": "0036",
+  "find": "thy, goodness",
+  "replace": "thy goodness",
+  "why": "no comma in the print"
+ },
+ {
+  "passage": "0050",
+  "find": "hast not hands as one",
+  "replace": "hast not hands? as one",
+  "why": "the stop the print has (p. 100)"
+ },
+ {
+  "passage": "0098",
+  "find": "Wherefore, a bishops",
+  "replace": "Wherefore, O bishops",
+  "why": "a misreading of the print (p. 159)"
+ },
+ {
+  "passage": "0102",
+  "find": "is not worthy of life; and",
+  "replace": "is not worthy of me; and",
+  "why": "a misreading of the print, both scans"
+ },
+ {
+  "passage": "0144",
+  "find": "who receive (not) His",
+  "replace": "who receive not His",
+  "why": "a word the editor restores, in angle brackets in the print, stands unmarked as the others do"
+ },
+ {
+  "passage": "0016",
+  "find": "[ii.4]",
+  "replace": "[ii. 4]",
+  "why": "the print's spacing"
+ },
+ {
+  "passage": "0022",
+  "find": "Adonai, desire not",
+  "replace": "Adonai, I desire not",
+  "why": "a word the transcription lost; the print has it (p. 42)"
+ },
+ {
+  "passage": "0046",
+  "find": "Thou art my son: this day",
+  "replace": "Thou art my son: I this day",
+  "why": "a word the transcription lost; the print has it (p. 93)"
  }
 ]
