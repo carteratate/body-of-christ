@@ -49,11 +49,11 @@ class Book:
 
 
 # In the print's order; a chapter i opens each of Volume I's.
-SAYINGS = Book(2, "the-sayings-of-the-holy-fathers", "The Sayings of the Holy Fathers", 19, 1315)
+SAYINGS = Book(2, "the-sayings-of-the-holy-fathers", "The Sayings of the Holy Fathers", 19, 1316)
 HISTORIES = Book(1, "the-second-book-of-the-histories",
                  "The Second Book of the Histories of the Fathers and Monks", 45, 147)
 ASKETIKON = Book(1, "the-asketikon-of-the-monks-of-tabenna",
-                 "The Asketikon, or the History of the Monks of Tabenna", 21, 54)
+                 "The Asketikon, or the History of the Monks of Tabenna", 21, 55)
 MONKS = Book(1, "the-histories-of-the-monks-of-egypt", "The Histories of the Monks of Egypt", 30, 124)
 BOOKS = (SAYINGS, HISTORIES, ASKETIKON, MONKS)
 # The pages that open with a paragraph: the one before it ends on the page before.
@@ -90,7 +90,7 @@ _QUESTION = re.compile(r"^(?:\d{1,3}\. )?B(?:\.|ROTHER\.) ")
 # Slips of the scans: stray marks, a space before a stop or none after one, a quotation mark with a
 # space on both sides or on neither, two marks run together, a word cut at a hyphen.
 _SLIP = re.compile(r"[{}*/\\^•_|<>⟦⟧¿%°▲£#]| [,;:?!.]|— |  |[a-z][,;:!?][A-Za-z]|\w\"\w"
-                   r"|(?<!\S)[\"'](?!\S)|\"\"|''|\w-(?:\s|$)|[,;:]{2}|\( | \)")
+                   r"|(?<!\S)[\"'](?!\S)|\(\?\)\W{0,3}\(\?\)|-\.|\"\"|''|\w-(?:\s|$)|[,;:]{2}|\( | \)")
 _ENDS = re.compile(r"[.!?:)][\"']*$|\]$")
 
 

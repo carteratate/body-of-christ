@@ -35,7 +35,7 @@ def test_what_the_corpus_has_elsewhere_is_left_out_and_every_passage_has_its_own
         p.chapter_label.split(".")[0] for p in histories.passages}
     assert not any("Palladius" in p.content and "my beloved brother" in p.content for p in asketikon.passages)
     # A question is never cut off from its answer.
-    assert not any(p.content.rsplit("\n\n", 1)[-1].split(". ", 1)[-1].startswith("B. ") for p in sayings.passages)
+    assert not any(budge._QUESTION.match(p.content.rsplit("\n\n", 1)[-1]) for p in sayings.passages)
 
 
 @pytest.mark.xfail(strict=True, reason="the samples wait for Carter's check (ocr serve "

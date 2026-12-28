@@ -868,16 +868,17 @@ DOCUMENTS["church-fathers/bishopsarapionsp0000john-prayer-book"] = {
 DOCUMENTS["church-fathers/paradiseorgarden02ann-the-sayings-of-the-holy-fathers"] = {
     "certainty": "anonymous",
     "attribution_note": "Sayings of the monks of the Egyptian desert, first gathered by unknown "
-                        "hands, perhaps at the end of the 5th century; the order is that of a "
-                        "Syriac collection made in the 7th century in the Church of the East.",
+                        "hands, perhaps at the end of the 5th century; some pieces are later, and "
+                        "the order is that of a Syriac collection made in the 7th century in the "
+                        "Church of the East.",
     "basis": "Quasten II (Spanish), pp. 204-206, which lists this Syriac collection; Budge "
-             "1907, I, pp. xxvii-xxviii"}
+             "1907, I, pp. xxvii-xxviii and xxxvii"}
 DOCUMENTS["church-fathers/paradiseorgarden01ann-the-second-book-of-the-histories"] = {
     "certainty": "anonymous",
     "attribution_note": "Stories of monks and nuns by unknown writers, as a Syriac collection of "
                         "the 7th century, made in the Church of the East, has them; it gave them "
                         "to Palladius.",
-    "basis": "Budge 1907, I, pp. xxvii-xxviii and lxi"}
+    "basis": "Budge 1907, I, pp. xxvii-xxviii, and the heading on p. 197"}
 DOCUMENTS["church-fathers/paradiseorgarden01ann-the-asketikon-of-the-monks-of-tabenna"] = {
     "certainty": "anonymous",
     "attribution_note": "Stories of Pachomius and his monks by an unknown writer, one of several "

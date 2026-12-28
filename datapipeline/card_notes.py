@@ -432,8 +432,8 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     # 5.6a: Budge's Paradise of the Holy Fathers (1907).
     **_fact_as_is("card", "authorship",
         "Sayings of the monks of the Egyptian desert, first gathered by unknown hands, perhaps "
-        "at the end of the 5th century; the order is that of a Syriac collection made in the "
-        "7th century in the Church of the East.",
+        "at the end of the 5th century; some pieces are later, and the order is that of a "
+        "Syriac collection made in the 7th century in the Church of the East.",
         "Stories of monks and nuns by unknown writers, as a Syriac collection of the 7th "
         "century, made in the Church of the East, has them; it gave them to Palladius.",
         "Stories of Pachomius and his monks by an unknown writer, one of several early "

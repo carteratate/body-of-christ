@@ -13366,8 +13366,8 @@
  {
   "collection": "church-fathers",
   "path": "church-fathers/collated-budge-paradise-1/text.txt",
-  "sha256": "5f95b76f50809df902eec497c6787a773af38b35d9de7f908ebdb04462baeb49",
-  "bytes": 480048,
+  "sha256": "30dc82129503a95768b6e658012e4370f118197758cbc1980740c772fdfb76f9",
+  "bytes": 480041,
   "url": "https://archive.org/details/paradiseorgarden01ann",
   "acquired": "2026-12-28",
   "hashed_on": "2026-12-28",
@@ -13377,8 +13377,8 @@
  {
   "collection": "church-fathers",
   "path": "church-fathers/collated-budge-paradise-2/text.txt",
-  "sha256": "51f8b6db0870e4f36e618a1caa687053e498d767864877a3d90c3d3114b02bc6",
-  "bytes": 727568,
+  "sha256": "b693673aae6501209271bb5b3d515642d1fda430a3182b1ea13659bd04ff9846",
+  "bytes": 727574,
   "url": "https://archive.org/details/paradiseorgarden02ann",
   "acquired": "2026-12-28",
   "hashed_on": "2026-12-28",
