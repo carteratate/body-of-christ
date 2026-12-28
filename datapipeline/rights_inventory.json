@@ -7460,7 +7460,7 @@
   "author": "Ephrem the Syrian",
   "collection": "church-fathers",
   "source_path": "church-fathers/selectworksofsep41ephr/",
-  "document_id": null,
+  "document_id": "fc6e9b7b-5e6c-5fbe-85f1-429256e2d0b9",
   "edition": "Select Works of S. Ephrem the Syrian, translated out of the original Syriac, with notes and indices, by the Rev. J. B. Morris (A Library of Fathers of the Holy Catholic Church 41; Oxford: John Henry Parker, 1847), pp. 106-361; Internet Archive scan selectworksofsep41ephr, collated with two more scans",
   "translator": "J. B. Morris",
   "first_published": 1847,
@@ -7471,14 +7471,14 @@
   "credit_line": "Translated by J. B. Morris (1847)",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "Three Rhythms concerning the Faith",
   "author": "Ephrem the Syrian",
   "collection": "church-fathers",
   "source_path": "church-fathers/selectworksofsep41ephr/",
-  "document_id": null,
+  "document_id": "ab5c1ca7-b78a-5bde-beea-c07d019b6a5b",
   "edition": "Select Works of S. Ephrem the Syrian, translated out of the original Syriac, with notes and indices, by the Rev. J. B. Morris (A Library of Fathers of the Holy Catholic Church 41; Oxford: John Henry Parker, 1847), pp. 362-417; Internet Archive scan selectworksofsep41ephr, collated with two more scans",
   "translator": "J. B. Morris",
   "first_published": 1847,
@@ -7489,7 +7489,7 @@
   "credit_line": "Translated by J. B. Morris (1847)",
   "checked_by": null,
   "checked_on": null,
-  "planned_for": "5.6a"
+  "planned_for": null
  },
  {
   "work": "Bishop Sarapion's Prayer-Book",
