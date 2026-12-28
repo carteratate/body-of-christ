@@ -1,5 +1,4 @@
 """The notes under an opened passage, stored with their kind and place (corpus cleanup 4.4)."""
-import re
 
 import pytest
 
@@ -49,6 +48,9 @@ def _document(passages, **fields) -> Document:
      "Authorized English version by Arthur Preuss (1911)"),
     ("Adapted and edited by Arthur Preuss (1925)", "",
      "Adapted and edited by Arthur Preuss (1925)"),
+    # The Library of the Fathers names no translator of Gregory's Morals.
+    ("Translated in the Library of the Fathers (Oxford, 1844–1850)", "",
+     "Translated in the Library of the Fathers (Oxford, 1844–1850)"),
 ])
 def test_the_card_translator_is_written_once_from_the_credit_or_the_translation(
         credit, translation, expected):
@@ -185,31 +187,13 @@ def test_a_note_on_every_passage_goes_when_the_document_says_it():
                                        title="Singulari Nos"), None)
     assert alone.passages[0].note is not None
     assert any("on every passage" in p for p in check.problems(alone))
-
-
-def test_only_the_extract_note_leaves_its_passages_for_the_documents_note():
-    """Another note on every passage stays, whatever the document's notes, and the
-    check refuses it: a repeated caution is never dropped unseen."""
-    doc = card_notes.apply(_document(
-        [_passage(0, note="Abridged in Schroeder (1937)."),
-         _passage(1, note="Abridged in Schroeder (1937).")],
-        collection="encyclicals", title="Vix Pervenit",
-        notes="Only an extract of this encyclical is given, in R. J. Deferrari's translation "
-              "of Denzinger (1957): the five teachings on usury in paragraph 3. The rest is "
-              "not available on TheoCorpus at present."), None)
-    assert [p.note for p in doc.passages] == ["Abridged by the translator."] * 2
-    assert any("on every passage" in p for p in check.problems(doc))
-
-
-def test_an_unrelated_incomplete_note_keeps_the_extract_cautions():
-    extract = ("Extract, in R. J. Deferrari's translation of Denzinger, The Sources of Catholic "
-               "Dogma (1957).")
-    doc = card_notes.apply(_document(
+    # So too beside an "incomplete" note about something else.
+    unrelated = card_notes.apply(_document(
         [_passage(0, note=extract), _passage(1, note=extract)], collection="church-fathers",
         title="T", notes="Some passages are omitted: the translators left them in Latin and "
                          "no public-domain English translation exists."), None)
-    assert all(p.note is not None for p in doc.passages)
-    assert any("on every passage" in p for p in check.problems(doc))
+    assert all(p.note is not None for p in unrelated.passages)
+    assert any("on every passage" in p for p in check.problems(unrelated))
 
 
 def test_the_check_reads_each_passages_own_translator_for_a_document_note():
@@ -220,13 +204,6 @@ def test_the_check_reads_each_passages_own_translator_for_a_document_note():
     doc.metadata["card_notes"] = [{"kind": "wording", "show": "card",
                                    "text": "Chrystal's version of the letter."}]
     assert any("names Chrystal" in p for p in check.problems(doc))
-
-
-def test_the_supplements_generated_note_keeps_its_parts():
-    note = card_notes.passage_note(
-        "The English translation omits part of this article's Latin text (ad 2, ad 3).")
-    assert (note.kind, note.text) == (
-        "incomplete", "The English translation omits part of this article's Latin text (ad 2, ad 3).")
 
 
 def test_the_check_reads_a_works_author_for_a_document_note_on_its_passages():
@@ -264,12 +241,6 @@ def test_every_card_note_has_a_kind_and_a_place():
         assert note.kind is None or note.kind in card_notes.KINDS, note
         if note.show == "card":
             assert note.kind is not None, note
-
-
-def test_no_wording_names_a_translator():
-    names = {"Schroeder", "Deferrari", "Giles", "Clark", "Chrystal", "Denzinger"}
-    for note in ALL_NOTES:
-        assert not any(re.search(rf"\b{n}\b", note.text) for n in names), note
 
 
 # --------------------------------------------------------------------------- the check

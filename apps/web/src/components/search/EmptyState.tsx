@@ -6,16 +6,7 @@ import { BookOpen } from "lucide-react";
 import { trackSuggestedQueryClicked } from "@/lib/analytics";
 import { useGuestGate } from "@/components/layout/guestGate";
 import { GUEST_LIBRARY_PATH } from "@/lib/guest-library";
-
-const TAGLINES = [
-  "Query TheoCorpus",
-  "What Does the Church Teach?",
-  "Search Scripture and Tradition",
-  "Seek Wisdom from the Church",
-  "Explore the Catholic Tradition",
-  "Ask Across 2,000 Years",
-  "Seek and You Shall Find",
-] as const;
+import { subscribeNever } from "@/lib/useHydrated";
 
 const SUGGESTED_QUERIES = [
   "Is it ever right to lie? Does intention matter, or is deception always wrong?",
@@ -64,19 +55,14 @@ function getClientQueries(): readonly string[] {
   return clientQueries;
 }
 
-function subscribe(): () => void {
-  return () => {};
-}
-
 interface EmptyStateProps {
   onSelectQuery: (query: string) => void;
 }
 
 export function EmptyState({ onSelectQuery }: EmptyStateProps) {
-  const tagline = TAGLINES[0];
   const guestGate = useGuestGate();
   const displayedQueries = useSyncExternalStore(
-    subscribe,
+    subscribeNever,
     getClientQueries,
     () => SERVER_QUERIES,
   );
@@ -91,7 +77,7 @@ export function EmptyState({ onSelectQuery }: EmptyStateProps) {
 
   return (
     <div className="flex flex-col items-center justify-center h-full py-12 px-4">
-      <p className="text-brand-muted text-2xl mb-7 tracking-wide font-brand">{tagline}</p>
+      <p className="text-brand-muted text-2xl mb-7 tracking-wide font-brand">Query TheoCorpus</p>
       <div className="grid grid-cols-2 gap-3 w-full max-w-2xl max-sm:grid-cols-1">
         {displayedQueries.map((query) => (
           <button

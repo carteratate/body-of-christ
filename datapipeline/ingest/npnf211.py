@@ -20,10 +20,10 @@ second and third parts into the first, so the Conferences are one document.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
-from xml.etree.ElementTree import Element
 
 from ingest.common import direct_blocks
+from ingest.quoted_documents import (Head, Quote, QuotedDocuments, attr_title as _attr_title,
+                                     text as _text)
 
 FILE = "npnf211.xml"
 
@@ -117,40 +117,10 @@ CONFERENCE_GROUPS = tuple(
 LATIN_TITLES = frozenset({"iv.iv.iii.xxiii"})
 
 
-@dataclass
-class Head:
-    number: str | None
-    title: str
-    lines: list = field(default_factory=list)
-    notes: list = field(default_factory=list)
-
-
-def _texts(e):
-    if e.tag == "note":
-        return
-    if e.text:
-        yield e.text
-    for c in e:
-        yield from _texts(c)
-        if c.tail:
-            yield c.tail
-
-
-def _text(block) -> str:
-    return " ".join("".join(_texts(block)).split())
-
-
-def _attr_title(elem) -> str:
-    return " ".join((elem.get("title") or "").split()).rstrip(" .")
-
-
 def prepare(root, parent_map) -> None:
     """Move the Institutes' preface into the Institutes, before Book I, and the
     Conferences' second and third parts into the first, so each is one work div; then make
     each quoted run a chapter of its own."""
-    PARTS.clear()
-    CONTINUES.clear()
-    HEADS.clear()
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
     institutes = divs[INSTITUTES]
     preface = divs[_INSTITUTES_PREFACE]
@@ -166,8 +136,7 @@ def prepare(root, parent_map) -> None:
             part.remove(child)
             conferences.append(child)
             parent_map[child] = conferences
-    for q in QUOTES:
-        _cut_quote(q, divs, parent_map)
+    _DOCUMENTS.prepare(root, parent_map, QUOTES)
 
 
 def head(elem, parent_map) -> Head:
@@ -216,21 +185,11 @@ def head(elem, parent_map) -> Head:
 
 # ------------------------------------------------------------------ quoted writers
 
-@dataclass(frozen=True)
-class Quote:
-    """A run of whole paragraphs of another writer's words the work quotes (first to last,
-    ids without the chapter div's prefix), credited to `writer` under `title`. A paragraph
-    counts when more than half of it, in characters, is the writer's quoted words,
-    measured and then read (5.6a's paragraph rule, as for NPNF2-05, 2-06 and 2-09).
-    Quotations inside the author's own sentences stay his, and so does Scripture. Both
-    writers here were in communion when they wrote, so neither is marked."""
-    div: str
-    first: str
-    last: str
-    writer: str
-    title: str
-
-
+# Runs of whole paragraphs of another writer's words the works quote. A paragraph counts when
+# more than half of it, in characters, is the writer's quoted words, measured and then read
+# (5.6a's paragraph rule, as for NPNF2-05, 2-06 and 2-09). Quotations inside the author's own
+# sentences stay his, and so does Scripture. Both writers here were in communion when they
+# wrote, so neither is marked.
 QUOTES = (
     # Commonitory, Chapter V (93.6%): Ambrose, On the Christian Faith III, quoted in
     # Vincent's support. [12.]'s quotation from Book II is 47.3% and stays Vincent's, and so
@@ -250,45 +209,9 @@ QUOTES = (
           "Augustine, on God born of men, and his Letter to Volusianus"),
 )
 
-# The quoted runs made chapters by `prepare`, by chapter div id; the chapter each piece
-# was cut from; and every cut chapter's head.
-PARTS: dict[str, Quote] = {}
-CONTINUES: dict[str, str] = {}
-HEADS: dict[str, Head] = {}
-
-
-def _cut_quote(q: Quote, divs, parent_map) -> None:
-    container = divs[q.div]
-    blocks = list(container)
-    ids = [b.get("id") for b in blocks]
-    start, end = ids.index(f"{q.div}-{q.first}"), ids.index(f"{q.div}-{q.last}")
-    own = head(container, parent_map)
-    HEADS[q.div] = own
-    # A quotation that opens its chapter makes the chapter itself the quoted work, under
-    # its number (its number heading, an <h4>, is outside the text).
-    paragraphs = direct_blocks(container)
-    before = paragraphs[:paragraphs.index(blocks[start])]
-    opens = not any(_text(b) for b in before if b not in own.lines and b not in own.notes)
-    piece = container if opens else Element(container.tag, {"id": f"{q.div}/q-{q.first}"})
-    rest = Element(container.tag, {"id": f"{q.div}/after-{q.last}"})
-    if not opens:
-        for b in blocks[start:end + 1]:
-            container.remove(b)
-            piece.append(b)
-    for b in blocks[end + 1:]:
-        container.remove(b)
-        rest.append(b)
-    parent = parent_map[container]
-    at = list(parent).index(container)
-    if not opens:
-        parent.insert(at + 1, piece)
-        parent_map[piece] = parent
-        at += 1
-        HEADS[piece.get("id")] = Head(None, q.title)
-    PARTS[piece.get("id")] = q
-    CONTINUES[piece.get("id")] = q.div
-    if any(_text(b) for b in rest):
-        parent.insert(at + 1, rest)
-        parent_map[rest] = parent
-        CONTINUES[rest.get("id")] = q.div
-        HEADS[rest.get("id")] = Head(own.number, f"{own.title}, continued")
+# The quoted runs made chapters by `prepare` (`ingest.quoted_documents`), by chapter div id;
+# the chapter each piece was cut from; and every cut chapter's head.
+_DOCUMENTS = QuotedDocuments(head, flat=True)
+PARTS = _DOCUMENTS.parts
+CONTINUES = _DOCUMENTS.continues
+HEADS = _DOCUMENTS.heads

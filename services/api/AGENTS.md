@@ -7,8 +7,10 @@ before changing the behaviour.
 ## Schema that may not be applied yet
 
 The API deploys before and after a migration is applied, so a read or write of a new column
-or table must keep today's behaviour without it (`routes/preferences.py` retries its `PUT`
-without `result_card_style`, for example). Corpus-cleanup objects go through `app/corpus_schema.py`
+or table must keep today's behaviour without it. Once production has the migration, take the
+fallback out: the reader outline (0037), contents tree (0040), `reader_access` (0041) and
+`result_card_style` (0047) have none any more, and a document whose `reader_access` cannot be
+read is refused (503), never opened. Corpus-cleanup objects go through `app/corpus_schema.py`
 (`current()`, `run_with_fallback`); a search without the new object must send the SQL it sent
 before. `CORPUS_READ_SCHEMA=staging` makes an in-process run read the staging schema; the
 server refuses to start with anything but `public`. A staged search also needs Qdrant pointed
@@ -85,7 +87,21 @@ are for `theoeval/live.py` only; live search passes neither.
 takes none of their branches. `theoeval/citation_source.py` runs them on eval2a's proposer and
 resolver through `live.run_live(citations=)`; nothing passes a live proposer port yet.
 
-## Focused search details
+## The amount shown, and focused search
+
+A search without a quota (every new one, root §6) runs `rag/steps/arrange.py` after dedup
+instead of the collection guarantee and the quota cap, and dedup merges near-duplicates only.
+`PipelineConfig.two_calls` turns it on and pins both calls' settings; the listwise call then
+rates with `arrange.rating_prompt`, not `listwise.system_prompt`. Both prompts equal the ones
+Experiment 011 tested (`tests/test_arrange.py`), so changing one needs a new test first. A
+failed second call is recorded under stage `arrange` and leaves the reader's outcome alone.
+
+`rag/steps/site_choice.py` is the fallback. Its 0.60 cut-off reads the ranking model's scale, so it is skipped for a passage that kept a
+Cohere or RRF score because that model failed. `search_costs.quota` stores 0 for such a search.
+`theoeval` and `run_eval_suite.py` still replay a fixed quota: they do not measure what readers
+get until they learn `quota=None`.
+
+The rest of this section is about a request that still sends a quota.
 
 `rag/search_plan.py` validates a focused plan and sets its budgets: one collection, a terminal
 candidate budget of 25, and 4 passages per source instead of 2, where a source is the reader
@@ -93,13 +109,13 @@ chapter for the chapter-keyed collections (`rag/dedup.py`, `source_key`). `rag/s
 carries that cap and is imported in `runner.py`'s parenthesized import block.
 
 The runner changes focused retrieval too (`rag/pipelines/runner.py`): a focused Bible search
-uses every HyDE genre.
+uses every HyDE genre, as does a search of the Bible alone without a quota.
 
 `SearchPlanError.code` is stable and routes translate it: `no_valid_collections` is 400,
 every other code 422 (the guest route answers 422 for all).
 
 `delivery_outcome` (`complete | underfilled | minimum_floor`) is sent in every `done` event,
-but persisted in `searches.filters` only when quota is 10. On a restore its absence means "not
+but persisted in `searches.filters` only when quota is 10 or absent. On a restore its absence means "not
 applicable" for a standard search, and "not recorded" for a focused one (an older search, or
 a guest search claimed into an account; the web's `historicalOutcomeUnknown`); neither is a
 failure.

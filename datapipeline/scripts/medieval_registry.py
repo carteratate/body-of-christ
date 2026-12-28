@@ -21,6 +21,7 @@ It is idempotent: a rerun on its own output changes nothing.
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import os
 import sys
 
@@ -110,7 +111,7 @@ def plan(reg: registry.WorkRegistry, entries: list[dict]) -> registry.WorkRegist
                        for div, (quote, verdict) in found]
             w = {**w, "attribution": {**w["attribution"], "editorial_judgments": listed}}
         works.append(w)
-    return registry.WorkRegistry(works, passages, reg.redirects, removals, reg.kept_text, held_texts=reg.held_texts)
+    return dataclasses.replace(reg, works=works, passages=passages, removals=removals)
 
 
 def main(argv: list[str] | None = None) -> int:

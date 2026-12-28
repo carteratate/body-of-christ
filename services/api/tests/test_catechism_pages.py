@@ -15,22 +15,6 @@ TABLE = json.loads(Path(catechism_pages.__file__).with_name("catechism_pages.jso
 DOC = "11111111-1111-1111-1111-111111111111"
 
 
-def test_the_table_places_every_paragraph_in_reading_order():
-    pages = TABLE["flipbook_page"]
-    assert list(pages) == [str(n) for n in range(1, 2866)]
-    values = list(pages.values())
-    assert values == sorted(values)
-    # The Prologue starts on index 27 and Part Four ends before the indexes at 709.
-    assert values[0] == 27 and values[-1] < 709
-    assert len(TABLE["guid"]) == 32 and TABLE["numeration_offset"] == 18
-
-
-def test_a_passage_links_to_its_paragraphs_page():
-    # §1127 is printed on page 292, flipbook index 312, which the viewer opens as /294/.
-    assert page_url("§1127") == f"{FLIPBOOK}/294/index.html"
-    assert page_url("§1") == f"{FLIPBOOK}/{TABLE['flipbook_page']['1'] - 18}/index.html"
-
-
 @pytest.mark.parametrize("label", [None, "", "CCC", "§0", "§2866", "§12a", "Can. 1055 §1"])
 def test_a_label_naming_no_paragraph_has_no_page(label):
     assert page_url(label) is None

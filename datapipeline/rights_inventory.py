@@ -88,6 +88,14 @@ def load(path: Path = INVENTORY_PATH) -> list[dict]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def write(rows: list[dict]) -> None:
+    """Write the inventory, its rows in the order of their keys (a row's author may be
+    None)."""
+    rows = sorted(rows, key=lambda r: tuple(x or "" for x in key(r)))
+    INVENTORY_PATH.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n",
+                              encoding="utf-8")
+
+
 def key(entry: dict) -> tuple[str, str, str, str | None]:
     return entry["collection"], entry["source_path"], entry["work"], entry["author"]
 

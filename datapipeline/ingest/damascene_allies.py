@@ -41,9 +41,9 @@ from dataclasses import dataclass, field
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from headings import mark, paragraphs, with_headings  # noqa: E402
-from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
+from identity import anchor as make_anchor  # noqa: E402
 from ingest.cyril_scans import _pieces  # noqa: E402
-from ingest.pieces import piece_reference  # noqa: E402
+from ingest.pieces import piece_anchors, piece_reference  # noqa: E402
 from model import Document, Passage, Work  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
@@ -302,8 +302,7 @@ def _take_heading(paras: list[_Para], i: int, n: int, level: int, work: str | No
     return _Para(_joined(paras[i:i + n]), pages, work, level)
 
 
-def _florilegium(paras: list[_Para], part: int, works: list[Work],
-                 skipped: list[tuple[Testimony, str]]) -> list[_Para]:
+def _florilegium(paras: list[_Para], part: int, works: list[Work]) -> list[_Para]:
     """The florilegium's paragraphs with each testimony's marked as its work's; a
     testimony not built is taken out. Raises when the text and `TESTIMONIES` disagree."""
     table = list(TESTIMONIES[part])
@@ -319,7 +318,6 @@ def _florilegium(paras: list[_Para], part: int, works: list[Work],
                 raise ValueError(f"Part {part}: testimony {t.opens!r} runs past the florilegium")
             i += t.heads + t.body
             if t.writer is None:
-                skipped.append((t, heading.text))
                 continue
             works.append(Work(work_key=key, ordinal=len(works) + 1, title=heading.text,
                               author=t.writer, certainty=t.certainty,
@@ -334,11 +332,9 @@ def _florilegium(paras: list[_Para], part: int, works: list[Work],
     return out
 
 
-def sections(book: Book, data: dict | None = None, works: list[Work] | None = None,
-             skipped: list | None = None) -> list[_Section]:
+def sections(book: Book, data: dict | None = None, works: list[Work] | None = None) -> list[_Section]:
     data = data if data is not None else read_text(book.work)
     works = works if works is not None else []
-    skipped = skipped if skipped is not None else []
     paras = []
     for p in read_paragraphs(data):
         if _SUPPRESSED.match(p.text) or _greek_paragraph(p.text):
@@ -368,7 +364,7 @@ def sections(book: Book, data: dict | None = None, works: list[Work] | None = No
             text = _mark_headings(text)
         out.append(_Section(f"part-{part}", f"Part {numeral}", text))
         # The florilegium's own two heading lines go to its label.
-        flor = _florilegium(ps[start + 2:], part, works, skipped)
+        flor = _florilegium(ps[start + 2:], part, works)
         out.append(_Section(f"part-{part}/testimonies", f"Part {numeral}, Testimony of the Fathers",
                             flor))
     return out
@@ -416,12 +412,8 @@ def build_document(book: Book, data: dict | None = None) -> Document:
         pieces = []
         for lo, hi in _runs(section.paras):
             pieces += [(lo + first, text) for first, text in _pieces(texts[lo:hi], held)]
-        seen: dict[int, int] = {}
-        for k, (first, body) in enumerate(pieces, 1):
-            seen[first] = seen.get(first, 0) + 1
-            anchor = chapter_key if k == 1 else (
-                f"{chapter_key}{PIECE_MARK}p{first + 1}"
-                + (f"-{seen[first]}" if seen[first] > 1 else ""))
+        anchors = piece_anchors(chapter_key, pieces)
+        for k, (anchor, (first, body)) in enumerate(zip(anchors, pieces), 1):
             content = "\n\n".join(clean_text(q) for q in body.split("\n\n"))
             marks = [mark(a, b, level=heads[content[a:b]])
                      for a, b in paragraphs(content) if content[a:b] in heads]
@@ -448,22 +440,5 @@ def build_document(book: Book, data: dict | None = None) -> Document:
         passages=passages, works=works)
 
 
-def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:
-    """A checked passage as the build sets it, for the check page (1.2f)."""
-    book = next(b for b in BOOKS if b.work == data["work"])
-    source = next(p for p in data["passages"] if p["id"] == passage_id)
-    mine = {q.strip() for q in source["text"].split("\n\n")}
-    out = []
-    for section in sections(book, data):
-        for p in section.paras:
-            if p.text in mine or any(p.text.startswith(q) for q in mine):
-                out.append((clean_text(p.text), "heading" if p.level else
-                            "quoted" if p.work else "text"))
-    return out
-
-
 def build_documents() -> list[Document]:
     return [build_document(b) for b in BOOKS]
-
-
-__all__ = ["BOOKS", "TESTIMONIES", "build_document", "build_documents", "sections"]

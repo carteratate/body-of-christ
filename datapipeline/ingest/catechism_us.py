@@ -30,7 +30,7 @@ import unicodedata
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 
-from ingest.catechism_headings import TEXT_FIXES
+from ingest.catechism_headings import fix_misprints
 from normalize.text import clean_text
 
 US_SOURCE = os.path.join(
@@ -60,9 +60,7 @@ _SPELLING = (
 
 
 def _fold(text: str) -> str:
-    text = unicodedata.normalize("NFKC", text)
-    for wrong, right in TEXT_FIXES:
-        text = text.replace(wrong, right)
+    text = fix_misprints(unicodedata.normalize("NFKC", text))
     return text.casefold().replace("’", "'").replace("‘", "'")
 
 
@@ -249,10 +247,6 @@ def _boundaries(toks: list[Token], lines: list[SourceLine]) -> tuple[list[bool],
 _SIMILAR = 0.85   # letters-only similarity for a badly misprinted whole-line heading
 
 
-def _letters(ws: list[str]) -> str:
-    return "".join(ws)
-
-
 def _find(stream: list[str], target: list[str], taken: set[int],
           starts: list[bool], ends: list[bool]) -> tuple[int, int, bool] | None:
     """(start, end, fuzzy) of the source run that is `target`, or None. Tried in turn:
@@ -274,7 +268,7 @@ def _find(stream: list[str], target: list[str], taken: set[int],
             if sum(a != b for a, b in zip(stream[i:i + n], target)) == 1 \
                     and stream[i] == target[0] and stream[i + n - 1] == target[-1]:
                 return i, i + n, True
-    want = _letters(target)
+    want = "".join(target)
     best = None
     for i in range(len(stream)):
         if not _line_start(i, starts, ends) or i in taken:
@@ -284,7 +278,7 @@ def _find(stream: list[str], target: list[str], taken: set[int],
                 break
             if not ends[j - 1]:
                 continue
-            got = _letters(stream[i:j])
+            got = "".join(stream[i:j])
             if len(got) > 1.25 * len(want):
                 break
             if len(got) < 0.75 * len(want):
@@ -304,7 +298,6 @@ def _line_start(i: int, starts: list[bool], ends: list[bool]) -> bool:
 def _in_order_share(part: list[str], paragraph: list[str]) -> float:
     if not part:
         return 1.0
-    from difflib import SequenceMatcher
     blocks = SequenceMatcher(None, part, paragraph, autojunk=False).get_matching_blocks()
     return sum(b.size for b in blocks) / len(part)
 
@@ -339,11 +332,24 @@ def match_gap(gap: Gap, paragraph_words: list[str] | None) -> GapMatch:
             later = [found[x].start for x in found if x > k]
             inserted.append((sum(h.start < min(later) for h in headings) if later else len(headings), item))
 
+    def waiting() -> list[dict]:
+        """The inserted headings when a pass starts; `promote` renumbers them during it."""
+        return [item for _, item in inserted]
+
+    def promote(item: dict, start: int, end: int, **flags) -> None:
+        """An inserted heading found in the source after all, in tokens `start` to `end`.
+        The inserted headings after it (`inserted` is in the US order) now follow it."""
+        nonlocal inserted
+        at = next(i for i, (_, it) in enumerate(inserted) if it is item)
+        headings.insert(inserted[at][0], HeadingMatch(item, start, end, True, **flags))
+        taken.update(range(start, end))
+        inserted = inserted[:at] + [(o + 1, it) for o, it in inserted[at + 1:]]
+
     # A heading the source prints cut short ("Consecrated virgins" for the US
     # "Consecrated virgins and widows"): a whole unmatched line that begins the heading
     # and holds at least half its words is that heading.
     taken = {k for h in headings for k in range(h.start, h.end)}
-    for order, item in list(inserted):
+    for item in waiting():
         target = words(item["text"])
         for li in range(len(gap.source)):
             span = [k for k, t in enumerate(toks) if t.line == li]
@@ -352,33 +358,27 @@ def match_gap(gap: Gap, paragraph_words: list[str] | None) -> GapMatch:
             run = [stream[k] for k in span]
             if 2 <= len(run) < len(target) and target[:len(run)] == run and 2 * len(run) >= len(target):
                 before = [h for h in headings if h.start < span[0]]
-                if len(before) != order:
+                if len(before) != next(o for o, it in inserted if it is item):
                     continue            # out of order with the matched headings
-                headings.insert(order, HeadingMatch(item, span[0], span[-1] + 1, True))
-                inserted.remove((order, item))
-                taken.update(span)
-                inserted = [(o + 1 if o > order else o, it) for o, it in inserted]
+                promote(item, span[0], span[-1] + 1)
                 break
 
     # A heading the source glues onto the end of a line in mid-sentence: an inserted
     # heading whose exact words end a line among the words no heading took.
-    for order, item in list(inserted):
+    for item in waiting():
         target = words(item["text"])
         if len(target) < 3:
             continue
         for i in range(len(stream) - len(target) + 1):
             j = i + len(target)
             if ends[j - 1] and stream[i:j] == target and not any(k in taken for k in range(i, j)):
-                headings.insert(order, HeadingMatch(item, i, j, True))
-                inserted.remove((order, item))
-                taken.update(range(i, j))
-                inserted = [(o + 1 if o > order else o, it) for o, it in inserted]
+                promote(item, i, j)
                 break
 
     # A structural title the source prints without its title, "SECTION TWO" alone
     # (Part One's Section Two, toc-45 in catechism_headings.TITLE_FIXES): a whole
     # unmatched line holding just its level and number.
-    for order, item in list(inserted):
+    for item in waiting():
         if item["kind"] != "structure":
             continue
         target = structure_words(item["text"])[:2]
@@ -386,10 +386,7 @@ def match_gap(gap: Gap, paragraph_words: list[str] | None) -> GapMatch:
             span = [k for k, t in enumerate(toks) if t.line == li]
             if span and not any(k in taken for k in span) and \
                     [level_stream[k] for k in span] == target:
-                headings.insert(order, HeadingMatch(item, span[0], span[-1] + 1, True, title_missing=True))
-                inserted.remove((order, item))
-                taken.update(span)
-                inserted = [(o + 1 if o > order else o, it) for o, it in inserted]
+                promote(item, span[0], span[-1] + 1, title_missing=True)
                 break
 
     # The source's numbering before a heading the US site prints bare ("I. THE
@@ -458,7 +455,7 @@ def _source_form(match: GapMatch, h: HeadingMatch) -> str:
         text = match.lines[li].text
         lo = first.start if li == first.line and not opens_line else 0
         hi = last.end if li == last.line and not closes_line else len(text)
-        parts.append(_fix(text[lo:hi]).strip())
+        parts.append(fix_misprints(text[lo:hi]).strip())
     return "\n\n".join(p for p in parts if p)
 
 
@@ -471,7 +468,7 @@ class Alignment:
     old_paragraphs: dict[int, str]           # the source's own text, for the report
 
 
-def _paragraph(text: str, number: int | None, key: str, heading: bool) -> dict:
+def _paragraph(text: str, number: int | None, key: str) -> dict:
     # Cleaned on its own, before the chunker joins it to its neighbours: cleaning the
     # joined text lets the ellipsis rule reach across a paragraph break and eat the
     # full stop before it (CCC 76's 'writing".' followed by "... continued").
@@ -480,7 +477,7 @@ def _paragraph(text: str, number: int | None, key: str, heading: bool) -> dict:
     if number is not None:
         elements.append({"type": "ref-ccc", "ref_number": number})
     elements.append({"type": "text", "text": text})
-    return {"attrs": {}, "elements": elements, "_item": key, "_heading": heading}
+    return {"attrs": {}, "elements": elements, "_item": key}
 
 
 def _heading_fixes(us: dict) -> tuple[dict, dict]:
@@ -527,7 +524,7 @@ def align(source: dict, us: dict) -> Alignment:
         item = us_paragraphs[n]
         items[key] = {"kind": "paragraph", "n": n, "text": item["text"],
                       "footnotes": item["footnotes"]}
-        out[(line.node_id, line.index)] = [_paragraph(item["text"], n, key, False)]
+        out[(line.node_id, line.index)] = [_paragraph(item["text"], n, key)]
         old[n] = [line.text]
 
     by_gap = {}
@@ -564,7 +561,7 @@ def align(source: dict, us: dict) -> Alignment:
                           "footnotes": [] if structural else h.item["footnotes"],
                           "fuzzy": h.fuzzy,
                           "source_line": (gap.source[first_line].node_id, gap.source[first_line].index)}
-            slot[first_line].append(_paragraph(text, None, key, True))
+            slot[first_line].append(_paragraph(text, None, key))
             for li in range(first_line, match.toks[h.end - 1].line + 1):
                 consumed.add(li)
         for li, _ in match.moved:
@@ -581,10 +578,11 @@ def align(source: dict, us: dict) -> Alignment:
             line_fix = next((w for f, w in fixes.get(("line", after), []) if f == gap.source[li].text), None)
             if line_fix is not None:
                 used_fixes.add((("line", after), gap.source[li].text))
-                slot[li].append(_paragraph(line_fix, None, f"src:{gap.source[li].node_id}:{gap.source[li].index}", False))
+                slot[li].append(_paragraph(line_fix, None, f"src:{gap.source[li].node_id}:{gap.source[li].index}"))
             else:
                 slot[li].append(None)
-        for order, heading in match.inserted:
+        # Last first: each goes in front of what already stands at its place.
+        for order, heading in reversed(match.inserted):
             key = f"g{after}.{gap.us.index(heading)}"
             structural = heading["kind"] == "structure"
             text = _structural_caps(heading["text"]) if structural else heading["text"]
@@ -594,7 +592,7 @@ def align(source: dict, us: dict) -> Alignment:
             text = fix(after, text)
             items[key] = {"kind": heading["kind"], "text": text,
                           "footnotes": heading["footnotes"], "inserted": True}
-            para = _paragraph(text, None, key, True)
+            para = _paragraph(text, None, key)
             if order < len(match.headings):
                 slot[match.toks[match.headings[order].start].line].insert(0, para)
             else:
@@ -618,7 +616,7 @@ def align(source: dict, us: dict) -> Alignment:
         paragraphs = []
         for index, paragraph in enumerate(node.get("paragraphs", [])):
             key = (node_id, index)
-            kept = {**paragraph, "_item": f"src:{node_id}:{index}", "_heading": False}
+            kept = {**paragraph, "_item": f"src:{node_id}:{index}"}
             if key not in out:
                 if _line_text(paragraph):
                     paragraphs.append(kept)          # a line no match touched, as printed
@@ -663,16 +661,10 @@ def _moves(by_gap: dict[int, GapMatch]) -> None:
                 for li in list(match.unmatched):
                     got = words(match.lines[li].text)
                     if got == target or (len(target) >= 2 and SequenceMatcher(
-                            None, _letters(got), _letters(target), autojunk=False).ratio() >= _SIMILAR):
+                            None, "".join(got), "".join(target), autojunk=False).ratio() >= _SIMILAR):
                         match.unmatched.remove(li)
                         match.moved.append((li, other))
                         break
-
-
-def _fix(text: str) -> str:
-    for wrong, right in TEXT_FIXES:
-        text = text.replace(wrong, right)
-    return text
 
 
 CORRECTIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "catechism_corrections.json")
@@ -774,23 +766,15 @@ def apply_footnote_corrections(us: dict, footnotes: list[dict], lists: list[dict
     return us
 
 
-def load_corrections(path: str = CORRECTIONS) -> list[dict]:
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)["corrections"]
-
-
-def load_us(path: str = US_SOURCE, corrections: list[dict] | None = None) -> dict:
+def load_us(path: str = US_SOURCE) -> dict:
     """The US edition, with the reviewed corrections applied. They belong to the vendored
-    file, so another file (a test fixture) gets none unless they are passed."""
+    file, so another file (a test fixture) gets none."""
     with open(path, encoding="utf-8") as f:
         us = json.load(f)
-    vendored = os.path.abspath(path) == os.path.abspath(US_SOURCE)
-    if corrections is None:
-        corrections = load_corrections() if vendored else []
-    us = apply_corrections(us, corrections)
-    if vendored:
-        with open(CORRECTIONS, encoding="utf-8") as f:
-            table = json.load(f)
-        us["_heading_corrections"] = table.get("headings", [])
-        us = apply_footnote_corrections(us, table.get("footnotes", []), table.get("footnote_lists", []))
-    return us
+    if os.path.abspath(path) != os.path.abspath(US_SOURCE):
+        return us
+    with open(CORRECTIONS, encoding="utf-8") as f:
+        table = json.load(f)
+    us = apply_corrections(us, table["corrections"])
+    us["_heading_corrections"] = table.get("headings", [])
+    return apply_footnote_corrections(us, table.get("footnotes", []), table.get("footnote_lists", []))

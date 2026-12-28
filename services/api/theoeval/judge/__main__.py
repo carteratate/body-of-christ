@@ -42,6 +42,7 @@ from pathlib import Path
 from theoeval.artifacts import RunDir
 from theoeval.judge.backend import DEFAULT_EFFORT, DEFAULT_MODEL, ClaudeSubscriptionBackend, Invocation, SubprocessPort
 from theoeval.judge.preflight import describe_command, preflight
+from theoeval.judge.session import add_judging_options, record_preflight, show_checks
 
 
 def _fresh_workdir() -> Path:
@@ -52,32 +53,18 @@ def _invocation(a: argparse.Namespace) -> Invocation:
     return Invocation(model=a.model, effort=a.effort or None)
 
 
-def _suite_cases() -> dict:
-    from theoeval.suites.suite import load_cases
-
-    return {c.case_id: c for name in ("cases", "diagnostics") for c in load_cases(name)}
-
-
 def _forecast(run: RunDir, pilot: str | None, tokens_per_window: int | None) -> str:
     """The open jobs' forecast, by group, written beside the run as ``forecast.md``."""
     from theoeval.artifacts import atomic_write_text
-    from theoeval.calibration.plan import forecast, pilot_usage, render_forecast
+    from theoeval.calibration.plan import open_forecast
     from theoeval.judge.captured import plan_groups
-    from theoeval.judge.jobs import TERMINAL
-    from theoeval.judge.queue import JobBook, Limits
+    from theoeval.judge.queue import JobBook
 
     book = JobBook.load(run)
     groups = plan_groups(run)
-    cap = Limits().max_tries  # the cap `judge` applies
-    # What the queue would still send: not finished, not out of tries.
-    # Unjudgeable jobs are closed when planned; they stay in so the forecast still counts them.
-    open_jobs = [j for jid, j in book.jobs.items()
-                 if not j.jobable or (book.state(jid) not in TERMINAL and book.tries(jid) < cap)]
-    conditions = {j.job_id: f"{j.task}:{groups.get(j.job_id, '?')}" for j in open_jobs}
-    f = forecast(open_jobs, conditions, pilot=pilot_usage(RunDir.open(pilot)) if pilot else None,
-                 tokens_per_window=tokens_per_window)
-    f.used_tokens = book.tokens_used()
-    text = render_forecast(f).replace("# Calibration forecast", f"# Judging forecast: {run.path.name} (open jobs)", 1)
+    conditions = {jid: f"{j.task}:{groups.get(jid, '?')}" for jid, j in book.jobs.items()}
+    text, open_jobs = open_forecast(book, conditions, pilot, tokens_per_window)
+    text = text.replace("# Calibration forecast", f"# Judging forecast: {run.path.name} (open jobs)", 1)
     tried = sum(1 for j in open_jobs if book.tries(j.job_id))
     if tried:
         text += (f"\n\n{tried} of these jobs were tried before and have fewer tries left, so the retry "
@@ -93,16 +80,12 @@ def main(argv: list[str] | None = None) -> int:
         p = sub.add_parser(name)
         p.add_argument("--model", default=DEFAULT_MODEL)
         p.add_argument("--effort", default=DEFAULT_EFFORT)
-        if name != "command":
+        if name == "preflight":
             p.add_argument("--extra-usage-off-confirmed", type=date.fromisoformat, default=None)
     pilot = sub.choices["pilot"]
     pilot.add_argument("--run", required=True)
     pilot.add_argument("--fixture", default="prayer")
-    pilot.add_argument("--refusal-checked", metavar="STOP", default=None,
-                       help="the billing or isolation stop you checked (the time the refusal names): extra usage off, session isolated")
-    pilot.add_argument("--max-jobs", type=int, default=None)
-    pilot.add_argument("--max-tokens", type=int, default=None)
-    pilot.add_argument("--concurrency", type=int, default=1)
+    add_judging_options(pilot)
     pilot.add_argument("--repetitions", type=int, default=1)
     pilot.add_argument("--dry-run", action="store_true", help="plan and report jobs; start no process")
     prep = sub.add_parser("prepare")
@@ -144,12 +127,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("repeats").add_argument("--run", required=True)
     jr = sub.add_parser("judge")  # the model and effort are the ones the run was planned with
     jr.add_argument("--run", required=True)
-    jr.add_argument("--extra-usage-off-confirmed", type=date.fromisoformat, default=None)
-    jr.add_argument("--refusal-checked", metavar="STOP", default=None,
-                    help="the billing or isolation stop you checked (the time the refusal names): extra usage off, session isolated")
-    jr.add_argument("--max-jobs", type=int, default=None)
-    jr.add_argument("--max-tokens", type=int, default=None)
-    jr.add_argument("--concurrency", type=int, default=1)
+    add_judging_options(jr)
     for name in ("status", "export"):
         p = sub.add_parser(name)
         p.add_argument("--run", required=True)
@@ -208,9 +186,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if a.cmd == "prepare":
         from theoeval.judge.captured import prepare_captured_run
+        from theoeval.suites.suite import cases_by_id
 
         done = prepare_captured_run(a.source, run_id=a.run, home=None, model=a.model, effort=a.effort or None,
-                                    suite_cases=_suite_cases(), pool_name=a.pool, scope=a.scope,
+                                    suite_cases=cases_by_id(), pool_name=a.pool, scope=a.scope,
                                     preferences=[tuple(x) for x in a.prefer], repetitions=a.repetitions,
                                     sets=not a.no_sets)
         print(f"run {a.run}: pool {done.pool.name} v{done.pool.version} ({len(done.pool.entries)} entries); "
@@ -225,7 +204,7 @@ def main(argv: list[str] | None = None) -> int:
         from theoeval.judge.losses import prepare_loss_sample
 
         lost = prepare_loss_sample(a.source, run_id=a.run, home=None, model=a.model, effort=a.effort or None,
-                                   arm=a.arm, per_stage=a.per_stage, seed=a.seed, suite_cases=_suite_cases())
+                                   arm=a.arm, per_stage=a.per_stage, seed=a.seed, suite_cases=cases_by_id())
         print(f"run {a.run}: {lost.sampled} passages sampled over {lost.questions} question(s); {lost.jobs} judging "
               "requests planned; nothing sent")
         for line in lost.skipped:
@@ -289,15 +268,10 @@ def main(argv: list[str] | None = None) -> int:
     env = dict(os.environ)  # one copy: the account the preflight checks is the one the backend uses
     report = preflight(port, workdir, invocation=inv, parent_env=env,
                        extra_usage_off_confirmed=a.extra_usage_off_confirmed)
-    for c in report.checks:
-        print(f"{'ok ' if c.ok else 'NO '} {c.name:12} {c.detail}")
-    for line in report.canary_unrecognised:
-        print(f"    unrecognised: {line}")
+    show_checks(report)
     if a.cmd == "preflight":
         return 0 if report.ok else 3
     assert prep is not None
-    from theoeval.judge.session import record_preflight
-
     refused = record_preflight(prep.run.path, report)
     if refused:
         print(f"refused: {refused}")

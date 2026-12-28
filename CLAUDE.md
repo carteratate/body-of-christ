@@ -143,7 +143,7 @@ tree current; see `datapipeline/AGENTS.md`.
   `_PRODUCTION_PIPELINE` in `pipeline.py`. Changing a *step* in `rag/steps/` affects every
   configuration that uses it.
 - **`rag/search_plan.py` resolves one validated `SearchPlan` before the pipeline runs.** It is
-  the single place that normalizes collections and enforces focused search (§6).
+  the single place that normalizes collections and decides who picks the amount (§6).
 - **The pipeline spans three LLM providers** (OpenAI, Anthropic, Cohere): do not assume
   Anthropic-only. Read `config.py` for the configurable models and the provider modules for
   fixed ones (the Cohere rerank model is a constant in `rag/steps/rerank_cohere.py`).
@@ -159,15 +159,26 @@ Retrieval, reranking, evaluation and their per-pipeline axes: `services/api/AGEN
 
 ---
 
-## 6. Focused search (quota 10)
+## 6. How many passages a search shows
 
-Quota is one of `3, 4, 5, 10`. **Quota 10 is "focused": it requires exactly one collection**
-and changes retrieval shape, not just the result count. The invariant is enforced in one
-place, `resolve_search_plan()`: everywhere else, take `SearchPlan.focused` rather than
-re-deriving it from a quota int. The database mirrors it (`default_quota IN (3,4,5,10)`,
-`last_standard_quota IN (3,4,5)`, and `default_quota <> 10 OR exactly one default_collection`);
-keep all three in step when changing quota rules. A genre, issuer or work selection is not a
-collection and never changes focused eligibility.
+**The site picks the amount; readers pick collections** (Carter, 26 Dec 2026). The web sends no
+quota, so `SearchPlan.quota` is `None` (`site_chooses`). One model call rates the candidates
+and a second picks up to 20 and orders them (`rag/steps/arrange.py`, Experiment 011): how to
+choose is in its prompt, not in code limits. **The list's order need not follow
+`reranker_score`**, so never re-sort results by it or show it as a rank.
+
+When the second call gives no usable list, `rag/steps/site_choice.py` stands in: up to 20
+passages rated 0.60 or more, best first; at least 5 when that many pass the reranker's floor;
+and one place for a selected collection that would otherwise be missing, if it has a passage
+above that floor. No limit per work or per collection. Evidence: `docs/eval/experiment-011.md`
+and `docs/eval/site-choice.md`.
+
+A quota (`3, 4, 5, 10`) is still accepted, for pages loaded before the change and for
+evaluation. **Quota 10 is "focused": it requires exactly one collection** and changes retrieval
+shape. The invariant is enforced in one place, `resolve_search_plan()`: take
+`SearchPlan.focused` rather than re-deriving it from a quota int. `user_preferences` keeps its
+two quota columns and their constraints; nothing reads them to run a search. A genre, issuer
+or work selection is not a collection.
 
 ---
 
@@ -185,9 +196,9 @@ collection and never changes focused eligibility.
 - Python dependencies are locked. Edit `services/api/pyproject.toml` or
   `datapipeline/requirements.txt`, then run `scripts/lock_python_deps.sh` (needs uv) and commit
   the regenerated `requirements*.lock`; CI fails when a lock is out of date.
-- CI runs `pip-audit` on both locks, and any finding blocks, so an advisory published today
-  can turn an unrelated PR red: upgrade the package, or, if it cannot apply, add
-  `--ignore-vuln ID` to both `pip-audit` lines with the reason.
+- `scripts/pip_audit.sh` audits both locks: in CI only when a PR changes a lock, where any
+  finding blocks, and daily in `.github/workflows/audit.yml`. For a finding, upgrade the
+  package, or, if it cannot apply, add its ID to the script's `IGNORE` with the reason.
 
 ---
 

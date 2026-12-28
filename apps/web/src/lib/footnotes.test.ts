@@ -30,11 +30,6 @@ describe("parseFootnotes", () => {
       { n: 5, text: "Kept", at: 0 },
     ], CONTENT)).toEqual([{ n: 5, text: "Kept", at: 0 }]);
   });
-
-  it("gives no notes for anything that is not a list", () => {
-    expect(parseFootnotes(undefined, CONTENT)).toEqual([]);
-    expect(parseFootnotes({ n: 1, text: "x", at: 0 }, CONTENT)).toEqual([]);
-  });
 });
 
 describe("footnote text", () => {

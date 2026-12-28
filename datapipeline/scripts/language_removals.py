@@ -42,7 +42,7 @@ if DATAPIPELINE not in sys.path:
 import registry  # noqa: E402
 from ingest.church_fathers import (NON_ENGLISH_OMITTED,  # noqa: E402
                                    NON_ENGLISH_PARAGRAPHS)
-NOTE_RULE = "common._p_text_without_notes"
+from scripts.rule_removals import retire  # noqa: E402
 
 ITEM = "3.3"
 FIRST_ID = 4001
@@ -134,16 +134,7 @@ def apply(reg: registry.WorkRegistry, entries: list[dict], today: str) -> None:
     reg.removals[:] = sorted(
         [e for e in reg.removals if e.get("added_by") != ITEM] + entries,
         key=lambda e: (e["collection"], e["document_id"], e.get("anchor") or ""))
-    # A kept-text entry says a passage still holds its live text; a retired one holds none.
-    reg.kept_text[:] = [e for e in reg.kept_text if e["passage_id"] not in retiring]
-    for r in reg.redirects:
-        if r["old_passage_id"] in retiring and not r.get("closed_by"):
-            r["closed_by"], r["closed_on"] = ITEM, today
-    for r in reg.passages:
-        if r["passage_id"] in retiring:
-            if r["status"] not in ("active", "retired", "redirected"):
-                raise ValueError(f"{r['anchor']}: status {r['status']}")
-            r["status"] = "retired"
+    retire(reg, retiring, ITEM, today)
 
 
 def keep_earlier(reg: registry.WorkRegistry, entries: list[dict]) -> list[dict]:
@@ -158,16 +149,19 @@ def keep_earlier(reg: registry.WorkRegistry, entries: list[dict]) -> list[dict]:
     return entries
 
 
-def sync_note_counts(reg: registry.WorkRegistry, documents) -> None:
+def sync_note_counts(reg: registry.WorkRegistry, documents, today: str) -> None:
     """Set each noted work's note-count entry to the notes its built passages still
-    count (`editor_note_count`). `documents`: the Church Fathers build, retired
-    passages dropped."""
+    count (`editor_note_count`), and close an entry whose work has none left. `documents`:
+    the Church Fathers build, retired passages dropped."""
     counts = {d.id: sum((p.metadata or {}).get("editor_note_count", 0) for p in d.passages)
               for d in documents if d.id in NON_ENGLISH_OMITTED}
     for e in reg.removals:
-        if e["scope"] == "class" and (e.get("span") or {}).get("rule") == NOTE_RULE \
+        if e["scope"] == "class" and (e.get("span") or {}).get("rule") == registry.NOTE_RULE \
                 and e["document_id"] in counts and not e.get("closed_by"):
-            e["span"]["count"] = counts[e["document_id"]]
+            if counts[e["document_id"]]:
+                e["span"]["count"] = counts[e["document_id"]]
+            else:
+                e["closed_by"], e["closed_on"] = ITEM, today
 
 
 def main() -> None:
@@ -184,7 +178,7 @@ def main() -> None:
     apply(reg, entries, args.today)
     registry.activate(reg)        # the build drops what these entries retire
     from ingest.church_fathers import build_all
-    sync_note_counts(reg, build_all())
+    sync_note_counts(reg, build_all(), args.today)
     problems = registry.validate(reg)
     if problems:
         raise SystemExit("registry invalid:\n" + "\n".join(problems[:20]))

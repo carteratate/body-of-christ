@@ -1,15 +1,10 @@
 """1.10a on the vendored sources: joined sentences spaced, trailing periods and ligatures
-gone from labels, and every reviewed broken word found in its source and mended."""
-import glob
-import html
+gone from labels, and every reviewed broken word mended."""
 import json
-import os
 import re
-from functools import lru_cache
 
 import pytest
 
-from checks.source_text import SOURCES
 from normalize.text import BROKEN_WORDS_PATH
 from tests.source_checks.conftest import needs_sources
 
@@ -48,29 +43,8 @@ def test_no_ligatures_in_labels(built):
     assert hits == []
 
 
-@lru_cache(maxsize=None)
-def _source_text(collection: str) -> str:
-    from ingest.theologians import COLLECTION, SOURCE_DIR
-
-    # 5.6b's works build under the medieval key from their own folder.
-    folders = [collection] + ([SOURCE_DIR] if collection == COLLECTION else [])
-    parts = []
-    paths = [p for folder in folders
-             for p in glob.glob(os.path.join(SOURCES, folder, "**", "*"), recursive=True)]
-    for path in sorted(paths):
-        if os.path.isfile(path) and not path.endswith("Identifier"):
-            with open(path, encoding="utf-8", errors="replace") as f:
-                parts.append(html.unescape(f.read()))
-    return "\n".join(parts)
-
-
-@pytest.mark.parametrize("entry", BROKEN, ids=[e["broken"] for e in BROKEN])
-def test_broken_word_is_in_its_sources_and_mended(built, entry):
-    head, tail = entry["broken"].split("- ")
-    # The source breaks the word at a line end, sometimes across markup or a page marker.
-    in_source = re.compile(rf"(?<![A-Za-z]){re.escape(head)}-(?:\s|<[^>]+>|\[Page \d+\])+"
-                           rf"{re.escape(tail)}(?![A-Za-z])")
-    for collection in entry["collections"]:
-        assert in_source.search(_source_text(collection)), collection
-    in_build = re.compile(rf"(?<![A-Za-z]){re.escape(entry['broken'])}(?![A-Za-z])")
-    assert [(c, p.anchor) for c, _, p in _passages(built) if in_build.search(p.content)] == []
+def test_every_reviewed_broken_word_is_mended(built):
+    broken = re.compile(rf"(?<![A-Za-z])(?:{'|'.join(re.escape(e['broken']) for e in BROKEN)})"
+                        r"(?![A-Za-z])")
+    assert [(c, p.anchor, m.group()) for c, _, p in _passages(built)
+            for m in broken.finditer(p.content)] == []

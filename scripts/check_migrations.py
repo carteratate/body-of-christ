@@ -6,7 +6,8 @@ keep working while a migration applies. This check compares the branch with a ba
 commit and looks only at the migrations the branch adds or changes:
 
 1. **Non-additive statements.** DROP TABLE / COLUMN / VIEW / MATERIALIZED VIEW / TYPE /
-   SCHEMA / FUNCTION / POLICY, RENAME, ALTER COLUMN ... TYPE, SET NOT NULL and TRUNCATE
+   SCHEMA / FUNCTION / POLICY, RENAME (of a table or anything in it, and of a view, type,
+   schema, sequence, function or policy), ALTER COLUMN ... TYPE, SET NOT NULL and TRUNCATE
    fail, except on objects in the `staging` schema, which the corpus writer drops and
    rebuilds by design. Dynamic SQL inside strings (EXECUTE format('...')) counts; SQL
    comments do not. A file with a line `-- non-additive: <reason>` passes: say what
@@ -19,7 +20,7 @@ commit and looks only at the migrations the branch adds or changes:
    check; see CLAUDE.md §4).
 
 Not flagged: DROP INDEX, DROP TRIGGER and DROP CONSTRAINT (the usual way to replace a
-trigger or widen a CHECK constraint), DELETE and UPDATE (data, not schema).
+trigger or widen a CHECK constraint), renaming an index or trigger, DELETE and UPDATE (data, not schema).
 
     python3 scripts/check_migrations.py --base <commit>   # CI passes the PR's base
 """
@@ -43,14 +44,28 @@ DROP_OBJECT = re.compile(
     r"(?:IF\s+EXISTS\s+)?(" + IDENT + r"(?:\s*,\s*" + IDENT + r")*)", re.I)
 # A change to an existing table's columns: the table is named by the ALTER TABLE it is in.
 ALTER_TABLE = re.compile(r"\bALTER\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:ONLY\s+)?(" + IDENT + r")", re.I)
+# Whitespace, or the join between two pieces of one dynamic SQL string ('... ' '...' or ||).
+GAP = r"\s*(?:'\s*(?:\|\|\s*)?')?\s*"
 COLUMN_CHANGES = [
     ("DROP COLUMN", re.compile(r"\bDROP\s+COLUMN\b", re.I)),
+    # COLUMN is optional. Only a DROP that starts an action (right after the table's name or
+    # a comma) drops a column: ALTER COLUMN x DROP DEFAULT / NOT NULL / IDENTITY does not.
+    ("DROP COLUMN", re.compile(
+        r"(?:" + ALTER_TABLE.pattern + r"(?:\s*\*)?|,)" + GAP +
+        r"(?P<at>\bDROP)\s+(?:IF\s+EXISTS\s+)?(?!(?:COLUMN|CONSTRAINT|IF)\b)" + IDENT, re.I)),
     ("RENAME", re.compile(r"\bRENAME\b", re.I)),
     ("ALTER COLUMN ... TYPE", re.compile(r"\bALTER\s+(?:COLUMN\s+)?" + IDENT + r"\s+(?:SET\s+DATA\s+)?TYPE\b", re.I)),
     ("SET NOT NULL", re.compile(r"\bSET\s+NOT\s+NULL\b", re.I)),
 ]
+# A RENAME of something other than a table. (A table's is in COLUMN_CHANGES.)
+RENAME_OBJECT = re.compile(
+    r"\bALTER\s+(?:VIEW|MATERIALIZED\s+VIEW|FOREIGN\s+TABLE|TYPE|DOMAIN|SCHEMA|SEQUENCE|FUNCTION|"
+    r"PROCEDURE|ROUTINE|AGGREGATE|POLICY)\s+(?:IF\s+EXISTS\s+)?(" + IDENT + r")"
+    r"(?:\s*\([^;]*?\)|\s+ON\s+" + IDENT + r")?" + GAP + r"\bRENAME\b", re.I)
 # TRUNCATE as a statement, not a trigger event (AFTER TRUNCATE ON) or TG_OP = 'TRUNCATE'.
-TRUNCATE = re.compile(r"(?:^|;|\bEXECUTE\s+')\s*TRUNCATE\b(?:\s+TABLE)?\s+(?:ONLY\s+)?(" + IDENT + r")", re.I | re.M)
+TRUNCATE = re.compile(r"(?:^|;|\bEXECUTE\s+')\s*TRUNCATE\b(?:\s+TABLE)?\s+"
+                      r"((?:ONLY\s+)?" + IDENT + r"(?:\s*\*)?(?:\s*,\s*(?:ONLY\s+)?" + IDENT + r"(?:\s*\*)?)*)",
+                      re.I | re.M)
 
 
 def strip_comments(sql: str) -> str:
@@ -93,18 +108,23 @@ def non_additive(sql: str) -> list[str]:
         if not all(_staging(n) for n in names):
             found.append(f"line {_line(text, m.start())}: DROP {' '.join(m.group(1).split()).upper()} {m.group(2)}")
     for m in TRUNCATE.finditer(text):
-        if not _staging(m.group(1)):
+        names = [re.sub(r"^ONLY\s+", "", n, flags=re.I) for n in re.split(r"\s*,\s*", m.group(1))]
+        if not all(_staging(n) for n in names):
             found.append(f"line {_line(text, m.start(1))}: TRUNCATE {m.group(1)}")
+    for m in RENAME_OBJECT.finditer(text):
+        if not _staging(m.group(1)):
+            found.append(f"line {_line(text, m.start())}: RENAME on {m.group(1)}")
     # Column changes belong to the nearest ALTER TABLE before them in the same statement.
     for what, pattern in COLUMN_CHANGES:
         for m in pattern.finditer(text):
-            statement_start = text.rfind(";", 0, m.start())
+            at = m.start("at") if "at" in pattern.groupindex else m.start()
+            statement_start = text.rfind(";", 0, at)
             table = None
-            for t in ALTER_TABLE.finditer(text, statement_start + 1, m.start()):
+            for t in ALTER_TABLE.finditer(text, statement_start + 1, at):
                 table = t.group(1)
             if table is None or _staging(table):
                 continue
-            found.append(f"line {_line(text, m.start())}: {what} on {table}")
+            found.append(f"line {_line(text, at)}: {what} on {table}")
     return sorted(found, key=lambda f: int(f.split()[1].rstrip(":")))
 
 

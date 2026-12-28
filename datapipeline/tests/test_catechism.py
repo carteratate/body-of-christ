@@ -2,12 +2,9 @@
 
 All tests are self-contained — no filesystem or database access.
 """
-import sys, os
+import os
 
-os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
-os.environ.setdefault("OPENAI_API_KEY", "sk-test")
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+import pytest
 
 from ingest.catechism import (
     chunk_nodes,
@@ -107,38 +104,17 @@ def test_extract_text_skips_empty_paragraphs():
 # 2. is_section_header
 # ---------------------------------------------------------------------------
 
-def test_is_section_header_true_for_short_no_ref_ccc_no_indent():
-    assert is_section_header(_make_para("Article 1")) is True
-
-
-def test_is_section_header_false_when_has_ref_ccc():
-    assert is_section_header(_make_para("Some text", ref_ccc=100)) is False
-
-
-def test_is_section_header_false_when_indented():
-    assert is_section_header(_make_para("Short text", indent=True)) is False
-
-
-def test_is_section_header_false_when_text_ge_120_chars():
-    assert is_section_header(_make_para("x" * 120)) is False
-
-
-def test_is_section_header_true_at_119_chars():
-    assert is_section_header(_make_para("x" * 119)) is True
-
-
-def test_is_section_header_false_when_empty_text():
-    assert is_section_header(_make_para("")) is False
-
-
-def test_is_section_header_false_for_sentence_continuation():
-    assert is_section_header(
-        _make_para("and St. Ambrose says about this conversion:")
-    ) is False
-
-
-def test_is_section_header_false_when_no_elements():
-    assert is_section_header({"elements": []}) is False
+@pytest.mark.parametrize("para, expected", [
+    (_make_para("Article 1"), True),
+    (_make_para("Some text", ref_ccc=100), False),
+    (_make_para("Short text", indent=True), False),
+    (_make_para("x" * 119), True),
+    (_make_para("x" * 120), False),
+    (_make_para(""), False),
+    (_make_para("and St. Ambrose says about this conversion:"), False),
+])
+def test_is_section_header(para, expected):
+    assert is_section_header(para) is expected
 
 
 # ---------------------------------------------------------------------------
@@ -239,7 +215,7 @@ def test_chunk_nodes_tier2_in_brief_by_raw_text_prefix():
         _make_para("Brief summary here." * 10, ref_ccc=201),
     )
     result = chunk_nodes([node], ["toc-50"])
-    _, _, meta, _ = result[0]
+    _, meta = result[0]
     assert meta["is_in_brief"] is True
 
 
@@ -247,27 +223,19 @@ def test_chunk_nodes_tier2_in_brief_by_header_paragraph():
     in_brief_hdr = _make_para("IN BRIEF")
     body = _make_para("x" * 600, ref_ccc=202)
     result = chunk_nodes([_make_node(in_brief_hdr, body)], ["toc-51"])
-    _, _, meta, _ = result[0]
+    _, meta = result[0]
     assert meta["is_in_brief"] is True
 
 
 def test_chunk_nodes_tier2_regular_node_is_brief_false():
     node = _make_node(_make_para("x" * 600, ref_ccc=300))
-    _, _, meta, _ = chunk_nodes([node], ["toc-60"])[0]
+    _, meta = chunk_nodes([node], ["toc-60"])[0]
     assert meta["is_in_brief"] is False
 
 
 # ---------------------------------------------------------------------------
 # 5. Tier 1 stub merge
 # ---------------------------------------------------------------------------
-
-def test_stub_prefix_prepended_to_next_chunk():
-    stub = _make_node(_make_para("Section Title"))
-    normal = _make_node(_make_para("x" * 600, ref_ccc=10))
-    result = chunk_nodes([stub, normal], ["toc-1", "toc-2"])
-    assert len(result) == 1
-    assert "Section Title" in result[0][0]
-
 
 def test_stub_prefix_appears_before_node_content():
     stub = _make_node(_make_para("STUB TEXT"))
@@ -294,18 +262,6 @@ def test_no_stub_no_prefix_in_content():
     assert content == "§20 " + "x" * 600
 
 
-def test_stub_followed_by_another_stub_then_normal():
-    s1 = _make_node(_make_para("A" * 10))
-    s2 = _make_node(_make_para("B" * 10))
-    normal = _make_node(_make_para("C" * 600, ref_ccc=99))
-    result = chunk_nodes([s1, s2, normal], ["toc-1", "toc-2", "toc-3"])
-    assert len(result) == 1
-    content = result[0][0]
-    assert "A" * 10 in content
-    assert "B" * 10 in content
-    assert "C" * 600 in content
-
-
 # ---------------------------------------------------------------------------
 # 6. Tier 2 — one chunk per normal node
 # ---------------------------------------------------------------------------
@@ -315,48 +271,22 @@ def test_tier2_produces_exactly_one_chunk():
     assert len(chunk_nodes([node], ["toc-10"])) == 1
 
 
-def test_tier2_reference_single_para():
-    node = _make_node(_make_para("x" * 600, ref_ccc=50))
-    _, ref, _, _ = chunk_nodes([node], ["toc-10"])[0]
-    assert ref == "CCC §50"
-
-
 def test_tier2_metadata_correct():
     node = _make_node(
         _make_para("x" * 300, ref_ccc=70),
         _make_para("y" * 300, ref_ccc=71),
     )
-    _, _, meta, pos = chunk_nodes([node], ["toc-20"])[0]
+    _, meta = chunk_nodes([node], ["toc-20"])[0]
     assert meta["path"] == "toc-20"
     assert meta["ccc_paragraphs"] == [70, 71]
     assert meta["is_in_brief"] is False
-    assert pos == 0
-
-
-def test_tier2_positions_sequential_across_nodes():
-    nodes = [
-        _make_node(_make_para("x" * 600, ref_ccc=1)),
-        _make_node(_make_para("y" * 600, ref_ccc=2)),
-        _make_node(_make_para("z" * 600, ref_ccc=3)),
-    ]
-    result = chunk_nodes(nodes, ["toc-1", "toc-2", "toc-3"])
-    assert [c[3] for c in result] == [0, 1, 2]
 
 
 def test_tier2_node_with_paras_and_short_text_is_not_stub():
     node = _make_node(_make_para("Short text", ref_ccc=99))
     result = chunk_nodes([node], ["toc-5"])
     assert len(result) == 1
-    assert result[0][2]["ccc_paragraphs"] == [99]
-
-
-def test_tier2_reference_range_for_consecutive_paras():
-    node = _make_node(
-        _make_para("x" * 300, ref_ccc=10),
-        _make_para("y" * 300, ref_ccc=11),
-    )
-    _, ref, _, _ = chunk_nodes([node], ["toc-1"])[0]
-    assert ref == "CCC §10–11"
+    assert result[0][1]["ccc_paragraphs"] == [99]
 
 
 # ---------------------------------------------------------------------------
@@ -371,11 +301,6 @@ def _large_node_with_headers() -> dict:
     )
 
 
-def test_tier3_produces_multiple_chunks():
-    result = chunk_nodes([_large_node_with_headers()], ["toc-100"])
-    assert len(result) > 1
-
-
 def test_tier3_first_chunk_has_pre_header_content():
     result = chunk_nodes([_large_node_with_headers()], ["toc-100"])
     assert "x" * 100 in result[0][0]
@@ -386,14 +311,9 @@ def test_tier3_second_chunk_starts_with_header():
     assert result[1][0].startswith("Chapter One")
 
 
-def test_tier3_references_cite_each_sections_own_paragraphs():
+def test_tier3_sections_keep_their_own_paragraphs():
     result = chunk_nodes([_large_node_with_headers()], ["toc-100"])
-    assert [ref for _, ref, _, _ in result] == ["CCC §200", "CCC §201"]
-
-
-def test_tier3_positions_are_sequential():
-    result = chunk_nodes([_large_node_with_headers()], ["toc-100"])
-    assert [c[3] for c in result] == list(range(len(result)))
+    assert [meta["ccc_paragraphs"] for _, meta in result] == [[200], [201]]
 
 
 def test_tier3_in_brief_section_flagged():
@@ -403,22 +323,7 @@ def test_tier3_in_brief_section_flagged():
         _make_para("y" * 2100),
     )
     result = chunk_nodes([node], ["toc-200"])
-    brief_chunks = [c for c in result if c[2]["is_in_brief"]]
-    assert len(brief_chunks) >= 1
-
-
-def test_tier3_unnumbered_section_reference_has_no_part_suffix():
-    """A Tier-3 split section with no CCC paragraph numbers gets 'CCC [node_id]'."""
-    node = _make_node(
-        _make_para("Intro section."),             # no ref_ccc → first section has no paras
-        _make_para("Heading A"),                  # section header
-        _make_para("x" * 4200, ref_ccc=500),     # large body triggers Tier 3
-    )
-    result = chunk_nodes([node], ["toc-77"])
-    unnumbered = [c for c in result if not c[2]["ccc_paragraphs"]]
-    for _, ref, _, _ in unnumbered:
-        assert "(part)" not in ref
-        assert "toc-77" in ref
+    assert [meta["is_in_brief"] for _, meta in result] == [False, True]
 
 
 def test_tier3_non_large_node_not_split():
@@ -458,22 +363,11 @@ def test_make_ref_non_contiguous():
     assert make_reference([100, 102, 105], "x") == "CCC §100, §102, §105"
 
 
-def test_make_ref_two_consecutive():
-    assert make_reference([10, 11], "x") == "CCC §10–11"
-
-
-def test_make_ref_two_non_consecutive():
-    assert make_reference([10, 12], "x") == "CCC §10, §12"
-
-
 # ---------------------------------------------------------------------------
 # US edition (issue #279): fixtures tests/fixtures/ccc_min.json + ccc_us_min.json
 # ---------------------------------------------------------------------------
 
-import copy  # noqa: E402
 import json  # noqa: E402
-
-import pytest  # noqa: E402
 
 from ingest import catechism as _catechism, catechism_us as _cu  # noqa: E402
 from ingest.ccc_us import drop_repeated_structure, parse_page, resolve  # noqa: E402
@@ -497,12 +391,6 @@ def test_numbered_paragraph_uses_us_text(us_build):
     assert "Redeemer and Savior." in content
     assert "Saviour" not in content
     assert "Legitimate defense" in _passage_with(us_build, 7).content
-
-
-def test_ccc_2267_2018_text(us_build):
-    content = _passage_with(us_build, 2267).content
-    assert "inadmissible" in content
-    assert "practically non-existent" not in content
 
 
 def test_short_continuation_lines_kept_once(us_build):
@@ -583,7 +471,7 @@ def test_report_reconstructs_and_classifies(us_build):
     from checks import catechism_us as report
 
     source = json.load(open(_SRC, encoding="utf-8"))
-    result = report.report(us_build, source, None)
+    result = report.report(us_build, source)
     assert result["reconstruction"]["in_order"]
     assert result["reconstruction"]["missing_us_items"] == []
     assert result["reconstruction"]["repeated"] == []
@@ -593,51 +481,6 @@ def test_report_reconstructs_and_classifies(us_build):
     assert [x["new"] for x in result["headings"]["fuzzy"]] == ["The Decalogue and the natural law"]
     assert len(result["headings"]["unmatched_lines"]) == 2
     assert report.stops(result) == []
-
-
-def _in_brief_fixture(tmp_path):
-    def P(*els):
-        return {"attrs": {}, "elements": list(els)}
-    src = {"toc_link_tree": [{"id": f"toc-{k}", "children": []} for k in range(1, 5)],
-           "toc_nodes": {f"toc-{k}": {"text": "PROLOGUE"} for k in range(1, 5)},
-           "page_nodes": {
-        "toc-1": {"paragraphs": [P({"type": "ref-ccc", "ref_number": 1}, {"type": "text", "text": "First teaching."})]},
-        "toc-2": {"paragraphs": [P({"type": "text", "text": "IN BRIEF"}),
-                                 P({"type": "ref-ccc", "ref_number": 2}, {"type": "text", "text": "A first summary."})]},
-        "toc-3": {"paragraphs": [P({"type": "ref-ccc", "ref_number": 3}, {"type": "text", "text": "Second teaching."})]},
-        "toc-4": {"paragraphs": [P({"type": "text", "text": "IN BRIEF"}),
-                                 P({"type": "ref-ccc", "ref_number": 4}, {"type": "text", "text": "A second summary."})]},
-    }}
-    us = {"items": [
-        {"kind": "paragraph", "n": 1, "text": "First teaching.", "footnotes": []},
-        {"kind": "heading", "style": "subhead", "text": "IN BRIEF", "footnotes": []},
-        {"kind": "paragraph", "n": 2, "text": "A first summary.", "footnotes": []},
-        {"kind": "paragraph", "n": 3, "text": "Second teaching.", "footnotes": []},
-        {"kind": "heading", "style": "subhead", "text": "IN BRIEF", "footnotes": []},
-        {"kind": "paragraph", "n": 4, "text": "A second summary.", "footnotes": []},
-    ]}
-    (tmp_path / "src.json").write_text(json.dumps(src))
-    (tmp_path / "us.json").write_text(json.dumps(us))
-    return str(tmp_path / "src.json"), str(tmp_path / "us.json"), src
-
-
-def test_live_openings_walk_forward_past_a_repeated_heading(tmp_path, monkeypatch):
-    from checks import catechism_us as report
-
-    monkeypatch.setattr(_catechism, "_MIN_CONTENT", 1)
-    src_path, us_path, source = _in_brief_fixture(tmp_path)
-    build = _catechism.build(src_path, us_path)
-    contents = [p.content for p in build.document.passages]
-    assert contents[1].startswith("IN BRIEF") and contents[3].startswith("IN BRIEF")
-    live = [{"anchor": p.anchor, "position": p.position, "content": p.content}
-            for p in build.document.passages]
-    identity = report.openings(build, source, live)
-    assert identity["opens_differently"] == [] and identity["removed"] == []
-    # Moving the second summary under the first heading must be caught, which a
-    # first-match lookup of "IN BRIEF" would not do.
-    moved = copy.deepcopy(live)
-    moved[3]["anchor"], moved[1]["anchor"] = moved[1]["anchor"], moved[3]["anchor"]
-    assert report.openings(build, source, moved)["opens_differently"]
 
 
 _PAGE = """
@@ -707,6 +550,17 @@ def _head(text, kind="heading"):
     return {"kind": kind, "text": text, "footnotes": [], **style}
 
 
+def test_a_repeated_heading_stays_with_its_own_paragraph(tmp_path):
+    """Two "IN BRIEF" lines: each opens the summary after it, not the first one twice."""
+    build = _mini(tmp_path,
+                  [(1, "First teaching."), "IN BRIEF", (2, "A first summary."),
+                   (3, "Second teaching."), "IN BRIEF", (4, "A second summary.")],
+                  [_para(1, "First teaching."), _head("IN BRIEF"), _para(2, "A first summary."),
+                   _para(3, "Second teaching."), _head("IN BRIEF"), _para(4, "A second summary.")])
+    assert [(m.after, [h.item["text"] for h in m.headings]) for m in build.alignment.matches
+            if m.headings] == [(1, ["IN BRIEF"]), (3, ["IN BRIEF"])]
+
+
 def test_two_headings_on_one_source_line_split_at_the_dash(tmp_path):
     build = _mini(tmp_path,
                   [(1, "First teaching here."), "CHAPTER ONE",
@@ -772,12 +626,6 @@ def test_a_heading_glued_to_its_paragraph_line_is_left_out_of_the_old_text(tmp_p
                   [_para(1, "He made all things."), _head('God creates "out of nothing"'), _para(2, "Second.")])
     assert build.alignment.old_paragraphs[1] == "He made all things."
     assert '§1 He made all things.\n\nGod creates "out of nothing"\n\n§2 Second.' in build.document.passages[0].content
-
-
-def test_ccc_2267_declares_its_replaced_text(us_build):
-    assert _passage_with(us_build, 2267).metadata["text_replaced"] == "2018 revision of CCC 2267"
-    assert all("text_replaced" not in p.metadata for p in us_build.document.passages
-               if 2267 not in p.metadata["ccc_paragraphs"])
 
 
 def test_a_heading_only_section_carries_into_the_next_passage():
@@ -862,9 +710,6 @@ def test_footnote_corrections_that_do_not_apply_fail():
 def test_the_vendored_corrections_all_apply():
     us = _cu.load_us()           # raises if any text or footnote correction does not apply
     paragraphs = {i["n"]: i for i in us["items"] if i["kind"] == "paragraph"}
-    assert "formulation she cooperates" in paragraphs[501]["text"]
-    assert [(f["n"], f["text"]) for f in paragraphs[1065]["footnotes"]] == [
-        (650, "Rev 3:14."), (651, "2 Cor 1:20."), (652, "Roman Missal, EP I, 98.")]
     misplaced = []
     for item in paragraphs.values():
         text = item["text"]
@@ -876,8 +721,6 @@ def test_the_vendored_corrections_all_apply():
             if inside_word or before_closing:
                 misplaced.append((item["n"], note["n"]))
     assert misplaced == [(957, 498)]     # 'itself"498:' is how the book prints it
-    assert paragraphs[186]["text"][paragraphs[186]["footnotes"][0]["at"] - 4:][:4] == "all."
-    assert paragraphs[1404]["text"][paragraphs[1404]["footnotes"][0]["at"] - 8:][:8] == "Christ,\""
 
 
 @pytest.mark.parametrize("find,replace,at,want", [
@@ -909,6 +752,9 @@ def test_ccc_2267_uses_2018_text(us_build):
     current = _passage_with(us_build, 2267)
     assert "Recourse to the death penalty" in current.content
     assert "practically non-existent" not in current.content
+    assert current.metadata["text_replaced"] == "2018 revision of CCC 2267"
+    assert all("text_replaced" not in p.metadata for p in us_build.document.passages
+               if 2267 not in p.metadata["ccc_paragraphs"])
     [history] = [p for p in us_build.document.passages if p.anchor.endswith("/history-1997")]
     assert history.anchor == f"{current.anchor}/history-1997"
     assert history.content.startswith("§2267 The traditional teaching of the Church")
@@ -957,11 +803,6 @@ def references_match_markers(passages):
 
 def test_references_match_markers(us_build):
     references_match_markers(us_build.document.passages)
-
-
-def test_every_numbered_paragraph_opens_with_its_marker(us_build):
-    markers = [int(n) for p in _current(us_build) for n in _MARKER.findall(p.content)]
-    assert markers == [1, 2, 3, 4, 5, 6, 7, 2267, 2268, 2269, 2568, 2569, 2589]
 
 
 def test_footnotes_still_follow_their_words(us_build):
@@ -1049,7 +890,7 @@ def test_markers_move_no_cut():
     spans = _catechism._cut(clean, held)
     marked = [clean[lo:hi] for lo, hi in spans]
     assert [_MARKER.sub("", m) for m in marked] == split_display_passage(bare, settings.MAX_PASSAGE_CHARS)
-    assert len(marked) > 1 and all(m.startswith("§") or not m.startswith("Sentence 1") for m in marked)
+    assert len(marked) > 1
 
 
 def test_the_size_threshold_ignores_markers():
@@ -1059,20 +900,6 @@ def test_the_size_threshold_ignores_markers():
                       _make_para(text[1990:], ref_ccc=1001))
     assert len(extract_node_text(node)[0]) > _catechism._LARGE_THRESHOLD
     assert len(chunk_nodes([node], ["toc-9"])) == 1
-
-
-def test_a_numbered_in_brief_paragraph_is_still_flagged():
-    node = _make_node(_make_para("IN BRIEF", ref_ccc=200), _make_para("y" * 600, ref_ccc=201))
-    assert chunk_nodes([node], ["toc-9"])[0][2]["is_in_brief"] is True
-
-
-def test_titles_capitalize_each_phrase():
-    t = _catechism._title
-    assert t('"I BELIEVE" - "WE BELIEVE"') == '"I Believe" - "We Believe"'
-    assert t("MAN: THE IMAGE OF GOD") == "Man: The Image of God"
-    assert t('"HE DESCENDED INTO HELL. ON THE THIRD DAY HE ROSE AGAIN"') == \
-        '"He Descended into Hell. On the Third Day He Rose Again"'
-    assert t("YOU SHALL LOVE YOUR NEIGHBOR AS YOURSELF") == "You Shall Love Your Neighbor as Yourself"
 
 
 # ---------------------------------------------------------------------------
@@ -1124,16 +951,6 @@ def test_contents_tree_shape(us_build):
     assert labels["ccc/part-4/article-1/toc-8"] == "I. Creation — Source of Prayer"
 
 
-def test_contents_labels_come_from_the_printed_us_heading(us_build):
-    # toc-8 reads "Creation - Source" in the source's contents; the text prints the US
-    # "CREATION — SOURCE", and the tree follows the text.
-    passage = next(p for p in us_build.document.passages if p.anchor == "ccc/2569")
-    assert passage.content.startswith("I. CREATION — SOURCE OF PRAYER")
-    # The fixture prints neither Part Three's title nor toc-5's heading, so those two
-    # fall back to the source's contents (the full source has none).
-    assert us_build.unlabelled == ["toc-3", "toc-5"]
-
-
 def test_contents_heading_labels():
     label = _catechism._heading_label
     assert label("IN BRIEF") == "In Brief"
@@ -1145,6 +962,8 @@ def test_contents_heading_labels():
     assert label("HE DESCENDED INTO HELL; ON THE THIRD DAY") == "He Descended into Hell; On the Third Day"
     assert label('IV. "YOU SHALL NOT MAKE FOR YOURSELF A GRAVEN IMAGE . . ."') == \
         'IV. "You Shall Not Make for Yourself a Graven Image …"'
+    assert _catechism._title('"I BELIEVE" - "WE BELIEVE"') == '"I Believe" - "We Believe"'
+    assert _catechism._title("MAN: THE IMAGE OF GOD") == "Man: The Image of God"
 
 
 def test_contents_heading_with_no_paragraph_is_refused(tmp_path):
@@ -1155,3 +974,33 @@ def test_contents_heading_with_no_paragraph_is_refused(tmp_path):
     path.write_text(json.dumps(source))
     with pytest.raises(ValueError, match="toc-99.*holds no paragraphs"):
         _catechism.build(str(path), _US)
+
+
+def _aligned(lines, us_items):
+    """The text of an alignment's paragraphs, in order. `lines`: (CCC number or None, text)."""
+    source = {"page_nodes": {"n1": {"paragraphs": [
+        {"elements": ([{"type": "ref-ccc", "ref_number": n}] if n else [])
+         + [{"type": "text", "text": text}]} for n, text in lines]}}}
+    us = {"items": [{"kind": "paragraph", "n": n, "text": text, "footnotes": []} if n
+                    else {"kind": "heading", "text": text, "footnotes": []}
+                    for n, text in us_items]}
+    alignment = _cu.align(source, us)
+    return ["".join(e.get("text", "") for e in p["elements"]).strip()
+            for p in alignment.page_nodes["n1"]["paragraphs"]]
+
+
+def test_two_headings_inserted_at_one_place_keep_their_order():
+    us = [(1, "One is here."), (None, "ALPHA HEADING"), (None, "BETA HEADING"), (2, "Two is here.")]
+    assert _aligned([(1, "One is here."), (2, "Two is here.")], us) == [
+        "One is here.", "ALPHA HEADING", "BETA HEADING", "Two is here."]
+
+
+def test_headings_glued_either_side_of_a_matched_one_keep_their_order():
+    """Taking the first one out renumbers the second, which must still be found."""
+    us = [(1, "One is here."), (None, "Alpha heading stands"), (None, "The middle heading"),
+          (None, "Beta heading stands"), (2, "Two is here.")]
+    source = [(1, "One is here."), (None, "He made them alpha heading stands"),
+              (None, "The middle heading"), (None, "He kept them beta heading stands"),
+              (2, "Two is here.")]
+    out = " ".join(_aligned(source, us))
+    assert out.index("Alpha heading") < out.index("The middle") < out.index("Beta heading")

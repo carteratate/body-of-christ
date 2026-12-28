@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Search } from "lucide-react";
 import { useAppContext } from "@/components/layout/AppShell";
 import { Toast, useToast } from "@/components/common";
 import { getSearchHistoryPage, type SearchSummaryV2 } from "@/lib/api";
@@ -9,7 +8,8 @@ import { HistorySearchRow } from "./HistorySearchRow";
 import { groupSearchesByLocalDate } from "./historyGroups";
 import { useSearchDeletion } from "./useSearchDeletion";
 import { useRestorePrefetch } from "./useRestorePrefetch";
-import { HistorySkeleton } from "@/components/common/PageSkeletons";
+import { SearchField } from "@/components/common/SearchField";
+import { HistoryRowsSkeleton, HistorySkeleton } from "@/components/common/PageSkeletons";
 
 // AppShell loads the first page before any page renders, so on a full load of
 // /history its list is moments old; refreshing it again would repeat the request.
@@ -33,12 +33,15 @@ export function HistoryPage() {
   const [appliedQuery, setAppliedQuery] = useState("");
   const [nextCursor, setNextCursor] = useState<string | null>(() => (seeded ? searchHistoryCursor : null));
   const [loading, setLoading] = useState(!seeded);
+  // Once the page has shown, later loads replace only its results: taking the search
+  // box away mid-word would lose its focus and close a phone's keyboard.
+  const [opened, setOpened] = useState(seeded);
   const [refreshing, setRefreshing] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const [revealedId, setRevealedId] = useState<string | null>(null);
-  const { toast, showToast, dismissToast } = useToast();
+  const { toast, showToast } = useToast();
   const requestGeneration = useRef(0);
   const appliedQueryRef = useRef("");
   // The query whose results are on screen; null while none are.
@@ -110,6 +113,7 @@ export function HistoryPage() {
       .finally(() => {
         if (!alive || generation !== requestGeneration.current) return;
         setLoading(false);
+        setOpened(true);
         setRefreshing(false);
       });
     return () => { alive = false; };
@@ -219,7 +223,7 @@ export function HistoryPage() {
 
   const groups = useMemo(() => groupSearchesByLocalDate(searches), [searches]);
 
-  if (loading) return <HistorySkeleton />;
+  if (!opened) return <HistorySkeleton />;
 
   return (
     <div className="h-full overflow-y-auto">
@@ -229,18 +233,14 @@ export function HistoryPage() {
           <p className="mt-1 text-sm text-brand-muted">Return to previous questions and their sources.</p>
         </div>
 
-        <label className="mb-6 flex items-center gap-2 rounded-md border border-brand-muted/30 bg-brand-surface px-3 focus-within:border-brand-accent">
-          <Search size={17} className="shrink-0 text-brand-muted" aria-hidden="true" />
-          <span className="sr-only">Search your history</span>
-          <input
-            id="history-search-input"
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search your history"
-            className="min-w-0 flex-1 bg-transparent py-3 text-brand-primary outline-none placeholder:text-brand-muted"
-          />
-        </label>
+        <SearchField
+          id="history-search-input"
+          className="mb-6"
+          label="Search your history"
+          value={query}
+          onChange={setQuery}
+          placeholder="Search your history"
+        />
 
         {pendingSearch && !appliedQuery && (
           <section className="mb-6" aria-labelledby="history-in-progress">
@@ -249,6 +249,7 @@ export function HistoryPage() {
           </section>
         )}
 
+        {loading && <HistoryRowsSkeleton />}
         {!loading && error && (
           <div className="py-12 text-center">
             <p className="mb-3 text-sm text-brand-muted">Your history couldn&apos;t be loaded.</p>
@@ -299,7 +300,7 @@ export function HistoryPage() {
           </div>
         )}
       </div>
-      {toast.visible && <Toast message={toast.message} type={toast.type} onDismiss={dismissToast} />}
+      {toast.visible && <Toast message={toast.message} type={toast.type} />}
     </div>
   );
 }

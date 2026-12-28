@@ -17,7 +17,16 @@ export function SavedPassagesSkeleton() {
 }
 
 export function HistorySkeleton() {
-  return <PageFrame><div className="mb-5"><h1 className="text-2xl font-semibold text-brand-primary">Search History</h1><p className="mt-1 text-sm text-brand-muted">Return to previous questions and their sources.</p></div><Pulse className="mb-6 h-12 w-full" /><Pulse className="mb-3 h-3 w-16" /><div className="space-y-2">{[0, 1, 2, 3, 4].map((item) => <Pulse key={item} className="h-12 w-full" />)}</div></PageFrame>;
+  return <PageFrame><div className="mb-5"><h1 className="text-2xl font-semibold text-brand-primary">Search History</h1><p className="mt-1 text-sm text-brand-muted">Return to previous questions and their sources.</p></div><Pulse className="mb-6 h-12 w-full" /><HistoryRows /></PageFrame>;
+}
+
+function HistoryRows() {
+  return <><Pulse className="mb-3 h-3 w-16" /><div className="space-y-2">{[0, 1, 2, 3, 4].map((item) => <Pulse key={item} className="h-12 w-full" />)}</div></>;
+}
+
+/** The rows alone, for a page whose heading and search box stay up while it loads. */
+export function HistoryRowsSkeleton() {
+  return <div className="animate-pulse" aria-busy="true"><span role="status" className="sr-only">Loading searches…</span><HistoryRows /></div>;
 }
 
 export function LibrarySkeleton() {
@@ -25,7 +34,7 @@ export function LibrarySkeleton() {
 }
 
 export function SearchPageSkeleton() {
-  return <div className="flex h-full min-h-0 flex-col" aria-busy="true" aria-live="polite"><div className="flex flex-1 flex-col items-center justify-center px-4 py-12 animate-pulse"><Pulse className="mb-7 h-8 w-56" /><div className="grid w-full max-w-2xl grid-cols-2 gap-3 max-sm:grid-cols-1">{[0, 1, 2, 3].map((item) => <Pulse key={item} className="h-[4.5rem] w-full rounded-xl" />)}</div><Pulse className="mt-6 h-11 w-44 rounded-md" /></div><div className="shrink-0 border-t border-brand-surface bg-brand-bg px-4 py-3 pb-4 max-md:pb-[calc(1rem+env(safe-area-inset-bottom))]"><div className="mb-2 flex items-center justify-between gap-3 max-md:flex-col max-md:items-stretch max-md:gap-2 animate-pulse"><div className="flex flex-wrap gap-2">{[0, 1, 2, 3, 4, 5].map((item) => <Pulse key={item} className="h-8 w-24 rounded-full" />)}</div><Pulse className="h-8 w-32 shrink-0" /></div><Pulse className="h-12 w-full" /></div></div>;
+  return <div className="flex h-full min-h-0 flex-col" aria-busy="true" aria-live="polite"><div className="flex flex-1 flex-col items-center justify-center px-4 py-12 animate-pulse"><Pulse className="mb-7 h-8 w-56" /><div className="grid w-full max-w-2xl grid-cols-2 gap-3 max-sm:grid-cols-1">{[0, 1, 2, 3].map((item) => <Pulse key={item} className="h-[4.5rem] w-full rounded-xl" />)}</div><Pulse className="mt-6 h-11 w-44 rounded-md" /></div><div className="shrink-0 border-t border-brand-surface bg-brand-bg px-4 py-3 pb-4 max-md:pb-[calc(1rem+env(safe-area-inset-bottom))]"><div className="mb-2 flex items-center justify-between gap-3 max-md:flex-col max-md:items-stretch max-md:gap-2 animate-pulse"><div className="flex flex-wrap gap-2">{[0, 1, 2, 3, 4, 5].map((item) => <Pulse key={item} className="h-8 w-24 rounded-full" />)}</div></div><Pulse className="h-12 w-full" /></div></div>;
 }
 
 /** Mirrors ExamplePage: its label, the question, three closed cards, the action bar. */
@@ -92,7 +101,5 @@ export function DestinationPageSkeleton() {
   if (pathname === "/login") return <AuthPageSkeleton />;
   if (pathname === "/signup") return <AuthPageSkeleton signUp />;
   if (pathname === "/update-password") return <PasswordResetSkeleton />;
-  if (pathname === "/" || pathname.startsWith("/onboarding-preview")) return <LandingPageSkeleton />;
-  if (pathname.startsWith("/auth/callback")) return <PasswordResetSkeleton />;
   return <LandingPageSkeleton />;
 }

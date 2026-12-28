@@ -62,27 +62,13 @@ def begin_degradation_accounting(
 
 def record(
     stage: str,
-    reason: str | None = None,
-    action: str = "fallback",
+    reason: str,
+    action: str,
     *,
     scope: str | None = None,
     details: dict[str, Any] | None = None,
 ) -> None:
-    """Record a degradation.
-
-    ``record("cohere:summa")`` remains supported while call sites migrate to the
-    structured form.
-    """
-    if reason is None:
-        parts = stage.split(":")
-        stage = parts[0]
-        if len(parts) > 2:
-            scope = ":".join(parts[1:-1])
-            reason = parts[-1]
-        elif len(parts) == 2:
-            reason = parts[1]
-        else:
-            reason = "degraded"
+    """Record a degradation."""
     event = DegradationEvent(
         stage=stage,
         scope=scope,

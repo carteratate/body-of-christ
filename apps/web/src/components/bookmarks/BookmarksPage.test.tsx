@@ -32,7 +32,7 @@ vi.mock("./BookmarkCard", () => ({
 }));
 vi.mock("@/components/common", () => ({
   Toast: () => null,
-  useToast: () => ({ toast: { visible: false, message: "", type: "success" }, showToast: state.showToast, dismissToast: vi.fn() }),
+  useToast: () => ({ toast: { visible: false, message: "", type: "success" }, showToast: state.showToast }),
 }));
 
 function bookmark(id: string, content: string, overrides: Partial<Bookmark> = {}): Bookmark {

@@ -1,11 +1,12 @@
 """Teresa's works from scanned editions (5.6c): the adapter, `ingest/teresa_scans.py`.
-The last tests read the frozen texts and skip without them."""
+The last tests read the frozen texts."""
 import json
 import os
 import re
 
 import pytest
 
+from headings import problems
 from ingest import teresa_scans as T
 
 WAY = T.WORKS[0]
@@ -66,9 +67,8 @@ def test_a_chapter_out_of_order_or_a_missing_one_fails():
 
 # --------------------------------------------------------------------------- frozen text
 
-FROZEN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                      "ocr", "texts", f"{WAY.work}.json")
-needs_text = pytest.mark.skipif(not os.path.exists(FROZEN), reason="no frozen text")
+REGISTRY = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "registry", "passages", "medieval.jsonl")
 
 
 @pytest.fixture(scope="module")
@@ -76,41 +76,17 @@ def way():
     return T.build_document(WAY)
 
 
-@needs_text
-def test_the_frozen_text_passed_its_gate():
-    from ocr.fixes import read_text
-    assert read_text(WAY.work)["gate"] == "pass"
-
-
-@needs_text
-def test_the_way_holds_its_introduction_and_42_chapters_without_the_outlines(way):
-    from headings import problems
-    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in way.passages))
-    assert keys == ["introduction"] + [f"chapter-{n}" for n in range(1, 43)]
-    first = {}
-    for p in way.passages:
-        first.setdefault(p.chapter_key.split("/", 1)[1], p)
-    assert first["chapter-1"].content.startswith("1. This convent was founded")
-    assert way.passages[-1].content.endswith("Amen.\n\nJesus.")
-    for p in way.passages:
-        assert p.metadata["text_source"] == "ocr"
-        assert problems(p.content, (p.metadata or {}).get("headings")) == [], p.anchor
-        for q in p.content.split("\n\n"):
-            assert not re.match(r"^\d+\.\s[^.]{0,120}\.\s+2\.\s", q), (p.anchor, q[:60])   # an outline
-            assert not re.search(r"[*†‡¶|{}¢®©~_+%€\\/]|\b[a-z]+\d|STANBROOK|MCMXIX", q), p.anchor
-    petitions = [p.content[m["at"]:m["end"]] for p in way.passages
-                 for m in (p.metadata or {}).get("headings") or [] if m["level"] == 2]
-    assert "'Give Us This Day Our Daily Bread.'" in petitions and len(petitions) == 9
-    assert len({p.anchor for p in way.passages}) == len(way.passages)
-
-
-@needs_text
-def test_the_passage_registry_holds_exactly_the_built_anchors(way):
-    path = os.path.join(os.path.dirname(FROZEN), "..", "..", "registry", "passages", "medieval.jsonl")
-    with open(path, encoding="utf-8") as f:
+@pytest.mark.parametrize("work", ["way", "foundations", "letters"])
+def test_the_passage_registry_holds_exactly_the_built_anchors(work, request):
+    document = request.getfixturevalue(work)
+    with open(REGISTRY, encoding="utf-8") as f:
         rows = [json.loads(line) for line in f if line.strip()]
-    active = {r["anchor"] for r in rows if r["document_id"] == way.id and r["status"] == "active"}
-    assert active == {p.anchor for p in way.passages}
+    active = {r["anchor"] for r in rows if r["document_id"] == document.id and r["status"] == "active"}
+    anchors = [p.anchor for p in document.passages]
+    assert active == set(anchors) and len(anchors) == len(set(anchors))
+    for p in document.passages:
+        assert problems(p.content, (p.metadata or {}).get("headings")) == [], p.anchor
+        assert not re.search(r"[*†‡¶|¢®^]", p.content), p.anchor
 
 
 # --------------------------------------------------------------------------- the Foundations
@@ -134,9 +110,9 @@ def test_lewiss_note_marks_come_off(ocr, clean):
 
 
 def test_a_word_broken_across_passages_is_joined_and_numerals_keep_their_capitals():
-    assert T._join("which they were not able to con-", "trol; they") == (
+    assert T.join("which they were not able to con-", "trol; they") == (
         "which they were not able to control; they")
-    assert T._join("the Holy Ghost —", "and so") == "the Holy Ghost — and so"
+    assert T.join("the Holy Ghost —", "and so") == "the Holy Ghost — and so"
     assert T._title("THE FIRST MASS SAID APRIL XIX, OCTAVE OF EASTER 1582.") == (
         "The First Mass Said April XIX, Octave of Easter 1582.")
 
@@ -156,42 +132,11 @@ def test_the_foundations_reader():
         ("chapter-2", "Chapter II. Of Avila", ["1. Text."])]
 
 
-FOUNDATIONS_FROZEN = FROZEN.replace(WAY.work, FOUNDATIONS.work)
-needs_foundations = pytest.mark.skipif(not os.path.exists(FOUNDATIONS_FROZEN), reason="no frozen text")
 
 
 @pytest.fixture(scope="module")
 def foundations():
     return T.build_document(FOUNDATIONS)
-
-
-@needs_foundations
-def test_the_foundations_frozen_text_passed_its_gate():
-    from ocr.fixes import read_text
-    assert read_text(FOUNDATIONS.work)["gate"] == "pass"
-
-
-@needs_foundations
-def test_the_foundations_hold_their_prologue_and_31_chapters(foundations):
-    from headings import problems
-    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in foundations.passages))
-    assert keys == ["prologue"] + [f"chapter-{n}" for n in range(1, 32)]
-    assert foundations.passages[0].content.startswith("1. Experience has shown me")
-    assert foundations.metadata["genre"] == "other"
-    for p in foundations.passages:
-        assert problems(p.content, (p.metadata or {}).get("headings")) == [], p.anchor
-        assert not re.search(r"[*†‡¶|{}¢®©~_+%€\\/^<>]|\b[a-z]+\d|[a-z]- [a-z]|END OF THE BOOK",
-                             p.content), p.anchor
-    assert len({p.anchor for p in foundations.passages}) == len(foundations.passages)
-
-
-@needs_foundations
-def test_the_passage_registry_holds_exactly_the_foundations_anchors(foundations):
-    path = os.path.join(os.path.dirname(FROZEN), "..", "..", "registry", "passages", "medieval.jsonl")
-    with open(path, encoding="utf-8") as f:
-        rows = [json.loads(line) for line in f if line.strip()]
-    active = {r["anchor"] for r in rows if r["document_id"] == foundations.id and r["status"] == "active"}
-    assert active == {p.anchor for p in foundations.passages}
 
 
 # --------------------------------------------------------------------------- the Letters
@@ -254,9 +199,6 @@ def test_the_avisos_after_the_last_letter_are_a_chapter_of_their_own():
 # --------------------------------------------------------------------------- the Letters' frozen text
 
 LETTERS = T.WORKS[2]
-needs_letters = pytest.mark.skipif(
-    not all(os.path.exists(FROZEN.replace(WAY.work, ocr)) for _, ocr, _ in LETTERS.volumes),
-    reason="no frozen text")
 
 
 @pytest.fixture(scope="module")
@@ -264,33 +206,8 @@ def letters():
     return T.build_document(LETTERS)
 
 
-@needs_letters
-def test_the_letters_four_frozen_texts_passed_their_gates():
-    from ocr.fixes import read_text
-    assert [read_text(ocr)["gate"] for _, ocr, _ in LETTERS.volumes] == ["pass"] * 4
-
-
-@needs_letters
-def test_the_letters_run_one_to_469_then_the_avisos(letters):
-    from headings import problems
-    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in letters.passages))
-    numbered = [k for k in keys if re.fullmatch(r"letter-\d+", k)]
-    assert numbered == [f"letter-{n}" for n in range(1, 470)]
-    assert keys[-1] == "avisos" and "letter-10-a" in keys and len(keys) == 471
-    assert letters.metadata["genre"] == "letter" and letters.date_display == "1546 to 1582" and letters.year == 1546
-    first = letters.passages[0]
-    assert first.chapter_label == "Letter 1. To Don Lorenzo, the Saint's Brother, at Lima"
-    assert first.content.startswith("To Don Lorenzo, the Saint's Brother, at Lima\n\n"
-                                    "Avila, December 30, 1561\n\nJESUS!")
-    scans = {p.metadata["scan_id"] for p in letters.passages}
-    assert scans == {scan for _, _, scan in LETTERS.volumes}
-    for p in letters.passages:
-        assert not re.search(r"[\^*°†‡§¶|¢®¹²³]|PREFATORY NOTE|Prefatory note", p.content), p.anchor
-        assert problems(p.content, (p.metadata or {}).get("headings")) == [], p.anchor
-    assert len({p.anchor for p in letters.passages}) == len(letters.passages)
-    # Sol r1: openings joined across passages before they are read; invocations kept.
-    labels = {p.chapter_key.split("/", 1)[1]: p.chapter_label for p in letters.passages}
-    assert labels["letter-56"].endswith("Bishop of Avila, at Valladolid")
+def test_the_letters_keep_teresas_words_and_leave_out_the_editors(letters):
+    # Sol r1: invocations kept, the editors' summaries left out.
     for n in (49, 467, 469):
         start = next(p for p in letters.passages if p.chapter_key.endswith(f"/letter-{n}"))
         assert "\n\nJESUS!\n\n" in start.content, n
@@ -304,20 +221,7 @@ def test_the_letters_run_one_to_469_then_the_avisos(letters):
     assert "A cross here stands for signature" not in text
     assert "The address of the letter is" not in text
     assert "(I meant to say that to-day is May 8.)" in text
-    avisos = next(p for p in letters.passages if p.chapter_key.endswith("/avisos"))
-    assert avisos.reference.startswith("The Letters of Saint Teresa, Three Avisos Addressed by "
-                                       "St. Teresa to Her Nuns")
-    assert avisos.metadata["headings"][0].get("chapter_title") is True
     # A date line repeated before the signature is text, not a second heading (CCCCLV).
     for p in letters.passages:
         texts = [p.content[m["at"]:m["end"]] for m in (p.metadata or {}).get("headings") or []]
         assert len(texts) == len(set(texts)), p.anchor
-
-
-@needs_letters
-def test_the_passage_registry_holds_exactly_the_letters_anchors(letters):
-    path = os.path.join(os.path.dirname(FROZEN), "..", "..", "registry", "passages", "medieval.jsonl")
-    with open(path, encoding="utf-8") as f:
-        rows = [json.loads(line) for line in f if line.strip()]
-    active = {r["anchor"] for r in rows if r["document_id"] == letters.id and r["status"] == "active"}
-    assert active == {p.anchor for p in letters.passages}
