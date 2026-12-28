@@ -6,13 +6,12 @@ beside that run's own analysis. It sends nothing and changes no grade, score or 
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from typing import Any
 
-from theoeval.artifacts import ArtifactError, RunDir, atomic_write_text
+from theoeval.artifacts import ArtifactError
 from theoeval.final_selection import analysis, guarantee, lists, score_study, weights
-from theoeval.final_selection.arms import B, C4, C5, COMPARISONS, FOLLOW_UP_COMPARISONS
+from theoeval.final_selection.arms import B, C4, C5, asked
 
 NAME = "follow_up"
 
@@ -27,7 +26,7 @@ async def write(run_id: str, home: Path | None = None) -> dict[str, Any]:
         raise ArtifactError(f"{run_id}: no question is fully graded yet")
     data = weights.rows(questions)
     frozen = {q["case_id"]: ev.frozen_for(q["case_id"]) for q in questions}
-    pairs = [(a, b) for a, b, _ in (*COMPARISONS, *FOLLOW_UP_COMPARISONS) if {a, b} <= set(ev.arms)]
+    pairs = [(a, b) for a, b, _ in asked(ev.arms)]
     out = {
         "run_id": run_id, "questions": len(rows), "arms": lists.labels(ev.arms),
         "guarantee": guarantee.study(questions), "weights": weights.robustness(data, ev.arms),
@@ -35,6 +34,5 @@ async def write(run_id: str, home: Path | None = None) -> dict[str, Any]:
         "fulfilment": lists.fulfilment(questions, ev.arms, frozen),
         "score": score_study.report(rows, data, ev.arms, B, pairs),
     }
-    atomic_write_text(RunDir.open(run_id, home).path / "derived" / analysis.FOLDER / f"{NAME}.json",
-                      json.dumps(out, ensure_ascii=False, sort_keys=True) + "\n")
+    analysis.save(run_id, home, NAME, out)
     return out

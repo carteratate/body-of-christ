@@ -1,4 +1,5 @@
 {
+ "final_study": false,
  "follow_up": false,
  "indicators": {
   "billing": [],
@@ -8,6 +9,7 @@
    "claude-subscription"
   ],
   "mode": "offline",
+  "model_comparison": false,
   "notes": [
    "Replayed: the searches repeat a recorded"
   ],
@@ -15,8 +17,10 @@
   "sources": [
    "replay"
   ],
-  "synthetic_judgments": false
+  "synthetic_judgments": false,
+  "threshold_study": false
  },
+ "models": false,
  "report": {
   "arms": [
    {
@@ -116,6 +120,10 @@
      "mean": 18.603443310417205,
      "n": 2
     },
+    "ndcg5": {
+     "mean": 18.828348767544092,
+     "n": 2
+    },
     "regret": {
      "mean": 41.531639701448405,
      "n": 2
@@ -208,6 +216,10 @@
     },
     "ndcg3": {
      "mean": 79.59038301363675,
+     "n": 2
+    },
+    "ndcg5": {
+     "mean": 83.68519611365548,
      "n": 2
     },
     "regret": {
@@ -304,6 +316,10 @@
      "mean": 79.59038301363675,
      "n": 2
     },
+    "ndcg5": {
+     "mean": 83.68519611365548,
+     "n": 2
+    },
     "regret": {
      "mean": 7.295060044944833,
      "n": 2
@@ -396,6 +412,10 @@
     },
     "ndcg3": {
      "mean": 79.59038301363675,
+     "n": 2
+    },
+    "ndcg5": {
+     "mean": 83.68519611365548,
      "n": 2
     },
     "regret": {
@@ -492,6 +512,10 @@
      "mean": 79.59038301363675,
      "n": 2
     },
+    "ndcg5": {
+     "mean": 83.68519611365548,
+     "n": 2
+    },
     "regret": {
      "mean": 6.874985379064356,
      "n": 2
@@ -584,6 +608,10 @@
     },
     "ndcg3": {
      "mean": 79.59038301363675,
+     "n": 2
+    },
+    "ndcg5": {
+     "mean": 83.68519611365548,
      "n": 2
     },
     "regret": {
@@ -680,6 +708,10 @@
      "mean": 85.84743269394018,
      "n": 2
     },
+    "ndcg5": {
+     "mean": 84.49769326773594,
+     "n": 2
+    },
     "regret": {
      "mean": 5.6438954522839495,
      "n": 2
@@ -774,6 +806,10 @@
      "mean": 85.84743269394018,
      "n": 2
     },
+    "ndcg5": {
+     "mean": 84.49769326773594,
+     "n": 2
+    },
     "regret": {
      "mean": 8.857195423135423,
      "n": 2
@@ -800,6 +836,7 @@
     }
    }
   },
+  "baseline": "B-production",
   "cohere_only": {
    "outside_pool": [],
    "passages": 0,
@@ -1155,6 +1192,24 @@
       "ties": 0,
       "wins": 2
      },
+     "ndcg5": {
+      "better": "up",
+      "effect": 4.893637809819322,
+      "interval": [
+       55.48534942430067,
+       74.2283452679221
+      ],
+      "losses": 0,
+      "mean": 64.85684734611138,
+      "median": 64.85684734611138,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 55.48534942430067,
+       "legacy-019": 74.2283452679221
+      },
+      "ties": 0,
+      "wins": 2
+     },
      "regret": {
       "better": "down",
       "effect": -19.226542469856064,
@@ -1264,7 +1319,6 @@
       "wins": 0
      }
     },
-    "same_length": 0,
     "second": "B-production",
     "strict_interval": [
      32.01228692322479,
@@ -1694,6 +1748,24 @@
       "ties": 2,
       "wins": 0
      },
+     "ndcg5": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
      "regret": {
       "better": "down",
       "effect": -1.4479354318397328,
@@ -1803,7 +1875,6 @@
       "wins": 0
      }
     },
-    "same_length": 2,
     "second": "C1-no-source-cap",
     "strict_interval": [
      0.5126699381025333,
@@ -2233,6 +2304,24 @@
       "ties": 2,
       "wins": 0
      },
+     "ndcg5": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
      "regret": {
       "better": "down",
       "effect": -0.7071067811865475,
@@ -2342,7 +2431,6 @@
       "wins": 0
      }
     },
-    "same_length": 1,
     "second": "C2-no-guarantee",
     "strict_interval": [
      0.0,
@@ -2497,16 +2585,6 @@
   "coverage": {
    "graded": 195,
    "left_out": [],
-   "no_whole_list_grade": {
-    "A-cohere-only": [],
-    "B-production": [],
-    "C1-no-source-cap": [],
-    "C2-no-guarantee": [],
-    "C3-no-quota": [],
-    "C4-relaxed": [],
-    "E-holistic-relaxed": [],
-    "F-holistic-constrained": []
-   },
    "open": 2,
    "passages": 195,
    "questions": 3,
@@ -2522,6 +2600,8 @@
    "other": "Left out",
    "quota_cap": "Its collection already had 3 passages",
    "score_floor": "The ranking scored it too low to show",
+   "second_call": "It was not on the shortlist, or the seco",
+   "site_choice": "The site had stronger passages to show",
    "source_cap": "Its work already had 2 passages"
   },
   "interaction": {
@@ -2609,6 +2689,7 @@
   "judges": [
    "claude-subscription: claude-opus-5-6"
   ],
+  "length": "matched",
   "lengths": {
    "legacy-007": {
     "A-cohere-only": 24,
@@ -2942,6 +3023,14 @@
     "plain": "The ranking score for the first three ca",
     "unit": "points"
    },
+   "ndcg5": {
+    "better": "up",
+    "formula": "100 × nDCG@5",
+    "label": "Ranking, top 5",
+    "margin": 0.5,
+    "plain": "The ranking score for the first five car",
+    "unit": "points"
+   },
    "regret": {
     "better": "down",
     "formula": "best possible passage points − this setu",
@@ -3172,6 +3261,10 @@
      "mean": 18.603443310417205,
      "n": 2
     },
+    "ndcg5": {
+     "mean": 18.828348767544092,
+     "n": 2
+    },
     "regret": {
      "mean": null,
      "n": 0
@@ -3264,6 +3357,10 @@
     },
     "ndcg3": {
      "mean": 79.59038301363675,
+     "n": 2
+    },
+    "ndcg5": {
+     "mean": 83.68519611365548,
      "n": 2
     },
     "regret": {
@@ -3360,6 +3457,10 @@
      "mean": 79.59038301363675,
      "n": 2
     },
+    "ndcg5": {
+     "mean": 83.68519611365548,
+     "n": 2
+    },
     "regret": {
      "mean": null,
      "n": 0
@@ -3452,6 +3553,10 @@
     },
     "ndcg3": {
      "mean": 79.59038301363675,
+     "n": 2
+    },
+    "ndcg5": {
+     "mean": 83.68519611365548,
      "n": 2
     },
     "regret": {
@@ -3548,6 +3653,10 @@
      "mean": 79.59038301363675,
      "n": 2
     },
+    "ndcg5": {
+     "mean": 83.68519611365548,
+     "n": 2
+    },
     "regret": {
      "mean": null,
      "n": 0
@@ -3640,6 +3749,10 @@
     },
     "ndcg3": {
      "mean": 79.59038301363675,
+     "n": 2
+    },
+    "ndcg5": {
+     "mean": 83.68519611365548,
      "n": 2
     },
     "regret": {
@@ -3736,6 +3849,10 @@
      "mean": 85.84743269394018,
      "n": 2
     },
+    "ndcg5": {
+     "mean": 84.49769326773594,
+     "n": 2
+    },
     "regret": {
      "mean": null,
      "n": 0
@@ -3828,6 +3945,10 @@
     },
     "ndcg3": {
      "mean": 85.84743269394018,
+     "n": 2
+    },
+    "ndcg5": {
+     "mean": 84.49769326773594,
      "n": 2
     },
     "regret": {
@@ -5057,6 +5178,10 @@
      "mean": 18.603443310417205,
      "n": 2
     },
+    "ndcg5": {
+     "mean": 18.828348767544092,
+     "n": 2
+    },
     "regret": {
      "mean": null,
      "n": 0
@@ -5149,6 +5274,10 @@
     },
     "ndcg3": {
      "mean": 79.59038301363675,
+     "n": 2
+    },
+    "ndcg5": {
+     "mean": 83.68519611365548,
      "n": 2
     },
     "regret": {
@@ -5245,6 +5374,10 @@
      "mean": 79.59038301363675,
      "n": 2
     },
+    "ndcg5": {
+     "mean": 83.68519611365548,
+     "n": 2
+    },
     "regret": {
      "mean": null,
      "n": 0
@@ -5337,6 +5470,10 @@
     },
     "ndcg3": {
      "mean": 79.59038301363675,
+     "n": 2
+    },
+    "ndcg5": {
+     "mean": 83.68519611365548,
      "n": 2
     },
     "regret": {
@@ -5433,6 +5570,10 @@
      "mean": 79.59038301363675,
      "n": 2
     },
+    "ndcg5": {
+     "mean": 83.68519611365548,
+     "n": 2
+    },
     "regret": {
      "mean": null,
      "n": 0
@@ -5525,6 +5666,10 @@
     },
     "ndcg3": {
      "mean": 79.59038301363675,
+     "n": 2
+    },
+    "ndcg5": {
+     "mean": 83.68519611365548,
      "n": 2
     },
     "regret": {
@@ -5621,6 +5766,10 @@
      "mean": 85.84743269394018,
      "n": 2
     },
+    "ndcg5": {
+     "mean": 84.49769326773594,
+     "n": 2
+    },
     "regret": {
      "mean": null,
      "n": 0
@@ -5713,6 +5862,10 @@
     },
     "ndcg3": {
      "mean": 85.84743269394018,
+     "n": 2
+    },
+    "ndcg5": {
+     "mean": 84.49769326773594,
      "n": 2
     },
     "regret": {

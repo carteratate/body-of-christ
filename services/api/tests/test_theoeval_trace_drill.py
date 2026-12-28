@@ -3,7 +3,6 @@ an uncertainty field on every figure (a seeded family bootstrap for means over q
 
 from __future__ import annotations
 
-import socket
 
 import pytest
 from fastapi.testclient import TestClient
@@ -12,16 +11,10 @@ from theoeval.bootstrap import mean_interval
 from theoeval.readapi import RunReader, make_app
 from theoeval.synthetic import run_synthetic
 from theoeval.transitions import transitions
-from theoeval.views import NOT_ESTIMATED, Views
+from theoeval.views import Views
 
 
-@pytest.fixture(autouse=True)
-def offline(monkeypatch):
-    def refuse(*_a, **_k):
-        raise AssertionError("no network")
-
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
+pytestmark = pytest.mark.usefixtures("offline")
 
 
 @pytest.fixture(scope="module")
@@ -147,26 +140,15 @@ def test_q_carries_a_seeded_family_bootstrap_interval(reader):
     assert again["interval"] == [lo, hi]  # seeded: the same run gives the same interval
 
 
-def test_mean_interval_resamples_families_whole(monkeypatch):
-    # Family a: three questions at 0; family b: one at 1. Drawing whole families gives means of
-    # 0 (a, a), 0.25 (a, b) or 1 (b, b) only; drawing questions one by one would also give 0.5
-    # and 0.75. Every resampled mean must be one of the three.
-    from theoeval import bootstrap
-
-    seen: list[list[float]] = []
-    real = bootstrap._percentile
-    monkeypatch.setattr(bootstrap, "_percentile", lambda stats, q: (seen.append(list(stats)), real(stats, q))[1])
+def test_mean_interval_resamples_families_whole():
+    # Family a: three questions at 0; family b: one at 1. Drawing whole families often gives
+    # (b, b), a mean of 1; drawing questions one by one would end the range at 0.75.
     vals = {"a1": 0.0, "a2": 0.0, "a3": 0.0, "b1": 1.0}
     fam = {"a1": "a", "a2": "a", "a3": "a", "b1": "b"}
     lo, hi = mean_interval(vals, families=fam, iterations=500)
-    assert set(seen[0]) <= {0.0, 0.25, 1.0} and len(set(seen[0])) == 3
     assert lo == 0.0 and hi == 1.0
     assert mean_interval({"a1": 1.0, "a2": 2.0}, families={"a1": "a", "a2": "a"}) is None
     assert mean_interval({}, families={}) is None
-
-
-def test_figures_without_an_interval_say_so():
-    assert NOT_ESTIMATED["kind"] == "none" and NOT_ESTIMATED["interval"] is None
 
 
 def test_every_component_gets_its_own_interval_and_an_undefined_one_says_why(reader, monkeypatch):

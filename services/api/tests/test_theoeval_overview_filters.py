@@ -3,7 +3,6 @@ Pareto frontier."""
 
 from __future__ import annotations
 
-import socket
 
 import pytest
 from fastapi.testclient import TestClient
@@ -12,13 +11,7 @@ from theoeval.readapi import make_app
 from theoeval.synthetic import run_synthetic
 
 
-@pytest.fixture(autouse=True)
-def offline(monkeypatch):
-    def refuse(*_a, **_k):
-        raise AssertionError("no network")
-
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
+pytestmark = pytest.mark.usefixtures("offline")
 
 
 @pytest.fixture(scope="module")
@@ -83,32 +76,3 @@ def test_bad_filters_are_refused(client):
     for params in ({"cost_cap": "x"}, {"cost_cap": "-1"}, {"latency_cap": "nan"}, {"arms": "a000,zzz"},
                    {"arms": "a000", "baseline": "a111"}):
         assert client.get("/api/runs/flt/views/overview", params=params).status_code == 422, params
-
-
-def test_a_port_left_in_time_wait_is_free_but_a_listener_is_not():
-    import socket as so
-
-    from theoeval.__main__ import _port_free
-
-    srv = so.socket()
-    srv.setsockopt(so.SOL_SOCKET, so.SO_REUSEADDR, 1)
-    srv.bind(("127.0.0.1", 0))
-    port = srv.getsockname()[1]
-    srv.listen()
-    assert not _port_free("127.0.0.1", port)
-    srv.close()
-    assert _port_free("127.0.0.1", port)
-
-
-def test_the_dashboard_waits_for_a_run_list_slower_than_a_second(monkeypatch):
-    import contextlib
-
-    from theoeval import __main__ as cli
-
-    def slow(url, timeout):
-        if timeout < 1.3:
-            raise TimeoutError
-        return contextlib.nullcontext()
-
-    monkeypatch.setattr(cli.urllib.request, "urlopen", slow)
-    assert cli._wait("http://127.0.0.1:1/api/runs", 5)

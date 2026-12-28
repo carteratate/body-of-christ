@@ -35,6 +35,7 @@ if DATAPIPELINE not in sys.path:
 
 from ingest import church_fathers as cf  # noqa: E402
 from ingest.common import _block_text, direct_blocks, iter_chapters  # noqa: E402
+from normalize.roman import from_roman  # noqa: E402
 
 API = "https://en.wikisource.org/w/api.php"
 PAGE = "Page:Ante-Nicene Fathers volume 1.djvu/{}"
@@ -45,18 +46,6 @@ PASS = 0.9
 SCAN_NAMES = {("Smy", "13"): "C"}
 LETTERS = {"v.ii": "Eph", "v.iii": "Mag", "v.iv": "Tra", "v.v": "Rom", "v.vi": "Phi",
            "v.vii": "Smy", "v.viii": "Pol"}
-_ROMAN = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100}
-
-
-def roman(numeral: str) -> int:
-    total, prev = 0, 0
-    for ch in reversed(numeral.lower()):
-        value = _ROMAN[ch]
-        total += -value if value < prev else value
-        prev = max(prev, value)
-    return total
-
-
 def fetch(cache: str, n: int) -> str:
     path = os.path.join(cache, f"{n}.json")
     if not os.path.exists(path):
@@ -136,7 +125,7 @@ def units(filename: str, work_id: str):
     for _, elem in iter_chapters(work, parent_map):
         m = re.match(r"^Chapter ([IVXLC]+)\b", elem.get("title") or elem.get("shorttitle")
                      or "")
-        number = str(roman(m.group(1))) if m else "?"
+        number = str(from_roman(m.group(1))) if m else "?"
         yield elem.get("id"), number, [_block_text(b) for b in direct_blocks(elem)
                                        if _block_text(b)]
 

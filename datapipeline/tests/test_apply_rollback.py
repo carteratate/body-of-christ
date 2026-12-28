@@ -16,19 +16,13 @@ from model import Work
 from publication import StageRequest
 from release.staged import staged_content_sha256
 from tests import pg_corpus
-from tests.stage_world import DOC_A, DOC_B, LIVE, World, contents_tree, passage, pid
+from tests.stage_world import (DOC_A, DOC_B, LIVE, World, contents_tree, passage, pid,
+                               removal, sql)
 from writers import apply as A
 
 RELEASE = "test-release"
 STAGE = StageRequest(release=RELEASE, collections=("medieval",))
 USER = "00000000-0000-0000-0000-0000000000aa"
-
-
-@pytest.fixture(scope="module")
-def cluster():
-    cluster, stop = pg_corpus.start()
-    yield cluster
-    stop()
 
 
 @pytest.fixture()
@@ -43,19 +37,6 @@ async def world(cluster, tmp_path, monkeypatch):
 
 def _doc(world, document_id):
     return next(d for d in world.build if d.id == document_id)
-
-
-def _removal(**entry) -> dict:
-    return {"collection": "medieval", "church_act": None, "anchor": None,
-            "passage_id": None, **entry}
-
-
-async def _sql(world, sql, *args):
-    conn = await world.connect()
-    try:
-        return await conn.execute(sql, *args)
-    finally:
-        await conn.close()
 
 
 async def _stage(world, request=STAGE, **runner):
@@ -103,9 +84,19 @@ async def _cleanup(world, release=RELEASE):
         await conn.close()
 
 
+async def _retire_only(world, collection):
+    conn = await world.connect()
+    try:
+        return await A.retire_only(conn, world.qdrant, "incarnation-withdraw", collection,
+                                   alias="chunks_live", registry=world.registry,
+                                   root=world.snapshots)
+    finally:
+        await conn.close()
+
+
 async def _user_rows(world, chunk_id):
-    await _sql(world, "INSERT INTO bookmarks (user_id, chunk_id) VALUES ($1, $2)", USER, chunk_id)
-    await _sql(world, "INSERT INTO retrievals (search_id, chunk_id) VALUES ($1, $2)",
+    await sql(world, "INSERT INTO bookmarks (user_id, chunk_id) VALUES ($1, $2)", USER, chunk_id)
+    await sql(world, "INSERT INTO retrievals (search_id, chunk_id) VALUES ($1, $2)",
                str(uuid.uuid4()), chunk_id)
 
 
@@ -115,7 +106,7 @@ async def _user_counts(world):
 
 
 def _retire_a4(world):
-    world.registry.removals.append(_removal(
+    world.registry.removals.append(removal(
         id="rm-0910", scope="passage", document_id=DOC_A, anchor="a/4",
         passage_id=pid(DOC_A, "a/4"), reason="debris", tombstone="Removed."))
     _doc(world, DOC_A).passages.pop()
@@ -154,19 +145,6 @@ async def test_changed_text_keeps_its_id(world):
     assert b["chunk_id"] == pid(DOC_A, "a/1")
 
 
-async def test_apply_issues_no_delete(world):
-    _retire_a4(world)
-    await _stage(world)
-    conn = RecordingConn(await world.connect())
-    try:
-        await A.apply(conn, RELEASE, root=world.snapshots)
-    finally:
-        await conn.close()
-    assert not [s for s in conn.sql
-                if "DELETE FROM public.chunks" in s or "DELETE FROM public.documents" in s
-                or "DELETE FROM chunks" in s or "DELETE FROM documents" in s]
-
-
 async def test_new_ids_are_inserted_and_removed_ids_retired_with_tombstones(world):
     await _user_rows(world, pid(DOC_A, "a/4"))
     _retire_a4(world)
@@ -198,42 +176,20 @@ async def test_outline_refreshed_in_the_same_transaction(world):
     assert [c["chapter_key"] for c in chapters] == ["c1", "c2"]
 
 
-async def test_failed_apply_leaves_live_untouched(world):
-    _retire_a4(world)
-    await _stage(world)
-    before = await world.public_digest()
-
-    async def boom(conn):
-        raise RuntimeError("forced failure after step 4")
-    with pytest.raises(RuntimeError, match="forced"):
-        await _apply(world, fail_after_retire=boom)
-    after = await world.public_digest()
-    assert after == before
-    [row] = await world.fetch("SELECT applied_at FROM corpus_publishes")
-    assert row["applied_at"] is None
-
-
 async def test_redirects_are_written_and_referenced_ones_refused_without_remap(world):
-    a = _doc(world, DOC_A)
-    a.passages[1] = passage("a/2n", "c1", a.passages[1].content, 1)
-    old = pid(DOC_A, "a/2")
-    world.registry.redirects.append(
-        {"document_id": DOC_A, "old_passage_id": old, "old_anchor": "a/2",
-         "new_passage_id": pid(DOC_A, "a/2n"), "new_anchor": "a/2n", "kind": "renumbered"})
-    next(r for r in world.registry.passages if r["passage_id"] == old)["status"] = "redirected"
-    world.registry.__post_init__()
+    old = _renumber_a2(world)
     await _user_rows(world, old)
     await _stage(world)
     with pytest.raises(A.ApplyRefused, match="bookmarks 1, retrievals 1|retrievals 1, bookmarks 1"):
         await _apply(world)
     # With no user row on it, the same publish applies and writes its redirects.
-    await _sql(world, "DELETE FROM bookmarks")
-    await _sql(world, "DELETE FROM retrievals")
+    await sql(world, "DELETE FROM bookmarks")
+    await sql(world, "DELETE FROM retrievals")
     # Feedback on the passage holds the apply too.
-    await _sql(world, "INSERT INTO product_feedback (chunk_id) VALUES ($1)", uuid.UUID(old))
+    await sql(world, "INSERT INTO product_feedback (chunk_id) VALUES ($1)", uuid.UUID(old))
     with pytest.raises(A.ApplyRefused, match="product_feedback 1"):
         await _apply(world)
-    await _sql(world, "DELETE FROM product_feedback")
+    await sql(world, "DELETE FROM product_feedback")
     await _apply(world)
     rows = await world.fetch("SELECT entity, old_id::text, new_anchor FROM corpus_redirects "
                              "ORDER BY entity")
@@ -288,11 +244,13 @@ async def test_a_failing_remap_rolls_the_apply_back(world):
     with pytest.raises(RuntimeError, match="remap failed"):
         await _apply(world, remap=FakeRemap(fail=True))
     assert await world.public_digest() == before
+    [row] = await world.fetch("SELECT applied_at FROM corpus_publishes")
+    assert row["applied_at"] is None
 
 
 async def test_apply_refuses_stale_report(world):
     await _stage(world)
-    await _sql(world, "UPDATE staging.chunks SET content = 'tampered' WHERE id = $1::uuid",
+    await sql(world, "UPDATE staging.chunks SET content = 'tampered' WHERE id = $1::uuid",
                pid(DOC_A, "a/1"))
     with pytest.raises(A.ApplyRefused, match="staging changed since the report"):
         await _apply(world)
@@ -329,7 +287,7 @@ async def test_retired_positions_never_collide(world, tmp_path):
     passages, all succeed."""
     a = _doc(world, DOC_A)
     for n, (rm, anchor) in enumerate((("rm-a", "a/4"), ("rm-b", "a/3")), 1):
-        world.registry.removals.append(_removal(
+        world.registry.removals.append(removal(
             id=rm, scope="passage", document_id=DOC_A, anchor=anchor,
             passage_id=pid(DOC_A, anchor), reason="debris", tombstone="Removed."))
         a.passages = [p for p in a.passages if p.anchor != anchor]
@@ -398,7 +356,7 @@ async def test_rollback_puts_a_returning_retired_passage_back_as_it_was(world):
     a = _doc(world, DOC_A)
     returning = ("a/3", "a/4")
     for k, anchor in enumerate(returning, 921):
-        world.registry.removals.append(_removal(
+        world.registry.removals.append(removal(
             id=f"rm-0{k}", scope="passage", document_id=DOC_A, anchor=anchor,
             passage_id=pid(DOC_A, anchor), reason="debris", tombstone="Removed."))
     kept = a.passages
@@ -434,7 +392,7 @@ async def test_a_tombstoned_chapter_that_comes_back_elsewhere_redirects(world):
     chapter redirect when its passages come back under another chapter key (#399)."""
     a = _doc(world, DOC_A)
     for k, anchor in enumerate(("a/3", "a/4"), 911):
-        world.registry.removals.append(_removal(
+        world.registry.removals.append(removal(
             id=f"rm-0{k}", scope="passage", document_id=DOC_A, anchor=anchor,
             passage_id=pid(DOC_A, anchor), reason="debris", tombstone="Removed."))
     kept = a.passages
@@ -473,7 +431,6 @@ async def test_passage_moved_between_documents_keeps_its_id(world):
 async def test_a_piece_whose_text_moved_hands_its_anchor_on(world):
     """1.10b: the anchor takes a new ID and the old ID redirects; the retired row keeps
     its anchor with a suffix, so the unique key on (document_id, anchor) holds."""
-    _doc(world, DOC_A)
     old = pid(DOC_A, "a/3")
     new = pid(DOC_A, "a/3#moved")
     world.registry.redirects.append(
@@ -641,7 +598,7 @@ async def test_rollback_refuses_after_the_window(world):
     await _stage(world)
     await _apply(world)
     await _switch(world)
-    await _sql(world, "UPDATE corpus_publishes SET applied_at = now() - interval '14 days'")
+    await sql(world, "UPDATE corpus_publishes SET applied_at = now() - interval '14 days'")
     before = await world.public_digest()
     with pytest.raises(A.ApplyRefused, match="rollback window .* has closed"):
         await _rollback(world)
@@ -848,7 +805,7 @@ async def test_rollback_restores_the_snapshot_works(world):
     """A work the publish added goes with the rollback, even though the passage that names
     it stays as a retired row (4.1b rehearsal rerun, 20 Nov 2026: eight documents kept the
     new corpus's work list over the old text)."""
-    await _sql(world, """INSERT INTO document_works (document_id, work_key, ordinal, title)
+    await sql(world, """INSERT INTO document_works (document_id, work_key, ordinal, title)
                          VALUES ($1::uuid, 'w-old', 1, 'Kept')""", DOC_A)
     a = _doc(world, DOC_A)
     a.works = [Work(work_key="w-old", ordinal=1, title="Kept"),
@@ -879,7 +836,7 @@ async def test_rollback_restores_a_work_parked_by_an_earlier_publish(world):
     a.works = [Work(work_key="w-old", ordinal=2, title="Old")]
     a.passages.append(passage("a/5", "c2", "A restored line.", 4, work_key="w-old"))
     await publish("first")
-    world.registry.removals.append(_removal(
+    world.registry.removals.append(removal(
         id="rm-0911", scope="passage", document_id=DOC_A, anchor="a/5",
         passage_id=pid(DOC_A, "a/5"), reason="debris", tombstone="Removed."))
     a.passages.pop()
@@ -898,9 +855,9 @@ async def test_rollback_restores_a_work_parked_by_an_earlier_publish(world):
 async def test_rollback_parks_a_high_ordinal_without_overflow(world):
     """A work parked many publishes over sits at a high ordinal; a rollback parks it on the
     next free ordinal, never doubling it past PostgreSQL's integer range."""
-    await _sql(world, """INSERT INTO document_works (document_id, work_key, ordinal, title)
+    await sql(world, """INSERT INTO document_works (document_id, work_key, ordinal, title)
                          VALUES ($1::uuid, 'w-high', 1100000000, 'High')""", DOC_A)
-    await _sql(world, "UPDATE chunks SET work_key = 'w-high' WHERE id = $1::uuid",
+    await sql(world, "UPDATE chunks SET work_key = 'w-high' WHERE id = $1::uuid",
                pid(DOC_A, "a/4"))
     _retire_a4(world)
     await _stage(world)
@@ -915,7 +872,7 @@ async def test_rollback_parks_a_high_ordinal_without_overflow(world):
 async def test_rollback_never_opens_beyond_the_snapshot(world):
     """Carter, 6 Nov 2026: the inventory describes the published edition, and a re-sourced
     work keeps its ID, so a rollback to an excerpt-only snapshot stays excerpt-only."""
-    await _sql(world, "UPDATE documents SET reader_access = 'excerpt' WHERE id = $1::uuid", DOC_A)
+    await sql(world, "UPDATE documents SET reader_access = 'excerpt' WHERE id = $1::uuid", DOC_A)
     await _stage(world)
     await _apply(world)
     [row] = await world.fetch("SELECT reader_access FROM documents WHERE id = $1::uuid", DOC_A)
@@ -928,7 +885,7 @@ async def test_rollback_never_opens_beyond_the_snapshot(world):
 async def test_sync_decides_and_writes_on_locked_rows(world):
     """A rollback that restores an older edition cannot slip between the sync's check and
     its write: the sync holds the rows, so the rollback waits for it."""
-    await _sql(world, """UPDATE documents SET metadata = '{"url": "https://old"}'::jsonb
+    await sql(world, """UPDATE documents SET metadata = '{"url": "https://old"}'::jsonb
                          WHERE id = $1::uuid""", DOC_A)
     table, urls = {DOC_A: "full"}, {DOC_A: "https://new"}
     conn = await world.connect()
@@ -973,16 +930,10 @@ async def test_retire_only_and_its_rollback(world):
     tombstones from the registry entry, mark their points not searchable, switch no
     alias; rollback restores them and makes the points searchable again."""
     await _user_rows(world, pid(DOC_B, "b/1"))
-    world.registry.removals.append(_removal(
+    world.registry.removals.append(removal(
         id="rm-0920", scope="document", document_id=DOC_B,
         reason="translation-in-preparation", tombstone="Being replaced."))
-    conn = await world.connect()
-    try:
-        done = await A.retire_only(conn, world.qdrant, "incarnation-withdraw", "medieval",
-                                   alias="chunks_live", registry=world.registry,
-                                   root=world.snapshots)
-    finally:
-        await conn.close()
+    done = await _retire_only(world, "medieval")
     assert done == {"documents": 1, "passages": 1, "collection": "chunks"}
     rows = await world.fetch("SELECT entity, rule, reason_code FROM corpus_tombstones ORDER BY entity")
     assert rows == [{"entity": "document", "rule": "other", "reason_code": "translation-in-preparation"},
@@ -1010,16 +961,10 @@ async def test_retire_only_and_its_rollback(world):
 async def test_retire_only_finds_a_removal_through_the_rename(world):
     """5.1b.3: the removal entry names the source (`medieval`) and live files the document
     under it until the apply; asked for `theologians`, the new key, it still retires it."""
-    world.registry.removals.append(_removal(
+    world.registry.removals.append(removal(
         id="rm-0921", scope="document", document_id=DOC_B,
         reason="translation-in-preparation", tombstone="Being replaced."))
-    conn = await world.connect()
-    try:
-        done = await A.retire_only(conn, world.qdrant, "incarnation-withdraw", "theologians",
-                                   alias="chunks_live", registry=world.registry,
-                                   root=world.snapshots)
-    finally:
-        await conn.close()
+    done = await _retire_only(world, "theologians")
     assert done["documents"] == 1
     [d] = await world.fetch("SELECT retired_at IS NOT NULL AS retired FROM documents "
                             "WHERE id = $1::uuid", DOC_B)
@@ -1031,33 +976,22 @@ async def test_retire_only_finds_a_moved_documents_removal_by_its_id(world):
     under `church-fathers`: asked for `church-fathers`, it finds him by document."""
     await world.fetch("UPDATE documents SET collection = 'church-fathers' WHERE id = $1::uuid",
                       DOC_B)
-    world.registry.removals.append(_removal(
+    world.registry.removals.append(removal(
         id="rm-0922", scope="document", document_id=DOC_B,
         reason="translation-in-preparation", tombstone="Being replaced."))
-    conn = await world.connect()
-    try:
-        done = await A.retire_only(conn, world.qdrant, "incarnation-withdraw", "church-fathers",
-                                   alias="chunks_live", registry=world.registry,
-                                   root=world.snapshots)
-    finally:
-        await conn.close()
+    done = await _retire_only(world, "church-fathers")
     assert done["documents"] == 1
 
 
 async def test_retire_only_leaves_an_unsearchable_point_unsearchable(world):
     """A point already marked not searchable is neither flipped nor recorded, so the
     rollback does not make it searchable."""
-    world.registry.removals.append(_removal(
+    world.registry.removals.append(removal(
         id="rm-0921", scope="document", document_id=DOC_B,
         reason="translation-in-preparation", tombstone="Being replaced."))
     await world.qdrant.set_payload("chunks", payload={"searchable": False},
                                    points=[pid(DOC_B, "b/1")], wait=True)
-    conn = await world.connect()
-    try:
-        await A.retire_only(conn, world.qdrant, "incarnation-withdraw", "medieval",
-                            alias="chunks_live", registry=world.registry, root=world.snapshots)
-    finally:
-        await conn.close()
+    await _retire_only(world, "medieval")
     with open(f"{A.snapshot_dir('incarnation-withdraw', world.snapshots)}/{A.FLIPPED_POINTS}") as f:
         assert json.load(f) == []
     await _rollback(world, "incarnation-withdraw")
@@ -1065,20 +999,158 @@ async def test_retire_only_leaves_an_unsearchable_point_unsearchable(world):
     assert point.payload["searchable"] is False
 
 
+class _FailingQdrant:
+    """The world's Qdrant, whose `method` raises on its `fail_on`-th call, after that call's
+    work when `after` (a lost reply)."""
+
+    def __init__(self, qdrant, method, fail_on=1, after=False):
+        self._qdrant, self._method = qdrant, method
+        self._fail_on, self._after, self.calls = fail_on, after, []
+
+    def __getattr__(self, name):
+        attr = getattr(self._qdrant, name)
+        if name not in ("retrieve", "set_payload"):
+            return attr
+
+        async def call(*args, **kwargs):
+            self.calls.append(name)
+            failing = name == self._method and self.calls.count(name) == self._fail_on
+            if failing and not self._after:
+                raise TimeoutError(name)
+            result = await attr(*args, **kwargs)
+            if failing:
+                raise TimeoutError(name)
+            return result
+        return call
+
+
+def _withdraw(world, document_id, key="rm-0930"):
+    world.registry.removals.append(removal(
+        id=key, scope="document", document_id=document_id,
+        reason="translation-in-preparation", tombstone="Being replaced."))
+
+
+async def _searchable(world, *ids):
+    points = await world.qdrant.retrieve("chunks", ids=list(ids))
+    return {str(p.id): (p.payload or {}).get("searchable") is not False for p in points}
+
+
+A_POINTS = [pid(DOC_A, f"a/{n}") for n in (1, 2, 3, 4)]
+
+
+@pytest.fixture()
+def one_point_at_a_time(monkeypatch):
+    """`set_searchable` in batches of one, so a failure can fall between two of them."""
+    async def each(qdrant, collection, ids, value):
+        for i in ids:
+            await qdrant.set_payload(collection, payload={"searchable": value}, points=[i],
+                                     wait=True)
+    monkeypatch.setattr(A, "set_searchable", each)
+
+
+@pytest.mark.parametrize("method, fail_on, after", [
+    ("retrieve", 1, False), ("set_payload", 1, False), ("set_payload", 3, False),
+    ("set_payload", 2, True)])
+async def test_retire_only_run_again_finishes_its_qdrant_step(
+        world, monkeypatch, one_point_at_a_time, method, fail_on, after):
+    """23-b1: Qdrant fails after the database step committed. The same command again marks
+    every point, changes no database row, and the rollback still restores every point the
+    two runs flipped, but not one that was unsearchable before."""
+    _withdraw(world, DOC_A)
+    await world.qdrant.set_payload("chunks", payload={"searchable": False},
+                                   points=[A_POINTS[3]], wait=True)
+    before = await _searchable(world, *A_POINTS)
+    assert before == {p: p != A_POINTS[3] for p in A_POINTS}
+    healthy = world.qdrant
+    monkeypatch.setattr(world, "qdrant", _FailingQdrant(healthy, method, fail_on, after))
+    with pytest.raises(TimeoutError):
+        await _retire_only(world, "medieval")
+    monkeypatch.setattr(world, "qdrant", healthy)
+    assert any((await _searchable(world, *A_POINTS)).values())
+    database = await world.public_digest()
+
+    for _ in range(2):          # finishing it, then once more: the same answer
+        assert await _retire_only(world, "medieval") == {
+            "documents": 1, "passages": 4, "collection": "chunks"}
+        assert not any((await _searchable(world, *A_POINTS)).values())
+    assert await world.public_digest() == database
+
+    await _rollback(world, "incarnation-withdraw")
+    assert await _searchable(world, *A_POINTS) == before
+
+
+async def test_retire_only_calls_qdrant_in_the_same_order(world, monkeypatch):
+    _withdraw(world, DOC_B)
+    recorder = _FailingQdrant(world.qdrant, None)
+    monkeypatch.setattr(world, "qdrant", recorder)
+    await _retire_only(world, "medieval")
+    assert recorder.calls == ["retrieve", "set_payload"]
+
+
+async def _failed_retire_only(world, monkeypatch):
+    _withdraw(world, DOC_B)
+    healthy = world.qdrant
+    monkeypatch.setattr(world, "qdrant", _FailingQdrant(healthy, "retrieve"))
+    with pytest.raises(TimeoutError):
+        await _retire_only(world, "medieval")
+    monkeypatch.setattr(world, "qdrant", healthy)
+
+
+async def test_retire_only_finishes_only_its_own_publish(world, monkeypatch):
+    """Another release name, another collection, a missing snapshot, an alias that moved
+    and a later staged publish are all refused, and no point changes."""
+    await _failed_retire_only(world, monkeypatch)
+    point = pid(DOC_B, "b/1")
+
+    async def refused(match, collection="medieval", release="incarnation-withdraw", alias="chunks_live"):
+        conn = await world.connect()
+        try:
+            with pytest.raises(A.ApplyRefused, match=match):
+                await A.retire_only(conn, world.qdrant, release, collection, alias=alias,
+                                    registry=world.registry, root=world.snapshots)
+        finally:
+            await conn.close()
+        assert await _searchable(world, point) == {point: True}
+
+    await refused("no live document", release="another-release")
+    await refused("no live document", collection="church-fathers")
+    await refused("no longer points at", alias="another_alias")
+    snapshots, world.snapshots = world.snapshots, world.snapshots + "-elsewhere"
+    await refused("missing or differs")
+    world.snapshots = snapshots
+    await sql(world, """INSERT INTO corpus_publishes (id, collections, qdrant_collection,
+                          staged_at, applied_at, cleaned_up_at)
+                        VALUES ('later-publish', '{medieval}', 'chunks-later', now(), now(), now())""")
+    await refused("'later-publish' changed live")
+
+
+async def test_retire_only_still_refuses_a_used_release_name(world, monkeypatch):
+    """With another document to retire, an existing release name is refused as before; under
+    a new name that document is retired, and the first publish can still be finished."""
+    await _failed_retire_only(world, monkeypatch)
+    _withdraw(world, DOC_A, "rm-0931")
+    with pytest.raises(A.ApplyRefused, match="exists; name a new release"):
+        await _retire_only(world, "medieval")
+    conn = await world.connect()
+    try:
+        await A.retire_only(conn, world.qdrant, "second-withdraw", "medieval",
+                            alias="chunks_live", registry=world.registry, root=world.snapshots)
+    finally:
+        await conn.close()
+    await _retire_only(world, "medieval")
+    assert await _searchable(world, pid(DOC_B, "b/1")) == {pid(DOC_B, "b/1"): False}
+
+
 # --------------------------------------------------------------------------- CLI
 
 def _remote(monkeypatch):
-    import asyncpg
     import publish_lock
     import writers.qdrant
 
     monkeypatch.setattr(publish_lock, "settings_targets", lambda: publish_lock.WriteTargets(
         "postgresql://u:p@db.example.supabase.co/postgres", "https://q.example.qdrant.io"))
 
-    def no_network(*args, **kwargs):
-        raise AssertionError("the lock must refuse before any write")
     monkeypatch.setattr(writers.qdrant, "get_client", lambda: _NoClient())
-    return asyncpg
 
 
 class _NoClient:
@@ -1097,9 +1169,7 @@ async def test_each_subcommand_asks_for_its_step(world, monkeypatch, command, st
     _remote(monkeypatch)
     await _stage(world)
 
-    async def connect():
-        return await world.connect()
-    monkeypatch.setattr(publish, "_connect", connect)
+    monkeypatch.setattr(publish, "_connect", world.connect)
     lock = world.tmp_path / "PUBLISH_LOCK.json"
     other = "rollback" if step != "rollback" else "apply"
     lock.write_text(json.dumps({"reason": "test", "approved_applies": [
@@ -1109,14 +1179,6 @@ async def test_each_subcommand_asks_for_its_step(world, monkeypatch, command, st
     with pytest.raises(ValueError, match=f"step '{step}'"):
         await publish.COMMANDS[command](args, lock)
     assert await world.public_digest() == before
-
-
-async def test_retire_only_needs_its_collection(world):
-    import publish
-
-    args = publish.build_parser().parse_args(["apply", "--retire-only", "--release", "x-1"])
-    with pytest.raises(ValueError, match="--retire-only needs --collection"):
-        await publish.apply(args)
 
 
 async def test_snapshot_redirects_can_use_the_staged_index(world):

@@ -12,18 +12,14 @@ import json
 import logging
 from unittest.mock import patch
 
-import asyncpg
 import pytest
 from fastapi import HTTPException
 
-from app.db import _init_connection
 from app.models.auth import AuthUser
 from app.routes import sources
 from app.routes.documents import get_document, get_document_reader, get_document_toc
-from tests.pg_cluster import local_cluster
-from tests.test_corpus_facts_migration import (
-    EARLIER, PRODUCTION_SCHEMA, SCHEMA_MIGRATION, VALIDATE_MIGRATION,
-)
+from tests.pg_cluster import pool_on
+from tests.test_corpus_facts_migration import corpus_cluster
 
 pytestmark = pytest.mark.real_corpus_schema
 
@@ -91,28 +87,16 @@ SEED = f"""
 
 @pytest.fixture(scope="module")
 def cluster():
-    with local_cluster("tc-held-") as running:
-        running.sql(PRODUCTION_SCHEMA)
-        running.migrate(*EARLIER, SCHEMA_MIGRATION.name, VALIDATE_MIGRATION.name)
-        running.sql(SEED)
+    with corpus_cluster("tc-held-", SEED) as running:
         yield running
 
 
 @contextlib.asynccontextmanager
 async def _pool_on(cluster):
-    pool = await asyncpg.create_pool(
-        host=str(cluster.socket), user="postgres", database="postgres",
-        min_size=1, max_size=3, statement_cache_size=0, init=_init_connection,
-    )
-    try:
-        with contextlib.ExitStack() as stack:
-            for name in ("documents", "sources"):
-                stack.enter_context(patch(f"app.routes.{name}.get_pool", return_value=pool))
-            stack.enter_context(patch("app.corpus_schema.get_pool", return_value=pool))
-            stack.enter_context(patch.object(sources, "_sources_cache", None))
+    async with pool_on(cluster, "app.routes.documents", "app.routes.sources",
+                       "app.corpus_schema") as pool:
+        with patch.object(sources, "_sources_cache", None):
             yield pool
-    finally:
-        await pool.close()
 
 
 @pytest.fixture()

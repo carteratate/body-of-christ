@@ -3,7 +3,7 @@
 The dashboard's ``src/lib/types.ts`` mirrors these payloads by hand. Two checks keep them
 together:
 
-- ``src/lib/contract.test.ts`` imports the samples written here and assigns each to its
+- ``src/lib/contract.check.ts`` imports the samples written here and assigns each to its
   TypeScript type, so ``tsc`` fails when the dashboard expects a field the API no longer
   sends, or a type it no longer has;
 - ``tests/test_theoeval_contract_samples.py`` rebuilds the samples and fails when their
@@ -126,7 +126,6 @@ ALLOW_EMPTY = {
     "selection.indicators.billing",
     "selection.report.cohere_only.outside_pool",
     "selection.report.coverage.left_out",
-    "selection.report.coverage.no_whole_list_grade.*",
     "selection.report.preferences[].share_second",
     "selection.report.rules.guarantee.reordered",
     "selection.report.rules.guarantee.swapped_in",
@@ -167,6 +166,28 @@ ALLOW_EMPTY = {
     # no invented Summa objection is shown for the sample question
     "selection_case.question.setups.*.attached",
     "selection_case.run.metric_version",
+    # the model comparison's rehearsal: no side-by-side reading, no extra settings, every question
+    # answered, no collection lost, and too few answers for a slow-case time
+    # (tests/test_theoeval_model_comparison.py covers a question left out and the slow cases)
+    "models.indicators.billing",
+    "models.models.comparisons[].best[].collections_gained",
+    "models.models.comparisons[].best[].collections_lost",
+    "models.models.comparisons[].best[].judge",
+    "models.models.comparisons[].collections_lost",
+    "models.models.comparisons[].worst[].collections_lost",
+    "models.models.comparisons[].worst[].judge",
+    "models.models.config.spec.models[].name",
+    "models.models.config.spec.models[].params",
+    "models.models.models[].params",
+    "models.models.models[].speed.p90",
+    "models.models.models[].speed.p95",
+    "models.models.questions.left_out",
+    "models.run.judge_version",
+    "models.run.metric_version",
+    # the threshold study's rehearsal has too few questions to split in halves
+    "thresholds.study.setups[].choice.halves",
+    *(f"{name}.{f}" for name in ("thresholds", "thresholds_case")
+      for f in ("indicators.billing", "run.judge_version", "run.metric_version")),
     # the step-1 overview's optional fields, unused by the offline arms
     "step1_overview.arms[].pipeline",
     "step1_overview.exclusions",
@@ -195,6 +216,13 @@ def _trim(v: Any, key: str | None = None) -> Any:
     return v
 
 
+def _get(client: TestClient, path: str, **params: Any) -> Any:
+    r = client.get(path, params=params)
+    if r.status_code != 200:
+        raise RuntimeError(f"{path}: {r.status_code} {r.text[:200]}")
+    return r.json()
+
+
 def _selection_samples(home: Path) -> dict[str, Any]:
     """The final-selection study's two payloads, from its rehearsal on invented passages."""
     import asyncio
@@ -206,12 +234,60 @@ def _selection_samples(home: Path) -> dict[str, Any]:
     client = TestClient(make_app(home))
     out = {}
     for name, path in (("selection", "selection"), ("selection_case", "selection/legacy-007")):
-        r = client.get(f"/api/runs/exp006-contract/{path}")
-        if r.status_code != 200:
-            raise RuntimeError(f"{path}: {r.status_code} {r.text[:200]}")
-        out[name] = r.json()
+        out[name] = _get(client, f"/api/runs/exp006-contract/{path}")
+    out |= _models_sample(home / "models")
     out["selection_case"]["cards"] = dict(sorted(out["selection_case"]["cards"].items())[:2])
     return out
+
+
+def _models_sample(home: Path) -> dict[str, Any]:
+    """The model comparison's payload, from its rehearsal."""
+    import asyncio
+
+    from theoeval.model_comparison.rehearsal import rehearse
+    from theoeval.model_comparison.spec import load
+    from theoeval.readapi import make_app
+    from theoeval.threshold_study.study import write
+
+    spec = load("exp007-screening", questions=["legacy-007", "legacy-019", "new-003", "new-019"], repetitions=2)
+    asyncio.run(rehearse(spec, home))
+    asyncio.run(write("exp007-rehearsal", home))
+    client = TestClient(make_app(home))
+    out = _get(client, "/api/runs/exp007-rehearsal/selection/models")
+    out["models"]["config"] = {k: out["models"]["config"][k] for k in ("spec", "prompt", "catalog")}
+    for unused in ("weights", "flips", "special"):  # in the file for the written report; no page reads them
+        del out["models"][unused]
+    out["measures"] = {k: out["measures"][k] for k in ("Q", "R")}
+    for c in out["models"]["comparisons"]:
+        c["measures"] = {k: c["measures"][k] for k in ("Q", "R")}
+        c["counts"] = {k: c["counts"][k] for k in ("works", "distinct")}
+    out["references"] = dict(sorted(out["references"].items())[:2])
+    return {"models": out, **_threshold_samples(client)}
+
+
+def _threshold_samples(client: TestClient) -> dict[str, Any]:
+    """The threshold study's two payloads, over the same rehearsal, with two setups and measures."""
+    base = "/api/runs/exp007-rehearsal/selection/thresholds"
+    whole = client.get(base).json()
+    study = whole["study"]
+    one = client.get(f"{base}/{study['questions'][0]['case_id']}").json()
+    study["measures"] = {k: study["measures"][k] for k in ("points", "weak")}
+    study["possible"] = {k: study["possible"][k] for k in ("points", "weak")}
+    study["setups"] = study["setups"][:2]
+    for s in study["setups"]:
+        s["curves"] = {k: s["curves"][k] for k in ("points", "weak")}
+        s["against_own"] = {k: s["against_own"][k] for k in ("0.0", "0.5")}
+        s["meaning"]["bars"] = {k: s["meaning"]["bars"][k] for k in ("0", "4")}
+    keep = [s["key"] for s in study["setups"]]
+    one["question"]["setups"] = {k: one["question"]["setups"][k] for k in keep}
+    one["guide"]["titles"] = {k: one["guide"]["titles"][k] for k in keep}
+    for p in one["question"]["passages"]:
+        p["scores"] = {k: p["scores"][k] for k in keep}
+    for s in one["question"]["setups"].values():
+        s["lost"] = dict(sorted(s["lost"].items())[:2])
+        for step in s["steps"]:
+            step["why"] = dict(sorted(step["why"].items())[:2])
+    return {"thresholds": whole, "thresholds_case": one}
 
 
 def build() -> dict[str, Any]:

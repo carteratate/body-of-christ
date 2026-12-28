@@ -1,4 +1,3 @@
-import hashlib
 import logging
 import uuid
 
@@ -9,6 +8,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from app import card_notes, corpus_lifecycle, corpus_schema, curated_examples, headings, held_texts, public_domain
 from app.auth.verify import verify_supabase_jwt
 from app.db import POOL_ACQUIRE_TIMEOUT_SECONDS, get_pool
+from app.guest_identity import hash_session_token
 from app.models.auth import AuthUser
 from app.corpus_lifecycle import CorpusLifecycleError
 from app.corpus_schema import CorpusSchema
@@ -19,6 +19,7 @@ from app.rag.steps import document_facts
 from app.models.documents import (
     ContentsNode, DocumentResponse, ReaderPassage, ReaderChapter, TocEntry, TocResponse,
 )
+from app.routes.common import parse_uuid, require_pool
 
 logger = logging.getLogger(__name__)
 
@@ -40,12 +41,6 @@ def _outline_columns(visible: str) -> str:
                     (SELECT count(*) FROM chunks c WHERE c.document_id = d.id{visible})) AS cnt"""
 
 
-# The same columns on a database without 0037, so the API can deploy before it is applied.
-def _pre_outline_columns(visible: str) -> str:
-    return f"""false AS outline_ready,
-           (SELECT count(*) FROM chunks c WHERE c.document_id = d.id{visible}) AS cnt"""
-
-
 # Document facts (0042), for DocumentResponse.facts, and the form where 0044 has added it
 # (issue #330), so the API deploys before that migration is applied.
 def _fact_columns(form: bool) -> str:
@@ -56,22 +51,17 @@ def _fact_columns(form: bool) -> str:
            {"d.form" if form else "NULL::text AS form"}"""
 
 
-def _document_sql(*, access: bool, outline: bool,
-                  schema: CorpusSchema = corpus_schema.LEGACY) -> str:
-    """The document row. Without 0041 (`access` false) every document reads as full,
-    so the API can deploy before that migration is applied (issue #265). Without 0042
-    nothing is retired and there are no facts."""
+def _document_sql(schema: CorpusSchema = corpus_schema.LEGACY) -> str:
+    """The document row. Without 0042 nothing is retired and there are no facts."""
     visible = schema.visible("c")
     return f"""
     SELECT d.id, d.collection, d.title, d.author, d.year, d.translation, d.metadata,
-           {"d.reader_access" if access else "'full'"} AS reader_access,
-           {_outline_columns(visible) if outline else _pre_outline_columns(visible)},
+           d.reader_access,
+           {_outline_columns(visible)},
            {"d.retired_at IS NOT NULL" if schema.retired else "false"} AS retired{_fact_columns(schema.form) if schema.facts else ""}
     FROM documents d WHERE d.id = $1
 """
 
-
-_DOCUMENT_SQL = _document_sql(access=True, outline=True)
 
 _OUTLINE_TOC_SQL = """
     SELECT chapter_key, chapter_label FROM document_chapters
@@ -145,9 +135,9 @@ async def require_document_access(
     guest_token = request.headers.get("x-theocorpus-guest-token")
     if not guest_token or not 32 <= len(guest_token) <= 128:
         raise HTTPException(status_code=401, detail="Missing authorization")
-    doc_uuid = _parse_doc_id(doc_id)
-    pool = _require_pool()
-    token_hash = hashlib.sha256(guest_token.encode()).hexdigest()
+    doc_uuid = parse_uuid(doc_id, "doc_id")
+    pool = require_pool(get_pool())
+    token_hash = hash_session_token(guest_token)
     try:
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
             async def check(schema: CorpusSchema) -> bool:
@@ -174,14 +164,11 @@ async def _open_reader_document(doc_id: str) -> bool:
     if (str(doc_uuid) not in curated_examples.document_ids()
             and not public_domain.is_public_domain(str(doc_uuid))):
         return False
-    pool = _require_pool()
+    pool = require_pool(get_pool())
     try:
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
-            try:
-                access = await conn.fetchval(
-                    "SELECT reader_access FROM documents WHERE id = $1", doc_uuid)
-            except asyncpg.UndefinedColumnError:
-                access = "full"   # a database without 0041 reads every document as full
+            access = await conn.fetchval(
+                "SELECT reader_access FROM documents WHERE id = $1", doc_uuid)
     except Exception as exc:
         logger.error("curated example access check failed (%s)", exc.__class__.__name__)
         raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
@@ -220,20 +207,6 @@ def _guest_access_sql(schema: CorpusSchema) -> str:
                    ){redirected}"""
 
 
-def _parse_doc_id(doc_id: str) -> uuid.UUID:
-    try:
-        return uuid.UUID(doc_id)
-    except ValueError:
-        raise HTTPException(status_code=422, detail="Invalid doc_id: must be a UUID")
-
-
-def _require_pool() -> asyncpg.Pool:
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
-    return pool
-
-
 async def _fetch_document(conn: asyncpg.Connection, doc_uuid: uuid.UUID,
                           schema: CorpusSchema = corpus_schema.LEGACY, *,
                           example_documents: frozenset[str] | None = None) -> asyncpg.Record:
@@ -244,26 +217,8 @@ async def _fetch_document(conn: asyncpg.Connection, doc_uuid: uuid.UUID,
         # The example exception reads without an account; without the retirement columns
         # (a failed schema probe answers LEGACY) it could serve withdrawn text.
         raise HTTPException(status_code=503, detail="Service temporarily unavailable")
-    # Fall back one migration at a time, and only for the column actually missing:
-    # a missing outline must never also switch off the reader_access check. A missing
-    # 0042 column reaches `run_with_fallback`, which retries the request without 0042.
-    access = outline = True
-    while True:
-        try:
-            doc_row = await conn.fetchrow(
-                _document_sql(access=access, outline=outline, schema=schema), doc_uuid)
-            break
-        except asyncpg.UndefinedColumnError as exc:
-            if access and "reader_access" in str(exc):
-                # Migration 0041 is not applied: no document is excerpt-only yet.
-                logger.warning("documents.reader_access is missing; reading every document as full")
-                access = False
-            elif outline and "chunk_count" in str(exc):
-                # Migration 0037 is not applied: outline_ready is false, so every later
-                # query of the request takes the chunks-derived path too.
-                outline = False
-            else:
-                raise
+    # A missing 0042 column reaches `run_with_fallback`, which retries the request without 0042.
+    doc_row = await conn.fetchrow(_document_sql(schema), doc_uuid)
     if doc_row is None or doc_row.get("retired"):
         resolution = await corpus_lifecycle.resolve_document(conn, doc_uuid, schema)
         if (resolution is not None and example_documents is not None
@@ -401,9 +356,9 @@ async def get_document(
     request: Request = None,  # type: ignore[assignment]
 ) -> DocumentResponse:
     """Return metadata for a single document."""
-    doc_uuid = _parse_doc_id(doc_id)
+    doc_uuid = parse_uuid(doc_id, "doc_id")
     example_documents = getattr(request.state, "example_documents", None) if request else None
-    pool = _require_pool()
+    pool = require_pool(get_pool())
     try:
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
             async def load(schema: CorpusSchema):
@@ -418,15 +373,6 @@ async def get_document(
         logger.error("get_document query failed (%s)", exc.__class__.__name__)
         raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
     return _document_response(doc_row, works)
-
-
-async def _fetch_contents_rows(conn: asyncpg.Connection, doc_uuid: uuid.UUID,
-                               schema: CorpusSchema = corpus_schema.LEGACY) -> list:
-    try:
-        return await conn.fetch(_with_visible(_CONTENTS_SQL, schema), doc_uuid)
-    except asyncpg.UndefinedTableError:
-        # Migration 0040 is not applied: no document has a contents tree yet.
-        return []
 
 
 def _contents_tree(doc_uuid: uuid.UUID, rows: list, chapter_keys: list[str],
@@ -487,9 +433,9 @@ async def get_document_toc(
     """Ordered chapter list for the reader's pickers + Contents drawer, the document's
     contents tree when it has a current one, and its held texts (4.3) when their list
     is current."""
-    doc_uuid = _parse_doc_id(doc_id)
+    doc_uuid = parse_uuid(doc_id, "doc_id")
     example_documents = getattr(request.state, "example_documents", None) if request else None
-    pool = _require_pool()
+    pool = require_pool(get_pool())
     try:
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
             async def load(schema: CorpusSchema):
@@ -499,7 +445,8 @@ async def get_document_toc(
                 toc_sql = (_OUTLINE_TOC_SQL if doc_row["outline_ready"]
                            else _with_visible(_LEGACY_TOC_SQL, schema))
                 chapter_rows = await conn.fetch(toc_sql, doc_uuid)
-                contents_rows = await _fetch_contents_rows(conn, doc_uuid, schema)
+                contents_rows = await conn.fetch(
+                    _with_visible(_CONTENTS_SQL, schema), doc_uuid)
                 works = await _fetch_works(conn, doc_uuid, schema)
                 anchors = held_texts.anchors_to_check(doc_row["metadata"])
                 held_rows = (await conn.fetch(_with_visible(_HELD_ANCHORS_SQL, schema),
@@ -587,9 +534,9 @@ async def get_document_reader(
     may be in another document, with `redirected_from` naming the request. An anchor of
     a removed passage, including one carrying 2.2w's `#retired-<release>` suffix, is
     410 with the passage's tombstone."""
-    doc_uuid = _parse_doc_id(doc_id)
+    doc_uuid = parse_uuid(doc_id, "doc_id")
     example_documents = getattr(request.state, "example_documents", None) if request else None
-    pool = _require_pool()
+    pool = require_pool(get_pool())
     try:
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
             async def load(schema: CorpusSchema):

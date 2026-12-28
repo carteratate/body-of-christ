@@ -3,10 +3,6 @@
 This module owns the one Anthropic client that Haiku calls share: the listwise
 reranker reaches it through `PROVIDER`, and `routes/evaluate.py` (Discover) reads
 `_client` directly. `init_rerank` / `close_rerank` are wired into `main.py`.
-
-`_HaikuClientProvider.score` reads the module-level `_client` at call time (rather
-than capturing it), so patching `rerank_haiku._client` still intercepts the model
-call — that is what the existing tests do.
 """
 from __future__ import annotations
 

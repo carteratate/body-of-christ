@@ -7,19 +7,23 @@ def _p(pos, content, anchor):
                    chapter_key="john/3", chapter_label="John 3", position=pos)
 
 
-def test_embedding_input_adds_neighbor_context_within_chapter():
-    ps = [_p(0, "Aaa.", "john/3/1"), _p(1, "Bbb.", "john/3/2"), _p(2, "Ccc.", "john/3/3")]
-    out = build_embedding_input(ps, 1, k_prev=10, k_next=10, prefix="[John 3] ")
-    assert out.startswith("[John 3] ")
-    assert "Bbb." in out and "Aaa." in out and "Ccc." in out
-
-
 def test_embedding_input_does_not_cross_chapter():
     a = _p(0, "Aaa.", "john/3/1")
     b = Passage(content="Bbb.", reference="r", anchor="john/4/1",
                 chapter_key="john/4", chapter_label="John 4", position=1)
     out = build_embedding_input([a, b], 1, k_prev=50, k_next=50, prefix="")
     assert "Aaa." not in out  # previous passage is a different chapter
+    assert "Bbb." not in build_embedding_input([a, b], 0, k_prev=50, k_next=50, prefix="")
+
+
+def test_neighbour_window_takes_the_previous_tail_and_the_next_head():
+    """Text longer than the window, with distinct ends, is what shows the direction: a
+    passage embedded with the wrong side of its neighbours is misplaced against every
+    correctly written point around it."""
+    ps = [_p(0, "PSTART" + "p" * 40 + "PTAIL", "john/3/1"), _p(1, "middle", "john/3/2"),
+          _p(2, "NHEAD" + "n" * 40 + "NEND", "john/3/3")]
+    assert build_embedding_input(ps, 1, k_prev=5, k_next=5, prefix="[x]") == \
+        "[x] PTAIL middle NHEAD"
 
 
 def test_build_point_uses_a_bare_vector_for_the_deployed_collection():
@@ -36,11 +40,7 @@ def test_build_point_uses_a_bare_vector_for_the_deployed_collection():
 
 
 def test_build_point_carries_the_fields_the_pipeline_reads():
-    """`reconcile_qdrant_payloads` added chapter_key and unit_label to 53,747 live points
-    because this writer omitted them — so re-ingesting a collection silently undid that
-    repair, which is exactly what the canon-law run did.
-
-    `fetch_positions` backfills both from Postgres, but only on the healthy path: it is
+    """`fetch_positions` backfills both from Postgres only on the healthy path: it is
     skipped when the pipeline degrades, and `unit_label` is what tells the reranker a
     Summa passage is an objection Aquinas refutes rather than his own teaching.
     """

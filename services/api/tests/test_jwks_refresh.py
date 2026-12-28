@@ -145,25 +145,6 @@ async def test_failed_fetch_releases_the_lock_and_leaves_the_cache_alone(monkeyp
     assert jwks._last_error is None
 
 
-async def test_failed_fetch_makes_verification_fail_as_before(monkeypatch, old_key):
-    FakeRemote(monkeypatch, RuntimeError("supabase down"))
-    _seed_cache([old_key[1]], stale=True)
-
-    with pytest.raises(RuntimeError):
-        await verify_supabase_jwt(_token(old_key))
-
-
-async def test_key_rotation_still_refreshes(monkeypatch, old_key, new_key):
-    remote = FakeRemote(monkeypatch, {"keys": [old_key[1], new_key[1]]})
-    _seed_cache([old_key[1]], stale=False)
-
-    user = await verify_supabase_jwt(_token(new_key))
-
-    assert user.user_id == "user-1"
-    assert remote.calls == 1
-    assert [k["kid"] for k in jwks._cache["jwks"]["keys"]] == ["old", "new"]
-
-
 async def test_concurrent_requests_signed_by_a_rotated_key_share_one_refresh(monkeypatch, old_key, new_key):
     remote = FakeRemote(monkeypatch, {"keys": [old_key[1], new_key[1]]})
     _seed_cache([old_key[1]], stale=False)

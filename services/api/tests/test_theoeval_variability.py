@@ -8,7 +8,7 @@ from statistics import mean
 
 import pytest
 
-from tests.test_theoeval_live import CORPUS, _latest, no_fsync, offline, plan_suite, run, script  # noqa: F401
+from tests.test_theoeval_live import CORPUS, _latest, plan_suite, run, script
 from theoeval.cli_ops import _arms
 from theoeval.judge.captured import prepare_captured_run
 from theoeval.judge.jobs import JudgeJob

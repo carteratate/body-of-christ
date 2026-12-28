@@ -18,10 +18,10 @@ class _OpenAI:
 
 
 @pytest.mark.asyncio
-async def test_embed_sorts_and_omits_dimensions():
-    c = EmbeddingClient(api_key="k", model="text-embedding-3-large")
+async def test_embed_sorts_and_asks_for_the_pipeline_dimensions():
+    c = EmbeddingClient(api_key="k", model="text-embedding-3-large", dimensions=1536)
     c._client = _OpenAI()
     out = await c.embed(["a", "b"])
     assert out == [[0.1], [0.9]]                 # sorted by index
-    assert "dimensions" not in c._client.embeddings.calls[0]  # native dims
+    assert c._client.embeddings.calls[0]["dimensions"] == 1536  # not the native 3072
     assert c._client.embeddings.calls[0]["model"] == "text-embedding-3-large"

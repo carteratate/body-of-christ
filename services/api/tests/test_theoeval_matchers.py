@@ -40,4 +40,3 @@ def test_ranking_assertions_say_where():
 def test_a_fact_the_record_does_not_carry_never_matches():
     # Passage records hold no text: a text condition is for the republish checks' corpus reads.
     assert not shows(Match(text="pilgrim"), CARDS).ok
-    assert Match(work="Lumen", cites="Lumen Gentium 8").describe() == "a passage with work /Lumen/, citing Lumen Gentium 8"

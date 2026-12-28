@@ -56,6 +56,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+from theoeval.artifacts import _inside_git
 from theoeval.hashing import sha256
 from theoeval.judge.backend import (
     CliPort,
@@ -117,13 +118,6 @@ class PreflightReport:
         return [c for c in self.checks if not c.ok]
 
 
-def _inside_git(path: Path) -> Path | None:
-    for parent in (path, *path.parents):
-        if (parent / ".git").exists():
-            return parent
-    return None
-
-
 def _version(text: str) -> tuple[int, ...] | None:
     head = text.strip().split()[0] if text.strip() else ""
     try:
@@ -165,11 +159,8 @@ def preflight(
     *,
     invocation: Invocation = Invocation(),
     parent_env: Mapping[str, str],
-    config_dir: Path | None = None,
     extra_usage_off_confirmed: date | None = None,
-    allowed_subscriptions: frozenset[str] = ALLOWED_SUBSCRIPTIONS,
     managed_settings: tuple[Path, ...] = MANAGED_SETTINGS,
-    run_canary: bool = True,
     today: date | None = None,
 ) -> PreflightReport:
     report = PreflightReport(
@@ -218,7 +209,7 @@ def preflight(
 
     # 4. settings
     home = Path(parent_env.get("HOME", "~")).expanduser()
-    cfg = config_dir or named_dir or home / ".claude"
+    cfg = named_dir or home / ".claude"
     problems = _settings_problems(cfg / "settings.json", managed=False)
     for m in managed_settings:
         problems += _settings_problems(m, managed=True)
@@ -253,8 +244,8 @@ def preflight(
         auth_problems.append(f"auth method {status.get('authMethod')!r}, not the claude.ai subscription")
     if status.get("apiProvider") != "firstParty":
         auth_problems.append(f"provider {status.get('apiProvider')!r}, not first party")
-    if report.subscription_type not in allowed_subscriptions:
-        auth_problems.append(f"subscription {report.subscription_type!r} is not one of {sorted(allowed_subscriptions)}")
+    if report.subscription_type not in ALLOWED_SUBSCRIPTIONS:
+        auth_problems.append(f"subscription {report.subscription_type!r} is not one of {sorted(ALLOWED_SUBSCRIPTIONS)}")
     if not org:
         auth_problems.append("no organization to pin the run to")
     email, read_from = status.get("email"), status.get("configDirectory")
@@ -281,10 +272,8 @@ def preflight(
         eu_ok, eu = True, f"operator confirmed extra usage off on {extra_usage_off_confirmed}"
     add(Check("extra_usage", eu_ok, eu))
 
-    if not run_canary or not all(c.ok for c in report.checks):
-        if run_canary:
-            add(Check("canary", False, "skipped: an earlier check failed"))
-        report.ok = False
+    if not all(c.ok for c in report.checks):
+        add(Check("canary", False, "skipped: an earlier check failed"))
         return report
 
     # 8. canary

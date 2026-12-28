@@ -61,13 +61,16 @@ def fresh_visitor() -> SearchSpec:
     return spec
 
 
+BENCHMARK_QUOTA = 3
+
+
 def check_against_api(spec: SearchSpec, unreleased: tuple[str, ...] = ()) -> None:
     """Raise DefaultsChanged unless the API resolves ``spec`` unchanged, every collection
-    the API accepts is in it or recorded as unreleased (accepted, not yet offered), and the
-    guest route defaults to its quota."""
+    the API accepts is in it or recorded as unreleased (accepted, not yet offered), and its
+    quota is the benchmark's. A visitor sends no quota since Dec 2026 (the site picks the
+    amount); the benchmark still replays 3 per collection, so its runs stay comparable."""
     from app.rag.constants import VALID_COLLECTIONS
     from app.rag.search_plan import resolve_search_plan
-    from app.routes.guest_search import _GUEST_DEFAULT_QUOTA
 
     problems: list[str] = []
     added = sorted(VALID_COLLECTIONS - set(spec.collections) - set(unreleased))
@@ -78,8 +81,8 @@ def check_against_api(spec: SearchSpec, unreleased: tuple[str, ...] = ()) -> Non
         problems.append(f"the API now accepts collections the record lacks: {added}")
     if gone:
         problems.append(f"the record names collections the API no longer accepts: {gone}")
-    if spec.quota != _GUEST_DEFAULT_QUOTA:
-        problems.append(f"the guest route defaults to quota {_GUEST_DEFAULT_QUOTA}, the record says {spec.quota}")
+    if spec.quota != BENCHMARK_QUOTA:
+        problems.append(f"the benchmark's quota is {BENCHMARK_QUOTA}, the record says {spec.quota}")
     if not (set(spec.collections) - VALID_COLLECTIONS):
         plan = resolve_search_plan(list(spec.collections), spec.quota, None)
         if plan.collections != spec.collections or plan.quota != spec.quota or plan.scopes:

@@ -16,8 +16,6 @@ import {
 interface ThemedTooltipProps {
   label: string;
   children: ReactElement<{ "aria-describedby"?: string }>;
-  side?: "top" | "bottom";
-  className?: string;
 }
 
 interface TooltipPosition {
@@ -28,7 +26,7 @@ interface TooltipPosition {
 const VIEWPORT_MARGIN = 12;
 const TRIGGER_GAP = 8;
 
-export function ThemedTooltip({ label, children, side = "top", className = "" }: ThemedTooltipProps) {
+export function ThemedTooltip({ label, children }: ThemedTooltipProps) {
   const id = useId();
   const triggerRef = useRef<HTMLSpanElement>(null);
   const bubbleRef = useRef<HTMLSpanElement>(null);
@@ -75,9 +73,7 @@ export function ThemedTooltip({ label, children, side = "top", className = "" }:
       const bubbleRect = bubble.getBoundingClientRect();
       const roomAbove = triggerRect.top - VIEWPORT_MARGIN;
       const roomBelow = window.innerHeight - triggerRect.bottom - VIEWPORT_MARGIN;
-      const placeAbove = side === "top"
-        ? roomAbove >= bubbleRect.height + TRIGGER_GAP || roomAbove >= roomBelow
-        : !(roomBelow >= bubbleRect.height + TRIGGER_GAP || roomBelow >= roomAbove);
+      const placeAbove = roomAbove >= bubbleRect.height + TRIGGER_GAP || roomAbove >= roomBelow;
       const idealLeft = triggerRect.left + triggerRect.width / 2 - bubbleRect.width / 2;
       const maxLeft = Math.max(VIEWPORT_MARGIN, window.innerWidth - bubbleRect.width - VIEWPORT_MARGIN);
       setPosition({
@@ -101,7 +97,7 @@ export function ThemedTooltip({ label, children, side = "top", className = "" }:
       window.removeEventListener("scroll", updatePosition, true);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [label, side, visible]);
+  }, [label, visible]);
 
   function handlePointerDown(event: PointerEvent<HTMLSpanElement>) {
     suppressFocusRef.current = event.pointerType === "touch";
@@ -131,7 +127,7 @@ export function ThemedTooltip({ label, children, side = "top", className = "" }:
     }
   }
 
-  const bubble = visible && typeof document !== "undefined" && ReactDOM.createPortal(
+  const bubble = visible && ReactDOM.createPortal(
     <span
       ref={bubbleRef}
       id={id}
@@ -154,7 +150,7 @@ export function ThemedTooltip({ label, children, side = "top", className = "" }:
     <>
       <span
         ref={triggerRef}
-        className={`relative inline-flex ${className}`}
+        className="relative inline-flex"
         onPointerDownCapture={handlePointerDown}
         onMouseEnter={() => { if (canHover) { cancelClose(); setVisible(true); } }}
         onMouseLeave={scheduleClose}

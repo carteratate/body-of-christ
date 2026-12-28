@@ -24,6 +24,7 @@ from dataclasses import dataclass
 from qdrant_client.models import PointStruct
 
 from cache import Cache
+from collection_keys import source_of
 from config import settings
 from identity import passage_id
 from registry import resolve_passage_id
@@ -35,7 +36,7 @@ logger = logging.getLogger(__name__)
 
 
 def content_embedding_input(passages: list[Passage], idx: int, doc: Document) -> str:
-    k_prev, k_next = settings.overlap_for(doc.collection)
+    k_prev, k_next = settings.overlap_for(source_of(doc.id, doc.collection))
     return build_embedding_input(passages, idx, k_prev, k_next,
                                  embedding_prefix(doc, passages[idx]))
 
@@ -44,7 +45,6 @@ def content_embedding_input(passages: list[Passage], idx: int, doc: Document) ->
 class EmbedDeps:
     cache: Cache
     embed_client: object
-    qdrant: object
     # All hooks are async callables so embed_chunk can await them directly —
     # this mirrors EnrichDeps.annotation_writer's convention (stages/enrich.py)
     # and avoids mixing sync callbacks with async upserts in embed_collection.
@@ -97,7 +97,7 @@ async def embed_chunk(doc: Document, passages: list[Passage], idx: int,
                      "evidence": f["evidence"], "facet_text": f["text"],
                      # Pilot-only debug field (Pass 1's raw working treatment,
                      # before takeaway compression); None outside PILOT_MODE.
-                     "working_text": f.get("working_text")}))
+                     "working_text": f.get("working_text") if settings.PILOT_MODE else None}))
         qvec = await _cached_embed(deps, f["question"])
         question_points.append(PointStruct(
             id=passage_id(cid, f"question/{i}"),
@@ -140,7 +140,7 @@ async def embed_collection(docs: list[Document], cache: Cache, embed_client, qdr
             points_selector=Filter(must=[FieldCondition(key="chunk_id", match=MatchValue(value=chunk_id))]),
             wait=True)
 
-    deps = EmbedDeps(cache=cache, embed_client=embed_client, qdrant=qdrant,
+    deps = EmbedDeps(cache=cache, embed_client=embed_client,
                      upsert_chunk_point=_stash_chunk,
                      upsert_points_named=_upsert_named,
                      delete_points_by_chunk=_delete_by_chunk)

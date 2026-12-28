@@ -1,0 +1,18 @@
+# Experiment 007, stage 1: a first look at each model on ten questions.
+# A model is one entry. Another needs its price and limits in catalog.yaml, and nothing else.
+experiment: exp007
+title: Which model should do the final ranking? First look, ten questions
+questions: screening-10
+baseline: gpt-5.6-luna-medium
+models:
+  - {provider: openai, model: gpt-5.6-luna, reasoning: medium, label: "GPT-5.6 Luna, medium (production)"}
+  - {provider: openai, model: gpt-6-luna, reasoning: none, max_output_tokens: 16384, label: "GPT-6 Luna, no reasoning"}
+  - {provider: openai, model: gpt-6-luna, reasoning: medium, max_output_tokens: 16384, label: "GPT-6 Luna, medium"}
+  - {provider: anthropic, model: claude-haiku-5-5, reasoning: low, max_output_tokens: 16384, label: "Claude Haiku 5.5, low"}
+  - {provider: openai, model: gpt-6.1-terra, reasoning: low, max_output_tokens: 16384, label: "GPT-6.1 Terra, low"}
+  # Production's model again, from the answers Experiment 006 saved: how far apart are two
+  # answers of the same model? Never used for speed or cost.
+  - {provider: openai, model: gpt-5.6-luna, reasoning: medium, saved_answers: exp006, label: "GPT-5.6 Luna, medium (Experiment 006's answers)"}
+seed: 7
+judge: {side_by_side: none}   # whole lists only; stage 2 adds side by side for the promising ones
+limits: {max_usd: 5}

@@ -23,18 +23,15 @@ from typing import Any
 
 from app.rag.steps.types import RankedChunk
 
-from theoeval.artifacts import ArtifactError, _inside_git, atomic_write_text, default_home
+from theoeval.artifacts import ArtifactError, atomic_write_text, safe_home
 from theoeval.final_selection import EXPERIMENT
 from theoeval.hashing import sha256
 
 FORMAT = 1
 
 
-def experiment_dir(home: Path | None = None, *parts: str) -> Path:
-    root = (home or default_home()).resolve()
-    if (repo := _inside_git(root)) is not None:
-        raise ArtifactError(f"experiment inputs stay outside Git; {root} is inside {repo}")
-    return root.joinpath("experiments", EXPERIMENT, *parts)
+def experiment_dir(home: Path | None = None, *parts: str, experiment: str | None = None) -> Path:
+    return safe_home(home, "experiment inputs stay").joinpath("experiments", experiment or EXPERIMENT, *parts)
 
 
 def canonical(value: Any) -> str:
@@ -106,26 +103,26 @@ class Frozen:
             raise ArtifactError(f"{self.case_id}: no reader access for {len(missing)} documents")
 
 
-def path_for(case_id: str, home: Path | None = None, folder: str = "frozen") -> Path:
-    return experiment_dir(home, folder) / f"{case_id}.json"
+def path_for(case_id: str, home: Path | None = None, folder: str = "frozen", *, experiment: str | None = None) -> Path:
+    return experiment_dir(home, folder, experiment=experiment) / f"{case_id}.json"
 
 
-def write(frozen: Frozen, home: Path | None = None, folder: str = "frozen") -> Path:
+def write(frozen: Frozen, home: Path | None = None, folder: str = "frozen", *, experiment: str | None = None) -> Path:
     """Save once. The same content again is fine; different content is refused."""
     frozen.check()
-    path = path_for(frozen.case_id, home, folder)
+    path = path_for(frozen.case_id, home, folder, experiment=experiment)
     if path.exists():
-        if read(frozen.case_id, home, folder).digest != frozen.digest:
+        if read(frozen.case_id, home, folder, experiment=experiment).digest != frozen.digest:
             raise ArtifactError(f"{frozen.case_id} is already frozen with other content; frozen inputs never change")
         return path
     # Through JSON first: a tuple saved is a list read, and the digest must survive that.
     atomic_write_text(path, canonical({"digest": frozen.digest, "frozen": frozen.body()}) + "\n")
-    read(frozen.case_id, home, folder)
+    read(frozen.case_id, home, folder, experiment=experiment)
     return path
 
 
-def read(case_id: str, home: Path | None = None, folder: str = "frozen") -> Frozen:
-    raw = json.loads(path_for(case_id, home, folder).read_text("utf-8"))
+def read(case_id: str, home: Path | None = None, folder: str = "frozen", *, experiment: str | None = None) -> Frozen:
+    raw = json.loads((experiment_dir(home, folder, experiment=experiment) / f"{case_id}.json").read_text("utf-8"))
     body = raw["frozen"]
     if body.get("format") != FORMAT:
         raise ArtifactError(f"{case_id}: frozen format {body.get('format')}; this code reads {FORMAT}")
@@ -136,5 +133,5 @@ def read(case_id: str, home: Path | None = None, folder: str = "frozen") -> Froz
     return frozen
 
 
-def frozen_ids(home: Path | None = None, folder: str = "frozen") -> list[str]:
-    return sorted(p.stem for p in experiment_dir(home, folder).glob("*.json"))
+def frozen_ids(home: Path | None = None, folder: str = "frozen", *, experiment: str | None = None) -> list[str]:
+    return sorted(p.stem for p in experiment_dir(home, folder, experiment=experiment).glob("*.json"))

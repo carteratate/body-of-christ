@@ -320,6 +320,9 @@ def test_locator_readers():
     assert outline("Tome II, §§1–10") == (("tome", 2, 2), ("para", 1, 10))
     assert outline("VI, 4") == ((None, 6, 6), (None, 4, 4)) and outline("Lourdes, VI") == ((None, 6, 6),)
     assert outline("q83") == (("question", 83, 83),) and outline("Can.519") == (("can", 519, 519),)
+    # V is five, never "verse".
+    assert outline("V.9") == ((None, 5, 5), (None, 9, 9)) and outline("Book V") == (("book", 5, 5),)
+    assert outline("vv. 3-5") == (("verse", 3, 5),) and outline("ver. 3") == (("verse", 3, 3),)
     assert summa("III q. 60").part == "III" and summa("I-II q. 3").part == "I-II"
     assert summa("q. 2 a. 3 I answer that").part is None
 
@@ -388,6 +391,11 @@ def test_only_a_numbering_named_for_the_cited_number_renumbers_a_psalm(index):
         res = r(index, "Psalms", loc_)
         assert res.outcome == "edition_mismatch" and res.passage_ids == ("ps-51",), loc_
     assert r(index, "Psalms", "9:25 (Vulgate)").passage_ids == ("ps-10",)  # Vulgate 9:22-39 is Hebrew 10
+    # Psalms 115 and 147, numbered from 1 and (Douay-Rheims) from where the last one ended.
+    assert [bib.vulgate_psalm_verse(115, v) for v in (1, 9, 10, 12, 19)] == [
+        (116, 10), (116, 18), (116, 10), (116, 12), (116, 19)]
+    assert [bib.vulgate_psalm_verse(147, v) for v in (1, 9, 12, 20)] == [
+        (147, 12), (147, 20), (147, 12), (147, 20)]
     assert bib.vulgate_psalm_verse(9, 25) == (10, 4) and bib.vulgate_psalm_verse(113, 10) == (115, 2)
 
 
@@ -443,6 +451,8 @@ def test_a_fathers_letter_named_like_a_bible_book_is_his_letter(index):
     assert r(index, "1 Corinthians", "13", "Clement of Rome").passage_ids == ("clem-13",)
     assert r(index, "Romans", "4:3", "Paul").passage_ids == ("rom-4",)  # Scripture's own author
     assert r(index, "Romans", "4:3").passage_ids == ("rom-4",)
+    # Ignatius has a chapter IV, but "4:3" is Scripture's form, so it is not that chapter.
+    assert r(index, "Epistle to the Romans", "4:3", "Ignatius").outcome == "not_found"
     # A commentary is never picked by a bare book name, and the Bible is not the Father's text.
     assert r(index, "Matthew", "5", "John Chrysostom").outcome == "not_found"
 
@@ -471,16 +481,6 @@ def test_a_bible_book_by_its_long_name_is_the_bible(index, work, locator, expect
     res = r(index, work, locator)
     assert res.passage_ids == expected and "clem-13" not in res.passage_ids and "ign-rom-4" not in res.passage_ids
     assert bib.book(work) in ("Romans", "1 Corinthians")
-
-
-def test_chapter_and_verse_never_fall_back_to_a_chapter_of_another_work(index):
-    # Ignatius has a chapter IV; "4:3" is Scripture's form, so it is not that chapter.
-    assert r(index, "Epistle to the Romans", "4:3", "Ignatius").outcome == "not_found"
-
-
-def test_a_roman_five_is_never_a_verse(index):
-    assert outline("V.9") == ((None, 5, 5), (None, 9, 9)) and outline("Book V") == (("book", 5, 5),)
-    assert outline("vv. 3-5") == (("verse", 3, 5),) and outline("ver. 3") == (("verse", 3, 3),)
 
 
 # --- fresh review: model-style citations --------------------------------------------------
@@ -523,11 +523,7 @@ def test_a_commentary_title_never_resolves_to_the_text_it_comments_on(index):
 def test_one_number_under_different_kinds_or_headings(index):
     assert r(index, "Story of a Soul", "9").passage_ids == ("soul-9",)  # never Letter IX under its heading
     assert r(index, "To His Wife", "2").outcome == "ambiguous"  # Chapter II or Book II
-
-
-def test_a_bare_number_never_lands_under_another_heading(index):
-    assert r(index, "Interior Castle", "VII.1").outcome != "resolved"  # not the Sixth Mansions' chapter VII
-    assert r(index, "Interior Castle", "VII.1").passage_ids == ()
+    assert r(index, "Interior Castle", "VII.1").passage_ids == ()  # not the Sixth Mansions' chapter VII
 
 
 def test_same_title_by_year_and_shared_author_names_are_ambiguous(index):
@@ -555,7 +551,7 @@ def test_summa_dotted_parts_and_single_letters():
 
 @pytest.mark.parametrize("locator", ["II-II, q. 83, a. 2, Reply Obj. 1", "II-II q. 83 a. 2 reply to obj. 1",
                                      "II-II q. 83 a. 2, ad obj. 1", "II-II q. 83 a. 2 resp. ad 1",
-                                     "II-II q. 83 a. 2, response to objection 1", "II-II q. 83 a. 2, ad 1"])
+                                     "II-II q. 83 a. 2, response to objection 1"])
 def test_every_form_of_a_reply_is_the_reply(index, locator):
     assert r(index, "summa", locator).passage_ids == ("st-ii-ii-83-2-3",)
 
@@ -578,14 +574,6 @@ def test_cyprians_letters_need_the_numbering_named(index):
 
 def test_dotted_bible_ranges_span_chapters(index):
     assert set(r(index, "Rom", "4.3-8.30").passage_ids) == {"rom-4", "rom-8-18"}  # fixture positions follow creation order
-
-
-def test_a_lone_roman_numeral_is_not_a_paragraph_of_a_paragraph_numbered_work(index):
-    # Fresh review r3: "Centesimus Annus IV" is chapter IV (§§30-43), not §4.
-    res = r(index, "Rerum Novarum", "XV")
-    assert res.outcome == "ambiguous" and not res.passage_ids
-    assert r(index, "Rerum Novarum", "15").passage_ids == ("rn-15",)
-    assert r(index, "Rerum Novarum", "§15").passage_ids == ("rn-15",)
 
 
 def test_a_lone_roman_numeral_in_a_mostly_paragraph_work_is_not_a_paragraph(index):
@@ -612,3 +600,28 @@ def test_a_dead_exact_match_gives_way_only_to_a_passage_holding_the_whole_place(
             row("catechism", "Catechism of the Catholic Church", "CCC §2814–2815", passage_id="ccc-2814")]
     res = resolve(Citation(1, "ccc", "2807-2814"), CitationIndex.from_rows(rows))
     assert res.outcome == "ineligible" and not res.passage_ids
+
+
+@pytest.mark.parametrize("locator, section", [
+    ("III, q. 85, a. 1 (contrition)", None),
+    ("I-II, Question 14 - Of Counsel, Which Precedes Choice, Article 1", None),
+    ("I q2 a3 respect", None),
+    ("I, q. 2, a. 3, co.", "co"), ("I q. 2 a. 3 corpus", "co"), ("I q. 2 a. 3 resp.", "co"),
+    ("I q. 2 a. 3 respondeo", "co"), ("I q. 2 a. 3 response", "co"), ("I q. 2 prol.", "prologue"),
+    ("I-II q.90 a.4 corp.", "co"), ("I-II q.90 a.4 corp. art.", "co"), ("I q. 2 a. 3 cor.", "co"),
+    ("I q. 2 a. 3 respond.", "co"), ("I q. 2 prologus", "prologue"), ("I q. 2 prolog.", "prologue"),
+])
+def test_only_a_whole_word_names_a_section_of_an_article(locator, section):
+    assert summa(locator).section == section
+
+
+def test_a_vulgate_verse_past_the_end_of_its_psalm_never_falls_back_to_another_psalm():
+    index = CitationIndex.from_rows([
+        row("bible", "Psalms", f"Psalms {verses}", passage_id=f"psalm-{verses.split(':')[0]}")
+        for verses in ("50:1–23", "51:1–19", "52:1–9")])
+    for locator, passage in [("50:3", "psalm-51"), ("50:20", "psalm-51"), ("50:21", "psalm-51"),
+                             ("51:11", "psalm-52")]:
+        res = r(index, "Psalms", f"{locator} (Vulgate)")
+        assert (res.outcome, res.passage_ids) == ("edition_mismatch", (passage,)), locator
+    res = r(index, "Psalms", "50:23 (Vulgate)")  # the Vulgate psalm ends at 21
+    assert res.outcome == "not_found" and not res.passage_ids

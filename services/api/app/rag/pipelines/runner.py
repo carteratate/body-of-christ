@@ -14,6 +14,7 @@ from app.rag.pipelines import trace as stage_trace
 from app.rag.pipelines.registry import PipelineConfig, RetrievalConfig
 from app.rag.search_plan import SearchPlan
 from app.rag.steps import (
+    arrange,
     budget,
     collection_guarantee,
     dedup,
@@ -30,6 +31,7 @@ from app.rag.steps import (
     retrieve_fts,
     retrieve_vector,
     rrf,
+    site_choice,
     stitch,
 )
 from app.rag.steps.cost_tracker import CostTracker
@@ -61,10 +63,13 @@ class PipelineExecutionError(RuntimeError):
 
 
 def _delivery_outcome(
-    delivered: int, quota: int, used_minimum_floor: bool,
+    delivered: int, quota: int | None, used_minimum_floor: bool,
 ) -> DeliveryOutcome:
+    """`quota` None: the site picked the amount, so no list falls short of one."""
     if used_minimum_floor:
         return "minimum_floor"
+    if quota is None:
+        return "complete"
     return "complete" if delivered >= quota else "underfilled"
 
 
@@ -263,15 +268,23 @@ def _trace_display(final: list[RankedChunk]) -> None:
 @stage_trace.guarded
 def _trace_result_shaping(
     ranked: list[RankedChunk], deduped: list[RankedChunk], guaranteed: list[RankedChunk],
-    capped: list[RankedChunk], final: list[RankedChunk], quota: int,
+    capped: list[RankedChunk], final: list[RankedChunk], quota: int | None,
+    arranged: bool = False,
 ) -> None:
-    """The run-wide stages after dedup: the guarantee, the quota cap, the floor."""
+    """The run-wide stages after dedup: the guarantee, the quota cap, the floor. With no
+    quota, one stage instead of the first two: the second ranking call's list
+    (`second_call`), or the site's choice (`site_choice`)."""
     trace = stage_trace.current()
     if trace is None:
         return
-    trace.narrow("collection_guarantee", deduped, guaranteed,
-                 reason="not_guaranteed", added_reason="collection_guarantee")
-    trace.narrow("quota_cap", guaranteed, capped, reason="quota_cap", cutoff=quota)
+    if arranged:
+        trace.narrow("second_call", deduped, capped, reason="not_chosen")
+    elif quota is None:
+        trace.narrow("site_choice", deduped, capped, reason="site_choice")
+    else:
+        trace.narrow("collection_guarantee", deduped, guaranteed,
+                     reason="not_guaranteed", added_reason="collection_guarantee")
+        trace.narrow("quota_cap", guaranteed, capped, reason="quota_cap", cutoff=quota)
     if final is not capped:
         # The floor reads the whole scored list, not the capped one, and its picks were
         # already dropped upstream: it records only what it puts back, as `added`
@@ -355,14 +368,22 @@ async def _run_from_candidates(
     _trace_result_shaping(ranked, deduped, guaranteed, capped, final, quota)
     _trace_display(final)
 
-    total_duration = time.perf_counter() - t_total
+    return _result(config, final, timings, tracker, time.perf_counter() - t_total)
+
+
+def _result(
+    config: PipelineConfig, chunks: list[RankedChunk], timings: list[StepTiming],
+    tracker: CostTracker, total_duration_s: float,
+) -> PipelineResult:
+    """What a live run and a replay report alike, including the rules for whether the run
+    counts as evidence of quality or latency."""
     throttle_wait = rerank_cohere.throttle_wait_seconds()
     degraded = degradation.degradations()
     return PipelineResult(
         pipeline=config.name,
-        chunks=final,
+        chunks=chunks,
         step_timings=timings,
-        total_duration_s=total_duration,
+        total_duration_s=total_duration_s,
         cost_breakdown=tracker.breakdown(),
         total_cost=tracker.total_cost(),
         cost_eligible=tracker.cost_eligible,
@@ -374,7 +395,6 @@ async def _run_from_candidates(
         quality_eligible=not bool(degraded),
         latency_eligible=not bool(degraded) and throttle_wait <= 1.0,
     )
-
 
 
 @stage_trace.guarded
@@ -529,7 +549,7 @@ async def run(
     config: PipelineConfig,
     query: str,
     collections: list[str],
-    quota: int,
+    quota: int | None,
     user_id: str | None = None,
     degradation_policy: degradation.DegradationPolicy = degradation.DegradationPolicy.ALLOW,
     search_plan: SearchPlan | None = None,
@@ -563,7 +583,7 @@ async def _run(
     config: PipelineConfig,
     query: str,
     collections: list[str],
-    quota: int,
+    quota: int | None,
     user_id: str | None,
     degradation_policy: degradation.DegradationPolicy,
     search_plan: SearchPlan | None,
@@ -573,7 +593,10 @@ async def _run(
 ) -> PipelineResult:
     if search_plan is not None:
         collections = list(search_plan.collections)
-        quota = search_plan.quota
+        quota = search_plan.step_quota
+    if quota is None:
+        raise ValueError("a run without a quota needs a search plan that lets the site choose")
+    site_chooses = search_plan is not None and search_plan.site_chooses
     tracker = cost_tracker if cost_tracker is not None else CostTracker()
     # Fresh throttle accounting per run so waits are attributed to this pipeline.
     rerank_cohere.begin_throttle_accounting()
@@ -609,7 +632,7 @@ async def _run(
         hyde_module = hyde_s25 if config.retrieval.hyde else hyde_none
         focused_bible_hyde = bool(
             search_plan is not None
-            and search_plan.focused
+            and search_plan.one_collection_in_depth
             and collections == ["bible"]
             and config.retrieval.hyde
         )
@@ -709,6 +732,9 @@ async def _run(
             found_by_retrieval=citation_retrieval.retrieved_ids(pre_enrichment),
         ))
     hook_kw = {} if citation_hook is None else {"citations": citation_hook}
+    two_calls = config.two_calls if site_chooses else None
+    if two_calls is not None:
+        hook_kw["two_calls"] = two_calls
     terminal_budget = (
         search_plan.terminal_candidate_budget
         if search_plan is not None and search_plan.focused
@@ -728,11 +754,24 @@ async def _run(
             ranked, per_source_cap=search_plan.max_passages_per_source, focused=True,
         )
         if search_plan is not None and search_plan.focused
+        # No limit per work when the site picks: only near-duplicates are merged.
+        else dedup.run(ranked, per_source_cap=max(1, len(ranked)))
+        if site_chooses
         else dedup.run(ranked)
     )
     deduped = await _timed_async("dedup", dedup_coro)
-    guaranteed = _timed_sync("collection_guarantee", lambda: collection_guarantee.run(deduped, all_scored, collections))
-    final = capped = _timed_sync("quota_cap", lambda: quota_cap.run(guaranteed, quota))
+    arranged = None
+    if two_calls is not None:
+        arranged = await _timed_async("arrange", arrange.run(
+            deduped, query, collections, two_calls, tracker))
+    if arranged is not None:
+        final = guaranteed = capped = arranged
+    elif site_chooses:
+        final = guaranteed = capped = _timed_sync(
+            "site_choice", lambda: site_choice.run(deduped, collections))
+    else:
+        guaranteed = _timed_sync("collection_guarantee", lambda: collection_guarantee.run(deduped, all_scored, collections))
+        final = capped = _timed_sync("quota_cap", lambda: quota_cap.run(guaranteed, quota))
 
     # Last-resort floor: if scoring excluded everything, surface best-effort
     # candidates rather than returning a silent "no results" (see min_floor).
@@ -740,10 +779,11 @@ async def _run(
     if not final and ranked:
         final = _timed_sync("min_floor", lambda: min_floor.run(
             ranked, quota,
-            focused=search_plan is not None and search_plan.focused,
+            focused=search_plan is not None and search_plan.one_collection_in_depth,
         ))
         used_minimum_floor = bool(final)
-    _trace_result_shaping(ranked, deduped, guaranteed, capped, final, quota)
+    _trace_result_shaping(ranked, deduped, guaranteed, capped, final,
+                          None if site_chooses else quota, arranged is not None)
 
     # Attach the passage that completes each Summa result. AFTER quota_cap on purpose:
     # this is presentation attached to a result, not a result itself, so it must never
@@ -753,12 +793,7 @@ async def _run(
     context = await _stitching_context(final, _timed_async, _timed_sync)
     _trace_display(final)
 
-
-    total_duration = time.perf_counter() - t_total
-    throttle_wait = rerank_cohere.throttle_wait_seconds()
-    degraded = degradation.degradations()
-    degradation_events = degradation.event_dicts()
-    recovery_events = degradation.recovery_event_dicts()
+    result = _result(config, final, timings, tracker, time.perf_counter() - t_total)
     outcome, collection_outcomes = _classify_outcomes(
         collections=collections,
         pre_enrichment=pre_enrichment,
@@ -766,21 +801,21 @@ async def _run(
         ranked_count=len(ranked),
         ranked_collections={chunk.collection for chunk in ranked},
         final_collections={chunk.collection for chunk in final},
-        events=degradation_events,
+        events=result.degradation_events,
     )
-    if degraded:
+    if result.degradations:
         logger.warning(
             "pipeline_runner: pipeline=%s DEGRADED %s — rerank did not fully run; "
             "this result is not comparable with a healthy one",
-            config.name, degraded,
+            config.name, result.degradations,
         )
     logger.info(
         "pipeline_runner: pipeline=%s mode=%s duration=%.2fs (throttle %.2fs) "
         "cost=$%.6f chunks=%d recoveries=%d degraded=%s",
-        config.name, config.rerank.mode, total_duration, throttle_wait,
-        tracker.total_cost(), len(final), len(recovery_events), bool(degraded),
+        config.name, config.rerank.mode, result.total_duration_s, result.throttle_wait_s,
+        result.total_cost, len(final), len(result.recovery_events), bool(result.degradations),
     )
-    for event in recovery_events:
+    for event in result.recovery_events:
         logger.info(
             "pipeline_recovery: pipeline=%s stage=%s scope=%s reason=%s "
             "action=%s details=%s",
@@ -792,24 +827,13 @@ async def _run(
             event.get("details"),
         )
 
-    return PipelineResult(
-        pipeline=config.name,
-        chunks=final,
-        step_timings=timings,
-        total_duration_s=total_duration,
-        cost_breakdown=tracker.breakdown(),
-        total_cost=tracker.total_cost(),
-        cost_eligible=tracker.cost_eligible,
-        rerank_contract_version=rerank.contract_version(config.rerank),
-        throttle_wait_s=throttle_wait,
-        degradations=degraded,
-        degradation_events=degradation_events,
-        recovery_events=recovery_events,
-        quality_eligible=not bool(degraded),
-        latency_eligible=not bool(degraded) and throttle_wait <= 1.0,
+    return dataclasses.replace(
+        result,
         outcome=outcome,
         collection_outcomes=collection_outcomes,
         context=context,
-        delivery_outcome=_delivery_outcome(len(final), quota, used_minimum_floor),
+        delivery_outcome=_delivery_outcome(
+            len(final), None if site_chooses else quota, used_minimum_floor),
         used_minimum_floor=used_minimum_floor,
+        **({} if arranged is None else {"rerank_contract_version": arrange.CONTRACT_VERSION}),
     )
