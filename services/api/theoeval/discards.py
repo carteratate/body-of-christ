@@ -5,8 +5,8 @@ only named (or not even that) in its records:
 
 - **beyond_depth**: each path (word search, the question's vector, HyDE's vectors) returns
   its best ``k`` passages per collection. Whatever ranked lower was never seen;
-- **below_threshold**: ranked within a vector search's best ``k``, but under its fixed
-  similarity floor, so that list came back short;
+- **below_threshold**: only in runs from before 28 Dec 2026, when vector search had a 0.50 similarity
+  floor: ranked within its best ``k``, but under that floor, so that list came back short;
 - **fuse**: passages a path did return, but reciprocal rank fusion left out of the pool.
 
 With the mode on (``plan``/``run --exhaustive N``), :class:`Probe` remembers what the search
@@ -163,7 +163,7 @@ class Probe:
         return nothing(f"the deeper look failed ({why})")
 
     async def _collect(self, merged: set[str]) -> dict[str, Any]:
-        from app.rag.steps import degradation, fetch_positions, retrieve_vector
+        from app.rag.steps import degradation, fetch_positions
         from app.rag.steps.types import ChunkCandidate
 
         degradation.begin_degradation_accounting()
@@ -173,10 +173,8 @@ class Probe:
         k = max(kw["k"] for _, _, kw, _ in self._calls.values())
         depth = k * self.factor
         found: dict[str, Any] = {}
-        # Without the similarity floor: what it held back is told apart by rank, below.
-        with mock.patch.object(retrieve_vector, "_QDRANT_SCORE_THRESHOLD", 0.0):
-            for name, (real, a, kw, _) in self._calls.items():
-                found[name] = await real(*a, **{**kw, "k": depth})
+        for name, (real, a, kw, _) in self._calls.items():
+            found[name] = await real(*a, **{**kw, "k": depth})
         if events := degradation.event_dicts():
             raise Incomplete("; ".join(sorted({f"{e['stage']} {e.get('scope') or ''}".strip() for e in events})))
         deep = _lists(found.get("vector", {}), found.get("fts", {}), self._calls)
@@ -184,7 +182,6 @@ class Probe:
         seen = {str(row["id"]) for rows in shallow.values() for row in rows}
         rows: dict[str, dict] = {}
         ranks: dict[str, dict[str, int]] = {}
-        floored: set[str] = set()
         missed: set[str] = set()
         for lists in (deep, shallow):  # the deeper rank wins; a shallow one stands in where it has none
             for (col, path, n), hits in lists.items():
@@ -197,8 +194,7 @@ class Probe:
                         at = ranks.setdefault(pid, {})
                         at[path] = min(rank, at.get(path, rank))
                         if path != "fts" and rank <= k and pid not in seen:
-                            short = len(shallow[col, path, n]) < k
-                            (floored if short else missed).add(pid)
+                            missed.add(pid)
                     elif path not in ranks.setdefault(pid, {}):
                         ranks[pid][path] = rank
         fields = {f.name for f in dataclasses.fields(ChunkCandidate)} - {"chunk_id", "rrf_score", "position"}
@@ -224,9 +220,8 @@ class Probe:
                            "ended": all(size < depth for size in sizes(deep, col, path))}
                           for col, path in sorted({(c, p) for c, p, _ in deep})],
             },
-            "discards": [{"stage": "fuse" if c.chunk_id in seen else
-                          "below_threshold" if c.chunk_id in floored else "beyond_depth",
-                          "ranks": ranks[c.chunk_id], "index_miss": c.chunk_id in missed - floored,
+            "discards": [{"stage": "fuse" if c.chunk_id in seen else "beyond_depth",
+                          "ranks": ranks[c.chunk_id], "index_miss": c.chunk_id in missed,
                           "candidate": dataclasses.asdict(c)} for c in checked],
         }
 

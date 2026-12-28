@@ -128,6 +128,7 @@ async def test_search_vector_excludes_only_explicit_unsearchable(monkeypatch):
     ]
     assert filt.should is None and filt.min_should is None
     assert call_kwargs["collection_name"] == "chunks"
+    assert "score_threshold" not in call_kwargs  # Experiment 015: a minimum similarity hid passages readers should see
 
 
 async def test_search_vector_does_not_filter_on_searchable_until_it_is_indexed():
