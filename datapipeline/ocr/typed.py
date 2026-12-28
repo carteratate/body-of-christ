@@ -268,7 +268,8 @@ def read_typed(source: TypedSource, sources: Path, config) -> list[TypedParagrap
 
         return [TypedParagraph(text, source.volume, pages, italics=italics)
                 for rel in source.files
-                for text, pages, italics in read_ecw(sources / rel, int(config.pages[0]))]
+                for text, pages, italics in read_ecw(
+                    sources / rel, int(config.pages[0]), source.unmarked)]
     if source.reader != PEARSE:
         raise ValueError(f"no reader {source.reader!r}")
     out: list[TypedParagraph] = []

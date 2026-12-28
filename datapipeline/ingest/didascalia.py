@@ -62,7 +62,8 @@ def clean(text: str) -> str:
     text = re.sub(r"\s+([,;:?!)]|\.(?! ?\.))", r"\1", text)
     text = re.sub(r"\[\s*([ivx]+\.)\s*(\d+)\s*\]", r"[\1 \2]", text)      # Funk's numbers
     text = re.sub(r"(?<=[:,] ')\s+(?=\w)", "", text)
-    return re.sub(r" {2,}", " ", text).strip()
+    text = re.sub(r" {2,}", " ", text).strip()
+    return re.sub(r'":$', ':"', text)
 
 
 def scripture(text: str, italics: list[tuple[int, int]]) -> str:
@@ -81,7 +82,20 @@ def scripture(text: str, italics: list[tuple[int, int]]) -> str:
             runs[-1] = (runs[-1][0], e)
         else:
             runs.append((s, e))
-    return clean(quoted(text, runs))
+    return clean(quoted(text, [_trimmed(text, s, e) for s, e in runs]))
+
+
+# Words the typed page sets in italics that the print sets in roman, before the quotation.
+_NOT_QUOTED = re.compile(r"\(sic\) ?:? *|Learn, then, what saith the holy word in Wisdom ?: *")
+
+
+def _trimmed(text: str, start: int, end: int) -> tuple[int, int]:
+    if m := _NOT_QUOTED.match(text, start, end):
+        start = m.end()
+    run = text[start:end]
+    if run.count("[") == run.count("]") + 1 and text[end:end + 1] == "]":
+        end += 1                        # a bracket opened inside the quotation closes in it
+    return start, end
 
 
 def sections(data: dict) -> list[Section]:

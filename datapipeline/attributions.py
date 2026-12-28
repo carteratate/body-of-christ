@@ -784,7 +784,7 @@ DOCUMENTS["church-fathers/stambroseonmyste00ambr-on-the-sacraments"] = {
 DOCUMENTS["church-fathers/didascaliaaposto0000unse-didascalia-apostolorum"] = {
     "credited_as": "Anonymous", "certainty": "anonymous",
     "attribution_note": "Written in the name of the twelve apostles by an unknown bishop, probably in northern "
-                        "Syria, and known whole only in Syriac; the Greek is lost.",
+                        "Syria, and known whole only in Syriac; the Greek is lost but for a fragment.",
     "basis": f"Quasten, Patrología I (BAC), pp. 453-455; {PLAN}, Labels for works that stay "
              "(the Didache)"}
 

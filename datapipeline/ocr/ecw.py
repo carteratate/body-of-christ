@@ -24,8 +24,6 @@ _BRACKET = re.compile(r"\[([^\[\]]*)\]")
 _REFERENCE = re.compile(r"\d|^ref\. ?\?$|^Agraphon$")
 
 
-
-
 def _drops(text: str) -> list[tuple[int, int]]:
     """What the print's text does not have, as (start, end) in `text`."""
     out = [m.span() for p in (_PAGE, _LAGARDE) for m in p.finditer(text)]
@@ -44,14 +42,21 @@ def _drops(text: str) -> list[tuple[int, int]]:
     return out
 
 
-def read_ecw(path: Path, first_page: int) -> list[tuple[str, list[str], list[tuple[int, int]]]]:
-    """Each paragraph's text, the printed pages it runs over, and its runs in italics."""
+def read_ecw(path: Path, first_page: int, unmarked: dict[str, str] | None = None,
+             ) -> list[tuple[str, list[str], list[tuple[int, int]]]]:
+    """Each paragraph's text, the printed pages it runs over, and its runs in italics.
+
+    `unmarked` gives the pages the typed page has no number for, or a wrong one, by the words
+    they open with; each must be found once."""
     from bs4 import BeautifulSoup
 
     from ocr.typed import _in_italics, _normalized
 
     soup = BeautifulSoup(path.read_bytes().decode("utf-8"), "lxml")
     blocks = [p for p in soup.find_all("p") if "MsoNormal" in " ".join(p.get("class") or [])]
+    opens = {re.compile(r"\s+".join(map(re.escape, words.split())) + r"(?!\w)"): int(n)
+             for words, n in (unmarked or {}).items()}
+    found = dict.fromkeys(opens, 0)
     page, out, started = first_page, [], False
     for el in blocks:
         chars, flags = "", []
@@ -67,6 +72,12 @@ def read_ecw(path: Path, first_page: int) -> list[tuple[str, list[str], list[tup
         for start, end in _drops(flat):
             gone[start:end] = [True] * (end - start)
         turns = {m.end(): int(m[1]) for m in _PAGE.finditer(flat)}
+        for words, number in opens.items():
+            at = [m.start() for m in words.finditer(flat)]
+            found[words] += len(at)
+            # Its own number, where it gives a wrong one just before them, goes.
+            turns = {i: n for i, n in turns.items() if not any(0 <= a - i <= 1 for a in at)}
+            turns.update(dict.fromkeys(at, number))
         pages: list[str] = []
         for i, ch in enumerate(flat):
             page = turns.get(i, page)
@@ -78,6 +89,8 @@ def read_ecw(path: Path, first_page: int) -> list[tuple[str, list[str], list[tup
         if text:
             out.append((text, pages, italics))
         page = max([page, *turns.values()])
+    if lost := [words.pattern for words, times in found.items() if times != 1]:
+        raise ValueError(f"{path}: a page's opening words not found once: {lost}")
     return out
 
 

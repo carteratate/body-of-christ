@@ -1328,5 +1328,167 @@
   "find": "that is, with fire the Lord",
   "replace": "that is, With fire the Lord",
   "why": "the capital the print has (p. 197)"
+ },
+ {
+  "passage": "0035",
+  "find": "and wilt deliver them",
+  "replace": "and will deliver them",
+  "why": "the print's word (p. 70)"
+ },
+ {
+  "passage": "0008",
+  "find": "astray in her path;",
+  "replace": "astray in her paths;",
+  "why": "the print's word (p. 18)"
+ },
+ {
+  "passage": "0033",
+  "find": "in peace, And that which",
+  "replace": "in peace. And that which",
+  "why": "the print has a full stop (p. 62)"
+ },
+ {
+  "passage": "0153",
+  "find": "(-years), [vi. 19]",
+  "replace": "(-years). [vi. 19]",
+  "why": "the print has a full stop (p. 238)"
+ },
+ {
+  "passage": "0156",
+  "find": "If thou sleep. he keepeth",
+  "replace": "If thou sleep, he keepeth",
+  "why": "the print has a comma (p. 242)"
+ },
+ {
+  "passage": "0016",
+  "find": "(some- what)",
+  "replace": "(somewhat)",
+  "why": "broken at the print's line end"
+ },
+ {
+  "passage": "0157",
+  "find": "( just)",
+  "replace": "(just)",
+  "why": "spacing"
+ },
+ {
+  "passage": "0043",
+  "find": "(and know the Decade,)",
+  "replace": "and know the Decade,",
+  "why": "Connolly's restoration, in angle brackets in the print; restorations stand unmarked, and round brackets mark words supplied for the sense"
+ },
+ {
+  "passage": "0149",
+  "find": "from (the burden of the bonds and from the Second) Legislation",
+  "replace": "from the burden of the bonds and from the Second Legislation",
+  "why": "Connolly's restoration, in angle brackets in the print; restorations stand unmarked"
+ },
+ {
+  "passage": "0153",
+  "find": "command (their universal and perpetual motion proceeds.)",
+  "replace": "command their universal and perpetual motion proceeds.",
+  "why": "Connolly's restoration, in angle brackets in the print; restorations stand unmarked"
+ },
+ {
+  "passage": "0149",
+  "find": "do not mediate therein",
+  "replace": "do not meditate therein",
+  "why": "the print's misprint: 'converse and meditate' in the Law (p. 228)"
+ },
+ {
+  "passage": "0045",
+  "find": "do nothing, And because",
+  "replace": "do nothing. And because",
+  "why": "the print's misprint, a comma before a new sentence (p. 90)"
+ },
+ {
+  "passage": "0025",
+  "find": "on any pretext: (for one shall not die for another). But do you",
+  "replace": "on any pretext: for one shall not die for another. But do you",
+  "why": "Connolly's restoration, in angle brackets in the print; restorations stand unmarked, and round brackets mark words supplied for the sense"
+ },
+ {
+  "passage": "0025",
+  "find": "thought of men, (but according to the will and command of the Lord our God). For it beh",
+  "replace": "thought of men, but according to the will and command of the Lord our God. For it beh",
+  "why": "Connolly's restoration, in angle brackets in the print; restorations stand unmarked, and round brackets mark words supplied for the sense"
+ },
+ {
+  "passage": "0038",
+  "find": "destroyed him from (his) good land .",
+  "replace": "destroyed him from his good land .",
+  "why": "Connolly's restoration, in angle brackets in the print; restorations stand unmarked, and round brackets mark words supplied for the sense"
+ },
+ {
+  "passage": "0072",
+  "find": "should come , (whether of the same district) or of anoth",
+  "replace": "should come , whether of the same district or of anoth",
+  "why": "Connolly's restoration, in angle brackets in the print; restorations stand unmarked, and round brackets mark words supplied for the sense"
+ },
+ {
+  "passage": "0142",
+  "find": "and send them (to Antioch) in company ",
+  "replace": "and send them to Antioch in company ",
+  "why": "Connolly's restoration, in angle brackets in the print; restorations stand unmarked, and round brackets mark words supplied for the sense"
+ },
+ {
+  "passage": "0145",
+  "find": "affirmed and set down (these things) together wi",
+  "replace": "affirmed and set down these things together wi",
+  "why": "Connolly's restoration, in angle brackets in the print; restorations stand unmarked, and round brackets mark words supplied for the sense"
+ },
+ {
+  "passage": "0145",
+  "find": "word of doctrine (and) exhortation",
+  "replace": "word of doctrine and exhortation",
+  "why": "Connolly's restoration, in angle brackets in the print; restorations stand unmarked, and round brackets mark words supplied for the sense"
+ },
+ {
+  "passage": "0147",
+  "find": "speaking) concerning (the axe, but concerning) the iron of",
+  "replace": "speaking) concerning the axe, but concerning the iron of",
+  "why": "Connolly's restoration, in angle brackets in the print; restorations stand unmarked, and round brackets mark words supplied for the sense"
+ },
+ {
+  "passage": "0149",
+  "find": "that keep it ; (but) concerning ",
+  "replace": "that keep it ; but concerning ",
+  "why": "Connolly's restoration, in angle brackets in the print; restorations stand unmarked, and round brackets mark words supplied for the sense"
+ },
+ {
+  "passage": "0150",
+  "find": "the bonds of the (Second) Legislation",
+  "replace": "the bonds of the Second Legislation",
+  "why": "Connolly's restoration, in angle brackets in the print; restorations stand unmarked, and round brackets mark words supplied for the sense"
+ },
+ {
+  "passage": "0150",
+  "find": "to be under the (Second) Legislation",
+  "replace": "to be under the Second Legislation",
+  "why": "Connolly's restoration, in angle brackets in the print; restorations stand unmarked, and round brackets mark words supplied for the sense"
+ },
+ {
+  "passage": "0154",
+  "find": "and sprinklings (with the ashes) of a heifer",
+  "replace": "and sprinklings with the ashes of a heifer",
+  "why": "Connolly's restoration, in angle brackets in the print; restorations stand unmarked, and round brackets mark words supplied for the sense"
+ },
+ {
+  "passage": "0159",
+  "find": "as thou sayest, (if) in the days",
+  "replace": "as thou sayest, if in the days",
+  "why": "Connolly's restoration, in angle brackets in the print; restorations stand unmarked, and round brackets mark words supplied for the sense"
+ },
+ {
+  "passage": "0162",
+  "find": "sins . And when (your wives) suffer thos",
+  "replace": "sins . And when your wives suffer thos",
+  "why": "Connolly's restoration, in angle brackets in the print; restorations stand unmarked, and round brackets mark words supplied for the sense"
+ },
+ {
+  "passage": "0162",
+  "find": "Twelve Prophets, (in) Malachi who",
+  "replace": "Twelve Prophets, in Malachi who",
+  "why": "Connolly's restoration, in angle brackets in the print; restorations stand unmarked, and round brackets mark words supplied for the sense"
  }
 ]

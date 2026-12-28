@@ -25,6 +25,10 @@ def test_the_reader_drops_page_numbers_references_and_stray_question_marks(tmp_p
     assert "(p. 7)" not in text and "[[" not in text
     assert pages == ["2", "4"]
     assert text[slice(*italics[0])].startswith("Hast thou sin")
+    # A page with no number, or a wrong one, is placed by its opening words, or the read stops.
+    assert read_ecw(page, 2, {"ned? be": "3"})[1][1] == ["2", "3"]
+    with pytest.raises(ValueError, match="not found once"):
+        read_ecw(page, 2, {"no such words": "3"})
 
 
 def test_scripture_is_quoted_by_whole_words():
