@@ -16,5 +16,11 @@
   "find": "everlasting fire Not",
   "replace": "everlasting fire. Not",
   "why": "the print lacks the full stop (p. 59)"
+ },
+ {
+  "passage": "0026",
+  "find": "noble rank —I blush",
+  "replace": "noble rank—I blush",
+  "why": "a space left where two pages join (pp. 56–57); the print has none"
  }
 ]

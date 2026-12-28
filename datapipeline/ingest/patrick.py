@@ -48,8 +48,9 @@ WRITINGS = (
             "Letter to the Soldiers of Coroticus", "letter", 21, 25),
 )
 _NUMBER = re.compile(r"^(\d+)\. (?=[A-Z])")
-# What the collation could leave behind: a note's number, a stray mark, a space before a stop.
-_SLIP = re.compile(r"[a-z,;:.?!]\d|\d[a-z]|\w [,;:?!.]|[a-z][,;:][a-z]|[{}*/\\^•_|<>]")
+# What the collation could leave behind: a note's number, a stray mark, a space beside a stop or a dash
+# (after its number a section has no figure in it).
+_SLIP = re.compile(r"\d| —|— |  |\.\.|\w [,;:?!.]|[a-z][,;:][a-z]|[{}*/\\^•_|<>]")
 
 
 @dataclass
@@ -77,9 +78,9 @@ def sections(data: dict) -> dict[str, list[Section]]:
                                    if int(p) < page)
             here = out[text] = []
             continue
-        if slip := _SLIP.search(text):
+        if slip := _SLIP.search(_NUMBER.sub("", text)):
             raise ValueError(f"{WORK}: a slip on p. {page}: "
-                             f"{text[max(0, slip.start() - 20):slip.end() + 10]!r}")
+                             f"{_NUMBER.sub('', text)[max(0, slip.start() - 20):slip.end() + 10]!r}")
         if number := _NUMBER.match(text):
             if int(number[1]) != len(here) + 1:
                 raise ValueError(f"{WORK}: section {number[1]} where {len(here) + 1} is due")
