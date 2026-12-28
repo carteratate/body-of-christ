@@ -416,6 +416,10 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     **_fact_as_is("card", "authorship",
         "Some manuscripts give these lectures to Cyril's successor, John of Jerusalem; the "
         "Catechism cites them as Cyril's."),
+    # 5.6a: De Sacramentis (Thompson, 1919).
+    **_fact_as_is("card", "authorship",
+        "Long thought another writer's, as this translation's title has it; scholars now "
+        "generally hold it genuine, written down as it was preached."),
     # 5.6a: Boethius's De fide catholica. The header names Boethius.
     "Its attribution to Boethius is disputed: the best manuscripts give it no title or "
     "author, though they hold it among his theological works.": (caution(

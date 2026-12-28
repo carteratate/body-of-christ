@@ -422,6 +422,9 @@ FATHERS_DATES = {
     # 5.6a: Palladius's Lausiac History (Clarke, 1918), written in 419-420.
     _CF + "lausiachistoryof00palluoft-the-lausiac-history": (
         420, "419 to 420", "II (Spanish), Palladius, p. 194"),
+    # 5.6a: Ambrose's On the Sacraments (Thompson, 1919), of the time of On the Mysteries.
+    _CF + "stambroseonmyste00ambr-on-the-sacraments": (
+        390, "c. 390", "III (Spanish), Ambrose, pp. 199-200"),
     # 5.6a: Possidius's Life of St. Augustine (Weiskotten, 1919).
     _CF + "sanctiaugustiniv00poss-life-of-augustine": (
         431, "431 to 439", "III (Spanish), Augustine, p. 409"),
@@ -530,6 +533,7 @@ FATHERS_GENRES = {
     _CF + "ongovernmentofgo00salv-on-the-government-of-god": "treatise",
     _CF + "lausiachistoryof00palluoft-the-lausiac-history": "other",   # 5.6a
     _CF + "sanctiaugustiniv00poss-life-of-augustine": "other",
+    _CF + "stambroseonmyste00ambr-on-the-sacraments": "sermon",
     _CF + "moralsonbookofj01greg-morals-on-the-book-of-job": "commentary",   # 5.6a
     _CF + "commentaryluke01cyriuoft-commentary-on-luke": "commentary",   # 5.6a
     _CF + "lettersofsambros45ambr-letters": "letter",   # 5.6a

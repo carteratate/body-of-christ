@@ -12911,5 +12911,16 @@
   "hashed_on": "2026-12-27",
   "role": "vendored-unregistered",
   "note": "Roger Pearse's transcription of Weiskotten's Possidius, Life of St. Augustine (1919), public domain: the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/stambroseonmyste00ambr/stambroseonmyste00ambr_djvu.xml",
+  "sha256": "1c1bf06842ad75a1b3924a2e5f02abb6d32c05360636d0a43fadc6f3dce9ae85",
+  "bytes": 3680260,
+  "url": "https://archive.org/download/stambroseonmyste00ambr/stambroseonmyste00ambr_djvu.xml",
+  "acquired": "2026-12-27",
+  "hashed_on": "2026-12-27",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Thompson and Srawley's On the Mysteries and On the Sacraments, 1919): the OCR the text is read from (1.2f)"
  }
 ]

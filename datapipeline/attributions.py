@@ -773,5 +773,12 @@ DOCUMENTS[f"{_BOETHIUS}/catholic-faith"] = {
                         "works.",
     "basis": f"{QUASTEN_BOETHIUS}; Stewart and Rand (1918), note to its title"}
 
+# De Sacramentis (Thompson, 1919), credited as the Catechism credits it (the sweep, section 5).
+DOCUMENTS["church-fathers/stambroseonmyste00ambr-on-the-sacraments"] = {
+    "certainty": "disputed",
+    "attribution_note": "Long thought another writer's, as this translation's title has it; scholars now "
+                        "generally hold it genuine, written down as it was preached.",
+    "basis": "Quasten, Patrología III (BAC 1981), p. 200; the edition's title page"}
+
 # Fields the registry's `attribution` object takes from DOCUMENTS; the rest are facts.
 ATTRIBUTION_KEYS = ("credited_as", "certainty", "clavis", "basis")
