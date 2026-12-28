@@ -29,12 +29,23 @@ _OPENAI_PRICING: dict[str, tuple[float, float]] = {
     # under-reported every explanation ~5.3x. Kept for the EXPLAIN_OPENAI_MODEL
     # rollback path.
     "gpt-5.4-mini": (0.75, 4.50),
-    # Production HyDE / genre pick / listwise reranker. Reasoning tokens bill as
-    # output (the reranker runs at "medium", so roughly 60% of its output is reasoning).
+    # Production HyDE / genre pick, and the listwise reranker before gpt-6-luna.
+    # Reasoning tokens bill as output.
     "gpt-5.6-luna": (0.20, 1.20),
-    # Explanations, and the gpt-6 evaluation arms. Short-context rates; >272K input
+    # Listwise reranker, explanations, and the gpt-6 evaluation arms. Short-context rates; >272K input
     # tokens bills 2x input / 1.5x output, which no pipeline call approaches.
     "gpt-6-luna": (0.10, 0.50),
+    # The second ranking call (`steps/arrange.py`). Read from OpenAI's page 2026-12-24.
+    "gpt-6.1-terra": (1.00, 5.00),
+}
+# (cached, cache-write) input $/MTok, for the calls that report them (the listwise and
+# arranging calls). OpenAI stores a long prompt by itself from GPT-5.6 on and bills the
+# stored tokens at 1.25x, so leaving them at the plain rate under-reports a ranking call
+# by up to a fifth. Read 2026-12-24 (theoeval/model_comparison/catalog.yaml).
+_OPENAI_CACHE_PRICING: dict[str, tuple[float, float]] = {
+    "gpt-5.6-luna": (0.02, 0.25),
+    "gpt-6-luna": (0.01, 0.125),
+    "gpt-6.1-terra": (0.05, 1.25),
 }
 # rerank-v4.0-pro: $2.50 per 1K search units. A search unit is one query plus up
 # to 100 documents; any document over 500 tokens (including the query) is split
@@ -62,7 +73,11 @@ class CostTracker:
         self._breakdown: dict[str, float] = {}
         self._cost_eligible = True
 
-    def record(self, step: str, model: str, input_tokens: int, output_tokens: int) -> None:
+    def record(
+        self, step: str, model: str, input_tokens: int, output_tokens: int,
+        cached_tokens: int = 0, cache_write_tokens: int = 0,
+    ) -> None:
+        """`input_tokens` includes the cached and cache-write tokens, as OpenAI reports it."""
         pricing = {**_ANTHROPIC_PRICING, **_OPENAI_PRICING}
         if model not in pricing:
             # Silently pricing an unknown model at $0 makes a typo'd model id look
@@ -73,7 +88,10 @@ class CostTracker:
             )
             self._cost_eligible = False
         in_price, out_price = pricing.get(model, (0.0, 0.0))
-        cost = (input_tokens * in_price + output_tokens * out_price) / 1_000_000
+        cached_price, write_price = _OPENAI_CACHE_PRICING.get(model, (in_price, in_price))
+        plain = input_tokens - cached_tokens - cache_write_tokens
+        cost = (plain * in_price + cached_tokens * cached_price
+                + cache_write_tokens * write_price + output_tokens * out_price) / 1_000_000
         self._breakdown[step] = self._breakdown.get(step, 0.0) + cost
 
     def record_cohere(self, step: str, search_units: int = 1) -> None:

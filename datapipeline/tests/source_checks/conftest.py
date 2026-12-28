@@ -19,6 +19,13 @@ needs_sources = pytest.mark.skipif(not HAVE_SOURCES,
                                    reason="needs the gitignored datapipeline/sources/")
 
 
+def known_defect_params(keys, known: dict) -> list:
+    """A strict xfail per known defect, so one that now passes fails the suite until its
+    entry is deleted."""
+    return [pytest.param(k, marks=pytest.mark.xfail(
+        strict=True, reason=f"fixed by {known[k]['fixed_by']}")) for k in keys]
+
+
 def _once_per_run(tmp_path_factory, name: str, compute):
     """compute() in a serial run; under xdist, computed by one worker and shared."""
     if not os.environ.get("PYTEST_XDIST_WORKER"):

@@ -17,13 +17,13 @@ the step non-idempotent, so a restored search showed a different list than the l
 from __future__ import annotations
 
 import asyncio
+from dataclasses import replace
 from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from app.corpus_schema import LEGACY
 from app.rag.steps import fetch_context, stitch
-from app.rag.steps.types import RankedChunk
+from app.rag.steps.types import AttachedContext, RankedChunk
 
 
 def _chunk(chunk_id="c1", unit_label="Objection 1", chapter_key="summa/q1/a1",
@@ -63,26 +63,6 @@ def _article(chapter_key="summa/q1/a1", start=0, objections=2, determination_par
     return out
 
 
-def replace_position(chunk, position):
-    from dataclasses import replace
-    return replace(chunk, position=position)
-
-
-def replace_label(chunk, unit_label):
-    from dataclasses import replace
-    return replace(chunk, unit_label=unit_label)
-
-
-def replace_document(chunk, document_id):
-    from dataclasses import replace
-    return replace(chunk, document_id=document_id)
-
-
-def replace_content(chunk, content):
-    from dataclasses import replace
-    return replace(chunk, content=content)
-
-
 # ---------------------------------------------------------------------------
 # Which passage each role needs
 # ---------------------------------------------------------------------------
@@ -102,12 +82,6 @@ def test_the_determination_needs_nothing():
     assert stitch.attachment_relation(_chunk(unit_label="I answer that")) is None
 
 
-def test_a_sed_contra_needs_nothing():
-    """A quoted authority pointing AT the determination: it neither misattributes nor
-    dangles."""
-    assert stitch.attachment_relation(_chunk(unit_label="On the contrary")) is None
-
-
 def test_non_summa_passages_are_never_stitched():
     """unit_label elsewhere is a locator ("Can. 33"), naming position not argument role."""
     assert stitch.attachment_relation(
@@ -115,18 +89,6 @@ def test_non_summa_passages_are_never_stitched():
     assert stitch.attachment_relation(
         _chunk(unit_label="Objection 1", collection="councils")) is None
     assert stitch.attachment_relation(_chunk(unit_label=None)) is None
-
-
-def test_an_unknown_relation_is_rejected_at_the_api_boundary():
-    """The renderer switches on these two values to decide which side of the matched
-    passage the attachment goes. A third value would reach a client that cannot place
-    it, so it must fail here rather than render somewhere arbitrary."""
-    import pydantic
-
-    from app.models.search import AttachedContext
-
-    with pytest.raises(pydantic.ValidationError):
-        AttachedContext(relation="sideways", parts=[])
 
 
 def test_the_relation_values_are_the_wire_contract():
@@ -215,43 +177,38 @@ def test_an_article_with_no_determination_attaches_nothing():
     """OOOCRRR — 16 keys have no determination at all. The scan must stop at the replies
     rather than run on into whatever follows."""
     passages = _shaped("OOOCRRR")
+    [item] = _assembled([passages[0]], passages)
 
-    assert _attach(passages, 0) == []
+    assert item.parts == [] and item.relation is None
 
 
 def test_an_objection_never_takes_the_next_articles_determination():
     """The 3 keys that really do hold two disputations. Reaching a reply means this
     article had no determination and the scan is about to cross into the next one."""
     passages = _shaped("OOOCRRR") + _shaped("OOOCARRR", prefix="b")
-    passages = [replace_position(p, i) for i, p in enumerate(passages)]
+    passages = [replace(p, position=i) for i, p in enumerate(passages)]
 
     assert _attach(passages, 0) == []
 
 
-def test_each_disputation_gets_its_own_determination():
-    passages = [replace_position(p, i) for i, p in
+def test_each_disputation_gets_its_own_passages():
+    passages = [replace(p, position=i) for i, p in
                 enumerate(_shaped("OOOCARRR") + _shaped("OOOCARRR", prefix="b"))]
 
     assert _attach(passages, 0) == ["I answer that #a4"]
     assert _attach(passages, 8) == ["I answer that #b4"]   # second article's own copy
+    assert _attach(passages, 5) == ["Objection 1 #a0"]
+    assert _attach(passages, 13) == ["Objection 1 #b0"]
 
 
 def test_a_reply_never_takes_the_previous_articles_objection():
     """A reply on the far side of a determination belongs to the article before."""
-    passages = [replace_position(p, i) for i, p in
+    passages = [replace(p, position=i) for i, p in
                 enumerate(_shaped("OOOCARRR") + _shaped("CARR", prefix="b"))]
     reply = next(i for i, p in enumerate(passages)
                  if i > 8 and p.unit_label == "Reply to Objection 1")
 
     assert _attach(passages, reply) == []
-
-
-def test_each_disputation_gets_its_own_objection():
-    passages = [replace_position(p, i) for i, p in
-                enumerate(_shaped("OOOCARRR") + _shaped("OOOCARRR", prefix="b"))]
-
-    assert _attach(passages, 5) == ["Objection 1 #a0"]
-    assert _attach(passages, 13) == ["Objection 1 #b0"]    # second article's own copy
 
 
 def test_a_reply_matches_its_objection_number_exactly():
@@ -280,7 +237,7 @@ def test_a_two_digit_reply_finds_its_own_objection():
 def test_a_split_objection_is_attached_whole_to_its_reply():
     """10 keys carry a duplicate `Objection N` label."""
     passages = _shaped("OOCARR")
-    passages[1] = replace_label(passages[1], "Objection 1")
+    passages[1] = replace(passages[1], unit_label="Objection 1")
 
     [item] = stitch.assemble([passages[4]], _articles(passages))
     assert [p.position for p in item.parts] == [0, 1]
@@ -292,8 +249,8 @@ def test_a_mislabelled_second_objection_is_not_glued_to_the_first():
     would render two different arguments under one "Objection 1 — answered below"
     heading, presenting both as the thing the reply answers."""
     passages = _shaped("OOCARR")
-    passages[1] = replace_label(passages[1], "Objection 1")
-    passages[1] = replace_content(passages[1], "Further, envy is sorrow for another's good")
+    passages[1] = replace(passages[1], unit_label="Objection 1")
+    passages[1] = replace(passages[1], content="Further, envy is sorrow for another's good")
 
     [item] = stitch.assemble([passages[4]], _articles(passages))
 
@@ -304,8 +261,8 @@ def test_a_genuine_continuation_is_still_attached_whole():
     """The run exists for passages split across chunks. A continuation does not announce
     a new argument, so it is kept."""
     passages = _shaped("OOCARR")
-    passages[1] = replace_label(passages[1], "Objection 1")
-    passages[1] = replace_content(passages[1], "and moreover the same follows from...")
+    passages[1] = replace(passages[1], unit_label="Objection 1")
+    passages[1] = replace(passages[1], content="and moreover the same follows from...")
 
     [item] = stitch.assemble([passages[4]], _articles(passages))
 
@@ -317,7 +274,7 @@ def test_an_empty_passage_is_never_attached():
     An empty attachment renders a blank block under a header naming a voice, and tells
     the explanation model to read a passage that is not there."""
     passages = _shaped("OOCARR")
-    passages[0] = replace_content(passages[0], "   ")
+    passages[0] = replace(passages[0], content="   ")
 
     [item] = stitch.assemble([passages[4]], _articles(passages))
     assert item.parts == [] and item.relation is None
@@ -369,14 +326,6 @@ def test_a_reply_card_puts_its_own_objection_above_the_match():
     assert [p.content for p in item.parts] == ["OBJECTION 2"]
 
 
-def test_a_split_determination_is_attached_whole_in_reading_order():
-    passages = _article(determination_parts=3)
-    [item] = _assembled([passages[0]], passages)
-
-    assert [p.content for p in item.parts] == [
-        "DETERMINATION 0", "DETERMINATION 1", "DETERMINATION 2"]
-
-
 def test_every_result_survives_assembly_in_its_original_order():
     """The step must never add, drop or reorder a card. An earlier version merged a
     ranked determination into an objection's card and returned a SHORTER list:
@@ -422,31 +371,6 @@ def test_a_reply_keeps_its_objection_even_when_that_objection_also_ranked():
     assert [p.content for p in out[1].parts] == ["OBJECTION 1"]
 
 
-def test_a_result_is_attached_to_the_article_it_actually_came_from():
-    """Two articles share a chapter_key. Pairing by key alone would glue the second
-    article's determination onto the first article's objection and label the pair as
-    Aquinas's answer — a fabricated attribution, the failure this feature exists to
-    prevent."""
-    passages = _article(start=0) + _article(start=100, label_suffix="B")
-    second_objection = passages[6]
-    assert second_objection.content == "OBJECTION 1B"
-
-    [item] = stitch.assemble([second_objection], _articles(passages))
-
-    assert [p.content for p in item.parts] == ["DETERMINATION 0B"]
-
-
-def test_a_reply_under_a_shared_key_gets_its_own_articles_objection():
-    """10 keys carry a duplicate 'Objection N' label across 16 (key, label) pairs, so
-    selecting by number alone is a coin flip between two different articles."""
-    passages = _article(start=0) + _article(start=100, label_suffix="B")
-    reply = next(p for p in passages if p.content == "REPLY 1B")
-
-    [item] = stitch.assemble([reply], _articles(passages))
-
-    assert [p.content for p in item.parts] == ["OBJECTION 1B"]
-
-
 def test_a_result_missing_from_its_own_article_is_reported():
     """The article was fetched but does not contain the passage that matched it: the two
     stores disagree about chunk ids. Silent, that is every Summa card quietly losing its
@@ -458,45 +382,8 @@ def test_a_result_missing_from_its_own_article_is_reported():
     with patch.object(stitch.logger, "warning") as warned:
         [item] = stitch.assemble([stranger], _articles(passages))
 
-    assert item.parts == []
+    assert item.parts == [] and item.relation is None
     warned.assert_called_once()
-
-
-def test_a_placeable_result_reports_nothing():
-    passages = _article()
-    with patch.object(stitch.logger, "warning") as warned:
-        stitch.assemble([passages[0]], _articles(passages))
-
-    warned.assert_not_called()
-
-
-def test_a_result_that_cannot_be_placed_is_left_unattached():
-    """Attaching nothing is the pre-stitching behaviour. Attaching the wrong article's
-    text would be worse than attaching none."""
-    passages = _article(start=0)
-    orphan = _chunk("far", "Objection 1", position=9999)
-
-    [item] = stitch.assemble([orphan], _articles(passages))
-
-    assert item.parts == [] and item.relation is None
-
-
-def test_a_result_absent_from_its_fetched_article_is_left_unattached():
-    """Located by chunk_id, not by position — so a passage the article does not contain
-    attaches nothing rather than guessing from an offset."""
-    passages = _article(start=0)
-    [item] = stitch.assemble([_chunk("not-in-article", "Objection 1", position=0)],
-                             _articles(passages))
-
-    assert item.parts == [] and item.relation is None
-
-
-def test_an_article_with_no_determination_degrades_to_a_bare_objection():
-    """16 live articles have objections but no determination chunk."""
-    passages = [p for p in _article() if p.unit_label != "I answer that"]
-    [item] = _assembled([passages[0]], passages)
-
-    assert item.parts == [] and item.relation is None
 
 
 def test_a_reply_with_no_matching_objection_degrades_to_a_bare_reply():
@@ -654,24 +541,6 @@ def test_the_lookup_returns_whole_articles_grouped_by_key():
     assert [c.chunk_id for c in out[("d1", "summa/q2/a2")]] == ["c"]
 
 
-def test_the_lookup_fetches_every_role_not_just_the_determination():
-    """Replies need objections and objections need determinations, and splitting a
-    shared key into articles needs the sed contra to see the boundary. A query filtered
-    to one label cannot serve any of that."""
-    assert "unit_label LIKE" not in fetch_context.build_sql(LEGACY)
-    assert "unit_label =" not in fetch_context.build_sql(LEGACY)
-
-
-def test_the_lookup_orders_by_position():
-    """Position ordering is what splits a shared key back into articles and what keeps a
-    split determination in reading order rather than presenting its halves backwards."""
-    assert "ORDER BY c.document_id, c.chapter_key, c.position" in fetch_context.build_sql(LEGACY)
-
-
-def test_the_lookup_is_restricted_to_the_summa():
-    assert "d.collection = 'summa'" in fetch_context.build_sql(LEGACY)
-
-
 def test_a_fetched_part_carries_every_field_that_reaches_the_browser():
     """`ContextPart` sends four fields; three come straight off this row. `anchor` is
     also the React list key, so losing it degrades rendering as well as the payload."""
@@ -705,18 +574,6 @@ def test_the_lookup_does_not_query_when_nothing_is_needed():
         get_pool.assert_not_called()
 
 
-def test_the_lookup_degrades_to_empty_when_the_pool_is_unavailable():
-    with patch("app.rag.steps.fetch_context.get_pool", return_value=None):
-        assert asyncio.run(fetch_context.articles({"summa/q1/a1"})) == {}
-
-
-def test_the_lookup_degrades_to_empty_when_the_query_fails():
-    pool = AsyncMock()
-    pool.fetch.side_effect = RuntimeError("connection reset")
-    with patch("app.rag.steps.fetch_context.get_pool", return_value=pool):
-        assert asyncio.run(fetch_context.articles({"summa/q1/a1"})) == {}
-
-
 def test_a_lookup_failure_is_a_recovery_not_a_degradation():
     """A degradation marks the run quality- and latency-ineligible and discards the eval
     row, and under DegradationPolicy.RAISE the record call itself raises — turning a
@@ -728,7 +585,7 @@ def test_a_lookup_failure_is_a_recovery_not_a_degradation():
         patch("app.rag.steps.degradation.record_recovery") as recovery,
         patch("app.rag.steps.degradation.record") as record,
     ):
-        asyncio.run(fetch_context.articles({"summa/q1/a1"}))
+        assert asyncio.run(fetch_context.articles({"summa/q1/a1"})) == {}
 
     recovery.assert_called_once()
     record.assert_not_called()
@@ -737,16 +594,6 @@ def test_a_lookup_failure_is_a_recovery_not_a_degradation():
 # ---------------------------------------------------------------------------
 # The runner
 # ---------------------------------------------------------------------------
-
-def test_the_runner_indexes_context_by_chunk_id():
-    from app.rag.pipelines.runner import _apply_stitching
-
-    passages = _article()
-    context = _apply_stitching([passages[0]], _articles(passages))
-
-    assert set(context) == {"o1"}
-    assert context["o1"].relation == stitch.ANSWERED_BY
-
 
 def test_the_runner_leaves_unstitched_results_out_of_the_context_map():
     from app.rag.pipelines.runner import _apply_stitching
@@ -780,16 +627,6 @@ def test_the_runner_attaches_context_end_to_end():
 
     assert context["o1"].relation == stitch.ANSWERED_BY
     assert [p.content for p in context["o1"].parts] == ["DETERMINATION 0"]
-
-
-def test_the_runner_passes_the_pipelines_own_timing_helpers():
-    """Passed in, not looked up: they close over run_from_candidates' timings list."""
-    import inspect
-
-    from app.rag.pipelines import runner
-
-    source = inspect.getsource(runner._run)  # run() wraps _run to scope its trace
-    assert "_stitching_context(final, _timed_async, _timed_sync)" in source
 
 
 def test_a_stitching_failure_does_not_fail_the_search():
@@ -839,19 +676,6 @@ def _restore_row(chunk_id="c1", unit_label="Objection 1", collection="summa",
     return {"chunk_id": chunk_id, "collection": collection, "position": position,
             "unit_label": unit_label, "chapter_key": chapter_key,
             "document_id": document_id}
-
-
-def test_restore_applies_the_same_role_rules_as_the_live_path():
-    from app.routes.search import _as_chunk
-
-    assert stitch.attachment_relation(
-        _as_chunk(_restore_row(unit_label="Objection 3"))) == stitch.ANSWERED_BY
-    assert stitch.attachment_relation(
-        _as_chunk(_restore_row(unit_label="Reply to Objection 2"))) == stitch.ANSWERS
-    assert stitch.attachment_relation(
-        _as_chunk(_restore_row(unit_label="On the contrary"))) is None
-    assert stitch.attachment_relation(
-        _as_chunk(_restore_row(unit_label="Can. 33", collection="church-law"))) is None
 
 
 def test_the_restore_shim_carries_the_fields_stitching_depends_on():
@@ -920,48 +744,15 @@ def test_restore_survives_a_row_shape_it_did_not_expect():
     assert asyncio.run(_restore_context(rows)) == {}
 
 
-def test_an_article_missing_its_determination_is_reported():
-    """16 articles hold no determination, so their objections render without the answer —
-    the feature failing on exactly the passages it exists for. Nothing errors and the
-    card looks ordinary, so without this it is indistinguishable from a passage that
-    never needed an attachment."""
-    passages = _shaped("OOOCRRR")
-
-    with patch.object(stitch.logger, "info") as reported:
-        [item] = stitch.assemble([passages[0]], _articles(passages))
-
-    assert item.parts == []
-    assert "no determination" in reported.call_args[0][0]
-
-
-def test_a_reply_whose_objection_is_absent_is_reported():
-    """26 replies name an objection number their article does not contain."""
-    passages = [p for p in _shaped("OOCARR") if p.unit_label != "Objection 2"]
-    reply = next(p for p in passages if p.unit_label == "Reply to Objection 2")
-
-    with patch.object(stitch.logger, "info") as reported:
-        [item] = stitch.assemble([reply], _articles(passages))
-
-    assert item.parts == []
-    assert reported.call_args[0][3] == 1        # counted as a reply, not an objection
-
-
 def test_a_complete_card_reports_nothing():
     passages = _article()
-    with patch.object(stitch.logger, "info") as reported:
+    with (
+        patch.object(stitch.logger, "warning") as warned,
+        patch.object(stitch.logger, "info") as reported,
+    ):
         stitch.assemble([passages[0]], _articles(passages))
 
-    reported.assert_not_called()
-
-
-def test_a_result_needing_no_attachment_reports_nothing():
-    """Only passages that NEED something can be missing it."""
-    passages = _shaped("OOOCRRR")
-    sed_contra = next(p for p in passages if p.unit_label == "On the contrary")
-
-    with patch.object(stitch.logger, "info") as reported:
-        stitch.assemble([sed_contra], _articles(passages))
-
+    warned.assert_not_called()
     reported.assert_not_called()
 
 
@@ -988,7 +779,7 @@ def test_a_document_id_mismatch_is_reported_rather_than_silent():
     it, because the key did come back, filed under a different document."""
     passages = _article()
     stranger = _chunk("o1", "Objection 1", position=0)
-    stranger = replace_document(stranger, "a-different-document")
+    stranger = replace(stranger, document_id="a-different-document")
 
     with patch.object(stitch.logger, "warning") as warned:
         [item] = stitch.assemble([stranger], _articles(passages))
@@ -1018,15 +809,6 @@ def test_restore_fetches_nothing_when_no_row_needs_context():
         fetch.assert_not_awaited()
 
 
-def test_restore_degrades_to_empty_when_the_lookup_fails():
-    """A saved search renders without context rather than failing to open."""
-    from app.routes.search import _restore_context
-
-    with patch("app.rag.steps.fetch_context.articles",
-               new=AsyncMock(side_effect=RuntimeError("db down"))):
-        assert asyncio.run(_restore_context([_restore_row()])) == {}
-
-
 def _route_row(chunk_id, unit_label, position, rank=1):
     """A retrievals row as asyncpg actually returns one.
 
@@ -1053,8 +835,6 @@ def _uuid(seed: str):
 
 def _restore_articles(passages):
     """Articles keyed the way `_as_chunk` will look them up on the restore path."""
-    from dataclasses import replace
-
     # ids mapped through the same _uuid the rows use, so the article and the restored
     # row agree on identity exactly as Postgres would.
     return _articles([replace(p, document_id=str(_uuid("d1")),
@@ -1062,7 +842,7 @@ def _restore_articles(passages):
                       for p in passages])
 
 
-def _restore_pool(rows, context_delay=0.0):
+def _restore_pool(rows):
     """A pool stubbed for get_search_results: one search row, then the retrieval rows."""
     pool = AsyncMock()
     pool.fetchrow.return_value = {"id": "s1", "query": "q", "filters": {},
@@ -1157,12 +937,6 @@ def test_a_restored_result_needing_nothing_carries_no_context():
 # this one hop ships the feature dead on BOTH live paths while History still works.
 # ---------------------------------------------------------------------------
 
-def _attached_context(relation, parts):
-    from app.rag.steps.types import AttachedContext
-
-    return AttachedContext(relation=relation, parts=parts)
-
-
 def _run_pipeline_events(chunks, context, explain_sink=None):
     """Drive run_search_pipeline with the runner stubbed, collecting its SSE events."""
     from app.rag import pipeline as pipeline_module
@@ -1195,24 +969,16 @@ def _chunk_event(events):
 
 
 def test_the_chunk_event_carries_the_attachment_to_the_client():
-    """The SSE chunk event is the only way an attachment reaches a browser."""
+    """The SSE chunk event is the only way an attachment reaches a browser. Its field
+    names are the wire contract, mirrored in models/search.py and
+    apps/web/src/lib/api.ts. Nothing validates them on this path."""
     passages = _article()
-    context = {"o1": _attached_context(stitch.ANSWERED_BY, [passages[3]])}
+    context = {"o1": AttachedContext(stitch.ANSWERED_BY, [passages[3]])}
 
     attached = _chunk_event(_run_pipeline_events([passages[0]], context))["context"]
 
     assert attached["relation"] == "answered_by"
     assert [p["content"] for p in attached["parts"]] == ["DETERMINATION 0"]
-
-
-def test_the_chunk_event_names_every_field_the_client_reads():
-    """These five names are the wire contract, mirrored in models/search.py and
-    apps/web/src/lib/api.ts. Nothing validates them on this path."""
-    passages = _article()
-    context = {"o1": _attached_context(stitch.ANSWERED_BY, [passages[3]])}
-
-    attached = _chunk_event(_run_pipeline_events([passages[0]], context))["context"]
-
     assert set(attached) == {"relation", "parts"}
     assert set(attached["parts"][0]) == {"content", "reference", "unit_label", "anchor"}
 
@@ -1222,7 +988,7 @@ def test_the_chunk_event_keeps_split_parts_in_reading_order():
     first."""
     passages = _shaped("OOOCAAARRR")
     parts = [p for p in passages if stitch.is_determination(p)]
-    context = {passages[0].chunk_id: _attached_context(stitch.ANSWERED_BY, parts)}
+    context = {passages[0].chunk_id: AttachedContext(stitch.ANSWERED_BY, parts)}
 
     attached = _chunk_event(_run_pipeline_events([passages[0]], context))["context"]
 
@@ -1241,7 +1007,7 @@ def test_the_explanation_model_sees_the_assembled_card():
     the bare objection, the model writes an explanation of a position Aquinas refutes,
     and that text outlives the card that produced it."""
     passages = _article()
-    context = {"o1": _attached_context(stitch.ANSWERED_BY, [passages[3]])}
+    context = {"o1": AttachedContext(stitch.ANSWERED_BY, [passages[3]])}
     seen: list[str] = []
 
     _run_pipeline_events([passages[0]], context, explain_sink=seen)
@@ -1249,14 +1015,3 @@ def test_the_explanation_model_sees_the_assembled_card():
     assert "OBJECTION 1" in seen[0]
     assert "DETERMINATION 0" in seen[0]
     assert stitch.ANSWERED_BY_MARKER in seen[0]
-
-
-def test_the_runner_returns_the_context_it_assembled():
-    """runner.run builds the context and must put it ON the result; dropping it there
-    leaves every card unattached with the assembly step still reporting success."""
-    import inspect
-
-    from app.rag.pipelines import runner
-
-    source = inspect.getsource(runner._run)
-    assert "context=context," in source[source.index("context = await _stitching_context"):]

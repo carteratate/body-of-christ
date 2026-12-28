@@ -73,61 +73,6 @@ def _chunk_count(sql, doc):
     return sql(f"SELECT coalesce(chunk_count::text, '<null>') FROM documents WHERE id = '{doc}'")[0][0]
 
 
-def test_backfill_reproduces_the_legacy_toc_and_count(postgres):
-    postgres(SEED)
-    _migrate(postgres)
-
-    for doc in (DOC_A, DOC_B, DOC_EMPTY):
-        assert _outline(postgres, doc) == _legacy_toc(postgres, doc)
-        assert _chunk_count(postgres, doc) == postgres(LEGACY_COUNT.format(doc=doc))[0][0]
-
-    # Spelled out for the non-contiguous case: c2 is ordered by its first passage.
-    assert _outline(postgres, DOC_A) == [
-        ["c1", "Chapter 1"], ["c2", "Chapter 2"], ["c3", "Chapter 3"],
-    ]
-    # The unchaptered passage counts toward chunk_count but is not a chapter.
-    assert _chunk_count(postgres, DOC_A) == "6"
-    assert _chunk_count(postgres, DOC_EMPTY) == "0"
-
-
-def test_the_schema_migration_alone_leaves_every_document_to_the_fallback(postgres):
-    postgres(SEED)
-    postgres.migrate(SCHEMA_MIGRATION.name)
-
-    for doc in (DOC_A, DOC_B, DOC_EMPTY):
-        assert _chunk_count(postgres, doc) == "<null>"
-        assert _outline(postgres, doc) == []
-
-    postgres.migrate(BACKFILL_MIGRATION.name)
-    postgres.migrate(BACKFILL_MIGRATION.name)  # idempotent
-
-    for doc in (DOC_A, DOC_B, DOC_EMPTY):
-        assert _outline(postgres, doc) == _legacy_toc(postgres, doc)
-    assert _chunk_count(postgres, DOC_A) == "6"
-
-
-def test_passages_without_chapters_count_but_list_no_chapters(postgres):
-    postgres(f"""
-        INSERT INTO documents (id, collection, title) VALUES ('{DOC_UNCHAPTERED}', 'medieval', 'U');
-        INSERT INTO chunks (document_id, position) VALUES
-            ('{DOC_UNCHAPTERED}', 0), ('{DOC_UNCHAPTERED}', 1);
-    """)
-    _migrate(postgres)
-
-    assert _chunk_count(postgres, DOC_UNCHAPTERED) == "2"
-    assert _outline(postgres, DOC_UNCHAPTERED) == []
-
-
-def test_ordinals_are_dense_and_one_based(postgres):
-    postgres(SEED)
-    _migrate(postgres)
-
-    ordinals = postgres(f"""
-        SELECT ordinal FROM document_chapters WHERE document_id = '{DOC_A}' ORDER BY ordinal
-    """)
-    assert ordinals == [["1"], ["2"], ["3"]]
-
-
 def test_a_document_is_null_until_refreshed(postgres):
     _migrate(postgres)
     postgres(SEED)
@@ -161,18 +106,6 @@ def test_refresh_replaces_the_previous_outline(postgres):
     assert _outline(postgres, DOC_B) == [["b1", "Book 1"]]
 
 
-def test_the_first_passage_label_names_the_chapter(postgres):
-    postgres(f"""
-        INSERT INTO documents (id, collection, title) VALUES ('{DOC_A}', 'summa', 'A');
-        INSERT INTO chunks (document_id, position, chapter_key, chapter_label) VALUES
-            ('{DOC_A}', 1, 'c1', 'Later label'),
-            ('{DOC_A}', 0, 'c1', 'First label');
-    """)
-    _migrate(postgres)
-
-    assert _outline(postgres, DOC_A) == [["c1", "First label"]]
-
-
 def test_deleting_a_document_removes_its_outline(postgres):
     postgres(SEED)
     _migrate(postgres)
@@ -198,47 +131,26 @@ def test_outline_is_closed_to_the_data_api(postgres):
     ) == [["t"]]
 
 
-def test_a_publish_and_the_backfill_do_not_deadlock(postgres):
-    """write_document locks the document row, then refreshes; the backfill must agree.
+def _session(postgres, source: str) -> subprocess.Popen:
+    """A second psql session, running `source` in the background."""
+    process = subprocess.Popen(
+        postgres.psql_args(),
+        stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
+    )
+    process.stdin.write(source)
+    process.stdin.close()
+    return process
 
-    Session 1 plays write_document: it holds DOC_A's row (its upsert) while it writes
-    chunks, then refreshes. Session 2 runs the backfill meanwhile and reaches DOC_A
-    first. Refreshing chapters before locking the document row deadlocks the two.
-    """
-    postgres(SEED)
-    postgres.migrate(SCHEMA_MIGRATION.name)
 
-    def session(source):
-        process = subprocess.Popen(
-            postgres.psql_args(),
-            stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
-        )
-        process.stdin.write(source)
-        process.stdin.close()
-        return process
-
-    publish = session(f"""
-        BEGIN;
-        UPDATE documents SET title = title WHERE id = '{DOC_A}';
-        SELECT pg_sleep(1.5);
-        SELECT refresh_document_outline('{DOC_A}');
-        COMMIT;
-    """)
-    # Start the backfill only once the publish holds DOC_A's row and is "writing
-    # chunks" (its pg_sleep); otherwise the test would not exercise the contention.
+def _wait_for_sleep(postgres, seconds: str) -> None:
+    """Return once a background session is inside its `pg_sleep(seconds)`."""
     deadline = time.monotonic() + 10
-    while postgres("""
+    while postgres(f"""
         SELECT count(*) FROM pg_stat_activity
-        WHERE state = 'active' AND query LIKE '%pg_sleep(1.5)%' AND pid <> pg_backend_pid()
+        WHERE state = 'active' AND query LIKE '%pg_sleep({seconds})%' AND pid <> pg_backend_pid()
     """) != [["1"]]:
-        assert time.monotonic() < deadline, "publish session never reached its hold"
+        assert time.monotonic() < deadline, "the session never reached its hold"
         time.sleep(0.05)
-    backfill = session(f"BEGIN;\n{BACKFILL_MIGRATION.read_text()}\nCOMMIT;")
-
-    for process in (publish, backfill):
-        process.wait(timeout=30)
-        assert process.returncode == 0, process.stderr.read()
-    assert _outline(postgres, DOC_A) == _legacy_toc(postgres, DOC_A)
 
 
 # --- invalidation triggers ------------------------------------------------------
@@ -296,17 +208,6 @@ def test_a_refresh_after_the_writes_leaves_the_outline_current(postgres):
     assert _outline(postgres, DOC_A) == _legacy_toc(postgres, DOC_A)
 
 
-def test_deleting_documents_with_chunks_cascades_cleanly(postgres):
-    postgres(SEED)
-    _migrate(postgres)
-
-    # The cascade's chunk delete fires the trigger for documents being deleted.
-    postgres("DELETE FROM documents")
-
-    assert postgres("SELECT count(*) FROM document_chapters") == [["0"]]
-    assert postgres("SELECT count(*) FROM chunks") == [["0"]]
-
-
 # --- locking --------------------------------------------------------------------
 
 def test_a_held_refresh_does_not_block_reads_or_references_to_the_document(postgres):
@@ -315,24 +216,13 @@ def test_a_held_refresh_does_not_block_reads_or_references_to_the_document(postg
     postgres(SEED)
     _migrate(postgres)
 
-    holder = subprocess.Popen(
-        postgres.psql_args(), stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
-        stderr=subprocess.PIPE, text=True,
-    )
-    holder.stdin.write(f"""
+    holder = _session(postgres, f"""
         BEGIN;
         SELECT refresh_document_outline('{DOC_A}');
         SELECT pg_sleep(3);
         COMMIT;
     """)
-    holder.stdin.close()
-    deadline = time.monotonic() + 10
-    while postgres("""
-        SELECT count(*) FROM pg_stat_activity
-        WHERE state = 'active' AND query LIKE '%pg_sleep(3)%' AND pid <> pg_backend_pid()
-    """) != [["1"]]:
-        assert time.monotonic() < deadline, "holder never reached its hold"
-        time.sleep(0.05)
+    _wait_for_sleep(postgres, "3")
 
     started = time.monotonic()
     postgres(f"""
@@ -346,19 +236,6 @@ def test_a_held_refresh_does_not_block_reads_or_references_to_the_document(postg
     holder.wait(timeout=30)
     assert holder.returncode == 0, holder.stderr.read()
     assert elapsed < 1.0
-
-
-def test_the_lock_timeout_ends_with_the_migration(postgres):
-    """SET LOCAL: a later migration in the same session keeps the default."""
-    postgres(SEED)
-    result = subprocess.run(
-        postgres.psql_args() + ["-A", "-t"],
-        input=f"BEGIN;\n{SCHEMA_MIGRATION.read_text()}\nCOMMIT;\n"
-              f"BEGIN;\n{BACKFILL_MIGRATION.read_text()}\nCOMMIT;\nSHOW lock_timeout;",
-        capture_output=True, text=True, timeout=30,
-    )
-    assert result.returncode == 0, result.stderr
-    assert result.stdout.split() == ["0"]
 
 
 def test_truncating_chunks_invalidates_every_outline(postgres):

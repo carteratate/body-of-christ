@@ -3,12 +3,11 @@
 from datetime import datetime, timezone
 from unittest.mock import AsyncMock, patch
 
-from fastapi import FastAPI
+import asyncpg
 from fastapi.testclient import TestClient
 
-from app.deps.auth import get_current_user
-from app.models.auth import AuthUser
 from app.routes.bookmarks import _write_rate_timestamps, router
+from tests.helpers import route_client
 
 
 USER_ID = "00000000-0000-0000-0000-000000000001"
@@ -17,11 +16,8 @@ BOOKMARK_ID = "00000000-0000-0000-0000-000000000003"
 
 
 def _client() -> TestClient:
-    app = FastAPI()
-    app.include_router(router, prefix="/v1")
-    app.dependency_overrides[get_current_user] = lambda: AuthUser(user_id=USER_ID)
     _write_rate_timestamps.clear()
-    return TestClient(app)
+    return route_client(router, USER_ID)
 
 
 def test_create_bookmark_uses_one_upsert_round_trip():
@@ -40,11 +36,8 @@ def test_create_bookmark_uses_one_upsert_round_trip():
 
 
 def test_create_bookmark_maps_missing_chunk_to_404():
-    class ForeignKeyViolationError(Exception):
-        pass
-
     pool = AsyncMock()
-    pool.fetchrow.side_effect = ForeignKeyViolationError()
+    pool.fetchrow.side_effect = asyncpg.ForeignKeyViolationError("fk")
     with patch("app.routes.bookmarks.get_pool", return_value=pool):
         response = _client().post("/v1/bookmarks", json={"chunk_id": CHUNK_ID})
 
@@ -61,17 +54,13 @@ def test_create_bookmark_rejects_invalid_uuid_without_db_call():
     pool.fetchrow.assert_not_awaited()
 
 
-def test_list_bookmarks_queries_each_request_and_has_deterministic_newest_order():
+def test_list_bookmarks_is_newest_first():
     pool = AsyncMock()
     pool.fetch.return_value = []
     with patch("app.routes.bookmarks.get_pool", return_value=pool):
-        client = _client()
-        first = client.get("/v1/bookmarks")
-        second = client.get("/v1/bookmarks")
+        response = _client().get("/v1/bookmarks")
 
-    assert first.status_code == 200
-    assert second.status_code == 200
-    assert pool.fetch.await_count == 2
+    assert response.status_code == 200
     assert "ORDER BY b.created_at DESC, b.id DESC" in pool.fetch.await_args.args[0]
 
 

@@ -11,5 +11,6 @@ recovery (#689, step 2A of #686).
 - ``fingerprints``  stage-specific cache keys; ``cache`` the store they key;
 - ``recovery``      what a resumed run still has to do.
 
-``python -m theoeval.suites`` validates the suites and prints dry-run plans.
+``python -m theoeval.suites validate`` checks the suites; ``python -m theoeval plan`` prints
+dry-run plans.
 """

@@ -1,9 +1,5 @@
 "use client";
 
-interface ResultsSkeletonProps {
-  count?: number;
-}
-
 function SkeletonCard() {
   return (
     <div className="rounded-lg bg-brand-surface border-l-4 border-brand-surface animate-pulse p-4 space-y-3">
@@ -46,10 +42,10 @@ function SkeletonCard() {
   );
 }
 
-export function ResultsSkeleton({ count = 4 }: ResultsSkeletonProps) {
+export function ResultsSkeleton() {
   return (
     <div className="space-y-3">
-      {Array.from({ length: count }).map((_, i) => (
+      {Array.from({ length: 4 }).map((_, i) => (
         <SkeletonCard key={i} />
       ))}
     </div>

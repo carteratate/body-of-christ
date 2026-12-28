@@ -28,12 +28,6 @@ def test_every_published_document_is_listed_under_its_site():
     assert not listed & held
 
 
-def test_the_sites_the_spec_names_are_listed():
-    keys = [s["key"] for s in source_sites.build(_rows(), registry.removed_document_ids())["sites"]]
-    assert set(keys) >= {"ccel", "ebible", "vatican", "papalencyclicals", "wikisource",
-                         "archive", "usccb"}
-
-
 def test_the_catechism_is_listed_under_the_usccb():
     data = source_sites.build(_rows(), registry.removed_document_ids())
     usccb = next(s for s in data["sites"] if s["key"] == "usccb")

@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { deferred } from "@/test/deferred";
 import { createPreferenceWriter } from "./preference-writer";
 import type { Preferences } from "./api";
-import type { SearchQuota } from "./search-draft";
 
 
-function preferences(quota: SearchQuota): Preferences {
+function preferences(quota: number): Preferences {
   return {
     preferred_translation: "CPDV",
     default_collections: ["bible"],
@@ -13,17 +13,6 @@ function preferences(quota: SearchQuota): Preferences {
     last_standard_quota: quota === 10 ? 5 : quota,
     theme: "dark",
   };
-}
-
-
-function deferred<T>() {
-  let resolve!: (value: T) => void;
-  let reject!: (reason?: unknown) => void;
-  const promise = new Promise<T>((res, rej) => {
-    resolve = res;
-    reject = rej;
-  });
-  return { promise, resolve, reject };
 }
 
 
@@ -64,23 +53,22 @@ describe("createPreferenceWriter", () => {
     expect(onFailure).toHaveBeenCalledOnce();
   });
 
-  it("changes credentials without creating an overlapping writer", async () => {
+  it("neither retries, sends nor reports anything once disposed", async () => {
     const first = deferred<Preferences>();
-    const oldCredentialWrite = vi.fn().mockReturnValue(first.promise);
-    const newCredentialWrite = vi.fn().mockResolvedValue(preferences(5));
-    const writer = createPreferenceWriter({
-      write: oldCredentialWrite,
-      onSaved: vi.fn(),
-      onFailure: vi.fn(),
-    });
+    const write = vi.fn().mockReturnValue(first.promise);
+    const onSaved = vi.fn();
+    const onFailure = vi.fn();
+    const writer = createPreferenceWriter({ write, onSaved, onFailure });
 
     writer.save(preferences(3));
-    writer.setWrite(newCredentialWrite);
     writer.save(preferences(5));
-
-    expect(newCredentialWrite).not.toHaveBeenCalled();
-    first.resolve(preferences(3));
+    writer.dispose();
+    first.reject(new Error("offline"));
     await writer.whenIdle();
-    expect(newCredentialWrite).toHaveBeenCalledOnce();
+    writer.save(preferences(4));
+
+    expect(write).toHaveBeenCalledOnce();
+    expect(onSaved).not.toHaveBeenCalled();
+    expect(onFailure).not.toHaveBeenCalled();
   });
 });

@@ -30,7 +30,8 @@ connects, with no switch to stop it).
 
 ## What it shows
 
-Every run page has seven views, one tab each, and a run of the final-selection study an eighth. Every number is a button: it opens the figure's
+Every run page has seven views, one tab each, and a run of the final-selection study has more:
+Final selection, Models and Thresholds, each once its study is saved. Every number is a button: it opens the figure's
 definition, numerator, denominator, scope, version, exclusions and the records it came from.
 Double-click a number to open it straight at its records.
 
@@ -112,7 +113,7 @@ judged pool still holds every arm's evidence, so a score does not move with the 
 Both live in the URL; Clear drops them.
 
 **Types against the API**: `src/lib/contract/*.json` are samples of the read API's JSON, and
-`src/lib/contract.test.ts` checks `types.ts` against them with `tsc`. A Python test fails
+`src/lib/contract.check.ts` checks `types.ts` against them with `tsc`. A Python test fails
 when a view's shape drifts from the samples. After changing a view, refresh them:
 `cd services/api && .venv/bin/python -m theoeval.contract_samples --write`, then
 `npm run typecheck` here.

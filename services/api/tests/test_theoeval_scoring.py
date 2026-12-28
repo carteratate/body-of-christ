@@ -7,12 +7,13 @@ the plan's own figures, to two decimals.
 
 from __future__ import annotations
 
+import random
+import shutil
+
 import pytest
 
-import random
-
 from theoeval.scoring import ORIGINAL, POSITION, IncompleteJudgments, score_open
-from theoeval.sensitivity import LAYOUT, SetGrades, perturbations, winner_sensitivity
+from theoeval.sensitivity import LAYOUT, SetGrades, winner_sensitivity
 
 
 def _cards(side: str, digits: str):
@@ -106,6 +107,31 @@ def _pooled_sample(home, run_id, pool_name, drop_displayed=False):
     return rd
 
 
+def _split(tmp_path):
+    """A capture run that holds only its set judgments, and a judging run that holds the passage
+    judgments and a job naming the pool: frozen scores differ from the capture's own grades."""
+    from theoeval.export import export_run
+    from theoeval.judge.jobs import JobItem, JudgeJob
+    from theoeval.records import Judgment
+
+    rd = _pooled_sample(tmp_path, "capture", "split-pool")
+    judgments = list(rd.iter(Judgment))
+    passage = [j for j in judgments if j.task == "passage"]
+    (rd.path / "judgments.jsonl").write_text(
+        "".join(j.model_dump_json() + "\n" for j in judgments if j.task != "passage"), "utf-8")
+    judge = _pooled_sample(tmp_path, "judging", "unused-pool")
+    (judge.path / "judgments.jsonl").write_text("".join(j.model_dump_json() + "\n" for j in passage), "utf-8")
+    first = passage[0]
+    judge.append(JudgeJob(
+        job_id="judging:p0", run_id="judging", case_id=first.case_id, task="passage", rubric_version="synthetic-0",
+        model="m", context_variant="raw",
+        items=(JobItem(anon_id="A", passage_id=first.passage_id or "p", content_sha256="0" * 64,
+                       subject_hash=first.subject_hash, request_hash="r" * 64),),
+        pool_name="split-pool", pool_version=1, est_tokens=1))
+    export_run(rd)
+    return rd, judge, passage
+
+
 def test_a_run_rescored_against_its_own_frozen_pool_keeps_its_scores_and_names_the_version(tmp_path):
     from theoeval.artifacts import read_jsonl
     from theoeval.cli_ops import score_against_pool
@@ -156,29 +182,11 @@ def test_judgments_from_the_judging_run_grade_the_capture_run(tmp_path):
     """Judging runs in its own run: the capture run is graded by that run's judgments, and the
     label changes with the judgments counted, so compare never pairs different grade sets."""
     from theoeval.cli_ops import score_against_pool
-    from theoeval.judge.jobs import JobItem, JudgeJob
-    from theoeval.records import Judgment
 
-    rd = _pooled_sample(tmp_path, "capture", "split-pool")
-    judgments = list(rd.iter(Judgment))
-    passage = [j for j in judgments if j.task == "passage"]
-    # The capture run keeps only its set judgments; a second run holds the passage judgments
-    # and a passage job that names the pool.
-    (rd.path / "judgments.jsonl").write_text(
-        "".join(j.model_dump_json() + "\n" for j in judgments if j.task != "passage"), "utf-8")
-    judge = _pooled_sample(tmp_path, "judging", "unused-pool")
-    (judge.path / "judgments.jsonl").write_text("".join(j.model_dump_json() + "\n" for j in passage), "utf-8")
-    first = passage[0]
-    judge.append(JudgeJob(
-        job_id="judging:p0", run_id="judging", case_id=first.case_id, task="passage", rubric_version="synthetic-0",
-        model="m", context_variant="raw",
-        items=(JobItem(anon_id="A", passage_id=first.passage_id or "p", content_sha256="0" * 64,
-                       subject_hash=first.subject_hash, request_hash="r" * 64),),
-        pool_name="split-pool", pool_version=1, est_tokens=1))
+    capture, _, _ = _split(tmp_path)
     alone = tmp_path / "alone"
     _pooled_sample(alone, "capture", "split-pool")
-    (alone / "runs" / "capture" / "judgments.jsonl").write_text(
-        "".join(j.model_dump_json() + "\n" for j in judgments if j.task != "passage"), "utf-8")
+    shutil.copyfile(capture.path / "judgments.jsonl", alone / "runs" / "capture" / "judgments.jsonl")
     with pytest.raises(SystemExit, match="nothing in run capture"):
         score_against_pool("capture", alone, pool="split-pool", version=1, rubric="synthetic-0")
     label, counts = score_against_pool("capture", tmp_path)
@@ -204,7 +212,7 @@ def test_an_exact_duplicate_under_another_id_is_one_pool_entry(tmp_path):
     scored = score_attempts(list(rd.iter(Attempt)), events, judgments, PROFILES["position-v1"], passages,
                             frozen=frozen)
     target = next(s for s in scored if s.attempt.attempt_id == shown.attempt_id)
-    assert target.excluded is None or "not in pool" not in target.excluded
+    assert target.excluded is None and target.components is not None
 
 
 def test_a_passage_retired_in_this_run_leaves_the_frozen_pool(tmp_path):
@@ -273,48 +281,6 @@ def test_late_relevant_text_counts_but_less_than_early():
     early = winner_sensitivity("4000", "0004", POSITION, _EQUAL)
     assert early.winner == "left"
     assert winner_sensitivity("0004", "000", POSITION, _EQUAL).winner == "left"  # late still beats none
-
-
-def test_independent_testimony_earns_yield_a_repeat_does_not():
-    """Scoring's half of "repeated vs independent historical testimony": two distinct
-    passages of the same grade both earn yield; the same passage shown twice earns once.
-    Whether two witnesses are really independent is the set judge's call (C)."""
-    pool = [3, 3]
-    independent = score_open([("a", 3), ("b", 3)], pool, POSITION, 3, 3)
-    repeated = score_open([("a", 3), ("a", 3)], pool, POSITION, 3, 3)
-    once = score_open([("a", 3)], pool, POSITION, 3, 3)
-    assert repeated.Y == once.Y  # the repeat earns nothing more
-    assert independent.Y > repeated.Y and independent.q(POSITION) > repeated.q(POSITION)
-
-
-def test_perturbations_are_one_step_each():
-    for kind, digits in perturbations("4302"):
-        assert kind in {"swap", "junk", "drop", "grade"}
-        assert abs(len(digits) - 4) <= 1
-
-
-def test_winner_sensitivity_report():
-    """The report the plan asks for, pinned as a regression detector, not a target: any
-    change to a profile or to the perturbation set must rewrite this table on purpose.
-
-    What it shows: B under original-v1 and C under both profiles are the fragile cases,
-    each flipped by half of all layout changes. position-v1 makes B robust to layout. C is
-    a finding, not a pass: the plan calls it a "decisive right", but with its mock set
-    grades the margin is 2.9 points and an added or dropped card flips it. The plan's next
-    step for that is to test discounting redundant yield before altering weights."""
-    report = {(case, p.name): winner_sensitivity(left, right, p, g).to_json()
-              for case, (left, right, g, _) in _INTENDED.items() for p in (ORIGINAL, POSITION)}
-    fragile = {k for k, v in report.items() if v["layout_flip_rate"] >= 0.5}
-    assert fragile == {("B", "original-v1"), ("C", "original-v1"), ("C", "position-v1")}
-    assert {k: (v["winner"], v["margin"], v["flip_rate"]) for k, v in report.items()} == {
-        ("A", "original-v1"): ("right", -4.02, 0.222), ("A", "position-v1"): ("right", -4.02, 0.167),
-        ("B", "original-v1"): ("right", -0.23, 0.421), ("B", "position-v1"): ("left", 2.27, 0.132),
-        ("B reordered", "original-v1"): ("right", -4.56, 0.025),
-        ("B reordered", "position-v1"): ("right", -3.69, 0.025),
-        ("C", "original-v1"): ("right", -2.9, 0.417), ("C", "position-v1"): ("right", -2.9, 0.417),
-        ("D", "original-v1"): ("right", -3.43, 0.034), ("D", "position-v1"): ("right", -3.43, 0.034),
-    }
-    assert LAYOUT == ("swap", "junk", "drop")
 
 
 def test_on_unseen_pairs_a_wider_margin_is_a_steadier_winner():

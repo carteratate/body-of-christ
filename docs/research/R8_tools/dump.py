@@ -2,7 +2,7 @@
 usage (from datapipeline/): .venv/bin/python ../docs/research/R8_tools/dump.py <out>"""
 import json, sys, os
 sys.path.insert(0, '.')
-from ingest import encyclicals, papal_documents
+from ingest import encyclicals, papal_common, papal_documents
 out = sys.argv[1]
 rows = []
 for mod, coll in ((encyclicals, 'encyclicals'), (papal_documents, 'papal-documents')):
@@ -10,7 +10,7 @@ for mod, coll in ((encyclicals, 'encyclicals'), (papal_documents, 'papal-documen
     for e in man:
         if coll == 'encyclicals' and e['year'] >= 1878: continue
         if coll == 'papal-documents' and e['slug'] not in ('exsurge-domine','sublimis-deus','unam-sanctam'): continue
-        d = mod.build_document(e)
+        d = papal_common.build_document(e, coll, mod._SRC)
         txt = "\n\n".join(f"[{p.unit_label or p.reference}] {p.content}" for p in d.passages)
         open(os.path.join(out, e['slug']+'.txt'),'w').write(txt)
         rows.append(dict(slug=e['slug'], title=d.title, author=e['author'], year=e['year'], url=e['url'], words=len(txt.split()), passages=len(d.passages)))

@@ -7,16 +7,10 @@ import { PassagePath } from "./PassagePath";
 import { addedText, collectionTitle, flowText, groupReasons, limitText, partHelp, partName, problemText, why } from "@/lib/funnel";
 import { ms } from "@/lib/format";
 import { stageName } from "@/lib/plain";
+import { read } from "@/lib/read";
 import type { CaseArm, CorpusCounts, FunnelDetail, FunnelRow, PassageTrace } from "@/lib/types";
 
 export type Picked = { part: string; collection: string | null };
-
-async function read<T>(url: string, signal: AbortSignal): Promise<T> {
-  const r = await fetch(url, { signal });
-  const body = await r.json();
-  if (!r.ok) throw new Error(typeof body.detail === "string" ? body.detail : r.statusText);
-  return body as T;
-}
 
 const SCORE: Record<string, string> = {
   qdrant_similarity: "closeness",

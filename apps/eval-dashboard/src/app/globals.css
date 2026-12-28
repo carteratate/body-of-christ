@@ -14,6 +14,14 @@
   --g2: #a8c3d8;
   --g3: #5f9bc8;
   --g4: #2f5f9e;
+  --s1: #257de0;
+  --s2: #f47230;
+  --s3: #00b894;
+  --s4: #f2a600;
+  --s5: #ee7fac;
+  --s6: #008a17;
+  --s7: #6a4ce2;
+  --s8: #ec4647;
   font-family:
     system-ui,
     -apple-system,
@@ -34,6 +42,14 @@
     --warn-line: #9c7a2a;
     --explore-bg: #3e2620;
     --explore-line: #d9654b;
+    --s1: #338ced;
+    --s2: #e76624;
+    --s3: #00a888;
+    --s4: #d28e05;
+    --s5: #e24d8b;
+    --s6: #0aac23;
+    --s7: #9887ef;
+    --s8: #eb6263;
   }
 }
 * {
@@ -43,7 +59,7 @@ body {
   margin: 0;
 }
 main {
-  padding: 1rem 1.25rem 4rem;
+  padding: 0.75rem 0.75rem 4rem;
   max-width: 1400px;
   margin: 0 auto;
 }
@@ -52,6 +68,7 @@ a {
 }
 .top {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   align-items: baseline;
   padding: 0.6rem 1.25rem;
@@ -99,6 +116,7 @@ td.n,
 th.n {
   text-align: right;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .indicators {
   border: 1px solid var(--warn-line);
@@ -166,7 +184,7 @@ button {
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   gap: 1rem;
 }
 .panel {
@@ -274,6 +292,10 @@ details.text p {
   padding: 1rem;
   overflow: auto;
   z-index: 10;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-weight: 400;
 }
 .drawer .close {
   float: right;
@@ -327,7 +349,7 @@ details.def[open] > div {
   border-radius: 6px;
 }
 .svgwrap {
-  max-width: 640px;
+  max-width: min(640px, 100%);
 }
 .svgwrap text {
   fill: var(--fg);
@@ -362,9 +384,6 @@ body {
   color: var(--muted);
   font-weight: 600;
 }
-main {
-  padding: 0.75rem 0.75rem 4rem;
-}
 @media (min-width: 700px) {
   main {
     padding: 1rem 1.25rem 4rem;
@@ -375,17 +394,10 @@ main {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
-td.n,
-th.n {
-  white-space: nowrap;
-}
 @media (max-width: 600px) {
   .svgwrap text {
     font-size: 16px;
   }
-}
-.grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
 }
 .grid > * {
   min-width: 0;
@@ -394,19 +406,10 @@ svg {
   max-width: 100%;
   height: auto;
 }
-.svgwrap {
-  max-width: min(640px, 100%);
-}
-.drawer {
-  width: min(560px, 100vw);
-}
 code,
 .ref,
 .meta {
   overflow-wrap: anywhere;
-}
-.top {
-  flex-wrap: wrap;
 }
 .tabs {
   display: flex;
@@ -428,13 +431,11 @@ code,
   font-weight: 600;
 }
 button.fig {
-  font: inherit;
   background: none;
   border: none;
   border-bottom: 1px dotted var(--accent);
   color: inherit;
   padding: 0;
-  cursor: pointer;
   font-variant-numeric: tabular-nums;
 }
 button.fig:focus-visible {
@@ -511,8 +512,7 @@ button.fig:focus-visible {
   background: var(--accent);
   opacity: 0.7;
 }
-.scroll td code,
-.scroll .nowrap {
+.scroll td code {
   overflow-wrap: normal;
   white-space: nowrap;
 }
@@ -589,12 +589,6 @@ p.empty {
 .arm-meaning {
   min-width: 13rem;
   white-space: normal;
-}
-.drawer {
-  text-align: left;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  font-weight: 400;
 }
 .wrap-head th {
   white-space: normal;
@@ -808,7 +802,6 @@ button:focus-visible > .ftip {
 }
 
 /* The final-selection view (components/SelectionQuestion.tsx) */
-.selcontrols select,
 .controls select {
   max-width: 100%;
   font: inherit;

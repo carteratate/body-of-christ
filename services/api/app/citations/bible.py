@@ -139,9 +139,12 @@ def vulgate_psalm(n: int) -> tuple[int, ...]:
 
 # The Vulgate verses that open each Hebrew psalm of a psalm the Vulgate joins or splits:
 # Vulgate psalm -> ((first Vulgate verse, Hebrew psalm, Hebrew verse of that first verse), ...).
+# Editions number psalms 115 and 147 two ways: from 1, or continuing the psalm before them
+# (the Douay-Rheims: 115 from verse 10, 147 from verse 12). Both are read. Only 115:10 is
+# in both, and it is read as the continued number.
 _SPLITS: dict[int, tuple[tuple[int, int, int], ...]] = {
     9: ((1, 9, 1), (22, 10, 1)), 113: ((1, 114, 1), (9, 115, 1)),
-    114: ((1, 116, 1),), 115: ((1, 116, 10),), 146: ((1, 147, 1),), 147: ((1, 147, 12),),
+    114: ((1, 116, 1),), 115: ((1, 116, 10), (10, 116, 10)), 146: ((1, 147, 1),), 147: ((1, 147, 12), (12, 147, 12)),
 }
 
 

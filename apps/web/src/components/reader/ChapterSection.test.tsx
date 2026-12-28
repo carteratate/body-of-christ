@@ -5,7 +5,6 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 import type { ReaderChapter, ReaderPassage } from "@/lib/api";
 import { ChapterSection } from "./ChapterSection";
-import { historyYear } from "./Passage";
 
 afterEach(cleanup);
 
@@ -94,16 +93,11 @@ describe("ChapterSection", () => {
     expect(screen.getByText("pseudonymous")).toBeTruthy();
   });
 
-  it("renders a chapter without the new fields as before", () => {
+  it("shows only the heading and the text of a plain chapter", () => {
     const view = render(<ChapterSection highlightAnchor={null} chapter={chapter([passage("a", "a", "One.")])} />);
-    expect(view.container.innerHTML).toBe(
-      '<section data-chapter-key="c" class="max-w-[640px] mx-auto px-6 py-6"><h2 class="text-xl font-semibold text-brand-primary mb-4" style="font-family: Georgia, serif;">Canons 290–300</h2><p id="anchor-a" class="text-[length:var(--reader-font-size)] leading-[var(--reader-line-height)] whitespace-pre-wrap text-brand-primary mb-3" style="font-family: Georgia, serif;">One.</p></section>',
-    );
-  });
-
-  it("reads the year from a history anchor", () => {
-    expect(historyYear("can/700/history-2022")).toBe("2022");
-    expect(historyYear("can/700")).toBeNull();
+    expect(view.container.querySelector("h2")?.textContent).toBe("Canons 290–300");
+    expect([...view.container.querySelectorAll("p")].map((p) => p.textContent)).toEqual(["One."]);
+    expect(view.container.querySelector("button, a")).toBeNull();
   });
 });
 

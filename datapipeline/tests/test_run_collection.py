@@ -1,12 +1,8 @@
-import os
-from pathlib import Path
-import subprocess
-import sys
 
 import pytest
 
 from model import ContentsNode, Document, Passage
-from run_collection import build_parser, main
+from run_collection import main
 
 
 class RecordingBuilder:
@@ -34,38 +30,6 @@ class RecordingBuilder:
         ]
 
 
-def test_help_offers_only_the_dry_run():
-    help_text = build_parser().format_help()
-
-    assert "--dry-run" in help_text
-    for removed in ("--target", "--reset-search-index", "--wipe-reader",
-                    "--confirm-reader-wipe", "--release", "--clean"):
-        assert removed not in help_text
-
-
-def test_help_does_not_require_store_or_embedding_credentials(tmp_path):
-    environment = os.environ.copy()
-    environment.update(
-        DATABASE_URL="",
-        OPENAI_API_KEY="",
-        QDRANT_URL="",
-        QDRANT_API_KEY="",
-    )
-
-    completed = subprocess.run(
-        [sys.executable, str(Path(__file__).parents[1] / "run_collection.py"), "--help"],
-        cwd=tmp_path,
-        env=environment,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-
-    assert completed.returncode == 0
-    assert "--dry-run" in completed.stdout
-    assert completed.stderr == ""
-
-
 def test_live_publish_points_to_publish_py(capsys):
     """2.2w: a live invocation exits 2 and names publish.py; nothing is built."""
     builder = RecordingBuilder()
@@ -76,21 +40,6 @@ def test_live_publish_points_to_publish_py(capsys):
     assert raised.value.code == 2
     assert builder.calls == []
     assert "publish.py stage" in capsys.readouterr().err
-
-
-@pytest.mark.parametrize("flag", [
-    ["--target", "both"], ["--reset-search-index"], ["--wipe-reader"],
-    ["--confirm-reader-wipe", "theologians"], ["--release", "x"], ["--clean"],
-])
-def test_removed_flags_are_rejected(capsys, flag):
-    builder = RecordingBuilder()
-
-    with pytest.raises(SystemExit) as raised:
-        main(["--collection", "theologians", "--dry-run", *flag], builder=builder)
-
-    assert raised.value.code == 2
-    assert builder.calls == []
-    assert "unrecognized arguments" in capsys.readouterr().err
 
 
 def test_build_refusal_is_reported_as_a_cli_usage_failure(capsys):

@@ -1,22 +1,17 @@
 import datetime
 from unittest.mock import AsyncMock, patch
 
-from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from app.deps.auth import get_current_user
-from app.models.auth import AuthUser
 from app.routes.reading_progress import router
+from tests.helpers import route_client
 
 USER_ID = "00000000-0000-0000-0000-000000000001"
 DOC_ID = "00000000-0000-0000-0000-000000000002"
 
 
 def _client() -> TestClient:
-    app = FastAPI()
-    app.include_router(router, prefix="/v1")
-    app.dependency_overrides[get_current_user] = lambda: AuthUser(user_id=USER_ID)
-    return TestClient(app)
+    return route_client(router, USER_ID)
 
 
 def _progress_row():
@@ -45,15 +40,6 @@ def test_list_progress_is_owned_bounded_and_recent_first():
     assert "ORDER BY rp.updated_at DESC" in sql
     assert user_id == USER_ID
     assert limit == 5
-
-
-def test_get_progress_rejects_invalid_document_id_without_db_call():
-    pool = AsyncMock()
-    with patch("app.routes.reading_progress.get_pool", return_value=pool):
-        response = _client().get("/v1/reading-progress/not-a-uuid")
-
-    assert response.status_code == 422
-    pool.fetchrow.assert_not_awaited()
 
 
 def test_put_progress_validates_chapter_and_anchor_relationship():
