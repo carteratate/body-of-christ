@@ -23,6 +23,7 @@ from ingest.cyril_vol47 import read_paragraphs  # noqa: E402
 from ingest.pieces import piece_anchors, piece_reference  # noqa: E402
 from model import Document, Passage  # noqa: E402
 from normalize.roman import from_roman  # noqa: E402
+from normalize.text import fold_ligatures  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
 from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
@@ -99,7 +100,7 @@ def sections(data: dict) -> list[Section]:
         if not services and text in JOURNEYS:
             if text != JOURNEYS[len(out)]:
                 raise ValueError(f"{WORK}: {text!r} where {JOURNEYS[len(out)]!r} is due")
-            opens(text, text.replace("Æ", "Ae").replace("æ", "ae"), text, page)     # labels carry no ligature
+            opens(text, fold_ligatures(text), text, page)     # labels carry no ligature
         elif text == SERVICES:
             if len(out) != len(JOURNEYS):
                 raise ValueError(f"{WORK}: {SERVICES} after {len(out)} titles, not {len(JOURNEYS)}")
@@ -141,13 +142,13 @@ def build_documents(data: dict | None = None) -> list[Document]:
     data = read_text(WORK) if data is None else data
     passages: list[Passage] = []
     for section in sections(data):
-        chapter_key = make_anchor(SLUG, *section.key.replace("æ", "ae").replace("Æ", "Ae").split("/"))
+        chapter_key = make_anchor(SLUG, *fold_ligatures(section.key).split("/"))
         cut = _pieces(section.paragraphs, section.heads)
         pages = section.pages + [section.end]
         for n, (anchor, (first, body)) in enumerate(zip(piece_anchors(chapter_key, cut), cut), 1):
             after = max(cut[n][0], first + 1) if n < len(cut) else len(section.paragraphs)
             passages.append(label_passage(Passage(
-                content=body,
+                content=fold_ligatures(body),
                 reference=piece_reference(f"{TITLE}, {section.label}", None, None, n, len(cut)),
                 anchor=anchor, chapter_key=chapter_key, chapter_label=section.label,
                 position=len(passages), unit_label=None,
