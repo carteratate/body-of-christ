@@ -3442,5 +3442,143 @@
   "find": "d '",
   "replace": "d'",
   "why": "the transcription has a stray space inside the quotation mark"
+ },
+ {
+  "passage": "0002",
+  "find": " '\"You are our",
+  "replace": "\n\n'\"You are our",
+  "why": "the transcription differs from the print; read on the page image"
+ },
+ {
+  "passage": "0001",
+  "find": " And, lest it should seem",
+  "replace": "\n\nAnd, lest it should seem",
+  "why": "the transcription loses a paragraph break; read on the page image"
+ },
+ {
+  "passage": "0002",
+  "find": " 'To those who detest",
+  "replace": "\n\n'To those who detest",
+  "why": "the transcription loses a paragraph break; read on the page image"
+ },
+ {
+  "passage": "0010",
+  "find": " To return to your book",
+  "replace": "\n\nTo return to your book",
+  "why": "the transcription loses a paragraph break; read on the page image"
+ },
+ {
+  "passage": "0011",
+  "find": " If, however, these are",
+  "replace": "\n\nIf, however, these are",
+  "why": "the transcription loses a paragraph break; read on the page image"
+ },
+ {
+  "passage": "0041",
+  "find": " Supposing then that",
+  "replace": "\n\nSupposing then that",
+  "why": "the transcription loses a paragraph break; read on the page image"
+ },
+ {
+  "passage": "0044",
+  "find": " We have also shown",
+  "replace": "\n\nWe have also shown",
+  "why": "the transcription loses a paragraph break; read on the page image"
+ },
+ {
+  "passage": "0054",
+  "find": " For it is only a moment",
+  "replace": "\n\nFor it is only a moment",
+  "why": "the transcription loses a paragraph break; read on the page image"
+ },
+ {
+  "passage": "0056",
+  "find": " You exorcised the Faithful",
+  "replace": "\n\nYou exorcised the Faithful",
+  "why": "the transcription loses a paragraph break; read on the page image"
+ },
+ {
+  "passage": "0058",
+  "find": " Saul, before he sinned",
+  "replace": "\n\nSaul, before he sinned",
+  "why": "the transcription loses a paragraph break; read on the page image"
+ },
+ {
+  "passage": "0124",
+  "find": " For far be it from us",
+  "replace": "\n\nFor far be it from us",
+  "why": "the transcription loses a paragraph break; read on the page image"
+ },
+ {
+  "passage": "0146",
+  "find": " It is, then, well known",
+  "replace": "\n\nIt is, then, well known",
+  "why": "the transcription loses a paragraph break; read on the page image"
+ },
+ {
+  "passage": "0160",
+  "find": " Such are they whom",
+  "replace": "\n\nSuch are they whom",
+  "why": "the transcription loses a paragraph break; read on the page image"
+ },
+ {
+  "passage": "0165",
+  "find": " Accordingly, we have consented",
+  "replace": "\n\nAccordingly, we have consented",
+  "why": "the transcription loses a paragraph break; read on the page image"
+ },
+ {
+  "passage": "0105",
+  "find": " might seem to be the sinner. Or, if He said:\n\n'Thou hast g",
+  "replace": " might seem to be the sinner.\n\nOr, if He said:\n\n'Thou hast g",
+  "why": "the transcription loses a paragraph break; read on the page image"
+ },
+ {
+  "passage": "0105",
+  "find": ". O",
+  "replace": ".\n\nO",
+  "why": "the transcription loses a paragraph break; read on the page image"
+ },
+ {
+  "passage": "0026",
+  "find": "Marinus of Aries",
+  "replace": "Marinus of Arles",
+  "why": "the transcription differs from the print; read on the page image"
+ },
+ {
+  "passage": "0084",
+  "find": "You shall kill both.'",
+  "replace": "'You shall kill both.'",
+  "why": "the transcription differs from the print; read on the page image"
+ },
+ {
+  "passage": "0105",
+  "find": "\"'But to",
+  "replace": "'But to",
+  "why": "the transcription differs from the print; read on the page image"
+ },
+ {
+  "passage": "0132",
+  "find": "have you received?\n",
+  "replace": "have you received?'\n",
+  "why": "the transcription differs from the print; read on the page image"
+ },
+ {
+  "passage": "0036",
+  "find": "meetinghouses",
+  "replace": "meeting-houses",
+  "why": "the transcription differs from the print; read on the page image"
+ },
+ {
+  "passage": "0002",
+  "find": "brethren.\" '",
+  "replace": "brethren.\"'",
+  "why": "the transcription differs from the print; read on the page image"
+ },
+ {
+  "passage": "0111",
+  "find": "wanted \"?",
+  "replace": "wanted\"?",
+  "why": "the transcription differs from the print; read on the page image"
  }
 ]

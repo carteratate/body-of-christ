@@ -20,7 +20,7 @@ def _changed(old, new):
 @built
 @pytest.mark.parametrize("old, new, stops", [
     ("\n\nIII. The Succession of Bishops of Rome.", "", "Book 2: Chapter IV where 3 is due"),
-    ("Peace has been given to all Christians.\n\n", "Peace has been given to all Christians. ", "1142 paragraphs, not 1143"),
+    ("Peace has been given to all Christians.\n\n", "Peace has been given to all Christians. ", "1158 paragraphs, not 1159"),
     ("One Faith, most honoured brethren", "One Faith,most honoured brethren", "a slip on p. 1"),
 ])
 def test_lost_text_or_a_slip_stops_the_build(old, new, stops):
@@ -33,6 +33,8 @@ def test_the_work_is_cited_by_book_and_chapter():
     doc, = optatus.build_documents()
     rome = next(p for p in doc.passages if p.chapter_key == "against-the-donatists/book-2/chapter-3")
     assert rome.reference.startswith("Against the Donatists, Book 2, Chapter 3")
+    # The transcription has "Aries", a real word no comparison reported.
+    assert any("Marinus of Arles" in p.content for p in doc.passages)
     # The summary at the head of a book is the translator's, not the work's text.
     assert not any("Who were the Betrayers at the Time" in p.content for p in doc.passages)
 

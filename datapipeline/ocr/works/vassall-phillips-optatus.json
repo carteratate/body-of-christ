@@ -538,7 +538,7 @@
   "volume": 1,
   "start": "after-rule"
  },
- "check_note": "Each passage is about 350 words of St. Optatus's work against the Donatists, Books I to VII, typed from Roger Pearse's transcription and checked against this scan. Left out on purpose: running heads, page numbers, the notes and their marks. The chapter titles stand in the margin of the print, which this scan cuts off; Book II has no title XXV in the print. 'Bishops, who, whilst' (p. 139) has semicolons in the print, a slip. Judge only the words of the text and its headings.",
+ "check_note": "Each passage is about 350 words of St. Optatus's work against the Donatists, Books I to VII, typed from Roger Pearse's transcription and checked against this scan. Left out on purpose: running heads, page numbers, the notes and their marks. The chapter titles stand in the margin of the print, which this scan cuts off; Book II has no title XXV in the print. Judge only the words of the text and its headings.",
  "model": "claude-sonnet-5-5",
  "ceiling_usd": 2.0,
  "sample": {

@@ -414,6 +414,13 @@
  },
  {
   "passage": "0026",
+  "typed": "Arles",
+  "ocr": "Aries",
+  "before": "of Autun, Marinus of",
+  "why": "the scan's OCR misreads the place; both other scans read as the text"
+ },
+ {
+  "passage": "0026",
   "typed": "XXIV. The acquittal of Caecilian by the Roman Council",
   "ocr": "",
   "before": "and Donatianus of Criolo.",
@@ -575,7 +582,7 @@
  },
  {
   "passage": "0036",
-  "typed": "IV. The Donatist Bishops and their meetinghouses in Rome",
+  "typed": "IV. The Donatist Bishops and their meeting-houses in Rome",
   "ocr": "",
   "before": "Holy Church for yourselves!",
   "why": "the chapter's title, which the print sets in the margin beside the text; the scan's OCR breaks it up"

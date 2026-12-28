@@ -1,7 +1,7 @@
 """St. Optatus of Milevis, *Against the Donatists* (5.6a, the expansion sweep's section 5): O. R.
 Vassall-Phillips's translation (*The Work of St. Optatus, Bishop of Milevis, against the
 Donatists*, London: Longmans, Green, 1917), pp. 1–297, from Roger Pearse's transcription checked
-against the scan `theworkofstoptat00philuoft` (`ocr/typed.py`, OCR work
+against the scan `theworkofstoptat00philuoft` and two others (`ocr/typed.py`, OCR work
 `vassall-phillips-optatus`).
 
 One document. A chapter is a section, cited by its book and number ("Against the Donatists, Book
@@ -34,14 +34,16 @@ SLUG, TITLE, AUTHOR = "against-the-donatists", "Against the Donatists", "Optatus
 SOURCE_KEY = f"{SOURCE}/{SCAN}/{SLUG}"
 CHAPTERS = (28, 26, 14, 9, 11, 8, 5)      # the last number in each book
 NOT_PRINTED = {(2, 25)}                   # the print goes from XXIV to XXVI
-PARAGRAPHS = 1143      # in the frozen text, the headings with them
+PARAGRAPHS = 1159      # in the frozen text, the headings with them
 _ORDINALS = ("FIRST", "SECOND", "THIRD", "FOURTH", "FIFTH", "SIXTH", "SEVENTH")
 _BOOKS = {f"BOOK THE {n}": k for k, n in enumerate(_ORDINALS, 1)}
 _CHAPTER = re.compile(r"^([IVXL]+)\. ([A-Z].+[.?])$")
 # Slips the transcription is prone to: no space after a stop, a stray space or mark.
-_SLIP = re.compile(r"[a-z][,;:.][a-z]|\b\w+ s\b|\w [,;:?!]|\s[\"'](?=\s)|-{2}|[{}]")
+_SLIP = re.compile(r"[a-z][,;:.][a-z]|\b\w+ s\b|\w [,;:?!]|\s[\"'](?=[\s?!.,]|$)|-{2}|[{}]")
 LABEL_CHARS = 110
 SHORT_TAIL = 200
+# Over Book 3, Chapters 13 and 14, which other editions number Book 7, Chapter 6 and 7.
+HEADING = "APPENDIX TO BOOK III."
 
 
 @dataclass
@@ -85,7 +87,9 @@ def sections(data: dict) -> list[Section]:
         if (text in _BOOKS or chapter) and out and out[-1].book == book:
             # A book closes before the title page of the next.
             out[-1].end = max(x for x in printed if x < page) if text in _BOOKS else min(last, page)
-        if text in _BOOKS:
+        if text == HEADING:
+            pass
+        elif text in _BOOKS:
             book += 1
             if _BOOKS[text] != book:
                 raise ValueError(f"{WORK}: {text} where Book {book} is due")
@@ -140,7 +144,7 @@ def build_documents(data: dict | None = None) -> list[Document]:
         collection=SOURCE, title=TITLE, author=AUTHOR, year=None,
         metadata={"source": "O. R. Vassall-Phillips's translation (The Work of St. Optatus, London: "
                             "Longmans, Green, 1917), Roger Pearse's transcription checked against "
-                            "the Internet Archive scan (1.2f)",
+                            "three Internet Archive scans (1.2f)",
                   "source_key": SOURCE_KEY, "source_file": f"{SCAN}/",
                   "url": f"https://archive.org/details/{SCAN}",
                   "genre": "treatise", "anchor_scheme": ANCHOR_SCHEME},
