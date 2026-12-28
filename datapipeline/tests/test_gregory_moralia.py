@@ -2,9 +2,12 @@
 the scans (5.6a, the expansion sweep's section 5; `ingest/gregory_moralia.py`)."""
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from ingest import gregory_moralia as gm
+from normalize.roman import to_roman
 
 
 def _text(*paragraphs: str) -> dict:
@@ -65,17 +68,30 @@ def test_the_work_builds():
         "Gregory the Great", "church-fathers", "Morals on the Book of Job")
     labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
     assert labels == ["The Epistle to Leander", "Preface"] + [
-        f"Book {r}" for r in _ROMANS]
+        f"Book {to_roman(n)}" for n in range(1, 36)]
     assert len({p.anchor for p in doc.passages}) == len(doc.passages)
     text = "\n\n".join(p.content for p in doc.passages)
     assert "INTERPRETATION" not in text
-    # Lectionary Central's margin items are gone; the one bracket left is the print's own
-    # (Book IV, p. 213: "[Now the 'rising of the dawn' ...").
-    assert text.count("[") == 1 and "[Now the ‘rising of the dawn’" in text
+    # Lectionary Central's margin items are gone; the two brackets left are the print's own
+    # (Book IV, p. 213: "[Now the 'rising of the dawn' ..."; Book XXIV, "a messenger [or
+    # Angel]").
+    assert (text.count("[") == 2 and "[Now the ‘rising of the dawn’" in text
+            and "a messenger [or Angel] speaking" in text)
+    # No mark the print cannot have set: the transcription held some ("eloquently,, Who").
+    assert not re.search(r",[,.:;?!]|;[,:;]|:[,:;]|[?!],\w", text)
     # Each passage carries the pages its own paragraphs open on, not its whole book's.
     book_1 = [p for p in doc.passages if p.chapter_key.endswith("/book-1")]
     assert book_1[0].metadata["pages"] == ["32"] and book_1[-1].metadata["pages"] == ["65", "66"]
     assert max(len(p.metadata["pages"]) for p in doc.passages) <= 3
+
+
+def test_the_last_book_may_open_unnumbered():
+    # Book XXXV opens "Because this is the last book of this work", then "2.".
+    paras = [p for n in range(30, 36) for p in (
+        f"BOOK {to_roman(n)}.", f"The summary of book {n}.",
+        "Because this is the last book." if n == 35 else f"1. Book {n} opens.", "2. On.")]
+    out = gm.sections(_text(*paras), "lf-gregory-moralia-4")
+    assert out[-1][1:3] == ("Book XXXV", ["Because this is the last book.", "2. On."])
 
 
 def test_a_book_missing_only_its_first_section_stops_the_build():
