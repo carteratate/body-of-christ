@@ -104,6 +104,11 @@ def test_dots_are_one_ellipsis():
     assert M._text("Lord... have mercy...") == "Lord… have mercy…"
 
 
+# Prayers whose opening mark Fisher's printer never closed: each quotes a verse in marks of its own.
+LEFT_OPEN = ("“O my Lord God, behold", "“Good Lord, since Thy time is everlasting",
+             "“Blessed Lord, Thou in manner forgettest")
+
+
 @pytest.mark.parametrize("book", M.BOOKS, ids=lambda b: b.slug)
 def test_a_book_builds_from_its_checked_text(book):
     if not (TEXTS_DIR / f"{book.work}.json").exists():
@@ -131,6 +136,7 @@ def test_a_book_builds_from_its_checked_text(book):
             continue
         for para, following in zip(paras, [*paras[1:], after[0]]):
             unclosed = para.count("“") - para.count("”")
+            unclosed -= sum(para.count(opening) for opening in LEFT_OPEN)
             assert unclosed == 0 or (unclosed == 1 and following.startswith("“")
                                      and "”" not in para[para.rindex("“"):]), (anchor, para[:80])
 
@@ -697,3 +703,38 @@ def test_bridget_revelations():
     assert doc.notes == M.BRIDGET_NOTE and doc.translation.startswith("Anonymous translation")
     assert "Digitized" not in text and "Neligan" not in text
     assert not re.search(r"[*†‡|^\"']", text)
+
+
+def test_scupoli_and_bonilla():
+    """One scan holds two authors' works, each its own document with its own outline."""
+    combat, peace = map(M.build_document, (M.SCUPOLI_COMBAT, M.BONILLA_PEACE))
+    for doc, chapters in ((combat, 66), (peace, 15)):
+        keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+        assert keys == [str(n) for n in range(1, chapters + 1)]
+        text = "\n\n".join(p.content for p in doc.passages)
+        assert "THOUGHTS ON DEATH" not in text.upper() and "PENITENCE OF THE HEART" not in text.upper()
+        assert not re.search(r"[*†‡|^\"']", text)
+    assert combat.passages[0].content.startswith("Chapter I\n\nIn what Christian perfection consists")
+    assert combat.passages[-1].content.endswith("till they be utterly destroyed. 3 Kings xv.")
+    assert peace.passages[0].content.startswith("Chapter I\n\nOf the nature of Man’s Heart")
+    assert peace.passages[-1].content.endswith("in anxiety must necessarily be.")
+    assert (peace.author, peace.notes) == ("Juan de Bonilla", M.BONILLA_NOTE)
+    # The check page shows each work's own passages, the second's as well as the first's.
+    data = M.read_text(M.SCUPOLI_COMBAT.work)
+    for passage in ("0001", data["passages"][150]["id"]):
+        assert any(role == "text" for _, role in M.reader_view(data, passage)), passage
+
+
+def test_fisher_penitential_psalms():
+    doc = M.build_document(M.FISHER_PSALMS)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    assert keys == ["prologue", "psalm-1", "psalm-2", "psalm-3/part-1", "psalm-3/part-2",
+                    "psalm-4/part-1", "psalm-4/part-2", "psalm-5/part-1", "psalm-5/part-2",
+                    "psalm-6", "psalm-7"]
+    text = "\n\n".join(p.content for p in doc.passages)
+    # A heading the scan lost, and the sentence printed across two scan passages.
+    assert "The Fifth Penitential Psalm\n\nDomine exaudi\n\nPsalm CI, Part I" in text
+    assert "ex corde ingemuerit, omnium iniquitatum ejus non recordabor" in text
+    assert text.endswith("grant unto us all. Amen.")   # the printer's colophon is left out
+    assert "Wynkyn" not in text and "VOL." not in text
+    assert not re.search(r"[*†‡|^\"'\d]", text)

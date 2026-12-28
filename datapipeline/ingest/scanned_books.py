@@ -15,6 +15,8 @@ headings in reading order, each with the paragraphs that print it, what it is, a
 reader shows it. An entry is
 
 - `drop`: a heading left out;
+- `skip`: everything from this heading to the next entry's, or to the end, left out: another
+  author's work in the same volume (its own book has its own `outline`);
 - `group`: a Part, whose headings open the first section under it;
 - `section`: a chapter or conference, the reader's unit (its `key` and `label`);
 - `head`: a heading inside a section, kept in the text and marked.
@@ -69,6 +71,7 @@ class Book:
     whole: str | None = None   # a pattern no passage may be cut inside
     # A caution on every passage of one section: (its key, the note in `card_notes.PASSAGE_NOTES`).
     section_notes: tuple[tuple[str, str], ...] = ()
+    outline: str = ""     # the outline's name, where two books are read from one OCR work
 
 
 MARMION_LIFE = Book(
@@ -288,13 +291,41 @@ BRIDGET_REVELATIONS = Book(
     translation="Anonymous translation (D. & J. Sadlier, 1862)",
     section_notes=(("25", BRIDGET_PRAYERS_NOTE),))
 
+SCUPOLI_COMBAT = Book(
+    "dornin-scupoli-spiritual-combat", "the_spiritual_combat_1817", "spiritual-combat",
+    "The Spiritual Combat", "Lorenzo Scupoli", 1589, "treatise",
+    "The Spiritual Combat, by Lorenzo Scupoli (Philadelphia: Bernard Dornin, 1817), Internet "
+    "Archive scan, OCR checked against the page images (1.2f)",
+    translation="Anonymous translation (Dornin, 1817)")
+# The same volume prints it after the Combat with no author named.
+BONILLA_NOTE = ("Long printed with The Spiritual Combat and taken for Scupoli's; now generally "
+                "held to be the work of the Spanish Franciscan named here.")
+BONILLA_PEACE = Book(
+    "dornin-scupoli-spiritual-combat", "the_spiritual_combat_1817", "peace-of-the-soul",
+    "The Peace of the Soul", "Juan de Bonilla", 1580, "treatise",
+    "The Peace of the Soul, and the Happiness of the Heart, which Dies to Itself in Order to Live "
+    "to God, printed with The Spiritual Combat (Philadelphia: Bernard Dornin, 1817), Internet "
+    "Archive scan, OCR checked against the page images (1.2f)", date_display="about 1580",
+    notes=BONILLA_NOTE,
+    translation="Anonymous translation (Dornin, 1817)", outline="dornin-bonilla-peace-of-the-soul")
+
+FISHER_PSALMS = Book(
+    "phillimore-fisher-penitential-psalms-1", "commentaryonseve01fishuoft",
+    "commentary-on-the-seven-penitential-psalms", "Commentary on the Seven Penitential Psalms",
+    "John Fisher", 1509, "sermon",
+    "Commentary on the Seven Penitential Psalms, by John Fisher, Bishop of Rochester, edited by "
+    "J. S. Phillimore, in two volumes (London: Manresa Press, 1914–1915), Internet Archive scans, "
+    "OCR checked against the page images (1.2f)",
+    parts=("phillimore-fisher-penitential-psalms-2",))
+
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
                            CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH, FABER_ALL_FOR_JESUS,
                            SCHEEBEN_GLORIES, GERTRUDE_REVELATIONS, GERTRUDE_EXERCISES,
                            LALLEMANT_DOCTRINE, WILLIAM_GOLDEN_EPISTLE, AVILA_LETTERS,
                            ELIZABETH_PRAISE, VIANNEY_THOUGHTS, VIANNEY_SPIRIT,
                            KNOX_BELIEF, CHESTERTON_THING, BELLARMINE_ASCENT, LITTLE_FLOWERS,
-                           FRANCIS_WRITINGS, CATHERINE_DIALOGUE, BRIDGET_REVELATIONS)
+                           FRANCIS_WRITINGS, CATHERINE_DIALOGUE, BRIDGET_REVELATIONS,
+                           SCUPOLI_COMBAT, BONILLA_PEACE, FISHER_PSALMS)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
@@ -454,7 +485,7 @@ def sections(book: Book, data: dict, outline: list[dict] | None = None,
              trace: list[tuple[_Para, str, str]] | None = None) -> list[_Section]:
     """The book's sections in order. `trace`, where given, gets each paragraph as the build
     sets it: (the paragraph read, its text, its role: text, heading or dropped)."""
-    outline = outline if outline is not None else load_outline(book.work)
+    outline = outline if outline is not None else load_outline(book.outline or book.work)
     paras = read_paragraphs(data)
     trace = trace if trace is not None else []
     out: list[_Section] = []
@@ -466,11 +497,11 @@ def sections(book: Book, data: dict, outline: list[dict] | None = None,
         if entry and [p.text for p in paras[k:k + len(printed)]] == printed:
             shown = entry.get("show", printed)
             kind, level = entry["kind"], entry.get("level", 1)
-            if kind not in ("drop", "group", "section", "head") or len(shown) != len(printed):
+            if kind not in ("drop", "skip", "group", "section", "head") or len(shown) != len(printed):
                 raise ValueError(f"{book.title}: outline entry {i} ({printed!r}): unknown "
                                  "kind, or not one line shown for each printed")
             for para, text in zip(paras[k:k + len(printed)], shown):
-                if kind == "drop":
+                if kind in ("drop", "skip"):
                     trace.append((para, para.text, "dropped"))
                 elif kind == "group":
                     held.append((para, text, level))
@@ -491,6 +522,11 @@ def sections(book: Book, data: dict, outline: list[dict] | None = None,
                     trace.append((para, text, "heading"))
             k += len(printed)
             i += 1
+            if kind == "skip":
+                ends = outline[i]["paras"] if i < len(outline) else None
+                while k < len(paras) and [p.text for p in paras[k:k + len(ends or "")]] != ends:
+                    trace.append((paras[k], paras[k].text, "dropped"))
+                    k += 1
             continue
         if not out or held:
             raise ValueError(f"{book.title}: text outside a section, or a heading out of "
@@ -550,14 +586,17 @@ def build_document(book: Book, data: dict | None = None,
 
 def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:
     """A checked passage as the build sets it, for the check page (1.2f)."""
-    book = next(b for b in BOOKS if data["work"] in (b.work, *b.parts))
-    if book.parts:
-        passage_id = f"{data['work']}/{passage_id}"
-        data = read_book(book, {data["work"]: data})
-    trace: list[tuple[_Para, str, str]] = []
-    sections(book, data, trace=trace)
-    return [(clean_text(text), role) for para, text, role in trace
-            if para.from_passage(passage_id)]
+    view: list[tuple[str, str]] = []
+    for book in (b for b in BOOKS if data["work"] in (b.work, *b.parts)):
+        key, read = passage_id, data
+        if book.parts:
+            key, read = f"{data['work']}/{passage_id}", read_book(book, {data["work"]: data})
+        trace: list[tuple[_Para, str, str]] = []
+        sections(book, read, trace=trace)
+        view = [(clean_text(text), role) for para, text, role in trace if para.from_passage(key)]
+        if any(role != "dropped" for _, role in view):   # else it is the volume's other book's
+            break
+    return view
 
 
 def build_documents() -> list[Document]:

@@ -13,7 +13,7 @@ import pytest
 from model import Passage
 from ocr import correct as correct_mod
 from ocr.correct import ModelReply, allowed_words, changed_words, judge, run_correction
-from ocr.furniture import clean_pages, clean_work, strip_edge
+from ocr.furniture import clean_pages, clean_work, strip_edge, strip_specks
 from ocr.gate import draw_sample, evaluate, rate_check, record, start_check, text_hash
 from ocr.label import is_scanned, label_passage, ocr_metadata
 from ocr.layout import (NotesInTwoColumns, ParallelRight, SingleColumn, StackedLower, ThreeColumn,
@@ -1038,6 +1038,15 @@ def test_note_opens_starts_the_pages_notes_where_the_measure_sees_none():
     assert "Surely" not in " ".join(p.text for p in result.paragraphs)
 
 
+def test_note_opens_can_name_the_leaf_of_a_note_printed_alike_on_several_pages():
+    pages = [Page(leaf, 1000, 2000, [_body_and_notes(100 + 40 * k) for k in range(3)]
+                  + [Line("1 by", 100, 220, 200, 245)], str(leaf)) for leaf in (37, 38)]
+    with pytest.raises(ValueError, match="matches 2 lines"):
+        clean_pages(pages, note_opens=("^1 by",))
+    result = clean_pages(pages, note_opens=("@37 1 by", "@38 1 by"))
+    assert [n.text for n in result.notes] == ["1 by", "1 by"]
+
+
 def test_a_bounded_text_can_open_and_close_inside_a_paragraph():
     paras = _paras("Anathema to John! If anyone does not confess that Christ, let him be anathema! "
                    "If anyone rejects the tradition, let him be anathema! Eternal remembrance.")
@@ -1114,6 +1123,20 @@ def test_edge_strip_words_keeps_the_pages_own_words_on_a_line():
     assert [r.text for r in removed] == ["nuary", "is"]
     kept, removed = strip_edge(page, 0.1)
     assert kept == [] and [r.text for r in removed] == ["nuary", "is priests both"]
+
+
+def test_strip_specks_takes_a_dirty_edge_and_keeps_every_word():
+    """Dornin's Spiritual Combat: marks at a line's ends and a scrap at the image's right
+    edge go; a hyphen read with a second mark, or as a stop, still breaks its word."""
+    def line(*words, y):
+        return Line(" ".join(w for w, _ in words), words[0][1], y, 900, y + 30,
+                    edges=tuple((x, x + 40) for _, x in words), spans=((0, 0),) * len(words))
+    lines = [line((".", 20), ("we", 100), ("shall", 200), ("be-—", 800), ("il", 980), y=100),
+             line(("gin", 100), ("with", 200), ("com.", 800), y=140),
+             line(("placency", 100), ("a", 300), ("—", 400), y=180)]
+    kept, removed = strip_specks(Page(0, 1000, 2000, lines))
+    assert [ln.text for ln in kept] == ["we shall be-", "gin with com", "placency a —"]
+    assert [r.text for r in removed] == [". il"]
 
 
 def test_stacked_lower_keeps_the_text_below_the_gap_between_the_two():

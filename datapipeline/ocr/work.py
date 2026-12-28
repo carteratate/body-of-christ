@@ -100,6 +100,8 @@ class WorkConfig:
     # Strip only the words within it, not their whole lines: the OCR read the facing page's
     # spilt edge into the page's own lines (Menti Nostrae in The Catholic Mind, 1.3d).
     edge_strip_words: bool = False
+    # A dirty scan edge the OCR read as marks and short words: `furniture.strip_specks`.
+    edge_specks: bool = False
     note_opens: tuple[str, ...] = ()   # the line opening each page's notes, where the measure misses
     note_start: str | None = None   # a work's own note marker, beside the usual ones
     side_notes: bool = False   # words outside the text block are the editor's side notes
