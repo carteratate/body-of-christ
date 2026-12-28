@@ -2,7 +2,9 @@
 
 Written 27 Dec 2026 at Carter's request. **Nothing here is approved to run.** The final step was checked first and is fine: [`experiment-016.md`](experiment-016.md).
 
-## Next: getting better passages into the pool (steps 1 to 3)
+**Ideas 1 and 2 below were tested in Experiment 017** ([report](experiment-017.md)): idea 1 works when named passages skip Cohere; idea 2 did not help. The last section waits until what is found can reach readers (Carter, 27 Dec 2026).
+
+## Getting better passages into the pool (steps 1 to 3)
 
 1. **Search:** each collection is searched by the question, by made-up answers and by keywords, 50 results each.
 2. **Merge:** the lists become about 100 per collection.
