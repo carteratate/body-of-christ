@@ -2344,6 +2344,12 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - OCR work `dornin-scupoli-spiritual-combat`: AI proofreaders (Opus) read every page against its image in 5 parts: 1,696 tracked fixes, no model-correction step.
   - Checks: compared by script with the OCR of the clipped copy: no difference that was ours. @@SCAN@@
   - At merge: move the scan file into the shared `sources/theologians/the_spiritual_combat_1817/`.
+- **As built (Fisher's *Commentary on the Seven Penitential Psalms*, with the two works above in one PR, 28 Dec 2026):**
+  - Edition (Carter, 28 Dec 2026, in place of Mayor's *English Works*): J. S. Phillimore's, in modern spelling (Manresa Press, vol. I 1914, vol. II 1915), Internet Archive `commentaryonseve01fishuoft` (pp. 1–118) and `commentaryonseve02fishuoft` (pp. 1–114), one document of 182 passages, 487,062 characters. Credited "Edited by J. S. Phillimore (1914–1915)"; genre `sermon`; year 1509, its first printing.
+  - What it holds: Fisher's prologue and his ten sermons on seven psalms, each section labelled with the psalm's Vulgate and Hebrew numbers. Left out: Phillimore's preface, bibliography, glossary and foot-of-page glosses, the title paragraph before the prologue and Wynkyn de Worde's colophon.
+  - OCR works `phillimore-fisher-penitential-psalms-1` and `-2`: AI proofreaders (Opus) read every page against its image in 8 parts: 1,277 tracked fixes, 173 of them only curling straight apostrophes, no model-correction step. Three quotations the print leaves open are closed; in three prayers the opening mark stays without its close.
+  - Checks: @@FSCAN@@
+  - At merge: move both scan files into the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"

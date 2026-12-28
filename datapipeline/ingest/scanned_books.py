@@ -309,6 +309,15 @@ BONILLA_PEACE = Book(
     notes=BONILLA_NOTE,
     translation="Anonymous translation (Dornin, 1817)", outline="dornin-bonilla-peace-of-the-soul")
 
+FISHER_PSALMS = Book(
+    "phillimore-fisher-penitential-psalms-1", "commentaryonseve01fishuoft",
+    "commentary-on-the-seven-penitential-psalms", "Commentary on the Seven Penitential Psalms",
+    "John Fisher", 1509, "sermon",
+    "Commentary on the Seven Penitential Psalms, by John Fisher, Bishop of Rochester, edited by "
+    "J. S. Phillimore, in two volumes (London: Manresa Press, 1914–1915), Internet Archive scans, "
+    "OCR checked against the page images (1.2f)",
+    parts=("phillimore-fisher-penitential-psalms-2",))
+
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
                            CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH, FABER_ALL_FOR_JESUS,
                            SCHEEBEN_GLORIES, GERTRUDE_REVELATIONS, GERTRUDE_EXERCISES,
@@ -316,7 +325,7 @@ BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, C
                            ELIZABETH_PRAISE, VIANNEY_THOUGHTS, VIANNEY_SPIRIT,
                            KNOX_BELIEF, CHESTERTON_THING, BELLARMINE_ASCENT, LITTLE_FLOWERS,
                            FRANCIS_WRITINGS, CATHERINE_DIALOGUE, BRIDGET_REVELATIONS,
-                           SCUPOLI_COMBAT, BONILLA_PEACE)
+                           SCUPOLI_COMBAT, BONILLA_PEACE, FISHER_PSALMS)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
