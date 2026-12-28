@@ -15,9 +15,6 @@ from app.rag.steps.types import RetrievalPath
 
 logger = logging.getLogger(__name__)
 
-_MAX_COSINE_DISTANCE = 0.50
-_QDRANT_SCORE_THRESHOLD = 1.0 - _MAX_COSINE_DISTANCE
-
 
 def search_params(oversampling: float | None = None, rescore: bool | None = None):
     """Qdrant search params for quantized collections; None takes the setting.
@@ -43,7 +40,10 @@ async def _search_vector(
     scores: dict[str, float] | None = None,
 ) -> list[dict]:
     """One Qdrant search. `scores`, given only while a stage trace is active, receives
-    each returned point's similarity by id; the rows themselves never change."""
+    each returned point's similarity by id; the rows themselves never change.
+
+    There is no minimum similarity: a 0.50 one hid passages readers should see, so the
+    reranker decides what is relevant (docs/eval/experiment-015.md)."""
     from qdrant_client.models import FieldCondition, MatchValue
 
     collection = scope.collection
@@ -67,7 +67,6 @@ async def _search_vector(
         search_params=params if params is not None else search_params(),
         limit=limit,
         with_payload=True,
-        score_threshold=_QDRANT_SCORE_THRESHOLD,
     )
     results: list[dict] = []
     for r in response.points:

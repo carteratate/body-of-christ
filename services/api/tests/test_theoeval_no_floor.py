@@ -3,12 +3,11 @@
 from __future__ import annotations
 
 from decimal import Decimal
-from types import SimpleNamespace
 from unittest import mock
 
 import pytest
 
-from app.rag.steps import embed, hyde_s25, retrieve_vector
+from app.rag.steps import embed, hyde_s25
 from theoeval.artifacts import ArtifactError
 from theoeval.no_floor import NEW, TODAY, live
 from theoeval.no_floor.compare import decide
@@ -17,22 +16,11 @@ from theoeval.policy import PolicyRefused
 pytestmark = pytest.mark.usefixtures("offline")
 
 
-async def test_only_the_new_side_searches_without_the_cut_off():
-    asked = []
-
-    async def search(scope, vec, limit, label, params=None, scores=None):
-        asked.append((retrieve_vector._QDRANT_SCORE_THRESHOLD, vec, limit, label))
-        scores.update({"a": 0.7, "b": 0.4})
-        return [{"id": "a"}, {"id": "b"}]
-
-    lists: dict = {}
-    with mock.patch.object(retrieve_vector, "_search_vector", search):
-        for side in (TODAY, NEW):
-            with live.cut_off(side, lists):
-                await retrieve_vector._search_vector(SimpleNamespace(collection="bible"), [1.0], 50, "query")
-    assert [a[0] for a in asked] == [0.5, None] and asked[0][1:] == asked[1][1:]
-    assert retrieve_vector._QDRANT_SCORE_THRESHOLD == 0.5
-    assert lists == {"bible/query": [["a", 0.7], ["b", 0.4]]}
+async def test_no_new_searches_now_that_the_site_has_no_cut_off(tmp_path):
+    with pytest.raises(PolicyRefused, match="7660e738"):
+        await live.buy(0, cap_usd=Decimal("1"), authorized_by="test", home=tmp_path)
+    with pytest.raises(PolicyRefused, match="7660e738"), live.cut_off(TODAY, {}):
+        pass
 
 
 async def test_the_question_and_the_imagined_passages_are_bought_once_and_shared():

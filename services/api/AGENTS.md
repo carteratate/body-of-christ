@@ -52,6 +52,8 @@ at the staged collection: see "Reading a staged corpus" in `datapipeline/README.
   (`apps/web/src/lib/collection-scopes.ts`); another collection turns it on with an entry in
   both.
 - `GENRES_BY_COLLECTION` is a copy of `datapipeline/registry/genres.py`, kept equal by a test.
+- Vector search has no minimum similarity: a 0.50 one hid passages readers should see, so the
+  reranker's floors decide relevance (`docs/eval/experiment-015.md`, Carter, 28 Dec 2026).
 - Production's seat rule, keyword-match mode, RRF `k`, Qdrant oversampling and models are
   per-pipeline settings on `RetrievalConfig` and `RerankConfig` (`rag/pipelines/`), so an
   evaluation arm can pin one. Defaults live in `config.py`.

@@ -1,10 +1,12 @@
 # Experiment 015: do readers get better lists if the search stops dropping passages under 0.50 similarity?
 
-**Answer, 27 Dec 2026: probably a little better, but not proven, so the rule says keep the cut-off.** Without it, readers saw 37 of the 85 expected Bible passages instead of 28. Luck alone would give a gap that size about 1 time in 16, and the rule asked for less than 1 in 20. The other 75 searches did not get worse. Nothing on the live site has changed.
+**Answer, 27 Dec 2026: probably a little better, but not proven, so the rule says keep the cut-off.** Without it, readers saw 37 of the 85 expected Bible passages instead of 28. Luck alone would give a gap that size about 1 time in 16, and the rule asked for less than 1 in 20. The other 75 searches did not get worse.
+
+**Carter's decision, 28 Dec 2026: remove the cut-off anyway.** A 1 in 16 chance of luck is good enough for him, and nothing here shows clear harm.
 
 ## What was compared
 
-- **Now:** the live site as it is. The search by meaning drops every passage under 0.50 similarity, in every collection.
+- **Now:** the live site as it was. The search by meaning drops every passage under 0.50 similarity, in every collection.
 - **Without the cut-off:** the same code with that one limit removed.
 - Both sides use the same imagined passages for each question. Everything after the search runs separately for each side, so the ranking models' ordinary variation is part of every difference below.
 - **75 searches on our usual 45 questions:** 45 across nine collections, 15 across three, 15 in one. Claude Opus compared the two lists side by side, both ways round. If its choice changed with the order, or it called a tie, the search is undecided.

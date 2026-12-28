@@ -2,6 +2,7 @@
 
 The question's embedding and the imagined passages are bought once and given to both sides, so the cut-off
 (``retrieve_vector._QDRANT_SCORE_THRESHOLD``) is the only thing that differs until the results do.
+The site has since dropped that cut-off, so new searches need the code of 7660e738; the saved ones can still be read.
 """
 
 from __future__ import annotations
@@ -29,6 +30,7 @@ from theoeval.rerankers.providers import TODAY as RERANK_4
 from theoeval.rerankers.providers import worst_case
 from theoeval.suites.partitions import refuse_holdout
 
+FLOOR = 0.5  # the cut-off the site had
 CAP = Decimal("10")  # $9 first; Carter raised it to finish after time-outs, whose worst case is counted as spent
 SHARDS = 3                                       # searches bought at once, each shard with its own ledger and a third of the cap
 HOLD = Decimal("0.45")                           # held for a whole search in the ledger, in case the process dies during it
@@ -83,6 +85,13 @@ class Shared:
             yield
 
 
+def needs_the_cut_off() -> None:
+    from app.rag.steps import retrieve_vector
+
+    if not hasattr(retrieve_vector, "_QDRANT_SCORE_THRESHOLD"):
+        raise PolicyRefused("the site no longer has the similarity cut-off; this experiment's searches need the code of 7660e738")
+
+
 @contextlib.contextmanager
 def cut_off(side: str, lists: dict[str, list[list[Any]]]) -> Iterator[None]:
     """The one difference, and a note of every list the search by meaning returned."""
@@ -98,7 +107,8 @@ def cut_off(side: str, lists: dict[str, list[list[Any]]]) -> Iterator[None]:
         lists[f"{scope.collection}/{label}"] = [[r["id"], round(mine[r["id"]], 6)] for r in rows]
         return rows
 
-    floor = retrieve_vector._QDRANT_SCORE_THRESHOLD if side == TODAY else None
+    needs_the_cut_off()
+    floor = FLOOR if side == TODAY else None
     with mock.patch.object(retrieve_vector, "_search_vector", noted), mock.patch.object(retrieve_vector, "_QDRANT_SCORE_THRESHOLD", floor):
         yield
 
@@ -134,8 +144,6 @@ async def run_side(side: str, question: str, collections: Sequence[str], shared:
 
 def problems(got: dict[str, Any]) -> list[str]:
     """What differs between the two sides that the cut-off does not explain, read off what was sent and returned."""
-    from app.rag.steps.retrieve_vector import _QDRANT_SCORE_THRESHOLD as FLOOR
-
     out, (old, new) = [], (got["sides"][TODAY], got["sides"][NEW])
     if set(old["lists"]) != set(new["lists"]):
         out.append("the sides made different searches")
@@ -188,6 +196,7 @@ async def buy(shard: int, *, cap_usd: Decimal, authorized_by: str, home: Path | 
     Safe to start again. Returns why it stopped early."""
     if cap_usd > CAP:
         raise PolicyRefused(f"Experiment 015 may spend ${CAP}; ${cap_usd} is more")
+    needs_the_cut_off()
     rest = shard == SHARDS
     todo = [k for k in (in_order() if rest else in_order()[shard::SHARDS]) if (only is None or k in only) and saved(k, home) is None]
     refuse_holdout([k.removesuffix(".narrow") for k in todo if searches()[k] != LANDMARKS])

@@ -7,7 +7,7 @@ question, at random with a recorded seed. The strata, in the search's order:
 - ``beyond_depth_far`` and ``beyond_depth_near``: never returned by any path at the depth the
   search used; near is within twice that depth (``theoeval.discards``, runs made with
   ``--exhaustive``);
-- ``below_threshold``: within the search's depth, but under vector search's similarity floor;
+- ``below_threshold``: within the search's depth, but under vector search's similarity floor (older runs only);
 - ``fuse``: returned by a path, left out by the merge (also only with ``--exhaustive``);
 - each later stage by its own name, for the passages the run recorded (the rule of
   ``scoring_run.lost_at``: the stage that finally lost it);
