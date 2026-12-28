@@ -44,7 +44,7 @@ from normalize.text import clean_text  # noqa: E402
 from config import settings  # noqa: E402
 from ingest.common import split_display_passage  # noqa: E402
 from ingest import catechism_us  # noqa: E402
-from ingest.catechism_headings import TEXT_FIXES, TITLE_FIXES, UNNUMBERED  # noqa: E402
+from ingest.catechism_headings import TITLE_FIXES, UNNUMBERED, fix_misprints  # noqa: E402
 from ingest.pieces import RANGE, piece_reference  # noqa: E402
 from normalize.caps import roman_capitals, smart_title_case  # noqa: E402
 from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
@@ -53,7 +53,6 @@ _DEFAULT_SRC = os.path.join(
     os.path.dirname(os.path.dirname(__file__)), "sources", "catechism", "ccc.json"
 )
 
-_STUB_THRESHOLD = 500
 _LARGE_THRESHOLD = 4000
 _HEADER_MAX_CHARS = 120
 
@@ -83,17 +82,19 @@ def _para_text(paragraph: dict) -> str:
     return marker(number) + text if text and number is not None else text
 
 
+def _numbers(paragraph: dict) -> list[int]:
+    """The CCC numbers a paragraph carries, in order."""
+    return [el["ref_number"] for el in paragraph.get("elements", [])
+            if el.get("type") == "ref-ccc" and el.get("ref_number") is not None]
+
+
 def extract_node_text(node: dict) -> tuple[str, list[int]]:
     """Return (raw_text, ccc_paragraph_numbers) for a page_node."""
     para_texts: list[str] = []
     ccc_paragraphs: list[int] = []
 
     for para in node.get("paragraphs", []):
-        for el in para.get("elements", []):
-            if el.get("type") == "ref-ccc":
-                ref = el.get("ref_number")
-                if ref is not None:
-                    ccc_paragraphs.append(ref)
+        ccc_paragraphs += _numbers(para)
         text = _para_text(para)
         if text:
             para_texts.append(text)
@@ -144,11 +145,7 @@ def split_large_node(node: dict) -> list[tuple[str, list[int], bool]]:
             current_body = []
             current_paras = []
         else:
-            for el in para.get("elements", []):
-                if el.get("type") == "ref-ccc":
-                    ref = el.get("ref_number")
-                    if ref is not None:
-                        current_paras.append(ref)
+            current_paras += _numbers(para)
             text = _para_text(para)
             if text:
                 current_body.append(text)
@@ -192,10 +189,10 @@ def make_reference(ccc_paragraphs: list[int], node_id: str) -> str:
 _IN_BRIEF = re.compile(r"(?:§\d+ )?IN BRIEF")
 
 
-def chunk_nodes(nodes: list[dict], node_ids: list[str]) -> list[tuple[str, str, dict, int]]:
-    """Apply three-tier chunking strategy to an ordered list of page nodes."""
-    chunks: list[tuple[str, str, dict, int]] = []
-    position = 0
+def chunk_nodes(nodes: list[dict], node_ids: list[str]) -> list[tuple[str, dict]]:
+    """Apply three-tier chunking strategy to an ordered list of page nodes: (content, meta)
+    per chunk."""
+    chunks: list[tuple[str, dict]] = []
     pending_prefix = ""
 
     for node, node_id in zip(nodes, node_ids):
@@ -217,7 +214,7 @@ def chunk_nodes(nodes: list[dict], node_ids: list[str]) -> list[tuple[str, str, 
         # Tier 3 (Large): split at internal section headers. The size is the text's
         # without its "§N " markers, so the markers (1.6) split no node that was whole.
         size = len(raw_text) - sum(len(marker(n)) for n in ccc_paragraphs)
-        if size > _LARGE_THRESHOLD and len(ccc_paragraphs) > 0:
+        if size > _LARGE_THRESHOLD:
             sections = split_large_node(node)
             carry = prefix
 
@@ -234,14 +231,12 @@ def chunk_nodes(nodes: list[dict], node_ids: list[str]) -> list[tuple[str, str, 
                 sec_content = (carry + "\n\n" + sec_text).strip() if carry else sec_text
                 carry = ""
 
-                ref = make_reference(sec_paras, node_id)
                 meta: dict = {
                     "path": node_id,
                     "ccc_paragraphs": sec_paras,
                     "is_in_brief": is_brief,
                 }
-                chunks.append((sec_content, ref, meta, position))
-                position += 1
+                chunks.append((sec_content, meta))
             if carry:
                 pending_prefix = carry           # the node ended on a heading
             continue
@@ -253,20 +248,12 @@ def chunk_nodes(nodes: list[dict], node_ids: list[str]) -> list[tuple[str, str, 
         # first in raw_text, so one match covers both cases.
         is_brief = bool(_IN_BRIEF.match(raw_text.lstrip()))
 
-        ref = make_reference(ccc_paragraphs, node_id)
         meta = {
             "path": node_id,
             "ccc_paragraphs": ccc_paragraphs,
             "is_in_brief": is_brief,
         }
-        chunks.append((content, ref, meta, position))
-        position += 1
-
-    # Trailing stubs with no subsequent non-stub node — emit as-is
-    if pending_prefix:
-        ref = make_reference([], "stub-tail")
-        meta = {"path": "stub-tail", "ccc_paragraphs": [], "is_in_brief": False}
-        chunks.append((pending_prefix, ref, meta, position))
+        chunks.append((content, meta))
 
     return chunks
 
@@ -357,19 +344,6 @@ def _footnotes_for(items: dict, held: list[tuple[str | None, str, int]], clean: 
     return notes
 
 
-def _piece_spans(clean: str, pieces: list[str]) -> list[tuple[int, int]]:
-    """Each piece's span in its passage text, found moving forward
-    (`split_display_passage` keeps every word once, in order)."""
-    spans, cursor = [], 0
-    for piece in pieces:
-        start = clean.find(piece, cursor)
-        if start < 0:
-            raise ValueError("catechism: a display piece is not in its passage text")
-        spans.append((start, start + len(piece)))
-        cursor = start + len(piece)
-    return spans
-
-
 def _cut(clean: str, held: list[tuple[str | None, str, int]]) -> list[tuple[int, int]]:
     """Each display piece's span in a chunk's text. The cuts are those of the text
     without its "§N " markers, so adding the markers (1.6) moves no piece boundary and
@@ -395,7 +369,8 @@ def _cut(clean: str, held: list[tuple[str | None, str, int]]) -> list[tuple[int,
         return offset + sum(n for b, n in marks if b < offset)
 
     pieces = split_display_passage(text, settings.MAX_PASSAGE_CHARS)
-    return [(marked(lo), marked(hi)) for lo, hi in _piece_spans(text, pieces)]
+    starts = headings.piece_starts(text, pieces)
+    return [(marked(at), marked(at + len(piece))) for at, piece in zip(starts, pieces)]
 
 
 def _split_notes(spans: list[tuple[int, int]], notes: list[dict]) -> list[list[dict]]:
@@ -576,10 +551,7 @@ def heading_level(text: str) -> tuple[str, str, str] | None:
 
 def heading_text(node_id: str, text: str) -> str:
     """A `toc_nodes` heading with the source's misprints corrected (`catechism_headings`)."""
-    text = TITLE_FIXES.get(node_id, text)
-    for wrong, right in TEXT_FIXES:
-        text = text.replace(wrong, right)
-    return " ".join(text.split())
+    return " ".join(fix_misprints(TITLE_FIXES.get(node_id, text)).split())
 
 
 def _title(text: str) -> str:
@@ -717,9 +689,8 @@ def build_contents(source: dict, alignment: "catechism_us.Alignment", us_items: 
     unlabelled: list[str] = []
 
     def own(node_id: str) -> list[int]:
-        return [el["ref_number"] for paragraph in pages.get(node_id, {}).get("paragraphs", [])
-                for el in paragraph.get("elements", [])
-                if el.get("type") == "ref-ccc" and el.get("ref_number") is not None]
+        return [n for paragraph in pages.get(node_id, {}).get("paragraphs", [])
+                for n in _numbers(paragraph)]
 
     def first_of(link: dict) -> int | None:
         numbers = own(link["id"]) + [n for child in link["children"]
@@ -898,7 +869,7 @@ def build(source_path: str | None = None, us_path: str | None = None) -> Build:
     page_nodes = alignment.page_nodes
 
     ids = catechism_us.ordered_node_ids(page_nodes)
-    raw_chunks = chunk_nodes([page_nodes[k] for k in ids], ids)  # (content, ref, meta, pos)
+    raw_chunks = chunk_nodes([page_nodes[k] for k in ids], ids)
     placement = _Placement(_units(page_nodes))
 
     did = resolve_document_id("catechism", "catechism", ("catechism",))
@@ -909,7 +880,7 @@ def build(source_path: str | None = None, us_path: str | None = None) -> Build:
     pos = 0
     seen: set[str] = set()
     held_by: dict[str, list[str | None]] = {}
-    for content, _, meta, _ in raw_chunks:
+    for content, meta in raw_chunks:
         clean = clean_text(content)
         held = placement.place(clean)
         if len(clean) < _MIN_CONTENT:
@@ -975,4 +946,3 @@ def build(source_path: str | None = None, us_path: str | None = None) -> Build:
                         passages=passages)
     document.contents, unlabelled = build_contents(data, alignment, us["items"], passages, held_by)
     return Build(document, alignment, placement.dropped, held_by, unlabelled)
-

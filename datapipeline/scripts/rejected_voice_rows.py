@@ -16,6 +16,7 @@ rather than leaving them to be merged by hand.
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import os
 import sys
 
@@ -29,13 +30,11 @@ from publication import SOURCE_BUILDS, build  # noqa: E402
 from registry import rejected_voice as rv  # noqa: E402
 
 
-def updated_rows(rows: list[dict], wanted: dict[tuple[str, str], str | tuple[str, str]],
+def updated_rows(rows: list[dict], wanted: dict[tuple[str, str], tuple[str, str]],
                  documents: set[str]) -> tuple[list[dict], int]:
     """`rows` with the role and label set on every wanted passage, and how many rows
-    changed. `wanted` maps a passage to its label (the rejected voice) or to (voice,
-    label). ValueError for a wanted passage with no row, or a row of a listed document
+    changed. `wanted` maps a passage to its (voice, label). ValueError for a wanted passage with no row, or a row of a listed document
     with either voice outside every range."""
-    wanted = {k: v if isinstance(v, tuple) else (rv.VOICE, v) for k, v in wanted.items()}
     by_key = {(r["document_id"], r["anchor"]): r for r in rows}
     missing = sorted(k for k in wanted if k not in by_key)
     if missing:
@@ -78,7 +77,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{r.title}, {r.first_anchor} to {r.last_anchor}: "
               f"{len(rv.expand(documents[r.document_id], r))} passages")
     print(f"{len(wanted)} passages in {len(ranges)} ranges; {changed} rows changed")
-    new = registry.WorkRegistry(reg.works, rows, reg.redirects, reg.removals, reg.kept_text, held_texts=reg.held_texts)
+    new = dataclasses.replace(reg, passages=rows)
     problems = registry.validate(new)
     if problems:
         print("\n".join(problems), file=sys.stderr)

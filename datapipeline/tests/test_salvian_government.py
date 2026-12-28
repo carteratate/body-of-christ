@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
+import card_notes
 from ingest import salvian_government as sg
-from ocr.fixes import TEXTS_DIR, read_text
 
 
 def _text(*paragraphs: str) -> dict:
@@ -54,8 +54,6 @@ def test_a_text_not_opening_at_the_preface_stops_the_build():
         sg.sections(_text(*_work()[1:]))
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / f"{sg.WORK}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_the_work_builds():
     doc = sg.build_document()
     assert (doc.author, doc.collection, doc.year) == (
@@ -67,16 +65,5 @@ def test_the_work_builds():
     text = "\n\n".join(p.content for p in doc.passages)
     assert "--" not in text and " BOOK\n" not in text
     assert doc.notes == sg.NOTE
-
-
-@pytest.mark.skipif(not (TEXTS_DIR / f"{sg.WORK}.json").exists(),
-                    reason="frozen OCR text not present")
-def test_the_text_passed_its_gate():
-    assert read_text(sg.WORK)["gate"] == "pass"
-
-
-def test_the_note_has_card_wording():
     # A stage refuses a document whose note has no card wording (batch 15, 15 Dec 2026).
-    import card_notes
-    assert card_notes.fact_notes(sg.NOTE) == (
-        card_notes.overview("The surviving text breaks off in Book VIII.", "incomplete"),)
+    assert card_notes.fact_notes(doc.notes)

@@ -496,11 +496,9 @@ WORKS[("church-fathers/dionysius-works/i.iv", "i.iv.xi")] = {
 R1_EPHREM = f"{R1}, 5.6a addendum (Ephrem and Aphrahat, NPNF2-13)"
 _GEDSH = "S. P. Brock, \"Ephrem\", Gorgias Encyclopedic Dictionary of the Syriac Heritage (2011)"
 _GUIDE = "S. P. Brock, St. Ephrem: A Brief Guide to the Main Editions and Translations (2012)"
-for _div in ("iii.iv", "iii.v", "iii.vii"):
+for _div in ("iii.iv", "iii.v", "iii.vii", "iii.viii"):
     DOCUMENTS[f"church-fathers/npnf213/{_div}"] = {
         "certainty": "genuine", "basis": f"{_GEDSH}; {R1_EPHREM}"}
-DOCUMENTS["church-fathers/npnf213/iii.viii"] = {
-    "certainty": "genuine", "basis": f"{_GEDSH}; {R1_EPHREM}"}
 DOCUMENTS["church-fathers/npnf213/iii.ix"] = {
     "certainty": "genuine", "basis": f"S. P. Brock, \"Aphrahat\", Gorgias Encyclopedic "
                                      f"Dictionary of the Syriac Heritage (2011); {R1_EPHREM}"}
@@ -754,5 +752,3 @@ DOCUMENTS[f"{_BOETHIUS}/catholic-faith"] = {
 
 # Fields the registry's `attribution` object takes from DOCUMENTS; the rest are facts.
 ATTRIBUTION_KEYS = ("credited_as", "certainty", "clavis", "basis")
-# Fields of a works.json `works` row this module sets (model.Work's label fields).
-WORK_LABEL_KEYS = ("author", "certainty", "attribution_note", "notes", "clavis_ref")

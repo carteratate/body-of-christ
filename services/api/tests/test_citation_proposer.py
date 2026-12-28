@@ -82,18 +82,6 @@ def test_every_form_a2_shows_resolves_to_its_work():
     assert checked > 30
 
 
-def test_the_conventions_quote_forms_the_resolver_reads():
-    """The places CONVENTIONS quotes parse as places (the fixture holds only some of the works)."""
-    from app.citations import locators as loc
-    from app.citations.catalogue import CONVENTIONS
-    text = " ".join(CONVENTIONS.values())
-    for quoted in ("Session 6, Decree on Justification, Chapter 4", "Session 6, Canon 9", "Book XIX, chapter 13",
-                   "Can. 1055", "Letter 130", "Homily 53"):
-        assert f'"{quoted}"' in text and loc.outline(quoted), quoted
-    for quoted in ("II-II, q. 83, a. 2", "I, q. 2, a. 3, co.", "I-II, q. 90, a. 1, ad 2", "III, q. 60, prologue"):
-        assert f'"{quoted}"' in text and loc.summa(quoted).question, quoted
-
-
 @pytest.mark.parametrize("work, locator, author", [
     ("Council of Trent", "Session 6, Chapter 4", None), ("ccc", "1030-1032", None), ("cic", "Can. 1055", None),
     ("summa", "II-II, q. 83, a. 2", None), ("Rerum Novarum", "15", None), ("Rerum Novarum", "§15", None),

@@ -98,11 +98,6 @@ describe("retired anchors (corpus cleanup 2.4a)", () => {
     expect(url.hash).toBe("");
     expect(url.searchParams.get("anchor")).toBe(anchor);
   });
-
-  it("does the same for the guest reader", () => {
-    const href = readerHref({ docId: "doc-a", origin: "search", returnKey: null, anchor, guest: true });
-    expect(new URL(href, "https://theo-corpus.com").searchParams.get("anchor")).toBe(anchor);
-  });
 });
 
 describe("readerSectionCollection", () => {

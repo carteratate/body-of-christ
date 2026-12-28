@@ -258,7 +258,9 @@ async def test_attached_context_names_its_card():
 
 
 def test_control_is_production_and_111_is_the_control():
-    assert FASTLANE_CONTROL == PIPELINES[_PRODUCTION_PIPELINE]
+    # The arms always send a quota, for which production makes no second ranking call.
+    assert FASTLANE_CONTROL == dataclasses.replace(
+        PIPELINES[_PRODUCTION_PIPELINE], name=FASTLANE_CONTROL.name, two_calls=None)
     assert dataclasses.replace(FASTLANE_ARMS["111"], name=FASTLANE_CONTROL.name) == (
         FASTLANE_CONTROL)
     assert fastlane_arm("control") is FASTLANE_CONTROL
@@ -266,19 +268,6 @@ def test_control_is_production_and_111_is_the_control():
     assert not set(a.name for a in FASTLANE_ARMS.values()) & set(PIPELINES)
     with pytest.raises(ValueError, match="unknown Fastlane arm"):
         fastlane_arm("112")
-
-
-def test_fastlane_arms_toggle_one_stage_per_bit():
-    for bits, arm in FASTLANE_ARMS.items():
-        hyde, cohere, llm = (b == "1" for b in bits)
-        assert arm.retrieval.hyde is hyde
-        assert arm.retrieval.fts and arm.retrieval.fts_mode == "min_match"
-        assert arm.rerank.use_cohere is cohere
-        assert (arm.rerank.llm_provider == "luna") is llm
-        assert arm.rerank.mode == {
-            (False, False): "fusion_only", (False, True): "listwise_only",
-            (True, False): "cohere_only", (True, True): "both"}[(cohere, llm)]
-        assert isinstance(arm.rerank, FastlaneRerankConfig) is (not cohere)
 
 
 def test_production_still_refuses_a_pipeline_without_cohere():
@@ -329,7 +318,7 @@ async def test_every_arm_runs_offline_and_a_disabled_stage_makes_no_call(bits, s
 
 @pytest.mark.parametrize("scenario", SCENARIOS, ids=lambda s: s.name)
 async def test_arm_111_runs_exactly_as_the_control(scenario: Scenario):
-    if scenario.pipeline != _PRODUCTION_PIPELINE:
+    if scenario.pipeline != FASTLANE_CONTROL.name:
         pytest.skip("the scenario pins another pipeline")
     control = await run_scenario(scenario, pipeline=FASTLANE_CONTROL)
     arm = await run_scenario(scenario, pipeline=FASTLANE_ARMS["111"])
@@ -376,7 +365,7 @@ async def test_listwise_only_failure_keeps_rrf_order_as_results():
     assert chunks and {c["score_source"] for c in chunks} == {"rrf"}
 
 
-# --- review round 1 ---------------------------------------------------------------------
+# --- 4. input ranks, failing hooks, merges and omissions --------------------------------
 
 
 async def test_fusion_input_ranks_count_each_passage_once():

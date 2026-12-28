@@ -1,0 +1,564 @@
+{
+ "indicators": {
+  "billing": [],
+  "final_selection": true,
+  "fixture": false,
+  "judge_backends": [
+   "claude-subscription"
+  ],
+  "mode": "offline",
+  "model_comparison": true,
+  "notes": [
+   "Three kinds of number: a model's answers"
+  ],
+  "replay": true,
+  "sources": [
+   "replay"
+  ],
+  "synthetic_judgments": false,
+  "threshold_study": true
+ },
+ "run": {
+  "collection_order": [
+   "bible",
+   "catechism",
+   "summa"
+  ],
+  "corpus_publication": "rehearsal",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "exported_at": "2026-01-01T00:00:00+00:00",
+  "git_sha": "0000000",
+  "judge_version": null,
+  "metric_version": null,
+  "mode": "offline",
+  "run_id": "exp007-rehearsal",
+  "suite": "development-30"
+ },
+ "study": {
+  "baseline": "gpt-5.6-luna-medium",
+  "grid": [
+   0.0,
+   0.01,
+   0.02
+  ],
+  "left_out": [
+   "new-019"
+  ],
+  "losses": {
+   "duplicate": "Merged into a neighbouring passage that ",
+   "ranking": "The ranking: a weaker passage was put ab",
+   "rules": "The site's limits: its places went to pa",
+   "threshold": "The cut-off: with no cut-off this passag"
+  },
+  "measures": {
+   "points": {
+    "better": "up",
+    "label": "Points from the passages",
+    "plain": "Ranking, useful passages and precision a",
+    "unit": "of 75"
+   },
+   "weak": {
+    "better": "down",
+    "label": "Weak cards",
+    "plain": "Cards graded 0 or 1.",
+    "unit": "a list"
+   }
+  },
+  "offered": {
+   "0": 24,
+   "1": 55,
+   "2": 42,
+   "3": 50,
+   "4": 24
+  },
+  "place_kept_from": 0.25,
+  "possible": {
+   "points": 71.12434657746054,
+   "weak": 0.6666666666666666
+  },
+  "questions": [
+   {
+    "case_id": "legacy-007",
+    "question": "What does the Church teach about killing"
+   },
+   {
+    "case_id": "legacy-019",
+    "question": "I get distracted every single time I try"
+   },
+   {
+    "case_id": "new-003",
+    "question": "What does Irenaeus mean when he says Chr"
+   }
+  ],
+  "run_id": "exp007-rehearsal",
+  "setups": [
+   {
+    "ability": {
+     "different_scores": 44,
+     "exceptional": 98.38869687660011,
+     "strong": 99.30203823953825,
+     "supporting": 98.47017826454791
+    },
+    "admitted": [
+     {
+      "a_list": 0.6666666666666666,
+      "cards": 2,
+      "from": 0.95,
+      "gone": 0,
+      "grade": 4.0,
+      "grades": {
+       "0": 0,
+       "1": 0,
+       "2": 0,
+       "3": 0,
+       "4": 2
+      },
+      "strong": 100.0,
+      "to": 0.9,
+      "worth_reading": 100.0
+     },
+     {
+      "a_list": 1.6666666666666667,
+      "cards": 5,
+      "from": 0.9,
+      "gone": 0,
+      "grade": 3.4,
+      "grades": {
+       "0": 0,
+       "1": 0,
+       "2": 0,
+       "3": 3,
+       "4": 2
+      },
+      "strong": 100.0,
+      "to": 0.85,
+      "worth_reading": 100.0
+     },
+     {
+      "a_list": 1.6666666666666667,
+      "cards": 5,
+      "from": 0.85,
+      "gone": 0,
+      "grade": 3.2,
+      "grades": {
+       "0": 0,
+       "1": 0,
+       "2": 0,
+       "3": 4,
+       "4": 1
+      },
+      "strong": 100.0,
+      "to": 0.8,
+      "worth_reading": 100.0
+     }
+    ],
+    "again": [
+     {
+      "answer": 1,
+      "best": 0.66,
+      "points": [
+       68.29465867330558,
+       68.29465867330558,
+       68.29465867330558
+      ],
+      "questions": 3
+     },
+     {
+      "answer": 2,
+      "best": 0.64,
+      "points": [
+       68.32393467070435,
+       68.32393467070435,
+       68.32393467070435
+      ],
+      "questions": 3
+     }
+    ],
+    "against_own": {
+     "0.0": {
+      "interval": [
+       -2.018181818181816,
+       0.0
+      ],
+      "mean": -0.917171717171712
+     },
+     "0.5": {
+      "interval": [
+       0.7971014492753739,
+       1.3310982259375095
+      ],
+      "mean": 0.9763551586928969
+     }
+    },
+    "as_long": 0.26,
+    "baseline": true,
+    "choice": {
+     "at_best": 71.13386238005104,
+     "at_now": 69.21183039047729,
+     "best": 0.66,
+     "halves": null,
+     "left_out": {
+      "interval": [
+       1.3678172758019684,
+       2.313666325999236
+      ],
+      "mean": 1.755075007405272
+     },
+     "level": [
+      0.65,
+      0.68
+     ],
+     "level_within": 0.25,
+     "now": 0.3,
+     "other_weights": {
+      "balanced": 0.66,
+      "reader": 0.66
+     },
+     "perfect": 71.27801730135742
+    },
+    "curves": {
+     "points": [
+      68.29465867330558,
+      68.29465867330558,
+      68.29465867330558
+     ],
+     "weak": [
+      2.6666666666666665,
+      2.6666666666666665,
+      2.6666666666666665
+     ]
+    },
+    "cutoff": 0.3,
+    "key": "gpt-5.6-luna-medium",
+    "lost": {
+     "3": {
+      "offered": 50,
+      "shown": 35,
+      "why": {
+       "duplicate": 3,
+       "ranking": 2,
+       "rules": 10,
+       "threshold": 0
+      }
+     },
+     "4": {
+      "offered": 24,
+      "shown": 18,
+      "why": {
+       "duplicate": 3,
+       "ranking": 2,
+       "rules": 1,
+       "threshold": 0
+      }
+     }
+    },
+    "meaning": {
+     "bands": [
+      {
+       "exceptional": 0,
+       "from": 0.0,
+       "grade": 0,
+       "n": 10,
+       "strong": 0,
+       "supporting": 0,
+       "to": 0.1
+      },
+      {
+       "exceptional": 0,
+       "from": 0.1,
+       "grade": 0.6363636363636364,
+       "n": 11,
+       "strong": 0,
+       "supporting": 0,
+       "to": 0.2
+      },
+      {
+       "exceptional": 0,
+       "from": 0.2,
+       "grade": 0.696969696969697,
+       "n": 33,
+       "strong": 0,
+       "supporting": 0,
+       "to": 0.3
+      }
+     ],
+     "bars": {
+      "0": [
+       8,
+       2,
+       1
+      ],
+      "4": [
+       0,
+       0,
+       0
+      ]
+     },
+     "grades": [
+      {
+       "grade": 0,
+       "high": 0.255,
+       "low": 0.0,
+       "median": 0.15,
+       "n": 24
+      },
+      {
+       "grade": 1,
+       "high": 0.44400000000000006,
+       "low": 0.18,
+       "median": 0.28,
+       "n": 55
+      },
+      {
+       "grade": 2,
+       "high": 0.6199999999999999,
+       "low": 0.386,
+       "median": 0.49,
+       "n": 42
+      }
+     ]
+    },
+    "passing": [
+     65,
+     64,
+     62.666666666666664
+    ],
+    "title": "GPT-5.6 Luna, medium (production)"
+   },
+   {
+    "ability": {
+     "different_scores": 46,
+     "exceptional": 98.98157596371883,
+     "strong": 99.35407647907648,
+     "supporting": 97.91658988517413
+    },
+    "admitted": [
+     {
+      "a_list": 0.6666666666666666,
+      "cards": 2,
+      "from": 0.95,
+      "gone": 0,
+      "grade": 4.0,
+      "grades": {
+       "0": 0,
+       "1": 0,
+       "2": 0,
+       "3": 0,
+       "4": 2
+      },
+      "strong": 100.0,
+      "to": 0.9,
+      "worth_reading": 100.0
+     },
+     {
+      "a_list": 1.0,
+      "cards": 3,
+      "from": 0.9,
+      "gone": 0,
+      "grade": 3.3333333333333335,
+      "grades": {
+       "0": 0,
+       "1": 0,
+       "2": 0,
+       "3": 2,
+       "4": 1
+      },
+      "strong": 100.0,
+      "to": 0.85,
+      "worth_reading": 100.0
+     },
+     {
+      "a_list": 2.0,
+      "cards": 6,
+      "from": 0.85,
+      "gone": 0,
+      "grade": 3.3333333333333335,
+      "grades": {
+       "0": 0,
+       "1": 0,
+       "2": 0,
+       "3": 4,
+       "4": 2
+      },
+      "strong": 100.0,
+      "to": 0.8,
+      "worth_reading": 100.0
+     }
+    ],
+    "again": [
+     {
+      "answer": 1,
+      "best": 0.67,
+      "points": [
+       69.48877122288995,
+       69.48877122288995,
+       69.48877122288995
+      ],
+      "questions": 3
+     },
+     {
+      "answer": 2,
+      "best": 0.68,
+      "points": [
+       69.57229761823663,
+       69.81674206268107,
+       69.81674206268107
+      ],
+      "questions": 3
+     }
+    ],
+    "against_own": {
+     "0.0": {
+      "interval": [
+       -0.75,
+       0.0
+      ],
+      "mean": -0.4555555555555533
+     },
+     "0.5": {
+      "interval": [
+       0.8152173913043441,
+       1.5543658786676104
+      ],
+      "mean": 1.2570328071623702
+     }
+    },
+    "as_long": 0.35,
+    "baseline": false,
+    "choice": {
+     "at_best": 72.0527964349636,
+     "at_now": 69.9443267784455,
+     "best": 0.67,
+     "halves": null,
+     "left_out": {
+      "interval": [
+       1.1970758740037013,
+       2.4191619856714084
+      ],
+      "mean": 1.8521675509193802
+     },
+     "level": [
+      0.66,
+      0.7
+     ],
+     "level_within": 0.25,
+     "now": 0.3,
+     "other_weights": {
+      "balanced": 0.67,
+      "reader": 0.67
+     },
+     "perfect": 72.05897943540295
+    },
+    "curves": {
+     "points": [
+      69.48877122288995,
+      69.48877122288995,
+      69.48877122288995
+     ],
+     "weak": [
+      3,
+      3,
+      3
+     ]
+    },
+    "cutoff": 0.3,
+    "key": "gpt-6-luna-none",
+    "lost": {
+     "3": {
+      "offered": 50,
+      "shown": 34,
+      "why": {
+       "duplicate": 4,
+       "ranking": 0,
+       "rules": 12,
+       "threshold": 0
+      }
+     },
+     "4": {
+      "offered": 24,
+      "shown": 20,
+      "why": {
+       "duplicate": 2,
+       "ranking": 1,
+       "rules": 1,
+       "threshold": 0
+      }
+     }
+    },
+    "meaning": {
+     "bands": [
+      {
+       "exceptional": 0,
+       "from": 0.0,
+       "grade": 0,
+       "n": 9,
+       "strong": 0,
+       "supporting": 0,
+       "to": 0.1
+      },
+      {
+       "exceptional": 0,
+       "from": 0.1,
+       "grade": 0.25,
+       "n": 16,
+       "strong": 0,
+       "supporting": 0,
+       "to": 0.2
+      },
+      {
+       "exceptional": 0,
+       "from": 0.2,
+       "grade": 0.8421052631578947,
+       "n": 19,
+       "strong": 0,
+       "supporting": 0,
+       "to": 0.3
+      }
+     ],
+     "bars": {
+      "0": [
+       5,
+       4,
+       6
+      ],
+      "4": [
+       0,
+       0,
+       0
+      ]
+     },
+     "grades": [
+      {
+       "grade": 0,
+       "high": 0.205,
+       "low": 0.025,
+       "median": 0.13,
+       "n": 24
+      },
+      {
+       "grade": 1,
+       "high": 0.44000000000000006,
+       "low": 0.20600000000000002,
+       "median": 0.33,
+       "n": 55
+      },
+      {
+       "grade": 2,
+       "high": 0.65,
+       "low": 0.393,
+       "median": 0.535,
+       "n": 42
+      }
+     ]
+    },
+    "passing": [
+     65,
+     64.66666666666667,
+     64.66666666666667
+    ],
+    "title": "GPT-6 Luna, no reasoning"
+   }
+  ],
+  "site_cutoff": 0.3
+ }
+}

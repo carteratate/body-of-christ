@@ -1,8 +1,6 @@
-import { Fragment } from "react";
-import { footnoteSegments, type Footnote } from "@/lib/footnotes";
+import type { Footnote } from "@/lib/footnotes";
 import type { PassageHeading } from "@/lib/passage-headings";
-import { renderVerseMarkers } from "@/lib/verse-markers";
-import { PassageBlocks } from "./PassageBlocks";
+import { PassageBlocks, textWithNotes } from "./PassageBlocks";
 
 /** A passage's text with a superscript marker, carrying the note's own number, at
  *  each footnote's offset (issue #279). Without notes it is the plain passage. With
@@ -25,17 +23,7 @@ export function PassageText({ content, footnotes, headings = [] }: {
   }
   return (
     <p className="text-sm text-brand-primary leading-relaxed whitespace-pre-wrap">
-      {footnotes.length === 0
-        ? renderVerseMarkers(content)
-        : footnoteSegments(content, footnotes).map((segment, i) =>
-          segment.kind === "text"
-            ? <Fragment key={i}>{renderVerseMarkers(segment.text)}</Fragment>
-            : (
-              <sup key={i} className="text-brand-accent" style={{ fontSize: 10 }}>
-                {segment.n}
-              </sup>
-            ),
-        )}
+      {textWithNotes(content, 0, content.length, footnotes)}
     </p>
   );
 }

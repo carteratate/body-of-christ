@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { ms, usd } from "@/lib/format";
 import { plainExclusion } from "@/lib/plain";
 
 const OPENED = "theoeval-fig-open";
@@ -12,11 +13,8 @@ export function showFigure(f: Figure, digits = 2, share = false): string {
   const v = f.value;
   if (v === null || v === undefined) return "—";
   if (share) return `${Math.round(v * 100)}%`;
-  if (f.unit === "usd") {
-    const m = Math.abs(v);
-    return `${v < 0 ? "−" : ""}$${m.toFixed(m !== 0 && m < 0.01 ? 5 : 4)}`;
-  }
-  if (f.unit === "ms") return v >= 1000 ? `${(v / 1000).toFixed(2)} s` : `${Math.round(v)} ms`;
+  if (f.unit === "usd") return usd(v);
+  if (f.unit === "ms") return ms(v);
   return Number.isInteger(v) ? String(v) : v.toFixed(digits);
 }
 

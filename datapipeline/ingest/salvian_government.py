@@ -24,14 +24,11 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
-from ingest.cyril_scans import _pieces  # noqa: E402
+from ingest.cyril_scans import section_passages  # noqa: E402
 from ingest.cyril_vol47 import read_paragraphs  # noqa: E402
-from ingest.pieces import piece_reference  # noqa: E402
-from model import Document, Passage  # noqa: E402
+from model import Document  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
-from ocr.label import label_passage  # noqa: E402
 from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
 
 WORK = "sanford-salvian-government"
@@ -99,23 +96,7 @@ def _chapters_in(out: list, book: int) -> int:
 def build_document(data: dict | None = None) -> Document:
     data = data if data is not None else read_text(WORK)
     did = resolve_document_id(SOURCE, source_key(), (SOURCE, SLUG))
-    passages: list[Passage] = []
-    for key, label, paras, pages in sections(data):
-        chapter_key = make_anchor(SLUG, key)
-        pieces = _pieces(paras, ())
-        seen: dict[int, int] = {}
-        for n, (first, body) in enumerate(pieces, 1):
-            seen[first] = seen.get(first, 0) + 1
-            anchor = chapter_key if n == 1 else (
-                f"{chapter_key}{PIECE_MARK}p{first + 1}"
-                + (f"-{seen[first]}" if seen[first] > 1 else ""))
-            content = "\n\n".join(_clean(q) for q in body.split("\n\n"))
-            passage = Passage(
-                content=content,
-                reference=piece_reference(f"{TITLE}, {label}", None, None, n, len(pieces)),
-                anchor=anchor, chapter_key=chapter_key, chapter_label=label,
-                position=len(passages), unit_label=None, metadata={"pages": pages})
-            passages.append(label_passage(passage, data["metadata"]["scan_id"]))
+    passages = section_passages(sections(data), TITLE, SLUG, data["metadata"]["scan_id"], _clean)
     return Document(
         id=did, collection=SOURCE, title=TITLE, author=AUTHOR, year=YEAR,
         notes=NOTE,
@@ -130,6 +111,3 @@ def build_document(data: dict | None = None) -> Document:
 
 def build_documents() -> list[Document]:
     return [build_document()]
-
-
-__all__ = ["WORK", "build_document", "build_documents", "sections"]

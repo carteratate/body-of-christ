@@ -10,11 +10,13 @@ LXXVIII; `npnf110.prepare` moves that text into the homilies' own divs, keeping 
 paragraph's number (`iii.LII-p76` becomes `iii.homily-LIII-p76`). Each live passage of those
 three homilies that the build no longer makes is redirected (`moved`) to the passage that
 now holds its opening paragraph, and its row marked `redirected`; `npnf_registry.py` then
-registers the new passages as for any build.
+registers the new passages as for any build. Run again, it changes nothing: a row already
+`redirected` keeps its redirect.
 """
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import os
 import sys
 
@@ -56,8 +58,10 @@ def _holder(doc, chapter: str, locator: str):
 def plan(reg: registry.WorkRegistry, doc):
     built = {p.anchor for p in doc.passages}
     rows = [dict(r) for r in reg.passages]
+    active = {r["passage_id"] for r in rows if r["status"] == "active"}
     out = [dict(r) for r in reg.redirects
            if not (r.get("added_by") == ITEM and r["document_id"] == DOCUMENT_ID
+                   and r["old_passage_id"] in active
                    and r["old_anchor"].split(PIECE_MARK)[0] in CHAPTERS)]
     for r in rows:
         if r["document_id"] != DOCUMENT_ID or r["status"] != "active" or r["anchor"] in built:
@@ -88,9 +92,8 @@ def main(argv: list[str] | None = None) -> int:
     added = [r for r in out if r not in reg.redirects]
     for r in added:
         print(f"{r['old_anchor']} -> {r['new_anchor']}")
-    if not args.dry_run:
-        registry.write_registry(registry.WorkRegistry(
-            reg.works, rows, out, reg.removals, reg.kept_text, held_texts=reg.held_texts))
+    if not args.dry_run and (rows, out) != (reg.passages, reg.redirects):
+        registry.write_registry(dataclasses.replace(reg, passages=rows, redirects=out))
     return 0
 
 

@@ -25,7 +25,7 @@ from typing import Any
 
 from app.config import settings
 from app.rag.pipelines import trace as stage_trace
-from app.rag.steps import budget, rerank_cohere
+from app.rag.steps import arrange, budget, rerank_cohere
 from app.rag.steps.cost_tracker import CostTracker
 from app.rag.steps.llm_rerank import listwise
 from app.rag.steps.llm_rerank.openai_provider import PROVIDER as LUNA_PROVIDER
@@ -372,6 +372,7 @@ async def run(
     cost_tracker: CostTracker,
     terminal_candidate_budget: int | None = None,
     citations: Any = None,
+    two_calls: arrange.ArrangeConfig | None = None,
 ) -> tuple[list[RankedChunk], list[RankedChunk]]:
     """Rerank per `config`.
 
@@ -381,6 +382,9 @@ async def run(
 
     `citations` is evaluation only (`citation_retrieval.RerankHook`, #728): None in
     production, where nothing below changes.
+
+    `two_calls`: the listwise call only rates, with its own prompt and reasoning setting,
+    because a second call will pick and order the list (`steps/arrange.py`).
     """
     mode = config.mode
 
@@ -418,10 +422,13 @@ async def run(
     if citations is not None:
         pool = citations.seat(pool, per_collection)
     provider = config.provider()
+    if two_calls is not None:
+        provider = two_calls.rater(provider)
     terminal_started = time.perf_counter()
     cost_before_terminal = cost_tracker.total_cost()
     ranked = await listwise.rerank_pool(
         pool, query, cost_tracker, provider, step=f"rerank_listwise_{provider.name}",
+        **({} if two_calls is None else {"prompt": arrange.rating_prompt}),
     )
     _trace_listwise(pool, ranked)
     if terminal_candidate_budget is not None:

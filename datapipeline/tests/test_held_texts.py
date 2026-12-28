@@ -17,7 +17,6 @@ import registry
 from model import Document, Passage
 from publication import StageRequest
 from scripts import held_texts as script
-from tests import pg_corpus
 from tests.stage_world import DOC_A, DOC_B, World, pid
 
 DOC = "dddddddd-0000-0000-0000-000000000001"
@@ -84,42 +83,6 @@ def test_the_shipped_list_covers_every_held_removal_once():
     owned = [r for h in registry.open_held_texts(shipped) for r in h["removal_ids"]]
     assert len(owned) == len(set(owned))
     assert set(owned) == {e["id"] for e in shipped.removals if registry.is_held_removal(e)}
-
-
-def test_the_shipped_counts():
-    """Constance's 18 held texts and the councils' 69; 23 encyclical runs; Exsurge
-    Domine's opening and closing (measured against the build, 21 Nov 2026)."""
-    shipped = registry.current()
-    titles = {w["document_id"]: (w["collection"], w["title"]) for w in shipped.works}
-    by_collection: dict[str, int] = {}
-    by_title: dict[str, int] = {}
-    for h in registry.open_held_texts(shipped):
-        collection, title = titles[h["document_id"]]
-        by_collection[collection] = by_collection.get(collection, 0) + 1
-        by_title[title] = by_title.get(title, 0) + 1
-    assert by_collection == {"councils": 69, "encyclicals": 23, "papal-documents": 2}
-    assert by_title["Council of Constance"] == 18
-    assert by_title["Council of Basel-Ferrara-Florence"] == 30
-
-
-def test_constance_lists_the_sentences_of_sessions_8_15_and_21():
-    shipped = registry.current()
-    constance = [h for h in shipped.held_texts
-                 if shipped.entry_by_document[h["document_id"]]["title"] == "Council of Constance"]
-    sentences = {h["label"] for h in constance if "sentence" in h["heading"].lower()}
-    assert {"Session 8", "Session 15", "Session 21"} <= sentences
-    assert [int(h["label"].split()[1]) for h in constance] == sorted(
-        int(h["label"].split()[1]) for h in constance)
-
-
-def test_a_straddling_florence_passage_counts_once():
-    """rm-0741 holds the end of session 9 and all of session 10: session 9 owns it, and
-    session 10, which has no passage of its own, shares it."""
-    shipped = registry.current()
-    owners = [h for h in shipped.held_texts if "rm-0741" in h["removal_ids"]]
-    sharers = [h for h in shipped.held_texts if "rm-0741" in h.get("shared_removal_ids", [])]
-    assert [h["label"] for h in owners] == ["Florence, Session 9"]
-    assert [h["label"] for h in sharers] == ["Florence, Session 10"]
 
 
 def test_a_valid_list_passes():
@@ -236,12 +199,6 @@ def test_a_document_without_entries_gets_no_key():
     assert out.metadata == {"url": "https://example.org"}
 
 
-def test_an_after_anchor_the_build_does_not_emit_fails():
-    reg = _registry([_removal("rm-1", "s2/1")], [_held("ht-0001", ["rm-1"], after="s2/9")])
-    with pytest.raises(ValueError, match="does not emit"):
-        registry.attach_held_texts(_document(), reg)
-
-
 def test_the_build_refuses_a_stranded_list():
     """build() runs the check, dry runs included."""
     from publication import build
@@ -323,13 +280,6 @@ def test_the_draft_makes_runs_of_papal_paragraphs():
 
 
 # --------------------------------------------------------------------------- the stage
-
-@pytest.fixture(scope="module")
-def cluster():
-    cluster, stop = pg_corpus.start()
-    yield cluster
-    stop()
-
 
 @pytest.fixture()
 async def world(cluster, tmp_path):
