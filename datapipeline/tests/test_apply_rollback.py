@@ -747,6 +747,27 @@ async def test_rollback_calls_reverse_remap_in_the_same_transaction(world):
     assert remap.calls[-1] == ("reverse", True, RELEASE, 2)
 
 
+async def test_apply_and_rollback_outlast_the_database_statement_timeout(world):
+    # One statement over a whole stage took more than the live default, 2 minutes (batch 17).
+    old = _renumber_a2(world)
+    await _user_rows(world, old)
+    await _stage(world)
+    seen = []
+
+    class Remap(FakeRemap):
+        async def forward(self, conn, *args):
+            seen.append(await conn.fetchval("SHOW statement_timeout"))
+            return await super().forward(conn, *args)
+
+        async def reverse(self, conn, release):
+            seen.append(await conn.fetchval("SHOW statement_timeout"))
+            return await super().reverse(conn, release)
+
+    await _apply(world, remap=Remap())
+    await _rollback(world, remap=Remap())
+    assert seen == [A.STATEMENT_TIMEOUT] * 2
+
+
 async def test_rollback_restores_deleted_redirects_and_tombstones(world):
     """Publish A redirects a split piece; publish B reclaims it (deleting A's redirect)
     and un-retires another ID (deleting its tombstone); rolling B back brings both rows
