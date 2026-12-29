@@ -460,5 +460,107 @@
   "find": "shall hill Him,",
   "replace": "shall kill Him,",
   "why": "p. 576 prints 'shall kill Him'; the transcription had 'shall hill Him'"
+ },
+ {
+  "passage": "0662",
+  "find": "them,even",
+  "replace": "them, even",
+  "why": "a space lost between two words (the final read before the December 2026 publish)"
+ },
+ {
+  "passage": "0584",
+  "find": "straightway,after",
+  "replace": "straightway, after",
+  "why": "the page separates the two words; the space was lost in the transcription"
+ },
+ {
+  "passage": "0595",
+  "find": "honours,and",
+  "replace": "honours, and",
+  "why": "the page separates the two words; the space was lost in the transcription"
+ },
+ {
+  "passage": "0737",
+  "find": "however,, have",
+  "replace": "however, have",
+  "why": "the page prints 'however, have'; the transcription had 'however,, have'"
+ },
+ {
+  "passage": "0004",
+  "find": "descended in a child",
+  "replace": "descended in a cloud",
+  "why": "the page prints 'descended in a cloud'; the transcription had 'descended in a child'"
+ },
+ {
+  "passage": "0022",
+  "find": "opinion, bnt in",
+  "replace": "opinion, but in",
+  "why": "the page prints 'opinion, but in'; the transcription had 'opinion, bnt in'"
+ },
+ {
+  "passage": "0074",
+  "find": "knew Ms lord",
+  "replace": "knew his lord",
+  "why": "the page prints 'knew his lord'; the transcription had 'knew Ms lord'"
+ },
+ {
+  "passage": "0085",
+  "find": "hut we-shall",
+  "replace": "but we shall",
+  "why": "the page prints 'but we shall'; the transcription had 'hut we-shall'"
+ },
+ {
+  "passage": "0143",
+  "find": "thou shall see the glory",
+  "replace": "thou shalt see the glory",
+  "why": "the page prints 'thou shalt see the glory'; the transcription had 'thou shall see the glory'"
+ },
+ {
+  "passage": "0179",
+  "find": "lifted up from, the",
+  "replace": "lifted up from the",
+  "why": "the page prints 'lifted up from the'; the transcription had 'lifted up from, the'"
+ },
+ {
+  "passage": "0249",
+  "find": "thou shall follow",
+  "replace": "thou shalt follow",
+  "why": "the page prints 'thou shalt follow'; the transcription had 'thou shall follow'"
+ },
+ {
+  "passage": "0259",
+  "find": "of tvhom",
+  "replace": "of whom",
+  "why": "the page prints 'of whom'; the transcription had 'of tvhom'"
+ },
+ {
+  "passage": "0262",
+  "find": "been so denied",
+  "replace": "been so defiled",
+  "why": "the page prints 'been so defiled'; the transcription had 'been so denied'"
+ },
+ {
+  "passage": "0340",
+  "find": "and, the world",
+  "replace": "and the world",
+  "why": "the page prints 'and the world'; the transcription had 'and, the world'"
+ },
+ {
+  "passage": "0417",
+  "find": "undoubtedly the ease",
+  "replace": "undoubtedly the case",
+  "why": "the page prints 'undoubtedly the case'; the transcription had 'undoubtedly the ease'"
+ },
+ {
+  "passage": "0491",
+  "find": "Thou earnest forth",
+  "replace": "Thou camest forth",
+  "why": "the page prints 'Thou camest forth'; the transcription had 'Thou earnest forth'"
+ },
+ {
+  "passage": "0493",
+  "find": "Be ye now believe",
+  "replace": "Do ye now believe",
+  "why": "the page prints 'Do ye now believe'; the transcription had 'Be ye now believe'"
  }
 ]

@@ -3,14 +3,14 @@ from __future__ import annotations
 
 import pytest
 
-from ingest import (catena_scans, chrysostom_lazarus, councils_deferrari, councils_schroeder,
-                    gregory_moralia, john_of_the_cross, npnf110, palladius_lausiac,
-                    roman_catechism, salvian_government, stromata_chadwick, teresa_scans)
+from ingest import (catena_scans, councils_deferrari, councils_schroeder, john_of_the_cross,
+                    npnf110, palladius_lausiac, roman_catechism, salvian_government, stromata_chadwick, teresa_scans)
 from ocr.fixes import read_text
 
 WORKS = [
-    roman_catechism.WORK, chrysostom_lazarus.WORK, gregory_moralia.WORK,
-    salvian_government.WORK, palladius_lausiac.WORK,
+    # Chrysostom on Lazarus and Gregory's Moralia are "pending": a typo in a passage Carter
+    # had checked was corrected on 28 Dec 2026, by his decision.
+    roman_catechism.WORK, salvian_government.WORK, palladius_lausiac.WORK,
     catena_scans.LUKE.work,     # Carter's check of the 20-passage sample, all matching (14 Dec 2026)
     npnf110.WORK,               # Carter's check, 8 Dec 2026: 20 of 20
     npnf110.GAPS_WORK,          # Carter's check, 8 Dec 2026: 5 of 5

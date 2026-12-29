@@ -1,0 +1,4861 @@
+[
+ {
+  "passage": "0001",
+  "find": "DOMINE EXAUDI.\n\nPsalm",
+  "replace": "THE FIFTH PENITENTIAL PSALM.\n\nDOMINE EXAUDI.\n\nPsalm",
+  "why": "p. 1: the first heading line, 'THE FIFTH PENITENTIAL PSALM.', was lost. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "\\vc may",
+  "replace": "we may",
+  "why": "p. 1: OCR '\\vc may' for 'we may'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "makelh",
+  "replace": "maketh",
+  "why": "p. 1: OCR 'makelh' for 'maketh'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "v.reichedness",
+  "replace": "wretchedness",
+  "why": "p. 1: OCR 'v.reichedness' for 'wretchedness'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "Blessed J-ord",
+  "replace": "Blessed Lord",
+  "why": "p. 1: OCR 'Blessed J-ord' for 'Blessed Lord'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "amongst all. He",
+  "replace": "amongst all, He",
+  "why": "p. 1: OCR 'amongst all. He' for 'amongst all, He'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "uccipietis, quccrite",
+  "replace": "accipietis, quærite",
+  "why": "p. 1: OCR 'uccipietis, quccrite' for 'accipietis, quærite'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "boih",
+  "replace": "both",
+  "why": "p. 1: OCR 'boih' for 'both'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "Hie est filius?neus dilectus in quo mi hi bene cofnplacui",
+  "replace": "Hic est filius meus dilectus in quo mihi bene complacui",
+  "why": "p. 1: OCR 'Hie est filius?neus dilectus in quo mi hi bene cofnplacui' for 'Hic est filius meus dilectus in quo mihi bene complacui'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "which^ followeth, saying. Ipsnm audit e",
+  "replace": "which1 followeth, saying, Ipsum audite",
+  "why": "p. 1: OCR 'which^ followeth, saying. Ipsnm audit e' for 'which1 followeth, saying, Ipsum audite'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "v*-illing",
+  "replace": "willing",
+  "why": "p. 2: OCR 'v*-illing' for 'willing'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "Major e7?i efm/i caritate77i ne?}io habet quain ut animam suam qtiis po?iat",
+  "replace": "Majorem enim caritatem nemo habet quam ut animam suam quis ponat",
+  "why": "p. 2: OCR 'Major e7?i efm/i caritate77i ne?}io habet quain ut animam suam qtiis po?iat' for 'Majorem enim caritatem nemo habet quam ut animam suam quis ponat'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "our oft'ences suft'ered",
+  "replace": "our offences suffered",
+  "why": "p. 2: OCR 'our oft'ences suft'ered' for 'our offences suffered'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "oft hava",
+  "replace": "oft have",
+  "why": "p. 2: OCR 'oft hava' for 'oft have'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "D'nniUe 7iobis debita 7iostra",
+  "replace": "Dimitte nobis debita nostra",
+  "why": "p. 2: OCR 'D'nniUe 7iobis debita 7iostra' for 'Dimitte nobis debita nostra'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "imto",
+  "replace": "unto",
+  "why": "p. 2: OCR 'imto' for 'unto'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "rev erence",
+  "replace": "reverence",
+  "why": "p. 3: OCR 'rev erence' for 'reverence'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "tlaem",
+  "replace": "them",
+  "why": "p. 3: OCR 'tlaem' for 'them'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "asking. ' It",
+  "replace": "asking. It",
+  "why": "p. 3: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "m.ayest",
+  "replace": "mayest",
+  "why": "p. 3: OCR 'm.ayest' for 'mayest'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "eft'ectually hear me",
+  "replace": "effectually hear me",
+  "why": "p. 3: OCR 'eft'ectually hear me' for 'effectually hear me'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "oratioJiem vieaui",
+  "replace": "orationem meam",
+  "why": "p. 3: OCR 'oratioJiem vieaui' for 'orationem meam'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "than^",
+  "replace": "than1",
+  "why": "p. 3: OCR 'than^' for 'than1'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "yEschines",
+  "replace": "Æschines",
+  "why": "p. 3: OCR 'yEschines' for 'Æschines'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "said. '\" What",
+  "replace": "said, \" What",
+  "why": "p. 3: OCR 'said. '\" What' for 'said, \" What'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "man's o",
+  "replace": "man’s o",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0003",
+  "find": "sighing and said, \" What if ye had heard",
+  "replace": "sighing and said, “What if ye had heard",
+  "why": "p. 2: the opening quotation mark, read without its space."
+ },
+ {
+  "passage": "0003",
+  "find": "cannot tell what it should be called.",
+  "replace": "cannot tell what it should be called.”",
+  "why": "p. 2: the print leaves this quotation open; it is closed where it ends."
+ },
+ {
+  "passage": "0004",
+  "find": "movetb",
+  "replace": "moveth",
+  "why": "p. 3: OCR 'movetb' for 'moveth'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "than^",
+  "replace": "than1",
+  "why": "p. 3: OCR 'than^' for 'than1'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "us^",
+  "replace": "us1",
+  "why": "p. 4: OCR 'us^' for 'us1'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "Ave hear",
+  "replace": "we hear",
+  "why": "p. 4: OCR 'Ave hear' for 'we hear'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "they, make",
+  "replace": "they make",
+  "why": "p. 4: a speck read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "v\\ith",
+  "replace": "with",
+  "why": "p. 4: OCR 'v\\ith' for 'with'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "suft'er",
+  "replace": "suffer",
+  "why": "p. 4: OCR 'suft'er' for 'suffer'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "77ieus ad te venial",
+  "replace": "meus ad te veniat",
+  "why": "p. 4: OCR '77ieus ad te venial' for 'meus ad te veniat'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "man's i",
+  "replace": "man’s i",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0005",
+  "find": "m.ercy. I fear",
+  "replace": "mercy, I fear",
+  "why": "p. 4: OCR 'm.ercy. I fear' for 'mercy, I fear'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "certain' man",
+  "replace": "certain man",
+  "why": "p. 4: a speck read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "jaciein tiiam a 7ne",
+  "replace": "faciem tuam a me",
+  "why": "p. 5: OCR 'jaciein tiiam a 7ne' for 'faciem tuam a me'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "because^",
+  "replace": "because1",
+  "why": "p. 5: OCR 'because^' for 'because1'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "v/ithin",
+  "replace": "within",
+  "why": "p. 5: OCR 'v/ithin' for 'within'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "ofifended",
+  "replace": "offended",
+  "why": "p. 6: OCR 'ofifended' for 'offended'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "guacunque die tribulor, incUna ad me ourein",
+  "replace": "quacunque die tribulor, inclina ad me aurem",
+  "why": "p. 6: OCR 'guacunque die tribulor, incUna ad me ourein' for 'quacunque die tribulor, inclina ad me aurem'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "Tliine",
+  "replace": "Thine",
+  "why": "p. 6: OCR 'Tliine' for 'Thine'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "Miserere?nei, Do?nine",
+  "replace": "Miserere mei, Domine",
+  "why": "p. 6: OCR 'Miserere?nei, Do?nine' for 'Miserere mei, Domine'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "filia 7nea male a dceiiionio",
+  "replace": "filia mea male a dæmonio",
+  "why": "p. 6: OCR 'filia 7nea male a dceiiionio' for 'filia mea male a dæmonio'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "hov/",
+  "replace": "how",
+  "why": "p. 6: OCR 'hov/' for 'how'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "all^",
+  "replace": "all1",
+  "why": "p. 6: OCR 'all^' for 'all1'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "though^",
+  "replace": "though2",
+  "why": "p. 6: OCR 'though^' for 'though2'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "that^",
+  "replace": "that1",
+  "why": "p. 7: OCR 'that^' for 'that1'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "A'on est boniim sumere panem filiorum et mittere cauibus ad 7nanducandum",
+  "replace": "Non est bonum sumere panem filiorum et mittere canibus ad manducandum",
+  "why": "p. 7: OCR 'A'on est boniim sumere panem filiorum et mittere cauibus ad 7nanducandum' for 'Non est bonum sumere panem filiorum et mittere canibus ad manducandum'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "all things. Thou",
+  "replace": "all things, Thou",
+  "why": "p. 7: OCR 'all things. Thou' for 'all things, Thou'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "doctrine, ^ that",
+  "replace": "doctrine,2 that",
+  "why": "p. 7: OCR 'doctrine, ^ that' for 'doctrine,2 that'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "great estates. He",
+  "replace": "great estates, He",
+  "why": "p. 7: OCR 'great estates. He' for 'great estates, He'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "O tnulier, inagna est fides tua: fiat tibi siciit",
+  "replace": "O mulier, magna est fides tua: fiat tibi sicut",
+  "why": "p. 7: OCR 'O tnulier, inagna est fides tua: fiat tibi siciit' for 'O mulier, magna est fides tua: fiat tibi sicut'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "shortly, hi qua-cunque",
+  "replace": "shortly. In quacunque",
+  "why": "p. 7: OCR 'shortly, hi qua-cunque' for 'shortly. In quacunque'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "exaudi vie",
+  "replace": "exaudi me",
+  "why": "p. 7: OCR 'exaudi vie' for 'exaudi me'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "Csesar",
+  "replace": "Cæsar",
+  "why": "p. 8: OCR 'Csesar' for 'Cæsar'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "Croesus",
+  "replace": "Crœsus",
+  "why": "p. 8: OCR 'Croesus' for 'Crœsus'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "thought of ^ many",
+  "replace": "thought of1 many",
+  "why": "p. 8: OCR 'thought of ^ many' for 'thought of1 many'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "AIox ut hoiiorificati",
+  "replace": "Mox ut honorificati",
+  "why": "p. 8: OCR 'AIox ut hoiiorificati' for 'Mox ut honorificati'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "que-madinodum ftimus",
+  "replace": "quemadmodum fumus",
+  "why": "p. 8: OCR 'que-madinodum ftimus' for 'quemadmodum fumus'. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "followeth. Quia defecerunt slcut fu?7tus",
+  "replace": "followeth, Quia defecerunt sicut fumus",
+  "why": "p. 9: OCR 'followeth. Quia defecerunt slcut fu?7tus' for 'followeth, Quia defecerunt sicut fumus'. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "importune^",
+  "replace": "importune1",
+  "why": "p. 9: OCR 'importune^' for 'importune1'. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "ihey",
+  "replace": "they",
+  "why": "p. 9: OCR 'ihey' for 'they'. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "other^",
+  "replace": "other2",
+  "why": "p. 9: OCR 'other^' for 'other2'. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "ing's c",
+  "replace": "ing’s c",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0010",
+  "find": "nce's (",
+  "replace": "nce’s (",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0011",
+  "find": "w^oman",
+  "replace": "woman",
+  "why": "p. 9: OCR 'w^oman' for 'woman'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "forasrnuch",
+  "replace": "forasmuch",
+  "why": "p. 9: OCR 'forasrnuch' for 'forasmuch'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "over-conieth",
+  "replace": "overcometh",
+  "why": "p. 10: OCR 'over-conieth' for 'overcometh'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "77iea sicut cremimn",
+  "replace": "mea sicut cremium",
+  "why": "p. 10: OCR '77iea sicut cremimn' for 'mea sicut cremium'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "Siciti adipe et pi/igi/edine",
+  "replace": "Sicut adipe et pinguedine",
+  "why": "p. 10: OCR 'Siciti adipe et pi/igi/edine' for 'Sicut adipe et pinguedine'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "sum tU f(xnum.:",
+  "replace": "sum ut fœnum:",
+  "why": "p. 10: OCR 'sum tU f(xnum.:' for 'sum ut fœnum:'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "chined/",
+  "replace": "chined,1",
+  "why": "p. 11: OCR 'chined/' for 'chined,1'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "the^",
+  "replace": "the2",
+  "why": "p. 11: OCR 'the^' for 'the2'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "projeri bomim",
+  "replace": "profert bonum",
+  "why": "p. 11: OCR 'projeri bomim' for 'profert bonum'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "Ariiit cor 7neum",
+  "replace": "Aruit cor meum",
+  "why": "p. 11: OCR 'Ariiit cor 7neum' for 'Aruit cor meum'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": ".Yon in solo pane vivit ho?no, sed de om/ii",
+  "replace": "Non in solo pane vivit homo, sed de omni",
+  "why": "p. 11: OCR '.Yon in solo pane vivit ho?no, sed de om/ii' for 'Non in solo pane vivit homo, sed de omni'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "vrord",
+  "replace": "word",
+  "why": "p. 11: OCR 'vrord' for 'word'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "havdng",
+  "replace": "having",
+  "why": "p. 12: OCR 'havdng' for 'having'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "tievotion",
+  "replace": "devotion",
+  "why": "p. 12: OCR 'tievotion' for 'devotion'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "meimi",
+  "replace": "meum",
+  "why": "p. 12: OCR 'meimi' for 'meum'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "thereafter,^",
+  "replace": "thereafter,1",
+  "why": "p. 12: OCR 'thereafter,^' for 'thereafter,1'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "sav-oureth",
+  "replace": "savoureth",
+  "why": "p. 12: OCR 'sav-oureth' for 'savoureth'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "where- contrariwise",
+  "replace": "where2 contrariwise",
+  "why": "p. 12: OCR 'where- contrariwise' for 'where2 contrariwise'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "my; soul",
+  "replace": "my soul",
+  "why": "p. 13: a speck read as a semicolon. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "adhcesit os 7neum carni inece",
+  "replace": "adhæsit os meum carni meæ",
+  "why": "p. 13: OCR 'adhcesit os 7neum carni inece' for 'adhæsit os meum carni meæ'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "manner^",
+  "replace": "manner1",
+  "why": "p. 13: OCR 'manner^' for 'manner1'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "Prsesidius",
+  "replace": "Præsidius",
+  "why": "p. 14: OCR 'Prsesidius' for 'Præsidius'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "eft'usion",
+  "replace": "effusion",
+  "why": "p. 14: OCR 'eft'usion' for 'effusion'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "and \"destroyed",
+  "replace": "and destroyed",
+  "why": "p. 14: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "Sifnilis f actus su??2 pellicajio soli-tudinis",
+  "replace": "Similis factus sum pellicano solitudinis",
+  "why": "p. 14: OCR 'Sifnilis f actus su??2 pellicajio soli-tudinis' for 'Similis factus sum pellicano solitudinis'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "like t©",
+  "replace": "like to",
+  "why": "p. 14: OCR 'like t©' for 'like to'. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "Et /actus simt sictd nycticorax in domi-cilio",
+  "replace": "Et factus sum sicut nycticorax in domicilio",
+  "why": "p. 15: OCR 'Et /actus simt sictd nycticorax in domi-cilio' for 'Et factus sum sicut nycticorax in domicilio'. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "Avhere",
+  "replace": "where",
+  "why": "p. 15: OCR 'Avhere' for 'where'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "quccrens qjiem",
+  "replace": "quærens quem",
+  "why": "p. 15: OCR 'quccrens qjiem' for 'quærens quem'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "ramiping",
+  "replace": "ramping",
+  "why": "p. 15: OCR 'ramiping' for 'ramping'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "Anitna",
+  "replace": "Anima",
+  "why": "p. 15: OCR 'Anitna' for 'Anima'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "venaniium",
+  "replace": "venantium",
+  "why": "p. 16: OCR 'venaniium' for 'venantium'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "sus-pecteth",
+  "replace": "suspecteth",
+  "why": "p. 16: OCR 'sus-pecteth' for 'suspecteth'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "feateth^",
+  "replace": "feateth1",
+  "why": "p. 16: OCR 'feateth^' for 'feateth1'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "to\" make",
+  "replace": "to make",
+  "why": "p. 16: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "en'un",
+  "replace": "enim",
+  "why": "p. 16: OCR 'en'un' for 'enim'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "coelis",
+  "replace": "cœlis",
+  "why": "p. 16: OCR 'coelis' for 'cœlis'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "f the devil's snares, t",
+  "replace": "f the devil’s snares, t",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0018",
+  "find": "m the devil's snares, l",
+  "replace": "m the devil’s snares, l",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0018",
+  "find": "the devil's snares ",
+  "replace": "the devil’s snares ",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0019",
+  "find": "thesaiiros in cado",
+  "replace": "thesauros in cœlo",
+  "why": "p. 16: OCR 'thesaiiros in cado' for 'thesauros in cœlo'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "tecio: '\"",
+  "replace": "tecto: \"",
+  "why": "p. 17: OCR 'tecio: '\"' for 'tecto: \"'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "sufifering",
+  "replace": "suffering",
+  "why": "p. 18: OCR 'sufifering' for 'suffering'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "Tola die exprobrabant mihi i}ii??n'ci met",
+  "replace": "Tota die exprobrabant mihi inimici mei",
+  "why": "p. 18: OCR 'Tola die exprobrabant mihi i}ii??n'ci met' for 'Tota die exprobrabant mihi inimici mei'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "gambade,^",
+  "replace": "gambade,1",
+  "why": "p. 18: OCR 'gambade,^' for 'gambade,1'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "not- of",
+  "replace": "not2 of",
+  "why": "p. 18: OCR 'not- of' for 'not2 of'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "v.ritten",
+  "replace": "written",
+  "why": "p. 18: OCR 'v.ritten' for 'written'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "Circionvefiiamiis justum quia coniraritis esl operibus Jiostris",
+  "replace": "Circumveniamus justum quia contrarius est operibus nostris",
+  "why": "p. 18: OCR 'Circionvefiiamiis justum quia coniraritis esl operibus Jiostris' for 'Circumveniamus justum quia contrarius est operibus nostris'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "foUoweth",
+  "replace": "followeth",
+  "why": "p. 18: OCR 'foUoweth' for 'followeth'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "adversuin me jiirabant",
+  "replace": "adversum me jurabant",
+  "why": "p. 18: OCR 'adversuin me jiirabant' for 'adversum me jurabant'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "sinful life. \"",
+  "replace": "sinful life, \"",
+  "why": "p. 18: OCR 'sinful life. \"' for 'sinful life, \"'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "tariquam pa7W77i 7?ianducabam",
+  "replace": "tanquam panem manducabam",
+  "why": "p. 18: OCR 'tariquam pa7W77i 7?ianducabam' for 'tanquam panem manducabam'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "Avith",
+  "replace": "with",
+  "why": "p. 18: OCR 'Avith' for 'with'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "roileth",
+  "replace": "rolleth",
+  "why": "p. 19: OCR 'roileth' for 'rolleth'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "7naHducare qtte7n",
+  "replace": "manducare quem",
+  "why": "p. 19: OCR '7naHducare qtte7n' for 'manducare quem'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "by^",
+  "replace": "by1",
+  "why": "p. 19: OCR 'by^' for 'by1'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "potu?n",
+  "replace": "potum",
+  "why": "p. 19: OCR 'potu?n' for 'potum'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "followeth. Quia cinerefn tan-qiiam panetn jnanducaba?n et potum?neinn cum",
+  "replace": "followeth, Quia cinerem tanquam panem manducabam et potum meum cum",
+  "why": "p. 19: OCR 'followeth. Quia cinerefn tan-qiiam panetn jnanducaba?n et potum?neinn cum' for 'followeth, Quia cinerem tanquam panem manducabam et potum meum cum'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "tanqua77i panefn niandticabain et po-tiim 7neuin cum fleiu 7nisceba?7i: a facie tree indig/ia-tiotiis tuce",
+  "replace": "tanquam panem manducabam et potum meum cum fletu miscebam: a facie iræ indignationis tuæ",
+  "why": "p. 20: OCR 'tanqua77i panefn niandticabain et po-tiim 7neuin cum fleiu 7nisceba?7i: a facie tree indig/ia-tiotiis tuce' for 'tanquam panem manducabam et potum meum cum fletu miscebam: a facie iræ indignationis tuæ'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "man's m",
+  "replace": "man’s m",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0021",
+  "find": "her's w",
+  "replace": "her’s w",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0021",
+  "find": "ed ' dri",
+  "replace": "ed ‘dri",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0021",
+  "find": "nk ': E",
+  "replace": "nk’: E",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0022",
+  "find": "religion. \"i",
+  "replace": "religion.\"1",
+  "why": "p. 20: OCR 'religion. \"i' for 'religion.\"1'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "is 'it",
+  "replace": "is it",
+  "why": "p. 21: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "by^",
+  "replace": "by1",
+  "why": "p. 21: OCR 'by^' for 'by1'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "the- own",
+  "replace": "the2 own",
+  "why": "p. 21: OCR 'the- own' for 'the2 own'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "An^",
+  "replace": "An3",
+  "why": "p. 21: OCR 'An^' for 'An3'. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "up. we by",
+  "replace": "up, we by",
+  "why": "p. 21: OCR 'up. we by' for 'up, we by'. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "aU'nisti vie",
+  "replace": "allisisti me",
+  "why": "p. 21: OCR 'aU'nisti vie' for 'allisisti me'. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "Flere",
+  "replace": "Here",
+  "why": "p. 21: OCR 'Flere' for 'Here'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "know^",
+  "replace": "know1",
+  "why": "p. 22: OCR 'know^' for 'know1'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "of- great",
+  "replace": "of2 great",
+  "why": "p. 22: OCR 'of- great' for 'of2 great'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "poet,* saying. Corpora mag-nanimo",
+  "replace": "poet,4 saying, Corpora magnanimo",
+  "why": "p. 22: OCR 'poet,* saying. Corpora mag-nanimo' for 'poet,4 saying, Corpora magnanimo'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "woodness,^",
+  "replace": "woodness,5",
+  "why": "p. 22: OCR 'woodness,^' for 'woodness,5'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "qucecunque",
+  "replace": "quæcunque",
+  "why": "p. 22: OCR 'qucecunque' for 'quæcunque'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "experience^",
+  "replace": "experience1",
+  "why": "p. 23: OCR 'experience^' for 'experience1'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "casting- no",
+  "replace": "casting2 no",
+  "why": "p. 23: OCR 'casting- no' for 'casting2 no'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "declina-vcriint el ego sicut foenuJU",
+  "replace": "declinaverunt et ego sicut fœnum",
+  "why": "p. 23: OCR 'declina-vcriint el ego sicut foenuJU' for 'declinaverunt et ego sicut fœnum'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "CBiernufJi pennanes",
+  "replace": "æternum permanes",
+  "why": "p. 23: OCR 'CBiernufJi pennanes' for 'æternum permanes'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "noughty,-*",
+  "replace": "noughty,3",
+  "why": "p. 23: OCR 'noughty,-*' for 'noughty,3'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "v,orld",
+  "replace": "world",
+  "why": "p. 23: OCR 'v,orld' for 'world'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "omnipotenLiain iiiam parcendo maxhiie et??userando mauifestas",
+  "replace": "omnipotentiam tuam parcendo maxime et miserando manifestas",
+  "why": "p. 24: OCR 'omnipotenLiain iiiam parcendo maxhiie et??userando mauifestas' for 'omnipotentiam tuam parcendo maxime et miserando manifestas'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "\\\\'ho",
+  "replace": "Who",
+  "why": "p. 24: OCR '\\\\'ho' for 'Who'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "manifestas: \" Blessed Lord, Who sheweth",
+  "replace": "manifestas: “Blessed Lord, Who sheweth",
+  "why": "p. 22: the opening quotation mark, read without its space."
+ },
+ {
+  "passage": "0026",
+  "find": "parcel neqiie miser e-bitur",
+  "replace": "parcet neque miserebitur",
+  "why": "p. 24: OCR 'parcel neqiie miser e-bitur' for 'parcet neque miserebitur'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "be meek. Thou",
+  "replace": "be meek, Thou",
+  "why": "p. 24: OCR 'be meek. Thou' for 'be meek, Thou'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "Sapience^ Tti qui dissimiilas peccaia hominmn propter panitentiam",
+  "replace": "Sapience1 Tu qui dissimulas peccata hominum propter pœnitentiam",
+  "why": "p. 24: OCR 'Sapience^ Tti qui dissimiilas peccaia hominmn propter panitentiam' for 'Sapience1 Tu qui dissimulas peccata hominum propter pœnitentiam'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "o??inium",
+  "replace": "omnium",
+  "why": "p. 24: OCR 'o??inium' for 'omnium'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "tuu?ti i?i ge?ierationem et generatio7ievi",
+  "replace": "tuum in generationem et generationem",
+  "why": "p. 24: OCR 'tuu?ti i?i ge?ierationem et generatio7ievi' for 'tuum in generationem et generationem'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "DOMIXE",
+  "replace": "DOMINE",
+  "why": "p. 25: OCR 'DOMIXE' for 'DOMINE'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "diffuse^",
+  "replace": "diffuse1",
+  "why": "p. 25: OCR 'diffuse^' for 'diffuse1'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": ") e give",
+  "replace": "ye give",
+  "why": "p. 25: OCR ') e give' for 'ye give'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "tlie",
+  "replace": "the",
+  "why": "p. 25: OCR 'tlie' for 'the'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "represent eth",
+  "replace": "representeth",
+  "why": "p. 25: OCR 'represent eth' for 'representeth'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "^Monition",
+  "replace": "Monition",
+  "why": "p. 25: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "pain,-",
+  "replace": "pain,2",
+  "why": "p. 25: OCR 'pain,-' for 'pain,2'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "l^erritus sum et tremebiindus",
+  "replace": "Territus sum et tremebundus",
+  "why": "p. 26: OCR 'l^erritus sum et tremebiindus' for 'Territus sum et tremebundus'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "noii peccare-tis",
+  "replace": "non peccaretis",
+  "why": "p. 26: OCR 'noii peccare-tis' for 'non peccaretis'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "Moses' law.",
+  "replace": "Moses’ law.",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0027",
+  "find": "Moses' law ",
+  "replace": "Moses’ law ",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0027",
+  "find": "ews' la",
+  "replace": "ews’ la",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0028",
+  "find": "for^",
+  "replace": "for1",
+  "why": "p. 26: OCR 'for^' for 'for1'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "It Cometh",
+  "replace": "It cometh",
+  "why": "p. 26: OCR 'It Cometh' for 'It cometh'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "Jleii consolabor de hostibiis",
+  "replace": "Heu consolabor de hostibus",
+  "why": "p. 26: OCR 'Jleii consolabor de hostibiis' for 'Heu consolabor de hostibus'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "'■ I",
+  "replace": "\" I",
+  "why": "p. 27: OCR ''■ I' for '\" I'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "Avhich",
+  "replace": "which",
+  "why": "p. 27: OCR 'Avhich' for 'which'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "07nnes erant persever-antes in or alio ne cum jmilieribus et Maria mat re",
+  "replace": "omnes erant perseverantes in oratione cum mulieribus et Maria matre",
+  "why": "p. 27: OCR '07nnes erant persever-antes in or alio ne cum jmilieribus et Maria mat re' for 'omnes erant perseverantes in oratione cum mulieribus et Maria matre'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "Ouidna7n vult hoc esse]",
+  "replace": "Quidnam vult hoc esse?",
+  "why": "p. 27: OCR 'Ouidna7n vult hoc esse]' for 'Quidnam vult hoc esse?'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "ses' ti",
+  "replace": "ses’ ti",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0030",
+  "find": "pads",
+  "replace": "pacis",
+  "why": "p. 28: OCR 'pads' for 'pacis'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "traciabilem",
+  "replace": "tractabilem",
+  "why": "p. 28: OCR 'traciabilem' for 'tractabilem'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "ti/rbjne?n",
+  "replace": "turbinem",
+  "why": "p. 28: OCR 'ti/rbjne?n' for 'turbinem'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "iubce-soni/m: el",
+  "replace": "tubæ sonum: et",
+  "why": "p. 28: the line-end break falls between two words: the print has 'tubæ-' with a needless hyphen before 'sonum' on p. 29 (misprint for 'tubæ sonum'). Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "voceJii, qiiam qui au die runt excusa-verunt",
+  "replace": "vocem, quam qui audierunt excusaverunt",
+  "why": "p. 29: OCR 'voceJii, qiiam qui au die runt excusa-verunt' for 'vocem, quam qui audierunt excusaverunt'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "verbimt",
+  "replace": "verbum",
+  "why": "p. 29: OCR 'verbimt' for 'verbum'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "dicebatur, '' et",
+  "replace": "dicebatur, \" et",
+  "why": "p. 29: OCR 'dicebatur, '' et' for 'dicebatur, \" et'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "monlem lapidabiiur",
+  "replace": "montem lapidabitur",
+  "why": "p. 29: OCR 'monlem lapidabiiur' for 'montem lapidabitur'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "touch-eth",
+  "replace": "toucheth",
+  "why": "p. 29: OCR 'touch-eth' for 'toucheth'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "JerusaletJi cceleste?n. Lo I",
+  "replace": "Jerusalem cœlestem. Lo!",
+  "why": "p. 29: OCR 'JerusaletJi cceleste?n. Lo I' for 'Jerusalem cœlestem. Lo!'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "Psalm;i",
+  "replace": "Psalm;1",
+  "why": "p. 29: OCR 'Psalm;i' for 'Psalm;1'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "voluHtate tua Sion: ut cvdificentur 7nuri",
+  "replace": "voluntate tua Sion: ut ædificentur muri",
+  "why": "p. 29: OCR 'voluHtate tua Sion: ut cvdificentur 7nuri' for 'voluntate tua Sion: ut ædificentur muri'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "as ' any",
+  "replace": "as ‘any",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0031",
+  "find": "th.' \" ",
+  "replace": "th.’ \" ",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0031",
+  "find": "ses' la",
+  "replace": "ses’ la",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0033",
+  "find": "people. \"Almighty",
+  "replace": "people. Almighty",
+  "why": "p. 30: the opening quotation mark is a speck. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "But an^ we",
+  "replace": "But an1 we",
+  "why": "p. 30: OCR 'But an^ we' for 'But an1 we'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "suft'ering",
+  "replace": "suffering",
+  "why": "p. 30: OCR 'suft'ering' for 'suffering'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "iMagister, non ad te pertinet quod peri- 7JIHS?",
+  "replace": "Magister, non ad te pertinet quod perimus?",
+  "why": "p. 30: OCR 'iMagister, non ad te pertinet quod peri- 7JIHS?' for 'Magister, non ad te pertinet quod perimus?'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "ragious tloods",
+  "replace": "ragious floods",
+  "why": "p. 31: OCR 'ragious tloods' for 'ragious floods'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "rising up. He threatened",
+  "replace": "rising up, He threatened",
+  "why": "p. 31: OCR 'rising up. He threatened' for 'rising up, He threatened'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "ist's C",
+  "replace": "ist’s C",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0034",
+  "find": "Ecce. ego vobisciun smn omnibus diebiis ttsque ad consu?nfnatione7?i sceculi:",
+  "replace": "Ecce ego vobiscum sum omnibus diebus usque ad consummationem sæculi:",
+  "why": "p. 31: OCR 'Ecce. ego vobisciun smn omnibus diebiis ttsque ad consu?nfnatione7?i sceculi:' for 'Ecce ego vobiscum sum omnibus diebus usque ad consummationem sæculi:'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "the world's end.' Therefore",
+  "replace": "the world's end.\" Therefore",
+  "why": "p. 31: OCR 'the world's end.' Therefore' for 'the world's end.\" Therefore'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Do7nine. misereberis",
+  "replace": "Domine, misereberis",
+  "why": "p. 31: OCR 'Do7nine. misereberis' for 'Domine, misereberis'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "si.xth",
+  "replace": "sixth",
+  "why": "p. 31: OCR 'si.xth' for 'sixth'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "unto BaaL Ah",
+  "replace": "unto Baal. Ah",
+  "why": "p. 32: OCR 'unto BaaL Ah' for 'unto Baal. Ah'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "for theTove of",
+  "replace": "for the love of",
+  "why": "p. 32: OCR 'for theTove of' for 'for the love of'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "rld's e",
+  "replace": "rld’s e",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0035",
+  "find": "And fuither",
+  "replace": "And further",
+  "why": "p. 32: OCR 'And fuither' for 'And further'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "Et qtiasivi virum de els qui interponeret scepem",
+  "replace": "Et quæsivi virum de eis qui interponeret sæpem",
+  "why": "p. 32: OCR 'Et qtiasivi virum de els qui interponeret scepem' for 'Et quæsivi virum de eis qui interponeret sæpem'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "dissiparem earn:",
+  "replace": "dissiparem eam:",
+  "why": "p. 32: OCR 'dissiparem earn:' for 'dissiparem eam:'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "fides tua, Pelre:",
+  "replace": "fides tua, Petre:",
+  "why": "p. 33: OCR 'fides tua, Pelre:' for 'fides tua, Petre:'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "rightvvise",
+  "replace": "rightwise",
+  "why": "p. 33: OCR 'rightvvise' for 'rightwise'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "a fev/ rightwise",
+  "replace": "a few rightwise",
+  "why": "p. 33: OCR 'a fev/ rightwise' for 'a few rightwise'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "non inveni: \" I made inquisition",
+  "replace": "non inveni: “I made inquisition",
+  "why": "p. 30: the opening quotation mark, read without its space."
+ },
+ {
+  "passage": "0036",
+  "find": "misere?idi ejus",
+  "replace": "miserendi ejus",
+  "why": "p. 33: OCR 'misere?idi ejus' for 'miserendi ejus'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "Ovniia te7npus ha-bent:",
+  "replace": "Omnia tempus habent:",
+  "why": "p. 33: OCR 'Ovniia te7npus ha-bent:' for 'Omnia tempus habent:'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "hi te?npore accepto",
+  "replace": "In tempore accepto",
+  "why": "p. 33: OCR 'hi te?npore accepto' for 'In tempore accepto'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "Irritant quis faciens legem Aloysi",
+  "replace": "Irritam quis faciens legem Moysi",
+  "why": "p. 33: OCR 'Irritant quis faciens legem Aloysi' for 'Irritam quis faciens legem Moysi'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "Lo I in that",
+  "replace": "Lo! in that",
+  "why": "p. 33: OCR 'Lo I in that' for 'Lo! in that'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "manqueller,i or",
+  "replace": "manqueller,1 or",
+  "why": "p. 33: OCR 'manqueller,i or' for 'manqueller,1 or'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "nunc temptis acceptabile",
+  "replace": "nunc tempus acceptabile",
+  "why": "p. 34: OCR 'nunc temptis acceptabile' for 'nunc tempus acceptabile'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "dies saliitis:",
+  "replace": "dies salutis:",
+  "why": "p. 34: OCR 'dies saliitis:' for 'dies salutis:'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "venit tejnpus:",
+  "replace": "venit tempus:",
+  "why": "p. 34: OCR 'venit tejnpus:' for 'venit tempus:'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "amongst as Christian",
+  "replace": "amongst us Christian",
+  "why": "p. 34: OCR 'amongst as Christian' for 'amongst us Christian'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "caduke^",
+  "replace": "caduke1",
+  "why": "p. 34: OCR 'caduke^' for 'caduke1'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "impul-sions",
+  "replace": "impulsions",
+  "why": "p. 34: OCR 'impul-sions' for 'impulsions'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "ses' la",
+  "replace": "ses’ la",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0036",
+  "find": "oul's-h",
+  "replace": "oul’s-h",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0037",
+  "find": "pulvis quern proicit",
+  "replace": "pulvis quem proicit",
+  "why": "p. 34: OCR 'pulvis quern proicit' for 'pulvis quem proicit'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "facie terrce",
+  "replace": "facie terræ",
+  "why": "p. 34: OCR 'facie terrce' for 'facie terræ'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "although tliey",
+  "replace": "although they",
+  "why": "p. 34: OCR 'although tliey' for 'although they'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "craft of rhe devil",
+  "replace": "craft of the devil",
+  "why": "p. 35: OCR 'craft of rhe devil' for 'craft of the devil'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "For this cause. Blessed",
+  "replace": "For this cause, Blessed",
+  "why": "p. 35: OCR 'For this cause. Blessed' for 'For this cause, Blessed'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "serzHs tuis la-pides",
+  "replace": "servis tuis lapides",
+  "why": "p. 35: OCR 'serzHs tuis la-pides' for 'servis tuis lapides'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "ist's C",
+  "replace": "ist’s C",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0037",
+  "find": "ist's s",
+  "replace": "ist’s s",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0037",
+  "find": "ist's f",
+  "replace": "ist’s f",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0038",
+  "find": "Gaiidiu??! est coram a?ige-lis Dei super uno peccatore pcenitefitiajn agente",
+  "replace": "Gaudium est coram angelis Dei super uno peccatore pœnitentiam agente",
+  "why": "p. 35: OCR 'Gaiidiu??! est coram a?ige-lis Dei super uno peccatore pcenitefitiajn agente' for 'Gaudium est coram angelis Dei super uno peccatore pœnitentiam agente'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "decoct^",
+  "replace": "decoct1",
+  "why": "p. 36: OCR 'decoct^' for 'decoct1'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "Pradicabitur hoc evangel'nim regni in uni-verso orbe in testimonium o?nnibus",
+  "replace": "Prædicabitur hoc evangelium regni in universo orbe in testimonium omnibus",
+  "why": "p. 36: OCR 'Pradicabitur hoc evangel'nim regni in uni-verso orbe in testimonium o?nnibus' for 'Prædicabitur hoc evangelium regni in universo orbe in testimonium omnibus'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "perfo-rm",
+  "replace": "perform",
+  "why": "p. 36: OCR 'perfo-rm' for 'perform'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "supern^",
+  "replace": "supern2",
+  "why": "p. 36: OCR 'supern^' for 'supern2'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "ist's f",
+  "replace": "ist’s f",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0038",
+  "find": "eks' la",
+  "replace": "eks’ la",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0038",
+  "find": "ist's G",
+  "replace": "ist’s G",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0038",
+  "find": "ist's C",
+  "replace": "ist’s C",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0039",
+  "find": "Et terrce ejus •dserebuntur",
+  "replace": "Et terræ ejus miserebuntur",
+  "why": "p. 37: OCR 'Et terrce ejus •dserebuntur' for 'Et terræ ejus miserebuntur'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "was in them I But",
+  "replace": "was in them! But",
+  "why": "p. 37: OCR 'was in them I But' for 'was in them! But'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "similitude of 'fire",
+  "replace": "similitude of fire",
+  "why": "p. 37: the quotation mark is a speck. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "embassade^",
+  "replace": "embassade1",
+  "why": "p. 37: OCR 'embassade^' for 'embassade1'. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "Et Umebunl gentes nomen tuum, Dof?ii/ie, et omnes reges terrce gloriam tua7n.",
+  "replace": "Et timebunt gentes nomen tuum, Domine, et omnes reges terræ gloriam tuam.",
+  "why": "p. 38: OCR 'Et Umebunl gentes nomen tuum, Dof?ii/ie, et omnes reges terrce gloriam tua7n.' for 'Et timebunt gentes nomen tuum, Domine, et omnes reges terræ gloriam tuam.'. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "Thy Name, '\" iDut also",
+  "replace": "Thy Name, \" but also",
+  "why": "p. 38: OCR 'Thy Name, '\" iDut also' for 'Thy Name, \" but also'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "behold Th>j Church",
+  "replace": "behold Thy Church",
+  "why": "p. 38: OCR 'behold Th>j Church' for 'behold Thy Church'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "Superadificati super ^unda-mentmn aposlolornm et proplietarum: ipso summo augu-lari",
+  "replace": "Superædificati super fundamentum apostolorum et prophetarum: ipso summo angulari",
+  "why": "p. 38: OCR 'Superadificati super ^unda-mentmn aposlolornm et proplietarum: ipso summo augu-lari' for 'Superædificati super fundamentum apostolorum et prophetarum: ipso summo angulari'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "omnis cedificatio",
+  "replace": "omnis ædificatio",
+  "why": "p. 39: OCR 'omnis cedificatio' for 'omnis ædificatio'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "super-edificated",
+  "replace": "superedificated",
+  "why": "p. 39: OCR 'super-edificated' for 'superedificated'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "Quoniam cedificavit",
+  "replace": "Quoniam ædificavit",
+  "why": "p. 39: OCR 'Quoniam cedificavit' for 'Quoniam ædificavit'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "other priestj",
+  "replace": "other priests",
+  "why": "p. 39: OCR 'other priestj' for 'other priests'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "nostra hcec est, testimonium conscienticc nostra:",
+  "replace": "nostra hæc est, testimonium conscientiæ nostræ:",
+  "why": "p. 39: OCR 'nostra hcec est, testimonium conscienticc nostra:' for 'nostra hæc est, testimonium conscientiæ nostræ:'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "of aclean",
+  "replace": "of a clean",
+  "why": "p. 39: OCR 'of aclean' for 'of a clean'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "without fail ^ shone",
+  "replace": "without fail1 shone",
+  "why": "p. 39: OCR 'without fail ^ shone' for 'without fail1 shone'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "woolward,^",
+  "replace": "woolward,2",
+  "why": "p. 39: OCR 'woolward,^' for 'woolward,2'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "in gloria sua; Then",
+  "replace": "in gloria sua: Then",
+  "why": "p. 40: OCR 'in gloria sua; Then' for 'in gloria sua: Then'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "Auritm et ar-gentiwi no?i est??iihi:",
+  "replace": "Aurum et argentum non est mihi:",
+  "why": "p. 40: OCR 'Auritm et ar-gentiwi no?i est??iihi:' for 'Aurum et argentum non est mihi:'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "St. Jfihn",
+  "replace": "St. John",
+  "why": "p. 40: OCR 'St. Jfihn' for 'St. John'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "was in them., they",
+  "replace": "was in them, they",
+  "why": "p. 41: OCR 'was in them., they' for 'was in them, they'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "granuTn",
+  "replace": "granum",
+  "why": "p. 41: OCR 'granuTn' for 'granum'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "et iransibit",
+  "replace": "et transibit",
+  "why": "p. 41: OCR 'et iransibit' for 'et transibit'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "Do77iine",
+  "replace": "Domine",
+  "why": "p. 41: OCR 'Do77iine' for 'Domine'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "n, ' Rem",
+  "replace": "n, ‘Rem",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0043",
+  "find": "ce,' an",
+  "replace": "ce,’ an",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0044",
+  "find": "Quia Dominiis aedificavit Sion quae mmc videtur",
+  "replace": "Quia Dominus aedificavit Sion quae nunc videtur",
+  "why": "p. 41: OCR 'Quia Dominiis aedificavit Sion quae mmc videtur' for 'Quia Dominus aedificavit Sion quae nunc videtur'. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "in oration em hmnilium et non sprevit pre-cem",
+  "replace": "in orationem humilium et non sprevit precem",
+  "why": "p. 41: OCR 'in oration em hmnilium et non sprevit pre-cem' for 'in orationem humilium et non sprevit precem'. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "filthiness of worldly,",
+  "replace": "filthiness of worldly",
+  "why": "p. 43: the comma is a speck at the line end ('worldly concupiscences'). Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "ist's C",
+  "replace": "ist’s C",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0045",
+  "find": "ist's m",
+  "replace": "ist’s m",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0046",
+  "find": "haec ill generatione",
+  "replace": "haec in generatione",
+  "why": "p. 43: OCR 'haec ill generatione' for 'haec in generatione'. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "qui creabitiir",
+  "replace": "qui creabitur",
+  "why": "p. 43: OCR 'qui creabitiir' for 'qui creabitur'. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "grevious",
+  "replace": "grievous",
+  "why": "p. 43: the print has the slip 'grevious' (misprint for 'grievous', the book's spelling elsewhere). Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "they be 'bound",
+  "replace": "they be bound",
+  "why": "p. 43: the quotation mark is a speck. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "valure^",
+  "replace": "valure1",
+  "why": "p. 43: OCR 'valure^' for 'valure1'. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "laudabit Domimnn:",
+  "replace": "laudabit Dominum:",
+  "why": "p. 43: OCR 'laudabit Domimnn:' for 'laudabit Dominum:'. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "se ' pro",
+  "replace": "se ‘pro",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0046",
+  "find": "ere ' is",
+  "replace": "ere’ is",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0047",
+  "find": "behest^",
+  "replace": "behest1",
+  "why": "p. 44: OCR 'behest^' for 'behest1'. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "let th^se",
+  "replace": "let these",
+  "why": "p. 45: OCR 'let th^se' for 'let these'. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "els' fo",
+  "replace": "els’ fo",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0048",
+  "find": "improperedi unto",
+  "replace": "impropered1 unto",
+  "why": "p. 45: OCR 'improperedi unto' for 'impropered1 unto'. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "potestates,^",
+  "replace": "potestates,2",
+  "why": "p. 45: OCR 'potestates,^' for 'potestates,2'. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "de caelo i?i terram",
+  "replace": "de caelo in terram",
+  "why": "p. 45: OCR 'de caelo i?i terram' for 'de caelo in terram'. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "heaven into the earth.\"",
+  "replace": "heaven into the earth.",
+  "why": "p. 45: the print closes the quotation twice; it ends at \"afar\"."
+ },
+ {
+  "passage": "0049",
+  "find": "Ut audi ret gemitus co7Jtpeditoriwi, ut solver et filios interemptoriim:",
+  "replace": "Ut audiret gemitus compeditorum, ut solveret filios interemptorum:",
+  "why": "p. 46: OCR 'Ut audi ret gemitus co7Jtpeditoriwi, ut solver et filios interemptoriim:' for 'Ut audiret gemitus compeditorum, ut solveret filios interemptorum:'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "great honours I cannot",
+  "replace": "great honours. I cannot",
+  "why": "p. 46: OCR 'great honours I cannot' for 'great honours. I cannot'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "capital^",
+  "replace": "capital1",
+  "why": "p. 46: OCR 'capital^' for 'capital1'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "challenging^",
+  "replace": "challenging1",
+  "why": "p. 47: OCR 'challenging^' for 'challenging1'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "said Ascendant et",
+  "replace": "said Ascendam et",
+  "why": "p. 47: OCR 'said Ascendant et' for 'said Ascendam et'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "shew thd virtue",
+  "replace": "shew the virtue",
+  "why": "p. 47: OCR 'shew thd virtue' for 'shew the virtue'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "xiiore",
+  "replace": "more",
+  "why": "p. 47: OCR 'xiiore' for 'more'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "Ut amiwttient in Si on nomen Do- 7nini.",
+  "replace": "Ut annuntient in Sion nomen Domini.",
+  "why": "p. 47: OCR 'Ut amiwttient in Si on nomen Do- 7nini.' for 'Ut annuntient in Sion nomen Domini.'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "Deposuii fotentes de sede et exaltavit hu7niles:",
+  "replace": "Deposuit potentes de sede et exaltavit humiles:",
+  "why": "p. 47: OCR 'Deposuii fotentes de sede et exaltavit hu7niles:' for 'Deposuit potentes de sede et exaltavit humiles:'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "Et laudefn ejus in Jerusale?n:",
+  "replace": "Et laudem ejus in Jerusalem:",
+  "why": "p. 47: OCR 'Et laudefn ejus in Jerusale?n:' for 'Et laudem ejus in Jerusalem:'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "of His goodness^ shall",
+  "replace": "of His goodness, shall",
+  "why": "p. 48: OCR 'of His goodness^ shall' for 'of His goodness, shall'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "In conve?iiendo popidos in u?ium et reges ut servlant Domitio.",
+  "replace": "In conveniendo populos in unum et reges ut serviant Domino.",
+  "why": "p. 48: OCR 'In conve?iiendo popidos in u?ium et reges ut servlant Domitio.' for 'In conveniendo populos in unum et reges ut serviant Domino.'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "illi iribulatioms tales",
+  "replace": "illi tribulationis tales",
+  "why": "p. 49: OCR 'illi iribulatioms tales' for 'illi tribulationis tales'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "creaturce quam condidit Deus usque 7umc",
+  "replace": "creaturæ quam condidit Deus usque nunc",
+  "why": "p. 49: OCR 'creaturce quam condidit Deus usque 7umc' for 'creaturæ quam condidit Deus usque nunc'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "non juisset salva onmis caro",
+  "replace": "non fuisset salva omnis caro",
+  "why": "p. 49: OCR 'non juisset salva onmis caro' for 'non fuisset salva omnis caro'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "our Saviour\":",
+  "replace": "our Saviour:",
+  "why": "p. 49: OCR 'our Saviour\":' for 'our Saviour:'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "ad consu?nma-iionem sceculi: '\" Behold",
+  "replace": "ad consummationem sæculi: \" Behold",
+  "why": "p. 49: OCR 'ad consu?nma-iionem sceculi: '\" Behold' for 'ad consummationem sæculi: \" Behold'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "Re-spondit ei in via virtutis suce;",
+  "replace": "Respondit ei in via virtutis suæ;",
+  "why": "p. 49: OCR 'Re-spondit ei in via virtutis suce;' for 'Respondit ei in via virtutis suæ;'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "rld's e",
+  "replace": "rld’s e",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0052",
+  "find": "ist's f",
+  "replace": "ist’s f",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0054",
+  "continues": true,
+  "why": "p. 50: 'may not be unprofitable' continues 0053's sentence (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "yOL. II. E may not",
+  "replace": "may not",
+  "why": "p. 49: the printer's signature 'VOL. II. E' at the foot of p. 49 leaked into the text. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "Vigilate iiaque omni tempore oranles uL digni habeamhti jugere isia omtiia qua: ]Mtura sunt;",
+  "replace": "Vigilate itaque omni tempore orantes ut digni habeamini fugere ista omnia quæ futura sunt;",
+  "why": "p. 50: OCR 'Vigilate iiaque omni tempore oranles uL digni habeamhti jugere isia omtiia qua: ]Mtura sunt;' for 'Vigilate itaque omni tempore orantes ut digni habeamini fugere ista omnia quæ futura sunt;'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "storrns",
+  "replace": "storms",
+  "why": "p. 50: OCR 'storrns' for 'storms'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "hurt and let^",
+  "replace": "hurt and let1",
+  "why": "p. 50: OCR 'hurt and let^' for 'hurt and let1'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "fhe Church",
+  "replace": "the Church",
+  "why": "p. 50: OCR 'fhe Church' for 'the Church'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "called again^",
+  "replace": "called again2",
+  "why": "p. 50: OCR 'called again^' for 'called again2'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "i?i diinidio dierum vieornm:",
+  "replace": "in dimidio dierum meorum:",
+  "why": "p. 50: OCR 'i?i diinidio dierum vieornm:' for 'in dimidio dierum meorum:'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "any time-the passage",
+  "replace": "any time the passage",
+  "why": "p. 50: the hyphen is a speck at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "uri-to",
+  "replace": "unto",
+  "why": "p. 50: OCR 'uri-to' for 'unto'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "perceiv'eth",
+  "replace": "perceiveth",
+  "why": "p. 50: OCR 'perceiv'eth' for 'perceiveth'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "by th£ absence",
+  "replace": "by the absence",
+  "why": "p. 51: OCR 'by th£ absence' for 'by the absence'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "wliere",
+  "replace": "where",
+  "why": "p. 51: OCR 'wliere' for 'where'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "of hsr journey",
+  "replace": "of her journey",
+  "why": "p. 51: OCR 'of hsr journey' for 'of her journey'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "Quoniavi a geiieratione in generatiojiem aiuii tid.",
+  "replace": "Quoniam a generatione in generationem anni tui.",
+  "why": "p. 51: OCR 'Quoniavi a geiieratione in generatiojiem aiuii tid.' for 'Quoniam a generatione in generationem anni tui.'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "Thy years. Thy time",
+  "replace": "Thy years, Thy time",
+  "why": "p. 51: OCR 'Thy years. Thy time' for 'Thy years, Thy time'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "Ge?ie ratio prceterit,",
+  "replace": "Generatio præterit,",
+  "why": "p. 51: OCR 'Ge?ie ratio prceterit,' for 'Generatio præterit,'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "terra antem in aternum slat:",
+  "replace": "terra autem in æternum stat:",
+  "why": "p. 51: OCR 'terra antem in aternum slat:' for 'terra autem in æternum stat:'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "terrain jundasti:",
+  "replace": "terram fundasti:",
+  "why": "p. 52: OCR 'terrain jundasti:' for 'terram fundasti:'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "Avithout",
+  "replace": "without",
+  "why": "p. 52: OCR 'Avithout' for 'without'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "opera inanu-um tuarnni svnt ccell:",
+  "replace": "opera manuum tuarum sunt cœli:",
+  "why": "p. 52: OCR 'opera inanu-um tuarnni svnt ccell:' for 'opera manuum tuarum sunt cœli:'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "Cceltun et",
+  "replace": "Cœlum et",
+  "why": "p. 52: OCR 'Cceltun et' for 'Cœlum et'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "shall havx' an",
+  "replace": "shall have an",
+  "why": "p. 52: OCR 'shall havx' an' for 'shall have an'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "at an end I Why",
+  "replace": "at an end! Why",
+  "why": "p. 52: OCR 'at an end I Why' for 'at an end! Why'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "all things be good. Whose",
+  "replace": "all things be good, Whose",
+  "why": "p. 52: OCR 'all things be good. Whose' for 'all things be good, Whose'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "momentary; ^ all",
+  "replace": "momentary;1 all",
+  "why": "p. 52: OCR 'momentary; ^ all' for 'momentary;1 all'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "Ipsi peri bunt, tu autem per?nanes:",
+  "replace": "Ipsi peribunt, tu autem permanes:",
+  "why": "p. 52: OCR 'Ipsi peri bunt, tu autem per?nanes:' for 'Ipsi peribunt, tu autem permanes:'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "p'er-ish",
+  "replace": "perish",
+  "why": "p. 53: OCR 'p'er-ish' for 'perish'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "but they, shall be",
+  "replace": "but they shall be",
+  "why": "p. 53: the comma is a speck at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "sTiall",
+  "replace": "shall",
+  "why": "p. 53: OCR 'sTiall' for 'shall'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "Omiies sicut veslimentuni",
+  "replace": "Omnes sicut vestimentum",
+  "why": "p. 53: OCR 'Omiies sicut veslimentuni' for 'Omnes sicut vestimentum'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "coelos",
+  "replace": "cœlos",
+  "why": "p. 53: OCR 'coelos' for 'cœlos'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "opertoriuin",
+  "replace": "opertorium",
+  "why": "p. 53: OCR 'opertoriuin' for 'opertorium'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "cœlos novam terrain expectamus",
+  "replace": "cœlos novam terram expectamus",
+  "why": "p. 53: a misread \"m\"."
+ },
+ {
+  "passage": "0057",
+  "find": "conTained",
+  "replace": "contained",
+  "why": "p. 53: OCR 'conTained' for 'contained'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "Goodness,! having",
+  "replace": "Goodness,1 having",
+  "why": "p. 54: OCR 'Goodness,! having' for 'Goodness,1 having'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "when? Iis pleasure",
+  "replace": "when His pleasure",
+  "why": "p. 54: OCR 'when? Iis pleasure' for 'when His pleasure'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "Tu auLem idem ipse es et anni tin noii deficient",
+  "replace": "Tu autem idem ipse es et anni tui non deficient",
+  "why": "p. 54: OCR 'Tu auLem idem ipse es et anni tin noii deficient' for 'Tu autem idem ipse es et anni tui non deficient'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "distinct-and",
+  "replace": "distinct2 and",
+  "why": "p. 54: OCR 'distinct-and' for 'distinct2 and'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "the heaven^ with",
+  "replace": "the heavens with",
+  "why": "p. 54: OCR 'the heaven^ with' for 'the heavens with'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "Qui sole)?i suum facit oriri super boiios el riialos:",
+  "replace": "Qui solem suum facit oriri super bonos et malos:",
+  "why": "p. 54: OCR 'Qui sole)?i suum facit oriri super boiios el riialos:' for 'Qui solem suum facit oriri super bonos et malos:'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "W^hich",
+  "replace": "Which",
+  "why": "p. 54: OCR 'W^hich' for 'Which'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "hiouse",
+  "replace": "house",
+  "why": "p. 54: OCR 'hiouse' for 'house'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "naughty^",
+  "replace": "naughty3",
+  "why": "p. 54: OCR 'naughty^' for 'naughty3'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "friends thaf serve",
+  "replace": "friends that serve",
+  "why": "p. 55: OCR 'friends thaf serve' for 'friends that serve'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "JMother",
+  "replace": "Mother",
+  "why": "p. 55: OCR 'JMother' for 'Mother'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "Filii servoruni",
+  "replace": "Filii servorum",
+  "why": "p. 55: OCR 'Filii servoruni' for 'Filii servorum'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "Fer evangeliiwi ego vos getiui:",
+  "replace": "Per evangelium ego vos genui:",
+  "why": "p. 55: OCR 'Fer evangeliiwi ego vos getiui:' for 'Per evangelium ego vos genui:'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "Et sefne/t eorum in scBculum dirigettir:",
+  "replace": "Et semen eorum in sæculum dirigetur:",
+  "why": "p. 55: OCR 'Et sefne/t eorum in scBculum dirigettir:' for 'Et semen eorum in sæculum dirigetur:'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "opera luea:",
+  "replace": "opera mea:",
+  "why": "p. 55: OCR 'opera luea:' for 'opera mea:'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "Qui slat,",
+  "replace": "Qui stat,",
+  "why": "p. 55: OCR 'Qui slat,' for 'Qui stat,'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "\" Fie that",
+  "replace": "\" He that",
+  "why": "p. 55: OCR '\" Fie that' for '\" He that'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "God's s",
+  "replace": "God’s s",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0058",
+  "find": "ist's l",
+  "replace": "ist’s l",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0059",
+  "find": "DE PROFUNDIS CLAMAVI AD TE DOMINE:\n\nDOMINE EXAUDI VOCEM MEAM.",
+  "replace": "DE PROFUNDIS CLAMAVI AD TE DOMINE: DOMINE EXAUDI VOCEM MEAM.",
+  "why": "p. 56: one heading set over two printed lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "des-censions",
+  "replace": "descensions",
+  "why": "p. 56: OCR 'des-censions' for 'descensions'. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "(and^ as",
+  "replace": "(and1 as",
+  "why": "p. 56: OCR '(and^ as' for '(and1 as'. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "comm.andment",
+  "replace": "commandment",
+  "why": "p. 57: OCR 'comm.andment' for 'commandment'. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "deep-nesses",
+  "replace": "deepnesses",
+  "why": "p. 57: OCR 'deep-nesses' for 'deepnesses'. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "God's c",
+  "replace": "God’s c",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0060",
+  "find": "h, ' cam",
+  "replace": "h, ‘cam",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0060",
+  "find": " it ') h",
+  "replace": " it’) h",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0060",
+  "find": "ale's b",
+  "replace": "ale’s b",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0060",
+  "find": "ish's b",
+  "replace": "ish’s b",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0061",
+  "find": "forceth^",
+  "replace": "forceth1",
+  "why": "p. 57: OCR 'forceth^' for 'forceth1'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "rugieiis",
+  "replace": "rugiens",
+  "why": "p. 57: OCR 'rugieiis' for 'rugiens'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "descen-sions",
+  "replace": "descensions",
+  "why": "p. 57: OCR 'descen-sions' for 'descensions'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "concupiscendtwi earn jam vioechatus est earn in",
+  "replace": "concupiscendum eam jam mœchatus est eam in",
+  "why": "p. 58: OCR 'concupiscendtwi earn jam vioechatus est earn in' for 'concupiscendum eam jam mœchatus est eam in'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "consent only, he",
+  "replace": "consent only he",
+  "why": "p. 58: the comma is a speck. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "as' much",
+  "replace": "as much",
+  "why": "p. 58: the apostrophe is a speck. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "nas' fa",
+  "replace": "nas’ fa",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0062",
+  "find": "ner's d",
+  "replace": "ner’s d",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0063",
+  "find": "sinner's 'fall",
+  "replace": "sinner's fall",
+  "why": "p. 58: OCR \"sinner's 'fall\" for \"sinner's fall\". Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "m.ay",
+  "replace": "may",
+  "why": "p. 58: OCR 'm.ay' for 'may'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "purpose\" of",
+  "replace": "purpose of",
+  "why": "p. 59: OCR 'purpose\" of' for 'purpose of'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "descendit J op pen et invenil naveiJi euritem in",
+  "replace": "descendit Joppen et invenit navem euntem in",
+  "why": "p. 59: OCR 'descendit J op pen et invenil naveiJi euritem in' for 'descendit Joppen et invenit navem euntem in'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": " the sinner's fall is t",
+  "replace": " the sinner’s fall is t",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0063",
+  "find": " the sinner's fall is f",
+  "replace": " the sinner’s fall is f",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0064",
+  "find": "long so^ to",
+  "replace": "long so1 to",
+  "why": "p. 59: OCR 'long so^ to' for 'long so1 to'. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "entered into It.",
+  "replace": "entered into it.",
+  "why": "p. 60: OCR 'entered into It.' for 'entered into it.'. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "Et des-cendii in eatii:",
+  "replace": "Et descendit in eam:",
+  "why": "p. 60: OCR 'Et des-cendii in eatii:' for 'Et descendit in eam:'. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "ner's f",
+  "replace": "ner’s f",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0065",
+  "find": "accustom-eth",
+  "replace": "accustometh",
+  "why": "p. 60: OCR 'accustom-eth' for 'accustometh'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "fiJthy",
+  "replace": "filthy",
+  "why": "p. 60: OCR 'fiJthy' for 'filthy'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "im-printeth",
+  "replace": "imprinteth",
+  "why": "p. 60: OCR 'im-printeth' for 'imprinteth'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "Humaniitn est cade re:",
+  "replace": "Humanum est cadere:",
+  "why": "p. 60: OCR 'Humaniitn est cade re:' for 'Humanum est cadere:'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "appropered^",
+  "replace": "appropered1",
+  "why": "p. 60: OCR 'appropered^' for 'appropered1'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "in inieriom navis",
+  "replace": "in interiora navis",
+  "why": "p. 60: OCR 'in inieriom navis' for 'in interiora navis'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "so pore gravi",
+  "replace": "sopore gravi",
+  "why": "p. 61: OCR 'so pore gravi' for 'sopore gravi'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "into tlie custom",
+  "replace": "into the custom",
+  "why": "p. 61: OCR 'into tlie custom' for 'into the custom'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "ner's f",
+  "replace": "ner’s f",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0066",
+  "find": "v/hen",
+  "replace": "when",
+  "why": "p. 61: OCR 'v/hen' for 'when'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "Profiinde",
+  "replace": "Profunde",
+  "why": "p. 61: OCR 'Profiinde' for 'Profunde'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "coinpareth",
+  "replace": "compareth",
+  "why": "p. 61: OCR 'coinpareth' for 'compareth'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "si Lapis??2olaris imponatur",
+  "replace": "si lapis molaris imponatur",
+  "why": "p. 61: OCR 'si Lapis??2olaris imponatur' for 'si lapis molaris imponatur'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "in vtare:",
+  "replace": "in mare:",
+  "why": "p. 61: OCR 'in vtare:' for 'in mare:'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "ungraciousness \"be",
+  "replace": "ungraciousness be",
+  "why": "p. 61: OCR 'ungraciousness \"be' for 'ungraciousness be'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "for-saketh",
+  "replace": "forsaketh",
+  "why": "p. 61: OCR 'for-saketh' for 'forsaketh'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "Impius qiiuiii in profundinn niatoriim venerit, con-temnit:",
+  "replace": "Impius quum in profundum malorum venerit, contemnit:",
+  "why": "p. 62: OCR 'Impius qiiuiii in profundinn niatoriim venerit, con-temnit:' for 'Impius quum in profundum malorum venerit, contemnit:'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "nov/ I fear",
+  "replace": "now I fear",
+  "why": "p. 62: OCR 'nov/ I fear' for 'now I fear'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "Des-peratio non si nit peccatorem post lapsufn",
+  "replace": "Desperatio non sinit peccatorem post lapsum",
+  "why": "p. 62: OCR 'Des-peratio non si nit peccatorem post lapsufn' for 'Desperatio non sinit peccatorem post lapsum'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "but ifi the stone",
+  "replace": "but if1 the stone",
+  "why": "p. 62: OCR 'but ifi the stone' for 'but if1 the stone'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "by and by,^ in",
+  "replace": "by and by,2 in",
+  "why": "p. 62: OCR 'by and by,^ in' for 'by and by,2 in'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "ahvay",
+  "replace": "alway",
+  "why": "p. 62: OCR 'ahvay' for 'alway'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "many-parables",
+  "replace": "many parables",
+  "why": "p. 63: OCR 'many-parables' for 'many parables'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "over-much: obstinate",
+  "replace": "over-much obstinate",
+  "why": "p. 63: OCR 'over-much: obstinate' for 'over-much obstinate'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "wide^ from",
+  "replace": "wide1 from",
+  "why": "p. 63: OCR 'wide^ from' for 'wide1 from'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "dowTi",
+  "replace": "down",
+  "why": "p. 63: OCR 'dowTi' for 'down'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "the 'devil",
+  "replace": "the devil",
+  "why": "p. 63: OCR \"the 'devil\" for 'the devil'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "ale's b",
+  "replace": "ale’s b",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0068",
+  "find": "ale's n",
+  "replace": "ale’s n",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0069",
+  "find": "saying De proftmdis clamam ad te Dotnine:",
+  "replace": "saying De profundis clamavi ad te Domine:",
+  "why": "p. 63: OCR 'saying De proftmdis clamam ad te Dotnine:' for 'saying De profundis clamavi ad te Domine:'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "vocem??ieam:",
+  "replace": "vocem meam:",
+  "why": "p. 64: OCR 'vocem??ieam:' for 'vocem meam:'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "beseech, Thee",
+  "replace": "beseech Thee",
+  "why": "p. 64: OCR 'beseech, Thee' for 'beseech Thee'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "may 'fall",
+  "replace": "may fall",
+  "why": "p. 64: OCR \"may 'fall\" for 'may fall'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "cl.a??iavi",
+  "replace": "clamavi",
+  "why": "p. 64: OCR 'cl.a??iavi' for 'clamavi'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "this \"for",
+  "replace": "this for",
+  "why": "p. 64: OCR 'this \"for' for 'this for'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "clamam ad te,",
+  "replace": "clamavi ad te,",
+  "why": "p. 64: OCR 'clamam ad te,' for 'clamavi ad te,'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "ist's C",
+  "replace": "ist’s C",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0070",
+  "find": "Pentitential",
+  "replace": "Penitential",
+  "why": "p. 64: the print has the slip 'Pentitential' for 'Penitential' (misprint corrected). Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "by-divers",
+  "replace": "by divers",
+  "why": "p. 64: OCR 'by-divers' for 'by divers'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "ap-peareth",
+  "replace": "appeareth",
+  "why": "p. 64: OCR 'ap-peareth' for 'appeareth'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "those \"three",
+  "replace": "those three",
+  "why": "p. 64: OCR 'those \"three' for 'those three'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "Jonas, \"being",
+  "replace": "Jonas, being",
+  "why": "p. 64: OCR 'Jonas, \"being' for 'Jonas, being'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "his \"belly",
+  "replace": "his belly",
+  "why": "p. 65: OCR 'his \"belly' for 'his belly'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "cla??iavi ad Le, Dom'uie: Domine, exaudi voce?7i 77iea7n.",
+  "replace": "clamavi ad te, Domine: Domine, exaudi vocem meam.",
+  "why": "p. 65: OCR \"cla??iavi ad Le, Dom'uie: Domine, exaudi voce?7i 77iea7n.\" for 'clamavi ad te, Domine: Domine, exaudi vocem meam.'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "Fiaiit ait res tuce i7ite7ide/ttes i7i voce 771 deprecatio7iis 7ne(B.",
+  "replace": "Fiant aures tuæ intendentes in vocem deprecationis meæ.",
+  "why": "p. 65: OCR 'Fiaiit ait res tuce i7ite7ide/ttes i7i voce 771 deprecatio7iis 7ne(B.' for 'Fiant aures tuæ intendentes in vocem deprecationis meæ.'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "De fro]7(7idis cla- 7/iavi ad ie, Do77ii7ie.",
+  "replace": "De profundis clamavi ad te, Domine.",
+  "why": "p. 65: OCR 'De fro]7(7idis cla- 7/iavi ad ie, Do77ii7ie.' for 'De profundis clamavi ad te, Domine.'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "he added Do77ii7ie, exaudi voce77t 77iea77i.",
+  "replace": "he added Domine, exaudi vocem meam.",
+  "why": "p. 65: OCR 'he added Do77ii7ie, exaudi voce77t 77iea77i.' for 'he added Domine, exaudi vocem meam.'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "Fia7tt aures tucB i7ite7ide7Ues 171 voce77i deprecatio7iis i7iecB.",
+  "replace": "Fiant aures tuæ intendentes in vocem deprecationis meæ.",
+  "why": "p. 65: OCR 'Fia7tt aures tucB i7ite7ide7Ues 171 voce77i deprecatio7iis i7iecB.' for 'Fiant aures tuæ intendentes in vocem deprecationis meæ.'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "Proju7idu77i est cor ho77il7iis:",
+  "replace": "Profundum est cor hominis:",
+  "why": "p. 65: OCR 'Proju7idu77i est cor ho77il7iis:' for 'Profundum est cor hominis:'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "ale's b",
+  "replace": "ale’s b",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0071",
+  "find": "Cor co/itrUu7/i et himiiliatiwi Deus 71071 despicies:",
+  "replace": "Cor contritum et humiliatum Deus non despicies:",
+  "why": "p. 65: OCR 'Cor co/itrUu7/i et himiiliatiwi Deus 71071 despicies:' for 'Cor contritum et humiliatum Deus non despicies:'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "meek as^ when",
+  "replace": "meek as1 when",
+  "why": "p. 65: OCR 'meek as^ when' for 'meek as1 when'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "Domme:",
+  "replace": "Domine:",
+  "why": "p. 66: OCR 'Domme:' for 'Domine:'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "Doinine,",
+  "replace": "Domine,",
+  "why": "p. 66: OCR 'Doinine,' for 'Domine,'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "whichi is",
+  "replace": "which1 is",
+  "why": "p. 66: OCR 'whichi is' for 'which1 is'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "arid exercise",
+  "replace": "and exercise",
+  "why": "p. 66: OCR 'arid exercise' for 'and exercise'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "true hope,, that",
+  "replace": "true hope, that",
+  "why": "p. 67: OCR 'true hope,, that' for 'true hope, that'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "Fia?tt aures tucB inte?ide7ites in vocem deprecationis mece:",
+  "replace": "Fiant aures tuæ intendentes in vocem deprecationis meæ:",
+  "why": "p. 67: OCR 'Fia?tt aures tucB inte?ide7ites in vocem deprecationis mece:' for 'Fiant aures tuæ intendentes in vocem deprecationis meæ:'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "v^oice",
+  "replace": "voice",
+  "why": "p. 67: OCR 'v^oice' for 'voice'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "confession,, and",
+  "replace": "confession, and",
+  "why": "p. 67: OCR 'confession,, and' for 'confession, and'. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "oftence",
+  "replace": "offence",
+  "why": "p. 67: OCR 'oftence' for 'offence'. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "call for it. peradventure",
+  "replace": "call for it, peradventure",
+  "why": "p. 67: OCR 'call for it. peradventure' for 'call for it, peradventure'. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "Vcs his qui per did erunt",
+  "replace": "Væ his qui perdiderunt",
+  "why": "p. 67: OCR 'Vcs his qui per did erunt' for 'Væ his qui perdiderunt'. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "ihird",
+  "replace": "Third",
+  "why": "p. 68: OCR 'ihird' for 'Third'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "offendeth?, The",
+  "replace": "offendeth? The",
+  "why": "p. 68: OCR 'offendeth?, The' for 'offendeth? The'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "mufidiwi est cor 7neum, purus siun a",
+  "replace": "mundum est cor meum, purus sum a",
+  "why": "p. 68: OCR 'mufidiwi est cor 7neum, purus siun a' for 'mundum est cor meum, purus sum a'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "Offines",
+  "replace": "Omnes",
+  "why": "p. 68: OCR 'Offines' for 'Omnes'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "77iisericordia",
+  "replace": "misericordia",
+  "why": "p. 68: OCR '77iisericordia' for 'misericordia'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "'It may be",
+  "replace": "It may be",
+  "why": "p. 69: OCR \"'It may be\" for 'It may be'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "o\"f this",
+  "replace": "of this",
+  "why": "p. 69: OCR 'o\"f this' for 'of this'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "indift\"erently",
+  "replace": "indifferently",
+  "why": "p. 69: OCR 'indift\"erently' for 'indifferently'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "Furthermiore",
+  "replace": "Furthermore",
+  "why": "p. 69: OCR 'Furthermiore' for 'Furthermore'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "v/eight",
+  "replace": "weight",
+  "why": "p. 69: OCR 'v/eight' for 'weight'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "have done It at",
+  "replace": "have done it at",
+  "why": "p. 69: OCR 'have done It at' for 'have done it at'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "t\"housand",
+  "replace": "thousand",
+  "why": "p. 69: OCR 't\"housand' for 'thousand'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "So jnany",
+  "replace": "So many",
+  "why": "p. 69: OCR 'So jnany' for 'So many'. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "Si iniqvitates",
+  "replace": "Si iniquitates",
+  "why": "p. 70: OCR 'Si iniqvitates' for 'Si iniquitates'. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "Doffiine, quis sustinebitl",
+  "replace": "Domine, quis sustinebit?",
+  "why": "p. 70: OCR 'Doffiine, quis sustinebitl' for 'Domine, quis sustinebit?'. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "By these! we",
+  "replace": "By these1 we",
+  "why": "p. 70: OCR 'By these! we' for 'By these1 we'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "quick^",
+  "replace": "quick1",
+  "why": "p. 71: OCR 'quick^' for 'quick1'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "Sancla",
+  "replace": "Sancta",
+  "why": "p. 71: OCR 'Sancla' for 'Sancta'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "iipon",
+  "replace": "upon",
+  "why": "p. 71: OCR 'iipon' for 'upon'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "remember -Who",
+  "replace": "remember Who",
+  "why": "p. 71: OCR 'remember -Who' for 'remember Who'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "assiste?ts pontifex fu-iurorum boiiorum, per ompUiis et",
+  "replace": "assistens pontifex futurorum bonorum, per amplius et",
+  "why": "p. 71: OCR 'assiste?ts pontifex fu-iurorum boiiorum, per ompUiis et' for 'assistens pontifex futurorum bonorum, per amplius et'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "jion matiu factum, id est non huji/s creationis, neqiie",
+  "replace": "non manu factum, id est non hujus creationis, neque",
+  "why": "p. 71: OCR 'jion matiu factum, id est non huji/s creationis, neqiie' for 'non manu factum, id est non hujus creationis, neque'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "per sangui7ie77i hircormn aiit vitidorum sed",
+  "replace": "per sanguinem hircorum aut vitulorum sed",
+  "why": "p. 71: OCR 'per sangui7ie77i hircormn aiit vitidorum sed' for 'per sanguinem hircorum aut vitulorum sed'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "san-guinem",
+  "replace": "sanguinem",
+  "why": "p. 71: OCR 'san-guinem' for 'sanguinem'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "sancta aterna",
+  "replace": "sancta æterna",
+  "why": "p. 71: OCR 'sancta aterna' for 'sancta æterna'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "God's c",
+  "replace": "God’s c",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0076",
+  "find": "ast's b",
+  "replace": "ast’s b",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0076",
+  "find": "man's h",
+  "replace": "man’s h",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0077",
+  "find": "Sancta Smictoriun",
+  "replace": "Sancta Sanctorum",
+  "why": "p. 72: OCR 'Sancta Smictoriun' for 'Sancta Sanctorum'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "/Eterua redejnpiione",
+  "replace": "Æterna redemptione",
+  "why": "p. 72: OCR '/Eterua redejnpiione' for 'Æterna redemptione'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "hcec scribo vobis vt non",
+  "replace": "hæc scribo vobis ut non",
+  "why": "p. 72: OCR 'hcec scribo vobis vt non' for 'hæc scribo vobis ut non'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "advocahwi habeamiis apud Pair em, Jesu?n",
+  "replace": "advocatum habeamus apud Patrem, Jesum",
+  "why": "p. 72: OCR 'advocahwi habeamiis apud Pair em, Jesu?n' for 'advocatum habeamus apud Patrem, Jesum'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "Christem jtcstum",
+  "replace": "Christum justum",
+  "why": "p. 72: OCR 'jtcstum' for 'justum'; the print has the slip 'Christem' for 'Christum' (misprint corrected). Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "aute?n tantum, sed et tolius",
+  "replace": "autem tantum, sed et totius",
+  "why": "p. 72: OCR 'aute?n tantum, sed et tolius' for 'autem tantum, sed et totius'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "ajiy",
+  "replace": "any",
+  "why": "p. 72: OCR 'ajiy' for 'any'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "ofi\"ered",
+  "replace": "offered",
+  "why": "p. 72: OCR 'ofi\"ered' for 'offered'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "Alt we",
+  "replace": "All we",
+  "why": "p. 72: OCR 'Alt we' for 'All we'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "oifences",
+  "replace": "offences",
+  "why": "p. 72: OCR 'oifences' for 'offences'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "redem.ption. Almighty",
+  "replace": "redemption, Almighty",
+  "why": "p. 72: OCR 'redem.ption. Almighty' for 'redemption, Almighty'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "Psalm., Quoniam",
+  "replace": "Psalm, Quoniam",
+  "why": "p. 73: OCR 'Psalm., Quoniam' for 'Psalm, Quoniam'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "nor feari us",
+  "replace": "nor fear1 us",
+  "why": "p. 73: OCR 'nor feari us' for 'nor fear1 us'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "sub-jections",
+  "replace": "subjections",
+  "why": "p. 73: OCR 'sub-jections' for 'subjections'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "sine idla miseratione duobiis",
+  "replace": "sine ulla miseratione duobus",
+  "why": "p. 73: OCR 'sine idla miseratione duobiis' for 'sine ulla miseratione duobus'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "Pcsniie/iiia??i agiie,",
+  "replace": "Pœnitentiam agite,",
+  "why": "p. 73: OCR 'Pcsniie/iiia??i agiie,' for 'Pœnitentiam agite,'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "coelortmi",
+  "replace": "cœlorum",
+  "why": "p. 73: OCR 'coelortmi' for 'cœlorum'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "Quoru?n remiseri-tis",
+  "replace": "Quorum remiseritis",
+  "why": "p. 73: OCR 'Quoru?n remiseri-tis' for 'Quorum remiseritis'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "grievous,\" the same",
+  "replace": "grievous, \"the same",
+  "why": "p. 73: the print has a closing quotation mark after 'grievous,' where the quotation reopens at 'the same' (misprint corrected). Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "sliall",
+  "replace": "shall",
+  "why": "p. 74: OCR 'sliall' for 'shall'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "Christ? 'Truly",
+  "replace": "Christ? Truly",
+  "why": "p. 74: OCR \"Christ? 'Truly\" for 'Christ? Truly'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "down by^ the",
+  "replace": "down by1 the",
+  "why": "p. 74: OCR 'down by^ the' for 'down by1 the'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "tuani sustimii te, Domiiie",
+  "replace": "tuam sustinui te, Domine",
+  "why": "p. 74: OCR 'tuani sustimii te, Domiiie' for 'tuam sustinui te, Domine'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "Christ's law?",
+  "replace": "Christ’s law?",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0078",
+  "find": "Christ's law:",
+  "replace": "Christ’s law:",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0079",
+  "find": "neither, our sins",
+  "replace": "neither our sins",
+  "why": "p. 74: OCR 'neither, our sins' for 'neither our sins'. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "fcenltentiarn ab orntiibus iniqtdtatibus",
+  "replace": "pœnitentiam ab omnibus iniquitatibus",
+  "why": "p. 75: OCR 'fcenltentiarn ab orntiibus iniqtdtatibus' for 'pœnitentiam ab omnibus iniquitatibus'. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "agite pcenitentiam",
+  "replace": "agite pœnitentiam",
+  "why": "p. 75: OCR 'agite pcenitentiam' for 'agite pœnitentiam'. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "Qtua fidelis",
+  "replace": "Quia fidelis",
+  "why": "p. 75: OCR 'Qtua fidelis' for 'Quia fidelis'. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "7nea",
+  "replace": "mea",
+  "why": "p. 75: OCR '7nea' for 'mea'. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "change. He might",
+  "replace": "change, He might",
+  "why": "p. 75: OCR 'change. He might' for 'change, He might'. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "dis-ponit",
+  "replace": "disponit",
+  "why": "p. 75: OCR 'dis-ponit' for 'disponit'. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "Vol-untati ejus quis resistit'?",
+  "replace": "Voluntati ejus quis resistit?",
+  "why": "p. 76: OCR \"Vol-untati ejus quis resistit'?\" for 'Voluntati ejus quis resistit?'. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "Scio ciii credidi, et cerlus su7n quia",
+  "replace": "Scio cui credidi, et certus sum quia",
+  "why": "p. 76: OCR 'Scio ciii credidi, et cerlus su7n quia' for 'Scio cui credidi, et certus sum quia'. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "depositu7n",
+  "replace": "depositum",
+  "why": "p. 76: OCR 'depositu7n' for 'depositum'. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "Resplcite, filii, nationes ho77iinum",
+  "replace": "Respicite, filii, nationes hominum",
+  "why": "p. 76: OCR 'Resplcite, filii, nationes ho77iinum' for 'Respicite, filii, nationes hominum'. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "mdlus speravit in Dojnino et conftisus",
+  "replace": "nullus speravit in Domino et confusus",
+  "why": "p. 76: OCR 'mdlus speravit in Dojnino et conftisus' for 'nullus speravit in Domino et confusus'. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "not\\vithstanding",
+  "replace": "notwithstanding",
+  "why": "p. 76: OCR 'not\\\\vithstanding' for 'notwithstanding'. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "What more, shameful",
+  "replace": "What more shameful",
+  "why": "p. 76: OCR 'What more, shameful' for 'What more shameful'. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "con f us us",
+  "replace": "confusus",
+  "why": "p. 76: OCR 'con f us us' for 'confusus'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "in te /rater tiius, increpa ilium,",
+  "replace": "in te frater tuus, increpa illum,",
+  "why": "p. 77: OCR 'in te /rater tiius, increpa ilium,' for 'in te frater tuus, increpa illum,'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "pcBnitentiam",
+  "replace": "pœnitentiam",
+  "why": "p. 77: OCR 'pcBnitentiam' for 'pœnitentiam'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "Pcenitet",
+  "replace": "Pœnitet",
+  "why": "p. 77: OCR 'Pcenitet' for 'Pœnitet'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "forgiveness^ so",
+  "replace": "forgiveness, so",
+  "why": "p. 77: OCR 'forgiveness^ so' for 'forgiveness, so'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "Avords",
+  "replace": "words",
+  "why": "p. 77: OCR 'Avords' for 'words'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "even-christian^",
+  "replace": "even-christian1",
+  "why": "p. 77: OCR 'even-christian^' for 'even-christian1'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "Nerno",
+  "replace": "Nemo",
+  "why": "p. 77: OCR 'Nerno' for 'Nemo'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "y: 'I k",
+  "replace": "y: ‘I k",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0081",
+  "find": "im.' Pe",
+  "replace": "im.’ Pe",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0082",
+  "find": "m.erciful",
+  "replace": "merciful",
+  "why": "p. 77: OCR 'm.erciful' for 'merciful'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "dimit-tetur",
+  "replace": "dimittetur",
+  "why": "p. 77: OCR 'dimit-tetur' for 'dimittetur'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "ineiisi fueritis reinetietiir",
+  "replace": "mensi fueritis remetietur",
+  "why": "p. 78: OCR 'ineiisi fueritis reinetietiir' for 'mensi fueritis remetietur'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "mercy or^ we",
+  "replace": "mercy or1 we",
+  "why": "p. 78: OCR 'mercy or^ we' for 'mercy or1 we'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "quando?iemo",
+  "replace": "quando nemo",
+  "why": "p. 78: OCR 'quando?iemo' for 'quando nemo'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "hi quacimqiie hora ingemuerit peccotor,",
+  "replace": "In quacunque hora ingemuerit peccator,",
+  "why": "p. 78: OCR 'hi quacimqiie hora ingemuerit peccotor,' for 'In quacunque hora ingemuerit peccator,'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "oft'ences",
+  "replace": "offences",
+  "why": "p. 78: OCR \"oft'ences\" for 'offences'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "e^ery",
+  "replace": "every",
+  "why": "p. 78: OCR 'e^ery' for 'every'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "tisque ad",
+  "replace": "usque ad",
+  "why": "p. 79: OCR 'tisque ad' for 'usque ad'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "i/i Do?nino",
+  "replace": "in Domino",
+  "why": "p. 79: OCR 'i/i Do?nino' for 'in Domino'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "late/'",
+  "replace": "late,\"",
+  "why": "p. 79: OCR \"late/'\" for 'late,\"'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "unable^",
+  "replace": "unable1",
+  "why": "p. 79: OCR 'unable^' for 'unable1'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "Qtiia apud Domijmyit viisericordia",
+  "replace": "Quia apud Dominum misericordia",
+  "why": "p. 79: OCR 'Qtiia apud Domijmyit viisericordia' for 'Quia apud Dominum misericordia'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "number. Whose",
+  "replace": "number, Whose",
+  "why": "p. 79: OCR 'number. Whose' for 'number, Whose'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "written. Secundum mag-niiudi?ie7n illitis ita et 7nisericordia illiiis",
+  "replace": "written, Secundum magnitudinem illius ita et misericordia illius",
+  "why": "p. 79: OCR 'written. Secundum mag-niiudi?ie7n illitis ita et 7nisericordia illiiis' for 'written, Secundum magnitudinem illius ita et misericordia illius'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "m.ight",
+  "replace": "might",
+  "why": "p. 79: OCR 'm.ight' for 'might'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "mercy'is",
+  "replace": "mercy is",
+  "why": "p. 79: OCR \"mercy'is\" for 'mercy is'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "Et 77iagniiudinis ejus no7i est fi/iis:",
+  "replace": "Et magnitudinis ejus non est finis:",
+  "why": "p. 79: OCR 'Et 77iagniiudinis ejus no7i est fi/iis:' for 'Et magnitudinis ejus non est finis:'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "Deu77i 7iulla est tra7is-viutatio 7iec vicissitudi7iis",
+  "replace": "Deum nulla est transmutatio nec vicissitudinis",
+  "why": "p. 79: OCR 'Deu77i 7iulla est tra7is-viutatio 7iec vicissitudi7iis' for 'Deum nulla est transmutatio nec vicissitudinis'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "ide77i",
+  "replace": "idem",
+  "why": "p. 79: OCR 'ide77i' for 'idem'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "Do77ii7iu7n r/iisericordia",
+  "replace": "Dominum misericordia",
+  "why": "p. 79: OCR 'Do77ii7iu7n r/iisericordia' for 'Dominum misericordia'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "assemblablyi",
+  "replace": "assemblably1",
+  "why": "p. 80: OCR 'assemblablyi' for 'assemblably1'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "l, ' a m",
+  "replace": "l, ‘a m",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0083",
+  "find": "od,' tr",
+  "replace": "od,’ tr",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0084",
+  "find": "ilium? quoniam phis et",
+  "replace": "illum? quoniam pius et",
+  "why": "p. 80: OCR 'ilium? quoniam phis et' for 'illum? quoniam pius et'. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "refnittet",
+  "replace": "remittet",
+  "why": "p. 80: OCR 'refnittet' for 'remittet'. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "sugar I Blessed",
+  "replace": "sugar! Blessed",
+  "why": "p. 80: OCR 'sugar I Blessed' for 'sugar! Blessed'. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "Dominm?i iniseri-cordia",
+  "replace": "Dominum misericordia",
+  "why": "p. 80: OCR 'Dominm?i iniseri-cordia' for 'Dominum misericordia'. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "condition. His mercy",
+  "replace": "condition, His mercy",
+  "why": "p. 80: OCR 'condition. His mercy' for 'condition, His mercy'. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "ponder e et f?ie?isura",
+  "replace": "pondere et mensura",
+  "why": "p. 81: OCR 'ponder e et f?ie?isura' for 'pondere et mensura'. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "beeen",
+  "replace": "been",
+  "why": "p. 81: the print has the slip 'beeen' for 'been' (misprint corrected). Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "every side. His Blood",
+  "replace": "every side, His Blood",
+  "why": "p. 81: OCR 'every side. His Blood' for 'every side, His Blood'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "l3y",
+  "replace": "by",
+  "why": "p. 81: OCR 'l3y' for 'by'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "boistousi",
+  "replace": "boistous1",
+  "why": "p. 81: OCR 'boistousi' for 'boistous1'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "Jews I How",
+  "replace": "Jews! How",
+  "why": "p. 81: OCR 'Jews I How' for 'Jews! How'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "wounds I Seventh",
+  "replace": "wounds! Seventh",
+  "why": "p. 81: OCR 'wounds I Seventh' for 'wounds! Seventh'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "v/hen",
+  "replace": "when",
+  "why": "p. 81: OCR 'v/hen' for 'when'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "as we'll for",
+  "replace": "as well for",
+  "why": "p. 82: OCR \"as we'll for\" for 'as well for'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "every' moment",
+  "replace": "every moment",
+  "why": "p. 82: OCR \"every' moment\" for 'every moment'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "once 'done",
+  "replace": "once done",
+  "why": "p. 82: OCR \"once 'done\" for 'once done'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "\\\\orld",
+  "replace": "world",
+  "why": "p. 82: OCR '\\\\\\\\orld' for 'world'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "projDhet",
+  "replace": "prophet",
+  "why": "p. 82: OCR 'projDhet' for 'prophet'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "apiid eiim rede?}tptio",
+  "replace": "apud eum redemptio",
+  "why": "p. 82: OCR 'apiid eiim rede?}tptio' for 'apud eum redemptio'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "mercy' of",
+  "replace": "mercy of",
+  "why": "p. 82: OCR \"mercy' of\" for 'mercy of'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "abundant mercy. He will",
+  "replace": "abundant mercy, He will",
+  "why": "p. 82: OCR 'abundant mercy. He will' for 'abundant mercy, He will'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "shrewdly!",
+  "replace": "shrewdly1",
+  "why": "p. 82: OCR 'shrewdly!' for 'shrewdly1'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "Verbiim",
+  "replace": "Verbum",
+  "why": "p. 82: OCR 'Verbiim' for 'Verbum'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "him^ say",
+  "replace": "him say",
+  "why": "p. 83: OCR 'him^ say' for 'him say'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "or ever 1 took",
+  "replace": "or ever I took",
+  "why": "p. 83: OCR 'or ever 1 took' for 'or ever I took'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "oft'ences",
+  "replace": "offences",
+  "why": "p. 83: OCR \"oft'ences\" for 'offences'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "ing's w",
+  "replace": "ing’s w",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0086",
+  "find": "d: ' Goo",
+  "replace": "d: ‘Goo",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0087",
+  "find": "suff'er",
+  "replace": "suffer",
+  "why": "p. 83: OCR \"suff'er\" for 'suffer'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "him. monition",
+  "replace": "him monition",
+  "why": "p. 84: OCR 'him. monition' for 'him monition'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "May est",
+  "replace": "Mayest",
+  "why": "p. 84: OCR 'May est' for 'Mayest'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "ng.' O ",
+  "replace": "ng.’ O ",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0087",
+  "find": "g: 'Jon",
+  "replace": "g: ‘Jon",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0087",
+  "find": "th?' Af",
+  "replace": "th?’ Af",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0087",
+  "find": "im: ' Ha",
+  "replace": "im:’ Ha",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0087",
+  "find": "said unto him:’ Hast thou",
+  "replace": "said unto him: ‘Hast thou",
+  "why": "p. 84: the opening mark, read on the wrong side of its space."
+ },
+ {
+  "passage": "0088",
+  "find": "express I Be",
+  "replace": "express! Be",
+  "why": "p. 84: OCR 'express I Be' for 'express! Be'. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "omtiibt/s imqiiUatibus",
+  "replace": "omnibus iniquitatibus",
+  "why": "p. 85: OCR 'omtiibt/s imqiiUatibus' for 'omnibus iniquitatibus'. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "l, ' a m",
+  "replace": "l, ‘a m",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0088",
+  "find": "od,' wh",
+  "replace": "od,’ wh",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0088",
+  "find": "so great pleasure? O great",
+  "replace": "so great pleasure?’ O great",
+  "why": "p. 84: the print leaves this quotation open; it is closed where it ends."
+ },
+ {
+  "passage": "0089",
+  "find": "perilously ever sinner",
+  "replace": "perilously every sinner",
+  "why": "p. 85: the print has the slip 'ever' for 'every' (misprint corrected). Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "have* forgiveness",
+  "replace": "have forgiveness",
+  "why": "p. 85: OCR 'have* forgiveness' for 'have forgiveness'. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "PSALiM",
+  "replace": "PSALM",
+  "why": "p. 85: OCR 'PSALiM' for 'PSALM'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "Luke^ that",
+  "replace": "Luke, that",
+  "why": "p. 85: OCR 'Luke^ that' for 'Luke, that'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "vv-hich",
+  "replace": "which",
+  "why": "p. 85: OCR 'vv-hich' for 'which'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "her's s",
+  "replace": "her’s s",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0090",
+  "find": "her's h",
+  "replace": "her’s h",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0091",
+  "find": "de-stroyeth",
+  "replace": "destroyeth",
+  "why": "p. 87: OCR 'de-stroyeth' for 'destroyeth'. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "God's m",
+  "replace": "God’s m",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0092",
+  "find": "umvorthy",
+  "replace": "unworthy",
+  "why": "p. 87: OCR 'umvorthy' for 'unworthy'. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "m.aketh",
+  "replace": "maketh",
+  "why": "p. 87: OCR 'm.aketh' for 'maketh'. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "God's h",
+  "replace": "God’s h",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0093",
+  "find": "aft'ection",
+  "replace": "affection",
+  "why": "p. 88: OCR \"aft'ection\" for 'affection'. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "un'kindness",
+  "replace": "unkindness",
+  "why": "p. 88: OCR \"un'kindness\" for 'unkindness'. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "Almiglity",
+  "replace": "Almighty",
+  "why": "p. 88: OCR 'Almiglity' for 'Almighty'. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "Do772ine, exaudi oratio7iem memn",
+  "replace": "Domine, exaudi orationem meam",
+  "why": "p. 88: OCR 'Do772ine, exaudi oratio7iem memn' for 'Domine, exaudi orationem meam'. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "where^",
+  "replace": "where1",
+  "why": "p. 88: OCR 'where^' for 'where1'. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "inge??inerit",
+  "replace": "ingemuerit",
+  "why": "p. 89: OCR 'inge??inerit' for 'ingemuerit'. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "y, ' We ",
+  "replace": "y, ‘We ",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0093",
+  "find": "in.' Le",
+  "replace": "in.’ Le",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0094",
+  "find": "o?fi?uum iniguitatum ejus Jion",
+  "replace": "omnium iniquitatum ejus non",
+  "why": "p. 89: OCR «o?fi?uum iniguitatum ejus Jion» for «omnium iniquitatum ejus non». Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "obsecraiioiiem meain",
+  "replace": "obsecrationem meam",
+  "why": "p. 89: OCR «obsecraiioiiem meain» for «obsecrationem meam». Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "right-wisencss",
+  "replace": "rightwiseness",
+  "why": "p. 89: OCR «right-wisencss» for «rightwiseness». Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "Detis et Justus ttt",
+  "replace": "Deus et justus ut",
+  "why": "p. 89: OCR «Detis et Justus ttt» for «Deus et justus ut». Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "ennmdet nos ab o?7ini",
+  "replace": "emundet nos ab omni",
+  "why": "p. 89: OCR «ennmdet nos ab o?7ini» for «emundet nos ab omni». Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "for them. Almighty",
+  "replace": "for them, Almighty",
+  "why": "p. 89: OCR «for them. Almighty» for «for them, Almighty». Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "Exaudi?fie in iua",
+  "replace": "Exaudi me in tua",
+  "why": "p. 90: OCR «Exaudi?fie in iua» for «Exaudi me in tua». Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "God's l",
+  "replace": "God’s l",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0095",
+  "find": "them., —",
+  "replace": "them, —",
+  "why": "p. 90: OCR «them., —» for «them, —». Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "(loved be God! )",
+  "replace": "(loved be God!)",
+  "why": "p. 90: a space the print does not have."
+ },
+ {
+  "passage": "0096",
+  "find": "uncur-able",
+  "replace": "uncurable",
+  "why": "p. 91: OCR «uncur-able» for «uncurable». Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "m.ade",
+  "replace": "made",
+  "why": "p. 91: OCR «m.ade» for «made». Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "im.prudent",
+  "replace": "imprudent",
+  "why": "p. 91: OCR «im.prudent» for «imprudent». Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "iieth",
+  "replace": "lieth",
+  "why": "p. 92: OCR «iieth» for «lieth». Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "nam.ed",
+  "replace": "named",
+  "why": "p. 92: OCR «nam.ed» for «named». Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "cited. Thou",
+  "replace": "cited, Thou",
+  "why": "p. 92: OCR «cited. Thou» for «cited, Thou». Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "peccavifnus, mendacem ilium faci7jius",
+  "replace": "peccavimus, mendacem illum facimus",
+  "why": "p. 92: OCR «peccavifnus, mendacem ilium faci7jius» for «peccavimus, mendacem illum facimus». Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "Di^nitte",
+  "replace": "Dimitte",
+  "why": "p. 92: OCR «Di^nitte» for «Dimitte». Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "m.eu?n condemfiabit",
+  "replace": "meum condemnabit",
+  "why": "p. 92: OCR «m.eu?n condemfiabit» for «meum condemnabit». Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "Quia 7ion jusiificabitur in conspectu tuo omtiis",
+  "replace": "Quia non justificabitur in conspectu tuo omnis",
+  "why": "p. 93: OCR «Quia 7ion jusiificabitur in conspectu tuo omtiis» for «Quia non justificabitur in conspectu tuo omnis». Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "judg-m.ent",
+  "replace": "judgment",
+  "why": "p. 93: OCR «judg-m.ent» for «judgment». Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "sillyi",
+  "replace": "silly1",
+  "why": "p. 93: OCR «sillyi» for «silly1». Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "but^",
+  "replace": "but2",
+  "why": "p. 93: OCR «but^» for «but2». Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "super semi7iavit",
+  "replace": "superseminavit",
+  "why": "p. 93: OCR «super semi7iavit» for «superseminavit». Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "may-say Quia -perse cuius est mhnicus anhnam",
+  "replace": "may say Quia persecutus est inimicus animam",
+  "why": "p. 94: OCR «may-say Quia -perse cuius est mhnicus anhnam» for «may say Quia persecutus est inimicus animam». Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "waiter",
+  "replace": "walter",
+  "why": "p. 94: OCR «waiter» for «walter». Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "Inti:",
+  "replace": "luti:",
+  "why": "p. 94: OCR «Inti:» for «luti:». Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "viletyl^ O how-detestable condition be v/e",
+  "replace": "vilety!1 O how detestable condition be we",
+  "why": "p. 94: OCR «viletyl^ O how-detestable condition be v/e» for «vilety!1 O how detestable condition be we». Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "Hi/miliavit in terra vitam mean/.",
+  "replace": "Humiliavit in terra vitam meam.",
+  "why": "p. 94: OCR «Hi/miliavit in terra vitam mean/.» for «Humiliavit in terra vitam meam.». Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "Tene-bris obsciiraium habentes znteUectu?n",
+  "replace": "Tenebris obscuratum habentes intellectum",
+  "why": "p. 95: OCR «Tene-bris obsciiraium habentes znteUectu?n» for «Tenebris obscuratum habentes intellectum». Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "Collo-cavit",
+  "replace": "Collocavit",
+  "why": "p. 95: OCR «Collo-cavit» for «Collocavit». Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "scbcuH",
+  "replace": "sæculi",
+  "why": "p. 95: OCR «scbcuH» for «sæculi». Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "Pe the",
+  "replace": "Be the",
+  "why": "p. 95: OCR «Pe the» for «Be the». Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "many persons, there",
+  "replace": "many persons there",
+  "why": "p. 95: OCR «many persons, there» for «many persons there». Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "m^anner",
+  "replace": "manner",
+  "why": "p. 95: OCR «m^anner» for «manner». Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "ever}' one",
+  "replace": "every one",
+  "why": "p. 95: OCR «ever}' one» for «every one». Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "spiriius metis",
+  "replace": "spiritus meus",
+  "why": "p. 95: OCR «spiriius metis» for «spiritus meus». Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "Ahnighty",
+  "replace": "Almighty",
+  "why": "p. 96: OCR «Ahnighty» for «Almighty». Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "every thing\" of",
+  "replace": "every thing of",
+  "why": "p. 96: OCR «every thing\" of» for «every thing of». Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "pro-prio et naUirali filio non pepercU",
+  "replace": "proprio et naturali filio non pepercit",
+  "why": "p. 96: OCR «pro-prio et naUirali filio non pepercU» for «proprio et naturali filio non pepercit». Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "tradidit ilium",
+  "replace": "tradidit illum",
+  "why": "p. 96: OCR «tradidit ilium» for «tradidit illum». Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "In 7ne tur-batum est cor?neu?7i",
+  "replace": "In me turbatum est cor meum",
+  "why": "p. 96: OCR «In 7ne tur-batum est cor?neu?7i» for «In me turbatum est cor meum». Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "m^- trespass",
+  "replace": "my trespass",
+  "why": "p. 97: OCR «m^- trespass» for «my trespass». Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "ma}^ take",
+  "replace": "may take",
+  "why": "p. 97: OCR «ma}^ take» for «may take». Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "grievous pimishment",
+  "replace": "grievous punishment",
+  "why": "p. 97: OCR «grievous pimishment» for «grievous punishment». Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "tiqje",
+  "replace": "time",
+  "why": "p. 97: OCR «tiqje» for «time». Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "laAv",
+  "replace": "law",
+  "why": "p. 97: OCR «laAv» for «law». Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "ajnaioribus",
+  "replace": "amatoribus",
+  "why": "p. 97: OCR «ajnaioribus» for «amatoribus». Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "ad ine et ego sus-cipiam ie",
+  "replace": "ad me et ego suscipiam te",
+  "why": "p. 97: OCR «ad ine et ego sus-cipiam ie» for «ad me et ego suscipiam te». Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "folio-wing",
+  "replace": "following",
+  "why": "p. 97: OCR «folio-wing» for «following». Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "sa^-ing",
+  "replace": "saying",
+  "why": "p. 97: OCR «sa^-ing» for «saying». Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "pcBniteniiam",
+  "replace": "pœnitentiam",
+  "why": "p. 97: OCR «pcBniteniiam» for «pœnitentiam». Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "agani et ego pcenitentiam",
+  "replace": "agam et ego pœnitentiam",
+  "why": "p. 97: OCR «agani et ego pcenitentiam» for «agam et ego pœnitentiam». Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "will de penance",
+  "replace": "will do penance",
+  "why": "p. 97: OCR «will de penance» for «will do penance». Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "great pimishment",
+  "replace": "great punishment",
+  "why": "p. 97: OCR «great pimishment» for «great punishment». Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "Almighty- God",
+  "replace": "Almighty God",
+  "why": "p. 97: OCR «Almighty- God» for «Almighty God». Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "IMoses'",
+  "replace": "Moses'",
+  "why": "p. 97: OCR «IMoses'» for «Moses'». Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "Almight}- God",
+  "replace": "Almighty God",
+  "why": "p. 97: OCR «Almight}- God» for «Almighty God». Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "siimers",
+  "replace": "sinners",
+  "why": "p. 97: OCR «siimers» for «sinners». Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "foUoweth",
+  "replace": "followeth",
+  "why": "p. 97: OCR «foUoweth» for «followeth». Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "antiquoTum",
+  "replace": "antiquorum",
+  "why": "p. 97: OCR «antiquoTum» for «antiquorum». Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "womxan",
+  "replace": "woman",
+  "why": "p. 98: OCR «womxan» for «woman». Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "ses' la",
+  "replace": "ses’ la",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0104",
+  "find": "7niserationes",
+  "replace": "miserationes",
+  "why": "p. 98: OCR «7niserationes» for «miserationes». Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "Universce vice Do?nini niiseri-cordia et Veritas",
+  "replace": "Universæ viæ Domini misericordia et veritas",
+  "why": "p. 98: OCR «Universce vice Do?nini niiseri-cordia et Veritas» for «Universæ viæ Domini misericordia et veritas». Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "mediiatus",
+  "replace": "meditatus",
+  "why": "p. 98: OCR «mediiatus» for «meditatus». Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "W^hy",
+  "replace": "Why",
+  "why": "p. 98: OCR «W^hy» for «Why». Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "viercenarii",
+  "replace": "mercenarii",
+  "why": "p. 98: OCR «viercenarii» for «mercenarii». Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "hie fame",
+  "replace": "hic fame",
+  "why": "p. 98: OCR «hie fame» for «hic fame». Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "and.drink",
+  "replace": "and drink",
+  "why": "p. 98: OCR «and.drink» for «and drink». Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "hunger I \"",
+  "replace": "hunger! \"",
+  "why": "p. 98: OCR «hunger I \"» for «hunger! \"». Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "s father's househ",
+  "replace": "s father’s househ",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0104",
+  "find": "y father's house,",
+  "replace": "y father’s house,",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0105",
+  "find": "S2iyir\\g Co/isideraie lllia agri, &'c.",
+  "replace": "saying Considerate lilia agri, &c.",
+  "why": "p. 99: OCR «S2iyir\\g Co/isideraie lllia agri, &'c.» for «saying Considerate lilia agri, &c.». Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "vestilus",
+  "replace": "vestitus",
+  "why": "p. 99: OCR «vestilus» for «vestitus». Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "vianum tiiam",
+  "replace": "manum tuam",
+  "why": "p. 99: OCR «vianum tiiam» for «manum tuam». Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "cause?i",
+  "replace": "cause?1",
+  "why": "p. 99: OCR «cause?i» for «cause?1». Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "followeth. saying",
+  "replace": "followeth, saying",
+  "why": "p. 99: OCR «followeth. saying» for «followeth, saying». Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "maniiutn tuarutn",
+  "replace": "manuum tuarum",
+  "why": "p. 99: OCR «maniiutn tuarutn» for «manuum tuarum». Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "Si(fga?n et",
+  "replace": "Surgam et",
+  "why": "p. 100: OCR «Si(fga?n et» for «Surgam et». Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "dica??i(/ue",
+  "replace": "dicamque",
+  "why": "p. 100: OCR «dica??i(/ue» for «dicamque». Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "man's c",
+  "replace": "man’s c",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0105",
+  "find": "her's s",
+  "replace": "her’s s",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0106",
+  "find": "oursclf",
+  "replace": "ourself",
+  "why": "p. 100: OCR «oursclf» for «ourself». Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "vianus",
+  "replace": "manus",
+  "why": "p. 100: OCR «vianus» for «manus». Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "say, J (have",
+  "replace": "say, I have",
+  "why": "p. 100: OCR «say, J (have» for «say, I have». Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "iteruni",
+  "replace": "iterum",
+  "why": "p. 100: OCR «iteruni» for «iterum». Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "ne\\er",
+  "replace": "never",
+  "why": "p. 100: OCR «ne\\er» for «never». Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "quuni apparuerit gloria iua",
+  "replace": "quum apparuerit gloria tua",
+  "why": "p. 100: OCR «quuni apparuerit gloria iua» for «quum apparuerit gloria tua». Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "Qnemadinodum",
+  "replace": "Quemadmodum",
+  "why": "p. 101: OCR «Qnemadinodum» for «Quemadmodum». Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "forties aquarum: Ha desiderat anima?nea",
+  "replace": "fontes aquarum: ita desiderat anima mea",
+  "why": "p. 101: OCR «forties aquarum: Ha desiderat anima?nea» for «fontes aquarum: ita desiderat anima mea». Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "Anhna 7nea",
+  "replace": "Anima mea",
+  "why": "p. 101: OCR «Anhna 7nea» for «Anima mea». Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "wherefore. Blessed",
+  "replace": "wherefore, Blessed",
+  "why": "p. 101: OCR «wherefore. Blessed» for «wherefore, Blessed». Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "Solom.on",
+  "replace": "Solomon",
+  "why": "p. 101: OCR «Solom.on» for «Solomon». Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "dark\" questions",
+  "replace": "dark questions",
+  "why": "p. 102: OCR «dark\" questions» for «dark questions». Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "exaiidi me, Domine; de fecit spiritus mens",
+  "replace": "exaudi me, Domine; defecit spiritus meus",
+  "why": "p. 102: OCR «exaiidi me, Domine; de fecit spiritus mens» for «exaudi me, Domine; defecit spiritus meus». Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "God's H",
+  "replace": "God’s H",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0109",
+  "find": "nun-ti us",
+  "replace": "nuntius",
+  "why": "p. 102: OCR «nun-ti us» for «nuntius». Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "hi hilaritaie vul-tus",
+  "replace": "In hilaritate vultus",
+  "why": "p. 102: OCR «hi hilaritaie vul-tus» for «In hilaritate vultus». Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "immortal I How",
+  "replace": "immortal! How",
+  "why": "p. 102: OCR «immortal I How» for «immortal! How». Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "facie fn tuam a 7ne",
+  "replace": "faciem tuam a me",
+  "why": "p. 102: OCR «facie fn tuam a 7ne» for «faciem tuam a me». Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "lacmn",
+  "replace": "lacum",
+  "why": "p. 102: OCR «lacmn» for «lacum». Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "damnation/'",
+  "replace": "damnation.\"",
+  "why": "p. 102: OCR «damnation/'» for «damnation.\"». Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "ing's c",
+  "replace": "ing’s c",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0110",
+  "find": "pair em",
+  "replace": "patrem",
+  "why": "p. 103: OCR «pair em» for «patrem». Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "put his wdfe",
+  "replace": "put his wife",
+  "why": "p. 103: OCR «put his wdfe» for «put his wife». Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "Si di7niserit vir nxore??t siia7n et recedens ab eo diixerit virum alter U7n, nnmquid revertetur ad ea77i",
+  "replace": "Si dimiserit vir uxorem suam et recedens ab eo duxerit virum alterum, numquid revertetur ad eam",
+  "why": "p. 103: OCR «Si di7niserit vir nxore??t siia7n et recedens ab eo diixerit virum alter U7n, nnmquid revertetur ad ea77i» for «Si dimiserit vir uxorem suam et recedens ab eo duxerit virum alterum, numquid revertetur ad eam». Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "aute7?i for7iicata es cu77i a77iatoribus",
+  "replace": "autem fornicata es cum amatoribus",
+  "why": "p. 103: OCR «aute7?i for7iicata es cu77i a77iatoribus» for «autem fornicata es cum amatoribus». Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "ad 77ie, dicit Do77ii7ius, et ego susci-piam",
+  "replace": "ad me, dicit Dominus, et ego suscipiam",
+  "why": "p. 103: OCR «ad 77ie, dicit Do77ii7ius, et ego susci-piam» for «ad me, dicit Dominus, et ego suscipiam». Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "doth his wdfe",
+  "replace": "doth his wife",
+  "why": "p. 103: OCR «doth his wdfe» for «doth his wife». Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "N lunquld potest muUer oblivis^i infantefn sumn",
+  "replace": "Numquid potest mulier oblivisci infantem suum",
+  "why": "p. 104: OCR «N lunquld potest muUer oblivis^i infantefn sumn» for «Numquid potest mulier oblivisci infantem suum». Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "uteri suP. Et si ilia",
+  "replace": "uteri sui? Et si illa",
+  "why": "p. 104: OCR «uteri suP. Et si ilia» for «uteri sui? Et si illa». Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "tame}i non obliviscar tid",
+  "replace": "tamen non obliviscar tui",
+  "why": "p. 104: OCR «tame}i non obliviscar tid» for «tamen non obliviscar tui». Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "God's l",
+  "replace": "God’s l",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0110",
+  "find": "ad eam ultra \"? ",
+  "replace": "ad eam ultra? ",
+  "why": "p. 103: a closing quotation mark in the print with none opened."
+ },
+ {
+  "passage": "0110",
+  "find": "woman contaminated and polluted?",
+  "replace": "woman contaminated and polluted?”",
+  "why": "p. 103: the print leaves this quotation open; it is closed where it ends."
+ },
+ {
+  "passage": "0111",
+  "find": "miser etur pater filionnn, ita misertits est Domi- 71US",
+  "replace": "miseretur pater filiorum, ita misertus est Dominus",
+  "why": "p. 104: OCR «miser etur pater filionnn, ita misertits est Domi- 71US» for «miseretur pater filiorum, ita misertus est Dominus». Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "carnal fathers. Si vos quu7n sitis viali fioscitis",
+  "replace": "carnal fathers, Si vos quum sitis mali noscitis",
+  "why": "p. 104: OCR «carnal fathers. Si vos quu7n sitis viali fioscitis» for «carnal fathers, Si vos quum sitis mali noscitis». Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "bonu7n petentibits",
+  "replace": "bonum petentibus",
+  "why": "p. 104: OCR «bonu7n petentibits» for «bonum petentibus». Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "to, be",
+  "replace": "to be",
+  "why": "p. 104: OCR «to, be» for «to be». Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "untO'",
+  "replace": "unto",
+  "why": "p. 104: OCR «untO'» for «unto». Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "fac 7nihi 7na7ie Tnisericordia/n tua7n, qjiia",
+  "replace": "fac mihi mane misericordiam tuam, quia",
+  "why": "p. 104: OCR «fac 7nihi 7na7ie Tnisericordia/n tua7n, qjiia» for «fac mihi mane misericordiam tuam, quia». Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "th^' same",
+  "replace": "the same",
+  "why": "p. 105: OCR «th^' same» for «the same». Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "times' to",
+  "replace": "times to",
+  "why": "p. 105: OCR «times' to» for «times to». Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "Dortiinus",
+  "replace": "Dominus",
+  "why": "p. 105: OCR «Dortiinus» for «Dominus». Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "euni: ofimibus",
+  "replace": "eum: omnibus",
+  "why": "p. 105: OCR «euni: ofimibus» for «eum: omnibus». Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "eum ifi",
+  "replace": "eum in",
+  "why": "p. 105: OCR «eum ifi» for «eum in». Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "viam ill qua",
+  "replace": "viam in qua",
+  "why": "p. 106: OCR «viam ill qua» for «viam in qua». Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "me am:",
+  "replace": "meam:",
+  "why": "p. 106: OCR «me am:» for «meam:». Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "po-tesias super terram quce",
+  "replace": "potestas super terram quæ",
+  "why": "p. 106: OCR «po-tesias super terram quce» for «potestas super terram quæ». Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "inhjiici",
+  "replace": "inimici",
+  "why": "p. 106: OCR «inhjiici» for «inimici». Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "Ca-deni a latere ejus?nille ct decern",
+  "replace": "Cadent a latere ejus mille et decem",
+  "why": "p. 106: OCR «Ca-deni a latere ejus?nille ct decern» for «Cadent a latere ejus mille et decem». Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "aute?n Jton",
+  "replace": "autem non",
+  "why": "p. 106: OCR «aute?n Jton» for «autem non». Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "Erlpe",
+  "replace": "Eripe",
+  "why": "p. 106: OCR «Erlpe» for «Eripe». Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "vieis",
+  "replace": "meis",
+  "why": "p. 106: OCR «vieis» for «meis». Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "God's c",
+  "replace": "God’s c",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0115",
+  "find": "eni7n vole/Uis est nee currentis homitiis sed miseren-tis",
+  "replace": "enim volentis est nec currentis hominis sed miserentis",
+  "why": "p. 106: OCR «eni7n vole/Uis est nee currentis homitiis sed miseren-tis» for «enim volentis est nec currentis hominis sed miserentis». Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "Sclvi",
+  "replace": "Scivi",
+  "why": "p. 107: OCR «Sclvi» for «Scivi». Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "aliter tion",
+  "replace": "aliter non",
+  "why": "p. 107: OCR «aliter tion» for «aliter non». Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "de-deris",
+  "replace": "dederis",
+  "why": "p. 107: OCR «de-deris» for «dederis». Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "Doce 7ne",
+  "replace": "Doce me",
+  "why": "p. 107: OCR «Doce 7ne» for «Doce me». Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "iua?ii: quia Deus 7?ieus",
+  "replace": "tuam: quia Deus meus",
+  "why": "p. 107: OCR «iua?ii: quia Deus 7?ieus» for «tuam: quia Deus meus». Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "quod vis: \" Lord, grant me to fulfil",
+  "replace": "quod vis: “Lord, grant me to fulfil",
+  "why": "p. 106: the opening quotation mark, read without its space."
+ },
+ {
+  "passage": "0115",
+  "find": "without the help of Thee.",
+  "replace": "without the help of Thee.”",
+  "why": "p. 107: the print leaves this quotation open; it is closed where it ends."
+ },
+ {
+  "passage": "0116",
+  "find": "viventium-,",
+  "replace": "viventium,",
+  "why": "p. 107: OCR «viventium-,» for «viventium,». Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "vivoru7n",
+  "replace": "vivorum",
+  "why": "p. 107: OCR «vivoru7n» for «vivorum». Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "v/hom",
+  "replace": "whom",
+  "why": "p. 107: OCR «v/hom» for «whom». Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "iVescilis cujus spiritus estisl",
+  "replace": "Nescitis cujus spiritus estis?",
+  "why": "p. 108: OCR «iVescilis cujus spiritus estisl» for «Nescitis cujus spiritus estis?». Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "O qiiam bonus et qnam",
+  "replace": "O quam bonus et quam",
+  "why": "p. 108: OCR «O qiiam bonus et qnam» for «O quam bonus et quam». Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "omnibjis",
+  "replace": "omnibus",
+  "why": "p. 108: OCR «omnibjis» for «omnibus». Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "v.'orthy",
+  "replace": "worthy",
+  "why": "p. 108: OCR «v.'orthy» for «worthy». Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "qua in ccvlo et quce",
+  "replace": "quæ in cœlo et quæ",
+  "why": "p. 108: OCR «qua in ccvlo et quce» for «quæ in cœlo et quæ». Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "de-ducet?ne in terram recta?}!",
+  "replace": "deducet me in terram rectam",
+  "why": "p. 108: OCR «de-ducet?ne in terram recta?}!» for «deducet me in terram rectam». Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "ner's f",
+  "replace": "ner’s f",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0117",
+  "find": "iDring",
+  "replace": "bring",
+  "why": "p. 108: OCR «iDring» for «bring». Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "'■ for",
+  "replace": "\" for",
+  "why": "p. 108: OCR «'■ for» for «\" for». Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "metis 7nortuus",
+  "replace": "meus mortuus",
+  "why": "p. 108: OCR «metis 7nortuus» for «meus mortuus». Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "Su?nmmn",
+  "replace": "Summum",
+  "why": "p. 108: OCR «Su?nmmn» for «Summum». Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "for-tuneth",
+  "replace": "fortuneth",
+  "why": "p. 109: OCR «for-tuneth» for «fortuneth». Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "Aniina qucc",
+  "replace": "Anima quæ",
+  "why": "p. 109: OCR «Aniina qucc» for «Anima quæ». Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "A^olo mortem peccaLoris, sed ut convertatiir",
+  "replace": "Nolo mortem peccatoris, sed ut convertatur",
+  "why": "p. 109: OCR «A^olo mortem peccaLoris, sed ut convertatiir» for «Nolo mortem peccatoris, sed ut convertatur». Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "Vivi-jicabis?ne in cequitate tun",
+  "replace": "Vivificabis me in æquitate tua",
+  "why": "p. 109: OCR «Vivi-jicabis?ne in cequitate tun» for «Vivificabis me in æquitate tua». Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "spiritual^'",
+  "replace": "spiritual",
+  "why": "p. 110: OCR «spiritual^'» for «spiritual». Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "impassible^",
+  "replace": "impassible.",
+  "why": "p. 110: OCR «impassible^» for «impassible.». Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "giium",
+  "replace": "quum",
+  "why": "p. 110: OCR «giium» for «quum». Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "mito",
+  "replace": "unto",
+  "why": "p. 110: OCR «mito» for «unto». Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "siwtus",
+  "replace": "sumus",
+  "why": "p. 110: OCR «siwtus» for «sumus». Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "aynbulavimus",
+  "replace": "ambulavimus",
+  "why": "p. 111: OCR «aynbulavimus» for «ambulavimus». Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "themselfi",
+  "replace": "themself",
+  "why": "p. 111: OCR «themselfi» for «themself». Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "tibl et uunqiiaDi 7}iandatum tuiim prceterivi",
+  "replace": "tibi et nunquam mandatum tuum præterivi",
+  "why": "p. 111: OCR «tibl et uunqiiaDi 7}iandatum tuiim prceterivi» for «tibi et nunquam mandatum tuum præterivi». Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "f?iihl kcedmn ut cum amicis?neis",
+  "replace": "mihi hædum ut cum amicis meis",
+  "why": "p. 111: OCR «f?iihl kcedmn ut cum amicis?neis» for «mihi hædum ut cum amicis meis». Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "hie ftlius",
+  "replace": "hic filius",
+  "why": "p. 111: OCR «hie ftlius» for «hic filius». Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "sub-stantiam",
+  "replace": "substantiam",
+  "why": "p. 111: OCR «sub-stantiam» for «substantiam». Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "vltu-lum",
+  "replace": "vitulum",
+  "why": "p. 111: OCR «vltu-lum» for «vitulum». Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "Fill, tu semper 77iecu7ji es et ovinia viea",
+  "replace": "Fili, tu semper mecum es et omnia mea",
+  "why": "p. 112: OCR «Fill, tu semper 77iecu7ji es et ovinia viea» for «Fili, tu semper mecum es et omnia mea». Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "autern et gander e",
+  "replace": "autem et gaudere",
+  "why": "p. 112: OCR «autern et gander e» for «autem et gaudere». Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "f rater hie",
+  "replace": "frater hic",
+  "why": "p. 112: OCR «f rater hie» for «frater hic». Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "her's h",
+  "replace": "her’s h",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0121",
+  "find": "inim-icos",
+  "replace": "inimicos",
+  "why": "p. 112: OCR «inim-icos» for «inimicos». Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "tuns vitidum saginatmn quia salvu?n ilium",
+  "replace": "tuus vitulum saginatum quia salvum illum",
+  "why": "p. 113: OCR «tuns vitidum saginatmn quia salvu?n ilium» for «tuus vitulum saginatum quia salvum illum». Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "onines",
+  "replace": "omnes",
+  "why": "p. 113: OCR «onines» for «omnes». Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "am??iam meain",
+  "replace": "animam meam",
+  "why": "p. 113: OCR «am??iam meain» for «animam meam». Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "God's s",
+  "replace": "God’s s",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0122",
+  "find": "im-propered",
+  "replace": "impropered",
+  "why": "p. 113: OCR «im-propered» for «impropered». Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "o^vn",
+  "replace": "own",
+  "why": "p. 113: OCR «o^vn» for «own». Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "I am\n\nyoL. n. I Thy",
+  "replace": "I am Thy",
+  "why": "p. 113: printer's signature 'VOL. II. I' at the foot of p. 113 leaked into the text and split the paragraph; removed, and the paragraph joined (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "ttins",
+  "replace": "tuus",
+  "why": "p. 113: OCR «ttins» for «tuus». Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "servus tuus sum: \" because I am Thy servant",
+  "replace": "servus tuus sum: “because I am Thy servant",
+  "why": "p. 111: the opening quotation mark, read without its space."
+ },
+ {
+  "passage": "0123",
+  "find": "Psahns",
+  "replace": "Psalms",
+  "why": "p. 114: OCR «Psahns» for «Psalms». Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "1 2th",
+  "replace": "12th",
+  "why": "p. 114: OCR «1 2th» for «12th». Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "ing's g",
+  "replace": "ing’s g",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ }
+]

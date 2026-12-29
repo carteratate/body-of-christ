@@ -1,0 +1,4196 @@
+[
+ {
+  "passage": "0001",
+  "find": "CATECHISM ON SALVATION.",
+  "replace": "I.\n\nCATECHISM ON SALVATION.",
+  "why": "p. 36: the number I. above the title was dropped by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "into the world?’ “ To save your soul.*' “ And",
+  "replace": "into the world?” “To save your soul.” “And",
+  "why": "p. 36: OCR misread; the print has 'into the world?” “To save your soul.” “And'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "serve God I We",
+  "replace": "serve God! We",
+  "why": "p. 36: OCR misread; the print has 'serve God! We'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "1 offer myself",
+  "replace": "I offer myself",
+  "why": "p. 36: OCR misread; the print has 'I offer myself'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "help me 1”",
+  "replace": "help me!”",
+  "why": "p. 36: OCR misread; the print has 'help me!”'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "to repose, instead, of having",
+  "replace": "to repose, instead of having",
+  "why": "p. 36: OCR misread; the print has 'to repose, instead of having'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "how sad it is 1 Three",
+  "replace": "how sad it is! Three",
+  "why": "p. 37: OCR misread; the print has 'how sad it is! Three'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "say to the sim, ‘‘Go away",
+  "replace": "say to the sun, “Go away",
+  "why": "p. 37: OCR misread; the print has 'say to the sun, “Go away'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "from Sa6ne to Safine",
+  "replace": "from Saône to Saône",
+  "why": "p. 37: OCR misread; the print has 'from Saône to Saône'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "what a difference I",
+  "replace": "what a difference!",
+  "why": "p. 38: OCR misread; the print has 'what a difference!'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "the good Grod",
+  "replace": "the good God",
+  "why": "p. 38: OCR misread; the print has 'the good God'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "for nothing.*' Mothers",
+  "replace": "for nothing.” Mothers",
+  "why": "p. 38: OCR misread; the print has 'for nothing.” Mothers'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "the evil that is, done— for",
+  "replace": "the evil that is done—for",
+  "why": "p. 38: OCR misread; the print has 'the evil that is done—for'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "if diey well",
+  "replace": "if they well",
+  "why": "p. 39: OCR misread; the print has 'if they well'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "one tremble 1",
+  "replace": "one tremble!",
+  "why": "p. 39: OCR misread; the print has 'one tremble!'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "have begim badly",
+  "replace": "have begun badly",
+  "why": "p. 39: OCR misread; the print has 'have begun badly'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "OuE body",
+  "replace": "Our body",
+  "why": "p. 39: OCR misread; the print has 'Our body'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "nothing more I And",
+  "replace": "nothing more! And",
+  "why": "p. 39: OCR misread; the print has 'nothing more! And'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "nothing, nothing I For",
+  "replace": "nothing, nothing! For",
+  "why": "p. 39: OCR misread; the print has 'nothing, nothing! For'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "great is man I",
+  "replace": "great is man!",
+  "why": "p. 40: OCR misread; the print has 'great is man!'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "my childrea^ it",
+  "replace": "my children, it",
+  "why": "p. 40: OCR misread; the print has 'my children, it'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "false*^ hood",
+  "replace": "falsehood",
+  "why": "p. 40: the word is broken at the line end ('false-' / 'hood'); the OCR kept the break and a speck. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "in a mist If",
+  "replace": "in a mist. If",
+  "why": "p. 40: OCR misread; the print has 'in a mist. If'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "going to ruin, O God! 0 God!",
+  "replace": "going to ruin. O God! O God!",
+  "why": "p. 40: OCR misread; the print has 'going to ruin. O God! O God!'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "because they We themselves too",
+  "replace": "because they love themselves too",
+  "why": "p. 40: OCR misread; the print has 'because they love themselves too'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "do not We themselves with",
+  "replace": "do not love themselves with",
+  "why": "p. 41: OCR misread; the print has 'do not love themselves with'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "— they We themselves with",
+  "replace": "— they love themselves with",
+  "why": "p. 41: OCR misread; the print has '— they love themselves with'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "more tban God",
+  "replace": "more than God",
+  "why": "p. 41: OCR misread; the print has 'more than God'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "always torment^,",
+  "replace": "always tormented,",
+  "why": "p. 41: OCR misread; the print has 'always tormented,'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "it ibrces him",
+  "replace": "it forces him",
+  "why": "p. 41: OCR misread; the print has 'it forces him'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "exist no more^ for",
+  "replace": "exist no more, for",
+  "why": "p. 41: OCR misread; the print has 'exist no more, for'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "our mind vdll be",
+  "replace": "our mind will be",
+  "why": "p. 42: OCR misread; the print has 'our mind will be'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "But love 1 oh",
+  "replace": "But love! oh",
+  "why": "p. 42: OCR misread; the print has 'But love! oh'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "inebriated with it I we",
+  "replace": "inebriated with it! we",
+  "why": "p. 42: OCR misread; the print has 'inebriated with it! we'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "makes us imhappy",
+  "replace": "makes us unhappy",
+  "why": "p. 42: OCR misread; the print has 'makes us unhappy'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "hesitation”.,. Oh",
+  "replace": "hesitation” … Oh",
+  "why": "p. 42: OCR misread; the print has 'hesitation” … Oh'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "words: I firmly",
+  "replace": "words: “I firmly",
+  "why": "p. 42: OCR misread; the print has 'words: “I firmly'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "me! 0 my Gbd, I",
+  "replace": "me! O my God, I",
+  "why": "p. 42: OCR misread; the print has 'me! O my God, I'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "please Thee! 0 my",
+  "replace": "please Thee! O my",
+  "why": "p. 42: OCR misread; the print has 'please Thee! O my'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "act of fiiith",
+  "replace": "act of faith",
+  "why": "p. 42: OCR misread; the print has 'act of faith'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "If A prince",
+  "replace": "If a prince",
+  "why": "p. 43: OCR misread; the print has 'If a prince'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "of displeasure,’^ with",
+  "replace": "of displeasure,” with",
+  "why": "p. 43: OCR misread; the print has 'of displeasure,” with'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "proposals to ns,",
+  "replace": "proposals to us,",
+  "why": "p. 43: OCR misread; the print has 'proposals to us,'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "What a pity I\n\n' III.",
+  "replace": "What a pity!\n\nIII.",
+  "why": "p. 43: OCR 'I' for '!', and a speck before the number. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "OF THE PURE\n\nSOUL.",
+  "replace": "OF THE PURE SOUL.",
+  "why": "p. 43: the title runs over two lines and is one heading. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "not grant 'it what",
+  "replace": "not grant it what",
+  "why": "p. 43: OCR misread; the print has 'not grant it what'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "the soui loses",
+  "replace": "the soul loses",
+  "why": "p. 43: OCR misread; the print has 'the soul loses'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "it with love 1",
+  "replace": "it with love!",
+  "why": "p. 44: OCR misread; the print has 'it with love!'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "shall see Godi”",
+  "replace": "shall see God!”",
+  "why": "p. 44: OCR misread; the print has 'shall see God!”'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "pure soul. 0 my",
+  "replace": "pure soul. O my",
+  "why": "p. 44: OCR misread; the print has 'pure soul. O my'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "from Gk)d whatever",
+  "replace": "from God whatever",
+  "why": "p. 44: OCR misread; the print has 'from God whatever'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "presence of Gk>d",
+  "replace": "presence of God",
+  "why": "p. 45: OCR misread; the print has 'presence of God'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "is a pure soul I Our",
+  "replace": "is a pure soul! Our",
+  "why": "p. 45: OCR misread; the print has 'is a pure soul! Our'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "said, ** O Lord, if 1 did",
+  "replace": "said, “O Lord, if I did",
+  "why": "p. 45: OCR misread; the print has 'said, “O Lord, if I did'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "it was one.’*",
+  "replace": "it was one.”",
+  "why": "p. 45: OCR misread; the print has 'it was one.”'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "creature!.. The",
+  "replace": "creature! … The",
+  "why": "p. 45: his dots (two at the line end) written as the ellipsis used through the book. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "the efibrts the",
+  "replace": "the efforts the",
+  "why": "p. 45: OCR misread; the print has 'the efforts the'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "must oflen think of heaven. Calvary, and helL If",
+  "replace": "must often think of heaven, Calvary, and hell. If",
+  "why": "p. 45: OCR misread; the print has 'must often think of heaven, Calvary, and hell. If'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "evil, — ^we",
+  "replace": "evil, — we",
+  "why": "p. 45: OCR misread; the print has 'evil, — we'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "is that meai should",
+  "replace": "is that man should",
+  "why": "p. 46: OCR misread; the print has 'is that man should'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "God has plac^ him so high I",
+  "replace": "God has placed him so high!",
+  "why": "p. 46: OCR misread; the print has 'God has placed him so high!'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "spirit, Gh)d \"willed",
+  "replace": "spirit, God willed",
+  "why": "p. 46: OCR misread; the print has 'spirit, God willed'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "its food.<",
+  "replace": "its food.",
+  "why": "p. 46: OCR misread; the print has 'its food.'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "His breast … I St.",
+  "replace": "His breast … St.",
+  "why": "p. 46: OCR misread; the print has 'His breast … St.'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "she -was often",
+  "replace": "she was often",
+  "why": "p. 46: OCR misread; the print has 'she was often'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "When she died. AUgels",
+  "replace": "When she died, angels",
+  "why": "p. 46: OCR misread; the print has 'When she died, angels'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "to Momt Sinai",
+  "replace": "to Mount Sinai",
+  "why": "p. 47: OCR misread; the print has 'to Mount Sinai'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "IV^.",
+  "replace": "IV.",
+  "why": "p. 47: OCR misread; the print has 'IV.'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "0 MY children, how beautiful it is I The",
+  "replace": "O my children, how beautiful it is! The",
+  "why": "p. 47: OCR misread; the print has 'O my children, how beautiful it is! The'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "Ee-deemer",
+  "replace": "Redeemer",
+  "why": "p. 47: 'Re-' / 'deemer' is broken at the line end; OCR 'E' for 'R'. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "themselves he led",
+  "replace": "themselves be led",
+  "why": "p. 48: OCR misread; the print has 'themselves be led'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "who is kd by",
+  "replace": "who is led by",
+  "why": "p. 49: OCR misread; the print has 'who is led by'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "is shut The",
+  "replace": "is shut. The",
+  "why": "p. 49: OCR misread; the print has 'is shut. The'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "of pleasure I",
+  "replace": "of pleasure!",
+  "why": "p. 49: OCR misread; the print has 'of pleasure!'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "and fiints",
+  "replace": "and flints",
+  "why": "p. 49: OCR misread; the print has 'and flints'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "dwells is\n\nDigitized by Googie never",
+  "replace": "dwells is never",
+  "why": "p. 49: Google's stamp leaked in at the page break, and the sentence was split. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "Take iti one",
+  "replace": "Take in one",
+  "why": "p. 50: OCR misread; the print has 'Take in one'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "forms thoughte and",
+  "replace": "forms thoughts and",
+  "why": "p. 50: OCR misread; the print has 'forms thoughts and'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "in Ike hearts",
+  "replace": "in the hearts",
+  "why": "p. 50: OCR misread; the print has 'in the hearts'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "Spirit ail is",
+  "replace": "Spirit all is",
+  "why": "p. 50: OCR misread; the print has 'Spirit all is'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "faith and love.,.. See",
+  "replace": "faith and love … See",
+  "why": "p. 50: OCR misread; the print has 'faith and love … See'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "passed Over our",
+  "replace": "passed over our",
+  "why": "p. 51: OCR misread; the print has 'passed over our'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "renewed eveiy thing",
+  "replace": "renewed every thing",
+  "why": "p. 51: OCR misread; the print has 'renewed every thing'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "expands — ^bathes",
+  "replace": "expands — bathes",
+  "why": "p. 51: OCR misread; the print has 'expands — bathes'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "it is b^use they",
+  "replace": "it is because they",
+  "why": "p. 51: OCR misread; the print has 'it is because they'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "damned were asked. Why",
+  "replace": "damned were asked, Why",
+  "why": "p. 51: OCR misread; the print has 'damned were asked, Why'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "would answer. For having resisted",
+  "replace": "would answer, For having resisted",
+  "why": "p. 51: OCR misread; the print has 'would answer, For having resisted'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "would answer. For having listened",
+  "replace": "would answer, For having listened",
+  "why": "p. 51: OCR misread; the print has 'would answer, For having listened'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "into oui* minds",
+  "replace": "into our minds",
+  "why": "p. 51: OCR misread; the print has 'into our minds'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "on his colunm",
+  "replace": "on his column",
+  "why": "p. 51: OCR misread; the print has 'on his column'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "lighted imder",
+  "replace": "lighted under",
+  "why": "p. 51: OCR misread; the print has 'lighted under'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "in sending ns the",
+  "replace": "in sending us the",
+  "why": "p. 52: OCR misread; the print has 'in sending us the'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "make it go oflf",
+  "replace": "make it go off",
+  "why": "p. 52: OCR misread; the print has 'make it go off'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "Holy Spirit Even",
+  "replace": "Holy Spirit. Even",
+  "why": "p. 53: OCR misread; the print has 'Holy Spirit. Even'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "wheat — ^you",
+  "replace": "wheat — you",
+  "why": "p. 53: OCR misread; the print has 'wheat — you'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "morning, ** 0 God",
+  "replace": "morning, “O God",
+  "why": "p. 53: OCR misread; the print has 'morning, “O God'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "i\n\nV.\n\nCATECmSH ON",
+  "replace": "V.\n\nCATECHISM ON",
+  "why": "p. 53: a speck read as 'i' above the number, and OCR 'CATECmSH'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "they compart her",
+  "replace": "they compared her",
+  "why": "p. 54: OCR misread; the print has 'they compared her'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "over our he^s like",
+  "replace": "over our heads like",
+  "why": "p. 54: OCR misread; the print has 'over our heads like'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "the earth. His anger was appeased. •.. She",
+  "replace": "the earth, His anger was appeased … She",
+  "why": "p. 54: OCR misread; the print has 'the earth, His anger was appeased … She'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "to be Ihe Mother",
+  "replace": "to be the Mother",
+  "why": "p. 54: OCR misread; the print has 'to be the Mother'. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "The l^n has",
+  "replace": "The Son has",
+  "why": "p. 55: OCR misread; the print has 'The Son has'. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "ivhich is",
+  "replace": "which is",
+  "why": "p. 55: OCR misread; the print has 'which is'. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "‘‘Mother,”",
+  "replace": "“Mother,”",
+  "why": "p. 55: OCR misread; the print has '“Mother,”'. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "its pardon ”",
+  "replace": "its pardon.”",
+  "why": "p. 55: OCR misread; the print has 'its pardon.”'. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "I palute thee",
+  "replace": "I salute thee",
+  "why": "p. 55: OCR misread; the print has 'I salute thee'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "on eaiiMy subjects",
+  "replace": "on earthly subjects",
+  "why": "p. 56: OCR misread; the print has 'on earthly subjects'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "comes &om heaven",
+  "replace": "comes from heaven",
+  "why": "p. 56: OCR misread; the print has 'comes from heaven'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "is &e portress",
+  "replace": "is the portress",
+  "why": "p. 56: OCR misread; the print has 'is the portress'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "offended Grod",
+  "replace": "offended God",
+  "why": "p. 56: OCR misread; the print has 'offended God'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "something fragrant. OUT hands periiime",
+  "replace": "something fragrant, our hands perfume",
+  "why": "p. 56: OCR misread; the print has 'something fragrant, our hands perfume'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "in vain.*’ When",
+  "replace": "in vain.” When",
+  "why": "p. 57: OCR misread; the print has 'in vain.” When'. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "little is required 1 a",
+  "replace": "little is required! a",
+  "why": "p. 58: OCR misread; the print has 'little is required! a'. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "The go^ Gnd holds",
+  "replace": "The good God holds",
+  "why": "p. 58: OCR misread; the print has 'The good God holds'. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "He be die master",
+  "replace": "He be the master",
+  "why": "p. 58: OCR misread; the print has 'He be the master'. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "willing to go!,.. Our",
+  "replace": "willing to go! … Our",
+  "why": "p. 58: OCR misread; the print has 'willing to go! … Our'. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "no other purpose,\n\n♦ St. John vi. 27.\n\nMy",
+  "replace": "no other purpose.\n\nMy",
+  "why": "p. 58: the page-foot note leaked into the text; and the print has the slip of a comma after 'purpose', the last word of the paragraph (p. 59 opens a new, indented one). Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "the Lord*s day",
+  "replace": "the Lord’s day",
+  "why": "p. 59: OCR misread; the print has 'the Lord’s day'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "Mr children,",
+  "replace": "My children,",
+  "why": "p. 59: OCR misread; the print has 'My children,'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "little importance I These",
+  "replace": "little importance! These",
+  "why": "p. 59: OCR misread; the print has 'little importance! These'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "Apostles, Go and",
+  "replace": "Apostles, “Go and",
+  "why": "p. 59: OCR misread; the print has 'Apostles, “Go and'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "us vnth the",
+  "replace": "us with the",
+  "why": "p. 60: OCR misread; the print has 'us with the'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "Be<»use",
+  "replace": "Because",
+  "why": "p. 60: OCR misread; the print has 'Because'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "Word of Grod. There",
+  "replace": "Word of God. There",
+  "why": "p. 60: OCR misread; the print has 'Word of God. There'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "of the good the grace",
+  "replace": "of the good God the grace",
+  "why": "p. 60: OCR misread; the print has 'of the good God the grace'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "person — ^like",
+  "replace": "person — like",
+  "why": "p. 60: OCR misread; the print has 'person — like'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "I^e, my children",
+  "replace": "See, my children",
+  "why": "p. 60: OCR misread; the print has 'See, my children'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "gave Thee suck!'* he",
+  "replace": "gave Thee suck!” he",
+  "why": "p. 61: OCR misread; the print has 'gave Thee suck!” he'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "the l^ord of Grod",
+  "replace": "the Word of God",
+  "why": "p. 61: OCR misread; the print has 'the Word of God'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "good Grod",
+  "replace": "good God",
+  "why": "p. 61: OCR misread; the print has 'good God'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "certainly not 1 God",
+  "replace": "certainly not! God",
+  "why": "p. 62: OCR misread; the print has 'certainly not! God'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "sad it is I We",
+  "replace": "sad it is! We",
+  "why": "p. 62: OCR misread; the print has 'sad it is! We'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "mo-» thers",
+  "replace": "mothers",
+  "why": "p. 62: OCR misread; the print has 'mothers'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "theii! children",
+  "replace": "their children",
+  "why": "p. 62: OCR misread; the print has 'their children'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "is a pily 1",
+  "replace": "is a pity!",
+  "why": "p. 62: OCR misread; the print has 'is a pity!'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "inclined td sleep",
+  "replace": "inclined to sleep",
+  "why": "p. 62: OCR misread; the print has 'inclined to sleep'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "YoU will",
+  "replace": "You will",
+  "why": "p. 62: OCR misread; the print has 'You will'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "you listeai when",
+  "replace": "you listen when",
+  "why": "p. 62: OCR misread; the print has 'you listen when'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "suit you; you",
+  "replace": "suit you, you",
+  "why": "p. 62: OCR misread; the print has 'suit you, you'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "so inuch",
+  "replace": "so much",
+  "why": "p. 62: OCR misread; the print has 'so much'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "There. are",
+  "replace": "There are",
+  "why": "p. 62: OCR misread; the print has 'There are'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "^‘Priests",
+  "replace": "“Priests",
+  "why": "p. 62: OCR misread; the print has '“Priests'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "priests vrho",
+  "replace": "priests who",
+  "why": "p. 63: OCR misread; the print has 'priests who'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "come afler us",
+  "replace": "come after us",
+  "why": "p. 63: OCR misread; the print has 'come after us'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "was l^ing given",
+  "replace": "was being given",
+  "why": "p. 63: OCR misread; the print has 'was being given'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "the scfldiers",
+  "replace": "the soldiers",
+  "why": "p. 63: OCR misread; the print has 'the soldiers'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "his comr^e to",
+  "replace": "his comrade to",
+  "why": "p. 63: OCR misread; the print has 'his comrade to'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "“Oh, nol”",
+  "replace": "“Oh, no!”",
+  "why": "p. 63: OCR misread; the print has '“Oh, no!”'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "into a convent’’ “ Go",
+  "replace": "into a convent.” “Go",
+  "why": "p. 63: OCR misread; the print has 'into a convent.” “Go'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "“ 0 wretched",
+  "replace": "“O wretched",
+  "why": "p. 63: OCR misread; the print has '“O wretched'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "all Ae day",
+  "replace": "all the day",
+  "why": "p. 64: OCR misread; the print has 'all the day'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "to fast^ but",
+  "replace": "to fast, but",
+  "why": "p. 64: OCR misread; the print has 'to fast, but'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "will think, But if",
+  "replace": "will think, “But if",
+  "why": "p. 64: OCR misread; the print has 'will think, “But if'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "do — ^we",
+  "replace": "do — we",
+  "why": "p. 64: OCR misread; the print has 'do — we'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "knows ^that",
+  "replace": "knows that",
+  "why": "p. 64: OCR misread; the print has 'knows that'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "and ^es from",
+  "replace": "and takes from",
+  "why": "p. 64: OCR misread; the print has 'and takes from'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "If His parents",
+  "replace": "If his parents",
+  "why": "p. 65: OCR misread; the print has 'If his parents'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "give it, He will pray",
+  "replace": "give it, he will pray",
+  "why": "p. 65: OCR misread; the print has 'give it, he will pray'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "a ricH person to give tHe alms instead of Him.",
+  "replace": "a rich person to give the alms instead of him.",
+  "why": "p. 65: OCR misread; the print has 'a rich person to give the alms instead of him.'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "always Has two guides leading tHe way before Him",
+  "replace": "always has two guides leading the way before him",
+  "why": "p. 65: OCR misread; the print has 'always has two guides leading the way before him'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "VIIL\n\nCATECHISM ON PRATER.",
+  "replace": "VIII.\n\nCATECHISM ON PRAYER.",
+  "why": "p. 65: OCR misread; the print has 'VIII. /  / CATECHISM ON PRAYER.'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "my cHildren;",
+  "replace": "my children;",
+  "why": "p. 65: OCR misread; the print has 'my children;'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "is in Heaven",
+  "replace": "is in heaven",
+  "why": "p. 65: OCR misread; the print has 'is in heaven'. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "to Him.\n\np Our prayer",
+  "replace": "to Him. Our prayer",
+  "why": "p. 66: a signature mark read as 'p' at the page turn; the print does not indent 'Our prayer', which continues the paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "Troubles m^lt",
+  "replace": "Troubles melt",
+  "why": "p. 66: OCR misread; the print has 'Troubles melt'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "are aU for",
+  "replace": "are all for",
+  "why": "p. 66: OCR misread; the print has 'are all for'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "no love I",
+  "replace": "no love!",
+  "why": "p. 67: OCR misread; the print has 'no love!'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "to mi^e a hole",
+  "replace": "to make a hole",
+  "why": "p. 67: OCR misread; the print has 'to make a hole'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "hell. Alas I they",
+  "replace": "hell. Alas! they",
+  "why": "p. 67: OCR misread; the print has 'hell. Alas! they'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "** Thy kingdom",
+  "replace": "“Thy kingdom",
+  "why": "p. 68: OCR misread; the print has '“Thy kingdom'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "If 1 make",
+  "replace": "If I make",
+  "why": "p. 68: OCR misread; the print has 'If I make'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "in my heart. He will",
+  "replace": "in my heart, He will",
+  "why": "p. 68: OCR misread; the print has 'in my heart, He will'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "our support But",
+  "replace": "our support … But",
+  "why": "p. 68: the print has his dots after 'support.'; the OCR dropped them. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "part gf ourselves",
+  "replace": "part of ourselves",
+  "why": "p. 68: OCR misread; the print has 'part of ourselves'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "the go^ God",
+  "replace": "the good God",
+  "why": "p. 68: OCR misread; the print has 'the good God'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "the fo^ of our",
+  "replace": "the food of our",
+  "why": "p. 68: OCR misread; the print has 'the food of our'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "“ My Flesh,’* Said",
+  "replace": "“My Flesh,” said",
+  "why": "p. 68: OCR misread; the print has '“My Flesh,” said'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "too happy I",
+  "replace": "too happy!",
+  "why": "p. 69: OCR misread; the print has 'too happy!'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "T^en the",
+  "replace": "When the",
+  "why": "p. 69: OCR misread; the print has 'When the'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "‘‘ God pardons",
+  "replace": "“God pardons",
+  "why": "p. 69: OCR misread; the print has '“God pardons'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "‘‘ I absolve",
+  "replace": "“I absolve",
+  "why": "p. 69: OCR misread; the print has '“I absolve'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "he says, This is My Bod^.”",
+  "replace": "he says, “This is My Body.”",
+  "why": "p. 69: OCR misread; the print has 'he says, “This is My Body.”'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "St Bernard",
+  "replace": "St. Bernard",
+  "why": "p. 70: OCR misread; the print has 'St. Bernard'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "simple ho may",
+  "replace": "simple he may",
+  "why": "p. 70: OCR misread; the print has 'simple he may'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "Go in |)eace; I pardon you.",
+  "replace": "Go in peace; I pardon you.”",
+  "why": "p. 70: OCR misread; the print has 'Go in peace; I pardon you.”'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "is a priest I The",
+  "replace": "is a priest! The",
+  "why": "p. 71: OCR misread; the print has 'is a priest! The'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "benefits of Gnd",
+  "replace": "benefits of God",
+  "why": "p. 71: OCR misread; the print has 'benefits of God'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "Alas I they",
+  "replace": "Alas! they",
+  "why": "p. 71: OCR misread; the print has 'Alas! they'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "would say, What",
+  "replace": "would say, “What",
+  "why": "p. 71: OCR misread; the print has 'would say, “What'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "longer there; we",
+  "replace": "longer there: we",
+  "why": "p. 71: OCR misread; the print has 'longer there: we'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "sacrifice * there",
+  "replace": "sacrifice there",
+  "why": "p. 72: OCR misread; the print has 'sacrifice there'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "‘‘ Where are",
+  "replace": "“Where are",
+  "why": "p. 72: OCR misread; the print has '“Where are'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "feed my souL”",
+  "replace": "feed my soul.”",
+  "why": "p. 72: OCR misread; the print has 'feed my soul.”'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "Qie true",
+  "replace": "the true",
+  "why": "p. 72: OCR misread; the print has 'the true'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "is kept* ‘‘Who",
+  "replace": "is kept.” “Who",
+  "why": "p. 72: OCR misread; the print has 'is kept.” “Who'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "“ The priest” “ And what is the Food? **",
+  "replace": "“The priest.” “And what is the Food?”",
+  "why": "p. 72: OCR misread; the print has '“The priest.” “And what is the Food?”'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "our Lord.’* O God I 0 God I how",
+  "replace": "our Lord.” O God! O God! how",
+  "why": "p. 72: OCR misread; the print has 'our Lord.” O God! O God! how'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "loved us 1",
+  "replace": "loved us!",
+  "why": "p. 72: OCR misread; the print has 'loved us!'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "Does St, Philomena",
+  "replace": "Does St. Philomena",
+  "why": "p. 72: OCR misread; the print has 'Does St. Philomena'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "the Cur4 of",
+  "replace": "the Curé of",
+  "why": "p. 72: OCR misread; the print has 'the Curé of'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "the pliest before",
+  "replace": "the priest before",
+  "why": "p. 72: OCR misread; the print has 'the priest before'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "is he Tvilo made",
+  "replace": "is he who made",
+  "why": "p. 73: OCR misread; the print has 'is he who made'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "had sinn^;",
+  "replace": "had sinned;",
+  "why": "p. 73: OCR misread; the print has 'had sinned;'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "say, \" What",
+  "replace": "say, “What",
+  "why": "p. 73: OCR misread; the print has 'say, “What'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "“ ^cause a",
+  "replace": "“Because a",
+  "why": "p. 73: OCR misread; the print has '“Because a'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "the Besurrection",
+  "replace": "the Resurrection",
+  "why": "p. 73: OCR misread; the print has 'the Resurrection'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "Jesus Christ. CATECHISM ON THE HOLT SACRIFICE",
+  "replace": "Jesus Christ.\n\nX.\n\nCATECHISM ON THE HOLY SACRIFICE",
+  "why": "p. 74: the number X. was dropped and the title run into the paragraph; OCR 'HOLT' for 'HOLY'. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "is a priest 1 if",
+  "replace": "is a priest! if",
+  "why": "p. 74: OCR misread; the print has 'is a priest! if'. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "Whom 1 am",
+  "replace": "Whom I am",
+  "why": "p. 74: OCR misread; the print has 'Whom I am'. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "of the ’ offering",
+  "replace": "of the offering",
+  "why": "p. 74: OCR misread; the print has 'of the offering'. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "con- * tent",
+  "replace": "content",
+  "why": "p. 74: the word is broken at the line end ('con-' / 'tent'); the OCR kept the break and a speck. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "eternity, if\n\ntize we",
+  "replace": "eternity, if we",
+  "why": "p. 75: a scrap of Google's stamp ('Digitized') leaked in at the page break and split the paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "no * more",
+  "replace": "no more",
+  "why": "p. 75: OCR misread; the print has 'no more'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "before Gk)d",
+  "replace": "before God",
+  "why": "p. 75: OCR misread; the print has 'before God'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "more zesdoi^ to",
+  "replace": "more zealous to",
+  "why": "p. 75: OCR misread; the print has 'more zealous to'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "yon remember",
+  "replace": "you remember",
+  "why": "p. 76: OCR misread; the print has 'you remember'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "said, ** 0 Holy",
+  "replace": "said, “O Holy",
+  "why": "p. 76: OCR misread; the print has 'said, “O Holy'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "chil-i dren",
+  "replace": "children",
+  "why": "p. 76: OCR misread; the print has 'children'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "refuse u^ any",
+  "replace": "refuse us any",
+  "why": "p. 76: OCR misread; the print has 'refuse us any'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "CATECHISM ON THE REAL PRESENCE.",
+  "replace": "XI.\n\nCATECHISM ON THE REAL PRESENCE.",
+  "why": "p. 77: the number XI. above the title was dropped by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "us to (kune and",
+  "replace": "us to come and",
+  "why": "p. 77: OCR misread; the print has 'us to come and'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "I will grant it. He is there",
+  "replace": "I will grant it.” He is there",
+  "why": "p. 77: the print has the slip of an opening mark at 'You do not see me' that is never closed; the prisoner's words end here (the next sentence speaks of 'His love'). Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "our occupatigns",
+  "replace": "our occupations",
+  "why": "p. 77: OCR misread; the print has 'our occupations'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "which pleases J^m so",
+  "replace": "which pleases Him so",
+  "why": "p. 78: OCR misread; the print has 'which pleases Him so'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "holy tabernacles I “",
+  "replace": "holy tabernacles! “",
+  "why": "p. 78: OCR misread; the print has 'holy tabernacles! “'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "me to see I’’ If",
+  "replace": "me to see!” If",
+  "why": "p. 78: OCR misread; the print has 'me to see!” If'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Make me to see I”",
+  "replace": "Make me to see!”",
+  "why": "p. 78: OCR misread; the print has 'Make me to see!”'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "them; alas 1 and",
+  "replace": "them; alas! and",
+  "why": "p. 78: OCR misread; the print has 'them; alas! and'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "have tjiem",
+  "replace": "have them",
+  "why": "p. 79: OCR misread; the print has 'have them'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Oh, ingratitude I",
+  "replace": "Oh, ingratitude!",
+  "why": "p. 79: OCR misread; the print has 'Oh, ingratitude!'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "these things I We",
+  "replace": "these things! We",
+  "why": "p. 79: OCR misread; the print has 'these things! We'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "bleeding, all tom, for",
+  "replace": "bleeding, all torn, for",
+  "why": "p. 79: OCR misread; the print has 'bleeding, all torn, for'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "also Qiank God",
+  "replace": "also thank God",
+  "why": "p. 79: OCR misread; the print has 'also thank God'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "our sins … • but",
+  "replace": "our sins … but",
+  "why": "p. 79: his dots (four in the print) misread as an ellipsis and a bullet. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "open our heart; our",
+  "replace": "open our heart: our",
+  "why": "p. 79: OCR misread; the print has 'open our heart: our'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "to seek God I The",
+  "replace": "to seek God! The",
+  "why": "p. 80: OCR misread; the print has 'to seek God! The'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "objects icf order",
+  "replace": "objects in order",
+  "why": "p. 80: OCR misread; the print has 'objects in order'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "to reach heaven*",
+  "replace": "to reach heaven.",
+  "why": "p. 80: OCR misread; the print has 'to reach heaven.'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "nourishment to pur soul",
+  "replace": "nourishment to our soul",
+  "why": "p. 80: OCR misread; the print has 'nourishment to our soul'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "give Himself.. • • O my",
+  "replace": "give Himself … O my",
+  "why": "p. 80: OCR misread; the print has 'give Himself … O my'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "can satisfy theel The",
+  "replace": "can satisfy thee! The",
+  "why": "p. 80: OCR misread; the print has 'can satisfy thee! The'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "Blood of God I Oh",
+  "replace": "Blood of God! Oh",
+  "why": "p. 80: OCR misread; the print has 'Blood of God! Oh'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "admirable Food I If",
+  "replace": "admirable Food! If",
+  "why": "p. 80: OCR misread; the print has 'admirable Food! If'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "treasure — ^he",
+  "replace": "treasure — he",
+  "why": "p. 81: OCR misread; the print has 'treasure — he'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "himself in God\n\nr, like",
+  "replace": "himself in God like",
+  "why": "p. 81: the printer's signature at the foot of p. 81 leaked in at the page turn as 'r,' and split the paragraph; the print has no stop after 'God'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "answer, •“ I am",
+  "replace": "answer, “I am",
+  "why": "p. 82: OCR misread; the print has 'answer, “I am'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "It is Yery true",
+  "replace": "It is very true",
+  "why": "p. 82: OCR misread; the print has 'It is very true'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "well and re-collectedly",
+  "replace": "well and recollectedly",
+  "why": "p. 82: broken at the line end ('re-' / 'collectedly'); one word. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "disciples ofEmmaus",
+  "replace": "disciples of Emmaus",
+  "why": "p. 82: OCR misread; the print has 'disciples of Emmaus'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "We ^e obliged",
+  "replace": "We are obliged",
+  "why": "p. 83: OCR misread; the print has 'We are obliged'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "is the Lord I”",
+  "replace": "is the Lord!”",
+  "why": "p. 83: OCR misread; the print has 'is the Lord!”'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "well- served",
+  "replace": "well-served",
+  "why": "p. 83: OCR misread; the print has 'well-served'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "to which all aninnalg come",
+  "replace": "to which all animals come",
+  "why": "p. 83: OCR misread; the print has 'to which all animals come'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "is God. Ahl what a beautiful thought 1 The",
+  "replace": "is God. Ah! what a beautiful thought! The",
+  "why": "p. 84: OCR misread; the print has 'is God. Ah! what a beautiful thought! The'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "the storeroom. The",
+  "replace": "the store-room. The",
+  "why": "p. 84: broken at the line end; the book prints 'store-room' inside a line twice in this paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "house belongii^g to",
+  "replace": "house belonging to",
+  "why": "p. 84: OCR misread; the print has 'house belonging to'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "asked, \" What is",
+  "replace": "asked, “What is",
+  "why": "p. 84: OCR misread; the print has 'asked, “What is'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "Put aU the",
+  "replace": "Put all the",
+  "why": "p. 84: OCR misread; the print has 'Put all the'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "good Conmmnion;",
+  "replace": "good Communion;",
+  "why": "p. 84: OCR misread; the print has 'good Communion;'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "to confession to day,",
+  "replace": "to confession to-day,",
+  "why": "p. 84: OCR misread; the print has 'to confession to-day,'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "our Lord, … Oh) beautiful",
+  "replace": "our Lord … Oh, beautiful",
+  "why": "p. 85: OCR misread; the print has 'our Lord … Oh, beautiful'. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "life on earth. My children, we know",
+  "replace": "life on earth.\n\nMy children, we know",
+  "why": "p. 85: the print indents 'My children, we know': a new paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "live for Him I Do",
+  "replace": "live for Him! Do",
+  "why": "p. 86: OCR misread; the print has 'live for Him! Do'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "said, ‘‘ Come",
+  "replace": "said, “Come",
+  "why": "p. 86: OCR misread; the print has 'said, “Come'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "our worthiness. He would",
+  "replace": "our worthiness, He would",
+  "why": "p. 86: OCR misread; the print has 'our worthiness, He would'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "beautifiil",
+  "replace": "beautiful",
+  "why": "p. 86: OCR misread; the print has 'beautiful'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "I woidd as",
+  "replace": "I would as",
+  "why": "p. 86: OCR misread; the print has 'I would as'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "the holy table I In",
+  "replace": "the holy table! In",
+  "why": "p. 87: OCR misread; the print has 'the holy table! In'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "com-mimion",
+  "replace": "communion",
+  "why": "p. 87: broken at the line end ('com-' / 'munion'); OCR 'mimion' for 'munion'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "receive the good God, Communion",
+  "replace": "receive the good God. Communion",
+  "why": "p. 87: OCR misread; the print has 'receive the good God. Communion'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "Him every moment,",
+  "replace": "Him every moment.",
+  "why": "p. 87: OCR misread; the print has 'Him every moment.'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "great thou art I fed",
+  "replace": "great thou art! fed",
+  "why": "p. 88: OCR misread; the print has 'great thou art! fed'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "of a God j Oh",
+  "replace": "of a God! Oh",
+  "why": "p. 88: OCR misread; the print has 'of a God! Oh'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "you feel ^ joy",
+  "replace": "you feel a joy",
+  "why": "p. 88: OCR misread; the print has 'you feel a joy'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "ON SIN..",
+  "replace": "ON SIN.",
+  "why": "p. 88: OCR misread; the print has 'ON SIN.'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "snatches us. away",
+  "replace": "snatches us away",
+  "why": "p. 88: OCR misread; the print has 'snatches us away'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "And we love it I What folly 1 If",
+  "replace": "And we love it! What folly! If",
+  "why": "p. 88: OCR misread; the print has 'And we love it! What folly! If'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "ungrateful we are I The",
+  "replace": "ungrateful we are! The",
+  "why": "p. 88: OCR misread; the print has 'ungrateful we are! The'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "make us- happy",
+  "replace": "make us happy",
+  "why": "p. 88: OCR misread; the print has 'make us happy'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "good Grod wishes",
+  "replace": "good God wishes",
+  "why": "p. 89: OCR misread; the print has 'good God wishes'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "the devil 1 We fly from our- Friend",
+  "replace": "the devil! We fly from our Friend",
+  "why": "p. 89: OCR misread; the print has 'the devil! We fly from our Friend'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "our murderer I We",
+  "replace": "our murderer! We",
+  "why": "p. 89: OCR misread; the print has 'our murderer! We'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "soon And out",
+  "replace": "soon find out",
+  "why": "p. 89: OCR misread; the print has 'soon find out'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "the difliculty",
+  "replace": "the difficulty",
+  "why": "p. 89: OCR misread; the print has 'the difficulty'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "on Simdays",
+  "replace": "on Sundays",
+  "why": "p. 89: OCR misread; the print has 'on Sundays'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "our Lord 1”",
+  "replace": "our Lord!”",
+  "why": "p. 89: OCR misread; the print has 'our Lord!”'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "good Grod done",
+  "replace": "good God done",
+  "why": "p. 89: OCR misread; the print has 'good God done'. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "Some of l£em passed",
+  "replace": "Some of them passed",
+  "why": "p. 90: OCR misread; the print has 'Some of them passed'. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "“ Lord 1 Lord 1 it",
+  "replace": "“Lord! Lord! it",
+  "why": "p. 90: OCR misread; the print has '“Lord! Lord! it'. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "the cross 1”",
+  "replace": "the cross!”",
+  "why": "p. 90: OCR misread; the print has 'the cross!”'. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "sufier-ings",
+  "replace": "sufferings",
+  "why": "p. 90: broken at the line end ('suffer-' / 'ings'); OCR 'fi' for 'ff'. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "to the earth 1 if they were in our place 1",
+  "replace": "to the earth! if they were in our place!",
+  "why": "p. 90: OCR misread; the print has 'to the earth! if they were in our place!'. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "senseless we are 1 the",
+  "replace": "senseless we are! the",
+  "why": "p. 90: OCR misread; the print has 'senseless we are! the'. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "fly from HimI He",
+  "replace": "fly from Him! He",
+  "why": "p. 90: OCR misread; the print has 'fly from Him! He'. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "When we ofiend the good Grod",
+  "replace": "When we offend the good God",
+  "why": "p. 90: OCR misread; the print has 'When we offend the good God'. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "Lord sa3dng to",
+  "replace": "Lord saying to",
+  "why": "p. 91: OCR misread; the print has 'Lord saying to'. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "a Gk)d suffering",
+  "replace": "a God suffering",
+  "why": "p. 91: OCR misread; the print has 'a God suffering'. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "our crimes I At",
+  "replace": "our crimes! At",
+  "why": "p. 91: OCR misread; the print has 'our crimes! At'. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "pity it is 1”",
+  "replace": "pity it is!”",
+  "why": "p. 91: OCR misread; the print has 'pity it is!”'. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "WTiat folly",
+  "replace": "What folly",
+  "why": "p. 91: OCR misread; the print has 'What folly'. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "perfect, *who",
+  "replace": "perfect, who",
+  "why": "p. 92: OCR misread; the print has 'perfect, who'. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "is SO pleased",
+  "replace": "is so pleased",
+  "why": "p. 93: OCR misread; the print has 'is so pleased'. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "all rotten; it is pitiful",
+  "replace": "all rotten; … it is pitiful",
+  "why": "p. 93: the print has his dots after 'rotten;'; the OCR dropped them. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "all cdamities",
+  "replace": "all calamities",
+  "why": "p. 93: OCR misread; the print has 'all calamities'. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "beautiful life I Oh",
+  "replace": "beautiful life! Oh",
+  "why": "p. 94: OCR misread; the print has 'beautiful life! Oh'. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "accursed of God I It",
+  "replace": "accursed of God! It",
+  "why": "p. 94: OCR misread; the print has 'accursed of God! It'. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "Accursed of God 1 and",
+  "replace": "Accursed of God! and",
+  "why": "p. 94: OCR misread; the print has 'Accursed of God! and'. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "to bum in hell",
+  "replace": "to burn in hell",
+  "why": "p. 94: OCR misread; the print has 'to burn in hell'. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "he was create for",
+  "replace": "he was created for",
+  "why": "p. 95: OCR misread; the print has 'he was created for'. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "Lazarus 1”",
+  "replace": "Lazarus!”",
+  "why": "p. 95: OCR misread; the print has 'Lazarus!”'. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "put oiF our",
+  "replace": "put off our",
+  "why": "p. 95: OCR misread; the print has 'put off our'. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "“Oh I settle",
+  "replace": "“Oh! settle",
+  "why": "p. 96: OCR misread; the print has '“Oh! settle'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "terrible for ever! — ^they",
+  "replace": "terrible FOR EVER! — they",
+  "why": "p. 96: 'FOR EVER' is printed in small capitals for emphasis; and a speck before 'they'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "See, uiy children, we sin by pride in m^y ways",
+  "replace": "See, my children, we sin by pride in many ways",
+  "why": "p. 96: OCR misread; the print has 'See, my children, we sin by pride in many ways'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "meet, ‘‘ Look",
+  "replace": "meet, “Look",
+  "why": "p. 97: OCR misread; the print has 'meet, “Look'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "well I walkl” • • • Others",
+  "replace": "well I walk!” … Others",
+  "why": "p. 97: OCR misread; the print has 'well I walk!” … Others'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "to be.seen",
+  "replace": "to be seen",
+  "why": "p. 97: OCR misread; the print has 'to be seen'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "the rich;. if,",
+  "replace": "the rich; … if,",
+  "why": "p. 97: OCR misread; the print has 'the rich; … if,'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "not so •.. whether",
+  "replace": "not so … whether",
+  "why": "p. 97: OCR misread; the print has 'not so … whether'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "well thought of — will not dol These",
+  "replace": "well thought of — that will not do! These",
+  "why": "p. 97: the OCR dropped 'that' and read 'do!' as 'dol'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "no fhlit irom their",
+  "replace": "no fruit from their",
+  "why": "p. 98: OCR misread; the print has 'no fruit from their'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "will tom into",
+  "replace": "will turn into",
+  "why": "p. 98: OCR misread; the print has 'will turn into'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "that — ^they",
+  "replace": "that — they",
+  "why": "p. 98: OCR misread; the print has 'that — they'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "over aU those",
+  "replace": "over all those",
+  "why": "p. 98: OCR misread; the print has 'over all those'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "better i£an that of others; … • that",
+  "replace": "better than that of others; … that",
+  "why": "p. 98: OCR misread; the print has 'better than that of others; … that'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "Gon^aga",
+  "replace": "Gonzaga",
+  "why": "p. 98: OCR misread; the print has 'Gonzaga'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "when he ^ was",
+  "replace": "when he was",
+  "why": "p. 98: OCR misread; the print has 'when he was'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "so compl^y dead",
+  "replace": "so completely dead",
+  "why": "p. 98: OCR misread; the print has 'so completely dead'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "worldly matters^ to",
+  "replace": "worldly matters, to",
+  "why": "p. 99: OCR misread; the print has 'worldly matters, to'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "xvn.",
+  "replace": "XVII.",
+  "why": "p. 99: OCR misread; the print has 'XVII.'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "the midfbrtune to",
+  "replace": "the misfortune to",
+  "why": "p. 99: OCR misread; the print has 'the misfortune to'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "How. can",
+  "replace": "How can",
+  "why": "p. 100: OCR misread; the print has 'How can'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "themselves irom it",
+  "replace": "themselves from it",
+  "why": "p. 100: OCR misread; the print has 'themselves from it'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "every thing remind them",
+  "replace": "every thing reminds them",
+  "why": "p. 100: OCR misread; the print has 'every thing reminds them'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "accursed sin. He",
+  "replace": "accursed sin, He",
+  "why": "p. 100: OCR misread; the print has 'accursed sin, He'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "good Gt)d,",
+  "replace": "good God,",
+  "why": "p. 100: OCR misread; the print has 'good God,'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "every thing;. •. our",
+  "replace": "every thing; … our",
+  "why": "p. 101: OCR misread; the print has 'every thing; … our'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "the cemeterj to",
+  "replace": "the cemetery to",
+  "why": "p. 101: OCR misread; the print has 'the cemetery to'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "love your body",
+  "replace": "love your body.",
+  "why": "p. 101: OCR misread; the print has 'love your body.'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "CATECHISM ON CONFESSION.",
+  "replace": "XVIII.\n\nCATECHISM ON CONFESSION.",
+  "why": "p. 102: the number XVIII. above the title was dropped by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "Mt children, as",
+  "replace": "My children, as",
+  "why": "p. 102: OCR misread; the print has 'My children, as'. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "very carefiilly",
+  "replace": "very carefully",
+  "why": "p. 102: OCR misread; the print has 'very carefully'. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "good wor^ to",
+  "replace": "good works to",
+  "why": "p. 102: OCR misread; the print has 'good works to'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "how soon heU would",
+  "replace": "how soon hell would",
+  "why": "p. 103: OCR misread; the print has 'how soon hell would'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "be peopled I Well",
+  "replace": "be peopled! Well",
+  "why": "p. 103: OCR misread; the print has 'be peopled! Well'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "of our soul I But",
+  "replace": "of our soul! But",
+  "why": "p. 103: OCR misread; the print has 'of our soul! But'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "giving him i^edieSf But",
+  "replace": "giving him remedies. But",
+  "why": "p. 103: OCR misread; the print has 'giving him remedies. But'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "this man tal^es",
+  "replace": "this man takes",
+  "why": "p. 103: OCR misread; the print has 'this man takes'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "is the matter, with me.” •.. They",
+  "replace": "is the matter with me.” … They",
+  "why": "p. 104: OCR misread; the print has 'is the matter with me.” … They'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "is profaned I They",
+  "replace": "is profaned! They",
+  "why": "p. 104: OCR misread; the print has 'is profaned! They'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "bad confession I •.. They",
+  "replace": "bad confession! … They",
+  "why": "p. 105: OCR misread; the print has 'bad confession! … They'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "acted cunningly I",
+  "replace": "acted cunningly!",
+  "why": "p. 105: OCR misread; the print has 'acted cunningly!'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "thorn in oiir heart, aud n^ver lose sight of ou? sins.",
+  "replace": "thorn in our heart, and never lose sight of our sins.",
+  "why": "p. 105: OCR misread; the print has 'thorn in our heart, and never lose sight of our sins.'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "We most do",
+  "replace": "We must do",
+  "why": "p. 106: OCR misread; the print has 'We must do'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "CATECmSH",
+  "replace": "CATECHISM",
+  "why": "p. 106: OCR misread; the print has 'CATECHISM'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "grumbling tem^, neve^r satisfied",
+  "replace": "grumbling temper, never satisfied",
+  "why": "p. 106: OCR misread; the print has 'grumbling temper, never satisfied'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "This is\n\nway we",
+  "replace": "This is the way we",
+  "why": "p. 107: the OCR dropped 'the' at the head of the line and split the paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "Weill those",
+  "replace": "Well! those",
+  "why": "p. 107: OCR misread; the print has 'Well! those'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "the touch … • In",
+  "replace": "the touch … In",
+  "why": "p. 108: OCR misread; the print has 'the touch … In'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "their beds;.. • they",
+  "replace": "their beds; … they",
+  "why": "p. 108: OCR misread; the print has 'their beds; … they'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "wheu people",
+  "replace": "when people",
+  "why": "p. 108: OCR misread; the print has 'when people'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "they wei’e all",
+  "replace": "they were all",
+  "why": "p. 109: OCR misread; the print has 'they were all'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "how 1 like",
+  "replace": "how I like",
+  "why": "p. 109: OCR misread; the print has 'how I like'. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "the thorns^ And",
+  "replace": "the thorns. And",
+  "why": "p. 109: OCR misread; the print has 'the thorns. And'. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "a gendeman who",
+  "replace": "a gentleman who",
+  "why": "p. 109: OCR misread; the print has 'a gentleman who'. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "BlessedVirgin",
+  "replace": "Blessed Virgin",
+  "why": "p. 110: OCR misread; the print has 'Blessed Virgin'. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "aside fix>m it",
+  "replace": "aside from it",
+  "why": "p. 110: OCR misread; the print has 'aside from it'. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "sweet* ness",
+  "replace": "sweetness",
+  "why": "p. 110: broken at the line end ('sweet-' / 'ness'); the hyphen was read as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "they ar^ always",
+  "replace": "they are always",
+  "why": "p. 110: OCR misread; the print has 'they are always'. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "heaping. up",
+  "replace": "heaping up",
+  "why": "p. 111: OCR misread; the print has 'heaping up'. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "Mt children, we",
+  "replace": "My children, we",
+  "why": "p. 111: OCR misread; the print has 'My children, we'. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "It wUl not",
+  "replace": "It will not",
+  "why": "p. 111: OCR misread; the print has 'It will not'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "way jnen behave",
+  "replace": "way men behave",
+  "why": "p. 111: OCR misread; the print has 'way men behave'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "year 1 will",
+  "replace": "year I will",
+  "why": "p. 111: OCR misread; the print has 'year I will'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "No^ the good",
+  "replace": "No, the good",
+  "why": "p. 111: OCR misread; the print has 'No, the good'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "every thing 4o your",
+  "replace": "every thing to your",
+  "why": "p. 111: OCR misread; the print has 'every thing to your'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "you, afler you",
+  "replace": "you, after you",
+  "why": "p. 112: OCR misread; the print has 'you, after you'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "no, indeed I There",
+  "replace": "no, indeed! There",
+  "why": "p. 112: OCR misread; the print has 'no, indeed! There'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "say, fiiis father",
+  "replace": "say, this father",
+  "why": "p. 112: OCR misread; the print has 'say, this father'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "Well I God",
+  "replace": "Well! God",
+  "why": "p. 112: OCR misread; the print has 'Well! God'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "Some say, have done",
+  "replace": "Some say, “I have done",
+  "why": "p. 112: OCR misread; the print has 'Some say, “I have done'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "“lam willing",
+  "replace": "“I am willing",
+  "why": "p. 112: OCR misread; the print has '“I am willing'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "his sins j after which he added| “ Father, 1 have",
+  "replace": "his sins; after which he added, “Father, I have",
+  "why": "p. 112: OCR misread; the print has 'his sins; after which he added, “Father, I have'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "I am lost 1”",
+  "replace": "I am lost!”",
+  "why": "p. 113: OCR misread; the print has 'I am lost!”'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "my friend 1 we must never despair” …",
+  "replace": "my friend? we must never despair.” …",
+  "why": "p. 113: OCR misread; the print has 'my friend? we must never despair.” …'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "XXL",
+  "replace": "XXI.",
+  "why": "p. 113: OCR misread; the print has 'XXI.'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "we must sufter.",
+  "replace": "we must suffer.",
+  "why": "p. 113: OCR misread; the print has 'we must suffer.'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "he I’eceived",
+  "replace": "he received",
+  "why": "p. 113: OCR misread; the print has 'he received'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "beautiful words; “",
+  "replace": "beautiful words: “",
+  "why": "p. 113: OCR misread; the print has 'beautiful words: “'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "most frightr fnl despair..",
+  "replace": "most frightful despair.",
+  "why": "p. 114: broken at the line end ('fright-' / 'ful'); the hyphen was read as 'r'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "suffering — ^to",
+  "replace": "suffering — to",
+  "why": "p. 114: OCR misread; the print has 'suffering — to'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "they love<L As fw us",
+  "replace": "they loved. As for us",
+  "why": "p. 114: OCR misread; the print has 'they loved. As for us'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "weai4- ness",
+  "replace": "weariness",
+  "why": "p. 114: broken at the line end ('weari-' / 'ness'). Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "loved Grod,",
+  "replace": "loved God,",
+  "why": "p. 114: OCR misread; the print has 'loved God,'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "AJas I the",
+  "replace": "Alas! the",
+  "why": "p. 114: OCR misread; the print has 'Alas! the'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "of knowm^ God",
+  "replace": "of knowing God",
+  "why": "p. 114: OCR misread; the print has 'of knowing God'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "Oiir greatest cross, is",
+  "replace": "Our greatest cross is",
+  "why": "p. 114: OCR misread; the print has 'Our greatest cross is'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "O good cross 1 O admirable cross I O",
+  "replace": "O good cross! O admirable cross! O",
+  "why": "p. 115: OCR misread; the print has 'O good cross! O admirable cross! O'. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "my children; He",
+  "replace": "my children: He",
+  "why": "p. 115: OCR misread; the print has 'my children: He'. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "said, ‘‘ O Lord",
+  "replace": "said, “O Lord",
+  "why": "p. 115: OCR misread; the print has 'said, “O Lord'. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "taken off*, which",
+  "replace": "taken off, which",
+  "why": "p. 116: OCR misread; the print has 'taken off, which'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "said to bim,",
+  "replace": "said to him,",
+  "why": "p. 117: OCR misread; the print has 'said to him,'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "suffering very much 1”",
+  "replace": "suffering very much!”",
+  "why": "p. 117: OCR misread; the print has 'suffering very much!”'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "sir; today I do",
+  "replace": "sir; to-day I do",
+  "why": "p. 117: line-end break 'to-|day'; the book prints 'to-day' inside a line. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "pain I ]^ve now",
+  "replace": "pain I have now",
+  "why": "p. 117: OCR misread; the print has 'pain I have now'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "** No; I was",
+  "replace": "“No; I was",
+  "why": "p. 117: OCR misread; the print has '“No; I was'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "during-a battle",
+  "replace": "during a battle",
+  "why": "p. 118: a speck after 'during' was read as a hyphen; the print has 'during a battle'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "walk ovet crosses",
+  "replace": "walk over crosses",
+  "why": "p. 118: OCR misread; the print has 'walk over crosses'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "Thou ha^t been",
+  "replace": "Thou hast been",
+  "why": "p. 118: OCR misread; the print has 'Thou hast been'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "with Him I” …",
+  "replace": "with Him!” …",
+  "why": "p. 118: OCR misread; the print has 'with Him!” …'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "our sacrifices 1",
+  "replace": "our sacrifices!",
+  "why": "p. 118: OCR misread; the print has 'our sacrifices!'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "said to you,. “ I",
+  "replace": "said to you, “I",
+  "why": "p. 118: a speck was read as a stop; the print has 'said to you, “I'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "must labour.’* Well",
+  "replace": "must labour.” Well",
+  "why": "p. 118: OCR misread; the print has 'must labour.” Well'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "Simott the Cjnrenian",
+  "replace": "Simon the Cyrenian",
+  "why": "p. 118: OCR misread; the print has 'Simon the Cyrenian'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "has loved us 1”",
+  "replace": "has loved us!”",
+  "why": "p. 119: OCR misread; the print has 'has loved us!”'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "four comers of",
+  "replace": "four corners of",
+  "why": "p. 119: OCR misread; the print has 'four corners of'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "is a ^are of",
+  "replace": "is a share of",
+  "why": "p. 119: OCR misread; the print has 'is a share of'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "this jJiver by",
+  "replace": "this river by",
+  "why": "p. 119: OCR misread; the print has 'this river by'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "way imder their",
+  "replace": "way under their",
+  "why": "p. 119: OCR misread; the print has 'way under their'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "not lote the",
+  "replace": "not love the",
+  "why": "p. 119: OCR misread; the print has 'not love the'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "great difiSculty; he",
+  "replace": "great difficulty: he",
+  "why": "p. 119: OCR misread; the print has 'great difficulty: he'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "the fiames of",
+  "replace": "the flames of",
+  "why": "p. 119: OCR misread; the print has 'the flames of'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "and ^uced by",
+  "replace": "and reduced by",
+  "why": "p. 119: OCR misread; the print has 'and reduced by'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "a Jttixture into",
+  "replace": "a mixture into",
+  "why": "p. 119: OCR misread; the print has 'a mixture into'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "corrects ka bitterness",
+  "replace": "corrects its bitterness",
+  "why": "p. 119: OCR misread; the print has 'corrects its bitterness'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "of heavenu The",
+  "replace": "of heaven. The",
+  "why": "p. 120: OCR misread; the print has 'of heaven. The'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "surround us j they",
+  "replace": "surround us; they",
+  "why": "p. 120: OCR misread; the print has 'surround us; they'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "the other Ufe,",
+  "replace": "the other life,",
+  "why": "p. 120: OCR misread; the print has 'the other life,'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "Thoms give",
+  "replace": "Thorns give",
+  "why": "p. 120: OCR misread; the print has 'Thorns give'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "when we sufier in",
+  "replace": "when we suffer in",
+  "why": "p. 121: OCR misread; the print has 'when we suffer in'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "To sufier!",
+  "replace": "To suffer!",
+  "why": "p. 121: OCR misread; the print has 'To suffer!'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "of sufiering.",
+  "replace": "of suffering.",
+  "why": "p. 121: OCR misread; the print has 'of suffering.'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "to ofier ourselves",
+  "replace": "to offer ourselves",
+  "why": "p. 121: OCR misread; the print has 'to offer ourselves'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "well calunmiated",
+  "replace": "well calumniated",
+  "why": "p. 121: OCR misread; the print has 'well calumniated'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "for love * of",
+  "replace": "for love of",
+  "why": "p. 122: a speck was read as an asterisk; the print has 'for love of crosses'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "to myself. Truly",
+  "replace": "to myself, Truly",
+  "why": "p. 122: OCR misread; the print has 'to myself, Truly'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "love to Him. The cholera had visited Marseilles and Paris, and threatened Lyons. The holy Cur4 began his instruction with these serious words: “ My brethren, God is going to sweep out the world 1” This simple sentence, and the tone of voice in which it was spoken, made such an impression upon an artist who heard it, that it was the banning of his conversion.",
+  "replace": "love to Him.",
+  "why": "p. 129: the end of Monnin's introduction to Part II, run on to the last catechism; left out as the book notes say. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "Gospel of today,",
+  "replace": "Gospel of to-day,",
+  "why": "p. 129: line-end break 'to-|day'; the book prints 'to-day' inside a line. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "\n\nn.\n\n",
+  "replace": "\n\nII.\n\n",
+  "why": "p. 131: the homily's number 'II.' was read as 'n.'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "that vineyard.,.. What",
+  "replace": "that vineyard … What",
+  "why": "p. 131: the spaced dots were read as commas and stops; the print has 'vineyard. . . . What'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "was bom in it",
+  "replace": "was born in it",
+  "why": "p. 131: OCR misread; the print has 'was born in it'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "without sin. •. •",
+  "replace": "without sin …",
+  "why": "p. 131: the spaced dots were read as bullets; the print has 'sin. . . .'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "beautiful labourer I",
+  "replace": "beautiful labourer!",
+  "why": "p. 131: OCR misread; the print has 'beautiful labourer!'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "8he is",
+  "replace": "She is",
+  "why": "p. 131: OCR misread; the print has 'She is'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "one ivho was",
+  "replace": "one who was",
+  "why": "p. 132: OCR misread; the print has 'one who was'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "that was. St.",
+  "replace": "that was St.",
+  "why": "p. 132: a speck was read as a stop; the print has 'that was St.'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "St Aloysius",
+  "replace": "St. Aloysius",
+  "why": "p. 132: OCR misread; the print has 'St. Aloysius'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "to Thee 1”",
+  "replace": "to Thee!”",
+  "why": "p. 132: OCR misread; the print has 'to Thee!”'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "joy and hap-Then come",
+  "replace": "joy and happiness!\n\nThen come",
+  "why": "p. 132: the line 'piness!' was lost and the next paragraph run on; the print has 'happiness!' and a new paragraph 'Then come'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "\n\nm.\n\n",
+  "replace": "\n\nIII.\n\n",
+  "why": "p. 133: the homily's number 'III.' was read as 'm.'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "SUNDAY IN\n\nLENT.",
+  "replace": "SUNDAY IN LENT.",
+  "why": "p. 133: the title runs over two lines in the print; one heading. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "into the desert\n",
+  "replace": "into the desert.\n",
+  "why": "p. 133: the full stop was dropped; the print has 'desert.'. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "army of devila",
+  "replace": "army of devils",
+  "why": "p. 134: OCR misread; the print has 'army of devils'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "round tiiose good",
+  "replace": "round those good",
+  "why": "p. 135: OCR misread; the print has 'round those good'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "be tempted 1”",
+  "replace": "be tempted!”",
+  "why": "p. 135: OCR misread; the print has 'be tempted!”'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "good saint — think",
+  "replace": "good saint — I think",
+  "why": "p. 136: OCR misread; the print has 'good saint — I think'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "to Him, Where",
+  "replace": "to Him, “Where",
+  "why": "p. 136: the opening quotation mark was dropped. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "obtain humiUly;",
+  "replace": "obtain humility;",
+  "why": "p. 136: OCR misread; the print has 'obtain humility;'. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "snares for US,",
+  "replace": "snares for us,",
+  "why": "p. 137: OCR misread; the print has 'snares for us,'. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "one will 'throw",
+  "replace": "one will throw",
+  "why": "p. 137: a speck was read as a mark; the print has 'one will throw'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "in the evening.\n\nTo-morrow,",
+  "replace": "in the evening, “To-morrow,",
+  "why": "p. 138: no break in the print, which has 'And in the evening, “To-morrow'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "Courage I my",
+  "replace": "Courage! my",
+  "why": "p. 139: OCR misread; the print has 'Courage! my'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "purchased heaven! ’’",
+  "replace": "purchased heaven!”",
+  "why": "p. 139: OCR misread; the print has 'purchased heaven!”'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "I want. 1 do",
+  "replace": "I want. I do",
+  "why": "p. 139: OCR misread; the print has 'I want. I do'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "wish to b6 a saint.’’",
+  "replace": "wish to be a saint.”",
+  "why": "p. 139: OCR misread; the print has 'wish to be a saint.”'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "medium — ^you",
+  "replace": "medium — you",
+  "why": "p. 139: OCR misread; the print has 'medium — you'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "HOMILT ON THE GOSPEL FOR THE TWENTT-FIRST\n\nSUNDAY",
+  "replace": "HOMILY ON THE GOSPEL FOR THE TWENTY-FIRST SUNDAY",
+  "why": "p. 140: OCR 'HOMILT', 'TWENTT'; the title runs over two lines in the print; one heading. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "the good Xlod",
+  "replace": "the good God",
+  "why": "p. 140: OCR misread; the print has 'the good God'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "to me; T have",
+  "replace": "to me; I have",
+  "why": "p. 141: OCR misread; the print has 'to me; I have'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "and 1 hope",
+  "replace": "and I hope",
+  "why": "p. 141: OCR misread; the print has 'and I hope'. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "is a saint T Indeed",
+  "replace": "is a saint!” Indeed",
+  "why": "p. 143: OCR misread; the print has 'is a saint!” Indeed'. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "came ta a",
+  "replace": "came to a",
+  "why": "p. 143: OCR misread; the print has 'came to a'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "been convei’ted",
+  "replace": "been converted",
+  "why": "p. 144: OCR misread; the print has 'been converted'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "“ Oh 1 but",
+  "replace": "“Oh! but",
+  "why": "p. 144: OCR misread; the print has '“Oh! but'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "he said, there",
+  "replace": "he said, “there",
+  "why": "p. 145: the opening quotation mark was dropped. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "\n\nHOMILY FOR",
+  "replace": "\n\nV.\n\nHOMILY FOR",
+  "why": "p. 146: the homily's number 'V.' was dropped. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "of heavren.",
+  "replace": "of heaven.",
+  "why": "p. 146: OCR misread; the print has 'of heaven.'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "from matter 1 With",
+  "replace": "from matter! With",
+  "why": "p. 147: OCR misread; the print has 'from matter! With'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "upon aU these things 1 A",
+  "replace": "upon all these things! A",
+  "why": "p. 147: OCR misread; the print has 'upon all these things! A'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "answered. Tell me",
+  "replace": "answered. “Tell me",
+  "why": "p. 147: the opening quotation mark was dropped. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "twenty years.’* Ahl the",
+  "replace": "twenty years.” Ah! the",
+  "why": "p. 147: OCR misread; the print has 'twenty years.” Ah! the'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "have nothing* I",
+  "replace": "have nothing. I",
+  "why": "p. 148: OCR misread; the print has 'have nothing. I'. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "of a* person",
+  "replace": "of a person",
+  "why": "p. 148: a speck was read as an asterisk; the print has 'of a person'. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "will neverfind happiness",
+  "replace": "will never find happiness",
+  "why": "p. 149: two words run together (set tight in the print). Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "WhQji the",
+  "replace": "When the",
+  "why": "p. 149: OCR misread; the print has 'When the'. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "the Macha-bees",
+  "replace": "the Machabees",
+  "why": "p. 149: a line-end break; the print has 'Macha-|bees', one word. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "he cotdd give",
+  "replace": "he could give",
+  "why": "p. 149: OCR misread; the print has 'he could give'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "alas I are",
+  "replace": "alas! are",
+  "why": "p. 149: OCR misread; the print has 'alas! are'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "in heaveti?",
+  "replace": "in heaven?",
+  "why": "p. 150: OCR misread; the print has 'in heaven?'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "no onel”",
+  "replace": "no one!”",
+  "why": "p. 150: OCR misread; the print has 'no one!”'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "make fnends there",
+  "replace": "make friends there",
+  "why": "p. 150: OCR misread; the print has 'make friends there'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "EXHORTATIONS OP THE CUR^ OF",
+  "replace": "EXHORTATIONS OF THE CURÉ OF",
+  "why": "p. 215: OCR misread; the print has 'EXHORTATIONS OF THE CURÉ OF'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "it with dowel's,",
+  "replace": "it with flowers,",
+  "why": "p. 216: OCR misread; the print has 'it with flowers,'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "more difiScult;",
+  "replace": "more difficult;",
+  "why": "p. 217: OCR misread; the print has 'more difficult;'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "a miracle.^ ^",
+  "replace": "a miracle.”",
+  "why": "p. 217: OCR misread; the print has 'a miracle.”'. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "rejected fix>m his",
+  "replace": "rejected from his",
+  "why": "p. 218: OCR misread; the print has 'rejected from his'. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "\n\nn.\n\n",
+  "replace": "\n\nII.\n\n",
+  "why": "p. 219: the exhortation's number 'II.' was read as 'n.'. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "A DAY will",
+  "replace": "A day will",
+  "why": "p. 219: small capitals opening the exhortation, written in ordinary case. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "bid ^ieu to life",
+  "replace": "bid adieu to life",
+  "why": "p. 219: OCR misread; the print has 'bid adieu to life'. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "adieu\" to our relations, ^ieu to",
+  "replace": "adieu to our relations, adieu to",
+  "why": "p. 219: OCR misread; the print has 'adieu to our relations, adieu to'. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "good Gk>d places",
+  "replace": "good God places",
+  "why": "p. 220: OCR misread; the print has 'good God places'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "God, — ^we have",
+  "replace": "God, — we have",
+  "why": "p. 221: OCR misread; the print has 'God, — we have'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "be feared 1",
+  "replace": "be feared!",
+  "why": "p. 221: OCR misread; the print has 'be feared!'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "repentance, d3ring near",
+  "replace": "repentance, dying near",
+  "why": "p. 221: OCR misread; the print has 'repentance, dying near'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "you dre^ the judgment — ^you",
+  "replace": "you dread the judgment — you",
+  "why": "p. 221: OCR misread; the print has 'you dread the judgment — you'. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "the tribimal of",
+  "replace": "the tribunal of",
+  "why": "p. 222: OCR misread; the print has 'the tribunal of'. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "its course I",
+  "replace": "its course!",
+  "why": "p. 223: OCR misread; the print has 'its course!'. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Alas I will",
+  "replace": "Alas! will",
+  "why": "p. 223: OCR misread; the print has 'Alas! will'. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "perhaps to-day I May",
+  "replace": "perhaps to-day! May",
+  "why": "p. 223: OCR misread; the print has 'perhaps to-day! May'. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "impious BaltaSsar",
+  "replace": "impious Baltassar",
+  "why": "p. 223: OCR misread; the print has 'impious Baltassar'. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "departure flrom this",
+  "replace": "departure from this",
+  "why": "p. 223: OCR misread; the print has 'departure from this'. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "whole life I …",
+  "replace": "whole life! …",
+  "why": "p. 223: OCR misread; the print has 'whole life! …'. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "Alas I so",
+  "replace": "Alas! so",
+  "why": "p. 224: OCR misread; the print has 'Alas! so'. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "that tjrranny,",
+  "replace": "that tyranny,",
+  "why": "p. 225: OCR misread; the print has 'that tyranny,'. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "abominations ^at cannot",
+  "replace": "abominations that cannot",
+  "why": "p. 225: OCR misread; the print has 'abominations that cannot'. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "named witOi-out blushes",
+  "replace": "named without blushes",
+  "why": "p. 225: line-end break 'with-|out' misread. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "blushes … •\n\nQ\n\nDigitized\n\nON sm.",
+  "replace": "blushes …\n\nIV.\n\nON SIN.",
+  "why": "p. 226: a printer's signature 'Q' and Google's stamp removed; the number 'IV.' was dropped and the title 'ON SIN.' misread. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "a thought^ a wordy an a/ctiony contrary",
+  "replace": "a thought, a word, an action, contrary",
+  "why": "p. 226: OCR misread; the print has 'a thought, a word, an action, contrary'. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "we plumber in",
+  "replace": "we slumber in",
+  "why": "p. 226: OCR misread; the print has 'we slumber in'. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "His adprable will",
+  "replace": "His adorable will",
+  "why": "p. 227: OCR misread; the print has 'His adorable will'. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "my children 1 it",
+  "replace": "my children! it",
+  "why": "p. 228: OCR misread; the print has 'my children! it'. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "and ceases to lavish",
+  "replace": "and ceases not to lavish",
+  "why": "p. 228: the word 'not' was dropped; the print has 'ceases not to lavish'. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "Notwithstanding aU this",
+  "replace": "Notwithstanding all this",
+  "why": "p. 228: OCR misread; the print has 'Notwithstanding all this'. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "iniquity, — ^we swear",
+  "replace": "iniquity, — we swear",
+  "why": "p. 228: OCR misread; the print has 'iniquity, — we swear'. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "by whic^i €k>d would convert u8;",
+  "replace": "by which God would convert us;",
+  "why": "p. 229: OCR misread; the print has 'by which God would convert us;'. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "Word of Gkxl?",
+  "replace": "Word of God?",
+  "why": "p. 229: OCR misread; the print has 'Word of God?'. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "the good 6od has",
+  "replace": "the good God has",
+  "why": "p. 229: OCR misread; the print has 'the good God has'. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "against Him I …",
+  "replace": "against Him! …",
+  "why": "p. 229: OCR misread; the print has 'against Him! …'. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "of our sins I A",
+  "replace": "of our sins! A",
+  "why": "p. 229: OCR misread; the print has 'of our sins! A'. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "a Grod enduring",
+  "replace": "a God enduring",
+  "why": "p. 229: OCR misread; the print has 'a God enduring'. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "our iniquities 1. •.",
+  "replace": "our iniquities! …",
+  "why": "p. 229: OCR misread; the print has 'our iniquities! …'. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "crucified for us. have",
+  "replace": "crucified for us, have",
+  "why": "p. 230: OCR misread; the print has 'crucified for us, have'. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "us 3deld to",
+  "replace": "us yield to",
+  "why": "p. 230: OCR misread; the print has 'us yield to'. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "the good Gbd;",
+  "replace": "the good God;",
+  "why": "p. 231: OCR misread; the print has 'the good God;'. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "in prayer. He showed",
+  "replace": "in prayer, He showed",
+  "why": "p. 231: OCR misread; the print has 'in prayer, He showed'. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "days after. He showed",
+  "replace": "days after, He showed",
+  "why": "p. 231: OCR misread; the print has 'days after, He showed'. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "His Blo<^ for us all. He died for usall. He is",
+  "replace": "His Blood for us all, He died for us all, He is",
+  "why": "p. 231: OCR 'Blo<^' for 'Blood' and stops for commas; 'usall' is set without a space in the print ('for usall,'), a slip put right. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "Alas 1 my",
+  "replace": "Alas! my",
+  "why": "p. 231: OCR misread; the print has 'Alas! my'. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "into heU as",
+  "replace": "into hell as",
+  "why": "p. 231: OCR misread; the print has 'into hell as'. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "old se« pulchre",
+  "replace": "old sepulchre",
+  "why": "p. 232: OCR misread; the print has 'old sepulchre'. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "“ Well,’’ said St. Antony, here I",
+  "replace": "“Well,” said St. Antony, “here I",
+  "why": "p. 232: OCR misread; the print has '“Well,” said St. Antony, “here I'. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "my chUdren, if",
+  "replace": "my children, if",
+  "why": "p. 233: OCR misread; the print has 'my children, if'. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "that we ^e nothing",
+  "replace": "that we are nothing",
+  "why": "p. 233: OCR misread; the print has 'that we are nothing'. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "an ear of com which",
+  "replace": "an ear of corn which",
+  "why": "p. 233: OCR misread; the print has 'an ear of corn which'. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "reap your com and",
+  "replace": "reap your corn and",
+  "why": "p. 234: OCR misread; the print has 'reap your corn and'. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "Eesiding continually in our tabernacles. He is",
+  "replace": "Residing continually in our tabernacles, He is",
+  "why": "p. 234: OCR misread; the print has 'Residing continually in our tabernacles, He is'. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "O my children I what",
+  "replace": "O my children! what",
+  "why": "p. 235: OCR misread; the print has 'O my children! what'. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "Jesus give us I …",
+  "replace": "Jesus give us! …",
+  "why": "p. 235: OCR misread; the print has 'Jesus give us! …'. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "behold Him; He calls",
+  "replace": "behold Him: He calls",
+  "why": "p. 235: OCR misread; the print has 'behold Him: He calls'. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "‘‘ Come to",
+  "replace": "“Come to",
+  "why": "p. 235: OCR misread; the print has '“Come to'. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "\n\nvn.\n\n",
+  "replace": "\n\nVII.\n\n",
+  "why": "p. 236: the exhortation's number 'VII.' was read as 'vn.'. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "heap of com, he is dying of himger",
+  "replace": "heap of corn, he is dying of hunger",
+  "why": "p. 236: OCR misread; the print has 'heap of corn, he is dying of hunger'. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "O my children 1 how",
+  "replace": "O my children! how",
+  "why": "p. 236: OCR misread; the print has 'O my children! how'. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "are idolaters I how",
+  "replace": "are idolaters! how",
+  "why": "p. 236: OCR misread; the print has 'are idolaters! how'. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "you see bow assiduous",
+  "replace": "you see how assiduous",
+  "why": "p. 237: OCR misread; the print has 'you see how assiduous'. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "they are I The",
+  "replace": "they are! The",
+  "why": "p. 237: OCR misread; the print has 'they are! The'. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "should niake an",
+  "replace": "should make an",
+  "why": "p. 237: OCR misread; the print has 'should make an'. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "— ^nothing.",
+  "replace": "— nothing.",
+  "why": "p. 237: OCR misread; the print has '— nothing.'. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "three himdred measures",
+  "replace": "three hundred measures",
+  "why": "p. 238: OCR misread; the print has 'three hundred measures'. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "this world. He will",
+  "replace": "this world, He will",
+  "why": "p. 238: OCR misread; the print has 'this world, He will'. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "\n\nON LUXURY.\n\nLuocury is the hve of",
+  "replace": "\n\nVIII.\n\nON LUXURY.\n\nLuxury is the love of",
+  "why": "p. 239: the exhortation's number 'VIII.' was dropped, and 'Luxury', 'love' misread. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "a soul SO quickly",
+  "replace": "a soul so quickly",
+  "why": "p. 239: OCR misread; the print has 'a soul so quickly'. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "good Grod,",
+  "replace": "good God,",
+  "why": "p. 239: OCR misread; the print has 'good God,'. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "this passion I how wretched they are 1 Their",
+  "replace": "this passion! how wretched they are! Their",
+  "why": "p. 239: OCR misread; the print has 'this passion! how wretched they are! Their'. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "has beOome like",
+  "replace": "has become like",
+  "why": "p. 239: OCR misread; the print has 'has become like'. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "God gives np the",
+  "replace": "God gives up the",
+  "why": "p. 240: OCR misread; the print has 'God gives up the'. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "of buU’s-hide",
+  "replace": "of bull’s-hide",
+  "why": "p. 240: OCR misread; the print has 'of bull’s-hide'. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "oh, shame I by",
+  "replace": "oh, shame! by",
+  "why": "p. 240: OCR misread; the print has 'oh, shame! by'. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "we feel^ on",
+  "replace": "we feel, on",
+  "why": "p. 241: OCR misread; the print has 'we feel, on'. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "goods of Others?",
+  "replace": "goods of others?",
+  "why": "p. 242: OCR misread; the print has 'goods of others?'. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "sadness at see* ing",
+  "replace": "sadness at seeing",
+  "why": "p. 242: OCR misread; the print has 'sadness at seeing'. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "joyful, •.. we",
+  "replace": "joyful, … we",
+  "why": "p. 242: the spaced dots were half read; the print has 'joyful, . . . we'. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "like this I",
+  "replace": "like this!",
+  "why": "p. 242: OCR misread; the print has 'like this!'. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "Gk)od Christians",
+  "replace": "Good Christians",
+  "why": "p. 243: OCR misread; the print has 'Good Christians'. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "good Christians I …",
+  "replace": "good Christians! …",
+  "why": "p. 243: OCR misread; the print has 'good Christians! …'. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "is cm inordinate",
+  "replace": "is an inordinate",
+  "why": "p. 243: OCR misread; the print has 'is an inordinate'. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "our reason..,. Oh",
+  "replace": "our reason … Oh",
+  "why": "p. 244: the spaced dots were half read; the print has 'reason. . . . Oh'. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "this vice I how it degrades us I See",
+  "replace": "this vice! how it degrades us! See",
+  "why": "p. 244: OCR misread; the print has 'this vice! how it degrades us! See'. Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "rich man.,.,",
+  "replace": "rich man …",
+  "why": "p. 245: the spaced dots were half read; the print has 'man. . . .'. Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "will cost ^ us",
+  "replace": "will cost us",
+  "why": "p. 245: a speck in the margin was read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "these words I …",
+  "replace": "these words! …",
+  "why": "p. 245: OCR misread; the print has 'these words! …'. Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "St. MichaeL She",
+  "replace": "St. Michael. She",
+  "why": "p. 246: OCR misread; the print has 'St. Michael. She'. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "thy body but,",
+  "replace": "thy body;” but,",
+  "why": "p. 246: OCR misread; the print has 'thy body;” but,'. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "O my children 1 let",
+  "replace": "O my children! let",
+  "why": "p. 246: OCR misread; the print has 'O my children! let'. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "Thei/r pleasure",
+  "replace": "Their pleasure",
+  "why": "p. 246: OCR misread; the print has 'Their pleasure'. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "Jesus Christ 1 Let",
+  "replace": "Jesus Christ! Let",
+  "why": "p. 246: OCR misread; the print has 'Jesus Christ! Let'. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "the souly which leads tis violently",
+  "replace": "the soul, which leads us violently",
+  "why": "p. 247: OCR misread; the print has 'the soul, which leads us violently'. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "is indigDant when",
+  "replace": "is indignant when",
+  "why": "p. 248: OCR misread; the print has 'is indignant when'. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "they please, with us",
+  "replace": "they please with us",
+  "why": "p. 248: a speck was read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "evil- speaking",
+  "replace": "evil-speaking",
+  "why": "p. 248: the hyphen is printed inside the line ('evil-speak-|ing'); one compound, no space. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "guardian angel I He",
+  "replace": "guardian angel! He",
+  "why": "p. 248: OCR misread; the print has 'guardian angel! He'. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "like St Remigius",
+  "replace": "like St. Remigius",
+  "why": "p. 249: OCR misread; the print has 'like St. Remigius'. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "replied, I often",
+  "replace": "replied, “I often",
+  "why": "p. 249: the opening quotation mark was dropped. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "his secretary …,",
+  "replace": "his secretary …",
+  "why": "p. 249: OCR misread; the print has 'his secretary …'. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "\n\nxn.\n\n",
+  "replace": "\n\nXII.\n\n",
+  "why": "p. 249: the exhortation's number 'XII.' was read as 'xn.'. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "of cowa/rdice cmd disgusiy which",
+  "replace": "of cowardice and disgust, which",
+  "why": "p. 249: OCR misread; the print has 'of cowardice and disgust, which'. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "neglect a/nd omit ov/r duties, rather tha/n do violence to ouredves,",
+  "replace": "neglect and omit our duties, rather than do violence to ourselves.",
+  "why": "p. 250: OCR misread; the print has 'neglect and omit our duties, rather than do violence to ourselves.'. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "and indiflference towards",
+  "replace": "and indifference towards",
+  "why": "p. 250: OCR misread; the print has 'and indifference towards'. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "for eternity I",
+  "replace": "for eternity!",
+  "why": "p. 250: OCR misread; the print has 'for eternity!'. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "he turn it 1 What",
+  "replace": "he turn it! What",
+  "why": "p. 251: OCR misread; the print has 'he turn it! What'. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "in the Gospel, We",
+  "replace": "in the Gospel. We",
+  "why": "p. 251: OCR misread; the print has 'in the Gospel. We'. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "in the Gdspel!",
+  "replace": "in the Gospel!",
+  "why": "p. 252: OCR misread; the print has 'in the Gospel!'. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "\n\nxni.\n\nON ORACE.\n\n",
+  "replace": "\n\nXIII.\n\nON GRACE.\n\n",
+  "why": "p. 252: the exhortation's number 'XIII.' was read as 'xni.' and 'GRACE' as 'ORACE'. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "not counterfeit. assures",
+  "replace": "not counterfeit, assures",
+  "why": "p. 253: OCR misread; the print has 'not counterfeit, assures'. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "As the e^th can",
+  "replace": "As the earth can",
+  "why": "p. 253: OCR misread; the print has 'As the earth can'. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "we stagger, wefall,",
+  "replace": "we stagger, we fall,",
+  "why": "p. 253: two words run together (set tight in the print). Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "the good God 1 If",
+  "replace": "the good God! If",
+  "why": "p. 253: OCR misread; the print has 'the good God! If'. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "is the reason The",
+  "replace": "is the reason … The",
+  "why": "p. 253: the spaced dots were dropped; the print has 'reason. . . . . The'. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "Catholic religion. while",
+  "replace": "Catholic religion, while",
+  "why": "p. 254: OCR misread; the print has 'Catholic religion, while'. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "When the sim rises",
+  "replace": "When the sun rises",
+  "why": "p. 254: OCR misread; the print has 'When the sun rises'. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "so the ^ace of",
+  "replace": "so the grace of",
+  "why": "p. 255: OCR misread; the print has 'so the grace of'. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "misfortunes of life. He",
+  "replace": "misfortunes of life, He",
+  "why": "p. 255: OCR misread; the print has 'misfortunes of life, He'. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "be unfaith fill to",
+  "replace": "be unfaithful to",
+  "why": "p. 255: OCR misread; the print has 'be unfaithful to'. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "\n\nON HABITUAL GRACE.\n\nHabituotl grace is a supernatural quality ^ divinely infused into the soul^ which",
+  "replace": "\n\nXIV.\n\nON HABITUAL GRACE.\n\nHabitual grace is a supernatural quality, divinely infused into the soul, which",
+  "why": "p. 256: the exhortation's number 'XIV.' was dropped, and 'Habitual' and two commas misread. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "are His Crown.",
+  "replace": "are His crown.",
+  "why": "p. 257: OCR misread; the print has 'are His crown.'. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "not like. a servant",
+  "replace": "not like a servant",
+  "why": "p. 257: a speck was read as a stop. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "with beauty A life",
+  "replace": "with beauty … A life",
+  "why": "p. 257: the spaced dots were dropped; the print has 'beauty. . . . . A life'. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "they mak3 a",
+  "replace": "they make a",
+  "why": "p. 257: OCR misread; the print has 'they make a'. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "why she did that; she\n\ns answered",
+  "replace": "why she did that; she answered",
+  "why": "p. 258: the printer's signature 'S' at the foot of p. 257 and a false paragraph break. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "respect for^those",
+  "replace": "respect for those",
+  "why": "p. 258: OCR misread; the print has 'respect for those'. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "there woiild be",
+  "replace": "there would be",
+  "why": "p. 258: OCR misread; the print has 'there would be'. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "to caress it..,.",
+  "replace": "to caress it …",
+  "why": "p. 258: the spaced dots were half read; the print has 'it. . . .'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "good Christians I the",
+  "replace": "good Christians! the",
+  "why": "p. 258: OCR misread; the print has 'good Christians! the'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "A soliUuy one",
+  "replace": "A solitary one",
+  "why": "p. 259: OCR misread; the print has 'A solitary one'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "have more merit\n",
+  "replace": "have more merit …\n",
+  "why": "p. 259: the spaced dots were dropped; the print has 'merit. . . .'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "ON PRATER.\n\nOdr catechism",
+  "replace": "ON PRAYER.\n\nOur catechism",
+  "why": "p. 259: OCR misread; the print has 'ON PRAYER. Our catechism'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "He sees us. He hears us. He wills",
+  "replace": "He sees us, He hears us, He wills",
+  "why": "p. 259: OCR misread; the print has 'He sees us, He hears us, He wills'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "It was hj prayer",
+  "replace": "It was by prayer",
+  "why": "p. 260: OCR misread; the print has 'It was by prayer'. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "shall receive/* None",
+  "replace": "shall receive.” None",
+  "why": "p. 260: OCR misread; the print has 'shall receive.” None'. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "will grant it but He",
+  "replace": "will grant it;” but He",
+  "why": "p. 260: OCR misread; the print has 'will grant it;” but He'. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "O my children I ought",
+  "replace": "O my children! ought",
+  "why": "p. 260: OCR misread; the print has 'O my children! ought'. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "They pelded to",
+  "replace": "They yielded to",
+  "why": "p. 262: OCR misread; the print has 'They yielded to'. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "who eannot pray",
+  "replace": "who cannot pray",
+  "why": "p. 262: OCR misread; the print has 'who cannot pray'. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "The good (rod is",
+  "replace": "The good God is",
+  "why": "p. 262: OCR misread; the print has 'The good God is'. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "faith and humiUty.",
+  "replace": "faith and humility.",
+  "why": "p. 262: OCR misread; the print has 'faith and humility.'. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "\n\nON THE LOVE OF GOD.*\n\n** Si",
+  "replace": "\n\nXVI.\n\nON THE LOVE OF GOD.*\n\n“Si",
+  "why": "p. 263: the exhortation's number 'XVI.' was dropped, and the opening quotation mark read as '**'. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "commandments.”) Nothing is",
+  "replace": "commandments.”)\n\nNothing is",
+  "why": "p. 263: the motto ends its own line; a new paragraph opens at 'Nothing' in the print. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "O my God 1 I",
+  "replace": "O my God! I",
+  "why": "p. 263: OCR misread; the print has 'O my God! I'. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "Domine^ tu",
+  "replace": "Domine, tu",
+  "why": "p. 264: OCR misread; the print has 'Domine, tu'. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "meaning aiid extent",
+  "replace": "meaning and extent",
+  "why": "p. 264: OCR misread; the print has 'meaning and extent'. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "love Thee 1” — Oh, no 1 where",
+  "replace": "love Thee!” — Oh, no! where",
+  "why": "p. 265: OCR misread; the print has 'love Thee!” — Oh, no! where'. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "tenderness to- •wards God",
+  "replace": "tenderness towards God",
+  "why": "p. 265: OCR misread; the print has 'tenderness towards God'. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "Thou shall love",
+  "replace": "Thou shalt love",
+  "why": "p. 265: the print has 'Thou shall love', a slip for 'shalt' (the book prints 'thou shalt' on p. 232). Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "whole strength,” This",
+  "replace": "whole strength.” This",
+  "why": "p. 265: OCR misread; the print has 'whole strength.” This'. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "He has taught To",
+  "replace": "He has taught. To",
+  "why": "p. 265: OCR misread; the print has 'He has taught. To'. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "know Him weU.",
+  "replace": "know Him well.",
+  "why": "p. 265: OCR misread; the print has 'know Him well.'. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "Tolovethe good Grod with",
+  "replace": "To love the good God with",
+  "why": "p. 266: words run together (set tight in the print) and 'God' misread. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "truly love Gk)d! …",
+  "replace": "truly love God! …",
+  "why": "p. 266: OCR misread; the print has 'truly love God! …'. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "the good Gkxi, who are",
+  "replace": "the good God, who are",
+  "why": "p. 266: OCR misread; the print has 'the good God, who are'. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "the good Gk)d, who seek",
+  "replace": "the good God, who seek",
+  "why": "p. 266: OCR misread; the print has 'the good God, who seek'. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "an active love I …",
+  "replace": "an active love! …",
+  "why": "p. 266: OCR misread; the print has 'an active love! …'. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "the good Gk)d than",
+  "replace": "the good God than",
+  "why": "p. 266: OCR misread; the print has 'the good God than'. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "Let US go",
+  "replace": "Let us go",
+  "why": "p. 267: OCR misread; the print has 'Let us go'. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "should require it … •",
+  "replace": "should require it …",
+  "why": "p. 267: the last of the spaced dots was read as a bullet. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "God, — ^you who",
+  "replace": "God, — you who",
+  "why": "p. 267: OCR misread; the print has 'God, — you who'. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "offend Gud than",
+  "replace": "offend God than",
+  "why": "p. 267: OCR misread; the print has 'offend God than'. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "potest vcuxure amor in ommA amantis",
+  "replace": "potest vacare amor in animâ amantis",
+  "why": "p. 268: OCR misread; the print has 'potest vacare amor in animâ amantis'. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "What I could",
+  "replace": "What! could",
+  "why": "p. 268: OCR misread; the print has 'What! could'. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "without strength 1 …",
+  "replace": "without strength! …",
+  "why": "p. 268: OCR misread; the print has 'without strength! …'. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "they joyfiilly made",
+  "replace": "they joyfully made",
+  "why": "p. 268: OCR misread; the print has 'they joyfully made'. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "love of Gk)d; we",
+  "replace": "love of God; we",
+  "why": "p. 268: OCR misread; the print has 'love of God; we'. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "xvn.\n\n",
+  "replace": "XVII.\n\n",
+  "why": "p. 270: the exhortation's number 'XVII.' was read as 'xvn.'. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "** Beat! qui habitant in domo tali, Domine; in saecala\n\nsseculorum",
+  "replace": "“Beati qui habitant in domo tuâ, Domine; in sæcula sæculorum",
+  "why": "p. 270: the motto misread, and split over its two printed lines. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "te.” (“Blessed, 0 Lord",
+  "replace": "te.”\n\n(“Blessed, O Lord",
+  "why": "p. 270: OCR '0' for 'O'; the translation is a line of its own in the print. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "Thy house.**)",
+  "replace": "Thy house.”)",
+  "why": "p. 270: OCR misread; the print has 'Thy house.”)'. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "the good Grod, to",
+  "replace": "the good God, to",
+  "why": "p. 270: OCR misread; the print has 'the good God, to'. Checked against the page image."
+ },
+ {
+  "passage": "0127",
+  "find": "Kejoice, O you",
+  "replace": "Rejoice, O you",
+  "why": "p. 271: OCR misread; the print has 'Rejoice, O you'. Checked against the page image."
+ },
+ {
+  "passage": "0127",
+  "find": "Bejoice! for",
+  "replace": "Rejoice! for",
+  "why": "p. 271: OCR misread; the print has 'Rejoice! for'. Checked against the page image."
+ },
+ {
+  "passage": "0127",
+  "find": "all go^ things",
+  "replace": "all good things",
+  "why": "p. 271: OCR misread; the print has 'all good things'. Checked against the page image."
+ },
+ {
+  "passage": "0127",
+  "find": "the good Gk)d as",
+  "replace": "the good God as",
+  "why": "p. 271: OCR misread; the print has 'the good God as'. Checked against the page image."
+ },
+ {
+  "passage": "0128",
+  "find": "by torrents I",
+  "replace": "by torrents!",
+  "why": "p. 272: OCR misread; the print has 'by torrents!'. Checked against the page image."
+ },
+ {
+  "passage": "0128",
+  "find": "see the good God I The",
+  "replace": "see the good God! The",
+  "why": "p. 273: OCR misread; the print has 'see the good God! The'. Checked against the page image."
+ },
+ {
+  "passage": "0128",
+  "find": "Seej the",
+  "replace": "See, the",
+  "why": "p. 273: OCR misread; the print has 'See, the'. Checked against the page image."
+ },
+ {
+  "passage": "0128",
+  "find": "the good Gk)d, and",
+  "replace": "the good God, and",
+  "why": "p. 273: OCR misread; the print has 'the good God, and'. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "and occupy it. Vado",
+  "replace": "and occupy it.” Vado",
+  "why": "p. 274: the quotation opened at “Jesus Christ died for me” is never closed in the print, a slip; closed where the words end. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "of all men. He particularly",
+  "replace": "of all men, He particularly",
+  "why": "p. 274: OCR misread; the print has 'of all men, He particularly'. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "vitam ceternam.",
+  "replace": "vitam æternam.",
+  "why": "p. 274: OCR misread; the print has 'vitam æternam.'. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "Let us,then, thank",
+  "replace": "Let us, then, thank",
+  "why": "p. 274: set without a space in the print. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "people. Ail the",
+  "replace": "people. All the",
+  "why": "p. 274: OCR misread; the print has 'people. All the'. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "the good Grod Himself",
+  "replace": "the good God Himself",
+  "why": "p. 275: OCR misread; the print has 'the good God Himself'. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "whatever we ask. He is wafting for",
+  "replace": "whatever we ask, He is waiting for",
+  "why": "p. 275: OCR misread; the print has 'whatever we ask, He is waiting for'. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "a little fortune I See",
+  "replace": "a little fortune! See",
+  "why": "p. 275: OCR misread; the print has 'a little fortune! See'. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "brilliant fortune: I have",
+  "replace": "brilliant fortune: “I have",
+  "why": "p. 275: the opening quotation mark was dropped. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "goods of heaven I How",
+  "replace": "goods of heaven! How",
+  "why": "p. 276: OCR misread; the print has 'goods of heaven! How'. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "that he haid received",
+  "replace": "that he had received",
+  "why": "p. 276: OCR misread; the print has 'that he had received'. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "merits wor^y of",
+  "replace": "merits worthy of",
+  "why": "p. 276: OCR misread; the print has 'merits worthy of'. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "eternal life.\n\nLOUDON: LVTXT AND 00., PBIMTBB8, OBKAT MBW STBBBT,\n\nFBTTBB LANE, B.C.",
+  "replace": "eternal life.",
+  "why": "p. 276: the printer's imprint at the foot of the last page removed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "purity —the",
+  "replace": "purity — the",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0013",
+  "find": "‘ yes,’ and to get",
+  "replace": "‘yes,’ and to get",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0013",
+  "find": "‘ yes,’ and to let",
+  "replace": "‘yes,’ and to let",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0016",
+  "find": "commandment— to",
+  "replace": "commandment — to",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0018",
+  "find": "religion?— The",
+  "replace": "religion? — The",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0018",
+  "find": "heaven?— Instructions.",
+  "replace": "heaven? — Instructions.",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0018",
+  "find": "parents?— Instructions.",
+  "replace": "parents? — Instructions.",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0049",
+  "find": "eternity— of",
+  "replace": "eternity — of",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0053",
+  "find": "attached— an",
+  "replace": "attached — an",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0060",
+  "find": "heaven— they",
+  "replace": "heaven — they",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0123",
+  "find": "dispositions,— you",
+  "replace": "dispositions, — you",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ },
+ {
+  "passage": "0126",
+  "find": "God,— oh,",
+  "replace": "God, — oh,",
+  "why": "spacing beside a dash or an opening mark, as the rest of the book has it"
+ }
+]

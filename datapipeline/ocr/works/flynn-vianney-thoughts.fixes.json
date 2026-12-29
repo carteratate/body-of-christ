@@ -1,0 +1,151 @@
+[
+ {
+  "passage": "0001",
+  "find": "THOUGHTS OF THE CURE OF ARS.\n\ni.\n\nSALVATION.",
+  "replace": "I.\n\nSALVATION.",
+  "why": "p. 7: the book's title over the first chapter left out; OCR 'i.' for the chapter number 'I.'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "souFto Heaven",
+  "replace": "soul to Heaven",
+  "why": "p. 8: OCR 'souFto' for 'soul to' (a speck between the words). Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "His promises! IO\n\ni\n\nIII.",
+  "replace": "His promises!\n\nIII.",
+  "why": "p. 10: the page number 10 (read 'IO') and a speck read as 'i' removed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "pearl. ' When",
+  "replace": "pearl. When",
+  "why": "p. 10: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "no one can\n\nenter.",
+  "replace": "no one can enter.",
+  "why": "p. 11: 'enter.' is the paragraph's last line, not indented. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "which is God. ' The power that",
+  "replace": "which is God.\n\nThe power that",
+  "why": "p. 11: 'The power' opens a new thought (indented); the mark before it is a pen stroke in the margin. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "ihcpmprehensible",
+  "replace": "incomprehensible",
+  "why": "p. 11: OCR misread 'incomprehensible' under a blot. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "by Him and in Him It seeks",
+  "replace": "by Him and in Him? It seeks",
+  "why": "p. 11: the question mark after 'in Him' lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "our poor lives Then,",
+  "replace": "our poor lives. Then,",
+  "why": "p. 12: the print has dropped the full stop at the line's end after 'lives'; a new sentence follows. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "the Holy' Spirit",
+  "replace": "the Holy Spirit",
+  "why": "p. 13: a speck read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "balm of love.\n\nTHE BLESSED VIRGIN.",
+  "replace": "balm of love.\n\nV.\n\nTHE BLESSED VIRGIN.",
+  "why": "p. 15: the chapter number 'V.' lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "the Mother is wholly love,",
+  "replace": "the Mother is wholly love.",
+  "why": "p. 15: the print has a comma for the full stop that ends this thought. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "from one to another. i6\n\nTHOUGHTS OF THE CURg OF ARS.\n\ni\n\nVI.",
+  "replace": "from one to another.\n\nVI.",
+  "why": "p. 16: the page number, running head and a speck read as 'i' removed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "all eternity! If\n\n1 7\n\nthey had",
+  "replace": "all eternity! If they had",
+  "why": "p. 17: the page number 17 removed; the thought runs on over the page turn. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "before God,. by washing",
+  "replace": "before God, by washing",
+  "why": "p. 18: a stray stop after the comma, not in the print. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "were a house\n\nJ9\n\nfilled",
+  "replace": "were a house filled",
+  "why": "p. 19: the page number 19 (read 'J9') removed; the thought runs on over the page turn. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "so lovable?\n\nSIN.",
+  "replace": "so lovable?\n\nIX.\n\nSIN.",
+  "why": "p. 24: the chapter number 'IX.' lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "this issomething",
+  "replace": "this is something",
+  "why": "p. 25: the print runs 'is something' together ('issomething'). Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "What anguish it gives us now!",
+  "replace": "What anguish it gives us now!”",
+  "why": "p. 27: the print never closes the quotation opened at '“ Oh, if God had not loved us'; it ends with the thought. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "but of ourselves., We have always",
+  "replace": "but of ourselves.\n\nWe have always",
+  "why": "p. 32: 'We have always' opens a new thought (indented); the comma is a speck in the margin. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "our Guardian Angel, who records",
+  "replace": "our Guardian Angel who records",
+  "why": "p. 32: no comma in the print; the mark after 'Angel' is a small detached speck below the line (compare 'the demon who writes'). Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "continues": true,
+  "why": "p. 33: 'good child and a naughty child' continues 0019's last paragraph over the page turn (no indent). Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "r good child and",
+  "replace": "good child and",
+  "why": "p. 33: a stray 'r' (a speck) before the page's first word. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "Thje earth",
+  "replace": "The earth",
+  "why": "p. 33: OCR 'Thje' for 'The' (a blot under the word). Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "God's goodness",
+  "replace": "God’s goodness",
+  "why": "apostrophe as the rest of the book prints it"
+ }
+]

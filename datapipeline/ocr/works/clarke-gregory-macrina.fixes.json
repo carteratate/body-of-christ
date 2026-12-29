@@ -1,0 +1,566 @@
+[
+ {
+  "passage": "0002",
+  "find": "order to sec the",
+  "replace": "order to see the",
+  "why": "the transcription misreads the print; read on the page image"
+ },
+ {
+  "passage": "0005",
+  "find": "denied with",
+  "replace": "defiled with",
+  "why": "the transcription misreads the print; read on the page image"
+ },
+ {
+  "passage": "0018",
+  "find": "was coining",
+  "replace": "was coming",
+  "why": "the transcription misreads the print; read on the page image"
+ },
+ {
+  "passage": "0024",
+  "find": "our cars with",
+  "replace": "our ears with",
+  "why": "the transcription misreads the print; read on the page image"
+ },
+ {
+  "passage": "0030",
+  "find": "from the sleep, I",
+  "replace": "from the deep, I",
+  "why": "the transcription misreads the print; read on the page image"
+ },
+ {
+  "passage": "0031",
+  "find": "MAEKS",
+  "replace": "MARKS",
+  "why": "the transcription misreads the print; read on the page image"
+ },
+ {
+  "passage": "0036",
+  "find": "BURIAL. SERVICE",
+  "replace": "BURIAL SERVICE",
+  "why": "the transcription misreads the print; read on the page image"
+ },
+ {
+  "passage": "0017",
+  "find": "HIS SISTER.",
+  "replace": "HIS SISTER",
+  "why": "the transcription misreads the print; read on the page image"
+ },
+ {
+  "passage": "0040",
+  "find": "choked his utterance,",
+  "replace": "choked his utterance.",
+  "why": "the transcription misreads the print; read on the page image"
+ },
+ {
+  "passage": "0032",
+  "find": "\n\nBut when it was time",
+  "replace": "\n\nThe Story of a Scar\n\nBut when it was time",
+  "why": "the transcription lacks the title; read on the page image"
+ },
+ {
+  "passage": "0001",
+  "find": "INTRODUCTION",
+  "replace": "Introduction",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0002",
+  "find": "MACRINA'S PARENTS",
+  "replace": "Macrina's Parents",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0003",
+  "find": "THE BIRTH OF MACRINA",
+  "replace": "The Birth of Macrina",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0004",
+  "find": "MACRINA'S CHILDHOOD",
+  "replace": "Macrina's Childhood",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0005",
+  "find": "HER BETROTHAL",
+  "replace": "Her Betrothal",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0006",
+  "find": "DEATH OF THE YOUNG MAN",
+  "replace": "Death of the Young Man",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0007",
+  "find": "MACRINA RESOLVES NEVER TO LEAVE HER MOTHER",
+  "replace": "Macrina Resolves Never to Leave Her Mother",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0008",
+  "find": "BASIL RETURNS FROM THE UNIVERSITY",
+  "replace": "Basil Returns from the University",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0009",
+  "find": "THE STORY OF NAUCRATIUS",
+  "replace": "The Story of Naucratius",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0011",
+  "find": "THE TRAGIC DEATH OF NAUCRATIUS",
+  "replace": "The Tragic Death of Naucratius",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0011",
+  "find": "MACRINA THE ONE SUPPORT OF HER MOTHER",
+  "replace": "Macrina the One Support of Her Mother",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0012",
+  "find": "MOTHER AND DAUGHTER MAKE FURTHER PROGRESS IN THE ASCETIC LIFE",
+  "replace": "Mother and Daughter Make Further Progress in the Ascetic Life",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0014",
+  "find": "PETER, THE YOUNGEST BROTHER",
+  "replace": "Peter, the Youngest Brother",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0015",
+  "find": "DEATH OF THE MOTHER",
+  "replace": "Death of the Mother",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0016",
+  "find": "BASIL DIES AFTER A NOBLE CAREER",
+  "replace": "Basil Dies after a Noble Career",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0017",
+  "find": "GREGORY RESOLVES TO VISIT HIS SISTER",
+  "replace": "Gregory Resolves to Visit His Sister",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0018",
+  "find": "GREGORY COMES TO THE MONASTERY AND FINDS MACRINA ON HER DEATH BED",
+  "replace": "Gregory Comes to the Monastery and Finds Macrina on Her Death Bed",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0021",
+  "find": "SHE SENDS GREGORY AWAY TO REST HIMSELF",
+  "replace": "She Sends Gregory Away to Rest Himself",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0022",
+  "find": "GREGORY RETURNS TO MACRINA, WHO RECALLS THE EVENTS OF HER CHILDHOOD",
+  "replace": "Gregory Returns to Macrina, Who Recalls the Events of Her Childhood",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0024",
+  "find": "THE EVENTS OF THE NEXT DAY: MACRINA'S LAST HOURS",
+  "replace": "The Events of the Next Day: Macrina's Last Hours",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0026",
+  "find": "MACRINA'S DYING PRAYER",
+  "replace": "Macrina's Dying Prayer",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0028",
+  "find": "GREGORY PERFORMS THE LAST OFFICES",
+  "replace": "Gregory Performs the Last Offices",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0028",
+  "find": "THE SISTERS' LAMENT FOR THEIR ABBESS",
+  "replace": "The Sisters' Lament for Their Abbess",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0030",
+  "find": "VESTIANA COMES TO HELP GREGORY",
+  "replace": "Vestiana Comes to Help Gregory",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0031",
+  "find": "THEY FIND ON THE BODY MARKS OF MACRINA'S SANCTITY",
+  "replace": "They Find on the Body Marks of Macrina's Sanctity",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0034",
+  "find": "THE ALL-NIGHT VIGIL: A CROWD OF VISITORS ARRIVES",
+  "replace": "The All-Night Vigil: A Crowd of Visitors Arrives",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0034",
+  "find": "GREGORY MAKES THE FUNERAL ARRANGEMENTS",
+  "replace": "Gregory Makes the Funeral Arrangements",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0036",
+  "find": "ARRIVAL AT THE CHURCH: THE BURIAL SERVICE",
+  "replace": "Arrival at the Church: The Burial Service",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0036",
+  "find": "THE FAMILY GRAVE IS OPENED",
+  "replace": "The Family Grave Is Opened",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0037",
+  "find": "THE FUNERAL OVER, GREGORY RETURNS HOME",
+  "replace": "The Funeral Over, Gregory Returns Home",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0037",
+  "find": "THE SOLDIER'S STORY",
+  "replace": "The Soldier's Story",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0040",
+  "find": "CONCLUSION",
+  "replace": "Conclusion",
+  "why": "the print's own form of the title"
+ },
+ {
+  "passage": "0003",
+  "find": "her----on",
+  "replace": "her—on",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0006",
+  "find": "father---- a",
+  "replace": "father—a",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0006",
+  "find": "decisions----picked",
+  "replace": "decisions—picked",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0008",
+  "find": "duties---- for",
+  "replace": "duties—for",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0008",
+  "find": "life----in",
+  "replace": "life—in",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0010",
+  "find": "Iris----a",
+  "replace": "Iris—a",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0013",
+  "find": "property----a",
+  "replace": "property—a",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0013",
+  "find": "worldliness---- had",
+  "replace": "worldliness—had",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0015",
+  "find": "lad---- father,",
+  "replace": "lad—father,",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0015",
+  "find": "advice----she",
+  "replace": "advice—she",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0016",
+  "find": "words----\n\n\"To",
+  "replace": "words—\n\n\"To",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0017",
+  "find": "loss----for",
+  "replace": "loss—for",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0017",
+  "find": "truth?----but",
+  "replace": "truth?—but",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0017",
+  "find": "away----consequently",
+  "replace": "away—consequently",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0019",
+  "find": "said----\n\n\"This",
+  "replace": "said—\n\n\"This",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0020",
+  "find": "discourse----similarly",
+  "replace": "discourse—similarly",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0021",
+  "find": "said----\n\n\"It",
+  "replace": "said—\n\n\"It",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0021",
+  "find": "true---- the",
+  "replace": "true—the",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0022",
+  "find": "spectators----in",
+  "replace": "spectators—in",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0024",
+  "find": "said----\n\n\"Will",
+  "replace": "said—\n\n\"Will",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0025",
+  "find": "life----all",
+  "replace": "life—all",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0025",
+  "find": "heart----her",
+  "replace": "heart—her",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0027",
+  "find": "death----the",
+  "replace": "death—the",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0027",
+  "find": "now----do",
+  "replace": "now—do",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0029",
+  "find": "manner----\n\n\"The",
+  "replace": "manner—\n\n\"The",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0030",
+  "find": "voice----\n\n\"Look",
+  "replace": "voice—\n\n\"Look",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0031",
+  "find": "tears----\n\n\"The",
+  "replace": "tears—\n\n\"The",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0031",
+  "find": "grounds----your",
+  "replace": "grounds—your",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0032",
+  "find": "ring\" ----for",
+  "replace": "ring\"—for",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0032",
+  "find": "again---- \"You",
+  "replace": "again—\"You",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0037",
+  "find": "we---- myself,",
+  "replace": "we—myself,",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0037",
+  "find": "district----took",
+  "replace": "district—took",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0037",
+  "find": "me----\n\n\"Learn",
+  "replace": "me—\n\n\"Learn",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0038",
+  "find": "said----\n\n\"'If",
+  "replace": "said—\n\n\"'If",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0039",
+  "find": "carelessness,'----she",
+  "replace": "carelessness,'—she",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0039",
+  "find": "said----\n\n\"'What",
+  "replace": "said—\n\n\"'What",
+  "why": "the print has one long dash"
+ },
+ {
+  "passage": "0032",
+  "find": "mean? \"I said",
+  "replace": "mean?\" I said",
+  "why": "the transcription's space stands on the wrong side of the quotation mark"
+ },
+ {
+  "passage": "0032",
+  "find": "see,\"she said",
+  "replace": "see,\" she said",
+  "why": "the transcription's space stands on the wrong side of the quotation mark"
+ },
+ {
+  "passage": "0032",
+  "find": "neck? \"It was",
+  "replace": "neck?\" It was",
+  "why": "the transcription's space stands on the wrong side of the quotation mark"
+ },
+ {
+  "passage": "0034",
+  "find": "have,\"she said",
+  "replace": "have,\" she said",
+  "why": "the transcription's space stands on the wrong side of the quotation mark"
+ },
+ {
+  "passage": "0038",
+  "find": "that? ' said",
+  "replace": "that?' said",
+  "why": "the transcription's space stands on the wrong side of the quotation mark"
+ },
+ {
+  "passage": "0007",
+  "find": "\"father's schemes",
+  "replace": "father's schemes",
+  "why": "the transcription has a stray mark; read on the page image"
+ },
+ {
+  "passage": "0039",
+  "find": "the child eyes",
+  "replace": "the child's eyes",
+  "why": "the print has a slip, \"the child eyes\" (p. 77)"
+ },
+ {
+  "passage": "0032",
+  "find": "\" Let us share",
+  "replace": "\"Let us share",
+  "why": "the transcription has a stray space"
+ },
+ {
+  "passage": "0032",
+  "find": "\" You have the",
+  "replace": "\"You have the",
+  "why": "the transcription has a stray space"
+ },
+ {
+  "passage": "0027",
+  "find": "gates of .hell",
+  "replace": "gates of hell",
+  "why": "the transcription has a stray mark; read on the page image"
+ },
+ {
+  "passage": "0024",
+  "find": "in his own hand.",
+  "replace": "in his own land.",
+  "why": "the transcription differs from the print; read on the page image"
+ },
+ {
+  "passage": "0023",
+  "find": "blessing. My father's parents",
+  "replace": "blessing.\n\nMy father's parents",
+  "why": "the transcription differs from the print; read on the page image"
+ },
+ {
+  "passage": "0032",
+  "find": "of this too. Looking at it",
+  "replace": "of this too.\n\nLooking at it",
+  "why": "the transcription differs from the print; read on the page image"
+ },
+ {
+  "passage": "0032",
+  "find": "to me again—\"You have made",
+  "replace": "to me again—\n\n\"You have made",
+  "why": "the transcription differs from the print; read on the page image"
+ },
+ {
+  "passage": "0032",
+  "find": "unnoticed,\"she",
+  "replace": "unnoticed,\" she",
+  "why": "the transcription differs from the print; read on the page image"
+ },
+ {
+  "passage": "0039",
+  "find": "she cried.\n\n'How could",
+  "replace": "she cried. 'How could",
+  "why": "the transcription differs from the print; read on the page image"
+ }
+]

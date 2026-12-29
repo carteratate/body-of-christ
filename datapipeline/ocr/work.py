@@ -88,6 +88,8 @@ class WorkConfig:
     # The OCR lost the hyphens the print sets at line ends ("Noth" / "ing"): join such a
     # break where the parts read as one word (`furniture._lost_hyphen`).
     lost_hyphens: bool = False
+    # The OCR reads a page's running head and the page number on its row as two lines.
+    split_head: bool = False
     max_paragraph_words: int | None = None   # cut longer paragraphs at a sentence end
     paragraph_opens: tuple[str, ...] = ()   # lines that open a paragraph the clean-up misses
     rule_lines: tuple[str, ...] = ()   # printed rules the OCR reads as letters, one line each
@@ -98,9 +100,14 @@ class WorkConfig:
     # Strip only the words within it, not their whole lines: the OCR read the facing page's
     # spilt edge into the page's own lines (Menti Nostrae in The Catholic Mind, 1.3d).
     edge_strip_words: bool = False
+    # A dirty scan edge the OCR read as marks and short words: `furniture.strip_specks`.
+    edge_specks: bool = False
     note_opens: tuple[str, ...] = ()   # the line opening each page's notes, where the measure misses
     note_start: str | None = None   # a work's own note marker, beside the usual ones
     side_notes: bool = False   # words outside the text block are the editor's side notes
+    # The OCR reads the superior figures that call the notes as words of their own
+    # (`furniture.strip_superscript_calls`).
+    superscript_calls: bool = False
     units: str | None = None     # ocr/units.py; None groups paragraphs into passages
     unit_count: int | None = None   # how many units the work prints
     unit_series: tuple[int, ...] | None = None   # units per series, where it prints several

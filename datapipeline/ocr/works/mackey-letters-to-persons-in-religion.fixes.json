@@ -9618,5 +9618,11 @@
   "find": "Good night, my dear daughter.\n\nBURNS AND GATES, LIMITED, LONDON.",
   "replace": "Good night, my dear daughter.",
   "why": "p. 443: printer's imprint at the foot of the last page removed. Checked against the page image."
+ },
+ {
+  "passage": "0400",
+  "find": "daughter,, to",
+  "replace": "daughter, to",
+  "why": "a comma doubled (the final read before the December 2026 publish)"
  }
 ]

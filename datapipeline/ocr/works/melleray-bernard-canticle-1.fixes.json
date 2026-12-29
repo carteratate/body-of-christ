@@ -10122,5 +10122,11 @@
   "find": "born of God com-mitteth not sin",
   "replace": "born of God committeth not sin",
   "why": "p. 253: 'committeth' broken at a line end, its hyphen left in the joined word (Opus review S6)."
+ },
+ {
+  "passage": "0067",
+  "find": "Moreover,we",
+  "replace": "Moreover, we",
+  "why": "the page separates the two words; the space was lost in the transcription"
  }
 ]

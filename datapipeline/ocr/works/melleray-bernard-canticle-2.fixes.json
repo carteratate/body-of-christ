@@ -12384,5 +12384,11 @@
   "find": "And it you have found",
   "replace": "And if you have found",
   "why": "p. 472: 'it' for 'if': a typesetting slip in the print, corrected (Carter, 7 Dec 2026: correct clear slips, keep period spellings)."
+ },
+ {
+  "passage": "0354",
+  "find": "then,that",
+  "replace": "then, that",
+  "why": "the page separates the two words; the space was lost in the transcription"
  }
 ]

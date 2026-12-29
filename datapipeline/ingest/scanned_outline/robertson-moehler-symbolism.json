@@ -1,0 +1,1534 @@
+[
+ {
+  "kind": "section",
+  "key": "preface-first-edition",
+  "level": 1,
+  "label": "Author's Preface to the First Edition",
+  "short": "Author's Preface to the First Edition",
+  "paras": [
+   "AUTHOR'S PREFACE",
+   "TO THE FIRST EDITION."
+  ],
+  "show": [
+   "Author's Preface",
+   "To the First Edition"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "preface-second-edition",
+  "level": 1,
+  "label": "Author's Preface to the Second Edition",
+  "short": "Author's Preface to the Second Edition",
+  "paras": [
+   "AUTHOR'S PREFACE TO THE SECOND EDITION."
+  ],
+  "show": [
+   "Author's Preface to the Second Edition"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "preface-third-edition",
+  "level": 1,
+  "label": "Author's Preface to the Third Edition",
+  "short": "Author's Preface to the Third Edition",
+  "paras": [
+   "AUTHOR'S PREFACE TO THE THIRD EDITION."
+  ],
+  "show": [
+   "Author's Preface to the Third Edition"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "preface-fourth-edition",
+  "level": 1,
+  "label": "Author's Preface to the Fourth Edition",
+  "short": "Author's Preface to the Fourth Edition",
+  "paras": [
+   "AUTHOR'S PREFACE TO THE FOURTH EDITION."
+  ],
+  "show": [
+   "Author's Preface to the Fourth Edition"
+  ]
+ },
+ {
+  "kind": "drop",
+  "paras": [
+   "PREFACE OF THE GERMAN EDITOR TO THE",
+   "FIFTH EDITION.",
+   "WHILE the fifth edition of this work was in the press, the Catholic Church of Germany had the affliction to see its illustrious author snatched away from her by an untimely death. If his loss for Catholic litera. ture be an event so deeply to be deplored, it is so especially in refer-"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "INTRODUCTION."
+  ],
+  "show": [
+   "Introduction"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "introduction/part-1",
+  "level": 2,
+  "label": "Introduction, Part I. Nature, Extent, and Sources of Symbolism",
+  "short": "Introduction, Part I",
+  "paras": [
+   "PART I.",
+   "NATURE, EXTENT, AND SOURCES OF SYMBOLISM."
+  ],
+  "show": [
+   "Part I",
+   "Nature, Extent, and Sources of Symbolism"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "introduction/part-2",
+  "level": 2,
+  "label": "Introduction, Part II. Symbolical Writings of Catholics and Protestants",
+  "short": "Introduction, Part II",
+  "paras": [
+   "PART II.",
+   "SYMBOLICAL WRITINGS OF CATHOLICS AND PROTESTANTS."
+  ],
+  "show": [
+   "Part II",
+   "Symbolical Writings of Catholics and Protestants"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "i. — The Catholic Formularies."
+  ],
+  "show": [
+   "I. The Catholic Formularies"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "ii. — The Lutheran Formularies."
+  ],
+  "show": [
+   "II. The Lutheran Formularies"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "iii. — The Calvinistic and Zwinglian Formularies."
+  ],
+  "show": [
+   "III. The Calvinistic and Zwinglian Formularies"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "BOOK I.",
+   "THE DOCTRINAL DIFFERENCES AMONG CATHOLICS, LUTHERANS, AND THE REFORMED."
+  ],
+  "show": [
+   "Book I",
+   "The Doctrinal Differences Among Catholics, Lutherans, and the Reformed"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "paras": [
+   "PART I.",
+   "DIFFERENCES IN DOCTRINE RESPECTING THE PRIMITIVE STATE OF MAN AND THE ORIGIN OF EVIL."
+  ],
+  "show": [
+   "Part I",
+   "Differences in Doctrine Respecting the Primitive State of Man and the Origin of Evil"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1",
+  "level": 3,
+  "label": "§ 1. Primitive State of Man, according to the Catholic Doctrine",
+  "short": "§ 1",
+  "paras": [
+   "§ i. — Primitive State of Man, according to the Catholic Doctrine."
+  ],
+  "show": [
+   "§ i. Primitive State of Man, according to the Catholic Doctrine"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2",
+  "level": 3,
+  "label": "§ 2. The Lutheran Doctrine on Man's Original State",
+  "short": "§ 2",
+  "paras": [
+   "§ ii. — The Lutheran doctrine on man's original state."
+  ],
+  "show": [
+   "§ ii. The Lutheran Doctrine on Man's Original State"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3",
+  "level": 3,
+  "label": "§ 3. The Calvinistic Doctrine on the Primitive State of Man",
+  "short": "§ 3",
+  "paras": [
+   "§ iii. — The Calvinistic doctrine on the primitive state of man."
+  ],
+  "show": [
+   "§ iii. The Calvinistic Doctrine on the Primitive State of Man"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "4",
+  "level": 3,
+  "label": "§ 4. On the Cause of Moral Evil",
+  "short": "§ 4",
+  "paras": [
+   "§ iv. — On the cause of moral evil."
+  ],
+  "show": [
+   "§ iv. On the Cause of Moral Evil"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "paras": [
+   "CHAPTER II.",
+   "ON ORIGINAL SIN AND ITS CONSEQUENCES."
+  ],
+  "show": [
+   "Chapter II",
+   "On Original Sin and its Consequences"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5",
+  "level": 3,
+  "label": "§ 5. The Catholic Doctrine of Original Sin",
+  "short": "§ 5",
+  "paras": [
+   "§ v. — The Catholic doctrine of original sin."
+  ],
+  "show": [
+   "§ v. The Catholic Doctrine of Original Sin"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "6",
+  "level": 3,
+  "label": "§ 6. Doctrine of the Lutherans Respecting Original Sin",
+  "short": "§ 6",
+  "paras": [
+   "§ vi. — Doctrine of the Lutherans respecting original sin."
+  ],
+  "show": [
+   "§ vi. Doctrine of the Lutherans Respecting Original Sin"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "7",
+  "level": 3,
+  "label": "§ 7. Considerations on Heathenism, in Reference to the Doctrines Controverted Between the Two Churches",
+  "short": "§ 7",
+  "paras": [
+   "§ vii. Considerations on Heathenism, in reference to the doctrines controverted between the two Churches."
+  ],
+  "show": [
+   "§ vii. Considerations on Heathenism, in Reference to the Doctrines Controverted Between the Two Churches"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "8",
+  "level": 3,
+  "label": "§ 8. Doctrine of the Calvinists on Original Sin",
+  "short": "§ 8",
+  "paras": [
+   "§ viii. — Doctrine of the Calvinists on original sin."
+  ],
+  "show": [
+   "§ viii. Doctrine of the Calvinists on Original Sin"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "9",
+  "level": 3,
+  "label": "§ 9. Zwingle's View of Original Sin",
+  "short": "§ 9",
+  "paras": [
+   "§ ix. — Zwingle's view of original sin."
+  ],
+  "show": [
+   "§ ix. Zwingle's View of Original Sin"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "paras": [
+   "CHAPTER III.",
+   "OPPOSITE VIEWS ON THE DOCTRINE OF JUSTIFICATION."
+  ],
+  "show": [
+   "Chapter III",
+   "Opposite Views on the Doctrine of Justification"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "10",
+  "level": 3,
+  "label": "§ 10. General Statement of the Mode in Which, according to the Different Confessions, Man Becomes Justified",
+  "short": "§ 10",
+  "paras": [
+   "§ x. — General statement of the mode in which, according to the different Confessions, man becomes justified."
+  ],
+  "show": [
+   "§ x. General Statement of the Mode in Which, according to the Different Confessions, Man Becomes Justified"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "11",
+  "level": 3,
+  "label": "§ 11. Of the Relation of the Operation of God to That of Man, in the Work of Regeneration, according to the Catholic and the Lutheran Systems",
+  "short": "§ 11",
+  "paras": [
+   "§ xi. — Of the relation of the operation of God to that of man, in the work of regeneration, according to the Catholic and the Lutheran systems."
+  ],
+  "show": [
+   "§ xi. Of the Relation of the Operation of God to That of Man, in the Work of Regeneration, according to the Catholic and the Lutheran Systems"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "12",
+  "level": 3,
+  "label": "§ 12. Doctrine of the Calvinists on the Relation of Grace to Freedom, and Human Co-operation. — Predestination",
+  "short": "§ 12",
+  "paras": [
+   "§ xii. — Doctrine of the Calvinists on the relation of grace to freedom, and human co-operation. — Predestination."
+  ],
+  "show": [
+   "§ xii. Doctrine of the Calvinists on the Relation of Grace to Freedom, and Human Co-operation. — Predestination"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "13",
+  "level": 3,
+  "label": "§ 13. Of the Catholic Notion of Justification",
+  "short": "§ 13",
+  "paras": [
+   "§ xiii. — Of the Catholic notion of justification."
+  ],
+  "show": [
+   "§ xiii. Of the Catholic Notion of Justification"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "14",
+  "level": 3,
+  "label": "§ 14. Doctrine of the Protestants on Justification and Sanctification",
+  "short": "§ 14",
+  "paras": [
+   "§ xiv. — Doctrine of the Protestants on justification and sanctification."
+  ],
+  "show": [
+   "§ xiv. Doctrine of the Protestants on Justification and Sanctification"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "15",
+  "level": 3,
+  "label": "§ 15. On Justifying Faith: Catholic View of This Subject",
+  "short": "§ 15",
+  "paras": [
+   "ON JUSTIFYING FAITH.",
+   "§ xv. — Catholic view of this subject."
+  ],
+  "show": [
+   "On Justifying Faith",
+   "§ xv. Catholic View of This Subject"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "16",
+  "level": 3,
+  "label": "§ 16. Lutheran and Calvinistic View of Faith",
+  "short": "§ 16",
+  "paras": [
+   "§ xvi. — Lutheran and Calvinistic view of faith."
+  ],
+  "show": [
+   "§ xvi. Lutheran and Calvinistic View of Faith"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "17",
+  "level": 3,
+  "label": "§ 17. Appreciation of the Theoretic Grounds",
+  "short": "§ 17",
+  "paras": [
+   "APPRECIATION OF THE THEORETIC AND PRACTICAL GROUNDS, WHICH THE PROTESTANTS ALLEGE FOR THEIR VIEW OF FAITH.",
+   "§ xvii. — Appreciation of the theoretic grounds."
+  ],
+  "show": [
+   "Appreciation of the Theoretic and Practical Grounds, Which the Protestants Allege for their View of Faith",
+   "§ xvii. Appreciation of the Theoretic Grounds"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "18",
+  "level": 3,
+  "label": "§ 18. Appreciation of the Practical Grounds",
+  "short": "§ 18",
+  "paras": [
+   "§ xviii. — Appreciation of the practical grounds."
+  ],
+  "show": [
+   "§ xviii. Appreciation of the Practical Grounds"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "19",
+  "level": 3,
+  "label": "§ 19. Survey of the Differences in the Doctrine of Faith",
+  "short": "§ 19",
+  "paras": [
+   "§ xix. — Survey of the differences in the doctrine of faith."
+  ],
+  "show": [
+   "§ xix. Survey of the Differences in the Doctrine of Faith"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "20",
+  "level": 3,
+  "label": "§ 20. On the Assurance of Justification and Eternal Felicity",
+  "short": "§ 20",
+  "paras": [
+   "§ xx. — On the assurance of justification and eternal felicity."
+  ],
+  "show": [
+   "§ xx. On the Assurance of Justification and Eternal Felicity"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "21",
+  "level": 3,
+  "label": "§ 21. Doctrine of Catholics Respecting Good Works",
+  "short": "§ 21",
+  "paras": [
+   "OF GOOD WORKS.",
+   "§ xxi. — Doctrine of Catholics respecting good works."
+  ],
+  "show": [
+   "Of Good Works",
+   "§ xxi. Doctrine of Catholics Respecting Good Works"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "22",
+  "level": 3,
+  "label": "§ 22. Doctrine of the Protestants Respecting Good Works",
+  "short": "§ 22",
+  "paras": [
+   "§ xxii. — Doctrine of the Protestants respecting good works."
+  ],
+  "show": [
+   "§ xxii. Doctrine of the Protestants Respecting Good Works"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "23",
+  "level": 3,
+  "label": "§ 23. The Doctrine of Purgatory in its Connexion with the Catholic Doctrine of Justification",
+  "short": "§ 23",
+  "paras": [
+   "xxiii. — The doctrine of Purgatory in its connexion with the Catholic doctrine of Justification."
+  ],
+  "show": [
+   "§ xxiii. The Doctrine of Purgatory in its Connexion with the Catholic Doctrine of Justification"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "24",
+  "level": 3,
+  "label": "§ 24. Opposition Between the Communions in their General Conception of Christianity",
+  "short": "§ 24",
+  "paras": [
+   "§ xxiv. — Opposition between the communions in their general conception of Christianity."
+  ],
+  "show": [
+   "§ xxiv. Opposition Between the Communions in their General Conception of Christianity"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "25",
+  "level": 3,
+  "label": "§ 25. The Culminating Point of Inquiry. — Luther Maintains an Inward and Essential Opposition Between Religion and Morality, and Assigns to the Former an Eternal, to the Latter a Mere Temporal, Value",
+  "short": "§ 25",
+  "paras": [
+   "§ xxv. — The culminating point of inquiry. — Luther maintains an inward and essential opposition between religion and morality, and assigns to the former an eternal, to the latter a mere temporal, value."
+  ],
+  "show": [
+   "§ xxv. The Culminating Point of Inquiry. — Luther Maintains an Inward and Essential Opposition Between Religion and Morality, and Assigns to the Former an Eternal, to the Latter a Mere Temporal, Value"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "26",
+  "level": 3,
+  "label": "§ 26. Analysis of the Elements of Truth and of Error in the Protestant Doctrine of Faith, as Hitherto Stated",
+  "short": "§ 26",
+  "paras": [
+   "§ xxvi. — Analysis of the elements of truth and of error in the Protestant doctrine of faith, as hitherto stated."
+  ],
+  "show": [
+   "§ xxvi. Analysis of the Elements of Truth and of Error in the Protestant Doctrine of Faith, as Hitherto Stated"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "27",
+  "level": 3,
+  "label": "§ 27. Affinity of Protestantism with Gnosticism, and Some Pantheistic Systems of the Middle Age. More Accurate Determination of the Difference Between Zwingle's and Luther's Principles",
+  "short": "§ 27",
+  "paras": [
+   "§ xxvii. — Affinity of Protestantism with Gnosticism, and some Pantheistic systems of the Middle Age. More accurate determination of the difference between Zwingle's and Luther's principles."
+  ],
+  "show": [
+   "§ xxvii. Affinity of Protestantism with Gnosticism, and Some Pantheistic Systems of the Middle Age. More Accurate Determination of the Difference Between Zwingle's and Luther's Principles"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "paras": [
+   "CHAPTER IV.",
+   "DIFFERENCES IN THE DOCTRINE OF THE SACRAMENTS."
+  ],
+  "show": [
+   "Chapter IV",
+   "Differences in the Doctrine of the Sacraments"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "28",
+  "level": 3,
+  "label": "§ 28. Doctrine of Catholics on the Sacraments in General",
+  "short": "§ 28",
+  "paras": [
+   "§ xxviii. — Doctrine of Catholics on the Sacraments in general."
+  ],
+  "show": [
+   "§ xxviii. Doctrine of Catholics on the Sacraments in General"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "29",
+  "level": 3,
+  "label": "§ 29. Lutheran Doctrine of the Sacraments in General. Consequences of This Doctrine",
+  "short": "§ 29",
+  "paras": [
+   "§ xxix. — Lutheran doctrine of the Sacraments in general. Consequences of this doctrine."
+  ],
+  "show": [
+   "§ xxix. Lutheran Doctrine of the Sacraments in General. Consequences of This Doctrine"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "30",
+  "level": 3,
+  "label": "§ 30. Further Consequences of the Original Lutheran View of the Essence of a Sacrament",
+  "short": "§ 30",
+  "paras": [
+   "§ xxx. — Further consequences of the original Lutheran view of the essence of a sacrament."
+  ],
+  "show": [
+   "§ xxx. Further Consequences of the Original Lutheran View of the Essence of a Sacrament"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "31",
+  "level": 3,
+  "label": "§ 31. Zwinglius and Calvin on the Sacraments",
+  "short": "§ 31",
+  "paras": [
+   "§ xxxi. — Zwinglius and Calvin on the sacraments."
+  ],
+  "show": [
+   "§ xxxi. Zwinglius and Calvin on the Sacraments"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "32",
+  "level": 3,
+  "label": "§ 32. Baptism and Penance",
+  "short": "§ 32",
+  "paras": [
+   "§ xxxii. — Baptism and Penance."
+  ],
+  "show": [
+   "§ xxxii. Baptism and Penance"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "33",
+  "level": 3,
+  "label": "§ 33. Continuation of the Doctrine of Penance",
+  "short": "§ 33",
+  "paras": [
+   "§ xxxiii. — Continuation of the doctrine of Penance."
+  ],
+  "show": [
+   "§ xxxiii. Continuation of the Doctrine of Penance"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "34",
+  "level": 3,
+  "label": "§ 34. Doctrine of the Catholics on the Most Holy Sacrament of the Altar, and on the Mass",
+  "short": "§ 34",
+  "paras": [
+   "§ xxxiv. — Doctrine of the Catholics on the most holy sacrament of the Altar, and on the Mass."
+  ],
+  "show": [
+   "§ xxxiv. Doctrine of the Catholics on the Most Holy Sacrament of the Altar, and on the Mass"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "35",
+  "level": 3,
+  "label": "§ 35. Doctrine of the Lutherans, Zwinglians, and Calvinists, on the Eucharist",
+  "short": "§ 35",
+  "paras": [
+   "§ xxxv. — Doctrine of the Lutherans, Zwinglians, and Calvinists, on the Eucharist."
+  ],
+  "show": [
+   "§ xxxv. Doctrine of the Lutherans, Zwinglians, and Calvinists, on the Eucharist"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "paras": [
+   "CHAPTER V.",
+   "DIFFERENCES IN RESPECT TO THE DOCTRINE ON THE CHURCH."
+  ],
+  "show": [
+   "Chapter V",
+   "Differences in Respect to the Doctrine on the Church"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "36",
+  "level": 3,
+  "label": "§ 36. Notion of the Church. Combination of Divine and Human Elements in Her. Infallibility of the Church",
+  "short": "§ 36",
+  "paras": [
+   "§ xxxvi. — Notion of the Church. Combination of Divine and human elements in her. Infallibility of the Church."
+  ],
+  "show": [
+   "§ xxxvi. Notion of the Church. Combination of Divine and Human Elements in Her. Infallibility of the Church"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "37",
+  "level": 3,
+  "label": "§ 37. More Detailed Exposition of the Catholic View of the Church",
+  "short": "§ 37",
+  "paras": [
+   "§ xxxvii. — More detailed exposition of the Catholic view of the Church."
+  ],
+  "show": [
+   "§ xxxvii. More Detailed Exposition of the Catholic View of the Church"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "38",
+  "level": 3,
+  "label": "§ 38. The Church as Teacher and Instructress. Tradition. The Church as Judge in Matters of Faith",
+  "short": "§ 38",
+  "paras": [
+   "§ xxxviii. — The Church as teacher and instructress. Tradition. The Church as judge in matters of faith."
+  ],
+  "show": [
+   "§ xxxviii. The Church as Teacher and Instructress. Tradition. The Church as Judge in Matters of Faith"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "39",
+  "level": 3,
+  "label": "§ 39. The Church as Interpreter of Holy Writ, and the Doctrine on Tradition Continued",
+  "short": "§ 39",
+  "paras": [
+   "§ xxxix. — The Church as interpreter of Holy Writ, and the doctrine on Tradition continued."
+  ],
+  "show": [
+   "§ xxxix. The Church as Interpreter of Holy Writ, and the Doctrine on Tradition Continued"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "40",
+  "level": 3,
+  "label": "§ 40. Formal Distinction Between Scriptural and Ecclesiastical Doctrine",
+  "short": "§ 40",
+  "paras": [
+   "§ xl. — Formal distinction between Scriptural and Ecclesiastical Doctrine."
+  ],
+  "show": [
+   "§ xl. Formal Distinction Between Scriptural and Ecclesiastical Doctrine"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "41",
+  "level": 3,
+  "label": "§ 41. Tradition in a More Limited Sense. The Canon of the Scriptures",
+  "short": "§ 41",
+  "paras": [
+   "§ xli. — Tradition in a more limited sense. The Canon of the Scriptures."
+  ],
+  "show": [
+   "§ xli. Tradition in a More Limited Sense. The Canon of the Scriptures"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "42",
+  "level": 3,
+  "label": "§ 42. On the Relation of the Ecclesiastical Interpretation of Holy Writ to the Learned and Scientific Exegesis. Patristic Authority and Free Investigation",
+  "short": "§ 42",
+  "paras": [
+   "§ xlii. — On the relation of the Ecclesiastical Interpretation of Holy Writ to the learned and scientific exegesis. Patristic authority and free investigation."
+  ],
+  "show": [
+   "§ xlii. On the Relation of the Ecclesiastical Interpretation of Holy Writ to the Learned and Scientific Exegesis. Patristic Authority and Free Investigation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "43",
+  "level": 3,
+  "label": "§ 43. The Hierarchy",
+  "short": "§ 43",
+  "paras": [
+   "§ xliii. — The Hierarchy."
+  ],
+  "show": [
+   "§ xliii. The Hierarchy"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "44",
+  "level": 3,
+  "label": "§ 44. The Bible the Only Source and Arbitress in Matters of Faith",
+  "short": "§ 44",
+  "paras": [
+   "LUTHERAN DOCTRINE ON THE CHURCH.",
+   "§ xliv. — The Bible the only source and arbitress in matters of faith."
+  ],
+  "show": [
+   "Lutheran Doctrine on the Church",
+   "§ xliv. The Bible the Only Source and Arbitress in Matters of Faith"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "45",
+  "level": 3,
+  "label": "§ 45. Continuation. Internal Ordination. Every Christian a Priest and Teacher, and Consequently Independent of All Ecclesiastical Communion. Notion of Ecclesiastical Freedom",
+  "short": "§ 45",
+  "paras": [
+   "§ xlv. — Continuation. Internal ordination. Every Christian a priest and teacher, and consequently independent of all ecclesiastical communion. Notion of ecclesiastical freedom."
+  ],
+  "show": [
+   "§ xlv. Continuation. Internal Ordination. Every Christian a Priest and Teacher, and Consequently Independent of All Ecclesiastical Communion. Notion of Ecclesiastical Freedom"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "46",
+  "level": 3,
+  "label": "§ 46. Continuation. Invisible Church",
+  "short": "§ 46",
+  "paras": [
+   "§ xlvi. — Continuation. Invisible Church."
+  ],
+  "show": [
+   "§ xlvi. Continuation. Invisible Church"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "47",
+  "level": 3,
+  "label": "§ 47. Continuation. Rise of the Visible Church according to Luther. Ultimate Reasons for the Truth of an Article of Faith",
+  "short": "§ 47",
+  "paras": [
+   "§ xlvii. — Continuation. Rise of the visible Church according to Luther. Ultimate reasons for the truth of an article of faith."
+  ],
+  "show": [
+   "§ xlvii. Continuation. Rise of the Visible Church according to Luther. Ultimate Reasons for the Truth of an Article of Faith"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "48",
+  "level": 3,
+  "label": "§ 48. Continuation. Divergences in the Doctrine on the Church, Shortly Expressed",
+  "short": "§ 48",
+  "paras": [
+   "§ xlviii. — Continuation. Divergences in the doctrine on the Church, shortly expressed."
+  ],
+  "show": [
+   "§ xlviii. Continuation. Divergences in the Doctrine on the Church, Shortly Expressed"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "49",
+  "level": 3,
+  "label": "§ 49. The Truth and the Falsehood in Luther's Doctrine on the Church",
+  "short": "§ 49",
+  "paras": [
+   "§ xlix. — The truth and the falsehood in Luther's doctrine on the Church."
+  ],
+  "show": [
+   "§ xlix. The Truth and the Falsehood in Luther's Doctrine on the Church"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "50",
+  "level": 3,
+  "label": "§ 50. Negative Doctrines of the Lutherans in Regard to the Church",
+  "short": "§ 50",
+  "paras": [
+   "§ l. — Negative doctrines of the Lutherans in regard to the Church."
+  ],
+  "show": [
+   "§ l. Negative Doctrines of the Lutherans in Regard to the Church"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "51",
+  "level": 3,
+  "label": "§ 51. Doctrine of the Calvinists on the Church",
+  "short": "§ 51",
+  "paras": [
+   "§ li. — Doctrine of the Calvinists on the Church."
+  ],
+  "show": [
+   "§ li. Doctrine of the Calvinists on the Church"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "paras": [
+   "CHAPTER VI.",
+   "THE CHURCH IN THE NEXT WORLD, AND ITS CONNEXION WITH THE CHURCH MILITANT."
+  ],
+  "show": [
+   "Chapter VI",
+   "The Church in the Next World, and its Connexion with the Church Militant"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "52",
+  "level": 3,
+  "label": "§ 52. Doctrine of Catholics on This Matter",
+  "short": "§ 52",
+  "paras": [
+   "§ lii. — Doctrine of Catholics on this matter."
+  ],
+  "show": [
+   "§ lii. Doctrine of Catholics on This Matter"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "53",
+  "level": 3,
+  "label": "§ 53. Doctrine of Protestants on This Subject",
+  "short": "§ 53",
+  "paras": [
+   "§ liii. — Doctrine of Protestants on this subject."
+  ],
+  "show": [
+   "§ liii. Doctrine of Protestants on This Subject"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "PART II.",
+   "THE SMALLER PROTESTANT SECTS."
+  ],
+  "show": [
+   "Part II",
+   "The Smaller Protestant Sects"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "54",
+  "level": 2,
+  "label": "§ 54. Introduction",
+  "short": "§ 54",
+  "paras": [
+   "§ liv. — Introduction."
+  ],
+  "show": [
+   "§ liv. Introduction"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "paras": [
+   "CHAPTER I.",
+   "THE ANABAPTISTS, OR MENNONITES."
+  ],
+  "show": [
+   "Chapter I",
+   "The Anabaptists, or Mennonites"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "55",
+  "level": 3,
+  "label": "§ 55. Fundamental Principle of the Anabaptists",
+  "short": "§ 55",
+  "paras": [
+   "FIRST PERIOD OF THE ANABAPTISTS.",
+   "§ lv. — Fundamental principle of the Anabaptists."
+  ],
+  "show": [
+   "First Period of the Anabaptists",
+   "§ lv. Fundamental Principle of the Anabaptists"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "56",
+  "level": 3,
+  "label": "§ 56. Initiation into the Sect. Signs and Confirmation of Covenant",
+  "short": "§ 56",
+  "paras": [
+   "§ lvi. — Initiation into the Sect. Signs and confirmation of covenant."
+  ],
+  "show": [
+   "§ lvi. Initiation into the Sect. Signs and Confirmation of Covenant"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "57",
+  "level": 3,
+  "label": "§ 57. These Sectaries Assail the Protestant Doctrine of Justification",
+  "short": "§ 57",
+  "paras": [
+   "§ lvii. — These sectaries assail the Protestant doctrine of Justification."
+  ],
+  "show": [
+   "§ lvii. These Sectaries Assail the Protestant Doctrine of Justification"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "58",
+  "level": 3,
+  "label": "§ 58. Continuation. Concurrence of the Most Various Errors in the Sect",
+  "short": "§ 58",
+  "paras": [
+   "§ lviii. — Continuation. Concurrence of the most various errors in the sect."
+  ],
+  "show": [
+   "§ lviii. Continuation. Concurrence of the Most Various Errors in the Sect"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "59",
+  "level": 3,
+  "label": "§ 59. Continuation. Relation of Scripture to the Inward Spirit. The Church",
+  "short": "§ 59",
+  "paras": [
+   "§ lix. — Continuation. Relation of Scripture to the inward spirit. The Church."
+  ],
+  "show": [
+   "§ lix. Continuation. Relation of Scripture to the Inward Spirit. The Church"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "60",
+  "level": 3,
+  "label": "§ 60. Hatred Against All Outward Institutions for Promoting Edification. — Ecclesiastical Discipline. — Manners and Customs",
+  "short": "§ 60",
+  "paras": [
+   "§ lx. — Hatred against all outward institutions for promoting edification. — Ecclesiastical discipline. — Manners and customs."
+  ],
+  "show": [
+   "§ lx. Hatred Against All Outward Institutions for Promoting Edification. — Ecclesiastical Discipline. — Manners and Customs"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "61",
+  "level": 3,
+  "label": "§ 61. The Anabaptists in the Form of Mennonites; — Their Second Period",
+  "short": "§ 61",
+  "paras": [
+   "§ lxi. — The Anabaptists in the form of Mennonites; — their second period."
+  ],
+  "show": [
+   "§ lxi. The Anabaptists in the Form of Mennonites; — Their Second Period"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "62",
+  "level": 3,
+  "label": "§ 62. Peculiar Doctrines of the Mennonites. Their Church-discipline",
+  "short": "§ 62",
+  "paras": [
+   "§ lxii. — Peculiar doctrines of the Mennonites. Their Church-discipline."
+  ],
+  "show": [
+   "§ lxii. Peculiar Doctrines of the Mennonites. Their Church-discipline"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "63",
+  "level": 3,
+  "label": "§ 63. Conclusion. Special Controversies",
+  "short": "§ 63",
+  "paras": [
+   "§ lxiii. — Conclusion. Special controversies."
+  ],
+  "show": [
+   "§ lxiii. Conclusion. Special Controversies"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "paras": [
+   "CHAPTER II.",
+   "THE QUAKERS."
+  ],
+  "show": [
+   "Chapter II",
+   "The Quakers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "64",
+  "level": 3,
+  "label": "§ 64. Some Historical Preliminary Remarks",
+  "short": "§ 64",
+  "paras": [
+   "§ lxiv. — Some historical preliminary remarks."
+  ],
+  "show": [
+   "§ lxiv. Some Historical Preliminary Remarks"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "65",
+  "level": 3,
+  "label": "§ 65. Religious System of the Quakers. The Inward Light",
+  "short": "§ 65",
+  "paras": [
+   "§ lxv. — Religious system of the Quakers. The Inward Light."
+  ],
+  "show": [
+   "§ lxv. Religious System of the Quakers. The Inward Light"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "66",
+  "level": 3,
+  "label": "§ 66. Continuation of the Same Subject. Effects of the Inward Light",
+  "short": "§ 66",
+  "paras": [
+   "§ lxvi. — Continuation of the same subject. Effects of the Inward Light."
+  ],
+  "show": [
+   "§ lxvi. Continuation of the Same Subject. Effects of the Inward Light"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "67",
+  "level": 3,
+  "label": "§ 67. Continuation of the Same Subject. — Of Justification and Sanctification. — Perfect Fulfilment of the Law",
+  "short": "§ 67",
+  "paras": [
+   "§ lxvii. — Continuation of the same subject. — Of Justification and Sanctification. — Perfect fulfilment of the Law."
+  ],
+  "show": [
+   "§ lxvii. Continuation of the Same Subject. — Of Justification and Sanctification. — Perfect Fulfilment of the Law"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "68",
+  "level": 3,
+  "label": "§ 68. Continuation of the Same Subject. — Doctrine on the Sacraments",
+  "short": "§ 68",
+  "paras": [
+   "§ lxviii. — Continuation of the same subject. — Doctrine on the Sacraments."
+  ],
+  "show": [
+   "§ lxviii. Continuation of the Same Subject. — Doctrine on the Sacraments"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "69",
+  "level": 3,
+  "label": "§ 69. Continuation of the Same Subject. — Rejection of a Distinct Order of Ministry. — Preaching. — Public Worship",
+  "short": "§ 69",
+  "paras": [
+   "§ lxix. — Continuation of the same subject. — Rejection of a distinct order of ministry. — Preaching. — Public worship."
+  ],
+  "show": [
+   "§ lxix. Continuation of the Same Subject. — Rejection of a Distinct Order of Ministry. — Preaching. — Public Worship"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "70",
+  "level": 3,
+  "label": "§ 70. Peculiar Manners and Customs of the Quakers",
+  "short": "§ 70",
+  "paras": [
+   "§ lxx. — Peculiar manners and customs of the Quakers."
+  ],
+  "show": [
+   "§ lxx. Peculiar Manners and Customs of the Quakers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "71",
+  "level": 3,
+  "label": "§ 71. Remarks on the Doctrinal Peculiarities of the Quakers",
+  "short": "§ 71",
+  "paras": [
+   "§ lxxi. — Remarks on the doctrinal peculiarities of the Quakers."
+  ],
+  "show": [
+   "§ lxxi. Remarks on the Doctrinal Peculiarities of the Quakers"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "paras": [
+   "CHAPTER III.",
+   "THE HERRNHUTTERS, OR THE COMMUNITY OF BROTHERS, AND THE METHODISTS."
+  ],
+  "show": [
+   "Chapter III",
+   "The Herrnhutters, or the Community of Brothers, and the Methodists"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "72",
+  "level": 3,
+  "label": "§ 72. Historical Remarks. — The Moravian Brethren",
+  "short": "§ 72",
+  "paras": [
+   "§ lxxii. — Historical remarks. — The Moravian brethren."
+  ],
+  "show": [
+   "§ lxxii. Historical Remarks. — The Moravian Brethren"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "73",
+  "level": 3,
+  "label": "§ 73. Continuation of the Same Subject. Spener and the Pietists",
+  "short": "§ 73",
+  "paras": [
+   "§ lxxiii. — Continuation of the same subject. Spener and the Pietists."
+  ],
+  "show": [
+   "§ lxxiii. Continuation of the Same Subject. Spener and the Pietists"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "74",
+  "level": 3,
+  "label": "§ 74. Combination of the Doctrinal Peculiarities of the Moravians and the Pietists",
+  "short": "§ 74",
+  "paras": [
+   "§ lxxiv. — Combination of the doctrinal peculiarities of the Moravians and the Pietists."
+  ],
+  "show": [
+   "§ lxxiv. Combination of the Doctrinal Peculiarities of the Moravians and the Pietists"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "75",
+  "level": 3,
+  "label": "§ 75. The Methodists. Religious State of England at the Beginning of the Eighteenth Century. Profound Degradation of Public Morals. The Methodists Wish to Bring About a Reform. Comparison Between the Reforming Efforts of Catholics and Protestants, at Similar Epochs",
+  "short": "§ 75",
+  "paras": [
+   "§ lxxv. — The Methodists. Religious state of England at the beginning of the eighteenth century. Profound degradation of public morals. The Methodists wish to bring about a reform. Comparison between the reforming efforts of Catholics and Protestants, at similar epochs."
+  ],
+  "show": [
+   "§ lxxv. The Methodists. Religious State of England at the Beginning of the Eighteenth Century. Profound Degradation of Public Morals. The Methodists Wish to Bring About a Reform. Comparison Between the Reforming Efforts of Catholics and Protestants, at Similar Epochs"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "76",
+  "level": 3,
+  "label": "§ 76. Peculiar Doctrines of the Methodists. Marks of Distinction Between Them and the Herrnhutters. Division of the Sect into Wesleyans and Whitfieldites",
+  "short": "§ 76",
+  "paras": [
+   "§ lxxvi. — Peculiar doctrines of the Methodists. Marks of distinction between them and the Herrnhutters. Division of the sect into Wesleyans and Whitfieldites."
+  ],
+  "show": [
+   "§ lxxvi. Peculiar Doctrines of the Methodists. Marks of Distinction Between Them and the Herrnhutters. Division of the Sect into Wesleyans and Whitfieldites"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "paras": [
+   "CHAPTER IV.",
+   "THE DOCTRINE OF SWEDENBORG.*"
+  ],
+  "show": [
+   "Chapter IV",
+   "The Doctrine of Swedenborg"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "77",
+  "level": 3,
+  "label": "§ 77. Some Preliminary Historical Remarks",
+  "short": "§ 77",
+  "paras": [
+   "§ lxxvii. — Some preliminary historical Remarks."
+  ],
+  "show": [
+   "§ lxxvii. Some Preliminary Historical Remarks"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "78",
+  "level": 3,
+  "label": "§ 78. Practical Tendency of Swedenborg. — His Judgment on the Reformers, and his Account of their Destiny in the Next Life",
+  "short": "§ 78",
+  "paras": [
+   "§ lxxviii. — Practical tendency of Swedenborg. — His judgment on the Reformers, and his account of their destiny in the next life."
+  ],
+  "show": [
+   "§ lxxviii. Practical Tendency of Swedenborg. — His Judgment on the Reformers, and his Account of their Destiny in the Next Life"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "79",
+  "level": 3,
+  "label": "§ 79. Swedenborg's Doctrine on the Trinity. — His Motive for Assailing That of the Church",
+  "short": "§ 79",
+  "paras": [
+   "§ lxxix. — Swedenborg's doctrine on the Trinity. — His motive for assailing that of the Church."
+  ],
+  "show": [
+   "§ lxxix. Swedenborg's Doctrine on the Trinity. — His Motive for Assailing That of the Church"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "80",
+  "level": 3,
+  "label": "§ 80. Swedenborg Denies the Fall of Man in Adam. — Contradictions in his Theory on This Matter",
+  "short": "§ 80",
+  "paras": [
+   "§ lxxx. — Swedenborg denies the fall of man in Adam. — Contradictions in his theory on this matter."
+  ],
+  "show": [
+   "§ lxxx. Swedenborg Denies the Fall of Man in Adam. — Contradictions in his Theory on This Matter"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "81",
+  "level": 3,
+  "label": "§ 81. Incarnation of the Divinity. — Objects of the Incarnation. — Relation Between Grace and Free-will",
+  "short": "§ 81",
+  "paras": [
+   "§ lxxxi. — Incarnation of the Divinity. — Objects of the Incarnation. — Relation between grace and free-will."
+  ],
+  "show": [
+   "§ lxxxi. Incarnation of the Divinity. — Objects of the Incarnation. — Relation Between Grace and Free-will"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "82",
+  "level": 3,
+  "label": "§ 82. Swedenborg's Doctrine Relative to the Sacraments",
+  "short": "§ 82",
+  "paras": [
+   "§ lxxxii. — Swedenborg's Doctrine relative to the Sacraments."
+  ],
+  "show": [
+   "§ lxxxii. Swedenborg's Doctrine Relative to the Sacraments"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "83",
+  "level": 3,
+  "label": "§ 83. Swedenborg's Revelations from the Other World",
+  "short": "§ 83",
+  "paras": [
+   "§ lxxxiii. — Swedenborg's revelations from the other world."
+  ],
+  "show": [
+   "§ lxxxiii. Swedenborg's Revelations from the Other World"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "84",
+  "level": 3,
+  "label": "§ 84. Biblical Canon of Swedenborg. Allegorico-mystical Exegesis",
+  "short": "§ 84",
+  "paras": [
+   "§ lxxxiv. — Biblical Canon of Swedenborg. Allegorico-mystical Exegesis."
+  ],
+  "show": [
+   "§ lxxxiv. Biblical Canon of Swedenborg. Allegorico-mystical Exegesis"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "85",
+  "level": 3,
+  "label": "§ 85. Swedenborg's Place in History",
+  "short": "§ 85",
+  "paras": [
+   "§ lxxxv. — Swedenborg's place in History."
+  ],
+  "show": [
+   "§ lxxxv. Swedenborg's Place in History"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "86",
+  "level": 3,
+  "label": "§ 86. Concluding Remarks",
+  "short": "§ 86",
+  "paras": [
+   "§ lxxxvi. — Concluding Remarks."
+  ],
+  "show": [
+   "§ lxxxvi. Concluding Remarks"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "paras": [
+   "CHAPTER V.",
+   "THE SOCINIANS."
+  ],
+  "show": [
+   "Chapter V",
+   "The Socinians"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "87",
+  "level": 3,
+  "label": "§ 87. Relation of the Socinians to the Reformers. — Historical Remarks",
+  "short": "§ 87",
+  "paras": [
+   "§ lxxxvii. — Relation of the Socinians to the Reformers. — Historical Remarks."
+  ],
+  "show": [
+   "§ lxxxvii. Relation of the Socinians to the Reformers. — Historical Remarks"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "88",
+  "level": 3,
+  "label": "§ 88. Principles of the Socinians, as to the Relation Between Reason and Revelation, and the Functions of the Former in the Interpretation of Holy Writ",
+  "short": "§ 88",
+  "paras": [
+   "§ lxxxviii. — Principles of the Socinians, as to the relation between Reason and Revelation, and the functions of the former in the interpretation of Holy Writ."
+  ],
+  "show": [
+   "§ lxxxviii. Principles of the Socinians, as to the Relation Between Reason and Revelation, and the Functions of the Former in the Interpretation of Holy Writ"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "89",
+  "level": 3,
+  "label": "§ 89. Doctrine of the Socinians Respecting God, and the Person of Christ",
+  "short": "§ 89",
+  "paras": [
+   "§ lxxxix. — Doctrine of the Socinians respecting God, and the person of Christ."
+  ],
+  "show": [
+   "§ lxxxix. Doctrine of the Socinians Respecting God, and the Person of Christ"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "90",
+  "level": 3,
+  "label": "§ 90. On the Fall and the Regeneration of Man",
+  "short": "§ 90",
+  "paras": [
+   "§ xc. — On the Fall and the Regeneration of Man."
+  ],
+  "show": [
+   "§ xc. On the Fall and the Regeneration of Man"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "91",
+  "level": 3,
+  "label": "§ 91. On the Sacraments",
+  "short": "§ 91",
+  "paras": [
+   "§ xci. — On the Sacraments."
+  ],
+  "show": [
+   "§ xci. On the Sacraments"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "paras": [
+   "CHAPTER VI.",
+   "THE ARMINIANS, OR REMONSTRANTS."
+  ],
+  "show": [
+   "Chapter VI",
+   "The Arminians, or Remonstrants"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "92",
+  "level": 3,
+  "label": "§ 92. Some Historical Preliminary Remarks",
+  "short": "§ 92",
+  "paras": [
+   "§ xcii. — Some historical preliminary remarks."
+  ],
+  "show": [
+   "§ xcii. Some Historical Preliminary Remarks"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "93",
+  "level": 3,
+  "label": "§ 93. Doctrine of the Arminians",
+  "short": "§ 93",
+  "paras": [
+   "§ xciii. — Doctrine of the Arminians."
+  ],
+  "show": [
+   "§ xciii. Doctrine of the Arminians"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "94",
+  "level": 3,
+  "label": "§ 94. Doctrine of the Arminians on the Sacraments",
+  "short": "§ 94",
+  "paras": [
+   "§ xciv. — Doctrine of the Arminians on the Sacraments."
+  ],
+  "show": [
+   "§ xciv. Doctrine of the Arminians on the Sacraments"
+  ]
+ }
+]

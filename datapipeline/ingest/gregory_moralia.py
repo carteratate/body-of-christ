@@ -1,6 +1,6 @@
 """Gregory the Great, *Morals on the Book of Job* (Moralia in Job), in the Library of the
 Fathers' translation (Oxford: John Henry Parker, 1844–1850; vols. 18, 21, 23 and 31 of the
-series): one document, which grows a volume at a time (corpus-cleanup 5.6a, the expansion
+series): one document, built a volume at a time and now whole (corpus-cleanup 5.6a, the expansion
 sweep's section 5). Read from Lectionary Central's transcription of the same printing,
 checked against the scan of each volume (`ocr/lectionary.py`, `ocr/typed.py`), through the
 frozen texts `ocr/texts/lf-gregory-moralia-N.json`.
@@ -12,8 +12,10 @@ numbered section. The printed titles ("THE EPISTLE, Wherein he explains...", "BO
 are carried by the labels and left out of the text, and so is the summary printed under
 each book's title ("The first verses of the first chapter of the Book of Job are explained
 first historically..."), the editors' argument of the book (rule G; provisional, 14 Dec
-2026). Book IV's own "THE PREFACE." heading is left out too; its text stays at the head of
-the book. Paragraphs pack into passages up to `MAX_CHARS`, as Cyril's do.
+2026). The headings of Book IV's and Book XXVIII's own prefaces are left out too; their text
+stays at the head of the book. Volume II (1845) holds Books XI–XXII, and the first part of
+volume III (1847) Books XXIII–XXIX, and
+the second (1850) Books XXX–XXXV, the end of the work. Paragraphs pack into passages up to `MAX_CHARS`, as Cyril's do.
 """
 from __future__ import annotations
 
@@ -33,8 +35,11 @@ from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
 from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
 
-# The volumes built so far, each an OCR work and its scan; a later volume's PR adds its own.
-VOLUMES = (("lf-gregory-moralia-1", "moralsonbookofj01greg"),)
+# The printed volumes, each an OCR work and its scan; volume III is bound in two parts.
+VOLUMES = (("lf-gregory-moralia-1", "moralsonbookofj01greg"),
+           ("lf-gregory-moralia-2", "moralsonbookofj02greg"),
+           ("lf-gregory-moralia-3", "p1moralsonbookof03greguoft"),
+           ("lf-gregory-moralia-4", "p2moralsonbookof03greguoft"))
 WORK, SCAN = VOLUMES[0]
 SOURCE = "church-fathers"
 SLUG = "morals-on-the-book-of-job"
@@ -42,16 +47,21 @@ TITLE = "Morals on the Book of Job"
 AUTHOR = "Gregory the Great"
 YEAR = None    # as for his other works: a Doctor, whom rule A passes whatever the date
 # The books each volume holds; the build refuses a text that differs.
-BOOKS = {"lf-gregory-moralia-1": tuple(range(1, 11))}
+BOOKS = {"lf-gregory-moralia-1": tuple(range(1, 11)),
+         "lf-gregory-moralia-2": tuple(range(11, 23)),
+         "lf-gregory-moralia-3": tuple(range(23, 30)),
+         "lf-gregory-moralia-4": tuple(range(30, 36))}
 _ROMAN = re.compile(r"^BOOK ([IVXL]+)\.$")
 _EPISTLE = re.compile(r"^THE EPISTLE,")
 _PREFACE = re.compile(r"^THE PREFACE,")
-_INNER_PREFACE = "THE PREFACE."
+_INNER_PREFACES = ("THE PREFACE.", "PREFACE.")
 _SECTION = re.compile(r"^\d+\.")
 _FIRST_SECTION = re.compile(r"^1\.")
-# Books whose first section the print leaves unnumbered (VI: "SAVING the historical verity",
-# p. 312, with only the margin's "i.").
-_UNNUMBERED = {"book-6"}
+# Books whose opening paragraph the print leaves unnumbered: VI ("SAVING the historical
+# verity", vol. I p. 312, with only the margin's "i."), XVII (vol. II p. 278, the margin's
+# "i.") and XVIII (p. 317), each followed by "2.", and XII (p. 45) and XV (p. 172), each
+# followed by "1."; and XXXV (vol. III p. 662), followed by "2.".
+_UNNUMBERED = {"book-6", "book-12", "book-15", "book-17", "book-18", "book-35"}
 
 
 def source_key() -> str:
@@ -64,8 +74,14 @@ def sections(data: dict, work: str = WORK) -> list[tuple[str, str, list[str], li
     out: list[tuple[str, str, list[str], list[str]]] = []
     skip_summary = False
     prefaced: set[str] = set()      # books that open with a preface of their own (IV)
+    # Checked passages whose first paragraph runs on from the passage before.
+    runs_on = {p["id"] for p in data["passages"] if p.get("continues")}
     for para in read_paragraphs(data):
         text = para.text
+        if para.source in runs_on:
+            runs_on.remove(para.source)
+            out[-1][2][-1] += " " + text
+            continue
         if _EPISTLE.match(text):
             out.append(("epistle", "The Epistle to Leander", [], []))
             continue
@@ -86,7 +102,7 @@ def sections(data: dict, work: str = WORK) -> list[tuple[str, str, list[str], li
             skip_summary = False
             if not _SECTION.match(text):
                 continue                          # the editors' argument of the book
-        if text == _INNER_PREFACE:
+        if text in _INNER_PREFACES:
             prefaced.add(out[-1][0])
             continue
         out[-1][2].append(text)

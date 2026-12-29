@@ -3230,6 +3230,41 @@
  },
  {
   "collection": "medieval",
+  "file": "../theologians/therese-poems.xml",
+  "div": "i",
+  "title": "Title Page",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/therese-poems.xml",
+  "div": "ii",
+  "title": "Dedication (Emery's)",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/therese-poems.xml",
+  "div": "iii",
+  "title": "Contents",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/therese-poems.xml",
+  "div": "iv",
+  "title": "Index According to Dates",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
+  "file": "../theologians/therese-poems.xml",
+  "div": "v",
+  "title": "Introduction (Emery's)",
+  "item": "5.6b"
+ },
+ {
+  "collection": "medieval",
   "file": "../theologians/ignatius-exercises.xml",
   "div": "ii",
   "title": "Approbation of the Latin Texts",
