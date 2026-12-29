@@ -737,4 +737,6 @@ def test_fisher_penitential_psalms():
     assert "ex corde ingemuerit, omnium iniquitatum ejus non recordabor" in text
     assert text.endswith("grant unto us all. Amen.")   # the printer's colophon is left out
     assert "Wynkyn" not in text and "VOL." not in text
+    # Marks and spaces on the wrong side of each other.
+    assert not re.search(r":[’”]| \)|\w—\s|\w,\w", text)
     assert not re.search(r"[*†‡|^\"'\d]", text)

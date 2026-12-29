@@ -702,6 +702,12 @@
   "why": "p. 34: misread Latin quotation. Checked against the page image."
  },
  {
+  "passage": "0035",
+  "find": "commandment— alas",
+  "replace": "commandment—alas",
+  "why": "p. 34: a space the print does not have."
+ },
+ {
   "passage": "0036",
   "find": "ad pcenitenliam te invitatl",
   "replace": "ad pœnitentiam te invitat?",
@@ -2791,6 +2797,12 @@
   "find": "entreat l hardly",
   "replace": "entreat1 hardly",
   "why": "p. 116: note call 1 misread as l. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "David,which",
+  "replace": "David, which",
+  "why": "p. 117: the print sets the two words without a space."
  },
  {
   "passage": "0126",

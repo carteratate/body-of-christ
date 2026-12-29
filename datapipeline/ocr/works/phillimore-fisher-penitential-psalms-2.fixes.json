@@ -2069,6 +2069,12 @@
   "why": "p. 53: OCR 'opertoriuin' for 'opertorium'. Checked against the page image."
  },
  {
+  "passage": "0056",
+  "find": "cœlos novam terrain expectamus",
+  "replace": "cœlos novam terram expectamus",
+  "why": "p. 53: a misread \"m\"."
+ },
+ {
   "passage": "0057",
   "find": "conTained",
   "replace": "contained",
@@ -3551,6 +3557,12 @@
   "why": "A straight single mark set curly, as elsewhere in the text."
  },
  {
+  "passage": "0087",
+  "find": "said unto him:’ Hast thou",
+  "replace": "said unto him: ‘Hast thou",
+  "why": "p. 84: the opening mark, read on the wrong side of its space."
+ },
+ {
   "passage": "0088",
   "find": "express I Be",
   "replace": "express! Be",
@@ -3573,6 +3585,12 @@
   "find": "od,' wh",
   "replace": "od,’ wh",
   "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0088",
+  "find": "so great pleasure? O great",
+  "replace": "so great pleasure?’ O great",
+  "why": "p. 84: the print leaves this quotation open; it is closed where it ends."
  },
  {
   "passage": "0089",
@@ -3747,6 +3765,12 @@
   "find": "them., —",
   "replace": "them, —",
   "why": "p. 90: OCR «them., —» for «them, —». Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "(loved be God! )",
+  "replace": "(loved be God!)",
+  "why": "p. 90: a space the print does not have."
  },
  {
   "passage": "0096",

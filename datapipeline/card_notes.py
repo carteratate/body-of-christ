@@ -283,6 +283,11 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         overview("They are private revelations: the Church permits them to be read but does not "
                  "require anyone to believe them. Where no speaker is named, it is usually the "
                  "Blessed Virgin.", "authority")),
+    # 5.6c's Spiritual Combat and Fisher's Penitential Psalms (`SCUPOLI_NOTE`, `FISHER_NOTE`).
+    **_fact_as_is("overview", "incomplete",
+        "This printing's preface, and the short pieces on death and penitence at its end, by an "
+        "unknown hand, are not included here.",
+        "The edition's preface, glossary and notes on older words are not included here."),
     # 5.6c's Peace of the Soul (`ingest.scanned_books.BONILLA_NOTE`).
     **_fact_as_is("overview", "authorship",
         "Long printed with The Spiritual Combat and taken for Scupoli's; now generally held to be "
@@ -786,6 +791,7 @@ _TRANSLATIONS_AS_IS = frozenset({
     "Anonymous translation (Burns Oates & Washbourne, about 1910)",
     "Anonymous translation (Christian Press Association, 1907)",
     "Anonymous translation (D. & J. Sadlier, 1862)",
+    "Anonymous translation (Dornin, 1817)",
     "Anonymous translation (Burns, Lambert, and Oates, 1865)",
     "Anonymous translation (Burns & Lambert, 1855)",
     "Anonymous translation (Burns and Lambert, 1863)",
@@ -820,6 +826,7 @@ _BODIES = ("Fathers of ", "Benedictines of ")
 # Documents written in English, whose card names no translator (5.6b): Newman's works,
 # Chesterton's.
 WRITTEN_IN_ENGLISH = frozenset({
+    "1fcafd03-1b27-5956-9f55-8e07c6e85930",   # Fisher, Seven Penitential Psalms
     "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec",   # Apologia pro Vita Sua
     "a510ccd1-2127-5472-830a-ed0d9263207f",   # An Essay on the Development of Christian Doctrine
     "95f2b6c0-0997-5555-8ba3-86dde970c3bc",   # The Idea of a University
