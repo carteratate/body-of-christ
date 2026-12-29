@@ -85,34 +85,61 @@ const part = (n: number) => n - Math.floor(n);
 /** The same scattered value, 0 to 1, for the same speck every time. */
 const scatter = (n: number, seed: number) => part(Math.sin(n * 127.1 + seed * 311.7) * 43758.5);
 
+/** How far up a beam its specks may be: into the soft front, but behind the very edge. */
+const reach = (height: number) => (lit(height) + height) / 2;
+
+/** What a beam's specks follow. `begin`: how long after the beam set off its step had finished
+ *  and its light was out of the bubble it leaves; `landed`: when the light lands. Both are
+ *  Infinity until known. `front`, `speed`: how far the light had come at `begin`, and how fast.
+ *  `rim`: how much of the way that bubble covers, so specks start at its edge, in sight. */
+export interface Flow { readonly begin: number; readonly landed: number; readonly front: number; readonly speed: number; readonly rim: number }
+
+export function flowOf(climb: (age: number) => number, known: number, landed: number, rim: number): Flow {
+  if (!Number.isFinite(landed)) return { begin: Infinity, landed, front: 0, speed: 0, rim };
+  let begin = Math.max(0, known);
+  if (reach(climb(begin)) < rim) {
+    let late = landed;
+    for (let i = 0; i < 12; i++) { const mid = (begin + late) / 2; if (reach(climb(mid)) < rim) begin = mid; else late = mid; }
+  }
+  const front = reach(climb(begin));
+  return { begin, landed, front, speed: Math.max(0, front - reach(climb(begin - 0.02))) / 0.02, rim };
+}
+
 /** One of a beam's specks: how far up it is, where across the beam (-1 to 1), how visible.
- *  Each beam sends one burst, once its step has found its passages, so a beam still waiting
- *  has none. A speck starts slowly and only ever gains speed, arriving just behind the light.
- *  `age`: seconds since the beam set off. `known`, `landed`: the ages at which its step had
- *  finished (before 0 if it already had) and its light lands. */
-export function speck(n: number, of: number, seed: number, height: number, age: number, known: number, landed: number) {
-  if (!Number.isFinite(landed)) return null;
-  const begin = Math.max(0, known);
+ *  Each beam has one set. While its step runs they lift off one after another and drift up
+ *  behind the light; once it has finished, the same ones gather speed and rush in after it. */
+export function speck(n: number, of: number, seed: number, height: number, age: number, { begin, landed, front, speed, rim }: Flow) {
   const place = (n + scatter(n, seed)) / of;
-  const setOff = begin + (0.12 + 0.16 * place) * (landed - begin);
-  const arrive = landed + LATE * place;
-  const q = (age - setOff) / (arrive - setOff);
-  if (q <= 0 || q >= 1) return null;
-  const up = q ** 1.5;
-  const shown = Math.min(1, up / 0.09, (lit(height) - up) / 0.08);
-  return shown <= 0 ? null : { up, across: part(n * 0.618 + seed * 0.271 + 0.25 * scatter(n + 50, seed)) * 2 - 1, shown };
+  const across = part(n * 0.618 + seed * 0.271 + 0.25 * scatter(n + 50, seed)) * 2 - 1;
+  // From here on, 0 is where this speck comes into sight and 1 is the bubble it is going to.
+  const edge = rim * Math.sqrt(1 - (across * 0.9) ** 2);
+  const seen = (h: number) => (h - edge) / (1 - edge);
+  const drift = (h: number) => 0.75 * Math.max(0, seen(h) - (0.03 + 0.38 * place) * (1 - rim));
+  let up: number;
+  if (age <= begin) up = drift(reach(height));
+  else {
+    const from = drift(front);
+    const setOff = from > 0 ? begin : begin + (0.04 + 0.16 * place) * (landed - begin);
+    const length = landed + LATE * place - setOff;
+    const q = (age - setOff) / length;
+    if (q <= 0 || q >= 1) return null;
+    const steady = from > 0 ? Math.min(1 - from, (0.75 * speed * length) / (1 - edge)) : 0;
+    up = from + steady * q + (1 - from - steady) * q ** 1.6;
+  }
+  const shown = Math.min(1, up / 0.16, (seen(reach(height)) - up) / 0.12);
+  return shown <= 0 ? null : { up: edge + (1 - edge) * up, across, shown };
 }
 
 /** Specks rising in straight lines inside a beam, each to its own place in the bubble. */
 export function specks(
   ctx: Ctx, mouth: Mouth, goal: Goal, height: number, colour: Rgb, alpha: number, light: boolean,
-  flow: { count: number; seed: number; age: number; known: number; landed: number },
+  flow: Flow & { count: number; seed: number; age: number },
 ) {
   if (height <= 0.02 || flow.age <= 0) return;
   const middle = (mouth.x0 + mouth.x1) / 2, half = (mouth.x1 - mouth.x0) / 2;
   const tone = light ? mix(colour, [0, 0, 0], 0.25) : mix(colour, [255, 255, 255], 0.42);
   for (let n = 0; n < flow.count; n++) {
-    const s = speck(n, flow.count, flow.seed, height, flow.age, flow.known, flow.landed);
+    const s = speck(n, flow.count, flow.seed, height, flow.age, flow);
     if (!s) continue;
     const x = lerp(middle + s.across * half * 0.92, goal.x + s.across * goal.tip * 0.6, s.up);
     const size = n % 3 ? 1.8 : 2.6;

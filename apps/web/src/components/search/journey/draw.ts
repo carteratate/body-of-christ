@@ -1,7 +1,7 @@
 import { FALLBACK_HEX, getCollectionMeta, hexToRgb } from "@/lib/collections";
 import { countsInPlace, estimateFor } from "./estimate";
 import { sum, type Arrived, type LaneKind } from "./events";
-import { LATE, funnel, lerp, mix, rgba, specks, styleOf, type FunnelLook, type FunnelStyle, type Rgb } from "./funnels";
+import { LATE, flowOf, funnel, lerp, mix, rgba, specks, styleOf, type FunnelLook, type FunnelStyle, type Rgb } from "./funnels";
 import { layoutFor, radius, threadAt, type Layout, type LayoutOptions, type Size } from "./layout";
 import { progress, settled, smooth, type Plan, type StageName } from "./schedule";
 
@@ -131,7 +131,8 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
     if (!rising || !stage) return;
     specks(ctx, mouth, goal, at(name), colour, alpha, ink.light, {
       count: Math.max(6, Math.min(22, Math.round(count * 0.8))), seed, age: time - stage.start,
-      known: (stage.arrived ?? Infinity) - stage.start, landed: (stage.end ?? Infinity) - stage.start,
+      ...flowOf((age) => progress(plan, name, stage.start + age), (stage.arrived ?? Infinity) - stage.start, (stage.end ?? Infinity) - stage.start,
+        mouth.y > layout.barY ? 0 : Math.min(0.8, (mouth.x1 - mouth.x0) / 1.8 / Math.abs(mouth.y - goal.y))),
     });
   };
   const climb = { question: at("quick"), keyword: at("keyword"), imagined: rise };

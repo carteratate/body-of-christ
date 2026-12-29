@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { arrivedBy, sum, tally, type JourneyEvent } from "./events";
 import { countsInPlace } from "./estimate";
 import { layoutFor, threadAt, radius } from "./layout";
-import { LATE, speck } from "./funnels";
+import { LATE, flowOf, speck } from "./funnels";
 import { ENDING, edge, pictureTime, planFor, progress, revealAt, type StageName } from "./schedule";
 import saved from "./preview/searches.json";
 
@@ -93,24 +93,25 @@ describe("the layout", () => {
 });
 
 describe("window light", () => {
-  it("sends one burst behind the light, never slowing, and has none left soon after it lands", () => {
+  it("has one set behind the light, which only gains speed once its step is done and is in soon after", () => {
     const wrong = new Set<string>();
     for (const { key, events } of SEARCHES) {
       const plan = planFor(all(events));
-      for (const [name, stage] of Object.entries(plan.stages)) for (let n = 0; n < 12; n++) {
+      for (const [name, stage] of Object.entries(plan.stages)) for (const rim of [0, 0.45]) for (let n = 0; n < 12; n++) {
         const known = stage.arrived! - stage.start, landed = stage.end! - stage.start;
+        const climb = (age: number) => progress(plan, name as StageName, stage.start + age);
+        const flow = flowOf(climb, known, landed, rim);
         let before: ReturnType<typeof speck> = null;
         let speed = 0;
         let bursts = 0;
         for (let age = 0; age < landed + 3; age += 1 / 60) {
-          const height = progress(plan, name as StageName, stage.start + age);
-          const s = speck(n, 12, 3, height, age, known, landed);
+          const height = climb(age);
+          const s = speck(n, 12, 3, height, age, flow);
           if (s) {
             if (s.up >= height) wrong.add(`${key} ${name}: ahead of the light`);
             if (age >= landed + LATE) wrong.add(`${key} ${name}: late`);
-            if (age < known) wrong.add(`${key} ${name}: sets off before its step is done`);
             const now = before ? s.up - before.up : 0;
-            if (now < speed - 1e-9) wrong.add(`${key} ${name}: slows down`);
+            if (now < 0 || (age > flow.begin + 2 / 60 && now < speed - 1e-9)) wrong.add(`${key} ${name}: slows down`);
             speed = now;
             if (!before) bursts++;
           }
