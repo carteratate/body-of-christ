@@ -291,11 +291,14 @@ BRIDGET_REVELATIONS = Book(
     translation="Anonymous translation (D. & J. Sadlier, 1862)",
     section_notes=(("25", BRIDGET_PRAYERS_NOTE),))
 
+SCUPOLI_NOTE = ("This printing's preface, and the short pieces on death and penitence at its end, by an "
+                "unknown hand, are not included here.")
 SCUPOLI_COMBAT = Book(
     "dornin-scupoli-spiritual-combat", "the_spiritual_combat_1817", "spiritual-combat",
     "The Spiritual Combat", "Lorenzo Scupoli", 1589, "treatise",
     "The Spiritual Combat, by Lorenzo Scupoli (Philadelphia: Bernard Dornin, 1817), Internet "
     "Archive scan, OCR checked against the page images (1.2f)",
+    notes=SCUPOLI_NOTE,
     translation="Anonymous translation (Dornin, 1817)")
 # The same volume prints it after the Combat with no author named.
 BONILLA_NOTE = ("Long printed with The Spiritual Combat and taken for Scupoli's; now generally "
@@ -309,14 +312,16 @@ BONILLA_PEACE = Book(
     notes=BONILLA_NOTE,
     translation="Anonymous translation (Dornin, 1817)", outline="dornin-bonilla-peace-of-the-soul")
 
+FISHER_NOTE = ("The edition's preface, glossary and notes on older words are not included here.")
 FISHER_PSALMS = Book(
     "phillimore-fisher-penitential-psalms-1", "commentaryonseve01fishuoft",
     "commentary-on-the-seven-penitential-psalms", "Commentary on the Seven Penitential Psalms",
-    "John Fisher", 1509, "sermon",
+    "John Fisher", 1508, "sermon",
     "Commentary on the Seven Penitential Psalms, by John Fisher, Bishop of Rochester, edited by "
     "J. S. Phillimore, in two volumes (London: Manresa Press, 1914–1915), Internet Archive scans, "
     "OCR checked against the page images (1.2f)",
-    parts=("phillimore-fisher-penitential-psalms-2",))
+    parts=("phillimore-fisher-penitential-psalms-2",), notes=FISHER_NOTE,
+    whole=r"\bSt\. [A-Z]")
 
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
                            CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH, FABER_ALL_FOR_JESUS,
