@@ -1,54 +1,61 @@
 import type { Arrived } from "./events";
+import { estimateFor } from "./estimate";
 
 /**
- * When each part of the picture moves. A part starts when its step has really finished and
- * the part before it has had time to be seen, so quick steps play into the slow waits. When
- * the results arrive, whatever is still to play is squeezed into `ENDING` seconds: that is
- * the longest a reader ever waits for the animation.
+ * When each part of the picture moves. There is one slow movement at a time. Each sets off
+ * for where it usually ends, slows as its usual time passes, and lands only once its step has
+ * really finished. When the results arrive, whatever is still to play is squeezed into
+ * `ENDING` seconds: the longest a reader ever waits for the animation.
  */
-export const ENDING = 0.9;
+export const ENDING = 0.95;
 export const FADE = 0.5;
 
-export interface Beat { readonly start: number; readonly length: number }
-export type BeatName =
-  | "grow" | "keyword" | "split" | "climb" | "swell" | "sift" | "gather" | "gild"
-  | "weigh" | "shortlist" | "pick" | "line";
+export type StageName = "open" | "rise" | "named" | "sift" | "gather" | "weigh" | "pick" | "line";
+export interface Stage {
+  readonly start: number;
+  /** When it usually lands. */
+  readonly expected: number;
+  /** When its step really finished, once it has. */
+  readonly arrived: number | null;
+  /** When it lands, known once its step has finished. */
+  readonly end: number | null;
+}
 export interface Plan {
-  readonly beats: { readonly [B in BeatName]?: Beat };
+  readonly stages: { readonly [S in StageName]?: Stage };
   /** Set once the results are in: when, and when the picture has finished, in picture time. */
   readonly done: { readonly arrived: number; readonly end: number } | null;
 }
 
 export function planFor(seen: Arrived): Plan {
-  const beats: { [B in BeatName]?: Beat } = { grow: { start: 0, length: 1.3 } };
-  let ready = 1.0; // when the part before has been seen
-  const add = (name: BeatName, arrived: number, length: number, seenAfter: number) => {
-    const start = Math.max(arrived, ready);
-    beats[name] = { start, length };
-    ready = start + seenAfter;
+  const stages: { [S in StageName]?: Stage } = {};
+  if (!seen.started) return { stages, done: null };
+  const usual = estimateFor(seen.started.collections.length).at;
+  // A search of one collection is quicker throughout, so its movements are too.
+  const pace = Math.min(1, Math.max(0.75, usual.results / 15.9));
+  const last = seen.results?.at ?? null;
+
+  const add = (name: StageName, start: number | null | undefined, expected: number, arrived: number | null, least: number, finish: number) => {
+    if (start === null || start === undefined) return null;
+    const end = arrived === null ? null
+      : arrived <= start ? start + least * pace : Math.max(start + least * pace, arrived + finish);
+    stages[name] = { start, expected: Math.max(expected, start + least * pace * 0.6), arrived, end };
+    return end;
   };
+  const before = (end: number | null, by: number) => (end === null ? null : end - by);
 
-  // Keyword search runs beside the others, so it neither waits for them nor holds them up.
-  if (seen.keyword) beats.keyword = { start: Math.max(seen.keyword.at, 1.0), length: 1.0 };
-  if (seen.imagined) add("split", seen.imagined.at, 0.6, 0.35);
-  if (seen.meaning) add("climb", seen.meaning.at, 1.3, 0.85);
-  if (seen.found) {
-    if (beats.keyword) ready = Math.max(ready, beats.keyword.start + 0.7);
-    add("swell", seen.found.at, 0.7, 0.85);
-  }
-  if (seen.scored) add("sift", seen.scored.at, 1.4, 1.3);
-  if (seen.pooled) {
-    add("gather", seen.pooled.at, 1.3, 0.85);
-    add("gild", 0, 0.9, 0.8);
-  }
-  if (seen.rated) add("weigh", seen.rated.at, 1.0, 0.8);
-  if (seen.shortlisted) add("shortlist", seen.shortlisted.at, 0.6, 0.35);
+  add("open", 0, 0, 0, 1.9, 0);
+  const begin = 1.4 * pace;
+  const risen = add("rise", begin, usual.found, seen.found?.at ?? last, 4.2, 1.6 * pace);
+  const named = add("named", begin, usual.named, seen.named?.at ?? last, 4.2, 1.0 * pace);
+  const sifted = add("sift", before(risen, 0.15), 0, seen.scored?.at ?? last, 2.5, 1.1);
+  // The gold thread joins with the rest, so both must have landed.
+  const both = sifted === null || named === null ? null : Math.max(sifted - 0.2, named - 0.1);
+  const gathered = add("gather", both, 0, seen.pooled?.at ?? last, 2.5, 1.1);
+  const weighed = add("weigh", before(gathered, 0.2), usual.rated, seen.rated?.at ?? last, 2.2, 1.2);
+  const picked = add("pick", before(weighed, 0.15), usual.results, last, 1.0, 0.5);
+  const drawn = add("line", before(picked, 0.06), 0, last, 0.4, 0);
 
-  if (!seen.results) return { beats, done: null };
-  const arrived = seen.results.at;
-  add("pick", arrived, 0.45, 0.38);
-  add("line", 0, 0.37, 0.37 + 0.15);
-  return { beats, done: { arrived, end: ready } };
+  return { stages, done: last === null || drawn === null ? null : { arrived: last, end: drawn + 0.1 } };
 }
 
 /** Real seconds to picture time: the same until the results arrive, then faster if needed. */
@@ -65,10 +72,32 @@ export const revealAt = (plan: Plan): number | null =>
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 export const smooth = (p: number) => { const t = clamp(p); return t * t * (3 - 2 * t); };
 
-/** How far a part has got, 0 to 1. `lag` (0 to 1) starts one member of a group later. */
-export function progress(plan: Plan, name: BeatName, time: number, lag = 0): number {
-  const beat = plan.beats[name];
-  if (!beat) return 0;
-  const own = lag === 0 ? beat.length : beat.length * 0.7;
-  return smooth((time - beat.start - lag * beat.length * 0.3) / own);
+/** Before its step is known to be done: about 70% of the way at the usual time, then ever
+ *  slower, never past 90%. */
+function creep({ start, expected }: Stage, time: number): number {
+  const u = Math.max(0, (time - start) / (expected - start));
+  return 0.9 * (1 - Math.exp(-((1.3 * u) ** 1.5)));
+}
+
+/** How far a movement has got, 0 to 1. */
+export function progress(plan: Plan, name: StageName, time: number): number {
+  const stage = plan.stages[name];
+  if (!stage || time <= stage.start) return 0;
+  const { start, arrived, end } = stage;
+  if (arrived !== null && arrived <= start) return smooth((time - start) / (end! - start));
+  if (arrived === null || time <= arrived) return creep(stage, time);
+  // From wherever it was, at the speed it was going, to a gentle landing.
+  const length = end! - arrived;
+  const from = creep(stage, arrived);
+  const speed = Math.min((from - creep(stage, arrived - 0.02)) / 0.02, (3 * (1 - from)) / length);
+  const q = clamp((time - arrived) / length);
+  return (2 * q ** 3 - 3 * q ** 2 + 1) * from + (q ** 3 - 2 * q ** 2 + q) * length * speed + (3 * q ** 2 - 2 * q ** 3);
+}
+
+/** How far a size has moved from the usual to the real one. */
+export function settled(plan: Plan, name: StageName, time: number): number {
+  const stage = plan.stages[name];
+  if (!stage || stage.arrived === null) return 0;
+  if (stage.arrived <= stage.start) return time > stage.start ? 1 : 0;
+  return smooth((time - stage.arrived) / (stage.end! - stage.arrived));
 }

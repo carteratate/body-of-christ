@@ -6,7 +6,7 @@ import { BottomBar } from "@/components/search/BottomBar";
 import { LoadingAnimation } from "@/components/search/LoadingAnimation";
 import { getCollectionMeta, hexToRgb } from "@/lib/collections";
 import { arrivedBy, type JourneyEvent } from "../events";
-import { ENDING, planFor, revealAt, type BeatName, type Plan } from "../schedule";
+import { ENDING, planFor, revealAt, type Plan, type StageName } from "../schedule";
 import { DEFAULT_LOOK, SearchJourney } from "../SearchJourney";
 import type { JourneyLook } from "../draw";
 import saved from "./searches.json";
@@ -33,15 +33,15 @@ function retime(events: JourneyEvent[], pretend: Pretend): JourneyEvent[] {
   return events.map((e) => (steps.includes(e.type) ? { ...e, at: e.at + by } : e)).sort((a, b) => a.at - b.at);
 }
 
-const STAGES: { name: string; beat: BeatName }[] = [
-  { name: "Library", beat: "grow" }, { name: "Searching", beat: "climb" }, { name: "Found", beat: "swell" },
-  { name: "Best of each", beat: "sift" }, { name: "Together", beat: "gild" }, { name: "Could help", beat: "weigh" },
-  { name: "Choosing", beat: "shortlist" }, { name: "Chosen", beat: "line" },
+const STAGES: { name: string; stage: StageName }[] = [
+  { name: "Library", stage: "open" }, { name: "Searches", stage: "rise" }, { name: "Best of each", stage: "sift" },
+  { name: "Gold", stage: "gather" }, { name: "Luna's cut", stage: "weigh" }, { name: "Chosen", stage: "line" },
 ];
-function stageTime(plan: Plan, beat: BeatName): number {
-  const { start, length } = plan.beats[beat]!;
-  const settled = start + length;
-  return plan.done && settled > plan.done.arrived ? plan.done.arrived + ENDING * 0.97 : settled;
+/** The moment, in real seconds, that a movement lands. */
+function stageTime(plan: Plan, stage: StageName): number {
+  const end = plan.stages[stage]!.end!;
+  const { arrived, end: finish } = plan.done!;
+  return end <= arrived ? end : arrived + Math.min(0.97, (end - arrived) / (finish - arrived)) * ENDING;
 }
 
 export interface PreviewStart { search?: string; at?: string; panel?: string; look?: string; still?: string; pretend?: string }
@@ -139,7 +139,7 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
     <Transport clock={clock} end={end} playing={playing} locked={today} onMove={jump} onRestart={() => restart(today)}
       onToggle={() => (playing ? set({ playing: false }) : clock() >= end - 0.01 ? restart(today) : set({ playing: true }))} />
   );
-  const stages = STAGES.map(({ name, beat }) => <Chip key={beat} onClick={() => jump(stageTime(plan, beat))}>{name}</Chip>);
+  const stages = STAGES.map(({ name, stage }) => <Chip key={stage} onClick={() => jump(stageTime(plan, stage))}>{name}</Chip>);
 
   const controls = (
     <div className="space-y-5 px-4 pb-6 pt-3 text-sm">
@@ -174,25 +174,13 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
           .map(([value, name]) => <Chip key={value} on={pretend === value} onClick={() => { setPretend(value); restart(); }}>{name}</Chip>)}
       </Group>
 
-      <Group title="Bubbles" note="Solid is your idea. Points draws one light for every passage; those left behind go dim.">
-        <Chip on={look.bubbles === "solid"} onClick={() => choose({ bubbles: "solid" })}>Solid</Chip>
-        <Chip on={look.bubbles === "points"} onClick={() => choose({ bubbles: "points" })}>Points of light</Chip>
-      </Group>
-      <Group title="After the turn to gold" note="All gold is your idea. The ring shows which collections the passages came from.">
-        <Chip on={!look.origins} onClick={() => choose({ origins: false })}>All gold</Chip>
-        <Chip on={look.origins} onClick={() => choose({ origins: true })}>Gold with a ring of colours</Chip>
-      </Group>
       <Group title="Library widths" note="Gentle gives every collection a least width so it can be seen, then shares the rest by size. True is exact.">
         <Chip on={look.widths === "gentle"} onClick={() => choose({ widths: "gentle" })}>Gentle</Chip>
         <Chip on={look.widths === "true"} onClick={() => choose({ widths: "true" })}>True</Chip>
       </Group>
-      <Group title="Passages named from memory" note="A thin gold stream for passages the AI already knew of. It goes round Cohere and joins at Luna.">
-        <Chip on={look.named} onClick={() => choose({ named: true })}>Show</Chip>
-        <Chip on={!look.named} onClick={() => choose({ named: false })}>Hide</Chip>
-      </Group>
-      <Group title="Words and numbers" note="Everything adds counts on each bubble and says which step is which AI. It is for you, not readers.">
-        {([["none", "None"], ["simple", "Simple"], ["all", "Everything"]] as const).map(([value, name]) =>
-          <Chip key={value} on={look.words === value} onClick={() => choose({ words: value })}>{name}</Chip>)}
+      <Group title="Words and numbers" note="The line at the bottom, the numbers and the collection names.">
+        <Chip on={look.words} onClick={() => choose({ words: true })}>Show</Chip>
+        <Chip on={!look.words} onClick={() => choose({ words: false })}>Hide</Chip>
       </Group>
       <Group title="Theme" note="The site's two themes.">
         <Chip onClick={() => setTheme("dark")}>Dark</Chip>
@@ -204,7 +192,8 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
       </Group>
       <p className="text-xs leading-5 text-brand-muted">
         A passage found by several searches is counted once, for the meaning search that ranked it highest. Keyword
-        bubbles hold only passages no meaning search found. The result cards after the ending are placeholders.
+        bubbles hold only passages no meaning search found. In each collection the bubbles run: your question, the
+        imagined passages, then keywords. The result cards after the ending are placeholders.
       </p>
     </div>
   );

@@ -4,13 +4,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FALLBACK_HEX, getCollectionMeta } from "@/lib/collections";
 import { arrivedBy, type JourneyEvent } from "./events";
 import { draw, sceneFor, type Ink, type JourneyLook, type Scene } from "./draw";
-import type { Size } from "./layout";
+import { CAPTION, type Size } from "./layout";
 import { FADE, pictureTime, planFor, progress, revealAt, type Plan } from "./schedule";
-import { captionFor, type Caption } from "./story";
+import { captionFor } from "./story";
 
-export const DEFAULT_LOOK: JourneyLook = {
-  bubbles: "solid", origins: false, widths: "gentle", named: true, words: "simple",
-};
+export const DEFAULT_LOOK: JourneyLook = { widths: "gentle", words: true };
 
 interface Props {
   /** The steps so far, oldest first. Later ones may be added; none is used before its `at`. */
@@ -30,10 +28,10 @@ interface Props {
 function readInk(element: HTMLElement): Ink {
   const style = getComputedStyle(element);
   const token = (name: string) => style.getPropertyValue(name).trim();
-  return {
-    text: token("--color-brand-primary"), muted: token("--color-brand-muted"),
-    ground: token("--color-brand-bg"), font: style.fontFamily,
-  };
+  const text = token("--color-brand-primary");
+  const ground = token("--color-brand-bg");
+  const light = document.documentElement.dataset.theme === "light";
+  return { text, ground, muted: token("--color-brand-muted"), onColour: light ? text : ground, font: style.fontFamily };
 }
 
 export function SearchJourney(props: Props) {
@@ -44,7 +42,7 @@ export function SearchJourney(props: Props) {
   const latest = useRef(props);
   useLayoutEffect(() => { latest.current = props; });
   // React renders only when the words change, a handful of times in a search.
-  const [caption, setCaption] = useState<Caption | null>(null);
+  const [caption, setCaption] = useState("");
   const [reducedMotion, setReducedMotion] = useState(false);
   const reduced = useRef(false);
 
@@ -92,7 +90,6 @@ export function SearchJourney(props: Props) {
     let madeFrom: readonly JourneyEvent[] | null = null;
     let said = "";
     let rested = false;
-    let side = 0;
     let calm = false;
     let filters = false;
     let ready = false;
@@ -124,23 +121,19 @@ export function SearchJourney(props: Props) {
       element.style.opacity = String(1 - gone);
       element.style.pointerEvents = gone > 0 ? "none" : "";
       element.style.visibility = gone === 1 ? "hidden" : "";
-      const edge = progress(plan, "line", time - 0.12);
+      const edge = progress(plan, "line", time);
       border.current!.style.opacity = String(edge);
 
       if (scene && gone < 1) {
         for (const ctx of [under, over]) ctx.setTransform(density, 0, 0, density, 0, 0);
-        const weighed = progress(plan, "weigh", time);
-        // At rest it is the same picture only while on the same side of Luna's answer.
-        const atRest = draw(under, over, fresh || !rested || weighed !== side || still !== calm, scene, plan, time, now, ink, still);
+        const atRest = draw(under, over, fresh || !rested || still !== calm, scene, plan, time, now, ink, still);
         fresh = false;
         rested = atRest;
-        side = weighed;
         calm = still;
-        const next = captionFor(scene, plan, time, look.named);
-        const text = next.main + next.detail;
-        if (text !== said) { said = text; setCaption(next); }
+        const next = captionFor(scene, plan, time);
+        if (next !== said) { said = next; setCaption(next); }
       }
-      if (gone === 1 && said) { said = ""; setCaption(null); }
+      if (gone === 1 && said) { said = ""; setCaption(""); }
       if (reveal !== null && now >= reveal && !ready) { ready = true; p.onReadyToShow?.(); }
       if (gone === 1 && !faded) { faded = true; p.onFadeComplete?.(); }
     };
@@ -148,7 +141,6 @@ export function SearchJourney(props: Props) {
     return () => { cancelAnimationFrame(frame); sizes.disconnect(); themes.disconnect(); };
   }, []);
 
-  const showWords = (props.look ?? DEFAULT_LOOK).words !== "none";
   const started = props.events.find((e) => e.type === "started");
   const names = started?.collections.map((c) => getCollectionMeta(c.key)?.label ?? c.key).join(", ");
   return (
@@ -156,29 +148,16 @@ export function SearchJourney(props: Props) {
       <canvas ref={base} aria-hidden="true" className="absolute inset-0 h-full w-full" />
       <canvas ref={top} aria-hidden="true" className="absolute inset-0 h-full w-full" />
       <p role="status" className="sr-only">
-        {caption && (caption.main === "Opening the library" ? `Searching in ${names}…` : caption.main)}
+        {caption.startsWith("Searching") ? `Searching in ${names}…` : caption}
       </p>
-      {showWords && caption && (
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 flex h-[50px] flex-col items-center justify-center px-3 text-center">
-          <p key={caption.main} className="text-[15px] motion-safe:animate-fade-in leading-5 text-brand-primary">{caption.main}</p>
-          <p className="h-4 text-xs leading-4 text-brand-muted">
-            {caption.legend ? <Legend /> : caption.detail}
-          </p>
-        </div>
+      {(props.look ?? DEFAULT_LOOK).words && caption && (
+        <p key={caption} aria-hidden="true" style={{ height: CAPTION }}
+          className="absolute inset-x-0 bottom-0 flex items-center justify-center px-3 text-center text-[15px] text-brand-primary motion-safe:animate-fade-in">
+          {caption}
+        </p>
       )}
       <div ref={border} aria-hidden="true" className="pointer-events-none absolute inset-0"
         style={{ boxShadow: `inset 0 0 0 8px ${FALLBACK_HEX}`, opacity: 0 }} />
     </div>
-  );
-}
-
-function Legend() {
-  const dot = "mr-1 inline-block h-2 w-2 rounded-full border border-current align-[0px]";
-  return (
-    <span className="inline-flex gap-3 whitespace-nowrap">
-      <span><i className={`${dot} bg-current`} />your question</span>
-      <span><i className={dot} style={{ background: "color-mix(in srgb, currentColor 40%, transparent)" }} />imagined passages</span>
-      <span><i className={dot} />keywords</span>
-    </span>
   );
 }

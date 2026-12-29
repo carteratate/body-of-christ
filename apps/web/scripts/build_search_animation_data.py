@@ -19,6 +19,7 @@ import statistics
 from pathlib import Path
 
 ROOT = Path.home() / ".local/share/theoeval/experiments"
+JOURNEY = Path(__file__).resolve().parents[1] / "src/components/search/journey"
 OUT = Path(__file__).resolve().parents[1] / "src/components/search/journey/preview/searches.json"
 
 # Thousands of words, estimated from character counts on 28 Dec 2026.
@@ -70,7 +71,7 @@ def typical_steps(size):
 
 
 def count(ids, owner):
-    return dict(collections.Counter(owner[i] for i in ids))
+    return dict(sorted(collections.Counter(owner[i] for i in ids).items()))
 
 
 def lanes(col, lists, read):
@@ -167,7 +168,42 @@ def build(key, note):
             "ownTimes": timed, "events": events}
 
 
+def estimates():
+    """What a typical search looks like, so a funnel can set off before its count is in.
+
+    From all 75 saved searches: each search's usual share of a collection's passages and the
+    most it ever had (the room its bubble is given), and by number of collections, the usual
+    count and moment of each step."""
+    keys = sorted(p.stem for p in (ROOT / "exp017/lists/straight").glob("*.json"))
+    runs = [build(key, "") for key in keys]
+    lanes, sizes = collections.defaultdict(list), collections.defaultdict(list)
+    for run in runs:
+        e = {x["type"]: x for x in run["events"]}
+        for col, found in e["found"]["collections"].items():
+            counts = [x["count"] for x in found["lanes"]]
+            lanes[f"{col}/{len(counts)}"].append(counts)
+        sizes[len(e["started"]["collections"])].append(e)
+    mean = statistics.mean
+    out = {"lanes": {}, "sizes": {}}
+    for name, rows in sorted(lanes.items()):
+        out["lanes"][name] = {"usual": [round(mean(c), 1) for c in zip(*rows)],
+                              "most": [max(c) for c in zip(*rows)]}
+    for size, events in sorted(sizes.items()):
+        typical = clock("none", size, mean([0.7, 0.9]))[0]
+        out["sizes"][size] = {
+            "at": {k: round(typical[v], 1) for k, v in {
+                "found": "found", "named": "named", "rated": "rated", "results": "results"}.items()},
+            "sent": round(mean(sum(e["scored"]["sent"].values()) for e in events) / size, 1),
+            "joined": round(mean(sum(e["pooled"]["joined"].values()) for e in events), 1),
+            "kept": round(mean(sum(e["rated"]["kept"].values()) for e in events), 1),
+            "shown": round(mean(len(e["results"]["shown"]) for e in events), 1),
+        }
+    (JOURNEY / "estimates.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps(out))
+
+
 def main():
+    estimates()
     searches = [build(key, note) for key, note in PICKS]
     OUT.write_text(json.dumps(searches, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(f"{OUT}: {OUT.stat().st_size / 1024:.1f} KB")

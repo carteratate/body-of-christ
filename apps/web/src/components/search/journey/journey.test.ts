@@ -1,31 +1,44 @@
 import { describe, expect, it } from "vitest";
 import { arrivedBy, sum, tally, type JourneyEvent } from "./events";
+import { countsInPlace } from "./estimate";
 import { layoutFor, radius } from "./layout";
-import { ENDING, pictureTime, planFor, revealAt } from "./schedule";
+import { ENDING, pictureTime, planFor, progress, revealAt, type StageName } from "./schedule";
 import saved from "./preview/searches.json";
 
 const SEARCHES = saved as unknown as { key: string; events: JourneyEvent[] }[];
 const all = (events: JourneyEvent[]) => arrivedBy(events, Infinity);
 
 describe("the reader never waits for the animation", () => {
-  it.each(SEARCHES)("$key: every beat is over ENDING seconds after the results", ({ events }) => {
+  it.each(SEARCHES)("$key: every movement is over ENDING seconds after the results", ({ events }) => {
     for (const squeeze of [1, 0.25, 0.02]) {
       const plan = planFor(all(events.map((e) => ({ ...e, at: e.at * squeeze }))));
       const results = events.at(-1)!.at * squeeze;
       expect(revealAt(plan)).toBeCloseTo(results + ENDING);
       const end = pictureTime(plan, results + ENDING);
-      for (const beat of Object.values(plan.beats)) expect(end).toBeGreaterThanOrEqual(beat.start + beat.length - 1e-6);
+      for (const stage of Object.values(plan.stages)) expect(end).toBeGreaterThanOrEqual(stage.end! - 1e-6);
     }
   });
 
-  it("a late step never moves a part that has already begun", () => {
-    const { events } = SEARCHES[0];
-    const whole = planFor(all(events)).beats;
-    for (const { at } of events) {
-      for (const [name, beat] of Object.entries(planFor(arrivedBy(events, at)).beats)) {
-        expect(whole[name as keyof typeof whole]).toEqual(beat);
-      }
+  it.each(SEARCHES)("$key: nothing jumps or goes backwards, whenever a step arrives", ({ events }) => {
+    const names: StageName[] = ["open", "rise", "named", "sift", "gather", "weigh", "pick", "line"];
+    const step = 1 / 60;
+    const last = events.at(-1)!.at;
+    const were = names.map(() => 0);
+    for (let now = 0; now < last; now += step) {
+      const plan = planFor(arrivedBy(events, now));
+      names.forEach((name, i) => {
+        const p = progress(plan, name, pictureTime(plan, now));
+        expect(p).toBeGreaterThanOrEqual(were[i] - 1e-6);
+        expect(p - were[i]).toBeLessThan(0.05);
+        were[i] = p;
+      });
     }
+  });
+
+  it("a step that never finishes never lands", () => {
+    const plan = planFor(arrivedBy(SEARCHES[0].events, 1));
+    expect(progress(plan, "rise", 60)).toBeLessThan(0.91);
+    expect(plan.stages.sift).toBeUndefined();
   });
 });
 
@@ -49,10 +62,14 @@ describe("the layout", () => {
   const sizes = [[360, 400], [390, 550], [620, 290], [1060, 760], [1900, 1000]];
   it.each(SEARCHES)("$key: fits, keeps the library's order, and overlaps nothing", ({ events }) => {
     for (const [width, height] of sizes) {
-      const layout = layoutFor({ width, height }, { width: 300, height: 60 }, all(events), { widths: "gentle", labels: true })!;
+      const layout = layoutFor({ width, height }, { width: 300, height: 60 }, all(events).started!.collections, { widths: "gentle", words: true })!;
       const bySize = [...layout.columns].sort((a, b) => b.words - a.words);
       bySize.slice(1).forEach((c, i) => expect(c.bar.width).toBeLessThan(bySize[i].bar.width));
-      const lanes = layout.columns.flatMap((c) => c.lanes.counted).map((l) => ({ ...l, r: radius(layout.unit, l.count) }));
+      const lanes = layout.columns.flatMap((c) => {
+        const counts = countsInPlace(c.lanes, all(events).found!.collections[c.key].lanes);
+        expect(counts.reduce((a, b) => a + b, 0)).toBe(all(events).found!.collections[c.key].read);
+        return c.lanes.map((l, i) => ({ ...l, r: radius(layout.unit, counts[i]) }));
+      });
       lanes.forEach((a, i) => {
         expect(a.x - a.r).toBeGreaterThanOrEqual(0);
         expect(a.x + a.r).toBeLessThanOrEqual(width);
