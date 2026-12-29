@@ -51,7 +51,16 @@ interface ProgressWriter {
   failed: string | null;
 }
 
-function Inner({ docId, isGuest = false }: { docId: string; isGuest?: boolean }) {
+/** A public page (`/library`): the chapter and contents the server already read, so the
+ *  page arrives with its text, and the address of the book's overview. */
+export interface PublicReader {
+  chapter: ReaderChapter;
+  chapters: TocEntry[];
+  heldTexts: HeldText[];
+  bookPath: string;
+}
+
+function Inner({ docId, isGuest = false, initial }: { docId: string; isGuest?: boolean; initial?: PublicReader }) {
   const { token } = useAppContext();
   const [guestToken, setGuestToken] = useState("");
   const params = useSearchParams();
@@ -61,22 +70,22 @@ function Inner({ docId, isGuest = false }: { docId: string; isGuest?: boolean })
   const guideBackParam = params.get("guideBack") === "1";
   const previewParam = params.get("preview") === "1";
   const initialAnchor = params.get("anchor");
-  const initialChapter = params.get("chapter");
+  const initialChapter = initial?.chapter.chapter_key ?? params.get("chapter");
   const originParam = params.get("from");
   const origin = parseReaderOrigin(originParam);
   const returnKey = params.get("returnKey");
   const [showBackGuide, setShowBackGuide] = useState(isGuest && params.get("guideBack") === "1");
   const backLabel = `Back to ${READER_BACK_TARGET[origin]}`;
 
-  const [doc, setDoc] = useState<DocumentInfo | null>(null);
-  const [toc, setToc] = useState<TocEntry[] | null>(null);
-  const [heldTexts, setHeldTexts] = useState<HeldText[]>([]);
+  const [doc, setDoc] = useState<DocumentInfo | null>(initial?.chapter.document ?? null);
+  const [toc, setToc] = useState<TocEntry[] | null>(initial?.chapters ?? null);
+  const [heldTexts, setHeldTexts] = useState<HeldText[]>(initial?.heldTexts ?? []);
   const [tocDocument, setTocDocument] = useState<DocumentInfo | null>(null);
   const [tocFailed, setTocFailed] = useState(false);
-  const [chapters, setChapters] = useState<ReaderChapter[]>([]);
-  const [currentKey, setCurrentKey] = useState<string | null>(null);
+  const [chapters, setChapters] = useState<ReaderChapter[]>(initial ? [initial.chapter] : []);
+  const [currentKey, setCurrentKey] = useState<string | null>(initial?.chapter.chapter_key ?? null);
   const [highlight, setHighlight] = useState<string | null>(initialAnchor);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!initial);
   const [error, setError] = useState<string | null>(null);
   // Set when the API refuses an excerpt-only document (issue #265).
   const [restricted, setRestricted] = useState<{ sourceUrl: string | null } | null>(null);
@@ -86,12 +95,12 @@ function Inner({ docId, isGuest = false }: { docId: string; isGuest?: boolean })
   const [chapterLoading, setChapterLoading] = useState<string | null>(null);
   const [chapterError, setChapterError] = useState<{ key: string; mode: "append" | "replace" } | null>(null);
   const [progressError, setProgressError] = useState(false);
-  const [initialResolved, setInitialResolved] = useState(false);
-  const [resolvedDocId, setResolvedDocId] = useState<string | null>(null);
+  const [initialResolved, setInitialResolved] = useState(Boolean(initial));
+  const [resolvedDocId, setResolvedDocId] = useState<string | null>(initial ? docId : null);
   const [fontSize, setFontSize] = useState<ReaderFontSize>("medium");
   const [spacing, setSpacing] = useState<ReaderSpacing>("comfortable");
   const scrollRef = useRef<HTMLDivElement | null>(null);
-  const requestedRef = useRef<Set<string>>(new Set());
+  const requestedRef = useRef<Set<string>>(new Set(initial ? [initial.chapter.chapter_key] : []));
   const pendingAppendsRef = useRef<Map<string, number>>(new Map());
   const chapterRequestRef = useRef(0);
   const replacePendingRef = useRef(false);
@@ -163,7 +172,7 @@ function Inner({ docId, isGuest = false }: { docId: string; isGuest?: boolean })
   }
 
   useEffect(() => {
-    if (!canRead) return;
+    if (!canRead || initial) return;
     const controller = new AbortController();
     let alive = true;
     const access = readerAccess();
@@ -235,7 +244,7 @@ function Inner({ docId, isGuest = false }: { docId: string; isGuest?: boolean })
       chapterRequestRef.current += 1;
       replacePendingRef.current = false;
     };
-  }, [canRead, docId, initialAnchor, initialChapter, initialRetryKey, isGuest, moveTo, readerAccess, requestToc]);
+  }, [canRead, docId, initial, initialAnchor, initialChapter, initialRetryKey, isGuest, moveTo, readerAccess, requestToc]);
 
   // Both responses carry the document's passage count. If they disagree, the
   // corpus was republished while one of them sat in the cache. Either could be
@@ -408,6 +417,10 @@ function Inner({ docId, isGuest = false }: { docId: string; isGuest?: boolean })
   }
 
   function browseSections() {
+    if (initial) {
+      router.push(initial.bookPath);
+      return;
+    }
     // Overview and chapter are one route that differs only in its search params,
     // so switch with the History API: Next syncs useSearchParams without a
     // server round trip, which router.replace would make.
@@ -534,6 +547,11 @@ function Inner({ docId, isGuest = false }: { docId: string; isGuest?: boolean })
 export function DocumentReader({ docId, isGuest = false, initialMode = "overview" }: { docId: string; isGuest?: boolean; initialMode?: "overview" | "chapter" }) {
   const fallback = initialMode === "chapter" ? <ReaderChapterSkeleton /> : <ReaderOverviewSkeleton />;
   return <Suspense fallback={fallback}><ReaderEntry docId={docId} isGuest={isGuest} /></Suspense>;
+}
+
+/** The reader on a public page. No Suspense: its text must be in the page as it arrives. */
+export function PublicDocumentReader({ initial }: { initial: PublicReader }) {
+  return <Inner docId={initial.chapter.document.id} isGuest initial={initial} />;
 }
 
 function ReaderEntry({ docId, isGuest }: { docId: string; isGuest: boolean }) {

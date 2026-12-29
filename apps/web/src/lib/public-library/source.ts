@@ -187,7 +187,7 @@ export async function bookContents(book: OpenBook): Promise<TocResponse | null> 
 /** A chapter in the book's current contents; null when it cannot be read. */
 export async function bookChapter(book: OpenBook, key: string): Promise<PublicChapter | null> {
   const chapter = await read<PublicChapter>(
-    `${documentPath(book)}/reader?footnotes=true&chapter=${encodeURIComponent(key)}`);
+    `${documentPath(book)}/reader?chapter=${encodeURIComponent(key)}`);
   if (!chapter || !sameOpenDocument(book, chapter.document) || chapter.chapter_key !== key) return null;
   return {
     ...chapter,

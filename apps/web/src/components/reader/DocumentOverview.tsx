@@ -2,10 +2,11 @@
 
 import { GOLD_LIFT } from "@/lib/lift";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
 import { BookOpen } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAppContext } from "@/components/layout/AppShell";
-import { getReadingProgress, ReaderMovedError, ReaderRemovedError, ReaderRestrictedError, type ContentsNode, type DocumentInfo, type HeldText, type ReadingProgress, type TocEntry } from "@/lib/api";
+import { type TocResponse, getReadingProgress, ReaderMovedError, ReaderRemovedError, ReaderRestrictedError, type ContentsNode, type DocumentInfo, type HeldText, type ReadingProgress, type TocEntry } from "@/lib/api";
 import { loadToc } from "@/lib/reader-cache";
 import { ReaderRestrictedNotice } from "./ReaderRestrictedNotice";
 import { ReaderRemovedNotice } from "./ReaderRemovedNotice";
@@ -80,9 +81,17 @@ interface Props {
   docId: string;
   mobileHeader: ReactNode;
   isGuest?: boolean;
+  /** A public page (`/library`): the contents the server already read, so the page
+   *  arrives with them, and the address of each chapter. */
+  initial?: PublicOverview;
 }
 
-export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props) {
+export interface PublicOverview {
+  toc: TocResponse;
+  chapterPaths: Record<string, string>;
+}
+
+export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial }: Props) {
   const { token } = useAppContext();
   const params = useSearchParams();
   // Read through a ref: the load effect must not re-run when the router object does.
@@ -93,11 +102,11 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props
   const originParam = params.get("from");
   const origin = parseReaderOrigin(originParam);
   const returnKey = params.get("returnKey");
-  const [documentInfo, setDocumentInfo] = useState<DocumentInfo | null>(null);
-  const [chapters, setChapters] = useState<TocEntry[]>([]);
-  const [contents, setContents] = useState<ContentsNode[] | null>(null);
+  const [documentInfo, setDocumentInfo] = useState<DocumentInfo | null>(initial?.toc.document ?? null);
+  const [chapters, setChapters] = useState<TocEntry[]>(initial?.toc.chapters ?? []);
+  const [contents, setContents] = useState<ContentsNode[] | null>(initial?.toc.contents?.length ? initial.toc.contents : null);
   // Texts of the document read online instead (4.3), in reading order.
-  const [held, setHeld] = useState<HeldText[]>([]);
+  const [held, setHeld] = useState<HeldText[]>(initial?.toc.held_texts ?? []);
   const [progress, setProgress] = useState<ReadingProgress | null>(null);
   const [query, setQuery] = useState("");
   const [visibleLimit, setVisibleLimit] = useState(SECTION_BATCH_SIZE);
@@ -122,6 +131,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props
   useEffect(() => { if (isGuest) queueMicrotask(() => setGuestToken(getGuestSessionToken())); }, [isGuest]);
 
   useEffect(() => {
+    if (initial) return;
     const requestToken = tokenRef.current;
     if (!signedIn && !guestToken) return;
     const requestId = ++requestRef.current;
@@ -170,9 +180,9 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props
       controller.abort();
       requestRef.current += 1;
     };
-  }, [docId, guestToken, guideBack, isGuest, origin, preview, requestKey, retryKey, returnKey, signedIn]);
+  }, [docId, guestToken, guideBack, initial, isGuest, origin, preview, requestKey, retryKey, returnKey, signedIn]);
 
-  const loading = resolvedRequest !== requestKey && failedRequest !== requestKey;
+  const loading = !initial && resolvedRequest !== requestKey && failedRequest !== requestKey;
   const error = failedRequest === requestKey;
 
   // Chapters, and the held texts in their places among them.
@@ -186,6 +196,11 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props
   const visibleChapters = documentInfo?.collection === "bible" ? matchingChapters : matchingChapters.slice(0, visibleLimit);
 
   function openChapter(chapterKey: string, anchor?: string | null) {
+    const path = initial?.chapterPaths[chapterKey];
+    if (path) {
+      router.push(anchor ? `${path}#anchor-${anchor}` : path);
+      return;
+    }
     const next = new URLSearchParams({ from: origin, chapter: chapterKey });
     if (anchor) next.set("anchor", anchor);
     if (isReaderReturnKey(returnKey)) next.set("returnKey", returnKey);
@@ -379,18 +394,26 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props
                 {documentInfo.collection === "bible" ? (
                   <div className="grid w-full grid-cols-5 gap-2 sm:grid-cols-8 md:grid-cols-10">
                     {visibleChapters.map((item) => item.kind === "chapter" && (
-                      <button key={item.entry.chapter_key} type="button" onClick={() => openChapter(item.entry.chapter_key)} aria-label={`${documentInfo.title} chapter ${bibleChapterLabel(item.entry)}`} className={`flex aspect-square w-full items-center justify-center rounded-md border border-brand-muted/25 bg-brand-bg text-sm font-medium text-brand-primary ${LIFT}`}>
+                      <ChapterButton key={item.entry.chapter_key} path={initial?.chapterPaths[item.entry.chapter_key]} onOpen={() => openChapter(item.entry.chapter_key)} aria-label={`${documentInfo.title} chapter ${bibleChapterLabel(item.entry)}`} className={`flex aspect-square w-full items-center justify-center rounded-md border border-brand-muted/25 bg-brand-bg text-sm font-medium text-brand-primary ${LIFT}`}>
                         {bibleChapterLabel(item.entry)}
-                      </button>
+                      </ChapterButton>
                     ))}
                   </div>
                 ) : (
                   <div className="grid min-w-0 gap-2 sm:grid-cols-2">
                     {visibleChapters.map((item) => item.kind === "held" ? <HeldCell key={item.held.key} held={item.held} /> : (
-                      <button key={item.entry.chapter_key} type="button" onClick={() => openChapter(item.entry.chapter_key)} className={`flex min-h-12 min-w-0 items-start gap-3 rounded-md border border-brand-muted/20 bg-brand-surface px-3 py-3 text-left ${LIFT}`}>
+                      <ChapterButton key={item.entry.chapter_key} path={initial?.chapterPaths[item.entry.chapter_key]} onOpen={() => openChapter(item.entry.chapter_key)} className={`flex min-h-12 min-w-0 items-start gap-3 rounded-md border border-brand-muted/20 bg-brand-surface px-3 py-3 text-left ${LIFT}`}>
                         <span className="shrink-0 text-xs font-medium text-brand-accent">{item.ordinal}</span>
                         <span className="min-w-0 text-sm leading-snug text-brand-primary">{item.entry.chapter_label}</span>
-                      </button>
+                      </ChapterButton>
+                    ))}
+                  </div>
+                )}
+                {/* Every chapter is linked from the page as it arrives, "Show more" or not. */}
+                {initial && visibleChapters.length < matchingChapters.length && (
+                  <div hidden>
+                    {matchingChapters.slice(visibleChapters.length).map((item) => item.kind === "chapter" && (
+                      <Link key={item.entry.chapter_key} href={initial.chapterPaths[item.entry.chapter_key]} prefetch={false}>{item.entry.chapter_label}</Link>
                     ))}
                   </div>
                 )}
@@ -410,6 +433,18 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props
       </div>
     </div>
   );
+}
+
+/** A chapter in the overview: a button that switches view in place, or on a public page a
+ *  link to the chapter's own address. */
+function ChapterButton({ path, onOpen, ...props }: {
+  path?: string;
+  onOpen: () => void;
+  className: string;
+  children: ReactNode;
+  "aria-label"?: string;
+}) {
+  return path ? <Link href={path} prefetch={false} {...props} /> : <button type="button" onClick={onOpen} {...props} />;
 }
 
 /** The works inside a document (D6), each with its own attribution. */

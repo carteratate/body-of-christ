@@ -20,9 +20,10 @@ export async function serve<T extends object>(
 ): Promise<GetServerSidePropsResult<Served<T>>> {
   const keep = `public, max-age=0, s-maxage=${PAGE_SECONDS}`;
   try {
-    // Next also offers every page's data as JSON under `/_next/data`, for its scripts.
-    // These pages have none, so nothing needs it and it would only be a second copy.
-    const answer = req.url?.startsWith("/_next/data/") ? null : await load();
+    // The page's data on its own, which its links fetch to change chapter without a reload.
+    // Under the same rule, but not a page for Google to list.
+    if (req.url?.startsWith("/_next/data/")) res.setHeader("X-Robots-Tag", "noindex");
+    const answer = await load();
     if (answer && "moved" in answer) {
       res.setHeader("Cache-Control", keep);
       return { redirect: { destination: answer.moved, statusCode: 308 } };
