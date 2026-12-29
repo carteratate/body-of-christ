@@ -3464,6 +3464,11 @@
    "covered_chars": 260242,
    "pct": 100.0
   },
+  "medieval/../theologians/therese-poems.xml": {
+   "body_chars": 139586,
+   "covered_chars": 133857,
+   "pct": 95.9
+  },
   "church-fathers/bede-history.xml": {
    "body_chars": 608540,
    "covered_chars": 597483,

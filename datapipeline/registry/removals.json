@@ -20620,6 +20620,25 @@
   "added_on": "2026-11-28"
  },
  {
+  "id": "rm-23019",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "1f6dbabb-7b72-5990-98ef-64591f85f185",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 2
+  },
+  "judgment": null,
+  "added_by": "5.6b",
+  "added_on": "2026-12-28"
+ },
+ {
   "id": "rm-13643",
   "scope": "class",
   "collection": "church-fathers",
