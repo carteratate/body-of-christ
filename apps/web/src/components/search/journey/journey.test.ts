@@ -16,12 +16,13 @@ describe("the reader never waits for the animation", () => {
       const results = events.at(-1)!.at * squeeze;
       expect(revealAt(plan)).toBeCloseTo(results + ENDING);
       const end = pictureTime(plan, results + ENDING);
-      for (const stage of Object.values(plan.stages)) expect(end).toBeGreaterThanOrEqual(stage.end! - 1e-6);
+      for (const stage of Object.values(plan.stages)) expect(end).toBeGreaterThanOrEqual(stage!.end! - 1e-6);
     }
   });
 
   it.each(SEARCHES)("$key: nothing jumps or goes backwards, whenever a step arrives", ({ events }) => {
-    const names: StageName[] = ["open", "quick", "keyword", "rise", "named", "sift", "gather", "weigh", "pick", "line"];
+    const names: StageName[] = ["open", "quick", "keyword", "rise", "named", "sift", "gather", "weigh", "pick", "line",
+      ...Object.keys(all(events).written).map((sample) => `rise:${sample}` as const)];
     const step = 1 / 60;
     const last = events.at(-1)!.at;
     const were = names.map(() => 0);
@@ -34,6 +35,19 @@ describe("the reader never waits for the animation", () => {
         were[i] = p;
       });
     }
+  });
+
+  it.each(SEARCHES)("$key: each sample passage's search lands in its own time, and all before the next step", ({ events }) => {
+    const seen = all(events);
+    const plan = planFor(seen);
+    const samples = Object.entries(seen.written);
+    expect(samples.length).toBe(Object.values(seen.found!.collections).flatMap((c) => c.lanes).filter((l) => l.kind === "imagined").length);
+    for (const [sample, at] of samples) {
+      const stage = plan.stages[`rise:${sample}`]!;
+      expect(stage.end!).toBeGreaterThan(at);
+      expect(stage.end!).toBeLessThanOrEqual(plan.stages.rise!.end! + 1e-6);
+    }
+    if (samples.length > 3) expect(new Set(samples.map(([sample]) => plan.stages[`rise:${sample}`]!.end)).size).toBeGreaterThan(2);
   });
 
   it("a step that never finishes never lands", () => {
@@ -97,7 +111,7 @@ describe("window light", () => {
     const wrong = new Set<string>();
     for (const { key, events } of SEARCHES) {
       const plan = planFor(all(events));
-      for (const [name, stage] of Object.entries(plan.stages)) for (const rim of [0, 0.45]) for (let n = 0; n < 12; n++) {
+      for (const [name, stage] of Object.entries(plan.stages).map(([name, stage]) => [name, stage!] as const)) for (const rim of [0, 0.45]) for (let n = 0; n < 12; n++) {
         const known = stage.arrived! - stage.start, landed = stage.end! - stage.start;
         const climb = (age: number) => progress(plan, name as StageName, stage.start + age);
         const flow = flowOf(climb, known, landed, rim);

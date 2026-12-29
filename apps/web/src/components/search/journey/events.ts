@@ -20,6 +20,9 @@ type Step =
   | { type: "keyword"; finds: Counts }
   /** How many sample passages were written for each collection. */
   | { type: "imagined"; answers: Counts }
+  /** One sample passage is written, so the search by it can start: the first for its
+   *  collection is 0. They are written side by side, and each takes its own time. */
+  | { type: "written"; collection: string; sample: number }
   | { type: "meaning" }
   | { type: "found"; collections: Readonly<Record<string, FoundInCollection>> }
   /** Cohere has read each collection's list: how many each sends on. */
@@ -39,13 +42,20 @@ export type JourneyEvent = Step & { readonly at: number };
 export type EventType = JourneyEvent["type"];
 type EventOf<T extends EventType> = Extract<JourneyEvent, { type: T }>;
 
-/** The events that have arrived, by type. Nothing downstream can see a later one. */
-export type Arrived = { readonly [T in EventType]?: EventOf<T> };
+/** The events that have arrived, by type. Nothing downstream can see a later one. `written`:
+ *  when each sample passage was, by `sampleKey`. */
+export type Arrived = { readonly [T in Exclude<EventType, "written">]?: EventOf<T> } & { readonly written: Readonly<Record<string, number>> };
+export const sampleKey = (collection: string, sample: number) => `${collection}/${sample}`;
 
 export function arrivedBy(events: readonly JourneyEvent[], now: number): Arrived {
   const seen: Partial<Record<EventType, JourneyEvent>> = {};
-  for (const event of events) if (event.at <= now) seen[event.type] = event;
-  return seen as Arrived;
+  const written: Record<string, number> = {};
+  for (const event of events) {
+    if (event.at > now) continue;
+    if (event.type === "written") written[sampleKey(event.collection, event.sample)] = event.at;
+    else seen[event.type] = event;
+  }
+  return { ...seen, written } as Arrived;
 }
 
 export const sum = (counts: Counts): number =>

@@ -15,6 +15,7 @@ therefore add up to the whole, and nothing here is estimated except times (see `
 """
 import collections
 import json
+import random
 import statistics
 from pathlib import Path
 
@@ -149,7 +150,18 @@ def build(key, note):
     def event(kind, step, **data):
         return {"type": kind, "at": round(at[step], 2) if step else 0, **data}
 
+    # Made up: the saved runs recorded only when the last sample passage was written. They are
+    # written side by side, so each gets its own share of that time, and the slowest all of it.
+    # The Bible's wait for its kinds of book to be picked, unless it is searched alone.
+    made_up = random.Random(key)
+    share = {(c, i): made_up.uniform(0.7 if c == "bible" and len(cols) > 1 else 0.45, 1)
+             for c in cols for i in range(sum(x["kind"] == "imagined" for x in found[c]["lanes"]))}
+    slowest = max(share.values())
+    written = [{"type": "written", "at": round(at["imagined"] * part / slowest, 2),
+                "collection": c, "sample": i} for (c, i), part in share.items()]
+
     events = [
+        *written,
         event("started", None, collections=[{"key": c, "words": WORDS[c] * 1000} for c in cols]),
         event("keyword", "keyword", finds={c: old["keyword"].get(c, 0) for c in cols}),
         event("imagined", "imagined",
@@ -192,7 +204,7 @@ def estimates():
         typical = clock("none", size, mean([0.7, 0.9]))[0]
         out["sizes"][size] = {
             "at": {k: round(typical[v], 1) for k, v in {
-                "found": "found", "named": "named", "rated": "rated", "results": "results"}.items()},
+                "written": "imagined", "found": "found", "named": "named", "rated": "rated", "results": "results"}.items()},
             "sent": round(mean(sum(e["scored"]["sent"].values()) for e in events) / size, 1),
             "joined": round(mean(sum(e["pooled"]["joined"].values()) for e in events), 1),
             "kept": round(mean(sum(e["rated"]["kept"].values()) for e in events), 1),

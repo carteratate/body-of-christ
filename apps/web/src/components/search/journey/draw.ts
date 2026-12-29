@@ -1,13 +1,12 @@
 import { FALLBACK_HEX, getCollectionMeta, hexToRgb } from "@/lib/collections";
 import { countsInPlace, estimateFor } from "./estimate";
-import { sum, type Arrived, type LaneKind } from "./events";
-import { LATE, flowOf, funnel, lerp, mix, rgba, specks, styleOf, type FunnelLook, type FunnelStyle, type Rgb } from "./funnels";
+import { sampleKey, sum, type Arrived, type LaneKind } from "./events";
+import { LATE, beam, flowOf, lerp, mix, rgba, specks, type Goal, type Mouth, type Rgb } from "./funnels";
 import { layoutFor, radius, threadAt, type Layout, type LayoutOptions, type Size } from "./layout";
 import { progress, settled, smooth, type Plan, type StageName } from "./schedule";
 
 export interface JourneyLook {
   readonly widths: LayoutOptions["widths"];
-  readonly style: FunnelStyle;
   /** The numbers and the collection names. */
   readonly words: boolean;
 }
@@ -22,7 +21,9 @@ function colourOf(key: string): Rgb {
   if (!rgb) colours.set(key, rgb = parse(getCollectionMeta(key)?.hex ?? FALLBACK_HEX));
   return rgb;
 }
-const STAGE: Record<LaneKind, StageName> = { question: "quick", keyword: "keyword", imagined: "rise" };
+/** What each of a collection's searches moves by: they run question, sample passages, keyword. */
+const stageOf = (key: string, kind: LaneKind, place: number): StageName =>
+  kind === "question" ? "quick" : kind === "keyword" ? "keyword" : `rise:${sampleKey(key, place - 1)}`;
 /** A bubble fills as its funnel reaches it. */
 const landing = (p: number) => smooth((p - 0.86) / 0.14);
 const DOT = 1.8;
@@ -105,14 +106,12 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
   const at = (name: StageName) => progress(plan, name, time);
   const geo = (p: number) => (still ? (p > 0 ? 1 : 0) : p);
   const show = (p: number) => (still ? p : 1);
-  const { shape, paint, motes } = styleOf(look.style);
   /** A bubble starts as a dot when its funnel sets off and is full size when the funnel arrives.
    *  The funnel's front is the same size all the way. */
   const grown = (full: number, p: number) => {
     if (still || p <= 0) return p > 0 ? full : 0;
     return lerp(Math.min(DOT, full), full, p ** 2.4) * Math.min(1, p / 0.04);
   };
-  const drawn: FunnelLook = { shape, paint, light: ink.light };
   /** While a funnel's step runs long, its light slowly swells. */
   const swell = (name: StageName) => (still ? 1
     : 1 + 0.22 * Math.sin(now * 2.1) * smooth((at(name) - 0.5) / 0.3) * (1 - settled(plan, name, time)));
@@ -121,21 +120,19 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
     const target = radius(unit, real ?? usual);
     return lerp(radius(unit, usual), target, still ? 1 : settled(plan, name, time));
   };
-  const open = at("open"), rise = at("rise"), sift = at("sift"), gather = at("gather"), weigh = at("weigh"), pick = at("pick");
-  const rising = motes && !still;
+  const open = at("open"), sift = at("sift"), gather = at("gather"), weigh = at("weigh"), pick = at("pick");
   // A beam's last specks land a little after its light does.
-  const atRest = gather === 1 && (!rising || time > plan.stages.gather!.end! + LATE);
+  const atRest = gather === 1 && (still || time > plan.stages.gather!.end! + LATE);
   /** The specks of one stage's beams, drawn over all of them and under the bubbles. */
-  const flow = (ctx: Ctx, name: StageName, mouth: Parameters<typeof funnel>[1], goal: Parameters<typeof funnel>[2], colour: Rgb, alpha: number, count: number, seed: number) => {
+  const flow = (ctx: Ctx, name: StageName, mouth: Mouth, goal: Goal, colour: Rgb, alpha: number, count: number, seed: number) => {
     const stage = plan.stages[name];
-    if (!rising || !stage) return;
+    if (still || !stage) return;
     specks(ctx, mouth, goal, at(name), colour, alpha, ink.light, {
       count: Math.max(6, Math.min(22, Math.round(count * 0.8))), seed, age: time - stage.start,
       ...flowOf((age) => progress(plan, name, stage.start + age), (stage.arrived ?? Infinity) - stage.start, (stage.end ?? Infinity) - stage.start,
         mouth.y > layout.barY ? 0 : Math.min(0.8, (mouth.x1 - mouth.x0) / 1.8 / Math.abs(mouth.y - goal.y))),
     });
   };
-  const climb = { question: at("quick"), keyword: at("keyword"), imagined: rise };
 
   if (fresh || !atRest) {
     const ctx = base;
@@ -150,7 +147,7 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
       return { x: middleX - width / 2, width, middle: middleX };
     });
     const lanes = columns.map((c, i) => c.lanes.map((lane, j) => ({
-      ...lane, real: scene.lanes[i][j], r: sized(lane.usual, scene.lanes[i][j], "rise"),
+      ...lane, stage: stageOf(c.key, lane.kind, j), real: scene.lanes[i][j], r: sized(lane.usual, scene.lanes[i][j], "rise"),
     })));
     const sentR = columns.map((_, i) => sized(scene.sent.usual, scene.sent.real[i], "sift"));
     const poolR = sized(scene.pool.usual, scene.pool.real, "gather");
@@ -159,9 +156,9 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
       const colour = colourOf(c.key);
       return [
         ...lanes[i].map((lane) => ({
-          name: STAGE[lane.kind], count: lane.usual, colour, to: colour, alpha: 0.3 * early,
+          name: lane.stage, count: lane.usual, colour, to: colour, alpha: 0.3 * early,
           mouth: { x0: bars[i].x, x1: bars[i].x + bars[i].width, y: layout.barY + 1 },
-          goal: { x: lane.x, y: lane.y, tip: grown(lane.r, climb[lane.kind]) },
+          goal: { x: lane.x, y: lane.y, tip: grown(lane.r, at(lane.stage)) },
         })),
         ...lanes[i].map((lane) => ({
           name: "sift" as const, count: scene.sent.usual / lanes[i].length, colour, to: colour, alpha: 0.27 * early,
@@ -176,7 +173,7 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
         },
       ];
     });
-    for (const b of beams) funnel(ctx, b.mouth, b.goal, geo(at(b.name)), b.colour, b.to, b.alpha * show(at(b.name)) * swell(b.name), drawn);
+    for (const b of beams) beam(ctx, b.mouth, b.goal, geo(at(b.name)), b.colour, b.to, b.alpha * show(at(b.name)) * swell(b.name), ink.light);
     beams.forEach((b, i) => flow(ctx, b.name, b.mouth, b.goal, b.colour, 0.9, b.count, i));
 
     columns.forEach((c, i) => {
@@ -199,7 +196,7 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
         fits ? (gather < 0.5 ? ink.onColour : ink.text) : ink.text, alpha, fits ? "center" : "left", 600);
     }
     columns.forEach((c, i) => lanes[i].forEach((lane) =>
-      bubble(ctx, lane.x, lane.y, grown(lane.r, climb[lane.kind]), colourOf(c.key), 0.86 * early, ink.ground, show(climb[lane.kind]))));
+      bubble(ctx, lane.x, lane.y, grown(lane.r, at(lane.stage)), colourOf(c.key), 0.86 * early, ink.ground, show(at(lane.stage)))));
     columns.forEach((c, i) =>
       bubble(ctx, c.sift, layout.siftY, grown(sentR[i], sift), colourOf(c.key), 0.9 * middle, ink.ground, show(sift)));
 
@@ -230,15 +227,15 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
   const keptR = sized(scene.kept.usual, scene.kept.real, "weigh");
   const shownR = sized(scene.shown.usual, scene.shown.real, "pick");
   const last = [
-    { name: "weigh", count: scene.pool.usual, to: GOLD, alpha: 0.45, look: drawn,
+    { name: "weigh", count: scene.pool.usual, to: GOLD, alpha: 0.45,
       mouth: { x0: center - poolR * 0.96, x1: center + poolR * 0.96, y: y.pool }, goal: { x: center, y: y.kept, tip: grown(keptR, weigh) } },
-    { name: "pick", count: scene.kept.usual, to: LIGHT_GOLD, alpha: 0.5, look: drawn,
+    { name: "pick", count: scene.kept.usual, to: LIGHT_GOLD, alpha: 0.5,
       mouth: { x0: center - keptR * 0.96, x1: center + keptR * 0.96, y: y.kept }, goal: { x: center, y: y.shown, tip: grown(shownR, pick) } },
     // Nothing more is set aside, so the last funnel keeps its width all the way to the top.
-    { name: "line", count: scene.shown.usual, to: LIGHT_GOLD, alpha: 0.5, look: { ...drawn, shape: "straight" },
+    { name: "line", count: scene.shown.usual, to: LIGHT_GOLD, alpha: 0.5,
       mouth: { x0: center - shownR * 0.8, x1: center + shownR * 0.8, y: y.shown }, goal: { x: center, y: 0, tip: shownR * 0.8 } },
   ] as const;
-  for (const b of last) funnel(ctx, b.mouth, b.goal, geo(at(b.name)), b.name === "line" ? LIGHT_GOLD : GOLD, b.to, b.alpha * show(at(b.name)) * (b.name === "line" ? 1 : swell(b.name)), b.look);
+  for (const b of last) beam(ctx, b.mouth, b.goal, geo(at(b.name)), b.name === "line" ? LIGHT_GOLD : GOLD, b.to, b.alpha * show(at(b.name)) * (b.name === "line" ? 1 : swell(b.name)), ink.light);
   last.forEach((b, i) => flow(ctx, b.name, b.mouth, b.goal, LIGHT_GOLD, 0.9, b.count, i));
   gold(ctx, center, y.pool, grown(poolR, gather), 1 - 0.3 * landing(weigh), ink.ground, show(gather));
   gold(ctx, center, y.kept, grown(keptR, weigh), 1 - 0.2 * landing(pick), ink.ground, show(weigh));

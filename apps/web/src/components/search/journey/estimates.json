@@ -148,6 +148,7 @@
  "sizes": {
   "1": {
    "at": {
+    "written": 3.5,
     "found": 4.1,
     "named": 6.5,
     "rated": 10.1,
@@ -160,6 +161,7 @@
   },
   "3": {
    "at": {
+    "written": 4.2,
     "found": 5.1,
     "named": 7.9,
     "rated": 12.9,
@@ -172,6 +174,7 @@
   },
   "9": {
    "at": {
+    "written": 5.7,
     "found": 6.9,
     "named": 6.9,
     "rated": 13.4,

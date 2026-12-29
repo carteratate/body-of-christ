@@ -1,5 +1,5 @@
-import type { Arrived } from "./events";
-import { estimateFor } from "./estimate";
+import { sampleKey, type Arrived } from "./events";
+import { estimateFor, expectedLanes } from "./estimate";
 
 /**
  * When each part of the picture moves. There is one slow movement at a time. Each sets off
@@ -12,7 +12,9 @@ export const FADE = 0.5;
 /** How long the gold border takes to light, once the last funnel has touched the top. */
 const EDGE = 0.4;
 
-export type StageName = "open" | "quick" | "keyword" | "rise" | "named" | "sift" | "gather" | "weigh" | "pick" | "line";
+export type StageName = "open" | "quick" | "keyword" | "rise" | "named" | "sift" | "gather" | "weigh" | "pick" | "line"
+  /** The search by one sample passage, by `sampleKey`. `rise` is all of them together. */
+  | `rise:${string}`;
 export interface Stage {
   readonly start: number;
   /** When it usually lands. */
@@ -53,6 +55,19 @@ export function planFor(seen: Arrived): Plan {
   add("quick", begin, 0, begin, 3.0, 0);
   const keyword = add("keyword", begin, 2.2, seen.keyword?.at ?? last, 3.0, 1.0);
   const slow = add("rise", begin, usual.found, seen.found?.at ?? last, 4.2, 1.3 * pace);
+  // Each lands once its own passage is written and has had the usual time to be searched by, or
+  // when every search is known to be done.
+  const searching = usual.found - usual.written;
+  const done = seen.found?.at ?? last;
+  for (const { key } of seen.started.collections) {
+    const samples = expectedLanes(key, seen.started.collections.length).length - 2;
+    for (let i = 0; i < samples; i++) {
+      const name = sampleKey(key, i);
+      const written = seen.written[name];
+      const searched = written === undefined ? done : Math.min(written + searching, done ?? Infinity);
+      add(`rise:${name}`, begin, usual.found, searched, 3.2, 1.3 * pace);
+    }
+  }
   const risen = keyword === null || slow === null ? null : Math.max(keyword, slow);
   const named = add("named", begin, usual.named, seen.named?.at ?? last, 4.2, 1.0 * pace);
   const sifted = add("sift", before(risen, 0.15), 0, seen.scored?.at ?? last, 1.9, 0.9);

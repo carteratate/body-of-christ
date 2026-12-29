@@ -7,7 +7,7 @@ import measured from "./estimates.json";
  */
 export interface Estimate {
   /** When steps usually finish, in seconds. */
-  readonly at: { readonly found: number; readonly named: number; readonly rated: number; readonly results: number };
+  readonly at: { readonly written: number; readonly found: number; readonly named: number; readonly rated: number; readonly results: number };
   /** Per collection. */
   readonly sent: number;
   /** In all. */

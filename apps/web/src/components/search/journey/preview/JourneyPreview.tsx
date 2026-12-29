@@ -1,13 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw, SlidersHorizontal, X } from "lucide-react";
+import { Pause, Play, RotateCcw, SlidersHorizontal, X } from "lucide-react";
 import { BottomBar } from "@/components/search/BottomBar";
 import { LoadingAnimation } from "@/components/search/LoadingAnimation";
 import { getCollectionMeta, hexToRgb } from "@/lib/collections";
 import { arrivedBy, type JourneyEvent } from "../events";
 import { ENDING, planFor, revealAt, type Plan, type StageName } from "../schedule";
-import { STYLES } from "../funnels";
 import { DEFAULT_LOOK, SearchJourney } from "../SearchJourney";
 import type { JourneyLook } from "../draw";
 import saved from "./searches.json";
@@ -19,7 +18,7 @@ const NOTHING = () => {};
 
 type Pretend = "real" | "imagining" | "luna" | "terra" | "early";
 const LATER: Record<Exclude<Pretend, "real" | "early">, { by: number; steps: JourneyEvent["type"][] }> = {
-  imagining: { by: 6, steps: ["imagined", "meaning", "found", "scored", "pooled", "rated", "shortlisted", "results"] },
+  imagining: { by: 6, steps: ["written", "imagined", "meaning", "found", "scored", "pooled", "rated", "shortlisted", "results"] },
   luna: { by: 8, steps: ["rated", "shortlisted", "results"] },
   terra: { by: 6, steps: ["results"] },
 };
@@ -136,24 +135,6 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
   const pick = (key: string) => { setSearchKey(key); restart(); };
   const jump = (time: number) => { setToday(false); set({ time, playing: false }); };
 
-  // Flipping between styles keeps the moment you are at; once a search is over, it plays again.
-  const flip = (by: number) => {
-    const now = STYLES.findIndex((s) => s.key === look.style);
-    choose({ style: STYLES[(now + by + STYLES.length) % STYLES.length].key });
-    if (today || clock() >= reveal) restart();
-  };
-  const styleNumber = Math.max(0, STYLES.findIndex((s) => s.key === look.style));
-  const flipper = (
-    <div className="flex items-center">
-      <Round label="Previous funnel style" onClick={() => flip(-1)}><ChevronLeft size={19} /></Round>
-      <span className="w-28 text-center leading-tight">
-        <span className="block truncate text-sm">{STYLES[styleNumber].name}</span>
-        <span className="block text-[11px] text-brand-muted">{styleNumber + 1} of {STYLES.length}</span>
-      </span>
-      <Round label="Next funnel style" onClick={() => flip(1)}><ChevronRight size={19} /></Round>
-    </div>
-  );
-
   const transport = (
     <Transport clock={clock} end={end} playing={playing} locked={today} onMove={jump} onRestart={() => restart(today)}
       onToggle={() => (playing ? set({ playing: false }) : clock() >= end - 0.01 ? restart(today) : set({ playing: true }))} />
@@ -166,17 +147,9 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
         Results ready at <b className="text-brand-primary">{resultsAt.toFixed(1)} s</b>. This animation shows them
         at <b className="text-brand-primary">{reveal.toFixed(1)} s</b>; today&apos;s would at <b className="text-brand-primary">{todayShows.toFixed(1)} s</b>.
         {" "}{pretend !== "real" ? "These times are pretend." : search.ownTimes ? "Times measured on a run of this search." : "This search was not timed, so its times are typical ones."}
+        {" "}The saved searches recorded only when the last imagined passage was written, so when each of the others was is made up.
       </p>
 
-      <Group title="Funnel style" note="Everything else stays the same. The arrows flip through these while it plays." stacked>
-        {STYLES.map((s, i) => (
-          <button key={s.key} type="button" aria-pressed={look.style === s.key} onClick={() => { choose({ style: s.key }); if (today || clock() >= reveal) restart(); }}
-            className={`block w-full rounded-lg border px-3 py-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${look.style === s.key ? "border-brand-accent bg-brand-accent/10" : "border-brand-muted/25"}`}>
-            <span className="block">{i + 1}. {s.name}</span>
-            <span className="text-xs text-brand-muted">{s.note}</span>
-          </button>
-        ))}
-      </Group>
       <Group title="Jump to a moment" note="Stops there, so you can look.">
         {stages}
       </Group>
@@ -236,10 +209,9 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
           {panel && <Round label="Hide the controls" onClick={() => setPanel(false)}><X size={17} /></Round>}
         </div>
         {panel ? (
-          <><div className="px-4">{flipper}{transport}</div><div className="mt-2 min-h-0 flex-1 overflow-y-auto">{controls}</div></>
+          <><div className="px-4">{transport}</div><div className="mt-2 min-h-0 flex-1 overflow-y-auto">{controls}</div></>
         ) : (
           <div className="space-y-2 px-3">
-            {flipper}
             <Wide onClick={() => setPanel(true)}><SlidersHorizontal size={16} />Controls</Wide>
             <Wide onClick={() => restart(today)}><RotateCcw size={16} />Play again</Wide>
           </div>
@@ -248,7 +220,7 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
 
       <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         <header className="flex h-[52px] shrink-0 items-center gap-1 border-b border-brand-bg bg-brand-surface px-3 md:hidden">
-          <div className="min-w-0 flex-1">{flipper}</div>
+          <span className="min-w-0 flex-1 px-1 font-brand text-lg text-brand-accent">TheoCorpus</span>
           <Round label="Play again" onClick={() => { setPanel(false); restart(today); }}><RotateCcw size={18} /></Round>
           <Round label="Controls" onClick={() => setPanel(!panel)}><SlidersHorizontal size={18} /></Round>
         </header>

@@ -8,7 +8,7 @@ import type { Size } from "./layout";
 import { FADE, edge, pictureTime, planFor, revealAt, type Plan } from "./schedule";
 import { captionFor } from "./story";
 
-export const DEFAULT_LOOK: JourneyLook = { widths: "gentle", style: "soft", words: true };
+export const DEFAULT_LOOK: JourneyLook = { widths: "gentle", words: true };
 
 interface Props {
   /** The steps so far, oldest first. Later ones may be added; none is used before its `at`. */
@@ -85,7 +85,7 @@ export function SearchJourney(props: Props) {
     const began = performance.now();
     let frame = 0;
     let scene: Scene | null = null;
-    let plan: Plan = planFor({});
+    let plan: Plan = planFor(arrivedBy([], 0));
     let made = "";
     let madeFrom: readonly JourneyEvent[] | null = null;
     let said = "";
