@@ -9,7 +9,7 @@ import type { Size } from "./layout";
 import { FADE, edge, pictureTime, planFor, revealAt, type Plan } from "./schedule";
 import { captionFor } from "./story";
 
-export const DEFAULT_LOOK: JourneyLook = { widths: "gentle", words: true };
+export const DEFAULT_LOOK: JourneyLook = { widths: "gentle", words: true, collections: "cards" };
 
 interface Props {
   /** The steps so far, oldest first. Later ones may be added; none is used before its `at`. */

@@ -10,6 +10,8 @@ export interface JourneyLook {
   readonly widths: LayoutOptions["widths"];
   /** The numbers and the collection names. */
   readonly words: boolean;
+  /** What belongs to a collection: tinted and outlined like its result cards, or solid. */
+  readonly collections: "cards" | "solid";
 }
 export interface Ink { readonly text: string; readonly muted: string; readonly ground: string; /** For numbers on a coloured bubble. */ readonly onColour: string; readonly light: boolean; readonly font: string }
 
@@ -84,6 +86,23 @@ function bubble(ctx: Ctx, x: number, y: number, r: number, colour: Rgb, alpha: n
   ctx.globalAlpha = 1;
 }
 
+/** A result card's tint and border (`cardShellStyle` in ChunkCard). */
+const CARD = { fill: 0.32, border: 0.7 };
+
+/** A collection's bubble, looking like its cards. It starts as a solid dot, too small to outline. */
+function cardBubble(ctx: Ctx, x: number, y: number, r: number, colour: Rgb, alpha: number, ground: string, appear: number) {
+  const opened = smooth((r - 2.5) / 3.5);
+  bubble(ctx, x, y, r, colour, alpha * lerp(0.9, CARD.fill, opened), ground, appear);
+  if (opened <= 0) return;
+  ctx.globalAlpha = appear;
+  ctx.strokeStyle = rgba(colour, alpha * CARD.border * opened);
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc(x, y, r - 0.5, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+}
+
 function gold(ctx: Ctx, x: number, y: number, r: number, alpha: number, ground: string, appear: number, bright = 0) {
   if (r <= 0.2 || appear <= 0) return;
   ctx.globalAlpha = appear;
@@ -139,6 +158,10 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
     const ctx = base;
     ctx.clearRect(0, 0, size.width, size.height);
     // What has done its work steps back.
+    const cards = look.collections === "cards";
+    // A tint is quiet already, so it steps back half as far.
+    const collectionBubble = (x: number, y: number, r: number, colour: Rgb, dim: number, solid: number, appear: number) =>
+      (cards ? cardBubble(ctx, x, y, r, colour, lerp(1, dim, 0.5), ink.ground, appear) : bubble(ctx, x, y, r, colour, solid * dim, ink.ground, appear));
     const early = 1 - 0.5 * gather;
     const middle = 1 - 0.35 * gather;
 
@@ -179,10 +202,21 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
 
     columns.forEach((c, i) => {
       const { x, width } = bars[i];
-      ctx.fillStyle = rgba(colourOf(c.key), smooth(time / 0.5) * (0.92 - 0.3 * gather));
-      ctx.beginPath();
-      ctx.roundRect(x, layout.barY, Math.max(1, width), layout.barHeight, Math.min(layout.barHeight, width) / 2 * lerp(1, 0.5, open));
+      const there = smooth(time / 0.5);
+      const shape = (inset: number) => {
+        const corner = Math.min(layout.barHeight, width) / 2 * lerp(1, 0.5, open);
+        ctx.beginPath();
+        ctx.roundRect(x + inset, layout.barY + inset, Math.max(1, width - 2 * inset), layout.barHeight - 2 * inset, Math.max(0, corner - inset));
+      };
+      ctx.fillStyle = rgba(colourOf(c.key), there * (cards ? CARD.fill : 0.92 - 0.3 * gather));
+      shape(0);
       ctx.fill();
+      if (cards) {
+        ctx.strokeStyle = rgba(colourOf(c.key), there * CARD.border * (1 - 0.3 * gather));
+        ctx.lineWidth = 1;
+        shape(0.5);
+        ctx.stroke();
+      }
     });
     const known = seen.pooled ? smooth((time - seen.pooled.at) / 0.8) : 0;
     const usualJoined = radius(unit, scene.joined.usual);
@@ -197,9 +231,9 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
         fits ? (gather < 0.5 ? ink.onColour : ink.text) : ink.text, alpha, fits ? "center" : "left", 600);
     }
     columns.forEach((c, i) => lanes[i].forEach((lane) =>
-      bubble(ctx, lane.x, lane.y, grown(lane.r, at(lane.stage)), colourOf(c.key), 0.86 * early, ink.ground, show(at(lane.stage)))));
+      collectionBubble(lane.x, lane.y, grown(lane.r, at(lane.stage)), colourOf(c.key), early, 0.86, show(at(lane.stage)))));
     columns.forEach((c, i) =>
-      bubble(ctx, c.sift, layout.siftY, grown(sentR[i], sift), colourOf(c.key), 0.9 * middle, ink.ground, show(sift)));
+      collectionBubble(c.sift, layout.siftY, grown(sentR[i], sift), colourOf(c.key), middle, 0.9, show(sift)));
 
     if (look.words) {
       const write = writer(ctx, ink);
@@ -212,7 +246,7 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
         });
       // A number appears once it is exact.
       const inside = (count: number | null, x: number, y: number, r: number, alpha: number) => {
-        if (count && r >= 5) write(String(count), x, y + 0.5, Math.max(7.5, Math.min(15, r * 0.95 - 1)), gather < 0.5 ? ink.onColour : ink.text, alpha, "center", 600);
+        if (count && r >= 5) write(String(count), x, y + 0.5, Math.max(7.5, Math.min(15, r * 0.95 - 1)), gather < 0.5 && !cards ? ink.onColour : ink.text, alpha, "center", 600);
       };
       columns.forEach((c, i) => {
         lanes[i].forEach((lane) => inside(lane.real, lane.x, lane.y, lane.r, exact(plan, "rise", time) * (1 - 0.35 * gather)));

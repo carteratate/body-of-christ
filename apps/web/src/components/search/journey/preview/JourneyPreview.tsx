@@ -163,6 +163,10 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
         <Chip on={look.widths === "gentle"} onClick={() => choose({ widths: "gentle" })}>Gentle</Chip>
         <Chip on={look.widths === "true"} onClick={() => choose({ widths: "true" })}>True</Chip>
       </Group>
+      <Group title="Collections" note="How the bubbles and the library bar look. Gold stays the same.">
+        <Chip on={look.collections === "cards"} onClick={() => choose({ collections: "cards" })}>Like the result cards</Chip>
+        <Chip on={look.collections === "solid"} onClick={() => choose({ collections: "solid" })}>Solid</Chip>
+      </Group>
       <Group title="Numbers and names" note="The counts in the bubbles, and the collection names on a laptop.">
         <Chip on={look.words} onClick={() => choose({ words: true })}>Show</Chip>
         <Chip on={!look.words} onClick={() => choose({ words: false })}>Hide</Chip>
