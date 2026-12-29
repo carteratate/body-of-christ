@@ -93,25 +93,33 @@ describe("the layout", () => {
 });
 
 describe("window light", () => {
-  it("keeps every speck behind the light, at one speed, and has none left soon after it lands", () => {
+  it("sends one burst behind the light, never slowing, and has none left soon after it lands", () => {
     const wrong = new Set<string>();
     for (const { key, events } of SEARCHES) {
       const plan = planFor(all(events));
       for (const [name, stage] of Object.entries(plan.stages)) for (let n = 0; n < 12; n++) {
         const known = stage.arrived! - stage.start, landed = stage.end! - stage.start;
         let before: ReturnType<typeof speck> = null;
+        let speed = 0;
+        let bursts = 0;
         for (let age = 0; age < landed + 3; age += 1 / 60) {
           const height = progress(plan, name as StageName, stage.start + age);
           const s = speck(n, 12, 3, height, age, known, landed);
           if (s) {
             if (s.up >= height) wrong.add(`${key} ${name}: ahead of the light`);
             if (age >= landed + LATE) wrong.add(`${key} ${name}: late`);
-            if (before && s.up > before.up && Math.abs(s.up - before.up - 1 / 60 / 1.4) > 1e-5) wrong.add(`${key} ${name}: changes speed`);
+            if (age < known) wrong.add(`${key} ${name}: sets off before its step is done`);
+            const now = before ? s.up - before.up : 0;
+            if (now < speed - 1e-9) wrong.add(`${key} ${name}: slows down`);
+            speed = now;
+            if (!before) bursts++;
           }
           // Nothing blinks in or out.
-          if ((!s || !before || s.up > before.up) && Math.abs((s?.shown ?? 0) - (before?.shown ?? 0)) >= 0.35) wrong.add(`${key} ${name}: blinks`);
+          // The last stretch is under the bubble.
+          if ((s ?? before ?? { up: 0 }).up < 0.9 && Math.abs((s?.shown ?? 0) - (before?.shown ?? 0)) >= 0.35) wrong.add(`${key} ${name}: blinks`);
           before = s;
         }
+        if (bursts !== 1) wrong.add(`${key} ${name}: ${bursts} bursts`);
       }
     }
     expect([...wrong]).toEqual([]);

@@ -130,7 +130,7 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
     const stage = plan.stages[name];
     if (!rising || !stage) return;
     specks(ctx, mouth, goal, at(name), colour, alpha, ink.light, {
-      count: Math.max(5, Math.min(18, Math.round(count * 0.6))), seed, age: time - stage.start,
+      count: Math.max(6, Math.min(22, Math.round(count * 0.8))), seed, age: time - stage.start,
       known: (stage.arrived ?? Infinity) - stage.start, landed: (stage.end ?? Infinity) - stage.start,
     });
   };

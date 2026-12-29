@@ -79,27 +79,28 @@ function beam(ctx: Ctx, mouth: Mouth, goal: Goal, height: number, low: Rgb, high
   ctx.globalCompositeOperation = before;
 }
 
-/** Seconds a speck takes from the mouth to the bubble, always at the same speed. */
-const RISE = 1.4;
-/** Seconds after the light lands by which every speck is in, or gone. */
-export const LATE = 0.45;
+/** Seconds after the light lands by which the last speck is in. */
+export const LATE = 0.3;
 const part = (n: number) => n - Math.floor(n);
+/** The same scattered value, 0 to 1, for the same speck every time. */
+const scatter = (n: number, seed: number) => part(Math.sin(n * 127.1 + seed * 311.7) * 43758.5);
 
 /** One of a beam's specks: how far up it is, where across the beam (-1 to 1), how visible.
- *  It never changes speed. One that catches up with the front of the light fades into it, so
- *  none reaches the bubble first; once the light has landed, any still on the way soon fade.
+ *  Each beam sends one burst, once its step has found its passages, so a beam still waiting
+ *  has none. A speck starts slowly and only ever gains speed, arriving just behind the light.
  *  `age`: seconds since the beam set off. `known`, `landed`: the ages at which its step had
- *  finished and its light lands, once they are known. */
+ *  finished (before 0 if it already had) and its light lands. */
 export function speck(n: number, of: number, seed: number, height: number, age: number, known: number, landed: number) {
-  const turns = age / RISE - n / of;
-  const lap = Math.floor(turns);
-  const up = turns - lap;
-  const setOff = age - up * RISE;
-  // None sets off too late to be in on time.
-  if (lap < 0 || setOff > Math.max(known, landed + LATE - RISE)) return null;
-  const shown = Math.min(1, up / 0.1, (lit(height) - up) / 0.12, (landed + LATE - age) / (LATE - 0.05));
-  if (shown <= 0) return null;
-  return { up, across: part(n * 0.618 + lap * 0.377 + seed * 0.271) * 2 - 1, shown };
+  if (!Number.isFinite(landed)) return null;
+  const begin = Math.max(0, known);
+  const place = (n + scatter(n, seed)) / of;
+  const setOff = begin + (0.12 + 0.16 * place) * (landed - begin);
+  const arrive = landed + LATE * place;
+  const q = (age - setOff) / (arrive - setOff);
+  if (q <= 0 || q >= 1) return null;
+  const up = q ** 1.5;
+  const shown = Math.min(1, up / 0.09, (lit(height) - up) / 0.08);
+  return shown <= 0 ? null : { up, across: part(n * 0.618 + seed * 0.271 + 0.25 * scatter(n + 50, seed)) * 2 - 1, shown };
 }
 
 /** Specks rising in straight lines inside a beam, each to its own place in the bubble. */
