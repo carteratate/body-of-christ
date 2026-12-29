@@ -11,6 +11,8 @@ export interface LayoutOptions {
   /** Library widths: `gentle` (a least width for each, the rest shared by size) or `true`. */
   readonly widths: "gentle" | "true";
   readonly words: boolean;
+  /** The logo at the top, for the last beam to light. */
+  readonly logo: boolean;
 }
 export interface Lane extends ExpectedLane { readonly x: number; readonly y: number }
 export interface Column {
@@ -34,6 +36,8 @@ export interface Layout {
   readonly columns: readonly Column[];
   readonly siftY: number;
   readonly center: number;
+  /** Left out where there is no room for it. */
+  readonly logo: { readonly top: number; readonly height: number } | null;
   readonly gold: { readonly pool: number; readonly kept: number; readonly shown: number };
   /** Where the passages named from memory gather, and the foot of the thread leading there. */
   readonly named: { readonly x: number; readonly y: number; readonly foot: { readonly x: number; readonly y: number } };
@@ -117,9 +121,12 @@ export function layoutFor(
 
   // The question sits top right. Where it would reach the gold column, start below it.
   const covers = reserved && width - 32 - reserved.width < center + 90;
-  const top = covers ? 16 + reserved.height + 14 : 26;
+  const firstFree = covers ? 16 + reserved.height + 14 : 26;
   const barHeight = Math.round(Math.min(24, Math.max(13, height * 0.032)));
   const barY = height - (options.words && wide ? BAR_LABEL + 10 : 14) - barHeight;
+  const logoHeight = Math.round(wide ? Math.min(120, Math.max(64, height * 0.14)) : Math.min(76, height * 0.12));
+  const logo = options.logo && barY - firstFree - logoHeight > 280 ? { top: firstFree - 10, height: logoHeight } : null;
+  const top = logo ? logo.top + logo.height + 14 : firstFree;
   const across = barY - top;
 
   // The passages named from memory climb their own channel, left of the library.
@@ -194,7 +201,7 @@ export function layoutFor(
 
   let barX = barLeft;
   return {
-    size, wide, unit, barY, barHeight, center, siftY,
+    size, wide, unit, barY, barHeight, center, siftY, logo,
     gold: { pool: poolY, kept: keptY, shown: shownY },
     named: { x: foot.x + bend, y: siftY, foot },
     columns: columns.map((column, i) => {

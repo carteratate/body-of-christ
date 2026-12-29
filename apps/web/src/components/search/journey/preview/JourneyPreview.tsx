@@ -50,7 +50,7 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
   const [searchKey, setSearchKey] = useState(SEARCHES.find((s) => s.key === start.search)?.key ?? SEARCHES[0].key);
   const search = SEARCHES.find((s) => s.key === searchKey)!;
   const [pretend, setPretend] = useState<Pretend>((start.pretend as Pretend) ?? "real");
-  const [look, setLook] = useState<JourneyLook>(() => ({ ...DEFAULT_LOOK, ...Object.fromEntries([...new URLSearchParams(start.look ?? "")].map(([k, v]) => [k, v === "true" ? true : v === "false" ? false : v])) }));
+  const [look, setLook] = useState<JourneyLook>(() => ({ ...DEFAULT_LOOK, logo: true, ...Object.fromEntries([...new URLSearchParams(start.look ?? "")].map(([k, v]) => [k, v === "true" ? true : v === "false" ? false : v])) }));
   const [still, setStill] = useState<boolean | undefined>(start.still ? true : undefined);
   const [theme, setTheme] = useState<"dark" | "light" | null>(null);
   const [panel, setPanel] = useState(start.panel === "open");
@@ -131,10 +131,7 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
 
   // Always in view, and it changes only the look: the animation keeps its place.
   const compare = (
-    <div role="group" aria-label="Compare the two looks" className="flex shrink-0 gap-1.5">
-      <Chip on={look.collections === "solid"} onClick={() => choose({ collections: "solid" })}>Before</Chip>
-      <Chip on={look.collections === "cards"} onClick={() => choose({ collections: "cards" })}>New</Chip>
-    </div>
+    <Chip on={look.logo} onClick={() => choose({ logo: !look.logo })}>{look.logo ? "Logo on" : "Logo off"}</Chip>
   );
 
   const controls = (
@@ -170,6 +167,10 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
       <Group title="Library widths" note="Gentle gives every collection a least width so it can be seen, then shares the rest by size. True is exact.">
         <Chip on={look.widths === "gentle"} onClick={() => choose({ widths: "gentle" })}>Gentle</Chip>
         <Chip on={look.widths === "true"} onClick={() => choose({ widths: "true" })}>True</Chip>
+      </Group>
+      <Group title="Collections" note="How the bubbles and the library bar look.">
+        <Chip on={look.collections === "cards"} onClick={() => choose({ collections: "cards" })}>Like the result cards</Chip>
+        <Chip on={look.collections === "solid"} onClick={() => choose({ collections: "solid" })}>Solid</Chip>
       </Group>
       <Group title="Numbers and names" note="The counts in the bubbles, and the collection names on a laptop.">
         <Chip on={look.words} onClick={() => choose({ words: true })}>Show</Chip>

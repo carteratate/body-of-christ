@@ -10,10 +10,11 @@ export interface JourneyLook {
   readonly widths: LayoutOptions["widths"];
   /** The numbers and the collection names. */
   readonly words: boolean;
+  readonly logo: boolean;
   /** What belongs to a collection: tinted and outlined like its result cards, or solid. */
   readonly collections: "cards" | "solid";
 }
-export interface Ink { readonly text: string; readonly muted: string; readonly ground: string; /** For numbers on a coloured bubble. */ readonly onColour: string; readonly light: boolean; readonly font: string }
+export interface Ink { readonly text: string; readonly muted: string; readonly ground: string; /** For numbers on a coloured bubble. */ readonly onColour: string; readonly light: boolean; readonly font: string; /** Once it has loaded. */ readonly logo: CanvasImageSource | null }
 
 const parse = (hex: string) => hexToRgb(hex).split(",").map(Number) as unknown as Rgb;
 const GOLD = parse(FALLBACK_HEX);
@@ -30,6 +31,8 @@ const stageOf = (key: string, kind: LaneKind, place: number): StageName =>
 /** A bubble fills as its funnel reaches it. */
 const landing = (p: number) => smooth((p - 0.86) / 0.14);
 const DOT = 1.8;
+/** The drawing within the 256 px logo file, without the margin around it. */
+const LOGO = { x: 46, y: 15, width: 163, height: 232 };
 
 /** Short names for the library bar, where the full one does not fit. */
 const SHORT: Record<string, string> = {
@@ -268,10 +271,19 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
       mouth: { x0: center - keptR * 0.96, x1: center + keptR * 0.96, y: y.kept }, goal: { x: center, y: y.shown, tip: grown(shownR, pick) } },
     // Nothing more is set aside, so the last funnel keeps its width all the way to the top.
     { name: "line", count: scene.shown.usual, to: LIGHT_GOLD, alpha: 0.5,
-      mouth: { x0: center - shownR * 0.8, x1: center + shownR * 0.8, y: y.shown }, goal: { x: center, y: 0, tip: shownR * 0.8 } },
+      mouth: { x0: center - shownR * 0.8, x1: center + shownR * 0.8, y: y.shown }, goal: { x: center, y: layout.logo ? layout.logo.top + layout.logo.height - 3 : 0, tip: shownR * 0.8 } },
   ] as const;
   for (const b of last) beam(ctx, b.mouth, b.goal, geo(at(b.name)), b.name === "line" ? LIGHT_GOLD : GOLD, b.to, b.alpha * show(at(b.name)) * (b.name === "line" ? 1 : swell(b.name)), ink.light);
   last.forEach((b, i) => flow(ctx, b.name, b.mouth, b.goal, LIGHT_GOLD, 0.9, b.count, i));
+  if (layout.logo && ink.logo) {
+    // Faint from the start; the last beam lights it. Its own ground is the page's.
+    const { top: logoTop, height } = layout.logo;
+    const width = height * (LOGO.width / LOGO.height);
+    ctx.globalAlpha = lerp(0.24 * smooth(time / 0.9), 1, smooth((at("line") - 0.8) / 0.2));
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(ink.logo, LOGO.x, LOGO.y, LOGO.width, LOGO.height, center - width / 2, logoTop, width, height);
+    ctx.globalAlpha = 1;
+  }
   gold(ctx, center, y.pool, grown(poolR, gather), 1 - 0.3 * landing(weigh), ink.ground, show(gather));
   gold(ctx, center, y.kept, grown(keptR, weigh), 1 - 0.2 * landing(pick), ink.ground, show(weigh));
   gold(ctx, center, y.shown, grown(shownR, pick), 1, ink.ground, show(pick), 0.25);
