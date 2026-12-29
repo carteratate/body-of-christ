@@ -76,23 +76,33 @@ function cut(text: string, limit: number): string {
   return `${short.slice(0, Math.max(short.lastIndexOf(" "), 1)).replace(/[\s,;:.—–-]+$/u, "")}…`;
 }
 
+/** Whether `text` stops inside a quotation it opened. */
+function insideQuotation(text: string): boolean {
+  const count = (mark: string) => text.split(mark).length - 1;
+  return count("“") > count("”") || count("\"") % 2 === 1;
+}
+
 /**
- * The chapter's opening words in its author's own voice, or null. A position stated to be
- * refuted (a Summa objection, a condemned proposition) or a condemned writer's document is
- * passed over: in a search result it would stand under the author's name with no label. In
- * the Summa that means the answer itself. A quoted writer (the Catena Aurea) is named.
+ * The chapter's opening words, when they are surely its author's own, or null. In a search
+ * result they stand under the author's name with no label, so there are none when
+ * - the chapter holds a position stated to be refuted or a condemned writer's document,
+ *   whose introduction can break off before the verdict (the Summa's "I answer that" is
+ *   the author's own and is used);
+ * - they begin with a quotation, or are cut inside one, so another's words would lose
+ *   their quotation marks or what is said of them. (A Bible book is all one voice here.)
+ * A quoted writer (the Catena Aurea) is named.
  */
 export function openingWords(collection: string, passages: PublicPassage[]): string | null {
-  const own = passages.filter((p) => !voiceCaption(p) && !p.superseded_by);
-  const passage = (collection === "summa" && passages.some((p) => p.voice)
-    ? own.find((p) => /^I answer/i.test(p.unit_label ?? "")) : null) ?? own[0];
-  if (!passage || (collection === "summa" && /^(on the contrary|objection|reply)/i.test(passage.unit_label ?? ""))) return null;
+  const passage = collection === "summa"
+    ? passages.find((p) => !p.voice && /^I answer/i.test(p.unit_label ?? "")) ?? (passages.some((p) => p.voice) ? null : passages[0])
+    : passages.some((p) => voiceCaption(p)) ? null : passages.find((p) => !p.superseded_by);
+  if (!passage) return null;
   const text = passageBlocks(passage.content, parseHeadings(passage.headings, passage.content))
     .filter((block) => block.kind === "paragraph").map((block) => block.text).join(" ");
-  // A quotation mark the text opens with would double the one these words are put in.
-  const words = stripVerseMarkers(text).replace(/\s+/g, " ").trim().replace(/^[“"]+/, "");
-  if (!words) return null;
-  return `${passage.passage_author ? `${passage.passage_author}: ` : ""}${cut(words, 150)}`;
+  const words = stripVerseMarkers(text).replace(/\s+/g, " ").trim();
+  const shown = cut(words, 150);
+  if (!words || (collection !== "bible" && (/^[“"‘]/.test(words) || insideQuotation(shown)))) return null;
+  return `${passage.passage_author ? `${passage.passage_author}: ` : ""}${shown.replace(/^[“"]+/, "")}`;
 }
 
 export function chapterDescription(toc: TocResponse, chapter: TocEntry, passages: PublicPassage[]): string {

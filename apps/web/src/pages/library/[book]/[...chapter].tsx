@@ -31,7 +31,8 @@ const entryFor = (toc: TocResponse, key: string): TocEntry | undefined => (
 
 /** Where an address whose chapter is gone leads, if that is another open chapter. */
 async function movedTo(books: OpenBook[], book: OpenBook, key: string): Promise<Answer<Props>> {
-  const place = key ? await movedChapter(book, key) : null;
+  // No key holds a control character, and the database refuses to be asked for one.
+  const place = key && !/\p{Cc}/u.test(key) ? await movedChapter(book, key) : null;
   const target = place && books.find((open) => open.id === place.documentId);
   const toc = target && await bookContents(target);
   const entry = toc && place && entryFor(toc, place.chapterKey);

@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { readdirSync } from "node:fs";
 import type { GetServerSidePropsContext } from "next";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -10,6 +11,7 @@ import { GET as sitemapFile } from "@/app/sitemaps/[file]/route";
 import BrowsePage, { getServerSideProps as browse } from "@/pages/library/index";
 import BookPage, { getServerSideProps as bookPage } from "@/pages/library/[book]/index";
 import ChapterPage, { getServerSideProps as chapterPage } from "@/pages/library/[book]/[...chapter]";
+import { openingWords } from "./describe";
 import { forgetLibrary } from "./source";
 
 vi.mock("./sitemap-books", () => ({ CHAPTERS_IN_SITEMAP: "all" }));
@@ -20,7 +22,6 @@ const OPEN = "11111111-aaaa-5aaa-8aaa-000000000001";
 const MOVED_INTO = "22222222-aaaa-5aaa-8aaa-000000000002";
 const EXCERPT = "33333333-aaaa-5aaa-8aaa-000000000003";
 const FULL_NOT_OPEN = "44444444-aaaa-5aaa-8aaa-000000000004";
-const RETIRED = "55555555-aaaa-5aaa-8aaa-000000000005";
 const SECRET = "Veritatis Splendor";
 
 const document = (id: string, title: string, more = {}) => ({
@@ -107,7 +108,7 @@ afterEach(() => { vi.unstubAllGlobals(); delete process.env.API_URL; });
 interface Got { status: number; html: string; cache: string; moved?: string; props?: Record<string, unknown> }
 
 /** Asks for an address as the server does, and draws what it answers. */
-async function get(path: string): Promise<Got> {
+async function get(path: string, url = path): Promise<Got> {
   if (path.endsWith(".xml") || path.endsWith(".txt")) {
     const file = path.split("/").pop()!;
     const response = path === "/robots.txt" ? robots() : path === "/sitemap.xml" ? await sitemapIndex()
@@ -117,7 +118,7 @@ async function get(path: string): Promise<Got> {
   const headers: Record<string, string> = {};
   const res = { statusCode: 200, setHeader: (name: string, value: string) => { headers[name] = value; } };
   const [, , book, ...chapter] = path.split("/").map(decodeURIComponent);
-  const context = { res, params: { book, chapter } } as unknown as GetServerSidePropsContext;
+  const context = { req: { url }, res, params: { book, chapter } } as unknown as GetServerSidePropsContext;
   const [load, Page] = chapter.length ? [chapterPage, ChapterPage] as const : book ? [bookPage, BookPage] as const : [browse, BrowsePage] as const;
   const result = await load(context as never);
   if ("redirect" in result) return { status: (result.redirect as { statusCode: number }).statusCode, html: "", cache: headers["Cache-Control"], moved: result.redirect.destination };
@@ -175,6 +176,10 @@ describe("only open documents exist", () => {
     api.books[OPEN].document.reader_access = "excerpt";
     expect((await get(BOOK)).status).toBe(404);
     expect((await get(CHAPTER)).status).toBe(404);
+  });
+
+  it("offers no second copy of a page as data", async () => {
+    expect(await get(BOOK, "/_next/data/build/library/on-prayer-11111111.json")).toMatchObject({ status: 404, props: { problem: "missing" } });
   });
 
   it("keeps a page under an hour, copies included", async () => {
@@ -236,6 +241,7 @@ describe("addresses", () => {
     expect(await get(`${BOOK}/chapter-9~old/two`)).toMatchObject({ status: 308, moved: "/library/on-thanksgiving-22222222/thanks~t" });
     expect((await get(`${BOOK}/old/secret`)).status).toBe(404);
     expect((await get(`${BOOK}/old/unknown`)).status).toBe(404);
+    expect((await get(`${BOOK}/%00`)).status).toBe(404);
   });
 });
 
@@ -251,11 +257,31 @@ describe("a chapter page", () => {
     expect(html).toContain(`href="${BOOK}/chapter-2~i.ii"`);
   });
 
-  it("never describes itself with words the author rejects", async () => {
-    api.books[OPEN].chapters[0][2].reverse();
-    expect((await get(CHAPTER)).props!.meta).toMatchObject({ description: expect.stringMatching(/^“It is good to pray/) });
-    api.books[OPEN].chapters[0][2] = [passage("i.i", 2, "It would seem.", { voice: "rejected", unit_label: "Objection 1" })];
-    expect((await get(CHAPTER)).props!.meta).toMatchObject({ description: "Chapter 1. On Prayer, by Ambrose." });
+  it("describes itself with its opening words only when they are surely the author's", async () => {
+    const PLAIN = "Chapter 1. On Prayer, by Ambrose.";
+    const condemned = `The holy Synod declares and defines this opinion: "Any tyrant can lawfully and meritoriously be killed ${"by any subject ".repeat(12)}" is erroneous.`;
+    const cases: [string, ReturnType<typeof passage>[]][] = [
+      [`“It is good to pray at every hour, and to give thanks. `, [passage("i.i", 1, LONG)]],
+      // A chapter that holds a rejected position, wherever it stands in it.
+      [PLAIN, [passage("i.i", 1, LONG), passage("i.i", 2, "It would seem.", { voice: "rejected" })]],
+      [PLAIN, [passage("i.i", 1, "Arius wrote thus.", { voice: "condemned" })]],
+      // Constance, session 15: the verdict comes after the cut.
+      [PLAIN, [passage("i.i", 1, condemned)]],
+      [PLAIN, [passage("i.i", 1, `“${LONG}” So says Pelagius, wrongly.`)]],
+    ];
+    for (const [expected, passages] of cases) {
+      api.books[OPEN].chapters[0][2] = passages;
+      const { description } = (await get(CHAPTER)).props!.meta as { description: string };
+      expect(description.startsWith(expected), description).toBe(true);
+    }
+  });
+
+  it("describes a Summa article by its answer", () => {
+    const article = [passage("a", 1, "It would seem not.", { voice: "rejected", unit_label: "Objection 1" }),
+      passage("a", 2, "On the contrary, it is written.", { unit_label: "On the contrary" }),
+      passage("a", 3, "I answer that, it is so.", { unit_label: "I answer that" })];
+    expect(openingWords("summa", article)).toBe("I answer that, it is so.");
+    expect(openingWords("summa", article.slice(0, 2))).toBeNull();
   });
 
   it("stays out of Google when very short, and works all the same", async () => {
@@ -266,6 +292,30 @@ describe("a chapter page", () => {
     expect(html).toContain(CHAPTER);
     expect(html).not.toContain("i.ii");
   });
+});
+
+it("says nothing of its own about a document that has no page", async () => {
+  Object.assign(api.books[OPEN].document, {
+    metadata: { url: "https://www.vatican.va/meta.html" },
+    overview_notes: [{ kind: "authority", text: `An old edition; for current teaching see the ${SECRET}.` }, { kind: "authority", text: `See ${SECRET}.` }],
+    facts: { superseded_by: EXCERPT, superseded_note: `Kept as history. ${SECRET} replaced it.` },
+  });
+  for (const path of [BOOK, CHAPTER]) {
+    const { html, props } = await get(path);
+    expect(html).toContain("An old edition.");
+    // The props too: Next also serves them on their own, as the page's data.
+    expect(html + JSON.stringify(props)).not.toMatch(new RegExp(`${SECRET}|${EXCERPT}|vatican`));
+  }
+});
+
+it("asks for a decision on every new page of the app", () => {
+  // A page is kept out of Google unless it is named here as showing no document.
+  const LISTED = ["/", "/login", "/signup", "/update-password", "/privacy"];
+  const pages = (readdirSync(new URL("../../app", import.meta.url), { recursive: true }) as string[])
+    .filter((file) => /(^|\/)page\.tsx$/.test(file)).map((file) => `/${file.replace(/\/?page\.tsx$/, "")}`);
+  expect(pages).toContain("/search");
+  expect(pages.filter((page) => !LISTED.includes(page)
+    && !NOINDEX_PATHS.some((path) => page === path || page.startsWith(`${path}/`)))).toEqual([]);
 });
 
 it("keeps every page that can show an excerpt-only document out of Google, and fetchable", async () => {

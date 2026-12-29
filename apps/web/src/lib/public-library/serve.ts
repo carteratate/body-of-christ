@@ -15,12 +15,14 @@ export type Answer<T> = { page: T } | { moved: string } | null;
  * never kept at all.
  */
 export async function serve<T extends object>(
-  { res }: Pick<GetServerSidePropsContext, "res">,
+  { req, res }: Pick<GetServerSidePropsContext, "req" | "res">,
   load: () => Promise<Answer<T>>,
 ): Promise<GetServerSidePropsResult<Served<T>>> {
   const keep = `public, max-age=0, s-maxage=${PAGE_SECONDS}`;
   try {
-    const answer = await load();
+    // Next also offers every page's data as JSON under `/_next/data`, for its scripts.
+    // These pages have none, so nothing needs it and it would only be a second copy.
+    const answer = req.url?.startsWith("/_next/data/") ? null : await load();
     if (answer && "moved" in answer) {
       res.setHeader("Cache-Control", keep);
       return { redirect: { destination: answer.moved, statusCode: 308 } };
