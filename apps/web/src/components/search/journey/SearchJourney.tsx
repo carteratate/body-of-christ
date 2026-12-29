@@ -9,7 +9,7 @@ import type { Size } from "./layout";
 import { FADE, edge, pictureTime, planFor, revealAt, type Plan } from "./schedule";
 import { captionFor } from "./story";
 
-export const DEFAULT_LOOK: JourneyLook = { widths: "gentle", words: true, logo: false, collections: "cards" };
+export const DEFAULT_LOOK: JourneyLook = { widths: "gentle", words: true };
 
 interface Props {
   /** The steps so far, oldest first. Later ones may be added; none is used before its `at`. */
@@ -32,7 +32,7 @@ function readInk(element: HTMLElement): Ink {
   const text = token("--color-brand-primary");
   const ground = token("--color-brand-bg");
   const light = document.documentElement.dataset.theme === "light";
-  return { text, ground, light, muted: token("--color-brand-muted"), onColour: light ? text : ground, font: style.fontFamily, logo: null };
+  return { text, ground, light, muted: token("--color-brand-muted"), onColour: light ? text : ground, font: style.fontFamily };
 }
 
 export function SearchJourney(props: Props) {
@@ -63,17 +63,8 @@ export function SearchJourney(props: Props) {
     let drawable = Boolean(under && over);
     let fresh = true; // the lower layer must be painted again
 
-    let ink: Ink;
-    const dress = () => {
-      const next = readInk(element);
-      ink = next;
-      fresh = true;
-      const logo = new Image();
-      logo.onload = () => { if (ink === next) ink = { ...next, logo }; };
-      logo.src = `/query-logo-classical-serif-${next.light ? "light" : "dark"}.png`;
-    };
-    dress();
-    const themes = new MutationObserver(dress);
+    let ink = readInk(element);
+    const themes = new MutationObserver(() => { ink = readInk(element); fresh = true; });
     themes.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     // Sharp enough on a phone without drawing nine device pixels for each one on the page.

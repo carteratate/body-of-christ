@@ -50,7 +50,7 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
   const [searchKey, setSearchKey] = useState(SEARCHES.find((s) => s.key === start.search)?.key ?? SEARCHES[0].key);
   const search = SEARCHES.find((s) => s.key === searchKey)!;
   const [pretend, setPretend] = useState<Pretend>((start.pretend as Pretend) ?? "real");
-  const [look, setLook] = useState<JourneyLook>(() => ({ ...DEFAULT_LOOK, logo: true, ...Object.fromEntries([...new URLSearchParams(start.look ?? "")].map(([k, v]) => [k, v === "true" ? true : v === "false" ? false : v])) }));
+  const [look, setLook] = useState<JourneyLook>(() => ({ ...DEFAULT_LOOK, ...Object.fromEntries([...new URLSearchParams(start.look ?? "")].map(([k, v]) => [k, v === "true" ? true : v === "false" ? false : v])) }));
   const [still, setStill] = useState<boolean | undefined>(start.still ? true : undefined);
   const [theme, setTheme] = useState<"dark" | "light" | null>(null);
   const [panel, setPanel] = useState(start.panel === "open");
@@ -129,11 +129,6 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
   );
   const stages = STAGES.map(({ name, stage }) => <Chip key={stage} onClick={() => jump(stageTime(plan, stage))}>{name}</Chip>);
 
-  // Always in view, and it changes only the look: the animation keeps its place.
-  const compare = (
-    <Chip on={look.logo} onClick={() => choose({ logo: !look.logo })}>{look.logo ? "Logo on" : "Logo off"}</Chip>
-  );
-
   const controls = (
     <div className="space-y-5 px-4 pb-6 pt-3 text-sm">
       <p className="rounded-lg bg-brand-bg px-3 py-2 text-xs leading-5 text-brand-muted">
@@ -168,10 +163,6 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
         <Chip on={look.widths === "gentle"} onClick={() => choose({ widths: "gentle" })}>Gentle</Chip>
         <Chip on={look.widths === "true"} onClick={() => choose({ widths: "true" })}>True</Chip>
       </Group>
-      <Group title="Collections" note="How the bubbles and the library bar look.">
-        <Chip on={look.collections === "cards"} onClick={() => choose({ collections: "cards" })}>Like the result cards</Chip>
-        <Chip on={look.collections === "solid"} onClick={() => choose({ collections: "solid" })}>Solid</Chip>
-      </Group>
       <Group title="Numbers and names" note="The counts in the bubbles, and the collection names on a laptop.">
         <Chip on={look.words} onClick={() => choose({ words: true })}>Show</Chip>
         <Chip on={!look.words} onClick={() => choose({ words: false })}>Hide</Chip>
@@ -201,7 +192,6 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
           <span className="font-brand text-lg text-brand-accent">TheoCorpus</span>
           {panel && <Round label="Hide the controls" onClick={() => setPanel(false)}><X size={17} /></Round>}
         </div>
-        <div className="px-4 pb-4">{compare}</div>
         {panel ? (
           <><div className="px-4">{transport}</div><div className="mt-2 min-h-0 flex-1 overflow-y-auto">{controls}</div></>
         ) : (
@@ -215,7 +205,6 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
       <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         <header className="flex h-[52px] shrink-0 items-center gap-1 border-b border-brand-bg bg-brand-surface px-3 md:hidden">
           <span className="min-w-0 flex-1 px-1 font-brand text-lg text-brand-accent">TheoCorpus</span>
-          {compare}
           <Round label="Play again" onClick={() => { setPanel(false); restart(); }}><RotateCcw size={18} /></Round>
           <Round label="Controls" onClick={() => setPanel(!panel)}><SlidersHorizontal size={18} /></Round>
         </header>

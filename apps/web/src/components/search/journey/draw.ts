@@ -10,11 +10,8 @@ export interface JourneyLook {
   readonly widths: LayoutOptions["widths"];
   /** The numbers and the collection names. */
   readonly words: boolean;
-  readonly logo: boolean;
-  /** What belongs to a collection: tinted and outlined like its result cards, or solid. */
-  readonly collections: "cards" | "solid";
 }
-export interface Ink { readonly text: string; readonly muted: string; readonly ground: string; /** For numbers on a coloured bubble. */ readonly onColour: string; readonly light: boolean; readonly font: string; /** Once it has loaded. */ readonly logo: CanvasImageSource | null }
+export interface Ink { readonly text: string; readonly muted: string; readonly ground: string; /** For numbers on a coloured bubble. */ readonly onColour: string; readonly light: boolean; readonly font: string }
 
 const parse = (hex: string) => hexToRgb(hex).split(",").map(Number) as unknown as Rgb;
 const GOLD = parse(FALLBACK_HEX);
@@ -31,8 +28,6 @@ const stageOf = (key: string, kind: LaneKind, place: number): StageName =>
 /** A bubble fills as its funnel reaches it. */
 const landing = (p: number) => smooth((p - 0.86) / 0.14);
 const DOT = 1.8;
-/** The drawing within the 256 px logo file, without the margin around it. */
-const LOGO = { x: 46, y: 15, width: 163, height: 232 };
 
 /** Short names for the library bar, where the full one does not fit. */
 const SHORT: Record<string, string> = {
@@ -161,10 +156,9 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
     const ctx = base;
     ctx.clearRect(0, 0, size.width, size.height);
     // What has done its work steps back.
-    const cards = look.collections === "cards";
     // A tint is quiet already, so it steps back half as far.
-    const collectionBubble = (x: number, y: number, r: number, colour: Rgb, dim: number, solid: number, appear: number) =>
-      (cards ? cardBubble(ctx, x, y, r, colour, lerp(1, dim, 0.5), ink.ground, appear) : bubble(ctx, x, y, r, colour, solid * dim, ink.ground, appear));
+    const collectionBubble = (x: number, y: number, r: number, colour: Rgb, dim: number, appear: number) =>
+      cardBubble(ctx, x, y, r, colour, lerp(1, dim, 0.5), ink.ground, appear);
     const early = 1 - 0.5 * gather;
     const middle = 1 - 0.35 * gather;
 
@@ -211,15 +205,13 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
         ctx.beginPath();
         ctx.roundRect(x + inset, layout.barY + inset, Math.max(1, width - 2 * inset), layout.barHeight - 2 * inset, Math.max(0, corner - inset));
       };
-      ctx.fillStyle = rgba(colourOf(c.key), there * (cards ? CARD.fill : 0.92 - 0.3 * gather));
+      ctx.fillStyle = rgba(colourOf(c.key), there * CARD.fill);
       shape(0);
       ctx.fill();
-      if (cards) {
-        ctx.strokeStyle = rgba(colourOf(c.key), there * CARD.border * (1 - 0.3 * gather));
-        ctx.lineWidth = 1;
-        shape(0.5);
-        ctx.stroke();
-      }
+      ctx.strokeStyle = rgba(colourOf(c.key), there * CARD.border * (1 - 0.3 * gather));
+      ctx.lineWidth = 1;
+      shape(0.5);
+      ctx.stroke();
     });
     const known = seen.pooled ? smooth((time - seen.pooled.at) / 0.8) : 0;
     const usualJoined = radius(unit, scene.joined.usual);
@@ -234,9 +226,9 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
         fits ? (gather < 0.5 ? ink.onColour : ink.text) : ink.text, alpha, fits ? "center" : "left", 600);
     }
     columns.forEach((c, i) => lanes[i].forEach((lane) =>
-      collectionBubble(lane.x, lane.y, grown(lane.r, at(lane.stage)), colourOf(c.key), early, 0.86, show(at(lane.stage)))));
+      collectionBubble(lane.x, lane.y, grown(lane.r, at(lane.stage)), colourOf(c.key), early, show(at(lane.stage)))));
     columns.forEach((c, i) =>
-      collectionBubble(c.sift, layout.siftY, grown(sentR[i], sift), colourOf(c.key), middle, 0.9, show(sift)));
+      collectionBubble(c.sift, layout.siftY, grown(sentR[i], sift), colourOf(c.key), middle, show(sift)));
 
     if (look.words) {
       const write = writer(ctx, ink);
@@ -249,7 +241,7 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
         });
       // A number appears once it is exact.
       const inside = (count: number | null, x: number, y: number, r: number, alpha: number) => {
-        if (count && r >= 5) write(String(count), x, y + 0.5, Math.max(7.5, Math.min(15, r * 0.95 - 1)), gather < 0.5 && !cards ? ink.onColour : ink.text, alpha, "center", 600);
+        if (count && r >= 5) write(String(count), x, y + 0.5, Math.max(7.5, Math.min(15, r * 0.95 - 1)), ink.text, alpha, "center", 600);
       };
       columns.forEach((c, i) => {
         lanes[i].forEach((lane) => inside(lane.real, lane.x, lane.y, lane.r, exact(plan, "rise", time) * (1 - 0.35 * gather)));
@@ -271,19 +263,10 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
       mouth: { x0: center - keptR * 0.96, x1: center + keptR * 0.96, y: y.kept }, goal: { x: center, y: y.shown, tip: grown(shownR, pick) } },
     // Nothing more is set aside, so the last funnel keeps its width all the way to the top.
     { name: "line", count: scene.shown.usual, to: LIGHT_GOLD, alpha: 0.5,
-      mouth: { x0: center - shownR * 0.8, x1: center + shownR * 0.8, y: y.shown }, goal: { x: center, y: layout.logo ? layout.logo.top + layout.logo.height - 3 : 0, tip: shownR * 0.8 } },
+      mouth: { x0: center - shownR * 0.8, x1: center + shownR * 0.8, y: y.shown }, goal: { x: center, y: 0, tip: shownR * 0.8 } },
   ] as const;
   for (const b of last) beam(ctx, b.mouth, b.goal, geo(at(b.name)), b.name === "line" ? LIGHT_GOLD : GOLD, b.to, b.alpha * show(at(b.name)) * (b.name === "line" ? 1 : swell(b.name)), ink.light);
   last.forEach((b, i) => flow(ctx, b.name, b.mouth, b.goal, LIGHT_GOLD, 0.9, b.count, i));
-  if (layout.logo && ink.logo) {
-    // Faint from the start; the last beam lights it. Its own ground is the page's.
-    const { top: logoTop, height } = layout.logo;
-    const width = height * (LOGO.width / LOGO.height);
-    ctx.globalAlpha = lerp(0.24 * smooth(time / 0.9), 1, smooth((at("line") - 0.8) / 0.2));
-    ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(ink.logo, LOGO.x, LOGO.y, LOGO.width, LOGO.height, center - width / 2, logoTop, width, height);
-    ctx.globalAlpha = 1;
-  }
   gold(ctx, center, y.pool, grown(poolR, gather), 1 - 0.3 * landing(weigh), ink.ground, show(gather));
   gold(ctx, center, y.kept, grown(keptR, weigh), 1 - 0.2 * landing(pick), ink.ground, show(weigh));
   gold(ctx, center, y.shown, grown(shownR, pick), 1, ink.ground, show(pick), 0.25);
