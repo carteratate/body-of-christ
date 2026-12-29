@@ -1,6 +1,6 @@
 # Experiment 020: more room for the Church Fathers
 
-**Status, 29 Dec 2026:** Carter approved both steps. Step 2 runs only if step 1 passes and he confirms at least $2.00 is left at OpenAI. The live site does not change.
+**Status, 29 Dec 2026: step 1 passed** (38 more exceptional passages reach Luna than are lost; the rule asked for 15). Carter approved both steps. Step 2 has not run: it waits for him to confirm at least $2.00 is left at OpenAI. The live site does not change.
 
 Every collection gets the same treatment today, whatever its size: searches 50 deep, one Cohere call's worth of reading, 10 places before the first ranking call (Luna). The Church Fathers hold 31,462 passages, and in Experiment 018 readers saw 21% of their known exceptional passages, against 53% elsewhere.
 
@@ -20,6 +20,22 @@ The 30 questions of Experiment 018. Cohere scores the passages it has not scored
 **Rule, fixed before buying:** go on to step 2 if exceptional passages gained, less those lost, are at least 15 over the 30 searches.
 
 Limits: $0.25 at Cohere for this step ($0.35 for both).
+
+**Result:** passed. $0.16 at Cohere, 164 new grades, 0.41 million Claude subscription tokens.
+
+| 30 searches | Gain a place | Of them exceptional | Strong | Lose a place | Of them exceptional | Strong |
+|---|---|---|---|---|---|---|
+| Church Fathers | 358 | 35 | 109 | 0 | 0 | 0 |
+| Summa | 40 | 3 | 9 | 37 | 0 | 4 |
+| Church law | 0 | 0 | 0 | 152 | 0 | 0 |
+
+- The gain is on 9 of the 30 questions; the other 21 neither gain nor lose exceptional passages.
+- Three passages readers see today lose their place (two Church law, one Summa).
+- Free check: today's 60 Summa and Fathers lists were rebuilt first. 55 matched exactly, 4 had the same passages with some in another order (equal keyword scores), and 1 differed by one passage.
+- Of the 35 exceptional Fathers gained, Cohere already read 15 today but they had no place; 14 were found but not read; 6 were not found.
+- Luna would rate about 100 passages a search instead of 93.
+- Batch 17 went live on 29 Dec during this step, adding 5,227 Fathers passages. They are left out, so the idea is not credited with them.
+- This counts what reaches Luna. Terra still reads 30, so it does not show that readers get more.
 
 ## Step 2: finished lists
 
