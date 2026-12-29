@@ -5,6 +5,7 @@ import pytest
 import card_notes
 from checks import card_notes as check
 from model import Document, Passage, Work
+from rights_inventory import SOURCES
 
 
 def _passage(n: int, note=None, metadata=None, work_key=None) -> Passage:
@@ -226,6 +227,26 @@ def test_an_unknown_note_stops_the_build_until_it_has_a_kind():
                                 "text (whatever).")
     with pytest.raises(card_notes.CardNoteError, match="FACT_NOTES"):
         card_notes.apply(_document([_passage(0)], notes="A new document note."), None)
+
+
+@pytest.mark.skipif(not (SOURCES / "bible").is_dir(),
+                    reason="needs the gitignored datapipeline/sources/")
+def test_every_built_document_passes_the_card_notes_gate():
+    # A stage refuses a note without card wording, or one repeating the header, at its
+    # start (batches 15 and 17).
+    import build_cache
+    import registry
+    from publication import SOURCE_BUILDS
+
+    entries = registry.current().entry_by_document
+    found = []
+    for docs in build_cache.source_builds(SOURCE_BUILDS).values():
+        for d in docs:
+            try:
+                found += check.problems(card_notes.apply(d, entries.get(d.id)))
+            except card_notes.CardNoteError as e:
+                found.append(f"{d.title}: {e}")
+    assert found == []
 
 
 # --------------------------------------------------------------------------- the tables
