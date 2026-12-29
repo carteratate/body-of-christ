@@ -9,7 +9,7 @@ passages to show, up to 20, with no quota buttons ([`site-choice.md`](site-choic
 Experiments 006 to 010 call "production" the model before it, GPT-5.6 Luna with medium reasoning.
 
 - **019, more room for passages already found** ($2.37, 30 questions): keep today's site. Terra reading 60 passages instead of 30: judge 13 for, 12 against, points clearly lower (67.8 to 66.0 of 75). The same with 90 places shared by score: 16 for, 8 against (luck 1 in 7), points slightly lower (66.9).
-  19 of the 85 missed passages came in, but as many exceptional ones went out. Sharing did beat not sharing, 22 to 7. Not tested: sharing with Terra still reading 30. [`experiment-019.md`](experiment-019.md).
+  It brought in 30 exceptional passages and lost 36. Sharing did beat not sharing, 22 to 7. Not tested: sharing with Terra still reading 30. [`experiment-019.md`](experiment-019.md).
 - **018, what do we never find?** ($15.06, 30 questions): 250 exceptional passages were not shown, and in two blind readings 85 clearly improve the list. 43 of the 85 were found and rated well, then dropped for lack of places (10 a collection, about 30 on the shortlist); 10 were found but not read; 23 were never found. Three broad questions weigh heavily.
   Cohere Embed 5 Pro narrowly earns a finished-list test; Voyage 4 Large does not. Terra reading 60 was then tested in 019 and did not help. [`experiment-018.md`](experiment-018.md).
 - **017, passages named by a model** ($3.01, 45 questions, 75 searches): recommended by its rule. GPT-6.1 Terra names passages and the ones we hold skip Cohere. Judge 53 for, 16 for now, 6 undecided; 13 to 2 on questions the prompt was not written from.
