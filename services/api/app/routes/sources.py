@@ -43,6 +43,12 @@ def _visible(sql: str, schema: corpus_schema.CorpusSchema) -> str:
 # list, so a reader-access sync shows here at once instead of after the hour's TTL.
 _EXCERPT_SQL = "SELECT id::text AS id FROM documents WHERE reader_access = 'excerpt'"
 
+# The public list closes a retired document with them. The cached list keeps a retired
+# one for up to an hour when no restart follows, and the public book pages take
+# `open_to_guests` from here, so it must read closed at once. Needs 0042, which the
+# public list already requires.
+_PUBLIC_CLOSED_SQL = _EXCERPT_SQL + " OR retired_at IS NOT NULL"
+
 
 class SourceDocument(BaseModel):
     id: str
@@ -163,7 +169,7 @@ async def _excerpt_ids(conn, public: bool) -> set[str]:
     recent = _recent_excerpt_ids(public)
     if recent is not None:
         return recent
-    ids = {r["id"] for r in await conn.fetch(_EXCERPT_SQL)}
+    ids = {r["id"] for r in await conn.fetch(_PUBLIC_CLOSED_SQL if public else _EXCERPT_SQL)}
     if public:
         _public_excerpt_ids, _public_excerpt_ts = ids, time.monotonic()
     return ids

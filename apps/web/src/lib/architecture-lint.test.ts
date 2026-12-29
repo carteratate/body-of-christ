@@ -32,6 +32,7 @@ const REFUSED: [string, string, string][] = [
 
 const ALLOWED: [string, string, string][] = [
   ["the proxy's host and fetch", "src/app/v1/[...path]/route.ts", "export const a = () => fetch(process.env.API_URL!);"],
+  ["the public pages' host and fetch", "src/lib/public-library/source.ts", "export const a = () => fetch(process.env.API_URL!);"],
   ["api.ts's fetch", "src/lib/api.ts", "export const a = () => fetch('/v1/me');"],
   ["the decoder", "src/lib/search-stream.ts", "export const a = new TextDecoder();"],
   ["Array.from", CARD, "export const a = Array.from([1]);"],
