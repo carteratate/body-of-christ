@@ -14,7 +14,7 @@ import { serve, type Served } from "@/lib/public-library/serve";
 import { bookContents, openBooks } from "@/lib/public-library/source";
 import { readerHref } from "@/lib/readerNavigation";
 
-export const config = { unstable_runtimeJS: false, maxDuration: 30 };
+export const config = { unstable_runtimeJS: false, maxDuration: 60 };
 
 type Props = { toc: TocResponse };
 

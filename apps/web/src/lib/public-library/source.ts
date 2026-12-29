@@ -29,7 +29,8 @@ const TIMEOUT_MS = 10_000;
 // API requests running and this many waiting; past that it answers 503, "try later".
 const MAX_RUNNING = 6;
 const MAX_WAITING = 60;
-// With `TIMEOUT_MS`, well inside the pages' `maxDuration`, so the 503 is ours to send.
+// A page asks for up to three things in a row, so with `TIMEOUT_MS` this keeps the slowest
+// failure inside the pages' `maxDuration` (60 s), and the 503 is ours to send.
 const MAX_WAIT_MS = 8_000;
 let running = 0;
 const waiting: (() => void)[] = [];

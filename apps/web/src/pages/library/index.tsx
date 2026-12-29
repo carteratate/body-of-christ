@@ -7,7 +7,7 @@ import { shelves, type Shelf } from "@/lib/public-library/shelves";
 import { openBooks } from "@/lib/public-library/source";
 
 // These pages need no scripts: a crawler and a reader get the same whole page.
-export const config = { unstable_runtimeJS: false, maxDuration: 30 };
+export const config = { unstable_runtimeJS: false, maxDuration: 60 };
 
 type Props = { shelves: Shelf[] };
 
