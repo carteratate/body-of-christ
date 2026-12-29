@@ -10,6 +10,7 @@ import time
 from collections.abc import Callable
 
 from app.config import settings
+from app.rag import progress
 from app.rag.pipelines import trace as stage_trace
 from app.rag.pipelines.registry import PipelineConfig, RetrievalConfig
 from app.rag.search_plan import SearchPlan
@@ -651,6 +652,9 @@ async def _run(
         # vector retrieval rather than after them, and is awaited where RRF needs it. Its
         # StepTiming is its own run time. If an earlier step fails (or the run is
         # cancelled), the finally below cancels it, so no query is left running.
+        if config.retrieval.hyde:
+            progress.report("planned", lambda: {"samples": hyde_s25.sample_counts(
+                collections, all_bible_genres=focused_bible_hyde, scopes=scopes)})
         fts_task: asyncio.Task | None = None
         if config.retrieval.fts:
             async def _keyword_search() -> tuple[dict, float]:
@@ -659,6 +663,7 @@ async def _run(
                     query, collections, quota, user_id, k=k, mode=config.retrieval.fts_mode,
                     scopes=scopes,
                 )
+                progress.report("keyword")
                 return found, time.perf_counter() - t0
 
             fts_task = asyncio.create_task(_keyword_search())
@@ -711,6 +716,11 @@ async def _run(
         pre_enrichment = {col: list(chunks) for col, chunks in merged.items()}
         merged    = await _timed_async("fetch_positions", fetch_positions.run(merged))
         _trace_eligibility(pre_enrichment, merged)
+        # What Cohere is about to read, which is fewer than were found when they are long.
+        progress.report("found", lambda: {"collections": {
+            col: progress.found_by(vec_raw.get(col, []), fts_raw.get(col, []),
+                                   rerank_cohere.packed(query, merged.get(col, []))[0])
+            for col in collections}})
         return merged, pre_enrichment
 
     two_calls = config.two_calls if site_chooses else None

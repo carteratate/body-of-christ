@@ -7,6 +7,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SearchPage } from "./SearchPage";
 import { SearchRestoreHttpError, type ChunkResult, type SearchStreamCallbacks } from "@/lib/api";
+import type { SearchStep } from "@/lib/search-progress";
 import { __resetClientCachesForTests } from "@/lib/client-cache";
 import { prefetchSavedSearchResults } from "@/lib/saved-search-cache";
 import {
@@ -174,16 +175,16 @@ vi.mock("./SearchResults", () => ({
     </div>
   ),
 }));
-vi.mock("./LoadingAnimation", () => ({
-  LoadingAnimation: ({ isQueryDone, onFiltersReady, onReadyToShow, onFadeComplete }: {
-    isQueryDone: boolean;
+vi.mock("./journey/SearchJourney", () => ({
+  SearchJourney: ({ events, onFiltersReady, onReadyToShow, onFadeComplete }: {
+    events: readonly SearchStep[];
     onFiltersReady: () => void;
     onReadyToShow: () => void;
     onFadeComplete: () => void;
   }) => {
     animationMocks.onFiltersReady = onFiltersReady;
     return (
-      <div data-testid="loading-animation" data-query-done={String(isQueryDone)}>
+      <div data-testid="loading-animation" data-query-done={String(events.some((e) => e.type === "results"))}>
         <button onClick={onFiltersReady}>Animation filters ready</button>
         <button onClick={onReadyToShow}>Animation ready</button>
         <button onClick={onFadeComplete}>Animation faded</button>
@@ -881,6 +882,7 @@ describe("SearchPage animation-gated stream reveal", () => {
 
     await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
     expect(screen.getByTestId("loading-animation").dataset.queryDone).toBe("true");
+    expect(screen.getByText("grace")).toBeTruthy(); // the question, from the start
     expect(screen.queryByText(/Grace perfects nature/)).toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: "Animation ready" }));

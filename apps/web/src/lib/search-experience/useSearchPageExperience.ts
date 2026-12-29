@@ -664,7 +664,7 @@ export function useSearchPageExperience(options: SearchPageExperienceOptions) {
   const snapshot = useSearchExperience(binding.experience, { disposeOnRelease: !slot });
   const view = searchExperienceView(snapshot);
   // A held runtime may be mid-animation from an earlier visit; this page's
-  // LoadingAnimation starts over, so let the runtime catch it up first.
+  // SearchJourney sends its milestones afresh, so let the runtime catch it up first.
   useLayoutEffect(() => {
     binding.experience.send({ type: "resume-presentation" });
   }, [binding]);

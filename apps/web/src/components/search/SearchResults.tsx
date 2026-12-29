@@ -80,7 +80,7 @@ export function SearchResults({
   onDismissFirstContextHint,
 }: SearchResultsProps) {
   if (loading && results.length === 0) {
-    // A search in progress shows LoadingAnimation, over this whole area.
+    // A search in progress shows SearchJourney, over this whole area.
     return isRestoring ? <ResultsSkeleton /> : null;
   }
 
