@@ -1,6 +1,6 @@
 # Experiment 018: what do we never find?
 
-**Answer, 28 Dec 2026: the site misses about three clearly worthwhile passages a question, and running out of places loses more of them than failing to find them.** On 30 questions, 250 passages graded exceptional were not shown (170 were). Two blind readers agreed that 85 of them clearly improve the list. Of those 85, 44 were found, read and rated well, then dropped because a step has a fixed number of places; 33 were never found or were cut before anyone read them; Terra left out 8. Nothing on the live site has changed.
+**Answer, 28 Dec 2026: the site misses about three clearly worthwhile passages a question, and it loses many of them after finding them.** On 30 questions, 250 passages graded exceptional were not shown (170 were). In two blind readings, 85 of them clearly improve the list. Of those 85, 43 were found, read and rated well, then dropped because a step has a fixed number of places; 10 were found but not read by Cohere; 23 were never found; 8 were left out by Terra; 1 was merged as a near-duplicate. Which step loses most is not settled for searches in general: three broad questions hold 23 of the 43. Nothing on the live site has changed.
 
 The study asks which great passages readers never see, in every collection, and **where each one dies**. The same work says whether a newer embedding model would find more.
 
@@ -60,7 +60,7 @@ Against ours, Cohere is better on 7 questions and worse on 4 (luck gives a gap t
 
 ### Do the misses add anything?
 
-Two readers scored each missed passage 0 to 3 for how much it improves the list, with shown exceptional passages hidden among them. They gave the same score 84% of the time.
+Two readings scored each missed passage 0 to 3 for how much it improves the list. Up to four shown exceptional passages a question were taken out of the list and hidden among them, so the list they compared with was a little shorter than the real one. Both readings are the same model with the same instructions and a different order: giving the same score 84% of the time shows it is consistent, not that a second judge agrees.
 
 | | Missed (250) | Shown (61 hidden controls) |
 |---|---|---|
@@ -74,14 +74,16 @@ The 85 are called **real misses** below. They fall in 20 of the 30 questions.
 | Step | Exceptional, not shown (250) | Real misses (85) |
 |---|---|---|
 | Never found | 68 | 23 |
-| Found by one search, cut before Cohere read it | 30 | 10 |
+| Found, but cut before Cohere read it | 30 | 10 |
 | Cohere read it, did not pass it on | 68 | 27 |
-| Luna rated it too low | 0 | 0 |
+| Luna rated it too low (deeper passages were mostly graded only if Luna rated them high; see the random sample) | 0 | 0 |
 | Outside the shortlist of about 30, or a near-duplicate | 34 | 17 |
 | Terra left it out | 50 | 8 |
 
 - **Cohere's step is a limit of places, not of judgement.** All 68 scored above the 0.30 cut-off and lost only because a collection gets 10 places. 49 of the 68, and 18 of the 27 real misses, came 11th to 20th.
 - **The shortlist too.** 32 of the 34 were rated below the best 30; 2 were merged as near-duplicates. Luna gave 0.90 or more to 1,279 passages, 327 of them exceptional, so its top is crowded.
+- **Most of what Cohere never read was cut for room too:** 28 of the 30 were on the site's merged lists, past what one Cohere call holds.
+- **Three broad questions weigh heavily:** they hold 33 of the 85, and 23 of the 44 lost at the two steps with fixed places. In the other 27 questions those two steps lose 21, and 24 were never found or never read. Counting each question once, luck alone would give a gap like 44 to 33 about half the time (48%).
 
 Real misses by collection: Church Fathers 40, theologians 24, Summa 14, Bible 4, and one each in the Catechism, councils and papal texts. Church law and the Roman Curia: none.
 
@@ -104,7 +106,7 @@ Of the 23 real misses never found, our own model finds 7 with these deeper searc
 
 ### What a patient agent adds
 
-60 of the 85 real misses were among Opus's finds, in 19 questions. Of its 96 exceptional finds, 78 first appeared in a search by meaning, usually in new words; 7 by looking up a remembered reference, 7 by exact words, 4 by reading on or browsing.
+60 of the 85 real misses were among Opus's finds, in 19 questions. Of its exceptional finds 62% were real misses, against 16% of the exceptional passages it did not find: it saw the list and was told to add to it. Of its 96 exceptional finds, 78 first appeared in a search by meaning, usually in new words; 7 by looking up a remembered reference, 7 by exact words, 4 by reading on or browsing.
 
 ### What Luna's rating hides
 
@@ -116,7 +118,8 @@ $11.42 for the embeddings and searches at Cohere and Voyage (list price), $3.64 
 
 ### Next, not approved
 
-1. **More places:** pass up to 20 from each collection and widen the shortlist, compared on finished lists. It could reach up to 44 of the 85. Cost and waiting time must be measured.
+1. **Let Terra read about 60 passages instead of 30.** One change, and nothing Terra reads today loses its place. In the saved searches it would put about 16 of the 85 in front of Terra, which must still pick them. About 67 passages a search pass Luna's cut-off. Cost and waiting time must be measured.
+   **Passing 20 from each collection instead of 10** adds only about 5 more at that length, nearly doubles what Luna reads (about 93 to 175), and with today's 30 would push out about a third of what is shown now. Try it after, if at all.
 2. **Cohere's embeddings on finished lists,** as the rule allows; switching means a full publish.
 3. **A deeper search for readers who ask for it,** built on the hunt.
 
@@ -130,6 +133,7 @@ $11.42 for the embeddings and searches at Cohere and Voyage (list price), $3.64 
 
 - Hunter, graders and readers are all Claude, so they may share blind spots.
 - The hunter saw the site's list and was told to add to it, so its finds lean towards what the readers reward.
+- **One rule did not hold in the hunts:** passages of works the site shows only in excerpts could be opened one by one by their number, and hunters read some neighbouring ones that way. The text stayed in the private logs on the Lenovo. Fixed since: such a passage opens only once a search or a reference leads to it.
 - The real misses are, by definition, what the site's search with our embeddings did not show; that comparison favours neither side cleanly.
 - A passage no search, model or browsing turns up stays invisible. "Never found" is a floor.
 

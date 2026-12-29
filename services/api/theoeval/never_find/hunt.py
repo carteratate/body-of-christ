@@ -133,6 +133,8 @@ def run(folder: Path, prompt: str) -> dict[str, Any]:
                 p.kill()
     _, _, result = parse_stream("\n".join(json.dumps(e) for e in events))
     seconds = time.monotonic() - began
+    if stopped is None and not any(e.get("subtype") == "init" for e in events):
+        stopped = "no start event: cannot confirm what the session could use"
     if stopped is None and (result is None or result.get("is_error") or code != 0):
         stopped = f"ended without an answer (exit {code})" if seconds < SECONDS_A_HUNT else "ran out of time"
     # The result's own count covers messages whose events carried a partial one.
@@ -144,7 +146,7 @@ def hunt(keys: Sequence[str], authorized_by: str, max_tokens: int, home: Path | 
          running: Callable[[Path, str], dict[str, Any]] = run) -> None:
     """Every question not hunted yet, two at a time. ``max_tokens`` covers every hunt of the experiment so far and to come."""
     store = embedders.store(home)
-    halt = threading.Event()
+    halt, counted = threading.Event(), threading.Lock()
     with store.alone():
         policy = embedders.policy_for(store, authorized_by)
 
@@ -160,7 +162,9 @@ def hunt(keys: Sequence[str], authorized_by: str, max_tokens: int, home: Path | 
             say(f"{key}: started")
             got = running(folder, prompt)
             atomic_write_text(folder / ("stopped.json" if got["stopped"] else "done.json"), json.dumps(got, indent=1, ensure_ascii=False) + "\n")
-            policy.settle(held, Decimal(0))  # its searches are in the ledger itself, read again at the next command
+            with counted:  # its searches are in the ledger, so the cap sees them before the next hunt starts
+                policy.settle(held, Decimal(0))
+                policy._spent = max(policy._spent, store.spent())
             if got["stopped"]:
                 halt.set()
             say(f"{key}: {got['stopped'] or 'done'}; {len(finds(key, home) or [])} finds, {sum(got['tokens'].values()):,} tokens, {got['seconds'] / 60:.0f} minutes")

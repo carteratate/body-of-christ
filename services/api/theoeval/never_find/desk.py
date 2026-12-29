@@ -91,6 +91,7 @@ class Desk:
     def __init__(self, lib: Library, shown: Sequence[str], vectors_of: Vectors, folder: Path) -> None:
         self.lib, self.shown, self.vectors_of, self.folder = lib, set(shown), vectors_of, folder
         self.finds: dict[str, dict[str, str]] = {}
+        self.met: set[int] = set()  # what a search or a reference led to; nothing else of an excerpt-only work opens
 
     # -- names --
 
@@ -153,6 +154,7 @@ class Desk:
     def page(self, order: Sequence[int], a: Mapping[str, Any], size: int, words: Callable[[int], str]) -> str:
         skip = int(a.get("skip") or 0)
         here = order[skip:skip + size]
+        self.met.update(here)
         if not here:
             return "Nothing found." if not skip else "Nothing further."
         rest = len(order) - skip - len(here)
@@ -164,6 +166,7 @@ class Desk:
         if not here:
             near = "; ".join(str(c) for c in got.candidates[:8])
             return f"Not found ({got.outcome}): {got.reason}" + (f" Could be: {near}" if near else "")
+        self.met.update(here[:60])
         if len(here) > 6:
             return f"{len(here)} passages there:\n" + "\n".join(self.heading(n) for n in here[:60])
         return "\n\n".join(f"{self.heading(n)}\n{self.text(n)}" for n in here)
@@ -197,6 +200,8 @@ class Desk:
             if self.lib.rows[n]["reader_access"] != "full" and (before or after):
                 before = after = 0
                 closed = True
+            if self.lib.rows[n]["reader_access"] != "full" and n not in self.met:
+                raise Refused(f"{name} is in a work that can only be searched; it opens once a search or a reference leads to it")
             for m in self.lib.works[w][max(0, k - before):k + after + 1]:
                 if m not in seen:
                     seen.add(m)

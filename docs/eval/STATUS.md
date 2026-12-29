@@ -8,8 +8,8 @@ Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.m
 passages to show, up to 20, with no quota buttons ([`site-choice.md`](site-choice.md)). From 25 Dec until this switch production ranked in one call, GPT-6 Luna at medium reasoning;
 Experiments 006 to 010 call "production" the model before it, GPT-5.6 Luna with medium reasoning.
 
-- **018, what do we never find?** ($15.06, 30 questions): 250 exceptional passages were not shown, and two blind readers agreed 85 clearly improve the list. 44 of the 85 were found and rated well, then dropped for lack of places (10 a collection, about 30 on the shortlist); 33 were never found or never read.
-  Cohere Embed 5 Pro narrowly earns a finished-list test; Voyage 4 Large does not. Next to try, not approved: more places. [`experiment-018.md`](experiment-018.md).
+- **018, what do we never find?** ($15.06, 30 questions): 250 exceptional passages were not shown, and in two blind readings 85 clearly improve the list. 43 of the 85 were found and rated well, then dropped for lack of places (10 a collection, about 30 on the shortlist); 10 were found but not read; 23 were never found. Three broad questions weigh heavily.
+  Cohere Embed 5 Pro narrowly earns a finished-list test; Voyage 4 Large does not. Next to try, not approved: Terra reads 60 passages instead of 30. [`experiment-018.md`](experiment-018.md).
 - **017, passages named by a model** ($3.01, 45 questions, 75 searches): recommended by its rule. GPT-6.1 Terra names passages and the ones we hold skip Cohere. Judge 53 for, 16 for now, 6 undecided; 13 to 2 on questions the prompt was not written from.
   Passage grades level (67.1 to 67.4 of 75). About 0.3 cents more a search. Named passages that had to win a place from Cohere, and three extra search angles, did not help. Carter chose it for every search, with a wait of at most 5 s (28 Dec, PR #905). [`experiment-017.md`](experiment-017.md).
 - **016, does the final step leave out great passages?** (no API money, 30 questions): mostly no. Of 56 exceptional passages left out, two blind readers agreed 9 were clearly worth adding; most repeated the list.

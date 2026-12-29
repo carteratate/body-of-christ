@@ -148,6 +148,7 @@ def test_an_excerpt_only_work_is_found_and_read_but_never_paged_through(desk):
     assert "P2" in use(desk, "search_words", phrases=["closed page"])[0]
     said, _ = use(desk, "read", ids=["P2"], after=3)
     assert "A closed page" in said and "neighbour" not in said.split("A work that can only")[0]
+    assert use(desk, "read", ids=["P3"])[1]  # its neighbour, which no search found: IDs run in order, so guessing would page through
     work = said.split("|")[2].strip()
     assert use(desk, "list_contents", work=work)[1]
     assert "The second passage" in use(desk, "read", ids=["P0"], after=3)[0]

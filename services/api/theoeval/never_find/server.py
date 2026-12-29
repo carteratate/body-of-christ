@@ -52,7 +52,9 @@ async def vectors_of(buyer: embedders.Buyer, text: str) -> dict[str, np.ndarray]
     async def ours() -> np.ndarray:
         usd = (len(text.encode()) + 16) * OPENAI_PER_MILLION / 1_000_000
         name = f"openai:{os.getpid()}:{asyncio.get_running_loop().time()}"
+        held = buyer.policy.reserve(usd)
         buyer.store.log(id=name, state="reserved", usd=str(usd))
+        buyer.policy.settle(held, usd)
         return np.asarray(await embed.run(text), dtype=np.float32)
 
     got = await asyncio.gather(ours(), *(buyer.embed(e, [text], e.query, f"{e.name}:hunt") for e in embedders.ALL.values()))
