@@ -12,7 +12,7 @@ import { AUTHENTICATED_ROUTES } from "../components/layout/AuthenticatedRouteShe
 const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 // Pages drawn without a shell on purpose. Guest prefixes take GuestShell.
-const BARE = ["/", "/login", "/signup", "/update-password", "/privacy", "/onboarding-preview"];
+const BARE = ["/", "/login", "/signup", "/update-password", "/privacy", "/onboarding-preview", "/search-animation-preview"];
 const GUEST = ["/guest", "/search/guest", "/reader/guest"];
 
 const under = (route: string, prefix: string) => route === prefix || route.startsWith(`${prefix}/`);
