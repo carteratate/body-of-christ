@@ -106,15 +106,17 @@ export function flowOf(climb: (age: number) => number, known: number, landed: nu
 }
 
 /** One of a beam's specks: how far up it is, where across the beam (-1 to 1), how visible.
- *  Each beam has one set. While its step runs they lift off one after another and drift up
- *  behind the light; once it has finished, the same ones gather speed and rush in after it. */
+ *  Each beam has one set, in sight for about two seconds: a slow start, then a rush in behind
+ *  the light. Out of a bubble the light is only in sight for about that long, so they drift up
+ *  with it from the first. Out of the library it can climb for five seconds or more, and specks
+ *  would hang there, so they set off when the step has its answer. */
 export function speck(n: number, of: number, seed: number, height: number, age: number, { begin, landed, front, speed, rim }: Flow) {
   const place = (n + scatter(n, seed)) / of;
   const across = part(n * 0.618 + seed * 0.271 + 0.25 * scatter(n + 50, seed)) * 2 - 1;
   // From here on, 0 is where this speck comes into sight and 1 is the bubble it is going to.
   const edge = rim * Math.sqrt(1 - (across * 0.9) ** 2);
   const seen = (h: number) => (h - edge) / (1 - edge);
-  const drift = (h: number) => 0.75 * Math.max(0, seen(h) - (0.03 + 0.38 * place) * (1 - rim));
+  const drift = (h: number) => rim === 0 ? 0 : 0.75 * Math.max(0, seen(h) - (0.03 + 0.38 * place) * (1 - rim));
   let up: number;
   if (age <= begin) up = drift(reach(height));
   else {
@@ -126,7 +128,9 @@ export function speck(n: number, of: number, seed: number, height: number, age: 
     const steady = from > 0 ? Math.min(1 - from, (0.75 * speed * length) / (1 - edge)) : 0;
     up = from + steady * q + (1 - from - steady) * q ** 1.6;
   }
-  const shown = Math.min(1, up / 0.16, (seen(reach(height)) - up) / 0.12);
+  // A short beam is crossed in fewer frames, so its specks fade over more of it.
+  const [fadeIn, fadeOut] = rim === 0 ? [0.08, 0.08] : [0.16, 0.12];
+  const shown = Math.min(1, up / fadeIn, (seen(reach(height)) - up) / fadeOut);
   return shown <= 0 ? null : { up: edge + (1 - edge) * up, across, shown };
 }
 
