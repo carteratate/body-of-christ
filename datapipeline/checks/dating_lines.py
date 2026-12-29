@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from functools import lru_cache
 
 from bs4 import BeautifulSoup
 
@@ -34,6 +35,7 @@ MISPRINTS = {
 }
 
 
+@lru_cache(maxsize=None)
 def printed_year(path: str) -> int | None:
     """The year of the last dating line in a vendored page, or None if it prints none."""
     with open(path, encoding="utf-8", errors="replace") as f:
