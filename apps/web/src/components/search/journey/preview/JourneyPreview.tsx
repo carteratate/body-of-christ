@@ -3,27 +3,27 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Pause, Play, RotateCcw, SlidersHorizontal, X } from "lucide-react";
 import { BottomBar } from "@/components/search/BottomBar";
-import { LoadingAnimation } from "@/components/search/LoadingAnimation";
 import { getCollectionMeta, hexToRgb } from "@/lib/collections";
-import { arrivedBy, type JourneyEvent } from "../events";
+import type { SearchStep } from "@/lib/search-progress";
+import { arrivedBy } from "../events";
 import { ENDING, planFor, revealAt, type Plan, type StageName } from "../schedule";
 import { DEFAULT_LOOK, SearchJourney } from "../SearchJourney";
 import type { JourneyLook } from "../draw";
 import saved from "./searches.json";
 
 /** Development-only: play the new search animation from saved searches and try its choices. */
-interface SavedSearch { key: string; question: string; note: string; ownTimes: boolean; events: JourneyEvent[] }
+interface SavedSearch { key: string; question: string; note: string; ownTimes: boolean; shown: string[]; events: SearchStep[] }
 const SEARCHES = saved as unknown as SavedSearch[];
 const NOTHING = () => {};
 
 type Pretend = "real" | "imagining" | "luna" | "terra" | "early";
-const LATER: Record<Exclude<Pretend, "real" | "early">, { by: number; steps: JourneyEvent["type"][] }> = {
-  imagining: { by: 6, steps: ["written", "imagined", "meaning", "found", "scored", "pooled", "rated", "shortlisted", "results"] },
-  luna: { by: 8, steps: ["rated", "shortlisted", "results"] },
+const LATER: Record<Exclude<Pretend, "real" | "early">, { by: number; steps: SearchStep["type"][] }> = {
+  imagining: { by: 6, steps: ["written", "found", "scored", "pooled", "rated", "results"] },
+  luna: { by: 8, steps: ["rated", "results"] },
   terra: { by: 6, steps: ["results"] },
 };
 
-function retime(events: JourneyEvent[], pretend: Pretend): JourneyEvent[] {
+function retime(events: SearchStep[], pretend: Pretend): SearchStep[] {
   if (pretend === "real") return events;
   if (pretend === "early") {
     const last = events.at(-1)!.at;
@@ -55,24 +55,16 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
   const [theme, setTheme] = useState<"dark" | "light" | null>(null);
   const [panel, setPanel] = useState(start.panel === "open");
   const [full, setFull] = useState(false); // phones: the whole panel, or just its slim strip
-  const [today, setToday] = useState(false);
   const [run, setRun] = useState(0);
-  const [todayFilters, setTodayFilters] = useState(false);
 
   const events = useMemo(() => retime(search.events, pretend), [search, pretend]);
   const plan = useMemo(() => planFor(arrivedBy(events, Infinity)), [events]);
   const collections = useMemo(() => {
     const first = search.events.find((e) => e.type === "started");
-    return first?.type === "started" ? first.collections.map((c) => c.key) : [];
-  }, [search]);
-  const shown = useMemo(() => {
-    const last = search.events.at(-1)!;
-    return last.type === "results" ? last.shown : [];
+    return first?.type === "started" ? first.collections : [];
   }, [search]);
   const resultsAt = events.at(-1)!.at;
   const reveal = revealAt(plan)!;
-  // `LoadingAnimation`'s own script: fixed timers, then 0.2 s once the results are in.
-  const todayShows = Math.max(14.65 + 0.75 * collections.length, resultsAt) + 0.2;
 
   // ── The clock: real seconds, which can be paused, slowed and moved ──
   const watch = useRef({ time: Number(start.at ?? 0), since: 0, speed: 1, playing: false });
@@ -88,30 +80,26 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
     setPlaying(watch.current.playing);
     setSpeed(watch.current.speed);
   }, [clock]);
-  const restart = useCallback((withToday = false) => {
-    setToday(withToday);
-    setTodayFilters(false);
+  const restart = useCallback(() => {
     setRun((r) => r + 1);
-    set({ time: 0, playing: true, ...(withToday ? { speed: 1 } : {}) });
+    set({ time: 0, playing: true });
   }, [set]);
 
   useEffect(() => {
     if (!start.at) set({ time: 0, playing: true });
   }, [set, start.at]);
 
-  const end = Math.max(reveal, today ? todayShows : 0) + 2;
-  const [answered, setAnswered] = useState(false);
+  const end = reveal + 2;
   useEffect(() => {
     let frame = 0;
     const tick = () => {
       frame = requestAnimationFrame(tick);
       const now = clock();
       if (watch.current.playing && now > end) set({ time: end, playing: false });
-      setAnswered(now >= resultsAt);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [clock, end, resultsAt, set]);
+  }, [clock, end, set]);
 
   useEffect(() => {
     if (theme) document.documentElement.setAttribute("data-theme", theme);
@@ -133,11 +121,11 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
 
   const choose = (patch: Partial<JourneyLook>) => setLook((l) => ({ ...l, ...patch }));
   const pick = (key: string) => { setSearchKey(key); restart(); };
-  const jump = (time: number) => { setToday(false); set({ time, playing: false }); };
+  const jump = (time: number) => { set({ time, playing: false }); };
 
   const transport = (
-    <Transport clock={clock} end={end} playing={playing} locked={today} onMove={jump} onRestart={() => restart(today)}
-      onToggle={() => (playing ? set({ playing: false }) : clock() >= end - 0.01 ? restart(today) : set({ playing: true }))} />
+    <Transport clock={clock} end={end} playing={playing} onMove={jump} onRestart={() => restart()}
+      onToggle={() => (playing ? set({ playing: false }) : clock() >= end - 0.01 ? restart() : set({ playing: true }))} />
   );
   const stages = STAGES.map(({ name, stage }) => <Chip key={stage} onClick={() => jump(stageTime(plan, stage))}>{name}</Chip>);
 
@@ -145,7 +133,7 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
     <div className="space-y-5 px-4 pb-6 pt-3 text-sm">
       <p className="rounded-lg bg-brand-bg px-3 py-2 text-xs leading-5 text-brand-muted">
         Results ready at <b className="text-brand-primary">{resultsAt.toFixed(1)} s</b>. This animation shows them
-        at <b className="text-brand-primary">{reveal.toFixed(1)} s</b>; today&apos;s would at <b className="text-brand-primary">{todayShows.toFixed(1)} s</b>.
+        at <b className="text-brand-primary">{reveal.toFixed(1)} s</b>.
         {" "}{pretend !== "real" ? "These times are pretend." : search.ownTimes ? "Times measured on a run of this search." : "This search was not timed, so its times are typical ones."}
         {" "}The saved searches recorded only when the last imagined passage was written, so when each of the others was is made up.
       </p>
@@ -154,11 +142,7 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
         {stages}
       </Group>
       <Group title="Speed" note="1× is how long the search really took.">
-        {[0.25, 0.5, 1, 2, 4].map((s) => <Chip key={s} on={speed === s} onClick={() => { if (!today) set({ speed: s }); }}>{s}×</Chip>)}
-      </Group>
-      <Group title="Compare" note="Same search, same moment the results arrive. Today's runs only at real speed and cannot be paused.">
-        <Chip on={!today} onClick={() => restart()}>New animation</Chip>
-        <Chip on={today} onClick={() => restart(true)}>Play today&apos;s animation</Chip>
+        {[0.25, 0.5, 1, 2, 4].map((s) => <Chip key={s} on={speed === s} onClick={() => set({ speed: s })}>{s}×</Chip>)}
       </Group>
 
       <Group title="Search" note="Real saved searches. The counts are what each one really found and kept." stacked>
@@ -213,7 +197,7 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
         ) : (
           <div className="space-y-2 px-3">
             <Wide onClick={() => setPanel(true)}><SlidersHorizontal size={16} />Controls</Wide>
-            <Wide onClick={() => restart(today)}><RotateCcw size={16} />Play again</Wide>
+            <Wide onClick={() => restart()}><RotateCcw size={16} />Play again</Wide>
           </div>
         )}
       </aside>
@@ -221,23 +205,17 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
       <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         <header className="flex h-[52px] shrink-0 items-center gap-1 border-b border-brand-bg bg-brand-surface px-3 md:hidden">
           <span className="min-w-0 flex-1 px-1 font-brand text-lg text-brand-accent">TheoCorpus</span>
-          <Round label="Play again" onClick={() => { setPanel(false); restart(today); }}><RotateCcw size={18} /></Round>
+          <Round label="Play again" onClick={() => { setPanel(false); restart(); }}><RotateCcw size={18} /></Round>
           <Round label="Controls" onClick={() => setPanel(!panel)}><SlidersHorizontal size={18} /></Round>
         </header>
 
         <div className="relative min-h-0 flex-1 overflow-y-auto px-4 pb-2 pt-4">
-          {today ? (
-            <LoadingAnimation key={`today-${run}`} collections={collections} isQueryDone={answered} retrievalStarted ranking
-              onFiltersReady={() => setTodayFilters(true)} onReadyToShow={NOTHING} onFadeComplete={() => set({ playing: false })}
-              reservedTopRight={bubbleSize} />
-          ) : (
-            <SearchJourney key={`new-${run}`} events={events} clock={clock} look={look} still={still} reservedTopRight={bubbleSize} />
-          )}
+          <SearchJourney key={`new-${run}`} events={events} clock={clock} look={look} still={still} reservedTopRight={bubbleSize} />
           <div className="pointer-events-none relative z-20 mb-4 flex justify-end">
             <div ref={bubble} className="max-w-[70%] rounded-2xl bg-brand-surface px-4 py-2.5 text-sm max-md:max-w-[85%]">{search.question}</div>
           </div>
           <ol aria-label="Placeholder results" className="mx-auto max-w-3xl space-y-3">
-            {shown.map((key, i) => {
+            {search.shown.map((key, i) => {
               const meta = getCollectionMeta(key);
               const rgb = hexToRgb(meta?.hex ?? "");
               return (
@@ -250,8 +228,8 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
             })}
           </ol>
         </div>
-        <BottomBar activeCollections={collections} onToggleCollection={NOTHING} searchValue="" onSearchChange={NOTHING} onSearch={NOTHING}
-          loading isSearchActive={!today || todayFilters} submittedCollections={collections} visibleCollections={collections} onToggleVisible={NOTHING} />
+        <BottomBar activeCollections={[...collections]} onToggleCollection={NOTHING} searchValue="" onSearchChange={NOTHING} onSearch={NOTHING}
+          loading isSearchActive submittedCollections={[...collections]} visibleCollections={[...collections]} onToggleVisible={NOTHING} />
       </main>
 
       {panel && (
@@ -275,8 +253,8 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
   );
 }
 
-function Transport({ clock, end, playing, locked, onToggle, onRestart, onMove }: {
-  clock: () => number; end: number; playing: boolean; locked: boolean;
+function Transport({ clock, end, playing, onToggle, onRestart, onMove }: {
+  clock: () => number; end: number; playing: boolean; 
   onToggle: () => void; onRestart: () => void; onMove: (time: number) => void;
 }) {
   const slider = useRef<HTMLInputElement>(null);
@@ -295,9 +273,9 @@ function Transport({ clock, end, playing, locked, onToggle, onRestart, onMove }:
   }, [clock, end]);
   return (
     <div className="flex items-center gap-1.5">
-      <Round label={playing ? "Pause" : "Play"} onClick={onToggle} disabled={locked}>{playing ? <Pause size={18} /> : <Play size={18} />}</Round>
+      <Round label={playing ? "Pause" : "Play"} onClick={onToggle}>{playing ? <Pause size={18} /> : <Play size={18} />}</Round>
       <Round label="Restart" onClick={onRestart}><RotateCcw size={17} /></Round>
-      <input ref={slider} type="range" min={0} max={end} step={0.02} defaultValue={0} aria-label="Move through the search" disabled={locked}
+      <input ref={slider} type="range" min={0} max={end} step={0.02} defaultValue={0} aria-label="Move through the search"
         onInput={(e) => onMove(Number(e.currentTarget.value))}
         className="h-8 min-w-0 flex-1 cursor-pointer accent-brand-accent disabled:opacity-40" />
       <span ref={readout} className="w-12 text-right text-xs tabular-nums text-brand-muted" />

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Counts and times for the search animation mock-up, from saved searches.
+"""Counts and times for the search animation and its preview, from saved searches.
 
 Reads two saved experiment folders (never writes to them) and writes one small JSON file:
-for each search, the step events a server could one day send, in the order and at the
-moment they happened. No passage text and no passage ids.
+for each search, the steps a live one reports (`src/lib/search-progress.ts`), in the order
+and at the moment they happened. It also writes `estimates.json`, which the live animation uses. No passage text and no passage ids.
 
     python3 apps/web/scripts/build_search_animation_data.py
 
@@ -124,9 +124,8 @@ def build(key, note):
     for call in new["cohere"]:
         col, scores = call["collection"], call["scores"]
         read = new["candidates"][col][:len(scores)]
-        found[col] = {"found": len(new["candidates"][col]), "read": len(read),
-                      "lanes": lanes(col, old["lists"], read)}
-        assert sum(x["count"] for x in found[col]["lanes"]) == len(read)
+        found[col] = lanes(col, old["lists"], read)
+        assert sum(x["count"] for x in found[col]) == len(read)
         best = sorted(range(len(read)), key=lambda i: -scores[i])[:seats]
         sent_ids |= {read[i] for n, i in enumerate(best) if n == 0 or scores[i] >= KEEP}
     assert sent_ids <= set(owner), (key, "Cohere's picks are all rated by Luna")
@@ -154,30 +153,28 @@ def build(key, note):
     # written side by side, so each gets its own share of that time, and the slowest all of it.
     # The Bible's wait for its kinds of book to be picked, unless it is searched alone.
     made_up = random.Random(key)
+    samples = {c: sum(x["kind"] == "imagined" for x in found[c]) for c in cols}
     share = {(c, i): made_up.uniform(0.7 if c == "bible" and len(cols) > 1 else 0.45, 1)
-             for c in cols for i in range(sum(x["kind"] == "imagined" for x in found[c]["lanes"]))}
+             for c in cols for i in range(samples[c])}
     slowest = max(share.values())
     written = [{"type": "written", "at": round(at["imagined"] * part / slowest, 2),
                 "collection": c, "sample": i} for (c, i), part in share.items()]
 
     events = [
         *written,
-        event("started", None, collections=[{"key": c, "words": WORDS[c] * 1000} for c in cols]),
-        event("keyword", "keyword", finds={c: old["keyword"].get(c, 0) for c in cols}),
-        event("imagined", "imagined",
-              answers={c: sum(x["kind"] == "imagined" for x in found[c]["lanes"]) for c in found}),
-        event("meaning", "meaning"),
+        event("started", None, collections=cols),
+        event("planned", None, samples=samples),
+        event("keyword", "keyword"),
         event("found", "found", collections=found),
         event("scored", "cohere", sent=count(sent_ids, owner)),
-        event("named", "named", named=len(new["extra"]["straight"])),
-        event("pooled", "pooled", total=len(owner), joined=count(joined, owner)),
-        event("rated", "rated", kept=count(kept, owner)),
-        event("shortlisted", "shortlisted", reads=count(shortlist, owner)),
-        event("results", "results", shown=[owner[i] for i in shown]),
+        event("named", "named"),
+        event("pooled", "pooled", total=len(owner), joined=len(joined)),
+        event("rated", "rated", kept=len(kept)),
+        event("results", "results", count=len(shown)),
     ]
     events.sort(key=lambda e: e["at"])  # stable, so equal moments keep the order above
     return {"key": key, "question": new["question"], "note": note,
-            "ownTimes": timed, "events": events}
+            "ownTimes": timed, "shown": [owner[i] for i in shown], "events": events}
 
 
 def estimates():
@@ -192,11 +189,11 @@ def estimates():
     for run in runs:
         e = {x["type"]: x for x in run["events"]}
         for col, found in e["found"]["collections"].items():
-            counts = [x["count"] for x in found["lanes"]]
+            counts = [x["count"] for x in found]
             lanes[f"{col}/{len(counts)}"].append(counts)
         sizes[len(e["started"]["collections"])].append(e)
     mean = statistics.mean
-    out = {"lanes": {}, "sizes": {}}
+    out = {"words": WORDS, "lanes": {}, "sizes": {}}
     for name, rows in sorted(lanes.items()):
         out["lanes"][name] = {"usual": [round(mean(c), 1) for c in zip(*rows)],
                               "most": [max(c) for c in zip(*rows)]}
@@ -206,9 +203,9 @@ def estimates():
             "at": {k: round(typical[v], 1) for k, v in {
                 "written": "imagined", "found": "found", "named": "named", "rated": "rated", "results": "results"}.items()},
             "sent": round(mean(sum(e["scored"]["sent"].values()) for e in events) / size, 1),
-            "joined": round(mean(sum(e["pooled"]["joined"].values()) for e in events), 1),
-            "kept": round(mean(sum(e["rated"]["kept"].values()) for e in events), 1),
-            "shown": round(mean(len(e["results"]["shown"]) for e in events), 1),
+            "joined": round(mean(e["pooled"]["joined"] for e in events), 1),
+            "kept": round(mean(e["rated"]["kept"] for e in events), 1),
+            "shown": round(mean(e["results"]["count"] for e in events), 1),
         }
     (JOURNEY / "estimates.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out))
@@ -223,12 +220,11 @@ def main():
         e = {x["type"]: x for x in s["events"]}
         f = e["found"]["collections"].values()
         print(f"{s['key']:18} {e['results']['at']:5.1f}s own={s['ownTimes']!s:5}",
-              "found", sum(x["found"] for x in f), "read", sum(x["read"] for x in f),
-              "sent", sum(e["scored"]["sent"].values()), "+named", sum(e["pooled"]["joined"].values()),
-              "of", e["named"]["named"], "kept", sum(e["rated"]["kept"].values()),
-              "terra", sum(e["shortlisted"]["reads"].values()), "shown", len(e["results"]["shown"]),
+              "read", sum(x["count"] for lanes in f for x in lanes),
+              "sent", sum(e["scored"]["sent"].values()), "+named", e["pooled"]["joined"],
+              "kept", e["rated"]["kept"], "shown", e["results"]["count"],
               {k: x["at"] for k, x in e.items()})
-        print("    ", {c: [l["count"] for l in x["lanes"]] for c, x in e["found"]["collections"].items()})
+        print("    ", {c: [l["count"] for l in x] for c, x in e["found"]["collections"].items()})
 
 
 if __name__ == "__main__":

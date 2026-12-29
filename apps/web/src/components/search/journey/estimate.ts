@@ -1,4 +1,4 @@
-import type { LaneKind } from "./events";
+import type { Counts, Lane, LaneKind } from "@/lib/search-progress";
 import measured from "./estimates.json";
 
 /**
@@ -15,6 +15,10 @@ export interface Estimate {
 }
 export interface ExpectedLane { readonly kind: LaneKind; readonly usual: number; readonly most: number }
 
+/** Thousands of words in each collection, estimated. */
+const WORDS = measured.words as Record<string, number>;
+export const wordsIn = (key: string): number => (WORDS[key] ?? 400) * 1000;
+
 const SIZES = measured.sizes as Record<string, Omit<Estimate, "pool">>;
 const LANES = measured.lanes as Record<string, { usual: number[]; most: number[] }>;
 
@@ -25,9 +29,10 @@ export function estimateFor(collections: number): Estimate {
 }
 
 /** How many searches a collection gets is settled before the search starts: one by the
- *  question, one by keyword, and one for each sample passage written for it. */
-export function expectedLanes(key: string, collections: number): ExpectedLane[] {
-  const samples = key === "bible" ? (collections === 1 ? 8 : 4) : key === "papal" ? 3 : 1;
+ *  question, one by keyword, and one for each sample passage written for it. The server says
+ *  how many those are (`planned`) as it starts; until then, the usual number. */
+export function expectedLanes(key: string, collections: number, planned?: Counts): ExpectedLane[] {
+  const samples = planned?.[key] ?? (key === "bible" ? (collections === 1 ? 8 : 4) : key === "papal" ? 3 : 1);
   const { usual, most } = LANES[`${key}/${samples + 2}`]
     ?? { usual: Array<number>(samples + 2).fill(20), most: Array<number>(samples + 2).fill(35) };
   return usual.map((n, i) => ({
@@ -37,7 +42,7 @@ export function expectedLanes(key: string, collections: number): ExpectedLane[] 
 
 /** The real counts in the expected places. Were a search ever to have more sample passages
  *  than expected, the last place holds the rest; with fewer, places stay empty. */
-export function countsInPlace(expected: readonly ExpectedLane[], real: readonly { kind: LaneKind; count: number }[]): number[] {
+export function countsInPlace(expected: readonly ExpectedLane[], real: readonly Lane[]): number[] {
   const samples = real.filter((l) => l.kind === "imagined").map((l) => l.count);
   const places = expected.length - 2;
   const of = (kind: LaneKind) => real.find((l) => l.kind === kind)?.count ?? 0;

@@ -2,7 +2,8 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FALLBACK_HEX, getCollectionMeta } from "@/lib/collections";
-import { arrivedBy, type JourneyEvent } from "./events";
+import type { SearchStep } from "@/lib/search-progress";
+import { arrivedBy } from "./events";
 import { draw, sceneFor, type Ink, type JourneyLook, type Scene } from "./draw";
 import type { Size } from "./layout";
 import { FADE, edge, pictureTime, planFor, revealAt, type Plan } from "./schedule";
@@ -12,7 +13,7 @@ export const DEFAULT_LOOK: JourneyLook = { widths: "gentle", words: true };
 
 interface Props {
   /** The steps so far, oldest first. Later ones may be added; none is used before its `at`. */
-  events: readonly JourneyEvent[];
+  events: readonly SearchStep[];
   /** Seconds since the search began. Left out, the component keeps real time itself. */
   clock?: () => number;
   look?: JourneyLook;
@@ -21,7 +22,7 @@ interface Props {
   onFiltersReady?: () => void;
   onReadyToShow?: () => void;
   onFadeComplete?: () => void;
-  /** Size of the question's bubble, top right, as `LoadingAnimation` takes it. */
+  /** Size of the question's bubble, top right, which the picture keeps clear of. */
   reservedTopRight?: Size | null;
 }
 
@@ -58,7 +59,8 @@ export function SearchJourney(props: Props) {
     const element = box.current!;
     const surfaces = [base.current!, top.current!];
     const [under, over] = surfaces.map((surface) => surface.getContext("2d"));
-    if (!under || !over) return;
+    // The results are shown when this says so. A browser that cannot draw still gets them.
+    let drawable = Boolean(under && over);
     let fresh = true; // the lower layer must be painted again
 
     let ink = readInk(element);
@@ -87,7 +89,7 @@ export function SearchJourney(props: Props) {
     let scene: Scene | null = null;
     let plan: Plan = planFor(arrivedBy([], 0));
     let made = "";
-    let madeFrom: readonly JourneyEvent[] | null = null;
+    let madeFrom: readonly SearchStep[] | null = null;
     let said = "";
     let rested = false;
     let calm = false;
@@ -124,10 +126,16 @@ export function SearchJourney(props: Props) {
       border.current!.style.opacity = String(edge(plan, time));
 
       if (scene && gone < 1) {
-        for (const ctx of [under, over]) ctx.setTransform(density, 0, 0, density, 0, 0);
-        const atRest = draw(under, over, fresh || !rested || still !== calm, scene, plan, time, now, ink, still);
+        if (drawable) {
+          try {
+            for (const ctx of [under!, over!]) ctx.setTransform(density, 0, 0, density, 0, 0);
+            rested = draw(under!, over!, fresh || !rested || still !== calm, scene, plan, time, now, ink, still);
+          } catch (error) {
+            drawable = false;
+            console.error("The search animation stopped drawing.", error);
+          }
+        }
         fresh = false;
-        rested = atRest;
         calm = still;
         const next = captionFor(scene, plan, time);
         if (next !== said) { said = next; setCaption(next); }
@@ -141,7 +149,7 @@ export function SearchJourney(props: Props) {
   }, []);
 
   const started = props.events.find((e) => e.type === "started");
-  const names = started?.collections.map((c) => getCollectionMeta(c.key)?.label ?? c.key).join(", ");
+  const names = started?.collections.map((key) => getCollectionMeta(key)?.label ?? key).join(", ");
   return (
     <div ref={box} className="absolute inset-0 z-10 bg-brand-bg" data-still={props.still ?? reducedMotion}>
       <canvas ref={base} aria-hidden="true" className="absolute inset-0 h-full w-full" />

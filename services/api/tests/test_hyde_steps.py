@@ -7,6 +7,7 @@ import httpx2
 import pytest
 
 from app.rag.steps.cost_tracker import CostTracker
+from app.rag import progress
 from app.rag.steps import degradation, hyde_luna, hyde_s25
 from app.rag.constants import VALID_COLLECTIONS
 from tests.helpers import luna_completion
@@ -354,6 +355,25 @@ async def test_standard_bible_selects_four_genres_with_luna():
     ]
     assert len(result["bible"]) == 4
     assert embed.await_count == 4
+
+
+async def test_each_passage_is_reported_as_it_is_written_failed_ones_too():
+    async def generate(_client, system, *_args, **_kwargs):
+        return None if system == hyde_s25._HYDE_PSALMS_PROMPT else system
+
+    heard: list[dict] = []
+    with (
+        patch("app.rag.steps.hyde_s25._generate_single", new=generate),
+        progress.reporting(heard.append),
+    ):
+        for collection, genres in (("bible", ["free", "psalms"]), ("papal", None), ("summa", None)):
+            await hyde_s25.generate_hyde_passages(
+                "grace", collection, MagicMock(), asyncio.Semaphore(4), genres)
+    assert [(one["kind"], one["collection"], one["sample"]) for one in heard] == [
+        ("written", "bible", 0), ("written", "bible", 1),
+        *[("written", "papal", n) for n in range(hyde_s25.sample_counts(["papal"])["papal"])],
+        ("written", "summa", 0),
+    ]
 
 
 async def test_focused_bible_keeps_successful_genres_when_one_generation_fails():

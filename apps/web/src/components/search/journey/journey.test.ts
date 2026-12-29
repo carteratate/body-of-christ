@@ -1,13 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { arrivedBy, sum, tally, type JourneyEvent } from "./events";
+import type { SearchStep } from "@/lib/search-progress";
+import { arrivedBy } from "./events";
 import { countsInPlace } from "./estimate";
 import { layoutFor, threadAt, radius } from "./layout";
 import { LATE, flowOf, speck } from "./funnels";
 import { ENDING, edge, pictureTime, planFor, progress, revealAt, type StageName } from "./schedule";
 import saved from "./preview/searches.json";
 
-const SEARCHES = saved as unknown as { key: string; events: JourneyEvent[] }[];
-const all = (events: JourneyEvent[]) => arrivedBy(events, Infinity);
+const SEARCHES = saved as unknown as { key: string; events: SearchStep[] }[];
+const all = (events: SearchStep[]) => arrivedBy(events, Infinity);
 
 describe("the reader never waits for the animation", () => {
   it.each(SEARCHES)("$key: every movement is over ENDING seconds after the results", ({ events }) => {
@@ -41,13 +42,26 @@ describe("the reader never waits for the animation", () => {
     const seen = all(events);
     const plan = planFor(seen);
     const samples = Object.entries(seen.written);
-    expect(samples.length).toBe(Object.values(seen.found!.collections).flatMap((c) => c.lanes).filter((l) => l.kind === "imagined").length);
+    expect(samples.length).toBe(Object.values(seen.found!.collections).flat().filter((l) => l.kind === "imagined").length);
     for (const [sample, at] of samples) {
       const stage = plan.stages[`rise:${sample}`]!;
       expect(stage.end!).toBeGreaterThan(at);
       expect(stage.end!).toBeLessThanOrEqual(plan.stages.rise!.end! + 1e-6);
     }
     if (samples.length > 3) expect(new Set(samples.map(([sample]) => plan.stages[`rise:${sample}`]!.end)).size).toBeGreaterThan(2);
+  });
+
+  it("a step the search never reported is over once the one after it is", () => {
+    const [{ events }] = SEARCHES;
+    const pooled = events.find((e) => e.type === "pooled")!.at;
+    const { stages } = planFor(arrivedBy(events.filter((e) => !["keyword", "found", "scored", "named"].includes(e.type)), pooled));
+    for (const name of ["keyword", "rise", "sift", "named"] as const) expect(stages[name]!.arrived).toBe(pooled);
+  });
+
+  it("a server that reports nothing still gets its results shown on time", () => {
+    const { events } = SEARCHES[0];
+    const plan = planFor(all(events.filter((e) => e.type === "started" || e.type === "results")));
+    expect(revealAt(plan)).toBeCloseTo(events.at(-1)!.at + ENDING);
   });
 
   it("a step that never finishes never lands", () => {
@@ -60,16 +74,12 @@ describe("the reader never waits for the animation", () => {
 describe("the counts", () => {
   it.each(SEARCHES)("$key: parts add up, and each step is no larger than the last", ({ events }) => {
     const seen = all(events);
-    const shown = tally(seen.results!.shown);
-    for (const [key, c] of Object.entries(seen.found!.collections)) {
-      const pool = (seen.scored!.sent[key] ?? 0) + (seen.pooled!.joined[key] ?? 0);
-      expect(c.lanes.reduce((t, l) => t + l.count, 0)).toBe(c.read);
-      expect(c.read).toBeLessThanOrEqual(c.found);
-      expect(seen.scored!.sent[key]).toBeLessThanOrEqual(c.read);
-      expect(seen.rated!.kept[key] ?? 0).toBeLessThanOrEqual(pool);
-      expect(shown[key] ?? 0).toBeLessThanOrEqual(seen.shortlisted!.reads[key] ?? 0);
-    }
-    expect(sum(seen.scored!.sent) + sum(seen.pooled!.joined)).toBe(seen.pooled!.total);
+    const read = (key: string) => seen.found!.collections[key].reduce((total, lane) => total + lane.count, 0);
+    for (const [key, sent] of Object.entries(seen.scored!.sent)) expect(sent).toBeLessThanOrEqual(read(key));
+    const sent = Object.values(seen.scored!.sent).reduce((a, b) => a + b, 0);
+    expect(sent + seen.pooled!.joined).toBe(seen.pooled!.total);
+    expect(seen.rated!.kept).toBeLessThanOrEqual(seen.pooled!.total);
+    expect(seen.results!.count).toBeLessThanOrEqual(seen.rated!.kept);
   });
 });
 
@@ -81,8 +91,8 @@ describe("the layout", () => {
       const bySize = [...layout.columns].sort((a, b) => b.words - a.words);
       bySize.slice(1).forEach((c, i) => expect(c.bar.width).toBeLessThan(bySize[i].bar.width));
       const lanes = layout.columns.flatMap((c) => {
-        const counts = countsInPlace(c.lanes, all(events).found!.collections[c.key].lanes);
-        expect(counts.reduce((a, b) => a + b, 0)).toBe(all(events).found!.collections[c.key].read);
+        const counts = countsInPlace(c.lanes, all(events).found!.collections[c.key]);
+        expect(counts.reduce((a, b) => a + b, 0)).toBe(all(events).found!.collections[c.key].reduce((total, lane) => total + lane.count, 0));
         return c.lanes.map((l, i) => ({ ...l, r: radius(layout.unit, counts[i]) }));
       });
       lanes.forEach((a, i) => {

@@ -37,6 +37,10 @@ export function planFor(seen: Arrived): Plan {
   // A search of one collection is quicker throughout, so its movements are too.
   const pace = Math.min(1, Math.max(0.75, usual.results / 15.9));
   const last = seen.results?.at ?? null;
+  // A step that was never reported is over once the one after it is.
+  const pooled = seen.pooled?.at ?? last;
+  const scored = seen.scored?.at ?? pooled;
+  const found = seen.found?.at ?? scored;
 
   const add = (name: StageName, start: number | null | undefined, expected: number, arrived: number | null, least: number, finish: number) => {
     if (start === null || start === undefined) return null;
@@ -53,27 +57,28 @@ export function planFor(seen: Arrived): Plan {
   // back soon; the ones that do (`rise`) take as long as the writing does. The search by the
   // question reports nothing of its own, so it simply takes its usual quick time.
   add("quick", begin, 0, begin, 3.0, 0);
-  const keyword = add("keyword", begin, 2.2, seen.keyword?.at ?? last, 3.0, 1.0);
-  const slow = add("rise", begin, usual.found, seen.found?.at ?? last, 4.2, 1.3 * pace);
+  const keyword = add("keyword", begin, 2.2, seen.keyword?.at ?? found, 3.0, 1.0);
+  const slow = add("rise", begin, usual.found, found, 4.2, 1.3 * pace);
   // Each lands once its own passage is written and has had the usual time to be searched by, or
   // when every search is known to be done.
   const searching = usual.found - usual.written;
-  const done = seen.found?.at ?? last;
-  for (const { key } of seen.started.collections) {
-    const samples = expectedLanes(key, seen.started.collections.length).length - 2;
+  for (const key of seen.started.collections) {
+    const samples = expectedLanes(key, seen.started.collections.length, seen.planned?.samples).length - 2;
     for (let i = 0; i < samples; i++) {
       const name = sampleKey(key, i);
       const written = seen.written[name];
-      const searched = written === undefined ? done : Math.min(written + searching, done ?? Infinity);
+      const searched = written === undefined ? found : Math.min(written + searching, found ?? Infinity);
       add(`rise:${name}`, begin, usual.found, searched, 3.2, 1.3 * pace);
     }
   }
   const risen = keyword === null || slow === null ? null : Math.max(keyword, slow);
-  const named = add("named", begin, usual.named, seen.named?.at ?? last, 4.2, 1.0 * pace);
-  const sifted = add("sift", before(risen, 0.15), 0, seen.scored?.at ?? last, 1.9, 0.9);
+  // The search waits only so long for the named passages, then goes on without them.
+  const names = seen.named && pooled !== null ? Math.min(seen.named.at, pooled) : seen.named?.at ?? pooled;
+  const named = add("named", begin, usual.named, names, 4.2, 1.0 * pace);
+  const sifted = add("sift", before(risen, 0.15), 0, scored, 1.9, 0.9);
   // The gold thread joins with the rest, so both must have landed.
   const both = sifted === null || named === null ? null : Math.max(sifted - 0.2, named - 0.1);
-  const gathered = add("gather", both, 0, seen.pooled?.at ?? last, 1.9, 0.9);
+  const gathered = add("gather", both, 0, pooled, 1.9, 0.9);
   // The two long waits, Luna's and Terra's, get the two longest movements.
   const weighed = add("weigh", before(gathered, 0.2), usual.rated, seen.rated?.at ?? last, 3.2, 1.0);
   const picked = add("pick", before(weighed, 0.45), usual.results, last, 1.2, 0.5);

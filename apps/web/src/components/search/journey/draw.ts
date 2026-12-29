@@ -1,6 +1,7 @@
 import { FALLBACK_HEX, getCollectionMeta, hexToRgb } from "@/lib/collections";
+import type { LaneKind } from "@/lib/search-progress";
 import { countsInPlace, estimateFor } from "./estimate";
-import { sampleKey, sum, type Arrived, type LaneKind } from "./events";
+import { sampleKey, type Arrived } from "./events";
 import { LATE, beam, flowOf, lerp, mix, rgba, specks, type Goal, type Mouth, type Rgb } from "./funnels";
 import { layoutFor, radius, threadAt, type Layout, type LayoutOptions, type Size } from "./layout";
 import { progress, settled, smooth, type Plan, type StageName } from "./schedule";
@@ -47,7 +48,7 @@ export interface Scene {
 interface Sized { readonly usual: number; readonly real: number | null }
 
 export function sceneFor(size: Size, reserved: Size | null, seen: Arrived, look: JourneyLook): Scene | null {
-  const layout = seen.started ? layoutFor(size, reserved, seen.started.collections, look) : null;
+  const layout = seen.started ? layoutFor(size, reserved, seen.started.collections, look, seen.planned?.samples) : null;
   if (!layout) return null;
   const { columns } = layout;
   const usual = estimateFor(columns.length);
@@ -55,13 +56,13 @@ export function sceneFor(size: Size, reserved: Size | null, seen: Arrived, look:
     seen, look, layout,
     lanes: columns.map(({ key, lanes }) => {
       const found = seen.found?.collections[key];
-      return found ? countsInPlace(lanes, found.lanes) : lanes.map(() => null);
+      return found ? countsInPlace(lanes, found) : lanes.map(() => null);
     }),
     sent: { usual: usual.sent, real: columns.map(({ key }) => (seen.scored ? seen.scored.sent[key] ?? 0 : null)) },
-    joined: { usual: usual.joined, real: seen.pooled ? sum(seen.pooled.joined) : null },
+    joined: { usual: usual.joined, real: seen.pooled?.joined ?? null },
     pool: { usual: usual.pool, real: seen.pooled?.total ?? null },
-    kept: { usual: usual.kept, real: seen.rated ? sum(seen.rated.kept) : null },
-    shown: { usual: usual.shown, real: seen.results?.shown.length ?? null },
+    kept: { usual: usual.kept, real: seen.rated?.kept ?? null },
+    shown: { usual: usual.shown, real: seen.results?.count ?? null },
   };
 }
 

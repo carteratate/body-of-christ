@@ -1,4 +1,5 @@
-import { estimateFor, expectedLanes, type ExpectedLane } from "./estimate";
+import type { Counts } from "@/lib/search-progress";
+import { estimateFor, expectedLanes, wordsIn, type ExpectedLane } from "./estimate";
 import { lerp, sweep } from "./funnels";
 
 /**
@@ -105,11 +106,11 @@ function place(packed: Packed, left: number, room: number, middleY: number): { x
 }
 
 export function layoutFor(
-  size: Size, reserved: Size | null, collections: readonly { key: string; words: number }[], options: LayoutOptions,
+  size: Size, reserved: Size | null, collections: readonly string[], options: LayoutOptions, planned?: Counts,
 ): Layout | null {
   if (!collections.length || size.width < 80 || size.height < 120) return null;
   const { width, height } = size;
-  const columns = centreOut(collections);
+  const columns = centreOut(collections.map((key) => ({ key, words: wordsIn(key) })));
   const n = columns.length;
   const wide = width >= 700;
   const center = width / 2;
@@ -134,7 +135,7 @@ export function layoutFor(
   const pool = seats * n + 5;
   const barLeft = Math.max(margin + channel, center - barRoom / 2);
   const barMiddle = barLeft + barRoom / 2;
-  const lanes = columns.map(({ key }) => expectedLanes(key, n));
+  const lanes = columns.map(({ key }) => expectedLanes(key, n, planned));
   // The room each bubble is given. A laptop has space for the most a search ever found; on a
   // phone that would shrink every bubble, so it is a little over the usual.
   const slots = lanes.map((group) => group.map((lane) => (wide ? Math.max(lane.usual, lane.most * 0.94) : lane.usual * 1.1)));

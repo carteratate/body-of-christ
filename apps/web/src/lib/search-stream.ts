@@ -4,6 +4,7 @@ import { readerAccessValue, type ReaderAccess } from "./reader-access";
 import { parseFacts, type DocumentFacts } from "./attribution";
 import { isRecord, optionalText } from "./json";
 import { parsePassageCard, type PassageCard } from "./card-notes";
+import { parseSearchProgress, type SearchProgress } from "./search-progress";
 import {
   parsePassageLifecycle,
   type PassageStatus,
@@ -177,6 +178,8 @@ export interface SearchStreamCallbacks {
   ) => void;
   onRateLimit: (retryAfter: number | null, limitType: "per_minute" | "daily") => void;
   onStatus?: (phase: "searching" | "ranking", collections?: string[]) => void;
+  /** A step of the search has finished: for the animation, and never needed. */
+  onProgress?: (progress: SearchProgress) => void;
   /** Guest only. `trialSearchesUsed` is the session's searches the API has counted,
    *  this one included (absent from an older API). */
   onResultsReady?: (resultCount: number, trialSearchesUsed?: number) => void;
@@ -368,6 +371,8 @@ export async function consumeSearchStream(
     if (type === "status") {
       if (event.phase !== "searching" && event.phase !== "ranking") invalid();
       callbacks.onStatus?.(event.phase, optionalStringArray(event.collections));
+      const progress = parseSearchProgress(event.progress);
+      if (progress) callbacks.onProgress?.(progress);
       return;
     }
     if (type === "chunk") {

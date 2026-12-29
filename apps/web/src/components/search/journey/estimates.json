@@ -1,4 +1,15 @@
 {
+ "words": {
+  "church-fathers": 12981,
+  "theologians": 9705,
+  "papal": 2979,
+  "summa": 2422,
+  "bible": 845,
+  "roman-curia": 456,
+  "catechism": 444,
+  "councils": 414,
+  "church-law": 353
+ },
  "lanes": {
   "bible/10": {
    "usual": [
