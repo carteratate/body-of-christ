@@ -47,6 +47,9 @@ FLIPPED_POINTS = "flipped_points.json"
 ROLLED_BACK_SENTENCE = "This passage was added in a corpus update that has been undone."
 USER_TABLES = ("retrievals", "bookmarks", "retrieval_labels", "guest_trial_retrievals")
 RETIRED_BASE = -1_000_000
+# One statement writes every staged passage: 73,346 took over the database's default of 2
+# minutes (batch 17). The limit holds inside the publish's transaction only.
+STATEMENT_TIMEOUT = "20min"
 ROLLBACK_WINDOW = timedelta(days=14)        # Carter, 4 Nov 2026 (4.1b step 12)
 
 
@@ -60,6 +63,11 @@ class ApplyRefused(ValueError):
 class RemapLedger:
     """What a remap moved: public counts per table, for the publish log."""
     counts: dict[str, int] = field(default_factory=dict)
+
+
+async def _transaction_limits(conn) -> None:
+    await conn.execute("SET LOCAL lock_timeout = '2s'")
+    await conn.execute(f"SET LOCAL statement_timeout = '{STATEMENT_TIMEOUT}'")
 
 
 class UserDataRemap(Protocol):
@@ -413,7 +421,7 @@ async def apply(conn, release: str, *, remap: UserDataRemap | None = None,
     from release.staged import staged_content_sha256
 
     async with conn.transaction():
-        await conn.execute("SET LOCAL lock_timeout = '2s'")
+        await _transaction_limits(conn)
         await lock_publishes(conn)
         row = await conn.fetchrow("SELECT * FROM corpus_publishes WHERE id = $1", release)
         _check_applicable(row, release)
@@ -679,7 +687,7 @@ async def _rollback(conn, qdrant, release: str, *, alias: str,
     rows = read_snapshot(directory, expected)
 
     async with conn.transaction():
-        await conn.execute("SET LOCAL lock_timeout = '2s'")
+        await _transaction_limits(conn)
         await lock_publishes(conn)
         # Re-read under the lock: an overlapping rollback may have finished meanwhile.
         row = await conn.fetchrow("SELECT * FROM corpus_publishes WHERE id = $1", release)
@@ -878,7 +886,7 @@ async def retire_only(conn, qdrant, release: str, collection: str, *, alias: str
 
     at = datetime.now(timezone.utc)
     async with conn.transaction():
-        await conn.execute("SET LOCAL lock_timeout = '2s'")
+        await _transaction_limits(conn)
         await lock_publishes(conn)
         if await conn.fetchval("SELECT 1 FROM corpus_publishes WHERE id = $1", release):
             raise ApplyRefused(f"REFUSING: publish '{release}' exists; name a new release")
