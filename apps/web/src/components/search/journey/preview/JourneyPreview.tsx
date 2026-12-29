@@ -142,7 +142,7 @@ export function JourneyPreview({ start }: { start: PreviewStart }) {
     choose({ style: STYLES[(now + by + STYLES.length) % STYLES.length].key });
     if (today || clock() >= reveal) restart();
   };
-  const styleNumber = STYLES.findIndex((s) => s.key === look.style);
+  const styleNumber = Math.max(0, STYLES.findIndex((s) => s.key === look.style));
   const flipper = (
     <div className="flex items-center">
       <Round label="Previous funnel style" onClick={() => flip(-1)}><ChevronLeft size={19} /></Round>

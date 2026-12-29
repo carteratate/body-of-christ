@@ -1,4 +1,5 @@
 import { estimateFor, expectedLanes, type ExpectedLane } from "./estimate";
+import { lerp, sweep } from "./funnels";
 
 /**
  * Where everything goes. Decided once, from what is known when a search starts, so nothing
@@ -33,10 +34,14 @@ export interface Layout {
   readonly siftY: number;
   readonly center: number;
   readonly gold: { readonly pool: number; readonly kept: number; readonly shown: number };
-  readonly named: { readonly x: number; readonly y: number };
+  /** Where the passages named from memory gather, and the foot of the thread leading there. */
+  readonly named: { readonly x: number; readonly y: number; readonly foot: { readonly x: number; readonly y: number } };
 }
 
 const BAR_LABEL = 17;
+
+/** The gold thread's way up: it bends in over the collections, as their own funnels do. */
+export const threadAt = ({ x, y, foot }: Layout["named"], t: number) => ({ x: lerp(foot.x, x, sweep(t) ** 2), y: lerp(foot.y, y, t) });
 
 export const radius = (unit: number, count: number) => unit * Math.sqrt(count);
 
@@ -170,11 +175,27 @@ export function layoutFor(
     : Math.max(2 * siftR + 5, Math.min((laneRoom * (n <= 4 ? 0.42 : 0.6)) / (n - 1), 2 * siftR + 70));
   const siftLeft = center - (siftPitch * (n - 1)) / 2;
 
+  // The thread bends in as far as it can while keeping clear of the first collection: its
+  // bubbles at their largest, and its funnels.
+  const foot = { x: barLeft - channel + (wide ? 8 : 5), y: barY + barHeight / 2 };
+  const first = lanes[0].map((lane, j) => ({ ...placed[0][j], r: radius(unit, lane.most) }));
+  const clear = (x: number) => Array.from({ length: 41 }, (_, i) => threadAt({ x, y: siftY, foot }, i / 40)).every((p) =>
+    first.every((lane) => {
+      if (Math.hypot(lane.x - p.x, lane.y - p.y) < lane.r + 6) return false;
+      const [from, to, h] = p.y > lane.y
+        ? [barLeft, lane.x - lane.r, (barY - p.y) / (barY - lane.y)]
+        : [lane.x - lane.r, siftLeft - siftR, (lane.y - p.y) / (lane.y - siftY)];
+      return h < 0 || lerp(from, to, sweep(h)) - p.x >= 6;
+    }));
+  const furthest = Math.min((foot.y - siftY) * 0.35, (siftLeft - siftR - foot.x) * 0.6);
+  let bend = Math.max(0, furthest);
+  while (bend > 0 && !clear(foot.x + bend)) bend = Math.max(0, bend - 2);
+
   let barX = barLeft;
   return {
     size, wide, unit, barY, barHeight, center, siftY,
     gold: { pool: poolY, kept: keptY, shown: shownY },
-    named: { x: barLeft - channel + (wide ? 8 : 5), y: siftY },
+    named: { x: foot.x + bend, y: siftY, foot },
     columns: columns.map((column, i) => {
       const bar = { x: barX, width: widths[i] };
       barX += widths[i] + gap;
