@@ -5,7 +5,7 @@ import { FALLBACK_HEX, getCollectionMeta } from "@/lib/collections";
 import { arrivedBy, type JourneyEvent } from "./events";
 import { draw, sceneFor, type Ink, type JourneyLook, type Scene } from "./draw";
 import type { Size } from "./layout";
-import { FADE, pictureTime, planFor, progress, revealAt, type Plan } from "./schedule";
+import { FADE, edge, pictureTime, planFor, revealAt, type Plan } from "./schedule";
 import { captionFor } from "./story";
 
 export const DEFAULT_LOOK: JourneyLook = { widths: "gentle", style: "soft", words: true };
@@ -121,8 +121,7 @@ export function SearchJourney(props: Props) {
       element.style.opacity = String(1 - gone);
       element.style.pointerEvents = gone > 0 ? "none" : "";
       element.style.visibility = gone === 1 ? "hidden" : "";
-      const edge = progress(plan, "line", time);
-      border.current!.style.opacity = String(edge);
+      border.current!.style.opacity = String(edge(plan, time));
 
       if (scene && gone < 1) {
         for (const ctx of [under, over]) ctx.setTransform(density, 0, 0, density, 0, 0);

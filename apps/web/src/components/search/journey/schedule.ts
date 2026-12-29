@@ -7,8 +7,10 @@ import { estimateFor } from "./estimate";
  * really finished. When the results arrive, whatever is still to play is squeezed into
  * `ENDING` seconds: the longest a reader ever waits for the animation.
  */
-export const ENDING = 1.5;
+export const ENDING = 1.7;
 export const FADE = 0.5;
+/** How long the gold border takes to light, once the last funnel has touched the top. */
+const EDGE = 0.4;
 
 export type StageName = "open" | "quick" | "keyword" | "rise" | "named" | "sift" | "gather" | "weigh" | "pick" | "line";
 export interface Stage {
@@ -62,7 +64,7 @@ export function planFor(seen: Arrived): Plan {
   const picked = add("pick", before(weighed, 0.45), usual.results, last, 1.2, 0.5);
   const drawn = add("line", before(picked, 0.06), 0, last, 0.95, 0);
 
-  return { stages, done: last === null || drawn === null ? null : { arrived: last, end: drawn + 0.1 } };
+  return { stages, done: last === null || drawn === null ? null : { arrived: last, end: drawn + EDGE - 0.1 } };
 }
 
 /** Real seconds to picture time: the same until the results arrive, then faster if needed. */
@@ -99,6 +101,11 @@ export function progress(plan: Plan, name: StageName, time: number): number {
   const speed = Math.min((from - creep(stage, arrived - 0.02)) / 0.02, (3 * (1 - from)) / length);
   const q = clamp((time - arrived) / length);
   return (2 * q ** 3 - 3 * q ** 2 + 1) * from + (q ** 3 - 2 * q ** 2 + q) * length * speed + (3 * q ** 2 - 2 * q ** 3);
+}
+
+/** The gold border: dark until the last funnel reaches it. */
+export function edge(plan: Plan, time: number): number {
+  return plan.done ? smooth((time - (plan.done.end - EDGE)) / EDGE) : 0;
 }
 
 /** How far a size has moved from the usual to the real one. */

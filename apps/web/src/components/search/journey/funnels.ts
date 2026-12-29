@@ -9,18 +9,19 @@ export const rgba = (c: Rgb, alpha: number) => `rgba(${c[0] | 0},${c[1] | 0},${c
 export const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
 export const mix = (a: Rgb, b: Rgb, p: number): Rgb => [lerp(a[0], b[0], p), lerp(a[1], b[1], p), lerp(a[2], b[2], p)];
 
-type Shape = "sweep" | "beam" | "straight";
+type Shape = "sweep" | "straight";
 type Paint = "glow" | "threads" | "glass" | "beam";
 
 export const STYLES = [
   { key: "soft", name: "Soft light", note: "The one you chose.", shape: "sweep", paint: "glow" },
   { key: "threads", name: "Threads", note: "Fine strands drawn together, like cloth gathered into a knot.", shape: "sweep", paint: "threads" },
   { key: "glass", name: "Glass", note: "Clear, with only the edges drawn.", shape: "sweep", paint: "glass" },
-  { key: "beams", name: "Window light", note: "Straight beams, like sun through stained glass. Colours mix where they cross.", shape: "beam", paint: "beam" },
-] as const satisfies readonly { key: string; name: string; note: string; shape: Shape; paint: Paint }[];
+  { key: "beams", name: "Window light", note: "Straight beams, like sun through stained glass. Colours mix where they cross.", shape: "sweep", paint: "beam" },
+  { key: "motes", name: "Light + specks", note: "The same beams, with specks of passages rising inside them.", shape: "sweep", paint: "beam", motes: true },
+] as const satisfies readonly { key: string; name: string; note: string; shape: Shape; paint: Paint; motes?: boolean }[];
 export type FunnelStyle = (typeof STYLES)[number]["key"];
 
-export const styleOf = (key: FunnelStyle): { shape: Shape; paint: Paint } => STYLES.find((s) => s.key === key) ?? STYLES[0];
+export const styleOf = (key: FunnelStyle): { shape: Shape; paint: Paint; motes?: boolean } => STYLES.find((s) => s.key === key) ?? STYLES[0];
 
 const STEPS = 28;
 const heights = Array.from({ length: STEPS + 1 }, (_, i) => i / STEPS);
@@ -41,15 +42,89 @@ export const sweep = (h: number) => {
 
 export interface FunnelLook { readonly shape: Shape; readonly paint: Paint; readonly light: boolean }
 
+interface Mouth { readonly x0: number; readonly x1: number; readonly y: number }
+interface Goal { readonly x: number; readonly y: number; readonly tip: number }
+
+/** How far up a beam is fully lit when its front is at `height`: the front itself is soft. */
+export const lit = (height: number) => height * (1 - 0.3 * (1 - height ** 3));
+
+/** Light from the whole of the mouth, aimed at the bubble: straight sides that just touch it,
+ *  and a level, soft front that climbs. It has no end of its own to look stuck on. */
+function beam(ctx: Ctx, mouth: Mouth, goal: Goal, height: number, low: Rgb, high: Rgb, alpha: number, light: boolean) {
+  const touch = (x: number, turn: 1 | -1) => {
+    const dx = goal.x - x, dy = goal.y - mouth.y;
+    const away = Math.max(goal.tip + 0.01, Math.hypot(dx, dy));
+    const angle = Math.atan2(dy, dx) + turn * Math.asin(goal.tip / away);
+    const length = Math.sqrt(away ** 2 - goal.tip ** 2);
+    return [x + Math.cos(angle) * length, mouth.y + Math.sin(angle) * length] as const;
+  };
+  ctx.beginPath();
+  ctx.moveTo(mouth.x0, mouth.y);
+  ctx.lineTo(...touch(mouth.x0, -1));
+  ctx.lineTo(...touch(mouth.x1, 1));
+  ctx.lineTo(mouth.x1, mouth.y);
+  const fill = ctx.createLinearGradient(0, mouth.y, 0, lerp(mouth.y, goal.y, height));
+  const solid = lit(height);
+  const colour = (h: number, strength: number) => rgba(mix(low, high, h), Math.min(1, alpha * (0.6 - 0.1 * h) * strength));
+  fill.addColorStop(0, colour(0, 1));
+  fill.addColorStop(solid / height, colour(solid, 1));
+  if (height < 1) {
+    fill.addColorStop((solid / height + 1) / 2, colour(height, 0.42));
+    fill.addColorStop(1, colour(height, 0));
+  }
+  const before = ctx.globalCompositeOperation;
+  ctx.globalCompositeOperation = light ? "multiply" : "lighter";
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.globalCompositeOperation = before;
+}
+
+/** Seconds a speck takes from the mouth to the bubble. */
+export const RISE = 2;
+const part = (n: number) => n - Math.floor(n);
+
+/** One of a beam's specks: how far up it is, where across the beam (-1 to 1), how visible.
+ *  It is placed within the lit part, so it cannot reach the bubble before the light does.
+ *  `age`: seconds since the beam set off. `last`: the age after which none sets off. */
+export function speck(n: number, of: number, seed: number, height: number, age: number, last: number) {
+  const turns = age / RISE - n / of;
+  const lap = Math.floor(turns);
+  const way = turns - lap;
+  if (lap < 0 || age - way * RISE > last) return null;
+  const across = part(n * 0.618 + lap * 0.377 + seed * 0.271) * 2 - 1;
+  // A beam that has barely begun has room for only a few.
+  const room = Math.min(1, Math.max(0, height * of * 1.6 - n));
+  return { up: way * lit(height), across, shown: room * Math.min(1, way / 0.12) * Math.min(1, (1 - way) / 0.15) };
+}
+
+/** Specks rising in straight lines inside a beam, each to its own place in the bubble. */
+export function specks(
+  ctx: Ctx, mouth: Mouth, goal: Goal, height: number, colour: Rgb, alpha: number, light: boolean,
+  flow: { count: number; seed: number; age: number; last: number },
+) {
+  if (height <= 0.02 || flow.age <= 0) return;
+  const middle = (mouth.x0 + mouth.x1) / 2, half = (mouth.x1 - mouth.x0) / 2;
+  const tone = light ? mix(colour, [0, 0, 0], 0.25) : mix(colour, [255, 255, 255], 0.42);
+  for (let n = 0; n < flow.count; n++) {
+    const s = speck(n, flow.count, flow.seed, height, flow.age, flow.last);
+    if (!s) continue;
+    const x = lerp(middle + s.across * half * 0.92, goal.x + s.across * goal.tip * 0.6, s.up);
+    const size = n % 3 ? 1.8 : 2.6;
+    ctx.fillStyle = rgba(tone, alpha * s.shown);
+    ctx.fillRect(x - size / 2, lerp(mouth.y, goal.y, s.up) - size / 2, size, size);
+  }
+}
+
 /** A funnel growing out of a wide mouth toward a bubble, its front `height` (0 to 1) of the way
  *  there. The front is rounded and `tip` in radius: the size the bubble has at that moment, so
  *  the two grow together and meet as one circle. The whole funnel is reshaped as it climbs,
  *  always narrowing from its mouth to its front, so it is never a finished shape uncovered. */
 export function funnel(
-  ctx: Ctx, mouth: { x0: number; x1: number; y: number }, goal: { x: number; y: number; tip: number },
+  ctx: Ctx, mouth: Mouth, goal: Goal,
   height: number, low: Rgb, high: Rgb, alpha: number, look: FunnelLook,
 ) {
   if (height <= 0.002 || alpha <= 0.004) return;
+  if (look.paint === "beam") return beam(ctx, mouth, goal, height, low, high, alpha, look.light);
   const { tip } = goal;
   const middle = (mouth.x0 + mouth.x1) / 2;
   const mouthHalf = (mouth.x1 - mouth.x0) / 2;
@@ -106,15 +181,6 @@ export function funnel(
       ctx.strokeStyle = paint((h) => alpha * (1.3 + 1.3 * h));
       ctx.lineWidth = 1.2;
       ctx.stroke();
-      return;
-    }
-    case "beam": {
-      outline();
-      const before = ctx.globalCompositeOperation;
-      ctx.globalCompositeOperation = look.light ? "multiply" : "lighter";
-      ctx.fillStyle = paint((h) => alpha * (0.6 - 0.1 * h));
-      ctx.fill();
-      ctx.globalCompositeOperation = before;
       return;
     }
     default:

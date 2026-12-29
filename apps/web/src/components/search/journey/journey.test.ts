@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { arrivedBy, sum, tally, type JourneyEvent } from "./events";
 import { countsInPlace } from "./estimate";
 import { layoutFor, threadAt, radius } from "./layout";
-import { ENDING, pictureTime, planFor, progress, revealAt, type StageName } from "./schedule";
+import { RISE, speck } from "./funnels";
+import { ENDING, edge, pictureTime, planFor, progress, revealAt, type StageName } from "./schedule";
 import saved from "./preview/searches.json";
 
 const SEARCHES = saved as unknown as { key: string; events: JourneyEvent[] }[];
@@ -87,6 +88,32 @@ describe("the layout", () => {
       expect(pool).toBeGreaterThan(kept);
       expect(kept).toBeGreaterThan(shown);
       expect(shown).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("window light", () => {
+  it("keeps every speck inside the light, and lets none set off once the light has landed", () => {
+    for (let height = 0.05; height <= 1; height += 0.05) {
+      for (let age = 0; age < 12; age += 0.13) for (let n = 0; n < 12; n++) {
+        const s = speck(n, 12, 3, height, age, 5);
+        if (!s) continue;
+        expect(s.up).toBeLessThan(height);
+        expect(Math.abs(s.across)).toBeLessThanOrEqual(1);
+        expect(age).toBeLessThanOrEqual(5 + RISE);
+      }
+    }
+  });
+});
+
+describe("the gold border", () => {
+  it("stays dark until the last funnel is at the top", () => {
+    for (const search of SEARCHES) {
+      const plan = planFor(all(search.events));
+      for (let time = plan.stages.line!.start; time <= plan.done!.end; time += 0.01) {
+        if (edge(plan, time) > 0) expect(progress(plan, "line", time)).toBeGreaterThan(0.95);
+      }
+      expect(edge(plan, plan.done!.end)).toBe(1);
     }
   });
 });
