@@ -30,6 +30,6 @@ Same Cohere budget on both sides. Count exceptional passages reaching Luna, gain
 
 ## After that: what do we never find?
 
-**Done in Experiment 018** ([report](experiment-018.md)): many are lost for lack of places after they are found; first idea, let Terra read more.
+**Done in Experiment 018** ([report](experiment-018.md)): many are lost for lack of places after they are found; letting Terra read more did not help ([Experiment 019](experiment-019.md)).
 
 Carter, 27 Dec 2026: he definitely wants this once the current steps are tuned. For about 30 questions, look much harder than the site does (more searches, different wording, deeper results), grade what turns up, and count the exceptional passages the site never saw, for every collection. Outside the Bible there is no list of expected passages, so this would build one.
