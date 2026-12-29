@@ -12,7 +12,8 @@ import numpy as np
 import pytest
 
 from theoeval.artifacts import ArtifactError
-from theoeval.never_find import bible, embedders, hunt, library, results, server, sweep, trace
+from theoeval.judge.backend import CallResult
+from theoeval.never_find import bible, embedders, hunt, library, readers, results, server, sweep, trace
 from theoeval.never_find.desk import TOOLS, Desk, Library
 from theoeval.never_find.prompts import HUNT
 from theoeval.policy import BudgetExhausted, PolicyRefused, SpendPolicy
@@ -270,3 +271,26 @@ def test_a_model_earns_a_test_only_with_more_great_passages_than_luck_gives():
     got = results.compare(per, {k: {"a": 4, "b": 4, "c": 3} for k in per})
     assert got["cohere"]["not in ours"] == 6 and got["cohere"]["earns a test"]
     assert got["voyage"]["held"] == 0 and not got["voyage"]["earns a test"]
+
+
+def test_the_readers_see_labels_only_and_every_candidate_is_scored(tmp_path):
+    shown = {f"s{n}": 4 if n < 4 else 3 for n in range(8)}
+    jobs = readers.sittings("k", shown, [f"m{n}" for n in range(30)])
+    assert len(jobs) == 2 and sorted(i for j in jobs for i, k in j["kind"].items() if k == "missed") == sorted(f"m{n}" for n in range(30))
+    hidden = {i for i, k in jobs[0]["kind"].items() if k == "shown"}
+    assert len(hidden) == 2 and not hidden & set(jobs[0]["base"]) and len(jobs[0]["base"]) == 6
+    prompts = []
+
+    class Fake:
+        def call(self, prompt):
+            prompts.append(prompt)
+            names = [f"C{n}" for n in range(1, prompt.count("\n[C") + 1 - prompt.split("QUESTION:")[0].count("\n[C"))]
+            said = {"candidates": {c: {"overlap": "new", "same_as": None, "worth": 2, "why": "x"} for c in names}, "order": names}
+            return CallResult("ok", text=f"```json\n{json.dumps(said)}\n```", usage={"input_tokens": 10}, usage_known=True)
+
+    assert readers.read_all(jobs, {"k": "why?"}, lambda i: f"text of {i}", 1000, tmp_path, Fake(), say=lambda _: None)
+    assert len(prompts) == 4 and prompts[0] != prompts[1] and not any(w in p for p in prompts for w in ("missed", "Luna", "hunt"))
+    got = readers.agreed(jobs, tmp_path)
+    assert len(got) == 32 and all(g["worth"] == [2, 2] for g in got)
+    with pytest.raises(ValueError):
+        readers.parse('{"candidates": {}, "order": []}', ["a"])
