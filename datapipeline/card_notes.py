@@ -111,7 +111,8 @@ PASSAGE_NOTES: dict[str, Note | None] = {
     # 5.6b: Campion's Tenth Reason, one sentence of which Rickaby paraphrased.
     **_as_is("card", "wording", "The translator paraphrases one sentence of this chapter."),
     # 5.6a: Ambrose's Letter XXIII (Quasten III).
-    **_as_is("card", "authorship", "This letter is thought not to be Ambrose's."),
+    "This letter is thought not to be Ambrose's.": caution(
+        "authorship", "This letter is thought not to be genuine."),
     "Abridged in Schroeder (1937).": ABRIDGED,
     "Summarised by Schroeder (1937); not the full text of this canon.": SUMMARY,
     "Extract, in R. J. Deferrari's translation of Denzinger, The Sources of Catholic Dogma "
@@ -195,6 +196,10 @@ PASSAGE_NOTES: dict[str, Note | None] = {
     **_as_is("card", "incomplete",
         "The Creed of Nicaea, which this letter quotes in full, is omitted: the translator left "
         "it in Greek."),
+    # 5.6a: Ambrose's Letters, the Council of Aquileia (381), whose speakers include the two.
+    **_as_is("card", "authority",
+        "Palladius and Secundianus, who speak in these Proceedings, are the Arian bishops the "
+        "Council condemned."),
 }
 # `summa._missing_note`'s wordings, each exactly as built: a new one stops the build
 # until it is added here.
@@ -255,9 +260,9 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         "Father Lallemant's teaching as Fathers John Rigoleu and John Joseph Seurin wrote it down; "
         "Father Peter Champion published it in 1694."),
     # 5.6c's Letters of John of Avila (`ingest.scanned_books.AVILA_NOTE`).
-    **_fact_as_is("overview", "incomplete",
-        "Twenty-five of his letters, chosen from the whole collection by the Benedictines of "
-        "Stanbrook."),
+    "Twenty-five of his letters, chosen from the whole collection by the Benedictines of "
+    "Stanbrook.": (overview("Twenty-five of his letters, chosen from the whole collection by "
+                            "the translators.", "incomplete"),),
     # 5.6c's Praise of Glory (`ingest.scanned_books.ELIZABETH_NOTE`).
     **_fact_as_is("overview", "incomplete",
         "Her own writings only: two retreats, her prayer to the Trinity, and letters. The book prints "
@@ -448,11 +453,13 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         "Where the Syriac is lost, in whole sermons or parts of them, the text comes from "
         "extracts in medieval Greek commentaries, some of which may not be Cyril's."),
     # Ambrose's Letters (Library of the Fathers 45, 5.6a).
-    **_fact_as_is("overview", None, "Letter XXIII is thought not to be Ambrose's."),
+    "Letter XXIII is thought not to be Ambrose's.": (
+        overview("Letter XXIII is thought not to be genuine."),),
     # The Dialogue on the Life of Chrysostom (5.6a): its "Palladius" is spoken of in it.
-    **_fact_as_is("overview", None,
-        "The work names no author and is generally attributed to Palladius, Bishop of "
-        "Helenopolis; the bishop who speaks in it is unnamed."),
+    "The work names no author and is generally attributed to Palladius, Bishop of "
+    "Helenopolis; the bishop who speaks in it is unnamed.": (
+        overview("The work names no author; the attribution given here is the general one. The "
+                 "bishop who speaks in it is unnamed."),),
     "Written by Hegemonius; Archelaus is the bishop who debates Mani in it.": (
         overview("Archelaus is the bishop who debates Mani in it."),),
     "This is Jerome's revision of the commentary: he replaced Victorinus's comments on the "
@@ -533,9 +540,10 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         "By an unknown writer, one of seven travellers who visited the monks of Egypt in 394 "
         "and 395; the Syriac wrongly gives it to Jerome."),
     # 5.6a: Basil's Ascetic Works (Clarke, 1925).
-    **_fact_as_is("card", "authorship",
-        "Its attribution to Basil is disputed: some modern scholars have rejected it, but "
-        "this edition's translator, among others, holds it his."),
+    "Its attribution to Basil is disputed: some modern scholars have rejected it, but "
+    "this edition's translator, among others, holds it his.": (caution(
+        "authorship", "This attribution is disputed: some modern scholars have rejected it, but "
+                      "this edition's translator, among others, holds the work genuine."),),
     **_fact_as_is("card", "authorship",
         "Handed down among Basil's ascetic works, but scholars now generally hold that "
         "others wrote them."),
@@ -580,8 +588,8 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "dubious; the others are not among those Beck re-edited.": (caution(
         "authorship", "Brock calls the attribution of Hymns 1 to 22 and 26 dubious; the "
                       "others to 34 are not among those Beck re-edited."),),
+    "Hymn 35 is Hymn 49 on Faith.": (record("Hymn 49 on Faith"),),
     **_fact_as_is("overview", None,
-        "Hymn 35 is Hymn 49 on Faith.",
         "Homilies 1 and 2 are Hymns 11 and 12 on Paradise; 3, 4, 7, 8 and 9 are Hymns 23, 67, "
         "42, 29 and 1 on Faith; 5 and 6 are Hymns 14 and 27 against Heresies.",
         # 5.6a: his Rhythms on the Faith (Morris, 1847).
@@ -778,11 +786,11 @@ DOCUMENT_NOTES: dict[str, tuple[Note, ...]] = {
         "wording", "A translation of 1608: it calls St. Benedict \"Bennet\"."),),
     # The title is the edition's; her name is now usually given as Egeria (5.6a).
     "church-fathers/pilgrimageofethe00mccliala-pilgrimage": (overview(
-        "Etheria is the translators' form of Egeria's name. The only manuscript has lost its "
-        "opening, its end and some leaves between.", "incomplete"),),
+        "Etheria is the translators' form of the author's name. The only manuscript has lost "
+        "its opening, its end and some leaves between.", "incomplete"),),
     # The edition calls him Adamnan (5.6a).
     "church-fathers/lifesaintcolumb00adamgoog-life-of-columba": (overview(
-        "Adamnan is this edition's form of Adomnán's name. The place names and dates in "
+        "Adamnan is this edition's form of the author's name. The place names and dates in "
         "brackets are the translation's.", "wording"),),
 }
 
