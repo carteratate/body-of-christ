@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from app import card_notes, corpus_lifecycle, corpus_schema, curated_examples, headings, held_texts, public_domain
+from app import footnotes as passage_notes
 from app.auth.verify import verify_supabase_jwt
 from app.db import POOL_ACQUIRE_TIMEOUT_SECONDS, get_pool
 from app.guest_identity import hash_session_token
@@ -17,8 +18,9 @@ from app.reader_access import (part_urls, passage_source_url, restricted_error, 
 from app.models.corpus import DocumentFacts, RedirectedFrom, WorkInfo
 from app.rag.steps import document_facts
 from app.models.documents import (
-    ContentsNode, DocumentResponse, ReaderPassage, ReaderChapter, TocEntry, TocResponse,
+    ChapterSize, ChapterSizesResponse, ContentsNode, DocumentResponse, ReaderPassage, ReaderChapter, TocEntry, TocResponse,
 )
+from app.models.search import Footnote
 from app.routes.common import parse_uuid, require_pool
 
 logger = logging.getLogger(__name__)
@@ -471,6 +473,42 @@ async def get_document_toc(
                        contents=contents, held_texts=held)
 
 
+_CHAPTER_SIZES_SQL = """
+    SELECT chapter_key, sum(char_length(content))::int AS characters
+    FROM chunks c WHERE document_id = $1 AND chapter_key IS NOT NULL{visible}
+    GROUP BY chapter_key ORDER BY min(position)
+"""
+
+
+@router.get("/documents/{doc_id}/chapter-sizes", response_model=ChapterSizesResponse)
+async def get_chapter_sizes(
+    doc_id: str,
+    request: Request,
+    user: AuthUser | None = Depends(require_document_access),
+) -> ChapterSizesResponse:
+    """Each chapter's length in characters, in reading order, under the reader's rules."""
+    doc_uuid = parse_uuid(doc_id, "doc_id")
+    example_documents = getattr(request.state, "example_documents", None)
+    pool = require_pool(get_pool())
+    try:
+        async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
+            async def load(schema: CorpusSchema):
+                doc_row = await _fetch_document(
+                    conn, doc_uuid, schema,  # pyright: ignore[reportArgumentType]
+                    example_documents=example_documents)
+                _require_full_reader(doc_row)
+                return await conn.fetch(_with_visible(_CHAPTER_SIZES_SQL, schema), doc_uuid)
+
+            rows = await corpus_schema.run_with_fallback(load, conn)
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.error("get_chapter_sizes query failed (%s)", exc.__class__.__name__)
+        raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
+    return ChapterSizesResponse(document_id=str(doc_uuid), chapters=[
+        ChapterSize(chapter_key=r["chapter_key"], characters=r["characters"]) for r in rows])
+
+
 _PASSAGE_FIELDS = f""",
                    language, note, work_key, passage_author, voice,
                    superseded_by::text AS superseded_by, {document_facts.TEXT_LABEL_COLUMNS}"""
@@ -525,6 +563,7 @@ async def get_document_reader(
     doc_id: str,
     anchor: str | None = Query(default=None, description="Deep-link passage anchor"),
     chapter: str | None = Query(default=None, description="chapter_key to load directly"),
+    footnotes: bool = Query(default=False, description="Send each passage's footnotes"),
     user: AuthUser | None = Depends(require_document_access),
     request: Request = None,  # type: ignore[assignment]
 ) -> ReaderChapter:
@@ -596,6 +635,12 @@ async def get_document_reader(
     # Headings marked inside the passages (issue #445): best-effort, bounded on its own.
     marks = await headings.fetch_headings(
         pool, [(str(r["id"]), r["content"]) for r in passage_rows])
+    # `is True`: a direct call leaves the Query default object here.
+    notes = None
+    if footnotes is True:
+        shown = passage_notes.has_footnotes(doc_row["collection"], doc_row["title"])
+        notes = await passage_notes.fetch_footnotes(
+            pool, [(str(r["id"]), r["content"]) for r in passage_rows] if shown else [])
     passages = [
         ReaderPassage(
             id=str(r["id"]), anchor=r["anchor"], chapter_key=r["chapter_key"],
@@ -603,6 +648,7 @@ async def get_document_reader(
             reference=r["reference"], content=r["content"],
             # Headings marked inside the passage (issue #445).
             headings=marks.get(str(r["id"]), []),
+            footnotes=None if notes is None else [Footnote(**n) for n in notes.get(str(r["id"]), [])],
             **({key: r[key] for key in ("language", "note", "work_key", "passage_author",
                                         "voice", "superseded_by")}
                if "language" in r.keys() else {}),

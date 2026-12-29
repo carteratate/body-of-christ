@@ -1,0 +1,279 @@
+// @vitest-environment node
+import type { GetServerSidePropsContext } from "next";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import nextConfig, { NOINDEX_PATHS } from "../../../next.config";
+import { GET as robots } from "@/app/robots.txt/route";
+import { GET as sitemapIndex } from "@/app/sitemap.xml/route";
+import { GET as sitemapFile } from "@/app/sitemaps/[file]/route";
+import BrowsePage, { getServerSideProps as browse } from "@/pages/library/index";
+import BookPage, { getServerSideProps as bookPage } from "@/pages/library/[book]/index";
+import ChapterPage, { getServerSideProps as chapterPage } from "@/pages/library/[book]/[...chapter]";
+import { forgetLibrary } from "./source";
+
+vi.mock("./sitemap-books", () => ({ CHAPTERS_IN_SITEMAP: "all" }));
+
+// ── A small library behind a stand-in API ───────────────────────────────────
+
+const OPEN = "11111111-aaaa-5aaa-8aaa-000000000001";
+const MOVED_INTO = "22222222-aaaa-5aaa-8aaa-000000000002";
+const EXCERPT = "33333333-aaaa-5aaa-8aaa-000000000003";
+const FULL_NOT_OPEN = "44444444-aaaa-5aaa-8aaa-000000000004";
+const RETIRED = "55555555-aaaa-5aaa-8aaa-000000000005";
+const SECRET = "Veritatis Splendor";
+
+const document = (id: string, title: string, more = {}) => ({
+  id, title, collection: "church-fathers", author: "Ambrose", year: 390, translation: null, metadata: null,
+  chunk_count: 3, reader_access: "full", facts: { source_credit: "Translated by A. Nun (1900)" }, works: [], ...more,
+});
+const passage = (key: string, n: number, content: string, more = {}) => ({
+  id: `${key}-${n}`, anchor: `${key}/p${n}`, chapter_key: key, chapter_label: "", unit_label: null, reference: null,
+  content, headings: [], footnotes: [], ...more,
+});
+const LONG = "It is good to pray at every hour, and to give thanks. ".repeat(6).trim();
+
+type Api = { library: unknown; books: Record<string, { document: ReturnType<typeof document>; chapters: [string, string, ReturnType<typeof passage>[]][]; held?: unknown[]; moved?: Record<string, [string, string]> }> };
+let api: Api;
+let down: (path: string) => boolean;
+let calls: string[];
+
+function answer(path: string): Response {
+  if (down(path)) return new Response("{}", { status: 503 });
+  const url = new URL(path, "http://api");
+  if (url.pathname === "/v1/library") return Response.json(api.library);
+  const [, id, what] = /^\/v1\/documents\/([^/]+)\/(.+)$/.exec(url.pathname) ?? [];
+  const book = api.books[id];
+  if (!book) return Response.json({ detail: "gone" }, { status: 410 });
+  if (what === "toc") {
+    return Response.json({
+      document: book.document, contents: null, held_texts: book.held ?? [],
+      chapters: book.chapters.map(([chapter_key, chapter_label]) => ({ chapter_key, chapter_label })),
+    });
+  }
+  if (what === "chapter-sizes") {
+    return Response.json({ document_id: id, chapters: book.chapters.map(([chapter_key, , passages]) => ({
+      chapter_key, characters: passages.reduce((sum, p) => sum + p.content.length, 0) })) });
+  }
+  const asked = url.searchParams.get("chapter") ?? url.searchParams.get("anchor")!;
+  const chapterOf = (bookId: string, key: string, redirected = false) => {
+    const found = api.books[bookId]?.chapters.find(([k]) => k === key);
+    return found && Response.json({ document: api.books[bookId].document, chapter_key: key, chapter_label: found[1],
+      passages: found[2], prev_chapter_key: null, next_chapter_key: null, highlight_anchor: null,
+      redirected_from: redirected ? { document_id: id, chapter_key: asked } : null });
+  };
+  const moved = book.moved?.[`${url.searchParams.has("anchor") ? "anchor:" : ""}${asked}`];
+  return (moved ? chapterOf(...moved, true) : undefined)
+    // The API answers an unknown anchor with the first chapter, as if nothing were wrong.
+    ?? chapterOf(id, url.searchParams.has("anchor") ? book.chapters[0][0] : asked)
+    ?? Response.json({ detail: "Chapter not found" }, { status: 404 });
+}
+
+beforeEach(() => {
+  forgetLibrary();
+  down = () => false;
+  calls = [];
+  const listed = (id: string, title: string, more: object) => ({
+    ...document(id, title), reader_access: "full", source_url: null, open_to_guests: true, ...more });
+  api = {
+    library: { sources: [
+      listed(OPEN, "On Prayer", {}),
+      listed(MOVED_INTO, "On Thanksgiving", {}),
+      listed(EXCERPT, SECRET, { reader_access: "excerpt", open_to_guests: false, source_url: "https://www.vatican.va/x.html" }),
+      listed(FULL_NOT_OPEN, "Permitted Work", { open_to_guests: false }),
+    ] },
+    books: {
+      [OPEN]: {
+        document: document(OPEN, "On Prayer"),
+        chapters: [
+          ["i.i", "Chapter 1", [passage("i.i", 1, LONG), passage("i.i", 2, "It would seem that prayer is idle.", { voice: "rejected", unit_label: "Objection 1" })]],
+          ["i.ii", "Chapter 2", [passage("i.ii", 1, "A short word.")]],
+          ["prayer/evening", "Evening", [passage("prayer/evening", 1, LONG)]],
+        ],
+        held: [{ key: "h", label: "Letter 4", heading: "To Marcellina", after_anchor: "i.i/p1", after_chapter_key: "i.i", url: "https://www.vatican.va/held.html" }],
+        moved: { "old/one": [OPEN, "i.i"], "anchor:old/two": [MOVED_INTO, "t"], "old/secret": [EXCERPT, "s"] },
+      },
+      [MOVED_INTO]: { document: document(MOVED_INTO, "On Thanksgiving"), chapters: [["t", "Thanks", [passage("t", 1, LONG)]]] },
+      // The API would answer for these too, so only the rule keeps them out.
+      [EXCERPT]: { document: document(EXCERPT, SECRET, { reader_access: "excerpt" }), chapters: [["s", "Secret", [passage("s", 1, LONG)]]] },
+      [FULL_NOT_OPEN]: { document: document(FULL_NOT_OPEN, "Permitted Work"), chapters: [["p", "One", [passage("p", 1, LONG)]]] },
+    },
+  };
+  process.env.API_URL = "http://api";
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => { calls.push(url.slice("http://api".length)); return answer(url.slice("http://api".length)); }));
+});
+afterEach(() => { vi.unstubAllGlobals(); delete process.env.API_URL; });
+
+interface Got { status: number; html: string; cache: string; moved?: string; props?: Record<string, unknown> }
+
+/** Asks for an address as the server does, and draws what it answers. */
+async function get(path: string): Promise<Got> {
+  if (path.endsWith(".xml") || path.endsWith(".txt")) {
+    const file = path.split("/").pop()!;
+    const response = path === "/robots.txt" ? robots() : path === "/sitemap.xml" ? await sitemapIndex()
+      : await sitemapFile(new Request("http://x"), { params: Promise.resolve({ file }) });
+    return { status: response.status, html: await response.text(), cache: response.headers.get("cache-control") ?? "" };
+  }
+  const headers: Record<string, string> = {};
+  const res = { statusCode: 200, setHeader: (name: string, value: string) => { headers[name] = value; } };
+  const [, , book, ...chapter] = path.split("/").map(decodeURIComponent);
+  const context = { res, params: { book, chapter } } as unknown as GetServerSidePropsContext;
+  const [load, Page] = chapter.length ? [chapterPage, ChapterPage] as const : book ? [bookPage, BookPage] as const : [browse, BrowsePage] as const;
+  const result = await load(context as never);
+  if ("redirect" in result) return { status: (result.redirect as { statusCode: number }).statusCode, html: "", cache: headers["Cache-Control"], moved: result.redirect.destination };
+  const props = await (result as { props: Record<string, unknown> }).props;
+  return { status: res.statusCode, html: renderToStaticMarkup(createElement(Page as never, props)), cache: headers["Cache-Control"], props };
+}
+
+const BOOK = "/library/on-prayer-11111111";
+const CHAPTER = `${BOOK}/chapter-1~i.i`;
+const LISTS = ["/library", "/sitemap.xml", "/sitemaps/books.xml", "/sitemaps/chapters-11111111.xml"];
+const PAGES = [BOOK, CHAPTER, ...LISTS];
+
+describe("only open documents exist", () => {
+  it.each([
+    ["excerpt-only", "33333333", "s"], ["full text but not open", "44444444", "p"],
+    ["retired", "55555555", "i.i"], ["unknown", "99999999", "i.i"],
+  ])("a document that is %s is a plain 404", async (_, id, key) => {
+    for (const path of [`/library/veritatis-splendor-${id}`, `/library/${id}`, `/library/x-${id}/${key}`, `/sitemaps/chapters-${id}.xml`]) {
+      const got = await get(path);
+      expect([path, got.status, got.cache]).toEqual([path, 404, "no-store"]);
+      expect(got.html).not.toMatch(new RegExp(`${SECRET}|Permitted|${id}`, "i"));
+      expect(JSON.stringify(got.props ?? {})).not.toContain(SECRET);
+    }
+    // It was refused by the Library's answer, without asking for the document.
+    expect(calls.filter((path) => path !== "/v1/library")).toEqual([]);
+  });
+
+  it("names none of them on any page or in any sitemap", async () => {
+    for (const path of [...PAGES, "/robots.txt"]) {
+      const { status, html } = await get(path);
+      expect([path, status]).toEqual([path, 200]);
+      expect(html, path).not.toMatch(/Veritatis|Permitted Work|33333333|44444444|vatican\.va/i);
+    }
+  });
+
+  it("lists every open one in the sitemap and on the browsing page", async () => {
+    for (const path of ["/library", "/sitemaps/books.xml"]) {
+      const { html } = await get(path);
+      expect(new Set([...html.matchAll(/\/library\/[\w-]*-([0-9a-f]{8})/g)].map((m) => m[1]))).toEqual(new Set(["11111111", "22222222"]));
+    }
+  });
+
+  it("drops a document as soon as the Library's copy has expired", async () => {
+    vi.useFakeTimers();
+    try {
+      expect((await get(CHAPTER)).status).toBe(200);
+      (api.library as { sources: { id: string; open_to_guests: boolean }[] }).sources.find((s) => s.id === OPEN)!.open_to_guests = false;
+      vi.advanceTimersByTime(5 * 60 * 1000 + 1);
+      expect((await get(CHAPTER)).status).toBe(404);
+      expect((await get("/sitemaps/books.xml")).html).not.toContain("11111111");
+    } finally { vi.useRealTimers(); }
+  });
+
+  it("believes the document's own answer when it closed after the Library was read", async () => {
+    api.books[OPEN].document.reader_access = "excerpt";
+    expect((await get(BOOK)).status).toBe(404);
+    expect((await get(CHAPTER)).status).toBe(404);
+  });
+
+  it("keeps a page under an hour, copies included", async () => {
+    for (const path of PAGES) {
+      const seconds = Number(/s-maxage=(\d+)$/.exec((await get(path)).cache)![1]);
+      expect(seconds + 5 * 60 + 60).toBeLessThan(3600);
+    }
+  });
+});
+
+describe("when the API cannot say", () => {
+  const FAULTS: [string, () => void][] = [
+    ["is down", () => { down = () => true; }],
+    ["cannot be reached", () => { vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("fetch failed"))); }],
+    ["has no address", () => { delete process.env.API_URL; }],
+    ["sends something else", () => { api.library = { detail: "?" }; }],
+    ["does not say what is open", () => { api.library = { sources: [{ id: OPEN, title: "On Prayer", reader_access: "full" }] }; }],
+  ];
+  it.each(FAULTS)("answers 503, never cached, when it %s", async (_, fault) => {
+    fault();
+    for (const path of PAGES) {
+      const got = await get(path);
+      expect([path, got.status, got.cache]).toEqual([path, 503, "no-store"]);
+      expect(got.html).not.toContain("On Prayer");
+    }
+  });
+
+  it("answers 503 when only the book or chapter cannot be read", async () => {
+    down = (path) => path !== "/v1/library";
+    expect((await get(BOOK)).status).toBe(503);
+    down = (path) => path.includes("/reader");
+    expect((await get(CHAPTER)).status).toBe(503);
+  });
+
+  it("does not remember the failure, or serve an expired copy through one", async () => {
+    vi.useFakeTimers();
+    try {
+      down = () => true;
+      expect((await get(BOOK)).status).toBe(503);
+      down = () => false;
+      expect((await get(BOOK)).status).toBe(200);
+      vi.advanceTimersByTime(5 * 60 * 1000 + 1);
+      down = () => true;
+      expect((await get(BOOK)).status).toBe(503);
+    } finally { vi.useRealTimers(); }
+  });
+});
+
+describe("addresses", () => {
+  it("redirects an old title or label to the current address", async () => {
+    expect(await get("/library/an-older-title-11111111")).toMatchObject({ status: 308, moved: BOOK });
+    expect(await get("/library/an-older-title-11111111/old-label~i.i")).toMatchObject({ status: 308, moved: CHAPTER });
+    expect(await get(`${BOOK}/i.i`)).toMatchObject({ status: 308, moved: CHAPTER });
+    expect((await get(`${BOOK}/prayer/evening`)).status).toBe(200);
+  });
+
+  it("follows a moved chapter where the API knows its place, only into an open document", async () => {
+    expect(await get(`${BOOK}/old/one`)).toMatchObject({ status: 308, moved: CHAPTER });
+    expect(await get(`${BOOK}/chapter-9~old/two`)).toMatchObject({ status: 308, moved: "/library/on-thanksgiving-22222222/thanks~t" });
+    expect((await get(`${BOOK}/old/secret`)).status).toBe(404);
+    expect((await get(`${BOOK}/old/unknown`)).status).toBe(404);
+  });
+});
+
+describe("a chapter page", () => {
+  it("has the whole text in order, says who is speaking, and links to no other site", async () => {
+    const { html } = await get(CHAPTER);
+    expect(html).toContain(LONG);
+    expect(html).toMatch(/Objection 1<\/span> · a position the document rejects.*data-voice="rejected".*It would seem/);
+    expect(html).toContain("Letter 4: To Marcellina — not on TheoCorpus at present.");
+    expect(html).toContain("Translated by A. Nun (1900)");
+    expect(html.indexOf(LONG)).toBeLessThan(html.indexOf("It would seem"));
+    expect(html).not.toMatch(/href="https?:/);
+    expect(html).toContain(`href="${BOOK}/chapter-2~i.ii"`);
+  });
+
+  it("never describes itself with words the author rejects", async () => {
+    api.books[OPEN].chapters[0][2].reverse();
+    expect((await get(CHAPTER)).props!.meta).toMatchObject({ description: expect.stringMatching(/^“It is good to pray/) });
+    api.books[OPEN].chapters[0][2] = [passage("i.i", 2, "It would seem.", { voice: "rejected", unit_label: "Objection 1" })];
+    expect((await get(CHAPTER)).props!.meta).toMatchObject({ description: "Chapter 1. On Prayer, by Ambrose." });
+  });
+
+  it("stays out of Google when very short, and works all the same", async () => {
+    const short = await get(`${BOOK}/chapter-2~i.ii`);
+    expect(short).toMatchObject({ status: 200, props: { meta: { noindex: true } } });
+    expect((await get(CHAPTER)).props!.meta).toMatchObject({ noindex: false });
+    const { html } = await get("/sitemaps/chapters-11111111.xml");
+    expect(html).toContain(CHAPTER);
+    expect(html).not.toContain("i.ii");
+  });
+});
+
+it("keeps every page that can show an excerpt-only document out of Google, and fetchable", async () => {
+  const rules = await nextConfig.headers!();
+  for (const path of ["/guest", "/search", "/reader", "/sources", "/about", "/v1"]) {
+    expect(NOINDEX_PATHS).toContain(path);
+    expect(rules).toContainEqual({ source: `${path}/:path*`, headers: [{ key: "X-Robots-Tag", value: "noindex" }] });
+  }
+  expect(NOINDEX_PATHS.some((path) => path.startsWith("/library"))).toBe(false);
+  expect((await get("/robots.txt")).html).not.toContain("Disallow");
+});

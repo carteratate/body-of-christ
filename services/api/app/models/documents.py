@@ -2,7 +2,7 @@ from pydantic import BaseModel, Field
 from typing import Literal, Optional
 
 from app.models.corpus import DocumentFacts, OverviewNote, RedirectedFrom, WorkInfo
-from app.models.search import PassageHeading
+from app.models.search import Footnote, PassageHeading
 
 
 class DocumentResponse(BaseModel):
@@ -61,6 +61,9 @@ class ReaderPassage(BaseModel):
     superseded_by: Optional[str] = None
     # The headings marked inside the passage (issue #445); [] for an unmarked passage.
     headings: list[PassageHeading] = Field(default_factory=list)
+    # The passage's footnotes (`app.footnotes`), sent only when the request asks for them
+    # with `footnotes=true`; None otherwise.
+    footnotes: Optional[list[Footnote]] = None
 
 
 class ReaderChapter(BaseModel):
@@ -80,6 +83,18 @@ class ReaderChapter(BaseModel):
 class TocEntry(BaseModel):
     chapter_key: str
     chapter_label: str
+
+
+class ChapterSize(BaseModel):
+    chapter_key: str
+    # Characters of visible passage text in the chapter.
+    characters: int
+
+
+class ChapterSizesResponse(BaseModel):
+    """How long each chapter is, for the sitemap, which leaves out the very short ones."""
+    document_id: str
+    chapters: list[ChapterSize]
 
 
 class ContentsNode(BaseModel):
