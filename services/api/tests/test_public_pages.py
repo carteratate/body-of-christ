@@ -1,14 +1,11 @@
 """What the public book pages (apps/web `pages/library`) ask of the API beyond the reader:
-chapter lengths, footnotes on request, and a public Library that closes a retired
-document at once."""
+chapter lengths, and a public Library that closes a retired document at once."""
 import uuid
-from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
 import pytest
 from fastapi import HTTPException
 
-from app.models.documents import ReaderPassage
 from app.routes import documents, sources
 from tests.fake_pool import FakePool
 from tests.helpers import guest_request
@@ -45,29 +42,6 @@ async def test_chapter_sizes_refuse_an_excerpt_only_document():
 def test_chapter_sizes_ask_who_is_reading():
     route = next(r for r in documents.router.routes if getattr(r, "path", "") == "/documents/{doc_id}/chapter-sizes")
     assert documents.require_document_access in [d.call for d in route.dependant.dependencies]
-
-
-@pytest.mark.parametrize(("asked", "expected"), [
-    (False, None), (True, [{"n": 1, "text": "John 1:1", "at": 4}]),
-])
-async def test_the_reader_sends_footnotes_only_when_asked(asked, expected):
-    pool = FakePool()
-    pool.conn.fetch.return_value = [{
-        "id": uuid.UUID(DOC), "anchor": "i/1", "chapter_key": "i", "chapter_label": "I",
-        "unit_label": None, "reference": None, "content": "Pray always."}]
-    fetch = AsyncMock(return_value={DOC: [{"n": 1, "text": "John 1:1", "at": 4}]})
-    with (patch("app.routes.documents.get_pool", return_value=pool),
-          patch.object(documents, "_fetch_document", AsyncMock(return_value=_doc_row())),
-          patch.object(documents, "_neighbor_keys", AsyncMock(return_value=(None, None))),
-          patch.object(documents, "_fetch_works", AsyncMock(return_value=[])),
-          patch.object(documents.headings, "fetch_headings", AsyncMock(return_value={})),
-          patch.object(documents.passage_notes, "fetch_footnotes", fetch)):
-        chapter = await documents.get_document_reader(
-            DOC, anchor=None, chapter="i", footnotes=asked, request=SimpleNamespace(state=SimpleNamespace()))
-    [passage] = chapter.passages
-    assert isinstance(passage, ReaderPassage)
-    assert (passage.footnotes and [n.model_dump() for n in passage.footnotes]) == expected
-    assert fetch.await_count == int(asked)
 
 
 async def test_the_public_library_closes_a_retired_document_without_a_restart():

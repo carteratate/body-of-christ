@@ -98,7 +98,17 @@ export function bookDescription(toc: TocResponse): string {
 /** Whether `text` stops inside a quotation it opened. */
 function insideQuotation(text: string): boolean {
   const count = (mark: string) => text.split(mark).length - 1;
-  return count("“") > count("”") || count("\"") % 2 === 1;
+  if (count("“") > count("”") || count("\"") % 2 === 1) return true;
+  // Single marks look like apostrophes, so read them in order: an opening mark stands
+  // before a word, a closing one after. "The saints’" may be a possessive, so it never
+  // closes one; at worst the words are left out needlessly.
+  let open = false;
+  for (const { 0: mark, index } of text.matchAll(/[‘’']/g)) {
+    const [before, after] = [text[index - 1] ?? " ", text[index + 1] ?? " "];
+    if (mark === "‘" || (mark === "'" && /[\s([“"—–-]/.test(before) && /\S/.test(after))) open = true;
+    else if (!/\p{L}/u.test(after) && !(before === "s" && /\s/.test(after))) open = false;
+  }
+  return open;
 }
 
 /**

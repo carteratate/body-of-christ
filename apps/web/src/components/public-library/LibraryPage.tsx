@@ -13,10 +13,10 @@ export function LibraryPage({ meta, type, readerPath, children }: {
 }) {
   const url = SITE_URL + meta.path;
   // The page is one cached copy for everyone, so it is drawn as a guest's. A browser that
-  // holds a session goes on to the reader's own address; the middleware checks the session
+  // holds a session (not the cookie an unfinished sign-in leaves) goes on to the reader's own address; the middleware checks the session
   // there and leaves anyone whose session has ended in the guest reader.
   useEffect(() => {
-    if (/(?:^|; )sb-[^=]*-auth-token/.test(document.cookie)) window.location.replace(readerPath);
+    if (/(?:^|; )sb-[^=]*-auth-token(?:\.\d+)?=/.test(document.cookie)) window.location.replace(readerPath);
   }, [readerPath]);
   return (
     <>

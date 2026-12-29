@@ -43,6 +43,7 @@ function places(label: string): Place[] {
 
 /** Whether the words say something without the number before them. */
 function isSubject(words: string): boolean {
+  if (/^\d+\s*[–-]\s*\d+\b/.test(words)) return false;   // verses: "31–42, and XX. 1-9"
   if (/^\p{Ll}/u.test(words)) return false;   // the end of a phrase, not the start of one
   if (/^(?:another|the same)\b(?: (?:subject|argument))?[^a-z]*(?:is )?(?:continued)?[^a-z]*$/i.test(words)) return false;
   return words.split(/[^\p{L}]+/u).some((word) => word.length >= 3 && !/^[ivxlcdm]+$/i.test(word));

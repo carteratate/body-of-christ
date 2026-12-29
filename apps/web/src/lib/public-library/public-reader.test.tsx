@@ -70,6 +70,14 @@ it("makes Previous, Next and the book's button links to their addresses", async 
   expect(window.location.pathname).toBe(PATHS.two);
 });
 
+it("keeps an unfinished sign-in on the page", async () => {
+  document.cookie = "sb-x-auth-token-code-verifier=1";
+  const { container } = openChapter();
+  await act(async () => {});
+  expect(container.querySelector("section[data-chapter-key]")).toBeTruthy();
+  expect(window.location.pathname).toBe(PATHS.two);
+});
+
 it("follows Next with the address and title, in the same history entry", async () => {
   openChapter();
   await act(async () => {});

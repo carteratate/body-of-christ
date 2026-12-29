@@ -63,6 +63,7 @@ function LinkOrButton({ href, onPress, disabled, ...props }: {
         onPress();
       }}
       {...props}
+      className={`${props.className} cursor-default`}
     />
   );
 }

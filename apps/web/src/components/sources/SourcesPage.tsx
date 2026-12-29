@@ -19,7 +19,6 @@ import { excerptSourceUrl, isExcerptOnly } from "@/lib/reader-access";
 import { OverviewNotes } from "@/components/common/PassageFacts";
 import { parseOverviewNotes } from "@/lib/card-notes";
 import { certaintyTag, formatAttribution, formatDate, formatTranslation } from "@/lib/attribution";
-import { bookRank } from "@/lib/bible-order";
 import { heldCountLabel } from "@/lib/held-texts";
 import { buildLibraryIndex, searchLibrary } from "@/lib/library-search";
 import { useLibrarySearchAnalytics } from "@/lib/useLibrarySearchAnalytics";
@@ -104,6 +103,28 @@ function HeldCount({ doc }: { doc: SourceDocument }) {
   const count = doc.held_count ?? 0;
   if (count <= 0) return null;
   return <span className="text-brand-muted text-xs ml-1 whitespace-nowrap" data-testid="held-count">· {heldCountLabel(count)}</span>;
+}
+
+// Canonical Catholic ordering of the 73 books, used to sort the Bible book grid
+// (the /v1/sources API returns books alphabetically since they carry no year).
+const BOOK_ORDER = [
+  "Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy",
+  "Joshua", "Judges", "Ruth", "1 Samuel", "2 Samuel", "1 Kings", "2 Kings",
+  "1 Chronicles", "2 Chronicles", "Ezra", "Nehemiah", "Tobit", "Judith",
+  "Esther", "1 Maccabees", "2 Maccabees",
+  "Job", "Psalms", "Proverbs", "Ecclesiastes", "Song of Songs", "Wisdom", "Sirach",
+  "Isaiah", "Jeremiah", "Lamentations", "Baruch", "Ezekiel", "Daniel",
+  "Hosea", "Joel", "Amos", "Obadiah", "Jonah", "Micah", "Nahum", "Habakkuk",
+  "Zephaniah", "Haggai", "Zechariah", "Malachi",
+  "Matthew", "Mark", "Luke", "John", "Acts", "Romans",
+  "1 Corinthians", "2 Corinthians", "Galatians", "Ephesians", "Philippians",
+  "Colossians", "1 Thessalonians", "2 Thessalonians", "1 Timothy", "2 Timothy",
+  "Titus", "Philemon", "Hebrews", "James", "1 Peter", "2 Peter",
+  "1 John", "2 John", "3 John", "Jude", "Revelation",
+];
+const BOOK_RANK: Record<string, number> = Object.fromEntries(BOOK_ORDER.map((name, i) => [name, i]));
+export function bookRank(title: string): number {
+  return BOOK_RANK[title] ?? BOOK_ORDER.length; // unknown titles sort to the end
 }
 
 /** The documents in the order the Library lists them: the API's, with Bible books in

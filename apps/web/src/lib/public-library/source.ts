@@ -1,9 +1,8 @@
 import type { DocumentInfo, ReaderChapter, SourceDocument, TocResponse } from "@/lib/api";
 import { parseOverviewNotes } from "@/lib/card-notes";
-import type { Footnote } from "@/lib/footnotes";
 
 /**
- * What the public book pages, their and sitemaps read, on the server.
+ * What the public book pages and their sitemaps read, on the server.
  *
  * The rule: a document has a page only while GET /v1/library says `open_to_guests: true`.
  * The other documents are shown in excerpt, and for Google they must not exist. So
@@ -16,8 +15,8 @@ export class LibraryUnavailable extends Error {}
 /** An open document, as the Library lists it. */
 export type OpenBook = SourceDocument & { open_to_guests: true };
 
-export type PublicPassage = ReaderChapter["passages"][number] & { footnotes?: Footnote[] | null };
-export type PublicChapter = Omit<ReaderChapter, "passages"> & { passages: PublicPassage[] };
+export type PublicPassage = ReaderChapter["passages"][number];
+export type PublicChapter = ReaderChapter;
 
 /** How long the CDN keeps a page. With the copies below (5 minutes) and the API's own
  *  (1 minute), a document that closes is gone in under an hour. */
@@ -29,8 +28,7 @@ const TIMEOUT_MS = 10_000;
 // API requests running and this many waiting; past that it answers 503, "try later".
 const MAX_RUNNING = 6;
 const MAX_WAITING = 60;
-// A page asks for up to three things in a row, so with `TIMEOUT_MS` this keeps the slowest
-// failure inside the pages' `maxDuration` (60 s), and the 503 is ours to send.
+// `serve` also limits the whole page, which can ask for several things in a row.
 const MAX_WAIT_MS = 8_000;
 let running = 0;
 const waiting: (() => void)[] = [];

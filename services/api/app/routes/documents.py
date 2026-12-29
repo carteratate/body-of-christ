@@ -6,7 +6,6 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from app import card_notes, corpus_lifecycle, corpus_schema, curated_examples, headings, held_texts, public_domain
-from app import footnotes as passage_notes
 from app.auth.verify import verify_supabase_jwt
 from app.db import POOL_ACQUIRE_TIMEOUT_SECONDS, get_pool
 from app.guest_identity import hash_session_token
@@ -20,7 +19,6 @@ from app.rag.steps import document_facts
 from app.models.documents import (
     ChapterSize, ChapterSizesResponse, ContentsNode, DocumentResponse, ReaderPassage, ReaderChapter, TocEntry, TocResponse,
 )
-from app.models.search import Footnote
 from app.routes.common import parse_uuid, require_pool
 
 logger = logging.getLogger(__name__)
@@ -563,7 +561,6 @@ async def get_document_reader(
     doc_id: str,
     anchor: str | None = Query(default=None, description="Deep-link passage anchor"),
     chapter: str | None = Query(default=None, description="chapter_key to load directly"),
-    footnotes: bool = Query(default=False, description="Send each passage's footnotes"),
     user: AuthUser | None = Depends(require_document_access),
     request: Request = None,  # type: ignore[assignment]
 ) -> ReaderChapter:
@@ -635,12 +632,6 @@ async def get_document_reader(
     # Headings marked inside the passages (issue #445): best-effort, bounded on its own.
     marks = await headings.fetch_headings(
         pool, [(str(r["id"]), r["content"]) for r in passage_rows])
-    # `is True`: a direct call leaves the Query default object here.
-    notes = None
-    if footnotes is True:
-        shown = passage_notes.has_footnotes(doc_row["collection"], doc_row["title"])
-        notes = await passage_notes.fetch_footnotes(
-            pool, [(str(r["id"]), r["content"]) for r in passage_rows] if shown else [])
     passages = [
         ReaderPassage(
             id=str(r["id"]), anchor=r["anchor"], chapter_key=r["chapter_key"],
@@ -648,7 +639,6 @@ async def get_document_reader(
             reference=r["reference"], content=r["content"],
             # Headings marked inside the passage (issue #445).
             headings=marks.get(str(r["id"]), []),
-            footnotes=None if notes is None else [Footnote(**n) for n in notes.get(str(r["id"]), [])],
             **({key: r[key] for key in ("language", "note", "work_key", "passage_author",
                                         "voice", "superseded_by")}
                if "language" in r.keys() else {}),

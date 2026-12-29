@@ -8,6 +8,17 @@ export type Served<T> = T | Problem;
 /** A page, a new address for it, or null for a page that does not exist. */
 export type Answer<T> = { page: T } | { moved: string } | null;
 
+/** Inside the pages' `maxDuration` (60 s), so that the 503 for a slow API is ours. */
+const PAGE_MS = 50_000;
+
+function inTime<T>(work: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const limit = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new LibraryUnavailable("too slow")), PAGE_MS);
+  });
+  return Promise.race([work, limit]).finally(() => clearTimeout(timer));
+}
+
 /**
  * Answers a request with its true status, which is why these pages are in `pages/`: an
  * App Router page can answer 404 but never 503, and it keeps a page it once built after
@@ -23,7 +34,7 @@ export async function serve<T extends object>(
     // The page's data on its own, which its links fetch to change chapter without a reload.
     // Under the same rule, but not a page for Google to list.
     if (req.url?.startsWith("/_next/data/")) res.setHeader("X-Robots-Tag", "noindex");
-    const answer = await load();
+    const answer = await inTime(load());
     if (answer && "moved" in answer) {
       res.setHeader("Cache-Control", keep);
       return { redirect: { destination: answer.moved, statusCode: 308 } };

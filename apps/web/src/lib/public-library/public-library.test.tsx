@@ -168,9 +168,10 @@ describe("only open documents exist", () => {
 
   it("names none of them on any page or in any sitemap", async () => {
     for (const path of [...PAGES, "/robots.txt"]) {
-      const { status, html } = await get(path);
+      const { status, html, props } = await get(path);
       expect([path, status]).toEqual([path, 200]);
-      expect(html, path).not.toMatch(/Veritatis|Permitted Work|33333333|44444444|vatican\.va/i);
+      // The props hold the title, description and structured data, and are sent in the page.
+      expect(html + JSON.stringify(props ?? {}), path).not.toMatch(/Veritatis|Permitted Work|33333333|44444444|vatican\.va/i);
     }
   });
 
@@ -245,6 +246,16 @@ describe("when the API cannot say", () => {
     expect((await get(CHAPTER)).status).toBe(503);
   });
 
+  it("sends its own 503 before the server gives up on a slow page", async () => {
+    vi.useFakeTimers();
+    try {
+      vi.mocked(fetch).mockImplementation(() => new Promise(() => {}));
+      const got = get(`${BOOK}/old/one`);
+      await vi.advanceTimersByTimeAsync(55_000);
+      expect(await got).toMatchObject({ status: 503, cache: "no-store" });
+    } finally { vi.useRealTimers(); }
+  });
+
   it("does not remember the failure, or serve an expired copy through one", async () => {
     vi.useFakeTimers();
     try {
@@ -298,6 +309,11 @@ describe("a chapter page", () => {
       [PLAIN, [passage("i.i", 1, "Arius wrote thus.", { voice: "condemned" })]],
       // Constance, session 15: the verdict comes after the cut.
       [PLAIN, [passage("i.i", 1, condemned)]],
+      // Athanasius reporting the Arians: quoted in single marks, answered after the cut.
+      [PLAIN, [passage("i.i", 1, `And the mockeries he utters are such as these: ‘God was not always a Father;’ but ‘once God was alone, ${"and not yet a Father, ".repeat(9)}’ which is false.`)]],
+      [PLAIN, [passage("i.i", 1, `Against the saints’ faith they say: ‘God was not always a Father, ${"but once was alone, ".repeat(9)}’ wrongly.`)]],
+      [PLAIN, [passage("i.i", 1, `He says, 'God was not always a Father, ${"but once was alone, ".repeat(9)}' and is wrong.`)]],
+      [`On Prayer, by Ambrose, Chapter 1: “God’s servants say ‘Amen’ and don't`, [passage("i.i", 1, `God’s servants say ‘Amen’ and don't cease. ${LONG}`)]],
       [PLAIN, [passage("i.i", 1, `“${LONG}” So says Pelagius, wrongly.`)]],
     ];
     for (const [expected, passages] of cases) {
@@ -371,7 +387,7 @@ describe("a chapter's name in Google", () => {
     ["Letters", ["Letter IX · To Maximus the Philosopher", "Letter X · To a Widow"],
       ["Letter to Maximus the Philosopher | Letters, by Ambrose", "Letter to a Widow | Letters, by Ambrose"]],
     // Not a subject: a verse range, or the end of a phrase.
-    ["Tractates on John", ["Tractate LV · Chapter XIII. 1–5", "Chapter 37, section 72"], ["Tractate LV · Chapter XIII. 1–5 | Tractates on John", "Chapter 37, section 72 | Tractates on John"]],
+    ["Tractates on John", ["Tractate LV · Chapter XIII. 1–5", "Tractate CXX · Chapter XIX. 31–42, and XX. 1-9", "Chapter 37, section 72"], ["Tractate LV · Chapter XIII. 1–5 | Tractates on John", "Tractate CXX · Chapter XIX. 31–42, and XX. 1-9 | Tractates on John", "Chapter 37, section 72 | Tractates on John"]],
     ["Levate", ["Levate"], ["Levate: Full Text | Ambrose"]],
     ["Cum Summi", ["Preamble", "Cum Summi"], ["Preamble | Cum Summi", "Cum Summi: Section 2 of 2 | Ambrose"]],
     ["Psalms", ["Psalms 82"], ["Psalm 82 | Some Bible"], { collection: "bible", author: null, translation: "Some Bible" }],
