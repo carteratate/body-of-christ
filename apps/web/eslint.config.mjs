@@ -42,7 +42,7 @@ const HEX = {
 };
 const PAGE_LIFECYCLE = {
   selector: "NewExpression[callee.name='AbortController'], CallExpression[callee.name=/^(setTimeout|setInterval)$/]",
-  message: "src/lib/search-experience owns the search lifecycle and LoadingAnimation its timing; SearchPage only renders snapshots and sends commands.",
+  message: "src/lib/search-experience owns the search lifecycle and SearchJourney its timing; SearchPage only renders snapshots and sends commands.",
 };
 const EVERYWHERE = [PUBLIC_API_URL, SERVICE_KEY, DATABASE, FONT, SCORE_SORT, FOCUS];
 

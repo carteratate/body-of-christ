@@ -40,6 +40,8 @@ function active(runId: number, overrides: Partial<ActiveSearchSnapshot> = {}): S
     request: REQUEST,
     transport: { status: "preparing" },
     presentation: { status: "animating", filtersReady: false, resultsReady: false },
+    startedAt: 0,
+    steps: [],
     passages: [],
     saveWarning: null,
     ...overrides,
