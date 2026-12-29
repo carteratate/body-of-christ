@@ -5,12 +5,12 @@ from __future__ import annotations
 import json
 import random
 from collections import Counter
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
 from theoeval.artifacts import ArtifactError, atomic_write_text
-from theoeval.never_find import EXPERIMENT, embedders, hunt, library, sweep, trace
+from theoeval.never_find import EXPERIMENT, embedders, hunt, library, readers, sweep, trace
 from theoeval.two_calls.confirm import sign_flip
 
 HIGH, SAMPLE, TOP = 0.90, 300, 10
@@ -104,8 +104,10 @@ async def read(keys: Sequence[str], home: Path | None = None) -> dict[str, Any]:
     with (library.folder(home) / "catalogue.jsonl").open(encoding="utf-8") as f:
         collection = {r["id"]: r["collection"] for r in map(json.loads, f)}
     hunted = {k: {f["id"] for f in hunt.finds(k, home) or []} for k in keys}
-    rows = [{"key": k, "id": i, "grade": g, "where": where[k][i], "collection": collection[i], "rating": ratings(k, home).get(i), "hunted": i in hunted[k],
-             **{f"{m} {d}": i in top(found[k], m, d) for m in MODELS for d in (TOP, sweep.KEPT)}} for k in keys for i, g in graded[k].items()]
+    rated = {k: ratings(k, home) for k in keys}
+    tops = {(k, m, d): top(found[k], m, d) for k in keys for m in MODELS for d in (TOP, sweep.KEPT)}
+    rows = [{"key": k, "id": i, "grade": g, "where": where[k][i], "collection": collection[i], "rating": rated[k].get(i), "hunted": i in hunted[k],
+             **{f"{m} {d}": i in tops[k, m, d] for m in MODELS for d in (TOP, sweep.KEPT)}} for k in keys for i, g in graded[k].items()]
     out: dict[str, Any] = {"rows": rows}
     for name, least in (("exceptional", EXCEPTIONAL), ("strong or better", STRONG)):
         mine = [r for r in rows if r["grade"] >= least]
@@ -115,7 +117,26 @@ async def read(keys: Sequence[str], home: Path | None = None) -> dict[str, Any]:
             "by collection": {c: {s: n for s in trace.STEPS if (n := sum(r["where"] == s and r["collection"] == c for r in mine))} for c in sorted({r["collection"] for r in mine})},
             "found by the hunt alone": sum(r["hunted"] and not any(r[f"{m} {sweep.KEPT}"] for m in MODELS) and r["where"] == trace.NEVER for r in mine),
             "never found": {"all": len(never), "hunted": sum(r["hunted"] for r in never), **{f"{m} {d}": sum(r[f"{m} {d}"] for r in never) for m in MODELS for d in (TOP, sweep.KEPT)}},
-            **{f"best {d}": compare({k: {m: top(found[k], m, d) for m in MODELS} for k in keys}, graded, least) for d in (TOP, sweep.KEPT)}}
+            **{f"best {d}": compare({k: {m: tops[k, m, d] for m in MODELS} for k in keys}, graded, least) for d in (TOP, sweep.KEPT)}}
     out["hidden"] = hidden(json.loads(sample_path(home).read_text("utf-8")), graded)
     atomic_write_text(library.folder(home).parent / "results.json", json.dumps(out, indent=1) + "\n")
     return out
+
+
+def sittings(home: Path | None = None) -> tuple[list[dict[str, Any]], dict[str, str], Callable[[str], str]]:
+    """What the two readers read: each question's list, and every exceptional passage readers did not get."""
+    rows = json.loads((library.folder(home).parent / "results.json").read_text("utf-8"))["rows"]
+    with (library.folder(home) / "catalogue.jsonl").open(encoding="utf-8") as f:
+        have = {r["id"]: r for r in map(json.loads, f)}
+    jobs, questions = [], {}
+    for k in sorted({r["key"] for r in rows}):
+        run = sweep.run_of(k, home)
+        questions[k], grade = run["question"], {r["id"]: r["grade"] for r in rows if r["key"] == k}
+        shown = {c["chunk_id"]: grade.get(c["chunk_id"]) for c in run["shown"]}
+        jobs += readers.sittings(k, shown, [i for i, g in grade.items() if g == EXCEPTIONAL and i not in shown])
+
+    def text(i: str) -> str:
+        r = have[i]
+        return f"{r['collection']} | {r['author']} | {r['title']} | {r['reference']}\n{r['content']}"
+
+    return jobs, questions, text

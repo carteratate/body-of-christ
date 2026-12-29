@@ -78,6 +78,9 @@ def main() -> None:
         sub.add_parser(name).add_argument("--authorized-by", required=True)
     sub.add_parser("grade-sweep", help="prepare the run that grades what the sweep needs, blind; sends nothing")
     sub.add_parser("read", help="where great passages died, and the models compared")
+    r = sub.add_parser("readers", help="two blind readers on every missed exceptional passage")
+    r.add_argument("--max-tokens", type=int, required=True)
+    r.add_argument("--extra-usage-off-confirmed", required=True, type=date.fromisoformat, metavar="YYYY-MM-DD")
     g = sub.add_parser("grade-hunt", help="prepare the run that grades the finds, blind; sends nothing")
     g.add_argument("name")
     g.add_argument("keys", nargs="+")
@@ -88,7 +91,13 @@ def main() -> None:
         hunt.confirm_no_extra_usage(a.extra_usage_off_confirmed)
         hunt.hunt(a.keys, a.authorized_by, a.max_tokens)
         return
-    if a.command == "grade-hunt":
+    if a.command == "readers":
+        from theoeval.never_find import hunt, readers, results
+
+        hunt.confirm_no_extra_usage(a.extra_usage_off_confirmed)
+        jobs, questions, text = results.sittings()
+        readers.read_all(jobs, questions, text, a.max_tokens)
+    elif a.command == "grade-hunt":
         asyncio.run(_grade_hunt(a.name, a.keys))
     elif a.command in ("search", "rate"):
         asyncio.run(_sweep(a.command, a.authorized_by))
