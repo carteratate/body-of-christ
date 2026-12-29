@@ -50,8 +50,8 @@ export function planFor(seen: Arrived): Plan {
   // All of a collection's searches set off together. Those that need no sample passage are
   // back soon; the ones that do (`rise`) take as long as the writing does. The search by the
   // question reports nothing of its own, so it simply takes its usual quick time.
-  add("quick", begin, 0, begin, 2.2, 0);
-  const keyword = add("keyword", begin, 2.2, seen.keyword?.at ?? last, 2.5, 1.0);
+  add("quick", begin, 0, begin, 3.0, 0);
+  const keyword = add("keyword", begin, 2.2, seen.keyword?.at ?? last, 3.0, 1.0);
   const slow = add("rise", begin, usual.found, seen.found?.at ?? last, 4.2, 1.3 * pace);
   const risen = keyword === null || slow === null ? null : Math.max(keyword, slow);
   const named = add("named", begin, usual.named, seen.named?.at ?? last, 4.2, 1.0 * pace);

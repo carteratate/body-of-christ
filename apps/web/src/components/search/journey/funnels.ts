@@ -90,43 +90,49 @@ const reach = (height: number) => (lit(height) + height) / 2;
 
 /** What a beam's specks follow. `begin`: how long after the beam set off its step had finished
  *  and its light was out of the bubble it leaves; `landed`: when the light lands. Both are
- *  Infinity until known. `front`, `speed`: how far the light had come at `begin`, and how fast.
+ *  Infinity until known. `front`, `behind`: how far the light had come at `begin`, and just before.
  *  `rim`: how much of the way that bubble covers, so specks start at its edge, in sight. */
-export interface Flow { readonly begin: number; readonly landed: number; readonly front: number; readonly speed: number; readonly rim: number }
+export interface Flow { readonly begin: number; readonly landed: number; readonly front: number; readonly behind: number; readonly rim: number }
+
+const BLINK = 0.02;
 
 export function flowOf(climb: (age: number) => number, known: number, landed: number, rim: number): Flow {
-  if (!Number.isFinite(landed)) return { begin: Infinity, landed, front: 0, speed: 0, rim };
+  if (!Number.isFinite(landed)) return { begin: Infinity, landed, front: 0, behind: 0, rim };
   let begin = Math.max(0, known);
   if (reach(climb(begin)) < rim) {
     let late = landed;
     for (let i = 0; i < 12; i++) { const mid = (begin + late) / 2; if (reach(climb(mid)) < rim) begin = mid; else late = mid; }
   }
-  const front = reach(climb(begin));
-  return { begin, landed, front, speed: Math.max(0, front - reach(climb(begin - 0.02))) / 0.02, rim };
+  return { begin, landed, front: reach(climb(begin)), behind: reach(climb(begin - BLINK)), rim };
 }
 
 /** One of a beam's specks: how far up it is, where across the beam (-1 to 1), how visible.
- *  Each beam has one set, in sight for about two seconds: a slow start, then a rush in behind
- *  the light. Out of a bubble the light is only in sight for about that long, so they drift up
- *  with it from the first. Out of the library it can climb for five seconds or more, and specks
- *  would hang there, so they set off when the step has its answer. */
-export function speck(n: number, of: number, seed: number, height: number, age: number, { begin, landed, front, speed, rim }: Flow) {
+ *  Each beam has one set. While its step runs they climb with the light, at its pace, each
+ *  keeping its own place behind the front; once it has finished, the same ones rush in. */
+export function speck(n: number, of: number, seed: number, height: number, age: number, { begin, landed, front, behind, rim }: Flow) {
   const place = (n + scatter(n, seed)) / of;
   const across = part(n * 0.618 + seed * 0.271 + 0.25 * scatter(n + 50, seed)) * 2 - 1;
   // From here on, 0 is where this speck comes into sight and 1 is the bubble it is going to.
   const edge = rim * Math.sqrt(1 - (across * 0.9) ** 2);
   const seen = (h: number) => (h - edge) / (1 - edge);
-  const drift = (h: number) => rim === 0 ? 0 : 0.75 * Math.max(0, seen(h) - (0.03 + 0.38 * place) * (1 - rim));
+  // Out of the library the climb can be long, so they fill the beam and never quite stand still.
+  // Out of a bubble it is short, and they lift off one after another.
+  const own = 0.12 + 0.6 * (1 - place);
+  const drift = (h: number, at: number) => (rim === 0
+    ? h * lerp(own, 0.88, 1 - Math.exp(-Math.max(0, at) / 9))
+    : 0.75 * Math.max(0, seen(h) - (0.03 + 0.38 * place) * (1 - rim)));
   let up: number;
-  if (age <= begin) up = drift(reach(height));
+  if (age <= begin) up = drift(reach(height), age);
   else {
-    const from = drift(front);
+    const from = begin > 0 ? drift(front, begin) : 0;
     const setOff = from > 0 ? begin : begin + (0.04 + 0.16 * place) * (landed - begin);
     const length = landed + LATE * place - setOff;
     const q = (age - setOff) / length;
     if (q <= 0 || q >= 1) return null;
-    const steady = from > 0 ? Math.min(1 - from, (0.75 * speed * length) / (1 - edge)) : 0;
-    up = from + steady * q + (1 - from - steady) * q ** 1.6;
+    const pace = from > 0 ? (from - drift(behind, begin - BLINK)) / BLINK : 0;
+    // From the library: a slow start and a fast finish, further apart than in the short beams.
+    const steady = Math.min(1 - from, Math.max(pace * length, rim === 0 ? 0.15 * (1 - from) : 0));
+    up = from + steady * q + (1 - from - steady) * q ** (rim === 0 ? 2.6 : 1.6);
   }
   // A short beam is crossed in fewer frames, so its specks fade over more of it.
   const [fadeIn, fadeOut] = rim === 0 ? [0.08, 0.08] : [0.16, 0.12];
