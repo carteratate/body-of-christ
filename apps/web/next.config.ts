@@ -34,6 +34,11 @@ const nextConfig: NextConfig = {
       // loads but never becomes interactive: `next dev` refuses it its scripts.
       { allowedDevOrigins: ["127.0.0.1", "lenovo"] }
     : {}),
+  // The public book pages have no list of their own: the Library is the one there is. Not
+  // permanent, so a browser never keeps it if that changes.
+  async redirects() {
+    return [{ source: "/library", destination: "/guest/sources", permanent: false }];
+  },
   async headers() {
     return [
       {

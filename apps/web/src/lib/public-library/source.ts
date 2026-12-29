@@ -3,7 +3,7 @@ import { parseOverviewNotes } from "@/lib/card-notes";
 import type { Footnote } from "@/lib/footnotes";
 
 /**
- * What the public book pages, their sitemaps and the browsing page read, on the server.
+ * What the public book pages, their and sitemaps read, on the server.
  *
  * The rule: a document has a page only while GET /v1/library says `open_to_guests: true`.
  * The other documents are shown in excerpt, and for Google they must not exist. So

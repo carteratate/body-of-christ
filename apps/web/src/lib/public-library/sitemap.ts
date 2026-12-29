@@ -1,4 +1,4 @@
-import { bookPath, chapterPath, LIBRARY_PATH, shortId, SITE_URL } from "./address";
+import { bookPath, chapterPath, shortId, SITE_URL } from "./address";
 import { isShort } from "./describe";
 import { CHAPTERS_IN_SITEMAP } from "./sitemap-books";
 import { bookContents, chapterSizes, LibraryUnavailable, openBooks, PAGE_SECONDS, type OpenBook } from "./source";
@@ -24,7 +24,7 @@ export async function sitemapIndex(): Promise<string> {
 /** One file of the index, or null when there is no such file. */
 export async function sitemapFile(name: string): Promise<string | null> {
   const books = await openBooks();
-  if (name === "books.xml") return urlset(["/", LIBRARY_PATH, ...books.map(bookPath)]);
+  if (name === "books.xml") return urlset(["/", ...books.map(bookPath)]);
   const id = /^chapters-([0-9a-f]{8})\.xml$/.exec(name)?.[1];
   const named = books.filter((book) => shortId(book.id) === id && listsChapters(book));
   if (named.length === 0) return null;

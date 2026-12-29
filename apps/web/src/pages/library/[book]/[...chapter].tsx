@@ -1,9 +1,10 @@
 import type { GetServerSideProps } from "next";
+import { useCallback, useState } from "react";
 import { LibraryPage } from "@/components/public-library/LibraryPage";
-import { ProblemPage } from "@/components/public-library/PublicPage";
-import { PublicDocumentReader, type PublicReader } from "@/components/reader/DocumentReader";
+import { ProblemPage } from "@/components/public-library/ProblemPage";
+import { PublicDocumentReader, type OnPublicChapter, type PublicReader } from "@/components/reader/DocumentReader";
 import type { TocEntry, TocResponse } from "@/lib/api";
-import { bookPath, chapterPath, findBook, keyFromSegments, LIBRARY_PATH } from "@/lib/public-library/address";
+import { chapterPath, findBook, keyFromSegments, LIBRARY_PATH } from "@/lib/public-library/address";
 import { chapterData, chapterDescription, chapterTitle, characterCount, isShort, type PageFacts } from "@/lib/public-library/describe";
 import { serve, type Answer, type Served } from "@/lib/public-library/serve";
 import { bookChapter, bookContents, movedChapter, openBooks, type OpenBook } from "@/lib/public-library/source";
@@ -45,8 +46,12 @@ export const getServerSideProps: GetServerSideProps<Served<Props>> = (context) =
   const chapter = await bookChapter(book, key);
   if (!chapter) return null;
 
+  const index = toc.chapters.indexOf(entry);
   return { page: {
-    reader: { chapter, chapters: toc.chapters, heldTexts: toc.held_texts ?? [], bookPath: bookPath(toc.document) },
+    reader: {
+      chapter, neighbours: toc.chapters.filter((_, i) => i === index - 1 || i === index + 1),
+      place: { index, total: toc.chapters.length }, heldTexts: toc.held_texts ?? [],
+    },
     meta: {
       title: chapterTitle(toc, entry), description: chapterDescription(toc, entry, chapter.passages),
       path, data: chapterData(toc, entry), noindex: isShort(characterCount(chapter.passages)),
@@ -56,12 +61,30 @@ export const getServerSideProps: GetServerSideProps<Served<Props>> = (context) =
 
 /** The reader itself, open at a chapter, with the chapter's text already in it. */
 export default function ChapterPage(props: Served<Props>) {
-  if ("problem" in props) return <ProblemPage {...props} />;
-  const { reader, meta } = props;
-  const { document, chapter_key: chapter } = reader.chapter;
+  return "problem" in props ? <ProblemPage {...props} /> : <OpenChapter key={props.meta.path} {...props} />;
+}
+
+function OpenChapter({ reader, meta }: Props) {
+  const { document, chapter_key: first } = reader.chapter;
+  const [shown, setShown] = useState({ chapter: first, path: meta.path, title: meta.title });
+  // The address and title follow the reader, so a copied link or a reload keeps the place.
+  // The entry in the browser's history is replaced, never added: Back leaves the book for
+  // where the reader came from, as in the rest of the reader. The router's own record of
+  // the entry is kept with the new address, so coming back to it opens that chapter.
+  const follow = useCallback<OnPublicChapter>((entry, contents) => {
+    const path = chapterPath(document, entry);
+    const title = entry.chapter_key === first ? meta.title
+      : chapterTitle({ document, chapters: contents ?? [entry] }, entry);
+    setShown((before) => (before.path === path && before.title === title ? before : { chapter: entry.chapter_key, path, title }));
+    if (window.location.pathname !== path) window.history.replaceState({ ...window.history.state, url: path, as: path }, "", path);
+  }, [document, first, meta.title]);
   return (
-    <LibraryPage meta={meta} type="article" readerPath={readerHref({ docId: document.id, origin: "library", returnKey: null, chapter, guest: true })}>
-      <PublicDocumentReader key={meta.path} initial={reader} />
+    <LibraryPage
+      meta={{ ...meta, title: shown.title, path: shown.path }}
+      type="article"
+      readerPath={readerHref({ docId: document.id, origin: "library", returnKey: null, chapter: first, guest: true })}
+    >
+      <PublicDocumentReader initial={reader} onChapter={follow} />
     </LibraryPage>
   );
 }

@@ -1,17 +1,22 @@
 // @vitest-environment node
 import { readdirSync } from "node:fs";
 import type { GetServerSidePropsContext } from "next";
-import { createElement } from "react";
+import { AppRouterContext, type AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
+import { PathnameContext, SearchParamsContext } from "next/dist/shared/lib/hooks-client-context.shared-runtime";
+import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import nextConfig, { NOINDEX_PATHS } from "../../../next.config";
 import { GET as robots } from "@/app/robots.txt/route";
 import { GET as sitemapIndex } from "@/app/sitemap.xml/route";
 import { GET as sitemapFile } from "@/app/sitemaps/[file]/route";
-import BrowsePage, { getServerSideProps as browse } from "@/pages/library/index";
 import BookPage, { getServerSideProps as bookPage } from "@/pages/library/[book]/index";
 import ChapterPage, { getServerSideProps as chapterPage } from "@/pages/library/[book]/[...chapter]";
+import { ChapterLinks, getChapterLinks } from "@/components/public-library/ChapterLinks";
+import { GuestShell } from "@/components/layout/GuestShell";
 import { openingWords } from "./describe";
+import type { TocResponse } from "@/lib/api";
+import { chapterDescription, chapterTitle } from "./describe";
 import { forgetLibrary } from "./source";
 
 vi.mock("./sitemap-books", () => ({ CHAPTERS_IN_SITEMAP: "all" }));
@@ -59,8 +64,10 @@ function answer(path: string): Response {
   const asked = url.searchParams.get("chapter") ?? url.searchParams.get("anchor")!;
   const chapterOf = (bookId: string, key: string, redirected = false) => {
     const found = api.books[bookId]?.chapters.find(([k]) => k === key);
+    const keys = api.books[bookId]?.chapters.map(([k]) => k) ?? [];
+    const at = keys.indexOf(key);
     return found && Response.json({ document: api.books[bookId].document, chapter_key: key, chapter_label: found[1],
-      passages: found[2], prev_chapter_key: null, next_chapter_key: null, highlight_anchor: null,
+      passages: found[2], prev_chapter_key: keys[at - 1] ?? null, next_chapter_key: keys[at + 1] ?? null, highlight_anchor: null,
       redirected_from: redirected ? { document_id: id, chapter_key: asked } : null });
   };
   const moved = book.moved?.[`${url.searchParams.has("anchor") ? "anchor:" : ""}${asked}`];
@@ -105,7 +112,20 @@ beforeEach(() => {
 });
 afterEach(() => { vi.unstubAllGlobals(); delete process.env.API_URL; });
 
-interface Got { status: number; html: string; cache: string; moved?: string; props?: Record<string, unknown> }
+interface Got { status: number; html: string; cache: string; robots?: string; moved?: string; props?: Record<string, unknown> }
+
+const router = { push() {}, replace() {}, prefetch() {}, back() {}, forward() {}, refresh() {} } as unknown as AppRouterInstance;
+
+/** The whole page as `_app` and `_document` write it: the guest frame, the page, and the
+ *  list of chapters after it. */
+function draw(Page: unknown, props: Record<string, unknown>, path: string, res: unknown): string {
+  const page = createElement(Page as never, props);
+  const within = (children: ReactNode) => createElement(AppRouterContext.Provider, { value: router },
+    createElement(PathnameContext.Provider, { value: path },
+      createElement(SearchParamsContext.Provider, { value: new URLSearchParams() }, children)));
+  return renderToStaticMarkup(within("problem" in props ? page : createElement(GuestShell, null, page)))
+    + renderToStaticMarkup(createElement(ChapterLinks, { links: getChapterLinks(res as never) }));
+}
 
 /** Asks for an address as the server does, and draws what it answers. */
 async function get(path: string, url = path): Promise<Got> {
@@ -119,16 +139,16 @@ async function get(path: string, url = path): Promise<Got> {
   const res = { statusCode: 200, setHeader: (name: string, value: string) => { headers[name] = value; } };
   const [, , book, ...chapter] = path.split("/").map(decodeURIComponent);
   const context = { req: { url }, res, params: { book, chapter } } as unknown as GetServerSidePropsContext;
-  const [load, Page] = chapter.length ? [chapterPage, ChapterPage] as const : book ? [bookPage, BookPage] as const : [browse, BrowsePage] as const;
+  const [load, Page] = chapter.length ? [chapterPage, ChapterPage] as const : [bookPage, BookPage] as const;
   const result = await load(context as never);
   if ("redirect" in result) return { status: (result.redirect as { statusCode: number }).statusCode, html: "", cache: headers["Cache-Control"], moved: result.redirect.destination };
   const props = await (result as { props: Record<string, unknown> }).props;
-  return { status: res.statusCode, html: renderToStaticMarkup(createElement(Page as never, props)), cache: headers["Cache-Control"], props };
+  return { status: res.statusCode, html: draw(Page, props, path, res), cache: headers["Cache-Control"], robots: headers["X-Robots-Tag"], props };
 }
 
 const BOOK = "/library/on-prayer-11111111";
 const CHAPTER = `${BOOK}/chapter-1~i.i`;
-const LISTS = ["/library", "/sitemap.xml", "/sitemaps/books.xml", "/sitemaps/chapters-11111111.xml"];
+const LISTS = ["/sitemap.xml", "/sitemaps/books.xml", "/sitemaps/chapters-11111111.xml"];
 const PAGES = [BOOK, CHAPTER, ...LISTS];
 
 describe("only open documents exist", () => {
@@ -154,11 +174,11 @@ describe("only open documents exist", () => {
     }
   });
 
-  it("lists every open one in the sitemap and on the browsing page", async () => {
-    for (const path of ["/library", "/sitemaps/books.xml"]) {
-      const { html } = await get(path);
-      expect(new Set([...html.matchAll(/\/library\/[\w-]*-([0-9a-f]{8})/g)].map((m) => m[1]))).toEqual(new Set(["11111111", "22222222"]));
-    }
+  it("lists exactly the open ones in the sitemap, and no page that lists the others", async () => {
+    const { html } = await get("/sitemaps/books.xml");
+    expect([...html.matchAll(/<loc>([^<]*)/g)].map((m) => m[1])).toEqual([
+      "https://theo-corpus.com/", `https://theo-corpus.com${BOOK}`, "https://theo-corpus.com/library/on-thanksgiving-22222222"]);
+    expect(await nextConfig.redirects!()).toContainEqual({ source: "/library", destination: "/guest/sources", permanent: false });
   });
 
   it("drops a document as soon as the Library's copy has expired", async () => {
@@ -178,8 +198,19 @@ describe("only open documents exist", () => {
     expect((await get(CHAPTER)).status).toBe(404);
   });
 
-  it("offers no second copy of a page as data", async () => {
-    expect(await get(BOOK, "/_next/data/build/library/on-prayer-11111111.json")).toMatchObject({ status: 404, props: { problem: "missing" } });
+  it("puts the page's data, which its links fetch, under the same rule", async () => {
+    expect(await get(BOOK, "/_next/data/build/library/on-prayer-11111111.json")).toMatchObject({ status: 200, robots: "noindex" });
+    expect((await get(BOOK)).robots).toBeUndefined();
+    for (const [id, key] of [["33333333", "s"], ["44444444", "p"]]) {
+      for (const path of [`/library/x-${id}`, `/library/x-${id}/${key}`]) {
+        const got = await get(path, `/_next/data/build${path}.json`);
+        expect(got).toMatchObject({ status: 404, cache: "no-store", props: { problem: "missing" } });
+        expect(Object.keys(got.props!)).toEqual(["problem"]);
+      }
+    }
+    api.library = null;
+    forgetLibrary();
+    expect(await get(BOOK, "/_next/data/build/library/on-prayer-11111111.json")).toMatchObject({ status: 503, cache: "no-store" });
   });
 
   it("keeps a page under an hour, copies included", async () => {
@@ -258,10 +289,10 @@ describe("a chapter page", () => {
   });
 
   it("describes itself with its opening words only when they are surely the author's", async () => {
-    const PLAIN = "Chapter 1. On Prayer, by Ambrose.";
+    const PLAIN = "On Prayer, by Ambrose, Chapter 1.";
     const condemned = `The holy Synod declares and defines this opinion: "Any tyrant can lawfully and meritoriously be killed ${"by any subject ".repeat(12)}" is erroneous.`;
     const cases: [string, ReturnType<typeof passage>[]][] = [
-      [`“It is good to pray at every hour, and to give thanks. `, [passage("i.i", 1, LONG)]],
+      [`On Prayer, by Ambrose, Chapter 1: “It is good to pray at every hour, and to give thanks. `, [passage("i.i", 1, LONG)]],
       // A chapter that holds a rejected position, wherever it stands in it.
       [PLAIN, [passage("i.i", 1, LONG), passage("i.i", 2, "It would seem.", { voice: "rejected" })]],
       [PLAIN, [passage("i.i", 1, "Arius wrote thus.", { voice: "condemned" })]],
@@ -272,7 +303,8 @@ describe("a chapter page", () => {
     for (const [expected, passages] of cases) {
       api.books[OPEN].chapters[0][2] = passages;
       const { description } = (await get(CHAPTER)).props!.meta as { description: string };
-      expect(description.startsWith(expected), description).toBe(true);
+      if (expected === PLAIN) expect(description).toBe(PLAIN);
+      else expect(description.startsWith(expected), description).toBe(true);
     }
   });
 
@@ -294,6 +326,69 @@ describe("a chapter page", () => {
   });
 });
 
+describe("a contents tree", () => {
+  it("is linked in full, once, and kept out of the page's own data", async () => {
+    const keys = Array.from({ length: 200 }, (_, i) => `part-one/question-${Math.floor(i / 10) + 1}/article-${i % 10 + 1}`);
+    const node = (key: string, kind: string, chapter_key: string, children: unknown[] = []) => ({
+      key, kind, label: key, short_label: key, chapter_key, anchor: null, range_label: null, children });
+    const questions = Array.from({ length: 20 }, (_, q) => node(`Q${q}`, "question", keys[q * 10],
+      keys.slice(q * 10, q * 10 + 10).map((key) => node(`node:${key}`, "article", key))));
+    api.books[OPEN].chapters = keys.map((key) => [key, `Of ${key}`, [passage(key, 1, LONG)]]);
+    const fetched = vi.mocked(fetch).getMockImplementation()!;
+    vi.mocked(fetch).mockImplementation(async (url, init) => {
+      const response = await fetched(url as string, init);
+      if (!String(url).endsWith("/toc")) return response;
+      return Response.json({ ...await response.json(), contents: [node("P", "part", keys[0], [node("T", "treatise", keys[0], questions)])] });
+    });
+    const { html, props } = await get(BOOK);
+    for (const key of keys) expect(html).toContain(`href="${BOOK}/${key}"`);
+    expect(html).toContain("1 part · 1 treatise · 20 questions · 200 articles");
+    const data = JSON.stringify(props);
+    expect(data).not.toContain(keys[15]);
+    expect(data.length).toBeLessThan(4000);
+    // A chapter page carries its own place, not the whole contents.
+    const chapter = await get(`${BOOK}/${keys[15]}`);
+    expect(chapter.html).toContain("16 of 200");
+    expect(JSON.stringify(chapter.props)).not.toContain(keys[30]);
+  });
+});
+
+describe("a chapter's name in Google", () => {
+  const toc = (title: string, labels: string[], more = {}): TocResponse => ({
+    document: { ...document("x", title, more), metadata: null } as TocResponse["document"],
+    chapters: labels.map((chapter_label, i) => ({ chapter_key: `k${i}`, chapter_label })),
+  });
+  const titles = (book: TocResponse) => book.chapters.map((chapter) => chapterTitle(book, chapter));
+  it.each<[string, string[], string[], object?]>([
+    ["The Art of Dying Well", ["Chapter VIII: The Eighth Precept, on Fasting"], ["The Eighth Precept, on Fasting | The Art of Dying Well"]],
+    ["Morals on the Book of Job", ["Book I", "Book II"], ["Book I | Morals on the Book of Job", "Book II | Morals on the Book of Job"]],
+    // The same subject twice keeps its numbers.
+    ["On the Trinity", ["Book I · Chapter 1. Of God", "Book II · Chapter 4. Of God", "Book II · Chapter 5. Of Man"],
+      ["Chapter 1. Of God | On the Trinity", "Chapter 4. Of God | On the Trinity", "Of Man | On the Trinity"]],
+    ["On the Trinity", ["Chapter 1. Of God", "Chapter 1. Of God"], ["Chapter 1. Of God (1) | On the Trinity", "Chapter 1. Of God (2) | On the Trinity"]],
+    ["Summa Theologiae", ["Question 1 - Sacred Doctrine (TWO ARTICLES) — Prologue", "Question 1 - Sacred Doctrine (TWO ARTICLES) — Article 1 - Whether it is a science?"],
+      ["Sacred Doctrine — Prologue | Summa Theologiae", "Whether it is a science? | Summa Theologiae"]],
+    ["Letters", ["Letter IX · To Maximus the Philosopher", "Letter X · To a Widow"],
+      ["Letter to Maximus the Philosopher | Letters, by Ambrose", "Letter to a Widow | Letters, by Ambrose"]],
+    // Not a subject: a verse range, or the end of a phrase.
+    ["Tractates on John", ["Tractate LV · Chapter XIII. 1–5", "Chapter 37, section 72"], ["Tractate LV · Chapter XIII. 1–5 | Tractates on John", "Chapter 37, section 72 | Tractates on John"]],
+    ["Levate", ["Levate"], ["Levate: Full Text | Ambrose"]],
+    ["Cum Summi", ["Preamble", "Cum Summi"], ["Preamble | Cum Summi", "Cum Summi: Section 2 of 2 | Ambrose"]],
+    ["Psalms", ["Psalms 82"], ["Psalm 82 | Some Bible"], { collection: "bible", author: null, translation: "Some Bible" }],
+  ])("%s: %j", (title, labels, expected, more) => {
+    expect(titles(toc(title, labels, more))).toEqual(expected);
+  });
+
+  it("puts the book, author and number first in the description, and repeats no name", () => {
+    const say = (book: TocResponse, content = "Fasting is a good work.") => chapterDescription(book, book.chapters[0], [passage("k0", 1, content) as never]);
+    expect(say(toc("The Art of Dying Well", ["Chapter VIII: The Eighth Precept, on Fasting"]))).toBe("The Art of Dying Well, by Ambrose, Chapter VIII: “Fasting is a good work.”");
+    expect(say(toc("The Art of Dying Well", ["Chapter VIII: The Eighth Precept, on Fasting"]), "“Quoted.” So he says.")).toBe("The Art of Dying Well, by Ambrose, Chapter VIII: The Eighth Precept, on Fasting.");
+    expect(say(toc("Council of Trent", ["Session 7: Canons"], { author: "Council of Trent" }))).toBe("Council of Trent, Session 7: “Fasting is a good work.”");
+    expect(say(toc("Levate", ["Levate"]))).toBe("Levate, by Ambrose: “Fasting is a good work.”");
+    expect(say(toc("Levate", ["Levate"]), "“Quoted.”")).toBe("Levate, by Ambrose.");
+  });
+});
+
 it("says nothing of its own about a document that has no page", async () => {
   Object.assign(api.books[OPEN].document, {
     metadata: { url: "https://www.vatican.va/meta.html" },
@@ -302,7 +397,8 @@ it("says nothing of its own about a document that has no page", async () => {
   });
   for (const path of [BOOK, CHAPTER]) {
     const { html, props } = await get(path);
-    expect(html).toContain("An old edition.");
+    // The reader shows a book's notes on its overview.
+    if (path === BOOK) expect(html).toContain("An old edition.");
     // The props too: Next also serves them on their own, as the page's data.
     expect(html + JSON.stringify(props)).not.toMatch(new RegExp(`${SECRET}|${EXCERPT}|vatican`));
   }

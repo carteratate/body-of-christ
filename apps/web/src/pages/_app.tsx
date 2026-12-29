@@ -21,7 +21,7 @@ export default function PublicPagesApp({ Component, pageProps }: AppProps) {
       </Head>
       <PostHogProvider>
         {/* The app's own guest frame: these addresses are its Library, not another site. */}
-        <GuestShell><Component {...pageProps} /></GuestShell>
+        {"problem" in pageProps ? <Component {...pageProps} /> : <GuestShell><Component {...pageProps} /></GuestShell>}
       </PostHogProvider>
     </>
   );

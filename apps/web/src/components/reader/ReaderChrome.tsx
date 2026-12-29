@@ -1,5 +1,7 @@
 "use client";
 
+import type { ReactNode } from "react";
+import Link from "next/link";
 import { ChevronLeft, ChevronRight, Flag, Settings2 } from "lucide-react";
 import type { DocumentInfo, ReaderChapter, TocEntry } from "@/lib/api";
 import { ReaderBackButton } from "./ReaderBackButton";
@@ -18,6 +20,11 @@ interface Props {
   onRetryToc?: () => void;
   currentChapter?: Pick<ReaderChapter, "chapter_label" | "prev_chapter_key" | "next_chapter_key"> | null;
   currentChapterKey: string | null;
+  /** Where the chapter stands in the book, for before the contents arrive. */
+  place?: { index: number; total: number } | null;
+  /** On a public page, the addresses that make Next, Previous and the overview button
+   *  links. A plain click still moves in place, through `onJump`. */
+  links?: { book: string; chapter: (key: string) => string };
   backLabel: string;
   onBack: () => void;
   /** The Back navigation is in flight (it opens a page rather than popping history). */
@@ -35,6 +42,31 @@ interface Props {
   onDismissBackGuide?: () => void;
 }
 
+/** A button, or with an address a link to it that does the same on a plain click. A click
+ *  that asks for a new tab or window is left to the browser. */
+function LinkOrButton({ href, onPress, disabled, ...props }: {
+  href?: string;
+  onPress: () => void;
+  disabled?: boolean;
+  title?: string;
+  className: string;
+  children: ReactNode;
+}) {
+  if (!href) return <button type="button" disabled={disabled} onClick={onPress} {...props} />;
+  return (
+    <Link
+      href={href}
+      prefetch={false}
+      onClick={(event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        onPress();
+      }}
+      {...props}
+    />
+  );
+}
+
 export function ReaderChrome({
   document,
   toc,
@@ -42,6 +74,8 @@ export function ReaderChrome({
   onRetryToc,
   currentChapter = null,
   currentChapterKey,
+  place = null,
+  links,
   backLabel,
   onBack,
   backPending = false,
@@ -83,7 +117,7 @@ export function ReaderChrome({
             </p>
           ) : currentChapter && (
             <p className="truncate text-[11px] text-brand-muted" aria-busy={tocStatus === "loading"}>
-              {currentChapter.chapter_label}
+              {currentChapter.chapter_label}{place && ` · ${place.index + 1} of ${place.total}`}
             </p>
           )}
         </div>
@@ -104,14 +138,14 @@ export function ReaderChrome({
             The full title shows above it. */}
         <div className="flex min-w-0 grow basis-52 items-center gap-2">
           <div className="flex min-w-0 flex-1">
-            <button
-              type="button"
-              onClick={onBrowseSections}
+            <LinkOrButton
+              href={links?.book}
+              onPress={onBrowseSections}
               title={overviewLabel}
               className="flex min-h-9 max-w-full items-center rounded-md border border-brand-accent px-3 text-xs font-semibold text-brand-accent transition-colors hover:bg-brand-accent hover:text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
             >
               <span className="truncate">{overviewLabel}</span>
-            </button>
+            </LinkOrButton>
           </div>
 
           <details className="relative ml-auto">
@@ -147,18 +181,18 @@ export function ReaderChrome({
       </div>
 
       <div className="mt-1 flex items-center justify-between gap-2 border-t border-brand-surface pt-2">
-        <button type="button" disabled={!previousKey} onClick={() => previousKey && onJump(previousKey)} className="flex min-h-9 items-center gap-1 rounded-md border border-brand-accent px-3 text-xs font-semibold text-brand-accent transition-colors hover:bg-brand-accent hover:text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent disabled:invisible">
+        <LinkOrButton href={previousKey ? links?.chapter(previousKey) : undefined} disabled={!previousKey} onPress={() => previousKey && onJump(previousKey)} className="flex min-h-9 items-center gap-1 rounded-md border border-brand-accent px-3 text-xs font-semibold text-brand-accent transition-colors hover:bg-brand-accent hover:text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent disabled:invisible">
           <ChevronLeft size={15} /> Previous
-        </button>
+        </LinkOrButton>
         {/* Kept out of the truncated title block so a long chapter label cannot clip it. */}
         {tocStatus === "error" && (
           <button type="button" onClick={onRetryToc} className="min-h-9 min-w-0 px-2 text-center text-xs leading-tight text-brand-muted hover:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
             Contents didn&apos;t load. <span className="font-semibold text-brand-accent">Retry</span>
           </button>
         )}
-        <button type="button" disabled={!nextKey} onClick={() => nextKey && onJump(nextKey)} className="flex min-h-9 items-center gap-1 rounded-md border border-brand-accent px-3 text-xs font-semibold text-brand-accent transition-colors hover:bg-brand-accent hover:text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent disabled:invisible">
+        <LinkOrButton href={nextKey ? links?.chapter(nextKey) : undefined} disabled={!nextKey} onPress={() => nextKey && onJump(nextKey)} className="flex min-h-9 items-center gap-1 rounded-md border border-brand-accent px-3 text-xs font-semibold text-brand-accent transition-colors hover:bg-brand-accent hover:text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent disabled:invisible">
           Next <ChevronRight size={15} />
-        </button>
+        </LinkOrButton>
       </div>
     </header>
   );

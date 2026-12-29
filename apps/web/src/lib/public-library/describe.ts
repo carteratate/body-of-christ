@@ -1,9 +1,10 @@
-import type { DocumentInfo, TocEntry, TocResponse } from "@/lib/api";
+import type { ContentsNode, DocumentInfo, TocEntry, TocResponse } from "@/lib/api";
 import { formatAttribution, formatDate, formatTranslation } from "@/lib/attribution";
 import { parseHeadings, passageBlocks } from "@/lib/passage-headings";
 import { voiceCaption } from "@/lib/passageRole";
 import { stripVerseMarkers } from "@/lib/verse-markers";
-import { bookPath, chapterPath, LIBRARY_PATH, SITE_URL } from "./address";
+import { bookPath, chapterPath, SITE_URL } from "./address";
+import { chapterNames, cut } from "./chapter-names";
 import type { PublicPassage } from "./source";
 
 /** Titles, descriptions and structured data. Every word comes from the book's recorded
@@ -51,11 +52,35 @@ export function bookTitle(document: DocumentInfo): string {
   return `${bookName(document)} | TheoCorpus`;
 }
 
-export function chapterTitle(toc: TocResponse, chapter: TocEntry): string {
-  const name = chapterName(toc, chapter);
-  return name === toc.document.title
-    ? `${name}: full text${toc.document.author ? `, by ${toc.document.author}` : ""} | TheoCorpus`
-    : `${name} | ${bookName(toc.document)} | TheoCorpus`;
+const quietly = (text: string) => text.replace(/[^\p{L}\p{N}]+/gu, " ").trim().toLowerCase();
+
+/** The Bible chapter as readers write it: "Psalm 82", not "Psalms 82". */
+const bibleChapter = (label: string) => label.replace(/^Psalms (?=\d)/, "Psalm ");
+
+/** A chapter labelled with the book's own title: all of the book, or its nth section. */
+function wholeBook(toc: Pick<TocResponse, "chapters" | "document">, chapter: TocEntry): string | null {
+  if (quietly(chapter.chapter_label) !== quietly(toc.document.title)) return null;
+  const count = toc.chapters.length;
+  return count === 1 ? "Full Text"
+    : `Section ${toc.chapters.findIndex((e) => e.chapter_key === chapter.chapter_key) + 1} of ${count}`;
+}
+
+/** The book and its author, but not twice the same name: "Council of Trent". */
+function bookAndAuthor(document: DocumentInfo): string {
+  const { author } = document;
+  return author && quietly(document.title).includes(quietly(author)) ? document.title : bookName(document);
+}
+
+/** "The Eighth Precept, on Fasting | The Art of Dying Well". Google shows the site's name
+ *  itself. A book called by one word ("Letters") is told by its author too. */
+export function chapterTitle(toc: Pick<TocResponse, "chapters" | "document">, chapter: TocEntry): string {
+  const { document } = toc;
+  const { author, translation } = bookFacts(document);
+  if (document.collection === "bible") return `${bibleChapter(chapter.chapter_label)}${translation ? ` | ${translation}` : ""}`;
+  const whole = wholeBook(toc, chapter);
+  if (whole) return `${document.title}: ${whole}${author ? ` | ${author}` : ""}`;
+  const name = chapterNames(toc.chapters).get(chapter.chapter_key)?.name ?? chapter.chapter_label;
+  return `${name} | ${/\s/.test(document.title.trim()) ? document.title : bookAndAuthor(document)}`;
 }
 
 export function bookDescription(toc: TocResponse): string {
@@ -68,12 +93,6 @@ export function bookDescription(toc: TocResponse): string {
       ? `${/^(translat|edited|anonymous|art and)/i.test(translation) ? "" : "Translation: "}${translation}.` : null,
     `Read it in full: ${count.toLocaleString("en-US")} ${unit}${count === 1 ? "" : "s"}.`,
   ].filter(Boolean).join(" ");
-}
-
-function cut(text: string, limit: number): string {
-  if (text.length <= limit) return text;
-  const short = text.slice(0, limit + 1);
-  return `${short.slice(0, Math.max(short.lastIndexOf(" "), 1)).replace(/[\s,;:.—–-]+$/u, "")}…`;
 }
 
 /** Whether `text` stops inside a quotation it opened. */
@@ -105,11 +124,31 @@ export function openingWords(collection: string, passages: PublicPassage[]): str
   return `${passage.passage_author ? `${passage.passage_author}: ` : ""}${shown.replace(/^[“"]+/, "")}`;
 }
 
+/** The Part of the Summa that holds the chapter: each Part numbers its questions anew. */
+function partOf(toc: TocResponse, chapter: TocEntry): string | null {
+  const parts = (toc.contents ?? []).filter((node) => node.kind === "part");
+  const holds = (node: ContentsNode): boolean => node.chapter_key === chapter.chapter_key || node.children.some(holds);
+  return parts.find(holds)?.label ?? null;
+}
+
+/** The book, its author and the chapter's number, then its opening words or its subject. */
 export function chapterDescription(toc: TocResponse, chapter: TocEntry, passages: PublicPassage[]): string {
-  const opening = openingWords(toc.document.collection, passages);
-  const name = cut(chapterName(toc, chapter), 110);
-  const place = `${name}${/[.?!…]$/.test(name) ? "" : "."} ${bookName(toc.document)}.`;
-  return opening ? `“${opening}” ${place}` : place;
+  const { document } = toc;
+  const opening = openingWords(document.collection, passages);
+  const naming = chapterNames(toc.chapters).get(chapter.chapter_key);
+  const whole = wholeBook(toc, chapter);
+  const { translation } = bookFacts(document);
+  let place: string;
+  if (document.collection === "bible") {
+    place = `${bibleChapter(chapter.chapter_label)}${translation ? `, ${translation}` : ""}`;
+  } else {
+    const number = whole ? (toc.chapters.length > 1 ? whole : null)
+      : [document.collection === "summa" ? partOf(toc, chapter) : null, naming?.place].filter(Boolean).join(", ");
+    place = [bookAndAuthor(document), number && cut(number, 110)].filter(Boolean).join(", ").replace(/[.:]$/, "");
+  }
+  if (opening) return `${place}: “${opening}”`;
+  const subject = whole ? null : naming?.subject;
+  return subject ? `${place}: ${subject}${/[.?!…]$/.test(subject) ? "" : "."}` : `${place}.`;
 }
 
 /** What a chapter's server load decides about its page. */
@@ -160,7 +199,7 @@ export function bookData(toc: TocResponse) {
   const { document } = toc;
   return {
     "@context": "https://schema.org",
-    "@graph": [book(document), breadcrumbs([["Library", LIBRARY_PATH], [document.title, bookPath(document)]])],
+    "@graph": [book(document), breadcrumbs([["TheoCorpus", "/"], [document.title, bookPath(document)]])],
   };
 }
 
@@ -176,7 +215,7 @@ export function chapterData(toc: TocResponse, chapter: TocEntry) {
         position: toc.chapters.findIndex((e) => e.chapter_key === chapter.chapter_key) + 1,
         inLanguage: "en", isAccessibleForFree: true, isPartOf: book(document),
       },
-      breadcrumbs([["Library", LIBRARY_PATH], [document.title, bookPath(document)], [name, path]]),
+      breadcrumbs([["TheoCorpus", "/"], [document.title, bookPath(document)], [name, path]]),
     ],
   };
 }

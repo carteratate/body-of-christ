@@ -26,6 +26,7 @@ import { ReaderBackButton } from "./ReaderBackButton";
 import { useReaderBack } from "./useReaderBack";
 import { getGuestSessionToken } from "@/lib/trial";
 import { countByKind, normalizeForSearch } from "@/lib/contents-tree";
+import { chapterPath } from "@/lib/public-library/address";
 import { ContentsTree } from "./ContentsTree";
 import { heldCountLabel, placeHeldTexts, type OverviewEntry } from "@/lib/held-texts";
 import { HeldCell } from "./HeldText";
@@ -38,11 +39,18 @@ const KIND_PLURALS: Record<string, string> = {
 };
 
 /** "6 parts · 612 questions · 3,120 articles", in the order the kinds first appear. */
-function treeSummary(nodes: ContentsNode[]): string {
+export function treeSummary(nodes: ContentsNode[]): string {
   return [...countByKind(nodes)]
     .filter(([kind]) => kind in KIND_PLURALS)
     .map(([kind, count]) => `${count.toLocaleString()} ${count === 1 ? kind : KIND_PLURALS[kind]}`)
     .join(" · ");
+}
+
+/** The rows that stand in for a tree that did not load, now offering another try. */
+function relabel(nodes: ContentsNode[]): ContentsNode[] {
+  return nodes.map((node) => (node.key.startsWith(UNLOADED)
+    ? { ...node, label: "Couldn't load. Try again", short_label: "Couldn't load. Try again" }
+    : { ...node, children: relabel(node.children) }));
 }
 
 function sectionLanguage(collection: string): { singular: string; plural: string; prompt: string } {
@@ -82,13 +90,26 @@ interface Props {
   mobileHeader: ReactNode;
   isGuest?: boolean;
   /** A public page (`/library`): the contents the server already read, so the page
-   *  arrives with them, and the address of each chapter. */
+   *  arrives with them, and its chapters have addresses of their own. */
   initial?: PublicOverview;
 }
 
 export interface PublicOverview {
   toc: TocResponse;
-  chapterPaths: Record<string, string>;
+  /** Set when `toc` holds only the top of a contents tree, which is too long to send in
+   *  the page: what the whole tree counts. The rest is loaded as the page opens. */
+  treeSummary?: string;
+}
+
+const UNLOADED = "unloaded:";
+
+/** The first two levels of a tree. Below them one row stands in for what is not sent. */
+export function topOfTree(nodes: ContentsNode[], levels = 2): ContentsNode[] {
+  return nodes.map((node) => ({
+    ...node,
+    children: levels > 1 || node.children.length === 0 ? topOfTree(node.children, levels - 1)
+      : [{ ...node, key: `${UNLOADED}${node.key}`, label: "Loading…", short_label: "Loading…", range_label: null, children: [] }],
+  }));
 }
 
 export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial }: Props) {
@@ -117,6 +138,8 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
   // The request the API answered 410: the document was removed (2.4a).
   const [removed, setRemoved] = useState<{ request: string; tombstone: Tombstone } | null>(null);
   const [retryKey, setRetryKey] = useState(0);
+  // A public page's tree, while its lower levels are still to come.
+  const [treeState, setTreeState] = useState<"whole" | "loading" | "failed">(initial?.treeSummary ? "loading" : "whole");
   const [guestToken, setGuestToken] = useState("");
   const requestRef = useRef(0);
   // Keyed by who is reading, not by the access token itself: the hourly token
@@ -182,6 +205,20 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
     };
   }, [docId, guestToken, guideBack, initial, isGuest, origin, preview, requestKey, retryKey, returnKey, signedIn]);
 
+  // The rest of a public page's tree.
+  useEffect(() => {
+    if (treeState !== "loading" || !guestToken) return;
+    const controller = new AbortController();
+    loadToc({ token: null, guestToken }, docId, controller.signal).then((toc) => {
+      if (controller.signal.aborted) return;
+      setChapters(toc.chapters);
+      if (toc.contents?.length) setContents(toc.contents);
+      setTreeState("whole");
+    }, () => { if (!controller.signal.aborted) setTreeState("failed"); });
+    return () => controller.abort();
+  }, [docId, guestToken, treeState]);
+  const shownContents = useMemo(() => (contents && treeState === "failed" ? relabel(contents) : contents), [contents, treeState]);
+
   const loading = !initial && resolvedRequest !== requestKey && failedRequest !== requestKey;
   const error = failedRequest === requestKey;
 
@@ -195,8 +232,15 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
   // longest book (Psalms, 150) still fits. Other documents load in batches.
   const visibleChapters = documentInfo?.collection === "bible" ? matchingChapters : matchingChapters.slice(0, visibleLimit);
 
+  /** A chapter's own address, on a public page. Without its label it still redirects. */
+  function pathOf(key: string): string | undefined {
+    if (!initial) return undefined;
+    return chapterPath(initial.toc.document, {
+      chapter_key: key, chapter_label: chapters.find((entry) => entry.chapter_key === key)?.chapter_label ?? "" });
+  }
+
   function openChapter(chapterKey: string, anchor?: string | null) {
-    const path = initial?.chapterPaths[chapterKey];
+    const path = pathOf(chapterKey);
     if (path) {
       router.push(anchor ? `${path}#anchor-${anchor}` : path);
       return;
@@ -317,7 +361,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
             {works.length > 0 && <WorksList works={works} />}
             <p className="mt-3 text-sm text-brand-muted">
               {documentInfo.chunk_count.toLocaleString()} passages · {contents
-                ? treeSummary(contents)
+                ? initial?.treeSummary ?? treeSummary(contents)
                 : `${chapters.length.toLocaleString()} ${chapters.length === 1 ? language.singular : language.plural}`}
               {held.length > 0 && ` · ${heldCountLabel(held.length)}`}
             </p>
@@ -349,9 +393,12 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
                 resumes saved progress. */}
             <ContentsTree
               key={documentInfo.id}
-              nodes={contents}
+              nodes={shownContents ?? contents}
               filter={query}
-              onOpen={(node) => openChapter(node.chapter_key, node.anchor)}
+              onOpen={(node) => {
+                if (!node.key.startsWith(UNLOADED)) openChapter(node.chapter_key, node.anchor);
+                else if (treeState === "failed") setTreeState("loading");
+              }}
             />
             {/* No document with a tree holds texts today: until one does, they are a
                 flat list under it rather than placed in the tree. */}
@@ -394,7 +441,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
                 {documentInfo.collection === "bible" ? (
                   <div className="grid w-full grid-cols-5 gap-2 sm:grid-cols-8 md:grid-cols-10">
                     {visibleChapters.map((item) => item.kind === "chapter" && (
-                      <ChapterButton key={item.entry.chapter_key} path={initial?.chapterPaths[item.entry.chapter_key]} onOpen={() => openChapter(item.entry.chapter_key)} aria-label={`${documentInfo.title} chapter ${bibleChapterLabel(item.entry)}`} className={`flex aspect-square w-full items-center justify-center rounded-md border border-brand-muted/25 bg-brand-bg text-sm font-medium text-brand-primary ${LIFT}`}>
+                      <ChapterButton key={item.entry.chapter_key} path={initial && chapterPath(initial.toc.document, item.entry)} onOpen={() => openChapter(item.entry.chapter_key)} aria-label={`${documentInfo.title} chapter ${bibleChapterLabel(item.entry)}`} className={`flex aspect-square w-full items-center justify-center rounded-md border border-brand-muted/25 bg-brand-bg text-sm font-medium text-brand-primary ${LIFT}`}>
                         {bibleChapterLabel(item.entry)}
                       </ChapterButton>
                     ))}
@@ -402,18 +449,10 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
                 ) : (
                   <div className="grid min-w-0 gap-2 sm:grid-cols-2">
                     {visibleChapters.map((item) => item.kind === "held" ? <HeldCell key={item.held.key} held={item.held} /> : (
-                      <ChapterButton key={item.entry.chapter_key} path={initial?.chapterPaths[item.entry.chapter_key]} onOpen={() => openChapter(item.entry.chapter_key)} className={`flex min-h-12 min-w-0 items-start gap-3 rounded-md border border-brand-muted/20 bg-brand-surface px-3 py-3 text-left ${LIFT}`}>
+                      <ChapterButton key={item.entry.chapter_key} path={initial && chapterPath(initial.toc.document, item.entry)} onOpen={() => openChapter(item.entry.chapter_key)} className={`flex min-h-12 min-w-0 items-start gap-3 rounded-md border border-brand-muted/20 bg-brand-surface px-3 py-3 text-left ${LIFT}`}>
                         <span className="shrink-0 text-xs font-medium text-brand-accent">{item.ordinal}</span>
                         <span className="min-w-0 text-sm leading-snug text-brand-primary">{item.entry.chapter_label}</span>
                       </ChapterButton>
-                    ))}
-                  </div>
-                )}
-                {/* Every chapter is linked from the page as it arrives, "Show more" or not. */}
-                {initial && visibleChapters.length < matchingChapters.length && (
-                  <div hidden>
-                    {matchingChapters.slice(visibleChapters.length).map((item) => item.kind === "chapter" && (
-                      <Link key={item.entry.chapter_key} href={initial.chapterPaths[item.entry.chapter_key]} prefetch={false}>{item.entry.chapter_label}</Link>
                     ))}
                   </div>
                 )}

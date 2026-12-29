@@ -142,7 +142,7 @@ apps/web/            Next.js frontend (Vercel)
   src/app/           Routes: /search, /history, /bookmarks, /sources, /discover,
                      /settings, /about, /feedback, /reader/[docId], auth flows,
                      and the guest mirrors (/search/guest, /reader/guest, /guest/*)
-  src/pages/library/ The public book and chapter pages Google may list, with no scripts.
+  src/pages/library/ The public book and chapter pages Google may list: the reader itself.
                      Only documents the API marks `open_to_guests` have one; the rule is
                      `openBooks` in src/lib/public-library/source.ts. In `pages/` because
                      an App Router page cannot answer 503.
