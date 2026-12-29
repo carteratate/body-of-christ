@@ -139,7 +139,7 @@ function bubble(ctx: Ctx, x: number, y: number, r: number, colour: Rgb, alpha: n
 
 function gold(ctx: Ctx, x: number, y: number, r: number, alpha: number, glow: number, ground: string, appear: number, bright = 0) {
   if (r <= 0.2 || appear <= 0) return;
-  const reach = r * 1.7 + Math.min(12, r);
+  const reach = r * 1.35 + Math.min(6, r / 2);
   const light = ctx.createRadialGradient(x, y, r * 0.7, x, y, reach);
   light.addColorStop(0, rgba(GOLD, glow * appear));
   light.addColorStop(1, rgba(GOLD, 0));
@@ -173,6 +173,7 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
   };
   const open = at("open"), rise = at("rise"), sift = at("sift"), gather = at("gather"), weigh = at("weigh"), pick = at("pick"), line = at("line");
   const atRest = gather === 1;
+  const climb = { question: at("quick"), keyword: at("keyword"), imagined: rise };
 
   if (fresh || !atRest) {
     const ctx = base;
@@ -194,7 +195,7 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
 
     columns.forEach((c, i) => lanes[i].forEach((lane) => funnel(
       ctx, { x0: bars[i].x, x1: bars[i].x + bars[i].width, y: layout.barY + 1 },
-      { x: lane.x, half: lane.r * 0.72, y: lane.y }, geo(rise), colourOf(c.key), colourOf(c.key), 0.3 * early * show(rise))));
+      { x: lane.x, half: lane.r * 0.72, y: lane.y }, geo(climb[lane.kind]), colourOf(c.key), colourOf(c.key), 0.3 * early * show(climb[lane.kind]))));
     columns.forEach((c, i) => lanes[i].forEach((lane) => funnel(
       ctx, { x0: lane.x - lane.r * 0.9, x1: lane.x + lane.r * 0.9, y: lane.y },
       { x: c.sift, half: sentR[i] * 0.75, y: layout.siftY }, geo(sift), colourOf(c.key), colourOf(c.key), 0.27 * early * show(sift))));
@@ -212,7 +213,7 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
     });
     thread(ctx, scene, { path: geo(at("named")), shown: show(at("named")), join: geo(gather), joinShown: show(gather), land: land(at("named")), r: sized(scene.joined.usual, scene.joined.real, "gather"), early });
     columns.forEach((c, i) => lanes[i].forEach((lane) =>
-      bubble(ctx, lane.x, lane.y, lane.r * land(rise), colourOf(c.key), 0.86 * early, ink.ground, show(rise))));
+      bubble(ctx, lane.x, lane.y, lane.r * land(climb[lane.kind]), colourOf(c.key), 0.86 * early, ink.ground, show(climb[lane.kind]))));
     columns.forEach((c, i) =>
       bubble(ctx, c.sift, layout.siftY, sentR[i] * land(sift), colourOf(c.key), 0.9 * middle, ink.ground, show(sift)));
 
@@ -227,13 +228,11 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
         });
       // A number appears once it is exact.
       const inside = (count: number | null, x: number, y: number, r: number, alpha: number) => {
-        if (count && r >= 6) write(String(count), x, y + 0.5, Math.max(8.5, Math.min(15, r * 0.8)), gather < 0.5 ? ink.onColour : ink.text, alpha, "center", 600);
+        if (count && r >= 5) write(String(count), x, y + 0.5, Math.max(7.5, Math.min(15, r * 0.95 - 1)), gather < 0.5 ? ink.onColour : ink.text, alpha, "center", 600);
       };
-      // All of a row or none of it: on a phone nine collections' searches are too small to number.
-      const smallest = Math.min(...columns.flatMap((c) => c.lanes.map((lane) => radius(unit, lane.usual))));
       columns.forEach((c, i) => {
-        if (smallest >= 7) lanes[i].forEach((lane) => inside(lane.real, lane.x, lane.y, lane.r, exact(plan, "rise", time) * (1 - 0.35 * gather)));
-        if (radius(unit, scene.sent.usual) >= 7) inside(scene.sent.real[i], c.sift, layout.siftY, sentR[i], exact(plan, "sift", time) * (1 - 0.25 * gather));
+        lanes[i].forEach((lane) => inside(lane.real, lane.x, lane.y, lane.r, exact(plan, "rise", time) * (1 - 0.35 * gather)));
+        inside(scene.sent.real[i], c.sift, layout.siftY, sentR[i], exact(plan, "sift", time) * (1 - 0.25 * gather));
       });
     }
   }
@@ -252,32 +251,33 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
     { x: center, half: shownR * 0.8, y: y.shown }, geo(pick), GOLD, LIGHT_GOLD, 0.55 * show(pick));
   gold(ctx, center, y.pool, poolR * Math.sqrt(land(gather)), 1 - 0.3 * landing(weigh), glow(smooth((gather - 0.8) / 0.2) * (1 - landing(weigh))), ink.ground, show(gather));
   gold(ctx, center, y.kept, keptR * land(weigh), 1 - 0.2 * landing(pick), glow(landing(weigh) * (1 - landing(pick))), ink.ground, show(weigh));
+  // Nothing more is set aside, so the last funnel keeps its width all the way to the top.
   if (line > 0) {
-    ctx.strokeStyle = rgba(GOLD, show(line));
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(center, y.shown);
-    ctx.lineTo(center, lerp(y.shown, 0, geo(line)));
-    ctx.stroke();
+    const front = lerp(y.shown, 0, geo(line));
+    const beam = ctx.createLinearGradient(0, y.shown, 0, front);
+    beam.addColorStop(0, rgba(LIGHT_GOLD, 0.55 * show(line)));
+    beam.addColorStop(0.7, rgba(LIGHT_GOLD, 0.55 * show(line)));
+    beam.addColorStop(1, rgba(LIGHT_GOLD, 0.55 * show(line) * smooth((line - 0.7) / 0.3)));
+    ctx.fillStyle = beam;
+    ctx.fillRect(center - shownR * 0.8, front, shownR * 1.6, y.shown - front);
   }
   gold(ctx, center, y.shown, shownR * land(pick), 1, 0.4, ink.ground, show(pick), 0.25);
 
   if (look.words) {
     const write = writer(ctx, ink);
-    const px = Math.min(layout.wide ? 24 : 20, Math.max(13, (y.pool - y.kept) * 0.45));
-    const beside = (count: number | null, atY: number, r: number, stage: StageName, past: number) => {
-      if (count !== null) write(String(count), center + r + 14, atY + 1, px, ink.text, exact(plan, stage, time) * (1 - 0.4 * past), "left", 600);
+    const inside = (count: number | null, atY: number, r: number, stage: StageName, past: number) => {
+      if (count !== null) write(String(count), center, atY + 0.5, Math.max(8.5, Math.min(26, r * 0.8)), ink.onColour, exact(plan, stage, time) * (1 - 0.15 * past), "center", 600);
     };
-    beside(scene.pool.real, y.pool, poolR, "gather", landing(weigh));
-    beside(scene.kept.real, y.kept, keptR, "weigh", landing(pick));
-    beside(scene.shown.real, y.shown, shownR, "pick", 0);
+    inside(scene.pool.real, y.pool, poolR, "gather", landing(weigh));
+    inside(scene.kept.real, y.kept, keptR, "weigh", landing(pick));
+    inside(scene.shown.real, y.shown, shownR, "pick", 0);
   }
   return atRest;
 }
 
 /** A number fades in as its bubble lands, and never before its count is known. */
 const exact = (plan: Plan, name: StageName, time: number) =>
-  plan.stages[name]?.arrived == null ? 0 : smooth((progress(plan, name, time) - 0.85) / 0.15);
+  plan.stages[name]?.arrived == null ? 0 : smooth((progress(plan, name, time) - 0.95) / 0.05);
 
 /** The passages the AI named from memory: up the side while the library is searched, past
  *  Cohere, and into the gold with the rest. */

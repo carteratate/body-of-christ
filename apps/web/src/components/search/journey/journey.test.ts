@@ -20,7 +20,7 @@ describe("the reader never waits for the animation", () => {
   });
 
   it.each(SEARCHES)("$key: nothing jumps or goes backwards, whenever a step arrives", ({ events }) => {
-    const names: StageName[] = ["open", "rise", "named", "sift", "gather", "weigh", "pick", "line"];
+    const names: StageName[] = ["open", "quick", "keyword", "rise", "named", "sift", "gather", "weigh", "pick", "line"];
     const step = 1 / 60;
     const last = events.at(-1)!.at;
     const were = names.map(() => 0);

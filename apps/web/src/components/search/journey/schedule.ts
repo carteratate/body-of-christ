@@ -10,7 +10,7 @@ import { estimateFor } from "./estimate";
 export const ENDING = 0.95;
 export const FADE = 0.5;
 
-export type StageName = "open" | "rise" | "named" | "sift" | "gather" | "weigh" | "pick" | "line";
+export type StageName = "open" | "quick" | "keyword" | "rise" | "named" | "sift" | "gather" | "weigh" | "pick" | "line";
 export interface Stage {
   readonly start: number;
   /** When it usually lands. */
@@ -45,14 +45,21 @@ export function planFor(seen: Arrived): Plan {
 
   add("open", 0, 0, 0, 1.9, 0);
   const begin = 1.4 * pace;
-  const risen = add("rise", begin, usual.found, seen.found?.at ?? last, 4.2, 1.6 * pace);
+  // All of a collection's searches set off together. Those that need no sample passage are
+  // back soon; the ones that do (`rise`) take as long as the writing does. The search by the
+  // question reports nothing of its own, so it simply takes its usual quick time.
+  add("quick", begin, 0, begin, 2.2, 0);
+  const keyword = add("keyword", begin, 2.2, seen.keyword?.at ?? last, 2.5, 1.0);
+  const slow = add("rise", begin, usual.found, seen.found?.at ?? last, 4.2, 1.3 * pace);
+  const risen = keyword === null || slow === null ? null : Math.max(keyword, slow);
   const named = add("named", begin, usual.named, seen.named?.at ?? last, 4.2, 1.0 * pace);
-  const sifted = add("sift", before(risen, 0.15), 0, seen.scored?.at ?? last, 2.5, 1.1);
+  const sifted = add("sift", before(risen, 0.15), 0, seen.scored?.at ?? last, 1.9, 0.9);
   // The gold thread joins with the rest, so both must have landed.
   const both = sifted === null || named === null ? null : Math.max(sifted - 0.2, named - 0.1);
-  const gathered = add("gather", both, 0, seen.pooled?.at ?? last, 2.5, 1.1);
-  const weighed = add("weigh", before(gathered, 0.2), usual.rated, seen.rated?.at ?? last, 2.2, 1.2);
-  const picked = add("pick", before(weighed, 0.15), usual.results, last, 1.0, 0.5);
+  const gathered = add("gather", both, 0, seen.pooled?.at ?? last, 1.9, 0.9);
+  // The two long waits, Luna's and Terra's, get the two longest movements.
+  const weighed = add("weigh", before(gathered, 0.2), usual.rated, seen.rated?.at ?? last, 3.2, 1.0);
+  const picked = add("pick", before(weighed, 0.45), usual.results, last, 1.2, 0.5);
   const drawn = add("line", before(picked, 0.06), 0, last, 0.4, 0);
 
   return { stages, done: last === null || drawn === null ? null : { arrived: last, end: drawn + 0.1 } };
