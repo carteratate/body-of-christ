@@ -1,17 +1,18 @@
 import { FALLBACK_HEX, getCollectionMeta, hexToRgb } from "@/lib/collections";
 import { countsInPlace, estimateFor } from "./estimate";
-import { sum, type Arrived } from "./events";
+import { sum, type Arrived, type LaneKind } from "./events";
+import { funnel, lerp, mix, rgba, styleOf, type FunnelLook, type FunnelStyle, type Rgb } from "./funnels";
 import { layoutFor, radius, type Layout, type LayoutOptions, type Size } from "./layout";
 import { progress, settled, smooth, type Plan, type StageName } from "./schedule";
 
 export interface JourneyLook {
   readonly widths: LayoutOptions["widths"];
-  /** The numbers, the collection names and the line at the bottom. */
+  readonly style: FunnelStyle;
+  /** The numbers and the collection names. */
   readonly words: boolean;
 }
-export interface Ink { readonly text: string; readonly muted: string; readonly ground: string; /** For numbers on a coloured bubble. */ readonly onColour: string; readonly font: string }
+export interface Ink { readonly text: string; readonly muted: string; readonly ground: string; /** For numbers on a coloured bubble. */ readonly onColour: string; readonly light: boolean; readonly font: string }
 
-type Rgb = readonly [number, number, number];
 const parse = (hex: string) => hexToRgb(hex).split(",").map(Number) as unknown as Rgb;
 const GOLD = parse(FALLBACK_HEX);
 const LIGHT_GOLD: Rgb = [232, 196, 104];
@@ -21,11 +22,10 @@ function colourOf(key: string): Rgb {
   if (!rgb) colours.set(key, rgb = parse(getCollectionMeta(key)?.hex ?? FALLBACK_HEX));
   return rgb;
 }
-const rgba = (c: Rgb, alpha: number) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${alpha.toFixed(3)})`;
-const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
-const mix = (a: Rgb, b: Rgb, p: number): Rgb => [lerp(a[0], b[0], p), lerp(a[1], b[1], p), lerp(a[2], b[2], p)];
+const STAGE: Record<LaneKind, StageName> = { question: "quick", keyword: "keyword", imagined: "rise" };
 /** A bubble fills as its funnel reaches it. */
 const landing = (p: number) => smooth((p - 0.86) / 0.14);
+const DOT = 1.8;
 
 /** Short names for the library bar, where the full one does not fit. */
 const SHORT: Record<string, string> = {
@@ -66,61 +66,6 @@ export function sceneFor(size: Size, reserved: Size | null, seen: Arrived, look:
 
 type Ctx = CanvasRenderingContext2D;
 
-/** Where along a funnel's edge a height is reached, so its front climbs as steadily as `p`. */
-const ALONG = Array.from({ length: 101 }, (_, i) => {
-  let low = 0, high = 1;
-  for (let n = 0; n < 20; n++) {
-    const t = (low + high) / 2, u = 1 - t;
-    if (3 * u * u * t * 0.42 + 3 * u * t * t * 0.5 + t ** 3 < i / 100) low = t; else high = t;
-  }
-  return high;
-});
-const along = (height: number) => {
-  const at = Math.min(99.999, height * 100);
-  return lerp(ALONG[at | 0], ALONG[(at | 0) + 1], at % 1);
-};
-
-/** A funnel from a wide mouth to a bubble, drawn as far up as `p` has climbed. Several from
- *  one mouth climb as one and part near the top. */
-function funnel(
-  ctx: Ctx, mouth: { x0: number; x1: number; y: number }, neck: { x: number; half: number; y: number },
-  height: number, low: Rgb, high: Rgb, alpha: number,
-) {
-  if (height <= 0.002 || alpha <= 0.004) return;
-  const p = along(height);
-  const rise = neck.y - mouth.y;
-  const c1 = mouth.y + rise * 0.42;
-  const c2 = mouth.y + rise * 0.5;
-  // De Casteljau: the first `p` of each edge, so the front climbs without redrawing a clip.
-  const edge = (from: number, to: number) => {
-    const y01 = lerp(mouth.y, c1, p);
-    const x12 = lerp(from, to, p), y12 = lerp(c1, c2, p);
-    const y23 = lerp(c2, neck.y, p);
-    const xa = lerp(from, x12, p), ya = lerp(y01, y12, p);
-    const xb = lerp(x12, to, p), yb = lerp(y12, y23, p);
-    return [from, y01, xa, ya, lerp(xa, xb, p), lerp(ya, yb, p)] as const;
-  };
-  const a = edge(mouth.x0, neck.x - neck.half);
-  const b = edge(mouth.x1, neck.x + neck.half);
-  // While it climbs, its front is light fading out rather than a hard edge.
-  const landed = smooth((height - 0.8) / 0.2);
-  const fill = ctx.createLinearGradient(0, mouth.y, 0, a[5]);
-  const body = (t: number) => rgba(mix(low, high, t * height), alpha * (0.3 + 0.7 * t * height));
-  const fade = Math.min(0.5, 0.22 / height);
-  fill.addColorStop(0, body(0));
-  fill.addColorStop(0.5, body(0.5));
-  fill.addColorStop(1 - fade, body(1 - fade));
-  fill.addColorStop(1, rgba(mix(low, high, height), alpha * height * landed));
-  ctx.fillStyle = fill;
-  ctx.beginPath();
-  ctx.moveTo(mouth.x0, mouth.y);
-  ctx.bezierCurveTo(...a);
-  ctx.lineTo(b[4], b[5]);
-  ctx.bezierCurveTo(b[2], b[3], b[0], b[1], mouth.x1, mouth.y);
-  ctx.closePath();
-  ctx.fill();
-}
-
 function disc(ctx: Ctx, x: number, y: number, r: number, fill: string | CanvasGradient) {
   if (r <= 0.1) return;
   ctx.fillStyle = fill;
@@ -137,13 +82,8 @@ function bubble(ctx: Ctx, x: number, y: number, r: number, colour: Rgb, alpha: n
   ctx.globalAlpha = 1;
 }
 
-function gold(ctx: Ctx, x: number, y: number, r: number, alpha: number, glow: number, ground: string, appear: number, bright = 0) {
+function gold(ctx: Ctx, x: number, y: number, r: number, alpha: number, ground: string, appear: number, bright = 0) {
   if (r <= 0.2 || appear <= 0) return;
-  const reach = r * 1.35 + Math.min(6, r / 2);
-  const light = ctx.createRadialGradient(x, y, r * 0.7, x, y, reach);
-  light.addColorStop(0, rgba(GOLD, glow * appear));
-  light.addColorStop(1, rgba(GOLD, 0));
-  disc(ctx, x, y, reach, light);
   ctx.globalAlpha = appear;
   disc(ctx, x, y, r, ground);
   const fill = ctx.createRadialGradient(x - r * 0.25, y - r * 0.35, r * 0.05, x, y, r);
@@ -153,19 +93,29 @@ function gold(ctx: Ctx, x: number, y: number, r: number, alpha: number, glow: nu
   ctx.globalAlpha = 1;
 }
 
-/** `time`: picture time. `now`: real seconds, for the glow that shows a step still running.
+/** `time`: picture time. `now`: real seconds, for the slow swell of light in a funnel still waiting.
  *  `still`: reduced motion, where every shape is drawn in its place and only fades in.
  *
  *  `base` holds everything up to the gold, `top` the gold. The AI steps are the long waits,
  *  and through them `base` does not move, so it is painted only when it changes (or when
  *  `fresh`). Returns whether `base` is now at rest. */
 export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Plan, time: number, now: number, ink: Ink, still: boolean): boolean {
-  const { look, layout } = scene;
+  const { look, layout, seen } = scene;
   const { size, unit, columns, center } = layout;
   const at = (name: StageName) => progress(plan, name, time);
   const geo = (p: number) => (still ? (p > 0 ? 1 : 0) : p);
   const show = (p: number) => (still ? p : 1);
-  const land = (p: number) => (still ? (p > 0 ? 1 : 0) : landing(p));
+  const { shape, paint, grows } = styleOf(look.style);
+  /** How much of its size a bubble has: it opens as the funnel lands, or grows all the way. */
+  const land = (p: number) => (still ? (p > 0 ? 1 : 0) : grows ? p ** 2.4 : landing(p));
+  const size1 = (full: number, p: number) => (grows && !still ? (p > 0 ? Math.min(1, p / 0.04) * (Math.min(DOT, full) + (full - Math.min(DOT, full)) * land(p)) : 0) : full * land(p));
+  const ground = parse(ink.ground);
+  /** A funnel in the chosen style. While its step runs long, its light slowly swells. */
+  const drawn = (name: StageName, own: typeof shape = shape): FunnelLook => ({
+    shape: own, paint, ground, light: ink.light, now, moving: still ? 0 : 1 - smooth((at(name) - 0.85) / 0.15),
+  });
+  const swell = (name: StageName) => (still ? 1
+    : 1 + 0.22 * Math.sin(now * 2.1) * smooth((at(name) - 0.5) / 0.3) * (1 - settled(plan, name, time)));
   /** A radius on its way from the usual size to the real one. */
   const sized = (usual: number, real: number | null, name: StageName) => {
     const target = radius(unit, real ?? usual);
@@ -195,14 +145,14 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
 
     columns.forEach((c, i) => lanes[i].forEach((lane) => funnel(
       ctx, { x0: bars[i].x, x1: bars[i].x + bars[i].width, y: layout.barY + 1 },
-      { x: lane.x, half: lane.r * 0.72, y: lane.y }, geo(climb[lane.kind]), colourOf(c.key), colourOf(c.key), 0.3 * early * show(climb[lane.kind]))));
+      { x: lane.x, half: lane.r * 0.72, y: lane.y }, geo(climb[lane.kind]), colourOf(c.key), colourOf(c.key), 0.3 * early * show(climb[lane.kind]) * swell(STAGE[lane.kind]), drawn(STAGE[lane.kind]))));
     columns.forEach((c, i) => lanes[i].forEach((lane) => funnel(
       ctx, { x0: lane.x - lane.r * 0.9, x1: lane.x + lane.r * 0.9, y: lane.y },
-      { x: c.sift, half: sentR[i] * 0.75, y: layout.siftY }, geo(sift), colourOf(c.key), colourOf(c.key), 0.27 * early * show(sift))));
+      { x: c.sift, half: sentR[i] * 0.75, y: layout.siftY }, geo(sift), colourOf(c.key), colourOf(c.key), 0.27 * early * show(sift) * swell("sift"), drawn("sift"))));
     // Each leaves in its own colour and arrives gold.
     columns.forEach((c, i) => funnel(
       ctx, { x0: c.sift - sentR[i] * 0.9, x1: c.sift + sentR[i] * 0.9, y: layout.siftY },
-      { x: center, half: poolR * 0.5, y: layout.gold.pool }, geo(gather), colourOf(c.key), GOLD, 0.34 * middle * show(gather)));
+      { x: center, half: poolR * 0.5, y: layout.gold.pool }, geo(gather), colourOf(c.key), GOLD, 0.34 * middle * show(gather) * swell("gather"), drawn("gather")));
 
     columns.forEach((c, i) => {
       const { x, width } = bars[i];
@@ -211,11 +161,22 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
       ctx.roundRect(x, layout.barY, Math.max(1, width), layout.barHeight, Math.min(layout.barHeight, width) / 2 * lerp(1, 0.5, open));
       ctx.fill();
     });
-    thread(ctx, scene, { path: geo(at("named")), shown: show(at("named")), join: geo(gather), joinShown: show(gather), land: land(at("named")), r: sized(scene.joined.usual, scene.joined.real, "gather"), early });
+    const known = seen.pooled ? smooth((time - seen.pooled.at) / 0.8) : 0;
+    const usualJoined = radius(unit, scene.joined.usual);
+    const joinedR = lerp(usualJoined, radius(unit, scene.joined.real ?? scene.joined.usual), still && known > 0 ? 1 : known);
+    thread(ctx, scene, { path: geo(at("named")), shown: show(at("named")), join: geo(gather), joinShown: show(gather), r: joinedR, dot: size1(joinedR, at("named")), early });
+    if (look.words && scene.joined.real) {
+      // How many it named that the searches had not already sent, so the counts add up.
+      const { x, y } = layout.named;
+      const fits = joinedR >= 5;
+      const alpha = known * smooth((at("named") - 0.95) / 0.05) * (1 - 0.25 * gather);
+      writer(ctx, ink)(String(scene.joined.real), fits ? x : x + joinedR + 4, y + 0.5, fits ? Math.max(8.5, Math.min(15, joinedR * 0.95)) : 10,
+        fits ? (gather < 0.5 ? ink.onColour : ink.text) : ink.text, alpha, fits ? "center" : "left", 600);
+    }
     columns.forEach((c, i) => lanes[i].forEach((lane) =>
-      bubble(ctx, lane.x, lane.y, lane.r * land(climb[lane.kind]), colourOf(c.key), 0.86 * early, ink.ground, show(climb[lane.kind]))));
+      bubble(ctx, lane.x, lane.y, size1(lane.r, climb[lane.kind]), colourOf(c.key), 0.86 * early, ink.ground, show(climb[lane.kind]))));
     columns.forEach((c, i) =>
-      bubble(ctx, c.sift, layout.siftY, sentR[i] * land(sift), colourOf(c.key), 0.9 * middle, ink.ground, show(sift)));
+      bubble(ctx, c.sift, layout.siftY, size1(sentR[i], sift), colourOf(c.key), 0.9 * middle, ink.ground, show(sift)));
 
     if (look.words) {
       const write = writer(ctx, ink);
@@ -240,28 +201,20 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
   const ctx = top;
   ctx.clearRect(0, 0, size.width, size.height);
   const y = layout.gold;
-  // A slow glow on the newest gold while the next step is still running.
-  const glow = (waiting: number) => 0.2 + (still ? 0 : 0.16 * waiting * (0.5 - 0.5 * Math.cos(now * 1.6)));
   const poolR = sized(scene.pool.usual, scene.pool.real, "gather");
   const keptR = sized(scene.kept.usual, scene.kept.real, "weigh");
   const shownR = sized(scene.shown.usual, scene.shown.real, "pick");
   funnel(ctx, { x0: center - poolR * 0.96, x1: center + poolR * 0.96, y: y.pool },
-    { x: center, half: keptR * 0.86, y: y.kept }, geo(weigh), GOLD, GOLD, 0.45 * show(weigh));
+    { x: center, half: keptR * 0.86, y: y.kept }, geo(weigh), GOLD, GOLD, 0.45 * show(weigh) * swell("weigh"), drawn("weigh"));
   funnel(ctx, { x0: center - keptR * 0.96, x1: center + keptR * 0.96, y: y.kept },
-    { x: center, half: shownR * 0.8, y: y.shown }, geo(pick), GOLD, LIGHT_GOLD, 0.55 * show(pick));
-  gold(ctx, center, y.pool, poolR * Math.sqrt(land(gather)), 1 - 0.3 * landing(weigh), glow(smooth((gather - 0.8) / 0.2) * (1 - landing(weigh))), ink.ground, show(gather));
-  gold(ctx, center, y.kept, keptR * land(weigh), 1 - 0.2 * landing(pick), glow(landing(weigh) * (1 - landing(pick))), ink.ground, show(weigh));
+    { x: center, half: shownR * 0.8, y: y.shown }, geo(pick), GOLD, LIGHT_GOLD, 0.5 * show(pick) * swell("pick"), drawn("pick"));
   // Nothing more is set aside, so the last funnel keeps its width all the way to the top.
-  if (line > 0) {
-    const front = lerp(y.shown, 0, geo(line));
-    const beam = ctx.createLinearGradient(0, y.shown, 0, front);
-    beam.addColorStop(0, rgba(LIGHT_GOLD, 0.55 * show(line)));
-    beam.addColorStop(0.7, rgba(LIGHT_GOLD, 0.55 * show(line)));
-    beam.addColorStop(1, rgba(LIGHT_GOLD, 0.55 * show(line) * smooth((line - 0.7) / 0.3)));
-    ctx.fillStyle = beam;
-    ctx.fillRect(center - shownR * 0.8, front, shownR * 1.6, y.shown - front);
-  }
-  gold(ctx, center, y.shown, shownR * land(pick), 1, 0.4, ink.ground, show(pick), 0.25);
+  funnel(ctx, { x0: center - shownR * 0.8, x1: center + shownR * 0.8, y: y.shown }, { x: center, half: shownR * 0.8, y: 0 },
+    geo(line), LIGHT_GOLD, LIGHT_GOLD, 0.5 * show(line), drawn("line", "straight"));
+  const poolSize = grows && !still ? size1(poolR, gather) : poolR * Math.sqrt(land(gather));
+  gold(ctx, center, y.pool, poolSize, 1 - 0.3 * landing(weigh), ink.ground, show(gather));
+  gold(ctx, center, y.kept, size1(keptR, weigh), 1 - 0.2 * landing(pick), ink.ground, show(weigh));
+  gold(ctx, center, y.shown, size1(shownR, pick), 1, ink.ground, show(pick), 0.25);
 
   if (look.words) {
     const write = writer(ctx, ink);
@@ -281,14 +234,15 @@ const exact = (plan: Plan, name: StageName, time: number) =>
 
 /** The passages the AI named from memory: up the side while the library is searched, past
  *  Cohere, and into the gold with the rest. */
-function thread(ctx: Ctx, scene: Scene, at: { path: number; shown: number; join: number; joinShown: number; land: number; r: number; early: number }) {
+function thread(ctx: Ctx, scene: Scene, at: { path: number; shown: number; join: number; joinShown: number; r: number; dot: number; early: number }) {
   if (at.path <= 0) return;
   const { layout, joined } = scene;
   // When every one it named had already been found, none is new, and the thread fades out.
   const none = joined.real === 0 ? 1 - smooth(at.join * 1.6) : 1;
   if (none <= 0) return;
   const spot = layout.named;
-  const foot = { x: Math.min(layout.columns[0].bar.x + 5, spot.x), y: layout.barY };
+  // Straight up its own channel beside the library, clear of every collection.
+  const foot = { x: spot.x, y: layout.barY + layout.barHeight / 2 };
   const goal = { x: layout.center, y: layout.gold.pool };
   type Dot = { x: number; y: number };
   const curve = (a: Dot, b: Dot, c: Dot, d: Dot, t: number): Dot => {
@@ -308,11 +262,12 @@ function thread(ctx: Ctx, scene: Scene, at: { path: number; shown: number; join:
     ctx.stroke();
   };
   const width = Math.max(1.6, Math.min(4, at.r * 0.4));
-  draw(foot, { x: foot.x, y: lerp(foot.y, spot.y, 0.85) }, { x: spot.x, y: lerp(foot.y, spot.y, 0.7) }, spot, at.path, width, 0.7 * at.early * at.shown);
+  draw(foot, { x: foot.x, y: lerp(foot.y, spot.y, 0.33) }, { x: spot.x, y: lerp(foot.y, spot.y, 0.67) }, spot, at.path, width, 0.7 * at.early * at.shown);
   const on = [spot, { x: spot.x, y: lerp(spot.y, goal.y, 0.75) }, { x: lerp(spot.x, goal.x, 0.35), y: goal.y }, goal] as const;
   if (at.join > 0 && joined.real !== 0) draw(...on, at.join, width, 0.7 * at.early * at.joinShown);
   ctx.globalAlpha = none * at.shown * at.early;
-  disc(ctx, spot.x, spot.y, Math.max(2, at.r) * at.land, rgba(GOLD, 1));
+  disc(ctx, foot.x, foot.y, 3, rgba(GOLD, 1));
+  disc(ctx, spot.x, spot.y, at.dot, rgba(GOLD, 1));
   ctx.globalAlpha = 1;
 }
 

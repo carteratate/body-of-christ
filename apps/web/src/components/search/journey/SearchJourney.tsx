@@ -4,11 +4,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FALLBACK_HEX, getCollectionMeta } from "@/lib/collections";
 import { arrivedBy, type JourneyEvent } from "./events";
 import { draw, sceneFor, type Ink, type JourneyLook, type Scene } from "./draw";
-import { CAPTION, type Size } from "./layout";
+import type { Size } from "./layout";
 import { FADE, pictureTime, planFor, progress, revealAt, type Plan } from "./schedule";
 import { captionFor } from "./story";
 
-export const DEFAULT_LOOK: JourneyLook = { widths: "gentle", words: true };
+export const DEFAULT_LOOK: JourneyLook = { widths: "gentle", style: "soft", words: true };
 
 interface Props {
   /** The steps so far, oldest first. Later ones may be added; none is used before its `at`. */
@@ -31,7 +31,7 @@ function readInk(element: HTMLElement): Ink {
   const text = token("--color-brand-primary");
   const ground = token("--color-brand-bg");
   const light = document.documentElement.dataset.theme === "light";
-  return { text, ground, muted: token("--color-brand-muted"), onColour: light ? text : ground, font: style.fontFamily };
+  return { text, ground, light, muted: token("--color-brand-muted"), onColour: light ? text : ground, font: style.fontFamily };
 }
 
 export function SearchJourney(props: Props) {
@@ -150,12 +150,6 @@ export function SearchJourney(props: Props) {
       <p role="status" className="sr-only">
         {caption.startsWith("Searching") ? `Searching in ${names}…` : caption}
       </p>
-      {(props.look ?? DEFAULT_LOOK).words && caption && (
-        <p key={caption} aria-hidden="true" style={{ height: CAPTION }}
-          className="absolute inset-x-0 bottom-0 flex items-center justify-center px-3 text-center text-[15px] text-brand-primary motion-safe:animate-fade-in">
-          {caption}
-        </p>
-      )}
       <div ref={border} aria-hidden="true" className="pointer-events-none absolute inset-0"
         style={{ boxShadow: `inset 0 0 0 8px ${FALLBACK_HEX}`, opacity: 0 }} />
     </div>

@@ -36,7 +36,6 @@ export interface Layout {
   readonly named: { readonly x: number; readonly y: number };
 }
 
-export const CAPTION = 40;
 const BAR_LABEL = 17;
 
 export const radius = (unit: number, count: number) => unit * Math.sqrt(count);
@@ -114,11 +113,13 @@ export function layoutFor(
   const covers = reserved && width - 32 - reserved.width < center + 90;
   const top = covers ? 16 + reserved.height + 14 : 26;
   const barHeight = Math.round(Math.min(24, Math.max(13, height * 0.032)));
-  const barY = height - (options.words ? CAPTION + (wide ? BAR_LABEL : 4) : 14) - barHeight;
+  const barY = height - (options.words && wide ? BAR_LABEL + 10 : 14) - barHeight;
   const across = barY - top;
 
-  const margin = wide ? 40 : 14;
-  const barRoom = Math.min(width - margin * 2, n === 1 ? 560 : n <= 4 ? 860 : 1280);
+  // The passages named from memory climb their own channel, left of the library.
+  const channel = wide ? 34 : 19;
+  const margin = wide ? 40 : 10;
+  const barRoom = Math.min(width - margin * 2 - channel, n === 1 ? 560 : n <= 4 ? 860 : 1280);
   const gap = wide ? 3 : 2;
   const widths = barWidths(columns.map((c) => c.words), barRoom, gap, options.widths, wide ? 58 : 15);
 
@@ -126,13 +127,15 @@ export function layoutFor(
   const usual = estimateFor(n);
   const seats = Math.min(25, Math.max(10, Math.floor(80 / n)));
   const pool = seats * n + 5;
+  const barLeft = Math.max(margin + channel, center - barRoom / 2);
+  const barMiddle = barLeft + barRoom / 2;
   const lanes = columns.map(({ key }) => expectedLanes(key, n));
   // The room each bubble is given. A laptop has space for the most a search ever found; on a
   // phone that would shrink every bubble, so it is a little over the usual.
   const slots = lanes.map((group) => group.map((lane) => (wide ? Math.max(lane.usual, lane.most * 0.94) : lane.usual * 1.1)));
 
   // The largest scale at which every row fits, across and down.
-  const laneRoom = Math.min(barRoom, n === 1 ? 460 : 1180) - (wide ? 60 : 24);
+  const laneRoom = Math.min(barRoom, n === 1 ? 460 : 1180) - (wide ? 60 : 10);
   const between = wide ? 14 : 4;
   const minGap = Math.max(across < 260 ? 6 : 10, across * 0.05);
   const later = 2 * (Math.sqrt(seats) + Math.sqrt(pool) + Math.sqrt(Math.max(usual.kept, pool * 0.8)) + Math.sqrt(20));
@@ -161,22 +164,22 @@ export function layoutFor(
   const poolY = siftY - siftR - share * 1.5 - poolR;
   const keptY = poolY - poolR * 2 - share * 0.8;
   const shownY = keptY - poolR - share * 0.8 - shownR;
-  const placed = place(packed, center - laneRoom / 2 + (wide ? 0 : 10), laneRoom, laneY);
+  const placed = place(packed, barMiddle - laneRoom / 2, laneRoom, laneY);
 
   const siftPitch = n === 1 ? 0
     : Math.max(2 * siftR + 5, Math.min((laneRoom * (n <= 4 ? 0.42 : 0.6)) / (n - 1), 2 * siftR + 70));
   const siftLeft = center - (siftPitch * (n - 1)) / 2;
 
-  let barX = center - barRoom / 2;
+  let barX = barLeft;
   return {
     size, wide, unit, barY, barHeight, center, siftY,
     gold: { pool: poolY, kept: keptY, shown: shownY },
-    named: { x: Math.max(12, siftLeft - siftR - Math.max(26, laneRoom * 0.09)), y: siftY },
+    named: { x: barLeft - channel + (wide ? 8 : 5), y: siftY },
     columns: columns.map((column, i) => {
       const bar = { x: barX, width: widths[i] };
       barX += widths[i] + gap;
       return {
-        ...column, bar, seed: center - barRoom / 2 + ((i + 0.5) / n) * barRoom,
+        ...column, bar, seed: barLeft + ((i + 0.5) / n) * barRoom,
         lanes: lanes[i].map((lane, j) => ({ ...lane, ...placed[i][j] })), sift: siftLeft + siftPitch * i,
       };
     }),

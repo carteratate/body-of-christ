@@ -71,11 +71,14 @@ describe("the layout", () => {
         return c.lanes.map((l, i) => ({ ...l, r: radius(layout.unit, counts[i]) }));
       });
       lanes.forEach((a, i) => {
-        expect(a.x - a.r).toBeGreaterThanOrEqual(0);
+        // The gold thread's channel is clear of every collection.
+        expect(a.x - a.r).toBeGreaterThan(layout.named.x + 4);
         expect(a.x + a.r).toBeLessThanOrEqual(width);
         expect(a.y + a.r).toBeLessThan(layout.barY);
         for (const b of lanes.slice(i + 1)) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(a.r + b.r - 0.5);
       });
+      expect(layout.columns[0].bar.x).toBeGreaterThan(layout.named.x + 4);
+      expect(layout.columns[0].sift - radius(layout.unit, 25)).toBeGreaterThan(layout.named.x + 4);
       const { pool, kept, shown } = layout.gold;
       expect(layout.siftY).toBeGreaterThan(pool);
       expect(pool).toBeGreaterThan(kept);

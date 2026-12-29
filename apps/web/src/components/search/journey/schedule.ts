@@ -7,7 +7,7 @@ import { estimateFor } from "./estimate";
  * really finished. When the results arrive, whatever is still to play is squeezed into
  * `ENDING` seconds: the longest a reader ever waits for the animation.
  */
-export const ENDING = 0.95;
+export const ENDING = 1.5;
 export const FADE = 0.5;
 
 export type StageName = "open" | "quick" | "keyword" | "rise" | "named" | "sift" | "gather" | "weigh" | "pick" | "line";
@@ -60,7 +60,7 @@ export function planFor(seen: Arrived): Plan {
   // The two long waits, Luna's and Terra's, get the two longest movements.
   const weighed = add("weigh", before(gathered, 0.2), usual.rated, seen.rated?.at ?? last, 3.2, 1.0);
   const picked = add("pick", before(weighed, 0.45), usual.results, last, 1.2, 0.5);
-  const drawn = add("line", before(picked, 0.06), 0, last, 0.4, 0);
+  const drawn = add("line", before(picked, 0.06), 0, last, 0.95, 0);
 
   return { stages, done: last === null || drawn === null ? null : { arrived: last, end: drawn + 0.1 } };
 }
