@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { arrivedBy, sum, tally, type JourneyEvent } from "./events";
 import { countsInPlace } from "./estimate";
 import { layoutFor, threadAt, radius } from "./layout";
-import { RISE, speck } from "./funnels";
+import { LATE, speck } from "./funnels";
 import { ENDING, edge, pictureTime, planFor, progress, revealAt, type StageName } from "./schedule";
 import saved from "./preview/searches.json";
 
@@ -93,16 +93,28 @@ describe("the layout", () => {
 });
 
 describe("window light", () => {
-  it("keeps every speck inside the light, and lets none set off once the light has landed", () => {
-    for (let height = 0.05; height <= 1; height += 0.05) {
-      for (let age = 0; age < 12; age += 0.13) for (let n = 0; n < 12; n++) {
-        const s = speck(n, 12, 3, height, age, 5);
-        if (!s) continue;
-        expect(s.up).toBeLessThan(height);
-        expect(Math.abs(s.across)).toBeLessThanOrEqual(1);
-        expect(age).toBeLessThanOrEqual(5 + RISE);
+  it("keeps every speck behind the light, at one speed, and has none left soon after it lands", () => {
+    const wrong = new Set<string>();
+    for (const { key, events } of SEARCHES) {
+      const plan = planFor(all(events));
+      for (const [name, stage] of Object.entries(plan.stages)) for (let n = 0; n < 12; n++) {
+        const known = stage.arrived! - stage.start, landed = stage.end! - stage.start;
+        let before: ReturnType<typeof speck> = null;
+        for (let age = 0; age < landed + 3; age += 1 / 60) {
+          const height = progress(plan, name as StageName, stage.start + age);
+          const s = speck(n, 12, 3, height, age, known, landed);
+          if (s) {
+            if (s.up >= height) wrong.add(`${key} ${name}: ahead of the light`);
+            if (age >= landed + LATE) wrong.add(`${key} ${name}: late`);
+            if (before && s.up > before.up && Math.abs(s.up - before.up - 1 / 60 / 1.4) > 1e-5) wrong.add(`${key} ${name}: changes speed`);
+          }
+          // Nothing blinks in or out.
+          if ((!s || !before || s.up > before.up) && Math.abs((s?.shown ?? 0) - (before?.shown ?? 0)) >= 0.35) wrong.add(`${key} ${name}: blinks`);
+          before = s;
+        }
       }
     }
+    expect([...wrong]).toEqual([]);
   });
 });
 

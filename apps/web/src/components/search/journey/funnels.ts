@@ -79,34 +79,39 @@ function beam(ctx: Ctx, mouth: Mouth, goal: Goal, height: number, low: Rgb, high
   ctx.globalCompositeOperation = before;
 }
 
-/** Seconds a speck takes from the mouth to the bubble. */
-export const RISE = 2;
+/** Seconds a speck takes from the mouth to the bubble, always at the same speed. */
+const RISE = 1.4;
+/** Seconds after the light lands by which every speck is in, or gone. */
+export const LATE = 0.45;
 const part = (n: number) => n - Math.floor(n);
 
 /** One of a beam's specks: how far up it is, where across the beam (-1 to 1), how visible.
- *  It is placed within the lit part, so it cannot reach the bubble before the light does.
- *  `age`: seconds since the beam set off. `last`: the age after which none sets off. */
-export function speck(n: number, of: number, seed: number, height: number, age: number, last: number) {
+ *  It never changes speed. One that catches up with the front of the light fades into it, so
+ *  none reaches the bubble first; once the light has landed, any still on the way soon fade.
+ *  `age`: seconds since the beam set off. `known`, `landed`: the ages at which its step had
+ *  finished and its light lands, once they are known. */
+export function speck(n: number, of: number, seed: number, height: number, age: number, known: number, landed: number) {
   const turns = age / RISE - n / of;
   const lap = Math.floor(turns);
-  const way = turns - lap;
-  if (lap < 0 || age - way * RISE > last) return null;
-  const across = part(n * 0.618 + lap * 0.377 + seed * 0.271) * 2 - 1;
-  // A beam that has barely begun has room for only a few.
-  const room = Math.min(1, Math.max(0, height * of * 1.6 - n));
-  return { up: way * lit(height), across, shown: room * Math.min(1, way / 0.12) * Math.min(1, (1 - way) / 0.15) };
+  const up = turns - lap;
+  const setOff = age - up * RISE;
+  // None sets off too late to be in on time.
+  if (lap < 0 || setOff > Math.max(known, landed + LATE - RISE)) return null;
+  const shown = Math.min(1, up / 0.1, (lit(height) - up) / 0.12, (landed + LATE - age) / (LATE - 0.05));
+  if (shown <= 0) return null;
+  return { up, across: part(n * 0.618 + lap * 0.377 + seed * 0.271) * 2 - 1, shown };
 }
 
 /** Specks rising in straight lines inside a beam, each to its own place in the bubble. */
 export function specks(
   ctx: Ctx, mouth: Mouth, goal: Goal, height: number, colour: Rgb, alpha: number, light: boolean,
-  flow: { count: number; seed: number; age: number; last: number },
+  flow: { count: number; seed: number; age: number; known: number; landed: number },
 ) {
   if (height <= 0.02 || flow.age <= 0) return;
   const middle = (mouth.x0 + mouth.x1) / 2, half = (mouth.x1 - mouth.x0) / 2;
   const tone = light ? mix(colour, [0, 0, 0], 0.25) : mix(colour, [255, 255, 255], 0.42);
   for (let n = 0; n < flow.count; n++) {
-    const s = speck(n, flow.count, flow.seed, height, flow.age, flow.last);
+    const s = speck(n, flow.count, flow.seed, height, flow.age, flow.known, flow.landed);
     if (!s) continue;
     const x = lerp(middle + s.across * half * 0.92, goal.x + s.across * goal.tip * 0.6, s.up);
     const size = n % 3 ? 1.8 : 2.6;

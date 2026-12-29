@@ -1,7 +1,7 @@
 import { FALLBACK_HEX, getCollectionMeta, hexToRgb } from "@/lib/collections";
 import { countsInPlace, estimateFor } from "./estimate";
 import { sum, type Arrived, type LaneKind } from "./events";
-import { RISE, funnel, lerp, mix, rgba, specks, styleOf, type FunnelLook, type FunnelStyle, type Rgb } from "./funnels";
+import { LATE, funnel, lerp, mix, rgba, specks, styleOf, type FunnelLook, type FunnelStyle, type Rgb } from "./funnels";
 import { layoutFor, radius, threadAt, type Layout, type LayoutOptions, type Size } from "./layout";
 import { progress, settled, smooth, type Plan, type StageName } from "./schedule";
 
@@ -124,14 +124,14 @@ export function draw(base: Ctx, top: Ctx, fresh: boolean, scene: Scene, plan: Pl
   const open = at("open"), rise = at("rise"), sift = at("sift"), gather = at("gather"), weigh = at("weigh"), pick = at("pick");
   const rising = motes && !still;
   // A beam's last specks land a little after its light does.
-  const atRest = gather === 1 && (!rising || time > plan.stages.gather!.end! + RISE);
+  const atRest = gather === 1 && (!rising || time > plan.stages.gather!.end! + LATE);
   /** The specks of one stage's beams, drawn over all of them and under the bubbles. */
   const flow = (ctx: Ctx, name: StageName, mouth: Parameters<typeof funnel>[1], goal: Parameters<typeof funnel>[2], colour: Rgb, alpha: number, count: number, seed: number) => {
     const stage = plan.stages[name];
     if (!rising || !stage) return;
     specks(ctx, mouth, goal, at(name), colour, alpha, ink.light, {
       count: Math.max(5, Math.min(18, Math.round(count * 0.6))), seed, age: time - stage.start,
-      last: stage.end === null ? Infinity : stage.end - stage.start - 0.5,
+      known: (stage.arrived ?? Infinity) - stage.start, landed: (stage.end ?? Infinity) - stage.start,
     });
   };
   const climb = { question: at("quick"), keyword: at("keyword"), imagined: rise };
