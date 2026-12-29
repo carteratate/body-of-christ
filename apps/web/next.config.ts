@@ -23,7 +23,8 @@ const cspDirectives = [
 // never sees the header. The public book pages (`/library`) decide for themselves.
 export const NOINDEX_PATHS = [
   "/guest", "/search", "/reader", "/sources", "/about", "/feedback", "/history", "/bookmarks",
-  "/discover", "/chat", "/settings", "/onboarding-preview", "/v1",
+  "/discover", "/chat", "/settings", "/onboarding-preview",
+  "/search-animation-preview", "/v1",
 ];
 
 const nextConfig: NextConfig = {

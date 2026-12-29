@@ -10,9 +10,22 @@ type ChapterScope = "all" | ReadonlySet<string>;
  * (`openBooks` in source.ts is the rule).
  */
 const FIRST_BATCH: ChapterScope = new Set([
+  "0b3f419a-b829-531c-8950-7eb9ef78be24", // Basil: Concerning Faith
+  "aa38c53c-b120-5c17-b014-a2b6aea191a9", // Basil: On the Judgment of God
+  "14bcc4a5-2bbc-580e-86fd-fa8a1f2dfdda", // Basil: Preliminary Sketch of the Ascetic Life
+  "6c4d5094-fa80-5d2b-baeb-1485c574b733", // Basil: The Longer Rules
+  "d386f6e0-4a15-5829-b605-da40db234e9a", // Basil: The Morals
+  "5348202d-4fb6-550c-8d7f-c0277b6578b4", // Basil: The Shorter Rules
+  "fc6e9b7b-5e6c-5fbe-85f1-429256e2d0b9", // Ephrem the Syrian: Rhythms upon the Faith, against the Disputers
+  "90988a5d-e95c-53ab-9b06-2373c3bb70ca", // Ephrem the Syrian: Select Metrical Homilies
+  "a1ecaa7d-6a05-5228-aac5-6e145d5b1135", // Ephrem the Syrian: Select Metrical Hymns
+  "ab5c1ca7-b78a-5bde-beea-c07d019b6a5b", // Ephrem the Syrian: Three Rhythms concerning the Faith
+  "8a72708b-f1ef-5357-9ee5-6527670e3d42", // Gregory of Tours: The History of the Franks
   "61c78e9f-3edf-5205-98e8-d9a688349496", // Gregory the Great: Morals on the Book of Job
   "6a188562-8ddf-56e6-87af-d56faf5b0863", // John Chrysostom: Four Discourses, Chiefly on the Parable of the Rich Man and Lazarus
+  "a1dc69c7-9088-530c-ba7d-90c56dd2c5c9", // Pseudo-Basil: Ascetic Discourses
   "66111561-a95b-519d-92c3-9d921bf56800", // Salvian of Marseilles: On the Government of God
+  "9ca50111-b880-5ddd-b420-c59286799f32", // Sarapion of Thmuis: Bishop Sarapion's Prayer-Book
   "701e3fa3-c284-5e43-8efa-7fa86f2a461a", // Pope Leo XIII: Officiorum ac Munerum
   "706adce0-8af2-5a30-877b-82e701601a53", // Council of Basel-Ferrara-Florence
   "bfcce97d-adf8-5e3c-8b8f-7e7887a6b205", // Council of Constance
@@ -92,8 +105,17 @@ const FIRST_BATCH: ChapterScope = new Set([
   "904e6cf6-8d43-5007-9f7f-1ccc9d487104", // Bonaventure: The Life of Saint Francis
   "287c31de-a53a-5d05-9439-4c7abb8e6bed", // Columba Marmion: Christ in His Mysteries
   "48de234e-c7e6-5ae5-b8e5-2dd548f972da", // Columba Marmion: Christ the Life of the Soul
+  "4eed3d71-2e49-5a19-ab0b-2442a19fc368", // Elizabeth of the Trinity: The Praise of Glory
   "4c53f2e6-cb18-5922-a96e-41b5b30b84d1", // Francis de Sales: Letters to Persons in Religion
   "790e07ca-cf31-5507-8d5e-2b3dcb8ae10a", // Francis de Sales: The Catholic Controversy
+  "43f97e9a-4002-51a9-ac6c-740be8eaf6a2", // Frederick William Faber: All for Jesus
+  "9c2ad2a0-0e2a-53d9-8065-d50cc4eb9541", // Frederick William Faber: Growth in Holiness
+  "7611a9c7-9a66-5212-8067-e399f48234b1", // Gertrude the Great: The Exercises of Saint Gertrude
+  "1e5c8eb4-5cbd-56cb-8df0-c1038f9d4690", // Gertrude the Great: The Life and Revelations of Saint Gertrude
+  "73944058-a5dc-5b71-9fab-08b58ec75140", // Johann Adam Möhler: Symbolism
+  "1fcafd03-1b27-5956-9f55-8e07c6e85930", // John Fisher: Commentary on the Seven Penitential Psalms
+  "2e3819fa-9a6f-54b5-8a61-7070016bf667", // John Vianney: Thoughts of the Curé of Ars
+  "828712a3-c518-5ac0-9cb8-7e2e11e88508", // John of Avila: Letters of Blessed John of Avila
   "a399e1c3-2b63-5bdb-a711-536ec5318f21", // Joseph Pohle, adapted by Arthur Preuss: Christology
   "63846728-be2b-533d-9dd8-70251cbe21a2", // Joseph Pohle, adapted by Arthur Preuss: Eschatology
   "9a27559c-f03a-55e9-b483-e755273ae75e", // Joseph Pohle, adapted by Arthur Preuss: God
@@ -106,9 +128,13 @@ const FIRST_BATCH: ChapterScope = new Set([
   "8d350531-70ce-5bb1-969f-2eba8e7b4c49", // Joseph Pohle, adapted by Arthur Preuss: The Sacraments: In General, Baptism, Confirmation
   "63bc70f9-34cc-5503-98de-14bd8c680e42", // Joseph Pohle, adapted by Arthur Preuss: The Sacraments: Penance
   "a0236220-c065-5265-b79c-4501b23fa393", // Joseph Pohle, adapted by Arthur Preuss: The Sacraments: The Holy Eucharist
+  "2d1b9bf3-980c-5b45-9395-0dff75abba75", // Juan de Bonilla: The Peace of the Soul
+  "a6967cdf-010e-5cfb-9c3f-65b4a27de4eb", // Louis Lallemant: The Spiritual Doctrine of Father Louis Lallemant
+  "7ce7ed34-9573-5b67-aacf-6ff6ec5f3c0c", // Matthias Joseph Scheeben, after Juan Eusebio Nieremberg: The Glories of Divine Grace
   "2d5b7529-6528-5900-a874-672ed0490c83", // Robert Bellarmine: The Art of Dying Well
   "cdf55667-33d2-52c3-8e4c-63cabb47ce2b", // Robert Bellarmine: The Eternal Happiness of the Saints
   "014876e8-9a92-514d-bdc4-2ee4a2a009f3", // Teresa of Avila: The Letters of Saint Teresa
+  "5082bdb8-2b8a-5313-a408-d88feb3d69e4", // William of St Thierry: The Golden Epistle
 ]);
 
 /** To list every open book's chapters, change FIRST_BATCH here to "all". */
