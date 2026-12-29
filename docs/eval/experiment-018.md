@@ -1,6 +1,6 @@
 # Experiment 018: what do we never find?
 
-**Status, 28 Dec 2026: approved by Carter. The library is embedded and the three-question trial is done. Carter approved the rest on 28 Dec: at most $5 more at OpenAI and 70 million Claude tokens in all, text read again included. It is running.** This page holds the whole plan, so no part of it is lost as pieces are added.
+**Answer, 28 Dec 2026: the site misses about three clearly worthwhile passages a question, and running out of places loses more of them than failing to find them.** On 30 questions, 250 passages graded exceptional were not shown (170 were). Two blind readers agreed that 85 of them clearly improve the list. Of those 85, 44 were found, read and rated well, then dropped because a step has a fixed number of places; 33 were never found or were cut before anyone read them; Terra left out 8. Nothing on the live site has changed.
 
 The study asks which great passages readers never see, in every collection, and **where each one dies**. The same work says whether a newer embedding model would find more.
 
@@ -36,7 +36,7 @@ Questions: `fresh-30`, over all nine collections. "What readers see" is Experime
 - What each model finds that ours does not is counted twice: in the best 10 (the rule) and in the best 100.
 - OpenAI has its own ledger, with its own $5 stop, checked before each request.
 
-## Results so far
+## Results
 
 **The library copy:** 117,985 passages. Every one's text matches the fingerprint stored with our own vectors.
 
@@ -52,27 +52,73 @@ Against ours, Cohere is better on 7 questions and worse on 4 (luck gives a gap t
 
 **The library embedded** ($11.38 at list price, Bible check included).
 
-**The trial** (3 questions, 75 finds, graded blind; 44 new grades, 31 already on file). Every hunt used all 25 places and took about 2 minutes and 75 to 98 tool calls.
+**The trial** (3 questions) came first and was shown to Carter, who approved the rest. Its hunts are among the 30 below.
 
-| Grade | What the site showed (50) | What the hunt added (75) |
-|---|---|---|
-| Exceptional | 19 | 12 |
-| Strong | 24 | 41 |
-| Some help | 7 | 21 |
-| Weak | 0 | 1 |
+**The 30 hunts:** 725 finds, 724 with a grade: 96 exceptional, 381 strong, 239 some help, 8 weak or worse. A hunt took 1.4 to 2.5 minutes and would cost about $2.06 at Claude's list price.
 
-| Where the site lost it | Exceptional (12) | Exceptional or strong (53) |
+**Everything graded:** 420 exceptional passages turned up by any route, 170 of them shown. Half of the misses (102 of 250) belong to three broad questions: the resurrection of the body, Christ's two natures, and wealth.
+
+### Do the misses add anything?
+
+Two readers scored each missed passage 0 to 3 for how much it improves the list, with shown exceptional passages hidden among them. They gave the same score 84% of the time.
+
+| | Missed (250) | Shown (61 hidden controls) |
 |---|---|---|
-| Never found | 4 | 26 |
-| Found by one search, cut before Cohere read it | 1 | 3 |
-| Cohere read it, did not pass it on | 3 | 13 |
+| Average score (reader A / B) | 1.32 / 1.34 | 2.23 / 2.30 |
+| Both readers: clearly improves the list | 85 (34%) | 48 (79%) |
+
+The 85 are called **real misses** below. They fall in 20 of the 30 questions.
+
+### Where they died
+
+| Step | Exceptional, not shown (250) | Real misses (85) |
+|---|---|---|
+| Never found | 68 | 23 |
+| Found by one search, cut before Cohere read it | 30 | 10 |
+| Cohere read it, did not pass it on | 68 | 27 |
 | Luna rated it too low | 0 | 0 |
-| Near-duplicate, or outside the shortlist | 1 | 5 |
-| Terra left it out | 3 | 6 |
+| Outside the shortlist of about 30, or a near-duplicate | 34 | 17 |
+| Terra left it out | 50 | 8 |
 
-Of the 4 exceptional ones never found, the question alone puts 1 in Cohere's and in Voyage's best 50 of its collection, and none in ours. Three questions are too few to compare models. Whether the 12 add to the list or repeat it is not yet judged (part 5).
+- **Cohere's step is a limit of places, not of judgement.** All 68 scored above the 0.30 cut-off and lost only because a collection gets 10 places. 49 of the 68, and 18 of the 27 real misses, came 11th to 20th.
+- **The shortlist too.** 32 of the 34 were rated below the best 30; 2 were merged as near-duplicates. Luna gave 0.90 or more to 1,279 passages, 327 of them exceptional, so its top is crowded.
 
-**Tokens:** 5.17 million for the three hunts, of which 4.41 million is text read again from the cache; 0.12 million for grades. The five-hour subscription window went from 8% to 11% during the hunts, the weekly one stayed at 2%.
+Real misses by collection: Church Fathers 40, theologians 24, Summa 14, Bible 4, and one each in the Catechism, councils and papal texts. Church law and the Roman Curia: none.
+
+### The embedding models
+
+Same searches for all three; exceptional passages held in the best 10 of each collection.
+
+| | Ours | Cohere Embed 5 Pro | Voyage 4 Large |
+|---|---|---|---|
+| Exceptional in the best 10 (the rule) | 205 | 221 | 211 |
+| Questions with more / fewer than ours | | 11 / 4 | 10 / 7 |
+| Chance of luck | | 9.8% | 52% |
+| Exceptional or strong in the best 10 | 702 | 809 | 781 |
+| Real misses in the best 10 | 31 | 28 | 21 |
+| Real misses the site never found, in the best 100 (of 23) | 7 | 14 | 13 |
+
+**By the rule, Cohere earns a test on finished lists and Voyage does not.** It passes narrowly: without its best question the chance of luck is 19%, two models were tried, and it holds no more of the real misses than ours. The gain in strong passages is clear for both (less than 1 in 1,000).
+
+Of the 23 real misses never found, our own model finds 7 with these deeper searches, only a newer model finds 11, and only the hunt finds 5.
+
+### What a patient agent adds
+
+60 of the 85 real misses were among Opus's finds, in 19 questions. Of its 96 exceptional finds, 78 first appeared in a search by meaning, usually in new words; 7 by looking up a remembered reference, 7 by exact words, 4 by reading on or browsing.
+
+### What Luna's rating hides
+
+Of 300 random passages from the 45,420 that nobody would otherwise have looked at, none was exceptional and 11 were strong. So fewer than about 1 in 100 are exceptional, which could still be up to about 450 passages over the 30 questions.
+
+### Spent
+
+$11.42 for the embeddings and searches at Cohere and Voyage (list price), $3.64 at OpenAI. 47.7 million Claude tokens: hunts 38.5, grades 7.9, readers 1.3. One passage of 3,389 got no valid grade.
+
+### Next, not approved
+
+1. **More places:** pass up to 20 from each collection and widen the shortlist, compared on finished lists. It could reach up to 44 of the 85. Cost and waiting time must be measured.
+2. **Cohere's embeddings on finished lists,** as the rule allows; switching means a full publish.
+3. **A deeper search for readers who ask for it,** built on the hunt.
 
 ## Limits
 
@@ -83,6 +129,8 @@ Of the 4 exceptional ones never found, the question alone puts 1 in Cohere's and
 ## What it cannot show
 
 - Hunter, graders and readers are all Claude, so they may share blind spots.
+- The hunter saw the site's list and was told to add to it, so its finds lean towards what the readers reward.
+- The real misses are, by definition, what the site's search with our embeddings did not show; that comparison favours neither side cleanly.
 - A passage no search, model or browsing turns up stays invisible. "Never found" is a floor.
 
 ## The hunter's prompt
