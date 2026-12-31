@@ -546,6 +546,7 @@ export interface ReadingProgress {
   collection: string;
   document_title: string;
   author: string | null;
+  translation?: string | null;
   /** "removed" (with the tombstone) only on the single-document GET (2.4a). */
   status?: "current" | "removed";
   tombstone?: Tombstone | null;

@@ -18,6 +18,7 @@ from collections.abc import Sequence
 
 import asyncpg
 
+from app import translations
 from app.db import POOL_ACQUIRE_TIMEOUT_SECONDS, get_pool
 from app.rag.steps import degradation
 from app.rag.steps.types import RetrievalPath
@@ -93,6 +94,12 @@ async def swap_paths(paths: dict[str, list[RetrievalPath]]) -> dict[str, list[Re
         degradation.record(
             "bible_translation", type(exc).__name__, "path_omitted", scope=BIBLE,
             details={"message": str(exc)[:300]})
+        return {collection: rows for collection, rows in paths.items() if collection != BIBLE}
+    if not any(found.values()):
+        # Rolled back since `translations.is_live` last looked: the next search looks again.
+        translations.forget_live()
+        degradation.record(
+            "bible_translation", "no_counterparts", "path_omitted", scope=BIBLE, details={})
         return {collection: rows for collection, rows in paths.items() if collection != BIBLE}
 
     def swapped(rows: list[dict]) -> list[dict]:

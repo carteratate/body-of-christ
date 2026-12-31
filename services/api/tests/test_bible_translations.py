@@ -186,6 +186,20 @@ async def test_a_failed_lookup_drops_the_rows_and_is_recorded(two_bibles):
     assert (event["stage"], event["action"], event["scope"]) == ("bible_translation", "path_omitted", "bible")
 
 
+async def test_a_rollback_mid_minute_is_recorded_and_looked_up_again(one_bible):
+    """The Douay-Rheims was live when last asked and is gone now: nothing is shown as it,
+    and the next search asks the database again."""
+    degradation.begin_degradation_accounting()
+    paths = _paths([4])
+    async with pool_on(one_bible, *MODULES):
+        with patch.object(bible_translation.translations, "forget_live") as forget:
+            swapped = await bible_translation.swap_paths(paths)
+    assert swapped == {"summa": paths["summa"]}
+    forget.assert_called_once()
+    [event] = degradation.event_dicts()
+    assert event["action"] == "path_omitted"
+
+
 async def test_a_dropped_connection_is_tried_once_more(two_bibles):
     async with pool_on(two_bibles, *MODULES) as pool:
         real, calls = pool.acquire, []

@@ -24,6 +24,7 @@ def _progress_row():
         "collection": "catechism",
         "document_title": "Catechism",
         "author": None,
+        "translation": "DRA",
     }
 
 
@@ -35,6 +36,7 @@ def test_list_progress_is_owned_bounded_and_recent_first():
 
     assert response.status_code == 200
     assert response.json()["items"][0]["chapter_key"] == "chapter-2"
+    assert response.json()["items"][0]["translation"] == "DRA"     # tells the two Bibles apart
     sql, user_id, limit = pool.fetch.await_args.args
     assert "rp.user_id = $1" in sql
     assert "ORDER BY rp.updated_at DESC" in sql

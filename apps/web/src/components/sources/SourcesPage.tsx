@@ -572,7 +572,9 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
                   {visibleProgress.map((item) => (
                     <IntentLink key={item.document_id} href={libraryHref(item.document_id, item.chapter_key)} onNavigate={markReturn} className={`block w-full min-w-0 overflow-hidden rounded-md border border-brand-muted/20 bg-brand-surface p-3 text-left ${LIFT}`}>
                       <span className="block truncate text-sm font-medium text-brand-primary">{item.document_title}</span>
-                      <span className="mt-1 block truncate text-xs text-brand-muted">{item.chapter_label}</span>
+                      <span className="mt-1 block truncate text-xs text-brand-muted">
+                        {item.chapter_label}{item.translation === DOUAY_RHEIMS && ` · ${translationName(DOUAY_RHEIMS)}`}
+                      </span>
                     </IntentLink>
                   ))}
                 </div>
