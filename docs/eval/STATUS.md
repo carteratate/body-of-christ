@@ -8,6 +8,8 @@ Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.m
 passages to show, up to 20, with no quota buttons ([`site-choice.md`](site-choice.md)). From 25 Dec until this switch production ranked in one call, GPT-6 Luna at medium reasoning;
 Experiments 006 to 010 call "production" the model before it, GPT-5.6 Luna with medium reasoning.
 
+- **020, more room for the Church Fathers** ($1.51, 45 questions): keep today's site. Fathers searched 150 deep with 22 places, Summa objections left out, Church law 4 places: judge 19 for, 20 against, 6 undecided; points 67.5 to 68.1 of 75 (change -0.1 to +1.2).
+  On the 30 older questions 38 more exceptional passages reached Luna, 12 of them were shown, and the total shown rose by 4. Not proof that it makes no difference. [`experiment-020.md`](experiment-020.md).
 - **019, more room for passages already found** ($2.37, 30 questions): keep today's site. Terra reading 60 passages instead of 30: judge 13 for, 12 against, points clearly lower (67.8 to 66.0 of 75). The same with 90 places shared by score: 16 for, 8 against (luck 1 in 7), points slightly lower (66.9).
   It brought in 30 exceptional passages and lost 36. Sharing did beat not sharing, 22 to 7. Not tested: sharing with Terra still reading 30. [`experiment-019.md`](experiment-019.md).
 - **018, what do we never find?** ($15.06, 30 questions): 250 exceptional passages were not shown, and in two blind readings 85 clearly improve the list. 43 of the 85 were found and rated well, then dropped for lack of places (10 a collection, about 30 on the shortlist); 10 were found but not read; 23 were never found. Three broad questions weigh heavily.
