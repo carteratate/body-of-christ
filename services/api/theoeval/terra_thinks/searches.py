@@ -40,6 +40,7 @@ class Trial:
     what: str
     change: Callable[[], contextlib.AbstractContextManager[None]]
     asked: Callable[[Mapping[str, Any], Mapping[str, Any]], bool]  # (today's call, the new one): exactly the change and nothing else?
+    groups: tuple[str, ...] = exp020.GROUPS
 
     def store(self, home: Path | None = None) -> Store:
         return Store(self.experiment, home)
@@ -55,7 +56,7 @@ class Trial:
 
     @property
     def compared(self) -> Compared:
-        return Compared(self.experiment, self.name, self.what, self.saved, lambda home: {"openai": self.store(home).spent()})
+        return Compared(self.experiment, self.name, self.what, self.saved, lambda home: {"openai": self.store(home).spent()}, self.groups)
 
 
 def thinking() -> Any:
@@ -96,7 +97,7 @@ async def buy(trial: Trial, *, cap_usd: Decimal, authorized_by: str, only: Seque
     if cap_usd > trial.cap:
         raise PolicyRefused(f"{trial.experiment} may spend ${trial.cap}; ${cap_usd} is more")
     ledger, failed = trial.store(home), 0
-    todo = [k for k in only or [k for g in exp020.GROUPS for k in keys(g)] if not trial.path_of(k, home).exists()]
+    todo = [k for k in only or [k for g in trial.groups for k in keys(g)] if not trial.path_of(k, home).exists()]
     assert openai_provider._client is not None
     # One request a call, never sent again behind our back, so a call's hold covers one request.
     once = openai_provider._client.with_options(max_retries=0)

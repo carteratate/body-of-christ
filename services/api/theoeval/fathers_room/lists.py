@@ -47,6 +47,11 @@ class Compared:
     what: str
     idea: Callable[[str, Path | None], dict[str, Any]]
     spent: Callable[[Path | None], dict[str, Decimal]]
+    groups: tuple[str, ...] = GROUPS
+    asks: Callable[[str], bool] = lambda key: True  # which of the groups' searches it compares
+
+    def keys(self, group: str) -> list[str]:
+        return [k for k in keys(group) if self.asks(k)]
 
     @property
     def arms(self) -> dict[str, str]:
@@ -69,7 +74,7 @@ async def build(group: str, home: Path | None = None, of: Compared = FATHERS_ROO
     """An ordinary run of the lists as readers would see them. Asks nothing."""
     ready: dict[str, Any] = {}
     inputs = []
-    for k in keys(group):
+    for k in of.keys(group):
         sides = sides_of(k, home, of)
         # The few passages corrected since the search are judged as the library has them now, on both sides.
         now = await library.passages({c["chunk_id"] for s in sides.values() for c in s["pool"]})
@@ -107,7 +112,7 @@ def judge_plan(group: str, home: Path | None = None, of: Compared = FATHERS_ROOM
 
 
 def shown(home: Path | None = None, of: Compared = FATHERS_ROOM) -> dict[str, set[str]]:
-    return {k: {c["chunk_id"] for s in sides_of(k, home, of).values() for c in s["shown"]} for g in GROUPS for k in keys(g)}
+    return {k: {c["chunk_id"] for s in sides_of(k, home, of).values() for c in s["shown"]} for g in of.groups for k in of.keys(g)}
 
 
 def _measured(ids: Sequence[str], grades: dict[str, int], by: dict[str, RankedChunk]) -> dict[str, float]:
@@ -133,11 +138,12 @@ def summary(rows: dict[str, dict[str, Any]], family: dict[str, str]) -> dict[str
 
 def read_all(home: Path | None = None, of: Compared = FATHERS_ROOM) -> dict[str, Any]:
     family, earlier = families(), judging.earlier_grades(home)
+    family |= {f"{k}.narrow": v for k, v in family.items()}
     said, rows = SimpleNamespace(preferences=analysis._preferences(home)), {}
-    for g in GROUPS:
+    for g in of.groups:
         rd = RunDir.open(run_of(g, of), home)
         hashes = {(a.case_id, a.arm_id): a.displayed_set_hash for a in rd.iter(Attempt)}
-        for k in keys(g):
+        for k in of.keys(g):
             sides, case = sides_of(k, home, of), frozen_of(k, home).case_id
             by = {c["chunk_id"]: RankedChunk(**c) for s in sides.values() for c in (*s["pool"], *s["shown"])}
             lists = {s: [c["chunk_id"] for c in x["shown"]] for s, x in sides.items()}
@@ -151,7 +157,7 @@ def read_all(home: Path | None = None, of: Compared = FATHERS_ROOM) -> dict[str,
                        "usd": {s: sum(float(y["usd"]) for y in x["spans"] if y["stage"] == "listwise") for s, x in sides.items()}, "fell back": {s: x["degradations"] for s, x in sides.items()},
                        "graded": {s: _measured(ids, grades, by) for s, ids in lists.items()}}
     return {"searches": rows, "spent": {k: float(v) for k, v in of.spent(home).items()}, "all": summary(rows, family),
-            **{g: summary({k: r for k, r in rows.items() if r["group"] == g}, family) for g in GROUPS},
+            **{g: summary({k: r for k, r in rows.items() if r["group"] == g}, family) for g in of.groups},
             "collections shown": {s: Counter(r["cards"][i][0] for r in rows.values() for i in r["shown"][s]) for s in (TODAY, IDEA)}}
 
 

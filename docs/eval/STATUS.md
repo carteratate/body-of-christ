@@ -8,6 +8,8 @@ Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.m
 passages to show, up to 20, with no quota buttons ([`site-choice.md`](site-choice.md)). From 25 Dec until this switch production ranked in one call, GPT-6 Luna at medium reasoning;
 Experiments 006 to 010 call "production" the model before it, GPT-5.6 Luna with medium reasoning.
 
+- **023, two checks of the fuller lists** ($0.44): no sign that the judge rewards length alone: today's lists with two fair passages added won 4, lost 8, 16 undecided. On 30 narrow searches the new sentence is level (10 to 8, 12 undecided) and adds mostly fair or weak passages.
+  Recommended for nine-collection searches only. Not live. [`experiment-023.md`](experiment-023.md).
 - **022, fuller lists** ($0.93, 45 questions): recommended by its rule. Terra is told to include every passage that directly helps, instead of preferring a short list. Judge 27 for, 9 against, 9 undecided; points 67.9 to 68.6 of 75 (change +0.3 to +1.3).
   18 passages shown instead of 16, about as good on average. The judge may favour length itself. Not live; narrow searches not tested. [`experiment-022.md`](experiment-022.md).
 - **021, Terra thinks before it picks** ($1.00, 45 questions): no, keep Terra at low. At medium it left out more strong and exceptional passages: judge 10 for, 27 against, 8 undecided; points 68.1 to 67.3 of 75 (change -1.2 to -0.4); 8.5 seconds instead of 2. [`experiment-021.md`](experiment-021.md).

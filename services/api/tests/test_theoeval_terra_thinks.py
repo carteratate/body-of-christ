@@ -11,6 +11,7 @@ from theoeval.fathers_room.searches import replayed
 from theoeval.more_ways import reach as exp017
 from theoeval.policy import PolicyRefused
 from theoeval.fuller_lists import NOW, WAS, FULLER_LISTS, fuller
+from theoeval.fuller_lists.checks import NARROW, PADDED
 from theoeval.terra_thinks import searches
 
 pytestmark = pytest.mark.usefixtures("offline")
@@ -33,15 +34,15 @@ def test_the_first_answer_is_replayed_and_the_second_is_asked():
         assert arrange.random is not listwise.random
 
 
-@pytest.mark.parametrize("trial", [searches.TERRA_THINKS, FULLER_LISTS])
+@pytest.mark.parametrize("trial", [searches.TERRA_THINKS, FULLER_LISTS, NARROW])
 async def test_spending_stops_at_carters_limit(trial):
     with pytest.raises(PolicyRefused):
         await searches.buy(trial, cap_usd=trial.cap + 1, authorized_by="Carter")
 
 
 def test_the_experiments_keep_their_lists_apart():
-    arms = [a for c in (FATHERS_ROOM, searches.TERRA_THINKS.compared, FULLER_LISTS.compared) for a in c.arms.values()]
-    assert len(set(arms)) == 6
+    arms = [a for c in (FATHERS_ROOM, searches.TERRA_THINKS.compared, FULLER_LISTS.compared, NARROW.compared, PADDED) for a in c.arms.values()]
+    assert len(set(arms)) == 10
 
 
 def test_fuller_lists_change_one_sentence_of_the_instructions():
@@ -51,3 +52,13 @@ def test_fuller_lists_change_one_sentence_of_the_instructions():
     with fuller():
         new = arrange.arrange_prompt([])
     assert live.count(WAS) == 1 and new == live.replace(WAS, NOW) and arrange.arrange_prompt([]) == live
+
+
+def test_padding_adds_the_two_best_rated_left_out_passages_at_the_end(monkeypatch):
+    from theoeval.fathers_room import reach
+    from theoeval.fuller_lists import checks
+
+    pool = [{"chunk_id": i} for i in "abcd"]
+    monkeypatch.setattr(reach, "today", lambda key, home=None: {"pool": pool, "shown": [pool[1]]})
+    monkeypatch.setattr(checks, "left_out", lambda key, home=None: ("d", "a", "c"))
+    assert [c["chunk_id"] for c in checks.padded("q")["shown"]] == ["b", "d", "a"]
