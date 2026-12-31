@@ -12,6 +12,8 @@ from app.reader_access import document_access
 from app.models.bookmarks import (
     BookmarkChunk,
     BookmarkCreate,
+    BookmarkId,
+    BookmarkIdsResponse,
     BookmarkListResponse,
     BookmarkNoteUpdate,
     BookmarkResponse,
@@ -180,6 +182,21 @@ async def list_bookmarks(
             redirect=resolution.redirect,
         ))
     return BookmarkListResponse(bookmarks=bookmarks)
+
+
+@router.get("/bookmarks/ids", response_model=BookmarkIdsResponse)
+async def list_bookmark_ids(user: AuthUser = Depends(get_current_user)) -> BookmarkIdsResponse:
+    """Which passages the user has saved, without the passages: what a result card needs to
+    show itself as saved."""
+    pool = require_pool(get_pool())
+    try:
+        rows = await pool.fetch("SELECT id, chunk_id FROM bookmarks WHERE user_id = $1",
+                                user.user_id)
+    except Exception as exc:
+        logger.error("list_bookmark_ids query failed (%s)", exc.__class__.__name__)
+        raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
+    return BookmarkIdsResponse(bookmarks=[
+        BookmarkId(id=str(row["id"]), chunk_id=str(row["chunk_id"])) for row in rows])
 
 
 def _list_sql(schema: corpus_schema.CorpusSchema) -> str:

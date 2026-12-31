@@ -28,13 +28,17 @@ interface NavLinkProps {
   onClick: (event: React.MouseEvent<HTMLAnchorElement>) => void;
   /** false for a link that never navigates (a guest-locked feature). */
   prefetch?: boolean;
+  /** Told when the pointer or the keyboard reaches the link. */
+  onIntent?: () => void;
 }
 
-function NavLink({ href, label, icon, active, onClick, prefetch }: NavLinkProps) {
+function NavLink({ href, label, icon, active, onClick, prefetch, onIntent }: NavLinkProps) {
   return (
     <Link
       href={href}
       onClick={onClick}
+      onPointerEnter={onIntent}
+      onFocus={onIntent}
       prefetch={prefetch}
       className={`flex min-h-10 items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${
         active
@@ -52,7 +56,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }: SidebarProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const { newSearch } = useAppContext();
+  const { newSearch, warmSources } = useAppContext();
   const guestGate = useGuestGate();
   const [mobileViewport, setMobileViewport] = useState(false);
   const newSearchNavigation = usePendingNavigation();
@@ -75,6 +79,11 @@ export function Sidebar({ isMobileOpen, onCloseMobile }: SidebarProps) {
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, []);
+
+  // On a phone nothing hovers: opening the menu is the sign that the Library may be next.
+  useEffect(() => {
+    if (isMobileOpen) warmSources?.();
+  }, [isMobileOpen, warmSources]);
 
   function handleNewSearch() {
     if (guestGate && guestAtLimit) {
@@ -170,6 +179,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }: SidebarProps) {
                     || (item.label === "Library" && (pathname.startsWith("/reader/") || pathname.startsWith("/library/")))
                   }
                   onClick={handleNavClick}
+                  onIntent={item.label === "Library" ? warmSources : undefined}
                   prefetch={guestGate && item.href !== GUEST_LIBRARY_PATH ? false : undefined}
                 />
                 {/* A guest's earlier trial searches sit under Search History: reopening

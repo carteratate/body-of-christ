@@ -1,10 +1,9 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
-import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { claimGuestSession, getBookmarks, getPreferences, getSearchHistoryPage, getSources, GuestClaimHttpError, type Preferences, type SearchPreferenceDraft, type SearchSummaryV2, type SourceDocument } from "@/lib/api";
+import { claimGuestSession, getBookmarkIds, getPreferences, getSearchHistoryPage, getSources, GuestClaimHttpError, type Preferences, type SearchPreferenceDraft, type SearchSummaryV2, type SourceDocument } from "@/lib/api";
 import { clearGuestSession, getGuestPreferenceDraft, getGuestSavedChunkIds, peekGuestSessionToken } from "@/lib/trial";
 import { clearFeedbackContext } from "@/lib/feedbackContext";
 import { trackGuestClaim } from "@/lib/analytics";
@@ -14,7 +13,10 @@ import { useSearchDefaults, type SearchDefaultPhase } from "@/lib/useSearchDefau
 import { parseResultCardStyle, setResultCardStyle } from "@/lib/result-card-style";
 import { writeThemeCookie } from "@/lib/theme-cookie";
 import { questionSlugOf } from "@/lib/questions";
+import { prefetchSavedSearchResults } from "@/lib/saved-search-cache";
+import { isUuid } from "@/lib/uuid";
 import { ShellFrame } from "./ShellFrame";
+import { Sidebar } from "./Sidebar";
 import { refuseSession } from "./useHasSession";
 import { useMobileNavigationDrawer } from "./useMobileNavigationDrawer";
 import { DestinationPageSkeleton } from "@/components/common/PageSkeletons";
@@ -26,11 +28,6 @@ import {
   resetSearchExperienceSlot,
   type SearchExperienceSlot,
 } from "@/lib/search-experience/useSearchPageExperience";
-
-const Sidebar = dynamic(
-  () => import("./Sidebar").then((m) => ({ default: m.Sidebar })),
-  { ssr: false }
-);
 
 export interface AppContextValue {
   token: string | null;
@@ -67,12 +64,14 @@ export interface AppContextValue {
   searchExperienceSlot?: SearchExperienceSlot | null;
   searchKey: number;
   newSearch: () => void;
-  // Source corpus — fetched once on login, cached for the session
+  // The Library's list: fetched when the Library is opened or about to be, then kept
   sources: SourceDocument[];
   sourcesLoading: boolean;
   sourcesReady: boolean;
   sourcesError: boolean;
   reloadSources: () => void;
+  /** Load the Library's list before it is opened, on a sign that it will be. */
+  warmSources?: () => void;
   bookmarkIds: Record<string, string>;
   setBookmarkForChunk: (chunkId: string, bookmarkId: string | null) => void;
   mobileNavigationOpen: boolean;
@@ -155,7 +154,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [searchExperienceSlot] = useState(createSearchExperienceSlot);
   useEffect(() => { setSearchExperienceSlotToken(searchExperienceSlot, token); }, [searchExperienceSlot, token]);
   useEffect(() => () => disposeSearchExperienceSlot(searchExperienceSlot), [searchExperienceSlot]);
+  // Who is signed in is settled, and any trial activity has moved or its retry is showing.
   const [ready, setReady] = useState(false);
+  // Their preferences and first page of history have loaded too, or failed to.
+  const [accountLoaded, setAccountLoaded] = useState(false);
   const [authResolutionError, setAuthResolutionError] = useState(false);
   const [sources, setSources] = useState<SourceDocument[]>([]);
   const [sourcesLoading, setSourcesLoading] = useState(false);
@@ -226,8 +228,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         }
       });
   }, [token]);
-  const pathnameAtMountRef = useRef(pathname);
-  const reloadSourcesRef = useRef(reloadSources);
+  const sourcesAsked = useRef(false);
+  const warmSources = useCallback(() => {
+    if (sourcesAsked.current || !token) return;
+    sourcesAsked.current = true;
+    reloadSources(token);
+  }, [reloadSources, token]);
 
   const loadSearchHistory = useCallback(async (requestToken: string) => {
     const generation = ++searchHistoryRequestGeneration.current;
@@ -431,17 +437,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         const generation = userResourceGeneration.current;
         const transfer = transferGuestActivity(t);
         let effectiveToken = t;
+        const restorePrefetch = new AbortController();
         const critical = transfer.then(async () => {
           const { data: current, error: sessionError } = await getSessionWithTimeout(supabase);
+          // Another account signed in meanwhile: this page is being left, so it shows nothing.
+          if (generation !== userResourceGeneration.current) return;
           if (sessionError) throw sessionError;
           const currentToken = current.session?.access_token ?? null;
           if (!currentToken) throw new Error("Authenticated session is no longer available");
           effectiveToken = currentToken;
           setToken(currentToken);
-          if (pathnameAtMountRef.current === "/sources") reloadSourcesRef.current(currentToken);
+          // The account is settled: a page that needs nothing more shows now, beside these.
+          setReady(true);
+          // A saved search opened by its address: its results load beside the account too,
+          // and the search page's own restore picks them up.
+          const { pathname: path, search } = window.location;
+          const restore = path === "/search" ? new URLSearchParams(search).get("restore") : null;
+          if (restore && isUuid(restore)) prefetchSavedSearchResults(currentToken, restore, restorePrefetch.signal);
           await Promise.allSettled([
             getPreferences(currentToken)
-              .then((value) => { if (generation === userResourceGeneration.current) setPreferences(value); })
+              // Any already here are newer: the transfer's own, perhaps changed since in Settings.
+              .then((value) => { if (generation === userResourceGeneration.current) setPreferences((now) => now ?? value); })
               .catch(() => { if (generation === userResourceGeneration.current) setPreferencesError(true); }),
             loadSearchHistory(currentToken),
           ]);
@@ -449,23 +465,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           if (generation === userResourceGeneration.current) setAuthResolutionError(true);
         });
         critical.finally(() => {
+          // By then the search page has joined the request, or needs none. Held longer, a
+          // stalled one would never be cancelled, and each "Try again" would only join it.
+          window.setTimeout(() => restorePrefetch.abort(), 5000);
           if (generation !== userResourceGeneration.current) return;
           const warmCaches = () => {
             if (generation !== userResourceGeneration.current) return;
-            if (pathnameAtMountRef.current !== "/sources") reloadSourcesRef.current(effectiveToken);
-            getBookmarks(effectiveToken)
-              .then((items) => {
-                if (generation === userResourceGeneration.current) {
-                  setBookmarkIds(Object.fromEntries(items.map((b) => [b.chunk_id, b.id])));
-                }
-              })
+            getBookmarkIds(effectiveToken)
+              .then((ids) => { if (generation === userResourceGeneration.current) setBookmarkIds(ids); })
               .catch(() => {});
           };
           whenIdle(warmCaches, 1500, 0);
-          // Keep transfer-dependent pages behind the destination loading state
-          // until guest history and saved passages have either been claimed or
-          // the user has been given the visible retry state.
+          // Also after a failure, which shows in place of the page.
           setReady(true);
+          setAccountLoaded(true);
         });
       } else {
         leaveSignedOut();
@@ -473,6 +486,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     }).catch(() => {
       setAuthResolutionError(true);
       setReady(true);
+      setAccountLoaded(true);
     });
 
     const {
@@ -529,6 +543,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     };
   }, [loadSearchHistory, searchExperienceSlot, stopSearchDefaults, transferGuestActivity]);
 
+  const onLibrary = pathname === "/sources";
+  useEffect(() => {
+    if (ready && onLibrary) queueMicrotask(warmSources);
+  }, [onLibrary, ready, warmSources]);
+
+  // Search starts from the account's defaults and names a restored search from its history;
+  // History starts from the first page loaded here. Every other page asks for its own.
+  const needsAccount = pathname === "/search" || pathname === "/history";
+  const showPage = ready && (accountLoaded || !needsAccount);
+
   // The account's theme, whichever device chose it, and the cookie copy the server render
   // reads (app/layout.tsx), so this browser's next page load starts in it.
   useEffect(() => {
@@ -553,7 +577,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       pendingSearch, setPendingSearch, clearPendingSearch,
       activeSearchId, setActiveSearchId, searchExperienceSlot,
       searchKey, newSearch,
-      sources, sourcesLoading, sourcesReady, sourcesError, reloadSources,
+      sources, sourcesLoading, sourcesReady, sourcesError, reloadSources, warmSources,
       bookmarkIds, setBookmarkForChunk,
       mobileNavigationOpen: menu.open,
       openMobileNavigation: menu.openMenu,
@@ -608,7 +632,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           )}
         </div>
       )}>
-        {!ready ? (
+        {!showPage ? (
           <DestinationPageSkeleton />
         ) : authResolutionError ? (
           <PageErrorState reset={() => window.location.reload()} />

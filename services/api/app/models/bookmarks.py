@@ -42,3 +42,12 @@ class BookmarkResponse(BaseModel):
 
 class BookmarkListResponse(BaseModel):
     bookmarks: list[BookmarkResponse]
+
+
+class BookmarkId(BaseModel):
+    id: str
+    chunk_id: str
+
+
+class BookmarkIdsResponse(BaseModel):
+    bookmarks: list[BookmarkId]
