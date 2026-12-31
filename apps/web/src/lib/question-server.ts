@@ -27,6 +27,8 @@ export async function fetchQuestion(slug: string): Promise<QuestionContent | nul
 }
 
 const LIST_MS = 60_000;
+// A failure is remembered too, briefly, so an API that is down is not waited for each time.
+const FAILED_MS = 5_000;
 let list: { at: number; slugs: Promise<string[] | null> } | null = null;
 
 /** The address of every question page, remembered for a minute; null when the API cannot
@@ -39,7 +41,7 @@ export async function questionSlugs(): Promise<string[] | null> {
         .then((body) => (Array.isArray(body?.questions) ? body.questions.map((q) => q.slug) : null)),
     };
     list = entry;
-    void entry.slugs.then((slugs) => { if (slugs === null && list === entry) list = null; });
+    void entry.slugs.then((slugs) => { if (slugs === null) entry.at = Date.now() - LIST_MS + FAILED_MS; });
   }
   return list.slugs;
 }

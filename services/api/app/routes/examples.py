@@ -198,7 +198,7 @@ async def list_questions() -> QuestionsResponse:
 @router.post("/questions/{name}/visit", response_model=VisitResponse)
 async def record_visit(name: str, user: AuthUser = Depends(get_current_user)) -> VisitResponse:
     """Put the page in the reader's search history, once: a later visit moves its entry to
-    the top. It is stored as a finished search, passages and reasons included, so a page
+    the top, with the page as it is now. It is stored as a finished search, passages and reasons included, so a page
     loaded before question pages existed can open it too. It touches no search allowance."""
     page = await _shown(name)
     user_id = uuid.UUID(str(user.user_id))
@@ -212,20 +212,21 @@ async def record_visit(name: str, user: AuthUser = Depends(get_current_user)) ->
             await conn.execute("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))",
                                f"question-visit:{user_id}:{page.id}")
             search_id = await conn.fetchval(
-                f"""UPDATE searches SET created_at = now()
+                f"""UPDATE searches SET created_at = now(), query = $3, filters = $4::jsonb, result_count = $5
                     WHERE user_id = $1 AND filters->>'{curated_examples.HISTORY_KEY}' = $2
-                    RETURNING id""", user_id, page.id)
+                    RETURNING id""", user_id, page.id, page.question, filters, len(page.results))
             if search_id is None:
                 search_id = uuid.uuid4()
                 await conn.execute(
                     """INSERT INTO searches (id, user_id, query, filters, result_count)
                        VALUES ($1,$2,$3,$4::jsonb,$5)""",
                     search_id, user_id, page.question, filters, len(page.results))
-                await conn.executemany(
-                    """INSERT INTO retrievals (search_id, chunk_id, rank, explanation)
-                       VALUES ($1,$2,$3,$4)""",
-                    [(search_id, uuid.UUID(r.chunk_id), rank, r.explanation)
-                     for rank, r in enumerate(page.results, start=1)])
+            await conn.execute("DELETE FROM retrievals WHERE search_id = $1", search_id)
+            await conn.executemany(
+                """INSERT INTO retrievals (search_id, chunk_id, rank, explanation)
+                   VALUES ($1,$2,$3,$4)""",
+                [(search_id, uuid.UUID(r.chunk_id), rank, r.explanation)
+                 for rank, r in enumerate(page.results, start=1)])
     except Exception as exc:
         logger.error("question visit failed (%s)", exc.__class__.__name__)
         raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc

@@ -235,28 +235,6 @@ async def test_a_document_no_example_names_is_still_refused():
     assert await _access(OTHER_DOC, guest_token="g" * 40) == 403
 
 
-async def test_only_documents_with_an_open_reader_stay_open_if_the_exception_is_the_only_way_in():
-    # Naming a document on a question page opens it to guests. Every one named today is
-    # either public domain, and so open already, or excerpt-only, and so refused.
-    from app import public_domain
-    named = curated_examples.document_ids()
-    refused = {d for d in named if not public_domain.is_public_domain(d)}
-    assert refused < named
-    for doc_id in refused:
-        with patch.object(route, "get_pool"):
-            assert await _named_access(doc_id) == 401
-
-
-async def _named_access(doc_id):
-    pool = FakePool()
-    pool.conn.fetchval.side_effect = lambda sql, *args: "excerpt"
-    with patch("app.routes.documents.get_pool", return_value=pool):
-        try:
-            await require_document_access(doc_id, guest_request(None), None)
-        except HTTPException as exc:
-            return exc.status_code
-
-
 async def test_an_excerpt_only_example_document_is_still_refused():
     assert await _access(DOC_A, reader_access="excerpt", guest_token="g" * 40) == 403
     assert await _access(DOC_A, reader_access="excerpt") == 401

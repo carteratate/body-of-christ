@@ -37,7 +37,8 @@ export default async function RootLayout({
 }>) {
   const cookieStore = await cookies();
   const theme = cookieStore.get(THEME_COOKIE)?.value;
-  const hasSession = cookieStore.getAll().some((cookie) => isSessionCookie(cookie.name));
+  // A session the middleware has just ended is still listed, emptied.
+  const hasSession = cookieStore.getAll().some((cookie) => cookie.value !== "" && isSessionCookie(cookie.name));
 
   return (
     <html

@@ -91,3 +91,14 @@ async def test_a_withdrawn_question_falls_back_to_the_saved_search(db):
     await examples.record_visit("why-pray", user=_user())
     with patch.object(curated_examples, "get", return_value=None):
         assert (await _history())[0].question_slug is None
+
+
+async def test_a_later_visit_stores_the_page_as_it_is_now(db):
+    entry = (await examples.record_visit("why-pray", user=_user())).search_id
+    now = _page().model_copy(update={"question": "Why pray?", "results": _page().results[1:]})
+    with patch.object(examples, "_shown", AsyncMock(return_value=now)):
+        await examples.record_visit("why-pray", user=_user())
+    top = (await _history())[0]
+    assert (top.id, top.query, top.result_count) == (entry, "Why pray?", 1)
+    saved = await get_search_results(entry, user=_user())
+    assert [r.explanation for r in saved.results] == ["Reason for church-fathers."]
