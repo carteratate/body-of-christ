@@ -355,6 +355,14 @@ describe("a chapter page", () => {
     expect(openingWords("summa", article.slice(0, 2))).toBeNull();
   });
 
+  it("keeps the Douay-Rheims's pages out of Google", async () => {
+    const { document: book } = api.books[OPEN];
+    Object.assign(book, { collection: "bible", translation: "DRA", facts: { ...book.facts, translation: "DRA" } });
+    for (const path of [BOOK, CHAPTER]) expect((await get(path)).props!.meta).toMatchObject({ noindex: true });
+    Object.assign(book, { translation: "WEB-C", facts: { ...book.facts, translation: "WEB-C" } });
+    for (const path of [BOOK, CHAPTER]) expect((await get(path)).props!.meta).toMatchObject({ noindex: false });
+  });
+
   it("stays out of Google when very short, and works all the same", async () => {
     const short = await get(`${BOOK}/chapter-2~i.ii`);
     expect(short).toMatchObject({ status: 200, props: { meta: { noindex: true } } });

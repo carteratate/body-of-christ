@@ -3,6 +3,7 @@ import { formatAttribution, formatDate, formatTranslation } from "@/lib/attribut
 import { parseHeadings, passageBlocks } from "@/lib/passage-headings";
 import { voiceCaption } from "@/lib/passageRole";
 import { stripVerseMarkers } from "@/lib/verse-markers";
+import { namedBible } from "@/lib/bible-translations";
 import { bookPath, chapterPath, SITE_URL } from "./address";
 import { chapterNames, cut } from "./chapter-names";
 import type { PublicPassage } from "./source";
@@ -17,6 +18,12 @@ export const SHORT_CHAPTER = 200;
 
 export function isShort(characters: number): boolean {
   return characters < SHORT_CHAPTER;
+}
+
+/** The Douay-Rheims stays out of Google (Carter, 31 Dec 2026): a second copy of the same
+ *  books, on many well-known sites already. */
+export function isSecondBible(document: DocumentInfo): boolean {
+  return namedBible(document.collection, document.facts?.translation ?? document.translation) !== null;
 }
 
 /** Counted as the API counts them, by character rather than UTF-16 unit. */

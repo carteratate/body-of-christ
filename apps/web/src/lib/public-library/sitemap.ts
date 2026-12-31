@@ -16,8 +16,7 @@ function urlset(paths: string[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset ${NAMESPACE}>\n${urls.join("\n")}\n</urlset>\n`;
 }
 
-/** The open books Google is told of: not the Douay-Rheims, a second copy of the same 73
- *  books on well-known sites already (Carter, 31 Dec 2026). */
+/** The open books Google is told of: not the Douay-Rheims (`isSecondBible`). */
 const listedBooks = async () => (await openBooks()).filter((book) => book.translation !== DOUAY_RHEIMS);
 
 const listsChapters = (book: OpenBook) => CHAPTERS_IN_SITEMAP === "all" || CHAPTERS_IN_SITEMAP.has(book.id);

@@ -22,3 +22,9 @@ export function canonicalTranslation(value: unknown): string | null {
 export function translationName(code: string | null | undefined): string | null {
   return BIBLE_TRANSLATIONS.find(({ value }) => value === code)?.label ?? null;
 }
+
+/** The Bible a passage must be told by, "Douay-Rheims": null for the default one, whose
+ *  passages have never named it, and for any other collection. */
+export function namedBible(collection: string, translation: string | null | undefined): string | null {
+  return collection === "bible" && translation === DOUAY_RHEIMS ? translationName(translation) : null;
+}
