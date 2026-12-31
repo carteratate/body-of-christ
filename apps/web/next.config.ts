@@ -38,6 +38,12 @@ const ASK_EACH_TIME = ["/", "/login", "/signup", "/update-password", "/questions
 const nextConfig: NextConfig = {
   // Without this, `next dev` writes its own apps/web/AGENTS.md whenever an agent runs it.
   agentRules: false,
+  // Everyone gets the page's title and description with its first bytes, not only the crawlers
+  // this setting is for. Sent afterwards, they are pieces of their own, and React waits at least
+  // 300 ms between showing one piece and the next: a question page showed its header and then,
+  // on most first visits, nothing more for that long. Remove it if `cacheComponents` is ever
+  // turned on: there it would also skip every ready-made shell.
+  htmlLimitedBots: /./,
   ...(process.env.NODE_ENV === "development"
     ? // `lenovo` is the home server's Tailscale name. A page opened from a host missing here
       // loads but never becomes interactive: `next dev` refuses it its scripts.
