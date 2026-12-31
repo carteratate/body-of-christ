@@ -100,7 +100,13 @@ def test_a_book_builds_from_its_checked_text(book):
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert all(p.metadata["pages"]), p.anchor
         assert not any(mark in p.content for mark in "^|*†‡«»"), p.anchor
-        assert p.content.count("“") == p.content.count("”"), p.anchor
+    # A quotation that runs over several paragraphs opens each of them and closes once
+    # (Newman's own letters in the Letter to the Duke of Norfolk): the last mark counts.
+    paras = [(p.anchor, q) for p in doc.passages for q in p.content.split("\n\n")]
+    for (anchor, q), (_, after) in zip(paras, [*paras[1:], ("", "")]):
+        runs_on = q.startswith("“") and after.startswith("“")
+        assert q.count("“") - q.count("”") in ((0, 1) if runs_on else (0,)), (anchor, q[:60])
+    for p in doc.passages:
         # A mark turned the wrong way stands against a space or a word on its wrong side.
         assert not re.search(r"“[\s’]|[\w,;:.]“|[(]”|\s”(?!$)", p.content), p.anchor
 
@@ -149,3 +155,31 @@ def test_marmion_christ_in_his_mysteries():
     assert "your eternal bond of love" in text and "the reality of His human nature" in text
     # Every figure left is one the text means.
     assert re.findall(r"\d+", text) == ["25", "1919", "1913", "91", "90", "90"]
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.NEWMAN_NORFOLK.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_newman_letter_to_the_duke_of_norfolk():
+    doc = M.build_document(M.NEWMAN_NORFOLK)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert labels == [
+        "To His Grace the Duke of Norfolk", "§ 1. Introductory Remarks", "§ 2. The Ancient Church",
+        "§ 3. The Papal Church", "§ 4. Divided Allegiance", "§ 5. Conscience",
+        "§ 6. The Encyclical of 1864", "§ 7. The Syllabus", "§ 8. The Vatican Council",
+        "§ 9. The Vatican Definition", "§ 10. Conclusion", "Postscript"]
+    # Every page from the Letter's first to its last, in order.
+    assert list(dict.fromkeys(n for p in doc.passages for n in p.metadata["pages"])) == [
+        str(n) for n in range(175, 379)]
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The Letter to Pusey, which opens the volume, is not part of it.
+    assert "Eirenicon" not in text
+    assert text.count("I shall drink, — to the Pope, if you please, — still, to Conscience first") == 1
+    # Newman's page-foot notes leave the text (rule G); the Postscript answers them in his text.
+    assert "Aliqui opinantur" not in text and "Hominibus illuc immigrantibus" not in text
+    # The Postscript numbers its replies by the Letter's sections; the print gives § 2 no line.
+    heads = [p.content[h["at"]:h["end"]] for p in doc.passages if p.chapter_label == "Postscript"
+             for h in p.metadata.get("headings", [])]
+    assert heads == ["Postscript", *(f"§ {n}." for n in (1, 3, 4, 5, 6, 7, 8, 9))]
+    # The two lines from the Antigone, and the accents the OCR loses.
+    assert "Οὔποτε τὰν Διὸς ἁρμονίαν\nθνατῶν παρεξίασι βουλαί" in text
+    assert "ex cathedra " not in text and "ex cathedrâ" in text

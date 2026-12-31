@@ -78,7 +78,17 @@ MARMION_MYSTERIES = Book(
     "Edinburgh: Sands; St. Louis: B. Herder, 1924), Internet Archive scan, OCR checked against "
     "the page images (1.2f)")
 
-BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES)
+# Newman's own later text, with the Postscript; the volume's first work, the Letter to Pusey,
+# is not read. The second scan (certaindifficult02newmuoft, 1914) is from the same plates.
+NEWMAN_NORFOLK = Book(
+    "newman-letter-duke-of-norfolk", "a5996187c202newmuoft", "letter-to-the-duke-of-norfolk",
+    "A Letter Addressed to His Grace the Duke of Norfolk", "John Henry Newman", 1875, "letter",
+    "A Letter Addressed to His Grace the Duke of Norfolk on Occasion of Mr. Gladstone's Recent "
+    "Expostulation, with the Postscript, in Certain Difficulties Felt by Anglicans in Catholic "
+    "Teaching, by John Henry Cardinal Newman, vol. II, new edition (London and New York: "
+    "Longmans, Green, 1892), Internet Archive scan, OCR checked against the page images (1.2f)")
+
+BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, NEWMAN_NORFOLK)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
