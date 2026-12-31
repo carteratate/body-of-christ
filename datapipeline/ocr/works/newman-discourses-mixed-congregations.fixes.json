@@ -1,0 +1,1515 @@
+[
+ {
+  "passage": "0001",
+  "find": "acceptance\n\n",
+  "replace": "acceptance ",
+  "why": "pp. v–1: OCR ' / ' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0001",
+  "find": "a\n\nFather",
+  "replace": "a Father",
+  "why": "pp. v–1: OCR ' / ' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0001",
+  "find": "have\n\na",
+  "replace": "have a",
+  "why": "pp. v–1: OCR ' / ' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0001",
+  "find": "a\n\ntoken",
+  "replace": "a token",
+  "why": "pp. v–1: OCR ' / ' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0001",
+  "find": "your\n\nLordship,",
+  "replace": "your Lordship,",
+  "why": "pp. v–1: OCR ' / ' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0001",
+  "find": "your\n\n",
+  "replace": "your ",
+  "why": "pp. v–1: OCR ' / ' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0001",
+  "find": "DISCOURSE I. i\n",
+  "replace": "DISCOURSE I.\n",
+  "why": "pp. v–1: OCR 'i' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0008",
+  "find": "\"Comes",
+  "replace": "comes",
+  "why": "pp. 7–8: OCR '\" Comes' for 'comes': read on the page image or against both printings."
+ },
+ {
+  "passage": "0010",
+  "find": "virtue: Tt",
+  "replace": "virtue: It",
+  "why": "pp. 10–11: OCR 'Tt' for 'It': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0012",
+  "find": "which germinate",
+  "replace": "which germinate",
+  "why": "pp. 12–13: OCR ' / ' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0013",
+  "find": "sceculum",
+  "replace": "saeculum",
+  "why": "pp. 13–15: OCR 'sceculum' for 'saeculum': read on the page image or against both printings."
+ },
+ {
+  "passage": "0016",
+  "find": "things,",
+  "replace": "things",
+  "why": "pp. 16–18: OCR ',' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0016",
+  "find": "be, sx>",
+  "replace": "beso,",
+  "why": "pp. 16–18: OCR ', sx >' for 'so ,': read on the page image or against both printings."
+ },
+ {
+  "passage": "0019",
+  "find": "sin. and",
+  "replace": "sin, and",
+  "why": "pp. 22–23: OCR '.' for ',': read on the page image or against both printings."
+ },
+ {
+  "passage": "0022",
+  "find": "Before",
+  "replace": "before",
+  "why": "pp. 25–26: OCR 'Before' for 'before': read on the page image or against both printings."
+ },
+ {
+  "passage": "0022",
+  "find": "I shajl",
+  "replace": "I shall",
+  "why": "pp. 25–26: OCR 'shajl' for 'shall': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0024",
+  "find": "delicta mea",
+  "replace": "delicta mea,",
+  "why": "pp. 26–27: OCR 'mea' for 'mea ,': read on the page image or against both printings."
+ },
+ {
+  "passage": "0030",
+  "find": "Ifthou",
+  "replace": "If thou",
+  "why": "pp. 34–35: OCR 'Ifthou' for 'If thou': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0030",
+  "find": "day. the",
+  "replace": "day, the",
+  "why": "pp. 34–35: OCR '.' for ',': read on the page image or against both printings."
+ },
+ {
+  "passage": "0033",
+  "find": "pain,!",
+  "replace": "pain!",
+  "why": "pp. 38–39: OCR ',' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0037",
+  "find": "Covenant ",
+  "replace": "Covenant,",
+  "why": "p. 44: OCR '' for ',': read on the page image or against both printings."
+ },
+ {
+  "passage": "0038",
+  "find": "vessels",
+  "replace": "vessels.",
+  "why": "pp. 44–46: OCR '' for '.': read on the page image or against both printings."
+ },
+ {
+  "passage": "0039",
+  "find": "ceterne",
+  "replace": "aeterne",
+  "why": "pp. 46–47: OCR 'ceterne' for 'aeterne': read on the page image or against both printings."
+ },
+ {
+  "passage": "0041",
+  "find": "exists\n\n",
+  "replace": "exists ",
+  "why": "pp. 48–49: OCR ' / ' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0042",
+  "find": "God. Tot a",
+  "replace": "God. Tota",
+  "why": "pp. 49–50: OCR 'Tot a' for 'Tota': read on the page image or against both printings."
+ },
+ {
+  "passage": "0043",
+  "find": "first '",
+  "replace": "first ",
+  "why": "p. 50: OCR \"'\" for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0047",
+  "find": "once? [",
+  "replace": "once? I",
+  "why": "p. 54: OCR '[' for 'I': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0052",
+  "find": "nothing elsef",
+  "replace": "nothing else.",
+  "why": "pp. 58–60: OCR 'elsef' for 'else .': read on the page image or against both printings."
+ },
+ {
+  "passage": "0053",
+  "find": "reprobate,",
+  "replace": "reprobate.",
+  "why": "pp. 60–61: OCR ',' for '.': read on the page image or against both printings."
+ },
+ {
+  "passage": "0054",
+  "find": "grace\n\n",
+  "replace": "grace^ ^",
+  "why": "pp. 62–63: OCR ' / ' for '^ ^': read on the page image or against both printings."
+ },
+ {
+  "passage": "0054",
+  "find": "sinful, '",
+  "replace": "sinful, ",
+  "why": "pp. 62–63: OCR \"'\" for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0061",
+  "find": "'? * He,",
+  "replace": "'? ' He,",
+  "why": "pp. 70–71: OCR '*' for \"'\": the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0064",
+  "find": "whom' Jesus",
+  "replace": "whom Jesus",
+  "why": "pp. 73–74: OCR \"'\" for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0068",
+  "find": "and serene,",
+  "replace": "and serene,",
+  "why": "pp. 79–81: OCR ' / ' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0076",
+  "find": "of. His",
+  "replace": "of His",
+  "why": "pp. 90–92: OCR '.' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0076",
+  "find": "treasured,",
+  "replace": "treasured",
+  "why": "pp. 90–92: OCR ',' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0084",
+  "find": "pene trates",
+  "replace": "penetrates",
+  "why": "pp. 105–106: OCR 'pene trates' for 'penetrates': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0085",
+  "find": "market, arid",
+  "replace": "market, and",
+  "why": "pp. 106–107: OCR 'arid' for 'and': read on the page image or against both printings."
+ },
+ {
+  "passage": "0087",
+  "find": "says, 11",
+  "replace": "says, \"",
+  "why": "pp. 108–110: OCR '11' for '\"': read on the page image or against both printings."
+ },
+ {
+  "passage": "0090",
+  "find": "character\"",
+  "replace": "character",
+  "why": "p. 112: OCR '\"' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0091",
+  "find": "— lie was",
+  "replace": "— he was",
+  "why": "pp. 112–114: OCR 'lie' for 'he': read on the page image or against both printings."
+ },
+ {
+  "passage": "0092",
+  "find": "Liberal",
+  "replace": "liberal",
+  "why": "pp. 114–116: OCR 'Liberal' for 'liberal': read on the page image or against both printings."
+ },
+ {
+  "passage": "0092",
+  "find": "xvhich",
+  "replace": "which",
+  "why": "pp. 114–116: OCR 'xvhich' for 'which': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0092",
+  "find": "contempt*",
+  "replace": "contempt'",
+  "why": "pp. 114–116: OCR '*' for \"'\": the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0093",
+  "find": "upper 01",
+  "replace": "upper of",
+  "why": "pp. 116–117: OCR '01' for 'of': read on the page image or against both printings."
+ },
+ {
+  "passage": "0095",
+  "find": "shac(ow",
+  "replace": "shadow",
+  "why": "pp. 119–121: OCR 'shac ( ow' for 'shadow': read on the page image or against both printings."
+ },
+ {
+  "passage": "0097",
+  "find": "shielded-",
+  "replace": "shielded.",
+  "why": "pp. 122–124: OCR '-' for '.': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0098",
+  "find": "His wjlj",
+  "replace": "His will",
+  "why": "pp. 124–125: OCR 'wjlj' for 'will': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0103",
+  "find": "maliti(Zy",
+  "replace": "malitiae,",
+  "why": "pp. 129–131: OCR 'maliti ( Zy' for 'malitiae ,': read on the page image or against both printings."
+ },
+ {
+  "passage": "0105",
+  "find": "creature",
+  "replace": "creature",
+  "why": "p. 133: OCR ' / ' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0106",
+  "find": "Who wa?",
+  "replace": "Who was",
+  "why": "pp. 133–135: OCR 'wa ?' for 'was': read on the page image or against both printings."
+ },
+ {
+  "passage": "0106",
+  "find": "blood,",
+  "replace": "blood.",
+  "why": "pp. 133–135: OCR ',' for '.': read on the page image or against both printings."
+ },
+ {
+  "passage": "0109",
+  "find": "wives, whc",
+  "replace": "wives, who",
+  "why": "pp. 137–138: OCR 'whc' for 'who': read on the page image or against both printings."
+ },
+ {
+  "passage": "0109",
+  "find": "unto- Himself,",
+  "replace": "unto Himself,",
+  "why": "pp. 137–138: OCR '-' for '': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0112",
+  "find": "careless,",
+  "replace": "careless",
+  "why": "pp. 140–143: OCR ',' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0116",
+  "find": "145 10",
+  "replace": "145 lO",
+  "why": "pp. 145–146: OCR '10' for 'lO': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0116",
+  "find": "again, <;",
+  "replace": "again, \"",
+  "why": "pp. 145–146: OCR '< ;' for '\"': read on the page image or against both printings."
+ },
+ {
+  "passage": "0120",
+  "find": "that ma.n",
+  "replace": "that man",
+  "why": "pp. 151–152: OCR 'ma . n' for 'man': read on the page image or against both printings."
+ },
+ {
+  "passage": "0125",
+  "find": "it is that",
+  "replace": "it is that",
+  "why": "pp. 157–158: OCR ' / ' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0125",
+  "find": "righting",
+  "replace": "fighting",
+  "why": "pp. 157–158: OCR 'righting' for 'fighting': read on the page image or against both printings."
+ },
+ {
+  "passage": "0125",
+  "find": "needfully",
+  "replace": "heedfully",
+  "why": "pp. 157–158: OCR 'needfully' for 'heedfully': read on the page image or against both printings."
+ },
+ {
+  "passage": "0128",
+  "find": "then, -",
+  "replace": "then, ",
+  "why": "pp. 160–161: OCR '-' for '': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0128",
+  "find": "lost I",
+  "replace": "lost!",
+  "why": "pp. 160–161: OCR 'I' for '!': read on the page image or against both printings."
+ },
+ {
+  "passage": "0133",
+  "find": "sorceress ",
+  "replace": "sorceress,",
+  "why": "pp. 166–168: OCR '' for ',': read on the page image or against both printings."
+ },
+ {
+  "passage": "0139",
+  "find": "distances>",
+  "replace": "distances",
+  "why": "p. 172: OCR '>' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0139",
+  "find": "men • and",
+  "replace": "men; and",
+  "why": "p. 172: OCR '•' for ';': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0142",
+  "find": "strength oi",
+  "replace": "strength of",
+  "why": "pp. 176–178: OCR 'oi' for 'of': read on the page image or against both printings."
+ },
+ {
+  "passage": "0143",
+  "find": "that bej",
+  "replace": "that be",
+  "why": "pp. 178–180: OCR 'bej' for 'be': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0152",
+  "find": "yl 7 HEN",
+  "replace": "WHEN",
+  "why": "pp. 192–193: OCR 'yl 7 HEN' for 'WHEN': read on the page image or against both printings."
+ },
+ {
+  "passage": "0152",
+  "find": "the * * ",
+  "replace": "the ",
+  "why": "pp. 192–193: OCR '* *' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0155",
+  "find": "forprivate",
+  "replace": "for private",
+  "why": "pp. 196–197: OCR 'forprivate' for 'for private': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0159",
+  "find": "reason able",
+  "replace": "reasonable",
+  "why": "pp. 202–203: OCR 'reason able' for 'reasonable': read on the page image or against both printings."
+ },
+ {
+  "passage": "0160",
+  "find": "without",
+  "replace": "without",
+  "why": "p. 203: OCR ' / ' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0162",
+  "find": "Protestants '",
+  "replace": "Protestants ",
+  "why": "pp. 205–206: OCR \"'\" for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0163",
+  "find": "confess thai",
+  "replace": "confess that",
+  "why": "pp. 206–208: OCR 'thai' for 'that': read on the page image or against both printings."
+ },
+ {
+  "passage": "0167",
+  "find": "faint,\"",
+  "replace": "faint.\"",
+  "why": "pp. 212–213: OCR ', \"' for '. \"': read on the page image or against both printings."
+ },
+ {
+  "passage": "0172",
+  "find": "which '",
+  "replace": "which ",
+  "why": "pp. 219–221: OCR \"'\" for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0172",
+  "find": "God. «",
+  "replace": "God.",
+  "why": "pp. 219–221: OCR '«' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0180",
+  "find": "by-trie",
+  "replace": "bythe",
+  "why": "pp. 233–234: OCR '- trie' for 'the': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0184",
+  "find": ", <**•",
+  "replace": ",",
+  "why": "pp. 238–239: OCR ', < * * •' for ',': read on the page image or against both printings."
+ },
+ {
+  "passage": "0185",
+  "find": "truth,",
+  "replace": "truth.",
+  "why": "pp. 239–240: OCR ',' for '.': read on the page image or against both printings."
+ },
+ {
+  "passage": "0186",
+  "find": "found, Pcrta",
+  "replace": "found, Porta",
+  "why": "pp. 240–241: OCR 'Pcrta' for 'Porta': read on the page image or against both printings."
+ },
+ {
+  "passage": "0186",
+  "find": "marts,",
+  "replace": "maris,",
+  "why": "pp. 240–241: OCR 'marts ,' for 'maris ,': read on the page image or against both printings."
+ },
+ {
+  "passage": "0188",
+  "find": "near-oppressed,",
+  "replace": "near—oppressed,",
+  "why": "pp. 242–243: OCR '-' for '—': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0188",
+  "find": "beautifying hei",
+  "replace": "beautifying her",
+  "why": "pp. 242–243: OCR 'hei' for 'her': read on the page image or against both printings."
+ },
+ {
+  "passage": "0188",
+  "find": "her\n\npower.",
+  "replace": "her power.",
+  "why": "pp. 242–243: OCR ' / ' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0189",
+  "find": "gate,,",
+  "replace": "gate,",
+  "why": "pp. 243–244: OCR ',' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0189",
+  "find": "countrymen,,",
+  "replace": "countrymen,",
+  "why": "pp. 243–244: OCR ',' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0189",
+  "find": "fall! back;",
+  "replace": "fall back;",
+  "why": "pp. 243–244: OCR '!' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0190",
+  "find": "C&sarem",
+  "replace": "Caesarem",
+  "why": "pp. 244–246: OCR 'C & sarem' for 'Caesarem': read on the page image or against both printings."
+ },
+ {
+  "passage": "0190",
+  "find": "C&saris",
+  "replace": "Caesaris",
+  "why": "pp. 244–246: OCR 'C & saris' for 'Caesaris': read on the page image or against both printings."
+ },
+ {
+  "passage": "0194",
+  "find": "I say.,",
+  "replace": "I say,",
+  "why": "pp. 249–250: OCR '.' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0199",
+  "find": "position.'*",
+  "replace": "position.\"",
+  "why": "pp. 256–257: OCR \"' *\" for '\"': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0200",
+  "find": "have heen",
+  "replace": "have been",
+  "why": "pp. 257–258: OCR 'heen' for 'been': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0200",
+  "find": "reach,",
+  "replace": "reach.",
+  "why": "pp. 257–258: OCR ',' for '.': read on the page image or against both printings."
+ },
+ {
+  "passage": "0201",
+  "find": "voluero, QS",
+  "replace": "voluero, os",
+  "why": "pp. 258–260: OCR 'QS' for 'os': read on the page image or against both printings."
+ },
+ {
+  "passage": "0211",
+  "find": "fully mjght",
+  "replace": "fully might",
+  "why": "pp. 270–273: OCR 'mjght' for 'might': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0221",
+  "find": "I am\" and",
+  "replace": "I am,\" and",
+  "why": "pp. 284–285: OCR '' for ',': read on the page image or against both printings."
+ },
+ {
+  "passage": "0235",
+  "find": "brethren/",
+  "replace": "brethren,",
+  "why": "pp. 302–303: OCR '/' for ',': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0235",
+  "find": "Dilectuf meus",
+  "replace": "Dilectus meus",
+  "why": "pp. 302–303: OCR 'Dilectuf meus' for 'Dilectus meus': read on the page image or against both printings."
+ },
+ {
+  "passage": "0235",
+  "find": "milk* and",
+  "replace": "milk, and",
+  "why": "pp. 302–303: OCR '*' for ',': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0238",
+  "find": "kingd'om",
+  "replace": "kingdom",
+  "why": "pp. 305–306: OCR \"kingd'om\" for 'kingdom': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0243",
+  "find": "rathef",
+  "replace": "rather",
+  "why": "pp. 310–311: OCR 'rathef' for 'rather': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0245",
+  "find": "foolishness1'",
+  "replace": "foolishness \"",
+  "why": "pp. 312–313: OCR \"foolishness1 '\" for 'foolishness \"': read on the page image or against both printings."
+ },
+ {
+  "passage": "0245",
+  "find": "from *'",
+  "replace": "from \"",
+  "why": "pp. 312–313: OCR \"* '\" for '\"': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0246",
+  "find": "perfect arid",
+  "replace": "perfect and",
+  "why": "pp. 314–315: OCR 'arid' for 'and': read on the page image or against both printings."
+ },
+ {
+  "passage": "0247",
+  "find": "exinanivity",
+  "replace": "exinanivit,",
+  "why": "pp. 315–317: OCR 'exinanivity' for 'exinanivit ,': read on the page image or against both printings."
+ },
+ {
+  "passage": "0247",
+  "find": "their,",
+  "replace": "their",
+  "why": "pp. 315–317: OCR ',' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0251",
+  "find": "\nVERY passage",
+  "replace": "\nEVERY passage",
+  "why": "pp. 323–324: OCR 'VERY' for 'EVERY': read on the page image or against both printings."
+ },
+ {
+  "passage": "0256",
+  "find": "made it",
+  "replace": "made it",
+  "why": "pp. 327–328: OCR ' / ' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0274",
+  "find": ",And here,",
+  "replace": "And here,",
+  "why": "pp. 349–350: OCR ',' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0275",
+  "find": "cannot \"",
+  "replace": "cannot ",
+  "why": "pp. 350–352: OCR '\"' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0275",
+  "find": "grace\"",
+  "replace": "grace,\"",
+  "why": "pp. 350–352: OCR 'grace \"' for 'grace , \"': read on the page image or against both printings."
+ },
+ {
+  "passage": "0276",
+  "find": "anyone",
+  "replace": "any one",
+  "why": "pp. 352–353: OCR 'anyone' for 'any one': read on the page image or against both printings."
+ },
+ {
+  "passage": "0278",
+  "find": "Domini '",
+  "replace": "Domini",
+  "why": "pp. 354–355: OCR \"'\" for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0278",
+  "find": "this\n\n",
+  "replace": "this ",
+  "why": "pp. 354–355: OCR ' / ' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0280",
+  "find": "Israel, arid",
+  "replace": "Israel, and",
+  "why": "pp. 356–358: OCR 'arid' for 'and': read on the page image or against both printings."
+ },
+ {
+  "passage": "0281",
+  "find": "bedim med",
+  "replace": "bedimmed",
+  "why": "pp. 358–360: OCR 'bedim med' for 'bedimmed': read on the page image or against both printings."
+ },
+ {
+  "passage": "0281",
+  "find": "\n\"X/'OU",
+  "replace": "\n/'OU",
+  "why": "pp. 358–360: OCR '\" X' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0281",
+  "find": "/'OU may",
+  "replace": "/'You may",
+  "why": "pp. 358–360: OCR 'OU' for 'You': read on the page image or against both printings."
+ },
+ {
+  "passage": "0282",
+  "find": "-•• when",
+  "replace": " when",
+  "why": "pp. 360–361: OCR ' /  - • •' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0282",
+  "find": "Otight",
+  "replace": "Ought",
+  "why": "pp. 360–361: OCR 'Otight' for 'Ought': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0284",
+  "find": "sucl^ed",
+  "replace": "suckled",
+  "why": "pp. 361–362: OCR 'sucl ^ ed' for 'suckled': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0286",
+  "find": "God's\"",
+  "replace": "God's",
+  "why": "p. 364: OCR '\"' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0287",
+  "find": "prophesied'",
+  "replace": "prophesied",
+  "why": "pp. 364–366: OCR \"'\" for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0288",
+  "find": "between\n\n",
+  "replace": "between ",
+  "why": "pp. 366–367: OCR ' / ' for '': read on the page image or against both printings."
+ },
+ {
+  "passage": "0288",
+  "find": "believed\"",
+  "replace": "believed,\"",
+  "why": "pp. 366–367: OCR '\"' for ', \"': read on the page image or against both printings."
+ },
+ {
+  "passage": "0290",
+  "find": "comes>",
+  "replace": "comes,",
+  "why": "pp. 368–369: OCR '>' for ',': the other printing has the word, this scan a misreading."
+ },
+ {
+  "passage": "0001",
+  "find": "principally that I owe it,\n\nunder God, that",
+  "replace": "principally that I owe it, under God, that",
+  "why": "pp. v–1: the letter of dedication is set wide: no paragraph opens here in print."
+ },
+ {
+  "passage": "0001",
+  "find": "subject, however\n\nunworthy, of so",
+  "replace": "subject, however unworthy, of so",
+  "why": "pp. v–1: the letter of dedication is set wide: no paragraph opens here in print."
+ },
+ {
+  "passage": "0001",
+  "find": "Catholic, I also found\n\nmyself in your Lordship's",
+  "replace": "Catholic, I also found myself in your Lordship's",
+  "why": "pp. v–1: the letter of dedication is set wide: no paragraph opens here in print."
+ },
+ {
+  "passage": "0001",
+  "find": "Lordship further\n\ndesired it, I left",
+  "replace": "Lordship further desired it, I left",
+  "why": "pp. v–1: the letter of dedication is set wide: no paragraph opens here in print."
+ },
+ {
+  "passage": "0001",
+  "find": "There it was my\n\nblessedness to be",
+  "replace": "There it was my blessedness to be",
+  "why": "pp. v–1: the letter of dedication is set wide: no paragraph opens here in print."
+ },
+ {
+  "passage": "0001",
+  "find": "Father, to the\n\nservice of St.",
+  "replace": "Father, to the service of St.",
+  "why": "pp. v–1: the letter of dedication is set wide: no paragraph opens here in print."
+ },
+ {
+  "passage": "0001",
+  "find": "had so often heard\n\nyou speak before",
+  "replace": "had so often heard you speak before",
+  "why": "pp. v–1: the letter of dedication is set wide: no paragraph opens here in print."
+ },
+ {
+  "passage": "0001",
+  "find": "my devotion, even\n\nwhen I was a Protestant.",
+  "replace": "my devotion, even when I was a Protestant.",
+  "why": "pp. v–1: the letter of dedication is set wide: no paragraph opens here in print."
+ },
+ {
+  "passage": "0001",
+  "find": "how much you have\n\nto do with my present",
+  "replace": "how much you have to do with my present",
+  "why": "pp. v–1: the letter of dedication is set wide: no paragraph opens here in print."
+ },
+ {
+  "passage": "0001",
+  "find": "the Church. But\n\nyour concern with",
+  "replace": "the Church. But your concern with",
+  "why": "pp. v–1: the letter of dedication is set wide: no paragraph opens here in print."
+ },
+ {
+  "passage": "0001",
+  "find": "have yet stated;\n\nfor I cannot forget",
+  "replace": "have yet stated; for I cannot forget",
+  "why": "pp. v–1: the letter of dedication is set wide: no paragraph opens here in print."
+ },
+ {
+  "passage": "0001",
+  "find": "Anglicanism is based, it\n\nwas caused in no",
+  "replace": "Anglicanism is based, it was caused in no",
+  "why": "pp. v–1: the letter of dedication is set wide: no paragraph opens here in print."
+ },
+ {
+  "passage": "0001",
+  "find": "the perusal of a\n\ncontroversial paper,",
+  "replace": "the perusal of a controversial paper,",
+  "why": "pp. v–1: the letter of dedication is set wide: no paragraph opens here in print."
+ },
+ {
+  "passage": "0001",
+  "find": "St. Philip may be\n\nthe reward of your",
+  "replace": "St. Philip may be the reward of your",
+  "why": "pp. v–1: the letter of dedication is set wide: no paragraph opens here in print."
+ },
+ {
+  "passage": "0001",
+  "find": "to himself, and\n\nof your kindness",
+  "replace": "to himself, and of your kindness",
+  "why": "pp. v–1: the letter of dedication is set wide: no paragraph opens here in print."
+ },
+ {
+  "passage": "0001",
+  "find": "to me, is,\n\nMy dear Lord,",
+  "replace": "to me, is,\nMy dear Lord,",
+  "why": "pp. v–1: lines of the letter's close, kept as printed."
+ },
+ {
+  "passage": "0001",
+  "find": "My dear Lord,\n\nwhile I ask",
+  "replace": "My dear Lord,\nwhile I ask",
+  "why": "pp. v–1: lines of the letter's close, kept as printed."
+ },
+ {
+  "passage": "0001",
+  "find": "me and mine,\n\nthe earnest",
+  "replace": "me and mine,\nthe earnest",
+  "why": "pp. v–1: lines of the letter's close, kept as printed."
+ },
+ {
+  "passage": "0001",
+  "find": "earnest prayer of\n\nYour affectionate",
+  "replace": "earnest prayer of\nYour affectionate",
+  "why": "pp. v–1: lines of the letter's close, kept as printed."
+ },
+ {
+  "passage": "0001",
+  "find": "and servant,\n\nJOHN HENRY",
+  "replace": "and servant,\nJOHN HENRY",
+  "why": "pp. v–1: lines of the letter's close, kept as printed."
+ },
+ {
+  "passage": "0001",
+  "find": "NEWMAN,\n\nOF THE",
+  "replace": "NEWMAN,\nOF THE",
+  "why": "pp. v–1: lines of the letter's close, kept as printed."
+ },
+ {
+  "passage": "0001",
+  "find": "In Fest. S. Caroli,",
+  "replace": "In Fest. S. Caroli, 1849.",
+  "why": "pp. v–1: the year stands on its own line and was taken for a page number."
+ },
+ {
+  "passage": "0002",
+  "find": "WHEN a body of men come",
+  "replace": "When a body of men come",
+  "why": "pp. 1–2: the small capitals after the opening letter of a discourse are written small."
+ },
+ {
+  "passage": "0019",
+  "find": "\nNO one sins without",
+  "replace": "\nNo one sins without",
+  "why": "pp. 22–23: the small capitals after the opening letter of a discourse are written small."
+ },
+ {
+  "passage": "0054",
+  "find": "\nWE find two especial",
+  "replace": "\nWe find two especial",
+  "why": "pp. 62–63: the small capitals after the opening letter of a discourse are written small."
+ },
+ {
+  "passage": "0070",
+  "find": "YOU know very well,",
+  "replace": "You know very well,",
+  "why": "p. 83: the small capitals after the opening letter of a discourse are written small."
+ },
+ {
+  "passage": "0082",
+  "find": "\nI AM going to ask you",
+  "replace": "\nI am going to ask you",
+  "why": "pp. 102–104: the small capitals after the opening letter of a discourse are written small."
+ },
+ {
+  "passage": "0097",
+  "find": "THERE is no truth, my",
+  "replace": "There is no truth, my",
+  "why": "pp. 122–124: the small capitals after the opening letter of a discourse are written small."
+ },
+ {
+  "passage": "0115",
+  "find": "\nIN the Parable of the",
+  "replace": "\nIn the Parable of the",
+  "why": "p. 145: the small capitals after the opening letter of a discourse are written small."
+ },
+ {
+  "passage": "0134",
+  "find": "\nWHEN man was created,",
+  "replace": "\nWhen man was created,",
+  "why": "pp. 168–169: the small capitals after the opening letter of a discourse are written small."
+ },
+ {
+  "passage": "0152",
+  "find": "\\ WHEN we consider the",
+  "replace": "When we consider the",
+  "why": "pp. 192–193: the small capitals after the opening letter of a discourse are written small."
+ },
+ {
+  "passage": "0168",
+  "find": "\nTHOSE who are drawn by",
+  "replace": "\nThose who are drawn by",
+  "why": "pp. 214–215: the small capitals after the opening letter of a discourse are written small."
+ },
+ {
+  "passage": "0184",
+  "find": "A STRANGE time this may seem",
+  "replace": "A strange time this may seem",
+  "why": "pp. 238–239: the small capitals after the opening letter of a discourse are written small."
+ },
+ {
+  "passage": "0201",
+  "find": "I AM going to assert",
+  "replace": "I am going to assert",
+  "why": "pp. 258–260: the small capitals after the opening letter of a discourse are written small."
+ },
+ {
+  "passage": "0220",
+  "find": "\nTHE Eternal Word, the",
+  "replace": "\nThe Eternal Word, the",
+  "why": "pp. 283–284: the small capitals after the opening letter of a discourse are written small."
+ },
+ {
+  "passage": "0236",
+  "find": "\nWE all know well, and",
+  "replace": "\nWe all know well, and",
+  "why": "pp. 303–305: the small capitals after the opening letter of a discourse are written small."
+ },
+ {
+  "passage": "0251",
+  "find": "\nEVERY passage in the history",
+  "replace": "\nEvery passage in the history",
+  "why": "pp. 323–324: the small capitals after the opening letter of a discourse are written small."
+ },
+ {
+  "passage": "0266",
+  "find": "\nWE know, my brethren,",
+  "replace": "\nWe know, my brethren,",
+  "why": "pp. 340–342: the small capitals after the opening letter of a discourse are written small."
+ },
+ {
+  "passage": "0281",
+  "find": "\n/'You may recollect, my",
+  "replace": "\nYou may recollect, my",
+  "why": "pp. 358–360: the small capitals after the opening letter of a discourse are written small."
+ },
+ {
+  "passage": "0036",
+  "find": "Prophet, the great\n\nPreacher, the",
+  "replace": "Prophet, the great Preacher, the",
+  "why": "pp. 42–44: no paragraph opens here: the large opening letter pushes the lines in."
+ },
+ {
+  "passage": "0070",
+  "find": "and there are\n\nfew persons anywhere",
+  "replace": "and there are few persons anywhere",
+  "why": "p. 83: no paragraph opens here: the large opening letter pushes the lines in."
+ },
+ {
+  "passage": "0115",
+  "find": "Shepherd our Lord\n\nsets before us",
+  "replace": "Shepherd our Lord sets before us",
+  "why": "p. 145: no paragraph opens here: the large opening letter pushes the lines in."
+ },
+ {
+  "passage": "0168",
+  "find": "curiosity or a better\n\nmotive to inquire",
+  "replace": "curiosity or a better motive to inquire",
+  "why": "pp. 214–215: no paragraph opens here: the large opening letter pushes the lines in."
+ },
+ {
+  "passage": "0251",
+  "find": "of our Lord and\n\nSaviour is of",
+  "replace": "of our Lord and Saviour is of",
+  "why": "pp. 323–324: no paragraph opens here: the large opening letter pushes the lines in."
+ },
+ {
+  "passage": "0012",
+  "continues": true,
+  "why": "p. 12: the paragraph runs on: no indent in print."
+ },
+ {
+  "passage": "0048",
+  "continues": true,
+  "why": "p. 54: the paragraph runs on: no indent in print."
+ },
+ {
+  "passage": "0068",
+  "continues": true,
+  "why": "p. 79: the paragraph runs on: no indent in print."
+ },
+ {
+  "passage": "0083",
+  "continues": true,
+  "why": "p. 104: the paragraph runs on: no indent in print."
+ },
+ {
+  "passage": "0098",
+  "continues": true,
+  "why": "p. 124: the paragraph runs on: no indent in print."
+ },
+ {
+  "passage": "0105",
+  "continues": true,
+  "why": "p. 133: the paragraph runs on: no indent in print."
+ },
+ {
+  "passage": "0125",
+  "continues": true,
+  "why": "p. 157: the paragraph runs on: no indent in print."
+ },
+ {
+  "passage": "0135",
+  "continues": true,
+  "why": "p. 169: the paragraph runs on: no indent in print."
+ },
+ {
+  "passage": "0160",
+  "continues": true,
+  "why": "p. 203: the paragraph runs on: no indent in print."
+ },
+ {
+  "passage": "0193",
+  "continues": true,
+  "why": "p. 249: the paragraph runs on: no indent in print."
+ },
+ {
+  "passage": "0202",
+  "continues": true,
+  "why": "p. 260: the paragraph runs on: no indent in print."
+ },
+ {
+  "passage": "0221",
+  "continues": true,
+  "why": "p. 284: the paragraph runs on: no indent in print."
+ },
+ {
+  "passage": "0237",
+  "continues": true,
+  "why": "p. 305: the paragraph runs on: no indent in print."
+ },
+ {
+  "passage": "0256",
+  "continues": true,
+  "why": "p. 327: the paragraph runs on: no indent in print."
+ },
+ {
+  "passage": "0267",
+  "continues": true,
+  "why": "p. 342: the paragraph runs on: no indent in print."
+ },
+ {
+  "passage": "0282",
+  "continues": true,
+  "why": "p. 360: the paragraph runs on: no indent in print."
+ },
+ {
+  "passage": "0054",
+  "find": "grace^ ^in",
+  "replace": "grace in",
+  "why": "pp. 62–63: marks on the plate."
+ },
+ {
+  "passage": "0055",
+  "find": "ex-cellences",
+  "replace": "excellences",
+  "why": "p. 63: line-end hyphen."
+ },
+ {
+  "passage": "0076",
+  "find": "their defile-ments,",
+  "replace": "their defilements,",
+  "why": "pp. 90–92: line-end hyphen."
+ },
+ {
+  "passage": "0103",
+  "find": "over-turneth",
+  "replace": "overturneth",
+  "why": "pp. 129–131: line-end hyphen."
+ },
+ {
+  "passage": "0136",
+  "find": "per-ceiveth",
+  "replace": "perceiveth",
+  "why": "pp. 169–170: line-end hyphen."
+ },
+ {
+  "passage": "0125",
+  "find": "re-quireth",
+  "replace": "requireth",
+  "why": "pp. 157–158: line-end hyphen."
+ },
+ {
+  "passage": "0201",
+  "find": "justifi-care",
+  "replace": "justificare",
+  "why": "pp. 258–260: line-end hyphen."
+ },
+ {
+  "passage": "0261",
+  "find": "called Gethse-mani;",
+  "replace": "called Gethsemani;",
+  "why": "pp. 333–334: line-end hyphen."
+ },
+ {
+  "passage": "0280",
+  "find": "with-holden",
+  "replace": "withholden",
+  "why": "pp. 356–358: line-end hyphen."
+ },
+ {
+  "passage": "0180",
+  "find": "overcome bythe evident",
+  "replace": "overcome by the evident",
+  "why": "pp. 233–234: words run together in the OCR."
+ },
+ {
+  "passage": "0078",
+  "find": "senseless li'ke another,",
+  "replace": "senseless like another,",
+  "why": "pp. 94–97: a speck."
+ },
+ {
+  "passage": "0039",
+  "find": "finest wheat- flour,",
+  "replace": "finest wheat-flour,",
+  "why": "pp. 46–47: line-end hyphen."
+ },
+ {
+  "passage": "0063",
+  "find": "his fellow- Apostle",
+  "replace": "his fellow-Apostle",
+  "why": "pp. 72–73: line-end hyphen."
+ },
+ {
+  "passage": "0229",
+  "find": "my fellow- man",
+  "replace": "my fellow-man",
+  "why": "pp. 292–294: line-end hyphen."
+ },
+ {
+  "passage": "0213",
+  "find": "the All- wise",
+  "replace": "the All-wise",
+  "why": "pp. 274–276: line-end hyphen."
+ },
+ {
+  "passage": "0249",
+  "find": "the All- merciful",
+  "replace": "the All-merciful",
+  "why": "pp. 318–320: line-end hyphen."
+ },
+ {
+  "passage": "0250",
+  "find": "self-sacrificing, self- consuming",
+  "replace": "self-sacrificing, self-consuming",
+  "why": "pp. 320–322: line-end hyphen."
+ },
+ {
+  "passage": "0069",
+  "find": "water,\" 1 will",
+  "replace": "water,\" I will",
+  "why": "pp. 81–82: read on the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "it; 1 mean",
+  "replace": "it; I mean",
+  "why": "pp. 126–127: read on the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "contempt' to",
+  "replace": "contempt, to",
+  "why": "pp. 114–116: read on the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "h facie",
+  "replace": "a facie",
+  "why": "pp. 129–131: read on the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "145 lO Nor",
+  "replace": "Nor",
+  "why": "pp. 145–146: page number and printer's signature."
+ },
+ {
+  "passage": "0121",
+  "find": "of Baptism.* They",
+  "replace": "of Baptism. They",
+  "why": "pp. 152–154: note call."
+ },
+ {
+  "passage": "0150",
+  "find": "avail* us",
+  "replace": "avail us",
+  "why": "pp. 189–191: note call."
+ },
+ {
+  "passage": "0184",
+  "find": "day.* In",
+  "replace": "day. In",
+  "why": "pp. 238–239: note call."
+ },
+ {
+  "passage": "0237",
+  "find": "season* many",
+  "replace": "season many",
+  "why": "p. 305: note call."
+ },
+ {
+  "passage": "0239",
+  "find": "accepted * when",
+  "replace": "accepted when",
+  "why": "pp. 306–307: note call."
+ },
+ {
+  "passage": "0239",
+  "find": "another's sin.* Accordingly,",
+  "replace": "another's sin. Accordingly,",
+  "why": "pp. 306–307: note call."
+ },
+ {
+  "passage": "0242",
+  "find": "rushing,\" * and",
+  "replace": "rushing,\" and",
+  "why": "pp. 309–310: note call."
+ },
+ {
+  "passage": "0250",
+  "find": "creatures,* more",
+  "replace": "creatures, more",
+  "why": "pp. 320–322: note call."
+ },
+ {
+  "passage": "0251",
+  "find": "especially,* call",
+  "replace": "especially, call",
+  "why": "pp. 323–324: note call."
+ },
+ {
+  "passage": "0125",
+  "find": "God.\" Again^ \"",
+  "replace": "God.\" Again, \"",
+  "why": "pp. 157–158: read on the page image."
+ },
+ {
+  "passage": "0170",
+  "find": "disbelieved. / have not",
+  "replace": "disbelieved. I have not",
+  "why": "pp. 217–218: read on the page image (italic I)."
+ },
+ {
+  "passage": "0229",
+  "find": "hope, noi",
+  "replace": "hope, nor",
+  "why": "pp. 292–294: read on the other printing."
+ },
+ {
+  "passage": "0237",
+  "find": "All things are\n\n* Passion-tide.",
+  "replace": "All things are",
+  "why": "p. 305: note at the foot of the page."
+ },
+ {
+  "passage": "0251",
+  "find": "requires it,\n\n* Passion-tide. and",
+  "replace": "requires it, and",
+  "why": "pp. 323–324: note at the foot of the page."
+ },
+ {
+  "passage": "0238",
+  "find": "20 (305) possible",
+  "replace": "possible",
+  "why": "pp. 305–306: printer's signature and page number."
+ },
+ {
+  "passage": "0163",
+  "find": "Apostolic faith And",
+  "replace": "Apostolic faith. And",
+  "why": "pp. 206–208: a slip of the print (or a stop lost from the plate) corrected: the sense proves it."
+ },
+ {
+  "passage": "0031",
+  "find": "introduce him to another He",
+  "replace": "introduce him to another. He",
+  "why": "pp. 35–37: a slip of the print (or a stop lost from the plate) corrected: the sense proves it."
+ },
+ {
+  "passage": "0032",
+  "find": "he is lost He is",
+  "replace": "he is lost. He is",
+  "why": "pp. 37–38: a slip of the print (or a stop lost from the plate) corrected: the sense proves it."
+ },
+ {
+  "passage": "0190",
+  "find": "bark of Peter When",
+  "replace": "bark of Peter. When",
+  "why": "pp. 244–246: a slip of the print (or a stop lost from the plate) corrected: the sense proves it."
+ },
+ {
+  "passage": "0274",
+  "find": "been said If",
+  "replace": "been said. If",
+  "why": "pp. 349–350: a slip of the print (or a stop lost from the plate) corrected: the sense proves it."
+ },
+ {
+  "passage": "0026",
+  "find": "had preceded it",
+  "replace": "had preceded it.",
+  "why": "pp. 29–30: read on the page image."
+ },
+ {
+  "passage": "0200",
+  "find": "and responsibitity?",
+  "replace": "and responsibility?",
+  "why": "pp. 257–258: a slip of the print (or a stop lost from the plate) corrected: the sense proves it."
+ },
+ {
+  "passage": "0222",
+  "find": "comtemplated",
+  "replace": "contemplated",
+  "why": "p. 285: a slip of the print (or a stop lost from the plate) corrected: the sense proves it."
+ },
+ {
+  "passage": "0258",
+  "find": "did not lose it",
+  "replace": "did not lose it.",
+  "why": "pp. 329–331: a slip of the print (or a stop lost from the plate) corrected: the sense proves it."
+ },
+ {
+  "passage": "0032",
+  "find": "attending them At one",
+  "replace": "attending them. At one",
+  "why": "pp. 37–38: the full stop has worn off the plate."
+ },
+ {
+  "passage": "0194",
+  "find": "outbreak Some",
+  "replace": "outbreak. Some",
+  "why": "pp. 249–250: the full stop has worn off the plate."
+ },
+ {
+  "passage": "0227",
+  "find": "upon it No;",
+  "replace": "upon it. No;",
+  "why": "pp. 290–292: the full stop has worn off the plate."
+ },
+ {
+  "passage": "0183",
+  "find": "call on the Name of the Lord\n\nDISCOURSE",
+  "replace": "call on the Name of the Lord.\"\n\nDISCOURSE",
+  "why": "pp. 236–238: the print has lost the stop and the closing quotation marks at the end of the discourse: supplied."
+ },
+ {
+  "passage": "0281",
+  "find": "gratiae, Dulcis parens clementiae. Tu nos",
+  "replace": "gratiae,\nDulcis parens clementiae,\nTu nos",
+  "why": "pp. 358–360: lines of verse; a comma on the page image."
+ },
+ {
+  "passage": "0281",
+  "find": "hoste protege Et mortis hora suscipe.",
+  "replace": "hoste protege\nEt mortis horâ suscipe.",
+  "why": "pp. 358–360: lines of verse; the accent read on the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "Covenant,in",
+  "replace": "Covenant, in",
+  "why": "p. 44: space lost at the line end."
+ },
+ {
+  "passage": "0238",
+  "continues": true,
+  "why": "p. 305: the paragraph runs on over the page (a foot note and a printer's signature stood between)."
+ },
+ {
+  "passage": "0001",
+  "find": "THE MOTIVE\n\nOF THE PREACHER.",
+  "replace": "THE MOTIVE OF THE PREACHER.",
+  "why": "pp. v–1: one heading on two lines."
+ },
+ {
+  "passage": "0070",
+  "find": "CHRISTIAN\n\nPRINCIPLE.",
+  "replace": "CHRISTIAN PRINCIPLE.",
+  "why": "p. 83: one heading on two lines."
+ },
+ {
+  "passage": "0233",
+  "find": "its Creator. ''The fig-tree",
+  "replace": "its Creator. \"The fig-tree",
+  "why": "pp. 300–301: read on the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "smell; \" \" spikenard and saffron \" will be there; \" the sweet",
+  "replace": "smell;\" \"spikenard and saffron\" will be there; \"the sweet",
+  "why": "pp. 300–301: spacing of the quotation marks, read on the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "perfumes; \" \" the glory",
+  "replace": "perfumes;\" \"the glory",
+  "why": "pp. 300–301: spacing of the quotation marks, read on the page image."
+ },
+ {
+  "passage": "0234",
+  "find": "nay, He is a u leper,",
+  "replace": "nay, He is a \"leper,",
+  "why": "pp. 301–302: read on the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "pleasure? ' Delight thou",
+  "replace": "pleasure? 'Delight thou",
+  "why": "pp. 70–71: spacing of the quotation mark."
+ },
+ {
+  "passage": "0061",
+  "find": "saith, ' Every",
+  "replace": "saith, 'Every",
+  "why": "pp. 70–71: spacing of the quotation mark."
+ },
+ {
+  "passage": "0061",
+  "find": "see light '? ' He,",
+  "replace": "see light'? 'He,",
+  "why": "pp. 70–71: spacing of the quotation marks."
+ },
+ {
+  "passage": "0110",
+  "find": "hands, saying, ' Lord,",
+  "replace": "hands, saying, 'Lord,",
+  "why": "pp. 138–139: spacing of the quotation mark."
+ },
+ {
+  "passage": "0190",
+  "find": "Caesar's fortune \" What",
+  "replace": "Caesar's fortune \". What",
+  "why": "pp. 244–246: the full stop has worn off the plate."
+ },
+ {
+  "passage": "0174",
+  "find": "meus, quid fed tibi?",
+  "replace": "meus, quid feci tibi?",
+  "why": "pp. 222–223: read on the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "away a facie",
+  "replace": "away à facie",
+  "why": "pp. 129–131: the accent read on the page image."
+ }
+]

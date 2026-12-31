@@ -183,3 +183,21 @@ def test_newman_letter_to_the_duke_of_norfolk():
     # The two lines from the Antigone, and the accents the OCR loses.
     assert "Οὔποτε τὰν Διὸς ἁρμονίαν\nθνατῶν παρεξίασι βουλαί" in text
     assert "ex cathedra " not in text and "ex cathedrâ" in text
+
+
+def test_newman_discourses_to_mixed_congregations():
+    doc = M.build_document(M.NEWMAN_MIXED)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert labels[0] == "To the Right Rev. Nicholas Wiseman" and len(labels) == 19
+    assert labels[1] == "Discourse I. The Salvation of the Hearer the Motive of the Preacher"
+    assert labels[18] == "Discourse XVIII. On the Fitness of the Glories of Mary"
+    # Newman's letter to Wiseman, then every page of the discourses, in order.
+    assert list(dict.fromkeys(n for p in doc.passages for n in p.metadata["pages"])) == [
+        "v", "vi", *(str(n) for n in range(1, 377))]
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The foot notes and the printer's lines leave the text; the hymn keeps its lines.
+    assert "Passion-tide" not in text and "Dicendum videtur" not in text and "ABERDEEN" not in text
+    assert ("Maria, mater gratiae,\nDulcis parens clementiae,\nTu nos ab hoste protege\n"
+            "Et mortis horâ suscipe.") in text
+    # A discourse whose last stop and closing marks the plate has lost.
+    assert "I will call on the Name of the Lord.”" in text

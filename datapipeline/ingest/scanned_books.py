@@ -88,7 +88,16 @@ NEWMAN_NORFOLK = Book(
     "Teaching, by John Henry Cardinal Newman, vol. II, new edition (London and New York: "
     "Longmans, Green, 1892), Internet Archive scan, OCR checked against the page images (1.2f)")
 
-BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, NEWMAN_NORFOLK)
+# The second scan (discoursesaddres00newmuoft, 1916) is from the same plates.
+NEWMAN_MIXED = Book(
+    "newman-discourses-mixed-congregations", "a599715300newmuoft",
+    "discourses-to-mixed-congregations", "Discourses Addressed to Mixed Congregations",
+    "John Henry Newman", 1849, "sermon",
+    "Discourses Addressed to Mixed Congregations, by John Henry Cardinal Newman, new impression "
+    "(London, New York and Bombay: Longmans, Green, 1902), Internet Archive scan, OCR checked "
+    "against the page images (1.2f)")
+
+BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, NEWMAN_NORFOLK, NEWMAN_MIXED)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
