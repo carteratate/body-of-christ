@@ -80,11 +80,15 @@ def test_a_linked_translation_gets_no_points_and_every_link_must_hold():
     assert asyncio.run(search_writer.write_document(None, linked, collection_name="c",
                                                     vectors=None)) == 0
     assert search_writer.link_problems([web, linked]) == []
-    assert search_writer.link_problems([web, _doc("DRA", ["dra/x"])]) == ["dra/x: no link"]
+    assert search_writer.link_problems([web, _doc("DRA", ["dra/x"])])[0] == "dra/x: no link"
+    # A World English passage nothing renders would drop out of a Douay-Rheims search.
+    assert search_writer.link_problems([_doc("WEB-C", ["genesis/1/1", "genesis/2/1"]), linked]) \
+        == ["genesis/2/1: no passage of the linked translation renders it"]
     assert "genesis/9/9" in search_writer.link_problems(
         [web, _doc("DRA", ["dra/x"], ["genesis/9/9"])])[0]
     web.passages[0].searchable = False
     assert len(search_writer.link_problems([web, linked])) == 1
+    assert search_writer.link_problems([web]) == []     # a build with one translation
 
 
 # --------------------------------------------------------------------------- the build

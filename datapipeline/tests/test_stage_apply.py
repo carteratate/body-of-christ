@@ -853,5 +853,5 @@ async def test_the_second_bible_is_staged_without_points(world):
         == ["psalms/23/1"]
 
     douay.passages[0].metadata["parallel"] = ["psalms/99/1"]
-    with pytest.raises(StageRefused, match="no vector"):
+    with pytest.raises(StageRefused, match="not linked"):
         await world.runner(source_adapters=adapters).stage(request)

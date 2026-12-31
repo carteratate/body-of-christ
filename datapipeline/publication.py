@@ -467,8 +467,8 @@ class StageRunner:
             documents += built
             new_ids += fresh
         if unlinked := link_problems(documents):
-            raise StageRefused(f"REFUSING: {len(unlinked)} passages have no vector and no "
-                               "passage to be found through: " + "; ".join(unlinked[:10]))
+            raise StageRefused(f"REFUSING: {len(unlinked)} passages are not linked between the "
+                               "Bibles: " + "; ".join(unlinked[:10]))
         registry = self._registry or reg.current()
 
         alias = self._live_alias or settings.QDRANT_LIVE_ALIAS

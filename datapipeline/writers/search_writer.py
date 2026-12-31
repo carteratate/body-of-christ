@@ -42,7 +42,8 @@ def has_points(doc: Document) -> bool:
 
 def link_problems(documents: list[Document]) -> list[str]:
     """Each passage without a point must name, by anchor, searchable passages of its
-    collection that have one: otherwise vector search could never reach it."""
+    collection that have one: otherwise vector search could never reach it. Each passage
+    with one must be named in its turn, or a search in the linked translation loses it."""
     reachable: dict[str, set[str]] = {}
     for d in documents:
         if has_points(d):
@@ -58,6 +59,11 @@ def link_problems(documents: list[Document]) -> list[str]:
             if not linked or lost:
                 out.append(f"{p.anchor}: " + (f"linked to {lost[0]}, which is not a searchable "
                                               "passage with a vector" if lost else "no link"))
+    linked_collections = {d.collection for d in documents if not has_points(d)}
+    named = {a for d in documents if not has_points(d) for p in d.passages
+             for a in (p.metadata or {}).get("parallel") or []}
+    out += [f"{a}: no passage of the linked translation renders it"
+            for c in sorted(linked_collections) for a in sorted(reachable.get(c, set()) - named)]
     return out
 
 
