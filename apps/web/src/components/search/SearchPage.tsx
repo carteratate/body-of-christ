@@ -37,9 +37,12 @@ import {
 function SearchPageInner({
   isGuest = false,
   readGuestStorage = true,
+  restoreId = null,
 }: {
   isGuest?: boolean;
   readGuestStorage?: boolean;
+  /** The saved search the address names. */
+  restoreId?: string | null;
 }) {
   const guestGate = useGuestGate();
   const {
@@ -52,8 +55,6 @@ function SearchPageInner({
     searchExperienceSlot,
   } = useAppContext();
 
-  const searchParams = useSearchParams();
-  const restoreId = searchParams.get("restore");
   const [restoredGuestSearch] = useState(() => isGuest && readGuestStorage ? readGuestSearch() : null);
   const [guestPreferences] = useState(() => !isGuest
     ? null
@@ -400,13 +401,12 @@ export function SearchPage({ isGuest = false }: { isGuest?: boolean }) {
   // server did, then remounts on the saved state, so the two never disagree (#287).
   const hydrated = useHydrated();
   const readGuestStorage = !isGuest || hydrated;
-  return (
-    <Suspense>
-      <SearchPageInner
-        key={readGuestStorage ? "client" : "server"}
-        isGuest={isGuest}
-        readGuestStorage={readGuestStorage}
-      />
-    </Suspense>
-  );
+  if (!isGuest) return <Suspense><SignedInSearchPage /></Suspense>;
+  return <SearchPageInner key={readGuestStorage ? "client" : "server"} isGuest readGuestStorage={readGuestStorage} />;
+}
+
+// Apart, because a page that reads its address cannot be made ahead of time, and the guest's
+// page, which names no saved search, is.
+function SignedInSearchPage() {
+  return <SearchPageInner restoreId={useSearchParams().get("restore")} />;
 }

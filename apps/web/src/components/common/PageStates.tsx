@@ -2,8 +2,9 @@
 
 import { GOLD_LIFT } from "@/lib/lift";
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { guestSearchHref } from "@/lib/readerNavigation";
+import { usePreviewParam } from "@/lib/usePreviewParam";
 
 const PAGE_NAMES: Array<[string, string]> = [
   ["/guest/feedback", "Feedback"],
@@ -31,14 +32,14 @@ function pageName(pathname: string): string {
 
 export function PageErrorState({ reset }: { reset: () => void }) {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const preview = usePreviewParam();
   const name = pageName(pathname);
   const isGuest = pathname.startsWith("/search/guest") || pathname.startsWith("/reader/guest") || pathname.startsWith("/guest/");
   const isPublic = pathname === "/" || pathname === "/login" || pathname === "/signup" || pathname === "/update-password" || pathname === "/onboarding-preview";
   const recoveryHref = isGuest
     ? pathname === "/guest/about" || pathname === "/guest/about/sources" || pathname === "/guest/feedback"
       ? pathname
-      : guestSearchHref(searchParams.get("preview") === "1")
+      : guestSearchHref(preview)
     : isPublic ? "/" : "/search";
   const recoveryLabel = isGuest ? "Back to Guest Search" : isPublic ? "Back to TheoCorpus" : "Go to Search";
 

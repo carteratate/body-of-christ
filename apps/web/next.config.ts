@@ -29,6 +29,12 @@ export const NOINDEX_PATHS = [
   "/search-animation-preview", "/v1",
 ];
 
+// Pages whose address answers differently for a signed-in reader and a guest (the middleware
+// decides), and all that shows an account. Vercel keeps one ready-made copy for everyone, but
+// a browser must ask each time: a page it kept would come back with Back, someone's history
+// on it, after their session has ended.
+const ASK_EACH_TIME = ["/", "/login", "/signup", "/update-password", "/questions", ...NOINDEX_PATHS.filter((path) => path !== "/v1")];
+
 const nextConfig: NextConfig = {
   // Without this, `next dev` writes its own apps/web/AGENTS.md whenever an agent runs it.
   agentRules: false,
@@ -60,6 +66,10 @@ const nextConfig: NextConfig = {
       ...NOINDEX_PATHS.map((path) => ({
         source: `${path}/:path*`,
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      })),
+      ...ASK_EACH_TIME.map((path) => ({
+        source: path === "/" ? path : `${path}/:path*`,
+        headers: [{ key: "Cache-Control", value: "private, no-cache, no-store, max-age=0, must-revalidate" }],
       })),
     ];
   },

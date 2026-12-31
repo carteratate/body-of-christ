@@ -377,7 +377,7 @@ describe("Sidebar New Search", () => {
 
   it("prefetches the guest search page for a guest under the limit, keeping preview", async () => {
     stubMatchMedia(false);
-    navigationState.params = "preview=1";
+    window.history.replaceState(null, "", "/search/guest?preview=1");
     navigationState.guestGate = guestGate({ requestSignup: vi.fn(), searchCount: 0 });
     vi.mocked(useAppContext).mockReturnValue({ newSearch: vi.fn(), token: null } as unknown as ReturnType<typeof useAppContext>);
     render(<Sidebar isMobileOpen={false} onCloseMobile={vi.fn()} />);
@@ -385,6 +385,7 @@ describe("Sidebar New Search", () => {
     expect(navigationState.prefetch).toHaveBeenCalledWith("/search/guest?preview=1");
     await userEvent.click(screen.getByRole("button", { name: "New Search" }));
     expect(navigationState.push).toHaveBeenCalledWith("/search/guest?preview=1");
+    window.history.replaceState(null, "", "/");
   });
 
   it("gates a guest at the limit without prefetching or navigating", async () => {
