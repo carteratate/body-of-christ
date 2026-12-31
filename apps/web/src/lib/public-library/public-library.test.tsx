@@ -16,7 +16,7 @@ import { ChapterLinks, getChapterLinks } from "@/components/public-library/Chapt
 import { GuestShell } from "@/components/layout/GuestShell";
 import { openingWords } from "./describe";
 import type { TocResponse } from "@/lib/api";
-import { chapterDescription, chapterTitle } from "./describe";
+import { bookTitle, chapterDescription, chapterTitle } from "./describe";
 import { forgetLibrary } from "./source";
 
 vi.mock("./sitemap-books", () => ({ CHAPTERS_IN_SITEMAP: "all" }));
@@ -180,6 +180,17 @@ describe("only open documents exist", () => {
     expect([...html.matchAll(/<loc>([^<]*)/g)].map((m) => m[1])).toEqual([
       "https://theo-corpus.com/", `https://theo-corpus.com${BOOK}`, "https://theo-corpus.com/library/on-thanksgiving-22222222"]);
     expect(await nextConfig.redirects!()).toContainEqual({ source: "/library", destination: "/guest/sources", permanent: false });
+  });
+
+  it("leaves the Douay-Rheims out of the sitemap, books and chapters, though its pages open", async () => {
+    (api.library as { sources: { id: string; translation: string | null }[] }).sources.find((s) => s.id === OPEN)!.translation = "DRA";
+    for (const list of ["/sitemap.xml", "/sitemaps/books.xml"]) {
+      const { html } = await get(list);
+      expect(html).toContain("22222222");
+      expect(html).not.toContain("11111111");
+    }
+    expect((await get("/sitemaps/chapters-11111111.xml")).status).toBe(404);
+    expect((await get(BOOK)).status).toBe(200);
   });
 
   it("drops a document as soon as the Library's copy has expired", async () => {
@@ -438,4 +449,16 @@ it("keeps every page that can show an excerpt-only document out of Google, and f
   }
   expect(NOINDEX_PATHS.some((path) => path.startsWith("/library"))).toBe(false);
   expect((await get("/robots.txt")).html).not.toContain("Disallow");
+});
+
+it("names a Bible book and chapter by its translation, each its own", () => {
+  const titles = (translation: string, label: string) => {
+    const psalms = document(OPEN, "Psalms", { collection: "bible", author: null, translation, facts: null }) as unknown as TocResponse["document"];
+    const entry = { chapter_key: "p", chapter_label: label } as TocResponse["chapters"][number];
+    return [bookTitle(psalms), chapterTitle({ document: psalms, chapters: [entry] }, entry)];
+  };
+  expect(titles("WEB-C", "Psalms 23")).toEqual([
+    "Psalms (World English Bible, Catholic Edition) | TheoCorpus", "Psalm 23 | World English Bible, Catholic Edition"]);
+  expect(titles("DRA", "Psalms 22 (23)")).toEqual([
+    "Psalms (Douay-Rheims Bible, Challoner revision) | TheoCorpus", "Psalm 22 (23) | Douay-Rheims Bible (Challoner revision)"]);
 });

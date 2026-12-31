@@ -1,4 +1,4 @@
-/* The genre and issuer panel (5.1a). --rgb and --c are the collection's colour, set
+/* The panel of a collection's pill: its filters (5.1a) or the Bible's translation. --rgb and --c are the collection's colour, set
    inline; --ink is that colour as text: 35% of it in the theme's text colour, which
    reads at 4.5:1 or more on these tints for every papal collection in both themes. */
 .panel {
@@ -149,6 +149,18 @@
   background: var(--c);
   border-color: var(--c);
   color: var(--color-brand-contrast-dark);
+}
+
+/* One choice of several (the translation): a radio button, not a tick box. */
+.round {
+  border-radius: 9999px;
+}
+
+.pip {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: currentColor;
 }
 
 .label {

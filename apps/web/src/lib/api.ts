@@ -871,6 +871,15 @@ export async function getPublicLibrary(): Promise<SourceDocument[]> {
   }
 }
 
+/** The Bible translations a search can use now (`GET /v1/bible-translations`, public). */
+export async function getBibleTranslations(): Promise<string[]> {
+  const res = await fetch(`${API_URL}/v1/bible-translations`);
+  if (!res.ok) throw new Error(`API error ${res.status}`);
+  const data = await res.json() as { translations?: unknown };
+  if (!Array.isArray(data.translations)) throw new Error("API error: no translations");
+  return data.translations.filter((code): code is string => typeof code === "string");
+}
+
 // ── V2 Evaluate (Custom Source Scores) ────────────────────────────────────
 
 export class EvaluateRateLimitError extends Error {

@@ -18,6 +18,7 @@ import { LIFT } from "@/lib/lift";
 import { excerptSourceUrl, isExcerptOnly } from "@/lib/reader-access";
 import { OverviewNotes } from "@/components/common/PassageFacts";
 import { parseOverviewNotes } from "@/lib/card-notes";
+import { DOUAY_RHEIMS, translationName } from "@/lib/bible-translations";
 import { certaintyTag, formatAttribution, formatDate, formatTranslation } from "@/lib/attribution";
 import { heldCountLabel } from "@/lib/held-texts";
 import { buildLibraryIndex, searchLibrary } from "@/lib/library-search";
@@ -128,9 +129,12 @@ export function bookRank(title: string): number {
 }
 
 /** The documents in the order the Library lists them: the API's, with Bible books in
- *  canonical order. Library search keeps this order among equal matches. */
+ *  canonical order, the default translation's before the Douay-Rheims's. Library search
+ *  keeps this order among equal matches. */
 export function libraryOrder(docs: SourceDocument[]): SourceDocument[] {
-  const bible = docs.filter((d) => d.collection === "bible").sort((a, b) => bookRank(a.title) - bookRank(b.title));
+  const bible = docs.filter((d) => d.collection === "bible")
+    .sort((a, b) => Number(a.translation === DOUAY_RHEIMS) - Number(b.translation === DOUAY_RHEIMS)
+      || bookRank(a.title) - bookRank(b.title));
   let next = 0;
   return docs.map((d) => (d.collection === "bible" ? bible[next++] : d));
 }
@@ -338,7 +342,12 @@ function ExcerptNotes({ doc }: { doc: SourceDocument }) {
   return notes ? <OverviewNotes notes={notes} className="mt-1 text-xs" /> : null;
 }
 
-function DocRow({ doc, opener }: { doc: SourceDocument; opener: DocOpener }) {
+function DocRow({ doc, opener, nameBible = false }: {
+  doc: SourceDocument;
+  opener: DocOpener;
+  /** Two Bibles are listed, so a book's row names its own in words, not by its code. */
+  nameBible?: boolean;
+}) {
   const attribution = [
     formatAttribution(doc.author, doc.facts, null, { certainty: false }),
     formatDate(doc.facts, doc.year),
@@ -359,7 +368,8 @@ function DocRow({ doc, opener }: { doc: SourceDocument; opener: DocOpener }) {
           )}
           {certainty && <CertaintyTag tag={certainty} />}
           {doc.translation && (
-            <span className="text-brand-muted text-xs ml-1">· {doc.translation}</span>
+            <span className="text-brand-muted text-xs ml-1">· {
+              (nameBible && doc.collection === "bible" && translationName(doc.translation)) || doc.translation}</span>
           )}
           <HeldCount doc={doc} />
           <ExcerptNotes doc={doc} />
@@ -507,7 +517,9 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
 
   const nonBibleSources = sources.filter((s) => s.collection !== "bible");
   const totalPassages = sources.reduce((sum, s) => sum + s.chunk_count, 0);
-  const totalDocuments = nonBibleSources.length + (sources.some((s) => s.collection === "bible") ? 1 : 0);
+  // Each Bible counts as one document.
+  const bibles = new Set(sources.flatMap((s) => (s.collection === "bible" ? [s.translation] : []))).size;
+  const totalDocuments = nonBibleSources.length + bibles;
 
   if (loading) return <LibrarySkeleton />;
 
@@ -606,7 +618,7 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
           <section>
             <p className="mb-3 text-xs text-brand-muted">{filteredSources.length} {filteredSources.length === 1 ? "document" : "documents"}</p>
             <ul className="space-y-1.5">
-              {filteredSources.map((doc) => <DocRow key={doc.id} doc={doc} opener={opener} />)}
+              {filteredSources.map((doc) => <DocRow key={doc.id} doc={doc} opener={opener} nameBible={bibles > 1} />)}
             </ul>
           </section>
         )}

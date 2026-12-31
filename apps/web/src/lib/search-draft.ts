@@ -1,4 +1,5 @@
 import type { SearchPreferenceDraft } from "./api";
+import { BIBLE_TRANSLATION, canonicalTranslation } from "./bible-translations";
 import { SCOPE_FACETS, scopeOptions, type ScopeFacet, type ScopeSelection } from "./collection-scopes";
 import { ALL_COLLECTION_KEYS, canonicalCollectionKey } from "./collections";
 
@@ -29,21 +30,11 @@ export type SearchDraftEvent =
   | { readonly type: "document-toggled"; readonly collection: string; readonly document: string }
   | { readonly type: "scope-only"; readonly collection: string; readonly facet: ScopeFacet; readonly value: string }
   | { readonly type: "scope-all"; readonly collection: string; readonly facet: ScopeFacet }
-  | { readonly type: "scopes-cleared" };
+  | { readonly type: "scopes-cleared" }
+  | { readonly type: "translation-chosen"; readonly translation: string };
 
 /** The events that change one collection, as its pill and filter panel send them. */
 export type ScopeEvent = Extract<SearchDraftEvent, { readonly collection: string }>;
-
-/** Every Bible document is the World English Bible, Catholic Edition, so it is the only
- * translation. "CPDV" (the old stored default) and "douay-rheims" named translations the
- * corpus never held; a stored preference, saved draft or past search may still carry them. */
-export const BIBLE_TRANSLATION = "WEB-C";
-const OLD_TRANSLATION_ALIASES = new Set<unknown>(["CPDV", "douay-rheims"]);
-
-/** "WEB-C" for "WEB-C" or an old alias; null for anything else. */
-export function canonicalTranslation(value: unknown): string | null {
-  return value === BIBLE_TRANSLATION || OLD_TRANSLATION_ALIASES.has(value) ? BIBLE_TRANSLATION : null;
-}
 
 export const DEFAULT_GUEST_SEARCH_PREFERENCES: SearchPreferenceDraft = {
   preferred_translation: BIBLE_TRANSLATION,
@@ -175,6 +166,10 @@ export function transitionSearchDraft(draft: SearchDraft, event: SearchDraftEven
       return draft.scopes === undefined
         ? draft
         : buildSearchDraft(draft.collections, draft.translation);
+    case "translation-chosen":
+      return event.translation === draft.translation || canonicalTranslation(event.translation) !== event.translation
+        ? draft
+        : buildSearchDraft(draft.collections, event.translation, draft.excluded);
   }
 
   if (!ALL_COLLECTION_KEYS.includes(event.collection)) return draft;

@@ -1,3 +1,4 @@
+import { DOUAY_RHEIMS } from "@/lib/bible-translations";
 import { bookPath, chapterPath, shortId, SITE_URL } from "./address";
 import { isShort } from "./describe";
 import { CHAPTERS_IN_SITEMAP } from "./sitemap-books";
@@ -13,17 +14,21 @@ function urlset(paths: string[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset ${NAMESPACE}>\n${urls.join("\n")}\n</urlset>\n`;
 }
 
+/** The open books Google is told of: not the Douay-Rheims, a second copy of the same 73
+ *  books on well-known sites already (Carter, 31 Dec 2026). */
+const listedBooks = async () => (await openBooks()).filter((book) => book.translation !== DOUAY_RHEIMS);
+
 const listsChapters = (book: OpenBook) => CHAPTERS_IN_SITEMAP === "all" || CHAPTERS_IN_SITEMAP.has(book.id);
 
 export async function sitemapIndex(): Promise<string> {
-  const files = ["books", ...(await openBooks()).filter(listsChapters).map((book) => `chapters-${shortId(book.id)}`)];
+  const files = ["books", ...(await listedBooks()).filter(listsChapters).map((book) => `chapters-${shortId(book.id)}`)];
   const entries = files.map((file) => `<sitemap><loc>${SITE_URL}/sitemaps/${file}.xml</loc></sitemap>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex ${NAMESPACE}>\n${entries.join("\n")}\n</sitemapindex>\n`;
 }
 
 /** One file of the index, or null when there is no such file. */
 export async function sitemapFile(name: string): Promise<string | null> {
-  const books = await openBooks();
+  const books = await listedBooks();
   if (name === "books.xml") return urlset(["/", ...books.map(bookPath)]);
   const id = /^chapters-([0-9a-f]{8})\.xml$/.exec(name)?.[1];
   const named = books.filter((book) => shortId(book.id) === id && listsChapters(book));

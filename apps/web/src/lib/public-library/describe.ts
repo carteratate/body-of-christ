@@ -37,7 +37,9 @@ export function bookFacts(document: DocumentInfo) {
 export function bookName(document: DocumentInfo): string {
   const { author, translation } = bookFacts(document);
   if (author) return `${document.title}, by ${author}`;
-  return document.collection === "bible" && translation ? `${document.title} (${translation})` : document.title;
+  // "(Douay-Rheims Bible, Challoner revision)": no brackets inside brackets.
+  return document.collection === "bible" && translation
+    ? `${document.title} (${translation.replace(/ \((.+)\)$/, ", $1")})` : document.title;
 }
 
 /** The chapter's label, told apart from another chapter of the book with the same one. */
