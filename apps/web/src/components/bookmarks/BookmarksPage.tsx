@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useAppContext } from "@/components/layout/AppShell";
 import { LoadError } from "@/components/common/LoadError";
@@ -12,6 +12,10 @@ import { Toast, useToast } from "@/components/common";
 import { normalizeForSearch } from "@/lib/contents-tree";
 import { getCollectionMeta } from "@/lib/collections";
 import { trackPassageUnsaved } from "@/lib/analytics";
+import { useGrowingCount } from "@/lib/useGrowingCount";
+
+// Cards drawn with the page, enough for a tall screen, and then at a time.
+const CARDS = { first: 6, step: 6 };
 
 function compareBookmarksNewest(first: Bookmark, second: Bookmark): number {
   const timestampDifference = Date.parse(second.created_at) - Date.parse(first.created_at);
@@ -62,8 +66,10 @@ export function BookmarksPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
 
+  // What is typed shows at once; the passages found follow as soon as they are ready.
+  const shownQuery = useDeferredValue(query);
   const filteredBookmarks = useMemo(() => {
-    const term = normalizeForSearch(query.trim());
+    const term = normalizeForSearch(shownQuery.trim());
     if (!term) return bookmarks;
     return bookmarks.filter((bookmark) => {
       const source = bookmark.chunk?.source;
@@ -78,15 +84,17 @@ export function BookmarksPage() {
         collectionLabel,
       ].some((value) => normalizeForSearch(value ?? "").includes(term));
     });
-  }, [bookmarks, query]);
+  }, [bookmarks, shownQuery]);
+  const cardCount = useGrowingCount(bookmarks.length, CARDS);
 
-  function handleNoteUpdated(bookmarkId: string, note: string | null) {
+  // Both stay the same between renders, so a card is drawn again only when it changes.
+  const handleNoteUpdated = useCallback((bookmarkId: string, note: string | null) => {
     setBookmarks((prev) =>
       prev.map((b) => (b.id === bookmarkId ? { ...b, note } : b))
     );
-  }
+  }, []);
 
-  async function handleRemove(bookmark: Bookmark) {
+  const handleRemove = useCallback(async (bookmark: Bookmark) => {
     if (!token) return;
     const mutationRequestId = requestRef.current;
     setBookmarks((prev) => prev.filter((b) => b.id !== bookmark.id));
@@ -104,7 +112,7 @@ export function BookmarksPage() {
       setBookmarkForChunk(bookmark.chunk_id, bookmark.id);
       showToast("Couldn't remove passage. Restored.", "error");
     }
-  }
+  }, [setBookmarkForChunk, showToast, token]);
 
   if (loading) return <SavedPassagesSkeleton />;
 
@@ -150,7 +158,7 @@ export function BookmarksPage() {
 
         {!error && bookmarks.length > 0 && (
           <div className="space-y-3">
-            {filteredBookmarks.map((bookmark) => (
+            {filteredBookmarks.slice(0, cardCount).map((bookmark) => (
               <BookmarkCard
                 key={bookmark.id}
                 bookmark={bookmark}
