@@ -12,6 +12,7 @@ import { peekGuestSessionTag } from "@/lib/trial";
 const state = vi.hoisted(() => ({
   token: "user-a",
   listReadingProgress: vi.fn(),
+  getToc: vi.fn(),
   sources: [] as SourceDocument[],
   guestGate: null as null | { requestSignup: ReturnType<typeof vi.fn> },
 }));
@@ -32,6 +33,7 @@ vi.mock("@/components/layout/guestGate", () => ({ useGuestGate: () => state.gues
 vi.mock("@/lib/api", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/api")>(),
   listReadingProgress: state.listReadingProgress,
+  getToc: state.getToc,
 }));
 
 beforeEach(() => {
@@ -494,5 +496,20 @@ describe("SourcesPage rows a phone may skip", () => {
     act(() => { window.innerWidth += 100; window.dispatchEvent(new Event("resize")); });
     expect(rows()).toBe("");
     await waitFor(() => expect(rows()).toBe("settled"));
+  });
+});
+
+describe("SourcesPage opening a book", () => {
+  it("asks for its contents at the tap, and leaves a failure to the reader", async () => {
+    state.listReadingProgress.mockResolvedValue([]);
+    state.getToc.mockRejectedValue(new Error("offline"));
+    state.sources = [
+      { id: "doc-1", title: "Rerum Novarum", author: "Pope Leo XIII", year: 1891, collection: "papal", translation: null, chunk_count: 50, metadata: {}, reader_access: "full" },
+    ] as unknown as SourceDocument[];
+    render(<SourcesPage />);
+    const row = await screen.findByRole("link", { name: /Rerum Novarum/ });
+    expect(state.getToc).not.toHaveBeenCalled();
+    fireEvent.click(row);
+    expect(state.getToc).toHaveBeenCalledExactlyOnceWith("user-a", "doc-1", expect.any(AbortSignal), undefined, "top");
   });
 });

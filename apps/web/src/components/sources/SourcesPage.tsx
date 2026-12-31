@@ -11,6 +11,8 @@ import { SearchField } from "@/components/common/SearchField";
 import { LibrarySkeleton } from "@/components/common/PageSkeletons";
 import { listReadingProgress, type ReadingProgress, type SourceDocument } from "@/lib/api";
 import { COLLECTIONS, getCollectionMeta } from "@/lib/collections";
+import { warmToc } from "@/lib/reader-cache";
+import { getGuestSessionToken } from "@/lib/trial";
 import { readerHref } from "@/lib/readerNavigation";
 import { useReaderReturnKey } from "@/lib/useReaderReturnKey";
 import { IntentLink } from "@/components/common";
@@ -53,7 +55,7 @@ function readSearchState(isGuest: boolean): { query: string; collection: string 
 /** How the Library's rows link to the reader: one href per document, one same-tab hook. */
 interface DocOpener {
   href: (docId: string) => string;
-  onNavigate: () => void;
+  onNavigate: (docId: string) => void;
   /** For a guest: the documents they cannot open yet, which ask them to sign up instead. */
   locked?: (doc: SourceDocument) => boolean;
   onLocked?: () => void;
@@ -86,7 +88,7 @@ function DocLink({ doc, opener, className, children }: {
     );
   }
   return (
-    <IntentLink href={opener.href(doc.id)} onNavigate={opener.onNavigate} className={className}>
+    <IntentLink href={opener.href(doc.id)} onNavigate={() => opener.onNavigate(doc.id)} className={className}>
       {children}
     </IntentLink>
   );
@@ -520,14 +522,19 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
   );
   const opener = useMemo<DocOpener>(() => ({
     href: (docId) => libraryHref(docId),
-    onNavigate: markReturn,
+    onNavigate: (docId) => {
+      markReturn();
+      try {
+        warmToc(isGuest ? { token: null, guestToken: getGuestSessionToken() } : { token }, docId);
+      } catch { /* no storage for a guest's session: an error here would stop the navigation */ }
+    },
     // A guest reads only the documents their own search found; the rest ask them to sign up.
     ...(isGuest ? {
       // Public-domain full-text documents open for everyone (the API checks the same).
       locked: (doc: SourceDocument) => !doc.open_to_guests && !guestDocs.has(doc.id),
       onLocked: () => guestGate?.requestSignup("library"),
     } : {}),
-  }), [guestDocs, guestGate, isGuest, libraryHref, markReturn]);
+  }), [guestDocs, guestGate, isGuest, libraryHref, markReturn, token]);
 
   const fetchProgress = useCallback((signal?: AbortSignal) => {
     if (!token) return Promise.resolve();

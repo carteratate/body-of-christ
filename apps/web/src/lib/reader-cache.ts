@@ -58,6 +58,16 @@ export function loadToc(access: ReaderAccess, docId: string, signal?: AbortSigna
   return tocCache.get(key, (shared) => getToc(access.token ?? "", docId, shared, access.guestToken, "top"), signal);
 }
 
+/** Asks for a document's contents at the tap that opens it, so the reader finds them on their
+ *  way. A failure is the reader's to meet: it asks again. */
+export function warmToc(access: ReaderAccess, docId: string): void {
+  if (!access.token && !access.guestToken) return;
+  const controller = new AbortController();
+  // Given up before the reader's own limit, so that its retry starts a new request.
+  setTimeout(() => controller.abort(), 9_000);
+  loadToc(access, docId, controller.signal).catch(() => undefined);
+}
+
 /** The same with every level of its contents tree. */
 export function loadWholeToc(access: ReaderAccess, docId: string, signal?: AbortSignal): Promise<TocResponse> {
   return wholeTocCache.get(
