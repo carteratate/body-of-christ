@@ -11,8 +11,10 @@ import { AUTHENTICATED_ROUTES } from "../components/layout/AuthenticatedRouteShe
 
 const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
-// Pages drawn without a shell on purpose. Guest prefixes take GuestShell.
+// Pages drawn without a shell on purpose.
 const BARE = ["/", "/login", "/signup", "/update-password", "/privacy", "/onboarding-preview", "/search-animation-preview"];
+// Guest or signed-in frame, by the visitor. Guest prefixes take GuestShell.
+const EITHER = ["/questions"];
 const GUEST = ["/guest", "/search/guest", "/reader/guest"];
 
 const under = (route: string, prefix: string) => route === prefix || route.startsWith(`${prefix}/`);
@@ -29,7 +31,7 @@ describe("every page has a shell", () => {
     // A signed-in page missing here renders bare, without AppShell and its context: add it
     // to AUTHENTICATED_ROUTES. A public page goes in BARE.
     const known = BARE.includes(page)
-      || [...GUEST, ...AUTHENTICATED_ROUTES].some((prefix) => under(page, prefix));
+      || [...GUEST, ...EITHER, ...AUTHENTICATED_ROUTES].some((prefix) => under(page, prefix));
     expect(known).toBe(true);
   });
 });

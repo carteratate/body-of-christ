@@ -4,6 +4,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { SearchHistoryPage, SearchSummaryV2 } from "@/lib/api";
+import { trackHistoryRestored } from "@/lib/analytics";
 import { __resetClientCachesForTests } from "@/lib/client-cache";
 import { HistoryPage } from "./HistoryPage";
 import { deferred } from "@/test/deferred";
@@ -75,6 +76,21 @@ afterEach(() => {
 });
 
 describe("HistoryPage loading", () => {
+  it("opens a question page from its entry, with no search to restore", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    api.getSearchHistoryPage.mockResolvedValue({ searches: [{ ...summary("q"), question_slug: "why-pray" }, summary("s1")], next_cursor: null });
+    render(<HistoryPage />);
+    const question = await screen.findByRole("link", { name: "query q" });
+    expect(question.getAttribute("href")).toBe("/questions/why-pray");
+    fireEvent.pointerEnter(question, { pointerType: "mouse" });
+    await act(async () => { await vi.advanceTimersByTimeAsync(2000); });
+    expect(api.getSearchResults).not.toHaveBeenCalled();
+    fireEvent.click(question);
+    expect(trackHistoryRestored).not.toHaveBeenCalled();
+    fireEvent.click(row("s1"));
+    expect(trackHistoryRestored).toHaveBeenCalledTimes(1);
+  });
+
   it("shows the skeleton and loads the first page when AppShell has none yet", async () => {
     render(<HistoryPage />);
 

@@ -27,6 +27,7 @@ export function GuestShell({ children }: { children: React.ReactNode }) {
   const closeMobileNav = menu.close;
   const [showSignup, setShowSignup] = useState(false);
   const [signupReason, setSignupReason] = useState<SignupReason>("feature");
+  const [signupHref, setSignupHref] = useState<string>();
   const [searchCount, setSearchCount] = useState(0);
   const [savedChunkIds, setSavedChunkIds] = useState<string[]>([]);
   const [pastSearches, setPastSearches] = useState<GuestSearchSummary[]>([]);
@@ -63,13 +64,14 @@ export function GuestShell({ children }: { children: React.ReactNode }) {
 
   // Gated navigation opens a dismissible signup explanation. Also dismiss the
   // mobile drawer so the modal isn't stacked behind it.
-  const requestSignup = useCallback((reason: SignupReason = "feature") => {
+  const requestSignup = useCallback((reason: SignupReason = "feature", href?: string) => {
     closeMobileNav();
     // "limit" comes only when this browser's count is already at the limit or the API
     // answered trial_exhausted, which is final for the session (a network's daily cap
     // or a search still running arrive as rate limits instead).
     if (reason === "limit") setSearchCount(markGuestSearchesExhausted());
     setSignupReason(reason);
+    setSignupHref(href);
     setShowSignup(true);
   }, [closeMobileNav]);
 
@@ -142,7 +144,7 @@ export function GuestShell({ children }: { children: React.ReactNode }) {
     <AppContext.Provider value={value}>
       <GuestGateContext.Provider value={guestGate}>
         <ShellFrame Sidebar={Sidebar} menu={menu}>{children}</ShellFrame>
-        <GuestSignupModal isOpen={showSignup} reason={signupReason} onDismiss={() => setShowSignup(false)} />
+        <GuestSignupModal isOpen={showSignup} reason={signupReason} href={signupHref} onDismiss={() => setShowSignup(false)} />
       </GuestGateContext.Provider>
     </AppContext.Provider>
   );

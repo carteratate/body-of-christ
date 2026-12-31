@@ -3,15 +3,13 @@
 import { useCallback, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { usePendingNavigation } from "@/components/common/NavPending";
-import { consumeReaderReturnKey, guestSearchHref, hasReaderReturnMarker, type ReaderOrigin } from "@/lib/readerNavigation";
+import { consumeReaderReturnKey, guestSearchHref, hasReaderReturnMarker, readerQuestionPath, type ReaderOrigin } from "@/lib/readerNavigation";
 
-const FALLBACK: Record<ReaderOrigin, string> = {
+const FALLBACK: Record<Exclude<ReaderOrigin, "question">, string> = {
   saved: "/bookmarks",
   history: "/history",
   search: "/search",
   library: "/sources",
-  // Signed-in visitors never see the example (middleware sends them to /search).
-  example: "/search",
 };
 
 /**
@@ -21,22 +19,24 @@ const FALLBACK: Record<ReaderOrigin, string> = {
  * is prefetched as soon as the reader mounts, and `pending` drives the cue
  * while it loads.
  */
-export function useReaderBack({ isGuest, origin, returnKey, preview }: {
+export function useReaderBack({ isGuest, origin, question, returnKey, preview }: {
   isGuest: boolean;
   origin: ReaderOrigin;
+  /** The slug of the question page it was opened from. */
+  question: string | null;
   returnKey: string | null;
   preview: boolean;
 }) {
   const router = useRouter();
   const { pending, push } = usePendingNavigation();
-  // A guest returns to guest search, or to the public Library or the example they came from.
-  const fallback = isGuest
-    ? (origin === "library" ? "/guest/sources" : origin === "example" ? "/guest/example"
-      : guestSearchHref(preview))
-    : FALLBACK[origin];
+  // Everyone returns to the question page they came from, and a guest otherwise to guest
+  // search or the public Library.
+  const fallback = origin === "question" ? readerQuestionPath(question)
+    : isGuest ? (origin === "library" ? "/guest/sources" : guestSearchHref(preview))
+      : FALLBACK[origin];
 
-  // A guest returns by history only to the public Library or the example they came from.
-  const guestPushes = isGuest && origin !== "library" && origin !== "example";
+  // A guest returns by history only to the public Library or the question they came from.
+  const guestPushes = isGuest && origin !== "library" && origin !== "question";
 
   useEffect(() => {
     if (guestPushes || !hasReaderReturnMarker(returnKey, origin)) router.prefetch(fallback);

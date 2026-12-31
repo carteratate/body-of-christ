@@ -12,6 +12,7 @@ import {
   readLinkMarkers,
   resetAnalyticsForTests,
   sanitizeEventProperties,
+  trackQuestionViewed,
 } from "./analytics";
 import { claimMovedWork } from "./analytics-rules";
 
@@ -52,6 +53,16 @@ describe("event properties", () => {
     })).toEqual({});
   });
 
+  it("names a question page by the ID the API served, and by nothing else", () => {
+    expect(sanitizeEventProperties("example_search_started", { slug: "why-forgive" })).toEqual({});
+    trackQuestionViewed({ questionId: "why-forgive", passageCount: 12, isGuest: true });
+    expect(posthog.capture).toHaveBeenLastCalledWith("example_viewed",
+      expect.objectContaining({ audience: "guest", slug: "why-forgive", available: true, passage_count: 12 }));
+    expect(sanitizeEventProperties("example_search_started", { slug: "why-forgive" })).toEqual({ slug: "why-forgive" });
+    expect(sanitizeEventProperties("example_search_started", { slug: "why does God allow it" })).toEqual({});
+    expect(analyticsPath("/questions/why-does-god-allow-suffering")).toBe("/questions/[question]");
+  });
+
   it("keeps only known collection keys, translating old ones", () => {
     expect(sanitizeEventProperties("search_started", {
       collections: ["summa", "canon-law", "my private notes", "summa"],
@@ -70,7 +81,7 @@ describe("event properties", () => {
 
   it("declares no free-text property anywhere", () => {
     const kinds = Object.values(EVENTS).flatMap((specs) => Object.values(specs).map((spec) => spec.kind));
-    expect(new Set(kinds)).toEqual(new Set(["oneOf", "flag", "count", "collection", "collections"]));
+    expect(new Set(kinds)).toEqual(new Set(["question", "oneOf", "flag", "count", "collection", "collections"]));
   });
 });
 

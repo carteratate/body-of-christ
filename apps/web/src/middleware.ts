@@ -1,7 +1,9 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { authStateFromClaims, redirectWithSession, type AuthState } from "@/lib/supabase/middleware";
+import { authStateFromClaims, redirectWithSession, withSession, type AuthState } from "@/lib/supabase/middleware";
 import { carriedLinkMarkers } from "@/lib/analytics-rules";
+import { questionSlugs } from "@/lib/question-server";
+import { afterSignIn, QUESTIONS_PATH, questionSlugOf } from "@/lib/questions";
 
 export default async function middleware(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
@@ -74,10 +76,14 @@ export default async function middleware(request: NextRequest) {
     return supabaseResponse;
   }
 
-  // The curated example (WS5) is for visitors without an account: a signed-in one is
-  // already past the landing page, so the app's own search is where they belong.
-  if (pathname === "/guest/example") {
-    return auth === "signed-in" ? redirect("/search") : supabaseResponse;
+  // A question page is for everyone. One that does not exist is a 404, decided here: the
+  // app's loading screen sends a 200 before a page can say so. If the API cannot list them,
+  // the page itself tries.
+  if (pathname.startsWith(`${QUESTIONS_PATH}/`)) {
+    const slugs = await questionSlugs();
+    const slug = questionSlugOf(pathname);
+    if (!slugs || (slug && slugs.includes(slug))) return supabaseResponse;
+    return withSession(NextResponse.rewrite(new URL("/questions/missing/page", request.url), { request }), supabaseResponse);
   }
 
   if (pathname === "/guest/about" || pathname === "/guest/about/sources" || pathname === "/guest/feedback" || pathname === "/guest/sources") {
@@ -102,7 +108,7 @@ export default async function middleware(request: NextRequest) {
   }
 
   if (auth === "signed-in" && (pathname === "/login" || pathname === "/signup")) {
-    return redirect("/search");
+    return redirect(afterSignIn(request.nextUrl.searchParams.get("next")));
   }
 
   return supabaseResponse;
@@ -117,6 +123,7 @@ export const config = {
     "/feedback/:path*",
     "/about/:path*",
     "/guest/:path*",
+    "/questions/:path*",
     "/sources",
     "/bookmarks/:path*",
     "/reader/:path*",

@@ -70,6 +70,21 @@ describe("LoginForm", () => {
     ).toBe(true);
   });
 
+  it("carries the question page and the passage to save through Google and the confirmation email", async () => {
+    const next = "/questions/why-pray?save=e6ecda70-a4c6-536b-8c72-c0da877b6cb0";
+    window.history.replaceState({}, "", `/signup?next=${encodeURIComponent(next)}`);
+    render(<LoginForm initialMode="sign-up" />);
+    await userEvent.type(screen.getByLabelText("Email"), "a@b.co");
+    await userEvent.type(screen.getByLabelText("Password"), "long enough");
+    await userEvent.type(screen.getByLabelText("Confirm password"), "long enough");
+    await userEvent.click(screen.getByRole("button", { name: "Create account" }));
+    const callback = `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
+    expect(mocks.signUp).toHaveBeenCalledWith(expect.objectContaining({ options: { emailRedirectTo: callback } }));
+
+    await userEvent.click(screen.getByRole("button", { name: "Continue with Google" }));
+    expect(mocks.signInWithOAuth).toHaveBeenCalledWith({ provider: "google", options: { redirectTo: `${callback}&flow=google` } });
+  });
+
   it("re-enables the form when Google sign-in cannot start", async () => {
     mocks.signInWithOAuth.mockResolvedValue({ data: {}, error: new Error("provider disabled") });
     render(<LoginForm />);

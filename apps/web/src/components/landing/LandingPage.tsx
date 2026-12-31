@@ -1,9 +1,10 @@
 import { GOLD_LIFT } from "@/lib/lift";
 import Link from "next/link";
 import { BrandLogo } from "@/components/common/BrandLogo";
+import { EXAMPLE_QUESTION_SLUG, questionPath } from "@/lib/questions";
 import { SITE_DESCRIPTION } from "@/lib/site-description";
 
-/** The landing page's two actions (5B): the curated example first, then the visitor's
+/** The landing page's two actions (5B): an example question page first, then the visitor's
  *  own search, smaller and unfilled beneath it. */
 export function LandingPage({ href = "/search/guest" }: { href?: string }) {
   return (
@@ -20,7 +21,7 @@ export function LandingPage({ href = "/search/guest" }: { href?: string }) {
           {/* Prefetched whole: the example's passages come with the page, so the tap opens it
               at once instead of waiting on the server (the page is dynamic, and a default
               prefetch stops at its loading screen). */}
-          <Link href="/guest/example" prefetch className={`font-brand inline-flex min-h-13 items-center justify-center bg-brand-accent text-brand-bg rounded-lg px-10 text-lg font-semibold ${GOLD_LIFT} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg`}>
+          <Link href={questionPath(EXAMPLE_QUESTION_SLUG)} prefetch className={`font-brand inline-flex min-h-13 items-center justify-center bg-brand-accent text-brand-bg rounded-lg px-10 text-lg font-semibold ${GOLD_LIFT} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg`}>
             <span className="brand-caps-trim">Try an Example</span>
           </Link>
           <Link href={href} className="inline-flex min-h-11 items-center justify-center rounded-md bg-transparent px-3 text-base text-brand-muted transition-colors hover:text-brand-accent focus-visible:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">

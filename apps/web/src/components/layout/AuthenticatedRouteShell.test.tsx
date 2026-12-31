@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { refuseSession } from "./useHasSession";
 import { AuthenticatedRouteShell } from "./AuthenticatedRouteShell";
 
 const state = vi.hoisted(() => ({ pathname: "/search", mounts: 0 }));
@@ -56,6 +57,22 @@ describe("AuthenticatedRouteShell", () => {
     view.rerender(<AuthenticatedRouteShell><div>Login page</div></AuthenticatedRouteShell>);
     expect(screen.queryByTestId("authenticated-shell")).toBeNull();
     expect(screen.queryByTestId("guest-shell")).toBeNull();
+  });
+
+  it("draws a question page in the visitor's own frame, and a guest's once the session is refused", () => {
+    state.pathname = "/questions/why-pray";
+    const view = render(<AuthenticatedRouteShell><div>Question</div></AuthenticatedRouteShell>);
+    expect(screen.getByTestId("guest-shell")).toBeTruthy();
+    // What an unfinished sign-in leaves is no session.
+    document.cookie = "sb-test-auth-token-code-verifier=x; path=/";
+    view.rerender(<AuthenticatedRouteShell><div>Question</div></AuthenticatedRouteShell>);
+    expect(screen.getByTestId("guest-shell")).toBeTruthy();
+    document.cookie = "sb-test-auth-token.0=x; path=/";
+    view.rerender(<AuthenticatedRouteShell><div>Question</div></AuthenticatedRouteShell>);
+    expect(screen.getByTestId("authenticated-shell")).toBeTruthy();
+    act(refuseSession);
+    expect(screen.getByTestId("guest-shell")).toBeTruthy();
+    document.cookie = "sb-test-auth-token.0=; path=/; max-age=0";
   });
 
   it("wraps public guest information pages in the guest shell", () => {

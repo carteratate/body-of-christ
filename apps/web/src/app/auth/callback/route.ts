@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { confirmedSignupMethod, SIGNUP_COOKIE } from "@/lib/analytics-rules";
+import { questionSlugOf } from "@/lib/questions";
 
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
@@ -49,5 +50,10 @@ export async function GET(request: NextRequest) {
   // Email links land here too, so only a flow LoginForm marked as Google gets
   // the Google message; an expired confirmation link keeps its own.
   const reason = searchParams.get("flow") === "google" ? "oauth" : "auth";
-  return NextResponse.redirect(`${origin}/login?error=${reason}`);
+  const failed = new URL("/login", origin);
+  failed.searchParams.set("error", reason);
+  // A confirmation link opened in another browser fails here, its account made: signing in
+  // still leads back to the question page and the passage to save.
+  if (questionSlugOf(next.split("?", 1)[0])) failed.searchParams.set("next", next);
+  return NextResponse.redirect(failed);
 }
