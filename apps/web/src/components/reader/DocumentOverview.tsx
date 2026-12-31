@@ -122,6 +122,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
   const preview = params.get("preview") === "1";
   const originParam = params.get("from");
   const origin = parseReaderOrigin(originParam);
+  const question = params.get("question");
   const returnKey = params.get("returnKey");
   const [documentInfo, setDocumentInfo] = useState<DocumentInfo | null>(initial?.toc.document ?? null);
   const [chapters, setChapters] = useState<TocEntry[]>(initial?.toc.chapters ?? []);
@@ -188,7 +189,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
       if (requestId !== requestRef.current) return;
       if (caught instanceof ReaderMovedError) {
         // The document moved: open where it went, keeping how the reader was entered.
-        routerRef.current.replace(movedReaderHref(caught.redirect, { origin, returnKey, isGuest, guideBack, preview }));
+        routerRef.current.replace(movedReaderHref(caught.redirect, { origin, question, returnKey, isGuest, guideBack, preview }));
         return;
       }
       if (caught instanceof ReaderRestrictedError) setRestricted({ request: requestKey, sourceUrl: caught.sourceUrl });
@@ -203,7 +204,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
       controller.abort();
       requestRef.current += 1;
     };
-  }, [docId, guestToken, guideBack, initial, isGuest, origin, preview, requestKey, retryKey, returnKey, signedIn]);
+  }, [docId, guestToken, guideBack, initial, isGuest, origin, preview, question, requestKey, retryKey, returnKey, signedIn]);
 
   // The rest of a public page's tree.
   useEffect(() => {
@@ -246,6 +247,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
       return;
     }
     const next = new URLSearchParams({ from: origin, chapter: chapterKey });
+    if (question) next.set("question", question);
     if (anchor) next.set("anchor", anchor);
     if (isReaderReturnKey(returnKey)) next.set("returnKey", returnKey);
     if (isGuest && params.get("preview") === "1") next.set("preview", "1");
@@ -260,7 +262,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
     else window.history.pushState(null, "", destination);
   }
 
-  const { goBack, pending: backPending } = useReaderBack({ isGuest, origin, returnKey, preview: params.get("preview") === "1" });
+  const { goBack, pending: backPending } = useReaderBack({ isGuest, origin, question, returnKey, preview: params.get("preview") === "1" });
 
   const backLabel = READER_BACK_TARGET[origin];
 
@@ -352,7 +354,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
                   <p>
                     {superseded}
                     {facts?.superseded_by && !isGuest && (
-                      <> <a href={movedReaderHref({ document_id: facts.superseded_by }, { origin, returnKey: null, isGuest, guideBack: false, preview: false })} className="text-brand-accent hover:underline">Read the current text</a></>
+                      <> <a href={movedReaderHref({ document_id: facts.superseded_by }, { origin, question, returnKey: null, isGuest, guideBack: false, preview: false })} className="text-brand-accent hover:underline">Read the current text</a></>
                     )}
                   </p>
                 )}

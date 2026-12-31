@@ -5,6 +5,7 @@ import "./globals.css";
 import { PostHogProvider } from "@/components/layout/PostHogProvider";
 import { AuthenticatedRouteShell } from "@/components/layout/AuthenticatedRouteShell";
 import { SITE_TAGLINE } from "@/lib/site-description";
+import { isSessionCookie } from "@/lib/session-cookie";
 import { THEME_COOKIE } from "@/lib/theme-cookie";
 
 // Brand heading font, set in capitals by .font-brand in globals.css.
@@ -36,6 +37,7 @@ export default async function RootLayout({
 }>) {
   const cookieStore = await cookies();
   const theme = cookieStore.get(THEME_COOKIE)?.value;
+  const hasSession = cookieStore.getAll().some((cookie) => isSessionCookie(cookie.name));
 
   return (
     <html
@@ -46,7 +48,7 @@ export default async function RootLayout({
     >
       <body className="h-full antialiased">
         <PostHogProvider>
-          <AuthenticatedRouteShell>{children}</AuthenticatedRouteShell>
+          <AuthenticatedRouteShell hasSession={hasSession}>{children}</AuthenticatedRouteShell>
         </PostHogProvider>
       </body>
     </html>

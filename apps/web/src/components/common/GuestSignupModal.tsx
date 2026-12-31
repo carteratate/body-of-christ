@@ -11,6 +11,8 @@ interface GuestSignupModalProps {
   isOpen: boolean;
   onDismiss: () => void;
   reason?: SignupReason;
+  /** The sign-up page, with where to return to if there is somewhere. */
+  href?: string;
 }
 
 const COPY = {
@@ -36,12 +38,12 @@ const COPY = {
   },
 } as const;
 
-export function GuestSignupModal({ isOpen, onDismiss, reason = "feature" }: GuestSignupModalProps) {
+export function GuestSignupModal({ isOpen, onDismiss, reason = "feature", href = "/signup" }: GuestSignupModalProps) {
   const router = useRouter();
   // An open dialog is intent enough: warm sign-up so the click shows it at once.
   useEffect(() => {
-    if (isOpen) router.prefetch("/signup");
-  }, [isOpen, router]);
+    if (isOpen) router.prefetch(href);
+  }, [href, isOpen, router]);
   // Once per opening, with what asked for it.
   useEffect(() => {
     if (isOpen) trackSignupPromptShown(reason);
@@ -64,7 +66,7 @@ export function GuestSignupModal({ isOpen, onDismiss, reason = "feature" }: Gues
           {COPY[reason].body}
         </p>
         <IntentLink
-          href="/signup"
+          href={href}
           onClick={() => trackSignupPromptClicked(reason)}
           className={`block w-full text-center bg-brand-accent text-brand-bg font-semibold py-2 px-4 rounded mb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${GOLD_LIFT}`}
         >

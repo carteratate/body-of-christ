@@ -35,12 +35,14 @@ type Spec =
   | { readonly kind: "oneOf"; readonly values: readonly (string | number)[] }
   | { readonly kind: "flag" }
   | { readonly kind: "count"; readonly max: number }
+  | { readonly kind: "question" }
   | { readonly kind: "collection" }
   | { readonly kind: "collections" };
 
 const oneOf = <const T extends readonly (string | number)[]>(values: T) => ({ kind: "oneOf", values }) as const;
 const flag = { kind: "flag" } as const;
 const count = (max: number) => ({ kind: "count", max }) as const;
+const question = { kind: "question" } as const;
 const collection = { kind: "collection" } as const;
 const collections = { kind: "collections" } as const;
 
@@ -49,10 +51,10 @@ const RANK = count(100);
 const DURATION_MS = count(10 * 60 * 1000);
 const SEARCH_NUMBER = count(1000);
 const SIGNUP_REASON = oneOf(["limit", "library", "saved", "history", "feature"]);
-// The curated examples' slugs (services/api/app/curated_examples.json; a test keeps
-// them equal). A slug names a fixed question, never anything a visitor typed.
-export const EXAMPLE_SLUGS = ["why-pray"] as const;
-const EXAMPLE_SLUG = oneOf(EXAMPLE_SLUGS);
+// The IDs of the question pages the API has served to this browser, so a new page needs no
+// change here. An ID names a fixed question, never anything a visitor typed.
+const servedQuestions = new Set<string>();
+const QUESTION_ID = /^[a-z0-9-]{1,40}$/;
 
 /** Every event the app sends, with the only properties it may carry. */
 export const EVENTS = {
@@ -76,22 +78,23 @@ export const EVENTS = {
   },
   suggested_query_clicked: { audience: AUDIENCE, suggestion_index: count(100) },
 
-  // Passage engagement. `example` marks a card of a curated example, not a search.
+  // Passage engagement. `example` marks a card of a question page, not a search.
   passage_expanded: { audience: AUDIENCE, collection, rank: RANK, example: flag },
-  explanation_opened: { audience: AUDIENCE },
+  explanation_opened: { audience: AUDIENCE, example: flag },
   passage_copied: { audience: AUDIENCE, collection, example: flag },
-  passage_saved: { audience: AUDIENCE, collection, rank: RANK },
-  passage_unsaved: { audience: AUDIENCE, collection },
+  passage_saved: { audience: AUDIENCE, collection, rank: RANK, example: flag },
+  passage_unsaved: { audience: AUDIENCE, collection, example: flag },
   document_opened: {
     audience: AUDIENCE, collection, surface: oneOf(["chunk_card", "saved"]),
     example: flag,
   },
 
-  // Curated examples (pre-outreach WS5): the page, never a search. `available` is
-  // false when the API had no example to show and the page offered a search instead.
-  example_viewed: { slug: EXAMPLE_SLUG, available: flag, passage_count: count(10) },
-  example_search_started: { slug: EXAMPLE_SLUG },
-  external_source_opened: { audience: AUDIENCE, surface: oneOf(["result_card", "reader_notice"]) },
+  // Question pages: the page, never a search. `slug` is the question's ID, and the names
+  // are from when there was one page, the example, so its numbers carry on. `available` is
+  // false when the API had nothing to show and the page offered a search instead.
+  example_viewed: { audience: AUDIENCE, slug: question, available: flag, passage_count: count(100) },
+  example_search_started: { audience: AUDIENCE, slug: question },
+  external_source_opened: { audience: AUDIENCE, surface: oneOf(["result_card", "reader_notice"]), example: flag },
 
   // Library.
   library_searched: { audience: AUDIENCE, has_results: flag },
@@ -131,6 +134,7 @@ type ValueOf<S> =
   S extends { kind: "oneOf"; values: readonly (infer V)[] } ? V
   : S extends { kind: "flag" } ? boolean
   : S extends { kind: "count" } ? number
+  : S extends { kind: "question" } ? string
   : S extends { kind: "collection" } ? string
   : S extends { kind: "collections" } ? readonly string[]
   : never;
@@ -157,6 +161,8 @@ function sanitizeValue(spec: Spec, value: unknown): unknown {
       return typeof value === "number" && Number.isFinite(value) && value >= 0
         ? Math.min(Math.round(value), spec.max)
         : undefined;
+    case "question":
+      return typeof value === "string" && servedQuestions.has(value) ? value : undefined;
     case "collection":
       return knownCollection(value) ?? undefined;
     case "collections": {
@@ -454,12 +460,18 @@ export function trackDocumentOpened(params: {
   });
 }
 
-export function trackPassageSaved(params: { collection: string; rank: number; isGuest: boolean }) {
-  capture("passage_saved", { audience: audienceOf(params.isGuest), collection: params.collection, rank: params.rank });
+export function trackPassageSaved(params: { collection: string; rank: number; isGuest: boolean; example?: boolean }) {
+  capture("passage_saved", {
+    audience: audienceOf(params.isGuest), collection: params.collection, rank: params.rank,
+    ...(params.example ? { example: true } : {}),
+  });
 }
 
-export function trackPassageUnsaved(params: { collection: string; isGuest: boolean }) {
-  capture("passage_unsaved", { audience: audienceOf(params.isGuest), collection: params.collection });
+export function trackPassageUnsaved(params: { collection: string; isGuest: boolean; example?: boolean }) {
+  capture("passage_unsaved", {
+    audience: audienceOf(params.isGuest), collection: params.collection,
+    ...(params.example ? { example: true } : {}),
+  });
 }
 
 export function trackPassageExpanded(params: { collection: string; rank: number; isGuest: boolean; example?: boolean }) {
@@ -476,22 +488,31 @@ export function trackPassageCopied(params: { collection: string; isGuest: boolea
   });
 }
 
-export type ExampleSlug = (typeof EXAMPLE_SLUGS)[number];
-
-export function trackExampleViewed(params: { slug: ExampleSlug; available: boolean; passageCount: number }) {
-  capture("example_viewed", { slug: params.slug, available: params.available, passage_count: params.passageCount });
+/** A question page was opened; `questionId` is null when it had nothing to show. */
+export function trackQuestionViewed(params: { questionId: string | null; passageCount: number; isGuest: boolean }) {
+  if (params.questionId && QUESTION_ID.test(params.questionId)) servedQuestions.add(params.questionId);
+  capture("example_viewed", {
+    audience: audienceOf(params.isGuest), ...(params.questionId ? { slug: params.questionId } : {}),
+    available: params.questionId !== null, passage_count: params.passageCount,
+  });
 }
 
-export function trackExampleSearchStarted(slug: ExampleSlug) {
-  capture("example_search_started", { slug });
+export function trackQuestionSearchStarted(params: { questionId: string | null; isGuest: boolean }) {
+  capture("example_search_started", {
+    audience: audienceOf(params.isGuest), ...(params.questionId ? { slug: params.questionId } : {}),
+  });
 }
 
-export function trackExplanationOpened(params: { isGuest: boolean }) {
-  capture("explanation_opened", { audience: audienceOf(params.isGuest) });
+export function trackExplanationOpened(params: { isGuest: boolean; example?: boolean }) {
+  capture("explanation_opened", {
+    audience: audienceOf(params.isGuest), ...(params.example ? { example: true } : {}),
+  });
 }
 
-export function trackExternalSourceOpened(params: { surface: "result_card" | "reader_notice"; isGuest: boolean }) {
-  capture("external_source_opened", { audience: audienceOf(params.isGuest), surface: params.surface });
+export function trackExternalSourceOpened(params: { surface: "result_card" | "reader_notice"; isGuest: boolean; example?: boolean }) {
+  capture("external_source_opened", {
+    audience: audienceOf(params.isGuest), surface: params.surface, ...(params.example ? { example: true } : {}),
+  });
 }
 
 export function trackCollectionToggled(params: {

@@ -6,7 +6,7 @@
 #   web    the web job: apps/web/, plus the four files outside it that web tests read
 #          (src/lib/collection-scopes.test.ts reads datapipeline/registry/works.json;
 #          src/lib/collections.test.ts reads services/api/app/rag/constants.py;
-#          src/lib/example-slugs.test.ts reads services/api/app/curated_examples.json;
+#          src/lib/questions.test.ts reads services/api/app/curated_examples.json;
 #          src/lib/fresh-visitor-defaults.test.ts reads services/api/theoeval/suites/fresh_visitor.json)
 #   tests  the api-tests and datapipeline jobs: anything that is not documentation
 #   evaltests  the api-eval job (services/api/tests/test_theoeval_*.py): services/api/, which those

@@ -1,0 +1,50 @@
+import type { QuestionContent } from "./api";
+
+/**
+ * The question pages as the server reads them, so a page arrives with its passages in the
+ * HTML. It calls the API directly, as the `/v1` proxy does: server-side `API_URL` and the
+ * internal secret, never from the browser.
+ */
+async function read<T>(path: string): Promise<T | null> {
+  const apiUrl = process.env.API_URL;
+  if (!apiUrl) return null;
+  const headers: Record<string, string> = {};
+  if (process.env.INTERNAL_API_SECRET) headers["x-internal-secret"] = process.env.INTERNAL_API_SECRET;
+  try {
+    const res = await fetch(`${apiUrl}${path}`, { headers, cache: "no-store", signal: AbortSignal.timeout(5000) });
+    return res.ok ? await res.json() as T : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The page's content, or null when the API has none to give: the page then asks again
+ *  from the browser. Not cached here, because the API is (five minutes), and a copy here
+ *  would outlive a page it has withdrawn. */
+export async function fetchQuestion(slug: string): Promise<QuestionContent | null> {
+  const question = await read<QuestionContent>(`/v1/examples/${encodeURIComponent(slug)}`);
+  return question && question.results.length > 0 ? question : null;
+}
+
+const LIST_MS = 60_000;
+let list: { at: number; slugs: Promise<string[] | null> } | null = null;
+
+/** The address of every question page, remembered for a minute; null when the API cannot
+ *  say. */
+export async function questionSlugs(): Promise<string[] | null> {
+  if (!list || Date.now() - list.at >= LIST_MS) {
+    const entry = {
+      at: Date.now(),
+      slugs: read<{ questions?: { slug: string }[] }>("/v1/questions")
+        .then((body) => (Array.isArray(body?.questions) ? body.questions.map((q) => q.slug) : null)),
+    };
+    list = entry;
+    void entry.slugs.then((slugs) => { if (slugs === null && list === entry) list = null; });
+  }
+  return list.slugs;
+}
+
+/** For tests. */
+export function forgetQuestions(): void {
+  list = null;
+}

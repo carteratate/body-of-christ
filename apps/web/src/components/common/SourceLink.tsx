@@ -11,9 +11,11 @@ export function SourceCredit({ text }: { text: string }) {
 
 /** Takes the place of "Open in Context" for an excerpt-only document (issue #265):
  *  the passage is shown here, the full text is read at its official source. */
-export function SourceLink({ href, surface }: {
+export function SourceLink({ href, surface, example = false }: {
   href: string;
   surface: "result_card" | "reader_notice";
+  /** On a question page, not a search result. */
+  example?: boolean;
 }) {
   const isGuest = useGuestGate() !== null;
   return (
@@ -21,7 +23,7 @@ export function SourceLink({ href, surface }: {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => trackExternalSourceOpened({ surface, isGuest })}
+      onClick={() => trackExternalSourceOpened({ surface, isGuest, example })}
       className="inline-flex items-center gap-1 px-2 py-1 rounded text-xs text-brand-accent border border-brand-accent hover:bg-brand-accent hover:text-brand-bg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
     >
       Read the full text at the source

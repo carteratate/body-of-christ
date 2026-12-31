@@ -1,7 +1,8 @@
+import { EXAMPLE_QUESTION_SLUG, questionPath, questionSlugOf } from "./questions";
 import { isUuid } from "./uuid";
 
-/** Where the reader was opened from; `example` is the first-visit example (WS5). */
-export type ReaderOrigin = "search" | "saved" | "library" | "history" | "example";
+/** Where the reader was opened from. */
+export type ReaderOrigin = "search" | "saved" | "library" | "history" | "question";
 
 /** What the reader's Back names for each origin ("Back to …"). One table for the
  *  chapter view and the overview, so an origin cannot be known to one and not the other. */
@@ -10,12 +11,19 @@ export const READER_BACK_TARGET: Record<ReaderOrigin, string> = {
   saved: "Saved Passages",
   library: "Library",
   history: "Search History",
-  example: "Example",
+  question: "Question",
 };
 
-/** The reader's `from` param as an origin; anything else is the Library. */
+/** The reader's `from` param as an origin; anything else is the Library. `example` is a
+ *  question page's name from when there was only one. */
 export function parseReaderOrigin(param: string | null): ReaderOrigin {
+  if (param === "example") return "question";
   return param !== null && Object.hasOwn(READER_BACK_TARGET, param) ? param as ReaderOrigin : "library";
+}
+
+/** The question page a reader opened from one goes back to: its `question` param. */
+export function readerQuestionPath(param: string | null): string {
+  return questionPath(param && questionSlugOf(questionPath(param)) ? param : EXAMPLE_QUESTION_SLUG);
 }
 
 const STORAGE_PREFIX = "theocorpus-reader-return:";
@@ -66,6 +74,7 @@ export function readerHref({
   returnKey,
   anchor,
   chapter,
+  question,
   guest = false,
   guideBack = false,
   preview = false,
@@ -75,11 +84,14 @@ export function readerHref({
   returnKey: string | null;
   anchor?: string | null;
   chapter?: string | null;
+  /** The slug of the question page it is opened from (`origin: "question"`). */
+  question?: string | null;
   guest?: boolean;
   guideBack?: boolean;
   preview?: boolean;
 }): string {
   const params = new URLSearchParams({ from: origin });
+  if (question) params.set("question", question);
   if (returnKey) params.set("returnKey", returnKey);
   if (anchor) params.set("anchor", anchor);
   else if (chapter) params.set("chapter", chapter);
@@ -93,9 +105,10 @@ export function readerHref({
  * the reader was entered (`from`, `returnKey`, a guest's preview and guide flags).
  */
 export function movedReaderHref(redirect: { document_id: string; anchor?: string | null; chapter_key?: string | null }, {
-  origin, returnKey, isGuest, guideBack, preview,
+  origin, question, returnKey, isGuest, guideBack, preview,
 }: {
   origin: ReaderOrigin;
+  question: string | null;
   returnKey: string | null;
   isGuest: boolean;
   guideBack: boolean;
@@ -104,6 +117,7 @@ export function movedReaderHref(redirect: { document_id: string; anchor?: string
   return readerHref({
     docId: redirect.document_id,
     origin,
+    question,
     returnKey: isReaderReturnKey(returnKey) ? returnKey : null,
     anchor: redirect.anchor,
     chapter: redirect.chapter_key,
