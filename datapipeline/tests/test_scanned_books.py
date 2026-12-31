@@ -4,6 +4,7 @@ import re
 
 import pytest
 
+import card_notes
 from headings import problems
 from ingest import scanned_books as M
 from ocr.fixes import TEXTS_DIR
@@ -201,3 +202,36 @@ def test_newman_discourses_to_mixed_congregations():
             "Et mortis horâ suscipe.") in text
     # A discourse whose last stop and closing marks the plate has lost.
     assert "I will call on the Name of the Lord.”" in text
+
+
+def test_newman_meditations_and_devotions():
+    doc = M.build_document(M.NEWMAN_MEDITATIONS)
+    keys = list(dict.fromkeys(p.chapter_key.rsplit("/", 1)[-1] for p in doc.passages))
+    # May's 31 days and the second paper for the 7th, the novena's nine, the twelve for Good
+    # Friday, six litanies, and the 23 chapters on doctrine in their 51 parts.
+    assert [k for k in keys if k.startswith("may-")] == [
+        *(f"may-{d}" for d in range(1, 8)), "may-7-duplicate", *(f"may-{d}" for d in range(8, 32))]
+    assert sum(k.startswith("novena-") for k in keys) == 9
+    assert sum(k.startswith("good-friday-") for k in keys) == 12
+    assert sum(k.startswith("litany-of-") for k in keys) == 7
+    assert sum(k.startswith("doctrine-") for k in keys) == 51
+    assert len(keys) == 129
+    # Published after his death by another, which the reader is told.
+    assert doc.notes == M.MEDITATIONS_NOTE and "after Newman's death" in doc.notes
+    assert card_notes.fact_notes(doc.notes)[0].show == "overview"
+    pages = [int(n) for n in dict.fromkeys(n for p in doc.passages for n in p.metadata["pages"])]
+    assert pages == sorted(pages) and pages[0] == 3 and pages[-1] == 439
+    text = "\n\n".join(p.content for p in doc.passages)
+    # Verse and litanies keep their lines; a response bracketed beside a group is given once.
+    assert ("His throne, thy bosom blest,\nO Mother undefiled,\nThat Throne, if aught beneath the "
+            "skies,\nBeseems the sinless Child.") in text
+    assert "Holy Mary,\nPray for us.\nHoly Mother of God,\nHoly Virgin of Virgins,\n" in text
+    assert "Guard me, should the foe assail me;\nCall me when my life shall fail me;" in text
+    # Neville's dedication, notice, foot notes and closing line, the Latin litany and the
+    # second printing of the English one are left out.
+    for gone in ("Kyrie", "W. N.", "ORATORY SCHOOL", "Year-Book", "Wilberforce", "indulgenced",
+                 "was born Feb. 21"):
+        assert gone not in text
+    assert text.count("Counsellor of Popes") == 1
+    # A slip in both printings, set right: "delight Thyself in in heaven".
+    assert "delight Thyself in heaven" in text

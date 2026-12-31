@@ -255,6 +255,10 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         "First published in 1845; this is the revised text of 1878.",
         "Its discourses date from 1852; its lectures and essays on university subjects, from "
         "1854 to 1858."),
+    # Newman's papers, edited by another after his death (`ingest.scanned_books.MEDITATIONS_NOTE`).
+    **_fact_as_is("overview", None,
+        "Published in 1893, after Newman's death, from the papers he left, by William Neville of "
+        "the Birmingham Oratory."),
     # 5.6b's Pensées (`ingest.theologians.PENSEES_NOTE`).
     **_fact_as_is("overview", None,
         "Fragments left at his death in 1662, in the order and numbering of Léon Brunschvicg's "
@@ -779,6 +783,9 @@ WRITTEN_IN_ENGLISH = frozenset({
     "9b979088-9281-5c1d-93d5-8802b1e44852",   # Selected Poems of Francis Thompson
     "928c3580-57d8-5fed-8379-32a6b8163fd8",   # The Unknown Eros
     "210db2cb-b9b9-5550-be1b-4ca40934e0a8",   # Principle in Art
+    "94b9de03-f2f7-5c0d-b28c-e656a846dc39",   # A Letter to the Duke of Norfolk
+    "aca61adb-6996-588e-b4d0-ef742ecc9935",   # Discourses to Mixed Congregations
+    "fbacf825-ac91-5867-a593-849ec982eefe",   # Meditations and Devotions (Newman)
 })
 
 

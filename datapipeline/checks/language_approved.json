@@ -25990,6 +25990,96 @@
   "sha1": "d66700bc09af4379ef8dfd8f8d98012f771b2152"
  },
  {
+  "document_id": "fbacf825-ac91-5867-a593-849ec982eefe",
+  "anchor": "meditations-and-devotions/doctrine-ii-1",
+  "collection": "medieval",
+  "title": "Meditations and Devotions",
+  "language": "la",
+  "words": 5,
+  "starts": "malice ut quid perditio haec",
+  "sha1": "f584978c4b781870ff20ae03eebdec54f9fd4060"
+ },
+ {
+  "document_id": "fbacf825-ac91-5867-a593-849ec982eefe",
+  "anchor": "meditations-and-devotions/doctrine-ix",
+  "collection": "medieval",
+  "title": "Meditations and Devotions",
+  "language": "la",
+  "words": 9,
+  "starts": "ix god alone unchangeable quo ego",
+  "sha1": "dc06ab87ae97d548ad6ec8addacd2f846c8136e7"
+ },
+ {
+  "document_id": "fbacf825-ac91-5867-a593-849ec982eefe",
+  "anchor": "meditations-and-devotions/doctrine-vii-1/from-p4",
+  "collection": "medieval",
+  "title": "Meditations and Devotions",
+  "language": "la",
+  "words": 12,
+  "starts": "others quid est homo quod memor",
+  "sha1": "26475413c73b9855d0075e4bff5e8bc95a8f925a"
+ },
+ {
+  "document_id": "fbacf825-ac91-5867-a593-849ec982eefe",
+  "anchor": "meditations-and-devotions/doctrine-vii-2",
+  "collection": "medieval",
+  "title": "Meditations and Devotions",
+  "language": "la",
+  "words": 7,
+  "starts": "hidden god noli incredulus esse sed",
+  "sha1": "7725696f6cc055e707e35311a19b766ea5bddde2"
+ },
+ {
+  "document_id": "fbacf825-ac91-5867-a593-849ec982eefe",
+  "anchor": "meditations-and-devotions/doctrine-xii-4",
+  "collection": "medieval",
+  "title": "Meditations and Devotions",
+  "language": "la",
+  "words": 17,
+  "starts": "ways quia haec locutus sum vobis",
+  "sha1": "4856818e9a784786d5625b0776626e0d379fe810"
+ },
+ {
+  "document_id": "fbacf825-ac91-5867-a593-849ec982eefe",
+  "anchor": "meditations-and-devotions/doctrine-xviii",
+  "collection": "medieval",
+  "title": "Meditations and Devotions",
+  "language": "la",
+  "words": 13,
+  "starts": "god omnia nuda et aperta sunt",
+  "sha1": "91f8b17d2c2e9567b35fef1c302d7bbf933bae05"
+ },
+ {
+  "document_id": "fbacf825-ac91-5867-a593-849ec982eefe",
+  "anchor": "meditations-and-devotions/doctrine-xx",
+  "collection": "medieval",
+  "title": "Meditations and Devotions",
+  "language": "la",
+  "words": 11,
+  "starts": "eternal city claritas dei illuminavit eam",
+  "sha1": "6c210d148dd8df7d6490c2e450f22629e71c4ddd"
+ },
+ {
+  "document_id": "fbacf825-ac91-5867-a593-849ec982eefe",
+  "anchor": "meditations-and-devotions/doctrine-xx",
+  "collection": "medieval",
+  "title": "Meditations and Devotions",
+  "language": "la",
+  "words": 13,
+  "starts": "unus deus et pater omnium qui",
+  "sha1": "94ae153ce89904b6afb7cad5635b8c66feb2e5a5"
+ },
+ {
+  "document_id": "fbacf825-ac91-5867-a593-849ec982eefe",
+  "anchor": "meditations-and-devotions/short-visit",
+  "collection": "medieval",
+  "title": "Meditations and Devotions",
+  "language": "la",
+  "words": 43,
+  "starts": "signum populorum super quem continebunt reges",
+  "sha1": "f87e95de946633bbc21a8496c0994e55cd8eab4c"
+ },
+ {
   "document_id": "fce79ac6-ee67-50f0-95fc-212019a7ab25",
   "anchor": "holy-mass/ceremonies/chapter-1",
   "collection": "medieval",

@@ -61,6 +61,7 @@ class Book:
     genre: str
     source: str          # the document's `source` line
     date_display: str | None = None
+    notes: str | None = None   # the document's note (`card_notes.py` says where it shows)
 
 
 MARMION_LIFE = Book(
@@ -97,7 +98,21 @@ NEWMAN_MIXED = Book(
     "(London, New York and Bombay: Longmans, Green, 1902), Internet Archive scan, OCR checked "
     "against the page images (1.2f)")
 
-BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, NEWMAN_NORFOLK, NEWMAN_MIXED)
+# The papers Neville published from Newman's desk. Left out: his dedication, notice and foot
+# notes, the Latin Litany of St. Philip and the second printing of the English one. The second
+# scan (a600404300newmuoft, 1893) is another setting of the type.
+MEDITATIONS_NOTE = ("Published in 1893, after Newman's death, from the papers he left, by "
+                    "William Neville of the Birmingham Oratory.")
+
+NEWMAN_MEDITATIONS = Book(
+    "newman-meditations-devotions", "meditationsdevot00newmuoft", "meditations-and-devotions",
+    "Meditations and Devotions", "John Henry Newman", 1893, "other",
+    "Meditations and Devotions of the Late Cardinal Newman (New York and London: Longmans, "
+    "Green, 1893, reprinted 1916), Internet Archive scan, OCR checked against the page images "
+    "(1.2f)", notes=MEDITATIONS_NOTE)
+
+BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, NEWMAN_NORFOLK, NEWMAN_MIXED,
+                           NEWMAN_MEDITATIONS)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
@@ -295,7 +310,7 @@ def build_document(book: Book, data: dict | None = None,
                   "source_file": f"../theologians/{book.scan}/",
                   "url": f"https://archive.org/details/{book.scan}",
                   "genre": book.genre, "anchor_scheme": ANCHOR_SCHEME},
-        passages=passages, date_display=book.date_display)
+        passages=passages, date_display=book.date_display, notes=book.notes)
 
 
 def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:
