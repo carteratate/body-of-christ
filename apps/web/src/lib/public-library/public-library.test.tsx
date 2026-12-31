@@ -360,6 +360,7 @@ describe("a chapter page", () => {
     Object.assign(book, { collection: "bible", translation: "DRA", facts: { ...book.facts, translation: "DRA" } });
     for (const path of [BOOK, CHAPTER]) expect((await get(path)).props!.meta).toMatchObject({ noindex: true });
     Object.assign(book, { translation: "WEB-C", facts: { ...book.facts, translation: "WEB-C" } });
+    forgetLibrary();
     for (const path of [BOOK, CHAPTER]) expect((await get(path)).props!.meta).toMatchObject({ noindex: false });
   });
 
