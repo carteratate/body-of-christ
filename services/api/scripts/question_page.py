@@ -99,7 +99,8 @@ async def fill(question_id: str) -> None:
     finally:
         await explain.close_explain()
         await db.close_pool()
-    curated_examples.parse(raw)
+    # This entry alone: others may still be waiting for their own run.
+    curated_examples.parse({"examples": [entry]})
     curated_examples.DEFINITION_PATH.write_text(
         json.dumps(raw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"\ncost: ${cost.total_cost():.6f}")

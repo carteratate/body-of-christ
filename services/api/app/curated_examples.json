@@ -89,6 +89,225 @@
           "reason": "Prayer does not inform God of needs he does not know; it stretches and purifies our desires, making us more able to receive God and become open to others. Augustine’s image of clearing vinegar from a vessel shows why we pray: prayer reshapes what we ask for, teaching us to seek what is truly good rather than only immediate comforts."
         }
       ]
+    },
+    {
+      "id": "allow-suffering",
+      "slug": "why-does-god-allow-suffering",
+      "question": "Why does God allow suffering?",
+      "description": "Passages to read for yourself on why God allows suffering, from the Book of Job, the Gospel of John, Thomas Aquinas, Julian of Norwich, Robert Bellarmine, John Paul II and others.",
+      "passages": [
+        {
+          "chunk_id": "7bbc44b7-6835-5af9-8945-80af0dd666de",
+          "document_id": "9679c400-d314-5394-b916-f6fc27b50104",
+          "collection": "catechism",
+          "reference": "CCC §309–313",
+          "content_sha256": "3473cf2fbc888b22bba6dc777aae2f3bc9402b89f901bf35e1336ef1321c26e8",
+          "reason": "God permits physical suffering in a world still journeying toward perfection, and moral evil because he respects the freedom of his creatures; he is not the cause of moral evil. The Catechism does not offer a quick explanation for each instance of suffering, but says God can bring good from evil without making evil good, ultimately pointing to Christ’s suffering, death, and redemption."
+        },
+        {
+          "chunk_id": "c2c2df06-0efa-58d0-9308-05720fc53faf",
+          "document_id": "f148ae93-66ca-5a32-b0ba-e5d0991b8bb3",
+          "collection": "theologians",
+          "reference": "Revelations of Divine Love, The Thirteenth Revelation · Chapter XXVII",
+          "content_sha256": "7a91663c07248a7f6a4a45ad6e47ded56bc7789d3145838cea8bfad926c290e2",
+          "reason": "Julian of Norwich presents suffering as a consequence of sin that can, for a time, purge us and lead us to seek mercy, while Christ’s Passion comforts us and God promises that “all shall be well.” She does not give a full explanation for why God permits sin and its suffering; she says its reason remains a mystery that God will reveal in Heaven.",
+          "expanded": true
+        },
+        {
+          "chunk_id": "768e9fd9-f6ac-5dad-8c2a-b066767fd8b7",
+          "document_id": "69468535-a61e-50c7-a341-e18b1dc1d1c6",
+          "collection": "bible",
+          "reference": "John 9:1–12",
+          "content_sha256": "3af5d23cb19d6c00832259166bbc328c3425df6a01f1e2e1956dc10222dcdc5e",
+          "reason": "Jesus rejects the assumption that this man’s blindness was punishment for his or his parents’ sin, and says God’s works would be revealed in him through his healing. The episode shows one way God can bring healing and reveal his work amid suffering, but it does not explain why God allows suffering in general."
+        },
+        {
+          "chunk_id": "d954fb4a-605a-5b47-bae9-6d140a83e3d1",
+          "document_id": "c254a3b6-c2cd-5425-8205-a447b91c0bdb",
+          "collection": "papal",
+          "reference": "Deus Caritas Est, §38",
+          "content_sha256": "1e45fcdf2c3e117d2cd9f7cd224eda25d5b510569c4a97fa3b70b1c6593af5d7",
+          "reason": "God’s reasons for permitting suffering often remain incomprehensible; the passage does not explain why he refrains from intervening, but urges believers to cry out to him in prayer while trusting in his sovereign power, goodness, and love—even when he seems silent."
+        },
+        {
+          "chunk_id": "1123fc8a-d43d-5c81-bf90-53ed1a30d316",
+          "document_id": "3071fe45-c09f-522d-a0b5-88bbc00acdcf",
+          "collection": "papal",
+          "reference": "Salvifici Doloris, §11",
+          "content_sha256": "90d78ccd54f20b03512c6c012df410dfff25e88de7b7d35e4b985fd51c71c48b",
+          "reason": "Suffering is not always punishment for personal sin: Job’s innocent suffering is permitted as a test of his righteousness, though its full meaning remains a mystery. The passage therefore rejects a simplistic explanation of suffering, while pointing toward Christ’s Passion as a further light on the question."
+        },
+        {
+          "chunk_id": "6be23be1-0235-50e6-b797-2a054c679b5f",
+          "document_id": "2b91ea4c-ae68-5d30-a886-a88b118528bf",
+          "collection": "bible",
+          "reference": "Job 38:1–28",
+          "content_sha256": "de880bd244be56bd4aa59d7f179c5874aea79bc7e7342a0e925cbdf2e2def841",
+          "reason": "God’s ordering and care of a vast creation exceed human understanding, so Job 38 challenges the assumption that people can fully judge God’s purposes from their limited perspective. It does not give a specific reason why God allows suffering; it calls for humility before what remains beyond our understanding."
+        },
+        {
+          "chunk_id": "788ed3e2-389d-555e-a145-8b809a2fb2ca",
+          "document_id": "31b2bc0a-0b16-5002-822a-26d3215dd256",
+          "collection": "summa",
+          "reference": "Summa Theologiae I, q. 2, a. 3, ad 1: Whether God exists?",
+          "content_sha256": "053b57d761b5fcf5c41bed3dce633bfbc789f84aa0c3b53873cc61e1e9f71196",
+          "reason": "Aquinas argues that God permits evil because his omnipotence and goodness can bring good out of it; he does not specify why any particular suffering occurs or claim that suffering is itself good."
+        },
+        {
+          "chunk_id": "706dbc65-6267-5f40-bc4a-e98c9130e091",
+          "document_id": "d9c7197c-f766-50cb-8b8b-17827330c5f6",
+          "collection": "theologians",
+          "reference": "The Ascent of the Mind to God, Step XIII, Chapter 4 (part 2 of 2)",
+          "content_sha256": "0043a99ff27bab10c61d15f621c6de09a38ea73b89db6522a59c7f1cd174dd97",
+          "reason": "The passage holds that God permits evil within a providence whose full justice is not yet visible: the suffering of the righteous and prosperity of the wicked must be judged in light of what God will reveal at the final judgment. It does not explain each instance of suffering, but urges people to resist evil while leaving the reasons God allows it to his just, though hidden, judgments."
+        },
+        {
+          "chunk_id": "a9240577-60e2-5524-8922-231c13917f69",
+          "document_id": "3071fe45-c09f-522d-a0b5-88bbc00acdcf",
+          "collection": "papal",
+          "reference": "Salvifici Doloris, §13",
+          "content_sha256": "33e9caa31a4507b4f44b9f50a46bb78cd964668fce848d4dfc3d29b39e200991",
+          "reason": "God’s love, revealed most fully in Christ’s Cross, gives suffering its deepest meaning, but suffering remains a mystery and our explanations are limited. The passage therefore offers a way to understand suffering through divine love rather than a complete explanation of why God permits each instance of it."
+        }
+      ]
+    },
+    {
+      "id": "forgive-not-sorry",
+      "slug": "how-do-i-forgive-someone-who-isnt-sorry",
+      "question": "How do I forgive someone who isn't sorry?",
+      "description": "Must you forgive someone who never apologized, and how? Passages to read for yourself, from the Gospel of Luke, Paul, Augustine, Pope Francis, the Catechism and Robert Hugh Benson.",
+      "passages": [
+        {
+          "chunk_id": "8db08002-9dae-5bbf-879c-be0b8d84b70c",
+          "document_id": "47a453c1-7456-572e-9049-22b4d6fa6006",
+          "collection": "papal",
+          "reference": "Fratelli Tutti, §250",
+          "content_sha256": "2a21ba45408c571ff2c00cdd6f297ae63a900dd9302c6cad6d5dfa95ceedd363",
+          "reason": "Forgiveness can be offered even when the person resists repentance or never asks pardon; it does not require denying, excusing, or forgetting the harm. Fratelli Tutti presents such forgiveness as a free choice modeled on God’s mercy, not as pretending the wrong was acceptable.",
+          "expanded": true
+        },
+        {
+          "chunk_id": "0d34c0b0-0f72-5928-906a-0805980db55e",
+          "document_id": "47a453c1-7456-572e-9049-22b4d6fa6006",
+          "collection": "papal",
+          "reference": "Fratelli Tutti, §241",
+          "content_sha256": "861109ac8e66acf31c97651cf71b02429a1ae259b6360db1a42325f88c9ddd2a",
+          "reason": "Forgiveness does not mean pretending the harm is acceptable or giving the person access to hurt you again: Fratelli Tutti says you can seek justice and protect yourself and others while still being called to love and forgive. It does not explain how to forgive someone who is unrepentant, but it makes clear that forgiveness need not wait on surrendering your rights or safety."
+        },
+        {
+          "chunk_id": "a463a885-9350-5950-bded-64facdaefec0",
+          "document_id": "9679c400-d314-5394-b916-f6fc27b50104",
+          "collection": "catechism",
+          "reference": "CCC §2842–2845",
+          "content_sha256": "51feaf75fea87dc543553584510b73ac0d645c1c59aa86899bc50aadf84f64f2",
+          "reason": "Forgiveness means offering the hurt to the Holy Spirit so it can be transformed into compassion and prayer; it does not require you to stop feeling the injury or forget it. These paragraphs call Christians to forgive from the heart without measure, following God’s mercy, but do not say that the other person must be sorry or explain what reconciliation should require."
+        },
+        {
+          "chunk_id": "1f39f3f6-1fa4-567b-b262-fba7d01c3137",
+          "document_id": "20119a4c-082c-5d0e-9144-45b5fc4758ca",
+          "collection": "bible",
+          "reference": "Luke 23:26–49",
+          "content_sha256": "0b1ec91872c90ab20e0428d63c0f9b3ce3f2ed5fd26a37e849444cb2bfcfb1b7",
+          "reason": "Jesus prays for forgiveness for those crucifying him even as they mock him, showing that forgiveness can begin with entrusting the wrongdoers to God rather than waiting for them to apologize. The passage does not explain the steps of forgiving someone or say that forgiveness removes the need for accountability or reconciliation."
+        },
+        {
+          "chunk_id": "c2dd699d-d9fe-56cd-a1b6-376889daf744",
+          "document_id": "9f9e37c9-cc43-53ee-82dc-c61b22151839",
+          "collection": "church-fathers",
+          "reference": "Our Lord’s Sermon on the Mount, Book II · Chapter VIII (part 2 of 2)",
+          "content_sha256": "a8757ccc8c1ccfb2dff1a13362b637dd56039e2757dc85fa7cc9b154db639a7e",
+          "reason": "Forgiveness is not limited to people who apologize: Augustine argues that Jesus’ command to pray for enemies requires forgiving those who have not asked pardon, since someone who has apologized is no longer an enemy in that sense. He connects this with the Lord’s Prayer: we should forgive wrongs done to us as we seek God’s forgiveness for our own sins."
+        },
+        {
+          "chunk_id": "79963f54-effd-592c-8fe5-a4b3f0cc868a",
+          "document_id": "2e48ef1a-f7cc-53a7-938f-9237fba6ae52",
+          "collection": "bible",
+          "reference": "Romans 12:14–21",
+          "content_sha256": "6231c2359ec51eb2ec5a6d7100e40ae0599117185cc7bc1edb084ec83e765dd7",
+          "reason": "Romans 12 calls you to refuse revenge and respond to an enemy with good, leaving judgment to God; that offers a way to act mercifully even when the other person is not sorry, though it does not specifically explain forgiveness or require pretending the harm did not happen."
+        },
+        {
+          "chunk_id": "804a68ec-566a-5274-ae26-3faee2179195",
+          "document_id": "dbae1e36-3351-5963-abc4-1e448eafb63f",
+          "collection": "theologians",
+          "reference": "Paradoxes of Catholicism, X. The Seven Words · The First Word (part 2 of 2)",
+          "content_sha256": "d760da1722bf232e3f7273e17694d0e6b9552458f6c73fb147e3d646b66b3ace",
+          "reason": "Christian forgiveness can begin without the offender’s apology: the passage says to forgive without waiting for their shame or acknowledgment, reaching out even to their ignorance of the harm they have done. It does not say that forgiveness makes the harm acceptable or removes the need for justice; it presents this unearned mercy as an imitation of God’s forgiveness."
+        }
+      ]
+    },
+    {
+      "id": "feel-nothing-pray",
+      "slug": "why-do-i-feel-nothing-when-i-pray",
+      "question": "Why do I feel nothing when I pray?",
+      "description": "When prayer feels empty, is something wrong? Passages to read for yourself, from Psalm 42, Teresa of Avila, John of the Cross, Francis de Sales, Thérèse of Lisieux, Julian of Norwich and others.",
+      "passages": [
+        {
+          "chunk_id": "e4523966-f8f6-5b44-b71b-1084c0b43467",
+          "document_id": "0715be7b-c108-55c0-bad8-d989fb8cdd16",
+          "collection": "theologians",
+          "reference": "Introduction to the Devout Life, Part II · Chapter IX. Concerning Dryness in Meditation",
+          "content_sha256": "79e6843cb9daf5ffb1bb65e070ec312f04f27b6943c8301263dba232d17adf17",
+          "reason": "Prayer can feel dry because consolation or a sense of God’s response is not always given; this passage says that such dryness is not proof that your prayer has failed. It encourages you to keep turning to God—perhaps with simple spoken prayer or a devotional book—and to remain patiently present even when you feel nothing, treating prayer as faithfulness rather than a search for a particular feeling.",
+          "expanded": true
+        },
+        {
+          "chunk_id": "aac9f79c-5288-59d6-bef0-145b8fe87eb5",
+          "document_id": "f148ae93-66ca-5a32-b0ba-e5d0991b8bb3",
+          "collection": "theologians",
+          "reference": "Revelations of Divine Love, The Fourteenth Revelation · Chapter XLI (part 2 of 2)",
+          "content_sha256": "e3d58acb306fccf400f53de5c83f90c0c0fad8d6b71a26b6d5e63f0d62efbc2b",
+          "reason": "Julian teaches that prayer can be pleasing and fruitful even when you feel dry, weak, or unable to sense God’s presence; its value rests not on your feelings but on your willing persistence and God’s grace. She suggests continuing to pray, perhaps recalling Christ’s Passion and goodness, trusting that God receives your effort and may kindle the heart again."
+        },
+        {
+          "chunk_id": "b7126d6d-7b55-5999-b25a-6d8bbdcfe020",
+          "document_id": "8dbd322f-bea3-5fd6-b5a9-17db4355a7dc",
+          "collection": "roman-curia",
+          "reference": "Orationis Formas, §30",
+          "content_sha256": "70e07cabcb3040f3ce50a0e2f13f2e4fed56f30ca0b1a8865a23d768f344c799",
+          "reason": "Prayer can feel empty even when it is a real expression of fidelity: the passage says that people who pray seriously may receive no felt consolation, yet remain before God by choice. It advises not to mistake every such dry spell for the mystical “dark night,” and invites you to ask whether you seek God himself rather than a particular feeling."
+        },
+        {
+          "chunk_id": "295ce31c-59c5-53e5-941c-97571a897bca",
+          "document_id": "e882c0ca-3ca8-5951-b2c0-1773d971940e",
+          "collection": "theologians",
+          "reference": "A Spiritual Canticle of the Soul, Stanza I (part 2 of 8)",
+          "content_sha256": "e60c9f24fcb9037fa2b8c331d6bf263453d39b95ceb4c8d43f287e930480795c",
+          "reason": "Feeling nothing in prayer does not prove that God is absent: St. John of the Cross says that dryness and the lack of spiritual consolation are no sure sign of being distant from God, just as intense feelings do not prove closeness. The passage offers reassurance about what your feelings cannot tell you, though it does not explain the particular cause of your dryness."
+        },
+        {
+          "chunk_id": "e78a6e49-2af4-57cb-85ea-0b8732e427f8",
+          "document_id": "12ffdbe3-6498-55b7-bef6-afbf368461ea",
+          "collection": "bible",
+          "reference": "Psalms 42:1–11",
+          "content_sha256": "fdaaf31e59ad0038b451934fd8e133fa7786f8d3f1de2d86c6662f5d35072080",
+          "reason": "Feeling nothing in prayer can coexist with genuine longing for God: the psalmist describes thirst for God, tears, and despair while still praying and urging himself to hope. It gives language for spiritual dryness, but does not explain its specific cause; it shows that lack of felt comfort does not mean prayer or faith is absent."
+        },
+        {
+          "chunk_id": "eaedae0d-4c9d-522e-8d89-cddac7b388a5",
+          "document_id": "bb2ce4ce-5b00-5a10-9a06-d1a5c1343eb2",
+          "collection": "theologians",
+          "reference": "The Life of St. Teresa of Jesus, Chapter VIII. The Saint Ceases Not to Pray (part 3 of 5)",
+          "content_sha256": "f14aae713766c9da1e726f046eb74a86903b6e73efc21422b4c1a2f8cdfc3e3b",
+          "reason": "Teresa teaches that prayer can be valuable even when it feels distracted, difficult, or joyless: she recalls forcing herself to pray and sometimes finding peace only afterward. So feeling nothing does not necessarily mean your prayer is failing; her passage encourages persistence, though it does not explain every cause of spiritual dryness."
+        },
+        {
+          "chunk_id": "7adc3f25-459b-57d8-b092-0be96fb15b9d",
+          "document_id": "95042201-7136-5695-ad1a-37280881f406",
+          "collection": "theologians",
+          "reference": "The Dark Night of the Soul, Book I, Chapter IX (part 1 of 3)",
+          "content_sha256": "3e6901d87d5876dbaa13e512e6920b5213a7ae98a8799869a2c26d9dce74c624",
+          "reason": "A lack of felt sweetness in prayer can, for John of the Cross, be a period of spiritual dryness rather than proof that you are failing; he distinguishes it from lukewarmness by whether you still have a sincere, anxious desire to serve God. But he cautions that dryness can also arise from sin, weakness, or physical or emotional conditions, so this passage offers signs to consider rather than a certain diagnosis."
+        },
+        {
+          "chunk_id": "c0ef5c5c-5b00-55e5-96fb-f3d2dcae5c2b",
+          "document_id": "8dec91d5-0b9f-5121-9b5e-b921e2f1eabe",
+          "collection": "theologians",
+          "reference": "The Story of a Soul, Letters to Mother Agnes of Jesus · Letter IV",
+          "content_sha256": "b508493c49e3babe8a608b9b6d4297499fb4eb7149318292eb724599f41dcdec",
+          "reason": "Thérèse describes a season of spiritual darkness in which she feels no consolation or clear sense of progress, yet chooses to trust Christ and love him for himself; her account suggests that feeling nothing in prayer need not mean your prayer or love is failing. She presents this as her own experience, not as a universal explanation for why prayer feels empty."
+        }
+      ]
     }
   ]
 }
