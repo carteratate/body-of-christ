@@ -144,11 +144,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       });
   }, [token]);
   const sourcesAsked = useRef(false);
-  const warmSources = useCallback(() => {
-    if (sourcesAsked.current || !token) return;
+  const askForSources = useCallback((tok: string | null) => {
+    if (sourcesAsked.current || !tok) return;
     sourcesAsked.current = true;
-    reloadSources(token);
-  }, [reloadSources, token]);
+    reloadSources(tok);
+  }, [reloadSources]);
+  const warmSources = useCallback(() => askForSources(token), [askForSources, token]);
+  const askForSourcesRef = useRef(askForSources);
+  useEffect(() => { askForSourcesRef.current = askForSources; }, [askForSources]);
 
   const loadSearchHistory = useCallback(async (requestToken: string) => {
     const generation = ++searchHistoryRequestGeneration.current;
@@ -367,6 +370,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           // A saved search opened by its address: its results load beside the account too,
           // and the search page's own restore picks them up.
           const { pathname: path, search } = window.location;
+          if (path === "/sources") askForSourcesRef.current(currentToken);
           const restore = path === "/search" ? new URLSearchParams(search).get("restore") : null;
           if (restore && isUuid(restore)) prefetchSavedSearchResults(currentToken, restore, restorePrefetch.signal);
           await Promise.allSettled([

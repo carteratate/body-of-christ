@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment } from "react";
+import { Fragment, memo } from "react";
 import type { HeldText, ReaderChapter, ReaderPassage } from "@/lib/api";
 import { certaintyTag, formatAttribution } from "@/lib/attribution";
 import { CertaintyTag } from "@/components/common/CertaintyTag";
@@ -22,7 +22,9 @@ function workLabel(chapter: ReaderChapter): { text: string; tag: string | null }
   return { text: [work.title, author].filter(Boolean).join(" · "), tag };
 }
 
-export function ChapterSection({
+// Memoized: a chapter can hold hundreds of passages, and the text size, the menus and the
+// place in the book all change around it without changing it.
+export const ChapterSection = memo(function ChapterSection({
   chapter,
   highlightAnchor,
   heldTexts = [],
@@ -75,4 +77,4 @@ export function ChapterSection({
       {credit && <SourceCredit text={credit} />}
     </section>
   );
-}
+});
