@@ -13,34 +13,48 @@ import argparse
 import asyncio
 import json
 import sys
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 REFUSED = 2
 
 
-async def _run(a: Any, cap: Any) -> int:
+async def _run(a: Any, cap: Any, trial: Any) -> int:
+    from theoeval.artifacts import safe_home
     from theoeval.fathers_room import lists
     from theoeval.fathers_room.searches import GROUPS
     from theoeval.final_selection import judging
     from theoeval.live import production_providers
     from theoeval.more_ways import grading
-    from theoeval.terra_thinks import EXPERIMENT, searches
+    from theoeval.terra_thinks import searches
+    from theoeval.two_calls.confirm import keys
 
     async with production_providers():
         if a.cmd == "buy":
-            stopped = await searches.buy(cap_usd=cap, authorized_by=a.authorized_by.strip(), only=a.only, say=lambda s: print(s, flush=True))
-            print(f"stopped: {stopped}" if stopped else "done", f"${searches.store().spent()} spent at OpenAI")
+            stopped = await searches.buy(trial, cap_usd=cap, authorized_by=a.authorized_by.strip(), only=a.only, say=lambda s: print(s, flush=True))
+            print(f"stopped: {stopped}" if stopped else "done", f"${trial.store().spent()} spent at OpenAI")
             return bool(stopped)
         for g in GROUPS:
-            await lists.build(g, of=searches.COMPARED)
-            n = judging.summary(lists.judge_plan(g, of=searches.COMPARED)).get("preference", {"requests": 0})["requests"]
-            print(f"{lists.run_of(g, searches.COMPARED)}-judge: {n} comparisons")
-        return await grading.queue("shown", lists.shown(of=searches.COMPARED), experiment=EXPERIMENT)
+            name = lists.run_of(g, trial.compared)
+            runs = safe_home(None, "runs stay") / "runs"  # runs never change: a command that stopped goes on from what is there
+            if (runs / f"{name}-judge").exists():
+                print(f"{name}: already lined up")
+                continue
+            if not (runs / name / "manifest.json").exists():
+                await lists.build(g, of=trial.compared)
+            n = judging.summary(lists.judge_plan(g, of=trial.compared)).get("preference", {"requests": 0})["requests"]
+            print(f"{name}-judge: {n} comparisons")
+        # Each set of questions was searched in its own version of the library, and a run holds one version.
+        every = lists.shown(of=trial.compared)
+        for g in GROUPS:
+            await grading.queue(f"shown-{g}", {k: every[k] for k in keys(g)}, experiment=trial.experiment)
+        return 0
 
 
-def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="python -m theoeval.terra_thinks", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def main(argv: list[str] | None = None, which: Callable[[], Any] | None = None, prog: str = "python -m theoeval.terra_thinks", doc: str | None = __doc__) -> int:
+    """``which``: another experiment's trial; without it, Experiment 021's."""
+    ap = argparse.ArgumentParser(prog=prog, description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("buy")
     b.add_argument("--only", nargs="*")
@@ -61,20 +75,22 @@ def main(argv: list[str] | None = None) -> int:
     from theoeval.artifacts import ArtifactError
     from theoeval.final_selection.__main__ import _gentle, _paid
     from theoeval.policy import BudgetExhausted, PolicyRefused
+    from theoeval.terra_thinks.searches import TERRA_THINKS
+
+    trial = which() if which else TERRA_THINKS
 
     try:
         if a.cmd == "read":
             from theoeval.fathers_room import lists
-            from theoeval.terra_thinks.searches import COMPARED
 
-            print(json.dumps(lists.write(a.json, of=COMPARED), indent=1))
+            print(json.dumps(lists.write(a.json, of=trial.compared), indent=1))
             return 0
         cap = None
         if a.cmd == "buy":
             if (cap := _paid(a)) is None:
                 return REFUSED
             _gentle()
-        return asyncio.run(_run(a, cap))
+        return asyncio.run(_run(a, cap, trial))
     except (ArtifactError, PolicyRefused, BudgetExhausted) as exc:
         print(f"refused: {exc}", file=sys.stderr)
         return REFUSED

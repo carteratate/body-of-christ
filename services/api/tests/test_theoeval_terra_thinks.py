@@ -1,4 +1,4 @@
-"""Experiment 021: one setting differs from the live site, and spending stops at Carter's limit."""
+"""Experiments 021 and 022: one thing differs from the live site, and spending stops at Carter's limit."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from theoeval.fathers_room.lists import FATHERS_ROOM
 from theoeval.fathers_room.searches import replayed
 from theoeval.more_ways import reach as exp017
 from theoeval.policy import PolicyRefused
+from theoeval.fuller_lists import NOW, WAS, FULLER_LISTS, fuller
 from theoeval.terra_thinks import searches
 
 pytestmark = pytest.mark.usefixtures("offline")
@@ -32,10 +33,21 @@ def test_the_first_answer_is_replayed_and_the_second_is_asked():
         assert arrange.random is not listwise.random
 
 
-async def test_spending_stops_at_carters_limit():
+@pytest.mark.parametrize("trial", [searches.TERRA_THINKS, FULLER_LISTS])
+async def test_spending_stops_at_carters_limit(trial):
     with pytest.raises(PolicyRefused):
-        await searches.buy(cap_usd=searches.CAP + 1, authorized_by="Carter")
+        await searches.buy(trial, cap_usd=trial.cap + 1, authorized_by="Carter")
 
 
-def test_the_two_experiments_keep_their_lists_apart():
-    assert not set(FATHERS_ROOM.arms.values()) & set(searches.COMPARED.arms.values())
+def test_the_experiments_keep_their_lists_apart():
+    arms = [a for c in (FATHERS_ROOM, searches.TERRA_THINKS.compared, FULLER_LISTS.compared) for a in c.arms.values()]
+    assert len(set(arms)) == 6
+
+
+def test_fuller_lists_change_one_sentence_of_the_instructions():
+    from app.rag.steps import arrange
+
+    live = arrange.arrange_prompt([])
+    with fuller():
+        new = arrange.arrange_prompt([])
+    assert live.count(WAS) == 1 and new == live.replace(WAS, NOW) and arrange.arrange_prompt([]) == live
