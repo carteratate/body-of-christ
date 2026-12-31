@@ -4396,9 +4396,10 @@
    "key": "ebible",
    "name": "eBible.org",
    "url": "https://ebible.org",
-   "taken": "The World English Bible, Catholic Edition.",
+   "taken": "The World English Bible, Catholic Edition, and the Douay-Rheims Bible.",
    "basis": [
-    "Dedicated to the public domain."
+    "Dedicated to the public domain.",
+    "Public domain in the United States: published before 1931."
    ],
    "excerpt_bases": [],
    "documents": [
@@ -4408,7 +4409,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "c4e73235-9bc4-509d-89cb-eb78a3a5786a",
+     "title": "1 Chronicles",
+     "collection": "bible"
+    },
+    {
      "document_id": "ed8488e7-a406-5b9f-9d4b-e523d20a88cc",
+     "title": "1 Corinthians",
+     "collection": "bible"
+    },
+    {
+     "document_id": "d09f7c07-d7f3-55ab-8b55-8ee5932f7f3b",
      "title": "1 Corinthians",
      "collection": "bible"
     },
@@ -4418,7 +4429,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "0de1463b-b94d-5b02-a98e-102218592b3a",
+     "title": "1 John",
+     "collection": "bible"
+    },
+    {
      "document_id": "eb751d44-93fd-5d00-82c7-cc2906a4597c",
+     "title": "1 Kings",
+     "collection": "bible"
+    },
+    {
+     "document_id": "fb6f42a4-5a2b-5798-a81d-4449f6f04667",
      "title": "1 Kings",
      "collection": "bible"
     },
@@ -4428,7 +4449,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "8ed2c716-0d6a-58de-81c6-b96b95b54b21",
+     "title": "1 Maccabees",
+     "collection": "bible"
+    },
+    {
      "document_id": "472c9b91-ff68-5c62-aea1-68fbdecde874",
+     "title": "1 Peter",
+     "collection": "bible"
+    },
+    {
+     "document_id": "ed1d096b-26e0-513c-9bff-0d480af2cc77",
      "title": "1 Peter",
      "collection": "bible"
     },
@@ -4438,7 +4469,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "dc9ee06e-8326-59d0-92ad-c32cb6b4d262",
+     "title": "1 Samuel",
+     "collection": "bible"
+    },
+    {
      "document_id": "cc97bad6-b510-55d5-809f-e61c9a7359b1",
+     "title": "1 Thessalonians",
+     "collection": "bible"
+    },
+    {
+     "document_id": "46cc6cc0-9c57-591d-a281-d0f152352926",
      "title": "1 Thessalonians",
      "collection": "bible"
     },
@@ -4448,7 +4489,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "3d32d4c1-447c-5115-bc7d-03ac5311c4b1",
+     "title": "1 Timothy",
+     "collection": "bible"
+    },
+    {
      "document_id": "462aeb50-8fbb-5ac3-9ab2-60cdf8283d45",
+     "title": "2 Chronicles",
+     "collection": "bible"
+    },
+    {
+     "document_id": "85a94275-9d60-5203-a942-e4d49b3f1855",
      "title": "2 Chronicles",
      "collection": "bible"
     },
@@ -4458,7 +4509,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "07b0ab2b-ab77-5e81-bec4-fb6dd09d7e17",
+     "title": "2 Corinthians",
+     "collection": "bible"
+    },
+    {
      "document_id": "29e36b93-c859-56d0-9993-54c2fd175491",
+     "title": "2 John",
+     "collection": "bible"
+    },
+    {
+     "document_id": "d77e60ce-f43a-559c-b7ee-0f1657a0d239",
      "title": "2 John",
      "collection": "bible"
     },
@@ -4468,7 +4529,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "e6fce842-8aca-55cb-85e1-6084f7d7755f",
+     "title": "2 Kings",
+     "collection": "bible"
+    },
+    {
      "document_id": "0d56e1f8-53ee-55b4-9ac1-9996d018fc1a",
+     "title": "2 Maccabees",
+     "collection": "bible"
+    },
+    {
+     "document_id": "cd58f04d-7f76-5a37-b19e-17f7b95b46f2",
      "title": "2 Maccabees",
      "collection": "bible"
     },
@@ -4478,7 +4549,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "798dde2e-91c1-56e1-b013-fc67ea21fbfd",
+     "title": "2 Peter",
+     "collection": "bible"
+    },
+    {
      "document_id": "408091b7-f2ac-51c2-b903-7483e7645e8a",
+     "title": "2 Samuel",
+     "collection": "bible"
+    },
+    {
+     "document_id": "5c7102f1-5e77-5370-9215-4103e1142027",
      "title": "2 Samuel",
      "collection": "bible"
     },
@@ -4488,7 +4569,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "6b442864-34aa-5721-ac86-a3cb35eefb1b",
+     "title": "2 Thessalonians",
+     "collection": "bible"
+    },
+    {
      "document_id": "bdb26799-46d1-56d9-ab96-44dfc8bb0e6c",
+     "title": "2 Timothy",
+     "collection": "bible"
+    },
+    {
+     "document_id": "09017980-1d3f-5a09-8773-632055cc7e26",
      "title": "2 Timothy",
      "collection": "bible"
     },
@@ -4498,7 +4589,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "2058ddc7-9c3c-5445-ab93-af911730fe63",
+     "title": "3 John",
+     "collection": "bible"
+    },
+    {
      "document_id": "c9f41cfa-5cb5-5c6a-a85a-25e06045e431",
+     "title": "Acts",
+     "collection": "bible"
+    },
+    {
+     "document_id": "ef92aa86-8d20-5fc4-9d01-1a0ed9095e7d",
      "title": "Acts",
      "collection": "bible"
     },
@@ -4508,7 +4609,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "35375820-5da2-53de-9d14-d664c4d00a4c",
+     "title": "Amos",
+     "collection": "bible"
+    },
+    {
      "document_id": "ea58df56-89c8-581e-ae09-9d16af8c37b8",
+     "title": "Baruch",
+     "collection": "bible"
+    },
+    {
+     "document_id": "4308a5af-479a-52ef-9921-e91c2d6257d6",
      "title": "Baruch",
      "collection": "bible"
     },
@@ -4518,7 +4629,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "b63d2d63-d614-58fd-86b7-48a9e511ffa2",
+     "title": "Colossians",
+     "collection": "bible"
+    },
+    {
      "document_id": "5ec478ab-5d1d-596a-b7cf-f54747d840fa",
+     "title": "Daniel",
+     "collection": "bible"
+    },
+    {
+     "document_id": "ee000ad5-08bf-532b-8995-56bd30dc4f7e",
      "title": "Daniel",
      "collection": "bible"
     },
@@ -4528,7 +4649,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "e857d525-d45a-504d-8559-b8977282d8fb",
+     "title": "Deuteronomy",
+     "collection": "bible"
+    },
+    {
      "document_id": "dd90f9a6-6cb3-5667-a517-caf987e350e7",
+     "title": "Ecclesiastes",
+     "collection": "bible"
+    },
+    {
+     "document_id": "b2fd6b2c-8fe3-5019-bff1-fad9b0f98fbf",
      "title": "Ecclesiastes",
      "collection": "bible"
     },
@@ -4538,7 +4669,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "8a770b37-74b4-5974-b2e5-9fba3a224254",
+     "title": "Ephesians",
+     "collection": "bible"
+    },
+    {
      "document_id": "fc355007-b825-5a68-bdb7-f2732d4a79b9",
+     "title": "Esther",
+     "collection": "bible"
+    },
+    {
+     "document_id": "3aff137d-2176-515e-a242-3aef2725af25",
      "title": "Esther",
      "collection": "bible"
     },
@@ -4548,7 +4689,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "410517f7-ab41-5d82-809d-1357f7acede6",
+     "title": "Exodus",
+     "collection": "bible"
+    },
+    {
      "document_id": "d44a6347-ff16-5dba-9b55-7df50fe05aaa",
+     "title": "Ezekiel",
+     "collection": "bible"
+    },
+    {
+     "document_id": "418ec8cb-5a1e-5761-8afc-3c6b06c993ab",
      "title": "Ezekiel",
      "collection": "bible"
     },
@@ -4558,7 +4709,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "fc1c406b-31f1-5940-af36-5ff6e5e3a7cc",
+     "title": "Ezra",
+     "collection": "bible"
+    },
+    {
      "document_id": "6490507e-9475-55c0-9a64-cb20082a637c",
+     "title": "Galatians",
+     "collection": "bible"
+    },
+    {
+     "document_id": "d26da5ca-bb40-512b-aabd-24d583b953e2",
      "title": "Galatians",
      "collection": "bible"
     },
@@ -4568,7 +4729,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "dc535a4d-5bca-561c-a17f-8663683c4635",
+     "title": "Genesis",
+     "collection": "bible"
+    },
+    {
      "document_id": "fb3702f6-6084-5d97-a3cc-e004424bd352",
+     "title": "Habakkuk",
+     "collection": "bible"
+    },
+    {
+     "document_id": "03a62e91-3e2a-5b78-8fd2-342109de5861",
      "title": "Habakkuk",
      "collection": "bible"
     },
@@ -4578,7 +4749,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "e8209cbe-d094-562a-827a-435cccbe916b",
+     "title": "Haggai",
+     "collection": "bible"
+    },
+    {
      "document_id": "aab26640-78db-55d5-a667-17defe433306",
+     "title": "Hebrews",
+     "collection": "bible"
+    },
+    {
+     "document_id": "ca358e16-c4df-5f31-b42a-6c186fd980ac",
      "title": "Hebrews",
      "collection": "bible"
     },
@@ -4588,7 +4769,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "01972a36-77de-5b2a-83e7-93a5956d8b35",
+     "title": "Hosea",
+     "collection": "bible"
+    },
+    {
      "document_id": "00a90547-96e4-5f48-afbe-4fd954bcf7c9",
+     "title": "Isaiah",
+     "collection": "bible"
+    },
+    {
+     "document_id": "aa0c131d-a0d5-53c1-b15b-f03a46096ddf",
      "title": "Isaiah",
      "collection": "bible"
     },
@@ -4598,7 +4789,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "963b8fdc-8e6f-5112-93a7-c4dc6d1124bb",
+     "title": "James",
+     "collection": "bible"
+    },
+    {
      "document_id": "b50d9641-c9ef-5b83-a3c2-c206cf64f31c",
+     "title": "Jeremiah",
+     "collection": "bible"
+    },
+    {
+     "document_id": "07e68529-3d27-5687-975c-2c64bad9ed62",
      "title": "Jeremiah",
      "collection": "bible"
     },
@@ -4608,7 +4809,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "dee8e6bc-2854-5bd5-bbb1-aa2db9b4e166",
+     "title": "Job",
+     "collection": "bible"
+    },
+    {
      "document_id": "46de14ac-d399-5ce6-8b1f-44cf65e26bf2",
+     "title": "Joel",
+     "collection": "bible"
+    },
+    {
+     "document_id": "8283c168-1089-53b5-a3dc-68c66723714d",
      "title": "Joel",
      "collection": "bible"
     },
@@ -4618,7 +4829,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "24c1da76-a505-5959-b3bf-aa32ee3c15c2",
+     "title": "John",
+     "collection": "bible"
+    },
+    {
      "document_id": "2e227e08-9120-559e-9be1-c5cffb2672bc",
+     "title": "Jonah",
+     "collection": "bible"
+    },
+    {
+     "document_id": "00b8c717-db01-577d-ab22-1badce84fb50",
      "title": "Jonah",
      "collection": "bible"
     },
@@ -4628,7 +4849,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "c20521a3-3389-5fca-8708-3f7b34a6ece3",
+     "title": "Joshua",
+     "collection": "bible"
+    },
+    {
      "document_id": "ad120ce1-d694-50d9-9732-3843f5d755be",
+     "title": "Jude",
+     "collection": "bible"
+    },
+    {
+     "document_id": "58d6a378-f1db-5c2a-99e9-279bde013dd3",
      "title": "Jude",
      "collection": "bible"
     },
@@ -4638,7 +4869,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "bdb825f1-3f9d-573e-8b98-8866e56907f0",
+     "title": "Judges",
+     "collection": "bible"
+    },
+    {
      "document_id": "67913772-1e12-5250-ba90-26ba06a0be7f",
+     "title": "Judith",
+     "collection": "bible"
+    },
+    {
+     "document_id": "29f9e536-be0b-5023-9321-408dc6552b22",
      "title": "Judith",
      "collection": "bible"
     },
@@ -4648,7 +4889,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "3f8ba6bd-4e40-513e-aa66-80df93f596b5",
+     "title": "Lamentations",
+     "collection": "bible"
+    },
+    {
      "document_id": "a68727db-80e3-589e-bbb7-8a8cfd7dec88",
+     "title": "Leviticus",
+     "collection": "bible"
+    },
+    {
+     "document_id": "5fe07c04-6aa1-5af1-8f85-5bc24b6d11af",
      "title": "Leviticus",
      "collection": "bible"
     },
@@ -4658,7 +4909,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "38f4238b-8eb8-535a-894d-b47db6ee90cc",
+     "title": "Luke",
+     "collection": "bible"
+    },
+    {
      "document_id": "24045146-8f8f-5865-adfb-b93e97780dd6",
+     "title": "Malachi",
+     "collection": "bible"
+    },
+    {
+     "document_id": "d1dac50f-16a3-514a-9fa8-fa8ff6fa2f52",
      "title": "Malachi",
      "collection": "bible"
     },
@@ -4668,7 +4929,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "48977c81-57f5-5f69-8978-74b023752aee",
+     "title": "Mark",
+     "collection": "bible"
+    },
+    {
      "document_id": "0c26d540-c66c-526c-9d8a-2f831f0b2277",
+     "title": "Matthew",
+     "collection": "bible"
+    },
+    {
+     "document_id": "88eb1cc8-7bdc-56c3-838b-adf04f31f3a0",
      "title": "Matthew",
      "collection": "bible"
     },
@@ -4678,7 +4949,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "6736de36-96c0-5983-bbb3-324b6c29245a",
+     "title": "Micah",
+     "collection": "bible"
+    },
+    {
      "document_id": "375903fd-f9e2-5f24-9a42-69b2e01a3686",
+     "title": "Nahum",
+     "collection": "bible"
+    },
+    {
+     "document_id": "ffa7739a-897b-51e0-979e-5cf359a8decd",
      "title": "Nahum",
      "collection": "bible"
     },
@@ -4688,7 +4969,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "e901289b-2182-5661-a8c9-388e11edc4b3",
+     "title": "Nehemiah",
+     "collection": "bible"
+    },
+    {
      "document_id": "9e3bf9bd-efe3-50f5-81bc-6849f12d70a4",
+     "title": "Numbers",
+     "collection": "bible"
+    },
+    {
+     "document_id": "22bb964f-f916-577c-8f13-8eac6491876c",
      "title": "Numbers",
      "collection": "bible"
     },
@@ -4698,7 +4989,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "d503276e-531d-538b-98d4-2cc8c294ae36",
+     "title": "Obadiah",
+     "collection": "bible"
+    },
+    {
      "document_id": "8b217fbe-7da2-515d-a9ad-3041866b7c63",
+     "title": "Philemon",
+     "collection": "bible"
+    },
+    {
+     "document_id": "4336e0be-3cac-51f2-8850-b860269635c6",
      "title": "Philemon",
      "collection": "bible"
     },
@@ -4708,7 +5009,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "b1704d2b-d3f3-525e-bd0e-7851bfa11d4d",
+     "title": "Philippians",
+     "collection": "bible"
+    },
+    {
      "document_id": "ff77001d-a2db-55f9-854b-cc1b3d0f7ab7",
+     "title": "Proverbs",
+     "collection": "bible"
+    },
+    {
+     "document_id": "d70c78fe-6f6f-5db3-b2ae-f754f9d93f3b",
      "title": "Proverbs",
      "collection": "bible"
     },
@@ -4718,7 +5029,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "c7d24c66-cb31-58c2-8aa4-a73a5c49fe90",
+     "title": "Psalms",
+     "collection": "bible"
+    },
+    {
      "document_id": "ce6927aa-b244-5d1c-8100-e16114c3403e",
+     "title": "Revelation",
+     "collection": "bible"
+    },
+    {
+     "document_id": "3ea98dfd-4b8c-5840-b03a-13100d3fddda",
      "title": "Revelation",
      "collection": "bible"
     },
@@ -4728,7 +5049,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "025d483a-1493-519d-8dff-2975616a2a7f",
+     "title": "Romans",
+     "collection": "bible"
+    },
+    {
      "document_id": "186c865c-bc24-52ad-ad32-65986feca2b5",
+     "title": "Ruth",
+     "collection": "bible"
+    },
+    {
+     "document_id": "3574ee67-4a4c-5261-b714-9595b447a10f",
      "title": "Ruth",
      "collection": "bible"
     },
@@ -4738,7 +5069,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "a156a7d8-ce07-549a-a4f9-cddc4e9d60f6",
+     "title": "Sirach",
+     "collection": "bible"
+    },
+    {
      "document_id": "9df0b246-febf-52e3-b56f-fa7bf1c002de",
+     "title": "Song of Songs",
+     "collection": "bible"
+    },
+    {
+     "document_id": "6200b41b-3382-5759-9b3b-49aebda93ebc",
      "title": "Song of Songs",
      "collection": "bible"
     },
@@ -4748,7 +5089,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "7cdd753f-1ba0-5c7e-9dd1-de67d7398c69",
+     "title": "Titus",
+     "collection": "bible"
+    },
+    {
      "document_id": "51f1b4df-505c-571a-be5c-208d11aa6936",
+     "title": "Tobit",
+     "collection": "bible"
+    },
+    {
+     "document_id": "711864f7-4179-5a8f-a9c5-ec3cbfcee9e1",
      "title": "Tobit",
      "collection": "bible"
     },
@@ -4758,12 +5109,27 @@
      "collection": "bible"
     },
     {
+     "document_id": "1f161718-82c7-5f43-ad28-fbc9731b8a61",
+     "title": "Wisdom",
+     "collection": "bible"
+    },
+    {
      "document_id": "c1dd7a2a-5604-56e2-888f-bb093a183314",
      "title": "Zechariah",
      "collection": "bible"
     },
     {
+     "document_id": "7487f92a-83d6-5f71-9a68-aa40f2a4526a",
+     "title": "Zechariah",
+     "collection": "bible"
+    },
+    {
      "document_id": "66287a86-1fc8-5183-99c8-2ec70772bca4",
+     "title": "Zephaniah",
+     "collection": "bible"
+    },
+    {
+     "document_id": "b0a7afba-6854-5a28-8070-1487f2e00202",
      "title": "Zephaniah",
      "collection": "bible"
     }

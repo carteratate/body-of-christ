@@ -877,6 +877,7 @@ _TRANSLATIONS = {
     "Vatican English": "The Vatican's English translation",
     # The Bible's badge names it (rule 1), and so does the Catechism's required notice.
     "WEB-C": "",
+    "DRA": "",
     "United States edition (1997)": "",
 }
 # The translations the card names as stored.

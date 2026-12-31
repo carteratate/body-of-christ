@@ -62,7 +62,8 @@ def test_bible_piece_ranges_match_their_verses(built):
             if p.anchor.endswith("/prologue"):  # Sirach's prologue cites no verses (1.4a)
                 assert p.reference == f"{d.title}, Prologue", p.reference
                 continue
-            m = _RANGE.match(unit_reference(p.reference))
+            # The Douay-Rheims's own numbers, before WEB-C's in brackets.
+            m = _RANGE.match(re.sub(r" \([\d:–]+\)$", "", unit_reference(p.reference)))
             assert m and m["book"] == d.title, p.reference
             if m["v1"] is None:                 # a whole chapter, "Tobit 3": not split
                 assert chapters[unit_anchor(p.anchor)] == 1, p.reference

@@ -999,6 +999,8 @@ def _form(document: Document) -> str | None:
 
 
 def _translation(document: Document, key: str, credit: str | None) -> str:
+    if document.collection == "bible":      # search tells the two Bibles apart by it
+        return document.translation
     if credit_names_translation(credit):
         return ""
     if credit == VATICAN_CREDIT:

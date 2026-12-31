@@ -5,7 +5,8 @@ point.id == chunks.id (the passage ID, `Passage.id`), so RRF dedup across the
 vector + FTS paths is correct.
 
 A publish (2.2w) writes every staged passage, searchable or not, into the publish's own
-collection (D5). Each vector comes from the first source that has it (D11): the
+collection (D5), except the Douay-Rheims's: vector search reaches its passages through the
+WEB-C passages they are linked to (`has_points`). Each vector comes from the first source that has it (D11): the
 content-addressed embedding cache, then the point with the same ID and `embed_sha256`
 in the collection users search today, then OpenAI for the rest. A vector from OpenAI is
 written to the cache before its point is upserted, so an interrupted stage never pays
@@ -27,6 +28,44 @@ from embeddings import embed_texts
 from model import Document, Passage
 from registry import resolve_passage_id
 from writers.qdrant import retrieve, upsert_points
+
+# The Bible translations without vectors (Carter, 31 Dec 2026). Each of their passages
+# names in `metadata["parallel"]` the passages, of a translation with vectors, that it
+# renders; search swaps it in for them.
+LINKED_TRANSLATIONS = frozenset({"DRA"})
+
+
+def has_points(doc: Document) -> bool:
+    """Whether the document's passages have points in the search index."""
+    return not (doc.collection == "bible" and doc.translation in LINKED_TRANSLATIONS)
+
+
+def link_problems(documents: list[Document]) -> list[str]:
+    """Each passage without a point must name, by anchor, searchable passages of its
+    collection that have one: otherwise vector search could never reach it. Each passage
+    with one must be named in its turn, or a search in the linked translation loses it."""
+    reachable: dict[str, set[str]] = {}
+    for d in documents:
+        if has_points(d):
+            reachable.setdefault(d.collection, set()).update(
+                p.anchor for p in d.passages if p.searchable)
+    out = []
+    for d in documents:
+        if has_points(d):
+            continue
+        for p in d.passages:
+            linked = (p.metadata or {}).get("parallel") or []
+            lost = [a for a in linked if a not in reachable.get(d.collection, set())]
+            if not linked or lost:
+                out.append(f"{p.anchor}: " + (f"linked to {lost[0]}, which is not a searchable "
+                                              "passage with a vector" if lost else "no link"))
+    linked_collections = {d.collection for d in documents if not has_points(d)}
+    named = {a for d in documents if not has_points(d) for p in d.passages
+             for a in (p.metadata or {}).get("parallel") or []}
+    out += [f"{a}: no passage of the linked translation renders it"
+            for c in sorted(linked_collections) for a in sorted(reachable.get(c, set()) - named)]
+    return out
+
 
 _VERSE_MARKER_RE = re.compile(r"\{\{v:\d+\}\}\s*")
 
@@ -191,7 +230,10 @@ class VectorSource:
 async def write_document(client_qdrant, doc: Document, *, collection_name: str,
                          vectors: VectorSource) -> int:
     """Write one point per passage of `doc` into `collection_name`; return how many.
-    Every passage must already carry its `Passage.id` (the stage assigns them)."""
+    Every passage must already carry its `Passage.id` (the stage assigns them). A document
+    reached through links (`has_points`) gets none."""
+    if not has_points(doc):
+        return 0
     inputs = embedding_inputs(doc)
     batch = settings.EMBEDDING_BATCH_SIZE
     written = 0
