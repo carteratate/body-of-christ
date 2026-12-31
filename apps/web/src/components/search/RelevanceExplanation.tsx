@@ -10,6 +10,8 @@ interface RelevanceExplanationProps {
   chunkId: string;
   rgb: string;
   isGuest?: boolean;
+  /** On a question page, not a search result. */
+  example?: boolean;
 }
 
 /**
@@ -23,7 +25,7 @@ interface RelevanceExplanationProps {
  * re-expanding a card starts it closed again. Explanation deltas keep arriving through
  * `explanation` while it is closed, and an open panel fills in live.
  */
-export function RelevanceExplanation({ explanation, chunkId, rgb, isGuest = false }: RelevanceExplanationProps) {
+export function RelevanceExplanation({ explanation, chunkId, rgb, isGuest = false, example = false }: RelevanceExplanationProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [opened, setOpened] = useState(false);
 
@@ -47,7 +49,7 @@ export function RelevanceExplanation({ explanation, chunkId, rgb, isGuest = fals
           // Once per opened card: the panel resets when the card closes.
           if (!isOpen && !opened) {
             setOpened(true);
-            trackExplanationOpened({ isGuest });
+            trackExplanationOpened({ isGuest, example });
           }
           setIsOpen((value) => !value);
         }}

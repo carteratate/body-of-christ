@@ -17,6 +17,7 @@ import { GuestShell } from "@/components/layout/GuestShell";
 import { openingWords } from "./describe";
 import type { TocResponse } from "@/lib/api";
 import { bookTitle, chapterDescription, chapterTitle } from "./describe";
+import { forgetQuestions } from "@/lib/question-server";
 import { forgetLibrary } from "./source";
 
 vi.mock("./sitemap-books", () => ({ CHAPTERS_IN_SITEMAP: "all" }));
@@ -45,6 +46,7 @@ let down: (path: string) => boolean;
 let calls: string[];
 
 function answer(path: string): Response {
+  if (path === "/v1/questions") return Response.json((api as { questions?: object }).questions ?? {}, { status: "questions" in api ? 200 : 503 });
   if (down(path)) return new Response("{}", { status: 503 });
   const url = new URL(path, "http://api");
   if (url.pathname === "/v1/library") return Response.json(api.library);
@@ -191,6 +193,16 @@ describe("only open documents exist", () => {
     }
     expect((await get("/sitemaps/chapters-11111111.xml")).status).toBe(404);
     expect((await get(BOOK)).status).toBe(200);
+  });
+
+  it("lists the question pages, and says it cannot when the API does not answer", async () => {
+    forgetQuestions();
+    (api as { questions?: unknown }).questions = { questions: [{ slug: "why-pray" }] };
+    expect((await get("/sitemap.xml")).html).toContain("https://theo-corpus.com/sitemaps/questions.xml");
+    expect((await get("/sitemaps/questions.xml")).html).toContain("<loc>https://theo-corpus.com/questions/why-pray</loc>");
+    forgetQuestions();
+    delete (api as { questions?: unknown }).questions;
+    expect((await get("/sitemaps/questions.xml")).status).toBe(503);
   });
 
   it("drops a document as soon as the Library's copy has expired", async () => {
@@ -433,7 +445,7 @@ it("says nothing of its own about a document that has no page", async () => {
 
 it("asks for a decision on every new page of the app", () => {
   // A page is kept out of Google unless it is named here as showing no document.
-  const LISTED = ["/", "/login", "/signup", "/update-password", "/privacy"];
+  const LISTED = ["/", "/login", "/signup", "/update-password", "/privacy", "/questions/[slug]"];
   const pages = (readdirSync(new URL("../../app", import.meta.url), { recursive: true }) as string[])
     .filter((file) => /(^|\/)page\.tsx$/.test(file)).map((file) => `/${file.replace(/\/?page\.tsx$/, "")}`);
   expect(pages).toContain("/search");

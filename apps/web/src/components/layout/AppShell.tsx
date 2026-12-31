@@ -13,7 +13,9 @@ import { claimMovedWork } from "@/lib/analytics-rules";
 import { useSearchDefaults, type SearchDefaultPhase } from "@/lib/useSearchDefaults";
 import { parseResultCardStyle, setResultCardStyle } from "@/lib/result-card-style";
 import { writeThemeCookie } from "@/lib/theme-cookie";
+import { questionSlugOf } from "@/lib/questions";
 import { ShellFrame } from "./ShellFrame";
+import { refuseSession } from "./useHasSession";
 import { useMobileNavigationDrawer } from "./useMobileNavigationDrawer";
 import { DestinationPageSkeleton } from "@/components/common/PageSkeletons";
 import { PageErrorState } from "@/components/common/PageStates";
@@ -130,10 +132,11 @@ async function getSessionWithTimeout(
   }
 }
 
-/** Where a visitor without a session goes: the Library is public, so on it they browse
- *  as a guest; every other signed-in page asks them to sign in. */
-function signedOutDestination(): string {
-  return window.location.pathname === "/sources" ? "/guest/sources" : "/login";
+/** Take a visitor without a session out of this frame. A question page and the Library are
+ *  public, so there they go on as a guest; every other page asks them to sign in. */
+function leaveSignedOut(): void {
+  if (questionSlugOf(window.location.pathname)) refuseSession();
+  else window.location.replace(window.location.pathname === "/sources" ? "/guest/sources" : "/login");
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -465,7 +468,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           setReady(true);
         });
       } else {
-        window.location.replace(signedOutDestination());
+        leaveSignedOut();
       }
     }).catch(() => {
       setAuthResolutionError(true);
@@ -501,7 +504,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         authUserIdRef.current = nextUserId;
         const recoveryTarget = authRecoveryTargetRef.current;
         authRecoveryTargetRef.current = null;
-        window.location.replace(nextUserId ? "/search" : recoveryTarget ?? signedOutDestination());
+        const target = nextUserId ? "/search" : recoveryTarget;
+        if (target) window.location.replace(target);
+        else leaveSignedOut();
         return;
       }
       authUserIdRef.current = nextUserId;
@@ -510,9 +515,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       setToken(t);
       if (event === "SIGNED_OUT" || !session) {
         clearFeedbackContext();
-        const recoveryTarget = authRecoveryTargetRef.current ?? signedOutDestination();
+        const recoveryTarget = authRecoveryTargetRef.current;
         authRecoveryTargetRef.current = null;
-        window.location.replace(recoveryTarget);
+        if (recoveryTarget) window.location.replace(recoveryTarget);
+        else leaveSignedOut();
       }
     });
 

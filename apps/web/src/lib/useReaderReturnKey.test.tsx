@@ -9,7 +9,7 @@ import { hasReaderReturnMarker } from "./readerNavigation";
 import { useReaderReturnKey } from "./useReaderReturnKey";
 
 function Link() {
-  const { returnKey, markReturn } = useReaderReturnKey("example");
+  const { returnKey, markReturn } = useReaderReturnKey("question");
   return <a href={`/reader?returnKey=${returnKey ?? ""}`} onClick={(e) => { e.preventDefault(); markReturn(); }}>Open</a>;
 }
 
@@ -25,6 +25,6 @@ describe("useReaderReturnKey", () => {
     const key = new URL(link.href, "http://x").searchParams.get("returnKey");
     expect(key).toMatch(/^[0-9a-f-]{36}$/);
     await act(async () => { link.click(); });
-    expect(hasReaderReturnMarker(key, "example")).toBe(true);
+    expect(hasReaderReturnMarker(key, "question")).toBe(true);
   });
 });

@@ -1,11 +1,13 @@
-"""Step 2: the reader's lists with the idea and today's, judged side by side, graded, and counted."""
+"""The reader's lists with an idea and today's, judged side by side, graded, and counted. Experiment 020's, and 021's."""
 
 from __future__ import annotations
 
 import dataclasses
 import json
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
+from decimal import Decimal
 from pathlib import Path
 from statistics import mean, median
 from types import SimpleNamespace
@@ -34,23 +36,41 @@ from theoeval.two_calls import confirm
 from theoeval.two_calls.confirm import SETS, keys
 
 TODAY, IDEA = "today", "idea"
-ARMS = {TODAY: "exp020-side-kvq", IDEA: "exp020-side-wtz"}  # the judge's leak check refuses ordinary words
 
 
-def run_of(group: str) -> str:
-    return f"{EXPERIMENT}-lists-{group}"
+@dataclass(frozen=True)
+class Compared:
+    """An experiment whose only new side is ``idea``."""
+
+    experiment: str
+    name: str
+    what: str
+    idea: Callable[[str, Path | None], dict[str, Any]]
+    spent: Callable[[Path | None], dict[str, Decimal]]
+
+    @property
+    def arms(self) -> dict[str, str]:
+        return {TODAY: f"{self.experiment}-side-kvq", IDEA: f"{self.experiment}-side-wtz"}  # the judge's leak check refuses ordinary words
 
 
-def sides_of(key: str, home: Path | None = None) -> dict[str, Any]:
-    return {TODAY: step1.today(key, home), IDEA: searches.saved(key, home)}
+FATHERS_ROOM = Compared(EXPERIMENT, "More room for the Fathers", "Fathers searched deeper with 22 places, no Summa objections, 4 places for Church law.", searches.saved,
+                        lambda home: {"openai": searches.store(home).spent(), "cohere": step1.store(home).spent()})
 
 
-async def build(group: str, home: Path | None = None) -> RunDir:
+def run_of(group: str, of: Compared = FATHERS_ROOM) -> str:
+    return f"{of.experiment}-lists-{group}"
+
+
+def sides_of(key: str, home: Path | None = None, of: Compared = FATHERS_ROOM) -> dict[str, Any]:
+    return {TODAY: step1.today(key, home), IDEA: of.idea(key, home)}
+
+
+async def build(group: str, home: Path | None = None, of: Compared = FATHERS_ROOM) -> RunDir:
     """An ordinary run of the lists as readers would see them. Asks nothing."""
     ready: dict[str, Any] = {}
     inputs = []
     for k in keys(group):
-        sides = sides_of(k, home)
+        sides = sides_of(k, home, of)
         # The few passages corrected since the search are judged as the library has them now, on both sides.
         now = await library.passages({c["chunk_id"] for s in sides.values() for c in s["pool"]})
         sides = {s: x | {part: [c | {"content": now[c["chunk_id"]].content} for c in x[part]] for part in ("pool", "shown")} for s, x in sides.items()}
@@ -72,22 +92,22 @@ async def build(group: str, home: Path | None = None) -> RunDir:
     async def nothing(_: Any) -> list[Any]:
         return []
 
-    pair = (ARMS[TODAY], ARMS[IDEA])
+    pair = (of.arms[TODAY], of.arms[IDEA])
     arms = [Arm(pair[0], "A", "Live site now", "The live site's search.", TODAY, LISTED),
-            Arm(pair[1], "B", "More room for the Fathers", "Fathers searched deeper with 22 places, no Summa objections, 4 places for Church law.", IDEA, LISTED)]
+            Arm(pair[1], "B", of.name, of.what, IDEA, LISTED)]
     with mock.patch.object(runs, "cohere_only_product", nothing):
         return await runs.build_run(
-            run_of(group), confirm.SUITE, inputs, home=home, rankings=rankings, uncut=True,
+            run_of(group, of), confirm.SUITE, inputs, home=home, rankings=rankings, uncut=True,
             models={e.key: ModelSnapshot(provider=e.provider, model=e.model, settings={"reasoning": e.reasoning}) for e in (exp012.RATES, exp012.ARRANGES)},
-            design=declare(EXPERIMENT, arms, pair[0], [(*pair, "More room for the Fathers")], [pair]), note=f"Experiment 020, {group}", scope={"candidates": SETS[group]})
+            design=declare(of.experiment, arms, pair[0], [(*pair, of.name)], [pair]), note=f"{of.experiment}, {group}", scope={"candidates": SETS[group]})
 
 
-def judge_plan(group: str, home: Path | None = None) -> judging.PreparedJudging:
-    return judging.plan(run_of(group), home, pairs=[(ARMS[TODAY], ARMS[IDEA])], sets=False, passages=False)
+def judge_plan(group: str, home: Path | None = None, of: Compared = FATHERS_ROOM) -> judging.PreparedJudging:
+    return judging.plan(run_of(group, of), home, pairs=[(of.arms[TODAY], of.arms[IDEA])], sets=False, passages=False)
 
 
-def shown(home: Path | None = None) -> dict[str, set[str]]:
-    return {k: {c["chunk_id"] for s in sides_of(k, home).values() for c in s["shown"]} for g in GROUPS for k in keys(g)}
+def shown(home: Path | None = None, of: Compared = FATHERS_ROOM) -> dict[str, set[str]]:
+    return {k: {c["chunk_id"] for s in sides_of(k, home, of).values() for c in s["shown"]} for g in GROUPS for k in keys(g)}
 
 
 def _measured(ids: Sequence[str], grades: dict[str, int], by: dict[str, RankedChunk]) -> dict[str, float]:
@@ -101,41 +121,41 @@ def _measured(ids: Sequence[str], grades: dict[str, int], by: dict[str, RankedCh
 def summary(rows: dict[str, dict[str, Any]], family: dict[str, str]) -> dict[str, Any]:
     results = {k: r["judged"]["result"] for k, r in rows.items()}
     out: dict[str, Any] = {"judged": Counter(results.values()), "graded": {
-        m: {s: mean(r["graded"][s][m] for r in rows.values()) for s in ARMS} | {"difference": paired({k: r["graded"][IDEA][m] - r["graded"][TODAY][m] for k, r in rows.items()}, family)}
+        m: {s: mean(r["graded"][s][m] for r in rows.values()) for s in (TODAY, IDEA)} | {"difference": paired({k: r["graded"][IDEA][m] - r["graded"][TODAY][m] for k, r in rows.items()}, family)}
         for m in next(iter(rows.values()))["graded"][TODAY]}}
     if "not_judged" not in results.values():
         out["rule"] = recommend(results, {k: r["graded"][IDEA]["points"] - r["graded"][TODAY]["points"] for k, r in rows.items()}, family, IDEA, TODAY)
-    out["rated"] = {s: mean(r["rated"][s] for r in rows.values()) for s in ARMS}
-    out["seconds, middle"] = {s: [median(r["seconds"][s][n] for r in rows.values()) for n in (0, 1)] for s in ARMS}
-    out["usd a search"] = {s: mean(r["usd"][s] for r in rows.values()) for s in ARMS}
+    out["rated"] = {s: mean(r["rated"][s] for r in rows.values()) for s in (TODAY, IDEA)}
+    out["seconds, middle"] = {s: [median(r["seconds"][s][n] for r in rows.values()) for n in (0, 1)] for s in (TODAY, IDEA)}
+    out["usd a search"] = {s: mean(r["usd"][s] for r in rows.values()) for s in (TODAY, IDEA)}
     return out
 
 
-def read_all(home: Path | None = None) -> dict[str, Any]:
+def read_all(home: Path | None = None, of: Compared = FATHERS_ROOM) -> dict[str, Any]:
     family, earlier = families(), judging.earlier_grades(home)
     said, rows = SimpleNamespace(preferences=analysis._preferences(home)), {}
     for g in GROUPS:
-        rd = RunDir.open(run_of(g), home)
+        rd = RunDir.open(run_of(g, of), home)
         hashes = {(a.case_id, a.arm_id): a.displayed_set_hash for a in rd.iter(Attempt)}
         for k in keys(g):
-            sides, case = sides_of(k, home), frozen_of(k, home).case_id
+            sides, case = sides_of(k, home, of), frozen_of(k, home).case_id
             by = {c["chunk_id"]: RankedChunk(**c) for s in sides.values() for c in (*s["pool"], *s["shown"])}
             lists = {s: [c["chunk_id"] for c in x["shown"]] for s, x in sides.items()}
             grades = study.grades_of({case: {i: by[i] for v in lists.values() for i in v}}, earlier)[case]
             if gone := {i for v in lists.values() for i in v} - set(grades):
                 raise ArtifactError(f"{k}: {len(gone)} shown passages have no grade")
             rows[k] = {"question": sides[TODAY]["question"], "group": g, "shown": lists, "grades": grades, "cards": {i: [by[i].collection, by[i].author, by[i].document_title, by[i].reference] for i in grades},
-                       "judged": analysis._preference(said, case, {s: {"set_hash": hashes[case, a]} for s, a in ARMS.items()}, TODAY, IDEA),  # type: ignore[arg-type]
+                       "judged": analysis._preference(said, case, {s: {"set_hash": hashes[case, a]} for s, a in of.arms.items()}, TODAY, IDEA),  # type: ignore[arg-type]
                        "rated": {s: len(x["pool"]) for s, x in sides.items()}, "places": {s: Counter(c["collection"] for c in x["pool"]) for s, x in sides.items()},
                        "read by Terra": {s: x["card_orders"][1] for s, x in sides.items()}, "seconds": {s: [x["calls"][0]["seconds"], x["calls"][-1]["seconds"]] for s, x in sides.items()},
                        "usd": {s: sum(float(y["usd"]) for y in x["spans"] if y["stage"] == "listwise") for s, x in sides.items()}, "fell back": {s: x["degradations"] for s, x in sides.items()},
                        "graded": {s: _measured(ids, grades, by) for s, ids in lists.items()}}
-    return {"searches": rows, "spent": {"openai": float(searches.store(home).spent()), "cohere": float(step1.store(home).spent())}, "all": summary(rows, family),
+    return {"searches": rows, "spent": {k: float(v) for k, v in of.spent(home).items()}, "all": summary(rows, family),
             **{g: summary({k: r for k, r in rows.items() if r["group"] == g}, family) for g in GROUPS},
-            "collections shown": {s: Counter(r["cards"][i][0] for r in rows.values() for i in r["shown"][s]) for s in ARMS}}
+            "collections shown": {s: Counter(r["cards"][i][0] for r in rows.values() for i in r["shown"][s]) for s in (TODAY, IDEA)}}
 
 
-def write(path: Path, home: Path | None = None) -> dict[str, Any]:
-    got = read_all(home)
+def write(path: Path, home: Path | None = None, of: Compared = FATHERS_ROOM) -> dict[str, Any]:
+    got = read_all(home, of)
     path.write_text(json.dumps(got, ensure_ascii=False, indent=1), "utf-8")
     return {k: v for k, v in got.items() if k != "searches"}

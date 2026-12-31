@@ -128,20 +128,21 @@ def scored(reads: Mapping[str, Sequence[str]], score: Mapping[str, Mapping[str, 
 
 
 @contextlib.contextmanager
-def replayed(was: Mapping[str, Any]) -> Iterator[None]:
-    """Today's two saved answers, given only to exactly the saved requests."""
+def replayed(was: Mapping[str, Any], calls: int = 2) -> Iterator[None]:
+    """Today's saved answers, given only to exactly the saved requests. ``calls=1``: the second is asked, over the same cards in the same order."""
     from app.rag.steps import arrange
     from app.rag.steps.llm_rerank import listwise
 
     with contextlib.ExitStack() as on:
         for step, n in ((listwise, 0), (arrange, 1)):
             on.enter_context(mock.patch.object(step, "random", in_order(was["card_orders"][n])))
-            on.enter_context(mock.patch.object(step, "call_provider", saved_answer(was["calls"][-n])))
+            if n < calls:
+                on.enter_context(mock.patch.object(step, "call_provider", saved_answer(was["calls"][-n])))
         yield
 
 
-async def run(key: str, session: PaidSession | None, home: Path | None = None, today: bool = False) -> dict[str, Any]:
-    """One search with the idea; or (``today``) today's own through the same code, from its saved answers, for the free check."""
+async def run(key: str, session: PaidSession | None, home: Path | None = None, today: bool = False, saved_calls: int = 2) -> dict[str, Any]:
+    """One search with the idea; or (``today``) today's own through the same code, with its ``saved_calls`` first answers saved."""
     from app.rag.steps import rerank, rerank_cohere
 
     was = step1.today(key, home)
@@ -164,7 +165,7 @@ async def run(key: str, session: PaidSession | None, home: Path | None = None, t
         raise ArtifactError(f"{key}: Cohere has not scored {len(missing)} passages")
     named = {i: as_then(c) for i, c in (await library.passages(extra["straight"])).items()}
     with (mock.patch.object(rerank_cohere, "run_per_collection", scored(reads, score)), mock.patch.object(rerank, "_llm_pool_from", seated({} if today else PLACES)),
-          replayed(was) if today else contextlib.nullcontext()):
+          replayed(was, saved_calls) if today else contextlib.nullcontext()):
         got = await exp017.rank(was["question"], was["collections"], merged, {}, session, True, [named[i] for i in extra["straight"]])
     if got["cohere"]:
         raise ArtifactError("the reranker was asked, though every score is saved")

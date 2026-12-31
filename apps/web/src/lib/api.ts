@@ -98,6 +98,8 @@ export interface SearchSummaryV2 {
   filters: Record<string, unknown> | null;
   result_count: number | null;
   created_at: string;
+  /** Set when the entry is a question page: its address. */
+  question_slug?: string | null;
 }
 
 export interface SearchHistoryPage {
@@ -1007,24 +1009,34 @@ export async function streamExplanations(
   }
 }
 
-// ── Curated examples (pre-outreach WS5) ───────────────────────────────────
+// ── Question pages ────────────────────────────────────────────────────────
 
-/** A curated example search: a question and the passages chosen for it, read live
- *  from the corpus by the API (`GET /v1/examples/{slug}`). No scores and no
- *  explanations: it is not a retrieval result. Public; needs no guest session. */
-export interface CuratedExample {
+/** A question page: a question, the passages chosen for it, read live from the corpus by
+ *  the API, and each one's reason as its `explanation`. No scores: it is not a search. */
+export interface QuestionContent {
+  /** Permanent, unlike the address; analytics and history name the question by it. */
+  id: string;
   slug: string;
   question: string;
+  description: string;
   results: ChunkResult[];
   /** The passage the page opens with, if any. */
   expanded_chunk_id: string | null;
 }
 
-/** The example, or null when the API has none to show under this slug (404): the page
- *  then offers the visitor's own search instead. Other failures throw. */
-export async function getCuratedExample(slug: string, signal?: AbortSignal): Promise<CuratedExample | null> {
+/** The page's content, or null when the API has none under this address (404). Other
+ *  failures throw. Public. */
+export async function getQuestion(slug: string, signal?: AbortSignal): Promise<QuestionContent | null> {
   const res = await fetch(`${API_URL}/v1/examples/${encodeURIComponent(slug)}`, { signal });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`API error ${res.status}`);
-  return await res.json() as CuratedExample;
+  return await res.json() as QuestionContent;
+}
+
+/** Put the page in the reader's search history. Safe to repeat: a question has one entry. */
+export async function recordQuestionVisit(token: string, questionId: string): Promise<void> {
+  const res = await fetch(`${API_URL}/v1/questions/${encodeURIComponent(questionId)}/visit`, {
+    method: "POST", headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) throw new Error(`API error ${res.status}`);
 }

@@ -167,6 +167,9 @@ class SearchSummary(BaseModel):
     filters: Optional[dict] = None
     result_count: Optional[int] = None
     created_at: str
+    # Set when the entry is a question page the reader opened: its address. A page since
+    # withdrawn has none, and opens as the saved search it was stored as.
+    question_slug: Optional[str] = None
 
 
 class SearchHistoryResponse(BaseModel):
