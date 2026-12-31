@@ -13,7 +13,7 @@ const PUBLIC_API_URL = {
 };
 const SERVER_API = {
   selector: env("/^(API_URL|INTERNAL_API_SECRET)$/"),
-  message: "Only the /v1 proxy, curated-example-server.ts and public-library/source.ts may know the API host. Call the API through src/lib/api.ts.",
+  message: "Only the /v1 proxy, question-server.ts and public-library/source.ts may know the API host. Call the API through src/lib/api.ts.",
 };
 const SERVICE_KEY = {
   selector: env("/SERVICE_ROLE|SERVICE_KEY/"),
@@ -81,7 +81,7 @@ const eslintConfig = defineConfig([
   },
   {
     // The server-side callers of the API.
-    files: ["src/app/v1/**/route.ts", "src/lib/curated-example-server.ts", "src/lib/public-library/source.ts"],
+    files: ["src/app/v1/**/route.ts", "src/lib/question-server.ts", "src/lib/public-library/source.ts"],
     rules: {
       "no-restricted-syntax": ["error", ...EVERYWHERE],
       "no-restricted-globals": ["error", ...DECODERS],

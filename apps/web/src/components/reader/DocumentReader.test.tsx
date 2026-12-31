@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 
+import { EXAMPLE_QUESTION_SLUG, questionPath } from "@/lib/questions";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
 
@@ -818,7 +819,7 @@ describe("DocumentReader overview", () => {
   });
 
   // Through history, not a second copy of the page they came from.
-  it.each(["library", "example"] as const)("returns a guest who came from the %s by history", async (origin) => {
+  it.each(["library", "question"] as const)("returns a guest who came from the %s by history", async (origin) => {
     appContext.token = null;
     trial.guestToken = "guest-1";
     const returnKey = newReaderReturnKey();
@@ -888,15 +889,22 @@ describe("DocumentReader back navigation", () => {
     expect(navigation.push).toHaveBeenCalledWith("/search/guest?preview=1");
   });
 
-  it("returns a guest who opened it from the example to the example", async () => {
-    appContext.token = null;
-    trial.guestToken = "guest-token";
-    navigation.params = new Map([["from", "example"], ["chapter", "chapter-a"]]);
-    render(<DocumentReader docId="doc-a" isGuest />);
+  it.each([
+    ["a guest", true, { from: "question", question: "why-forgive" }, "/questions/why-forgive"],
+    ["a signed-in reader", false, { from: "question", question: "why-forgive" }, "/questions/why-forgive"],
+    ["a guest with a link from before question pages", true, { from: "example" }, questionPath(EXAMPLE_QUESTION_SLUG)],
+    ["a guest with a tampered link", true, { from: "question", question: "../settings" }, questionPath(EXAMPLE_QUESTION_SLUG)],
+  ])("returns %s to the question page it was opened from", async (_, isGuest, params, page) => {
+    if (isGuest) {
+      appContext.token = null;
+      trial.guestToken = "guest-token";
+    }
+    navigation.params = new Map([...Object.entries(params), ["chapter", "chapter-a"]] as [string, string][]);
+    render(<DocumentReader docId="doc-a" isGuest={isGuest} />);
     await screen.findByText("doc-a chapter-a");
-    expect(navigation.prefetch).toHaveBeenCalledWith("/guest/example");
+    expect(navigation.prefetch).toHaveBeenCalledWith(page);
     fireEvent.click(screen.getByRole("button", { name: "Reader Back" }));
-    expect(navigation.push).toHaveBeenCalledWith("/guest/example");
+    expect(navigation.push).toHaveBeenCalledWith(page);
   });
 });
 

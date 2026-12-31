@@ -294,9 +294,10 @@ a document whose adapter stops emitting a tree loses its staged rows.
 
 Any write that changes chunks outside `publish.py` must call `refresh_document_outline(doc)`
 for each document it touches and write the document's contents tree with its chunks: a stale
-tree still shows its old labels. After any publish that touches a curated example's documents,
-check its passages against `services/api/app/curated_examples.json`; the API drops one that
-differs, and a changed passage needs Carter's review.
+tree still shows its old labels. After any publish that touches a question page's documents,
+check its passages against `services/api/app/curated_examples.json`; the API hides one that
+differs, with its reason, and a changed passage needs Carter's review, then
+`services/api/scripts/question_page.py`.
 
 Prefer a publish for a change to a collection's text or structure: it writes Postgres
 and Qdrant from one staging build. This tool fixes Qdrant payload drift in place. It

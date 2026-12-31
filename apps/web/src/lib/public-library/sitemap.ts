@@ -1,9 +1,11 @@
+import { questionSlugs } from "@/lib/question-server";
+import { questionPath } from "@/lib/questions";
 import { bookPath, chapterPath, shortId, SITE_URL } from "./address";
 import { isShort } from "./describe";
 import { CHAPTERS_IN_SITEMAP } from "./sitemap-books";
 import { bookContents, chapterSizes, LibraryUnavailable, openBooks, PAGE_SECONDS, type OpenBook } from "./source";
 
-/** The sitemap: an index, one file of book pages, and one file of chapters per book. */
+/** The sitemap: an index, one file of book pages, one of question pages, and one file of chapters per book. */
 
 const NAMESPACE = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';
 const escapeXml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -16,13 +18,18 @@ function urlset(paths: string[]): string {
 const listsChapters = (book: OpenBook) => CHAPTERS_IN_SITEMAP === "all" || CHAPTERS_IN_SITEMAP.has(book.id);
 
 export async function sitemapIndex(): Promise<string> {
-  const files = ["books", ...(await openBooks()).filter(listsChapters).map((book) => `chapters-${shortId(book.id)}`)];
+  const files = ["books", "questions", ...(await openBooks()).filter(listsChapters).map((book) => `chapters-${shortId(book.id)}`)];
   const entries = files.map((file) => `<sitemap><loc>${SITE_URL}/sitemaps/${file}.xml</loc></sitemap>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex ${NAMESPACE}>\n${entries.join("\n")}\n</sitemapindex>\n`;
 }
 
 /** One file of the index, or null when there is no such file. */
 export async function sitemapFile(name: string): Promise<string | null> {
+  if (name === "questions.xml") {
+    const slugs = await questionSlugs();
+    if (!slugs) throw new LibraryUnavailable("the question pages could not be listed");
+    return urlset(slugs.map(questionPath));
+  }
   const books = await openBooks();
   if (name === "books.xml") return urlset(["/", ...books.map(bookPath)]);
   const id = /^chapters-([0-9a-f]{8})\.xml$/.exec(name)?.[1];

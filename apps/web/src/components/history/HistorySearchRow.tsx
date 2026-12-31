@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import type { SearchSummaryV2 } from "@/lib/api";
 import { trackHistoryRestored } from "@/lib/analytics";
+import { questionPath } from "@/lib/questions";
 
 const DELETE_REVEAL_PX = 88;
 const SWIPE_THRESHOLD_PX = 44;
@@ -36,7 +37,8 @@ export function HistorySearchRow({
   onClose,
   onDelete,
 }: HistorySearchRowProps) {
-  const href = `/search?restore=${search.id}`;
+  // A question page's entry opens the page, which is no search to restore.
+  const href = search.question_slug ? questionPath(search.question_slug) : `/search?restore=${search.id}`;
   // Rows don't prefetch on sight: a page of history is ~15 distinct URLs, each a
   // middleware run and a server render. Warm the route when the pointer or
   // keyboard focus rests on the row.
@@ -118,7 +120,7 @@ export function HistorySearchRow({
       onClose();
       return;
     }
-    trackHistoryRestored({ surface: "history_page" });
+    if (!search.question_slug) trackHistoryRestored({ surface: "history_page" });
   }
 
   return (

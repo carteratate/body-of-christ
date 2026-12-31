@@ -10,7 +10,8 @@ import type { GuestSearchSummary } from "@/lib/search-experience/useSearchPageEx
  * `requestSignup()` to open the signup modal instead of navigating.
  */
 export interface GuestGate {
-  requestSignup: (reason?: SignupReason) => void;
+  /** `href` is where signing up starts, when it has somewhere to come back to. */
+  requestSignup: (reason?: SignupReason, href?: string) => void;
   searchCount: number;
   /** A search's results are ready; `trialSearchesUsed` is the API's count, if sent. */
   recordCompletedSearch: (trialSearchesUsed?: number) => void;

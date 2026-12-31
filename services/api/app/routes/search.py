@@ -9,7 +9,7 @@ import uuid
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from fastapi.responses import StreamingResponse
 
-from app import corpus_lifecycle, corpus_schema
+from app import corpus_lifecycle, corpus_schema, curated_examples
 from app.config import settings
 from app.db import get_pool
 from app.footnotes import fetch_footnotes, has_footnotes
@@ -167,6 +167,13 @@ def _filters_dict(raw) -> dict | None:
     return raw if isinstance(raw, dict) else None
 
 
+def _question_slug(filters: dict | None) -> str | None:
+    """The address of the question page a history entry opens, or None for a search."""
+    question_id = (filters or {}).get(curated_examples.HISTORY_KEY)
+    page = curated_examples.get(question_id) if isinstance(question_id, str) else None
+    return page.slug if page else None
+
+
 @router.get("/searches", response_model=SearchHistoryResponse)
 async def list_searches(
     limit: int = Query(default=50, ge=1, le=50),
@@ -214,11 +221,13 @@ async def list_searches(
             SearchSummary(
                 id=str(row["id"]),
                 query=row["query"],
-                filters=_filters_dict(row["filters"]),
+                filters=filters,
                 result_count=row["result_count"],
                 created_at=row["created_at"].isoformat(),
+                question_slug=_question_slug(filters),
             )
             for row in page_rows
+            for filters in (_filters_dict(row["filters"]),)
         ],
         next_cursor=next_cursor,
     )

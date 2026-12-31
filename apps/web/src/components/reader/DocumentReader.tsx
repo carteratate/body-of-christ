@@ -79,6 +79,7 @@ function Inner({ docId, isGuest = false, initial, onPublicChapter }: { docId: st
   const initialChapter = initial?.chapter.chapter_key ?? params.get("chapter");
   const originParam = params.get("from");
   const origin = parseReaderOrigin(originParam);
+  const question = params.get("question");
   const returnKey = params.get("returnKey");
   const [showBackGuide, setShowBackGuide] = useState(isGuest && params.get("guideBack") === "1");
   const backLabel = `Back to ${READER_BACK_TARGET[origin]}`;
@@ -126,8 +127,8 @@ function Inner({ docId, isGuest = false, initial, onPublicChapter }: { docId: st
 
   // Opens where a moved document or passage went, in place of this URL (2.4a).
   const moveTo = useCallback((redirect: Pick<Redirect, "document_id" | "anchor" | "chapter_key">) => {
-    routerRef.current.replace(movedReaderHref(redirect, { origin, returnKey, isGuest, guideBack: guideBackParam, preview: previewParam }));
-  }, [guideBackParam, isGuest, origin, previewParam, returnKey]);
+    routerRef.current.replace(movedReaderHref(redirect, { origin, question, returnKey, isGuest, guideBack: guideBackParam, preview: previewParam }));
+  }, [guideBackParam, isGuest, origin, previewParam, question, returnKey]);
 
   const readerAccess = useCallback((): ReaderAccess => ({
     token: tokenRef.current,
@@ -434,7 +435,7 @@ function Inner({ docId, isGuest = false, initial, onPublicChapter }: { docId: st
     if (visibleKey && visibleKey !== currentKey) setCurrentKey(visibleKey);
   }
 
-  const back = useReaderBack({ isGuest, origin, returnKey, preview: params.get("preview") === "1" });
+  const back = useReaderBack({ isGuest, origin, question, returnKey, preview: params.get("preview") === "1" });
   function goBack() {
     setShowBackGuide(false);
     back.goBack();
@@ -451,6 +452,7 @@ function Inner({ docId, isGuest = false, initial, onPublicChapter }: { docId: st
     window.history.replaceState(null, "", readerHref({
       docId,
       origin,
+      question,
       returnKey: isReaderReturnKey(returnKey) ? returnKey : null,
       guest: isGuest,
       guideBack: params.get("guideBack") === "1",
