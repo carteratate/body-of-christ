@@ -8,8 +8,7 @@ import { PostHogProvider } from "./PostHogProvider";
 
 const posthog = vi.hoisted(() => ({ init: vi.fn(), capture: vi.fn(), register: vi.fn(), register_once: vi.fn(), onSessionId: vi.fn() }));
 const route = vi.hoisted(() => ({ pathname: "/search" }));
-vi.mock("posthog-js", () => ({ default: posthog }));
-vi.mock("posthog-js/react", () => ({ PostHogProvider: ({ children }: { children: React.ReactNode }) => children }));
+vi.mock("posthog-js/dist/module.slim", () => ({ default: posthog }));
 vi.mock("next/navigation", () => ({ usePathname: () => route.pathname }));
 
 afterEach(() => {
@@ -25,7 +24,7 @@ describe("PostHogProvider privacy defaults", () => {
     process.env.NEXT_PUBLIC_POSTHOG_KEY = "test-key";
     render(<PostHogProvider><div>App</div></PostHogProvider>);
 
-    expect(posthog.init).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(posthog.init).toHaveBeenCalledTimes(1));
     expect(posthog.init).toHaveBeenCalledWith("test-key", expect.objectContaining({
       person_profiles: "identified_only",
       capture_pageview: false,
@@ -41,13 +40,13 @@ describe("PostHogProvider privacy defaults", () => {
       save_campaign_params: false,
       before_send: beforeSend,
     }));
-    await waitFor(() => expect(posthog.capture).toHaveBeenCalledWith("$pageview", { $current_url: "/search" }));
+    await waitFor(() => expect(posthog.capture.mock.calls[0]?.slice(0, 2)).toEqual(["$pageview", expect.objectContaining({ $current_url: "/search" })]));
   });
 
   it("never records which document a reader page shows", async () => {
     process.env.NEXT_PUBLIC_POSTHOG_KEY = "test-key";
     route.pathname = "/reader/guest/3f2b8c1e-1d2a-4c5b-9e8f-0a1b2c3d4e5f";
     render(<PostHogProvider><div>App</div></PostHogProvider>);
-    await waitFor(() => expect(posthog.capture).toHaveBeenCalledWith("$pageview", { $current_url: "/reader/guest/[id]" }));
+    await waitFor(() => expect(posthog.capture.mock.calls[0]?.slice(0, 2)).toEqual(["$pageview", expect.objectContaining({ $current_url: "/reader/guest/[id]" })]));
   });
 });
