@@ -8,6 +8,8 @@ Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.m
 passages to show, up to 20, with no quota buttons ([`site-choice.md`](site-choice.md)). From 25 Dec until this switch production ranked in one call, GPT-6 Luna at medium reasoning;
 Experiments 006 to 010 call "production" the model before it, GPT-5.6 Luna with medium reasoning.
 
+- **022, fuller lists** ($0.93, 45 questions): recommended by its rule. Terra is told to include every passage that directly helps, instead of preferring a short list. Judge 27 for, 9 against, 9 undecided; points 67.9 to 68.6 of 75 (change +0.3 to +1.3).
+  18 passages shown instead of 16, about as good on average. The judge may favour length itself. Not live; narrow searches not tested. [`experiment-022.md`](experiment-022.md).
 - **021, Terra thinks before it picks** ($1.00, 45 questions): no, keep Terra at low. At medium it left out more strong and exceptional passages: judge 10 for, 27 against, 8 undecided; points 68.1 to 67.3 of 75 (change -1.2 to -0.4); 8.5 seconds instead of 2. [`experiment-021.md`](experiment-021.md).
 - **020, more room for the Church Fathers** ($1.51, 45 questions): keep today's site. Fathers searched 150 deep with 22 places, Summa objections left out, Church law 4 places: judge 19 for, 20 against, 6 undecided; points 67.5 to 68.1 of 75 (change -0.1 to +1.2).
   On the 30 older questions 38 more exceptional passages reached Luna, 12 of them were shown, and the total shown rose by 4. Not proof that it makes no difference. [`experiment-020.md`](experiment-020.md).
