@@ -120,11 +120,21 @@ class HeldText(BaseModel):
     url: str
 
 
+class ContentsCut(BaseModel):
+    """What `?contents=top` left out of a long contents tree."""
+    # How many nodes of each kind the whole tree holds, in the order the kinds first appear.
+    counts: dict[str, int]
+    # The nodes sent without their children.
+    keys: list[str]
+
+
 class TocResponse(BaseModel):
     document: DocumentResponse
     chapters: list[TocEntry]
     # The contents tree's roots, or None when the document has no current tree; the
     # reader then navigates by `chapters` alone.
     contents: Optional[list[ContentsNode]] = None
+    # Set when `contents` holds only the top of the tree.
+    contents_cut: Optional[ContentsCut] = None
     # In reading order; empty when the document holds none or its list is stale.
     held_texts: list[HeldText] = []

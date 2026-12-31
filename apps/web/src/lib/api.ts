@@ -217,6 +217,9 @@ export interface TocResponse {
   chapters: TocEntry[];
   /** The tree's roots; null or absent when the document has no current tree. */
   contents?: ContentsNode[] | null;
+  /** Set when `contents` holds only the top of a long tree: how many nodes of each kind the
+   *  whole tree has, and the nodes sent without their children. */
+  contents_cut?: { counts: Record<string, number>; keys: string[] } | null;
   /** In reading order; absent from an older API, empty when the document holds none. */
   held_texts?: HeldText[];
 }
@@ -511,8 +514,11 @@ async function throwReaderFailure(res: Response): Promise<never> {
   throw new Error(`API error ${res.status}`);
 }
 
-export async function getToc(token: string, docId: string, signal?: AbortSignal, guestToken?: string): Promise<TocResponse> {
-  const res = await fetch(`${API_URL}/v1/documents/${docId}/toc`, {
+/** `contents: "top"` leaves out the lower levels of a very long contents tree. */
+export async function getToc(
+  token: string, docId: string, signal?: AbortSignal, guestToken?: string, contents: "all" | "top" = "all",
+): Promise<TocResponse> {
+  const res = await fetch(`${API_URL}/v1/documents/${docId}/toc${contents === "top" ? "?contents=top" : ""}`, {
     headers: readerHeaders(token, guestToken),
     signal,
   });

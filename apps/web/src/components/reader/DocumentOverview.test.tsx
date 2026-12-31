@@ -160,6 +160,79 @@ describe("DocumentOverview chapter batches", () => {
     };
   }
 
+  it("opens a very long tree at its top and fills in the rest", async () => {
+    const node = (key: string, children: unknown[] = []) => ({
+      key, kind: "part", label: key, short_label: key, chapter_key: "s8", anchor: null, range_label: null, children });
+    const toc = constance();
+    let finish!: (value: unknown) => void;
+    api.getToc.mockImplementation((_token, _doc, _signal, _guest, contents) => (contents === "top"
+      ? Promise.resolve({ ...toc, contents: [node("Part One", [node("Treatise")])],
+        contents_cut: { counts: { part: 6, question: 612, heading: 9 }, keys: ["Treatise"] } })
+      : new Promise((resolve) => { finish = resolve; })));
+    render(<DocumentOverview docId="constance" mobileHeader={null} />);
+
+    fireEvent.click(await screen.findByText("Part One"));
+    expect(screen.getByText(/13 passages · 6 parts · 612 questions/)).toBeTruthy();
+    fireEvent.click(screen.getByText("Treatise"));
+    expect(screen.getByText("Loading…")).toBeTruthy();
+    finish({ ...toc, contents: [node("Part One", [node("Treatise", [node("Morning")])])] });
+    expect(await screen.findByText("Morning")).toBeTruthy();
+    expect(screen.queryByText("Loading…")).toBeNull();
+  });
+
+  it("says so while a search has not seen the whole tree, and offers another try", async () => {
+    const node = (key: string, children: unknown[] = []) => ({
+      key, kind: "part", label: key, short_label: key, chapter_key: "s8", anchor: null, range_label: null, children });
+    const toc = constance();
+    const answers: { resolve: (value: unknown) => void; reject: (error: Error) => void }[] = [];
+    api.getToc.mockImplementation((_token, _doc, _signal, _guest, contents) => (contents === "top"
+      ? Promise.resolve({ ...toc, contents: [node("Part One", [node("Treatise")])],
+        contents_cut: { counts: { part: 6 }, keys: ["Treatise"] } })
+      : new Promise((resolve, reject) => { answers.push({ resolve, reject }); })));
+    render(<DocumentOverview docId="constance" mobileHeader={null} />);
+
+    fireEvent.change(await screen.findByRole("searchbox"), { target: { value: "morning" } });
+    expect(screen.getByText("Loading…")).toBeTruthy();
+    expect(screen.queryByText(/Nothing in the contents/)).toBeNull();
+    answers[0].reject(new Error("offline"));
+    fireEvent.click(await screen.findByRole("button", { name: "Couldn't load. Try again" }));
+    await screen.findByText("Loading…");
+    answers[1].resolve({ ...toc, contents: [node("Part One", [node("Treatise", [node("Morning")])])] });
+    expect(await screen.findByText("Morning")).toBeTruthy();
+  });
+
+  it.each([
+    ["moves the focus from a stand-in row to what it stood for", true],
+    ["leaves the focus alone when it has moved off the stand-in row", false],
+  ])("%s", async (_name, stays) => {
+    const node = (key: string, children: unknown[] = []) => ({
+      key, kind: "part", label: key, short_label: key, chapter_key: "s8", anchor: null, range_label: null, children });
+    const toc = constance();
+    let finish!: (value: unknown) => void;
+    api.getToc.mockImplementation((_token, _doc, _signal, _guest, contents) => (contents === "top"
+      ? Promise.resolve({ ...toc, contents: [node("Part One", [node("Treatise")])],
+        contents_cut: { counts: { part: 6 }, keys: ["Treatise"] } })
+      : new Promise((resolve) => { finish = resolve; })));
+    render(<DocumentOverview docId="constance" mobileHeader={null} />);
+    fireEvent.click(await screen.findByText("Part One"));
+    fireEvent.click(screen.getByText("Treatise"));
+    screen.getByText("Loading…").closest<HTMLElement>("[role=treeitem]")!.focus();
+    if (!stays) (document.activeElement as HTMLElement).blur();
+    finish({ ...toc, contents: [node("Part One", [node("Treatise", [node("Morning")])])] });
+    await screen.findByText("Morning");
+    if (stays) expect(document.activeElement?.textContent).toBe("Morning");
+    else expect(document.activeElement).toBe(document.body);
+  });
+
+  it("falls back to the chapters when the tree has been withdrawn meanwhile", async () => {
+    const toc = constance();
+    const top = [{ key: "Part One", kind: "part", label: "Part One", short_label: "Part One", chapter_key: "s8", anchor: null, range_label: null, children: [] }];
+    api.getToc.mockImplementation((_token, _doc, _signal, _guest, contents) => Promise.resolve(contents === "top"
+      ? { ...toc, contents: top, contents_cut: { counts: { part: 6 }, keys: ["Part One"] } } : { ...toc, contents: null }));
+    render(<DocumentOverview docId="constance" mobileHeader={null} />);
+    expect(await screen.findByRole("heading", { name: "Choose a section" })).toBeTruthy();
+  });
+
   it("shows every chapter of a Bible book with more than 30, and no Show more", async () => {
     api.getToc.mockResolvedValue(book("bible", "Psalms", 150, (n) => `Psalm ${n}`));
     render(<DocumentOverview docId="psalms" mobileHeader={null} />);

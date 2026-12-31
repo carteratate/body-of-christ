@@ -8,6 +8,7 @@ import {
   loadChapter,
   loadEntryChapter,
   loadToc,
+  loadWholeToc,
 } from "./reader-cache";
 
 const api = vi.hoisted(() => ({
@@ -72,7 +73,7 @@ describe("reader cache", () => {
     await loadToc({ token: null, guestToken: "guest-1" }, "doc");
 
     expect(api.getToc).toHaveBeenCalledTimes(3);
-    expect(api.getToc).toHaveBeenLastCalledWith("", "doc", expect.any(AbortSignal), "guest-2");
+    expect(api.getToc).toHaveBeenLastCalledWith("", "doc", expect.any(AbortSignal), "guest-2", "top");
   });
 
   it("stores an anchor-opened chapter under its key, without the highlight", async () => {
@@ -98,6 +99,20 @@ describe("reader cache", () => {
     await loadToc(signedIn, "doc");
     await loadToc(signedIn, "doc-2");
     expect(api.getToc).toHaveBeenCalledTimes(3);
+  });
+
+  it("uses the whole contents once they are loaded, and forgets them with the document", async () => {
+    await loadToc(signedIn, "doc");
+    await loadWholeToc(signedIn, "doc");
+    expect(api.getToc).toHaveBeenLastCalledWith("token-1", "doc", expect.any(AbortSignal), undefined);
+    await loadToc(signedIn, "doc");
+    await loadWholeToc(signedIn, "doc");
+    expect(api.getToc).toHaveBeenCalledTimes(2);
+
+    invalidateReaderDocument(signedIn, "doc");
+    await loadToc(signedIn, "doc");
+    expect(api.getToc).toHaveBeenCalledTimes(3);
+    expect(api.getToc).toHaveBeenLastCalledWith("token-1", "doc", expect.any(AbortSignal), undefined, "top");
   });
 
   it("keeps only the four most recent tables of contents", async () => {
