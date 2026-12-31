@@ -73,6 +73,21 @@ jobs:
       - run: npm run lint
       - run: npx tsc --noEmit
       - run: npx vitest run
+      # Keeps the pages quick to open: the JavaScript each needs, and that it is made at
+      # build. The build is tried twice because it downloads the fonts. The addresses are
+      # placeholders; nothing is called.
+      - name: page size
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:9
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder
+          NEXT_PUBLIC_POSTHOG_KEY: placeholder
+          # Set, as on Vercel: a page that asks the API while it is drawn must show up here.
+          API_URL: http://127.0.0.1:9
+          NEXT_TELEMETRY_DISABLED: 1
+        shell: bash # with pipefail, so that the check's own failure counts
+        run: |
+          npm run build || { sleep 20; npm run build; }
+          { echo '```'; node ../../scripts/check_page_size.mjs && ok=0 || ok=1; echo '```'; exit $ok; } | tee -a "$GITHUB_STEP_SUMMARY"
       # Blocks only on a critical advisory in a production dependency, which is what
       # reaches users; it passes today. Everything else (high, and all dev dependencies)
       # is counted in the job summary without blocking, and Dependabot alerts track it.
