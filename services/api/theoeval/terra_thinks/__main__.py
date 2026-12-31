@@ -29,7 +29,7 @@ async def line_up(of: Any) -> None:
 
     for g in of.groups:
         name, runs = lists.run_of(g, of), safe_home(None, "runs stay") / "runs"  # runs never change: a command that stopped goes on from what is there
-        if (runs / f"{name}-judge").exists():
+        if (runs / f"{name}-judge" / "judging_plan.json").exists():
             print(f"{name}: already lined up")
             continue
         if not (runs / name / "manifest.json").exists():

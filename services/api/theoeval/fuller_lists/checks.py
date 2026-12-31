@@ -21,34 +21,35 @@ from typing import Any
 
 from theoeval.fathers_room.lists import Compared
 from theoeval.fuller_lists import FULLER_LISTS
-from theoeval.two_calls.confirm import FRESH, NARROWED
+from theoeval.two_calls.confirm import FRESH, NARROWED, keys
 
 ADDED, FAIR = 2, 2
 NARROW = dataclasses.replace(FULLER_LISTS, experiment="exp023", cap=Decimal("0.75"), groups=(NARROWED,))
 
 
 @lru_cache(maxsize=1)
-def _earlier(home: Path | None) -> Any:
-    from theoeval.final_selection import judging
-
-    return judging.earlier_grades(home)
-
-
-@lru_cache(maxsize=None)
-def left_out(key: str, home: Path | None = None) -> tuple[str, ...]:
-    """The fair passages Terra read and did not show, best rated first."""
+def _left_out(home: Path | None) -> dict[str, tuple[str, ...]]:
     from app.rag.steps.types import RankedChunk
 
     from theoeval.fathers_room import reach
+    from theoeval.final_selection import judging
     from theoeval.rerank_ab.live import frozen_of
     from theoeval.rerankers import study
 
-    was, case = reach.today(key, home), frozen_of(key, home).case_id
-    by, shown = {c["chunk_id"]: RankedChunk(**c) for c in was["pool"]}, {c["chunk_id"] for c in was["shown"]}
-    grades = study.grades_of({case: by}, _earlier(home))[case]
-    order = was["card_orders"][0]
-    rated = {order[r["position"]]: r["score"] for r in json.loads(was["calls"][0]["text"])["results"]}
-    return tuple(sorted((i for i in was["card_orders"][1] if i not in shown and grades.get(i) == FAIR), key=lambda i: (-rated[i], i)))
+    earlier, out = judging.earlier_grades(home), {}  # gigabytes: read once, and only the ids kept
+    for key in keys(FRESH):
+        was, case = reach.today(key, home), frozen_of(key, home).case_id
+        by, shown = {c["chunk_id"]: RankedChunk(**c) for c in was["pool"]}, {c["chunk_id"] for c in was["shown"]}
+        grades = study.grades_of({case: by}, earlier)[case]
+        order = was["card_orders"][0]
+        rated = {order[r["position"]]: r["score"] for r in json.loads(was["calls"][0]["text"])["results"]}
+        out[key] = tuple(sorted((i for i in was["card_orders"][1] if i not in shown and grades.get(i) == FAIR), key=lambda i: (-rated[i], i)))
+    return out
+
+
+def left_out(key: str, home: Path | None = None) -> tuple[str, ...]:
+    """The fair passages Terra read and did not show, best rated first."""
+    return _left_out(home)[key]
 
 
 def padded(key: str, home: Path | None = None) -> dict[str, Any]:
