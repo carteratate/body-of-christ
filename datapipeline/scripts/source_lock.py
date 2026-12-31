@@ -61,6 +61,7 @@ _GLOB_SELECTED = {
 # Collections without a manifest: the provenance SOURCES.md records in prose.
 _UNMANIFESTED_URLS = {
     "bible/eng-web-c_usfm/": "https://ebible.org/Scriptures/eng-web-c_usfm.zip",
+    "bible/engDRA_usfm/": "https://ebible.org/Scriptures/engDRA_usfm.zip",
     "catechism/ccc.json": "https://github.com/nossbigg/catechism-ccc-json",
     # The US edition's words and footnotes (#279), built by scripts/fetch_us_catechism.py
     # from the site's Catechism search.
@@ -244,8 +245,7 @@ def _role_and_url(sources: Path, collection: str, rel: str,
     if collection == "summa" and rel != "summa/summa.xml":
         return "vendored-unregistered", _UNMANIFESTED_URLS.get(rel)
     if collection == "bible":
-        url = (_UNMANIFESTED_URLS["bible/eng-web-c_usfm/"] if "/eng-web-c_usfm/" in rel
-               else _UNMANIFESTED_URLS.get(rel))
+        url = _UNMANIFESTED_URLS.get(rel.rpartition("/")[0] + "/") or _UNMANIFESTED_URLS.get(rel)
         return ("adapter-input" if rel.endswith(".usfm") else "adapter-auxiliary"), url
     return "adapter-input", _UNMANIFESTED_URLS.get(rel)
 

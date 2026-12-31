@@ -125,6 +125,8 @@ which transaction mode (port 6543) could leave held on a pooled connection.
   redirect. Vectors come from the embedding cache (`cache.db`), then from the live point
   with the same `embed_sha256`, then OpenAI, and a new vector goes into the cache before
   its point is written, so restaging an unchanged build costs nothing.
+  The Douay-Rheims's passages get no vector and no point: a stage refuses any that names no
+  searchable WEB-C passage in `metadata.parallel` (`writers/search_writer.link_problems`).
   `QDRANT_WRITE_COLLECTION` overrides the collection name for a local run.
   The collection is int8 scalar-quantized (`qdrant_schema.py`): the int8 copy (1.5 KB a
   passage) stays in RAM and the float32 originals (6 KB a passage) go on disk, where the

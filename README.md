@@ -188,7 +188,7 @@ migration extending the DB collection constraint.
 
 | Key | Collection |
 |---|---|
-| `bible` | Bible (WEB-C) |
+| `bible` | Bible (WEB-C, and the Douay-Rheims, `DRA`) |
 | `catechism` | Catechism of the Catholic Church |
 | `summa` | Summa Theologica |
 | `encyclicals` | Papal Encyclicals |
@@ -201,10 +201,10 @@ migration extending the DB collection constraint.
 
 Source provenance for each collection is documented in `datapipeline/SOURCES.md`.
 
-> ⚠️ The Bible collection is published as **WEB-C only**. `preferred_translation` still
-> accepts `CPDV` and `douay-rheims` (`services/api/app/models/preferences.py`,
-> `apps/web/src/lib/search-draft.ts`), but no published document carries either value.
-> That enum is stale, not a second translation.
+The Bible collection holds two translations, and a search reads one of them: `WEB-C` (the
+default; the old values `CPDV` and `douay-rheims` still mean it) and `DRA`, the Douay-Rheims.
+Every Douay-Rheims passage names the WEB-C passages it renders in `metadata.parallel`, and
+has no vector of its own: vector search finds the WEB-C passage and swaps the linked one in.
 
 ---
 

@@ -107,6 +107,13 @@ _MANIFEST_COLLECTIONS = ("apostolic-exhortations", "councils", "encyclicals",
                          "papal-documents", "medieval")
 
 
+def web_c(documents: list[Document]) -> list[Document]:
+    """The World English Bible's books among a Bible build's: what these checks measure.
+    The Douay-Rheims names its source file, and `tests/test_douay_rheims.py` compares
+    every word of it with its own source."""
+    return [d for d in documents if not (d.metadata or {}).get("source_file")]
+
+
 def _bible_titles(sources: str) -> dict[str, tuple[str, str]]:
     """USFM file → (`bible/<code>` source key, book title), from the file's \\id code and
     \\toc2 short name. Greek-text books carry a " (Greek)" suffix the documents do not.
@@ -153,7 +160,8 @@ def documents_by_file(collection: str, documents: list[Document], files: list[st
             out[by_url[meta["url"]]].append(doc)
         elif collection == "bible" and file_by_key.get(meta.get("source_key")) in out:
             out[file_by_key[meta["source_key"]]].append(doc)
-        elif collection == "bible" and file_by_title.get(doc.title) in out:
+        elif collection == "bible" and not meta.get("source_file") \
+                and file_by_title.get(doc.title) in out:
             out[file_by_title[doc.title]].append(doc)
         elif collection == "catechism" and meta.get("source_key") == "catechism" \
                 and CCC_FILE in out:

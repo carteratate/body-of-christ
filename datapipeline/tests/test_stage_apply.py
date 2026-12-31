@@ -824,3 +824,34 @@ def test_release_names_follow_the_publish_id_rule(capsys):
     args = publish.build_parser().parse_args(["stage", "--collection", "all",
                                               "--release", "2026-11-republish"])
     assert args.collection == ["all"]
+
+
+async def test_the_second_bible_is_staged_without_points(world):
+    """The Douay-Rheims's passages reach Postgres and never Qdrant, the point counts
+    agree, and one linked to no passage with a vector stops the stage."""
+    def bible(document, translation, anchor, content, **metadata):
+        world.registry.works.append({**registry.work_entry(
+            collection="bible", source_key=f"bible/{translation}/PSA", document_id=document,
+            title="Psalms", author=None, frozen_on="2026-12-31"), "card_translator": ""})
+        world.registry.__post_init__()
+        return Document(id=document, collection="bible", title="Psalms", translation=translation,
+                        passages=[passage(anchor, "p", content, 0, metadata=metadata)])
+
+    web = bible("bbbbbbbb-0000-0000-0000-000000000001", "WEB-C", "psalms/23/1",
+                "The Lord is my shepherd; I shall lack nothing.")
+    douay = bible("bbbbbbbb-0000-0000-0000-000000000002", "DRA", "dra/psalms/22/1",
+                  "The Lord ruleth me: and I shall want nothing.", parallel=["psalms/23/1"])
+    adapters = {"bible": lambda: [web, douay], "medieval": lambda: world.build, "summa": lambda: []}
+    request = StageRequest(release="test-release", collections=("bible",))
+    result = await world.runner(source_adapters=adapters).stage(request)
+    assert result.passages == 2 and len(world.embedded) == 1
+    staged = await world.fetch("SELECT metadata->'parallel' AS links FROM staging.chunks "
+                               "WHERE anchor LIKE 'dra/%'")
+    assert [json.loads(r["links"]) for r in staged] == [["psalms/23/1"]]
+    points, _ = await world.qdrant.scroll(result.qdrant_collection, limit=100)
+    assert [p.payload["anchor"] for p in points if p.payload["collection"] == "bible"] \
+        == ["psalms/23/1"]
+
+    douay.passages[0].metadata["parallel"] = ["psalms/99/1"]
+    with pytest.raises(StageRefused, match="no vector"):
+        await world.runner(source_adapters=adapters).stage(request)
