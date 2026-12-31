@@ -2,7 +2,8 @@
 
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { AppShell, useAppContext } from "./AppShell";
+import { AppShell } from "./AppShell";
+import { useAppContext } from "./AppContext";
 import { GuestClaimHttpError, type SearchHistoryPage } from "@/lib/api";
 import { stubMatchMedia } from "@/test/match-media";
 

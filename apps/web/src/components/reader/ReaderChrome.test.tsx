@@ -10,7 +10,7 @@ const openMobileNavigation = vi.hoisted(() => vi.fn());
 vi.mock("next/link", () => import("@/test/next-link-mock"));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }) }));
 
-vi.mock("@/components/layout/AppShell", () => ({
+vi.mock("@/components/layout/AppContext", () => ({
   useAppContext: () => ({ mobileNavigationOpen: false, openMobileNavigation }),
 }));
 

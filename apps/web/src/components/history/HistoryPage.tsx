@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useAppContext } from "@/components/layout/AppShell";
+import { useAppContext } from "@/components/layout/AppContext";
 import { Toast, useToast } from "@/components/common";
 import { getSearchHistoryPage, type SearchSummaryV2 } from "@/lib/api";
 import { HistorySearchRow } from "./HistorySearchRow";

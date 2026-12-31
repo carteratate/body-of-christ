@@ -6,7 +6,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { HistorySearchRow } from "@/components/history";
 import { Sidebar } from "./Sidebar";
-import { useAppContext } from "./AppShell";
+import { useAppContext } from "./AppContext";
 import { GUEST_SEARCH_LIMIT } from "@/lib/trial";
 import { stubMatchMedia } from "@/test/match-media";
 
@@ -35,7 +35,7 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(navigationState.params),
 }));
 
-vi.mock("./AppShell", () => ({
+vi.mock("./AppContext", () => ({
   useAppContext: vi.fn(),
 }));
 

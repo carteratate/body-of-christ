@@ -14,7 +14,7 @@ const state = vi.hoisted(() => ({
   showToast: vi.fn(),
 }));
 
-vi.mock("@/components/layout/AppShell", () => ({
+vi.mock("@/components/layout/AppContext", () => ({
   useAppContext: () => ({ token: state.token, setBookmarkForChunk: state.setBookmarkForChunk }),
 }));
 vi.mock("@/lib/api", async (importOriginal) => ({

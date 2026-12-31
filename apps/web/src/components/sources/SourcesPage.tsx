@@ -2,7 +2,7 @@
 
 import { memo, useCallback, useDeferredValue, useEffect, useId, useMemo, useRef, useState, startTransition, type ReactNode } from "react";
 import { ExternalLink } from "lucide-react";
-import { useAppContext } from "@/components/layout/AppShell";
+import { useAppContext } from "@/components/layout/AppContext";
 import { useGuestGate } from "@/components/layout/guestGate";
 import { guestSearchDocumentIds, subscribeGuestSearches } from "@/lib/search-experience/useSearchPageExperience";
 import { CertaintyTag } from "@/components/common/CertaintyTag";

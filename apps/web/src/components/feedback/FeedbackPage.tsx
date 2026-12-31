@@ -4,7 +4,7 @@ import { GOLD_LIFT } from "@/lib/lift";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { Bug, CheckCircle2, Lightbulb, MessageSquareText, ShieldCheck } from "lucide-react";
 
-import { useAppContext } from "@/components/layout/AppShell";
+import { useAppContext } from "@/components/layout/AppContext";
 import { trackFeedbackSubmitted } from "@/lib/analytics";
 import { clearFeedbackContext, parseFeedbackContext, readFeedbackContextRaw, subscribeFeedbackContext } from "@/lib/feedbackContext";
 import { submitProductFeedback, type ProductFeedbackCategory } from "@/lib/api";

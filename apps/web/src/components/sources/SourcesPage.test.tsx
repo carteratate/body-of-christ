@@ -18,7 +18,7 @@ const state = vi.hoisted(() => ({
 
 vi.mock("next/link", () => import("@/test/next-link-mock"));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }) }));
-vi.mock("@/components/layout/AppShell", () => ({
+vi.mock("@/components/layout/AppContext", () => ({
   useAppContext: () => ({
     token: state.token,
     sources: state.sources,

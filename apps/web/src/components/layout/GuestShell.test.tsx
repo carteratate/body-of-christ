@@ -4,7 +4,7 @@ import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { GuestShell } from "./GuestShell";
-import { useAppContext } from "./AppShell";
+import { useAppContext } from "./AppContext";
 import type { SourceDocument } from "@/lib/api";
 import { stubMatchMedia } from "@/test/match-media";
 

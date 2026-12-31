@@ -15,7 +15,7 @@ vi.mock("@/lib/api", async (original) => ({ ...await original<typeof import("@/l
 vi.mock("@/lib/trial", async (original) => ({ ...await original<typeof import("@/lib/trial")>(), getGuestSessionToken: () => "guest" }));
 vi.mock("next/navigation", () => ({ useRouter: () => router, useSearchParams: () => new URLSearchParams(), usePathname: () => "/library/x" }));
 vi.mock("next/head", () => ({ default: ({ children }: { children: ReactNode }) => children }));
-vi.mock("@/components/layout/AppShell", () => ({ useAppContext: () => ({ token: null, mobileNavigationOpen: false, openMobileNavigation: vi.fn() }) }));
+vi.mock("@/components/layout/AppContext", () => ({ useAppContext: () => ({ token: null, mobileNavigationOpen: false, openMobileNavigation: vi.fn() }) }));
 
 const ID = "11111111-aaaa-5aaa-8aaa-000000000001";
 const BOOK = "/library/on-prayer-11111111";

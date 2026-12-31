@@ -7,7 +7,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { BarChart3, Bookmark, Church, History, Library, MessageSquareText, Search, Settings } from "lucide-react";
 import { trackNavigationSelected } from "@/lib/analytics";
 import { clearFeedbackContext } from "@/lib/feedbackContext";
-import { useAppContext } from "./AppShell";
+import { useAppContext } from "./AppContext";
 import { useGuestGate } from "./guestGate";
 import { GUEST_LIBRARY_PATH } from "@/lib/guest-library";
 import { guestSearchHref } from "@/lib/readerNavigation";

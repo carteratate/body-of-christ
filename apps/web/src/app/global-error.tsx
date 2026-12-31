@@ -2,7 +2,9 @@
 
 import { GOLD_LIFT } from "@/lib/lift";
 
-export default function GlobalError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
+// The page loads again rather than `reset`: what brings a reader here is mostly a file that did
+// not arrive, and React never asks for the same one twice.
+export default function GlobalError() {
   return (
     <html lang="en">
       <body className="min-h-screen bg-brand-bg text-brand-primary">
@@ -12,7 +14,7 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
             <p className="mt-3 text-sm leading-6 text-brand-muted">
               Anything you already saved is safe. Try loading TheoCorpus again.
             </p>
-            <button type="button" onClick={reset} className={`mt-6 rounded-md bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-bg ${GOLD_LIFT}`}>
+            <button type="button" onClick={() => window.location.reload()} className={`mt-6 rounded-md bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-bg ${GOLD_LIFT}`}>
               Try again
             </button>
           </div>
