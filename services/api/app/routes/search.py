@@ -34,6 +34,7 @@ from app.rag.search_plan import SearchPlan, SearchPlanError, http_detail, resolv
 from app.rag.steps import document_facts, fetch_context, stitch
 from app.rag.steps.types import RankedChunk
 from app.routes.common import parse_uuid, require_pool, seconds_until_utc_midnight
+from app.translations import searchable
 
 logger = logging.getLogger(__name__)
 
@@ -51,6 +52,7 @@ async def _resolve_search_plan(body: SearchRequest) -> SearchPlan:
     try:
         return resolve_search_plan(
             body.filters.collections, body.quota, body.filters.scope_filters(),
+            translation=await searchable(body.filters.translation),
         )
     except SearchPlanError as exc:
         logger.info("search refused: code=%s", exc.code)
@@ -118,13 +120,11 @@ async def search(
     _: None = Depends(check_search_rate_limit),
 ) -> StreamingResponse:
     """Stream RAG search results as Server-Sent Events."""
-    translation = body.filters.translation  # WEB-C: SearchFilters maps old and unknown values
-
     async def event_stream():
         async for event in run_search_pipeline(
             query=body.query,
             collections=list(plan.collections),
-            translation=translation,
+            translation=plan.translation,
             quota=plan.quota,
             user_id=user.user_id,
             search_plan=plan,

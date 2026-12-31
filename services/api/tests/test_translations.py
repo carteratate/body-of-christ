@@ -1,5 +1,5 @@
-"""The Bible translation label: WEB-C is the only value, CPDV and douay-rheims are old
-aliases for it (docs/production-logs-review.md, item 4)."""
+"""The Bible translation codes: WEB-C is the default, DRA the reader's own choice, and
+CPDV and douay-rheims old labels for WEB-C (docs/production-logs-review.md, item 4)."""
 import pytest
 from pydantic import ValidationError
 
@@ -13,9 +13,19 @@ def test_old_values_map_to_web_c(value):
     assert canonical_translation(value) == "WEB-C"
 
 
+def test_the_douay_rheims_is_kept_wherever_it_is_chosen():
+    fields = {"default_collections": ["bible"], "default_quota": 3, "last_standard_quota": 3}
+    assert canonical_translation("DRA") == "DRA"
+    assert SearchFilters(collections=["bible"], translation="DRA").translation == "DRA"
+    assert PreferencesUpdate(preferred_translation="DRA").preferred_translation == "DRA"
+    assert PreferenceValues(preferred_translation="DRA", **fields).preferred_translation == "DRA"
+    stored = {"preferred_translation": "DRA", "theme": "dark", **fields}
+    assert PreferencesResponse.from_stored(stored).preferred_translation == "DRA"
+
+
 @pytest.mark.parametrize("value", ["CPDV", "douay-rheims", "NABRE", ""])
 def test_a_search_names_web_c_whatever_it_sends(value):
-    # Only a label: the search is not refused for an unknown value, as before.
+    # The search is not refused for an unknown value, as before.
     assert SearchFilters(collections=["bible"], translation=value).translation == "WEB-C"
 
 

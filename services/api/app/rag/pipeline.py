@@ -245,7 +245,6 @@ async def _persist_search(
     *,
     user_id: str | None,
     query: str,
-    translation: str,
     plan: SearchPlan,
     result: PipelineResult,
 ) -> str | None:
@@ -262,7 +261,7 @@ async def _persist_search(
     try:
         # Inside the try: an outcome the enums do not know must not end the search either.
         filters = _saved_search_filters(
-            list(plan.collections), translation, plan.quota, result.delivery_outcome,
+            list(plan.collections), plan.translation, plan.quota, result.delivery_outcome,
             PersistedSearchOutcome(result.outcome),
             {collection: CollectionOutcome(value)
              for collection, value in result.collection_outcomes.items()},
@@ -329,7 +328,7 @@ async def run_search_pipeline(
     try:
         _t0 = time.perf_counter()
 
-        plan = search_plan or resolve_search_plan(collections, quota)
+        plan = search_plan or resolve_search_plan(collections, quota, translation=translation)
         collections = list(plan.collections)
         quota = plan.quota
 
@@ -421,7 +420,7 @@ async def run_search_pipeline(
 
         if not final_results:
             cost_search_id = await _persist_search(
-                user_id=user_id, query=query, translation=translation, plan=plan,
+                user_id=user_id, query=query, plan=plan,
                 result=pipeline_result,
             )
             yield {
@@ -501,7 +500,7 @@ async def run_search_pipeline(
             }
 
         search_id = await _persist_search(
-            user_id=user_id, query=query, translation=translation, plan=plan,
+            user_id=user_id, query=query, plan=plan,
             result=pipeline_result,
         )
         if search_id is not None:
@@ -594,7 +593,7 @@ async def run_search_pipeline(
                 "The query could not be prepared for semantic retrieval.",
             )
         elif exc.stage in {
-            "hyde", "retrieve_vector", "retrieve_fts", "rrf", "fetch_positions"
+            "hyde", "retrieve_vector", "bible_translation", "retrieve_fts", "rrf", "fetch_positions"
         }:
             code, stage, detail = (
                 "retrieval_failed",

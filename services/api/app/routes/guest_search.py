@@ -21,6 +21,7 @@ from app.models.search import SearchFilters, SearchQuota
 from app.rag.pipeline import run_search_pipeline
 from app.rag.search_plan import SearchPlanError, http_detail, resolve_search_plan
 from app.routes.common import require_pool
+from app.translations import searchable
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -347,7 +348,8 @@ async def _produce_guest_events(
             translation=translation,
             quota=quota,
             user_id=None,
-            search_plan=resolve_search_plan(collections, quota, scopes),
+            search_plan=resolve_search_plan(
+                collections, quota, scopes, translation=translation),
         ):
             if event.get("type") == "chunk":
                 chunks.append(event)
@@ -441,6 +443,7 @@ async def guest_search(body: GuestSearchRequest, request: Request) -> StreamingR
     try:
         plan = resolve_search_plan(
             body.filters.collections, body.quota, body.filters.scope_filters(),
+            translation=await searchable(body.filters.translation),
         )
     except SearchPlanError as exc:
         logger.info("guest search refused: code=%s", exc.code)
@@ -455,12 +458,11 @@ async def guest_search(body: GuestSearchRequest, request: Request) -> StreamingR
     if not claim.allowed:
         raise HTTPException(status_code=429, detail=claim.denial or "trial_exhausted")
 
-    translation = body.filters.translation  # WEB-C: SearchFilters maps old and unknown values
     return StreamingResponse(
         _stream_guest_events(
             query=body.query,
             collections=list(plan.collections),
-            translation=translation,
+            translation=plan.translation,
             quota=plan.quota,
             scopes=plan.saved_scopes() or None,
             ip_hash=ip_hash,

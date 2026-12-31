@@ -27,7 +27,7 @@ class SearchFilters(BaseModel):
     @field_validator("translation")
     @classmethod
     def normalize_translation(cls, value: str) -> str:
-        # Only a label: an old alias or an unknown value is searched and saved as WEB-C.
+        # An old alias or an unknown value is searched and saved as WEB-C.
         return canonical_translation(value) or BIBLE_TRANSLATION
 
     def scope_filters(self) -> dict[str, dict] | None:

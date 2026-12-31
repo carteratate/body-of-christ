@@ -16,6 +16,7 @@ from app.rag.pipelines.registry import PipelineConfig, RetrievalConfig
 from app.rag.search_plan import SearchPlan
 from app.rag.steps import (
     arrange,
+    bible_translation,
     budget,
     collection_guarantee,
     dedup,
@@ -41,10 +42,11 @@ from app.rag.steps.types import (
     AttachedContext, ChunkCandidate, DeliveryOutcome, PipelineResult, RankedChunk,
     StepTiming,
 )
+from app.translations import BIBLE_TRANSLATION
 
 logger = logging.getLogger(__name__)
 
-_RETRIEVAL_STAGES = {"retrieve_vector", "retrieve_fts"}
+_RETRIEVAL_STAGES = {"retrieve_vector", "retrieve_fts", "bible_translation"}
 _HYDE_STAGES = {"hyde", "hyde_embed", "hyde_genre_select"}
 _NON_QUALITY_ACTIONS = {"cost_estimated", "actual_cost_recorded"}
 _RANKING_FAILURE_ACTIONS = {"collection_omitted"}
@@ -600,6 +602,11 @@ async def _run(
     if quota is None:
         raise ValueError("a run without a quota needs a search plan that lets the site choose")
     site_chooses = search_plan is not None and search_plan.site_chooses
+    # Set only for a search in another Bible than the default, whose calls stay as they were.
+    in_translation = (
+        {"translation": search_plan.translation}
+        if search_plan is not None and search_plan.translation != BIBLE_TRANSLATION else {}
+    )
     tracker = cost_tracker if cost_tracker is not None else CostTracker()
     # Fresh throttle accounting per run so waits are attributed to this pipeline.
     rerank_cohere.begin_throttle_accounting()
@@ -661,7 +668,7 @@ async def _run(
                 t0 = time.perf_counter()
                 found = await retrieve_fts.run(
                     query, collections, quota, user_id, k=k, mode=config.retrieval.fts_mode,
-                    scopes=scopes,
+                    scopes=scopes, **in_translation,
                 )
                 progress.report("keyword")
                 return found, time.perf_counter() - t0
@@ -688,6 +695,9 @@ async def _run(
                 rescore=config.retrieval.qdrant_rescore,
                 **({} if config.retrieval.query else {"query_path": False}),
             ))
+            if in_translation:
+                vec_raw = await _timed_async(
+                    "bible_translation", bible_translation.swap_paths(vec_raw))
             if fts_task is not None:
                 try:
                     fts_raw, fts_s = await fts_task
@@ -726,7 +736,8 @@ async def _run(
     two_calls = config.two_calls if site_chooses else None
     # Asked for before anything else, so the search waits for the answer as little as it can.
     names = (
-        named_passages.start(config.naming, query, collections, search_plan.scopes or (), tracker)
+        named_passages.start(config.naming, query, collections, search_plan.scopes or (), tracker,
+                             **in_translation)
         if config.naming is not None and site_chooses and search_plan is not None and retrieved is None
         else None
     )
