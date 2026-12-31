@@ -14,6 +14,8 @@ import { useHydrated } from "@/lib/useHydrated";
 import {
   getGuestPreferenceDraft, GUEST_SEARCH_LIMIT, guestSearchesLeftLabel, saveGuestPreferenceDraft,
 } from "@/lib/trial";
+import { BIBLE_TRANSLATION, DOUAY_RHEIMS } from "@/lib/bible-translations";
+import { useLiveTranslations } from "@/lib/useLiveTranslations";
 import {
   createSearchDraft,
   DEFAULT_GUEST_SEARCH_PREFERENCES,
@@ -65,7 +67,11 @@ function SearchPageInner({
       : preferences ?? DEFAULT_GUEST_SEARCH_PREFERENCES,
   ));
   const activeCollections = draft.collections;
-  const translation = draft.translation;
+  const liveTranslations = useLiveTranslations();
+  // A remembered choice that is not live is searched as the default. Until the API says
+  // what is live the choice goes out as it is: the API decides the same way.
+  const translation = liveTranslations && !liveTranslations.includes(draft.translation)
+    ? BIBLE_TRANSLATION : draft.translation;
   const [searchValue, setSearchValue] = useState<string>("");
   const [visibleCollections, setVisibleCollections] = useState<string[]>(
     () => [...(restoredGuestSearch?.visibleCollections ?? [])],
@@ -216,6 +222,13 @@ function SearchPageInner({
     if (next !== draft) setDraft(next);
   }
 
+  function handleChooseTranslation(chosen: string) {
+    const next = transitionSearchDraft(draft, { type: "translation-chosen", translation: chosen });
+    if (next === draft) return;
+    saveDefault(next);
+    setDraft(next);
+  }
+
   function handleSelectQuery(text: string) {
     setSearchValue(text);
     handleSearch(text);
@@ -355,6 +368,8 @@ function SearchPageInner({
         onToggleCollection={handleToggleCollection}
         excluded={draft.excluded}
         onScopeEvent={handleScopeEvent}
+        translation={translation}
+        onChooseTranslation={liveTranslations?.includes(DOUAY_RHEIMS) ? handleChooseTranslation : undefined}
         preferenceSaveStatus={isGuest ? null : searchDefaultPhase}
         searchValue={searchValue}
         onSearchChange={setSearchValue}

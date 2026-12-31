@@ -21,6 +21,7 @@ import {
 } from "@/lib/analytics";
 import { AttachedPassage } from "./AttachedPassage";
 import { RelevanceExplanation } from "./RelevanceExplanation";
+import { namedBible } from "@/lib/bible-translations";
 import { FALLBACK_HEX, canonicalCollectionKey, getCollectionMeta, hexToRgb } from "@/lib/collections";
 import { displayRole, opensWithRole, voiceCaption } from "@/lib/passageRole";
 import { RejectedVoice, RoleCaption } from "@/components/common/RejectedVoice";
@@ -244,9 +245,11 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   const headerAuthor = formatAttribution(author, facts, source.passage_author, { ...attributionOptions, certainty: false });
   const certainty = certaintyTag(facts?.certainty);
   const date = formatDate(facts);
+  // A Bible passage has no author; the line names the Bible when it is not the default.
+  const bible = namedBible(collection, facts?.translation);
   const displayAuthor = headerAuthor?.trim() === "Catholic Church"
     ? null
-    : [headerAuthor, date].filter(Boolean).join(" · ") || null;
+    : [headerAuthor, date, bible].filter(Boolean).join(" · ") || null;
   const showAuthor = !!displayAuthor;
   const includeAuthorInCopy = !!attribution && (
     collection === "church-fathers" || collection === "papal" || !!source.passage_author || !!certainty
@@ -315,7 +318,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
       ? `${primaryReference} (${attribution})` : primaryReference;
     const text = passageCopyText({
       content, footnotes, citation, role, voice, author,
-      collectionLabel: collectionMeta?.label ?? collection,
+      collectionLabel: [collectionMeta?.label ?? collection, bible].filter(Boolean).join(", "),
       card, sourceCredit,
     });
     try {

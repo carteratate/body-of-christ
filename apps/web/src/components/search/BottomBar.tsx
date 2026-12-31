@@ -12,6 +12,9 @@ interface BottomBarProps {
   onToggleCollection: (c: string) => void;
   excluded?: Readonly<Record<string, ScopeExclusions>>;
   onScopeEvent?: (event: ScopeEvent) => void;
+  translation?: string;
+  /** Absent while there is only one Bible to search. */
+  onChooseTranslation?: (translation: string) => void;
   preferenceSaveStatus?: SearchDefaultPhase;
   searchValue: string;
   onSearchChange: (v: string) => void;
@@ -33,6 +36,8 @@ export function BottomBar({
   onToggleCollection,
   excluded,
   onScopeEvent,
+  translation,
+  onChooseTranslation,
   preferenceSaveStatus = null,
   searchValue,
   onSearchChange,
@@ -67,6 +72,8 @@ export function BottomBar({
           excluded={excluded}
           onScopeEvent={onScopeEvent}
           scopesLocked={loading}
+          translation={translation}
+          onChooseTranslation={onChooseTranslation}
         />
         <span
           role="status"

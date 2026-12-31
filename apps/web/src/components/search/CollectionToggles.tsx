@@ -5,6 +5,7 @@ import { ISSUER_HEADINGS, SCOPED_COLLECTIONS, scopeOptions } from "@/lib/collect
 import { COLLECTIONS, collectionPillStyle, hexToRgb } from "@/lib/collections";
 import type { ScopeEvent, ScopeExclusions } from "@/lib/search-draft";
 import { GenreFilter } from "./GenreFilter";
+import { TranslationChoice } from "./TranslationChoice";
 import styles from "./CollectionToggles.module.css";
 
 // What a collection's caret filters by, for its accessible name: "work" (Catechism),
@@ -24,6 +25,9 @@ interface CollectionTogglesProps {
   onScopeEvent?: (event: ScopeEvent) => void;
   /** While a search runs its request is frozen: the carets stay but do nothing. */
   scopesLocked?: boolean;
+  /** The Bible to search. Its pill has a caret only while there is a choice to make. */
+  translation?: string;
+  onChooseTranslation?: (translation: string) => void;
 }
 
 function Caret() {
@@ -41,6 +45,8 @@ export function CollectionToggles({
   excluded = {},
   onScopeEvent,
   scopesLocked = false,
+  translation,
+  onChooseTranslation,
 }: CollectionTogglesProps) {
   const [scopeOpen, setScopeOpen] = useState<string | null>(null);
   const openCue = useRef<HTMLButtonElement | null>(null);
@@ -55,7 +61,8 @@ export function CollectionToggles({
         const rgb = hexToRgb(col.hex);
         const pillStyle = collectionPillStyle(col, isActive);
 
-        if (onScopeEvent && scopeOptions(col.key)) {
+        const chooses = col.key === "bible" && translation !== undefined && onChooseTranslation !== undefined;
+        if (chooses || (onScopeEvent && scopeOptions(col.key))) {
           // The pill keeps its width: selecting slides the name left and shows the caret.
           const open = isActive && scopeOpen === col.key;
           return (
@@ -89,14 +96,24 @@ export function CollectionToggles({
                 }}
                 aria-haspopup="dialog"
                 aria-expanded={open}
-                aria-label={`Filter ${col.label} by ${filterNoun(col.key)}`}
+                aria-label={chooses
+                  ? `Choose the ${col.label} translation` : `Filter ${col.label} by ${filterNoun(col.key)}`}
                 aria-hidden={!isActive}
                 disabled={scopesLocked}
                 tabIndex={isActive ? 0 : -1}
               >
                 <Caret />
               </button>
-              {open && (
+              {open && chooses && (
+                <TranslationChoice
+                  collection={col}
+                  anchor={openCue}
+                  chosen={translation}
+                  onChoose={onChooseTranslation}
+                  onClose={() => setScopeOpen(null)}
+                />
+              )}
+              {open && !chooses && onScopeEvent && (
                 <GenreFilter
                   collection={col}
                   anchor={openCue}
@@ -109,10 +126,6 @@ export function CollectionToggles({
           );
         }
 
-        // The Bible is a plain pill: its one-choice translation dropdown was removed.
-        // A second translation should come back as a single-choice "Translation" list
-        // in the 5.1a caret panel (GenreFilter, with a Bible entry in collection-scopes),
-        // not as a dropdown on the pill.
         return (
           <button
             key={col.key}

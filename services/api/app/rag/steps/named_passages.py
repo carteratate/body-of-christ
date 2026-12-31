@@ -16,6 +16,8 @@ Places are looked up in a table of every searchable passage's reference, held in
 (`load`). It loads in the background at startup, and again after a publish or a rollback.
 Until the first load, searches run without names. A stale table shows nothing it should not:
 `_passages` reads every passage from Postgres again, with search's visibility rule.
+The table holds one Bible, the World English, whose numbering the prompt asks for and whose
+vectors `_closest` compares; a Douay-Rheims search swaps the passages found (`swap_ids`).
 
 Evaluation: a replay (`runner.run(retrieved=)`) names nothing, and an in-process run gets no
 names unless it calls `load()` first.
@@ -39,11 +41,12 @@ from app.rag import progress
 from app.rag.collection_scope import CollectionScope
 from app.rag.pipelines import trace as stage_trace
 from app.rag.qdrant_client import get_qdrant_client, read_collection
-from app.rag.steps import degradation, named_prompt
+from app.rag.steps import bible_translation, degradation, named_prompt
 from app.rag.steps.cost_tracker import CostTracker
 from app.rag.steps.llm_rerank.base import call_provider
 from app.rag.steps.llm_rerank.openai_provider import OpenAIProvider
 from app.rag.steps.types import RankedChunk, StepTiming
+from app.translations import BIBLE_TRANSLATION, document_clause
 
 logger = logging.getLogger(__name__)
 
@@ -65,7 +68,7 @@ _PLACES_SQL = f"""
     SELECT c.id::text AS passage_id, d.id::text AS document_id, d.collection, d.title, d.author,
            coalesce(c.reference, '') AS reference, c.chapter_label, c.unit_label, c.position,
            d.genre, d.issuer
-    FROM chunks c JOIN documents d ON d.id = c.document_id WHERE {_VISIBLE}"""
+    FROM chunks c JOIN documents d ON d.id = c.document_id WHERE {_VISIBLE}{document_clause(BIBLE_TRANSLATION)}"""
 _PASSAGES_SQL = f"""
     SELECT c.id::text AS chunk_id, c.content, c.reference, d.collection,
            d.id::text AS document_id, d.title AS document_title, d.author, c.anchor,
@@ -217,11 +220,11 @@ class Names:
 
     def __init__(self, config: NamingConfig, index: CitationIndex, query: str,
                  collections: Sequence[str], scopes: Mapping[str, CollectionScope],
-                 cost_tracker: CostTracker) -> None:
+                 cost_tracker: CostTracker, translation: str = BIBLE_TRANSLATION) -> None:
         self._vector: asyncio.Future[Sequence[float]] = asyncio.get_running_loop().create_future()
         self.timings: list[StepTiming] = []
         self._task = asyncio.create_task(
-            self._find(config, index, query, collections, scopes, cost_tracker))
+            self._find(config, index, query, collections, scopes, cost_tracker, translation))
         _RUNNING.add(self._task)
         self._task.add_done_callback(_finished)
 
@@ -232,7 +235,7 @@ class Names:
 
     async def _find(self, config: NamingConfig, index: CitationIndex, query: str,
                     collections: Sequence[str], scopes: Mapping[str, CollectionScope],
-                    cost_tracker: CostTracker) -> list[RankedChunk]:
+                    cost_tracker: CostTracker, translation: str) -> list[RankedChunk]:
         started = time.perf_counter()
         provider = config.provider()
         got = await call_provider(
@@ -253,6 +256,8 @@ class Names:
         # The closest passage of every place in the order named, then the second closest of each.
         ids = list(dict.fromkeys(
             p[n] for n in range(CLOSEST) for p in places if n < len(p)))[:MOST_PASSAGES]
+        if ids and translation != BIBLE_TRANSLATION:
+            ids = (await bible_translation.swap_ids(ids))[:MOST_PASSAGES]
         found = await _passages(ids) if ids else []
         progress.report("named")
         self.timings.append(StepTiming(STEP, time.perf_counter() - started))
@@ -299,10 +304,12 @@ def _trace(pool: list[RankedChunk], joined: list[RankedChunk]) -> None:
 
 
 def start(config: NamingConfig, query: str, collections: Sequence[str],
-          scopes: Sequence[CollectionScope], cost_tracker: CostTracker) -> Names | None:
+          scopes: Sequence[CollectionScope], cost_tracker: CostTracker,
+          translation: str = BIBLE_TRANSLATION) -> Names | None:
     """Ask for names now, or None (with a recovery event) when they could not be used."""
     if _index is None or not config.provider().is_ready():
         degradation.record_recovery(
             STEP, "table_not_loaded" if _index is None else "provider_not_ready", "searched_without_names")
         return None
-    return Names(config, _index, query, collections, {s.collection: s for s in scopes}, cost_tracker)
+    return Names(config, _index, query, collections, {s.collection: s for s in scopes}, cost_tracker,
+                 translation)

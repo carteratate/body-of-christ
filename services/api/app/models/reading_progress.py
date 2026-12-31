@@ -18,6 +18,8 @@ class ReadingProgressItem(BaseModel):
     collection: str
     document_title: str
     author: Optional[str] = None
+    # The document's translation; lists and the single-document GET fill it in.
+    translation: Optional[str] = None
     # "removed" (with the tombstone) only on the single-document GET for a retired
     # document; lists leave such rows out (2.4a).
     status: Literal["current", "removed"] = "current"

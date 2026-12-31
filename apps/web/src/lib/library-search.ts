@@ -25,7 +25,7 @@
  *   Church document's initials ("LG", "GS", "CCC") find it; a translation's whole name
  *   ("Vatican English") finds the documents in it.
  * - "John 3:16", "Psalm 23": a chapter or verse is not in the catalogue, so the search
- *   looks for the Bible book.
+ *   looks for the Bible book, in each translation, the first listed first.
  *
  * Ranking: a title equal to the query first, then titles that begin with it, then
  * documents whose title holds every word, then matches in the full title, the author and
@@ -67,7 +67,7 @@ const INITIALS_SKIP = new Set([...OPTIONAL_WORDS, ...BIBLE_KIND_WORDS, "et"]);
 /** Words of a translation line that say nothing on their own ("Vatican English"). */
 const TRANSLATION_SKIP = new Set([
   "vatican", "english", "translation", "translated", "translator", "revised", "edited", "edition",
-  "series", "version", "unofficial", "with", "by", "and", "the", "of", "in", "bible", "catholic",
+  "series", "version", "revision", "unofficial", "with", "by", "and", "the", "of", "in", "bible", "catholic",
 ]);
 
 const ORDINALS = new Map(Object.entries({
@@ -539,8 +539,8 @@ export function searchLibrary(index: LibraryIndex, query: string, collection = "
   const reference = titled ? null : CHAPTER_AND_VERSE.exec(query);
   if (reference) {
     if (!bibleAllowed) return [];
-    const book = bibleBook(index, tokenize(reference[1]));
-    return book ? [book] : searchLibrary(index, reference[1], "bible");
+    const books = bibleBooks(index, tokenize(reference[1]));
+    return books.length > 0 ? books : searchLibrary(index, reference[1], "bible");
   }
 
   // The query as typed, and with spaced initials joined: "Pius X E Supremi" must keep
@@ -555,7 +555,7 @@ export function searchLibrary(index: LibraryIndex, query: string, collection = "
   // No book has more than 150 chapters: "John 1979" is a year.
   const chapter = /\d[^a-z0-9]*$/i.test(query) && bibleAllowed && end > 0 && end < tokens.length
     && Number(tokens[tokens.length - 1]) <= 150;
-  const book = chapter && !titled ? bibleBook(index, tokens.slice(0, end)) : null;
+  const books = chapter && !titled ? bibleBooks(index, tokens.slice(0, end)) : [];
 
   let found = rank(index, typings, collection, false);
   if (found.length === 0) found = rank(index, typings, collection, true);
@@ -573,20 +573,20 @@ export function searchLibrary(index: LibraryIndex, query: string, collection = "
     found = found.filter((doc) => keep.has(doc));
   }
   if (found.length === 0 && chapter) found = rank(index, [tokens.slice(0, end)], "bible", false);
-  return book ? [book, ...found.filter((doc) => doc !== book)] : found;
+  return [...books, ...found.filter((doc) => !books.includes(doc))];
 }
 
-/** The Bible book these words name exactly ("1 John", "Jn", "Gospel of Mark"), if any. */
-function bibleBook(index: LibraryIndex, tokens: string[]): SourceDocument | null {
+/** The Bible book these words name exactly ("1 John", "Jn", "Gospel of Mark"), if any, in
+ *  each translation, in the Library's order. */
+function bibleBooks(index: LibraryIndex, tokens: string[]): SourceDocument[] {
   for (const reading of readings(tokens)) {
     if (reading.collection && reading.collection !== "bible") continue;
     const words = core(reading.words);
-    for (const entry of index.documents) {
-      if (!entry.bible) continue;
-      if (words.filter((word) => !entry.kinds.has(word)).join(" ") === entry.titleCore) return entry.doc;
-    }
+    const named = index.documents.filter((entry) => entry.bible
+      && words.filter((word) => !entry.kinds.has(word)).join(" ") === entry.titleCore);
+    if (named.length > 0) return named.map((entry) => entry.doc);
   }
-  return null;
+  return [];
 }
 
 function rank(index: LibraryIndex, typings: string[][], collection: string, loose: boolean): SourceDocument[] {

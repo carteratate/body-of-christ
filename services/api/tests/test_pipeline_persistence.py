@@ -222,3 +222,13 @@ async def test_embedding_exception_has_specific_failure_stage():
         "stage": "embedding",
         "detail": "The query could not be prepared for semantic retrieval.",
     }
+
+
+async def test_a_saved_search_names_the_bible_it_ran_in():
+    """The plan's, which is WEB-C for a Douay-Rheims that is not live, whatever was asked."""
+    for ran in ("DRA", "WEB-C"):
+        pool = _pool()
+        await _events(_runner(outcome="success", collection_outcomes={}, delivery_outcome="complete",
+                              total_cost=0.0, context={}), pool, translation="DRA",
+                      search_plan=resolve_search_plan(["bible"], None, translation=ran))
+        assert _saved_filters(pool)["translation"] == ran

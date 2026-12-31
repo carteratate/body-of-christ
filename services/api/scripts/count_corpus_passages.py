@@ -2,7 +2,8 @@
 """Count the live corpus's searchable passages per collection, for the eval dashboard's funnel.
 
 "Searchable" is the search's own rule (services/api/app/corpus_schema.py ``searchable_sql``): a
-searchable, live passage of a live document. One query, in a read-only transaction; it needs
+searchable, live passage of a live document. A search reads one Bible, so only the default one
+counts. One query, in a read-only transaction; it needs
 services/api/.env. Refresh after a publish:
 
     cd services/api && .venv/bin/python scripts/count_corpus_passages.py --write
@@ -24,6 +25,7 @@ SQL = """
     SELECT d.collection, count(*) AS n
     FROM public.chunks c JOIN public.documents d ON d.id = c.document_id
     WHERE c.searchable AND c.retired_at IS NULL AND d.retired_at IS NULL
+      AND NOT (d.collection = 'bible' AND coalesce(d.translation, '') = 'DRA')
     GROUP BY d.collection ORDER BY d.collection
 """
 

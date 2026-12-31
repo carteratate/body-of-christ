@@ -1,3 +1,4 @@
+import { DOUAY_RHEIMS } from "@/lib/bible-translations";
 import { questionSlugs } from "@/lib/question-server";
 import { questionPath } from "@/lib/questions";
 import { bookPath, chapterPath, shortId, SITE_URL } from "./address";
@@ -15,10 +16,13 @@ function urlset(paths: string[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset ${NAMESPACE}>\n${urls.join("\n")}\n</urlset>\n`;
 }
 
+/** The open books Google is told of: not the Douay-Rheims (`isSecondBible`). */
+const listedBooks = async () => (await openBooks()).filter((book) => book.translation !== DOUAY_RHEIMS);
+
 const listsChapters = (book: OpenBook) => CHAPTERS_IN_SITEMAP === "all" || CHAPTERS_IN_SITEMAP.has(book.id);
 
 export async function sitemapIndex(): Promise<string> {
-  const files = ["books", "questions", ...(await openBooks()).filter(listsChapters).map((book) => `chapters-${shortId(book.id)}`)];
+  const files = ["books", "questions", ...(await listedBooks()).filter(listsChapters).map((book) => `chapters-${shortId(book.id)}`)];
   const entries = files.map((file) => `<sitemap><loc>${SITE_URL}/sitemaps/${file}.xml</loc></sitemap>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex ${NAMESPACE}>\n${entries.join("\n")}\n</sitemapindex>\n`;
 }
@@ -30,7 +34,7 @@ export async function sitemapFile(name: string): Promise<string | null> {
     if (!slugs) throw new LibraryUnavailable("the question pages could not be listed");
     return urlset(slugs.map(questionPath));
   }
-  const books = await openBooks();
+  const books = await listedBooks();
   if (name === "books.xml") return urlset(["/", ...books.map(bookPath)]);
   const id = /^chapters-([0-9a-f]{8})\.xml$/.exec(name)?.[1];
   const named = books.filter((book) => shortId(book.id) === id && listsChapters(book));

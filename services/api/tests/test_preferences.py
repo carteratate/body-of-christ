@@ -107,6 +107,29 @@ def test_standard_and_focused_defaults_can_be_saved_and_reloaded_through_the_api
             assert restored.json()["result_card_style"] == "plain"
 
 
+def _put(stored, **body):
+    """What a PUT stores and answers for an account whose row is `stored`."""
+    async def fetchrow(query, *args):
+        if "INSERT INTO user_preferences" not in query:
+            return stored
+        return dict(zip(_row(), args[1:], strict=True))
+
+    conn = AsyncMock()
+    conn.fetchrow.side_effect = fetchrow
+    with patch("app.routes.preferences.get_pool", return_value=mock_pool(conn)):
+        response = _client().put("/v1/preferences", json=body)
+    assert response.status_code == 200
+    return response.json()["preferred_translation"]
+
+
+def test_a_chosen_bible_is_saved_and_kept_by_later_saves_of_other_settings():
+    assert _put(_row(), preferred_translation="DRA") == "DRA"
+    assert _put(_row(preferred_translation="DRA"), theme="light") == "DRA"
+    assert _put(_row(preferred_translation="DRA"), preferred_translation="WEB-C") == "WEB-C"
+    # Nobody is moved to the Douay-Rheims by an old label.
+    assert _put(_row(preferred_translation="douay-rheims"), theme="light") == "WEB-C"
+
+
 # ── Result card style (0047) ─────────────────────────────────────────────────
 
 def test_result_card_style_defaults_to_collection_tint_without_a_row():

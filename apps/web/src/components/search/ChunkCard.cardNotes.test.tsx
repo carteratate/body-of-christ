@@ -157,3 +157,22 @@ describe("copying a passage", () => {
     expect(writeText.mock.calls[0][0].endsWith("\n\nSourced via CCEL.org")).toBe(true);
   });
 });
+
+describe("which Bible a passage is from", () => {
+  const psalm = (translation: string) => result({
+    collection: "bible", document_title: "Psalms", reference: "Psalms 22:1–6 (23:1–6)", facts: { translation } });
+
+  it("names the Douay-Rheims on the closed card and in the copied text, never the default Bible", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    render(<ChunkCard result={psalm("DRA")} index={0} searchId={null} token="token" />);
+    expect(screen.getByRole("button", { expanded: false }).getAttribute("aria-label")).toContain("Douay-Rheims");
+    expect(screen.getAllByText("Douay-Rheims").length).toBeGreaterThan(0);
+    await userEvent.click(screen.getByRole("button", { expanded: false }));
+    Object.assign(navigator, { clipboard: { writeText } });
+    await userEvent.click(screen.getByRole("button", { name: /copy/i }));
+    expect(writeText.mock.calls[0][0]).toContain("— Psalms 22:1–6 (23:1–6) (Bible, Douay-Rheims)");
+    cleanup();
+    render(<ChunkCard result={psalm("WEB-C")} index={0} searchId={null} token="token" />);
+    expect(screen.queryByText(/World English|WEB-C/)).toBeNull();
+  });
+});
