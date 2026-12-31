@@ -31,7 +31,7 @@ from theoeval.policy import PolicyRefused, SpendPolicy
 from theoeval.suites.partitions import refuse_holdout
 from theoeval.two_calls.confirm import FRESH, keys
 
-CAP = Decimal("0.25")            # step 1's; Carter's limit at Cohere for both steps is $0.35
+CAP = Decimal("0.35")            # Carter's limit at Cohere for both steps; step 1 kept to $0.25
 UNIT = Decimal("0.0025")
 
 
@@ -99,6 +99,21 @@ class Library:
         return [str(i) for i in self.ids[self.at[collection][np.argsort(-s, kind="stable")[:n]]]]
 
 
+def vectors_of(key: str, home: Path | None = None) -> dict[str, dict[str, np.ndarray]]:
+    """Collection -> the question and the rewritten made-up answer, embedded: Experiment 018's, or step 2's own (``searches.write``)."""
+    if path_of("written", key, home).exists():
+        got = _read("written", key, home)
+        return {c: {"query": np.asarray(got["question"]), "hyde": np.asarray(got["vectors"][c])} for c in DEPTH}
+    angles = exp017.saved(ANGLES, key, False, home)
+    if angles is None:
+        raise ArtifactError(f"{key}: its made-up answers are not written yet")
+    made_up = json.loads(sweep.path_of("made-up", key, home).read_text("utf-8"))
+    _, plan = sweep.searches(today(key, home), made_up, angles["extra"]["texts"])
+    with np.load(sweep.path_of("vectors", key, home, "npz")) as f:
+        vectors = f[frozen.OURS]
+    return {c: {"query": vectors[0], "hyde": vectors[next(s for f, s in plan[c] if f == "hyde")]} for c in DEPTH}
+
+
 async def find(key: str, lib: Library, home: Path | None = None) -> dict[str, Any]:
     """Free. The Summa's and the Fathers' merged lists under the idea, and how far down Cohere reads."""
     from app.rag.pipelines import runner
@@ -106,12 +121,7 @@ async def find(key: str, lib: Library, home: Path | None = None) -> dict[str, An
     from app.rag.steps.rerank_docs import cohere_document
     from app.rag.steps.types import RetrievalPath
 
-    run, side, angles = today(key, home), naming.today(key, home), exp017.saved(ANGLES, key, False, home)
-    assert angles is not None
-    made_up = json.loads(sweep.path_of("made-up", key, home).read_text("utf-8"))
-    _, plan = sweep.searches(run, made_up, angles["extra"]["texts"])
-    with np.load(sweep.path_of("vectors", key, home, "npz")) as f:
-        vectors = f[frozen.OURS]
+    run, side, asked = today(key, home), naming.today(key, home), vectors_of(key, home)
     config = exp017._config()
     keyword = await retrieve_fts.run(run["question"], list(DEPTH), 5, k=max(DEPTH.values()) * 2, mode=config.retrieval.fts_mode)
     out: dict[str, Any] = {"key": key}
@@ -119,8 +129,7 @@ async def find(key: str, lib: Library, home: Path | None = None) -> dict[str, An
         words = keyword.get(c, [])
         plain = {n: side["lists"][f"{c}/{n}"] for n in ("hyde", "query")}
         drop = lib.objections if c == SUMMA else set()
-        spots = {"query": 0, "hyde": next(s for f, s in plan[c] if f == "hyde")}
-        lists = {n: continued([i for i, _ in plain[n]], lib.closest(c, vectors[spots[n]], depth * 4), depth, drop) for n in plain}
+        lists = {n: continued([i for i, _ in plain[n]], lib.closest(c, asked[c][n], depth * 4), depth, drop) for n in plain}
         have = await library.passages({i for v in (*lists.values(), [r["id"] for r in words], [i for v in plain.values() for i, _ in v]) for i in v})
         # The library gained passages since; the idea is not to be credited with them.
         known = set(lib.ids[lib.at[c]].tolist())
@@ -157,19 +166,19 @@ def unscored(key: str, home: Path | None = None) -> dict[str, list[str]]:
     return {c: [i for i in found[c]["ids"][: sum(found[c]["reads"])] if i not in scores(key, c, home)] for c in DEPTH}
 
 
-async def buy(*, cap_usd: Decimal, authorized_by: str, home: Path | None = None, say: Callable[[str], None] = lambda _: None) -> None:
+async def buy(*, cap_usd: Decimal, authorized_by: str, group: str = FRESH, home: Path | None = None, say: Callable[[str], None] = lambda _: None) -> None:
     """The scores still missing, one question at a time. Safe to start again."""
     from app.config import settings
     from app.rag.steps import rerank_cohere
     from app.rag.steps.rerank_docs import cohere_document
 
     if cap_usd > CAP:
-        raise PolicyRefused(f"step 1 may spend ${CAP} at Cohere; ${cap_usd} is more")
+        raise PolicyRefused(f"Experiment 020 may spend ${CAP} at Cohere; ${cap_usd} is more")
     ledger = store(home)
     with ledger.alone(), _metered_transport():
         policy = SpendPolicy("paid", cap_usd, authorized_by)
         policy._spent = ledger.spent()
-        for key in keys(FRESH):
+        for key in keys(group):
             if path_of("cohere", key, home).exists():
                 continue
             question, todo = today(key, home)["question"], unscored(key, home)

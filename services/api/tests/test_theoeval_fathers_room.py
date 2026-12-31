@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+from types import SimpleNamespace
+
 import pytest
 
 from theoeval.fathers_room.reach import continued, is_objection, passes, reading, seats
+from theoeval.fathers_room.searches import CAP, policy, scored, seated
+from theoeval.policy import PolicyRefused
 
 pytestmark = pytest.mark.usefixtures("offline")
 
@@ -37,3 +41,27 @@ def test_places_go_to_the_best_over_the_cut_off_or_to_the_single_best():
 
 def test_step_two_needs_fifteen_more_exceptional_passages():
     assert passes(15) and not passes(14)
+
+
+def _chunk(i: str, score: float):
+    return SimpleNamespace(chunk_id=i, reranker_score=score)
+
+
+def test_each_collection_keeps_its_own_number_of_places():
+    many = [_chunk(f"p{n}", 0.9 - n / 100) for n in range(30)]
+    pool = seated({"church-fathers": 22, "church-law": 4})({"church-fathers": many, "church-law": many, "papal": many, "bible": [_chunk("b", 0.2), _chunk("c", 0.1)], "summa": []})
+    assert len(pool) == 22 + 4 + 10 + 1
+    assert [c.reranker_score for c in pool] == sorted((c.reranker_score for c in pool), reverse=True)
+
+
+async def test_saved_scores_order_what_cohere_read_and_nothing_else(monkeypatch):
+    from app.rag.steps import rerank_cohere
+
+    monkeypatch.setattr(rerank_cohere, "_as_ranked", lambda c, s: _chunk(c.chunk_id, s))
+    got = await scored({"summa": ["a", "b"]}, {"summa": {"a": 0.4, "b": 0.8}})({"bible": [], "summa": [_chunk(i, 0) for i in "abc"]}, "q", 5, None)
+    assert {c: [(x.chunk_id, x.reranker_score) for x in v] for c, v in got.items()} == {"summa": [("b", 0.8), ("a", 0.4)]}  # c was not read
+
+
+def test_openai_spending_stops_at_carters_limit():
+    with pytest.raises(PolicyRefused):
+        policy(CAP + 1, "Carter", None)

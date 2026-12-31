@@ -1,6 +1,6 @@
 # Experiment 020: more room for the Church Fathers
 
-**Status, 29 Dec 2026: step 1 passed** (38 more exceptional passages reach Luna than are lost; the rule asked for 15). Carter approved both steps. Step 2 has not run: it waits for him to confirm at least $2.00 is left at OpenAI. The live site does not change.
+**Status, 29 Dec 2026: step 1 passed** (38 more exceptional passages reach Luna than are lost; the rule asked for 15). Carter approved both steps. He added OpenAI credit on 31 Dec, and step 2 is running. The live site does not change.
 
 Every collection gets the same treatment today, whatever its size: searches 50 deep, one Cohere call's worth of reading, 10 places before the first ranking call (Luna). The Church Fathers hold 31,462 passages, and in Experiment 018 readers saw 21% of their known exceptional passages, against 53% elsewhere.
 
@@ -39,7 +39,11 @@ Limits: $0.25 at Cohere for this step ($0.35 for both).
 
 ## Step 2: finished lists
 
-Luna and Terra build lists with the whole idea for 45 questions, 15 of which played no part in designing it. The judge compares them blind with today's, both ways round. Limits: $1.40 at OpenAI; 4 million Claude subscription tokens for both steps.
+Luna and Terra build lists with the whole idea for 45 questions, 15 of which played no part in designing it. The judge compares them blind with today's saved lists, both ways round. Every passage either list shows is graded.
+
+**Rule, fixed before buying** (the one used since Experiment 017): recommend the idea if, over the 45 questions, the judge prefers its lists with less than a 1 in 10 chance of luck, and the 95% range of the difference in passage points is not wholly below zero. The 30 and the 15 are also reported apart.
+
+Limits: $1.40 at OpenAI; $0.35 at Cohere and 4 million Claude subscription tokens for both steps.
 
 ## Known limits
 
