@@ -8900,6 +8900,16 @@
   "sha1": "b8fc4a73b652914cc48908505a3e1a32404b296b"
  },
  {
+  "document_id": "418ec8cb-5a1e-5761-8afc-3c6b06c993ab",
+  "anchor": "dra/ezekiel/25/1",
+  "collection": "bible",
+  "title": "Ezekiel",
+  "language": "it",
+  "words": 5,
+  "starts": "thou hast said ha ha",
+  "sha1": "7d524297a1353272ce841fdf6ab7cad39fd5fa1e"
+ },
+ {
   "document_id": "433cf2af-194e-549f-b45d-85562d5b8b19",
   "anchor": "pastores-gregis/1",
   "collection": "apostolic-exhortations",

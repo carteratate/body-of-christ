@@ -83,7 +83,9 @@ def test_documents_with_another_edition_name_it_in_their_credit():
 
 def test_translation_is_left_out_where_the_credit_names_it():
     for w in FILLED:
-        if document_facts.credit_names_translation(w["source_credit"]):
+        if w["collection"] == "bible":      # its translation is the code search reads
+            assert w["translation"] in ("WEB-C", "DRA"), w["work_id"]
+        elif document_facts.credit_names_translation(w["source_credit"]):
             assert w["translation"] == "", w["work_id"]
         elif w["document_id"] in card_notes.WRITTEN_IN_ENGLISH:     # no translation
             assert w["translation"] == "", w["work_id"]
