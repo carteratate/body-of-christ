@@ -20,35 +20,38 @@ from typing import Any
 REFUSED = 2
 
 
-async def _run(a: Any, cap: Any, trial: Any) -> int:
+async def line_up(of: Any) -> None:
+    """Free. The lists side by side, and the comparisons and grades still to give."""
     from theoeval.artifacts import safe_home
     from theoeval.fathers_room import lists
-    from theoeval.fathers_room.searches import GROUPS
     from theoeval.final_selection import judging
-    from theoeval.live import production_providers
     from theoeval.more_ways import grading
+
+    for g in of.groups:
+        name, runs = lists.run_of(g, of), safe_home(None, "runs stay") / "runs"  # runs never change: a command that stopped goes on from what is there
+        if (runs / f"{name}-judge").exists():
+            print(f"{name}: already lined up")
+            continue
+        if not (runs / name / "manifest.json").exists():
+            await lists.build(g, of=of)
+        n = judging.summary(lists.judge_plan(g, of=of)).get("preference", {"requests": 0})["requests"]
+        print(f"{name}-judge: {n} comparisons")
+    # Each set of questions was searched in its own version of the library, and a run holds one version.
+    every = lists.shown(of=of)
+    for g in of.groups:
+        await grading.queue(f"shown-{g}", {k: every[k] for k in of.keys(g)}, experiment=of.experiment)
+
+
+async def _run(a: Any, cap: Any, trial: Any) -> int:
+    from theoeval.live import production_providers
     from theoeval.terra_thinks import searches
-    from theoeval.two_calls.confirm import keys
 
     async with production_providers():
         if a.cmd == "buy":
             stopped = await searches.buy(trial, cap_usd=cap, authorized_by=a.authorized_by.strip(), only=a.only, say=lambda s: print(s, flush=True))
             print(f"stopped: {stopped}" if stopped else "done", f"${trial.store().spent()} spent at OpenAI")
             return bool(stopped)
-        for g in GROUPS:
-            name = lists.run_of(g, trial.compared)
-            runs = safe_home(None, "runs stay") / "runs"  # runs never change: a command that stopped goes on from what is there
-            if (runs / f"{name}-judge").exists():
-                print(f"{name}: already lined up")
-                continue
-            if not (runs / name / "manifest.json").exists():
-                await lists.build(g, of=trial.compared)
-            n = judging.summary(lists.judge_plan(g, of=trial.compared)).get("preference", {"requests": 0})["requests"]
-            print(f"{name}-judge: {n} comparisons")
-        # Each set of questions was searched in its own version of the library, and a run holds one version.
-        every = lists.shown(of=trial.compared)
-        for g in GROUPS:
-            await grading.queue(f"shown-{g}", {k: every[k] for k in keys(g)}, experiment=trial.experiment)
+        await line_up(trial.compared)
         return 0
 
 
