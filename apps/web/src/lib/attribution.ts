@@ -100,6 +100,7 @@ export function formatDate(facts?: DocumentFacts | null, fallbackYear?: number |
 // by William Harman van Allen (1909)") is shown as it is.
 const TRANSLATION_LABELS: Record<string, string> = {
   "WEB-C": "World English Bible, Catholic Edition",
+  DRA: "Douay-Rheims Bible (Challoner revision)",
 };
 
 export function formatTranslation(code: string | null | undefined): string | null {

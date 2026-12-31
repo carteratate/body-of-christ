@@ -1,6 +1,8 @@
 """The notes under an opened passage (corpus cleanup 4.4, issue #407)."""
 import json
 
+import pytest
+
 from app import card_notes, reader_access
 from app.models.corpus import DocumentFacts
 from app.rag.steps import document_facts
@@ -38,6 +40,12 @@ def test_a_migrated_passage_with_nothing_to_say_has_an_empty_card():
     assert document_facts._passage_facts(_row(**{**CARD, "note": None, "collection": "bible",
                                                  "card_translator": ""})
                                          ).source_fields()["card"]["record"] == []
+
+
+@pytest.mark.parametrize("stored", [{"card_translator": ""}, {}])
+def test_a_douay_rheims_passage_names_its_bible(stored):
+    card = _card(collection="bible", translation="DRA", **stored)
+    assert card.record == ["Douay-Rheims Bible (Challoner revision)"]
 
 
 def test_the_source_credit_never_reaches_the_card():

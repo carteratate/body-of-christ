@@ -1642,7 +1642,7 @@ CHECKS: list[Check] = [
                    count(*) FILTER (WHERE c.reference LIKE 'Hosea 14:2–%'
                                       AND c.content LIKE 'Israel, return to the LORD%') AS hosea
             FROM chunks c JOIN documents d ON d.id = c.document_id
-            WHERE d.collection = 'bible' AND {VISIBLE}
+            WHERE d.collection = 'bible' AND d.translation <> 'DRA' AND {VISIBLE}
         """,
         expect=Row({"daniel": 1, "hosea": 1}),
     ),
@@ -1652,7 +1652,8 @@ CHECKS: list[Check] = [
                "passage.",
         sql=f"""
             SELECT (SELECT count(*) FROM documents d
-                    WHERE d.collection = 'bible' AND d.title = 'Song of Songs'
+                    WHERE d.collection = 'bible' AND d.translation <> 'DRA'
+                      AND d.title = 'Song of Songs'
                       AND d.retired_at IS NULL) AS song_of_songs,
                    (SELECT count(*) FROM chunks c JOIN documents d ON d.id = c.document_id
                     WHERE c.anchor = 'sirach/prologue' AND {VISIBLE}) AS sirach_prologue
@@ -1670,7 +1671,8 @@ CHECKS: list[Check] = [
                            || ' \\d+:\\d+(–(\\d+:)?\\d+)?( \\(part \\d+ of \\d+\\))?$'))
                        AS miscited
             FROM unnest($1::text[]) AS b(book)
-            LEFT JOIN documents d ON d.collection = 'bible' AND d.title = b.book
+            LEFT JOIN documents d ON d.collection = 'bible' AND d.translation <> 'DRA'
+                 AND d.title = b.book
             LEFT JOIN chunks c ON c.document_id = d.id AND {VISIBLE}
             GROUP BY b.book
         """,

@@ -5,7 +5,7 @@ import { ProblemPage } from "@/components/public-library/ProblemPage";
 import { PublicDocumentReader, type OnPublicChapter, type PublicReader } from "@/components/reader/DocumentReader";
 import type { TocEntry, TocResponse } from "@/lib/api";
 import { chapterPath, findBook, keyFromSegments, LIBRARY_PATH } from "@/lib/public-library/address";
-import { chapterData, chapterDescription, chapterTitle, characterCount, isShort, type PageFacts } from "@/lib/public-library/describe";
+import { chapterData, chapterDescription, chapterTitle, characterCount, isSecondBible, isShort, type PageFacts } from "@/lib/public-library/describe";
 import { serve, type Answer, type Served } from "@/lib/public-library/serve";
 import { bookChapter, bookContents, movedChapter, openBooks, type OpenBook } from "@/lib/public-library/source";
 import { readerHref } from "@/lib/readerNavigation";
@@ -54,7 +54,7 @@ export const getServerSideProps: GetServerSideProps<Served<Props>> = (context) =
     },
     meta: {
       title: chapterTitle(toc, entry), description: chapterDescription(toc, entry, chapter.passages),
-      path, data: chapterData(toc, entry), noindex: isShort(characterCount(chapter.passages)),
+      path, data: chapterData(toc, entry), noindex: isSecondBible(toc.document) || isShort(characterCount(chapter.passages)),
     },
   } };
 });

@@ -105,7 +105,7 @@ async def test_the_runner_searches_with_the_pipelines_mode():
 # --- Visibility --------------------------------------------------------------------
 
 async def test_a_collection_with_no_rows_is_logged(caplog):
-    async def search(scope, query, limit, mode="and"):
+    async def search(scope, query, limit, mode="and", *_):
         return [] if scope.collection == "bible" else [retrieval_row(1)]
 
     with (

@@ -16,7 +16,7 @@ import { ChapterLinks, getChapterLinks } from "@/components/public-library/Chapt
 import { GuestShell } from "@/components/layout/GuestShell";
 import { openingWords } from "./describe";
 import type { TocResponse } from "@/lib/api";
-import { chapterDescription, chapterTitle } from "./describe";
+import { bookTitle, chapterDescription, chapterTitle } from "./describe";
 import { forgetQuestions } from "@/lib/question-server";
 import { forgetLibrary } from "./source";
 
@@ -184,6 +184,17 @@ describe("only open documents exist", () => {
     expect(await nextConfig.redirects!()).toContainEqual({ source: "/library", destination: "/guest/sources", permanent: false });
   });
 
+  it("leaves the Douay-Rheims out of the sitemap, books and chapters, though its pages open", async () => {
+    (api.library as { sources: { id: string; translation: string | null }[] }).sources.find((s) => s.id === OPEN)!.translation = "DRA";
+    for (const list of ["/sitemap.xml", "/sitemaps/books.xml"]) {
+      const { html } = await get(list);
+      expect(html).toContain("22222222");
+      expect(html).not.toContain("11111111");
+    }
+    expect((await get("/sitemaps/chapters-11111111.xml")).status).toBe(404);
+    expect((await get(BOOK)).status).toBe(200);
+  });
+
   it("lists the question pages, and says it cannot when the API does not answer", async () => {
     forgetQuestions();
     (api as { questions?: unknown }).questions = { questions: [{ slug: "why-pray" }] };
@@ -344,6 +355,15 @@ describe("a chapter page", () => {
     expect(openingWords("summa", article.slice(0, 2))).toBeNull();
   });
 
+  it("keeps the Douay-Rheims's pages out of Google", async () => {
+    const { document: book } = api.books[OPEN];
+    Object.assign(book, { collection: "bible", translation: "DRA", facts: { ...book.facts, translation: "DRA" } });
+    for (const path of [BOOK, CHAPTER]) expect((await get(path)).props!.meta).toMatchObject({ noindex: true });
+    Object.assign(book, { translation: "WEB-C", facts: { ...book.facts, translation: "WEB-C" } });
+    forgetLibrary();
+    for (const path of [BOOK, CHAPTER]) expect((await get(path)).props!.meta).toMatchObject({ noindex: false });
+  });
+
   it("stays out of Google when very short, and works all the same", async () => {
     const short = await get(`${BOOK}/chapter-2~i.ii`);
     expect(short).toMatchObject({ status: 200, props: { meta: { noindex: true } } });
@@ -450,4 +470,16 @@ it("keeps every page that can show an excerpt-only document out of Google, and f
   }
   expect(NOINDEX_PATHS.some((path) => path.startsWith("/library"))).toBe(false);
   expect((await get("/robots.txt")).html).not.toContain("Disallow");
+});
+
+it("names a Bible book and chapter by its translation, each its own", () => {
+  const titles = (translation: string, label: string) => {
+    const psalms = document(OPEN, "Psalms", { collection: "bible", author: null, translation, facts: null }) as unknown as TocResponse["document"];
+    const entry = { chapter_key: "p", chapter_label: label } as TocResponse["chapters"][number];
+    return [bookTitle(psalms), chapterTitle({ document: psalms, chapters: [entry] }, entry)];
+  };
+  expect(titles("WEB-C", "Psalms 23")).toEqual([
+    "Psalms (World English Bible, Catholic Edition) | TheoCorpus", "Psalm 23 | World English Bible, Catholic Edition"]);
+  expect(titles("DRA", "Psalms 22 (23)")).toEqual([
+    "Psalms (Douay-Rheims Bible, Challoner revision) | TheoCorpus", "Psalm 22 (23) | Douay-Rheims Bible (Challoner revision)"]);
 });

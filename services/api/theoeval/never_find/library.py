@@ -16,6 +16,7 @@ from typing import Any
 
 import numpy as np
 
+from app.translations import BIBLE_TRANSLATION, document_clause
 from theoeval.artifacts import ArtifactError
 from theoeval.model_comparison.answers import Store
 from theoeval.never_find import EXPERIMENT
@@ -24,15 +25,15 @@ OVERLAPS = (200, 0, 250, 300, 120)  # the data pipeline's, before and after
 OURS = "openai"
 DIMS = 1536
 _MARKER = re.compile(r"\{\{v:\d+\}\}\s*")
-ROWS = """SELECT c.id::text AS id, d.id::text AS document_id, d.collection, d.title, c.chapter_key, c.chapter_label, c.content, c.position
+ROWS = f"""SELECT c.id::text AS id, d.id::text AS document_id, d.collection, d.title, c.chapter_key, c.chapter_label, c.content, c.position
     FROM chunks c JOIN documents d ON d.id = c.document_id
-    WHERE c.searchable AND c.retired_at IS NULL AND d.retired_at IS NULL ORDER BY d.id, c.position, c.id"""
+    WHERE c.searchable AND c.retired_at IS NULL AND d.retired_at IS NULL{document_clause(BIBLE_TRANSLATION)} ORDER BY d.id, c.position, c.id"""
 
 
-CATALOGUE = """SELECT c.id::text AS id, d.id::text AS document_id, d.collection, d.title, coalesce(d.author, '') AS author, coalesce(c.reference, '') AS reference,
+CATALOGUE = f"""SELECT c.id::text AS id, d.id::text AS document_id, d.collection, d.title, coalesce(d.author, '') AS author, coalesce(c.reference, '') AS reference,
     c.chapter_key, coalesce(c.chapter_label, '') AS chapter_label, coalesce(c.unit_label, '') AS unit_label, c.position, d.genre, d.issuer, d.reader_access, c.content
     FROM chunks c JOIN documents d ON d.id = c.document_id
-    WHERE c.searchable AND c.retired_at IS NULL AND d.retired_at IS NULL"""
+    WHERE c.searchable AND c.retired_at IS NULL AND d.retired_at IS NULL{document_clause(BIBLE_TRANSLATION)}"""
 
 
 def folder(home: Path | None = None) -> Path:

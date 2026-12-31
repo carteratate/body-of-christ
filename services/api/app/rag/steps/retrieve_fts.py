@@ -13,6 +13,7 @@ from app.config import settings
 from app.db import POOL_ACQUIRE_TIMEOUT_SECONDS, get_pool
 from app.rag.collection_scope import CollectionScope
 from app.rag.steps import degradation
+from app.translations import BIBLE_TRANSLATION, document_clause
 
 logger = logging.getLogger(__name__)
 
@@ -125,7 +126,8 @@ def build_sql(
 
     `mode` "and" is that SQL unchanged; "min_match" is the query described above.
     `scope_sql` is `CollectionScope.to_sql`'s clause (5.1a), empty for a whole
-    collection, so a search without a scope runs the SQL it ran before scopes."""
+    collection, so a search without a scope runs the SQL it ran before scopes. The Bible's
+    also names its translation (`translations.document_clause`)."""
     voice = ", c.voice" if schema.facts else ""
     searchable = schema.searchable_sql("c", "d")
     if mode == "and":
@@ -145,6 +147,7 @@ _TRANSIENT_CONNECTION_ERRORS = (
 
 async def _search_fts(
     scope: CollectionScope, query_text: str, limit: int, mode: FtsMode = "and",
+    translation: str = BIBLE_TRANSLATION,
 ) -> list[dict]:
     """Search one collection, reacquiring once after a transient pooler failure.
 
@@ -161,6 +164,8 @@ async def _search_fts(
     collection = scope.collection
     # Parameters $1 to $3 are the collection, question and limit; the scope's follow.
     scope_sql, scope_args = scope.to_sql("d", 4)
+    if collection == "bible":
+        scope_sql += document_clause(translation)
     for attempt in range(2):
         pool = get_pool()
         if pool is None:
@@ -209,8 +214,10 @@ async def run(
     k: int | None = None,
     mode: FtsMode = "and",
     scopes: Mapping[str, CollectionScope] | None = None,
+    translation: str = BIBLE_TRANSLATION,
 ) -> dict[str, list[dict]]:
-    """Run FTS for all collections, each narrowed by its scope in `scopes` (5.1a).
+    """Run FTS for all collections, each narrowed by its scope in `scopes` (5.1a), the
+    Bible in `translation`.
 
     user_id is accepted but unused (retained for caller compatibility).
     A collection with no match is left out of the output, as before, and logged, so
@@ -219,7 +226,7 @@ async def run(
     n = k if k is not None else quota * settings.candidate_multiplier
 
     results = await asyncio.gather(
-        *[_search_fts((scopes or {}).get(col) or CollectionScope(col), query, n, mode)
+        *[_search_fts((scopes or {}).get(col) or CollectionScope(col), query, n, mode, translation)
           for col in collections],
         return_exceptions=True,
     )

@@ -8,11 +8,12 @@ from typing import Any
 
 from app.citations import CitationIndex, PassageRow
 from app.rag.steps.types import ChunkCandidate
+from app.translations import BIBLE_TRANSLATION, document_clause
 
 AT_ONCE = 2_000  # passages one query asks for: tens of thousands at once pass its time limit
 _VISIBLE = "c.searchable AND c.retired_at IS NULL AND d.retired_at IS NULL"
 PLACES = f"""SELECT c.id::text AS passage_id, d.id::text AS document_id, d.collection, d.title, d.author, coalesce(c.reference, '') AS reference,
-    c.chapter_label, c.unit_label, c.position, d.genre, d.issuer FROM chunks c JOIN documents d ON d.id = c.document_id WHERE {_VISIBLE}"""
+    c.chapter_label, c.unit_label, c.position, d.genre, d.issuer FROM chunks c JOIN documents d ON d.id = c.document_id WHERE {_VISIBLE}{document_clause(BIBLE_TRANSLATION)}"""
 PASSAGES = f"""SELECT c.id::text AS chunk_id, c.content, c.reference, d.collection, d.id::text AS document_id, d.title AS document_title, d.author,
     c.anchor, c.chapter_key, c.position, c.annotation, c.unit_label, c.voice
     FROM chunks c JOIN documents d ON d.id = c.document_id WHERE c.id = ANY($1::uuid[]) AND {_VISIBLE}"""

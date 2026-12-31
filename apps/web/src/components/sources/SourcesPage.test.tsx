@@ -246,6 +246,21 @@ describe("SourcesPage Collection drop-down (issue #392)", () => {
     expect(screen.queryByText("Council of Nicaea")).toBeNull();
   });
 
+  it("lists two Bibles, World English first, and names each book's own in a search", async () => {
+    state.sources = [
+      ...SOURCES, doc("w-gen", "bible", "Genesis", { translation: "WEB-C" }), doc("w-exo", "bible", "Exodus", { translation: "WEB-C" }),
+    ];
+    await choose("bible");
+    expect(screen.getByText("2 translations · 40 passages")).toBeTruthy();
+    expect(screen.getAllByRole("button", { name: /2 books/ }).map((b) => b.textContent)).toEqual([
+      expect.stringContaining("World English Bible, Catholic Edition"),
+      expect.stringContaining("Douay-Rheims Bible (Challoner revision)")]);
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Genesis 1" } });
+    const rows = await screen.findAllByRole("link", { name: /Genesis/ });
+    expect(rows.map((a) => a.textContent)).toEqual([
+      expect.stringContaining("World English Bible"), expect.stringContaining("Douay-Rheims")]);
+  });
+
   it("shows a generic collection's section with its bubble and counts, and nothing else", async () => {
     await choose("papal");
 
