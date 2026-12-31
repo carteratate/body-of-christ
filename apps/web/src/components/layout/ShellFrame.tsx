@@ -25,7 +25,7 @@ export function ShellFrame({ Sidebar, menu, banner, children }: {
         />
       )}
       <main inert={menu.open ? true : undefined} className="flex flex-1 min-h-0 min-w-0 flex-col overflow-hidden">
-        {!pathname.startsWith("/reader/") && (
+        {!pathname.startsWith("/reader/") && !pathname.startsWith("/library/") && (
           <MobileTopBar isOpen={menu.open} onOpenMenu={() => menu.openMenu()} />
         )}
         {banner}

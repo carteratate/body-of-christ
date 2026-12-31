@@ -48,6 +48,23 @@ function passage(overrides: Record<string, unknown> = {}): Record<string, unknow
 }
 
 describe("consumeSearchStream", () => {
+  it("passes on the search's progress, and leaves out what it cannot read", async () => {
+    const handlers = callbacks();
+    const status = (progress?: unknown) => data({ type: "status", phase: "ranking", progress });
+    const found = { bible: [{ kind: "question", count: 3 }, { kind: "keyword", count: 1 }] };
+    await consumeSearchStream(streamFromText([
+      status(), status({ kind: "written", collection: "bible", sample: 1 }), status({ kind: "found", collections: found }),
+      status({ kind: "rated", kept: 12 }), status("soon"), status({ kind: "a later step" }), status({ kind: "rated", kept: "12" }),
+      status({ kind: "found", collections: { bible: [{ kind: "guess", count: 3 }] } }), status({ kind: "scored", sent: { bible: -1 } }),
+      data({ type: "done", search_id: null, result_count: 0, outcome: "no_candidates" }),
+    ].join("")), handlers);
+    expect(vi.mocked(handlers.onProgress!).mock.calls.map(([step]) => step)).toEqual([
+      { type: "written", collection: "bible", sample: 1 }, { type: "found", collections: found }, { type: "rated", kept: 12 },
+    ]);
+    expect(handlers.onStatus).toHaveBeenCalledTimes(9);
+    expect(handlers.onDone).toHaveBeenCalledOnce();
+  });
+
   it("delivers the focused fallback reason with completion", async () => {
     const cb = callbacks();
     await consumeSearchStream(streamFromText(data({

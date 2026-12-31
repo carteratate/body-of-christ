@@ -17,6 +17,7 @@ from app.db import get_pool
 from app.footnotes import fetch_footnotes, has_footnotes
 from app.headings import fetch_headings
 from app.reader_access import access_fields, document_access
+from app.rag import progress
 from app.rag.constants import VALID_COLLECTIONS
 from app.rag.outcomes import CollectionOutcome, PersistedSearchOutcome
 from app.rag.pipelines.registry import PIPELINES, PipelineConfig
@@ -301,7 +302,8 @@ async def run_search_pipeline(
 ):
     """Async generator yielding SSE-compatible dicts.
 
-    Event types: "status", "chunk", "explanation_delta", "done", "error"
+    Event types: "status", "chunk", "explanation_delta", "done", "error". A status may
+    carry `progress` (`progress.py`), one step of the search that has just finished.
     """
     collections = [c for c in collections if c in VALID_COLLECTIONS]
     if not collections:
@@ -342,26 +344,35 @@ async def run_search_pipeline(
         # idle-stream timeout (especially when Cohere asks us to back off). Keep the
         # SSE response active while the runner is working instead of emitting two
         # status events and then going completely silent until every result is ready.
-        pipeline_task = asyncio.create_task(
-            run_pipeline(
-                config=config,
-                query=query,
-                collections=collections,
-                quota=quota,
-                user_id=user_id,
-                search_plan=plan,
-                cost_tracker=runner_cost,
-            )
-        )
+        reports: asyncio.Queue[dict | None] = asyncio.Queue()
+
+        async def run_and_report(run_config: PipelineConfig, run_plan: SearchPlan) -> PipelineResult:
+            with progress.reporting(reports.put_nowait):
+                return await run_pipeline(
+                    config=run_config,
+                    query=query,
+                    collections=collections,
+                    quota=quota,
+                    user_id=user_id,
+                    search_plan=run_plan,
+                    cost_tracker=runner_cost,
+                )
+
+        pipeline_task = asyncio.create_task(run_and_report(config, plan))
+        pipeline_task.add_done_callback(lambda _: reports.put_nowait(None))
         runner_started = True
         try:
-            while not pipeline_task.done():
-                done, _ = await asyncio.wait(
-                    {pipeline_task},
-                    timeout=_PIPELINE_HEARTBEAT_SECONDS,
-                )
-                if not done:
+            while True:
+                try:
+                    said = await asyncio.wait_for(reports.get(), _PIPELINE_HEARTBEAT_SECONDS)
+                except TimeoutError:
                     yield {"type": "status", "phase": "ranking", "heartbeat": True}
+                    continue
+                if said is None:
+                    break
+                # Inside a status event, which every page already open accepts: they fail
+                # the whole search on an event type they do not know.
+                yield {"type": "status", "phase": "ranking", "progress": said}
             pipeline_result = await pipeline_task
         finally:
             if not pipeline_task.done():

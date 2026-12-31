@@ -25,6 +25,8 @@ export function analyticsPath(url: string): string {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   if (KNOWN_PATHS.has(path)) return path;
   if (/^\/reader\/guest\/[^/]+$/.test(path)) return "/reader/guest/[id]";
+  if (/^\/library\/[^/]+$/.test(path)) return "/library/[book]";
+  if (/^\/library\/[^/]+\/.+$/.test(path)) return "/library/[book]/[chapter]";
   if (/^\/reader\/[^/]+$/.test(path) && path !== "/reader/guest") return "/reader/[id]";
   return "/other";
 }

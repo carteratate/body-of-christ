@@ -1,4 +1,5 @@
 import type { CollectionOutcome } from "@/lib/search-stream";
+import { secondsSince, type SearchProgress } from "@/lib/search-progress";
 import { classifySearchErrorCode } from "./failure";
 import type {
   ActiveSearchSnapshot,
@@ -122,6 +123,8 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
       request,
       transport,
       presentation: { status: "revealed", filtersReady: true },
+      startedAt: continuity.startedAt,
+      steps: [],
       passages,
       saveWarning: null,
     };
@@ -220,6 +223,12 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
     return snapshot;
   };
 
+  /** The steps with one more, or as they are once the results are in: that one ends them. */
+  const stepsWith = (
+    { steps, startedAt }: ActiveSearchSnapshot,
+    step: SearchProgress | { readonly type: "results"; readonly count: number },
+  ) => (steps.at(-1)?.type === "results" ? steps : [...steps, { ...step, at: secondsSince(startedAt) }]);
+
   const exposeBufferedPassages = (ownedRun: ActiveRun): readonly Passage[] =>
     Object.freeze(ownedRun.bufferedPassages.map((passage) => copyPassage({
       ...passage,
@@ -315,6 +324,11 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
       }
       emit({ ...current, transport: { status: "searching", phase } });
     },
+    onProgress(progress) {
+      if (!isCurrent(ownedRun.id) || ownedRun.terminal) return;
+      const current = activeSnapshot(ownedRun.id);
+      emit({ ...current, steps: stepsWith(current, progress) });
+    },
     onChunk(passage) {
       if (!isCurrent(ownedRun.id)) return;
       const current = activeSnapshot(ownedRun.id);
@@ -337,6 +351,7 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
       emit({
         ...current,
         transport: { status: "ranked-ready", resultCount, completionFailure: null },
+        steps: stepsWith(current, { type: "results", count: resultCount }),
         presentation: current.presentation.status === "animating"
           ? { ...current.presentation, resultsReady: true }
           : current.presentation,
@@ -375,6 +390,7 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
       const next: ActiveSearchSnapshot = {
         ...current,
         transport,
+        steps: stepsWith(current, { type: "results", count: resultCount }),
         presentation: current.presentation.status === "animating"
           ? { ...current.presentation, resultsReady: true }
           : current.presentation,
@@ -471,6 +487,8 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
       request,
       transport: { status: "preparing" },
       presentation: { status: "animating", filtersReady: false, resultsReady: false },
+      startedAt: Date.now(),
+      steps: [{ type: "started", at: 0, collections: request.collections }],
       passages: Object.freeze([]),
       saveWarning: null,
     });
@@ -671,9 +689,9 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
 
   /**
    * A page rendering this runtime again (it outlives the page, which unmounts on
-   * every trip to the reader) mounts a fresh LoadingAnimation that replays from
-   * its start. Reveal results that are already ready instead of replaying, and
-   * rewind an unfinished animation so its milestones can arrive again.
+   * every trip to the reader) mounts a fresh SearchJourney, which picks up at the
+   * moment the search has reached. Reveal results that are already ready, and rewind
+   * an unfinished animation's milestones so they can arrive again.
    */
   const resumePresentation = () => {
     if (snapshot.status !== "active-search" || !run || !isCurrent(snapshot.runId)) return;

@@ -9,6 +9,7 @@ from typing import Mapping, NamedTuple
 import anthropic
 
 from app.config import HyDEProvider, settings
+from app.rag import progress
 from app.rag.api_keys import get_client, get_key_for, get_semaphore
 from app.rag.collection_scope import CollectionScope
 from app.rag.constants import GENRES_BY_COLLECTION
@@ -504,7 +505,12 @@ async def generate_hyde_passages(
     max_tokens = _COLLECTION_MAX_TOKENS.get(collection, _DEFAULT_MAX_TOKENS)
     provider = passage_provider or settings.hyde_passage_provider
 
-    async def _guarded(system: str, tokens: int = max_tokens) -> str | None:
+    async def _written(sample: int, system: str, tokens: int = max_tokens) -> str | None:
+        passage = await _guarded(system, tokens)
+        progress.report("written", lambda: {"collection": collection, "sample": sample})
+        return passage
+
+    async def _guarded(system: str, tokens: int) -> str | None:
         async def _generate() -> str | None:
             return await _generate_single(
                 client, system, query, tokens,
@@ -525,18 +531,31 @@ async def generate_hyde_passages(
             else all_bible_prompts
         )
 
-        results = await asyncio.gather(*[_guarded(p) for p in prompts.values()])
+        results = await asyncio.gather(*[_written(i, p) for i, p in enumerate(prompts.values())])
         return [r for r in results if r is not None]
 
     if collection == _PAPAL:
         results = await asyncio.gather(*[
-            _guarded(_PAPAL_KINDS[kind].prompt, _PAPAL_KINDS[kind].max_tokens)
-            for kind in papal_hyde_kinds(excluded_genres)
+            _written(i, _PAPAL_KINDS[kind].prompt, _PAPAL_KINDS[kind].max_tokens)
+            for i, kind in enumerate(papal_hyde_kinds(excluded_genres))
         ])
         return [r for r in results if r is not None]
 
-    result = await _guarded(_COLLECTION_HYDE_PROMPTS[collection])
+    result = await _written(0, _COLLECTION_HYDE_PROMPTS[collection])
     return [result] if result is not None else []
+
+
+def sample_counts(collections: list[str], *, all_bible_genres: bool = False,
+                  scopes: Mapping[str, CollectionScope] | None = None) -> dict[str, int]:
+    """How many passages `run` will ask for, per collection."""
+    def count(col: str) -> int:
+        if col == "bible":
+            return len(_BIBLE_VALID_GENRES) if all_bible_genres else _BIBLE_SELECTED_GENRE_COUNT
+        if col == _PAPAL:
+            scope = (scopes or {}).get(col)
+            return len(papal_hyde_kinds(scope.excluded_genres if scope else frozenset()))
+        return 1
+    return {col: count(col) for col in collections}
 
 
 async def run(

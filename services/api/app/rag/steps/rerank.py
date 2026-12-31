@@ -24,6 +24,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from app.config import settings
+from app.rag import progress
 from app.rag.pipelines import trace as stage_trace
 from app.rag.steps import arrange, budget, named_passages, rerank_cohere
 from app.rag.steps.cost_tracker import CostTracker
@@ -429,8 +430,11 @@ async def run(
     if two_calls is not None:
         provider = two_calls.rater(provider)
     searched = pool
+    progress.report("scored", lambda: {"sent": progress.by_collection(searched)})
     if names is not None:
         pool = await names.join(pool)
+    progress.report("pooled", lambda: {
+        "total": len(pool), "joined": len(pool) - len(searched)})
     terminal_started = time.perf_counter()
     cost_before_terminal = cost_tracker.total_cost()
     ranked = await listwise.rerank_pool(
@@ -441,6 +445,7 @@ async def run(
     if ranked is pool:
         # The call failed. What Cohere scored stands; nothing has judged the named passages.
         ranked = searched
+    progress.report("rated", lambda: {"kept": sum(1 for r in ranked if r.include)})
     if terminal_candidate_budget is not None:
         logger.info(
             "focused terminal rerank: candidates=%d duration_seconds=%.3f cost=$%.6f",

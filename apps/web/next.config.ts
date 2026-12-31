@@ -17,6 +17,16 @@ const cspDirectives = [
   "frame-ancestors 'none'",
 ].join("; ");
 
+// Pages that can show or list a document we only have in excerpt (the Library, search, the
+// reader, the example, About), and the API's own answers. They work as before for readers;
+// this only keeps them out of Google. robots.txt must keep letting Google fetch them, or it
+// never sees the header. The public book pages (`/library`) decide for themselves.
+export const NOINDEX_PATHS = [
+  "/guest", "/search", "/reader", "/sources", "/about", "/feedback", "/history", "/bookmarks",
+  "/discover", "/chat", "/settings", "/onboarding-preview",
+  "/search-animation-preview", "/v1",
+];
+
 const nextConfig: NextConfig = {
   // Without this, `next dev` writes its own apps/web/AGENTS.md whenever an agent runs it.
   agentRules: false,
@@ -25,6 +35,11 @@ const nextConfig: NextConfig = {
       // loads but never becomes interactive: `next dev` refuses it its scripts.
       { allowedDevOrigins: ["127.0.0.1", "lenovo"] }
     : {}),
+  // The public book pages have no list of their own: the Library is the one there is. Not
+  // permanent, so a browser never keeps it if that changes.
+  async redirects() {
+    return [{ source: "/library", destination: "/guest/sources", permanent: false }];
+  },
   async headers() {
     return [
       {
@@ -36,6 +51,10 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      ...NOINDEX_PATHS.map((path) => ({
+        source: `${path}/:path*`,
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      })),
     ];
   },
 };

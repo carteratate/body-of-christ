@@ -5,6 +5,7 @@ import type {
   SearchOutcome,
   SearchStreamCallbacks,
 } from "@/lib/search-stream";
+import type { SearchStep } from "@/lib/search-progress";
 import type { ScopeSelection } from "@/lib/collection-scopes";
 
 export type Audience = "authenticated" | "guest";
@@ -86,6 +87,10 @@ export interface ActiveSearchSnapshot {
   readonly request: SearchRequest;
   readonly transport: SearchTransportState;
   readonly presentation: SearchPresentationState;
+  /** When it was submitted (`Date.now()`). `steps` are timed from here. */
+  readonly startedAt: number;
+  /** What the search has done so far, for the animation. */
+  readonly steps: readonly SearchStep[];
   /** Passages are empty until the owning animation reaches ready-to-reveal. */
   readonly passages: readonly Passage[];
   readonly saveWarning: string | null;

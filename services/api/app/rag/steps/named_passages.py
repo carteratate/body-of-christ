@@ -35,6 +35,7 @@ from typing import Any
 from app.citations import Citation, CitationIndex, PassageRow, resolve
 from app.config import settings
 from app.db import get_pool
+from app.rag import progress
 from app.rag.collection_scope import CollectionScope
 from app.rag.pipelines import trace as stage_trace
 from app.rag.qdrant_client import get_qdrant_client, read_collection
@@ -253,6 +254,7 @@ class Names:
         ids = list(dict.fromkeys(
             p[n] for n in range(CLOSEST) for p in places if n < len(p)))[:MOST_PASSAGES]
         found = await _passages(ids) if ids else []
+        progress.report("named")
         self.timings.append(StepTiming(STEP, time.perf_counter() - started))
         logger.info("%s: named=%d held=%d passages=%d seconds=%.2f",
                     STEP, len(named), len(places), len(found), self.timings[-1].duration_s)
