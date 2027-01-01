@@ -739,7 +739,7 @@ def test_montfort_secret_of_mary():
     text = "\n\n".join(p.content for p in doc.passages)
     assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == [
         "secret", "tree-of-life", "prayer-to-jesus", "prayer-to-mary"]
-    # The devotions the translator added from another edition are not Montfort's.
+    # The devotions added in the Poitiers edition are no part of the Secret.
     assert "Which it is well to make every morning" not in text
     assert text.endswith("through time, and through eternity. Amen. So be it.")
     # Paragraphs that open at the top of a page; the print's guillemets set as quotation marks.
