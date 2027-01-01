@@ -1,0 +1,27 @@
+{
+ "source": "theologians/hilton-ladder.xml",
+ "fixes": [
+  {"paragraph": "ii_1.i.i.vii-p2", "find": "making melody an your hearts", "replace": "making melody in your hearts", "volume": "ScaleOrLadderOfPerfection", "leaf": 81, "read_from": "scan text"},
+  {"paragraph": "ii_1.i.ii.i-p22", "find": "my spirit prayed, but", "replace": "my spirit prayeth, but", "volume": "ScaleOrLadderOfPerfection", "leaf": 113, "read_from": "page image"},
+  {"paragraph": "ii_1.i.iii.ii-p5", "find": "sin with is thy body", "replace": "sin with thy body", "volume": "ScaleOrLadderOfPerfection", "leaf": 133, "read_from": "page image"},
+  {"paragraph": "ii_1.i.iii.ii-p11", "find": "there is as\n  no truth", "replace": "there is no truth", "volume": "ScaleOrLadderOfPerfection", "leaf": 135, "read_from": "scan text"},
+  {"paragraph": "ii_1.i.iii.iii.ii-p4", "find": "Him where His is. No", "replace": "Him where He is. No", "volume": "ScaleOrLadderOfPerfection", "leaf": 140, "read_from": "scan text"},
+  {"paragraph": "ii_1.i.iii.iii.ii-p6", "find": "a true an; clean", "replace": "a true and clean", "volume": "ScaleOrLadderOfPerfection", "leaf": 141, "read_from": "page image"},
+  {"paragraph": "ii_1.i.iii.v.i-p17", "find": "in man or Yeoman may", "replace": "in man or woman, may", "volume": "ScaleOrLadderOfPerfection", "leaf": 157, "read_from": "page image"},
+  {"paragraph": "ii_1.i.iii.v.ii-p6", "find": "than other menu). And when", "replace": "than other men). And when", "volume": "ScaleOrLadderOfPerfection", "leaf": 160, "read_from": "scan text"},
+  {"paragraph": "ii_1.i.iii.v.ii-p9", "find": "Whose\n esteemeth himself", "replace": "Whoso\n esteemeth himself", "volume": "ScaleOrLadderOfPerfection", "leaf": 161, "read_from": "page image"},
+  {"paragraph": "ii_1.i.iii.vi.iii-p8", "find": "well and truly as", "replace": "well and as truly as", "volume": "ScaleOrLadderOfPerfection", "leaf": 173, "read_from": "scan text"},
+  {"paragraph": "ii_1.ii.i.viii-p10", "find": "remedy it ere for such simple souls being", "replace": "remedy it were for such simple souls being", "volume": "ScaleOrLadderOfPerfection", "leaf": 230, "read_from": "scan text"},
+  {"paragraph": "ii_1.ii.i.ix-p8", "find": "Lord; and then he saw", "replace": "Lord; and when he saw", "volume": "ScaleOrLadderOfPerfection", "leaf": 235, "read_from": "scan text"},
+  {"paragraph": "ii_1.ii.i.ix-p8", "find": "in faith, heareth this image", "replace": "in faith, beareth this image", "volume": "ScaleOrLadderOfPerfection", "leaf": 235, "read_from": "page image"},
+  {"paragraph": "ii_1.ii.i.ix-p8", "find": "Where is they Lord", "replace": "Where is thy Lord", "volume": "ScaleOrLadderOfPerfection", "leaf": 235, "read_from": "page image"},
+  {"paragraph": "ii_1.ii.ii.iii-p5", "find": "entire this desires the mightier", "replace": "entire this desire the mightier", "volume": "ScaleOrLadderOfPerfection", "leaf": 263, "read_from": "scan text"},
+  {"paragraph": "ii_1.ii.ii.iv-p4", "find": "in the ways what with", "replace": "in the way, what with", "volume": "ScaleOrLadderOfPerfection", "leaf": 266, "read_from": "page image"},
+  {"paragraph": "ii_1.ii.ii.iv-p5", "find": "and be <i>Jerusalem;</i>", "replace": "and be at <i>Jerusalem;</i>", "volume": "ScaleOrLadderOfPerfection", "leaf": 266, "read_from": "page image"},
+  {"paragraph": "ii_1.ii.ii.v-p4", "find": "love of this worlds which a", "replace": "love of this world which a", "volume": "ScaleOrLadderOfPerfection", "leaf": 271, "read_from": "scan text"},
+  {"paragraph": "ii_1.ii.ii.v-p10", "find": "nor as showering His light.", "replace": "nor as showing His light.", "volume": "ScaleOrLadderOfPerfection", "leaf": 275, "read_from": "page image"},
+  {"paragraph": "ii_1.ii.iii.v-p8", "find": "It as God that", "replace": "It is God that", "volume": "ScaleOrLadderOfPerfection", "leaf": 325, "read_from": "page image"},
+  {"paragraph": "ii_1.ii.iii.vii-p4", "find": "sight of why blessed", "replace": "sight of Thy blessed", "volume": "ScaleOrLadderOfPerfection", "leaf": 332, "read_from": "page image"},
+  {"paragraph": "ii_1.ii.iii.x-p6", "find": "a lively words and speedy,", "replace": "a lively word and speedy,", "volume": "ScaleOrLadderOfPerfection", "leaf": 347, "read_from": "scan text"}
+ ]
+}

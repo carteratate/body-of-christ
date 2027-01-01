@@ -1,0 +1,6 @@
+{
+ "source": "theologians/ruysbroeck-adornment.xml",
+ "fixes": [
+  {"paragraph": "vi.ix-p1", "find": "the\n\t\t\t iron wnd the fire.", "replace": "the\n\t\t\t iron and the fire.", "volume": "adornmentofspiri00janv", "leaf": 272, "read_from": "scan text"}
+ ]
+}

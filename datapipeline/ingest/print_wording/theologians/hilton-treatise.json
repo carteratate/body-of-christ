@@ -1,0 +1,9 @@
+{
+ "source": "theologians/hilton-treatise.xml",
+ "fixes": [
+  {"paragraph": "iii.i-p5", "find": "either for thee upholding of", "replace": "either for the upholding of", "volume": "ScaleOrLadderOfPerfection", "leaf": 391, "read_from": "scan text"},
+  {"paragraph": "iii.vi-p6", "find": "first took Lead and afterwards", "replace": "first took Leah and afterwards", "volume": "ScaleOrLadderOfPerfection", "leaf": 404, "read_from": "page image"},
+  {"paragraph": "iii.vii-p2", "find": "in My Alter, and \nthe Priest rising up", "replace": "in My Altar, and \nthe Priest rising up", "volume": "ScaleOrLadderOfPerfection", "leaf": 407, "read_from": "page image"},
+  {"paragraph": "iii.xii-p3", "find": "dwell is Christ", "replace": "dwell in Christ", "volume": "ScaleOrLadderOfPerfection", "leaf": 419, "read_from": "page image"}
+ ]
+}

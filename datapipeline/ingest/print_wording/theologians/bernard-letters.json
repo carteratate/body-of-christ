@@ -1,0 +1,27 @@
+{
+ "source": "theologians/bernard-letters.xml",
+ "fixes": [
+  {"paragraph": "v-p3", "find": "no man but asunder</i> (<scripRef passage=\"Matt. xix. 6\" id=\"v-p3.3\" parsed=\"|Matt|19|6|0|0\" osisRef=\"Bible:Matt.19.6\">", "replace": "no man put asunder</i> (<scripRef passage=\"Matt. xix. 6\" id=\"v-p3.3\" parsed=\"|Matt|19|6|0|0\" osisRef=\"Bible:Matt.19.6\">", "volume": "somelettersofsai00bern", "leaf": 24, "read_from": "scan text"},
+  {"paragraph": "v-p14", "find": "whole world, arid yet it", "replace": "whole world, and yet it", "volume": "somelettersofsai00bern", "leaf": 35, "read_from": "scan text"},
+  {"paragraph": "v-p24", "find": "constancy and condemning the authority", "replace": "constancy and contemning the authority", "volume": "somelettersofsai00bern", "leaf": 43, "read_from": "scan text"},
+  {"paragraph": "xv-p6", "find": "the voice o£ our friend,", "replace": "the voice of our friend,", "volume": "somelettersofsai00bern", "leaf": 70, "read_from": "page image"},
+  {"paragraph": "xxxi-p6", "find": "desire to he better than", "replace": "desire to be better than", "volume": "somelettersofsai00bern", "leaf": 138, "read_from": "scan text"},
+  {"paragraph": "xxxvi-p5", "find": "pen so briefs and to", "replace": "pen so brief and to", "volume": "somelettersofsai00bern", "leaf": 149, "read_from": "scan text"},
+  {"paragraph": "xxxix-p5", "find": "the majority, arid, what is", "replace": "the majority, and, what is", "volume": "somelettersofsai00bern", "leaf": 156, "read_from": "scan text"},
+  {"paragraph": "xxxix-p6", "find": "a man thank more highly", "replace": "a man think more highly", "volume": "somelettersofsai00bern", "leaf": 156, "read_from": "scan text"},
+  {"paragraph": "xlvii-p3", "find": "ye gates, avid be ye", "replace": "ye gates, and be ye", "volume": "somelettersofsai00bern", "leaf": 189, "read_from": "scan text"},
+  {"paragraph": "xlviii-p9", "find": "wishes thou \nshaft die the", "replace": "wishes thou \nshalt die the", "volume": "somelettersofsai00bern", "leaf": 202, "read_from": "scan text"},
+  {"paragraph": "xlix-p7", "find": "a law untreated as He.", "replace": "a law uncreated as He.", "volume": "somelettersofsai00bern", "leaf": 217, "read_from": "page image"},
+  {"paragraph": "liv-p4", "find": "which He path prepared</i> (<scripRef passage=\"1Corinthians 2:9\" id=\"liv-p4.9\" parsed=\"|1Cor|2|9|0|0\" osisRef=\"Bible:1Cor.2.9\">", "replace": "which He hath prepared</i> (<scripRef passage=\"1Corinthians 2:9\" id=\"liv-p4.9\" parsed=\"|1Cor|2|9|0|0\" osisRef=\"Bible:1Cor.2.9\">", "volume": "somelettersofsai00bern", "leaf": 238, "read_from": "scan text"},
+  {"paragraph": "lxi-p2", "find": "I would riot be a", "replace": "I would not be a", "volume": "somelettersofsai00bern", "leaf": 255, "read_from": "page image"},
+  {"paragraph": "lxiii.i-p18", "find": "that God hell the death", "replace": "that God held the death", "volume": "somelettersofsai00bern", "leaf": 270, "read_from": "scan text"},
+  {"paragraph": "lxiii.i-p34", "find": "<i>whatsoever thou\nshall bind on", "replace": "<i>whatsoever thou\nshalt bind on", "volume": "somelettersofsai00bern", "leaf": 276, "read_from": "scan text"},
+  {"paragraph": "lxiii.i-p38", "find": "as well t0 the idea of", "replace": "as well to the idea of", "volume": "somelettersofsai00bern", "leaf": 277, "read_from": "page image"},
+  {"paragraph": "lxiii.ii.v-p4", "find": "has it riot\nbecause you", "replace": "has it not\nbecause you", "volume": "somelettersofsai00bern", "leaf": 295, "read_from": "page image"},
+  {"paragraph": "lxiii.ii.vi-p7", "find": "Laban pursue\nthe and reproach", "replace": "Laban pursue\nme and reproach", "volume": "somelettersofsai00bern", "leaf": 299, "read_from": "scan text"},
+  {"paragraph": "lxiii.ii.viii-p2", "find": "one denies this; oxen\nafter much", "replace": "one denies this; then\nafter much", "volume": "somelettersofsai00bern", "leaf": 305, "read_from": "page image"},
+  {"paragraph": "lxiii.ii.viii-p2", "find": "Angels! Ours, tat\nHe might", "replace": "Angels! Ours, that\nHe might", "volume": "somelettersofsai00bern", "leaf": 305, "read_from": "scan text"},
+  {"paragraph": "lxiii.ii.viii-p4", "find": "in crucifying Ibis\nSon, than", "replace": "in crucifying His\nSon, than", "volume": "somelettersofsai00bern", "leaf": 307, "read_from": "scan text"},
+  {"paragraph": "lxiii.ii.viii-p4", "find": "they slew. Ire\nasks again:", "replace": "they slew. He\nasks again:", "volume": "somelettersofsai00bern", "leaf": 307, "read_from": "scan text"}
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "source": "theologians/suso-susolife.xml",
+ "fixes": [
+  {"paragraph": "iii.xxi-p1", "find": "art now foil-grown. Up then", "replace": "art now full-grown. Up then", "volume": "thelifeofsuso00seusuoft", "leaf": 96, "read_from": "scan text"},
+  {"paragraph": "iii.xxxiii-p3", "find": "and pain winch I have ever", "replace": "and pain which I have ever", "volume": "lifeofblessedhen0000vari", "leaf": 160, "read_from": "scan text"},
+  {"paragraph": "iii.lii-p10", "find": "seest or nearest, and cleave", "replace": "seest or hearest, and cleave", "volume": "thelifeofsuso00seusuoft", "leaf": 281, "read_from": "page image"}
+ ]
+}

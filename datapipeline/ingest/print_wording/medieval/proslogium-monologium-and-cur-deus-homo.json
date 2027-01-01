@@ -1,0 +1,29 @@
+{
+ "source": "medieval/proslogium-monologium-and-cur-deus-homo.xml",
+ "fixes": [
+  {"paragraph": "ii.i-p11", "find": "say that be is just;", "replace": "say that he is just;", "volume": "proslogiummonol00deangoog", "leaf": 14, "read_from": "scan text"},
+  {"paragraph": "iii.ii-p3", "find": "all the blessing I enjoy;", "replace": "all the blessings I enjoy;", "volume": "proslogiummonol00deangoog", "leaf": 48, "read_from": "scan text"},
+  {"paragraph": "iii.x-p8", "find": "whose light seek; help", "replace": "whose light I seek; help", "volume": "proslogiummonol00deangoog", "leaf": 60, "read_from": "scan text"},
+  {"paragraph": "iv.xvi-p11", "find": "discern. For, then all these", "replace": "discern. For, than all these", "volume": "proslogiummonol00deangoog", "leaf": 108, "read_from": "scan text"},
+  {"paragraph": "iv.xxiii-p2", "find": "shall these prepositions, that are", "replace": "shall these propositions, that are", "volume": "proslogiummonol00deangoog", "leaf": 122, "read_from": "page image"},
+  {"paragraph": "iv.xxxiii-p4", "find": "not be, then can be", "replace": "not be, there can be", "volume": "proslogiummonol00deangoog", "leaf": 138, "read_from": "scan text"},
+  {"paragraph": "iv.liv-p4", "find": "the substance the supreme", "replace": "the substance of the supreme", "volume": "proslogiummonol00deangoog", "leaf": 160, "read_from": "scan text"},
+  {"paragraph": "iv.lviii-p3", "find": "other than itseIf; since this", "replace": "other than itself; since this", "volume": "proslogiummonol00deangoog", "leaf": 163, "read_from": "scan text"},
+  {"paragraph": "iv.lviii-p6", "find": "the fact there is", "replace": "the fact that there is", "volume": "proslogiummonol00deangoog", "leaf": 164, "read_from": "scan text"},
+  {"paragraph": "iv.lxix-p4", "find": "the scope one’s power", "replace": "the scope of one’s power", "volume": "proslogiummonol00deangoog", "leaf": 177, "read_from": "scan text"},
+  {"paragraph": "iv.lxxx-p4", "find": "that beings are governed", "replace": "that beings he created are governed", "volume": "proslogiummonol00deangoog", "leaf": 188, "read_from": "scan text"},
+  {"paragraph": "v.ii.ii-p5", "find": "than which greater cannot", "replace": "than which a greater cannot", "volume": "proslogiummonol00deangoog", "leaf": 201, "read_from": "scan text"},
+  {"paragraph": "v.ii.iii-p3", "find": "difficulty, or the impossibility,", "replace": "difficulty, or rather the impossibility,", "volume": "proslogiummonol00deangoog", "leaf": 202, "read_from": "scan text"},
+  {"paragraph": "v.ii.iii-p3", "find": "there can no doubt", "replace": "there can be no doubt", "volume": "proslogiummonol00deangoog", "leaf": 202, "read_from": "scan text"},
+  {"paragraph": "v.ii.iii-p4", "find": "a greater be conceived)", "replace": "a greater cannot be conceived)", "volume": "proslogiummonol00deangoog", "leaf": 202, "read_from": "page image"},
+  {"paragraph": "vi.i-p1", "find": "exile in Capra. From the", "replace": "exile in Capua. From the", "volume": "proslogiummonol00deangoog", "leaf": 221, "read_from": "scan text"},
+  {"paragraph": "vi.ii.iv-p3", "find": "the truth first be", "replace": "the truth must first be", "volume": "proslogiummonol00deangoog", "leaf": 228, "read_from": "scan text"},
+  {"paragraph": "vi.ii.x-p3", "find": "that is, be learned how", "replace": "that is, he learned how", "volume": "proslogiummonol00deangoog", "leaf": 242, "read_from": "scan text"},
+  {"paragraph": "vi.ii.xv-p4", "find": "insist upon things, when", "replace": "insist upon these things, when", "volume": "proslogiummonol00deangoog", "leaf": 253, "read_from": "scan text"},
+  {"paragraph": "vi.ii.xxv-p3", "find": "be saved all, or", "replace": "be saved at all, or", "volume": "proslogiummonol00deangoog", "leaf": 281, "read_from": "scan text"},
+  {"paragraph": "vi.iii.viii-p11", "find": "last mode also under", "replace": "last mode is also under", "volume": "proslogiummonol00deangoog", "leaf": 293, "read_from": "scan text"},
+  {"paragraph": "vi.iii.viii-p15", "find": "upon the race, it", "replace": "upon the human race, it", "volume": "proslogiummonol00deangoog", "leaf": 293, "read_from": "scan text"},
+  {"paragraph": "vi.iii.xi-p13", "find": "it, he couId not be", "replace": "it, he could not be", "volume": "proslogiummonol00deangoog", "leaf": 300, "read_from": "scan text"},
+  {"paragraph": "vi.iii.xvii-p10", "find": "necessary, because be could not", "replace": "necessary, because he could not", "volume": "proslogiummonol00deangoog", "leaf": 314, "read_from": "scan text"}
+ ]
+}

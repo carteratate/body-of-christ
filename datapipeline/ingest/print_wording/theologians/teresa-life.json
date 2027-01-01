@@ -1,0 +1,23 @@
+{
+ "source": "theologians/teresa-life.xml",
+ "fixes": [
+  {"paragraph": "vi-p35", "find": "the teaching \nthe Church,", "replace": "the teaching of the Church,", "volume": "lifeofteresajesu00tereuoft", "leaf": 36, "read_from": "scan text"},
+  {"paragraph": "viii.iv-p12", "find": "my delicate \nnature.  I defended", "replace": "my delicate \nnurture.  I defended", "volume": "lifeofteresajesu00tereuoft", "leaf": 66, "read_from": "page image"},
+  {"paragraph": "viii.viii-p22", "find": "I contrived make \nhim", "replace": "I contrived to make \nhim", "volume": "lifeofteresajesu00tereuoft", "leaf": 97, "read_from": "scan text"},
+  {"paragraph": "viii.ix-p2", "find": "who pray arc in His", "replace": "who pray are in His", "volume": "lifeofteresajesu00tereuoft", "leaf": 107, "read_from": "scan text"},
+  {"paragraph": "viii.ix-p14", "find": "hurt us by putting me", "replace": "hurt us; if, by putting me", "volume": "lifeofteresajesu00tereuoft", "leaf": 110, "read_from": "page image"},
+  {"paragraph": "viii.x-p15", "find": "God, I amazed at", "replace": "God, I am amazed at", "volume": "lifeofteresajesu00tereuoft", "leaf": 117, "read_from": "scan text"},
+  {"paragraph": "viii.xi-p22", "find": "prayer—if it he consistent with the", "replace": "prayer—if it be consistent with the", "volume": "lifeofteresajesu00tereuoft", "leaf": 125, "read_from": "scan text"},
+  {"paragraph": "viii.xv-p3", "find": "well what \nis to", "replace": "well what \nit is to", "volume": "lifeofteresajesu00tereuoft", "leaf": 155, "read_from": "page image"},
+  {"paragraph": "viii.xvii-p7", "find": "behold and know", "replace": "behold it, and know", "volume": "lifeofteresajesu00tereuoft", "leaf": 175, "read_from": "page image"},
+  {"paragraph": "viii.xxvi-p17", "find": "yet is not so", "replace": "yet is it not so", "volume": "lifeofteresajesu00tereuoft", "leaf": 260, "read_from": "scan text"},
+  {"paragraph": "viii.xxvi-p17", "find": "indeed, after very long", "replace": "indeed, after a very long", "volume": "lifeofteresajesu00tereuoft", "leaf": 260, "read_from": "scan text"},
+  {"paragraph": "viii.xxviii-p16", "find": "is no toil of the", "replace": "is no turmoil of the", "volume": "lifeofteresajesu00tereuoft", "leaf": 278, "read_from": "scan text"},
+  {"paragraph": "viii.xxviii-p16", "find": "of which—so seems to", "replace": "of which—so it seems to", "volume": "lifeofteresajesu00tereuoft", "leaf": 278, "read_from": "scan text"},
+  {"paragraph": "viii.xxviii-p38", "find": "end was comes he repeated", "replace": "end was come he repeated", "volume": "lifeofteresajesu00tereuoft", "leaf": 285, "read_from": "scan text"},
+  {"paragraph": "viii.xxxix-p3", "find": "the means not the \npower", "replace": "the means nor the \npower", "volume": "lifeofteresajesu00tereuoft", "leaf": 406, "read_from": "scan text"},
+  {"paragraph": "viii.xl-p7", "find": "which he bad received many", "replace": "which he had received many", "volume": "lifeofteresajesu00tereuoft", "leaf": 423, "read_from": "scan text"},
+  {"paragraph": "viii.xl-p44", "find": "any one what has not", "replace": "any one who has not", "volume": "lifeofteresajesu00tereuoft", "leaf": 433, "read_from": "scan text"},
+  {"paragraph": "ix.iii-p3", "find": "He is I wont", "replace": "He is wont", "volume": "lifeofteresajesu00tereuoft", "leaf": 473, "read_from": "page image"}
+ ]
+}

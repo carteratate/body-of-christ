@@ -1,0 +1,6 @@
+{
+ "source": "theologians/ignatius-exercises.xml",
+ "fixes": [
+  {"paragraph": "xii.x-p27", "find": "the superfluous or delicate or", "replace": "the superfluous of delicate or", "volume": "spiritualexercis00ignauoft", "leaf": 73, "read_from": "page image"}
+ ]
+}

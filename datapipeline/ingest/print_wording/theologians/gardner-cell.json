@@ -1,0 +1,15 @@
+{
+ "source": "theologians/gardner-cell.xml",
+ "fixes": [
+  {"paragraph": "iii.iii-p2", "find": "he shall be lone to;", "replace": "he shall be done to;", "volume": "cellofselfknowle00pepw", "leaf": 42, "read_from": "page image"},
+  {"paragraph": "iii.iii-p2", "find": "heart be peeked in dread", "replace": "heart be meeked in dread", "volume": "cellofselfknowle00pepw", "leaf": 42, "read_from": "page image"},
+  {"paragraph": "iii.x-p8", "find": "<i>Ibi Benjamin adolesentulus in mentis", "replace": "<i>Ibi Benjamin adolescentulus in mentis", "volume": "cellofselfknowle00pepw", "leaf": 66, "read_from": "scan text"},
+  {"paragraph": "iv-p6", "find": "<i>Cum infirmor, tonc fortior\nsum et", "replace": "<i>Cum infirmor, tunc fortior\nsum et", "volume": "cellofselfknowle00pepw", "leaf": 74, "read_from": "scan text"},
+  {"paragraph": "vi-p8", "find": "Lord woteth there that soul", "replace": "Lord woteth where that soul", "volume": "cellofselfknowle00pepw", "leaf": 101, "read_from": "scan text"},
+  {"paragraph": "vi-p9", "find": "his own\nvisits by violence", "replace": "his own\nwits by violence", "volume": "cellofselfknowle00pepw", "leaf": 102, "read_from": "page image"},
+  {"paragraph": "vi-p12", "find": "on this wish but if", "replace": "on this wise but if", "volume": "cellofselfknowle00pepw", "leaf": 105, "read_from": "scan text"},
+  {"paragraph": "vii-p10", "find": "presence of Gods as He", "replace": "presence of God as He", "volume": "cellofselfknowle00pepw", "leaf": 118, "read_from": "scan text"},
+  {"paragraph": "vii-p13", "find": "thus: <i>Qui\nadhaeret Duo unus spiritus", "replace": "thus: <i>Qui\nadhaeret Deo unus spiritus", "volume": "cellofselfknowle00pepw", "leaf": 121, "read_from": "scan text"},
+  {"paragraph": "viii-p17", "find": "<i>Maria (inquit optimam) optimam partem elegit, quae", "replace": "<i>Maria (inquit optimus) optimam partem elegit, quae", "volume": "cellofselfknowle00pepw", "leaf": 143, "read_from": "scan text"}
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "source": "theologians/manning-grounds.xml",
+ "fixes": [
+  {"paragraph": "iii.i-p17", "find": "by man, \nout by the", "replace": "by man, \nbut by the", "volume": "manningslectures00mannuoft", "leaf": 302, "read_from": "scan text"},
+  {"paragraph": "iii.i-p24", "find": "have taught yon of your", "replace": "have taught you of your", "volume": "manningslectures00mannuoft", "leaf": 308, "read_from": "scan text"},
+  {"paragraph": "iii.ii-p4", "find": "mathematical figure winch we see", "replace": "mathematical figure which we see", "volume": "manningslectures00mannuoft", "leaf": 312, "read_from": "scan text"},
+  {"paragraph": "iii.ii-p13", "find": "that Nature had done. Nature without", "replace": "that Nature could do. Nature without", "volume": "manningslectures00mannuoft", "leaf": 318, "read_from": "scan text"},
+  {"paragraph": "iii.ii-p22", "find": "signify power, \nas the", "replace": "signify power, such as the", "volume": "manningslectures00mannuoft", "leaf": 324, "read_from": "scan text"},
+  {"paragraph": "iii.iii-p11", "find": "And if ho has it,", "replace": "And if he has it,", "volume": "manningslectures00mannuoft", "leaf": 333, "read_from": "scan text"},
+  {"paragraph": "iii.iii-p19", "find": "separated from \nas, I believe", "replace": "separated from \nus, I believe", "volume": "manningslectures00mannuoft", "leaf": 339, "read_from": "scan text"},
+  {"paragraph": "iii.iii-p34", "find": "very terms, \naxe as follows:", "replace": "very terms, \nare as follows:", "volume": "manningslectures00mannuoft", "leaf": 348, "read_from": "scan text"},
+  {"paragraph": "iii.iv-p29", "find": "Some indeed \nbelieved that it", "replace": "Some indeed \nbelieve that it", "volume": "manningslectures00mannuoft", "leaf": 372, "read_from": "scan text"},
+  {"paragraph": "iii.iv-p33", "find": "the subjective \nforking of the", "replace": "the subjective \nworking of the", "volume": "manningslectures00mannuoft", "leaf": 375, "read_from": "page image"},
+  {"paragraph": "iii.iv-p38", "find": "it? I find it where", "replace": "it? I look for it where", "volume": "manningslectures00mannuoft", "leaf": 379, "read_from": "scan text"}
+ ]
+}

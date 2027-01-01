@@ -24,6 +24,12 @@ def test_fixes_are_made_in_their_own_paragraph_and_ids_stay():
     assert print_wording.correct(_XML, []) == _XML
 
 
+def test_lost_text_keeps_the_paragraphs_of_the_print():
+    out = print_wording.correct(_XML, [_fix("a-p3", "and to, it", "and lo. ¶ Lost. ¶ Then it")])
+    assert ('<p class="x" id="a-p3">The <i>glory</i> and lo.</p>\n<p class="x" id="a-p3-s1">Lost.</p>\n'
+            '<p class="x" id="a-p3-s2">Then it is.</p>') in out
+
+
 @pytest.mark.parametrize("fixes, message", [
     ([_fix("a-p1", "no such words", "x")], "not found exactly once"),
     ([_fix("a-p1", "Thy", "x")], "not found exactly once"),

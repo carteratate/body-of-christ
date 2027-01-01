@@ -10,6 +10,10 @@ every adapter and every check sees the same words, and the vendored file stays a
 A fix's `find` stands exactly once in the paragraph's XML, its footnotes left out, and no fix
 touches an id: every passage keeps its anchor. A source that changed under a fix
 stops the build.
+
+Text the copy lost may run over the print's paragraphs: each `¶` in a `replace` ends our
+paragraph and begins another, `<id>-s1`, `<id>-s2`, ... (`-s` for the scan it was read
+from, as `npnf110` names them); what was left of ours ends the last of them.
 """
 from __future__ import annotations
 
@@ -20,6 +24,7 @@ from functools import lru_cache
 
 FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "print_wording")
 _PARAGRAPH = re.compile(r'<p\b[^>]*?\bid="([^"]+)"[^>]*?(?<!/)>(.*?)</p>', re.DOTALL)
+_BREAK = re.compile(r"\s*¶\s*")
 _NOTE = re.compile(r"<note\b[^>]*?(?<!/)>.*?</note>", re.DOTALL)
 
 
@@ -70,4 +75,12 @@ def _edit(m: re.Match, fix: dict, name: str) -> tuple[int, int, str]:
     if m[2].count(fix["find"]) != 1:
         raise ValueError(f"{name}: {m[1]}: {fix['find']!r} not found exactly once")
     start = m.start(2) + m[2].index(fix["find"])
-    return start, start + len(fix["find"]), fix["replace"]
+    return start, start + len(fix["find"]), _paragraphs_in(m, fix["replace"])
+
+
+def _paragraphs_in(m: re.Match, text: str) -> str:
+    first, *rest = _BREAK.split(text)
+    opening = m[0][:m.start(2) - m.start()]
+    return first + "".join(
+        "</p>\n" + opening.replace(f'id="{m[1]}"', f'id="{m[1]}-s{n}"') + part
+        for n, part in enumerate(rest, 1))
