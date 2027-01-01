@@ -189,6 +189,30 @@ def test_marmion_christ_in_his_mysteries():
     assert re.findall(r"\d+", text) == ["25", "1919", "1913", "91", "90", "90"]
 
 
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.MARMION_MONK.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_marmion_christ_the_ideal_of_the_monk():
+    doc = M.build_document(M.MARMION_MONK)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    # Marmion's preface, then eighteen conferences numbered through the two Parts.
+    assert labels.pop(0) == "Preface"
+    assert [sum(x.startswith(f"Part {n}, ") for x in labels) for n in ("I", "II")] == [4, 14]
+    assert labels[4] == "Part II, V. Our Faith, the Victory over the World"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The second Part's two groups open the conferences they stand over.
+    for group, conference in (("A. The Way of Abnegation\n\n(Reliquimus omnia)", "VIII. Compunction of Heart"),
+                              ("B. The Life of Union with Christ\n\n(… et secuti sumus te)",
+                               "XIII. The Opus Dei, Divine Praise")):
+        assert f"{group}\n\n{conference}" in text
+    # The index of conferences, running heads, page-foot notes and their calls are left out;
+    # the five notes Marmion sets at the end of a conference stay.
+    assert "INDEX OF" not in text and "Baudrillart" not in text and "IDEAL OF THE MONK" not in text
+    assert sum("Note" in p.content.split("\n\n") for p in doc.passages) == 5
+    assert not re.search(r"[a-z.,;:”]\d", text)
+    assert "what our Lord called “the tradition of men.”" in text
+    assert text.endswith("Si revera Deum quaerit.”") or text.endswith("Si revera Deum quaerit.")
+
+
 @pytest.mark.skipif(not (TEXTS_DIR / f"{M.CONTRA_GENTILES_1.work}.json").exists(),
                     reason="frozen OCR text not present")
 def test_summa_contra_gentiles_book_1():

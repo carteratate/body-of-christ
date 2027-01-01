@@ -91,6 +91,14 @@ MARMION_MYSTERIES = Book(
     "Edinburgh: Sands; St. Louis: B. Herder, 1924), Internet Archive scan, OCR checked against "
     "the page images (1.2f)")
 
+MARMION_MONK = Book(
+    "tyburn-marmion-ideal-of-the-monk", "christidealofmon0000unse", "christ-the-ideal-of-the-monk",
+    "Christ the Ideal of the Monk", "Columba Marmion", 1922, "treatise",
+    "Christ the Ideal of the Monk: Spiritual Conferences on the Monastic and Religious Life, by "
+    "D. Columba Marmion, Abbot of Maredsous, translated from the French by a nun of Tyburn "
+    "Convent (8th ed., St. Louis: B. Herder, undated; imprimatur 1926), Internet Archive scan, "
+    "OCR checked against the page images (1.2f)")
+
 CONTRA_GENTILES_1 = Book(
     "dominican-aquinas-contra-gentiles-1", "summacontragenti01thomuoft", "contra-gentiles-1",
     "Summa Contra Gentiles, Book I", "Thomas Aquinas", 1259, "treatise",
@@ -461,7 +469,7 @@ BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, C
                            BELLARMINE_SEVEN_WORDS, BERNARD_SEASONS,
                            TERESA_EXCLAMATIONS, TERESA_CONCEPTIONS, TERESA_MAXIMS,
                            TERESA_POEMS, BONAVENTURE_HOLINESS, ALCANTARA_TREATISE,
-                           MONTFORT_SECRET)
+                           MONTFORT_SECRET, MARMION_MONK)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
