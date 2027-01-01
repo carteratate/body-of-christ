@@ -43,17 +43,30 @@ async function proxy(req: NextRequest): Promise<Response> {
   const upstream = await fetch(target, {
     method: req.method,
     headers,
+    // The headers above are for the API's own address and no other.
+    redirect: "manual",
     body: req.method !== "GET" && req.method !== "HEAD" ? req.body : undefined,
     // Required for streaming request bodies in Node.js fetch
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     ...(req.method !== "GET" && req.method !== "HEAD" ? { duplex: "half" } as any : {}),
   });
 
+  // The API answers every address the site uses itself, so a redirect is a fault. Where it
+  // points is an address of ours that is no use to a browser.
+  if (upstream.status >= 300 && upstream.status < 400 && upstream.status !== 304) {
+    void upstream.body?.cancel();
+    return new Response(JSON.stringify({ detail: "API unavailable" }), {
+      status: 502,
+      headers: { "content-type": "application/json", "cache-control": "private, no-store" },
+    });
+  }
+
   // Pipe upstream body directly — no buffering — so SSE tokens reach the
   // browser as they arrive instead of being held until the stream closes.
   const responseHeaders = new Headers({
     "content-type": upstream.headers.get("content-type") ?? "application/json",
-    "cache-control": "no-cache",
+    // One person's answer, or a live stream: no copy is kept, on this device either.
+    "cache-control": "private, no-store",
     "x-accel-buffering": "no",
   });
 

@@ -11,7 +11,7 @@ async function read<T>(path: string): Promise<T | null> {
   const headers: Record<string, string> = {};
   if (process.env.INTERNAL_API_SECRET) headers["x-internal-secret"] = process.env.INTERNAL_API_SECRET;
   try {
-    const res = await fetch(`${apiUrl}${path}`, { headers, cache: "no-store", signal: AbortSignal.timeout(5000) });
+    const res = await fetch(`${apiUrl}${path}`, { headers, cache: "no-store", redirect: "error", signal: AbortSignal.timeout(5000) });
     return res.ok ? await res.json() as T : null;
   } catch {
     return null;
