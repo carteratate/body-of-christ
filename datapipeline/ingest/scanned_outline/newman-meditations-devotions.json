@@ -42,12 +42,12 @@
   "paras": [
    "I. ON THE IMMACULATE CONCEPTION (1)",
    "May 3",
-   "MARY IS THE \"VIRGO PURISSIMA,\" THE MOST PURE VIRGIN."
+   "MARY IS THE \"VIRGO PURISSIMA,\" THE MOST PURE VIRGIN"
   ],
   "show": [
    "I. On the Immaculate Conception (1)",
    "May 3",
-   "Mary Is the “Virgo Purissima,” the Most Pure Virgin."
+   "Mary Is the “Virgo Purissima,” the Most Pure Virgin"
   ]
  },
  {
@@ -333,12 +333,12 @@
   "paras": [
    "OUR LADY'S DOLOURS (3)",
    "May 19",
-   "MARY IS THE \"VAS HONORABILE,\" THE VESSEL OF HONOUR."
+   "MARY IS THE \"VAS HONORABILE,\" THE VESSEL OF HONOUR"
   ],
   "show": [
    "Our Lady's Dolours (3)",
    "May 19",
-   "Mary Is the “Vas Honorabile,” the Vessel of Honour."
+   "Mary Is the “Vas Honorabile,” the Vessel of Honour"
   ]
  },
  {
@@ -1149,6 +1149,18 @@
   "kind": "head",
   "level": 2,
   "paras": [
+   "THE EIGHTH STATION",
+   "The Women of Jerusalem mourn for our Lord"
+  ],
+  "show": [
+   "The Eighth Station",
+   "The Women of Jerusalem mourn for our Lord"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
    "THE NINTH STATION",
    "Jesus falls the third time"
   ],
@@ -1322,13 +1334,13 @@
   "kind": "section",
   "key": "good-friday-8",
   "level": 2,
-  "label": "Twelve Meditations for Good Friday. 8. Jesus the Beginning of the New Creation.",
+  "label": "Twelve Meditations for Good Friday. 8. Jesus the Beginning of the New Creation",
   "short": "Good Friday, Meditation 8",
   "paras": [
-   "(8) JESUS THE BEGINNING OF THE NEW CREATION."
+   "(8) JESUS THE BEGINNING OF THE NEW CREATION"
   ],
   "show": [
-   "(8) Jesus the Beginning of the New Creation."
+   "(8) Jesus the Beginning of the New Creation"
   ]
  },
  {

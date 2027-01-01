@@ -4559,5 +4559,125 @@
   "find": "not a longsighted selfishness,",
   "replace": "not a long-sighted selfishness,",
   "why": "pp. 248–249: broken at the line's end, where the hyphen belongs to the word."
+ },
+ {
+  "passage": "0122",
+  "find": "\" Doctor Ecclesiae \" (as",
+  "replace": "\"Doctor Ecclesiae\" (as",
+  "why": "pp. 304–305: the marks' spacing, which turned them round."
+ },
+ {
+  "passage": "0137",
+  "find": "\" S S. Scripturis",
+  "replace": "\" S.S. Scripturis",
+  "why": "p. 318: a stop that failed to ink; \"S.S.\" twice just above."
+ },
+ {
+  "passage": "0137",
+  "find": "xvi. 16 — 19;",
+  "replace": "xvi. 16—19;",
+  "why": "p. 318: a range of verses, closed as the others."
+ },
+ {
+  "passage": "0155",
+  "find": "p. 52 — 53,",
+  "replace": "p. 52—53,",
+  "why": "pp. 337–338: a range of pages, closed as the others."
+ },
+ {
+  "passage": "0168",
+  "find": "so axiomatic Successive",
+  "replace": "so axiomatic. Successive",
+  "why": "pp. 351–352: the stop failed to ink at the line's end."
+ },
+ {
+  "passage": "0036",
+  "find": "Mr Gladstone",
+  "replace": "Mr. Gladstone",
+  "why": "p. 215: printer's error: the stop stands everywhere else."
+ },
+ {
+  "passage": "0046",
+  "find": "be Mr Gladstone's",
+  "replace": "be Mr. Gladstone's",
+  "why": "pp. 225–226: printer's error: the stop stands everywhere else."
+ },
+ {
+  "passage": "0007",
+  "find": "made;— all",
+  "replace": "made; — all",
+  "why": "pp. 182–183: the dash spaced as the others."
+ },
+ {
+  "passage": "0041",
+  "find": "peoples)— to",
+  "replace": "peoples) — to",
+  "why": "pp. 219–221: the dash spaced as the others."
+ },
+ {
+  "passage": "0053",
+  "find": "church.\"— Jur.",
+  "replace": "church.\" — Jur.",
+  "why": "pp. 233–235: the dash spaced as the others."
+ },
+ {
+  "passage": "0054",
+  "find": "democracy.\"— Theol.,",
+  "replace": "democracy.\" — Theol.,",
+  "why": "p. 235: the dash spaced as the others."
+ },
+ {
+  "passage": "0079",
+  "find": "obey.\"— Theol.",
+  "replace": "obey.\" — Theol.",
+  "why": "pp. 260–261: the dash spaced as the others."
+ },
+ {
+  "passage": "0080",
+  "find": "him.\"— lib.",
+  "replace": "him.\" — lib.",
+  "why": "pp. 261–262: the dash spaced as the others."
+ },
+ {
+  "passage": "0089",
+  "find": "walls),— but",
+  "replace": "walls), — but",
+  "why": "pp. 270–271: the dash spaced as the others."
+ },
+ {
+  "passage": "0090",
+  "find": "meetings:— do",
+  "replace": "meetings: — do",
+  "why": "pp. 271–272: the dash spaced as the others."
+ },
+ {
+  "passage": "0094",
+  "find": "propositions,— propositions",
+  "replace": "propositions, — propositions",
+  "why": "pp. 276–277: the dash spaced as the others."
+ },
+ {
+  "passage": "0099",
+  "find": "return:— the",
+  "replace": "return: — the",
+  "why": "pp. 280–281: the dash spaced as the others."
+ },
+ {
+  "passage": "0105",
+  "find": "15th— \"",
+  "replace": "15th — \"",
+  "why": "pp. 286–287: the dash spaced as the others."
+ },
+ {
+  "passage": "0108",
+  "find": "this:— That",
+  "replace": "this: — That",
+  "why": "pp. 289–290: the dash spaced as the others."
+ },
+ {
+  "passage": "0109",
+  "find": "inflict.\"— (Institut.",
+  "replace": "inflict.\" — (Institut.",
+  "why": "p. 291: the dash spaced as the others."
  }
 ]

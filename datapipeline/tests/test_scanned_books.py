@@ -138,8 +138,9 @@ def test_a_book_builds_from_its_checked_text(book):
         for para, following in zip(paras, [*paras[1:], after[0]]):
             unclosed = para.count("“") - para.count("”")
             unclosed -= sum(para.count(opening) for opening in LEFT_OPEN)
-            assert unclosed == 0 or (unclosed == 1 and following.startswith("“")
-                                     and "”" not in para[para.rindex("“"):]), (anchor, para[:80])
+            # A speech's own paragraph may hold a closed quotation in the same marks.
+            assert unclosed == 0 or (unclosed == 1 and following.startswith("“") and (
+                para.startswith("“") or "”" not in para[para.rindex("“"):])), (anchor, para[:80])
 
 
 @pytest.mark.skipif(not (TEXTS_DIR / f"{M.MARMION_LIFE.work}.json").exists(),
