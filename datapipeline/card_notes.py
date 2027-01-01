@@ -899,6 +899,7 @@ _TRANSLATIONS_AS_IS = frozenset({
     "Anonymous translation (Burns & Lambert, 1855)",
     "Anonymous translation (Burns and Lambert, 1863)",
     "Anonymous translation (Burns & Oates, about 1870)",
+    "Anonymous translation (Burns and Oates, 1877)",
     # The Catena Aurea's Oxford translation names no single translator (5.6b; R6).
     "Oxford translation, edited by John Henry Newman (1842)",
     # The Statues' Oxford translation names no translator in NPNF1-09 (5.6a).
