@@ -27,6 +27,10 @@ named by the source paragraph it opens with (`FP_Q29_A2-p5` is `summa/FP_Q29_A2/
 with `-2` when it opens inside a paragraph. A unit CCEL lost, restored from a printed
 edition (`summa_recovered.json`), is `summa/<article>/recovered-<n>`. So every
 correction of a role, number, chapter or citation keeps the passage's ID (D1).
+
+CCEL's copy also has words mistyped, lines skipped and lines copied twice. They are put
+right from scans of the printed edition by `summa_wording.json`, which names the volume
+and page image of each (`docs/research/R10-summa-wording.md`).
 """
 from __future__ import annotations
 
@@ -50,6 +54,7 @@ _HERE = os.path.dirname(__file__)
 _SRC = os.path.join(os.path.dirname(_HERE), "sources", "summa", "summa.xml")
 CORRECTIONS = os.path.join(_HERE, "summa_corrections.json")
 RECOVERED = os.path.join(_HERE, "summa_recovered.json")
+WORDING = os.path.join(_HERE, "summa_wording.json")
 
 # The citation's name for each part, by the prefix of its div ids (1.7 spec, References).
 PART_CITATION = {"FP": "I", "FS": "I-II", "SS": "II-II", "TP": "III", "XP": "Suppl.",
@@ -202,6 +207,22 @@ def _restore_in_place(para: _Para, fixes: dict) -> None:
     if para.text.count(fix["find"]) != 1:
         raise ValueError(f"summa: {para.pid}: restoration text not found exactly once")
     para.text = para.text.replace(fix["find"], fix["replace"])
+
+
+def _correct_wording(para: _Para, fixes: dict[str, list[dict]]) -> None:
+    """CCEL's slips of wording put right from the printed edition (`summa_wording.json`):
+    each fix's `find` stands exactly once in the paragraph as CCEL has it."""
+    at: list[tuple[int, int, str]] = []
+    for fix in fixes.get(para.pid, ()):
+        if para.text.count(fix["find"]) != 1:
+            raise ValueError(f"summa: {para.pid}: wording {fix['find']!r} not found exactly once")
+        start = para.text.index(fix["find"])
+        at.append((start, start + len(fix["find"]), fix["replace"]))
+    at.sort()
+    if any(a[1] > b[0] for a, b in zip(at, at[1:])):
+        raise ValueError(f"summa: {para.pid}: two wording fixes overlap")
+    for start, end, replace in reversed(at):
+        para.text = para.text[:start] + replace + para.text[end:]
 
 
 # --------------------------------------------------------------------------- the walk
@@ -533,11 +554,17 @@ def _excluded(b: _Build, para: _Para) -> bool:
 
 
 def build_document(path: str | None = None, corrections: dict | None = None,
-                   recovered: dict | None = None) -> Document:
+                   recovered: dict | None = None, wording: dict | None = None) -> Document:
     root = read_thml(path or _SRC)
     corrections = copy.deepcopy(_load(CORRECTIONS) if corrections is None else corrections)
     recovered = _load(RECOVERED) if recovered is None else recovered
     b = _Build(corrections, recovered, settings.MAX_PASSAGE_CHARS)
+    if wording is None:
+        wording = _load(WORDING) if path in (None, _SRC) else {"fixes": []}
+    slips: dict[str, list[dict]] = {}
+    for fix in wording["fixes"]:
+        slips.setdefault(fix["paragraph"], []).append(fix)
+    unread = set(slips)
     fixes = {f["paragraph"]: f for f in recovered.get("in_place", [])}
     for pid, fix in fixes.items():
         if fix.get("parts"):
@@ -554,6 +581,8 @@ def build_document(path: str | None = None, corrections: dict | None = None,
         for p in elems:
             para = _paragraph(p)
             if para is not None:
+                _correct_wording(para, slips)
+                unread.discard(para.pid)
                 _restore_in_place(para, fixes)
                 out.append(para)
         return out
@@ -620,6 +649,8 @@ def build_document(path: str | None = None, corrections: dict | None = None,
             for div4 in div4s:
                 _build_article(b, div4, code, part_title, q, articles, moved_to,
                                units_by_article, paragraphs)
+    if unread:
+        raise ValueError(f"summa: wording fixes for paragraphs the source lacks: {sorted(unread)}")
     metadata = {"source_file": "summa.xml", "source_key": "summa",
                 "anchor_scheme": ANCHOR_SCHEME}
     if b.excluded:
