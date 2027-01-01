@@ -26,7 +26,8 @@ WORKS = Path(__file__).resolve().parents[3] / "datapipeline" / "registry" / "wor
 CCC = "9679c400-d314-5394-b916-f6fc27b50104"
 COMPENDIUM = "800373b1-d6c8-5a26-8910-8d1485b224c2"
 ROMAN = "c6d78d5e-5f23-5f86-b0ca-97a741e186bf"
-NOT_ROMAN = {"catechism": {"documents": [CCC, COMPENDIUM]}}
+NOT_ROMAN = {"catechism": {
+    "documents": sorted(constants.DOCUMENTS_BY_COLLECTION["catechism"] - {ROMAN})}}
 
 
 def test_the_catechism_lists_its_published_documents():
@@ -42,12 +43,12 @@ def test_a_work_selection_excludes_the_other_works():
     plan = resolve_search_plan(["catechism", "bible"], 4, NOT_ROMAN)
     [scope] = plan.scopes
     assert scope == CollectionScope("catechism", excluded_documents=frozenset({ROMAN}))
-    assert plan.saved_scopes() == {"catechism": {"documents": sorted([CCC, COMPENDIUM])}}
+    assert plan.saved_scopes() == NOT_ROMAN
 
 
 def test_every_work_is_the_whole_collection():
     plan = resolve_search_plan(["catechism"], 4, {
-        "catechism": {"documents": [CCC, COMPENDIUM, ROMAN]}})
+        "catechism": {"documents": sorted(constants.DOCUMENTS_BY_COLLECTION["catechism"])}})
     assert plan.scopes == ()
 
 
@@ -80,7 +81,7 @@ def test_a_saved_search_keeps_the_work_selection():
     plan = resolve_search_plan(["catechism"], 4, NOT_ROMAN)
     saved = _saved_search_filters(["catechism"], "CPDV", 4, None, "success", {},
                                   plan.saved_scopes())
-    assert saved["scopes"] == {"catechism": {"documents": sorted([CCC, COMPENDIUM])}}
+    assert saved["scopes"] == NOT_ROMAN
 
 
 # --- Routes ------------------------------------------------------------------------

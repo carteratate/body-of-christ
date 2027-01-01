@@ -1,0 +1,755 @@
+[
+ {
+  "kind": "drop",
+  "paras": [
+   "A",
+   "GOLDEN TREATISE",
+   "OF",
+   "MENTAL PRAYER.",
+   "COMPOSED BY THE REVEREND AND HOLY FATHER FR. PETER DE ALCANTARA, OF THE SERAPHICAL ORDER OF ST. FRANCIS."
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-1",
+  "level": 1,
+  "label": "Part I, Chapter I",
+  "short": "Part I, Chapter I",
+  "paras": [
+   "CHAPTER I."
+  ],
+  "show": [
+   "Chapter I"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-2",
+  "level": 1,
+  "label": "Part I, Chapter II. Of the Matter of Prayer",
+  "short": "Part I, Chapter II",
+  "paras": [
+   "CHAPTER II.",
+   "OF THE MATTER OF PRAYER."
+  ],
+  "show": [
+   "Chapter II",
+   "Of the Matter of Prayer"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "paras": [
+   "HERE FOLLOW THE SEVEN FORMER MEDITATIONS."
+  ],
+  "show": [
+   "Here Follow the Seven Former Meditations"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-2-monday",
+  "level": 3,
+  "label": "Part I, Chapter II: Meditation for Monday",
+  "short": "Part I, Chapter II, Monday",
+  "paras": [
+   "A MEDITATION FOR MONDAY."
+  ],
+  "show": [
+   "A Meditation for Monday"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-2-tuesday",
+  "level": 3,
+  "label": "Part I, Chapter II: Meditation for Tuesday",
+  "short": "Part I, Chapter II, Tuesday",
+  "paras": [
+   "A MEDITATION FOR TUESDAY."
+  ],
+  "show": [
+   "A Meditation for Tuesday"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-2-wednesday",
+  "level": 3,
+  "label": "Part I, Chapter II: Meditation for Wednesday",
+  "short": "Part I, Chapter II, Wednesday",
+  "paras": [
+   "A MEDITATION FOR WEDNESDAY."
+  ],
+  "show": [
+   "A Meditation for Wednesday"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-2-thursday",
+  "level": 3,
+  "label": "Part I, Chapter II: Meditation for Thursday",
+  "short": "Part I, Chapter II, Thursday",
+  "paras": [
+   "A MEDITATION FOR THURSDAY."
+  ],
+  "show": [
+   "A Meditation for Thursday"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-2-friday",
+  "level": 3,
+  "label": "Part I, Chapter II: Meditation for Friday",
+  "short": "Part I, Chapter II, Friday",
+  "paras": [
+   "A MEDITATION FOR FRIDAY."
+  ],
+  "show": [
+   "A Meditation for Friday"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-2-saturday",
+  "level": 3,
+  "label": "Part I, Chapter II: Meditation for Saturday",
+  "short": "Part I, Chapter II, Saturday",
+  "paras": [
+   "A MEDITATION FOR SATURDAY."
+  ],
+  "show": [
+   "A Meditation for Saturday"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-2-sunday",
+  "level": 3,
+  "label": "Part I, Chapter II: Meditation for Sunday",
+  "short": "Part I, Chapter II, Sunday",
+  "paras": [
+   "A MEDITATION FOR SUNDAY."
+  ],
+  "show": [
+   "A Meditation for Sunday"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-3",
+  "level": 1,
+  "label": "Part I, Chapter III. Of the Time and Fruit of These Meditations",
+  "short": "Part I, Chapter III",
+  "paras": [
+   "CHAPTER III.",
+   "OF THE TIME AND FRUIT OF THESE MEDITATIONS."
+  ],
+  "show": [
+   "Chapter III",
+   "Of the Time and Fruit of These Meditations"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-4",
+  "level": 1,
+  "label": "Part I, Chapter IV. Seven Other Meditations of the Passion of Our Lord",
+  "short": "Part I, Chapter IV",
+  "paras": [
+   "SEVEN OTHER MEDITATIONS",
+   "OF",
+   "THE PASSION OF OUR LORD,",
+   "AND THE MANNER HOW IT OUGHT TO BE MEDITATED UPON.",
+   "CHAPTER IV."
+  ],
+  "show": [
+   "Seven Other Meditations",
+   "of",
+   "the Passion of Our Lord,",
+   "and the Manner How It Ought to Be Meditated Upon",
+   "Chapter IV"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "paras": [
+   "SEVEN OTHER MEDITATIONS."
+  ],
+  "show": [
+   "Seven Other Meditations"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-4-monday",
+  "level": 3,
+  "label": "Part I, Chapter IV: Meditation for Monday",
+  "short": "Part I, Chapter IV, Monday",
+  "paras": [
+   "A MEDITATION FOR MONDAY."
+  ],
+  "show": [
+   "A Meditation for Monday"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "OF THE INSTITUTION OF THE BLESSED SACRAMENT."
+  ],
+  "show": [
+   "Of the Institution of the Blessed Sacrament"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-4-tuesday",
+  "level": 3,
+  "label": "Part I, Chapter IV: Meditation for Tuesday",
+  "short": "Part I, Chapter IV, Tuesday",
+  "paras": [
+   "A MEDITATION FOR TUESDAY."
+  ],
+  "show": [
+   "A Meditation for Tuesday"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-4-wednesday",
+  "level": 3,
+  "label": "Part I, Chapter IV: Meditation for Wednesday",
+  "short": "Part I, Chapter IV, Wednesday",
+  "paras": [
+   "A MEDITATION FOR WEDNESDAY."
+  ],
+  "show": [
+   "A Meditation for Wednesday"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-4-thursday",
+  "level": 3,
+  "label": "Part I, Chapter IV: Meditation for Thursday",
+  "short": "Part I, Chapter IV, Thursday",
+  "paras": [
+   "A MEDITATION FOR THURSDAY."
+  ],
+  "show": [
+   "A Meditation for Thursday"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-4-friday",
+  "level": 3,
+  "label": "Part I, Chapter IV: Meditation for Friday",
+  "short": "Part I, Chapter IV, Friday",
+  "paras": [
+   "A MEDITATION FOR FRIDAY."
+  ],
+  "show": [
+   "A Meditation for Friday"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-4-saturday",
+  "level": 3,
+  "label": "Part I, Chapter IV: Meditation for Saturday",
+  "short": "Part I, Chapter IV, Saturday",
+  "paras": [
+   "A MEDITATION FOR SATURDAY."
+  ],
+  "show": [
+   "A Meditation for Saturday"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-4-sunday",
+  "level": 3,
+  "label": "Part I, Chapter IV: Meditation for Sunday",
+  "short": "Part I, Chapter IV, Sunday",
+  "paras": [
+   "A MEDITATION FOR SUNDAY."
+  ],
+  "show": [
+   "A Meditation for Sunday"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-5",
+  "level": 1,
+  "label": "Part I, Chapter V. Of Six Things Necessary to Prayer",
+  "short": "Part I, Chapter V",
+  "paras": [
+   "CHAPTER V.",
+   "OF SIX THINGS NECESSARY TO PRAYER."
+  ],
+  "show": [
+   "Chapter V",
+   "Of Six Things Necessary to Prayer"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-6",
+  "level": 1,
+  "label": "Part I, Chapter VI. Of the Preparation Necessary to Prayer",
+  "short": "Part I, Chapter VI",
+  "paras": [
+   "CHAPTER VI.",
+   "OF THE PREPARATION NECESSARY TO PRAYER."
+  ],
+  "show": [
+   "Chapter VI",
+   "Of the Preparation Necessary to Prayer"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-7",
+  "level": 1,
+  "label": "Part I, Chapter VII. Of Reading",
+  "short": "Part I, Chapter VII",
+  "paras": [
+   "CHAPTER VII.",
+   "OF READING."
+  ],
+  "show": [
+   "Chapter VII",
+   "Of Reading"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-8",
+  "level": 1,
+  "label": "Part I, Chapter VIII. Of Meditation",
+  "short": "Part I, Chapter VIII",
+  "paras": [
+   "CHAPTER VIII.",
+   "OF MEDITATION."
+  ],
+  "show": [
+   "Chapter VIII",
+   "Of Meditation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-9",
+  "level": 1,
+  "label": "Part I, Chapter IX. Of Giving of Thanks",
+  "short": "Part I, Chapter IX",
+  "paras": [
+   "CHAPTER IX.",
+   "OF GIVING OF THANKS."
+  ],
+  "show": [
+   "Chapter IX",
+   "Of Giving of Thanks"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-10",
+  "level": 1,
+  "label": "Part I, Chapter X. Of Oblation",
+  "short": "Part I, Chapter X",
+  "paras": [
+   "CHAPTER X.",
+   "OF OBLATION."
+  ],
+  "show": [
+   "Chapter X",
+   "Of Oblation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-11",
+  "level": 1,
+  "label": "Part I, Chapter XI. Of Petition",
+  "short": "Part I, Chapter XI",
+  "paras": [
+   "CHAPTER XI.",
+   "OF PETITION."
+  ],
+  "show": [
+   "Chapter XI",
+   "Of Petition"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "A PRAYER FOR OBTAINING DIVINE LOVE."
+  ],
+  "show": [
+   "A Prayer for Obtaining Divine Love"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1-12",
+  "level": 1,
+  "label": "Part I, Chapter XII. Certain Documents to Be Observed About Meditation",
+  "short": "Part I, Chapter XII",
+  "paras": [
+   "CHAPTER XII.",
+   "CERTAIN DOCUMENTS TO BE OBSERVED ABOUT MEDITATION."
+  ],
+  "show": [
+   "Chapter XII",
+   "Certain Documents to Be Observed About Meditation"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "THE FIRST DOCUMENT."
+  ],
+  "show": [
+   "The First Document"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "THE SECOND DOCUMENT."
+  ],
+  "show": [
+   "The Second Document"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "THE THIRD DOCUMENT."
+  ],
+  "show": [
+   "The Third Document"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "THE FOURTH DOCUMENT."
+  ],
+  "show": [
+   "The Fourth Document"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "THE FIFTH DOCUMENT."
+  ],
+  "show": [
+   "The Fifth Document"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "THE SIXTH DOCUMENT."
+  ],
+  "show": [
+   "The Sixth Document"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "THE SEVENTH DOCUMENT."
+  ],
+  "show": [
+   "The Seventh Document"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "THE EIGHTH DOCUMENT."
+  ],
+  "show": [
+   "The Eighth Document"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "THE SECOND PART.",
+   "OF",
+   "DEVOTION,",
+   "AND OF THOSE THINGS WHICH THEREUNTO BELONG."
+  ],
+  "show": [
+   "The Second Part",
+   "of",
+   "Devotion,",
+   "and of Those Things Which Thereunto Belong"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2-1",
+  "level": 2,
+  "label": "Part II, Chapter I. What Is Devotion",
+  "short": "Part II, Chapter I",
+  "paras": [
+   "CHAPTER I.",
+   "WHAT IS DEVOTION."
+  ],
+  "show": [
+   "Chapter I",
+   "What Is Devotion"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2-2",
+  "level": 2,
+  "label": "Part II, Chapter II. Nine Means or Helps Whereby This Virtue of Devotion May Be Attained Unto",
+  "short": "Part II, Chapter II",
+  "paras": [
+   "CHAPTER II.",
+   "NINE MEANS OR HELPS WHEREBY THIS VIRTUE OF DEVOTION MAY BE ATTAINED UNTO, WITH THE LEAST DIFFICULTY."
+  ],
+  "show": [
+   "Chapter II",
+   "Nine Means or Helps Whereby This Virtue of Devotion May Be Attained Unto, with the Least Difficulty"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2-3",
+  "level": 2,
+  "label": "Part II, Chapter III. Nine Impediments to Devotion",
+  "short": "Part II, Chapter III",
+  "paras": [
+   "CHAPTER III.",
+   "NINE IMPEDIMENTS TO DEVOTION."
+  ],
+  "show": [
+   "Chapter III",
+   "Nine Impediments to Devotion"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2-4",
+  "level": 2,
+  "label": "Part II, Chapter IV. Of the Common Temptations, and the Remedies Against Them",
+  "short": "Part II, Chapter IV",
+  "paras": [
+   "CHAPTER IV.",
+   "OF THE COMMON TEMPTATIONS, WHICH FOR THE MOST PART, ASSAULT THOSE WHO GIVE THEMSELVES TO MEDITATION; AS ALSO OF THE REMEDIES AGAINST THEM."
+  ],
+  "show": [
+   "Chapter IV",
+   "Of the Common Temptations, Which for the Most Part, Assault Those Who Give Themselves to Meditation; as Also of the Remedies Against Them"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "A REMEDY FOR THE FIRST TEMPTATION."
+  ],
+  "show": [
+   "A Remedy for the First Temptation"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "A REMEDY FOR THE SECOND TEMPTATION."
+  ],
+  "show": [
+   "A Remedy for the Second Temptation"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "A REMEDY FOR THE THIRD TEMPTATION."
+  ],
+  "show": [
+   "A Remedy for the Third Temptation"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "A REMEDY FOR THE FOURTH TEMPTATION."
+  ],
+  "show": [
+   "A Remedy for the Fourth Temptation"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "A REMEDY FOR THE FIFTH TEMPTATION."
+  ],
+  "show": [
+   "A Remedy for the Fifth Temptation"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "A REMEDY FOR THE SIXTH TEMPTATION."
+  ],
+  "show": [
+   "A Remedy for the Sixth Temptation"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "A REMEDY FOR THE SEVENTH TEMPTATION."
+  ],
+  "show": [
+   "A Remedy for the Seventh Temptation"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "A REMEDY FOR THE EIGHTH TEMPTATION."
+  ],
+  "show": [
+   "A Remedy for the Eighth Temptation"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "A REMEDY FOR THE NINTH TEMPTATION."
+  ],
+  "show": [
+   "A Remedy for the Ninth Temptation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2-5",
+  "level": 2,
+  "label": "Part II, Chapter V. Other Certain Admonitions Necessary for Spiritual Persons",
+  "short": "Part II, Chapter V",
+  "paras": [
+   "CHAPTER V.",
+   "OTHER CERTAIN ADMONITIONS NECESSARY FOR SPIRITUAL PERSONS."
+  ],
+  "show": [
+   "Chapter V",
+   "Other Certain Admonitions Necessary for Spiritual Persons"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "THE SECOND ADMONITION."
+  ],
+  "show": [
+   "The Second Admonition"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "THE THIRD ADMONITION."
+  ],
+  "show": [
+   "The Third Admonition"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "THE FOURTH ADMONITION."
+  ],
+  "show": [
+   "The Fourth Admonition"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "THE FIFTH ADMONITION."
+  ],
+  "show": [
+   "The Fifth Admonition"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "THE SIXTH ADMONITION."
+  ],
+  "show": [
+   "The Sixth Admonition"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "THE SEVENTH ADMONITION."
+  ],
+  "show": [
+   "The Seventh Admonition"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "THE EIGHTH ADMONITION."
+  ],
+  "show": [
+   "The Eighth Admonition"
+  ]
+ },
+ {
+  "kind": "drop",
+  "paras": [
+   "AD HONOREM DEI."
+  ]
+ }
+]

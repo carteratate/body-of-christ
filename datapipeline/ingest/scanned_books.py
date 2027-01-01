@@ -288,12 +288,57 @@ TERESA_CONCEPTIONS = Book(
     "Zimmerman (London: Thomas Baker, 1913), the Conceptions, Internet Archive scan, OCR checked against "
     "the page images (5.6c)")
 
+# His introduction: "forty out of sixty-nine Maxims were written by St. Teresa", and maxims 27 to 38,
+# 50 to 61 and 63 to 67 "have so far not been traced".
+TERESA_MAXIMS_NOTE = ("The 1913 editor, Benedict Zimmerman, counts 40 of these 69 maxims as certainly "
+                      "Teresa's. He had not traced 27 to 38, 50 to 61 and 63 to 67.")
 TERESA_MAXIMS = Book(
     "baker-teresa-maxims", "minorworksofstte00tere_0", "maxims",
     "Maxims of St. Teresa", "Teresa of Avila", 1583, "other",
     "Minor Works of St. Teresa, translated by the Benedictines of Stanbrook, revised by Benedict "
     "Zimmerman (London: Thomas Baker, 1913), the Maxims, Internet Archive scan, OCR checked against "
-    "the page images (5.6c)")
+    "the page images (5.6c)", notes=TERESA_MAXIMS_NOTE)
+
+# The 1913 edition prints 36 poems. Its editor gives no evidence for 35, the
+# "Sonnet to Jesus Crucified", which modern critics deny her, and 36 is Isabel of Jesus's: both are
+# left out. He says of 33 that she kept it in her breviary, and of 34 that "the probability of its
+# genuineness is extremely slender".
+TERESA_POEMS_NOTE = ("Not every poem here is certainly Teresa's. The 1913 editor, Benedict Zimmerman, "
+                     "is sure of Poems 1 to 4, 6, 8, 10, 13, 14, 20, 22, 25 and 33, and almost sure of "
+                     "12 and 21. He leaves some of the others open.")
+TERESA_POEM_DOUBT = "It is not certain that St. Teresa wrote this poem."
+TERESA_POEM_UNLIKELY = "St. Teresa probably did not write this poem."
+TERESA_POEMS = Book(
+    "baker-teresa-poems", "minorworksofstte00tere_0", "poems",
+    "Poems of St. Teresa", "Teresa of Avila", 1582, "poem",
+    "Minor Works of St. Teresa, translated by the Benedictines of Stanbrook, revised by Benedict "
+    "Zimmerman (London: Thomas Baker, 1913), the Poems, Internet Archive scan, OCR checked against "
+    "the page images (5.6c)", date_display="by 1582", notes=TERESA_POEMS_NOTE,
+    section_notes=tuple((str(n), TERESA_POEM_DOUBT)
+                        for n in (5, 7, 9, 11, *range(15, 20), 23, 24, *range(26, 33)))
+    + (("34", TERESA_POEM_UNLIKELY),))
+
+BONAVENTURE_HOLINESS = Book(
+    "herder-bonaventure-holiness-of-life", "holinessoflifebe00bona", "holiness-of-life",
+    "Holiness of Life", "Bonaventure", 1260, "treatise",
+    "Holiness of Life, being St. Bonaventure's treatise De Perfectione Vitae ad Sorores, Englished "
+    "by Laurence Costello, edited by Father Wilfrid (St. Louis and London: B. Herder, 1923), "
+    "Internet Archive scan, OCR checked against the page images (5.6c)",
+    date_display="about 1260")
+
+ALCANTARA_TREATISE = Book(
+    "fithian-alcantara-golden-treatise", "goldentreatiseof00pete", "golden-treatise-of-mental-prayer",
+    "A Golden Treatise of Mental Prayer", "Peter of Alcantara", 1556, "treatise",
+    "A Golden Treatise of Mental Prayer, translated by Giles Willoughby, 1632 (Philadelphia: "
+    "M. Fithian, 1844), Internet Archive scan, OCR checked against the page images (5.6c)",
+    date_display="about 1556")
+
+MONTFORT_SECRET = Book(
+    "artbook-montfort-secret-of-mary", "secretofmaryunve00grig", "secret-of-mary",
+    "The Secret of Mary", "Louis de Montfort", 1716, "treatise",
+    "The Secret of Mary Unveiled to the Devout Soul, translated by A. P. J. Cruikshank (London: "
+    "Art and Book Company, 1909), Internet Archive scan, OCR checked against the page images "
+    "(5.6c)", date_display="by 1716")
 
 LITTLE_FLOWERS = Book(
     "kegan-little-flowers", "littleflowersofs00unse", "little-flowers",
@@ -414,7 +459,9 @@ BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, C
                            SCUPOLI_COMBAT, BONILLA_PEACE, FISHER_PSALMS,
                            NEWMAN_NORFOLK, NEWMAN_MIXED, NEWMAN_MEDITATIONS, CONTRA_GENTILES_4,
                            BELLARMINE_SEVEN_WORDS, BERNARD_SEASONS,
-                           TERESA_EXCLAMATIONS, TERESA_CONCEPTIONS, TERESA_MAXIMS)
+                           TERESA_EXCLAMATIONS, TERESA_CONCEPTIONS, TERESA_MAXIMS,
+                           TERESA_POEMS, BONAVENTURE_HOLINESS, ALCANTARA_TREATISE,
+                           MONTFORT_SECRET)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close

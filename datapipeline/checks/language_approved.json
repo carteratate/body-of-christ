@@ -11730,6 +11730,46 @@
   "sha1": "98a0cdc9b01120fae5e0938462602c9680c7599d"
  },
  {
+  "document_id": "4b68bc85-8229-5978-bd05-5a61515ee495",
+  "anchor": "poems/21",
+  "collection": "medieval",
+  "title": "Poems of St. Teresa",
+  "language": "it",
+  "words": 8,
+  "starts": "holy cross en la cruz está",
+  "sha1": "72479ef2fe549fa2d329cbfd9f7cf54e692269fd"
+ },
+ {
+  "document_id": "4b68bc85-8229-5978-bd05-5a61515ee495",
+  "anchor": "poems/24",
+  "collection": "medieval",
+  "title": "Poems of St. Teresa",
+  "language": "la",
+  "words": 9,
+  "starts": "crib pues el amor mihi autem",
+  "sha1": "4124f57a2686288ef730c6dbb9e22155d58a0286"
+ },
+ {
+  "document_id": "4b68bc85-8229-5978-bd05-5a61515ee495",
+  "anchor": "poems/28",
+  "collection": "medieval",
+  "title": "Poems of St. Teresa",
+  "language": "fr",
+  "words": 7,
+  "starts": "epiphany pues que la estrella since",
+  "sha1": "3ca7af32d63ecbd87cbf5360e7f7e1af0afb2e3e"
+ },
+ {
+  "document_id": "4b68bc85-8229-5978-bd05-5a61515ee495",
+  "anchor": "poems/29",
+  "collection": "medieval",
+  "title": "Poems of St. Teresa",
+  "language": "it",
+  "words": 7,
+  "starts": "st andrew si el padecer con",
+  "sha1": "f3e1c0babaee37f6c634a951c75b3151e0c5b901"
+ },
+ {
   "document_id": "4c53f2e6-cb18-5922-a96e-41b5b30b84d1",
   "anchor": "letters-to-persons-in-religion/book-6/letter-4",
   "collection": "medieval",
@@ -13108,6 +13148,86 @@
   "words": 6,
   "starts": "encyclical letter ut unum sint certainly",
   "sha1": "35066ef3ad27579e05f3723ff4bc38412dcd2ec3"
+ },
+ {
+  "document_id": "600a60ee-23c7-5654-a078-8e718cf26f9a",
+  "anchor": "secret-of-mary/prayer-to-jesus",
+  "collection": "medieval",
+  "title": "The Secret of Mary",
+  "language": "la",
+  "words": 5,
+  "starts": "haec facta est mihi o",
+  "sha1": "eeb01201e231d4e93ac4ccd43893f7b7511e176e"
+ },
+ {
+  "document_id": "600a60ee-23c7-5654-a078-8e718cf26f9a",
+  "anchor": "secret-of-mary/secret/from-p37",
+  "collection": "medieval",
+  "title": "The Secret of Mary",
+  "language": "la",
+  "words": 11,
+  "starts": "us ut eodem alveo ad largitorem",
+  "sha1": "a59d3bb9e42d0c97b131d8681b3fcca311cfd9d1"
+ },
+ {
+  "document_id": "600a60ee-23c7-5654-a078-8e718cf26f9a",
+  "anchor": "secret-of-mary/secret/from-p41",
+  "collection": "medieval",
+  "title": "The Secret of Mary",
+  "language": "la",
+  "words": 14,
+  "starts": "peasant modicum quid offerre desideras manibus",
+  "sha1": "df8e42e0eb117a0ef92ad760c10e0e51f043ce0d"
+ },
+ {
+  "document_id": "600a60ee-23c7-5654-a078-8e718cf26f9a",
+  "anchor": "secret-of-mary/secret/from-p43",
+  "collection": "medieval",
+  "title": "The Secret of Mary",
+  "language": "la",
+  "words": 38,
+  "starts": "thy hands ipsam sequens non devias",
+  "sha1": "0bc6317d253d9ea72f5b3ece20780516308a4a12"
+ },
+ {
+  "document_id": "600a60ee-23c7-5654-a078-8e718cf26f9a",
+  "anchor": "secret-of-mary/secret/from-p43",
+  "collection": "medieval",
+  "title": "The Secret of Mary",
+  "language": "fr",
+  "words": 21,
+  "starts": "again detinet filium ne percutiat detinet",
+  "sha1": "4085b0d47e6ad12d0034e284d1134ccaa4cf4bcd"
+ },
+ {
+  "document_id": "600a60ee-23c7-5654-a078-8e718cf26f9a",
+  "anchor": "secret-of-mary/secret/from-p50",
+  "collection": "medieval",
+  "title": "The Secret of Mary",
+  "language": "la",
+  "words": 7,
+  "starts": "singulis anima mariae ut magnificet dominum",
+  "sha1": "057fa964853ec6db2873379dfcd041a73d3add7f"
+ },
+ {
+  "document_id": "600a60ee-23c7-5654-a078-8e718cf26f9a",
+  "anchor": "secret-of-mary/secret/from-p50",
+  "collection": "medieval",
+  "title": "The Secret of Mary",
+  "language": "la",
+  "words": 5,
+  "starts": "quo dominus posuit thronum suum",
+  "sha1": "c04490844cf364705cb81b9469ebe8dfb6835bb3"
+ },
+ {
+  "document_id": "600a60ee-23c7-5654-a078-8e718cf26f9a",
+  "anchor": "secret-of-mary/secret/from-p50",
+  "collection": "medieval",
+  "title": "The Secret of Mary",
+  "language": "la",
+  "words": 5,
+  "starts": "sinu abrahae qui paradisus quam",
+  "sha1": "d328f9a66017f3b40f7493b9f9690ef5b0836e8d"
  },
  {
   "document_id": "6034e483-2014-5e86-a258-b2f13c6908bb",
@@ -27738,6 +27858,206 @@
   "words": 5,
   "starts": "christ's prayer ut unum sint",
   "sha1": "1fec8a1b56db7fa66d4bfd7505e1da3fb5803d68"
+ },
+ {
+  "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+  "anchor": "golden-treatise-of-mental-prayer/1-11/from-p13",
+  "collection": "medieval",
+  "title": "A Golden Treatise of Mental Prayer",
+  "language": "la",
+  "words": 13,
+  "starts": "thou saidst quam pulchra es amica",
+  "sha1": "1c75d068069ca48fd3185f92bc4497182e61b3ba"
+ },
+ {
+  "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+  "anchor": "golden-treatise-of-mental-prayer/1-12/from-p24",
+  "collection": "medieval",
+  "title": "A Golden Treatise of Mental Prayer",
+  "language": "la",
+  "words": 10,
+  "starts": "wise man saith melius est finis",
+  "sha1": "e3b72eae2336daef2259ab60f19785e2c85f6259"
+ },
+ {
+  "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+  "anchor": "golden-treatise-of-mental-prayer/1-2-saturday/from-p8",
+  "collection": "medieval",
+  "title": "A Golden Treatise of Mental Prayer",
+  "language": "la",
+  "words": 5,
+  "starts": "apostle speaketh ut sit deus",
+  "sha1": "2c7625bc8d82413fceae4b4edb15033af031eca2"
+ },
+ {
+  "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+  "anchor": "golden-treatise-of-mental-prayer/1-2-sunday/from-p11",
+  "collection": "medieval",
+  "title": "A Golden Treatise of Mental Prayer",
+  "language": "la",
+  "words": 23,
+  "starts": "gospel ecce satanas expetivit vos ut",
+  "sha1": "936843d4f004771fd63b82db71e43375cb8345b2"
+ },
+ {
+  "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+  "anchor": "golden-treatise-of-mental-prayer/1-2-thursday",
+  "collection": "medieval",
+  "title": "A Golden Treatise of Mental Prayer",
+  "language": "la",
+  "words": 30,
+  "starts": "every one holy job saith vere",
+  "sha1": "2f76cfa5b1c753fbc8714a7518afb1269757b9fe"
+ },
+ {
+  "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+  "anchor": "golden-treatise-of-mental-prayer/1-2-thursday/from-p11",
+  "collection": "medieval",
+  "title": "A Golden Treatise of Mental Prayer",
+  "language": "la",
+  "words": 10,
+  "starts": "ignum aeternum qui paratus est diabolo",
+  "sha1": "5f4b72001e1591dacd6182f21816ccdf7604c2ce"
+ },
+ {
+  "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+  "anchor": "golden-treatise-of-mental-prayer/1-2-thursday/from-p8",
+  "collection": "medieval",
+  "title": "A Golden Treatise of Mental Prayer",
+  "language": "la",
+  "words": 25,
+  "starts": "die visitationis et calamitatis de longe",
+  "sha1": "4a4a83463737bf372a7488334be06ee9144e962c"
+ },
+ {
+  "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+  "anchor": "golden-treatise-of-mental-prayer/1-2-thursday/from-p8",
+  "collection": "medieval",
+  "title": "A Golden Treatise of Mental Prayer",
+  "language": "la",
+  "words": 13,
+  "starts": "vineyard quid est quod debui uttra",
+  "sha1": "4e573690535a956a0a24122496b3952b5eb83870"
+ },
+ {
+  "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+  "anchor": "golden-treatise-of-mental-prayer/1-2-wednesday",
+  "collection": "medieval",
+  "title": "A Golden Treatise of Mental Prayer",
+  "language": "la",
+  "words": 6,
+  "starts": "answered revera filioli metus hic quo",
+  "sha1": "c6b5a84c3750c6588474c73e6b1535185ac66d56"
+ },
+ {
+  "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+  "anchor": "golden-treatise-of-mental-prayer/1-4-friday/from-p8",
+  "collection": "medieval",
+  "title": "A Golden Treatise of Mental Prayer",
+  "language": "la",
+  "words": 13,
+  "starts": "heavenly father saying pater dimitte illis",
+  "sha1": "b5e2bc72b032fb6c5d57b220000414945ba82b38"
+ },
+ {
+  "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+  "anchor": "golden-treatise-of-mental-prayer/1-4-monday/from-p6",
+  "collection": "medieval",
+  "title": "A Golden Treatise of Mental Prayer",
+  "language": "la",
+  "words": 15,
+  "starts": "humble action exemplum enim dedi vobis",
+  "sha1": "fd9ce48a9c03fff255b98cae4f47eec90a75223b"
+ },
+ {
+  "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+  "anchor": "golden-treatise-of-mental-prayer/1-4-sunday/from-p9",
+  "collection": "medieval",
+  "title": "A Golden Treatise of Mental Prayer",
+  "language": "la",
+  "words": 14,
+  "starts": "te erit tibi quod petisti si",
+  "sha1": "64df7498a93086fe1a1418a0ce32a1ea45b1acb4"
+ },
+ {
+  "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+  "anchor": "golden-treatise-of-mental-prayer/1-4-thursday",
+  "collection": "medieval",
+  "title": "A Golden Treatise of Mental Prayer",
+  "language": "la",
+  "words": 6,
+  "starts": "diademate quo coronavit illum mater sua",
+  "sha1": "bcb1d660f1af7fcfc33f7f3f4bcfb0af9f528a32"
+ },
+ {
+  "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+  "anchor": "golden-treatise-of-mental-prayer/1-4-tuesday",
+  "collection": "medieval",
+  "title": "A Golden Treatise of Mental Prayer",
+  "language": "la",
+  "words": 7,
+  "starts": "father pater mi si possible est",
+  "sha1": "02e950e9e08a9c72ec9ed36add99239b9ac42348"
+ },
+ {
+  "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+  "anchor": "golden-treatise-of-mental-prayer/1-4-tuesday",
+  "collection": "medieval",
+  "title": "A Golden Treatise of Mental Prayer",
+  "language": "la",
+  "words": 10,
+  "starts": "calix iste verumtamen non sicut ego",
+  "sha1": "8f1947f84cab04edde17e1c3ae0df292658c7010"
+ },
+ {
+  "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+  "anchor": "golden-treatise-of-mental-prayer/1-4-tuesday",
+  "collection": "medieval",
+  "title": "A Golden Treatise of Mental Prayer",
+  "language": "la",
+  "words": 12,
+  "starts": "tristis est anima mea usque ad",
+  "sha1": "cd201383dfa737c5c1273c4beaa5926d2db9ce7b"
+ },
+ {
+  "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+  "anchor": "golden-treatise-of-mental-prayer/1-4-tuesday/from-p9",
+  "collection": "medieval",
+  "title": "A Golden Treatise of Mental Prayer",
+  "language": "la",
+  "words": 14,
+  "starts": "christ replied si male locutus sum",
+  "sha1": "90fe700222729c593f0b6d14086359b65bf637b1"
+ },
+ {
+  "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+  "anchor": "golden-treatise-of-mental-prayer/1-4-tuesday/from-p9",
+  "collection": "medieval",
+  "title": "A Golden Treatise of Mental Prayer",
+  "language": "la",
+  "words": 9,
+  "starts": "condemned man haec est hora vestra",
+  "sha1": "cfecbe1bbde82317a4119784bf5faf581ca64368"
+ },
+ {
+  "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+  "anchor": "golden-treatise-of-mental-prayer/1-4/from-p7-2",
+  "collection": "medieval",
+  "title": "A Golden Treatise of Mental Prayer",
+  "language": "la",
+  "words": 8,
+  "starts": "apostle vivo autem jam non ego",
+  "sha1": "b5d0a15992c186809538d27d6f0ae0494d7d4ddf"
+ },
+ {
+  "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+  "anchor": "golden-treatise-of-mental-prayer/1-9",
+  "collection": "medieval",
+  "title": "A Golden Treatise of Mental Prayer",
+  "language": "la",
+  "words": 33,
+  "starts": "sunt nomini sancto ejus benedic anima",
+  "sha1": "c5781d9d38a2aa18f7edc77dcaf42e98b1ea0494"
  },
  {
   "document_id": "f6de8a59-c641-53fa-9eb9-c8c151619125",

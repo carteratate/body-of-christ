@@ -690,12 +690,13 @@ def test_teresa_minor_works():
     texts = {}
     for book, keys in ((M.TERESA_EXCLAMATIONS, [str(n) for n in range(1, 17)]),
                        (M.TERESA_CONCEPTIONS, ["introduction", *(str(n) for n in range(1, 8))]),
-                       (M.TERESA_MAXIMS, ["maxims"])):
+                       (M.TERESA_MAXIMS, ["maxims"]),
+                       (M.TERESA_POEMS, [*(str(n) for n in range(1, 35)), "prayer"])):
         doc = M.build_document(book)
         assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == keys
         texts[book.slug] = text = "\n\n".join(p.content for p in doc.passages)
         assert not re.search(r"[*†‡|^§¶\"]|“ | ”", text)
-        assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
+        assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]|[a-z”.,] \d+ [A-Za-z]", text)
     # Lines the scan left out at the foot of a page.
     assert "love alone gives value to our actions" in texts["exclamations"]
     conceptions = texts["conceptions-of-the-love-of-god"]
@@ -704,6 +705,62 @@ def test_teresa_minor_works():
     assert "Peace proceeding from laxity" not in conceptions and "Migne" not in conceptions
     numbers = [int(n) for n in re.findall(r"(?m)^(\d+)\. ", texts["maxims"])]
     assert numbers == list(range(1, 70))
+    # Verse keeps its lines and stanzas; a speaker's dash opens its line.
+    poems = texts["poems"]
+    assert "Draws near" not in poems and "so clear!\n—Angels, for the Dawn draws near.\n\nHark!" in poems
+    assert "—God and my happy destiny!" in poems           # lost at the foot of p. 27
+    # A caution stands on the 19 poems the editor does not vouch for.
+    doubted = {p.chapter_key.split("/")[1] for p in M.build_document(M.TERESA_POEMS).passages
+               if p.note in (M.TERESA_POEM_DOUBT, M.TERESA_POEM_UNLIKELY)}
+    assert len(doubted) == 19 and not doubted & {"1", "2", "3", "4", "12", "21", "25", "33", "prayer"}
+    assert "Let us both die!\n\nWhat will men" in poems and "eh?\n\nShepherd, I know" in poems
+    # Poems 35 and 36 are not hers.
+    assert "I am not moved, my God" not in poems and "Jesus of Nazareth" not in poems
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.BONAVENTURE_HOLINESS.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_bonaventure_holiness_of_life():
+    doc = M.build_document(M.BONAVENTURE_HOLINESS)
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == [
+        "preface", *(str(n) for n in range(1, 9))]
+    # The archbishop's foreword and the editor's introduction, between the Preface and Chapter I.
+    assert "MCINTYRE" not in text.upper() and "Breviloquium" not in text
+    assert "succumbs frequently to temptation.\n\nSt. Isidore realised" in text   # a lost line
+    assert "fulfilment of duty" in text and "inmost recesses" in text   # words broken over a page
+    # No note call, page-foot note or stray mark; the one figure is the 118th Psalm's.
+    assert re.findall(r"\d+\w*", text) == ["118th"]
+    assert not re.search(r"[*†‡|^§¶\"]|“ | ”|\s—|nesss", text)
+
+
+def test_montfort_secret_of_mary():
+    doc = M.build_document(M.MONTFORT_SECRET)
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == [
+        "secret", "tree-of-life", "prayer-to-jesus", "prayer-to-mary"]
+    # The devotions added in the Poitiers edition are no part of the Secret.
+    assert "Which it is well to make every morning" not in text
+    assert text.endswith("through time, and through eternity. Amen. So be it.")
+    # Paragraphs that open at the top of a page; the print's guillemets set as quotation marks.
+    assert "deserve to know.\n\nAccording to the measure" in text
+    assert "“Make thyself,” He said, “my mother’s slave:” she did so" in text
+    assert text.count("“") == text.count("”") == 24
+    assert not re.search(r"[*†‡|^§¶\"«»]|“ | ”|\s—", text)
+
+
+def test_alcantara_golden_treatise():
+    doc = M.build_document(M.ALCANTARA_TREATISE)
+    text = "\n\n".join(p.content for p in doc.passages)
+    days = "monday tuesday wednesday thursday friday saturday sunday".split()
+    assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == [
+        "1-1", "1-2", *(f"1-2-{d}" for d in days), "1-3", "1-4", *(f"1-4-{d}" for d in days),
+        *(f"1-{n}" for n in range(5, 13)), *(f"2-{n}" for n in range(1, 6))]
+    # The side notes leave the text, and the words broken beside them are whole.
+    assert "What to do" not in text and "BLESSED ALCANTARA" not in text
+    assert "Secondly, a diligent custody of the heart from every vain" in text
+    assert "overcome with fighting, not with flying" in text
+    assert not re.search(r"[*†‡|^§¶\"«»\d]|“ | ”|\s—|—\s", text)
 
 
 def test_no_card_credits_an_anonymous_translation_to_a_translator():
