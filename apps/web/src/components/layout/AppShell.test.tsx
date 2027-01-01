@@ -200,15 +200,10 @@ describe("what a page waits for", () => {
     expect(state.getPreferences).not.toHaveBeenCalled();
   });
 
-  it("loads the Library's list only for the Library, once", async () => {
+  it("loads the Library's list once: ahead, when the browser is idle, or for the Library itself", async () => {
     const view = pages("/settings");
     await vi.waitFor(() => expect(state.getBookmarkIds).toHaveBeenCalled());
-    expect(state.getSources).not.toHaveBeenCalled();
-    state.pathname = "/sources";
-    view.rerender(<AppShell><Probe /></AppShell>);
     await vi.waitFor(() => expect(state.getSources).toHaveBeenCalledTimes(1));
-    state.pathname = "/settings";
-    view.rerender(<AppShell><Probe /></AppShell>);
     state.pathname = "/sources";
     view.rerender(<AppShell><Probe /></AppShell>);
     await act(async () => {});

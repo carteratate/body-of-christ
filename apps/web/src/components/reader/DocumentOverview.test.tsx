@@ -195,9 +195,11 @@ describe("DocumentOverview chapter batches", () => {
     expect(screen.getByText("Loading…")).toBeTruthy();
     expect(screen.queryByText(/Nothing in the contents/)).toBeNull();
     answers[0].reject(new Error("offline"));
+    await vi.waitFor(() => expect(answers).toHaveLength(2)); // it tries once more by itself
+    answers[1].reject(new Error("offline"));
     fireEvent.click(await screen.findByRole("button", { name: "Couldn't load. Try again" }));
     await screen.findByText("Loading…");
-    answers[1].resolve({ ...toc, contents: [node("Part One", [node("Treatise", [node("Morning")])])] });
+    answers[2].resolve({ ...toc, contents: [node("Part One", [node("Treatise", [node("Morning")])])] });
     expect(await screen.findByText("Morning")).toBeTruthy();
   });
 

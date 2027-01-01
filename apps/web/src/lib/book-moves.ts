@@ -6,7 +6,7 @@ import { bookMoves } from "./pending-page";
 export function announceBookMoves(): void {
   const router = Router.router;
   if (!router) return;
-  const start = (href: string) => bookMoves.tell({ href });
+  const start = (href: string) => bookMoves.tell({ href, from: window.location.href });
   const end = () => bookMoves.tell(null);
   for (const method of ["push", "replace"] as const) {
     const go = router[method].bind(router);

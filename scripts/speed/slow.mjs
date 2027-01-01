@@ -41,7 +41,7 @@ function watcher() {
   const seen = (e) => { const r = e.getBoundingClientRect(); return r.width > 20 && r.height > 8 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== "hidden"; };
   const look = () => {
     if (!document.body) return;
-    const main = [...document.querySelectorAll("[data-pending-page]")].find(seen) ?? document.querySelector("main") ?? document.body, cards = [...document.querySelectorAll(".animate-pulse")].filter(seen).length > 0;
+    const main = [...document.querySelectorAll("[data-page-cover]")].find(seen) ?? document.querySelector("main") ?? document.body, cards = [...document.querySelectorAll(".animate-pulse")].filter(seen).length > 0;
     const frame = [...document.querySelectorAll("aside,header")].some(seen), text = main.innerText.replace(/\s+/g, " ").trim();
     const head = ([...main.querySelectorAll("h1,h2")].find(seen)?.innerText ?? "").slice(0, 24);
     const state = [location.pathname + location.search.slice(0, 30), cards ? "CARDS" : text.length < 25 ? "blank" : "page", frame ? "frame" : "-", head, cards ? 0 : Math.round(text.length / 400)];

@@ -1,5 +1,9 @@
 /** A page that has been asked for and is not here yet. A new object for each ask. */
-export interface PendingPage { href: string }
+export interface PendingPage {
+  href: string;
+  /** The address it was asked for from. */
+  from: string;
+}
 
 type Listener = (page: PendingPage | null) => void;
 

@@ -14,7 +14,7 @@ describe("how long a question page is waited for", () => {
     expect(await answer).toBeUndefined();
   });
 
-  it.each(["Mozilla/5.0 (compatible; Googlebot/2.1)", "facebookexternalhit/1.1", "WhatsApp/2.2", "Slackbot-LinkExpanding 1.0"])("gives %s the whole page", async (agent) => {
+  it.each(["Mozilla/5.0 (compatible; Googlebot/2.1)", "facebookexternalhit/1.1", "WhatsApp/2.2", "Slackbot-LinkExpanding 1.0", "Mozilla/5.0 (compatible; Google-InspectionTool/1.0;)", "Mozilla/5.0 (compatible; Bluesky Cardyb/1.1)", "Perplexity-User/1.0", null])("gives %s the whole page", async (agent) => {
     vi.useFakeTimers();
     const answer = soon(slow(), agent);
     await vi.advanceTimersByTimeAsync(3100);

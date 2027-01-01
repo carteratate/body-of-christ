@@ -35,7 +35,7 @@ export function LoginForm({ initialMode = "sign-in" }: { initialMode?: "sign-in"
   const [loading, setLoading] = useState(false);
 
   // The signed-in frame, so that it is here when signing in opens it.
-  useEffect(() => whenIdle(warmAppShell, 3000, 1000), []);
+  useEffect(() => whenIdle(warmAppShell, 1000, 300), []);
 
   useEffect(() => {
     const url = new URL(window.location.href);
@@ -177,7 +177,7 @@ export function LoginForm({ initialMode = "sign-in" }: { initialMode?: "sign-in"
     isSignUp && confirmPassword.length > 0 && password !== confirmPassword;
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} onFocus={warmAppShell} className="space-y-4">
       <h2 className="text-center text-lg font-semibold text-brand-primary">
         {mode === "sign-in"
           ? "Sign in"

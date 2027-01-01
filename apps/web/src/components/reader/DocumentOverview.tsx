@@ -153,7 +153,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
   const [removed, setRemoved] = useState<{ request: string; tombstone: Tombstone } | null>(null);
   const [retryKey, setRetryKey] = useState(0);
   // A very long tree, while its lower levels are still to come.
-  const [treeState, setTreeState] = useState<"whole" | "loading" | "failed">(initial?.treeSummary ? "loading" : "whole");
+  const [treeState, setTreeState] = useState<"whole" | "loading" | "again" | "failed">(initial?.treeSummary ? "loading" : "whole");
   const [cutSummary, setCutSummary] = useState(initial?.treeSummary);
   const [guestToken, setGuestToken] = useState("");
   const requestRef = useRef(0);
@@ -226,7 +226,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
 
   // The rest of a very long tree.
   useEffect(() => {
-    if (treeState !== "loading" || (!signedIn && !guestToken)) return;
+    if ((treeState !== "loading" && treeState !== "again") || (!signedIn && !guestToken)) return;
     const controller = new AbortController();
     const timeout = setTimeout(() => { controller.abort(); setTreeState("failed"); }, 30_000);
     loadWholeToc({ token: tokenRef.current, guestToken: guestToken || undefined }, docId, controller.signal).then((toc) => {
@@ -241,7 +241,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
       setContents(toc.contents?.length ? toc.contents : null);
       setCutSummary(undefined);
       setTreeState("whole");
-    }, () => { if (!controller.signal.aborted) setTreeState("failed"); }).finally(() => clearTimeout(timeout));
+    }, () => { if (!controller.signal.aborted) setTreeState(treeState === "loading" ? "again" : "failed"); }).finally(() => clearTimeout(timeout));
     return () => { clearTimeout(timeout); controller.abort(); };
   }, [docId, guestToken, initial, signedIn, treeState]);
   const shownContents = useMemo(() => (contents && treeState === "failed" ? relabel(contents) : contents), [contents, treeState]);
@@ -423,7 +423,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
               key={documentInfo.id}
               nodes={shownContents ?? contents}
               filter={query}
-              rest={treeState === "whole" ? undefined : treeState}
+              rest={treeState === "whole" ? undefined : treeState === "failed" ? "failed" : "loading"}
               onRetry={() => setTreeState("loading")}
               onOpen={(node) => {
                 if (!node.key.startsWith(UNLOADED)) openChapter(node.chapter_key, node.anchor);

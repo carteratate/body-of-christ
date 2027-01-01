@@ -508,6 +508,13 @@ function Inner({ docId, isGuest = false, initial, onPublicChapter }: { docId: st
   const fontPixels = fontSize === "small" ? "14px" : fontSize === "large" ? "18px" : "16px";
   const lineHeight = spacing === "compact" ? "1.55" : spacing === "relaxed" ? "2.1" : "1.8";
 
+  const failedChapter = chapterError && (
+    <div className="px-6 py-6 text-center">
+      <p className="mb-2 text-sm text-brand-muted">Chapter couldn&apos;t be loaded.</p>
+      <button className="text-sm text-brand-accent hover:underline" onClick={() => void loadChapter(chapterError.key, chapterError.mode)}>Retry</button>
+    </div>
+  );
+
   return (
     <div className="flex h-full flex-col bg-brand-bg">
       <ReaderChrome
@@ -543,10 +550,11 @@ function Inner({ docId, isGuest = false, initial, onPublicChapter }: { docId: st
       <div className="relative flex min-h-0 flex-1 flex-col">
       {/* Over the chapter being left, which keeps its place should the next one not come. */}
       {chapterLoading === "replace" && (
-        <div className="shown-late absolute inset-0 z-10 flex flex-col bg-brand-bg" role="status" aria-label="Loading chapter"><ChapterTextSkeleton /></div>
+        <div className="shown-late absolute inset-0 z-[5] flex flex-col bg-brand-bg" role="status" aria-label="Loading chapter"><ChapterTextSkeleton /></div>
       )}
       <div
         ref={scrollRef}
+        inert={chapterLoading === "replace" || undefined}
         onScroll={onScroll}
         className="reader-content flex-1 overflow-y-auto"
         style={{ "--reader-font-size": fontPixels, "--reader-line-height": lineHeight } as React.CSSProperties}
@@ -567,16 +575,17 @@ function Inner({ docId, isGuest = false, initial, onPublicChapter }: { docId: st
             <div className="h-4 w-5/6 rounded bg-brand-surface" />
           </div>
         )}
-        {chapterError && (
-          <div className={`px-6 py-6 text-center ${chapterError.mode === "replace" ? "sticky bottom-0 border-t border-brand-surface bg-brand-bg" : ""}`}>
-            <p className="mb-2 text-sm text-brand-muted">Chapter couldn&apos;t be loaded.</p>
-            <button className="text-sm text-brand-accent hover:underline" onClick={() => void loadChapter(chapterError.key, chapterError.mode)}>Retry</button>
-          </div>
-        )}
-        {progressError && (
-          <div role="status" className="sticky bottom-3 mx-auto mb-3 flex w-fit items-center gap-3 rounded-md border border-brand-muted/30 bg-brand-surface px-3 py-2 text-xs text-brand-muted shadow-lg">
-            <span>We couldn&apos;t save your reading place yet.</span>
-            <button type="button" onClick={retryProgress} className="font-medium text-brand-accent hover:underline">Retry</button>
+        {chapterError?.mode === "append" && failedChapter}
+        {/* One above the other, so that neither covers the other's button. */}
+        {(progressError || chapterError?.mode === "replace") && (
+          <div className="sticky bottom-0">
+            {progressError && (
+              <div role="status" className="mx-auto mb-3 flex w-fit items-center gap-3 rounded-md border border-brand-muted/30 bg-brand-surface px-3 py-2 text-xs text-brand-muted shadow-lg">
+                <span>We couldn&apos;t save your reading place yet.</span>
+                <button type="button" onClick={retryProgress} className="font-medium text-brand-accent hover:underline">Retry</button>
+              </div>
+            )}
+            {chapterError?.mode === "replace" && <div className="border-t border-brand-surface bg-brand-bg">{failedChapter}</div>}
           </div>
         )}
       </div>
