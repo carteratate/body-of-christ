@@ -4840,5 +4840,11 @@
   "find": "sufficiently orders ciently",
   "replace": "sufficiently",
   "why": "p. 97: read on the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "surprised, —for",
+  "replace": "surprised,—for",
+  "why": "p. 118: no space stands before the dash."
  }
 ]
