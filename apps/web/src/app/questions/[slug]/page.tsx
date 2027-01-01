@@ -4,8 +4,9 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { ErrorBoundary } from "@/components/common";
 import { QuestionPage } from "@/components/search/QuestionPage";
+import type { QuestionContent } from "@/lib/api";
 import { SITE_URL } from "@/lib/public-library/address";
-import { fetchQuestion, questionSlugs, soon } from "@/lib/question-server";
+import { API_IS_SLOW, fetchQuestion, questionSlugs, soon } from "@/lib/question-server";
 import { questionPath } from "@/lib/questions";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -13,24 +14,45 @@ type Props = { params: Promise<{ slug: string }> };
 // Once per request, for the page and its metadata.
 const load = cache(fetchQuestion);
 
+// Its question, if that comes in time for the page's first bytes: they are held back for it
+// (`htmlLimitedBots`).
+const inTime = cache(async (slug: string) => {
+  const sent = await headers();
+  return soon(load(slug), sent.get("user-agent"), sent.has(API_IS_SLOW) ? 0 : undefined);
+});
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  // This holds the page's first bytes back (`htmlLimitedBots`), so it waits only so long. A page
-  // that comes later names itself (`QuestionPage`).
-  const question = await soon(load(slug), (await headers()).get("user-agent"));
-  if (!question) return { title: "TheoCorpus" };
-  const url = SITE_URL + questionPath(question.slug);
-  const { question: title, description } = question;
+  const question = await inTime(slug);
+  // One that comes later names itself (`LateMetadata`, and the title in `QuestionPage`).
+  if (!question) return { title: "TheoCorpus", description: question === undefined ? null : undefined };
+  const { url, title, description, image } = facts(question);
   return {
     title: `${title} | TheoCorpus`,
     description,
     alternates: { canonical: url },
-    openGraph: {
-      siteName: "TheoCorpus", type: "article", title, description, url,
-      images: [`${SITE_URL}/icons/theocorpus-512.png`],
-    },
+    openGraph: { siteName: "TheoCorpus", type: "article", title, description, url, images: [image] },
     twitter: { card: "summary", title, description },
   };
+}
+
+function facts({ slug, question, description }: QuestionContent) {
+  return { url: SITE_URL + questionPath(slug), title: question, description, image: `${SITE_URL}/icons/theocorpus-512.png` };
+}
+
+/** The same, which React moves into the head when the page is already on its way. */
+function LateMetadata({ question }: { question: QuestionContent }) {
+  const { url, title, description, image } = facts(question);
+  return (
+    <>
+      <meta name="description" content={description} />
+      <link rel="canonical" href={url} />
+      {Object.entries({ "og:title": title, "og:description": description, "og:url": url, "og:site_name": "TheoCorpus", "og:image": image, "og:type": "article" })
+        .map(([property, content]) => <meta key={property} property={property} content={content} />)}
+      {Object.entries({ "twitter:card": "summary", "twitter:title": title, "twitter:description": description, "twitter:image": image })
+        .map(([name, content]) => <meta key={name} name={name} content={content} />)}
+    </>
+  );
 }
 
 // A public page of chosen passages for one question, inside the guest frame or, for a
@@ -46,6 +68,7 @@ export default async function QuestionRoute({ params }: Props) {
   }
   return (
     <ErrorBoundary>
+      {question && (await inTime(slug)) === undefined && <LateMetadata question={question} />}
       <QuestionPage slug={slug} initialQuestion={question} />
     </ErrorBoundary>
   );

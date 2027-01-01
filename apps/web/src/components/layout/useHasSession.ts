@@ -23,7 +23,8 @@ function subscribe(listener: () => void): () => void {
   return () => { listeners.delete(listener); };
 }
 
-function read(): boolean {
+/** Whether this browser holds a session that has not turned out to be dead. */
+export function hasSession(): boolean {
   const cookies = sessionCookies();
   return cookies !== "" && cookies !== refused;
 }
@@ -32,5 +33,5 @@ function read(): boolean {
  *  the right frame is there from the first render, on the server too (`onServer`); AppShell
  *  corrects it if the session does not work. */
 export function useHasSession(onServer: boolean): boolean {
-  return useSyncExternalStore(subscribe, read, () => onServer);
+  return useSyncExternalStore(subscribe, hasSession, () => onServer);
 }

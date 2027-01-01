@@ -145,8 +145,8 @@ html[data-theme="light"] .brand-logo-light {
    browser's work, which makes opening the menu and leaving the page quick. Each keeps the
    height it was last drawn at, so nothing moves. Not where a pointer hovers, and not on a
    focused row: skipping also cuts off the raised row's shadow. Not in Safari (the only one
-   with that font): its Find on Page misses skipped rows (WebKit bug 283846). */
-@supports not (font: -apple-system-body) {
+   with that font, or that property on a phone): its Find on Page misses skipped rows (WebKit bug 283846). */
+@supports not ((font: -apple-system-body) or (-webkit-touch-callout: none)) {
   @media (hover: none) {
     [data-rows] li {
       contain-intrinsic-size: auto 4rem;

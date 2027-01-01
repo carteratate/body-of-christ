@@ -15,7 +15,7 @@ import { trackPassageUnsaved } from "@/lib/analytics";
 import { useGrowingCount } from "@/lib/useGrowingCount";
 
 // Cards drawn with the page, enough for a tall screen, and then at a time.
-const CARDS = { first: 6, step: 6 };
+const FIRST_CARDS = 6;
 
 function compareBookmarksNewest(first: Bookmark, second: Bookmark): number {
   const timestampDifference = Date.parse(second.created_at) - Date.parse(first.created_at);
@@ -85,7 +85,7 @@ export function BookmarksPage() {
       ].some((value) => normalizeForSearch(value ?? "").includes(term));
     });
   }, [bookmarks, shownQuery]);
-  const cardCount = useGrowingCount(bookmarks.length, CARDS);
+  const cardCount = useGrowingCount(bookmarks.length, FIRST_CARDS);
 
   // Both stay the same between renders, so a card is drawn again only when it changes.
   const handleNoteUpdated = useCallback((bookmarkId: string, note: string | null) => {

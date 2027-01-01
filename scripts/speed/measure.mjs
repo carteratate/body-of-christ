@@ -53,7 +53,7 @@ function init() {
   po("longtask", (e) => m.tasks.push([e.startTime, e.duration])); po("largest-contentful-paint", (e) => { m.lcp = e.startTime; });
   po("layout-shift", (e) => { if (!e.hadRecentInput) m.cls += e.value; }); po("event", (e) => { if (e.interactionId) m.inp = Math.max(m.inp, e.duration); }, { durationThreshold: 16 });
   window.__find = (sel) => {
-    const ok = (e) => { if (e.closest("[aria-busy=true]:not(button)")) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+    const ok = (e) => { const over = document.querySelector("[data-page-cover]"); if ((over && !over.contains(e)) || e.closest("[aria-busy=true]:not(button)")) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
     if (sel.startsWith("text:")) { const [, tag, ...re] = sel.split(":"); const rx = new RegExp(re.join(":")); return [...document.querySelectorAll(tag)].find((e) => rx.test(e.textContent) && ok(e)); }
     return [...document.querySelectorAll(sel)].find(ok);
   };

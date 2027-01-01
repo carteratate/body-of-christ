@@ -194,11 +194,15 @@ export function ContentsTree({
           );
         })}
       </div>
-      {matches && rest && (
+      {matches && rest === "loading" && (
+        <div role="status" className="mt-1 animate-pulse space-y-1">
+          <span className="sr-only">Loading…</span>
+          {[0, 1, 2].map((row) => <div key={row} className="h-11 rounded-md bg-brand-surface" />)}
+        </div>
+      )}
+      {matches && rest === "failed" && (
         <p role="status" className="px-2 py-6 text-center text-sm text-brand-muted">
-          {rest === "loading" ? "Loading…" : (
-            <button type="button" onClick={onRetry} className="text-brand-accent hover:underline">Couldn&apos;t load. Try again</button>
-          )}
+          <button type="button" onClick={onRetry} className="text-brand-accent hover:underline">Couldn&apos;t load. Try again</button>
         </p>
       )}
       {matches && !rest && rows.length === 0 && (

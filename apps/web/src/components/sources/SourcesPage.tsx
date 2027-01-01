@@ -31,8 +31,8 @@ import { useLibrarySearchAnalytics } from "@/lib/useLibrarySearchAnalytics";
 // Continue Reading lists the most recent reading places the API returns, the first
 // two until the person asks for the rest.
 const PROGRESS_LIMIT = 6;
-// Rows drawn with the page, enough for a tall screen, and then at a time (useGrowingCount).
-const ROWS = { first: 30, step: 40 };
+// Rows drawn with the page, enough for a tall screen; the rest follow (useGrowingCount).
+const FIRST_ROWS = 30;
 const PROGRESS_COLLAPSED = 2;
 
 // The Library's search and collection, kept for the tab so they are still there on
@@ -430,7 +430,7 @@ const LibraryList = memo(function LibraryList({ docs, total, flat, collections, 
   opener: DocOpener;
   nameBible: boolean;
 }) {
-  const count = useGrowingCount(total, ROWS);
+  const count = useGrowingCount(total, FIRST_ROWS);
   // Once every row has been drawn, and so measured, a phone may skip those off the screen
   // (`data-rows` in globals.css). Other rows, or another width, start over: a row skipped
   // before it was drawn has a guessed height, and the list would jump as it is scrolled.

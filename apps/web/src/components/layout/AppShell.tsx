@@ -16,6 +16,7 @@ import { questionSlugOf } from "@/lib/questions";
 import { prefetchSavedSearchResults } from "@/lib/saved-search-cache";
 import { isUuid } from "@/lib/uuid";
 import { AppContext } from "./AppContext";
+import { PageCover } from "./PendingPage";
 import { ShellFrame } from "./ShellFrame";
 import { Sidebar } from "./Sidebar";
 import { refuseSession } from "./useHasSession";
@@ -371,6 +372,10 @@ export function AppShell({ missing = false, children }: {
           setToken(currentToken);
           // The account is settled: a page that needs nothing more shows now, beside these.
           setReady(true);
+          // The passages already saved, so that a page does not offer to save them again.
+          getBookmarkIds(currentToken)
+            .then((ids) => { if (generation === userResourceGeneration.current) setBookmarkIds(ids); })
+            .catch(() => {});
           // A saved search opened by its address: its results load beside the account too,
           // and the search page's own restore picks them up.
           const { pathname: path, search } = window.location;
@@ -394,9 +399,7 @@ export function AppShell({ missing = false, children }: {
           if (generation !== userResourceGeneration.current) return;
           const warmCaches = () => {
             if (generation !== userResourceGeneration.current) return;
-            getBookmarkIds(effectiveToken)
-              .then((ids) => { if (generation === userResourceGeneration.current) setBookmarkIds(ids); })
-              .catch(() => {});
+            askForSourcesRef.current(effectiveToken);
           };
           whenIdle(warmCaches, 1500, 0);
           // Also after a failure, which shows in place of the page.
@@ -475,6 +478,9 @@ export function AppShell({ missing = false, children }: {
   // History starts from the first page loaded here. Every other page asks for its own.
   const needsAccount = pathname === "/search" || pathname === "/history";
   const showPage = missing || (ready && (accountLoaded || !needsAccount));
+  // The page loads meanwhile, under its loading screen: shown first, it would change theme or card
+  // style before the reader's eyes in a browser that does not know the account's yet.
+  const settling = showPage && !missing && !accountLoaded && !preferences && !preferencesError;
 
   // The account's theme, whichever device chose it, and the cookie copy the page's
   // first script reads (lib/theme-cookie.ts), so this browser's next page load starts in it.
@@ -562,6 +568,7 @@ export function AppShell({ missing = false, children }: {
         ) : (
           children
         )}
+        {settling && <PageCover><DestinationPageSkeleton /></PageCover>}
       </ShellFrame>
     </AppContext.Provider>
   );
