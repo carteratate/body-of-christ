@@ -6559,5 +6559,41 @@
   "find": "because (he) forgot",
   "replace": "“because (he) forgot",
   "why": "pp. 377–378: the print leaves out the opening mark of the second quotation."
+ },
+ {
+  "passage": "0019",
+  "find": "‘“‘Cause",
+  "replace": "“Cause",
+  "why": "stray marks beside the quotation mark"
+ },
+ {
+  "passage": "0020",
+  "find": "‘ that",
+  "replace": "‘that",
+  "why": "the space after the opening quotation mark"
+ },
+ {
+  "passage": "0089",
+  "find": "‘ Mercy",
+  "replace": "‘Mercy",
+  "why": "the space after the opening quotation mark"
+ },
+ {
+  "passage": "0096",
+  "find": "conscious —I",
+  "replace": "conscious—I",
+  "why": "the spacing of the dash"
+ },
+ {
+  "passage": "0104",
+  "find": "name— Jesus",
+  "replace": "name—Jesus",
+  "why": "the spacing of the dash"
+ },
+ {
+  "passage": "0113",
+  "find": "things —so",
+  "replace": "things—so",
+  "why": "the spacing of the dash"
  }
 ]

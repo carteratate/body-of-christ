@@ -5617,5 +5617,77 @@
   "find": "venemous",
   "replace": "venomous",
   "why": "p. 72: a printer’s slip, printed \"venemous\"."
+ },
+ {
+  "passage": "0069",
+  "find": "It is written, however. “",
+  "replace": "It is written, however, “",
+  "why": "read on the page image: a worn comma"
+ },
+ {
+  "passage": "0097",
+  "find": "with the Word. “And behold",
+  "replace": "with the Word.\n\n“And behold",
+  "why": "the print opens a paragraph here"
+ },
+ {
+  "passage": "0005",
+  "find": "‘ Take",
+  "replace": "‘Take",
+  "why": "the space after the opening quotation mark"
+ },
+ {
+  "passage": "0005",
+  "find": "‘ and",
+  "replace": "‘and",
+  "why": "the space after the opening quotation mark"
+ },
+ {
+  "passage": "0005",
+  "find": "‘ behold",
+  "replace": "‘behold",
+  "why": "the space after the opening quotation mark"
+ },
+ {
+  "passage": "0005",
+  "find": "‘ malice",
+  "replace": "‘malice",
+  "why": "the space after the opening quotation mark"
+ },
+ {
+  "passage": "0021",
+  "find": "‘ insatiable",
+  "replace": "‘insatiable",
+  "why": "the space after the opening quotation mark"
+ },
+ {
+  "passage": "0021",
+  "find": "‘ But",
+  "replace": "‘But",
+  "why": "the space after the opening quotation mark"
+ },
+ {
+  "passage": "0081",
+  "find": "‘ But",
+  "replace": "‘But",
+  "why": "the space after the opening quotation mark"
+ },
+ {
+  "passage": "0085",
+  "find": "‘ behold",
+  "replace": "‘behold",
+  "why": "the space after the opening quotation mark"
+ },
+ {
+  "passage": "0094",
+  "find": "accomplish— then",
+  "replace": "accomplish—then",
+  "why": "the spacing of the dash"
+ },
+ {
+  "passage": "0101",
+  "find": "see— and",
+  "replace": "see—and",
+  "why": "the spacing of the dash"
  }
 ]
