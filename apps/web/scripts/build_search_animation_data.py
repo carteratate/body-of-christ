@@ -23,10 +23,10 @@ ROOT = Path.home() / ".local/share/theoeval/experiments"
 JOURNEY = Path(__file__).resolve().parents[1] / "src/components/search/journey"
 OUT = Path(__file__).resolve().parents[1] / "src/components/search/journey/preview/searches.json"
 
-# Thousands of words, estimated from character counts on 28 Dec 2026.
+# Thousands of words that search reads, counted in the live library on 31 Dec 2026.
 WORDS = {
-    "church-fathers": 12981, "theologians": 9705, "papal": 2979, "summa": 2422, "bible": 845,
-    "roman-curia": 456, "catechism": 444, "councils": 414, "church-law": 353,
+    "church-fathers": 15686, "theologians": 11920, "papal": 2916, "summa": 2465, "bible": 892,
+    "catechism": 446, "roman-curia": 432, "councils": 404, "church-law": 258,
 }
 KEEP = 0.30  # Luna's floor, and Cohere's (which still sends a collection's best one)
 
@@ -69,6 +69,16 @@ def typical_steps(size):
                     if step in run["steps"] or step == "named_passages_wait":
                         steps[step].append(run["steps"].get(step, 0.0))
     return {step: statistics.median(values) for step, values in steps.items()}
+
+
+def final_pick(size):
+    """Terra's usual time, and how many passages it shows, with the instructions live since
+    31 Dec 2026 (Experiments 022 and 023). Nothing before the final pick changed."""
+    runs = [run for folder in ("exp022", "exp023")
+            for run in map(load, sorted((ROOT / folder / "lists").rglob("*.json")))
+            if len(run["collections"]) == size]
+    return (statistics.median(run["timings"]["arrange"] for run in runs),
+            statistics.mean(len(run["shown"]) for run in runs))
 
 
 def count(ids, owner):
@@ -199,13 +209,15 @@ def estimates():
                               "most": [max(c) for c in zip(*rows)]}
     for size, events in sorted(sizes.items()):
         typical = clock("none", size, mean([0.7, 0.9]))[0]
+        picking, shown = final_pick(size)
+        typical["results"] += picking - typical_steps(size)["arrange"]
         out["sizes"][size] = {
             "at": {k: round(typical[v], 1) for k, v in {
                 "written": "imagined", "found": "found", "named": "named", "rated": "rated", "results": "results"}.items()},
             "sent": round(mean(sum(e["scored"]["sent"].values()) for e in events) / size, 1),
             "joined": round(mean(e["pooled"]["joined"] for e in events), 1),
             "kept": round(mean(e["rated"]["kept"] for e in events), 1),
-            "shown": round(mean(e["results"]["count"] for e in events), 1),
+            "shown": round(shown, 1),
         }
     (JOURNEY / "estimates.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out))
