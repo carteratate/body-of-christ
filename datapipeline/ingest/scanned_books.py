@@ -99,6 +99,18 @@ MARMION_MONK = Book(
     "Convent (8th ed., St. Louis: B. Herder, undated; imprimatur 1926), Internet Archive scan, "
     "OCR checked against the page images (1.2f)")
 
+# The Extracts of his chapter on Quietism set out the Quietists' own words, some with no refutation
+# beside them on the page; only the chapter says they are quoted as errors.
+POULAIN_QUIETISTS_NOTE = ("Poulain gathers Quietist texts in this section to refute them. The Church "
+                          "condemned Quietism in 1687.")
+POULAIN_GRACES = Book(
+    "kegan-poulain-graces-interior-prayer", "bwb_S0-BQL-691", "graces-of-interior-prayer",
+    "The Graces of Interior Prayer", "Augustin Poulain", 1901, "treatise",
+    "The Graces of Interior Prayer: A Treatise on Mystical Theology, by A. Poulain, S.J., "
+    "translated from the sixth edition by Leonora L. Yorke Smith (London: Kegan Paul, Trench, "
+    "Trübner, 1910), Internet Archive scan, OCR checked against the page images (5.6c)",
+    section_notes=(("chapter-27-extracts", POULAIN_QUIETISTS_NOTE),))
+
 CONTRA_GENTILES_1 = Book(
     "dominican-aquinas-contra-gentiles-1", "summacontragenti01thomuoft", "contra-gentiles-1",
     "Summa Contra Gentiles, Book I", "Thomas Aquinas", 1259, "treatise",
@@ -509,7 +521,8 @@ BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, C
                            TERESA_EXCLAMATIONS, TERESA_CONCEPTIONS, TERESA_MAXIMS,
                            TERESA_POEMS, BONAVENTURE_HOLINESS, ALCANTARA_TREATISE,
                            MONTFORT_SECRET, ALACOQUE_LIFE, GROU_INTERIOR_SOULS,
-                           PAUL_CROSS_FLOWERS, ANGELA_CONSOLATION, MARMION_MONK)
+                           PAUL_CROSS_FLOWERS, ANGELA_CONSOLATION, MARMION_MONK,
+                           POULAIN_GRACES)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close

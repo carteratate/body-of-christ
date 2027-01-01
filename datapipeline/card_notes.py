@@ -104,6 +104,9 @@ def _fact_as_is(show: str, kind: str | None, *texts: str) -> dict[str, tuple[Not
 # build carries must be here: the check refuses one
 # that is not, so a new note is given its kind before it ships.
 PASSAGE_NOTES: dict[str, Note | None] = {
+    # 5.6c: the Quietist texts Poulain quotes to refute (`scanned_books.POULAIN_GRACES`).
+    **_as_is("card", "authority", "Poulain gathers Quietist texts in this section to refute them. "
+             "The Church condemned Quietism in 1687."),
     # 5.6c: the prayers on the Passion in St. Bridget's Revelations.
     "The fifteen prayers of this chapter have long gone under the saint's name, but are "
     "probably not hers.": caution(

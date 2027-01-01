@@ -26,11 +26,6 @@
   ]
  },
  {
-  "kind": "cut",
-  "starts": "CONTENTS",
-  "ends": "QUESTIONS"
- },
- {
   "kind": "group",
   "level": 1,
   "paras": [

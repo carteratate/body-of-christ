@@ -195,6 +195,34 @@ def test_marmion_christ_in_his_mysteries():
     assert re.findall(r"\d+", text) == ["25", "1919", "1913", "91", "90", "90"]
 
 
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.POULAIN_GRACES.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_poulain_graces_of_interior_prayer():
+    doc = M.build_document(M.POULAIN_GRACES)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    # Two prefaces, 31 chapters, the Quietist extracts of chapter XXVII apart, and the canticle.
+    assert len(labels) == 35 and sum(x.startswith("Chapter ") for x in labels) == 32
+    assert labels[2] == "Chapter I. Principal Definitions" and labels[-1] == "The Mystic Union: Canticle"
+    extracts = "Chapter XXVII. On Quietism: Extracts"
+    # Every passage that quotes the condemned writers at length says so, and no other does.
+    assert {p.chapter_label for p in doc.passages if p.note} == {extracts}
+    assert all(p.note == M.POULAIN_QUIETISTS_NOTE for p in doc.passages if p.chapter_label == extracts)
+    text = "\n\n".join(p.content for p in doc.passages)
+    # Each chapter's sections are numbered in order; the print itself skips one number.
+    breaks, last = [], 0
+    for para in text.split("\n\n"):
+        if para.startswith("Chapter ") or para.startswith("Author’s Preface"):
+            last = 0
+        elif m := re.match(r"(\d+)( bis| ter| quater)?\.—", para):
+            number = int(m[1])
+            if not (number == last + 1 or (number == last and m[2])):
+                breaks.append((last, number))
+            last = number
+    assert breaks == [(41, 43)]
+    # The contents, page-foot notes, running heads and the page of music are left out.
+    assert "APPROBATION" not in text and "1st verse" not in text and "THE GRACES" not in text
+
+
 @pytest.mark.skipif(not (TEXTS_DIR / f"{M.MARMION_MONK.work}.json").exists(),
                     reason="frozen OCR text not present")
 def test_marmion_christ_the_ideal_of_the_monk():
