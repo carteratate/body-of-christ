@@ -17,11 +17,14 @@ function note(value: "1" | null): boolean {
   }
 }
 
+type GetFrame = () => Promise<typeof import("./AppShell")>;
+let getFrame: GetFrame;
+
 /** The signed-in frame's code. A download that fails is tried again, and then the page is loaded
  *  again, once: after a release the old files are gone and only a new page names the new ones. */
-async function load() {
+async function load(get: GetFrame) {
   try {
-    const shell = await import("./AppShell").catch(() => new Promise<void>((resolve) => { setTimeout(resolve, 400); }).then(() => import("./AppShell")));
+    const shell = await get().catch(() => new Promise<void>((resolve) => { setTimeout(resolve, 400); }).then(get));
     note(null);
     return shell.AppShell;
   } catch (error) {
@@ -33,11 +36,18 @@ async function load() {
   }
 }
 
-// AppShell as its own download: it holds the sign-in library, which a guest's pages never use.
-export const AppShell = dynamic(load);
+function loaderOf(get: GetFrame) {
+  getFrame = get;
+  return () => load(get);
+}
 
-/** Fetch it before it is drawn. Here, beside the other import: one written elsewhere compiles
- *  to different files, which the frame would then not use. */
+// AppShell as its own download: it holds the sign-in library, which a guest's pages never use.
+// The import is written inside dynamic() so that Next names its files in the HTML of each page
+// drawn in this frame, and they arrive beside the page's own code instead of after it has run.
+export const AppShell = dynamic(loaderOf(() => import("./AppShell")));
+
+/** Fetch it before it is drawn. By the same import: a second one compiles to different files,
+ *  which the frame would then not use. */
 export function warmAppShell(): void {
-  void import("./AppShell").catch(() => undefined);
+  void getFrame().catch(() => undefined);
 }
