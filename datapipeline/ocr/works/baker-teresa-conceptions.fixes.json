@@ -8873,5 +8873,47 @@
   "find": "love.”16 CHAPTER VII.",
   "replace": "love.”\n\nCHAPTER VII.",
   "why": "pp. 178–180: the heading stands on a line of its own."
+ },
+ {
+  "passage": "0014",
+  "find": "any peace. 12. Read",
+  "replace": "any peace.\n\n12. Read",
+  "why": "the numbered section opens a paragraph of its own"
+ },
+ {
+  "passage": "0021",
+  "find": "this is! 27. For",
+  "replace": "this is!\n\n27. For",
+  "why": "the numbered section opens a paragraph of its own"
+ },
+ {
+  "passage": "0029",
+  "find": "great misgivings. 5. I",
+  "replace": "great misgivings.\n\n5. I",
+  "why": "the numbered section opens a paragraph of its own"
+ },
+ {
+  "passage": "0037",
+  "find": "the soul. 8. How",
+  "replace": "the soul.\n\n8. How",
+  "why": "the numbered section opens a paragraph of its own"
+ },
+ {
+  "passage": "0038",
+  "find": "g. Again do I",
+  "replace": "9. Again do I",
+  "why": "pp. 163–164: the scan misread the number."
+ },
+ {
+  "passage": "0041",
+  "find": "fruit—I mean I mean she need",
+  "replace": "fruit—I mean she need",
+  "why": "pp. 167–169: the words stand twice in the scan."
+ },
+ {
+  "passage": "0001",
+  "find": "from Him … For the last",
+  "replace": "from Him …\n\nFor the last",
+  "why": "pp. 111–112: the print opens a paragraph here."
  }
 ]
