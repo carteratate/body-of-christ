@@ -6393,7 +6393,7 @@
   "passage": "0076",
   "find": "with he wisdom",
   "replace": "with the wisdom",
-  "why": "p. 398: the first letter failed to print"
+  "why": "p. 399: the first letter failed to print"
  },
  {
   "passage": "0079",
@@ -6472,11 +6472,6 @@
   "find": "evermore.” —(Sedulius).",
   "replace": "evermore.”—(Sedulius).",
   "why": "p. 339: as the page image shows"
- },
- {
-  "passage": "0002",
-  "continues": true,
-  "why": "p. 310: the sentence runs on from the passage before."
  },
  {
   "passage": "0005",
@@ -6595,5 +6590,71 @@
   "find": "things —so",
   "replace": "things—so",
   "why": "the spacing of the dash"
+ },
+ {
+  "passage": "0042",
+  "find": "day is as hand",
+  "replace": "day is at hand",
+  "why": "the print's slip, corrected: 'day is as hand'"
+ },
+ {
+  "passage": "0105",
+  "find": "be worse that our first",
+  "replace": "be worse than our first",
+  "why": "the print's slip, corrected: 'be worse that our first'"
+ },
+ {
+  "passage": "0033",
+  "find": "thou alone has been",
+  "replace": "thou alone hast been",
+  "why": "the print's slip, corrected: 'thou alone has been'"
+ },
+ {
+  "passage": "0016",
+  "find": "He (the Father has made",
+  "replace": "He (the Father) has made",
+  "why": "the print's slip, corrected: 'He (the Father has made'"
+ },
+ {
+  "passage": "0001",
+  "find": "in the years before,",
+  "replace": "in the years before,\n\nAnd peerless shall remain for evermore.”",
+  "why": "the second line of the verse, which the scan set in the next passage"
+ },
+ {
+  "passage": "0002",
+  "find": "And peerless shall remain for evermore.”\n\n",
+  "replace": "",
+  "why": "the second line of the verse, set with its first"
+ },
+ {
+  "passage": "0013",
+  "find": "Thee?” —and",
+  "replace": "Thee?”—and",
+  "why": "the spacing of the dash"
+ },
+ {
+  "passage": "0022",
+  "find": "perfect” —namely,",
+  "replace": "perfect”—namely,",
+  "why": "the spacing of the dash"
+ },
+ {
+  "passage": "0042",
+  "find": "night,” —and,",
+  "replace": "night,”—and,",
+  "why": "the spacing of the dash"
+ },
+ {
+  "passage": "0050",
+  "find": "burning, —if",
+  "replace": "burning,—if",
+  "why": "the spacing of the dash"
+ },
+ {
+  "passage": "0091",
+  "find": "consolation to the garruolus;",
+  "replace": "consolation to the garrulous;",
+  "why": "pp. 415–417: the print's slip, corrected: 'garruolus'."
  }
 ]

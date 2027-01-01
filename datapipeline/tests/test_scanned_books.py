@@ -677,6 +677,9 @@ def test_bernard_sermons_advent_christmas():
     # A page-foot note and the sheets' signatures the scan read into the sentences they stand under.
     assert "ch. lxxi" not in text and not re.search(r"\b2[A-D]\b", text)
     assert text.endswith("nothing otherwise than has been commanded.")
+    # No passage holds only a title and its verse, and none opens inside a printed paragraph.
+    assert min(len(p.content) for p in doc.passages) > 400
+    assert "is everywhere occurring? We have “over Sion,”" in text
     assert not re.search(r"[*†‡|^§¶\"]|“ | ”", text)
     assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
 
