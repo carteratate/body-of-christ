@@ -2558,9 +2558,10 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - At merge: move the scan folder into the shared `sources/theologians/`.
 - **As built (Peter of Alcantara's *A Golden Treatise of Mental Prayer*, 1 Jan 2027; held for the books publish batch; stacked on Montfort's *Secret of Mary*; ordered by Carter 31 Dec 2026):**
   - Edition: *A Golden Treatise of Mental Prayer*, translated by Giles Willoughby (approbations of April 1632; Philadelphia: M. Fithian, 1844), Internet Archive `goldentreatiseof00pete`.
-  - One document in two parts (12 chapters, with two weeks of meditations as sections of their own, and 5 chapters), 75 passages, 187,020 characters. Left out: Willoughby's prologue and Life of the saint, the bull and approbations, and the side notes.
-  - OCR work `fithian-alcantara-golden-treatise`: AI readers (Opus) checked every printed line against its photograph, with planted errors among the lines; 918 tracked fixes, no model-correction step.
+  - One document in two parts (12 chapters, with two weeks of meditations as sections of their own, and 5 chapters), 75 passages, 187,020 characters. Left out: Willoughby's prologue and Life of the saint, the bull and approbations, the side notes, page-foot notes and the closing line "AD HONOREM DEI."
+  - OCR work `fithian-alcantara-golden-treatise`: AI readers (Opus) checked every printed line against its photograph, with planted errors among the lines; 940 tracked fixes, no model-correction step.
   - Checks: a fresh AI checker compared 46 passages, 4 of them holding 12 planted errors, with the page images: all 12 found, and four slips of ours, put right.
+  - An independent AI review then read all 75 passages and looked at all 149 pages: one word lost beside a side note and one broken in two, both put right, and the printer's slips that the sense or the Latin settles were corrected and recorded (among them "hath quite left me" on p. 88, against the Latin's "nunquam"). Words the printer dropped between pp. 215 and 216 ("are so to be taken himself to Almighty God's grace") cannot be supplied from this printing and stand as printed.
   - At merge: move the scan folder into the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 

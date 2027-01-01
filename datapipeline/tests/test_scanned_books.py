@@ -760,6 +760,8 @@ def test_alcantara_golden_treatise():
     assert "What to do" not in text and "BLESSED ALCANTARA" not in text
     assert "Secondly, a diligent custody of the heart from every vain" in text
     assert "overcome with fighting, not with flying" in text
+    assert "nothing more pleasant, nothing more easy, than to insist to prayer" in text
+    assert "most addicted, laying open to our heavenly physician" in text
     assert not re.search(r"[*†‡|^§¶\"«»\d]|“ | ”|\s—|—\s", text)
 
 

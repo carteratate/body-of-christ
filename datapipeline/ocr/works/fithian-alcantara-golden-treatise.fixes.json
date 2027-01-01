@@ -4651,7 +4651,7 @@
   "passage": "0077",
   "find": "lay*",
   "replace": "lay",
-  "why": "'lay*' is printed 'lay': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "p. 168: the scan read the line-end hyphen of lay-|ing as an asterisk."
  },
  {
   "passage": "0082",
@@ -5498,5 +5498,137 @@
   "find": "long eating and sumptuous",
   "replace": "long and sumptuous",
   "why": "pp. 195–196: no such word is printed."
+ },
+ {
+  "passage": "0095",
+  "find": "more pleasant, more easy, than",
+  "replace": "more pleasant, nothing more easy, than",
+  "why": "pp. 188–189: p. 188: a word broken beside the side note was lost."
+ },
+ {
+  "passage": "0077",
+  "find": "most addicted, lay ing open",
+  "replace": "most addicted, laying open",
+  "why": "pp. 168–169: pp. 168-169: one word, divided at the page's end."
+ },
+ {
+  "passage": "0017",
+  "find": "afflicted, hath quite left me from",
+  "replace": "afflicted, hath never quite left me from",
+  "why": "pp. 87–88: p. 88: the printer's slip: the Latin printed before it reads \"nunquam omnino a me recessit\"."
+ },
+ {
+  "passage": "0025",
+  "find": "imagination shall not be tormented",
+  "replace": "imagination shall be tormented",
+  "why": "pp. 97–98: p. 98: the printer's slip: the page has \"shall not be tormented\", against the sense."
+ },
+ {
+  "passage": "0035",
+  "find": "turn from Almighty God from their",
+  "replace": "turn to Almighty God from their",
+  "why": "pp. 110–112: p. 110: the printer's slip: the page has \"from Almighty God\"."
+ },
+ {
+  "passage": "0016",
+  "find": "thinketh it to be furthest of.",
+  "replace": "thinketh it to be furthest off.",
+  "why": "pp. 86–87: p. 86: the printer's slip: the page has \"of\"."
+ },
+ {
+  "passage": "0044",
+  "find": "life, nor to die for his own faults,",
+  "replace": "life, not to die for his own faults,",
+  "why": "pp. 124–125: p. 124: the printer's slip: the page has \"nor\"."
+ },
+ {
+  "passage": "0045",
+  "find": "barbarously and almost cruelly handled",
+  "replace": "barbarously and most cruelly handled",
+  "why": "pp. 125–126: p. 125: the printer's slip: the page has \"almost\"."
+ },
+ {
+  "passage": "0048",
+  "find": "whom he chose to present at his",
+  "replace": "whom he chose to be present at his",
+  "why": "pp. 129–130: p. 129: the printer's slip: the page has \"to present at\"."
+ },
+ {
+  "passage": "0062",
+  "find": "Lymbus, felt at their coming of the Redeemer,",
+  "replace": "Lymbus, felt at the coming of the Redeemer,",
+  "why": "pp. 146–147: p. 147: the printer's slip: the page has \"their\"."
+ },
+ {
+  "passage": "0084",
+  "find": "of which, through the Holy Ghost be",
+  "replace": "of which, though the Holy Ghost be",
+  "why": "pp. 174–176: p. 175: the printer's slip: the page has \"through\"."
+ },
+ {
+  "passage": "0088",
+  "find": "the utility and baseness of",
+  "replace": "the vility and baseness of",
+  "why": "pp. 179–180: p. 179: the printer's slip: the page has \"utility\"."
+ },
+ {
+  "passage": "0094",
+  "find": "that point be purposed",
+  "replace": "that point he purposed",
+  "why": "pp. 186–188: p. 187: the printer's slip: the page has \"be\"."
+ },
+ {
+  "passage": "0010",
+  "find": "is this a renumeration of",
+  "replace": "is this a remuneration of",
+  "why": "pp. 79–80: p. 79: the printer's slip: the page has \"renumeration\"."
+ },
+ {
+  "passage": "0018",
+  "find": "sicut regulus venema diffundet.”",
+  "replace": "sicut regulus venena diffundet.”",
+  "why": "pp. 88–89: p. 88: the printer's slip in the Latin: the page has \"venema\"."
+ },
+ {
+  "passage": "0023",
+  "find": "debui uttra facere",
+  "replace": "debui ultra facere",
+  "why": "pp. 94–95: p. 94: the printer's slip in the Latin: the page has \"uttra\"."
+ },
+ {
+  "passage": "0023",
+  "find": "ad cujus confuegietis auxilium?",
+  "replace": "ad cujus confugietis auxilium?",
+  "why": "pp. 94–95: p. 95: the printer's slip in the Latin: the page has \"confuegietis\"."
+ },
+ {
+  "passage": "0023",
+  "find": "ut non incurvimini sub",
+  "replace": "ut non incurvemini sub",
+  "why": "pp. 94–95: p. 95: the printer's slip in the Latin: the page has \"incurvimini\"."
+ },
+ {
+  "passage": "0042",
+  "find": "mi, si possible est,",
+  "replace": "mi, si possibile est,",
+  "why": "pp. 121–122: p. 122: the printer's slip in the Latin: the page has \"possible\"."
+ },
+ {
+  "passage": "0110",
+  "find": "“Redde mihi Domini laetitiam salutaris",
+  "replace": "“Redde mihi Domine laetitiam salutaris",
+  "why": "pp. 209–210: p. 210: the printer's slip in the Latin: the page has \"Domini\"."
+ },
+ {
+  "passage": "0035",
+  "find": "SEVEN OTHER MEDITATIONS\n\nOF\n\nTHE PASSION OF OUR LORD,\n\nAND THE MANNER",
+  "replace": "SEVEN OTHER MEDITATIONS OF THE PASSION OF OUR LORD, AND THE MANNER",
+  "why": "pp. 110–112: one title, set over several lines."
+ },
+ {
+  "passage": "0094",
+  "find": "OF\n\nDEVOTION,\n\nAND OF THOSE THINGS",
+  "replace": "OF DEVOTION, AND OF THOSE THINGS",
+  "why": "pp. 186–188: one title, set over several lines."
  }
 ]
