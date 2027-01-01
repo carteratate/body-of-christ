@@ -2554,6 +2554,12 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - OCR work `artbook-montfort-secret-of-mary`: AI readers (Opus) checked every printed line against its photograph, with planted errors among the lines; 471 tracked fixes, no model-correction step.
   - Checks: a fresh AI checker compared 28 passages, 2 of them holding 6 planted errors, with the page images: all 6 found, and one comma of ours, put right.
   - At merge: move the scan folder into the shared `sources/theologians/`.
+- **As built (Peter of Alcantara's *A Golden Treatise of Mental Prayer*, 1 Jan 2027; held for the books publish batch; stacked on Montfort's *Secret of Mary*; ordered by Carter 31 Dec 2026):**
+  - Edition: *A Golden Treatise of Mental Prayer*, translated by Giles Willoughby (approbations of April 1632; Philadelphia: M. Fithian, 1844), Internet Archive `goldentreatiseof00pete`.
+  - One document in two parts (12 chapters, with two weeks of meditations as sections of their own, and 5 chapters), 75 passages, 187,020 characters. Left out: Willoughby's prologue and Life of the saint, the bull and approbations, and the side notes.
+  - OCR work `fithian-alcantara-golden-treatise`: AI readers (Opus) checked every printed line against its photograph, with planted errors among the lines; 918 tracked fixes, no model-correction step.
+  - Checks: a fresh AI checker compared 46 passages, 4 of them holding 12 planted errors, with the page images: all 12 found, and four slips of ours, put right.
+  - At merge: move the scan folder into the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"

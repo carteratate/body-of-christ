@@ -13582,6 +13582,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/goldentreatiseof00pete/goldentreatiseof00pete_djvu.xml",
+  "sha256": "5a936ba5f15e4dd84901cc924b5e19bc6fb004c6daed54198276a4c1b62453cc",
+  "bytes": 3770971,
+  "url": "https://archive.org/download/goldentreatiseof00pete/goldentreatiseof00pete_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/goldentreatiseof00pete/goldentreatiseof00pete_page_numbers.json",
+  "sha256": "1194124ec4d03c7a944119e79dabed62e14d884c9fb9497e246603b4e7af28a0",
+  "bytes": 40163,
+  "url": "https://archive.org/download/goldentreatiseof00pete/goldentreatiseof00pete_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/graceactualhabit07pohl/graceactualhabit07pohl_djvu.xml",
   "sha256": "e3aefabcf75be11545c8c8a57690e1f1897a45adeca5e7696aa3926c125e8a53",
   "bytes": 10879081,
