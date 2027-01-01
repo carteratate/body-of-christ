@@ -1252,5 +1252,23 @@
   "find": "from grave sin?",
   "replace": "from grave sin.",
   "why": "pp. 123–148: p. 123: the printer's slip: the page ends this answer with a question mark."
+ },
+ {
+  "passage": "0003",
+  "find": "recourse course also",
+  "replace": "recourse also",
+  "why": "p. 31: the second half of the word, broken at the line end, was read twice."
+ },
+ {
+  "passage": "0021",
+  "find": "forbidden bidden by",
+  "replace": "forbidden by",
+  "why": "p. 515: the second half of the word, broken at the line end, was read twice."
+ },
+ {
+  "passage": "0001",
+  "find": "we ate bound",
+  "replace": "we are bound",
+  "why": "pp. 8–30: p. 8: read on the page image."
  }
 ]

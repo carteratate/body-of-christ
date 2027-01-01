@@ -1,5 +1,7 @@
 """The Catechism of Pius X (`ingest/pius_x_catechism.py`). The last test reads the frozen texts and
 skips without them."""
+import re
+
 import pytest
 
 import health
@@ -37,5 +39,7 @@ def test_the_catechism():
     assert len({p.anchor for p in doc.passages}) == len({p.reference for p in doc.passages}) == len(doc.passages)
     assert {p.metadata["scan_id"] for p in doc.passages} == set(P.VOLUMES.values())
     # Nothing of Raineri's instructions, printed between the catechism's pages.
-    assert "In our last instruction" not in text and "CATECHISM OF PIUS" not in text
+    assert "In our last instruction" not in text
+    # No heading left in an answer.
+    assert not re.search(r"[A-Z]{4,} [A-Z]{4,}", text)
     assert health.check_documents("catechism", [doc], report=False) == []

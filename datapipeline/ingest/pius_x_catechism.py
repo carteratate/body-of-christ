@@ -93,7 +93,8 @@ CHAPTERS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("The Blessed Eucharist, The Real Presence",
      ("THE BLESSED EUCHARIST", "1. THE NATURE OF THIS SACRAMENT—THE REAL PRESENCE")),
     ("The Blessed Eucharist, Its Institution and Effects",
-     ("2. THE INSTITUTION AND EFFECTS OF THE SACRAMENT OF THE EUCHARIST",)),
+     ("THE BLESSED EUCHARIST—(continued)",
+      "2. THE INSTITUTION AND EFFECTS OF THE SACRAMENT OF THE EUCHARIST")),
     ("The Blessed Eucharist, The Dispositions for Communion",
      ("3. THE DISPOSITIONS NECESSARY TO RECEIVE HOLY COMMUNION WORTHILY",)),
     ("The Blessed Eucharist, The Way to Go to Communion", ("4. THE WAY TO GO TO COMMUNION",)),
@@ -112,7 +113,7 @@ CHAPTERS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("Penance, Sorrow", ("4. SORROW",)),
     ("Penance, Resolution of Sinning No More", ("5. RESOLUTION OF SINNING NO MORE",)),
     ("Penance, The Accusation of Sins to the Confessor",
-     ("6. THE ACCUSATION OF SINS TO THE CONFESSOR",)),
+     ("THE SACRAMENT OF PENANCE—(continued)", "6. THE ACCUSATION OF SINS TO THE CONFESSOR")),
     ("Penance, How to Make a Confession", ("7. HOW TO MAKE A CONFESSION",)),
     ("Penance, Absolution", ("8. ABSOLUTION",)),
     ("Penance, Satisfaction or Penance",
@@ -159,7 +160,7 @@ CHAPTERS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("The Vices", ("CHAPTER V", "THE VICES")),
     ("The Beatitudes", ("CHAPTER VI", "ON THE BEATITUDES")),
 )
-_HEADING = re.compile(r"[^a-z]+(?:—(?:Continued|continued|concluded))?")
+_HEADING = re.compile(r"[^a-z]+(?:—(?:Continued|\(?continued\)?|concluded))?")
 
 
 def chapters(volumes: list[dict]) -> list[tuple[Chapter, str]]:

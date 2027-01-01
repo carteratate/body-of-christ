@@ -1694,5 +1694,17 @@
   "find": "going to confession?\n",
   "replace": "going to confession.\n",
   "why": "p. 169: p. 169: the printer's slip: the page ends this answer with a question mark."
+ },
+ {
+  "passage": "0013",
+  "find": "Himself. THE BLESSED EUCHARIST— (continued)",
+  "replace": "Himself.\n\nTHE BLESSED EUCHARIST—(continued)",
+  "why": "pp. 120–168: the heading stands on a line of its own."
+ },
+ {
+  "passage": "0030",
+  "find": "goodness. THE SACRAMENT OF PENANCE— (continued)",
+  "replace": "goodness.\n\nTHE SACRAMENT OF PENANCE—(continued)",
+  "why": "pp. 275–346: the heading stands on a line of its own."
  }
 ]

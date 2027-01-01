@@ -2562,6 +2562,14 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - OCR work `fithian-alcantara-golden-treatise`: AI readers (Opus) checked every printed line against its photograph, with planted errors among the lines; 918 tracked fixes, no model-correction step.
   - Checks: a fresh AI checker compared 46 passages, 4 of them holding 12 planted errors, with the page images: all 12 found, and four slips of ours, put right.
   - At merge: move the scan folder into the shared `sources/theologians/`.
+- **As built (the Catechism of Pius X, 1 Jan 2027; held for the books publish batch; stacked on Peter of Alcantara's *Golden Treatise*; ordered by Carter 31 Dec 2026):**
+  - Edition: the 1905 Compendium of Christian Doctrine in John Hagan's English, printed in pieces in his *A Compendium of Catechetical Instruction*, 4 vols. (New York: Benziger Brothers; imprimi potest 20 January 1928), Internet Archive `compendiumofcate0001revm_202603`, `compendiumofcate0002revm_20260323_0047`, `compendiumofcate0003revm` and `compendiumofcate0004revm`.
+  - One document in the catechism collection: 922 questions in 181 passages, 222,919 characters, in the order of the four volumes (the Creed, the Sacraments, the Commandments, Prayer, the Virtues and Vices). A passage holds whole questions, each with its full answer. Left out: the instructions and the Roman Catechism printed between its pages, and page-foot notes.
+  - Not in this English: the original's parts on the feasts, the history of religion and the daily prayers.
+  - Readers see the caution "A historical catechism (1905); for current teaching and Church law see the Catechism of the Catholic Church." (provisional wording, `card_notes.py`).
+  - OCR works `hagan-pius-x-catechism-1` to `-4`: AI readers (Opus) checked every printed line against its photograph, with planted errors among the lines; no model-correction step. Where a heading crosses the page's two columns the scan's order was put right by tracked fixes; 849 tracked fixes.
+  - Checks: a fresh AI checker compared 81 passages, 5 of them holding 15 planted errors, with the page images: all 15 found, and a few slips of ours, put right.
+  - At merge: move the four scan folders into the shared `sources/catechism/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"

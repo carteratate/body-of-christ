@@ -75,5 +75,6 @@ DOCUMENTS_BY_COLLECTION: dict[str, frozenset[str]] = {
         "800373b1-d6c8-5a26-8910-8d1485b224c2",  # Compendium of the Catechism
         "c6d78d5e-5f23-5f86-b0ca-97a741e186bf",  # Roman Catechism (Council of Trent)
         "92705ecb-a589-523b-b12a-9c2b277b8d70",  # Baltimore Catechism No. 3
+        "3e8187be-7166-52d3-bf81-3ca31ae0ea74",  # Catechism of Pius X
     }),
 }

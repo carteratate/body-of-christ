@@ -868,5 +868,11 @@
   "find": "impunity.",
   "replace": "impurity.",
   "why": "the page's columns, headings and paragraphs as they are printed."
+ },
+ {
+  "passage": "0003",
+  "find": "well as thus observing",
+  "replace": "well as this observing",
+  "why": "p. 21: the page has \"this\": besides this, observing."
  }
 ]

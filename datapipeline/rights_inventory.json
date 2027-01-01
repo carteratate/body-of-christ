@@ -3370,6 +3370,24 @@
   }
  },
  {
+  "work": "Catechism of Pius X",
+  "author": null,
+  "collection": "catechism",
+  "source_path": "catechism/compendiumofcate0001revm_202603/",
+  "document_id": "3e8187be-7166-52d3-bf81-3ca31ae0ea74",
+  "edition": "The Compendium of Christian Doctrine prescribed by Pius X in 1905, translated by John Hagan, as printed in pieces in A Compendium of Catechetical Instruction, edited by the Right Rev. Monsignor John Hagan, 4 vols. (New York, Cincinnati, Chicago: Benziger Brothers; imprimi potest Dublin, 20 January 1928), the pages headed The Catechism of Pius X; Internet Archive scans compendiumofcate0001revm_202603 (the Creed), compendiumofcate0002revm_20260323_0047 (the Sacraments), compendiumofcate0003revm (the Commandments) and compendiumofcate0004revm (Prayer, the Virtues and Vices)",
+  "translator": "John Hagan",
+  "first_published": 1928,
+  "source_url": "https://archive.org/details/compendiumofcate0001revm_202603",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by John Hagan (1928)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "Ascetic Discourses",
   "author": "Pseudo-Basil",
   "collection": "church-fathers",
