@@ -8264,5 +8264,107 @@
   "find": "GOD.",
   "replace": "God.",
   "why": "'GOD.' is printed 'God.': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0018",
+  "find": "the name of the Father and of the Son,",
+  "replace": "the name of the Father, and of the Son,",
+  "why": "pp. 28–30: the print has a comma here."
+ },
+ {
+  "passage": "0053",
+  "find": "worshipping God in Temple",
+  "replace": "worshiping God in Temple",
+  "why": "pp. 79–81: the print's spelling here."
+ },
+ {
+  "passage": "0125",
+  "find": "is the remission of part of the temporal",
+  "replace": "is the remission of a part of the temporal",
+  "why": "pp. 177–179: the print has \"a part\"."
+ },
+ {
+  "passage": "0132",
+  "find": "Christ’s body; because",
+  "replace": "Christ’s body: because",
+  "why": "pp. 187–188: the print has a colon."
+ },
+ {
+  "passage": "0136",
+  "find": "midnight. é;",
+  "replace": "midnight.",
+  "why": "pp. 192–194: a speck in the margin, read as letters."
+ },
+ {
+  "passage": "0144",
+  "find": "and kept during the Benediction.",
+  "replace": "and kept during Benediction.",
+  "why": "pp. 203–204: the print has no \"the\"."
+ },
+ {
+  "passage": "0152",
+  "find": "on her pastor, the power",
+  "replace": "on her pastors the power",
+  "why": "pp. 213–214: the print's reading."
+ },
+ {
+  "passage": "0157",
+  "find": "contract of marriages was",
+  "replace": "contract of marriage was",
+  "why": "pp. 220–221: the print's reading."
+ },
+ {
+  "passage": "0176",
+  "find": "each of the bead following",
+  "replace": "each of the beads following",
+  "why": "pp. 245–246: the print's reading."
+ },
+ {
+  "passage": "0178",
+  "find": "name, He will give it to you.”",
+  "replace": "name, He will give it you.”",
+  "why": "pp. 248–249: the print's reading."
+ },
+ {
+  "passage": "0212",
+  "find": "God and the Commandments of the Church?",
+  "replace": "God and the commandments of the Church?",
+  "why": "pp. 294–296: the print has a small c."
+ },
+ {
+  "passage": "0219",
+  "find": "HELL, PURGATORY, AND",
+  "replace": "HELL, PURGATORY AND",
+  "why": "pp. 304–306: the print has no second comma."
+ },
+ {
+  "passage": "0221",
+  "find": "almsdeeds; deeds; by",
+  "replace": "almsdeeds; by",
+  "why": "pp. 307–309: the half of a broken word, given twice."
+ },
+ {
+  "passage": "0018",
+  "find": "“Grace” at meals.",
+  "replace": "“Grace” at meals?",
+  "why": "pp. 28–30: the printer put a full stop for the question mark; corrected."
+ },
+ {
+  "passage": "0075",
+  "find": "clerical rules who govern",
+  "replace": "clerical rulers who govern",
+  "why": "pp. 110–111: the printer's slip for \"rulers\"; corrected."
+ },
+ {
+  "passage": "0109",
+  "find": "pretented modesty",
+  "replace": "pretended modesty",
+  "why": "pp. 156–157: the printer's misspelling; corrected."
+ },
+ {
+  "passage": "0050",
+  "find": "and from His sin we may learn",
+  "replace": "and from his sin we may learn",
+  "why": "pp. 75–76: the printer's capital; the sin is Judas's; corrected."
  }
 ]
