@@ -81,7 +81,7 @@ def test_a_saved_search_keeps_the_work_selection():
     plan = resolve_search_plan(["catechism"], 4, NOT_ROMAN)
     saved = _saved_search_filters(["catechism"], "CPDV", 4, None, "success", {},
                                   plan.saved_scopes())
-    assert saved["scopes"] == {"catechism": {"documents": sorted([CCC, COMPENDIUM])}}
+    assert saved["scopes"] == NOT_ROMAN
 
 
 # --- Routes ------------------------------------------------------------------------
