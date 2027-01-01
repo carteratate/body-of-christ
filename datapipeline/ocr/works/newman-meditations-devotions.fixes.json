@@ -9573,5 +9573,178 @@
   "find": "except where all are present.",
   "replace": "except where all are at present.",
   "why": "pp. 430–431: read on the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "the CAUSE OF Salvation",
+  "replace": "the cause of salvation",
+  "why": "pp. 82–83: three words in small capitals."
+ },
+ {
+  "passage": "0096",
+  "find": "overcome when Thou are judged.",
+  "replace": "overcome when Thou art judged.",
+  "why": "pp. 155–157: printer's error."
+ },
+ {
+  "passage": "0099",
+  "find": "THE EIGHTH STATION.",
+  "replace": "THE EIGHTH STATION",
+  "why": "pp. 161–163: headings of this kind carry no stop."
+ },
+ {
+  "passage": "0118",
+  "find": "THE NEW CREATION.",
+  "replace": "THE NEW CREATION",
+  "why": "pp. 191–193: headings of this kind carry no stop."
+ },
+ {
+  "passage": "0003",
+  "find": "THE MOST PURE VIRGIN.",
+  "replace": "THE MOST PURE VIRGIN",
+  "why": "pp. 6–8: headings of this kind carry no stop."
+ },
+ {
+  "passage": "0034",
+  "find": "THE VESSEL OF HONOUR.",
+  "replace": "THE VESSEL OF HONOUR",
+  "why": "pp. 50–52: headings of this kind carry no stop."
+ },
+ {
+  "passage": "0119",
+  "find": "a new earth \"(Isaias",
+  "replace": "a new earth\" (Isaias",
+  "why": "pp. 193–194: the marks' spacing, which turned them round."
+ },
+ {
+  "passage": "0119",
+  "find": "calls Him \" The image",
+  "replace": "calls Him \"The image",
+  "why": "pp. 193–194: the marks' spacing, which turned them round."
+ },
+ {
+  "passage": "0280",
+  "continues": true,
+  "why": "p. 426: the sentence runs on (the clean-up cut it at the large capital)."
+ },
+ {
+  "passage": "0007",
+  "find": "Assumption— then",
+  "replace": "Assumption — then",
+  "why": "pp. 11–13: the dash spaced as the others."
+ },
+ {
+  "passage": "0052",
+  "find": "objector— for",
+  "replace": "objector — for",
+  "why": "pp. 79–80: the dash spaced as the others."
+ },
+ {
+  "passage": "0077",
+  "find": "instantaneously— at",
+  "replace": "instantaneously — at",
+  "why": "pp. 115–116: the dash spaced as the others."
+ },
+ {
+  "passage": "0094",
+  "find": "half —Mary",
+  "replace": "half — Mary",
+  "why": "pp. 149–151: the dash spaced as the others."
+ },
+ {
+  "passage": "0101",
+  "find": "completed— it",
+  "replace": "completed — it",
+  "why": "pp. 165–166: the dash spaced as the others."
+ },
+ {
+  "passage": "0102",
+  "find": "price —by",
+  "replace": "price — by",
+  "why": "pp. 166–167: the dash spaced as the others."
+ },
+ {
+  "passage": "0115",
+  "find": "Spirit— as",
+  "replace": "Spirit — as",
+  "why": "pp. 188–189: the dash spaced as the others."
+ },
+ {
+  "passage": "0117",
+  "find": "beginning— and",
+  "replace": "beginning — and",
+  "why": "pp. 190–191: the dash spaced as the others."
+ },
+ {
+  "passage": "0123",
+  "find": "fortune—and,",
+  "replace": "fortune — and,",
+  "why": "pp. 198–199: the dash spaced as the others."
+ },
+ {
+  "passage": "0128",
+  "find": "oppressed— I",
+  "replace": "oppressed — I",
+  "why": "pp. 204–205: the dash spaced as the others."
+ },
+ {
+  "passage": "0128",
+  "find": "magistrates— for",
+  "replace": "magistrates — for",
+  "why": "pp. 204–205: the dash spaced as the others."
+ },
+ {
+  "passage": "0128",
+  "find": "prayers— I",
+  "replace": "prayers — I",
+  "why": "pp. 204–205: the dash spaced as the others."
+ },
+ {
+  "passage": "0157",
+  "find": "mission— I",
+  "replace": "mission — I",
+  "why": "pp. 301–302: the dash spaced as the others."
+ },
+ {
+  "passage": "0182",
+  "find": "meditate— our",
+  "replace": "meditate — our",
+  "why": "pp. 325–327: the dash spaced as the others."
+ },
+ {
+  "passage": "0196",
+  "find": "pestilence— as",
+  "replace": "pestilence — as",
+  "why": "pp. 339–340: the dash spaced as the others."
+ },
+ {
+  "passage": "0228",
+  "find": "means— but",
+  "replace": "means — but",
+  "why": "pp. 372–373: the dash spaced as the others."
+ },
+ {
+  "passage": "0232",
+  "find": "Thee— it",
+  "replace": "Thee — it",
+  "why": "pp. 376–378: the dash spaced as the others."
+ },
+ {
+  "passage": "0237",
+  "find": "nothing— only,",
+  "replace": "nothing — only,",
+  "why": "p. 382: the dash spaced as the others."
+ },
+ {
+  "passage": "0253",
+  "find": "Paraclete— and",
+  "replace": "Paraclete — and",
+  "why": "pp. 396–397: the dash spaced as the others."
+ },
+ {
+  "passage": "0284",
+  "find": "meâ— \"",
+  "replace": "meâ — \"",
+  "why": "pp. 430–431: the dash spaced as the others."
  }
 ]

@@ -1750,5 +1750,95 @@
   "find": "apostate, sorceress,Beelzebub,",
   "replace": "apostate, sorceress, Beelzebub,",
   "why": "pp. 166–168: read on the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "MY DEAR LORD,",
+  "replace": "My dear Lord,",
+  "why": "pp. v–1: the salutation in small capitals."
+ },
+ {
+  "passage": "0036",
+  "find": "\nWHEN Christ,",
+  "replace": "\nWhen Christ,",
+  "why": "pp. 42–44: the opening word in small capitals."
+ },
+ {
+  "passage": "0051",
+  "find": "(much more)that",
+  "replace": "(much more) that",
+  "why": "p. 58: read on the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "and and then",
+  "replace": "and then",
+  "why": "pp. 73–74: a word doubled by an earlier fix; read on the page image."
+ },
+ {
+  "passage": "0273",
+  "find": "and the the bearing",
+  "replace": "and the bearing",
+  "why": "pp. 348–349: a word doubled by an earlier fix; read on the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "oppressions injuries,",
+  "replace": "oppressions, injuries,",
+  "why": "pp. 273–274: a comma that failed to ink."
+ },
+ {
+  "passage": "0016",
+  "find": "vain,— wasted",
+  "replace": "vain, — wasted",
+  "why": "pp. 16–18: the dash spaced as the others."
+ },
+ {
+  "passage": "0021",
+  "find": "promises,— to",
+  "replace": "promises, — to",
+  "why": "pp. 23–25: the dash spaced as the others."
+ },
+ {
+  "passage": "0029",
+  "find": "doctrine, —that",
+  "replace": "doctrine, — that",
+  "why": "pp. 33–34: the dash spaced as the others."
+ },
+ {
+  "passage": "0038",
+  "find": "Apostle:— When",
+  "replace": "Apostle: — When",
+  "why": "pp. 44–46: the dash spaced as the others."
+ },
+ {
+  "passage": "0082",
+  "find": "Catholics;— Christ",
+  "replace": "Catholics; — Christ",
+  "why": "pp. 102–104: the dash spaced as the others."
+ },
+ {
+  "passage": "0091",
+  "find": "suffering;— and",
+  "replace": "suffering; — and",
+  "why": "pp. 112–114: the dash spaced as the others."
+ },
+ {
+  "passage": "0117",
+  "find": "heavenward,— on",
+  "replace": "heavenward, — on",
+  "why": "pp. 146–148: the dash spaced as the others."
+ },
+ {
+  "passage": "0188",
+  "find": "near—oppressed,",
+  "replace": "near — oppressed,",
+  "why": "pp. 242–243: the dash spaced as the others."
+ },
+ {
+  "passage": "0231",
+  "find": "reflect— not",
+  "replace": "reflect — not",
+  "why": "pp. 296–298: the dash spaced as the others."
  }
 ]
