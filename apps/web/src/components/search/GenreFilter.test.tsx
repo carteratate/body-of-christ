@@ -181,9 +181,8 @@ describe("genre and issuer filter while searching and near the top (5.1a)", () =
 
 describe("work filter (Catechism)", () => {
   afterEach(cleanup);
-  const CCC = "9679c400-d314-5394-b916-f6fc27b50104";
-  const COMPENDIUM = "800373b1-d6c8-5a26-8910-8d1485b224c2";
   const ROMAN = "c6d78d5e-5f23-5f86-b0ca-97a741e186bf";
+  const WITHOUT_ROMAN = COLLECTION_SCOPES.catechism.documents.map((d) => d.value).filter((id) => id !== ROMAN);
   const workCue = () => {
     const element = document.querySelector<HTMLButtonElement>('[aria-label="Filter Catechism by work"]');
     if (!element) throw new Error("no caret for Catechism");
@@ -194,7 +193,7 @@ describe("work filter (Catechism)", () => {
     render(<Harness collections={["catechism", "bible"]} />);
     fireEvent.click(workCue());
     fireEvent.click(screen.getByRole("checkbox", { name: /^Roman Catechism/ }));
-    expect(scopes()).toEqual({ catechism: { documents: [CCC, COMPENDIUM] } });
+    expect(scopes()).toEqual({ catechism: { documents: WITHOUT_ROMAN } });
 
     fireEvent.click(screen.getByRole("button", { name: "Only Roman Catechism" }));
     expect(scopes()).toEqual({ catechism: { documents: [ROMAN] } });
