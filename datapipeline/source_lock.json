@@ -13508,6 +13508,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/christidealofmon0000unse/christidealofmon0000unse_djvu.xml",
+  "sha256": "5eadc2d0dfb6b44bd04ce487d2c1315334a776eeeb079f6eebde5a5dde826ef5",
+  "bytes": 17262245,
+  "url": "https://archive.org/download/christidealofmon0000unse/christidealofmon0000unse_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/christidealofmon0000unse/christidealofmon0000unse_page_numbers.json",
+  "sha256": "349bb18c2d4df6d1c692eb23089497d9118a16627b7dccc232b517f377b7c54f",
+  "bytes": 82772,
+  "url": "https://archive.org/download/christidealofmon0000unse/christidealofmon0000unse_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/christinhismyste0000righ/christinhismyste0000righ_djvu.xml",
   "sha256": "d60d4997222fdaa72209ce20c31927ec672a54465521e230484bc461d3a01d4b",
   "bytes": 13728625,
