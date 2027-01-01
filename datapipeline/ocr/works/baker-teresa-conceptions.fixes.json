@@ -8915,5 +8915,35 @@
   "find": "from Him … For the last",
   "replace": "from Him …\n\nFor the last",
   "why": "pp. 111–112: the print opens a paragraph here."
+ },
+ {
+  "passage": "0004",
+  "find": "Mandatum 2 when",
+  "replace": "Mandatum when",
+  "why": "p. 115: read on the page image: a note call, or the space before a dash."
+ },
+ {
+  "passage": "0011",
+  "find": "trials occur 1 and",
+  "replace": "trials occur and",
+  "why": "p. 124: read on the page image: a note call, or the space before a dash."
+ },
+ {
+  "passage": "0040",
+  "find": "overshadow thee.” 4 How",
+  "replace": "overshadow thee.” How",
+  "why": "p. 166: read on the page image: a note call, or the space before a dash."
+ },
+ {
+  "passage": "0026",
+  "find": "is one —not in",
+  "replace": "is one—not in",
+  "why": "p. 144: read on the page image: a note call, or the space before a dash."
+ },
+ {
+  "passage": "0040",
+  "find": "nearly always —keeps",
+  "replace": "nearly always—keeps",
+  "why": "p. 166: read on the page image: a note call, or the space before a dash."
  }
 ]

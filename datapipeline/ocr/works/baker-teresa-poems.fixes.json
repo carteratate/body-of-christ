@@ -7212,16 +7212,6 @@
   "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
  },
  {
-  "passage": "0019",
-  "continues": true,
-  "why": "the sentence runs on from the passage before."
- },
- {
-  "passage": "0020",
-  "continues": true,
-  "why": "the sentence runs on from the passage before."
- },
- {
   "passage": "0001",
   "find": "I.",
   "replace": "1.",

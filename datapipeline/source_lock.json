@@ -13893,6 +13893,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/minorworksofstte00tere_0/minorworksofstte00tere_0_djvu.xml",
+  "sha256": "75ed2f98c733f21eb3b24c018e2ac67ec5be8df8f0cad3adfd0926d585c86ee1",
+  "bytes": 5949055,
+  "url": "https://archive.org/download/minorworksofstte00tere_0/minorworksofstte00tere_0_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/minorworksofstte00tere_0/minorworksofstte00tere_0_page_numbers.json",
+  "sha256": "4b07797752445e3eeda52b03f1504175d1e91825fb04efe8d34a1f696303c323",
+  "bytes": 55497,
+  "url": "https://archive.org/download/minorworksofstte00tere_0/minorworksofstte00tere_0_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/moraltheology01kochuoft/moraltheology01kochuoft_djvu.xml",
   "sha256": "2e35258b55d4970c2a6f3b9ac5fcbd674d774faad11ebba2b9379c7c14f63169",
   "bytes": 6982820,

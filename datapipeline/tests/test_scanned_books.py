@@ -696,7 +696,7 @@ def test_teresa_minor_works():
         assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == keys
         texts[book.slug] = text = "\n\n".join(p.content for p in doc.passages)
         assert not re.search(r"[*†‡|^§¶\"]|“ | ”", text)
-        assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
+        assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]|[a-z”.,] \d+ [A-Za-z]", text)
     # Lines the scan left out at the foot of a page.
     assert "love alone gives value to our actions" in texts["exclamations"]
     conceptions = texts["conceptions-of-the-love-of-god"]
@@ -708,7 +708,12 @@ def test_teresa_minor_works():
     # Verse keeps its lines and stanzas; a speaker's dash opens its line.
     poems = texts["poems"]
     assert "Draws near" not in poems and "so clear!\n—Angels, for the Dawn draws near.\n\nHark!" in poems
-    assert "—God and my happy destiny!" in poems           # lost at the foot of p. 28
+    assert "—God and my happy destiny!" in poems           # lost at the foot of p. 27
+    # A caution stands on the 19 poems the editor does not vouch for.
+    doubted = {p.chapter_key.split("/")[1] for p in M.build_document(M.TERESA_POEMS).passages
+               if p.note in (M.TERESA_POEM_DOUBT, M.TERESA_POEM_UNLIKELY)}
+    assert len(doubted) == 19 and not doubted & {"1", "2", "3", "4", "12", "21", "25", "33", "prayer"}
+    assert "Let us both die!\n\nWhat will men" in poems and "eh?\n\nShepherd, I know" in poems
     # Poems 35 and 36 are not hers.
     assert "I am not moved, my God" not in poems and "Jesus of Nazareth" not in poems
 
