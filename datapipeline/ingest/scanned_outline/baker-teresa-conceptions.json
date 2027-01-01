@@ -1,0 +1,116 @@
+[
+ {
+  "kind": "section",
+  "key": "introduction",
+  "level": 1,
+  "label": "St. Teresa’s Introduction",
+  "short": "Introduction",
+  "paras": [
+   "INTRODUCTION TO THE CONCEPTIONS OF THE LOVE OF GOD."
+  ],
+  "show": [
+   "Introduction to the Conceptions of the Love of God"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "CONCEPTIONS OF THE LOVE OF GOD ON SOME VERSES OF THE CANTICLE."
+  ],
+  "show": [
+   "Conceptions of the Love of God on Some Verses of the Canticle"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1",
+  "level": 2,
+  "label": "Chapter 1. “Let Him Kiss Me with the Kiss of His Mouth: for Thy Breasts Are Better than Wine”",
+  "short": "Chapter 1",
+  "paras": [
+   "CHAPTER I."
+  ],
+  "show": [
+   "Chapter I"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2",
+  "level": 2,
+  "label": "Chapter 2. Of Nine Sorts of False Peace",
+  "short": "Chapter 2",
+  "paras": [
+   "CHAPTER II."
+  ],
+  "show": [
+   "Chapter II"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3",
+  "level": 2,
+  "label": "Chapter 3. “Let Him Kiss Me with the Kiss of His Mouth”",
+  "short": "Chapter 3",
+  "paras": [
+   "CHAPTER III."
+  ],
+  "show": [
+   "Chapter III"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "4",
+  "level": 2,
+  "label": "Chapter 4. “Thy Breasts Are Better than Wine”",
+  "short": "Chapter 4",
+  "paras": [
+   "CHAPTER IV."
+  ],
+  "show": [
+   "Chapter IV"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5",
+  "level": 2,
+  "label": "Chapter 5. “I Sat Down under His Shadow Whom I Desired, and His Fruit Was Sweet to My Palate”",
+  "short": "Chapter 5",
+  "paras": [
+   "CHAPTER V."
+  ],
+  "show": [
+   "Chapter V"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "6",
+  "level": 2,
+  "label": "Chapter 6. “The King Brought Me into the Cellar of Wine, He Set in Order Charity in Me”",
+  "short": "Chapter 6",
+  "paras": [
+   "CHAPTER VI."
+  ],
+  "show": [
+   "Chapter VI"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "7",
+  "level": 2,
+  "label": "Chapter 7. “Stay Me Up with Flowers, Compass Me About with Apples: Because I Languish with Love”",
+  "short": "Chapter 7",
+  "paras": [
+   "CHAPTER VII."
+  ],
+  "show": [
+   "Chapter VII"
+  ]
+ }
+]

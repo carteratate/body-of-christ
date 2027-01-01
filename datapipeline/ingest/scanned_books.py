@@ -271,6 +271,27 @@ BERNARD_SEASONS = Book(
     "scan, OCR checked against the page images (5.6c)",
     date_display="12th century", parts=("melleray-bernard-seasons-1b",))
 
+TERESA_EXCLAMATIONS = Book(
+    "baker-teresa-exclamations", "minorworksofstte00tere_0", "exclamations",
+    "Exclamations of the Soul to God", "Teresa of Avila", 1569, "other",
+    "Minor Works of St. Teresa, translated by the Benedictines of Stanbrook, revised by Benedict "
+    "Zimmerman (London: Thomas Baker, 1913), the Exclamations, Internet Archive scan, OCR checked against "
+    "the page images (5.6c)")
+
+TERESA_CONCEPTIONS = Book(
+    "baker-teresa-conceptions", "minorworksofstte00tere_0", "conceptions-of-the-love-of-god",
+    "Conceptions of the Love of God", "Teresa of Avila", 1574, "treatise",
+    "Minor Works of St. Teresa, translated by the Benedictines of Stanbrook, revised by Benedict "
+    "Zimmerman (London: Thomas Baker, 1913), the Conceptions, Internet Archive scan, OCR checked against "
+    "the page images (5.6c)")
+
+TERESA_MAXIMS = Book(
+    "baker-teresa-maxims", "minorworksofstte00tere_0", "maxims",
+    "Maxims of St. Teresa", "Teresa of Avila", 1583, "other",
+    "Minor Works of St. Teresa, translated by the Benedictines of Stanbrook, revised by Benedict "
+    "Zimmerman (London: Thomas Baker, 1913), the Maxims, Internet Archive scan, OCR checked against "
+    "the page images (5.6c)")
+
 LITTLE_FLOWERS = Book(
     "kegan-little-flowers", "littleflowersofs00unse", "little-flowers",
     "The Little Flowers of Saint Francis", "Anonymous", 1390, "other",
@@ -389,7 +410,8 @@ BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, C
                            FRANCIS_WRITINGS, CATHERINE_DIALOGUE, BRIDGET_REVELATIONS,
                            SCUPOLI_COMBAT, BONILLA_PEACE, FISHER_PSALMS,
                            NEWMAN_NORFOLK, NEWMAN_MIXED, NEWMAN_MEDITATIONS, CONTRA_GENTILES_4,
-                           BELLARMINE_SEVEN_WORDS, BERNARD_SEASONS)
+                           BELLARMINE_SEVEN_WORDS, BERNARD_SEASONS,
+                           TERESA_EXCLAMATIONS, TERESA_CONCEPTIONS, TERESA_MAXIMS)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close

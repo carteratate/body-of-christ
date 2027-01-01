@@ -678,6 +678,28 @@ def test_bernard_sermons_advent_christmas():
     assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
 
 
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.TERESA_CONCEPTIONS.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_teresa_minor_works():
+    texts = {}
+    for book, keys in ((M.TERESA_EXCLAMATIONS, [str(n) for n in range(1, 17)]),
+                       (M.TERESA_CONCEPTIONS, ["introduction", *(str(n) for n in range(1, 8))]),
+                       (M.TERESA_MAXIMS, ["maxims"])):
+        doc = M.build_document(book)
+        assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == keys
+        texts[book.slug] = text = "\n\n".join(p.content for p in doc.passages)
+        assert not re.search(r"[*†‡|^§¶\"]|“ | ”", text)
+        assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
+    # Lines the scan left out at the foot of a page.
+    assert "love alone gives value to our actions" in texts["exclamations"]
+    conceptions = texts["conceptions-of-the-love-of-god"]
+    assert "this our true Lover has need of us" in conceptions
+    # The editors' lists of a chapter's sections, and their notes.
+    assert "Peace proceeding from laxity" not in conceptions and "Migne" not in conceptions
+    numbers = [int(n) for n in re.findall(r"(?m)^(\d+)\. ", texts["maxims"])]
+    assert numbers == list(range(1, 70))
+
+
 @pytest.mark.skipif(not (TEXTS_DIR / f"{M.LITTLE_FLOWERS.work}.json").exists(),
                     reason="frozen OCR text not present")
 def test_little_flowers():
