@@ -20,7 +20,8 @@ const state = vi.hoisted(() => ({
   pathname: "/history",
 }));
 
-vi.mock("next/navigation", () => ({ usePathname: () => state.pathname }));
+const router = { prefetch: vi.fn() };
+vi.mock("next/navigation", () => ({ usePathname: () => state.pathname, useRouter: () => router }));
 vi.mock("./Sidebar", () => ({ Sidebar: () => null }));
 vi.mock("./MobileTopBar", () => ({ MobileTopBar: () => null }));
 vi.mock("@/components/common/PageSkeletons", () => ({ DestinationPageSkeleton: () => <p>skeleton</p> }));
