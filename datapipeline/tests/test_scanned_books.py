@@ -214,6 +214,12 @@ def test_marmion_christ_the_ideal_of_the_monk():
     # the five notes Marmion sets at the end of a conference stay.
     assert "INDEX OF" not in text and "Baudrillart" not in text and "IDEAL OF THE MONK" not in text
     assert sum("Note" in p.content.split("\n\n") for p in doc.passages) == 5
+    # Every conference's numbered sections run in order from I.
+    sections = [re.findall(r"(?m)^([IVX]+)\.$", "\n\n".join(
+        p.content for p in doc.passages if p.chapter_label == label)) for label in labels]
+    numerals = "I II III IV V VI VII VIII IX X XI".split()
+    assert all(found == numerals[:len(found)] for found in sections)
+    assert sum(map(len, sections)) == 115
     assert not re.search(r"[a-z.,;:”]\d", text)
     assert "what our Lord called “the tradition of men.”" in text
     assert text.endswith("Si revera Deum quaerit.”") or text.endswith("Si revera Deum quaerit.")

@@ -4737,7 +4737,7 @@
   "passage": "0260",
   "find": "which make her",
   "replace": "which makes her",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+  "why": "p. 171: the printer’s slip, set right."
  },
  {
   "passage": "0261",
@@ -4977,7 +4977,7 @@
   "passage": "0269",
   "find": "has he determined",
   "replace": "has He determined",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+  "why": "p. 177: the printer’s slip, set right."
  },
  {
   "passage": "0270",
@@ -5109,7 +5109,7 @@
   "passage": "0276",
   "find": "will show",
   "replace": "show",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+  "why": "p. 182: the printer’s slip, set right."
  },
  {
   "passage": "0276",
@@ -5319,7 +5319,7 @@
   "passage": "0287",
   "find": "us; me must",
   "replace": "us; we must",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+  "why": "p. 189: the printer’s slip, set right."
  },
  {
   "passage": "0289",
@@ -5355,13 +5355,13 @@
   "passage": "0290",
   "find": "asks wha the",
   "replace": "asks what the",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+  "why": "p. 191: the printer’s slip, set right."
  },
  {
   "passage": "0290",
   "find": "what the must",
   "replace": "what he must",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+  "why": "p. 191: the printer’s slip, set right."
  },
  {
   "passage": "0290",
@@ -5415,7 +5415,7 @@
   "passage": "0294",
   "find": "dipossess",
   "replace": "dispossess",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+  "why": "p. 194: the printer’s slip, set right."
  },
  {
   "passage": "0294",
@@ -5439,7 +5439,7 @@
   "passage": "0295",
   "find": "the detachment resulting",
   "replace": "the attachment resulting",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+  "why": "p. 195: the printer’s slip, set right: “detachment”, against the sense."
  },
  {
   "passage": "0296",
@@ -5661,7 +5661,7 @@
   "passage": "0302",
   "find": "such as extent",
   "replace": "such an extent",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+  "why": "p. 199: the printer’s slip, set right."
  },
  {
   "passage": "0302",
@@ -5709,7 +5709,7 @@
   "passage": "0304",
   "find": "know",
   "replace": "knew",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+  "why": "p. 200: the printer’s slip, set right."
  },
  {
   "passage": "0305",
@@ -5901,13 +5901,13 @@
   "passage": "0312",
   "find": "world.",
   "replace": "world,",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+  "why": "p. 206: the printer’s slip, set right."
  },
  {
   "passage": "0312",
   "find": "reignest world, without",
   "replace": "reignest world without",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+  "why": "p. 206: the printer’s slip, set right."
  },
  {
   "passage": "0312",
@@ -11934,27 +11934,12 @@
   "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
  },
  {
-  "passage": "0033",
-  "continues": true,
-  "why": "the sentence runs on from the passage before."
- },
- {
   "passage": "0034",
   "continues": true,
   "why": "the sentence runs on from the passage before."
  },
  {
-  "passage": "0039",
-  "continues": true,
-  "why": "the sentence runs on from the passage before."
- },
- {
   "passage": "0052",
-  "continues": true,
-  "why": "the sentence runs on from the passage before."
- },
- {
-  "passage": "0061",
   "continues": true,
   "why": "the sentence runs on from the passage before."
  },
@@ -11985,11 +11970,6 @@
  },
  {
   "passage": "0225",
-  "continues": true,
-  "why": "the sentence runs on from the passage before."
- },
- {
-  "passage": "0282",
   "continues": true,
   "why": "the sentence runs on from the passage before."
  },
@@ -42256,7 +42236,7 @@
   "passage": "0030",
   "find": "He telles us",
   "replace": "He tells us",
-  "why": "pp. 15–16: the printer’s slip, set right."
+  "why": "p. 15: a misread word: the page has “tells”."
  },
  {
   "passage": "0035",
@@ -42718,7 +42698,7 @@
   "passage": "0666",
   "find": "amongst us: Et",
   "replace": "amongst us”: Et",
-  "why": "pp. 433–434: the quotation marks as the page has them."
+  "why": "p. 434: a quotation the book opens and does not close."
  },
  {
   "passage": "0624",
@@ -45485,5 +45465,221 @@
   "find": "too literally. Here",
   "replace": "too literally: Here",
   "why": "p. 83: a blotted colon, which the scan read as an exclamation mark."
+ },
+ {
+  "passage": "0251",
+  "find": "“the chief comer stone”",
+  "replace": "“the chief corner stone”",
+  "why": "pp. 165–166: a misread word."
+ },
+ {
+  "passage": "0155",
+  "find": "Adauge nobis",
+  "replace": "Adauge nobis fidem.",
+  "why": "p. 103: a word broken in two by the scan."
+ },
+ {
+  "passage": "0332",
+  "find": "the soul to (soul) to God;",
+  "replace": "the soul to God;",
+  "why": "p. 218: a word set twice by an earlier correction."
+ },
+ {
+  "passage": "0358",
+  "find": "majesty, jesty, and",
+  "replace": "majesty, and",
+  "why": "pp. 233–234: the end of a word set twice by an earlier correction."
+ },
+ {
+  "passage": "0518",
+  "find": "an undivided ed love.",
+  "replace": "an undivided love.",
+  "why": "p. 340: the end of a word set twice by an earlier correction."
+ },
+ {
+  "passage": "0340",
+  "find": "applicet, (non sibi) non sibi;",
+  "replace": "applicet, non sibi;",
+  "why": "pp. 222–223: words set twice by an earlier correction."
+ },
+ {
+  "passage": "0328",
+  "find": "misertus (est) est",
+  "replace": "misertus est",
+  "why": "pp. 215–216: a word set twice by an earlier correction."
+ },
+ {
+  "passage": "0306",
+  "find": "foxess have",
+  "replace": "foxes have",
+  "why": "pp. 201–202: a misread word."
+ },
+ {
+  "passage": "0581",
+  "find": "perfecta[ni]",
+  "replace": "perfecta[m]",
+  "why": "pp. 378–379: a misread letter."
+ },
+ {
+  "passage": "0383",
+  "find": "illam quae perfecta.",
+  "replace": "illam quae perfecta [est].",
+  "why": "pp. 250–251: a word lost by an earlier correction."
+ },
+ {
+  "passage": "0610",
+  "find": "first of all those with whom",
+  "replace": "first of all he with whom",
+  "why": "p. 398: as the page has it."
+ },
+ {
+  "passage": "0440",
+  "find": "abundantly it, having",
+  "replace": "abundantly if, having",
+  "why": "pp. 287–288: a broken letter on the page."
+ },
+ {
+  "passage": "0360",
+  "find": "beware of this, or it is",
+  "replace": "beware of this, for it is",
+  "why": "p. 235: the first letter of “for” is broken on the page."
+ },
+ {
+  "passage": "0359",
+  "find": "above. VI.",
+  "replace": "above.\n\nVI.",
+  "why": "p. 234: the section number on its own line."
+ },
+ {
+  "passage": "0366",
+  "find": "For—and here I approach",
+  "replace": "VII.\n\nFor—and here I approach",
+  "why": "pp. 238–239: the section number, left out by the scan."
+ },
+ {
+  "passage": "0262",
+  "find": "Christum. Let us then study",
+  "replace": "Christum.\n\nLet us then study",
+  "why": "pp. 172–173: a paragraph of the page."
+ },
+ {
+  "passage": "0356",
+  "find": "go astray …",
+  "replace": "go astray.",
+  "why": "pp. 232–233: the page has one full stop."
+ },
+ {
+  "passage": "0120",
+  "find": "The true monk whose",
+  "replace": "The true monk, whose",
+  "why": "pp. 77–78: the comma of the page."
+ },
+ {
+  "passage": "0656",
+  "find": "his brethren …,",
+  "replace": "his brethren …",
+  "why": "p. 427: no comma on the page."
+ },
+ {
+  "passage": "0656",
+  "find": "the Sacraments …,",
+  "replace": "the Sacraments …",
+  "why": "p. 427: no comma on the page."
+ },
+ {
+  "passage": "0496",
+  "find": "the Cross.!”",
+  "replace": "the Cross!”",
+  "why": "p. 325: the stop belongs to the note's call."
+ },
+ {
+  "passage": "0158",
+  "find": "erit nobis.?",
+  "replace": "erit nobis?",
+  "why": "pp. 104–105: the stop belongs to the note's call."
+ },
+ {
+  "passage": "0116",
+  "find": "but do it not let it",
+  "replace": "but do not let it",
+  "why": "pp. 75–76: the printer’s slip (“do it not let it”), set right."
+ },
+ {
+  "passage": "0128",
+  "find": "them—without, seeking to",
+  "replace": "them—without seeking to",
+  "why": "p. 83: the printer’s slip (a comma too many), set right."
+ },
+ {
+  "passage": "0176",
+  "find": "in Heaven And besides",
+  "replace": "in Heaven? And besides",
+  "why": "pp. 116–117: the printer’s slip (the question mark left out), set right."
+ },
+ {
+  "passage": "0324",
+  "find": "deprive God, of",
+  "replace": "deprive God of",
+  "why": "pp. 213–214: the printer’s slip (a comma too many), set right."
+ },
+ {
+  "passage": "0554",
+  "find": "only after, having",
+  "replace": "only after having",
+  "why": "pp. 361–362: the printer’s slip (a comma too many), set right."
+ },
+ {
+  "passage": "0564",
+  "find": "Dominus, vester",
+  "replace": "Dominus vester",
+  "why": "pp. 368–369: the printer’s slip (a comma too many), set right."
+ },
+ {
+  "passage": "0370",
+  "find": "fortis mittit",
+  "replace": "foris mittit",
+  "why": "p. 241: the printer’s slip (“fortis”; p. 360 has “foris”), set right."
+ },
+ {
+  "passage": "0277",
+  "find": "propri voluntate",
+  "replace": "propria voluntate",
+  "why": "pp. 182–183: the printer’s slip (“propri”), set right."
+ },
+ {
+  "passage": "0273",
+  "find": "scandal”, Scandalorum spinea,",
+  "replace": "scandal”, Scandalorum spinae,",
+  "why": "pp. 179–180: the printer’s slip (“spinea”; p. 410 has “spinae”), set right."
+ },
+ {
+  "passage": "0597",
+  "find": "hands I command My",
+  "replace": "hands I commend My",
+  "why": "pp. 388–389: the printer’s slip (“command”), set right."
+ },
+ {
+  "passage": "0494",
+  "find": "about to say us:",
+  "replace": "about to say to us:",
+  "why": "p. 324: the printer’s slip (“to” left out), set right."
+ },
+ {
+  "passage": "0434",
+  "find": "he murmur not with his lips,",
+  "replace": "he murmur not only with his lips,",
+  "why": "p. 283: the printer’s slip (“only” left out: the sentence goes on “but even in his heart”), set right."
+ },
+ {
+  "passage": "0282",
+  "find": "\n\nLet us also accept",
+  "replace": "Let us also accept",
+  "why": "pp. 185–186: an empty line at the head of the page."
+ },
+ {
+  "passage": "0155",
+  "find": "fidem. / idem. Let",
+  "replace": "fidem. Let",
+  "why": "p. 103: a word broken in two by the scan."
  }
 ]
