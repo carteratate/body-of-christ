@@ -5032,5 +5032,116 @@
   "find": "participa-tions",
   "replace": "participations",
   "why": "pp. 37–38: read on the page image."
+ },
+ {
+  "passage": "0309",
+  "continues": true,
+  "why": "p. 244: the reference runs on over the page: “(Heb. xii. 15)”."
+ },
+ {
+  "passage": "0166",
+  "continues": true,
+  "why": "p. 126: no new paragraph: the page opens flush left, and this book indents every paragraph."
+ },
+ {
+  "passage": "0244",
+  "continues": true,
+  "why": "p. 189: no new paragraph: the page opens flush left, and this book indents every paragraph."
+ },
+ {
+  "passage": "0006",
+  "find": "disciples (Jo. xvii. 25):",
+  "replace": "disciples (Jo. xvi. 25):",
+  "why": "pp. 4–5: a printer’s slip in the reference: the words quoted are John xvi. 25."
+ },
+ {
+  "passage": "0009",
+  "find": "said (Matth. xi. 17):",
+  "replace": "said (Matth. xi. 27):",
+  "why": "pp. 6–7: a printer’s slip in the reference: the words quoted are Matthew xi. 27."
+ },
+ {
+  "passage": "0034",
+  "find": "said (Jo. i. 8):",
+  "replace": "said (Jo. i. 3):",
+  "why": "pp. 25–26: a printer’s slip in the reference: the words quoted are John i. 3."
+ },
+ {
+  "passage": "0107",
+  "find": "and (Jo. v. 7):",
+  "replace": "and (1 Jo. v. 7):",
+  "why": "pp. 83–84: a printer’s slip in the reference: the words quoted are 1 John v. 7, as the book prints it on p. 72."
+ },
+ {
+  "passage": "0106",
+  "find": "Father (Jo. xv. 6),",
+  "replace": "Father (Jo. xv. 26),",
+  "why": "p. 83: a printer’s slip in the reference: the words quoted are John xv. 26."
+ },
+ {
+  "passage": "0122",
+  "find": "and (Rom. xiv. 7):",
+  "replace": "and (Rom. xiv. 17):",
+  "why": "pp. 94–95: a printer’s slip in the reference: the words quoted are Romans xiv. 17."
+ },
+ {
+  "passage": "0331",
+  "find": "said (Osee i. 2):",
+  "replace": "said (Osee i. 11):",
+  "why": "p. 263: a printer’s slip in the reference: the words quoted are Osee i. 11."
+ },
+ {
+  "passage": "0332",
+  "find": "to Isa. ix. 11,",
+  "replace": "to Isa. ix. 7,",
+  "why": "pp. 263–264: a printer’s slip in the reference: the words quoted are Isaias ix. 7."
+ },
+ {
+  "passage": "0373",
+  "find": "says (1 Cor. xv. 18):",
+  "replace": "says (1 Cor. xv. 43):",
+  "why": "pp. 296–297: a printer’s slip in the reference: the words quoted are 1 Corinthians xv. 43."
+ },
+ {
+  "passage": "0052",
+  "find": "created her —namely,",
+  "replace": "created her—namely,",
+  "why": "p. 39: no space beside the dash."
+ },
+ {
+  "passage": "0077",
+  "find": "essence— indeed",
+  "replace": "essence—indeed",
+  "why": "pp. 59–60: no space beside the dash."
+ },
+ {
+  "passage": "0079",
+  "find": "the Father —and",
+  "replace": "the Father—and",
+  "why": "pp. 61–62: no space beside the dash."
+ },
+ {
+  "passage": "0256",
+  "find": "first principle— namely,",
+  "replace": "first principle—namely,",
+  "why": "p. 201: no space beside the dash."
+ },
+ {
+  "passage": "0349",
+  "find": "flesh— will",
+  "replace": "flesh—will",
+  "why": "pp. 278–279: no space beside the dash."
+ },
+ {
+  "passage": "0356",
+  "find": "xli.). there",
+  "replace": "xli.) there",
+  "why": "pp. 284–285: a stray stop in the print."
+ },
+ {
+  "passage": "0401",
+  "find": "saying of Job (xv. 12),",
+  "replace": "saying of Job (xiv. 12),",
+  "why": "pp. 319–320: a printer’s slip in the reference: the words quoted are Job xiv. 12."
  }
 ]
