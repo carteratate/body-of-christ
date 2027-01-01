@@ -7912,5 +7912,17 @@
   "find": "At times I had a mind",
   "replace": "“At times I had a mind",
   "why": "pp. 20–21: the printer's slip: the speech goes on and closes after “in part”, but this paragraph does not open its mark again."
+ },
+ {
+  "passage": "0168",
+  "find": "God\n\nshoweth Himself",
+  "replace": "God showeth Himself",
+  "why": "pp. 187–188: the sentence runs on; no new paragraph."
+ },
+ {
+  "passage": "0173",
+  "find": "by nothing ever that could be done or said could it henceforth be whatsoever that",
+  "replace": "by nothing whatsoever that",
+  "why": "pp. 193–194: a line the scan read twice."
  }
 ]

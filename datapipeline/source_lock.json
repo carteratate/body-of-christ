@@ -13649,6 +13649,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/divineconsolatio00angeuoft/divineconsolatio00angeuoft_djvu.xml",
+  "sha256": "420782eb39e41b178dcbde5129859d49b47f38ff8c88843b2850767b9099790b",
+  "bytes": 5982819,
+  "url": "https://archive.org/download/divineconsolatio00angeuoft/divineconsolatio00angeuoft_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/divineconsolatio00angeuoft/divineconsolatio00angeuoft_page_numbers.json",
+  "sha256": "1196ce166168fc260a5c3fcb09e6c24a041a4d9a9597b71488b3023a240f5248",
+  "bytes": 54072,
+  "url": "https://archive.org/download/divineconsolatio00angeuoft/divineconsolatio00angeuoft_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/divinetrinitydog00pohluoft/divinetrinitydog00pohluoft_djvu.xml",
   "sha256": "77ce5b08ce0c72b6dbd7a8d8fba7784bba6248b95d6f705bfc6051c0cae32d53",
   "bytes": 6995491,

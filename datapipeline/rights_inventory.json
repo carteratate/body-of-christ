@@ -21939,6 +21939,24 @@
   "planned_for": null
  },
  {
+  "work": "The Book of Divine Consolation",
+  "author": "Angela of Foligno",
+  "collection": "medieval",
+  "source_path": "theologians/divineconsolatio00angeuoft/",
+  "document_id": "8a6f78be-f890-5665-9e44-fd93f7d61627",
+  "edition": "The Book of Divine Consolation of the Blessed Angela of Foligno, translated from the Italian by Mary G. Steegmann, introduction by Algar Thorold (The New Medieval Library; London: Chatto and Windus; New York: Duffield, 1909; no imprimatur), pp. 1-265; Internet Archive scan divineconsolatio00angeuoft",
+  "translator": "Mary G. Steegmann",
+  "first_published": 1909,
+  "source_url": "https://archive.org/details/divineconsolatio00angeuoft",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by Mary G. Steegmann (1909)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "The Divine Trinity",
   "author": "Joseph Pohle, adapted by Arthur Preuss",
   "collection": "medieval",
