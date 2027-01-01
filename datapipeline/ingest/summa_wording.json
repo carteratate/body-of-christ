@@ -120,7 +120,7 @@
   {"paragraph": "FP_Q13_A7-p19", "find": "not necessary by nature or otherwise of things", "replace": "not necessary to consider the order of things", "volume": "dom-v1", "leaf": 219, "read_from": "page image"},
   {"paragraph": "FP_Q13_A8-p5", "find": "[loedit pedem]", "replace": "[laedit pedem]", "volume": "dom-v1", "leaf": 220, "read_from": "page image"},
   {"paragraph": "FP_Q13_A8-p5", "find": "substance sometimes for its operation,", "replace": "substance sometimes from its operation,", "volume": "dom-v1", "leaf": 220, "read_from": "page image"},
-  {"paragraph": "FP_Q13_A8-p8", "find": "the stone itself; for", "replace": "the stone in itself; for", "volume": "dom-v1", "leaf": 220, "read_from": "scan text"},
+  {"paragraph": "FP_Q13_A8-p8", "find": "nature of the stone itself;", "replace": "nature of stone in itself;", "volume": "dom-v1", "leaf": 220, "read_from": "page image"},
   {"paragraph": "FP_Q13_A9-p6", "find": "as concerns images, the same", "replace": "as concerns names, the same", "volume": "dom-v1", "leaf": 223, "read_from": "page image"},
   {"paragraph": "FP_Q13_A9-p6", "find": "names given to us to", "replace": "names given by us to", "volume": "dom-v1", "leaf": 223, "read_from": "page image"},
   {"paragraph": "FP_Q13_A9-p8", "find": "among the Hebrew; and this", "replace": "among the Hebrews; and this", "volume": "dom-v1", "leaf": 223, "read_from": "scan text"},
