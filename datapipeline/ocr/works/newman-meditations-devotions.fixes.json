@@ -9329,5 +9329,171 @@
   "find": "outward forms, O Amor",
   "replace": "outward forms. O Amor",
   "why": "pp. 372–373: read on the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "attingens a",
+  "replace": "attingens à",
+  "why": "p. 293: a line-by-line reading against the page image: 'attingens a' is printed 'attingens à'."
+ },
+ {
+  "passage": "0154",
+  "find": "I.",
+  "replace": "I",
+  "why": "p. 299: a line-by-line reading against the page image: 'I.' is printed 'I'."
+ },
+ {
+  "passage": "0155",
+  "find": "Strange",
+  "replace": "strange",
+  "why": "p. 300: a line-by-line reading against the page image: 'Strange' is printed 'strange'."
+ },
+ {
+  "passage": "0159",
+  "find": "II.",
+  "replace": "II",
+  "why": "p. 304: a line-by-line reading against the page image: 'II.' is printed 'II'."
+ },
+ {
+  "passage": "0161",
+  "find": "admitted Him",
+  "replace": "admitted him",
+  "why": "p. 306: a line-by-line reading against the page image: 'admitted Him' is printed 'admitted him'."
+ },
+ {
+  "passage": "0161",
+  "find": "Brute!",
+  "replace": "Brutë!",
+  "why": "p. 306: a line-by-line reading against the page image: 'Brute!' is printed 'Brutë!'."
+ },
+ {
+  "passage": "0178",
+  "find": "of;",
+  "replace": "of",
+  "why": "p. 322: a line-by-line reading against the page image: 'of;' is printed 'of'."
+ },
+ {
+  "passage": "0179",
+  "find": "a:",
+  "replace": "a",
+  "why": "p. 323: a line-by-line reading against the page image: 'a:' is printed 'a'."
+ },
+ {
+  "passage": "0179",
+  "find": "Thursday.",
+  "replace": "Thursday",
+  "why": "p. 323: a line-by-line reading against the page image: 'Thursday.' is printed 'Thursday'."
+ },
+ {
+  "passage": "0182",
+  "find": "III.",
+  "replace": "III",
+  "why": "p. 327: a line-by-line reading against the page image: 'III.' is printed 'III'."
+ },
+ {
+  "passage": "0185",
+  "find": "hour;",
+  "replace": "hour.",
+  "why": "p. 329: a line-by-line reading against the page image: 'hour;' is printed 'hour.'."
+ },
+ {
+  "passage": "0188",
+  "find": "IV.",
+  "replace": "IV",
+  "why": "p. 333: a line-by-line reading against the page image: 'IV.' is printed 'IV'."
+ },
+ {
+  "passage": "0200",
+  "find": "slave,",
+  "replace": "slave.",
+  "why": "p. 344: a line-by-line reading against the page image: 'slave,' is printed 'slave.'."
+ },
+ {
+  "passage": "0202",
+  "find": "V.",
+  "replace": "V",
+  "why": "p. 347: a line-by-line reading against the page image: 'V.' is printed 'V'."
+ },
+ {
+  "passage": "0209",
+  "find": "mouth.",
+  "replace": "mouth,",
+  "why": "p. 353: a line-by-line reading against the page image: 'mouth.' is printed 'mouth,'."
+ },
+ {
+  "passage": "0144",
+  "find": "the \" Crown of Jesus\" p. 410.",
+  "replace": "the \" Crown of Jesus,\" p. 410.",
+  "why": "pp. 256–262: read on the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "O Mary!\n\nOur Lord",
+  "replace": "O Mary! Our Lord",
+  "why": "pp. 265–269: the print has no paragraph here; read on the page image."
+ },
+ {
+  "passage": "0149",
+  "find": "of His Word: The gift of Counsel,",
+  "replace": "of His Word:\n\nThe gift of Counsel,",
+  "why": "pp. 277–279: the print opens a paragraph here; read on the page image."
+ },
+ {
+  "passage": "0149",
+  "find": "battle with my foe: The gift of Knowledge,",
+  "replace": "battle with my foe:\n\nThe gift of Knowledge,",
+  "why": "pp. 277–279: the print opens a paragraph here; read on the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "what perfection in religious service",
+  "replace": "what imperfection in religious service",
+  "why": "pp. 285–288: read on the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "place myself there. I adore Thee,",
+  "replace": "place myself there.\n\nI adore Thee,",
+  "why": "pp. 288–293: the print opens a paragraph here; read on the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "sedentem in tenebris et umbra",
+  "replace": "sedentem in tenebris et umbrâ",
+  "why": "pp. 293–299: read on the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "me by my name. He knows",
+  "replace": "me by my name, He knows",
+  "why": "pp. 299–300: read on the page image."
+ },
+ {
+  "passage": "0187",
+  "continues": true,
+  "why": "p. 331: the sentence runs on (the clean-up cut it at the large capital)."
+ },
+ {
+  "passage": "0193",
+  "continues": true,
+  "why": "p. 337: the sentence runs on (the clean-up cut it at the large capital)."
+ },
+ {
+  "passage": "0202",
+  "find": "me as Thine own. Thou",
+  "replace": "me as Thine own, Thou",
+  "why": "pp. 345–347: read on the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "worshipped Thee, Deus meus",
+  "replace": "worshipped Thee. Deus meus",
+  "why": "p. 353: read on the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "sedentes in tenebris et umbra",
+  "replace": "sedentes in tenebris et umbrâ",
+  "why": "pp. 293–299: read on the page image."
  }
 ]

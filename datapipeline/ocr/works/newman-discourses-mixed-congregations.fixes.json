@@ -1690,5 +1690,59 @@
   "find": "quite rooms for",
   "replace": "quite room for",
   "why": "p. 262: printer's error: the print has \"rooms\"."
+ },
+ {
+  "passage": "0211",
+  "find": "sullen ness,",
+  "replace": "sullenness,",
+  "why": "p. 273: a line-by-line reading against the page image: 'sullen ness,' is printed 'sullenness,'."
+ },
+ {
+  "passage": "0227",
+  "find": "rest",
+  "replace": "rest.",
+  "why": "p. 292: a line-by-line reading against the page image: 'rest' is printed 'rest.'."
+ },
+ {
+  "passage": "0230",
+  "find": "creatures",
+  "replace": "creatures,",
+  "why": "p. 295: a line-by-line reading against the page image: 'creatures' is printed 'creatures,'."
+ },
+ {
+  "passage": "0231",
+  "find": "Architect",
+  "replace": "Architect.",
+  "why": "p. 296: a line-by-line reading against the page image: 'Architect' is printed 'Architect.'."
+ },
+ {
+  "passage": "0240",
+  "find": "death",
+  "replace": "death,",
+  "why": "p. 308: a line-by-line reading against the page image: 'death' is printed 'death,'."
+ },
+ {
+  "passage": "0266",
+  "find": "exhaustion, of",
+  "replace": "exhaustion, or",
+  "why": "p. 341: a line-by-line reading against the page image: 'exhaustion, of' is printed 'exhaustion, or'."
+ },
+ {
+  "passage": "0272",
+  "find": "fat",
+  "replace": "the",
+  "why": "p. 348: a line-by-line reading against the page image: 'fat' is printed 'the'."
+ },
+ {
+  "passage": "0273",
+  "find": "bearing",
+  "replace": "the bearing",
+  "why": "p. 348: a line-by-line reading against the page image: 'bearing' is printed 'the bearing'."
+ },
+ {
+  "passage": "0235",
+  "find": "my brethren,that",
+  "replace": "my brethren, that",
+  "why": "pp. 302–303: read on the page image."
  }
 ]
