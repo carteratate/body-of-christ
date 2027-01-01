@@ -418,7 +418,7 @@
   "start": "^Hitherto you have been wont to seek prayers",
   "end": "^1:6 16:2"
  },
- "check_note": "The 63 chapters; the editors' note, the short life and the appendix by Bossuet left out",
+ "check_note": "The 63 chapters; the editors' note, the short life and the appendix (an editor's introduction and a treatise by Bossuet) left out",
  "model": "claude-sonnet-5-5",
  "ceiling_usd": 0.0,
  "sample": {

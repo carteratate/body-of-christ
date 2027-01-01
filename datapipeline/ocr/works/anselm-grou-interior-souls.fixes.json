@@ -1242,12 +1242,6 @@
   "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
  },
  {
-  "passage": "0289",
-  "find": "it.\n\n4th.",
-  "replace": "it. 4th.",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
- },
- {
   "passage": "0290",
   "find": "\" /",
   "replace": "\"I",
@@ -1620,12 +1614,6 @@
   "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
  },
  {
-  "passage": "0383",
-  "find": "God.\n\nThe",
-  "replace": "God. The",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
- },
- {
   "passage": "0385",
   "find": "ab}7ss;",
   "replace": "abyss;",
@@ -1714,11 +1702,6 @@
   "find": "and'",
   "replace": "and",
   "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
- },
- {
-  "passage": "0136",
-  "continues": true,
-  "why": "the sentence runs on from the passage before."
  },
  {
   "passage": "0001",
@@ -4811,18 +4794,6 @@
   "why": "p. 369: one opening quotation mark in the book."
  },
  {
-  "passage": "0117",
-  "find": "“' Father, into",
-  "replace": "“Father, into",
-  "why": "pp. 113–114: a stray mark."
- },
- {
-  "passage": "0117",
-  "find": "my spirit: ' I give",
-  "replace": "my spirit: I give",
-  "why": "pp. 113–114: a stray mark."
- },
- {
   "passage": "0315",
   "find": "over her more\n\nu and more,",
   "replace": "over her more and more,",
@@ -5087,28 +5058,10 @@
   "why": "p. 193: a new paragraph opens here in the book, its line set in."
  },
  {
-  "passage": "0214",
-  "find": "reason to humble ourselves. If we were humble",
-  "replace": "reason to humble ourselves.\n\nIf we were humble",
-  "why": "p. 210: a new paragraph opens here in the book, its line set in."
- },
- {
-  "passage": "0245",
-  "find": "total dependence upon God? We must annihilate ourselves",
-  "replace": "total dependence upon God?\n\nWe must annihilate ourselves",
-  "why": "p. 241: a new paragraph opens here in the book, its line set in."
- },
- {
   "passage": "0286",
   "find": "this law of love. Therefore we must love",
   "replace": "this law of love.\n\nTherefore we must love",
   "why": "p. 279: a new paragraph opens here in the book, its line set in."
- },
- {
-  "passage": "0383",
-  "find": "he ought to practise. The crucifix makes known",
-  "replace": "he ought to practise.\n\nThe crucifix makes known",
-  "why": "p. 371: a new paragraph opens here in the book, its line set in."
  },
  {
   "passage": "0114",
@@ -6459,5 +6412,64 @@
   "find": "as possible—we must",
   "replace": "as possible; we must",
   "why": "pp. 110–111: a semicolon in the book."
+ },
+ {
+  "passage": "0009",
+  "find": "of Godmade Man,",
+  "replace": "of God-made Man,",
+  "why": "pp. 9–10: the printer's slip, the hyphen left out."
+ },
+ {
+  "passage": "0055",
+  "find": "her, even in his life,",
+  "replace": "her, even in this life,",
+  "why": "pp. 55–56: the printer's slip."
+ },
+ {
+  "passage": "0055",
+  "find": "and I in Thee. And",
+  "replace": "and I in Thee.” And",
+  "why": "pp. 55–56: the printer's slip, the quotation left open."
+ },
+ {
+  "passage": "0209",
+  "find": "prescribed for me by obedience. What",
+  "replace": "prescribed for me by obedience.” What",
+  "why": "pp. 204–205: the printer's slip, the quotation left open."
+ },
+ {
+  "passage": "0323",
+  "find": "know Thy commandments. It is",
+  "replace": "know Thy commandments.” It is",
+  "why": "pp. 313–314: the printer's slip, the quotation left open."
+ },
+ {
+  "passage": "0328",
+  "find": "the place of God to Him.",
+  "replace": "the place of God to him.",
+  "why": "pp. 317–318: the printer's slip, the child is meant."
+ },
+ {
+  "passage": "0214",
+  "continues": true,
+  "why": "p. 209: the sentence runs on from the page before."
+ },
+ {
+  "passage": "0117",
+  "find": "say, “' Father, into",
+  "replace": "say, “‘Father, into",
+  "why": "pp. 113–114: the print's quotation marks."
+ },
+ {
+  "passage": "0117",
+  "find": "my spirit: ' I give",
+  "replace": "my spirit:’ I give",
+  "why": "pp. 113–114: the print's quotation marks."
+ },
+ {
+  "passage": "0214",
+  "find": "o in ourselves or in others,",
+  "replace": "in ourselves or in others,",
+  "why": "pp. 209–210: the printer’s signature mark O from the foot of p. 209."
  }
 ]
