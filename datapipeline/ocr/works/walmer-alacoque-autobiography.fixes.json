@@ -4155,7 +4155,7 @@
   "passage": "0094",
   "find": "sinner! “Ah! I assure",
   "replace": "sinner!\n\nAh! I assure",
-  "why": "pp. 99–100: read on the page image."
+  "why": "pp. 99–100: a new paragraph; the printer's slip: a closing quotation mark stands after 'sinner!' where no quotation is open."
  },
  {
   "passage": "0095",
@@ -4846,5 +4846,11 @@
   "find": "surprised, —for",
   "replace": "surprised,—for",
   "why": "p. 118: no space stands before the dash."
+ },
+ {
+  "passage": "0091",
+  "find": "address myself self to",
+  "replace": "address myself to",
+  "why": "p. 97: read on the page image."
  }
 ]
