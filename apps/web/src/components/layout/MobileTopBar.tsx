@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { History, Menu } from "lucide-react";
-import { useAppContext } from "./AppShell";
+import { useAppContext } from "./AppContext";
 import { trackNavigationSelected } from "@/lib/analytics";
 
 interface MobileTopBarProps {

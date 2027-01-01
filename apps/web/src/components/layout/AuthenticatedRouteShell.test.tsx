@@ -35,9 +35,9 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("AuthenticatedRouteShell", () => {
-  it("keeps one AppShell mounted across authenticated navigation", () => {
+  it("keeps one AppShell mounted across authenticated navigation", async () => {
     const view = render(<AuthenticatedRouteShell><div>Search page</div></AuthenticatedRouteShell>);
-    expect(screen.getByTestId("authenticated-shell")).toBeTruthy();
+    expect(await screen.findByTestId("authenticated-shell")).toBeTruthy();
     expect(state.mounts).toBe(1);
 
     state.pathname = "/sources";
@@ -59,7 +59,7 @@ describe("AuthenticatedRouteShell", () => {
     expect(screen.queryByTestId("guest-shell")).toBeNull();
   });
 
-  it("draws a question page in the visitor's own frame, and a guest's once the session is refused", () => {
+  it("draws a question page in the visitor's own frame, and a guest's once the session is refused", async () => {
     state.pathname = "/questions/why-pray";
     const view = render(<AuthenticatedRouteShell><div>Question</div></AuthenticatedRouteShell>);
     expect(screen.getByTestId("guest-shell")).toBeTruthy();
@@ -69,7 +69,7 @@ describe("AuthenticatedRouteShell", () => {
     expect(screen.getByTestId("guest-shell")).toBeTruthy();
     document.cookie = "sb-test-auth-token.0=x; path=/";
     view.rerender(<AuthenticatedRouteShell><div>Question</div></AuthenticatedRouteShell>);
-    expect(screen.getByTestId("authenticated-shell")).toBeTruthy();
+    expect(await screen.findByTestId("authenticated-shell")).toBeTruthy();
     act(refuseSession);
     expect(screen.getByTestId("guest-shell")).toBeTruthy();
     document.cookie = "sb-test-auth-token.0=; path=/; max-age=0";

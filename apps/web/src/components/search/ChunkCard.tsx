@@ -30,7 +30,7 @@ import { parseFootnotes } from "@/lib/footnotes";
 import { passageCopyText } from "@/lib/passage-copy";
 import { parseHeadings } from "@/lib/passage-headings";
 import { PassageNotes, PassageText } from "@/components/common/PassageText";
-import { useAppContext } from "@/components/layout/AppShell";
+import { useAppContext } from "@/components/layout/AppContext";
 import { saveFeedbackContext } from "@/lib/feedbackContext";
 import { signupToSaveHref } from "@/lib/questions";
 import { readerHref } from "@/lib/readerNavigation";

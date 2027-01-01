@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { BookOpen } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useAppContext } from "@/components/layout/AppShell";
+import { useAppContext } from "@/components/layout/AppContext";
 import { type TocResponse, getReadingProgress, ReaderMovedError, ReaderRemovedError, ReaderRestrictedError, type ContentsNode, type DocumentInfo, type HeldText, type ReadingProgress, type TocEntry } from "@/lib/api";
 import { loadToc, loadWholeToc } from "@/lib/reader-cache";
 import { ReaderRestrictedNotice } from "./ReaderRestrictedNotice";

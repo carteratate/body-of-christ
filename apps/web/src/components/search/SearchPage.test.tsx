@@ -80,7 +80,7 @@ vi.mock("@/lib/trial", async (importOriginal) => ({
   peekGuestSessionTag: () => "test-session",
 }));
 
-vi.mock("@/components/layout/AppShell", () => ({
+vi.mock("@/components/layout/AppContext", () => ({
   useAppContext: () => ({
     token: testState.token,
     userId: testState.userId,

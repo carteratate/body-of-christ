@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
-import { useAppContext } from "@/components/layout/AppShell";
+import { useAppContext } from "@/components/layout/AppContext";
 import type { SearchSummaryV2 } from "@/lib/api";
 import { prefetchSavedSearchResults } from "@/lib/saved-search-cache";
 import { INTENT_PREFETCH_DELAY_MS } from "@/lib/useIntentPrefetch";

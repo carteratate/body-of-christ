@@ -8,7 +8,7 @@ const state = vi.hoisted(() => ({ pathname: "/sources" }));
 
 vi.mock("next/navigation", () => ({ usePathname: () => state.pathname }));
 vi.mock("next/link", () => import("@/test/next-link-mock"));
-vi.mock("./AppShell", () => ({ useAppContext: () => ({ token: "token" }) }));
+vi.mock("./AppContext", () => ({ useAppContext: () => ({ token: "token" }) }));
 vi.mock("@/lib/analytics", () => ({ trackNavigationSelected: vi.fn() }));
 
 afterEach(cleanup);

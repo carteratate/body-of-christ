@@ -4,7 +4,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import ReactDOM from "react-dom";
 import { IntentLink, Toast, useToast } from "@/components/common";
 import { QuestionPageSkeleton } from "@/components/common/PageSkeletons";
-import { useAppContext } from "@/components/layout/AppShell";
+import { useAppContext } from "@/components/layout/AppContext";
 import { useGuestGate } from "@/components/layout/guestGate";
 import { addBookmark, getQuestion, recordQuestionVisit, type QuestionContent } from "@/lib/api";
 import { trackPassageSaved, trackQuestionSearchStarted, trackQuestionViewed } from "@/lib/analytics";

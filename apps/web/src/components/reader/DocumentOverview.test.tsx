@@ -23,7 +23,7 @@ vi.mock("@/lib/trial", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/trial")>(),
   getGuestSessionToken: () => session.guestToken,
 }));
-vi.mock("@/components/layout/AppShell", () => ({
+vi.mock("@/components/layout/AppContext", () => ({
   useAppContext: () => ({ token: session.token, mobileNavigationOpen: false, openMobileNavigation: vi.fn() }),
 }));
 

@@ -3,7 +3,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
-import { AppContext, type AppContextValue } from "./AppShell";
+import { AppContext, type AppContextValue } from "./AppContext";
 import { Sidebar } from "./Sidebar";
 import { ShellFrame } from "./ShellFrame";
 import { GuestGateContext, type GuestGate } from "./guestGate";

@@ -1,8 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { AppShell } from "./AppShell";
 import { GuestShell } from "./GuestShell";
+import { AppShell } from "./LazyAppShell";
 import { useHasSession } from "./useHasSession";
 import { questionSlugOf } from "@/lib/questions";
 

@@ -26,7 +26,7 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
   usePathname: () => "/questions/why-pray-if-god-knows",
 }));
-vi.mock("@/components/layout/AppShell", () => ({ useAppContext: () => mocks.app }));
+vi.mock("@/components/layout/AppContext", () => ({ useAppContext: () => mocks.app }));
 vi.mock("@/lib/api", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/api")>(),
   getQuestion: mocks.getQuestion, addBookmark: mocks.addBookmark, recordQuestionVisit: mocks.recordQuestionVisit,

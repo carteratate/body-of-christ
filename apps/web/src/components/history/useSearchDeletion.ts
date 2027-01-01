@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { deleteSearch, type SearchSummaryV2 } from "@/lib/api";
 import { evictSavedSearchResults } from "@/lib/saved-search-cache";
-import { useAppContext } from "@/components/layout/AppShell";
+import { useAppContext } from "@/components/layout/AppContext";
 import { trackSearchDeleted } from "@/lib/analytics";
 
 interface SearchDeletionOptions {

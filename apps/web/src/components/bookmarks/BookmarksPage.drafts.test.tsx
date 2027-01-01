@@ -7,7 +7,7 @@ import { BookmarksPage } from "./BookmarksPage";
 
 const getBookmarks = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push() {}, prefetch() {} }), usePathname: () => "/bookmarks", useSearchParams: () => new URLSearchParams() }));
-vi.mock("@/components/layout/AppShell", () => ({ useAppContext: () => ({ token: "t", setBookmarkForChunk: vi.fn() }) }));
+vi.mock("@/components/layout/AppContext", () => ({ useAppContext: () => ({ token: "t", setBookmarkForChunk: vi.fn() }) }));
 vi.mock("@/lib/api", async (original) => ({ ...await original<object>(), getBookmarks }));
 
 const passages = Array.from({ length: 40 }, (_, i) => ({

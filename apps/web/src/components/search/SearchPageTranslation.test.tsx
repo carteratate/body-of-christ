@@ -2,7 +2,7 @@
 
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { AppContext, type AppContextValue } from "@/components/layout/AppShell";
+import { AppContext, type AppContextValue } from "@/components/layout/AppContext";
 import type { Preferences } from "@/lib/api";
 import { getGuestPreferenceDraft, saveGuestPreferenceDraft } from "@/lib/trial";
 import { __forgetLiveTranslationsForTests } from "@/lib/useLiveTranslations";

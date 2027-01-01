@@ -3,7 +3,7 @@
 import { StrictMode, useState } from "react";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { AppContext, type AppContextValue } from "@/components/layout/AppShell";
+import { AppContext, type AppContextValue } from "@/components/layout/AppContext";
 import type { Preferences } from "@/lib/api";
 import { useSearchDefaults } from "@/lib/useSearchDefaults";
 import { SearchPage as SearchPageAlone } from "./SearchPage";

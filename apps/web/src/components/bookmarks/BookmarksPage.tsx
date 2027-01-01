@@ -2,7 +2,7 @@
 
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useAppContext } from "@/components/layout/AppShell";
+import { useAppContext } from "@/components/layout/AppContext";
 import { LoadError } from "@/components/common/LoadError";
 import { SearchField } from "@/components/common/SearchField";
 import { SavedPassagesSkeleton } from "@/components/common/PageSkeletons";
