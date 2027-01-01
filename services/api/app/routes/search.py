@@ -9,7 +9,7 @@ import uuid
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from fastapi.responses import StreamingResponse
 
-from app import corpus_lifecycle, corpus_schema, curated_examples
+from app import corpus_lifecycle, corpus_schema, curated_examples, recent_passages
 from app.config import settings
 from app.db import get_pool
 from app.footnotes import fetch_footnotes, has_footnotes
@@ -130,6 +130,8 @@ async def search(
             user_id=user.user_id,
             search_plan=plan,
         ):
+            if event.get("type") == "chunk":
+                _remember_shown(user, [event["chunk_id"]])
             yield f"data: {json.dumps(event, default=str)}\n\n"
 
     return StreamingResponse(
@@ -137,6 +139,14 @@ async def search(
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )
+
+
+def _remember_shown(user: AuthUser, chunk_ids) -> None:
+    """Best-effort: it only lets the reader save what is on their screen."""
+    try:
+        recent_passages.remember(user.user_id, chunk_ids)
+    except Exception as exc:
+        logger.warning("shown passages not remembered (%s)", exc.__class__.__name__)
 
 
 def _encode_history_cursor(created_at: datetime.datetime, search_id: uuid.UUID) -> str:
@@ -517,6 +527,15 @@ async def delete_search(
     search_uuid = parse_uuid(search_id, "search_id")
 
     pool = require_pool(get_pool())
+
+    # Its results may still be on screen, where each can be saved.
+    try:
+        rows = await pool.fetch(
+            """SELECT r.chunk_id FROM retrievals r JOIN searches s ON s.id = r.search_id
+               WHERE s.id = $1 AND s.user_id = $2""", search_uuid, user.user_id)
+        _remember_shown(user, [row["chunk_id"] for row in rows])
+    except Exception as exc:
+        logger.warning("delete_search: results not remembered (%s)", exc.__class__.__name__)
 
     try:
         result = await pool.execute(

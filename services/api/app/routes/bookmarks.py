@@ -4,7 +4,7 @@ from collections import defaultdict
 
 from fastapi import APIRouter, Depends, HTTPException, Response
 
-from app import corpus_lifecycle, corpus_schema
+from app import corpus_lifecycle, corpus_schema, curated_examples, recent_passages
 from app.db import get_pool
 from app.deps.auth import get_current_user
 from app.models.auth import AuthUser
@@ -32,6 +32,9 @@ router = APIRouter()
 _write_rate_timestamps: dict[str, list[float]] = defaultdict(list)
 _WRITE_RATE_LIMIT = 20
 _write_rate_check_count = 0
+
+# The most passages one account keeps. GET /bookmarks answers with all of them at once.
+_MOST_SAVED = 2000
 
 
 def _check_write_rate_limit(user_id: str) -> None:
@@ -61,35 +64,87 @@ async def create_bookmark(
     body: BookmarkCreate,
     user: AuthUser = Depends(get_current_user),
 ) -> BookmarkResponse:
-    """Bookmark a chunk for the authenticated user."""
+    """Save a passage: one of a document that opens in full, one a question page shows, or
+    one this account's own searches returned. Any other is answered as unknown."""
     chunk_uuid = parse_uuid(body.chunk_id, "chunk_id")
 
     _check_write_rate_limit(str(user.user_id))
     pool = require_pool(get_pool())
 
     try:
-        row = await pool.fetchrow(
-            """
-            INSERT INTO bookmarks (user_id, chunk_id)
-            VALUES ($1, $2)
-            ON CONFLICT (user_id, chunk_id)
-            DO UPDATE SET chunk_id = EXCLUDED.chunk_id
-            RETURNING id, created_at
-            """,
-            user.user_id,
-            chunk_uuid,
-        )
+        shown = set(curated_examples.passage_ids())
+        if recent_passages.was_shown(user.user_id, str(chunk_uuid)):
+            shown.add(chunk_uuid)
+
+        async def save(schema: corpus_schema.CorpusSchema):
+            return await pool.fetchrow(_save_sql(schema), user.user_id, chunk_uuid,
+                                       list(shown), _MOST_SAVED)
+
+        row = await corpus_schema.run_with_fallback(save, pool)
     except Exception as exc:
         if exc.__class__.__name__ == "ForeignKeyViolationError":
             raise HTTPException(status_code=404, detail="Chunk not found") from exc
         logger.error("create_bookmark insert failed (%s)", exc.__class__.__name__)
         raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
+    if not row["allowed"]:
+        raise HTTPException(status_code=404, detail="Chunk not found")
+    if row["id"] is None:
+        raise HTTPException(
+            status_code=409,
+            detail=f"You have saved {_MOST_SAVED:,} passages, the most an account can keep. "
+                   "Remove one to save another.",
+        )
 
     return BookmarkResponse(
         id=str(row["id"]),
         chunk_id=body.chunk_id,
         created_at=row["created_at"].isoformat(),
     )
+
+
+def _save_sql(schema: corpus_schema.CorpusSchema) -> str:
+    """Save passage $2 for user $1 if they may, in one statement: `allowed`, and the
+    bookmark's `id`, NULL when it was not written. $3 are passages known to have been
+    shown, $4 the most an account keeps. One already saved is returned as it is.
+
+    A page can name a passage by the ID it had before a publish moved it, and the list
+    shows where it went, so `passage` is the one asked for and each it was redirected to
+    (as far as `corpus_lifecycle` follows): one of them shown is enough, and all must be
+    open for the document's own access to allow it."""
+    moved = ("""
+                UNION
+                SELECT r.new_id, p.hops + 1
+                FROM passage p JOIN corpus_redirects r
+                  ON r.entity = 'passage' AND r.old_id = p.id
+                WHERE p.hops < 3 AND r.new_id IS NOT NULL""" if schema.redirects else "")
+    return f"""
+            WITH RECURSIVE passage (id, hops) AS (
+                SELECT $2::uuid, 0{moved}
+            ), verdict AS (
+                SELECT EXISTS (SELECT 1 FROM bookmarks
+                               WHERE user_id = $1 AND chunk_id = $2) AS saved,
+                       (SELECT count(*) FROM bookmarks WHERE user_id = $1) AS total,
+                       EXISTS (SELECT 1 FROM chunks WHERE id = $2) AND (
+                           EXISTS (SELECT 1 FROM passage WHERE id = ANY($3::uuid[]))
+                           OR EXISTS (SELECT 1 FROM passage p
+                                      JOIN retrievals r ON r.chunk_id = p.id
+                                      JOIN searches s ON s.id = r.search_id
+                                      WHERE s.user_id = $1)
+                           OR NOT EXISTS (SELECT 1 FROM passage p
+                                          JOIN chunks c ON c.id = p.id
+                                          JOIN documents d ON d.id = c.document_id
+                                          WHERE d.reader_access IS DISTINCT FROM 'full')
+                       ) AS shown
+            ), written AS (
+                INSERT INTO bookmarks (user_id, chunk_id)
+                SELECT $1, $2 FROM verdict WHERE saved OR (shown AND total < $4)
+                ON CONFLICT (user_id, chunk_id)
+                DO UPDATE SET chunk_id = EXCLUDED.chunk_id
+                RETURNING id, created_at
+            )
+            SELECT verdict.saved OR verdict.shown AS allowed, written.id, written.created_at
+            FROM verdict LEFT JOIN written ON true
+            """
 
 
 @router.patch("/bookmarks/{bookmark_id}", response_model=BookmarkResponse)

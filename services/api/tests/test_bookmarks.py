@@ -24,7 +24,8 @@ def test_create_bookmark_uses_one_upsert_round_trip():
     pool = AsyncMock()
     pool.fetchrow.return_value = {
         "id": BOOKMARK_ID,
-        "created_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc),
+        "created_at": datetime.now(timezone.utc),
+        "allowed": True,
     }
     with patch("app.routes.bookmarks.get_pool", return_value=pool):
         response = _client().post("/v1/bookmarks", json={"chunk_id": CHUNK_ID})
