@@ -93,7 +93,7 @@
   "passage": "0003",
   "find": "neces-ary",
   "replace": "necessary",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+  "why": "the printer's slip 'neces/ary' corrected."
  },
  {
   "passage": "0003",
@@ -609,7 +609,7 @@
   "passage": "0020",
   "find": "Jesus Chris Himself",
   "replace": "Jesus Christ Himself",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+  "why": "the printer's slip 'Chris' corrected."
  },
  {
   "passage": "0020",
@@ -1489,7 +1489,7 @@
   "passage": "0005",
   "find": "adminsteir",
   "replace": "administer",
-  "why": "the page's columns, headings and paragraphs as they are printed."
+  "why": "the printer's slip 'adminsteir' corrected."
  },
  {
   "passage": "0005",
@@ -1591,7 +1591,7 @@
   "passage": "0031",
   "find": "committed it",
   "replace": "committed it.",
-  "why": "the page's columns, headings and paragraphs as they are printed."
+  "why": "the printer's slip: the closing full stop is not printed."
  },
  {
   "passage": "0033",
@@ -1663,7 +1663,7 @@
   "passage": "0042",
   "find": "worldly motives, impel their sons (1)",
   "replace": "(1)",
-  "why": "the page's columns, headings and paragraphs as they are printed."
+  "why": "a line of the other column, set again in its own sentence by a later fix."
  },
  {
   "passage": "0043",
@@ -1706,5 +1706,41 @@
   "find": "goodness. THE SACRAMENT OF PENANCE— (continued)",
   "replace": "goodness.\n\nTHE SACRAMENT OF PENANCE—(continued)",
   "why": "pp. 275–346: the heading stands on a line of its own."
+ },
+ {
+  "passage": "0043",
+  "find": "Those parents who, for to embrace",
+  "replace": "Those parents who, for worldly motives, impel their sons to embrace",
+  "why": "pp. 483–513: p. 483, two columns: the line the scan set elsewhere."
+ },
+ {
+  "passage": "0018",
+  "find": "the Sacrifice OF THE Mass of the Mass and",
+  "replace": "the Sacrifice of the Mass and",
+  "why": "pp. 171–221: a line of the heading that crosses the columns."
+ },
+ {
+  "passage": "0003",
+  "find": "must be al free",
+  "replace": "must be free",
+  "why": "pp. 20–21: no such letters are printed."
+ },
+ {
+  "passage": "0010",
+  "find": "Confirmat on is",
+  "replace": "Confirmation is",
+  "why": "pp. 107–119: the letter i did not ink."
+ },
+ {
+  "passage": "0027",
+  "find": "faith. On the-contrary,",
+  "replace": "faith. On the contrary,",
+  "why": "pp. 273–274: a speck, not a hyphen."
+ },
+ {
+  "passage": "0045",
+  "find": "unlawful The former",
+  "replace": "unlawful. The former",
+  "why": "p. 514: the printer's slip: the full stop is not printed."
  }
 ]

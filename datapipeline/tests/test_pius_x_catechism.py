@@ -41,5 +41,7 @@ def test_the_catechism():
     # Nothing of Raineri's instructions, printed between the catechism's pages.
     assert "In our last instruction" not in text
     # No heading left in an answer.
-    assert not re.search(r"[A-Z]{4,} [A-Z]{4,}", text)
+    assert not re.search(r"[A-Z]{4,} [A-Z]{4,}|\b(?:OF|THE) [A-Z]{2,}", text)
+    # A line the scan set in the other column.
+    assert "who, for worldly motives, impel their sons to embrace the ecclesiastical state" in text
     assert health.check_documents("catechism", [doc], report=False) == []

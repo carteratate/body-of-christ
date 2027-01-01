@@ -699,7 +699,7 @@
   "passage": "0004",
   "find": "af",
   "replace": "of",
-  "why": "the page's columns, headings and paragraphs as they are printed."
+  "why": "the printer's slip 'af' corrected."
  },
  {
   "passage": "0004",
@@ -759,7 +759,7 @@
   "passage": "0009",
   "find": "penalty?",
   "replace": "penalty.",
-  "why": "the page's columns, headings and paragraphs as they are printed."
+  "why": "the printer's slip: a question mark closes the answer, which is no question."
  },
  {
   "passage": "0010",
@@ -867,12 +867,12 @@
   "passage": "0018",
   "find": "impunity.",
   "replace": "impurity.",
-  "why": "the page's columns, headings and paragraphs as they are printed."
+  "why": "the printer's slip: 'impunity' is printed where the sense (the clean of heart) needs 'impurity'."
  },
  {
   "passage": "0003",
   "find": "well as thus observing",
   "replace": "well as this observing",
-  "why": "p. 21: the page has \"this\": besides this, observing."
+  "why": "p. 22: the page has \"this\": besides this, observing."
  }
 ]
