@@ -10,6 +10,7 @@ const state = vi.hoisted(() => ({ pathname: "/search", mounts: 0, segments: [] a
 
 vi.mock("next/navigation", () => ({
   usePathname: () => state.pathname,
+  useRouter: () => ({ push: () => {}, prefetch: () => {} }),
   useSelectedLayoutSegments: () => state.segments,
 }));
 
@@ -30,6 +31,7 @@ vi.mock("./GuestShell", () => ({
 }));
 
 beforeEach(() => {
+  vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener: () => {}, removeEventListener: () => {} }));
   state.pathname = "/search";
   state.mounts = 0;
   state.segments = [];
@@ -87,8 +89,11 @@ describe("AuthenticatedRouteShell", () => {
   it("matches the one stored Page not found first, then frames it", async () => {
     state.pathname = "/guest/nope";
     state.segments = ["/_not-found"];
-    const shell = <AuthenticatedRouteShell><div>Page not found</div></AuthenticatedRouteShell>;
-    expect(renderToString(shell)).toBe("<div>Page not found</div>");
+    const shell = <AuthenticatedRouteShell><div>The page itself</div></AuthenticatedRouteShell>;
+    const stored = renderToString(shell);
+    state.pathname = "/_not-found"; // what the server sees, whatever was asked for
+    expect(renderToString(shell)).toBe(stored);
+    state.pathname = "/guest/nope";
     render(shell);
     expect(await screen.findByTestId("guest-shell")).toBeTruthy();
   });

@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { History, Menu } from "lucide-react";
 import { useAppContext } from "./AppContext";
+import { useFramePathname } from "./PendingPage";
 import { trackNavigationSelected } from "@/lib/analytics";
 
 interface MobileTopBarProps {
@@ -12,7 +12,7 @@ interface MobileTopBarProps {
 }
 
 export function MobileTopBar({ isOpen, onOpenMenu }: MobileTopBarProps) {
-  const pathname = usePathname();
+  const pathname = useFramePathname();
   const { token } = useAppContext();
 
   return (

@@ -157,6 +157,16 @@ html[data-theme="light"] .brand-logo-light {
   }
 }
 
+/* "Page not found" before the page comes to life (MissingPage): the copy for this address. */
+html[data-missing] .missing-alone { display: none; }
+html[data-missing~="account"] .missing-account,
+html[data-missing~="guest"] .missing-guest { display: block; }
+html[data-missing~="reader"] :is(.missing-account, .missing-guest) header { display: none; }
+
+/* A loading screen drawn at once but seen only if the wait is longer than that line's. */
+@keyframes shown-late { from { visibility: hidden; } to { visibility: visible; } }
+.shown-late { animation: shown-late 1ms linear 100ms both; }
+
 /* NavPendingBar: a thin line along the bottom of a control whose page is
    still loading. Hidden until a navigation has been pending for 100ms, so one
    served from a prefetch never flashes it. */

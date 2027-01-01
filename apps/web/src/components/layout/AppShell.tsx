@@ -53,7 +53,11 @@ function leaveSignedOut(): void {
   else window.location.replace(window.location.pathname === "/sources" ? "/guest/sources" : "/login");
 }
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({ missing = false, children }: {
+  /** The page is "Page not found", which waits for nothing. */
+  missing?: boolean;
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
   const [token, setToken] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
@@ -470,7 +474,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   // Search starts from the account's defaults and names a restored search from its history;
   // History starts from the first page loaded here. Every other page asks for its own.
   const needsAccount = pathname === "/search" || pathname === "/history";
-  const showPage = ready && (accountLoaded || !needsAccount);
+  const showPage = missing || (ready && (accountLoaded || !needsAccount));
 
   // The account's theme, whichever device chose it, and the cookie copy the page's
   // first script reads (lib/theme-cookie.ts), so this browser's next page load starts in it.

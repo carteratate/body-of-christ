@@ -7,7 +7,7 @@ import { COLLECTIONS, UNRELEASED_COLLECTIONS } from "./collections";
 vi.mock("@/components/layout/AppShell", () => ({ AppShell: () => null }));
 vi.mock("@/components/layout/GuestShell", () => ({ GuestShell: () => null }));
 
-import { AUTHENTICATED_ROUTES } from "../components/layout/AuthenticatedRouteShell";
+import { AUTHENTICATED_ROUTES } from "../components/layout/frames";
 
 const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 

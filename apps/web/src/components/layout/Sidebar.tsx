@@ -3,11 +3,12 @@
 import { GOLD_LIFT } from "@/lib/lift";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { BarChart3, Bookmark, Church, History, Library, MessageSquareText, Search, Settings } from "lucide-react";
 import { trackNavigationSelected } from "@/lib/analytics";
 import { clearFeedbackContext } from "@/lib/feedbackContext";
 import { useAppContext } from "./AppContext";
+import { useFramePathname } from "./PendingPage";
 import { useGuestGate } from "./guestGate";
 import { GUEST_LIBRARY_PATH } from "@/lib/guest-library";
 import { guestSearchHref } from "@/lib/readerNavigation";
@@ -55,7 +56,7 @@ function NavLink({ href, label, icon, active, onClick, prefetch, onIntent }: Nav
 
 export function Sidebar({ isMobileOpen, onCloseMobile }: SidebarProps) {
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = useFramePathname();
   const preview = usePreviewParam();
   const { newSearch, warmSources } = useAppContext();
   const guestGate = useGuestGate();

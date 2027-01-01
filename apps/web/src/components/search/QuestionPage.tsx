@@ -14,6 +14,9 @@ import { passageToSave, withoutPassageToSave } from "@/lib/questions";
 import { whenVisited } from "@/lib/whenVisited";
 import { ChunkCard } from "./ChunkCard";
 
+/** The title of a page the server could not name. */
+const UNNAMED = "TheoCorpus";
+
 type LoadState =
   | { status: "loading" }
   | { status: "ready"; question: QuestionContent }
@@ -60,6 +63,13 @@ function QuestionPageInner({ slug, initialQuestion }: { slug: string; initialQue
   const questionId = question?.id ?? null;
   const passageCount = question?.results.length ?? 0;
   const loading = state.status === "loading";
+  // The server names the page, unless the question came too late for it.
+  const title = question && `${question.question} | TheoCorpus`;
+  useEffect(() => {
+    if (!title || document.title !== UNNAMED) return;
+    document.title = title;
+    return () => { if (document.title === title) document.title = UNNAMED; };
+  }, [title]);
   useEffect(() => {
     if (loading) return;
     return whenVisited(() => trackQuestionViewed({ questionId, passageCount, isGuest }));

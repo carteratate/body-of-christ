@@ -46,6 +46,20 @@ export async function questionSlugs(): Promise<string[] | null> {
   return list.slugs;
 }
 
+// Long enough for an API that is well to answer, and the page then comes whole. React holds what
+// follows a loading screen back for 300 ms, so one shown sooner would slow every visit.
+const PATIENCE_MS = 250;
+const READS_ONCE = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|slack|telegram|preview|embed|lighthouse/i;
+
+/** `answer`, or undefined once a reader should see a loading screen instead. A crawler or a link
+ *  preview takes the first answer as the page, so it waits for the real one. */
+export function soon<T>(answer: Promise<T>, userAgent: string | null): Promise<T | undefined> {
+  if (userAgent && READS_ONCE.test(userAgent)) return answer;
+  let timer: ReturnType<typeof setTimeout>;
+  const late = new Promise<undefined>((resolve) => { timer = setTimeout(() => resolve(undefined), PATIENCE_MS); });
+  return Promise.race([answer, late]).finally(() => clearTimeout(timer));
+}
+
 /** For tests. */
 export function forgetQuestions(): void {
   list = null;

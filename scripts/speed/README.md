@@ -9,6 +9,7 @@ build and a local database. `stack.sh` points everything at this machine. No sea
 | `try.sh <checkout> <port> <name> [options]` | Builds, serves and measures it |
 | `measure.mjs --base <url>` | Opens 18 pages and makes the common moves on a simulated phone (4x slower processor, 10 Mbps, 100 ms) and laptop |
 | `same.mjs <url A> <url B> [--webkit]` | Compares pictures, text and errors of two copies, both themes, phone and laptop |
+| `slow.mjs <url>` | Opens every page and makes every move with the page, its code or its data held back, and marks (`!!`) any wait with no loading screen |
 | `js.mjs <checkout> <url> <path ...>` | The scripts a page's HTML asks for, with their sizes |
 | `seed.sql`, `auth-stub.mjs`, `front.mjs` | Made-up accounts, a stand-in for Supabase sign-in, the HTTP/2 front |
 
