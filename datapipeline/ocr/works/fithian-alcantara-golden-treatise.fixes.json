@@ -5474,5 +5474,29 @@
   "find": "CHAPTER VI. OF THE",
   "replace": "CHAPTER VI.\n\nOF THE",
   "why": "pp. 153–155: the number and the title stand on two lines."
+ },
+ {
+  "passage": "0023",
+  "find": "auxilium P et",
+  "replace": "auxilium? et",
+  "why": "pp. 94–95: the question mark is printed."
+ },
+ {
+  "passage": "0040",
+  "find": "to de part out",
+  "replace": "to depart out",
+  "why": "pp. 119–120: one word, divided at the line end."
+ },
+ {
+  "passage": "0040",
+  "find": "he him self is",
+  "replace": "he himself is",
+  "why": "pp. 119–120: one word, divided at the line end."
+ },
+ {
+  "passage": "0100",
+  "find": "long eating and sumptuous",
+  "replace": "long and sumptuous",
+  "why": "pp. 195–196: no such word is printed."
  }
 ]
