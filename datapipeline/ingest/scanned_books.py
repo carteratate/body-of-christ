@@ -358,8 +358,8 @@ GROU_INTERIOR_SOULS = Book(
     translation="Anonymous translation (S. Anselm's Society, 1890)")
 
 
-PAUL_CROSS_FLOWERS_NOTE = ("Passages from the letters of St Paul of the Cross, with some of his "
-                           "sayings, translated from a French collection.")
+PAUL_CROSS_FLOWERS_NOTE = ("Passages from his letters, with some of his sayings, translated from a "
+                           "French collection.")
 PAUL_CROSS_FLOWERS = Book(
     "benziger-paul-cross-flowers", "FlowersOfThePassion", "flowers-of-the-passion",
     "Flowers of the Passion", "Paul of the Cross", 1775, "letter",

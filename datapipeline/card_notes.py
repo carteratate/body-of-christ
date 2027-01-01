@@ -293,8 +293,7 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         "are not included here."),
     # 5.6c's Flowers of the Passion (`ingest.scanned_books.PAUL_CROSS_FLOWERS_NOTE`).
     **_fact_as_is("overview", "incomplete",
-        "Passages from the letters of St Paul of the Cross, with some of his sayings, translated from a "
-        "French collection."),
+        "Passages from his letters, with some of his sayings, translated from a French collection."),
     # 5.6c's Book of Divine Consolation (`ingest.scanned_books.ANGELA_NOTE`).
     **_fact_as_is("overview", "authorship",
         "Dictated to her confessor, the Franciscan friar Arnaldo, who wrote it down in Latin; the "
