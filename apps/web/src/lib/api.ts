@@ -12,7 +12,9 @@ import { excerptSourceUrl, READER_RESTRICTED_CODE, type ReaderAccess } from "./r
 import type { Footnote } from "./footnotes";
 import type { ScopeSelection } from "./collection-scopes";
 import type { DocumentFacts, WorkInfo } from "./attribution";
+import { withAbort } from "./with-abort";
 import { withRestoreTimeout } from "./restore-timeout";
+import { takeEarlyAnswer } from "./early-answers";
 import type { ResultCardStyle } from "./result-card-style";
 import {
   parseRedirect,
@@ -38,6 +40,15 @@ export {
 
 const API_URL = "";
 
+/** `fetch` for a signed-in GET, which the page's head script may have made already. */
+async function askEarly(path: string, token: string, init: RequestInit): Promise<Response> {
+  const early = takeEarlyAnswer(path, token);
+  const res = early && await withAbort(early, init.signal);
+  // A refusal that asking again would not change is an answer. After any other failure the page
+  // asks for itself, as it would have.
+  return res && (res.ok || [403, 404, 410, 429].includes(res.status)) ? res : fetch(path, init);
+}
+
 /** A signed-in JSON call whose every failure status is the same "API error". Endpoints
  *  that read a status or an error body make their own request. */
 async function authedJson<T>(
@@ -45,7 +56,8 @@ async function authedJson<T>(
   path: string,
   { method, body, signal }: { method?: string; body?: unknown; signal?: AbortSignal } = {},
 ): Promise<T> {
-  const res = await fetch(`${API_URL}${path}`, {
+  const ask = method ? fetch : (url: string, init: RequestInit) => askEarly(url, token, init);
+  const res = await ask(`${API_URL}${path}`, {
     ...(method ? { method } : {}),
     headers: {
       ...(body === undefined ? {} : { "Content-Type": "application/json" }),
@@ -448,7 +460,7 @@ export async function getSearchResults(
   timeoutMs = 10_000,
 ): Promise<SearchResultsResponse> {
   return withRestoreTimeout(signal, timeoutMs, async (requestSignal) => {
-    const res = await fetch(`${API_URL}/v1/searches/${searchId}/results`, {
+    const res = await askEarly(`${API_URL}/v1/searches/${searchId}/results`, token, {
       headers: { Authorization: `Bearer ${token}` },
       signal: requestSignal,
     });
@@ -518,7 +530,7 @@ async function throwReaderFailure(res: Response): Promise<never> {
 export async function getToc(
   token: string, docId: string, signal?: AbortSignal, guestToken?: string, contents: "all" | "top" = "all",
 ): Promise<TocResponse> {
-  const res = await fetch(`${API_URL}/v1/documents/${docId}/toc${contents === "top" ? "?contents=top" : ""}`, {
+  const res = await askEarly(`${API_URL}/v1/documents/${docId}/toc${contents === "top" ? "?contents=top" : ""}`, token, {
     headers: readerHeaders(token, guestToken),
     signal,
   });
@@ -535,7 +547,7 @@ export async function getReaderChapter(
   if (opts.anchor) params.set("anchor", opts.anchor);
   if (opts.chapter) params.set("chapter", opts.chapter);
   const qs = params.toString();
-  const res = await fetch(`${API_URL}/v1/documents/${docId}/reader${qs ? `?${qs}` : ""}`, {
+  const res = await askEarly(`${API_URL}/v1/documents/${docId}/reader${qs ? `?${qs}` : ""}`, token, {
     headers: readerHeaders(token, opts.guestToken),
     signal: opts.signal,
   });
@@ -570,7 +582,7 @@ export async function getReadingProgress(
   docId: string,
   signal?: AbortSignal,
 ): Promise<ReadingProgress | null> {
-  const res = await fetch(`${API_URL}/v1/reading-progress/${docId}`, {
+  const res = await askEarly(`${API_URL}/v1/reading-progress/${docId}`, token, {
     headers: { Authorization: `Bearer ${token}` },
     signal,
   });
@@ -644,11 +656,12 @@ export function userScope(token: string): string {
   }
 }
 
-async function fetchBookmarkEndpoint(url: string, init: RequestInit = {}): Promise<Response> {
+async function fetchBookmarkEndpoint(url: string, { early, ...init }: RequestInit & { early?: string } = {}): Promise<Response> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), BOOKMARK_REQUEST_TIMEOUT_MS);
   try {
-    return await fetch(url, { ...init, signal: controller.signal });
+    const request = { ...init, signal: controller.signal };
+    return await (early ? askEarly(url, early, request) : fetch(url, request));
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") {
       throw new Error("Bookmark request timed out. Please try again.");
@@ -750,6 +763,7 @@ let bookmarksCacheUpdatedAt = 0;
 
 async function fetchBookmarks(token: string): Promise<Bookmark[]> {
   const res = await fetchBookmarkEndpoint(`${API_URL}/v1/bookmarks`, {
+    early: token,
     headers: { Authorization: `Bearer ${token}` },
   });
   if (!res.ok) throw new Error(`API error ${res.status}`);
@@ -872,8 +886,11 @@ export async function getSources(token: string): Promise<SourceDocument[]> {
 let sourcesCache: SourceDocument[] | null = null;
 let sourcesRequest: Promise<SourceDocument[]> | null = null;
 
+/** Without the metadata no page reads; an older API sends it all. */
+const SOURCES_PATH = "/v1/sources?metadata=library";
+
 async function fetchSources(token: string): Promise<SourceDocument[]> {
-  const data = await authedJson<{ sources: SourceDocument[] }>(token, "/v1/sources");
+  const data = await authedJson<{ sources: SourceDocument[] }>(token, SOURCES_PATH);
   return data.sources;
 }
 
