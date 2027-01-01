@@ -5162,6 +5162,11 @@
      "collection": "catechism"
     },
     {
+     "document_id": "3e8187be-7166-52d3-bf81-3ca31ae0ea74",
+     "title": "Catechism of Pius X",
+     "collection": "catechism"
+    },
+    {
      "document_id": "c6d78d5e-5f23-5f86-b0ca-97a741e186bf",
      "title": "Catechism of the Council of Trent",
      "collection": "catechism"
@@ -5669,6 +5674,11 @@
      "collection": "encyclicals"
     },
     {
+     "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+     "title": "A Golden Treatise of Mental Prayer",
+     "collection": "medieval"
+    },
+    {
      "document_id": "94b9de03-f2f7-5c0d-b28c-e656a846dc39",
      "title": "A Letter Addressed to His Grace the Duke of Norfolk",
      "collection": "medieval"
@@ -6074,6 +6084,11 @@
     {
      "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
      "title": "The Sacraments: The Holy Eucharist",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "600a60ee-23c7-5654-a078-8e718cf26f9a",
+     "title": "The Secret of Mary",
      "collection": "medieval"
     },
     {

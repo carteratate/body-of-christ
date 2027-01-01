@@ -734,6 +734,37 @@ def test_bonaventure_holiness_of_life():
     assert not re.search(r"[*†‡|^§¶\"]|“ | ”|\s—|nesss", text)
 
 
+def test_montfort_secret_of_mary():
+    doc = M.build_document(M.MONTFORT_SECRET)
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == [
+        "secret", "tree-of-life", "prayer-to-jesus", "prayer-to-mary"]
+    # The devotions added in the Poitiers edition are no part of the Secret.
+    assert "Which it is well to make every morning" not in text
+    assert text.endswith("through time, and through eternity. Amen. So be it.")
+    # Paragraphs that open at the top of a page; the print's guillemets set as quotation marks.
+    assert "deserve to know.\n\nAccording to the measure" in text
+    assert "“Make thyself,” He said, “my mother’s slave:” she did so" in text
+    assert text.count("“") == text.count("”") == 24
+    assert not re.search(r"[*†‡|^§¶\"«»]|“ | ”|\s—", text)
+
+
+def test_alcantara_golden_treatise():
+    doc = M.build_document(M.ALCANTARA_TREATISE)
+    text = "\n\n".join(p.content for p in doc.passages)
+    days = "monday tuesday wednesday thursday friday saturday sunday".split()
+    assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == [
+        "1-1", "1-2", *(f"1-2-{d}" for d in days), "1-3", "1-4", *(f"1-4-{d}" for d in days),
+        *(f"1-{n}" for n in range(5, 13)), *(f"2-{n}" for n in range(1, 6))]
+    # The side notes leave the text, and the words broken beside them are whole.
+    assert "What to do" not in text and "BLESSED ALCANTARA" not in text
+    assert "Secondly, a diligent custody of the heart from every vain" in text
+    assert "overcome with fighting, not with flying" in text
+    assert "nothing more pleasant, nothing more easy, than to insist to prayer" in text
+    assert "most addicted, laying open to our heavenly physician" in text
+    assert not re.search(r"[*†‡|^§¶\"«»\d]|“ | ”|\s—|—\s", text)
+
+
 def test_no_card_credits_an_anonymous_translation_to_a_translator():
     # An unnamed translation's line is named in `card_notes._TRANSLATIONS_AS_IS`; one left out of
     # it would read "Translated by Anonymous translation (…)".

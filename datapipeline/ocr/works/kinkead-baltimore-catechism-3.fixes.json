@@ -111,7 +111,7 @@
   "passage": "0003",
   "find": "becaue",
   "replace": "because",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
+  "why": "p. 7: the printer's slip: the page has 'becaue'."
  },
  {
   "passage": "0004",
@@ -1197,7 +1197,7 @@
   "passage": "0039",
   "find": "opposeed",
   "replace": "opposed",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
+  "why": "p. 60: the printer's slip: the page has 'opposeed'."
  },
  {
   "passage": "0039",
@@ -1430,8 +1430,8 @@
  {
   "passage": "0049",
   "find": "RESURRECTION\n\n—",
-  "replace": "RESURRECTION,",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
+  "replace": "RESURRECTION",
+  "why": "p. 74: the title runs on across a line; the scan's dash is not printed."
  },
  {
   "passage": "0049",
@@ -1659,7 +1659,7 @@
   "passage": "0055",
   "find": "acsension,",
   "replace": "ascension",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
+  "why": "p. 83: the printer's slip: the page has 'acsension'."
  },
  {
   "passage": "0055",
@@ -2259,7 +2259,7 @@
   "passage": "0079",
   "find": "sactifies",
   "replace": "sanctifies",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
+  "why": "p. 116: the printer's slip: the page has 'sactifies'."
  },
  {
   "passage": "0079",
@@ -3585,7 +3585,7 @@
   "passage": "0121",
   "find": "want",
   "replace": "want.",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
+  "why": "the printer's slip: the page has no full stop here."
  },
  {
   "passage": "0122",
@@ -4411,7 +4411,7 @@
   "passage": "0135",
   "find": "Eurcharist",
   "replace": "Eucharist",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
+  "why": "p. 191: the printer's slip: the page has 'Eurcharist'."
  },
  {
   "passage": "0135",
@@ -4891,7 +4891,7 @@
   "passage": "0145",
   "find": "cermonies",
   "replace": "ceremonies",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
+  "why": "p. 205: the printer's slip: the page has 'cermonies'."
  },
  {
   "passage": "0145",
@@ -4987,7 +4987,7 @@
   "passage": "0150",
   "find": "wordly",
   "replace": "worldly",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
+  "why": "p. 212: the printer's slip: the page has 'wordly'."
  },
  {
   "passage": "0151",
@@ -5647,7 +5647,7 @@
   "passage": "0168",
   "find": "Fourten",
   "replace": "Fourteen",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
+  "why": "p. 234: the printer's slip: the page has 'Fourten'."
  },
  {
   "passage": "0168",
@@ -5959,7 +5959,7 @@
   "passage": "0176",
   "find": "dolar",
   "replace": "dolor",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
+  "why": "p. 245: the printer's slip: the page has 'dolar'."
  },
  {
   "passage": "0176",
@@ -6079,7 +6079,7 @@
   "passage": "0180",
   "find": "Churh",
   "replace": "Church",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
+  "why": "p. 251: the printer's slip: the page has 'Churh'."
  },
  {
   "passage": "0180",
@@ -6145,7 +6145,7 @@
   "passage": "0181",
   "find": "neigbor",
   "replace": "neighbor",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
+  "why": "p. 253: the printer's slip: the page has 'neigbor'."
  },
  {
   "passage": "0182",
@@ -6235,7 +6235,7 @@
   "passage": "0182",
   "find": "cover",
   "replace": "covet",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
+  "why": "p. 254: the printer's slip: the page has 'cover'."
  },
  {
   "passage": "0183",
@@ -6409,7 +6409,7 @@
   "passage": "0187",
   "find": "dang-gerous",
   "replace": "dangerous",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
+  "why": "p. 261: the printer's slip: the page has 'dang-gerous'."
  },
  {
   "passage": "0187",
@@ -6709,7 +6709,7 @@
   "passage": "0201",
   "find": "received",
   "replace": "received.",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
+  "why": "the printer's slip: the page has no full stop here."
  },
  {
   "passage": "0201",
@@ -6739,7 +6739,7 @@
   "passage": "0202",
   "find": "balsphemy,",
   "replace": "blasphemy,",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
+  "why": "p. 280: the printer's slip: the page has 'balsphemy'."
  },
  {
   "passage": "0202",
@@ -6937,7 +6937,7 @@
   "passage": "0209",
   "find": "stolden",
   "replace": "stolen",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
+  "why": "p. 291: the printer's slip: the page has 'stolden'."
  },
  {
   "passage": "0209",
@@ -7169,24 +7169,6 @@
  },
  {
   "passage": "0216",
-  "find": "the usual number",
-  "replace": "the regulations number",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
- },
- {
-  "passage": "0216",
-  "find": "number",
-  "replace": "for",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
- },
- {
-  "passage": "0216",
-  "find": "of meals.",
-  "replace": "Lent.",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
- },
- {
-  "passage": "0216",
   "find": "Why’",
   "replace": "Why",
   "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
@@ -7195,12 +7177,6 @@
   "passage": "0216",
   "find": "THIRTY-SIXTH.\n\nON",
   "replace": "THIRTY-SIXTH. ON",
-  "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
- },
- {
-  "passage": "0216",
-  "find": "FIFTH",
-  "replace": "FIFTH,",
   "why": "the scan misread; settled with the typed copy of the book (Project Gutenberg 14553) and the page image"
  },
  {
@@ -7678,12 +7654,6 @@
   "why": "p. 162: a line-by-line reading against the page image: 'theaters,' is printed 'theatres,'."
  },
  {
-  "passage": "0121",
-  "find": "want.",
-  "replace": "want",
-  "why": "p. 173: a line-by-line reading against the page image: 'want.' is printed 'want'."
- },
- {
   "passage": "0134",
   "find": "Me.”",
   "replace": "me.\"",
@@ -7862,12 +7832,6 @@
   "find": "saints: the",
   "replace": "saints:—the",
   "why": "p. 271: a line-by-line reading against the page image: 'saints: the' is printed 'saints:—the'."
- },
- {
-  "passage": "0201",
-  "find": "received.",
-  "replace": "received",
-  "why": "p. 279: a line-by-line reading against the page image: 'received.' is printed 'received'."
  },
  {
   "passage": "0201",
@@ -8236,18 +8200,6 @@
   "why": "pp. 310–311: each is set on its own line on the page."
  },
  {
-  "passage": "0024",
-  "find": "GOD",
-  "replace": "God",
-  "why": "'GOD' is printed 'God': the name of God, a note sign or the quotation marks set as in the book."
- },
- {
-  "passage": "0025",
-  "find": "GOD.",
-  "replace": "God.",
-  "why": "'GOD.' is printed 'God.': the name of God, a note sign or the quotation marks set as in the book."
- },
- {
   "passage": "0134",
   "find": "me.\"",
   "replace": "me.”",
@@ -8258,12 +8210,6 @@
   "find": "weeks'",
   "replace": "weeks’",
   "why": "\"weeks'\" is printed 'weeks’': the name of God, a note sign or the quotation marks set as in the book."
- },
- {
-  "passage": "0181",
-  "find": "GOD.",
-  "replace": "God.",
-  "why": "'GOD.' is printed 'God.': the name of God, a note sign or the quotation marks set as in the book."
  },
  {
   "passage": "0018",
@@ -8366,5 +8312,59 @@
   "find": "and from His sin we may learn",
   "replace": "and from his sin we may learn",
   "why": "pp. 75–76: the printer's capital; the sin is Judas's; corrected."
+ },
+ {
+  "passage": "0008",
+  "find": "evening, it memory",
+  "replace": "evening, in memory",
+  "why": "pp. 13–15: the n is worn; the page has \"in\"."
+ },
+ {
+  "passage": "0076",
+  "find": "its teaching us our infallible",
+  "replace": "its teaching as our infallible",
+  "why": "pp. 111–113: the printer's slip: the page has \"us\"."
+ },
+ {
+  "passage": "0185",
+  "find": "Commandment make be broken",
+  "replace": "Commandment may be broken",
+  "why": "pp. 257–259: the printer's slip: the page has \"make\"."
+ },
+ {
+  "passage": "0174",
+  "find": "to the jealously, hatred",
+  "replace": "to the jealousy, hatred",
+  "why": "pp. 243–244: the printer's slip: the page has \"jealously\"."
+ },
+ {
+  "passage": "0141",
+  "find": "which the priests offers",
+  "replace": "which the priest offers",
+  "why": "pp. 199–200: the printer's slip: the page has \"priests\"."
+ },
+ {
+  "passage": "0207",
+  "find": "Q. 1283. It is a sin to",
+  "replace": "Q. 1283. Is it a sin to",
+  "why": "pp. 287–288: the printer's slip: the page has \"It is\", over a question."
+ },
+ {
+  "passage": "0208",
+  "find": "with immodest book and",
+  "replace": "with immodest books and",
+  "why": "pp. 288–290: the printer's slip: the page has \"book\"."
+ },
+ {
+  "passage": "0187",
+  "find": "looks, thoughts, word or actions",
+  "replace": "looks, thoughts, words or actions",
+  "why": "pp. 260–262: the printer's slip: the page has \"word\"."
+ },
+ {
+  "passage": "0011",
+  "find": "benefit received or prophesy fulfilled.",
+  "replace": "benefit received or prophecy fulfilled.",
+  "why": "pp. 18–19: the printer's slip: the page has \"prophesy\"."
  }
 ]
