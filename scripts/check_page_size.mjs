@@ -6,23 +6,24 @@
 // JavaScript a page needs before it works, and that it is made at build instead of for each
 // visitor. Neither depends on how busy the machine is, so the same code always gets the same
 // answer. scripts/speed measures real times.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { gzipSync } from "node:zlib";
 
 const next = new URL("../apps/web/.next/", import.meta.url);
 const text = (path) => readFileSync(new URL(path, next), "utf8");
 
-// Kilobytes of compressed JavaScript, about a tenth above what each page needed on 31 December
-// 2026. Raise one only for something readers get in return, and say so in the pull request.
+// Kilobytes of compressed JavaScript, about a tenth above what each page needed on 1 January
+// 2027. Raise one only for something readers get in return, and say so in the pull request.
 const LIMITS = {
-  "/": 200, "/login": 275, "/privacy": 195, "/search/guest": 225, "/guest/sources": 210, "/guest/about": 195,
-  "/signup": 275, "/guest/feedback": 200, "/about": 275, "/feedback": 280, "/discover": 280, "/search": 310, "/history": 285, "/bookmarks": 285, "/sources": 290, "/settings": 280,
+  "/": 200, "/login": 240, "/privacy": 195, "/search/guest": 225, "/guest/sources": 210, "/guest/about": 195,
+  "/signup": 240, "/guest/feedback": 200, "/about": 235, "/feedback": 240, "/discover": 240, "/search": 270, "/history": 240, "/bookmarks": 245, "/sources": 250, "/settings": 240,
 };
 // Pages a server draws for each visitor: only their size is checked. Code
-// that a page asks for once it has started is not counted, here or above.
+// that a page asks for once it has started is not counted, here or above, except the signed-in
+// frame: nothing on those pages shows before it.
 const SERVED_LIMITS = {
-  "/reader/[docId]": 215, "/reader/guest/[docId]": 215, "/questions/[slug]": 205, "/questions/[slug]/signed-in": 205,
+  "/reader/[docId]": 255, "/reader/guest/[docId]": 215, "/questions/[slug]": 205, "/questions/[slug]/signed-in": 245,
 };
 const BOOK_LIMITS = { "/library/[book]": 155, "/library/[book]/[...chapter]": 160 };
 
@@ -37,8 +38,16 @@ function kilobytes(files) {
 }
 
 const problems = [];
+// components/layout/LazyAppShell.ts imports the signed-in frame. Its files are in the list that
+// the import became, found by words only AppShell.tsx has.
+const IN_FRAME = ["/about", "/feedback", "/discover", "/search", "/history", "/bookmarks", "/sources", "/settings", "/reader/[docId]", "/questions/[slug]/signed-in"];
+const chunks = readdirSync(new URL("static/chunks/", next)).filter((name) => name.endsWith(".js")).map((name) => `static/chunks/${name}`);
+const shell = chunks.find((path) => text(path).includes("Session check timed out"));
+const lists = chunks.flatMap((path) => text(path).match(/\[(?:"static\/chunks\/[^"]+\.js",?)+\]/g) ?? []);
+const frame = JSON.parse(lists.find((list) => shell && list.includes(shell)) ?? "[]");
+if (frame.length === 0) problems.push("Found no signed-in frame (LazyAppShell.ts) among the scripts; if it loads another way now, change this check.");
 function check(page, files, limit) {
-  const size = kilobytes(files);
+  const size = kilobytes(IN_FRAME.includes(page) ? [...files, ...frame] : files);
   console.log(`${String(size).padStart(4)} KB of ${limit}  ${page}`);
   if (size > limit) problems.push(`${page} needs ${size} KB of JavaScript; its limit is ${limit}. See what an import pulled in, and load what the page does not show at once with a dynamic import(). If a package update did it, or readers get something for it, raise the limit in scripts/check_page_size.mjs and say why.`);
 }
