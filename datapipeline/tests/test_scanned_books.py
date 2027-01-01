@@ -269,6 +269,8 @@ def test_summa_contra_gentiles_book_4():
     assert "the opposition of affirmation and negation" in text
     assert not re.search(r"\bBk\.", text)
     assert "FOURTH BOOK" not in text
+    # A page turn that cut a sentence, or a reference, in two.
+    assert not re.search(r"(?:^|\n\n)[a-z0-9]", text)
     assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
     assert text.endswith("AMEN.")
 

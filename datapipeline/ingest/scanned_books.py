@@ -117,8 +117,8 @@ CONTRA_GENTILES_4 = Book(
     "dominican-aquinas-contra-gentiles-4", "summacontragenti0000vari_m0e0", "contra-gentiles-4",
     "Summa Contra Gentiles, Book IV", "Thomas Aquinas", 1259, "treatise",
     "The Summa Contra Gentiles of Saint Thomas Aquinas, the Fourth Book, literally translated by "
-    "the English Dominican Fathers from the latest Leonine edition (London: Burns Oates & "
-    "Washbourne, 1929), Internet Archive scan, OCR checked against the page images (5.6c)",
+    "the English Dominican Fathers (London: Burns Oates & Washbourne, 1929), Internet Archive "
+    "scan, OCR checked against the page images (5.6c)",
     date_display="1259 to 1265")
 
 MOEHLER_SYMBOLISM = Book(
