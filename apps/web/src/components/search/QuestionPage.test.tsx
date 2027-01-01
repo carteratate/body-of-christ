@@ -244,7 +244,9 @@ describe("QuestionPage", () => {
       asGuest(null);
       expect(await screen.findByText("This page is not available right now.")).toBeTruthy();
       expect(screen.getByRole("link", { name: "Try Your Own Search" }).getAttribute("href")).toBe("/search/guest");
-      expect(mocks.trackQuestionViewed).toHaveBeenCalledWith({ questionId: null, passageCount: 0, isGuest: true });
+      await waitFor(() =>
+        expect(mocks.trackQuestionViewed).toHaveBeenCalledWith({ questionId: null, passageCount: 0, isGuest: true }),
+      );
     },
   );
 });
