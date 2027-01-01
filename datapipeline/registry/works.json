@@ -88048,7 +88048,20 @@
    "basis": null,
    "editorial_judgments": []
   },
-  "works": []
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1574,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Translated by the Benedictines of Stanbrook (1913)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by the Benedictines of Stanbrook (1913)"
  },
  {
   "work_id": "medieval/theologians-minorworksofstte00tere-0-exclamations",
@@ -88077,7 +88090,20 @@
    "basis": null,
    "editorial_judgments": []
   },
-  "works": []
+  "works": [],
+  "genre": "other",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1569,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Translated by the Benedictines of Stanbrook (1913)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by the Benedictines of Stanbrook (1913)"
  },
  {
   "work_id": "medieval/theologians-minorworksofstte00tere-0-maxims",
@@ -88106,7 +88132,20 @@
    "basis": null,
    "editorial_judgments": []
   },
-  "works": []
+  "works": [],
+  "genre": "other",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1583,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Translated by the Benedictines of Stanbrook (1913)",
+  "attribution_note": null,
+  "notes": "The 1913 editor, Benedict Zimmerman, counts 40 of these 69 maxims as certainly Teresa's. He had not traced 27 to 38, 50 to 61 and 63 to 67.",
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by the Benedictines of Stanbrook (1913)"
  },
  {
   "work_id": "medieval/theologians-minorworksofstte00tere-0-poems",
@@ -88135,7 +88174,20 @@
    "basis": null,
    "editorial_judgments": []
   },
-  "works": []
+  "works": [],
+  "genre": "poem",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1582,
+  "date_display": "by 1582",
+  "translation": "",
+  "source_credit": "Translated by the Benedictines of Stanbrook (1913)",
+  "attribution_note": null,
+  "notes": "Not every poem here is certainly Teresa's. The 1913 editor, Benedict Zimmerman, is sure of Poems 1 to 4, 6, 8, 10, 13, 14, 20, 22, 25 and 33, and almost sure of 12 and 21. He leaves some of the others open.",
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by the Benedictines of Stanbrook (1913)"
  },
  {
   "work_id": "medieval/theologians-moraltheology01kochuoft-moral-theology-introduction-morality",
