@@ -164,8 +164,7 @@ async def run(key: str, session: PaidSession | None, home: Path | None = None, t
     if missing := [i for c in reads for i in reads[c] if i not in score[c]]:
         raise ArtifactError(f"{key}: Cohere has not scored {len(missing)} passages")
     named = {i: as_then(c) for i, c in (await library.passages(extra["straight"])).items()}
-    with (mock.patch.object(rerank_cohere, "run_per_collection", scored(reads, score)), mock.patch.object(rerank, "_llm_pool_from", seated({} if today else PLACES)),
-          replayed(was, saved_calls) if today else contextlib.nullcontext()):
+    with (mock.patch.object(rerank_cohere, "run_per_collection", scored(reads, score)), replayed(was, saved_calls) if today else mock.patch.object(rerank, "_llm_pool_from", seated(PLACES))):
         got = await exp017.rank(was["question"], was["collections"], merged, {}, session, True, [named[i] for i in extra["straight"]])
     if got["cohere"]:
         raise ArtifactError("the reranker was asked, though every score is saved")

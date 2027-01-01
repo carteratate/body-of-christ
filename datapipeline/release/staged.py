@@ -210,11 +210,14 @@ async def explanation_checks(conn, collections: list[str], registry_rows: dict) 
 
 async def point_checks(conn, qdrant, name: str, documents: dict[str, list[Document]],
                        model: str | None) -> dict:
-    """points_match and index.embedding_input_hash."""
+    """points_match and index.embedding_input_hash. A translation found through links
+    (`search_writer.has_points`) has no points; its links are checked instead."""
     from writers.qdrant import count_points, retrieve
 
     mismatches, hash_failures, counts = [], [], {}
     for collection, docs in documents.items():
+        mismatches += search_writer.link_problems(docs)
+        docs = [d for d in docs if search_writer.has_points(d)]
         staged = sum(len(d.passages) for d in docs)
         points = await count_points(qdrant, name, collection)
         counts[collection] = {"staged": staged, "points": points}
@@ -269,6 +272,7 @@ async def live_point_changes(qdrant, name: str, live: str | None,
     # A point staging has under another collection is not dropped (Boethius, 5.1b.3).
     all_staged = {p.id for docs in documents.values() for d in docs for p in d.passages}
     for collection, docs in documents.items():
+        docs = [d for d in docs if search_writer.has_points(d)]
         payload = embed = compared = missing = 0
         fields: set[str] = set()
         for d in docs:
@@ -336,7 +340,8 @@ async def dedup_checks(conn, qdrant, name: str, live: str | None,
                    ORDER BY c.document_id, c.position""",
                 [collection, *collection_keys.old_keys(collection)]):
             live_order[r["document_id"]].append(r["id"])
-        sides = [("new", name, d.id, [p.id for p in d.passages]) for d in docs]
+        sides = [("new", name, d.id, [p.id for p in d.passages]) for d in docs
+                 if search_writer.has_points(d)]
         if live is not None:
             sides += [("live", live, document_id, order)
                       for document_id, order in live_order.items()]

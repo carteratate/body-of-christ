@@ -57,7 +57,8 @@ Registry and collection:
   row titled "Martyrdom…", "Passion…" or "Acts of…" credits the martyr it names without a
   note (C-15, Opus A-008).
 - `registry.unique_title_per_collection:<collection>`: no two documents of a collection
-  share a title once case, punctuation and ligatures are set aside (C-15, Opus A-016).
+  share a title once case, punctuation and ligatures are set aside (C-15, Opus A-016);
+  in the Bible, no two of a translation.
   Units: the shared normalized titles.
 - `text.canon_law.ligature_corruption:canon-law`: no lowercase word holds a capital V or Y
   standing for a lost "ff" or "ffi" ligature (C-16, Sol A-005). Units: canon numbers.
@@ -578,8 +579,10 @@ def unique_references(collection: str, documents: list[Document]) -> Failures:
 
 
 def unique_titles(collection: str, documents: list[Document]) -> Failures:
-    titles = Counter(_fold(d.title) for d in documents)
-    shared = sorted(t for t, n in titles.items() if n > 1)
+    # The two Bibles hold the same books: a title is unique in its translation.
+    titles = Counter((_fold(d.title), d.translation if collection == "bible" else "")
+                     for d in documents)
+    shared = sorted({t for (t, _), n in titles.items() if n > 1})
     return {f"registry.unique_title_per_collection:{collection}": shared} if shared else {}
 
 

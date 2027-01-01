@@ -84,7 +84,9 @@ class PreferencesResponse(PreferenceValues):
         if quota == 10 and len(collections) != 1:
             quota = row["last_standard_quota"]
         return cls(
-            preferred_translation=BIBLE_TRANSLATION,
+            # An old label is the default Bible, never the Douay-Rheims.
+            preferred_translation=(canonical_translation(row.get("preferred_translation"))
+                                   or BIBLE_TRANSLATION),
             default_collections=collections,
             default_quota=quota,
             last_standard_quota=row["last_standard_quota"],

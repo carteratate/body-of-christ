@@ -9,6 +9,7 @@ from app.rag.collection_scope import CollectionScope
 from app.rag.constants import (
     DOCUMENTS_BY_COLLECTION, GENRES_BY_COLLECTION, ISSUERS_BY_COLLECTION, VALID_COLLECTIONS,
 )
+from app.translations import BIBLE_TRANSLATION, canonical_translation
 
 ALLOWED_QUOTAS: frozenset[int] = frozenset({3, 4, 5, 10})
 FOCUSED_QUOTA = 10
@@ -52,6 +53,8 @@ class SearchPlan:
     # whole. A genre or issuer selection never counts as a collection, so it changes
     # nothing about focused search.
     scopes: tuple[CollectionScope, ...] = ()
+    # The Bible searched and saved. Routes pass what `translations.searchable` answers.
+    translation: str = BIBLE_TRANSLATION
 
     def __post_init__(self) -> None:
         if self.quota is not None and self.quota not in ALLOWED_QUOTAS:
@@ -195,6 +198,7 @@ def resolve_search_plan(
     collections: Iterable[str],
     quota: int | None,
     scope_filters: Mapping[str, Mapping[str, Iterable[str] | None]] | None = None,
+    translation: str = BIBLE_TRANSLATION,
 ) -> SearchPlan:
     """Normalize collections and build the validated plan."""
     normalized = tuple(dict.fromkeys(
@@ -202,5 +206,6 @@ def resolve_search_plan(
     ))
     # Without its scopes first, so a wrong quota or collection count is reported before a
     # wrong genre.
-    plan = SearchPlan(collections=normalized, quota=quota)
+    plan = SearchPlan(collections=normalized, quota=quota,
+                      translation=canonical_translation(translation) or BIBLE_TRANSLATION)
     return replace(plan, scopes=resolve_scopes(normalized, scope_filters))

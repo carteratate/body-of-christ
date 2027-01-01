@@ -2286,6 +2286,746 @@
   "role": "adapter-auxiliary"
  },
  {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/02-GENengDRA.usfm",
+  "sha256": "3ff6a5e2915e748c827c881892965f9f2b9a1fbdacb7218f2437617f67fd34a3",
+  "bytes": 839743,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/03-EXOengDRA.usfm",
+  "sha256": "03c8a6d7f842fedac45c768ac5495e1974759ca70e5c6b0390c92447fd17a04f",
+  "bytes": 714014,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/04-LEVengDRA.usfm",
+  "sha256": "803ebfffeb5822526c17e39b0447cad202f714e1ca619dc3cb968ccdc47a8d0a",
+  "bytes": 511504,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/05-NUMengDRA.usfm",
+  "sha256": "00aad397fe3d864a52ca78a136da568cde1f4b0da0254e65ec03ba0ae5092e64",
+  "bytes": 691841,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/06-DEUengDRA.usfm",
+  "sha256": "c9fc5dbcfc7c0d9f224976e2066779f41d13f6cb490aa18ac8cf7aa01d40e395",
+  "bytes": 638601,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/07-JOSengDRA.usfm",
+  "sha256": "a31b4551de36bdb0a2354074e2249ccd1833387d026f1a67896c5c2a5709de5c",
+  "bytes": 423059,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/08-JDGengDRA.usfm",
+  "sha256": "c8da8dc73a58fa6c512238a9fc11c9a977d9ea699f05f5f16114fb1c7d9a68ac",
+  "bytes": 433007,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/09-RUTengDRA.usfm",
+  "sha256": "2a463a14827f1ac22d274e2b2246be10466d95c2b743cafd3dcfa0ba87acda6c",
+  "bytes": 59710,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/10-1SAengDRA.usfm",
+  "sha256": "40af98a893f865b72dd6358674f6daecb00c3c91f2d450d474e410aa003cc9de",
+  "bytes": 613556,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/11-2SAengDRA.usfm",
+  "sha256": "06d93cf16d8c413ec3d987b9d478ac51a3e5b3f9583ecb0b565a2a01a177d9f6",
+  "bytes": 486553,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/12-1KIengDRA.usfm",
+  "sha256": "3b632d548c24d87620f569e04cb153b0c733f49064331b816c26bd48b08e4fbf",
+  "bytes": 579039,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/13-2KIengDRA.usfm",
+  "sha256": "4a5b48bc1b95f8b69d1599c73f820324550b3830d719b5450e122bd8cf5a2e65",
+  "bytes": 555933,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/14-1CHengDRA.usfm",
+  "sha256": "de62ac4ed53b87cd8fb965cc4b36ec8c7dabaea35dd25f27a6f284959a44e5bc",
+  "bytes": 446946,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/15-2CHengDRA.usfm",
+  "sha256": "d96c4d20fa6a71b460f8a57874749ce5b4e5a72d244ae51257de606be9170377",
+  "bytes": 620653,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/16-EZRengDRA.usfm",
+  "sha256": "e62f30b6be3683da7e6016be02d0cb41ede9a94710c4e3a3515f79d078685453",
+  "bytes": 172976,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/17-NEHengDRA.usfm",
+  "sha256": "0ca8948afca5ae988608c84f8453e3254a1443e08225997c863a49a475778f38",
+  "bytes": 236579,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/18-ESTengDRA.usfm",
+  "sha256": "fc6dc950a19017ea9b5c084c805f01d2e235382fb6ad4ec748a02123cda573d3",
+  "bytes": 154631,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/19-JOBengDRA.usfm",
+  "sha256": "2db53fb66e1fa0966f2c5d44774ffb3e5c9f2e2750426b779e9097cfb2bf7752",
+  "bytes": 418224,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/20-PSAengDRA.usfm",
+  "sha256": "1e4fd031889813137295bb54ec52305753516f0fb39c86bdf00dfd6796cb38a6",
+  "bytes": 673395,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/21-PROengDRA.usfm",
+  "sha256": "ac57098464828aa1a4ed6ebb206ce0fa1530e9c2ee3368a9c5fa35020efb97ff",
+  "bytes": 363533,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/22-ECCengDRA.usfm",
+  "sha256": "b4f3a75fc67cb90dbc6d3cfc556ad1cfb7003de21ef76aed4aa7f7e72989f909",
+  "bytes": 131568,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/23-SNGengDRA.usfm",
+  "sha256": "7f1a6ca15f8c1f0d8ca119fecf5c0390b92c49c688808ac079a6c24d2e4d7904",
+  "bytes": 55198,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/24-ISAengDRA.usfm",
+  "sha256": "c6585f7c8e841280902a99cc5aaa04a8c95b3a79d5d26e97e94ac87212473f3f",
+  "bytes": 899943,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/25-JERengDRA.usfm",
+  "sha256": "48b2e5ed3d933a0b4ff1d024c4032cb4365fc89a3377176d6ca6f0928e6f166f",
+  "bytes": 1048761,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/26-LAMengDRA.usfm",
+  "sha256": "f83f3d8c6a21c6262b592249bcc44bc4846a86bc8b884ec7f4b97f11bce19f7b",
+  "bytes": 85142,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/27-EZKengDRA.usfm",
+  "sha256": "7cc107e9e1f634cb8502702b70a35743e798ce0984faa7a4e7e35ebb1ce1871f",
+  "bytes": 964948,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/28-DANengDRA.usfm",
+  "sha256": "9d18d799c44f6c132fb4e3c30d21028128648f23e7385b4ccbd60af403422e5b",
+  "bytes": 292619,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/29-HOSengDRA.usfm",
+  "sha256": "77130729d389a815dd22cf03cc01ab7a7e7f5d768e5a292f1308cb50777d9573",
+  "bytes": 120933,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/30-JOLengDRA.usfm",
+  "sha256": "343bd1bd0029d832cf84a38ca871119c8a832e3e4377f2a2eb781faa9e7461e0",
+  "bytes": 39735,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/31-AMOengDRA.usfm",
+  "sha256": "f9f2583daa7510d21879306e5f49009d061496ab9c1c4573fedd47a290251296",
+  "bytes": 101714,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/32-OBAengDRA.usfm",
+  "sha256": "757c78aaf905ef3fbb4345e53a8ea269f67cd6f4448909ee06a5da9113e776d3",
+  "bytes": 16185,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/33-JONengDRA.usfm",
+  "sha256": "3f51ff1b77d425b04bad7c23852c55c2500f06a20a752d5d5bc77e32b30577d3",
+  "bytes": 32267,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/34-MICengDRA.usfm",
+  "sha256": "12f098b13dffd9710963ae437a8f9644627662b026765ab1294d846f2c333018",
+  "bytes": 76769,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/35-NAMengDRA.usfm",
+  "sha256": "156beea8b6c4610d2c9446fe07f3f8da85e50ad6449cd114967829a6de60d55a",
+  "bytes": 28642,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/36-HABengDRA.usfm",
+  "sha256": "88bb97af82096cd823f39fab5dd1855da924b30cb06bf881a8136873c38bfe77",
+  "bytes": 36715,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/37-ZEPengDRA.usfm",
+  "sha256": "b18cf4d2460f4010c8de51e1c44850aff28fe37a53e96d40caf76182d3152dc3",
+  "bytes": 41436,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/38-HAGengDRA.usfm",
+  "sha256": "3dd3dc5d0ee5ea279add181840950f86a45cfc52fdc9d9bfb6fe871d83162ecb",
+  "bytes": 24466,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/39-ZECengDRA.usfm",
+  "sha256": "77cbc2d632108f9eedfa39e8e18b8f5c92dcd3fc0253c3787529c6f67647d08e",
+  "bytes": 155611,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/40-MALengDRA.usfm",
+  "sha256": "3d7f5be59261da14da4598e96be8373147da4ba7b693e17b14b9a98988ad00a3",
+  "bytes": 39820,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/41-TOBengDRA.usfm",
+  "sha256": "9db8dc4b9bf01af303ecc939cfd0bae62bb5f7d9b31d1af927f5d83be6002e69",
+  "bytes": 38537,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/42-JDTengDRA.usfm",
+  "sha256": "0c92324749a76621cc26af26f9eb7a88742dec20f93e3b22435cf1a49a176393",
+  "bytes": 52983,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/45-WISengDRA.usfm",
+  "sha256": "82341f370cacf4aace4b91d141e256798e6c8e61fa09a31898fe44f8f1a9b517",
+  "bytes": 61098,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/46-SIRengDRA.usfm",
+  "sha256": "5b769fd62432e2a054cbba13c73b9f94652a67e12b7a6d8a153ad392ad324b01",
+  "bytes": 174369,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/47-BARengDRA.usfm",
+  "sha256": "656479e059c86f3da436c91ad77e85088f9871e0de9c0063565d6e0dc8efc8bd",
+  "bytes": 29024,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/52-1MAengDRA.usfm",
+  "sha256": "91af483d1a7b5a06ff52ac8a11bac86e45560a348f6426a2874637039a0a767f",
+  "bytes": 132177,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/53-2MAengDRA.usfm",
+  "sha256": "2217b498a295d4ba2ba27f98addeb1e4c94937ce21242faa556eba6886e83358",
+  "bytes": 93667,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/70-MATengDRA.usfm",
+  "sha256": "4b5701fb83ae2d1ae331a729e0eebe032264fda10056fd7aca9bdfc91a473da3",
+  "bytes": 580032,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/71-MRKengDRA.usfm",
+  "sha256": "3217d5c5b677684a8091f39a997393571955fa93359c8cca1b5e805265afc396",
+  "bytes": 366288,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/72-LUKengDRA.usfm",
+  "sha256": "aff3a0e4e84d1e49b8f6f19e373f0323bc9b6587b64d48780906a327cda99bcb",
+  "bytes": 638167,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/73-JHNengDRA.usfm",
+  "sha256": "44f50dc4bc7b68a327b22c1beffe1f29af622bf9f80c7f1c6673b3c5d36d749e",
+  "bytes": 483872,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/74-ACTengDRA.usfm",
+  "sha256": "256d707a8ae08ebf8f457a74564ce32f72d2a780fb04ded1302527e57e3b3d22",
+  "bytes": 598050,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/75-ROMengDRA.usfm",
+  "sha256": "e2404d33272326ffc49394febb0aa32fef27b654aa4a623c37b6f38d489840e6",
+  "bytes": 237462,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/76-1COengDRA.usfm",
+  "sha256": "8796f9f5360f0db0a3f83d99bd3632d039583115f027568f2072df0772c35203",
+  "bytes": 236746,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/77-2COengDRA.usfm",
+  "sha256": "6b15b78725905e86f75e8913e389bcaf9344a2877569aef871833c1cd1e1d96e",
+  "bytes": 151020,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/78-GALengDRA.usfm",
+  "sha256": "7d7be270a7b2998ea871084b5ff4cb51ea128568c39efbdbb05ef5a5f68b3a56",
+  "bytes": 77868,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/79-EPHengDRA.usfm",
+  "sha256": "ba505ea498af7209f460488629ec6735f57ed53eb9d841e74996b8e2c83d7b2b",
+  "bytes": 76604,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/80-PHPengDRA.usfm",
+  "sha256": "d55c963ed18e20b50e9b15ae6275f0eb8a110b6f3c29b2353adcfcce6ac1b4e5",
+  "bytes": 55352,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/81-COLengDRA.usfm",
+  "sha256": "90f3331622ba0c4dcf1b252ee71d96358c1cecb380d0257d85cb6dbb2641d0b8",
+  "bytes": 49979,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/82-1THengDRA.usfm",
+  "sha256": "ead31bd4f3bcee3713d76b8527854b775b5215dbe36be12158b496ff9f721f76",
+  "bytes": 46778,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/83-2THengDRA.usfm",
+  "sha256": "330e5cd020980a05b642cde8630e219a3710fe5bb9dc04544f984bdc40192f18",
+  "bytes": 25568,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/84-1TIengDRA.usfm",
+  "sha256": "3fd32ba34bd95b31f7c5c5c1484227944db14e423562fa9fb42ddcf636387099",
+  "bytes": 54855,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/85-2TIengDRA.usfm",
+  "sha256": "5c48baebac32ed4d9cb2a756376dd0e0a9dd57d3b3dc3f221f4f6338c19bca01",
+  "bytes": 40024,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/86-TITengDRA.usfm",
+  "sha256": "a9429977ef14a3e29c97e32e9ff064ed1289d4246a5eb6bb108b237cc9687668",
+  "bytes": 22571,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/87-PHMengDRA.usfm",
+  "sha256": "a68b3592fe33ae7c4bc7b950b206edb08920908a396e60924bc6910e90b0c6da",
+  "bytes": 11004,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/88-HEBengDRA.usfm",
+  "sha256": "07182d43dda4e7b3bdce25a922891fc5cd9912152393445edab4565fcda48e74",
+  "bytes": 168221,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/89-JASengDRA.usfm",
+  "sha256": "c29a76a6ad62b792969eab0072abbd68f750aad7786135e65eb1dfa081280760",
+  "bytes": 57788,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/90-1PEengDRA.usfm",
+  "sha256": "f7480b466b025f912f48f2f8fefc434c4dde4ff1ebec81d53b6910642d49cf95",
+  "bytes": 59617,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/91-2PEengDRA.usfm",
+  "sha256": "bf0c79ea589161190acb396b970b7367a882d16a736e2500026ade1c4d55bed8",
+  "bytes": 37690,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/92-1JNengDRA.usfm",
+  "sha256": "b293fdf422619ad016b2a5b4dfb365234c1e477721a150b6f99aa0a4a6c3160a",
+  "bytes": 61828,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/93-2JNengDRA.usfm",
+  "sha256": "66cf2cefd49007066641aef08c320f167c3a909c569f74c4c643380c9cf3caa4",
+  "bytes": 7651,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/94-3JNengDRA.usfm",
+  "sha256": "f9a3c4e32c4de735e1c4c2b29a3bb1f07ab76e842f3bdf829940390981705397",
+  "bytes": 7464,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/95-JUDengDRA.usfm",
+  "sha256": "b1fda0493bf5d3d8faf5c7dba18db6307383884eb3c7b30d62a90580ae341ea5",
+  "bytes": 14991,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/96-REVengDRA.usfm",
+  "sha256": "13fe1ad95feeae03a124a91d4c4c967e6d3206ffec545e619557772f1d100223",
+  "bytes": 301768,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "bible",
+  "path": "bible/engDRA_usfm/copr.htm",
+  "sha256": "d392d951873dbe4c3183d503666e6d27a932aad087ccb47760d4255b59fcccda",
+  "bytes": 2028,
+  "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+  "acquired": "unknown-before-2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "adapter-auxiliary"
+ },
+ {
   "collection": "canon-law",
   "path": "canon-law/cic_index_en.html",
   "sha256": "32e9c175983105a6bfd3065cb96ddc90f70ad62f7853ca967f22493e615b5e21",

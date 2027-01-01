@@ -3,50 +3,26 @@
   "reason": "Live writes only for a collection and release listed below, added in a reviewed PR. See docs/2026-09-28-corpus-cleanup-plan.md, D2 and D7.",
   "approved_applies": [
     {
-      "collection": "church-fathers",
-      "release": "batch-17-2026-12",
+      "collection": "bible",
+      "release": "douay-rheims-2026-12",
       "steps": [
         "stage",
         "apply",
         "rollback"
       ],
-      "reason": "The last December 2026 batch (Carter, 28 Dec 2026): the 53 expansion PRs merged in #919. 53 new documents in Church Fathers and 26 in Theology & Spirituality, corrections to works already live, and five references in the Roman Catechism. The three collections are staged together as one release from master. The samples of the scanned books were checked by AI readers, not by a person. Carter approved the merge and the stage (about $0.78 of embedding); the apply waits for his approval after the stage.",
+      "reason": "The Douay-Rheims as a second Bible beside the World English (#931): 73 new documents, 3,638 passages, no vectors; the World English is unchanged. Carter approved the merge, the stage and up to $1 of test searches on 31 Dec 2026; the apply waits for his approval after the stage. The search that reads two Bibles (#930) must be deployed before the apply, and the data rolled back before that code.",
       "approved_by": "Carter",
-      "pr": 920
-    },
-    {
-      "collection": "theologians",
-      "release": "batch-17-2026-12",
-      "steps": [
-        "stage",
-        "apply",
-        "rollback"
-      ],
-      "reason": "The last December 2026 batch (Carter, 28 Dec 2026): the 53 expansion PRs merged in #919. 53 new documents in Church Fathers and 26 in Theology & Spirituality, corrections to works already live, and five references in the Roman Catechism. The three collections are staged together as one release from master. The samples of the scanned books were checked by AI readers, not by a person. Carter approved the merge and the stage (about $0.78 of embedding); the apply waits for his approval after the stage.",
-      "approved_by": "Carter",
-      "pr": 920
-    },
-    {
-      "collection": "catechism",
-      "release": "batch-17-2026-12",
-      "steps": [
-        "stage",
-        "apply",
-        "rollback"
-      ],
-      "reason": "The last December 2026 batch (Carter, 28 Dec 2026): the 53 expansion PRs merged in #919. 53 new documents in Church Fathers and 26 in Theology & Spirituality, corrections to works already live, and five references in the Roman Catechism. The three collections are staged together as one release from master. The samples of the scanned books were checked by AI readers, not by a person. Carter approved the merge and the stage (about $0.78 of embedding); the apply waits for his approval after the stage.",
-      "approved_by": "Carter",
-      "pr": 920
+      "pr": 935
     },
     {
       "collection": "all",
-      "release": "batch-17-2026-12",
+      "release": "douay-rheims-2026-12",
       "steps": [
         "apply"
       ],
-      "reason": "Only to delete the Qdrant collection this publish replaces, chunks-bible-fix-2026-12, once its smoke checks pass (Carter's standing decision, 23 Nov 2026). The Bible fix's entries are removed here: it is live, and its replaced collection chunks-batch-16-2026-12 was deleted (#205).",
+      "reason": "Only to delete the Qdrant collection this publish replaces, chunks-batch-17-2026-12, once its smoke checks pass (Carter's standing decision, 23 Nov 2026). Batch 17's entries are removed here: it is live, and its replaced collection was deleted (#205).",
       "approved_by": "Carter",
-      "pr": 920
+      "pr": 935
     }
   ]
 }

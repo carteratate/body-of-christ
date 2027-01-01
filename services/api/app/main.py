@@ -46,6 +46,7 @@ from app.routes.evaluate import router as evaluate_router
 from app.routes.guest_search import router as guest_search_router
 from app.routes.examples import router as examples_router
 from app.routes.guest_search import cleanup_expired_guest_trials, drain_guest_search_tasks
+from app.routes.translations import router as translations_router
 from app.routes.reading_progress import router as reading_progress_router
 from app.routes.product_feedback import router as product_feedback_router
 
@@ -230,6 +231,7 @@ app.include_router(guest_search_router, prefix="/v1")
 app.include_router(reading_progress_router, prefix="/v1")
 app.include_router(product_feedback_router, prefix="/v1")
 app.include_router(examples_router, prefix="/v1")
+app.include_router(translations_router, prefix="/v1")
 
 
 @app.get("/health")

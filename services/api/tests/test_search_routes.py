@@ -30,6 +30,13 @@ async def test_resolve_search_plan_returns_normalized_valid_subset():
     assert result.collections == ("bible",)
 
 
+@pytest.mark.parametrize("live, expected", [(True, "DRA"), (False, "WEB-C")])
+async def test_a_search_runs_in_the_douay_rheims_only_while_it_is_live(live, expected):
+    body = SearchRequest(query="grace", filters=SearchFilters(collections=["bible"], translation="DRA"))
+    with patch("app.translations.is_live", AsyncMock(return_value=live)):
+        assert (await _resolve_search_plan(body)).translation == expected
+
+
 async def test_resolve_search_plan_keeps_400_when_all_collections_are_invalid():
     body = SearchRequest(
         query="grace",

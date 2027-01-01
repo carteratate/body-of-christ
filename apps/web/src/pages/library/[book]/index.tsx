@@ -6,7 +6,7 @@ import { DocumentOverview, topOfTree, treeSummary, type PublicOverview } from "@
 import { ReaderMobileStatusHeader } from "@/components/reader/ReaderMobileStatusHeader";
 import { bookPath, chapterPath, findBook, LIBRARY_PATH } from "@/lib/public-library/address";
 import { chapterNames } from "@/lib/public-library/chapter-names";
-import { bookData, bookDescription, bookTitle, type PageFacts } from "@/lib/public-library/describe";
+import { bookData, bookDescription, bookTitle, isSecondBible, type PageFacts } from "@/lib/public-library/describe";
 import { serve, type Served } from "@/lib/public-library/serve";
 import { bookContents, openBooks } from "@/lib/public-library/source";
 import { readerHref } from "@/lib/readerNavigation";
@@ -30,7 +30,7 @@ export const getServerSideProps: GetServerSideProps<Served<Props>> = (context) =
     overview: toc.contents?.length
       ? { toc: { ...toc, chapters: toc.chapters.slice(0, 1), contents: topOfTree(toc.contents) }, treeSummary: treeSummary(toc.contents) }
       : { toc },
-    meta: { title: bookTitle(toc.document), description: bookDescription(toc), path, data: bookData(toc), noindex: false },
+    meta: { title: bookTitle(toc.document), description: bookDescription(toc), path, data: bookData(toc), noindex: isSecondBible(toc.document) },
   } };
 });
 
