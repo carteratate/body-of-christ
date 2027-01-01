@@ -294,8 +294,8 @@ async def delete_bookmark(
     pool = require_pool(get_pool())
 
     try:
-        result = await pool.execute(
-            "DELETE FROM bookmarks WHERE id = $1 AND user_id = $2",
+        chunk_id = await pool.fetchval(
+            "DELETE FROM bookmarks WHERE id = $1 AND user_id = $2 RETURNING chunk_id",
             bookmark_uuid,
             user.user_id,
         )
@@ -303,9 +303,9 @@ async def delete_bookmark(
         logger.error("delete_bookmark query failed (%s)", exc.__class__.__name__)
         raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
 
-    # asyncpg returns "DELETE N" where N is the number of rows deleted
-    deleted_count = int(result.split()[-1])
-    if deleted_count == 0:
+    if chunk_id is None:
         raise HTTPException(status_code=404, detail="Bookmark not found")
+    # The card may still be on screen, and its Save button must work again.
+    recent_passages.remember(str(user.user_id), [str(chunk_id)])
 
     return Response(status_code=204)

@@ -55,8 +55,8 @@ async def _fetch_from_remote() -> dict[str, Any]:
         response = await client.get(url, timeout=10.0)
         response.raise_for_status()
         keys = response.json()
-    if not isinstance(keys, dict) or not isinstance(keys.get("keys"), list):
-        raise ValueError("JWKS answer holds no list of keys")
+    if not isinstance(keys, dict) or not isinstance(keys.get("keys"), list) or not keys["keys"]:
+        raise ValueError("JWKS answer holds no keys")
     return keys
 
 

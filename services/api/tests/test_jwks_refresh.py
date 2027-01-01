@@ -9,6 +9,7 @@ import json
 import math
 import time
 
+import httpx
 import jwt
 import pytest
 from cryptography.hazmat.primitives.asymmetric import rsa
@@ -252,3 +253,12 @@ async def test_a_cancelled_fetch_does_not_stop_the_next_caller_fetching(monkeypa
     assert first.cancelled()
     assert remote.calls == 2
     assert not jwks._lock.locked()
+
+
+async def test_an_empty_answer_leaves_the_keys_held(monkeypatch, old_key):
+    answer = httpx.MockTransport(lambda request: httpx.Response(200, json={"keys": []}))
+    client = httpx.AsyncClient
+    monkeypatch.setattr(jwks.httpx, "AsyncClient", lambda: client(transport=answer))
+    _seed_cache([old_key[1]], stale=True)
+    assert (await verify_supabase_jwt(_token(old_key))).user_id == "user-1"
+    assert jwks.last_refresh_failed()

@@ -1,5 +1,5 @@
-"""Text a request carries is refused with a 422 when PostgreSQL could not store it, in
-every free-text field, and the refusal itself can always be sent."""
+"""Text a request carries can always be stored: a null character is dropped, broken Unicode is
+refused with a 422 in every free-text field, and the refusal itself can always be sent."""
 import base64
 import datetime
 import json
@@ -20,7 +20,7 @@ from tests.test_question_history import AS_IN_0005
 
 ID = "00000000-0000-0000-0000-000000000001"
 TOKEN = "guest-session-token-with-at-least-32-characters"
-BAD_TEXT = {"null character": "\\u0000", "unpaired surrogate": "\\ud800"}
+BAD_TEXT = "\\ud800"  # an unpaired surrogate
 
 
 @pytest.fixture
@@ -60,25 +60,36 @@ BODIES = [
 ]
 
 
-@pytest.mark.parametrize("bad", BAD_TEXT.values(), ids=BAD_TEXT)
 @pytest.mark.parametrize(("method", "path", "body"), BODIES)
-def test_a_field_refuses_text_that_cannot_be_stored(client, method, path, body, bad):
+def test_a_field_refuses_text_that_cannot_be_stored(client, method, path, body):
     spend = AsyncMock()
     with patch("app.routes.guest_search._try_record_trial", spend):
-        response = client.request(method, path, content=body % bad,
+        response = client.request(method, path, content=body % BAD_TEXT,
                                   headers={"content-type": "application/json"})
     assert response.status_code == 422, response.text
     assert response.json()["detail"]
     spend.assert_not_awaited()
 
 
-@pytest.mark.parametrize("path", [
-    "/v1/searches?q=%00", f"/v1/documents/{ID}/reader?anchor=%00",
-    f"/v1/documents/{ID}/reader?chapter=%00"])
-def test_a_query_parameter_refuses_a_null_character(client, path):
-    with patch("app.routes.documents.verify_supabase_jwt", AsyncMock()):
-        response = client.get(path, headers={"authorization": "Bearer t"})
-    assert response.status_code == 422
+def test_a_null_character_is_dropped_from_every_field():
+    from app.models.bookmarks import BookmarkNoteUpdate
+    from app.models.product_feedback import ProductFeedbackCreate
+    from app.models.search import SearchRequest
+    from app.routes.guest_search import GuestSearchRequest
+
+    filters = {"collections": ["bi\x00ble"]}
+    for request in (SearchRequest(query="gr\x00ace\x00", filters=filters),
+                    GuestSearchRequest(query="\x00grace", filters=filters, session_token=TOKEN)):
+        assert (request.query, request.filters.collections) == ("grace", ["bible"])
+    assert BookmarkNoteUpdate(note="mi\x00ne").note == "mine"
+    sent = ProductFeedbackCreate(category="bug", message="long enough\x00 to send")
+    assert sent.message == "long enough to send"
+
+
+@pytest.mark.parametrize("path", ["/v1/search", "/v1/search/guest"])
+def test_a_question_of_null_characters_alone_is_blank(client, path):
+    body = {"query": "\x00\x00", "filters": {"collections": ["bible"]}, "session_token": TOKEN}
+    assert client.post(path, json=body).status_code == 422
 
 
 @pytest.mark.parametrize("score", ["NaN", "Infinity", "-Infinity"])

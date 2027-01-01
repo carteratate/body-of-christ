@@ -151,6 +151,15 @@ async def test_results_on_screen_can_be_saved_after_their_search_is_deleted(db):
     await _save(P_COUNCIL)
 
 
+async def test_an_excerpt_taken_out_can_be_put_back_after_its_search_is_gone(db):
+    search_id = await _searched(db, P_COUNCIL)
+    saved = await _save(P_COUNCIL)
+    await search.delete_search(search_id, user=_as(BEN))
+    recent_passages._shown.clear()  # a restart since
+    await delete_bookmark(saved, user=_as(BEN))
+    await _save(P_COUNCIL)
+
+
 async def test_deleting_someone_elses_search_allows_nothing(db):
     search_id = await _searched(db, P_COUNCIL, USER)
     with pytest.raises(HTTPException):

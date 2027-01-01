@@ -1,12 +1,16 @@
 """Text a request may carry: what PostgreSQL can store and JSON can send back."""
-from typing import Annotated
+from typing import Annotated, Any
 
-from pydantic import AfterValidator
+from pydantic import AfterValidator, BeforeValidator
+
+
+def _without_nulls(value: Any) -> Any:
+    """Invisible, and PostgreSQL cannot hold it, but a paste can carry one. Dropped before the
+    length is checked, so that text of nothing else counts as empty."""
+    return value.replace("\x00", "") if isinstance(value, str) else value
 
 
 def _storable(value: str) -> str:
-    if "\x00" in value:
-        raise ValueError("Text must not contain a null character")
     try:
         value.encode("utf-8")
     except UnicodeEncodeError:
@@ -15,4 +19,4 @@ def _storable(value: str) -> str:
 
 
 # Every free-text field and query parameter uses this instead of `str`.
-RequestText = Annotated[str, AfterValidator(_storable)]
+RequestText = Annotated[str, BeforeValidator(_without_nulls), AfterValidator(_storable)]
