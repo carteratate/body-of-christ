@@ -1,0 +1,300 @@
+[
+ {
+  "kind": "section",
+  "key": "dedication",
+  "level": 1,
+  "label": "To the Right Rev. Nicholas Wiseman",
+  "short": "Dedication",
+  "paras": [
+   "TO THE",
+   "RIGHT REV. NICHOLAS WISEMAN, D.D.,",
+   "BISHOP OF MELIPOTAMUS,",
+   "AND VICAR APOSTOLIC OF THE LONDON DISTRICT,",
+   "ETC., ETC., ETC."
+  ],
+  "show": [
+   "To the",
+   "Right Rev. Nicholas Wiseman, D.D.,",
+   "Bishop of Melipotamus,",
+   "and Vicar Apostolic of the London District,",
+   "Etc., Etc., Etc."
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourse-1",
+  "level": 1,
+  "label": "Discourse I. The Salvation of the Hearer the Motive of the Preacher",
+  "short": "Discourse I",
+  "paras": [
+   "DISCOURSE I.",
+   "THE SALVATION OF THE HEARER THE MOTIVE OF THE PREACHER."
+  ],
+  "show": [
+   "Discourse I",
+   "The Salvation of the Hearer the Motive of the Preacher"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourse-2",
+  "level": 1,
+  "label": "Discourse II. Neglect of Divine Calls and Warnings",
+  "short": "Discourse II",
+  "paras": [
+   "DISCOURSE II.",
+   "NEGLECT OF DIVINE CALLS AND WARNINGS."
+  ],
+  "show": [
+   "Discourse II",
+   "Neglect of Divine Calls and Warnings"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourse-3",
+  "level": 1,
+  "label": "Discourse III. Men, Not Angels, the Priests of the Gospel",
+  "short": "Discourse III",
+  "paras": [
+   "DISCOURSE III.",
+   "MEN, NOT ANGELS, THE PRIESTS OF THE GOSPEL."
+  ],
+  "show": [
+   "Discourse III",
+   "Men, Not Angels, the Priests of the Gospel"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourse-4",
+  "level": 1,
+  "label": "Discourse IV. Purity and Love",
+  "short": "Discourse IV",
+  "paras": [
+   "DISCOURSE IV.",
+   "PURITY AND LOVE."
+  ],
+  "show": [
+   "Discourse IV",
+   "Purity and Love"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourse-5",
+  "level": 1,
+  "label": "Discourse V. Saintliness the Standard of Christian Principle",
+  "short": "Discourse V",
+  "paras": [
+   "DISCOURSE V.",
+   "SAINTLINESS THE STANDARD OF CHRISTIAN PRINCIPLE."
+  ],
+  "show": [
+   "Discourse V",
+   "Saintliness the Standard of Christian Principle"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourse-6",
+  "level": 1,
+  "label": "Discourse VI. God's Will the End of Life",
+  "short": "Discourse VI",
+  "paras": [
+   "DISCOURSE VI.",
+   "GOD'S WILL THE END OF LIFE."
+  ],
+  "show": [
+   "Discourse VI",
+   "God's Will the End of Life"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourse-7",
+  "level": 1,
+  "label": "Discourse VII. Perseverance in Grace",
+  "short": "Discourse VII",
+  "paras": [
+   "DISCOURSE VII.",
+   "PERSEVERANCE IN GRACE."
+  ],
+  "show": [
+   "Discourse VII",
+   "Perseverance in Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourse-8",
+  "level": 1,
+  "label": "Discourse VIII. Nature and Grace",
+  "short": "Discourse VIII",
+  "paras": [
+   "DISCOURSE VIII.",
+   "NATURE AND GRACE."
+  ],
+  "show": [
+   "Discourse VIII",
+   "Nature and Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourse-9",
+  "level": 1,
+  "label": "Discourse IX. Illuminating Grace",
+  "short": "Discourse IX",
+  "paras": [
+   "DISCOURSE IX.",
+   "ILLUMINATING GRACE."
+  ],
+  "show": [
+   "Discourse IX",
+   "Illuminating Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourse-10",
+  "level": 1,
+  "label": "Discourse X. Faith and Private Judgment",
+  "short": "Discourse X",
+  "paras": [
+   "DISCOURSE X.",
+   "FAITH AND PRIVATE JUDGMENT."
+  ],
+  "show": [
+   "Discourse X",
+   "Faith and Private Judgment"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourse-11",
+  "level": 1,
+  "label": "Discourse XI. Faith and Doubt",
+  "short": "Discourse XI",
+  "paras": [
+   "DISCOURSE XI.",
+   "FAITH AND DOUBT."
+  ],
+  "show": [
+   "Discourse XI",
+   "Faith and Doubt"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourse-12",
+  "level": 1,
+  "label": "Discourse XII. Prospects of the Catholic Missioner",
+  "short": "Discourse XII",
+  "paras": [
+   "DISCOURSE XII.",
+   "PROSPECTS OF THE CATHOLIC MISSIONER."
+  ],
+  "show": [
+   "Discourse XII",
+   "Prospects of the Catholic Missioner"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourse-13",
+  "level": 1,
+  "label": "Discourse XIII. Mysteries of Nature and of Grace",
+  "short": "Discourse XIII",
+  "paras": [
+   "DISCOURSE XIII.",
+   "MYSTERIES OF NATURE AND OF GRACE."
+  ],
+  "show": [
+   "Discourse XIII",
+   "Mysteries of Nature and of Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourse-14",
+  "level": 1,
+  "label": "Discourse XIV. The Mystery of Divine Condescension",
+  "short": "Discourse XIV",
+  "paras": [
+   "DISCOURSE XIV.",
+   "THE MYSTERY OF DIVINE CONDESCENSION."
+  ],
+  "show": [
+   "Discourse XIV",
+   "The Mystery of Divine Condescension"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourse-15",
+  "level": 1,
+  "label": "Discourse XV. The Infinitude of the Divine Attributes",
+  "short": "Discourse XV",
+  "paras": [
+   "DISCOURSE XV.",
+   "THE INFINITUDE OF THE DIVINE ATTRIBUTES."
+  ],
+  "show": [
+   "Discourse XV",
+   "The Infinitude of the Divine Attributes"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourse-16",
+  "level": 1,
+  "label": "Discourse XVI. Mental Sufferings of Our Lord in His Passion",
+  "short": "Discourse XVI",
+  "paras": [
+   "DISCOURSE XVI.",
+   "MENTAL SUFFERINGS OF OUR LORD IN HIS PASSION."
+  ],
+  "show": [
+   "Discourse XVI",
+   "Mental Sufferings of Our Lord in His Passion"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourse-17",
+  "level": 1,
+  "label": "Discourse XVII. The Glories of Mary for the Sake of Her Son",
+  "short": "Discourse XVII",
+  "paras": [
+   "DISCOURSE XVII.",
+   "THE GLORIES OF MARY FOR THE SAKE OF HER SON."
+  ],
+  "show": [
+   "Discourse XVII",
+   "The Glories of Mary for the Sake of Her Son"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "discourse-18",
+  "level": 1,
+  "label": "Discourse XVIII. On the Fitness of the Glories of Mary",
+  "short": "Discourse XVIII",
+  "paras": [
+   "DISCOURSE XVIII.",
+   "ON THE FITNESS OF THE GLORIES OF MARY."
+  ],
+  "show": [
+   "Discourse XVIII",
+   "On the Fitness of the Glories of Mary"
+  ]
+ },
+ {
+  "kind": "drop",
+  "paras": [
+   "THE END.",
+   "THE ABERDEEN UNIVERSITY PRESS LIMITED"
+  ]
+ }
+]

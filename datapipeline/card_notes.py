@@ -104,10 +104,18 @@ def _fact_as_is(show: str, kind: str | None, *texts: str) -> dict[str, tuple[Not
 # build carries must be here: the check refuses one
 # that is not, so a new note is given its kind before it ships.
 PASSAGE_NOTES: dict[str, Note | None] = {
+    # 5.6c: the Quietist texts Poulain quotes to refute (`scanned_books.POULAIN_GRACES`).
+    **_as_is("card", "authority", "Poulain gathers Quietist texts in this section to refute them. "
+             "The Church condemned Quietism in 1687."),
     # 5.6c: the prayers on the Passion in St. Bridget's Revelations.
     "The fifteen prayers of this chapter have long gone under the saint's name, but are "
     "probably not hers.": caution(
         "authorship", "Long published under the saint's name, but probably not by her."),
+    # 5.6c: the poems of St. Teresa their editor does not vouch for (`scanned_books.TERESA_POEMS`).
+    "It is not certain that St. Teresa wrote this poem.": caution(
+        "authorship", "It is not certain that St. Teresa wrote this poem."),
+    "St. Teresa probably did not write this poem.": caution(
+        "authorship", "St. Teresa probably did not write this poem."),
     # 5.6b: Campion's Tenth Reason, one sentence of which Rickaby paraphrased.
     **_as_is("card", "wording", "The translator paraphrases one sentence of this chapter."),
     # 5.6a: Ambrose's Letter XXIII (Quasten III).
@@ -227,6 +235,16 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "the Catechism of the Catholic Church": (caution(
         "authority", "A historical catechism; for current teaching see the Catechism of the "
                      "Catholic Church."),),
+    # The Baltimore Catechism No. 3 (`ingest.baltimore_catechism.NOTE`).
+    "Baltimore Catechism No. 3, a historical catechism (1921 text); for current teaching and Church "
+    "law see the Catechism of the Catholic Church": (caution(
+        "authority", "A historical catechism (1921 text); for current teaching and Church law see "
+                     "the Catechism of the Catholic Church."),),
+    # The Catechism of Pius X (`ingest.pius_x_catechism.NOTE`).
+    "Catechism of Pius X, a historical catechism (1905); for current teaching and Church law see "
+    "the Catechism of the Catholic Church": (caution(
+        "authority", "A historical catechism (1905); for current teaching and Church law see the "
+                     "Catechism of the Catholic Church."),),
     # The Code of Canon Law: excerpt-only, so its Library row shows it.
     **_fact_as_is("overview", "incomplete",
         "Canons 295, 296, 579, 695 and 700 are not shown: their current text has no "
@@ -276,10 +294,25 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         "His words as others recorded them: the catechisms and homilies in Alfred Monnin's book, the "
         "exhortations in a French book of 1856. Monnin's introductions and his portrait of the saint "
         "are not included here."),
+    # 5.6c's Flowers of the Passion (`ingest.scanned_books.PAUL_CROSS_FLOWERS_NOTE`).
+    **_fact_as_is("overview", "incomplete",
+        "Passages from his letters, with some of his sayings, translated from a French collection."),
+    # 5.6c's Book of Divine Consolation (`ingest.scanned_books.ANGELA_NOTE`).
+    **_fact_as_is("overview", "authorship",
+        "Dictated to her confessor, the Franciscan friar Arnaldo, who wrote it down in Latin; the "
+        "account of her death is by her companions. Translated from an old Italian version, which put "
+        "the parts in another order."),
     # 5.6c's Dialogue of Catherine of Siena (`ingest.scanned_books.CATHERINE_NOTE`).
     **_fact_as_is("overview", "incomplete",
         "This edition leaves out a later group of chapters on God's providence, 135 to 153 in the "
         "usual numbering. Its chapters 135 to 148, on obedience, are the usual 154 to 167."),
+    # 5.6c's Poems of St. Teresa (`ingest.scanned_books.TERESA_POEMS_NOTE`).
+    **_fact_as_is("overview", None,
+        "Not every poem here is certainly Teresa's. The 1913 editor, Benedict Zimmerman, is sure of "
+        "Poems 1 to 4, 6, 8, 10, 13, 14, 20, 22, 25 and 33, and almost sure of 12 and 21. He leaves "
+        "some of the others open.",
+        "The 1913 editor, Benedict Zimmerman, counts 40 of these 69 maxims as certainly Teresa's. "
+        "He had not traced 27 to 38, 50 to 61 and 63 to 67."),
     # 5.6c's Revelations of St. Bridget (`ingest.scanned_books.BRIDGET_NOTE`).
     "Extracts, chosen from her collected revelations for what they say of the life and Passion "
     "of Christ and the life of his Mother. They are private revelations: the Church permits them "
@@ -327,6 +360,10 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         "First published in 1845; this is the revised text of 1878.",
         "Its discourses date from 1852; its lectures and essays on university subjects, from "
         "1854 to 1858."),
+    # Newman's papers, edited by another after his death (`ingest.scanned_books.MEDITATIONS_NOTE`).
+    **_fact_as_is("overview", None,
+        "Published in 1893, after Newman's death, from the papers he left, by William Neville of "
+        "the Birmingham Oratory."),
     # 5.6b's Pensées (`ingest.theologians.PENSEES_NOTE`).
     **_fact_as_is("overview", None,
         "Fragments left at his death in 1662, in the order and numbering of Léon Brunschvicg's "
@@ -895,6 +932,8 @@ _TRANSLATIONS_AS_IS = frozenset({
     "Anonymous translation (Burns & Lambert, 1855)",
     "Anonymous translation (Burns and Lambert, 1863)",
     "Anonymous translation (Burns & Oates, about 1870)",
+    "Anonymous translation (Burns and Oates, 1877)",
+    "Anonymous translation (S. Anselm's Society, 1890)",
     # The Catena Aurea's Oxford translation names no single translator (5.6b; R6).
     "Oxford translation, edited by John Henry Newman (1842)",
     # The Statues' Oxford translation names no translator in NPNF1-09 (5.6a).
@@ -954,6 +993,10 @@ WRITTEN_IN_ENGLISH = frozenset({
     "43f97e9a-4002-51a9-ac6c-740be8eaf6a2",   # All for Jesus
     "42198974-41b9-52eb-bbc6-9327113e931a",   # The Belief of Catholics
     "0e895033-8789-5e24-b476-65b6cfba52b7",   # The Thing: Why I Am a Catholic
+    "94b9de03-f2f7-5c0d-b28c-e656a846dc39",   # A Letter to the Duke of Norfolk
+    "aca61adb-6996-588e-b4d0-ef742ecc9935",   # Discourses to Mixed Congregations
+    "fbacf825-ac91-5867-a593-849ec982eefe",   # Meditations and Devotions (Newman)
+    "92705ecb-a589-523b-b12a-9c2b277b8d70",   # Baltimore Catechism No. 3
 })
 
 

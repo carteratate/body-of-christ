@@ -6,6 +6,7 @@ import re
 
 import pytest
 
+import card_notes
 from headings import problems
 from ingest import scanned_books as M
 from ocr.fixes import TEXTS_DIR
@@ -105,8 +106,10 @@ def test_dots_are_one_ellipsis():
 
 
 # Prayers whose opening mark Fisher's printer never closed: each quotes a verse in marks of its own.
+# The last is Angela of Foligno's: a speech of two paragraphs, the first with a saying in the same marks.
 LEFT_OPEN = ("“O my Lord God, behold", "“Good Lord, since Thy time is everlasting",
-             "“Blessed Lord, Thou in manner forgettest")
+             "“Blessed Lord, Thou in manner forgettest",
+             "“Henceforth, oh my sons, ye will no longer")
 
 
 @pytest.mark.parametrize("book", M.BOOKS, ids=lambda b: b.slug)
@@ -117,15 +120,17 @@ def test_a_book_builds_from_its_checked_text(book):
     assert (doc.title, doc.author) == (book.title, book.author)
     assert len({p.anchor for p in doc.passages}) == len(doc.passages)
     pieces: dict[str, list[str]] = {}
+    heads: set[str] = set()
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert all(p.metadata["pages"]), p.anchor
         assert not any(mark in p.content for mark in "^|*†‡«»"), p.anchor
         # A mark turned the wrong way stands against a space or a word on its wrong side.
-        assert not re.search(r"“[\s’]|[\w,;:.]“|[(]”|\s”(?!$)", p.content), p.anchor
+        assert not re.search(r"“(?:\s|’(?!Tis\b))|[\w,;:.]“|[(]”|\s”(?!$)", p.content), p.anchor
         # A piece numbered "from-p1-2" goes on with the paragraph the passage before it cut.
         goes_on = re.search(r"/from-p\d+-\d+$", p.anchor)
         pieces.setdefault(list(pieces)[-1] if goes_on else p.anchor, []).append(p.content)
+        heads |= {p.content[h["at"]:h["end"]] for h in p.metadata.get("headings", [])}
     # A paragraph too long for one passage can be cut inside a quotation, so its pieces are
     # read together. A speech of several paragraphs opens a mark at each and closes one at its
     # end, so a paragraph may end inside it where the next opens with its mark again.
@@ -134,11 +139,14 @@ def test_a_book_builds_from_its_checked_text(book):
         text = "".join(paras)
         if text.count("“") == text.count("”"):
             continue
-        for para, following in zip(paras, [*paras[1:], after[0]]):
+        # A speech can also go on under the next section's heading.
+        opening = next((para for para in after if para not in heads), "")
+        for para, following in zip(paras, [*paras[1:], opening]):
             unclosed = para.count("“") - para.count("”")
             unclosed -= sum(para.count(opening) for opening in LEFT_OPEN)
-            assert unclosed == 0 or (unclosed == 1 and following.startswith("“")
-                                     and "”" not in para[para.rindex("“"):]), (anchor, para[:80])
+            # A speech's own paragraph may hold a closed quotation in the same marks.
+            assert unclosed == 0 or (unclosed == 1 and following.startswith("“") and (
+                para.startswith("“") or "”" not in para[para.rindex("“"):])), (anchor, para[:80])
 
 
 @pytest.mark.skipif(not (TEXTS_DIR / f"{M.MARMION_LIFE.work}.json").exists(),
@@ -185,6 +193,64 @@ def test_marmion_christ_in_his_mysteries():
     assert "your eternal bond of love" in text and "the reality of His human nature" in text
     # Every figure left is one the text means.
     assert re.findall(r"\d+", text) == ["25", "1919", "1913", "91", "90", "90"]
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.POULAIN_GRACES.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_poulain_graces_of_interior_prayer():
+    doc = M.build_document(M.POULAIN_GRACES)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    # Two prefaces, 31 chapters, the Quietist extracts of chapter XXVII apart, and the canticle.
+    assert len(labels) == 35 and sum(x.startswith("Chapter ") for x in labels) == 32
+    assert labels[2] == "Chapter I. Principal Definitions" and labels[-1] == "The Mystic Union: Canticle"
+    extracts = "Chapter XXVII. On Quietism: Extracts"
+    # Every passage that quotes the condemned writers at length says so, and no other does.
+    assert {p.chapter_label for p in doc.passages if p.note} == {extracts}
+    assert all(p.note == M.POULAIN_QUIETISTS_NOTE for p in doc.passages if p.chapter_label == extracts)
+    text = "\n\n".join(p.content for p in doc.passages)
+    # Each chapter's sections are numbered in order; the print itself skips one number.
+    breaks, last = [], 0
+    for para in text.split("\n\n"):
+        if para.startswith("Chapter ") or para.startswith("Author’s Preface"):
+            last = 0
+        elif m := re.match(r"(\d+)( bis| ter| quater)?\.—", para):
+            number = int(m[1])
+            if not (number == last + 1 or (number == last and m[2])):
+                breaks.append((last, number))
+            last = number
+    assert breaks == [(41, 43)]
+    # The contents, page-foot notes, running heads and the page of music are left out.
+    assert "APPROBATION" not in text and "1st verse" not in text and "THE GRACES" not in text
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.MARMION_MONK.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_marmion_christ_the_ideal_of_the_monk():
+    doc = M.build_document(M.MARMION_MONK)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    # Marmion's preface, then eighteen conferences numbered through the two Parts.
+    assert labels.pop(0) == "Preface"
+    assert [sum(x.startswith(f"Part {n}, ") for x in labels) for n in ("I", "II")] == [4, 14]
+    assert labels[4] == "Part II, V. Our Faith, the Victory over the World"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The second Part's two groups open the conferences they stand over.
+    for group, conference in (("A. The Way of Abnegation\n\n(Reliquimus omnia)", "VIII. Compunction of Heart"),
+                              ("B. The Life of Union with Christ\n\n(… et secuti sumus te)",
+                               "XIII. The Opus Dei, Divine Praise")):
+        assert f"{group}\n\n{conference}" in text
+    # The index of conferences, running heads, page-foot notes and their calls are left out;
+    # the five notes Marmion sets at the end of a conference stay.
+    assert "INDEX OF" not in text and "Baudrillart" not in text and "IDEAL OF THE MONK" not in text
+    assert sum("Note" in p.content.split("\n\n") for p in doc.passages) == 5
+    # Every conference's numbered sections run in order from I.
+    sections = [re.findall(r"(?m)^([IVX]+)\.$", "\n\n".join(
+        p.content for p in doc.passages if p.chapter_label == label)) for label in labels]
+    numerals = "I II III IV V VI VII VIII IX X XI".split()
+    assert all(found == numerals[:len(found)] for found in sections)
+    assert sum(map(len, sections)) == 115
+    assert not re.search(r"[a-z.,;:”]\d", text)
+    assert "what our Lord called “the tradition of men.”" in text
+    assert text.endswith("Si revera Deum quaerit.”") or text.endswith("Si revera Deum quaerit.")
 
 
 @pytest.mark.skipif(not (TEXTS_DIR / f"{M.CONTRA_GENTILES_1.work}.json").exists(),
@@ -253,10 +319,32 @@ def test_summa_contra_gentiles_book_3():
     assert text.endswith("to Him be honour and glory for ever. Amen.")
 
 
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.CONTRA_GENTILES_4.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_summa_contra_gentiles_book_4():
+    doc = M.build_document(M.CONTRA_GENTILES_4)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert [x.split(".")[0] for x in labels] == [f"Chapter {n}" for n in range(1, 98)]
+    # A title the page break cut in two, and one the scan ran on into its text.
+    assert labels[43].endswith("Was Perfect in Body and Soul at the Moment of Conception")
+    assert labels[96] == "Chapter 97. The State of the World After the Judgement"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The scan read page-foot notes into the sentences they stand under.
+    assert "the opposition of affirmation and negation" in text
+    assert not re.search(r"\bBk\.", text)
+    assert "FOURTH BOOK" not in text
+    # A page turn that cut a sentence, or a reference, in two.
+    assert not re.search(r"(?:^|\n\n)[a-z0-9]", text)
+    assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
+    assert text.endswith("AMEN.")
+
+
 def test_a_section_sign_in_the_text_stays_and_one_that_calls_a_note_goes():
     assert M.strip_calls("as we saw (see § xvi.;) — part") == "as we saw (see § xvi.;) — part"
     assert M.strip_calls("signification (§ 29;) the notion") == "signification (§ 29;) the notion"
     assert M.strip_calls("originally constituted.§ In despite") == "originally constituted. In despite"
+    assert M.strip_calls("a Cistercian (§ IX, and XLIX)") == "a Cistercian (§ IX, and XLIX)"
+    assert "§" not in M.strip_calls("the kingdom of heaven. § I will give unto them")
     assert M.strip_calls("in wrath.”|| Who will") == "in wrath.” Who will"
 
 
@@ -614,6 +702,212 @@ def test_bellarmine_ascent():
     assert not re.search(r"[*†‡|^§¶\"\d]", text.replace("cap. 30", ""))
 
 
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.BELLARMINE_SEVEN_WORDS.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_bellarmine_seven_words():
+    doc = M.build_document(M.BELLARMINE_SEVEN_WORDS)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    assert keys == ["preface", *(f"1/{c}" for c in range(1, 13)), *(f"2/{c}" for c in range(1, 25))]
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    # Titles that a page break cut in two.
+    assert labels[7] == ("Book I, Chapter 7. The Third Fruit to Be Drawn from the Consideration of "
+                         "the Second Word Spoken by Christ upon the Cross")
+    assert labels[19] == "Book II, Chapter 7. The Literal Explanation of the Fifth Word, “I thirst”"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The contents and the page-foot notes the scan read into the sentences they stand under.
+    assert "CONTENTS" not in text and "xxvii" not in text
+    # Debris the first checks missed: a stray mark opening a paragraph, a mark with no space after
+    # it, a name left in small capitals.
+    assert not re.search(r"(?m)^(?:[),.;]|‘ )|[,;][A-Za-z]|— |our Lord JESUS|\bMARY\b", text)
+    assert not re.search(r"[*†‡|^§¶\"]|“ | ”", text)
+    assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.BERNARD_SEASONS.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_bernard_sermons_advent_christmas():
+    doc = M.build_document(M.BERNARD_SEASONS)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    assert keys == [*(f"advent/{n}" for n in range(1, 8)), "glories/preface",
+                    *(f"glories/{n}" for n in range(1, 5)), "glories/apology",
+                    *(f"christmas-eve/{n}" for n in range(1, 7)),
+                    *(f"christmas-day/{n}" for n in range(1, 6)), "holy-innocents",
+                    "circumcision/1", "circumcision/2", "circumcision-octave"]
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert labels[0] == ("First Sermon for Advent: On the Coming of Christ and the Circumstances "
+                         "Which Attended It")
+    text = "\n\n".join(p.content for p in doc.passages)
+    # A heading and two whole lines the scan left out, and a letter that failed to print.
+    assert "Sermons for Christmas Day\n\n" in text and "with the wisdom" in text
+    assert "associates things divine with things human, the lowest with the highest" in text
+    # A page-foot note and the sheets' signatures the scan read into the sentences they stand under.
+    assert "ch. lxxi" not in text and not re.search(r"\b2[A-D]\b", text)
+    assert text.endswith("nothing otherwise than has been commanded.")
+    # No passage holds only a title and its verse, and none opens inside a printed paragraph.
+    assert min(len(p.content) for p in doc.passages) > 400
+    assert "is everywhere occurring? We have “over Sion,”" in text
+    assert not re.search(r"[*†‡|^§¶\"]|“ | ”", text)
+    assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.BERNARD_PSALM_90.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_bernard_sermons_psalm_90():
+    doc = M.build_document(M.BERNARD_PSALM_90)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    assert keys == ["preface", *(str(n) for n in range(1, 18))]
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert labels[2] == "Second Sermon: On the Lord’s Care of His Elect"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # Every sermon opens with its title, its subject and the verse it preaches on.
+    assert len(re.findall(r"(?:^|\n\n)\w+ Sermon on Psalm XC\n\nOn [^\n]+\n\n“[^\n]+”\n\n", text)) == 17
+    assert min(len(p.content) for p in doc.passages) > 400
+    # The translator's notes, which the scan read into the text, are left out.
+    assert "Translator" not in text and "Maria Cassabolita" not in text
+    assert text.endswith("Who is over all things, God blessed for ever. Amen.")
+    assert not re.search(r"[*†‡|^§¶\"]|“ | ”", text)
+    assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.TERESA_CONCEPTIONS.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_teresa_minor_works():
+    texts = {}
+    for book, keys in ((M.TERESA_EXCLAMATIONS, [str(n) for n in range(1, 17)]),
+                       (M.TERESA_CONCEPTIONS, ["introduction", *(str(n) for n in range(1, 8))]),
+                       (M.TERESA_MAXIMS, ["maxims"]),
+                       (M.TERESA_POEMS, [*(str(n) for n in range(1, 35)), "prayer"])):
+        doc = M.build_document(book)
+        assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == keys
+        texts[book.slug] = text = "\n\n".join(p.content for p in doc.passages)
+        assert not re.search(r"[*†‡|^§¶\"]|“ | ”", text)
+        assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]|[a-z”.,] \d+ [A-Za-z]", text)
+    # Lines the scan left out at the foot of a page.
+    assert "love alone gives value to our actions" in texts["exclamations"]
+    conceptions = texts["conceptions-of-the-love-of-god"]
+    assert "this our true Lover has need of us" in conceptions
+    # The editors' lists of a chapter's sections, and their notes.
+    assert "Peace proceeding from laxity" not in conceptions and "Migne" not in conceptions
+    numbers = [int(n) for n in re.findall(r"(?m)^(\d+)\. ", texts["maxims"])]
+    assert numbers == list(range(1, 70))
+    # Verse keeps its lines and stanzas; a speaker's dash opens its line.
+    poems = texts["poems"]
+    assert "Draws near" not in poems and "so clear!\n—Angels, for the Dawn draws near.\n\nHark!" in poems
+    assert "—God and my happy destiny!" in poems           # lost at the foot of p. 27
+    # A caution stands on the 19 poems the editor does not vouch for.
+    doubted = {p.chapter_key.split("/")[1] for p in M.build_document(M.TERESA_POEMS).passages
+               if p.note in (M.TERESA_POEM_DOUBT, M.TERESA_POEM_UNLIKELY)}
+    assert len(doubted) == 19 and not doubted & {"1", "2", "3", "4", "12", "21", "25", "33", "prayer"}
+    assert "Let us both die!\n\nWhat will men" in poems and "eh?\n\nShepherd, I know" in poems
+    # Poems 35 and 36 are not hers.
+    assert "I am not moved, my God" not in poems and "Jesus of Nazareth" not in poems
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.BONAVENTURE_HOLINESS.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_bonaventure_holiness_of_life():
+    doc = M.build_document(M.BONAVENTURE_HOLINESS)
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == [
+        "preface", *(str(n) for n in range(1, 9))]
+    # The archbishop's foreword and the editor's introduction, between the Preface and Chapter I.
+    assert "MCINTYRE" not in text.upper() and "Breviloquium" not in text
+    assert "succumbs frequently to temptation.\n\nSt. Isidore realised" in text   # a lost line
+    assert "fulfilment of duty" in text and "inmost recesses" in text   # words broken over a page
+    # No note call, page-foot note or stray mark; the one figure is the 118th Psalm's.
+    assert re.findall(r"\d+\w*", text) == ["118th"]
+    assert not re.search(r"[*†‡|^§¶\"]|“ | ”|\s—|nesss", text)
+
+
+def test_montfort_secret_of_mary():
+    doc = M.build_document(M.MONTFORT_SECRET)
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == [
+        "secret", "tree-of-life", "prayer-to-jesus", "prayer-to-mary"]
+    # The devotions added in the Poitiers edition are no part of the Secret.
+    assert "Which it is well to make every morning" not in text
+    assert text.endswith("through time, and through eternity. Amen. So be it.")
+    # Paragraphs that open at the top of a page; the print's guillemets set as quotation marks.
+    assert "deserve to know.\n\nAccording to the measure" in text
+    assert "“Make thyself,” He said, “my mother’s slave:” she did so" in text
+    assert text.count("“") == text.count("”") == 24
+    assert not re.search(r"[*†‡|^§¶\"«»]|“ | ”|\s—", text)
+
+
+def test_alcantara_golden_treatise():
+    doc = M.build_document(M.ALCANTARA_TREATISE)
+    text = "\n\n".join(p.content for p in doc.passages)
+    days = "monday tuesday wednesday thursday friday saturday sunday".split()
+    assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == [
+        "1-1", "1-2", *(f"1-2-{d}" for d in days), "1-3", "1-4", *(f"1-4-{d}" for d in days),
+        *(f"1-{n}" for n in range(5, 13)), *(f"2-{n}" for n in range(1, 6))]
+    # The side notes leave the text, and the words broken beside them are whole.
+    assert "What to do" not in text and "BLESSED ALCANTARA" not in text
+    assert "Secondly, a diligent custody of the heart from every vain" in text
+    assert "overcome with fighting, not with flying" in text
+    assert "nothing more pleasant, nothing more easy, than to insist to prayer" in text
+    assert "most addicted, laying open to our heavenly physician" in text
+    assert not re.search(r"[*†‡|^§¶\"«»\d]|“ | ”|\s—|—\s", text)
+
+
+def test_alacoque_autobiography():
+    doc = M.build_document(M.ALACOQUE_LIFE)
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The edition's 111 numbered summaries, printed in the side of the text, are its headings.
+    assert [int(n) for n in re.findall(r"^(\d{1,3})\. [A-Z“]", text, re.M)] == list(range(1, 112))
+    assert len({p.chapter_key for p in doc.passages}) == 105
+    assert doc.passages[0].content.split("\n\n")[1] == "LIVE ✠ JESUS!"
+    assert text.endswith("than over a soul in trouble and disquietude.")
+    # Words that stood beside a summary, and a note at a page's foot.
+    assert "I was now sent to one of my uncles whose daughter was a religious" in text
+    assert "both from my quick and sensitive nature as also from creatures and the devil" in text
+    assert "torn in the original" not in text
+    assert "without Whom all the rest is nothing to me. When, therefore" in text and "“”" not in text
+    assert not re.search(r"[*†‡|^§¶\"«»]|“ | ”|\s—|—\s|[a-z]\d", text)
+
+
+def test_grou_manual_for_interior_souls():
+    doc = M.build_document(M.GROU_INTERIOR_SOULS)
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == [
+        str(n) for n in range(1, 64)]
+    assert doc.passages[0].content.startswith(
+        "Chapter I\n\nOn True and Solid Devotion\n\nThe word devotion, which is derived")
+    assert text.endswith("What danger can there possibly be in a way so perfect?")
+    # Chapter numbers the scan lost, small words it dropped, and a line it repeated.
+    assert "Chapter XXXIII\n\nOn Humility" in text and "Chapter LVIII\n\n" in text
+    assert "He does not compose his exterior" in text
+    assert text.count("Mary sacrificed herself, and more than herself, by sacrificing") == 1
+    assert not re.search(r"[*†‡|^§¶\"«»]|“ | ”|\s—|—[ ]|““|“”|[a-z]\d", text)
+
+
+def test_paul_of_the_cross_flowers_of_the_passion():
+    doc = M.build_document(M.PAUL_CROSS_FLOWERS)
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == [
+        str(n) for n in range(1, 33)]
+    # Titles in black letter, which the scan misread or lost, and the summary's eighteen parts.
+    labels = {p.chapter_label for p in doc.passages}
+    assert {"The Passion and Hope", "The Passion and Charity towards God"} <= labels
+    assert re.findall(r"^([IVX]+)\. [A-Z][A-Za-z ]+$", text, re.M) == (
+        "I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII".split())
+    # Thoughts the scan took for page-foot notes, and a true note.
+    assert "I would fain say much, but in order" in text
+    assert "6. After dinner take some recreation in company with others" in text
+    assert "miraculously recovered" not in text
+    # Words broken at a page's end, and paragraphs that open beside a speck and at a page's top.
+    assert "dryness, desolation, abandonment" in text and "their derisions, and" in text
+    assert "\n\nFar from consoling me" in text and "\n\nLord, dispose of me as Thou" in text
+    assert not re.search(r"[*†‡|^§¶\"«»<>]|“ | ”|\s—|— |no paragraph|[a-z]\d", text)
+
+
+def test_no_card_credits_an_anonymous_translation_to_a_translator():
+    # An unnamed translation's line is named in `card_notes._TRANSLATIONS_AS_IS`; one left out of
+    # it would read "Translated by Anonymous translation (…)".
+    works = (TEXTS_DIR.parents[1] / "registry" / "works.json").read_text(encoding="utf-8")
+    assert "Translated by Anonymous" not in works
+
+
 @pytest.mark.skipif(not (TEXTS_DIR / f"{M.LITTLE_FLOWERS.work}.json").exists(),
                     reason="frozen OCR text not present")
 def test_little_flowers():
@@ -740,3 +1034,107 @@ def test_fisher_penitential_psalms():
     # Marks and spaces on the wrong side of each other.
     assert not re.search(r":[’”]| \)|\w—\s|\w,\w", text)
     assert not re.search(r"[*†‡|^\"'\d]", text)
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.NEWMAN_NORFOLK.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_newman_letter_to_the_duke_of_norfolk():
+    doc = M.build_document(M.NEWMAN_NORFOLK)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert labels == [
+        "To His Grace the Duke of Norfolk", "§ 1. Introductory Remarks", "§ 2. The Ancient Church",
+        "§ 3. The Papal Church", "§ 4. Divided Allegiance", "§ 5. Conscience",
+        "§ 6. The Encyclical of 1864", "§ 7. The Syllabus", "§ 8. The Vatican Council",
+        "§ 9. The Vatican Definition", "§ 10. Conclusion", "Postscript"]
+    # Every page from the Letter's first to its last, in order.
+    assert list(dict.fromkeys(n for p in doc.passages for n in p.metadata["pages"])) == [
+        str(n) for n in range(175, 379)]
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The Letter to Pusey, which opens the volume, is not part of it.
+    assert "Eirenicon" not in text
+    assert text.count("I shall drink, — to the Pope, if you please, — still, to Conscience first") == 1
+    # Newman's page-foot notes leave the text (rule G); the Postscript answers them in his text.
+    assert "Aliqui opinantur" not in text and "Hominibus illuc immigrantibus" not in text
+    # The Postscript numbers its replies by the Letter's sections; the print gives § 2 no line.
+    heads = [p.content[h["at"]:h["end"]] for p in doc.passages if p.chapter_label == "Postscript"
+             for h in p.metadata.get("headings", [])]
+    assert heads == ["Postscript", *(f"§ {n}." for n in (1, 3, 4, 5, 6, 7, 8, 9))]
+    # The two lines from the Antigone, and the accents the OCR loses.
+    assert "Οὔποτε τὰν Διὸς ἁρμονίαν\nθνατῶν παρεξίασι βουλαί" in text
+    assert "ex cathedrâ" in text and "hic et nunc" in text
+
+
+def test_newman_discourses_to_mixed_congregations():
+    doc = M.build_document(M.NEWMAN_MIXED)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert labels[0] == "To the Right Rev. Nicholas Wiseman" and len(labels) == 19
+    assert labels[1] == "Discourse I. The Salvation of the Hearer the Motive of the Preacher"
+    assert labels[18] == "Discourse XVIII. On the Fitness of the Glories of Mary"
+    # Newman's letter to Wiseman, then every page of the discourses, in order.
+    assert list(dict.fromkeys(n for p in doc.passages for n in p.metadata["pages"])) == [
+        "v", "vi", *(str(n) for n in range(1, 377))]
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The foot notes and the printer's lines leave the text; the hymn keeps its lines.
+    assert "Passion-tide" not in text and "Dicendum videtur" not in text and "ABERDEEN" not in text
+    assert ("Maria, mater gratiae,\nDulcis parens clementiae,\nTu nos ab hoste protege\n"
+            "Et mortis horâ suscipe.") in text
+    # A discourse whose last stop and closing marks the plate has lost.
+    assert "I will call on the Name of the Lord.”" in text
+
+
+def test_newman_meditations_and_devotions():
+    doc = M.build_document(M.NEWMAN_MEDITATIONS)
+    keys = list(dict.fromkeys(p.chapter_key.rsplit("/", 1)[-1] for p in doc.passages))
+    # May's 31 days and the second paper for the 7th, the novena's nine, the twelve for Good
+    # Friday, six litanies, and the 23 chapters on doctrine in their 51 parts.
+    assert [k for k in keys if k.startswith("may-")] == [
+        *(f"may-{d}" for d in range(1, 8)), "may-7-duplicate", *(f"may-{d}" for d in range(8, 32))]
+    assert sum(k.startswith("novena-") for k in keys) == 9
+    assert sum(k.startswith("good-friday-") for k in keys) == 12
+    assert sum(k.startswith("litany-of-") for k in keys) == 7
+    assert sum(k.startswith("doctrine-") for k in keys) == 51
+    assert len(keys) == 129
+    # Published after his death by another, which the reader is told.
+    assert doc.notes == M.MEDITATIONS_NOTE and "after Newman's death" in doc.notes
+    assert card_notes.fact_notes(doc.notes)[0].show == "overview"
+    pages = [int(n) for n in dict.fromkeys(n for p in doc.passages for n in p.metadata["pages"])]
+    assert pages == sorted(pages) and pages[0] == 3 and pages[-1] == 439
+    text = "\n\n".join(p.content for p in doc.passages)
+    # Verse and litanies keep their lines; a response bracketed beside a group is given once.
+    assert ("His throne, thy bosom blest,\nO Mother undefiled,\nThat Throne, if aught beneath the "
+            "skies,\nBeseems the sinless Child.") in text
+    assert "Holy Mary,\nPray for us.\nHoly Mother of God,\nHoly Virgin of Virgins,\n" in text
+    assert "Guard me, should the foe assail me;\nCall me when my life shall fail me;" in text
+    # Neville's dedication, notice, foot notes and closing line, the Latin litany and the
+    # second printing of the English one are left out.
+    for gone in ("Kyrie", "W. N.", "ORATORY SCHOOL", "Year-Book", "Wilberforce", "indulgenced",
+                 "was born Feb. 21"):
+        assert gone not in text
+    assert text.count("Counsellor of Popes") == 1
+    # A slip in both printings, set right: "delight Thyself in in heaven".
+    assert "delight Thyself in heaven" in text
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.ANGELA_CONSOLATION.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_angela_of_foligno_book_of_divine_consolation():
+    doc = M.build_document(M.ANGELA_CONSOLATION)
+    text = "\n\n".join(p.content for p in doc.passages)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    assert keys[:2] == ["1/conversion", "1/1"]
+    assert keys[2:41] == [f"2/{n}" for n in range(1, 40)]
+    assert keys[41:] == [
+        *(f"3/vision-{n}" for n in range(1, 11)), *(f"3/passion-{n}" for n in range(1, 8)),
+        *(f"3/altar-{n}" for n in range(1, 8)), "3/virgin-1", "3/virgin-2",
+        *(f"3/children-{n}" for n in range(1, 5)), "3/tribulations-1", "3/tribulations-2",
+        "3/salvation", "last-writing", "testament", "passing-away"]
+    # The scan lost most hyphens at the line's end, and read one line twice.
+    assert "the love and the enlightened knowledge of God shall be ever with thee" in text
+    assert "esteemed spiritual and be beloved of the spiritually minded" in text
+    assert "that by nothing whatsoever that could be done or said could it henceforth" in text
+    # Two words in the print, which a broken line's rule must not join.
+    assert "all sin grieved more over this than over any other sin" in text
+    assert "Wherefore I bethought me" in text and "as an evil-doer betwixt" in text
+    assert not re.search(r"\b(?:where fore|there fore|under stand|be cause|him self)\b", text)
+    # The printer's closing lines, the translator's notes and their calls are left out.
+    assert not re.search(r"Here end|noted personage|[*†‡|^§¶\"«»<>\[\]]|“ | ”|\s—|— |[a-z;]\s?\d", text)

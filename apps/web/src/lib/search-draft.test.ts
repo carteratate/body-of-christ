@@ -167,8 +167,8 @@ describe("genre and issuer scopes (5.1a)", () => {
 
 describe("work scopes (Catechism)", () => {
   const CCC = "9679c400-d314-5394-b916-f6fc27b50104";
-  const COMPENDIUM = "800373b1-d6c8-5a26-8910-8d1485b224c2";
   const ROMAN = "c6d78d5e-5f23-5f86-b0ca-97a741e186bf";
+  const WITHOUT_ROMAN = COLLECTION_SCOPES.catechism.documents.map((d) => d.value).filter((id) => id !== ROMAN);
   const catechism = () => createSearchDraft({
     preferred_translation: "CPDV", default_collections: ["catechism", "bible"],
   });
@@ -176,7 +176,7 @@ describe("work scopes (Catechism)", () => {
   it("turns one work off and sends the others, by document", () => {
     const draft = transitionSearchDraft(catechism(), { type: "document-toggled", collection: "catechism", document: ROMAN });
     expect(draft.excluded).toEqual({ catechism: { genres: [], issuers: [], documents: [ROMAN] } });
-    expect(draft.scopes).toEqual({ catechism: { documents: [CCC, COMPENDIUM] } });
+    expect(draft.scopes).toEqual({ catechism: { documents: WITHOUT_ROMAN } });
   });
 
   it("keeps one work ticked, and ignores a document the collection does not list", () => {

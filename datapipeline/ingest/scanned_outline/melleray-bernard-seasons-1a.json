@@ -1,0 +1,460 @@
+[
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "ST. BERNARD’S SERMONS FOR THE SEASONS AND THE PRINCIPAL FESTIVALS."
+  ],
+  "show": [
+   "Sermons for Advent"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/1",
+  "level": 2,
+  "label": "First Sermon for Advent: On the Coming of Christ and the Circumstances Which Attended It",
+  "short": "Sermon 1 for Advent",
+  "paras": [
+   "FIRST SERMON FOR ADVENT.",
+   "ON THE COMING OF CHRIST AND THE CIRCUMSTANCES WHICH ATTENDED IT."
+  ],
+  "show": [
+   "First Sermon for Advent",
+   "On the Coming of Christ and the Circumstances Which Attended It"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/2",
+  "level": 2,
+  "label": "Second Sermon for Advent: On the Words of the Prophet Isaias to King Achaz",
+  "short": "Sermon 2 for Advent",
+  "paras": [
+   "SECOND SERMON FOR ADVENT.",
+   "ON THE WORDS OF THE PROPHET ISAIAS TO KING ACHAZ."
+  ],
+  "show": [
+   "Second Sermon for Advent",
+   "On the Words of the Prophet Isaias to King Achaz"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/3",
+  "level": 2,
+  "label": "Third Sermon for Advent: On the Three Advents of the Lord, and the Seven Pillars Which We Ought to Erect Within Us",
+  "short": "Sermon 3 for Advent",
+  "paras": [
+   "THIRD SERMON FOR ADVENT.",
+   "ON THE THREE ADVENTS OF THE LORD, AND THE SEVEN PILLARS WHICH WE OUGHT TO ERECT WITHIN US."
+  ],
+  "show": [
+   "Third Sermon for Advent",
+   "On the Three Advents of the Lord, and the Seven Pillars Which We Ought to Erect Within Us"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/4",
+  "level": 2,
+  "label": "Fourth Sermon for Advent: On True and False Virtue and That Our Virtues Must Be Modelled on the Virtues of Christ",
+  "short": "Sermon 4 for Advent",
+  "paras": [
+   "FOURTH SERMON FOR ADVENT.",
+   "ON TRUE AND FALSE VIRTUE AND THAT OUR VIRTUES MUST BE MODELLED ON THE VIRTUES OF CHRIST."
+  ],
+  "show": [
+   "Fourth Sermon for Advent",
+   "On True and False Virtue and That Our Virtues Must Be Modelled on the Virtues of Christ"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/5",
+  "level": 2,
+  "label": "Fifth Sermon for Advent: On the Second and Secret Advent, and How We Are to Keep the Words of Christ",
+  "short": "Sermon 5 for Advent",
+  "paras": [
+   "FIFTH SERMON FOR ADVENT.",
+   "ON THE SECOND AND SECRET ADVENT, AND HOW WE ARE TO KEEP THE WORDS OF CHRIST."
+  ],
+  "show": [
+   "Fifth Sermon for Advent",
+   "On the Second and Secret Advent, and How We Are to Keep the Words of Christ"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/6",
+  "level": 2,
+  "label": "Sixth Sermon for Advent: On the Glorification of the Body, and How It Must Be Merited",
+  "short": "Sermon 6 for Advent",
+  "paras": [
+   "SIXTH SERMON FOR ADVENT.",
+   "ON THE GLORIFICATION OF THE BODY, AND HOW IT MUST BE MERITED."
+  ],
+  "show": [
+   "Sixth Sermon for Advent",
+   "On the Glorification of the Body, and How It Must Be Merited"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "advent/7",
+  "level": 2,
+  "label": "Seventh Sermon for Advent: On Our Threefold Need of Christ",
+  "short": "Sermon 7 for Advent",
+  "paras": [
+   "SEVENTH SERMON FOR ADVENT.",
+   "ON OUR THREEFOLD NEED OF CHRIST."
+  ],
+  "show": [
+   "Seventh Sermon for Advent",
+   "On Our Threefold Need of Christ"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "ON THE GLORIES OF THE VIRGIN MOTHER."
+  ],
+  "show": [
+   "On the Glories of the Virgin Mother"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "glories/preface",
+  "level": 2,
+  "label": "On the Glories of the Virgin Mother: Author’s Preface",
+  "short": "Glories of the Virgin Mother, Preface",
+  "paras": [
+   "AUTHOR’S PREFACE."
+  ],
+  "show": [
+   "Author’s Preface"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "glories/1",
+  "level": 2,
+  "label": "First Sermon on the Glories of the Virgin Mother",
+  "short": "Glories of the Virgin Mother, Sermon 1",
+  "paras": [
+   "FIRST SERMON ON THE GLORIES OF THE VIRGIN MOTHER."
+  ],
+  "show": [
+   "First Sermon on the Glories of the Virgin Mother"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "glories/2",
+  "level": 2,
+  "label": "Second Sermon on the Glories of the Virgin Mother",
+  "short": "Glories of the Virgin Mother, Sermon 2",
+  "paras": [
+   "SECOND SERMON ON THE GLORIES OF THE VIRGIN MOTHER."
+  ],
+  "show": [
+   "Second Sermon on the Glories of the Virgin Mother"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "glories/3",
+  "level": 2,
+  "label": "Third Sermon on the Glories of the Virgin Mother",
+  "short": "Glories of the Virgin Mother, Sermon 3",
+  "paras": [
+   "THIRD SERMON ON THE GLORIES OF THE VIRGIN MOTHER."
+  ],
+  "show": [
+   "Third Sermon on the Glories of the Virgin Mother"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "glories/4",
+  "level": 2,
+  "label": "Fourth Sermon on the Glories of the Virgin Mother",
+  "short": "Glories of the Virgin Mother, Sermon 4",
+  "paras": [
+   "FOURTH SERMON ON THE GLORIES OF THE VIRGIN MOTHER."
+  ],
+  "show": [
+   "Fourth Sermon on the Glories of the Virgin Mother"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "glories/apology",
+  "level": 2,
+  "label": "St. Bernard’s Apology for Presuming to Comment upon a Passage of Sacred Scripture Already Expounded by Other Authors",
+  "short": "Glories of the Virgin Mother, St. Bernard’s Apology",
+  "paras": [
+   "ST. BERNARD’S APOLOGY FOR PRESUMING TO COMMENT UPON A PASSAGE OF SACRED SCRIPTURE ALREADY EXPOUNDED BY OTHER AUTHORS."
+  ],
+  "show": [
+   "St. Bernard’s Apology for Presuming to Comment upon a Passage of Sacred Scripture Already Expounded by Other Authors"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "SERMONS FOR CHRISTMAS EVE."
+  ],
+  "show": [
+   "Sermons for Christmas Eve"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-eve/1",
+  "level": 2,
+  "label": "First Sermon for Christmas Eve: On the Three Benefits Which We Owe to the Birth of Christ",
+  "short": "Sermon 1 for Christmas Eve",
+  "paras": [
+   "FIRST SERMON FOR CHRISTMAS EVE.",
+   "ON THE THREE BENEFITS WHICH WE OWE TO THE BIRTH OF CHRIST."
+  ],
+  "show": [
+   "First Sermon for Christmas Eve",
+   "On the Three Benefits Which We Owe to the Birth of Christ"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-eve/2",
+  "level": 2,
+  "label": "Second Sermon for Christmas Eve: On the Spiritual Jews and the Spiritual Jerusalem, and the Desire Which All the Blessed Feel for Our Salvation",
+  "short": "Sermon 2 for Christmas Eve",
+  "paras": [
+   "SECOND SERMON FOR CHRISTMAS EVE.",
+   "ON THE SPIRITUAL JEWS AND THE SPIRITUAL JERUSALEM, AND THE DESIRE WHICH ALL THE BLESSED FEEL FOR OUR SALVATION."
+  ],
+  "show": [
+   "Second Sermon for Christmas Eve",
+   "On the Spiritual Jews and the Spiritual Jerusalem, and the Desire Which All the Blessed Feel for Our Salvation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-eve/3",
+  "level": 2,
+  "label": "Third Sermon for Christmas Eve: On the Three Days, the Three Watches, the Three Winds, and the Three Unions",
+  "short": "Sermon 3 for Christmas Eve",
+  "paras": [
+   "THIRD SERMON FOR CHRISTMAS EVE.",
+   "ON THE THREE DAYS, THE THREE WATCHES, THE THREE WINDS, AND THE THREE UNIONS."
+  ],
+  "show": [
+   "Third Sermon for Christmas Eve",
+   "On the Three Days, the Three Watches, the Three Winds, and the Three Unions"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-eve/4",
+  "level": 2,
+  "label": "Fourth Sermon for Christmas Eve: On the Spiritual Riches Which Christ Brought on Earth",
+  "short": "Sermon 4 for Christmas Eve",
+  "paras": [
+   "FOURTH SERMON FOR CHRISTMAS EVE.",
+   "ON THE SPIRITUAL RICHES WHICH CHRIST BROUGHT ON EARTH."
+  ],
+  "show": [
+   "Fourth Sermon for Christmas Eve",
+   "On the Spiritual Riches Which Christ Brought on Earth"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-eve/5",
+  "level": 2,
+  "label": "Fifth Sermon for Christmas Eve: On the Manner in Which We Must Prepare and Sanctify Ourselves for the Vision of God",
+  "short": "Sermon 5 for Christmas Eve",
+  "paras": [
+   "FIFTH SERMON FOR CHRISTMAS EVE.",
+   "ON THE MANNER IN WHICH WE MUST PREPARE AND SANCTIFY OURSELVES FOR THE VISION OF GOD."
+  ],
+  "show": [
+   "Fifth Sermon for Christmas Eve",
+   "On the Manner in Which We Must Prepare and Sanctify Ourselves for the Vision of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-eve/6",
+  "level": 2,
+  "label": "Sixth Sermon for Christmas Eve: On the Manner in Which Each of Us Should Make Himself a Bethlehem of Juda, So That Christ May Be Born in His Soul",
+  "short": "Sermon 6 for Christmas Eve",
+  "paras": [
+   "SIXTH SERMON FOR CHRISTMAS EVE.",
+   "ON THE MANNER IN WHICH EACH OF US SHOULD MAKE HIMSELF A BETHLEHEM OF JUDA, SO THAT CHRIST MAY BE BORN IN HIS SOUL."
+  ],
+  "show": [
+   "Sixth Sermon for Christmas Eve",
+   "On the Manner in Which Each of Us Should Make Himself a Bethlehem of Juda, So That Christ May Be Born in His Soul"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "SERMONS FOR CHRISTMAS DAY."
+  ],
+  "show": [
+   "Sermons for Christmas Day"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-day/1",
+  "level": 2,
+  "label": "First Sermon for Christmas Day: On the Fountains of the Saviour",
+  "short": "Sermon 1 for Christmas Day",
+  "paras": [
+   "FIRST SERMON FOR CHRISTMAS DAY.",
+   "ON THE FOUNTAINS OF THE SAVIOUR."
+  ],
+  "show": [
+   "First Sermon for Christmas Day",
+   "On the Fountains of the Saviour"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-day/2",
+  "level": 2,
+  "label": "Second Sermon for Christmas Day: On the Three Principal Works of God, and the Special Virtue Conspicuous in Each",
+  "short": "Sermon 2 for Christmas Day",
+  "paras": [
+   "SECOND SERMON FOR CHRISTMAS DAY.",
+   "ON THE THREE PRINCIPAL WORKS OF GOD, AND THE SPECIAL VIRTUE CONSPICUOUS IN EACH."
+  ],
+  "show": [
+   "Second Sermon for Christmas Day",
+   "On the Three Principal Works of God, and the Special Virtue Conspicuous in Each"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-day/3",
+  "level": 2,
+  "label": "Third Sermon for Christmas Day: On the Place, Time, and Other Circumstances of the Nativity",
+  "short": "Sermon 3 for Christmas Day",
+  "paras": [
+   "THIRD SERMON FOR CHRISTMAS DAY.",
+   "ON THE PLACE, TIME, AND OTHER CIRCUMSTANCES OF THE NATIVITY."
+  ],
+  "show": [
+   "Third Sermon for Christmas Day",
+   "On the Place, Time, and Other Circumstances of the Nativity"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-day/4",
+  "level": 2,
+  "label": "Fourth Sermon for Christmas Day: On the Virtues Commended to Us by the Nativity",
+  "short": "Sermon 4 for Christmas Day",
+  "paras": [
+   "FOURTH SERMON FOR CHRISTMAS DAY.",
+   "ON THE VIRTUES COMMENDED TO US BY THE NATIVITY."
+  ],
+  "show": [
+   "Fourth Sermon for Christmas Day",
+   "On the Virtues Commended to Us by the Nativity"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "christmas-day/5",
+  "level": 2,
+  "label": "Fifth Sermon for Christmas Day: On Man’s Twofold Misery and the Twofold Mercy of God, and on the Consolation Which the Poor Find in the Nativity",
+  "short": "Sermon 5 for Christmas Day",
+  "paras": [
+   "FIFTH SERMON FOR CHRISTMAS DAY.",
+   "ON MAN’S TWOFOLD MISERY AND THE TWOFOLD MERCY OF GOD, AND ON THE CONSOLATION WHICH THE POOR FIND IN THE NATIVITY."
+  ],
+  "show": [
+   "Fifth Sermon for Christmas Day",
+   "On Man’s Twofold Misery and the Twofold Mercy of God, and on the Consolation Which the Poor Find in the Nativity"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "holy-innocents",
+  "level": 1,
+  "label": "Sermon for the Feast of the Holy Innocents: On the Three Kinds of Sanctity or Martyrdom, Represented by St. Stephen, St. John Evangelist, and the Holy Innocents",
+  "short": "Sermon for the Feast of the Holy Innocents",
+  "paras": [
+   "SERMON FOR THE FEAST OF THE HOLY INNOCENTS.",
+   "ON THE THREE KINDS OF SANCTITY OR MARTYRDOM, REPRESENTED BY ST. STEPHEN, ST. JOHN EVANGELIST, AND THE HOLY INNOCENTS."
+  ],
+  "show": [
+   "Sermon for the Feast of the Holy Innocents",
+   "On the Three Kinds of Sanctity or Martyrdom, Represented by St. Stephen, St. John Evangelist, and the Holy Innocents"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "SERMONS FOR THE FEAST OF CIRCUMCISION."
+  ],
+  "show": [
+   "Sermons for the Feast of Circumcision"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "circumcision/1",
+  "level": 2,
+  "label": "First Sermon for the Feast of Circumcision: On the Different Kinds of Circumcision; On the Name of Salvation and the Three Witnesses",
+  "short": "Sermon 1 for the Feast of Circumcision",
+  "paras": [
+   "FIRST SERMON FOR THE FEAST OF CIRCUMCISION.",
+   "ON THE DIFFERENT KINDS OF CIRCUMCISION; ON THE NAME OF SALVATION AND THE THREE WITNESSES."
+  ],
+  "show": [
+   "First Sermon for the Feast of Circumcision",
+   "On the Different Kinds of Circumcision; On the Name of Salvation and the Three Witnesses"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "circumcision/2",
+  "level": 2,
+  "label": "Second Sermon for the Feast of Circumcision: On the Manner in Which the Name of Jesus Has Been Poured Out in the Saviour’s Other Titles",
+  "short": "Sermon 2 for the Feast of Circumcision",
+  "paras": [
+   "SECOND SERMON FOR THE FEAST OF CIRCUMCISION.",
+   "ON THE MANNER IN WHICH THE NAME OF JESUS HAS BEEN POURED OUT IN THE SAVIOUR’S OTHER TITLES."
+  ],
+  "show": [
+   "Second Sermon for the Feast of Circumcision",
+   "On the Manner in Which the Name of Jesus Has Been Poured Out in the Saviour’s Other Titles"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "circumcision-octave",
+  "level": 1,
+  "label": "Sermon for the Octave of the Feast of Circumcision: On the Eight Mystical Days of the Soul’s Progress",
+  "short": "Sermon for the Octave of the Feast of Circumcision",
+  "paras": [
+   "SERMON FOR THE OCTAVE OF THE FEAST OF CIRCUMCISION.",
+   "ON THE EIGHT MYSTICAL DAYS OF THE SOUL’S PROGRESS."
+  ],
+  "show": [
+   "Sermon for the Octave of the Feast of Circumcision",
+   "On the Eight Mystical Days of the Soul’s Progress"
+  ]
+ }
+]

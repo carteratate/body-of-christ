@@ -1,0 +1,246 @@
+[
+ {
+  "kind": "section",
+  "key": "to-the-duke",
+  "level": 1,
+  "label": "To His Grace the Duke of Norfolk",
+  "short": "To His Grace the Duke of Norfolk",
+  "paras": [
+   "TO HIS GRACE THE DUKE OF NORFOLK,",
+   "HEREDITARY EARL MARSHAL OF ENGLAND, ETC., ETC."
+  ],
+  "show": [
+   "To His Grace the Duke of Norfolk",
+   "Hereditary Earl Marshal of England, Etc., Etc."
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "section-1",
+  "level": 1,
+  "label": "§ 1. Introductory Remarks",
+  "short": "§ 1",
+  "paras": [
+   "§ 1. Introductory Remarks."
+  ],
+  "show": [
+   "§ 1. Introductory Remarks"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "section-2",
+  "level": 1,
+  "label": "§ 2. The Ancient Church",
+  "short": "§ 2",
+  "paras": [
+   "§ 2. The Ancient Church."
+  ],
+  "show": [
+   "§ 2. The Ancient Church"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "section-3",
+  "level": 1,
+  "label": "§ 3. The Papal Church",
+  "short": "§ 3",
+  "paras": [
+   "§ 3. The Papal Church."
+  ],
+  "show": [
+   "§ 3. The Papal Church"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "section-4",
+  "level": 1,
+  "label": "§ 4. Divided Allegiance",
+  "short": "§ 4",
+  "paras": [
+   "§ 4. Divided Allegiance."
+  ],
+  "show": [
+   "§ 4. Divided Allegiance"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "section-5",
+  "level": 1,
+  "label": "§ 5. Conscience",
+  "short": "§ 5",
+  "paras": [
+   "§ 5. Conscience."
+  ],
+  "show": [
+   "§ 5. Conscience"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "section-6",
+  "level": 1,
+  "label": "§ 6. The Encyclical of 1864",
+  "short": "§ 6",
+  "paras": [
+   "§ 6. The Encyclical of 1864."
+  ],
+  "show": [
+   "§ 6. The Encyclical of 1864"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "section-7",
+  "level": 1,
+  "label": "§ 7. The Syllabus",
+  "short": "§ 7",
+  "paras": [
+   "§ 7. The Syllabus."
+  ],
+  "show": [
+   "§ 7. The Syllabus"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "section-8",
+  "level": 1,
+  "label": "§ 8. The Vatican Council",
+  "short": "§ 8",
+  "paras": [
+   "§ 8. The Vatican Council."
+  ],
+  "show": [
+   "§ 8. The Vatican Council"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "section-9",
+  "level": 1,
+  "label": "§ 9. The Vatican Definition",
+  "short": "§ 9",
+  "paras": [
+   "§ 9. The Vatican Definition."
+  ],
+  "show": [
+   "§ 9. The Vatican Definition"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "section-10",
+  "level": 1,
+  "label": "§ 10. Conclusion",
+  "short": "§ 10",
+  "paras": [
+   "§ 10. Conclusion."
+  ],
+  "show": [
+   "§ 10. Conclusion"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "postscript",
+  "level": 1,
+  "label": "Postscript",
+  "short": "Postscript",
+  "paras": [
+   "POSTSCRIPT."
+  ],
+  "show": [
+   "Postscript"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "§ 1."
+  ],
+  "show": [
+   "§ 1."
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "§ 3."
+  ],
+  "show": [
+   "§ 3."
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "§ 4."
+  ],
+  "show": [
+   "§ 4."
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "§ 5."
+  ],
+  "show": [
+   "§ 5."
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "§ 6."
+  ],
+  "show": [
+   "§ 6."
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "§ 7."
+  ],
+  "show": [
+   "§ 7."
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "§ 8."
+  ],
+  "show": [
+   "§ 8."
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "§ 9."
+  ],
+  "show": [
+   "§ 9."
+  ]
+ },
+ {
+  "kind": "drop",
+  "paras": [
+   "THE END."
+  ]
+ }
+]

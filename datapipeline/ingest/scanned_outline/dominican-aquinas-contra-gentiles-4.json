@@ -1,0 +1,1463 @@
+[
+ {
+  "kind": "drop",
+  "paras": [
+   "FOURTH BOOK"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1",
+  "level": 1,
+  "label": "Chapter 1. Foreword",
+  "short": "Chapter 1",
+  "paras": [
+   "CHAPTER I",
+   "FOREWORD"
+  ],
+  "show": [
+   "Chapter I",
+   "Foreword"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2",
+  "level": 1,
+  "label": "Chapter 2. That in God There Are Generation, Paternity, and Filiation",
+  "short": "Chapter 2",
+  "paras": [
+   "CHAPTER II",
+   "THAT IN GOD THERE ARE GENERATION, PATERNITY, AND FILIATION"
+  ],
+  "show": [
+   "Chapter II",
+   "That in God There Are Generation, Paternity, and Filiation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3",
+  "level": 1,
+  "label": "Chapter 3. That the Son of God Is God",
+  "short": "Chapter 3",
+  "paras": [
+   "CHAPTER III",
+   "THAT THE SON OF GOD IS GOD"
+  ],
+  "show": [
+   "Chapter III",
+   "That the Son of God Is God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "4",
+  "level": 1,
+  "label": "Chapter 4. The Opinion of Photinus Concerning the Son of God: And Its Refutation",
+  "short": "Chapter 4",
+  "paras": [
+   "CHAPTER IV",
+   "THE OPINION OF PHOTINUS CONCERNING THE SON OF GOD: AND ITS REFUTATION"
+  ],
+  "show": [
+   "Chapter IV",
+   "The Opinion of Photinus Concerning the Son of God: And Its Refutation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5",
+  "level": 1,
+  "label": "Chapter 5. The Opinion of Sabellius Concerning the Son of God: And Its Refutation",
+  "short": "Chapter 5",
+  "paras": [
+   "CHAPTER V",
+   "THE OPINION OF SABELLIUS CONCERNING THE SON OF GOD: AND ITS REFUTATION"
+  ],
+  "show": [
+   "Chapter V",
+   "The Opinion of Sabellius Concerning the Son of God: And Its Refutation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "6",
+  "level": 1,
+  "label": "Chapter 6. Concerning the Opinion of Arius About the Son of God",
+  "short": "Chapter 6",
+  "paras": [
+   "CHAPTER VI",
+   "CONCERNING THE OPINION OF ARIUS ABOUT THE SON OF GOD"
+  ],
+  "show": [
+   "Chapter VI",
+   "Concerning the Opinion of Arius About the Son of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "7",
+  "level": 1,
+  "label": "Chapter 7. Refutation of the Opinion of Arius",
+  "short": "Chapter 7",
+  "paras": [
+   "CHAPTER VII",
+   "REFUTATION OF THE OPINION OF ARIUS"
+  ],
+  "show": [
+   "Chapter VII",
+   "Refutation of the Opinion of Arius"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "8",
+  "level": 1,
+  "label": "Chapter 8. Solution of the Arguments Adduced by Arius in Support of His View",
+  "short": "Chapter 8",
+  "paras": [
+   "CHAPTER VIII",
+   "SOLUTION OF THE ARGUMENTS ADDUCED BY ARIUS IN SUPPORT OF HIS VIEW"
+  ],
+  "show": [
+   "Chapter VIII",
+   "Solution of the Arguments Adduced by Arius in Support of His View"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "9",
+  "level": 1,
+  "label": "Chapter 9. Explanation of the Texts Quoted by Photinus and Sabellius",
+  "short": "Chapter 9",
+  "paras": [
+   "CHAPTER IX",
+   "EXPLANATION OF THE TEXTS QUOTED BY PHOTINUS AND SABELLIUS"
+  ],
+  "show": [
+   "Chapter IX",
+   "Explanation of the Texts Quoted by Photinus and Sabellius"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "10",
+  "level": 1,
+  "label": "Chapter 10. Arguments Against the Divine Generation and Procession",
+  "short": "Chapter 10",
+  "paras": [
+   "CHAPTER X",
+   "ARGUMENTS AGAINST THE DIVINE GENERATION AND PROCESSION"
+  ],
+  "show": [
+   "Chapter X",
+   "Arguments Against the Divine Generation and Procession"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "11",
+  "level": 1,
+  "label": "Chapter 11. The Meaning of Generation in God, and of the Scriptural References to the Son of God",
+  "short": "Chapter 11",
+  "paras": [
+   "CHAPTER XI",
+   "THE MEANING OF GENERATION IN GOD, AND OF THE SCRIPTURAL REFERENCES TO THE SON OF GOD"
+  ],
+  "show": [
+   "Chapter XI",
+   "The Meaning of Generation in God, and of the Scriptural References to the Son of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "12",
+  "level": 1,
+  "label": "Chapter 12. How the Son of God Is Called the Wisdom of God",
+  "short": "Chapter 12",
+  "paras": [
+   "CHAPTER XII",
+   "HOW THE SON OF GOD IS CALLED THE WISDOM OF GOD"
+  ],
+  "show": [
+   "Chapter XII",
+   "How the Son of God Is Called the Wisdom of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "13",
+  "level": 1,
+  "label": "Chapter 13. That There Is Only One Son in God",
+  "short": "Chapter 13",
+  "paras": [
+   "CHAPTER XIII",
+   "THAT THERE IS ONLY ONE SON IN GOD"
+  ],
+  "show": [
+   "Chapter XIII",
+   "That There Is Only One Son in God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "14",
+  "level": 1,
+  "label": "Chapter 14. Solution of the Foregoing Objections Against the Divine Generation",
+  "short": "Chapter 14",
+  "paras": [
+   "CHAPTER XIV",
+   "SOLUTION OF THE FOREGOING OBJECTIONS AGAINST THE DIVINE GENERATION"
+  ],
+  "show": [
+   "Chapter XIV",
+   "Solution of the Foregoing Objections Against the Divine Generation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "15",
+  "level": 1,
+  "label": "Chapter 15. Of the Holy Ghost: That He Is in God",
+  "short": "Chapter 15",
+  "paras": [
+   "CHAPTER XV",
+   "OF THE HOLY GHOST: THAT HE IS IN GOD"
+  ],
+  "show": [
+   "Chapter XV",
+   "Of the Holy Ghost: That He Is in God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "16",
+  "level": 1,
+  "label": "Chapter 16. Reasons for Which Certain Men Have Deemed the Holy Ghost to Be a Creature",
+  "short": "Chapter 16",
+  "paras": [
+   "CHAPTER XVI",
+   "REASONS FOR WHICH CERTAIN MEN HAVE DEEMED THE HOLY GHOST TO BE A CREATURE"
+  ],
+  "show": [
+   "Chapter XVI",
+   "Reasons for Which Certain Men Have Deemed the Holy Ghost to Be a Creature"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "17",
+  "level": 1,
+  "label": "Chapter 17. That the Holy Ghost Is True God",
+  "short": "Chapter 17",
+  "paras": [
+   "CHAPTER XVII",
+   "THAT THE HOLY GHOST IS TRUE GOD"
+  ],
+  "show": [
+   "Chapter XVII",
+   "That the Holy Ghost Is True God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "18",
+  "level": 1,
+  "label": "Chapter 18. That the Holy Ghost Is a Subsistent Person",
+  "short": "Chapter 18",
+  "paras": [
+   "CHAPTER XVIII",
+   "THAT THE HOLY GHOST IS A SUBSISTENT PERSON"
+  ],
+  "show": [
+   "Chapter XVIII",
+   "That the Holy Ghost Is a Subsistent Person"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "19",
+  "level": 1,
+  "label": "Chapter 19. The Meaning of Statements That Are Made About the Holy Ghost",
+  "short": "Chapter 19",
+  "paras": [
+   "CHAPTER XIX",
+   "THE MEANING OF STATEMENTS THAT ARE MADE ABOUT THE HOLY GHOST"
+  ],
+  "show": [
+   "Chapter XIX",
+   "The Meaning of Statements That Are Made About the Holy Ghost"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "20",
+  "level": 1,
+  "label": "Chapter 20. Of the Effects Ascribed by Scripture to the Holy Ghost in Respect of All Creatures",
+  "short": "Chapter 20",
+  "paras": [
+   "CHAPTER XX",
+   "OF THE EFFECTS ASCRIBED BY SCRIPTURE TO THE HOLY GHOST IN RESPECT OF ALL CREATURES"
+  ],
+  "show": [
+   "Chapter XX",
+   "Of the Effects Ascribed by Scripture to the Holy Ghost in Respect of All Creatures"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "21",
+  "level": 1,
+  "label": "Chapter 21. Of the Effects Ascribed to the Holy Ghost, as Regards the Gifts Bestowed by God on the Rational Creature",
+  "short": "Chapter 21",
+  "paras": [
+   "CHAPTER XXI",
+   "OF THE EFFECTS ASCRIBED TO THE HOLY GHOST, AS REGARDS THE GIFTS BESTOWED BY GOD ON THE RATIONAL CREATURE"
+  ],
+  "show": [
+   "Chapter XXI",
+   "Of the Effects Ascribed to the Holy Ghost, as Regards the Gifts Bestowed by God on the Rational Creature"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "22",
+  "level": 1,
+  "label": "Chapter 22. Of the Effects Ascribed to the Holy Ghost, According as He Moves the Creature to God",
+  "short": "Chapter 22",
+  "paras": [
+   "CHAPTER XXII",
+   "OF THE EFFECTS ASCRIBED TO THE HOLY GHOST, ACCORDING AS HE MOVES THE CREATURE TO GOD"
+  ],
+  "show": [
+   "Chapter XXII",
+   "Of the Effects Ascribed to the Holy Ghost, According as He Moves the Creature to God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "23",
+  "level": 1,
+  "label": "Chapter 23. Solution of the Arguments Given Above, Against the Divinity of the Holy Ghost",
+  "short": "Chapter 23",
+  "paras": [
+   "CHAPTER XXIII",
+   "SOLUTION OF THE ARGUMENTS GIVEN ABOVE, AGAINST THE DIVINITY OF THE HOLY GHOST"
+  ],
+  "show": [
+   "Chapter XXIII",
+   "Solution of the Arguments Given Above, Against the Divinity of the Holy Ghost"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "24",
+  "level": 1,
+  "label": "Chapter 24. That the Holy Ghost Proceeds from the Son",
+  "short": "Chapter 24",
+  "paras": [
+   "CHAPTER XXIV",
+   "THAT THE HOLY GHOST PROCEEDS FROM THE SON"
+  ],
+  "show": [
+   "Chapter XXIV",
+   "That the Holy Ghost Proceeds from the Son"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "25",
+  "level": 1,
+  "label": "Chapter 25. Arguments of Those Who Would Prove That the Holy Ghost Proceeds Not from the Son; And Their Solution",
+  "short": "Chapter 25",
+  "paras": [
+   "CHAPTER XXV",
+   "ARGUMENTS OF THOSE WHO WOULD PROVE THAT THE HOLY GHOST PROCEEDS NOT FROM THE SON; AND THEIR SOLUTION"
+  ],
+  "show": [
+   "Chapter XXV",
+   "Arguments of Those Who Would Prove That the Holy Ghost Proceeds Not from the Son; And Their Solution"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "26",
+  "level": 1,
+  "label": "Chapter 26. That There Are No More than Three Persons in God, Namely, the Father, the Son, and the Holy Ghost",
+  "short": "Chapter 26",
+  "paras": [
+   "CHAPTER XXVI",
+   "THAT THERE ARE NO MORE THAN THREE PERSONS IN GOD, NAMELY, THE FATHER, THE SON, AND THE HOLY GHOST"
+  ],
+  "show": [
+   "Chapter XXVI",
+   "That There Are No More than Three Persons in God, Namely, the Father, the Son, and the Holy Ghost"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "27",
+  "level": 1,
+  "label": "Chapter 27. Of the Incarnation of the Word, as Handed Down in Holy Scripture",
+  "short": "Chapter 27",
+  "paras": [
+   "CHAPTER XXVII",
+   "OF THE INCARNATION OF THE WORD, AS HANDED DOWN IN HOLY SCRIPTURE"
+  ],
+  "show": [
+   "Chapter XXVII",
+   "Of the Incarnation of the Word, as Handed Down in Holy Scripture"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "28",
+  "level": 1,
+  "label": "Chapter 28. The Error of Photinus About the Incarnation",
+  "short": "Chapter 28",
+  "paras": [
+   "CHAPTER XXVIII",
+   "THE ERROR OF PHOTINUS ABOUT THE INCARNATION"
+  ],
+  "show": [
+   "Chapter XXVIII",
+   "The Error of Photinus About the Incarnation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "29",
+  "level": 1,
+  "label": "Chapter 29. The Error of the Manicheans Concerning the Incarnation",
+  "short": "Chapter 29",
+  "paras": [
+   "CHAPTER XXIX",
+   "THE ERROR OF THE MANICHEANS CONCERNING THE INCARNATION"
+  ],
+  "show": [
+   "Chapter XXIX",
+   "The Error of the Manicheans Concerning the Incarnation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "30",
+  "level": 1,
+  "label": "Chapter 30. The Error of Valentine About the Incarnation",
+  "short": "Chapter 30",
+  "paras": [
+   "CHAPTER XXX",
+   "THE ERROR OF VALENTINE ABOUT THE INCARNATION"
+  ],
+  "show": [
+   "Chapter XXX",
+   "The Error of Valentine About the Incarnation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "31",
+  "level": 1,
+  "label": "Chapter 31. The Error of Apollinaris Concerning Christ’s Body",
+  "short": "Chapter 31",
+  "paras": [
+   "CHAPTER XXXI",
+   "THE ERROR OF APOLLINARIS CONCERNING CHRIST’S BODY"
+  ],
+  "show": [
+   "Chapter XXXI",
+   "The Error of Apollinaris Concerning Christ’s Body"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "32",
+  "level": 1,
+  "label": "Chapter 32. The Error of Arius and Apollinaris Concerning Christ’s Soul",
+  "short": "Chapter 32",
+  "paras": [
+   "CHAPTER XXXII",
+   "THE ERROR OF ARIUS AND APOLLINARIS CONCERNING CHRIST’S SOUL"
+  ],
+  "show": [
+   "Chapter XXXII",
+   "The Error of Arius and Apollinaris Concerning Christ’s Soul"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "33",
+  "level": 1,
+  "label": "Chapter 33. The Errors of Apollinaris, Who Said That Christ Had Not a Rational Soul, and of Origen, Who Said That Christ’s Soul Was Created Before the World",
+  "short": "Chapter 33",
+  "paras": [
+   "CHAPTER XXXIII",
+   "THE ERRORS OF APOLLINARIS, WHO SAID THAT CHRIST HAD NOT A RATIONAL SOUL, AND OF ORIGEN, WHO SAID THAT CHRIST’S SOUL WAS CREATED BEFORE THE WORLD"
+  ],
+  "show": [
+   "Chapter XXXIII",
+   "The Errors of Apollinaris, Who Said That Christ Had Not a Rational Soul, and of Origen, Who Said That Christ’s Soul Was Created Before the World"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "34",
+  "level": 1,
+  "label": "Chapter 34. The Error of Theodore of Mopsuestia Concerning the Union of the Word with Man",
+  "short": "Chapter 34",
+  "paras": [
+   "CHAPTER XXXIV",
+   "THE ERROR OF THEODORE OF MOPSUESTIA CONCERNING THE UNION OF THE WORD WITH MAN"
+  ],
+  "show": [
+   "Chapter XXXIV",
+   "The Error of Theodore of Mopsuestia Concerning the Union of the Word with Man"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "35",
+  "level": 1,
+  "label": "Chapter 35. Against the Error of Eutyches",
+  "short": "Chapter 35",
+  "paras": [
+   "CHAPTER XXXV",
+   "AGAINST THE ERROR OF EUTYCHES"
+  ],
+  "show": [
+   "Chapter XXXV",
+   "Against the Error of Eutyches"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "36",
+  "level": 1,
+  "label": "Chapter 36. The Error of Macarius of Antioch, Who Said That There Was Only One Will in Christ",
+  "short": "Chapter 36",
+  "paras": [
+   "CHAPTER XXXVI",
+   "THE ERROR OF MACARIUS OF ANTIOCH, WHO SAID THAT THERE WAS ONLY ONE WILL IN CHRIST"
+  ],
+  "show": [
+   "Chapter XXXVI",
+   "The Error of Macarius of Antioch, Who Said That There Was Only One Will in Christ"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "37",
+  "level": 1,
+  "label": "Chapter 37. Refutation of Those Who Maintained That Christ’s Body and Soul Were Not United Together",
+  "short": "Chapter 37",
+  "paras": [
+   "CHAPTER XXXVII",
+   "REFUTATION OF THOSE WHO MAINTAINED THAT CHRIST’S BODY AND SOUL WERE NOT UNITED TOGETHER"
+  ],
+  "show": [
+   "Chapter XXXVII",
+   "Refutation of Those Who Maintained That Christ’s Body and Soul Were Not United Together"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "38",
+  "level": 1,
+  "label": "Chapter 38. Refutation of Those Who Hold That in the Person of Christ There Are Two Hypostases or Supposits",
+  "short": "Chapter 38",
+  "paras": [
+   "CHAPTER XXXVIII",
+   "REFUTATION OF THOSE WHO HOLD THAT IN THE PERSON OF CHRIST THERE ARE TWO HYPOSTASES OR SUPPOSITS"
+  ],
+  "show": [
+   "Chapter XXXVIII",
+   "Refutation of Those Who Hold That in the Person of Christ There Are Two Hypostases or Supposits"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "39",
+  "level": 1,
+  "label": "Chapter 39. The Teaching of the Catholic Church on the Incarnation of Christ",
+  "short": "Chapter 39",
+  "paras": [
+   "CHAPTER XXXIX",
+   "THE TEACHING OF THE CATHOLIC CHURCH ON THE INCARNATION OF CHRIST"
+  ],
+  "show": [
+   "Chapter XXXIX",
+   "The Teaching of the Catholic Church on the Incarnation of Christ"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "40",
+  "level": 1,
+  "label": "Chapter 40. Objections Against Faith in the Incarnation",
+  "short": "Chapter 40",
+  "paras": [
+   "CHAPTER XL",
+   "OBJECTIONS AGAINST FAITH IN THE INCARNATION"
+  ],
+  "show": [
+   "Chapter XL",
+   "Objections Against Faith in the Incarnation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "41",
+  "level": 1,
+  "label": "Chapter 41. How We Are to Understand That the Son of God Was Incarnate",
+  "short": "Chapter 41",
+  "paras": [
+   "CHAPTER XLI",
+   "HOW WE ARE TO UNDERSTAND THAT THE SON OF GOD WAS INCARNATE"
+  ],
+  "show": [
+   "Chapter XLI",
+   "How We Are to Understand That the Son of God Was Incarnate"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "42",
+  "level": 1,
+  "label": "Chapter 42. That It Was Most Becoming to the Word of God That He Should Take Human Nature",
+  "short": "Chapter 42",
+  "paras": [
+   "CHAPTER XLII",
+   "THAT IT WAS MOST BECOMING TO THE WORD OF GOD THAT HE SHOULD TAKE HUMAN NATURE"
+  ],
+  "show": [
+   "Chapter XLII",
+   "That It Was Most Becoming to the Word of God That He Should Take Human Nature"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "43",
+  "level": 1,
+  "label": "Chapter 43. That the Human Nature Assumed by the Word Did Not Exist Before It Was Assumed, but Was Assumed by the Word at the Moment of Its Conception",
+  "short": "Chapter 43",
+  "paras": [
+   "CHAPTER XLIII",
+   "THAT THE HUMAN NATURE ASSUMED BY THE WORD DID NOT EXIST BEFORE IT WAS ASSUMED, BUT WAS ASSUMED BY THE WORD AT THE MOMENT OF ITS CONCEPTION"
+  ],
+  "show": [
+   "Chapter XLIII",
+   "That the Human Nature Assumed by the Word Did Not Exist Before It Was Assumed, but Was Assumed by the Word at the Moment of Its Conception"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "44",
+  "level": 1,
+  "label": "Chapter 44. That the Human Nature Assumed by the Word Was Perfect in Body and Soul at the Moment of Conception",
+  "short": "Chapter 44",
+  "paras": [
+   "CHAPTER XLIV",
+   "THAT THE HUMAN NATURE ASSUMED BY THE WORD WAS PERFECT IN BODY AND SOUL AT THE MOMENT OF CONCEPTION"
+  ],
+  "show": [
+   "Chapter XLIV",
+   "That the Human Nature Assumed by the Word Was Perfect in Body and Soul at the Moment of Conception"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "45",
+  "level": 1,
+  "label": "Chapter 45. That It Was Fitting That Christ Should Be Born of a Virgin",
+  "short": "Chapter 45",
+  "paras": [
+   "CHAPTER XLV",
+   "THAT IT WAS FITTING THAT CHRIST SHOULD BE BORN OF A VIRGIN"
+  ],
+  "show": [
+   "Chapter XLV",
+   "That It Was Fitting That Christ Should Be Born of a Virgin"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "46",
+  "level": 1,
+  "label": "Chapter 46. That Christ Was Conceived by the Holy Ghost",
+  "short": "Chapter 46",
+  "paras": [
+   "CHAPTER XLVI",
+   "THAT CHRIST WAS CONCEIVED BY THE HOLY GHOST"
+  ],
+  "show": [
+   "Chapter XLVI",
+   "That Christ Was Conceived by the Holy Ghost"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "47",
+  "level": 1,
+  "label": "Chapter 47. That Christ Was Not the Son of the Holy Ghost According to the Flesh",
+  "short": "Chapter 47",
+  "paras": [
+   "CHAPTER XLVII",
+   "THAT CHRIST WAS NOT THE SON OF THE HOLY GHOST ACCORDING TO THE FLESH"
+  ],
+  "show": [
+   "Chapter XLVII",
+   "That Christ Was Not the Son of the Holy Ghost According to the Flesh"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "48",
+  "level": 1,
+  "label": "Chapter 48. That We Must Not Say That Christ Is a Creature",
+  "short": "Chapter 48",
+  "paras": [
+   "CHAPTER XLVIII",
+   "THAT WE MUST NOT SAY THAT CHRIST IS A CREATURE"
+  ],
+  "show": [
+   "Chapter XLVIII",
+   "That We Must Not Say That Christ Is a Creature"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "49",
+  "level": 1,
+  "label": "Chapter 49. Reply to the Objections Given Above Against the Incarnation",
+  "short": "Chapter 49",
+  "paras": [
+   "CHAPTER XLIX",
+   "REPLY TO THE OBJECTIONS GIVEN ABOVE AGAINST THE INCARNATION"
+  ],
+  "show": [
+   "Chapter XLIX",
+   "Reply to the Objections Given Above Against the Incarnation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "50",
+  "level": 1,
+  "label": "Chapter 50. That Original Sin Is Transmitted by Our First Parent to His Posterity",
+  "short": "Chapter 50",
+  "paras": [
+   "CHAPTER L",
+   "THAT ORIGINAL SIN IS TRANSMITTED BY OUR FIRST PARENT TO HIS POSTERITY"
+  ],
+  "show": [
+   "Chapter L",
+   "That Original Sin Is Transmitted by Our First Parent to His Posterity"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "51",
+  "level": 1,
+  "label": "Chapter 51. Arguments Against Original Sin",
+  "short": "Chapter 51",
+  "paras": [
+   "CHAPTER LI",
+   "ARGUMENTS AGAINST ORIGINAL SIN"
+  ],
+  "show": [
+   "Chapter LI",
+   "Arguments Against Original Sin"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "52",
+  "level": 1,
+  "label": "Chapter 52. Reply to the Above Arguments",
+  "short": "Chapter 52",
+  "paras": [
+   "CHAPTER LII",
+   "REPLY TO THE ABOVE ARGUMENTS"
+  ],
+  "show": [
+   "Chapter LII",
+   "Reply to the Above Arguments"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "53",
+  "level": 1,
+  "label": "Chapter 53. Arguments That Would Seem to Show That It Was Not Fitting That God Should Be Incarnate",
+  "short": "Chapter 53",
+  "paras": [
+   "CHAPTER LIII",
+   "ARGUMENTS THAT WOULD SEEM TO SHOW THAT IT WAS NOT FITTING THAT GOD SHOULD BE INCARNATE"
+  ],
+  "show": [
+   "Chapter LIII",
+   "Arguments That Would Seem to Show That It Was Not Fitting That God Should Be Incarnate"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "54",
+  "level": 1,
+  "label": "Chapter 54. That It Was Fitting for God to Be Incarnate",
+  "short": "Chapter 54",
+  "paras": [
+   "CHAPTER LIV",
+   "THAT IT WAS FITTING FOR GOD TO BE INCARNATE"
+  ],
+  "show": [
+   "Chapter LIV",
+   "That It Was Fitting for God to Be Incarnate"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "55",
+  "level": 1,
+  "label": "Chapter 55. Reply to the Arguments Given Above Against the Fittingness of the Incarnation",
+  "short": "Chapter 55",
+  "paras": [
+   "CHAPTER LV",
+   "REPLY TO THE ARGUMENTS GIVEN ABOVE AGAINST THE FITTINGNESS OF THE INCARNATION"
+  ],
+  "show": [
+   "Chapter LV",
+   "Reply to the Arguments Given Above Against the Fittingness of the Incarnation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "56",
+  "level": 1,
+  "label": "Chapter 56. Of the Necessity of the Sacraments",
+  "short": "Chapter 56",
+  "paras": [
+   "CHAPTER LVI",
+   "OF THE NECESSITY OF THE SACRAMENTS"
+  ],
+  "show": [
+   "Chapter LVI",
+   "Of the Necessity of the Sacraments"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "57",
+  "level": 1,
+  "label": "Chapter 57. Of the Difference Between the Sacraments of the Old and of the New Law",
+  "short": "Chapter 57",
+  "paras": [
+   "CHAPTER LVII",
+   "OF THE DIFFERENCE BETWEEN THE SACRAMENTS OF THE OLD AND OF THE NEW LAW"
+  ],
+  "show": [
+   "Chapter LVII",
+   "Of the Difference Between the Sacraments of the Old and of the New Law"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "58",
+  "level": 1,
+  "label": "Chapter 58. The Number of the Sacraments of the New Law",
+  "short": "Chapter 58",
+  "paras": [
+   "CHAPTER LVIII",
+   "THE NUMBER OF THE SACRAMENTS OF THE NEW LAW"
+  ],
+  "show": [
+   "Chapter LVIII",
+   "The Number of the Sacraments of the New Law"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "59",
+  "level": 1,
+  "label": "Chapter 59. Baptism",
+  "short": "Chapter 59",
+  "paras": [
+   "CHAPTER LIX",
+   "BAPTISM"
+  ],
+  "show": [
+   "Chapter LIX",
+   "Baptism"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "60",
+  "level": 1,
+  "label": "Chapter 60. Confirmation",
+  "short": "Chapter 60",
+  "paras": [
+   "CHAPTER LX",
+   "CONFIRMATION"
+  ],
+  "show": [
+   "Chapter LX",
+   "Confirmation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "61",
+  "level": 1,
+  "label": "Chapter 61. The Eucharist",
+  "short": "Chapter 61",
+  "paras": [
+   "CHAPTER LXI",
+   "THE EUCHARIST"
+  ],
+  "show": [
+   "Chapter LXI",
+   "The Eucharist"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "62",
+  "level": 1,
+  "label": "Chapter 62. The Error of Unbelievers Concerning the Sacrament of the Eucharist",
+  "short": "Chapter 62",
+  "paras": [
+   "CHAPTER LXII",
+   "THE ERROR OF UNBELIEVERS CONCERNING THE SACRAMENT OF THE EUCHARIST"
+  ],
+  "show": [
+   "Chapter LXII",
+   "The Error of Unbelievers Concerning the Sacrament of the Eucharist"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "63",
+  "level": 1,
+  "label": "Chapter 63. Solution of the Foregoing Difficulties: And First with Regard to the Changing of the Bread into Christ’s Body",
+  "short": "Chapter 63",
+  "paras": [
+   "CHAPTER LXIII",
+   "SOLUTION OF THE FOREGOING DIFFICULTIES: AND FIRST WITH REGARD TO THE CHANGING OF THE BREAD INTO CHRIST’S BODY"
+  ],
+  "show": [
+   "Chapter LXIII",
+   "Solution of the Foregoing Difficulties: And First with Regard to the Changing of the Bread into Christ’s Body"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "64",
+  "level": 1,
+  "label": "Chapter 64. Solution of the Difficulties as Regards Place",
+  "short": "Chapter 64",
+  "paras": [
+   "CHAPTER LXIV",
+   "SOLUTION OF THE DIFFICULTIES AS REGARDS PLACE"
+  ],
+  "show": [
+   "Chapter LXIV",
+   "Solution of the Difficulties as Regards Place"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "65",
+  "level": 1,
+  "label": "Chapter 65. Solution of the Objections on the Part of the Accidents",
+  "short": "Chapter 65",
+  "paras": [
+   "CHAPTER LXV",
+   "SOLUTION OF THE OBJECTIONS ON THE PART OF THE ACCIDENTS"
+  ],
+  "show": [
+   "Chapter LXV",
+   "Solution of the Objections on the Part of the Accidents"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "66",
+  "level": 1,
+  "label": "Chapter 66. Solution of the Objections on the Part of Action and Passion",
+  "short": "Chapter 66",
+  "paras": [
+   "CHAPTER LXVI",
+   "SOLUTION OF THE OBJECTIONS ON THE PART OF ACTION AND PASSION"
+  ],
+  "show": [
+   "Chapter LXVI",
+   "Solution of the Objections on the Part of Action and Passion"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "67",
+  "level": 1,
+  "label": "Chapter 67. Solution of the Objections in Regard to Breaking of the Host",
+  "short": "Chapter 67",
+  "paras": [
+   "CHAPTER LXVII",
+   "SOLUTION OF THE OBJECTIONS IN REGARD TO BREAKING OF THE HOST"
+  ],
+  "show": [
+   "Chapter LXVII",
+   "Solution of the Objections in Regard to Breaking of the Host"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "68",
+  "level": 1,
+  "label": "Chapter 68. Explanation of the Passage Quoted Above",
+  "short": "Chapter 68",
+  "paras": [
+   "CHAPTER LXVIII",
+   "EXPLANATION OF THE PASSAGE QUOTED ABOVE"
+  ],
+  "show": [
+   "Chapter LXVIII",
+   "Explanation of the Passage Quoted Above"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "69",
+  "level": 1,
+  "label": "Chapter 69. What Kind of Bread and Wine Should Be Used in This Sacrament",
+  "short": "Chapter 69",
+  "paras": [
+   "CHAPTER LXIX",
+   "WHAT KIND OF BREAD AND WINE SHOULD BE USED IN THIS SACRAMENT"
+  ],
+  "show": [
+   "Chapter LXIX",
+   "What Kind of Bread and Wine Should Be Used in This Sacrament"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "70",
+  "level": 1,
+  "label": "Chapter 70. The Sacrament of Penance: And First, That It Is Possible for a Man to Sin After Receiving Sacramental Grace",
+  "short": "Chapter 70",
+  "paras": [
+   "CHAPTER LXX",
+   "THE SACRAMENT OF PENANCE: AND FIRST, THAT IT IS POSSIBLE FOR A MAN TO SIN AFTER RECEIVING SACRAMENTAL GRACE"
+  ],
+  "show": [
+   "Chapter LXX",
+   "The Sacrament of Penance: And First, That It Is Possible for a Man to Sin After Receiving Sacramental Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "71",
+  "level": 1,
+  "label": "Chapter 71. That a Man Who Has Sinned After Receiving the Grace of the Sacrament Can Return to Grace",
+  "short": "Chapter 71",
+  "paras": [
+   "CHAPTER LXXI",
+   "THAT A MAN WHO HAS SINNED AFTER RECEIVING THE GRACE OF THE SACRAMENT CAN RETURN TO GRACE"
+  ],
+  "show": [
+   "Chapter LXXI",
+   "That a Man Who Has Sinned After Receiving the Grace of the Sacrament Can Return to Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "72",
+  "level": 1,
+  "label": "Chapter 72. The Necessity of Penance and of Its Parts",
+  "short": "Chapter 72",
+  "paras": [
+   "CHAPTER LXXII",
+   "THE NECESSITY OF PENANCE AND OF ITS PARTS"
+  ],
+  "show": [
+   "Chapter LXXII",
+   "The Necessity of Penance and of Its Parts"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "73",
+  "level": 1,
+  "label": "Chapter 73. The Sacrament of Extreme Unction",
+  "short": "Chapter 73",
+  "paras": [
+   "CHAPTER LXXIII",
+   "THE SACRAMENT OF EXTREME UNCTION"
+  ],
+  "show": [
+   "Chapter LXXIII",
+   "The Sacrament of Extreme Unction"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "74",
+  "level": 1,
+  "label": "Chapter 74. The Sacrament of Order",
+  "short": "Chapter 74",
+  "paras": [
+   "CHAPTER LXXIV",
+   "THE SACRAMENT OF ORDER"
+  ],
+  "show": [
+   "Chapter LXXIV",
+   "The Sacrament of Order"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "75",
+  "level": 1,
+  "label": "Chapter 75. The Different Kinds of Order",
+  "short": "Chapter 75",
+  "paras": [
+   "CHAPTER LXXV",
+   "THE DIFFERENT KINDS OF ORDER"
+  ],
+  "show": [
+   "Chapter LXXV",
+   "The Different Kinds of Order"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "76",
+  "level": 1,
+  "label": "Chapter 76. Of the Episcopal Dignity: And That One Bishop Is Over All",
+  "short": "Chapter 76",
+  "paras": [
+   "CHAPTER LXXVI",
+   "OF THE EPISCOPAL DIGNITY: AND THAT ONE BISHOP IS OVER ALL"
+  ],
+  "show": [
+   "Chapter LXXVI",
+   "Of the Episcopal Dignity: And That One Bishop Is Over All"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "77",
+  "level": 1,
+  "label": "Chapter 77. That the Sacraments Can Be Dispensed by Wicked Ministers",
+  "short": "Chapter 77",
+  "paras": [
+   "CHAPTER LXXVII",
+   "THAT THE SACRAMENTS CAN BE DISPENSED BY WICKED MINISTERS"
+  ],
+  "show": [
+   "Chapter LXXVII",
+   "That the Sacraments Can Be Dispensed by Wicked Ministers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "78",
+  "level": 1,
+  "label": "Chapter 78. The Sacrament of Matrimony",
+  "short": "Chapter 78",
+  "paras": [
+   "CHAPTER LXXVIII",
+   "THE SACRAMENT OF MATRIMONY"
+  ],
+  "show": [
+   "Chapter LXXVIII",
+   "The Sacrament of Matrimony"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "79",
+  "level": 1,
+  "label": "Chapter 79. That Our Bodies Will Rise Again through Christ",
+  "short": "Chapter 79",
+  "paras": [
+   "CHAPTER LXXIX",
+   "THAT OUR BODIES WILL RISE AGAIN THROUGH CHRIST"
+  ],
+  "show": [
+   "Chapter LXXIX",
+   "That Our Bodies Will Rise Again through Christ"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "80",
+  "level": 1,
+  "label": "Chapter 80. Objections Against the Resurrection",
+  "short": "Chapter 80",
+  "paras": [
+   "CHAPTER LXXX",
+   "OBJECTIONS AGAINST THE RESURRECTION"
+  ],
+  "show": [
+   "Chapter LXXX",
+   "Objections Against the Resurrection"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "81",
+  "level": 1,
+  "label": "Chapter 81. Solution of the Foregoing Objections",
+  "short": "Chapter 81",
+  "paras": [
+   "CHAPTER LXXXI",
+   "SOLUTION OF THE FOREGOING OBJECTIONS"
+  ],
+  "show": [
+   "Chapter LXXXI",
+   "Solution of the Foregoing Objections"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "82",
+  "level": 1,
+  "label": "Chapter 82. That Man Will Rise Again Immortal",
+  "short": "Chapter 82",
+  "paras": [
+   "CHAPTER LXXXII",
+   "THAT MAN WILL RISE AGAIN IMMORTAL"
+  ],
+  "show": [
+   "Chapter LXXXII",
+   "That Man Will Rise Again Immortal"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "83",
+  "level": 1,
+  "label": "Chapter 83. That After the Resurrection There Will Be No Use of Food or Venery",
+  "short": "Chapter 83",
+  "paras": [
+   "CHAPTER LXXXIII",
+   "THAT AFTER THE RESURRECTION THERE WILL BE NO USE OF FOOD OR VENERY"
+  ],
+  "show": [
+   "Chapter LXXXIII",
+   "That After the Resurrection There Will Be No Use of Food or Venery"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "84",
+  "level": 1,
+  "label": "Chapter 84. That the Bodies of Those Who Rise Again Will Have the Same Nature as Before",
+  "short": "Chapter 84",
+  "paras": [
+   "CHAPTER LXXXIV",
+   "THAT THE BODIES OF THOSE WHO RISE AGAIN WILL HAVE THE SAME NATURE AS BEFORE"
+  ],
+  "show": [
+   "Chapter LXXXIV",
+   "That the Bodies of Those Who Rise Again Will Have the Same Nature as Before"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "85",
+  "level": 1,
+  "label": "Chapter 85. That the Bodies of Those Who Rise Again Will Have a Different Disposition from That Which They Had Before",
+  "short": "Chapter 85",
+  "paras": [
+   "CHAPTER LXXXV",
+   "THAT THE BODIES OF THOSE WHO RISE AGAIN WILL HAVE A DIFFERENT DISPOSITION FROM THAT WHICH THEY HAD BEFORE"
+  ],
+  "show": [
+   "Chapter LXXXV",
+   "That the Bodies of Those Who Rise Again Will Have a Different Disposition from That Which They Had Before"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "86",
+  "level": 1,
+  "label": "Chapter 86. The Quality of Glorified Bodies",
+  "short": "Chapter 86",
+  "paras": [
+   "CHAPTER LXXXVI",
+   "THE QUALITY OF GLORIFIED BODIES"
+  ],
+  "show": [
+   "Chapter LXXXVI",
+   "The Quality of Glorified Bodies"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "87",
+  "level": 1,
+  "label": "Chapter 87. The Place of the Glorified Bodies",
+  "short": "Chapter 87",
+  "paras": [
+   "CHAPTER LXXXVII",
+   "THE PLACE OF THE GLORIFIED BODIES"
+  ],
+  "show": [
+   "Chapter LXXXVII",
+   "The Place of the Glorified Bodies"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "88",
+  "level": 1,
+  "label": "Chapter 88. The Sex and Age of Those Who Will Rise Again",
+  "short": "Chapter 88",
+  "paras": [
+   "CHAPTER LXXXVIII",
+   "THE SEX AND AGE OF THOSE WHO WILL RISE AGAIN"
+  ],
+  "show": [
+   "Chapter LXXXVIII",
+   "The Sex and Age of Those Who Will Rise Again"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "89",
+  "level": 1,
+  "label": "Chapter 89. The Quality of the Bodies in the Resurrection as Regards the Damned",
+  "short": "Chapter 89",
+  "paras": [
+   "CHAPTER LXXXIX",
+   "THE QUALITY OF THE BODIES IN THE RESURRECTION AS REGARDS THE DAMNED"
+  ],
+  "show": [
+   "Chapter LXXXIX",
+   "The Quality of the Bodies in the Resurrection as Regards the Damned"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "90",
+  "level": 1,
+  "label": "Chapter 90. How Incorporeal Substances Can Suffer from a Material Fire",
+  "short": "Chapter 90",
+  "paras": [
+   "CHAPTER XC",
+   "HOW INCORPOREAL SUBSTANCES CAN SUFFER FROM A MATERIAL FIRE"
+  ],
+  "show": [
+   "Chapter XC",
+   "How Incorporeal Substances Can Suffer from a Material Fire"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "91",
+  "level": 1,
+  "label": "Chapter 91. That the Soul Will Receive Its Punishment or Reward, as Soon as It Departs from the Body",
+  "short": "Chapter 91",
+  "paras": [
+   "CHAPTER XCI",
+   "THAT THE SOUL WILL RECEIVE ITS PUNISHMENT OR REWARD, AS SOON AS IT DEPARTS FROM THE BODY"
+  ],
+  "show": [
+   "Chapter XCI",
+   "That the Soul Will Receive Its Punishment or Reward, as Soon as It Departs from the Body"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "92",
+  "level": 1,
+  "label": "Chapter 92. That Immediately After Death the Souls of the Just Have Their Will Fixed Unchangeably on the Good",
+  "short": "Chapter 92",
+  "paras": [
+   "CHAPTER XCII",
+   "THAT IMMEDIATELY AFTER DEATH THE SOULS OF THE JUST HAVE THEIR WILL FIXED UNCHANGEABLY ON THE GOOD"
+  ],
+  "show": [
+   "Chapter XCII",
+   "That Immediately After Death the Souls of the Just Have Their Will Fixed Unchangeably on the Good"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "93",
+  "level": 1,
+  "label": "Chapter 93. That the Souls of the Wicked After Death Have Their Will Fixed Unchangeably on Evil",
+  "short": "Chapter 93",
+  "paras": [
+   "CHAPTER XCIII",
+   "THAT THE SOULS OF THE WICKED AFTER DEATH HAVE THEIR WILL FIXED UNCHANGEABLY ON EVIL"
+  ],
+  "show": [
+   "Chapter XCIII",
+   "That the Souls of the Wicked After Death Have Their Will Fixed Unchangeably on Evil"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "94",
+  "level": 1,
+  "label": "Chapter 94. The Unchangeableness of Will of the Souls in Purgatory",
+  "short": "Chapter 94",
+  "paras": [
+   "CHAPTER XCIV",
+   "THE UNCHANGEABLENESS OF WILL OF THE SOULS IN PURGATORY"
+  ],
+  "show": [
+   "Chapter XCIV",
+   "The Unchangeableness of Will of the Souls in Purgatory"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "95",
+  "level": 1,
+  "label": "Chapter 95. The Common Cause of This Unchangeableness in All Souls After Their Departure from the Body",
+  "short": "Chapter 95",
+  "paras": [
+   "CHAPTER XCV",
+   "THE COMMON CAUSE OF THIS UNCHANGEABLENESS IN ALL SOULS AFTER THEIR DEPARTURE FROM THE BODY"
+  ],
+  "show": [
+   "Chapter XCV",
+   "The Common Cause of This Unchangeableness in All Souls After Their Departure from the Body"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "96",
+  "level": 1,
+  "label": "Chapter 96. The Last Judgement",
+  "short": "Chapter 96",
+  "paras": [
+   "CHAPTER XCVI",
+   "THE LAST JUDGEMENT"
+  ],
+  "show": [
+   "Chapter XCVI",
+   "The Last Judgement"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "97",
+  "level": 1,
+  "label": "Chapter 97. The State of the World After the Judgement",
+  "short": "Chapter 97",
+  "paras": [
+   "CHAPTER XCVII",
+   "THE STATE OF THE WORLD AFTER THE JUDGEMENT"
+  ],
+  "show": [
+   "Chapter XCVII",
+   "The State of the World After the Judgement"
+  ]
+ }
+]

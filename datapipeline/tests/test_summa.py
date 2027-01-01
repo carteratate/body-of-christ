@@ -328,6 +328,28 @@ def test_recovered_unit_in_place(tmp_path):
     assert determination.content.startswith("I answer that, The inferior angels")
 
 
+def _reworded(tmp_path, *fixes):
+    path = tmp_path / "reworded.xml"
+    path.write_text(_xml(_article("FP_Q1_A1", OBJ + REPLIES)), encoding="utf-8")
+    return summa.build_document(str(path), NO_CORRECTIONS, NO_RECOVERED, {"fixes": [
+        {"paragraph": "FP_Q1_A1-p1", "find": f, "replace": r} for f, r in fixes]})
+
+
+def test_wording_fixes_keep_the_anchor_and_refuse_a_changed_source(tmp_path):
+    """Slips of wording are put right from the print (`summa_wording.json`), several to a
+    paragraph; a fix the source no longer fits stops the build."""
+    before = _reworded(tmp_path).passages
+    words = before[0].content.split()
+    first, last = " ".join(words[-4:-2]), " ".join(words[-2:])
+    after = _reworded(tmp_path, (last, "the end."), (first, "put right")).passages
+    assert after[0].content.endswith("put right the end.")
+    assert [p.anchor for p in after] == [p.anchor for p in before]
+    with pytest.raises(ValueError, match="not found exactly once"):
+        _reworded(tmp_path, ("words nobody wrote", "x"))
+    with pytest.raises(ValueError, match="overlap"):
+        _reworded(tmp_path, (last, "x"), (words[-1], "y"))
+
+
 def test_duplicate_sed_contra_once(tmp_path):
     """I-II q.20 a.6 prints its sed contra twice; the second copy is not built."""
     paras = OBJ + [SED, SED, RESP]
@@ -638,6 +660,14 @@ def test_source_recovered_and_excluded_units(built):
     excluded = {e["paragraph"] for e in built.metadata["excluded_paragraphs"]}
     assert summa.OUTSIDE_LEONINE <= excluded
     assert "TP_Q55_A6-p6" not in excluded
+
+
+@pytest.mark.sources
+@_needs_sources
+def test_source_wording_follows_the_print(built):
+    texts = {p.anchor: p.content for p in built.passages}
+    assert ("our motive in praying is, not that we may change the Divine disposition, but that, "
+            "by our prayers") in texts["summa/SS_Q83_A2/p9"]
 
 
 @pytest.mark.sources

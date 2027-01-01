@@ -72,6 +72,8 @@ class Book:
     # A caution on every passage of one section: (its key, the note in `card_notes.PASSAGE_NOTES`).
     section_notes: tuple[tuple[str, str], ...] = ()
     outline: str = ""     # the outline's name, where two books are read from one OCR work
+    # A pattern for the verse a chapter prints under its title: it stays with the text it opens.
+    epigraph: str | None = None
 
 
 MARMION_LIFE = Book(
@@ -88,6 +90,26 @@ MARMION_MYSTERIES = Book(
     "of Maredsous, translated from the French (10th ed.) by a nun of Tyburn Convent (London and "
     "Edinburgh: Sands; St. Louis: B. Herder, 1924), Internet Archive scan, OCR checked against "
     "the page images (1.2f)")
+
+MARMION_MONK = Book(
+    "tyburn-marmion-ideal-of-the-monk", "christidealofmon0000unse", "christ-the-ideal-of-the-monk",
+    "Christ the Ideal of the Monk", "Columba Marmion", 1922, "treatise",
+    "Christ the Ideal of the Monk: Spiritual Conferences on the Monastic and Religious Life, by "
+    "D. Columba Marmion, Abbot of Maredsous, translated from the French by a nun of Tyburn "
+    "Convent (8th ed., St. Louis: B. Herder, undated; imprimatur 1926), Internet Archive scan, "
+    "OCR checked against the page images (1.2f)")
+
+# The Extracts of his chapter on Quietism set out the Quietists' own words, some with no refutation
+# beside them on the page; only the chapter says they are quoted as errors.
+POULAIN_QUIETISTS_NOTE = ("Poulain gathers Quietist texts in this section to refute them. The Church "
+                          "condemned Quietism in 1687.")
+POULAIN_GRACES = Book(
+    "kegan-poulain-graces-interior-prayer", "bwb_S0-BQL-691", "graces-of-interior-prayer",
+    "The Graces of Interior Prayer", "Augustin Poulain", 1901, "treatise",
+    "The Graces of Interior Prayer: A Treatise on Mystical Theology, by A. Poulain, S.J., "
+    "translated from the sixth edition by Leonora L. Yorke Smith (London: Kegan Paul, Trench, "
+    "Trübner, 1910), Internet Archive scan, OCR checked against the page images (5.6c)",
+    section_notes=(("chapter-27-extracts", POULAIN_QUIETISTS_NOTE),))
 
 CONTRA_GENTILES_1 = Book(
     "dominican-aquinas-contra-gentiles-1", "summacontragenti01thomuoft", "contra-gentiles-1",
@@ -112,6 +134,14 @@ CONTRA_GENTILES_3 = Book(
     "the English Dominican Fathers from the latest Leonine edition, in two volumes (London: Burns "
     "Oates & Washbourne, 1928), Internet Archive scans, OCR checked against the page images (1.2f)",
     date_display="1259 to 1265", parts=("dominican-aquinas-contra-gentiles-3b",))
+
+CONTRA_GENTILES_4 = Book(
+    "dominican-aquinas-contra-gentiles-4", "summacontragenti0000vari_m0e0", "contra-gentiles-4",
+    "Summa Contra Gentiles, Book IV", "Thomas Aquinas", 1259, "treatise",
+    "The Summa Contra Gentiles of Saint Thomas Aquinas, the Fourth Book, literally translated by "
+    "the English Dominican Fathers (London: Burns Oates & Washbourne, 1929), Internet Archive "
+    "scan, OCR checked against the page images (5.6c)",
+    date_display="1259 to 1265")
 
 MOEHLER_SYMBOLISM = Book(
     "robertson-moehler-symbolism", "symbolismorexpos00mhrich", "symbolism", "Symbolism",
@@ -246,6 +276,137 @@ BELLARMINE_ASCENT = Book(
     "translated by T. B., Gent. (Douay, 1616; London: Burns Oates and Washbourne, 1928), Internet "
     "Archive scan, OCR checked against the page images (1.2f)")
 
+BELLARMINE_SEVEN_WORDS = Book(
+    "burns-bellarmine-seven-words", "sevenwordsspoken00bell", "seven-words-on-the-cross",
+    "The Seven Words Spoken by Christ on the Cross", "Robert Bellarmine", 1618, "treatise",
+    "The Seven Words Spoken by Christ on the Cross, translated from the Latin of Cardinal "
+    "Bellarmine, reprinted from the Messenger of the Sacred Heart (London: Burns and Oates, "
+    "1877), Internet Archive scan, OCR checked against the page images (5.6c)",
+    translation="Anonymous translation (Burns and Oates, 1877)")
+
+BERNARD_SEASONS = Book(
+    "melleray-bernard-seasons-1a", "stbernardssermon0001prie_y4z3", "sermons-advent-christmas",
+    "Sermons for Advent and Christmas", "Bernard of Clairvaux", 1153, "sermon",
+    "A Priest of Mount Melleray, St. Bernard's Sermons for the Seasons and Principal Festivals of "
+    "the Year, vol. I (Dublin: Browne and Nolan, 1921), the sermons for Advent, on the Glories of "
+    "the Virgin Mother, and from Christmas Eve to the Octave of the Circumcision, Internet Archive "
+    "scan, OCR checked against the page images (5.6c)",
+    date_display="12th century", parts=("melleray-bernard-seasons-1b",),
+    epigraph=r"“[^”]+”—")
+
+BERNARD_PSALM_90 = Book(
+    "melleray-bernard-psalm-90", "stbernardssermon0001prie_y4z3", "sermons-on-psalm-90",
+    "Sermons on Psalm 90", "Bernard of Clairvaux", 1153, "sermon",
+    "A Priest of Mount Melleray, St. Bernard's Sermons for the Seasons and Principal Festivals of "
+    "the Year, vol. I (Dublin: Browne and Nolan, 1921), the sermons on Psalm XC, Internet Archive "
+    "scan, OCR checked against the page images (5.6c)",
+    date_display="12th century")
+
+TERESA_EXCLAMATIONS = Book(
+    "baker-teresa-exclamations", "minorworksofstte00tere_0", "exclamations",
+    "Exclamations of the Soul to God", "Teresa of Avila", 1569, "other",
+    "Minor Works of St. Teresa, translated by the Benedictines of Stanbrook, revised by Benedict "
+    "Zimmerman (London: Thomas Baker, 1913), the Exclamations, Internet Archive scan, OCR checked against "
+    "the page images (5.6c)")
+
+TERESA_CONCEPTIONS = Book(
+    "baker-teresa-conceptions", "minorworksofstte00tere_0", "conceptions-of-the-love-of-god",
+    "Conceptions of the Love of God", "Teresa of Avila", 1574, "treatise",
+    "Minor Works of St. Teresa, translated by the Benedictines of Stanbrook, revised by Benedict "
+    "Zimmerman (London: Thomas Baker, 1913), the Conceptions, Internet Archive scan, OCR checked against "
+    "the page images (5.6c)")
+
+# His introduction: "forty out of sixty-nine Maxims were written by St. Teresa", and maxims 27 to 38,
+# 50 to 61 and 63 to 67 "have so far not been traced".
+TERESA_MAXIMS_NOTE = ("The 1913 editor, Benedict Zimmerman, counts 40 of these 69 maxims as certainly "
+                      "Teresa's. He had not traced 27 to 38, 50 to 61 and 63 to 67.")
+TERESA_MAXIMS = Book(
+    "baker-teresa-maxims", "minorworksofstte00tere_0", "maxims",
+    "Maxims of St. Teresa", "Teresa of Avila", 1583, "other",
+    "Minor Works of St. Teresa, translated by the Benedictines of Stanbrook, revised by Benedict "
+    "Zimmerman (London: Thomas Baker, 1913), the Maxims, Internet Archive scan, OCR checked against "
+    "the page images (5.6c)", notes=TERESA_MAXIMS_NOTE)
+
+# The 1913 edition prints 36 poems. Its editor gives no evidence for 35, the
+# "Sonnet to Jesus Crucified", which modern critics deny her, and 36 is Isabel of Jesus's: both are
+# left out. He says of 33 that she kept it in her breviary, and of 34 that "the probability of its
+# genuineness is extremely slender".
+TERESA_POEMS_NOTE = ("Not every poem here is certainly Teresa's. The 1913 editor, Benedict Zimmerman, "
+                     "is sure of Poems 1 to 4, 6, 8, 10, 13, 14, 20, 22, 25 and 33, and almost sure of "
+                     "12 and 21. He leaves some of the others open.")
+TERESA_POEM_DOUBT = "It is not certain that St. Teresa wrote this poem."
+TERESA_POEM_UNLIKELY = "St. Teresa probably did not write this poem."
+TERESA_POEMS = Book(
+    "baker-teresa-poems", "minorworksofstte00tere_0", "poems",
+    "Poems of St. Teresa", "Teresa of Avila", 1582, "poem",
+    "Minor Works of St. Teresa, translated by the Benedictines of Stanbrook, revised by Benedict "
+    "Zimmerman (London: Thomas Baker, 1913), the Poems, Internet Archive scan, OCR checked against "
+    "the page images (5.6c)", date_display="by 1582", notes=TERESA_POEMS_NOTE,
+    section_notes=tuple((str(n), TERESA_POEM_DOUBT)
+                        for n in (5, 7, 9, 11, *range(15, 20), 23, 24, *range(26, 33)))
+    + (("34", TERESA_POEM_UNLIKELY),))
+
+BONAVENTURE_HOLINESS = Book(
+    "herder-bonaventure-holiness-of-life", "holinessoflifebe00bona", "holiness-of-life",
+    "Holiness of Life", "Bonaventure", 1260, "treatise",
+    "Holiness of Life, being St. Bonaventure's treatise De Perfectione Vitae ad Sorores, Englished "
+    "by Laurence Costello, edited by Father Wilfrid (St. Louis and London: B. Herder, 1923), "
+    "Internet Archive scan, OCR checked against the page images (5.6c)",
+    date_display="about 1260")
+
+ALCANTARA_TREATISE = Book(
+    "fithian-alcantara-golden-treatise", "goldentreatiseof00pete", "golden-treatise-of-mental-prayer",
+    "A Golden Treatise of Mental Prayer", "Peter of Alcantara", 1556, "treatise",
+    "A Golden Treatise of Mental Prayer, translated by Giles Willoughby, 1632 (Philadelphia: "
+    "M. Fithian, 1844), Internet Archive scan, OCR checked against the page images (5.6c)",
+    date_display="about 1556")
+
+ALACOQUE_LIFE = Book(
+    "walmer-alacoque-autobiography", "lifeofsaintmarga0000marg", "life-written-by-herself",
+    "Life of Saint Margaret Mary Alacoque, Written by Herself", "Margaret Mary Alacoque", 1726,
+    "other",
+    "Life of Saint Margaret Mary Alacoque Written by Herself, translation of the authentic French "
+    "text by the Sisters of the Visitation, Roselands, Walmer (Walmer: Visitation Library, 1930), "
+    "Internet Archive scan, OCR checked against the page images (5.6c)",
+    date_display="1685 to 1686")
+
+MONTFORT_SECRET = Book(
+    "artbook-montfort-secret-of-mary", "secretofmaryunve00grig", "secret-of-mary",
+    "The Secret of Mary", "Louis de Montfort", 1716, "treatise",
+    "The Secret of Mary Unveiled to the Devout Soul, translated by A. P. J. Cruikshank (London: "
+    "Art and Book Company, 1909), Internet Archive scan, OCR checked against the page images "
+    "(5.6c)", date_display="by 1716")
+
+GROU_INTERIOR_SOULS = Book(
+    "anselm-grou-interior-souls", "manualforinterio00grouiala", "manual-for-interior-souls",
+    "Manual for Interior Souls", "Jean-Nicolas Grou", 1803, "treatise",
+    "Manual for Interior Souls, a collection of unpublished writings, 2nd edition (London: "
+    "S. Anselm's Society, 1890), Internet Archive scan, OCR checked against the page images "
+    "(5.6c)", date_display="by 1803",
+    translation="Anonymous translation (S. Anselm's Society, 1890)")
+
+
+PAUL_CROSS_FLOWERS_NOTE = ("Passages from his letters, with some of his sayings, translated from a "
+                           "French collection.")
+PAUL_CROSS_FLOWERS = Book(
+    "benziger-paul-cross-flowers", "FlowersOfThePassion", "flowers-of-the-passion",
+    "Flowers of the Passion", "Paul of the Cross", 1775, "letter",
+    "Flowers of the Passion: Thoughts of St. Paul of the Cross, gathered from his letters by "
+    "Louis Th. de Jésus-Agonisant, translated by Ella A. Mulligan (New York: Benziger Brothers, "
+    "1893), Internet Archive scan, OCR checked against the page images (5.6c)",
+    date_display="by 1775", notes=PAUL_CROSS_FLOWERS_NOTE)
+
+
+ANGELA_NOTE = ("Dictated to her confessor, the Franciscan friar Arnaldo, who wrote it down in Latin; the "
+               "account of her death is by her companions. Translated from an old Italian version, "
+               "which put the parts in another order.")
+ANGELA_CONSOLATION = Book(
+    "chatto-angela-divine-consolation", "divineconsolatio00angeuoft", "book-of-divine-consolation",
+    "The Book of Divine Consolation", "Angela of Foligno", 1309, "treatise",
+    "The Book of Divine Consolation of the Blessed Angela of Foligno, translated from the Italian "
+    "by Mary G. Steegmann (London: Chatto and Windus; New York: Duffield, 1909), Internet Archive "
+    "scan, OCR checked against the page images (5.6c)", date_display="by 1309", notes=ANGELA_NOTE)
+
 LITTLE_FLOWERS = Book(
     "kegan-little-flowers", "littleflowersofs00unse", "little-flowers",
     "The Little Flowers of Saint Francis", "Anonymous", 1390, "other",
@@ -323,6 +484,38 @@ FISHER_PSALMS = Book(
     parts=("phillimore-fisher-penitential-psalms-2",), notes=FISHER_NOTE,
     whole=r"\bSt\. [A-Z]")
 
+# Newman's own later text, with the Postscript; the volume's first work, the Letter to Pusey,
+# is not read. The second scan (certaindifficult02newmuoft, 1914) is from the same plates.
+NEWMAN_NORFOLK = Book(
+    "newman-letter-duke-of-norfolk", "a5996187c202newmuoft", "letter-to-the-duke-of-norfolk",
+    "A Letter Addressed to His Grace the Duke of Norfolk", "John Henry Newman", 1875, "letter",
+    "A Letter Addressed to His Grace the Duke of Norfolk on Occasion of Mr. Gladstone's Recent "
+    "Expostulation, with the Postscript, in Certain Difficulties Felt by Anglicans in Catholic "
+    "Teaching, by John Henry Cardinal Newman, vol. II, new edition (London and New York: "
+    "Longmans, Green, 1892), Internet Archive scan, OCR checked against the page images (1.2f)")
+
+# The second scan (discoursesaddres00newmuoft, 1916) is from the same plates.
+NEWMAN_MIXED = Book(
+    "newman-discourses-mixed-congregations", "a599715300newmuoft",
+    "discourses-to-mixed-congregations", "Discourses Addressed to Mixed Congregations",
+    "John Henry Newman", 1849, "sermon",
+    "Discourses Addressed to Mixed Congregations, by John Henry Cardinal Newman, new impression "
+    "(London, New York and Bombay: Longmans, Green, 1902), Internet Archive scan, OCR checked "
+    "against the page images (1.2f)")
+
+# The papers Neville published from Newman's desk. Left out: his dedication, notice and foot
+# notes, the Latin Litany of St. Philip and the second printing of the English one. The second
+# scan (a600404300newmuoft, 1893) is another setting of the type.
+MEDITATIONS_NOTE = ("Published in 1893, after Newman's death, from the papers he left, by "
+                    "William Neville of the Birmingham Oratory.")
+
+NEWMAN_MEDITATIONS = Book(
+    "newman-meditations-devotions", "meditationsdevot00newmuoft", "meditations-and-devotions",
+    "Meditations and Devotions", "John Henry Newman", 1893, "other",
+    "Meditations and Devotions of the Late Cardinal Newman (New York and London: Longmans, "
+    "Green, 1893, reprinted 1916), Internet Archive scan, OCR checked against the page images "
+    "(1.2f)", notes=MEDITATIONS_NOTE)
+
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
                            CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH, FABER_ALL_FOR_JESUS,
                            SCHEEBEN_GLORIES, GERTRUDE_REVELATIONS, GERTRUDE_EXERCISES,
@@ -330,7 +523,14 @@ BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, C
                            ELIZABETH_PRAISE, VIANNEY_THOUGHTS, VIANNEY_SPIRIT,
                            KNOX_BELIEF, CHESTERTON_THING, BELLARMINE_ASCENT, LITTLE_FLOWERS,
                            FRANCIS_WRITINGS, CATHERINE_DIALOGUE, BRIDGET_REVELATIONS,
-                           SCUPOLI_COMBAT, BONILLA_PEACE, FISHER_PSALMS)
+                           SCUPOLI_COMBAT, BONILLA_PEACE, FISHER_PSALMS,
+                           NEWMAN_NORFOLK, NEWMAN_MIXED, NEWMAN_MEDITATIONS, CONTRA_GENTILES_4,
+                           BELLARMINE_SEVEN_WORDS, BERNARD_SEASONS,
+                           TERESA_EXCLAMATIONS, TERESA_CONCEPTIONS, TERESA_MAXIMS,
+                           TERESA_POEMS, BONAVENTURE_HOLINESS, ALCANTARA_TREATISE,
+                           MONTFORT_SECRET, ALACOQUE_LIFE, GROU_INTERIOR_SOULS,
+                           PAUL_CROSS_FLOWERS, ANGELA_CONSOLATION, MARMION_MONK,
+                           POULAIN_GRACES, BERNARD_PSALM_90)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
@@ -347,8 +547,9 @@ _NUMBERED = re.compile(
 
 # A section sign the text means ("§ 5", "(see § xvi.;)") stands apart from the word before it and
 # has its number after it; one set close after a word calls a note, and `strip_marks` takes it
-# off with the other marks. It stands in the text under this sign while they go.
-_SECTION_SIGN = re.compile(r"(?<![^\s(—])§(?=\s?(?:\d|[ivxlc]+\b))")
+# off with the other marks. A number in capitals counts only before a comma or a bracket, since
+# "heaven. § I will give" calls a note. It stands in the text under this sign while they go.
+_SECTION_SIGN = re.compile(r"(?<![^\s(—])§(?=\s?(?:\d|[ivxlc]+\b|[IVXLC]+[,)]))")
 _HELD_SIGN = "\ue000"
 # The "t" of a contraction ("don’t"), which `strip_marks` would take for a misread dagger, and
 # the figure of a grade ("C3 men"), which `_CALL` would take for a note call. The grade's letter
@@ -560,7 +761,11 @@ def build_document(book: Book, data: dict | None = None,
     for section in sections(book, data, outline):
         chapter_key = make_anchor(book.slug, *section.key.split("/"))
         heads = {clean_text(section.paragraphs[j]): lv for j, lv in section.heads.items()}
-        pieces = _pieces(section.paragraphs, frozenset(section.heads),
+        kept = set(section.heads)
+        for j, text in enumerate(section.paragraphs[:-1]):
+            if book.epigraph and j - 1 in kept and re.match(book.epigraph, text):
+                kept.add(j)
+        pieces = _pieces(section.paragraphs, frozenset(kept),
                          re.compile(book.whole) if book.whole else None)
         label = clip_label(section.label)
         anchors = piece_anchors(chapter_key, pieces)

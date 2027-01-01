@@ -968,6 +968,8 @@ def _issuer(document: Document) -> tuple[str | None, str | None]:
         return identity.slugify(label), label
     if document.collection == "church-law" and meta.get("pope"):
         return identity.slugify(meta["pope"]), meta["pope"]      # a pope's law (5.4)
+    if document.collection == "catechism" and meta.get("issuer"):
+        return meta["issuer"], meta["issuer_label"]              # the Baltimore Catechism's council
     if document.collection in ("catechism", "canon-law", "church-law"):
         return HOLY_SEE
     if document.collection == "roman-curia":

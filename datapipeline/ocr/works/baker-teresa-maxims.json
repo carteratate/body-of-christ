@@ -1,0 +1,38 @@
+{
+ "work": "baker-teresa-maxims",
+ "title": "Minor Works of St. Teresa (London: Thomas Baker, 1913), pp. 191–198 (Maxims)",
+ "scan": "minorworksofstte00tere_0",
+ "djvu_xml": "theologians/minorworksofstte00tere_0/minorworksofstte00tere_0_djvu.xml",
+ "pages": [
+  "191",
+  "198"
+ ],
+ "leaf_pages": {
+  "234": "191",
+  "235": "192",
+  "236": "193",
+  "237": "194",
+  "238": "195",
+  "239": "196",
+  "240": "197",
+  "241": "198"
+ },
+ "layout": "single-column",
+ "broken_words_continue": true,
+ "baseline": {
+  "path": "medieval/on-loving-god.xml",
+  "start": "^Hitherto you have been wont to seek prayers",
+  "end": "^1:6 16:2"
+ },
+ "check_note": "Maxims",
+ "model": "claude-sonnet-5-5",
+ "ceiling_usd": 0.0,
+ "sample": {
+  "fraction": 0.25,
+  "minimum": 5,
+  "maximum": 20,
+  "unit": "work"
+ },
+ "reader_view": "ingest.scanned_books:reader_view",
+ "names": []
+}

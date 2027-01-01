@@ -11,7 +11,7 @@
   "medieval": "feat/5.6b-catherine-genoa 8d40f3c5",
   "papal-documents": "feat/papal-sweep-3 9baa72fc",
   "roman-curia": "feat/5.3a-ddf-additions e94b1850",
-  "summa": "feat/1.7-summa-adapter 74b5329"
+  "summa": "fix/summa-wording aca704e5a"
  },
  "files": {
   "apostolic-exhortations/africae-munus.html": {
@@ -2310,9 +2310,9 @@
    "pct": 99.87
   },
   "summa/summa.xml": {
-   "body_chars": 14059391,
-   "covered_chars": 14048828,
-   "pct": 99.92
+   "body_chars": 14047019,
+   "covered_chars": 13815409,
+   "pct": 98.35
   },
   "medieval/../theologians/anselm-devotions.xml": {
    "body_chars": 115277,
@@ -4232,9 +4232,9 @@
   "31b2bc0a-0b16-5002-822a-26d3215dd256": {
    "collection": "summa",
    "source_file": "summa.xml",
-   "body_chars": 14059391,
-   "covered_chars": 14048828,
-   "pct": 99.92
+   "body_chars": 14047019,
+   "covered_chars": 13815409,
+   "pct": 98.35
   },
   "3336c36c-c708-577d-81f9-de5c362c7ce5": {
    "collection": "church-fathers",

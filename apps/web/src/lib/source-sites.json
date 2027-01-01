@@ -5157,6 +5157,16 @@
      "collection": "apostolic-exhortations"
     },
     {
+     "document_id": "92705ecb-a589-523b-b12a-9c2b277b8d70",
+     "title": "Baltimore Catechism No. 3",
+     "collection": "catechism"
+    },
+    {
+     "document_id": "3e8187be-7166-52d3-bf81-3ca31ae0ea74",
+     "title": "Catechism of Pius X",
+     "collection": "catechism"
+    },
+    {
      "document_id": "c6d78d5e-5f23-5f86-b0ca-97a741e186bf",
      "title": "Catechism of the Council of Trent",
      "collection": "catechism"
@@ -5664,6 +5674,16 @@
      "collection": "encyclicals"
     },
     {
+     "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
+     "title": "A Golden Treatise of Mental Prayer",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "94b9de03-f2f7-5c0d-b28c-e656a846dc39",
+     "title": "A Letter Addressed to His Grace the Duke of Norfolk",
+     "collection": "medieval"
+    },
+    {
      "document_id": "e882c0ca-3ca8-5951-b2c0-1773d971940e",
      "title": "A Spiritual Canticle of the Soul",
      "collection": "medieval"
@@ -5694,6 +5714,11 @@
      "collection": "medieval"
     },
     {
+     "document_id": "0c3c49bc-8c49-569e-8526-e189266b5992",
+     "title": "Christ the Ideal of the Monk",
+     "collection": "medieval"
+    },
+    {
      "document_id": "48de234e-c7e6-5ae5-b8e5-2dd548f972da",
      "title": "Christ the Life of the Soul",
      "collection": "medieval"
@@ -5709,6 +5734,11 @@
      "collection": "medieval"
     },
     {
+     "document_id": "a85c200b-8f5f-54be-821a-ca3adf852a50",
+     "title": "Conceptions of the Love of God",
+     "collection": "medieval"
+    },
+    {
      "document_id": "ae8f8af2-d268-5888-84d4-b91870b6cf8a",
      "title": "Concerning Grace and Free Will",
      "collection": "medieval"
@@ -5719,8 +5749,23 @@
      "collection": "medieval"
     },
     {
+     "document_id": "aca61adb-6996-588e-b4d0-ef742ecc9935",
+     "title": "Discourses Addressed to Mixed Congregations",
+     "collection": "medieval"
+    },
+    {
      "document_id": "63846728-be2b-533d-9dd8-70251cbe21a2",
      "title": "Eschatology",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "d74e3182-5884-5eec-bd3d-a70323e3437b",
+     "title": "Exclamations of the Soul to God",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "86faa820-dd9f-5875-a705-637d98cd3d0c",
+     "title": "Flowers of the Passion",
      "collection": "medieval"
     },
     {
@@ -5741,6 +5786,11 @@
     {
      "document_id": "9c2ad2a0-0e2a-53d9-8065-d50cc4eb9541",
      "title": "Growth in Holiness",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "6d18e463-ddb8-5554-b615-41212e54efd3",
+     "title": "Holiness of Life",
      "collection": "medieval"
     },
     {
@@ -5779,8 +5829,28 @@
      "collection": "medieval"
     },
     {
+     "document_id": "d1b74cf1-6f5c-5407-9813-b62e14100f62",
+     "title": "Life of Saint Margaret Mary Alacoque, Written by Herself",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "b80f7307-5703-52b1-bca3-a4c859f8f0d9",
+     "title": "Manual for Interior Souls",
+     "collection": "medieval"
+    },
+    {
      "document_id": "7604c0e5-a364-53d4-bfe4-ff73f81e1774",
      "title": "Mariology",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "e7f653d6-c0e9-5905-9e96-629ffac10367",
+     "title": "Maxims of St. Teresa",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "fbacf825-ac91-5867-a593-849ec982eefe",
+     "title": "Meditations and Devotions",
      "collection": "medieval"
     },
     {
@@ -5819,6 +5889,11 @@
      "collection": "medieval"
     },
     {
+     "document_id": "4b68bc85-8229-5978-bd05-5a61515ee495",
+     "title": "Poems of St. Teresa",
+     "collection": "medieval"
+    },
+    {
      "document_id": "68a81abe-48ef-5a8c-a3d7-f7055b22ac7a",
      "title": "Preaching",
      "collection": "medieval"
@@ -5831,6 +5906,16 @@
     {
      "document_id": "4505e1f3-3b06-5a9b-b8e4-dc590fefe1f4",
      "title": "Revelations of St. Bridget on the Life and Passion of Our Lord",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "200cd644-b16d-515e-a95e-a01d343e19e7",
+     "title": "Sermons for Advent and Christmas",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "c2b92030-5175-51b7-8dc8-0f2aa7c92f65",
+     "title": "Sermons on Psalm 90",
      "collection": "medieval"
     },
     {
@@ -5867,6 +5952,11 @@
      ]
     },
     {
+     "document_id": "ba3bacfb-1aa3-5ab6-ba98-312af4b1fee8",
+     "title": "Summa Contra Gentiles, Book IV",
+     "collection": "medieval"
+    },
+    {
      "document_id": "73944058-a5dc-5b71-9fab-08b58ec75140",
      "title": "Symbolism",
      "collection": "medieval"
@@ -5889,6 +5979,11 @@
     {
      "document_id": "42198974-41b9-52eb-bbc6-9327113e931a",
      "title": "The Belief of Catholics",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "8a6f78be-f890-5665-9e44-fd93f7d61627",
+     "title": "The Book of Divine Consolation",
      "collection": "medieval"
     },
     {
@@ -5939,6 +6034,11 @@
     {
      "document_id": "5082bdb8-2b8a-5313-a408-d88feb3d69e4",
      "title": "The Golden Epistle",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+     "title": "The Graces of Interior Prayer",
      "collection": "medieval"
     },
     {
@@ -6019,6 +6119,16 @@
     {
      "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
      "title": "The Sacraments: The Holy Eucharist",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "600a60ee-23c7-5654-a078-8e718cf26f9a",
+     "title": "The Secret of Mary",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "3d599fe7-0ae0-5919-a6ba-ce42867e1e2b",
+     "title": "The Seven Words Spoken by Christ on the Cross",
      "collection": "medieval"
     },
     {

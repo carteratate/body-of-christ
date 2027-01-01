@@ -1269,7 +1269,7 @@ def test_three_column_reads_each_column_in_turn():
 
 # --- 5.6c: an editor's side notes beside the text block (Lewis's John of the Cross) -------
 
-from ocr.furniture import strip_side_notes  # noqa: E402
+from ocr.furniture import strip_inset_notes, strip_side_notes  # noqa: E402
 
 
 def _eline(top, *words):
@@ -1299,6 +1299,30 @@ def test_side_notes_go_from_either_margin_and_from_a_body_line_they_were_read_in
     assert kept[3].x1 == 1120 and len(kept[3].edges) == 6
     assert sorted(r.text for r in removed) == ["CHAP.", "Example of", "Samson."]
     assert {r.kind for r in removed} == {"side_note"}
+
+
+def test_a_note_set_into_the_text_goes_and_the_text_beside_it_is_not_indented():
+    full = "as he is tormented who falls into the hands of"     # 300 to 1680
+    beside = "was wholly penetrated with that Presence"          # the text from 720 on
+    lines = [_side_body(100, full), _side_body(150, full), _side_body(200, beside + " of His", 720),
+             _eline(250, ("53.", 300, 340), ("She", 360, 420), ("rests", 440, 540),
+                    *[(w, 726 + 140 * k, 846 + 140 * k) for k, w in enumerate((beside + " but").split())]),
+             _eline(300, ("upon", 300, 400)),                     # a row of the note alone
+             _side_body(310, beside + " and so", 715), _side_body(360, full), _side_body(410, full)]
+    kept, removed = strip_inset_notes(Page(0, 2000, 3000, lines))
+    assert [ln.text for ln in kept] == [full, full, beside + " of His", beside + " but",
+                                        beside + " and so", full, full]
+    assert {ln.x0 for ln in kept} == {300}
+    assert [(r.kind, r.text, r.beside) for r in removed] == [
+        ("side_note", "53. She rests upon", beside + " of His")]
+
+
+def test_a_line_that_only_starts_far_in_is_no_inset_note():
+    full = "as he is tormented who falls into the hands of"
+    lines = [_side_body(100, full), _side_body(150, "a centred line that runs to the edge", 690),
+             _side_body(200, full), _side_body(250, full),
+             _side_body(300, "a centred line that runs to the edge", 690)]
+    assert strip_inset_notes(Page(0, 2000, 3000, lines)) == (lines, [])
 
 
 def test_a_side_note_records_where_it_stands_and_the_line_beside_it():
