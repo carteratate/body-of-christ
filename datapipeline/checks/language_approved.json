@@ -15641,7 +15641,7 @@
  },
  {
   "document_id": "94b9de03-f2f7-5c0d-b28c-e656a846dc39",
-  "anchor": "letter-to-the-duke-of-norfolk/postscript/from-p45",
+  "anchor": "letter-to-the-duke-of-norfolk/postscript/from-p46",
   "collection": "medieval",
   "title": "A Letter Addressed to His Grace the Duke of Norfolk",
   "language": "la",
@@ -15651,7 +15651,7 @@
  },
  {
   "document_id": "94b9de03-f2f7-5c0d-b28c-e656a846dc39",
-  "anchor": "letter-to-the-duke-of-norfolk/postscript/from-p45",
+  "anchor": "letter-to-the-duke-of-norfolk/postscript/from-p46",
   "collection": "medieval",
   "title": "A Letter Addressed to His Grace the Duke of Norfolk",
   "language": "la",
@@ -15661,7 +15661,7 @@
  },
  {
   "document_id": "94b9de03-f2f7-5c0d-b28c-e656a846dc39",
-  "anchor": "letter-to-the-duke-of-norfolk/postscript/from-p51",
+  "anchor": "letter-to-the-duke-of-norfolk/postscript/from-p52",
   "collection": "medieval",
   "title": "A Letter Addressed to His Grace the Duke of Norfolk",
   "language": "la",
@@ -15671,7 +15671,7 @@
  },
  {
   "document_id": "94b9de03-f2f7-5c0d-b28c-e656a846dc39",
-  "anchor": "letter-to-the-duke-of-norfolk/postscript/from-p62",
+  "anchor": "letter-to-the-duke-of-norfolk/postscript/from-p63",
   "collection": "medieval",
   "title": "A Letter Addressed to His Grace the Duke of Norfolk",
   "language": "la",
@@ -15686,8 +15686,8 @@
   "title": "A Letter Addressed to His Grace the Duke of Norfolk",
   "language": "la",
   "words": 5,
-  "starts": "ita ut custodita c next",
-  "sha1": "69c6fe7f876b5008821b38a9bd8e97fefc5f71f6"
+  "starts": "ita ut custoditâ c next",
+  "sha1": "155c769ef97389cd7ecb82cfa36d1932e48cd789"
  },
  {
   "document_id": "94b9de03-f2f7-5c0d-b28c-e656a846dc39",
@@ -15706,8 +15706,8 @@
   "title": "A Letter Addressed to His Grace the Duke of Norfolk",
   "language": "la",
   "words": 17,
-  "starts": "word absurda ilia fluit ac erronea",
-  "sha1": "c1bf78d9943c7936a2e514a882a0ac252843f4ea"
+  "starts": "word absurda illa fluit ac erronea",
+  "sha1": "65e7180167fde5f3321b7cd13e657c158a2e9ff4"
  },
  {
   "document_id": "94b9de03-f2f7-5c0d-b28c-e656a846dc39",
@@ -15726,8 +15726,8 @@
   "title": "A Letter Addressed to His Grace the Duke of Norfolk",
   "language": "la",
   "words": 13,
-  "starts": "promulgation concilium tanta omnium qui illi",
-  "sha1": "886aa39f0b1bf6d15cce58e05085852a7c05be60"
+  "starts": "promulgation concilium tantâ omnium qui illi",
+  "sha1": "72f4a5fa421e5723dd3b1555cae2e0db732c1edc"
  },
  {
   "document_id": "95f2b6c0-0997-5555-8ba3-86dde970c3bc",
@@ -27828,6 +27828,16 @@
   "words": 13,
   "starts": "unus deus et pater omnium qui",
   "sha1": "94ae153ce89904b6afb7cad5635b8c66feb2e5a5"
+ },
+ {
+  "document_id": "fbacf825-ac91-5867-a593-849ec982eefe",
+  "anchor": "meditations-and-devotions/short-visit",
+  "collection": "medieval",
+  "title": "Meditations and Devotions",
+  "language": "la",
+  "words": 35,
+  "starts": "everlasting joy sunday o sapientia quae",
+  "sha1": "1026371d5dca354a6a302b839dd2f04aaad59ebc"
  },
  {
   "document_id": "fbacf825-ac91-5867-a593-849ec982eefe",
