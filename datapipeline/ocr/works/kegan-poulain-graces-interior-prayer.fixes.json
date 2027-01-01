@@ -29642,31 +29642,31 @@
   "passage": "0785",
   "find": "of “ supernatural",
   "replace": "of “supernatural supernatural",
-  "why": "'of “ supernatural' is printed 'of “supernatural supernatural': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "the quotation mark at this place set as in the book; no printed word is left out."
  },
  {
   "passage": "0785",
   "find": "supernatural silence ”",
   "replace": "silence”",
-  "why": "'supernatural silence ”' is printed 'silence”': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "the quotation mark at this place set as in the book; no printed word is left out."
  },
  {
   "passage": "0785",
   "find": "“ spiritual",
   "replace": "“spiritual",
-  "why": "'“ spiritual' is printed '“spiritual': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "the quotation mark at this place set as in the book; no printed word is left out."
  },
  {
   "passage": "0788",
   "find": "“",
   "replace": "“spiritual",
-  "why": "'“' is printed '“spiritual': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "the quotation mark at this place set as in the book; no printed word is left out."
  },
  {
   "passage": "0788",
   "find": "spiritual inebriation ”",
   "replace": "inebriation”",
-  "why": "'spiritual inebriation ”' is printed 'inebriation”': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "the quotation mark at this place set as in the book; no printed word is left out."
  },
  {
   "passage": "0791",
@@ -29678,19 +29678,19 @@
   "passage": "0792",
   "find": "“ And",
   "replace": "“And",
-  "why": "'“ And' is printed '“And': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "the quotation mark at this place set as in the book; no printed word is left out."
  },
  {
   "passage": "0792",
   "find": "and “ exteriorise",
   "replace": "and “exteriorise exteriorise",
-  "why": "'and “ exteriorise' is printed 'and “exteriorise exteriorise': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "the quotation mark at this place set as in the book; no printed word is left out."
  },
  {
   "passage": "0792",
   "find": "exteriorise itself; ”",
   "replace": "itself;”",
-  "why": "'exteriorise itself; ”' is printed 'itself;”': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "the quotation mark at this place set as in the book; no printed word is left out."
  },
  {
   "passage": "0794",
@@ -29918,37 +29918,37 @@
   "passage": "0837",
   "find": "“ that",
   "replace": "“that",
-  "why": "'“ that' is printed '“that': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "the quotation mark at this place set as in the book; no printed word is left out."
  },
  {
   "passage": "0837",
   "find": "“ By",
   "replace": "“By",
-  "why": "'“ By' is printed '“By': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "the quotation mark at this place set as in the book; no printed word is left out."
  },
  {
   "passage": "0837",
   "find": "“ is",
   "replace": "“is",
-  "why": "'“ is' is printed '“is': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "the quotation mark at this place set as in the book; no printed word is left out."
  },
  {
   "passage": "0837",
   "find": "divinity? ”",
   "replace": "divinity?”",
-  "why": "'divinity? ”' is printed 'divinity?”': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "the quotation mark at this place set as in the book; no printed word is left out."
  },
  {
   "passage": "0837",
   "find": "exaggerates “ the",
   "replace": "exaggerates “the the",
-  "why": "'exaggerates “ the' is printed 'exaggerates “the the': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "the quotation mark at this place set as in the book; no printed word is left out."
  },
  {
   "passage": "0837",
   "find": "the complaisance ”",
   "replace": "complaisance”",
-  "why": "'the complaisance ”' is printed 'complaisance”': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "the quotation mark at this place set as in the book; no printed word is left out."
  },
  {
   "passage": "0838",
@@ -33708,12 +33708,6 @@
   "why": "pp. 314–315: the printer’s slip."
  },
  {
-  "passage": "0464",
-  "find": "cherubins “his",
-  "replace": "cherubins, “his",
-  "why": "pp. 318–319: the printer’s slip."
- },
- {
   "passage": "0587",
   "find": "opposistion",
   "replace": "opposition",
@@ -35730,12 +35724,6 @@
   "why": "p. 525: the section sign is printed twice."
  },
  {
-  "passage": "0464",
-  "find": "cherubins, “his",
-  "replace": "cherubins “his",
-  "why": "pp. 318–319: the page has no comma here."
- },
- {
   "passage": "0122",
   "find": "presence of God; 2°",
   "replace": "presence of God …; 2°",
@@ -35764,5 +35752,131 @@
   "find": "matter of indifference …”",
   "replace": "matter of indifference. …”",
   "why": "pp. 511–512: the full stop before the row of points, which the page has."
+ },
+ {
+  "passage": "0466",
+  "find": "history, history,",
+  "replace": "history,",
+  "why": "pp. 320–321: a doubled or split reading at a line’s end, set right from the page."
+ },
+ {
+  "passage": "0491",
+  "find": "ordinis prae-dicatorum,",
+  "replace": "ordinis praedicatorum,",
+  "why": "pp. 337–338: a doubled or split reading at a line’s end, set right from the page."
+ },
+ {
+  "passage": "0427",
+  "find": "“(The soul]",
+  "replace": "“[The soul]",
+  "why": "p. 294: the quotation or bracket mark as the page has it."
+ },
+ {
+  "passage": "0426",
+  "find": "4, 5,6, 7,",
+  "replace": "4, 5, 6, 7,",
+  "why": "pp. 293–294: a space the scan’s reading had lost."
+ },
+ {
+  "passage": "0566",
+  "find": "perceptions …”",
+  "replace": "perceptions. …”",
+  "why": "pp. 392–393: the full stop before the row of points, which the page has."
+ },
+ {
+  "passage": "0742",
+  "find": "not confess it …”",
+  "replace": "not confess it. …”",
+  "why": "p. 514: the full stop before the row of points, which the page has."
+ },
+ {
+  "passage": "0666",
+  "find": "granted her request) to wit,",
+  "replace": "granted her request to wit,",
+  "why": "pp. 464–465: the printer’s slip: a closing bracket that nothing opens."
+ },
+ {
+  "passage": "0691",
+  "find": "end of ch. xxx).",
+  "replace": "end of ch. xxx.",
+  "why": "p. 478: the printer’s slip: a closing bracket that nothing opens."
+ },
+ {
+  "passage": "0456",
+  "find": "pp. 454–5).",
+  "replace": "pp. 454-5).",
+  "why": "pp. 313–314: the hyphen other page ranges of the text have."
+ },
+ {
+  "passage": "0736",
+  "find": "pp. 219–20).",
+  "replace": "pp. 219-20).",
+  "why": "pp. 510–511: the hyphen other page ranges of the text have."
+ },
+ {
+  "passage": "0789",
+  "find": "III, Tr.1, d. iv,",
+  "replace": "III, Tr. 1, d. iv,",
+  "why": "pp. 549–550: a space the scan’s reading had lost."
+ },
+ {
+  "passage": "0042",
+  "find": "and fortified. 3°.\n\nFinally,",
+  "replace": "and fortified.\n\n3°. Finally,",
+  "why": "pp. 23–24: the number opens a new paragraph on the page."
+ },
+ {
+  "passage": "0082",
+  "find": "857). 4°.\n\n“When",
+  "replace": "857).\n\n4°. “When",
+  "why": "pp. 49–50: the number opens a new paragraph on the page."
+ },
+ {
+  "passage": "0069",
+  "find": "Superior). 3°. Various",
+  "replace": "Superior).\n\n3°. Various",
+  "why": "pp. 43–44: the number opens a new paragraph on the page."
+ },
+ {
+  "passage": "0297",
+  "find": "ballad sings: Far away,",
+  "replace": "ballad sings: there,\n\nFar away,",
+  "why": "pp. 204–205: a word put back from the page; the verse begins on its own line."
+ },
+ {
+  "passage": "0197",
+  "find": "free from all”? (Dionysius",
+  "replace": "free from all” (Dionysius",
+  "why": "p. 134: the quotation or bracket mark as the page has it."
+ },
+ {
+  "passage": "0392",
+  "find": "have told you.”",
+  "replace": "have told you.",
+  "why": "pp. 273–274: the page closes the quotation only with the last speech."
+ },
+ {
+  "passage": "0392",
+  "find": "“God THE FATHER.—In",
+  "replace": "“God the Father.—In",
+  "why": "pp. 273–274: small capitals, set as in the same speaker’s other speech."
+ },
+ {
+  "passage": "0373",
+  "find": "throughout ’”",
+  "replace": "throughout’”",
+  "why": "pp. 262–263: a stray space before the quotation mark."
+ },
+ {
+  "passage": "0124",
+  "find": "into a soul …",
+  "replace": "into a soul. …",
+  "why": "p. 81: the full stop before the row of points, which the page has."
+ },
+ {
+  "passage": "0406",
+  "find": "towards decrease …”",
+  "replace": "towards decrease. …”",
+  "why": "pp. 280–281: the full stop before the row of points, which the page has."
  }
 ]
