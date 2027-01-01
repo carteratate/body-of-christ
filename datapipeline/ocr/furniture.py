@@ -946,6 +946,75 @@ def strip_superscript_calls(page: Page) -> tuple[list[Line], list[Removal]]:
     return lines, removed
 
 
+# Where the text starts beside an inset note, as a share of the block's width from its left edge;
+# how far the rows' starts there may part (pixels); and the tallest note, in shares of the width.
+INSET_BAND = (0.26, 0.36)
+INSET_SLACK = 20
+INSET_HEIGHT = 0.45
+
+
+def strip_inset_notes(page: Page) -> tuple[list[Line], list[Removal]]:
+    """The page's lines without the notes an editor set into the text's left side, in an open
+    square the text runs round (the Walmer *Life* of Margaret Mary, 1930: "53. She rests upon the
+    Breast of Our Lord"). The square's first and last rows are text alone and start at its right
+    edge; so a line starting there opens the square, and the next one that does, no further down
+    than the tallest note, closes it. Between them the words left of the edge go. The text beside
+    the note is set back to the block's left edge, so that it is not taken for indented."""
+    full = [ln for ln in page.lines if len(ln.edges) >= 6]
+    if len(full) < SIDE_NOTE_FULL_LINES:
+        return page.lines, []
+    left = statistics.median(ln.x0 for ln in full)
+    width = statistics.median(ln.x1 for ln in full) - left
+    # By their words' bottoms: a tall word of the note, read into a line, would lift its middle.
+    lines = sorted(page.lines, key=lambda ln: ln.bottom)
+    starts = [k for k, ln in enumerate(lines)
+              if left + INSET_BAND[0] * width <= ln.x0 <= left + INSET_BAND[1] * width
+              and ln.x1 > left + 0.8 * width]
+
+    def beside(first: int, last: int) -> float:
+        """The share of the rows between two that the edge parts: a word starts at it, or the
+        row lies wholly left of it."""
+        edge = lines[first].x0
+        rows = lines[first + 1:last]
+        return sum(ln.x1 < edge + INSET_SLACK or any(abs(x0 - edge) <= INSET_SLACK
+                                                     for x0, _ in ln.edges) for ln in rows) / len(rows)
+
+    out: dict[int, Line | None] = {}
+    removed: list[Removal] = []
+    while len(starts) > 1:
+        first, last = starts[0], starts[1]
+        edge = lines[first].x0
+
+        def closes(k: int) -> bool:
+            return abs(lines[k].x0 - edge) <= INSET_SLACK \
+                and lines[k].top - lines[first].top <= INSET_HEIGHT * width
+
+        if last - first < 2 or not closes(last) or beside(first, last) < 0.5:
+            starts.pop(0)
+            continue
+        # A row inside the square can be text alone, where the note leaves a line short.
+        while len(starts) > 2 and closes(starts[2]) \
+                and (starts[2] - last == 1 or beside(last, starts[2]) == 1):
+            last = starts[2]
+            starts.pop(1)
+        note: list[str] = []
+        for k in range(first, last + 1):
+            ln = lines[k]
+            words = ln.text.split(" ")
+            n = sum(x0 < edge - INSET_SLACK for x0, _ in ln.edges)
+            note += words[:n]
+            if n == len(ln.edges):
+                out[id(ln)] = None
+            else:
+                out[id(ln)] = replace(ln, text=" ".join(words[n:]), x0=int(left),
+                                      edges=ln.edges[n:], spans=ln.spans[n:])
+        removed.append(Removal(page.leaf, page.number, "side_note", " ".join(note),
+                               lines[first].top, lines[last].bottom, lines[first].text))
+        starts = [k for k in starts if k > last]
+    kept = [out.get(id(ln), ln) for ln in page.lines]
+    return [ln for ln in kept if ln is not None], removed
+
+
 def strip_side_notes(page: Page) -> tuple[list[Line], list[Removal]]:
     """The page's lines without the words standing wholly outside its text block: the
     notes an editor set in the outer margin beside the text ("Example of Samson", Lewis's
@@ -1097,6 +1166,10 @@ def clean_work(workdir, sources=None, force: bool = False,
     if config.edge_specks:
         for page in pages:
             page.lines, removed = strip_specks(page)
+            strips += removed
+    if config.inset_notes:
+        for page in pages:
+            page.lines, removed = strip_inset_notes(page)
             strips += removed
     if config.side_notes:
         for page in pages:

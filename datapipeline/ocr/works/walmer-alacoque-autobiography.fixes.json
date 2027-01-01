@@ -1,0 +1,4820 @@
+[
+ {
+  "passage": "0001",
+  "find": "OF;",
+  "replace": "OF",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0001",
+  "find": ">»",
+  "replace": "✠",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0001",
+  "find": "Ir",
+  "replace": "It",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0001",
+  "find": "Love |",
+  "replace": "Love!",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0001",
+  "find": "Lhyself",
+  "replace": "Thyself",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0002",
+  "find": "gid",
+  "replace": "did",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0002",
+  "find": "her etka divine",
+  "replace": "her divine",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0002",
+  "find": "Maria.\n\nI",
+  "replace": "Maria. I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0002",
+  "find": "daughter,!",
+  "replace": "daughter,1",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0003",
+  "find": "2",
+  "replace": "all",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0003",
+  "find": "caoerly.",
+  "replace": "eagerly.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0003",
+  "find": "no- * body",
+  "replace": "nobody",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0003",
+  "find": "[also",
+  "replace": "I also",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0004",
+  "find": "|",
+  "replace": "I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0005",
+  "find": "God, T little",
+  "replace": "God, I little",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0005",
+  "find": "enioy",
+  "replace": "enjoy",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0007",
+  "find": "food ot drink,",
+  "replace": "food or drink,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0007",
+  "find": "the tears at",
+  "replace": "the servants.\n\nI spent the nights as I had spent the days, shedding tears at",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0008",
+  "find": "crucifix ot of",
+  "replace": "crucifix or of",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0008",
+  "find": "feclings",
+  "replace": "feelings",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0008",
+  "find": "pleasute",
+  "replace": "pleasure",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0009",
+  "find": "accomplished.”—‘ But",
+  "replace": "accomplished.”—“But",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0009",
+  "find": "ago?”—‘ Dost",
+  "replace": "ago?”—“Dost",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0009",
+  "find": "“Tn",
+  "replace": "“In",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0010",
+  "find": "Thirdly,",
+  "replace": "“Thirdly,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0011",
+  "find": "iq",
+  "replace": "did",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0011",
+  "find": "Master!",
+  "replace": "Master1",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0012",
+  "find": "entite",
+  "replace": "entire",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0012",
+  "find": "abe.\n\nIn",
+  "replace": "abe. In",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0012",
+  "find": "tavished.",
+  "replace": "ravished.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0012",
+  "find": "ptayer,",
+  "replace": "prayer,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0013",
+  "find": "never felt",
+  "replace": "never felt weary.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0014",
+  "find": "being:",
+  "replace": "being",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0014",
+  "find": "14.6,",
+  "replace": "love.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0014",
+  "find": "communicate.?",
+  "replace": "communicate.1",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0015",
+  "find": "com- 4Jacency.",
+  "replace": "complacency.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0015",
+  "find": "feel..",
+  "replace": "feel.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0016",
+  "find": "presred",
+  "replace": "pressed",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0016",
+  "find": "1",
+  "replace": "I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0017",
+  "find": "tothis",
+  "replace": "to this",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0017",
+  "find": "it,that",
+  "replace": "it, that",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0017",
+  "find": "‘Thou,",
+  "replace": "Thou,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0017",
+  "find": "suc-cumbeda",
+  "replace": "succumbed a",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0017",
+  "find": "hadit",
+  "replace": "had it",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0018",
+  "find": "ptey",
+  "replace": "prey",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0018",
+  "find": "rigot-ous",
+  "replace": "rigorous",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0018",
+  "find": "to Him, This",
+  "replace": "to Him. This",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0019",
+  "find": "-by",
+  "replace": "by",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0019",
+  "find": "tepeat,",
+  "replace": "repeat,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0020",
+  "find": "* by",
+  "replace": "“by",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0021",
+  "find": "yearned,therefore,",
+  "replace": "yearned, therefore,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0022",
+  "find": "ovetcome",
+  "replace": "overcome",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0022",
+  "find": "cateful",
+  "replace": "careful",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0023",
+  "find": "T had",
+  "replace": "I had",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0023",
+  "find": "mote",
+  "replace": "more",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0023",
+  "find": "“W/ouldst",
+  "replace": "“Wouldst",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0023",
+  "find": "Iam",
+  "replace": "I am",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0023",
+  "find": "griefto",
+  "replace": "grief",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0023",
+  "find": "meallmy",
+  "replace": "to me all my",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0024",
+  "find": "4",
+  "replace": "a",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0024",
+  "find": "900d",
+  "replace": "good",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0025",
+  "find": "stock\n\nof",
+  "replace": "stock of",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0025",
+  "find": "23. She lets herself bealmostover-",
+  "replace": "bealmostover-",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0025",
+  "find": "you come by affection will",
+  "replace": "you will",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0025",
+  "find": "for her relations, habit",
+  "replace": "habit",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0025",
+  "find": "Where rarest ma ty will",
+  "replace": "Where will",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0025",
+  "find": "yourself?”\n\n* Amidst",
+  "replace": "yourself?” Amidst",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0026",
+  "find": "purgatory),}",
+  "replace": "purgatory),1",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0027",
+  "find": "Thad",
+  "replace": "I had",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0028",
+  "find": "uncles?",
+  "replace": "uncles2",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0028",
+  "find": "daughter *",
+  "replace": "daughter3",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0028",
+  "find": "teligious,",
+  "replace": "religious,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0028",
+  "find": "ae Werhey icy to her;",
+  "replace": "her;",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0028",
+  "find": "induee",
+  "replace": "Ursulines,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0028",
+  "find": "Ursulines, her to",
+  "replace": "Ursulines, I said: “If I were to",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0028",
+  "find": "to enter Wtsulinés, 1 ‘said; “ lie] ayeneee the Ursulines at enter",
+  "replace": "to enter",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0028",
+  "find": "be oeeD: through",
+  "replace": "be through",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0028",
+  "find": "impor-tunities,",
+  "replace": "importunities,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0028",
+  "find": "me;",
+  "replace": "me:",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0028",
+  "find": "“Tt",
+  "replace": "“It",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0029",
+  "find": "Was",
+  "replace": "was",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0029",
+  "find": "ot..,",
+  "replace": "of",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0029",
+  "find": "2 “discouraging",
+  "replace": "discouraging",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0029",
+  "find": "Iliked",
+  "replace": "I liked",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0029",
+  "find": "desite",
+  "replace": "desire",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0029",
+  "find": "_ such",
+  "replace": "such",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0030",
+  "find": "damnation.\n\nOn",
+  "replace": "damnation. On",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0030",
+  "find": "| longer",
+  "replace": "longer",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0030",
+  "find": "desite",
+  "replace": "desire",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0030",
+  "find": "my-Self",
+  "replace": "myself",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0030",
+  "find": "thereto.”.",
+  "replace": "thereto.”",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0031",
+  "find": "out-tages",
+  "replace": "outrages",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0032",
+  "find": "gteatest",
+  "replace": "greatest",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0032",
+  "find": "errr te Communion",
+  "replace": "Communion",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0032",
+  "find": "to desire for Holy then",
+  "replace": "to then",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0032",
+  "find": "I Communion, would",
+  "replace": "I would",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0032",
+  "find": "Communicn",
+  "replace": "Communion",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0033",
+  "find": "tc",
+  "replace": "to",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0033",
+  "find": "‘‘ what",
+  "replace": "“what",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0033",
+  "find": "Divine\n\nt Master",
+  "replace": "Divine Master",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0033",
+  "find": "fession to",
+  "replace": "of",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0033",
+  "find": "a Fran, Of @ Jubilee,",
+  "replace": "a Jubilee,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0033",
+  "find": "should ciscan Father. come",
+  "replace": "should come",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0034",
+  "find": "abcut",
+  "replace": "about",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0034",
+  "find": "Opportunity,",
+  "replace": "opportunity,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0034",
+  "find": "I _ committed",
+  "replace": "I committed",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0035",
+  "find": "teligious.",
+  "replace": "religious.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0036",
+  "find": "I i was",
+  "replace": "I was",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0036",
+  "find": "“Tt",
+  "replace": "“It",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0037",
+  "find": "But had yet",
+  "replace": "But I had yet",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0037",
+  "find": "for sy go, I",
+  "replace": "for I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0038",
+  "find": "“‘ See,",
+  "replace": "“See,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0039",
+  "find": "J]",
+  "replace": "all",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0039",
+  "find": "ptesence,",
+  "replace": "presence,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0039",
+  "find": "heatt",
+  "replace": "heart",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0039",
+  "find": "that J wished",
+  "replace": "that I wished",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0039",
+  "find": "sactrific-ing",
+  "replace": "sacrificing",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0039",
+  "find": "Aydi",
+  "replace": "Audi",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0039",
+  "find": "Mistress,!",
+  "replace": "Mistress,1",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0039",
+  "find": "Superior?",
+  "replace": "Superior2",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0040",
+  "find": "“‘ Go",
+  "replace": "“Go",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0040",
+  "find": "painter.””",
+  "replace": "painter.”",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0040",
+  "find": "ptayet,",
+  "replace": "prayer,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0040",
+  "find": "sou/",
+  "replace": "soul",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0040",
+  "find": "drawn,",
+  "replace": "drawn.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0041",
+  "find": "801g",
+  "replace": "going",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0041",
+  "find": "theact",
+  "replace": "the act",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0041",
+  "find": "+proof",
+  "replace": "reproof",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0041",
+  "find": "‘‘ What",
+  "replace": "“What",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0041",
+  "find": "”\n\nThus",
+  "replace": "” Thus",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0042",
+  "find": "What",
+  "replace": "what",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0042",
+  "find": "tc",
+  "replace": "to",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0042",
+  "find": "doing se I",
+  "replace": "doing so I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0042",
+  "find": "contradict,\n\nThe",
+  "replace": "contradict, The",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0042",
+  "find": "love’s",
+  "replace": "love's",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0042",
+  "find": "afflict,\n\nMy",
+  "replace": "afflict, My",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0042",
+  "find": "part,\n\nHe'll",
+  "replace": "part, He'll",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0043",
+  "find": "yroed",
+  "replace": "urged",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0043",
+  "find": "cate.",
+  "replace": "them.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0043",
+  "find": "OT has",
+  "replace": "This",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0043",
+  "find": "‘“‘ Acknowledge",
+  "replace": "“Acknowledge",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0044",
+  "find": "“‘ Alas!”",
+  "replace": "“Alas!”",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0044",
+  "find": "‘That",
+  "replace": "That",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0044",
+  "find": "“ Bither",
+  "replace": "“Either",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0044",
+  "find": "‘ Alas!",
+  "replace": "“Alas!",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0044",
+  "find": "the.",
+  "replace": "the",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0044",
+  "find": "“‘ There",
+  "replace": "“There",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0044",
+  "find": "thereabouts,",
+  "replace": "thereabouts.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0045",
+  "find": "gtaces",
+  "replace": "graces",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0045",
+  "find": "torrent hich overwhelms",
+  "replace": "torrent which overwhelms",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0045",
+  "find": "my, os igs::",
+  "replace": "my",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0045",
+  "find": "it! ””",
+  "replace": "it!”",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0045",
+  "find": "I\n\nwas",
+  "replace": "I was",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0045",
+  "find": "spirit 48. They have of",
+  "replace": "spirit of",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0045",
+  "find": "fears concerning ays",
+  "replace": "ways",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0045",
+  "find": "and her vocation. Our.; t",
+  "replace": "and",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0046",
+  "find": "Lord becomes her illusion.",
+  "replace": "illusion.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0046",
+  "find": "my surety. Sovereign,",
+  "replace": "my Sovereign,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0046",
+  "find": "teplied:",
+  "replace": "replied:",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0046",
+  "find": "‘‘ Tell",
+  "replace": "“Tell",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0046",
+  "find": "“‘’Tis",
+  "replace": "“'Tis",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0047",
+  "find": "Shouse,",
+  "replace": "Spouse,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0047",
+  "find": "‘This",
+  "replace": "This",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0048",
+  "find": "Ree eet eee not",
+  "replace": "not",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0048",
+  "find": "fied with a mys- fects",
+  "replace": "effects",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0048",
+  "find": "pro-terious presence duced",
+  "replace": "produced",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0048",
+  "find": "so of her Divine great",
+  "replace": "so great",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0048",
+  "find": "Him Master. close",
+  "replace": "Him close",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0048",
+  "find": "infinite’",
+  "replace": "infinite",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0049",
+  "find": "n insight",
+  "replace": "insight",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0049",
+  "find": "insight i into",
+  "replace": "insight into",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0049",
+  "find": "that deserve.",
+  "replace": "that I deserve.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0049",
+  "find": "“Tt",
+  "replace": "“It",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0049",
+  "find": "times.",
+  "replace": "times",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0049",
+  "find": "Jove",
+  "replace": "love",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0049",
+  "find": "tigour",
+  "replace": "rigour",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0051",
+  "find": "©!",
+  "replace": "of",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0051",
+  "find": "wete",
+  "replace": "were",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0051",
+  "find": "otdered",
+  "replace": "ordered",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0051",
+  "find": "cotrespond",
+  "replace": "correspond",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0051",
+  "find": "*“ continue",
+  "replace": "“continue",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0051",
+  "find": "Iam",
+  "replace": "I am",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0051",
+  "find": "‘This",
+  "replace": "This",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0052",
+  "find": "nevet",
+  "replace": "never",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0052",
+  "find": "‘ Fear",
+  "replace": "“Fear",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0052",
+  "find": "“‘ leave",
+  "replace": "“leave",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0052",
+  "find": "‘“‘ What",
+  "replace": "“What",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0053",
+  "find": "couldnot",
+  "replace": "could not",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0053",
+  "find": "‘Behold",
+  "replace": "“Behold",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0053",
+  "find": "meno",
+  "replace": "me no",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0053",
+  "find": "‘cross",
+  "replace": "cross",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0053",
+  "find": "ovet-whelmed",
+  "replace": "overwhelmed",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0053",
+  "find": "mote",
+  "replace": "more",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0054",
+  "find": "tyimself",
+  "replace": "Himself",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0054",
+  "find": "Part,",
+  "replace": "part,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0054",
+  "find": "happy: i",
+  "replace": "happy",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0054",
+  "find": "otdered",
+  "replace": "ordered",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0054",
+  "find": "to_",
+  "replace": "to",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0054",
+  "find": "“Tt",
+  "replace": "“It",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0055",
+  "find": "I pure and",
+  "replace": "I am pure and",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0055",
+  "find": "Knowthat",
+  "replace": "Know that",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0055",
+  "find": "inf-delities.”",
+  "replace": "infidelities.”",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0056",
+  "find": "Wnt",
+  "replace": "want",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0056",
+  "find": "self-will.’",
+  "replace": "self-will.”",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0056",
+  "find": "reptoves",
+  "replace": "reproves",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0056",
+  "find": "“* And",
+  "replace": "“And",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0056",
+  "find": "devil’s,””",
+  "replace": "devil's,”",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0057",
+  "find": "degtee",
+  "replace": "degree",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0057",
+  "find": "teal",
+  "replace": "real",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0057",
+  "find": "‘‘ My",
+  "replace": "“My",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0057",
+  "find": "treasutes",
+  "replace": "treasures",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0058",
+  "find": "Adot-able",
+  "replace": "Adorable",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0058",
+  "find": "‘than",
+  "replace": "than",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0058",
+  "find": "humiliations. Asa proof",
+  "replace": "humiliations. As a proof",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0058",
+  "find": "fayout",
+  "replace": "favour",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0058",
+  "find": "temain.",
+  "replace": "remain.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0058",
+  "find": "Asa",
+  "replace": "I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0058",
+  "find": "I sign she;",
+  "replace": "I was she;",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0058",
+  "find": "she; ’ continues to suffer 1 wasin",
+  "replace": "in",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0058",
+  "find": "remained from a painin her for",
+  "replace": "remained for",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0058",
+  "find": "side, and she be- inebriated",
+  "replace": "inebriated",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0058",
+  "find": "so eas it te fea completely",
+  "replace": "so completely",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0058",
+  "find": "Heart.” do",
+  "replace": "do",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0059",
+  "find": "1The Religious of the Visitation are recommended by their Constitutions to ask their Superior with confidence for all they think they require, whenever they “‘ believe they have any necessity.” single",
+  "replace": "single",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0059",
+  "find": "Lalso",
+  "replace": "I also",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0060",
+  "find": "meas",
+  "replace": "me as",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0060",
+  "find": "Which",
+  "replace": "which",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0060",
+  "find": "thatit",
+  "replace": "that it",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0060",
+  "find": "suns,",
+  "replace": "suns.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0060",
+  "find": "th ee 6 28",
+  "replace": "as",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0060",
+  "find": "“‘ fear",
+  "replace": "“fear",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0061",
+  "find": "57. She must h ue nals tee te: communicate as *0U",
+  "replace": "thou",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0061",
+  "find": "disposi-often as obedience tions",
+  "replace": "dispositions",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0061",
+  "find": "My will permit, especi- designs.",
+  "replace": "My designs.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0061",
+  "find": "ally on the First receive",
+  "replace": "receive",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0061",
+  "find": "Fridays. She is to 4: 5 make the Holy Often",
+  "replace": "often",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0061",
+  "find": "thee Hour. whatever",
+  "replace": "thee whatever",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0061",
+  "find": "shate",
+  "replace": "share",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0062",
+  "find": "58. Her Superior nor",
+  "replace": "nor",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0062",
+  "find": "diffi-eres her and culty,",
+  "replace": "difficulty,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0062",
+  "find": "refuses her every-: ‘ thing. argaret seeing",
+  "replace": "seeing",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0062",
+  "find": "Mary is seized with beside",
+  "replace": "beside",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0062",
+  "find": "trembling a violent fever. on",
+  "replace": "trembling on",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0062",
+  "find": "gteat",
+  "replace": "great",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0062",
+  "find": "tigorously",
+  "replace": "rigorously",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0063",
+  "find": "favour. ‘The Three",
+  "replace": "favour. The Three",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0063",
+  "find": "inexpres_ sible",
+  "replace": "inexpressible",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0063",
+  "find": "‘The",
+  "replace": "The",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0064",
+  "find": "Work",
+  "replace": "work",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0065",
+  "find": "teal",
+  "replace": "real",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0065",
+  "find": "[",
+  "replace": "I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0066",
+  "find": "me |",
+  "replace": "me!",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0066",
+  "find": "“‘",
+  "replace": "“",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0066",
+  "find": "tigorously",
+  "replace": "rigorously",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0066",
+  "find": "J",
+  "replace": "I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0067",
+  "find": "love.\n\nThe",
+  "replace": "love. The",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0067",
+  "find": "‘“",
+  "replace": "“",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0067",
+  "find": "”’—that",
+  "replace": "”—that",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0067",
+  "find": "heart. ‘‘ Naught",
+  "replace": "heart. “ Naught",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0067",
+  "find": "in\n\nq power",
+  "replace": "in power",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0067",
+  "find": "desires\n\nTo",
+  "replace": "desires To",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0067",
+  "find": "there,\n\nWho",
+  "replace": "there, Who",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0067",
+  "find": "aspires,\n\nOn",
+  "replace": "aspires, On",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0067",
+  "find": "bear.\n\nAfter",
+  "replace": "bear. After",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0067",
+  "find": "‘‘",
+  "replace": "“",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0067",
+  "find": "I ill supply",
+  "replace": "I will supply",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0068",
+  "find": "+.",
+  "replace": "to",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0068",
+  "find": "be, - my",
+  "replace": "be, my",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0069",
+  "find": "saying: ‘‘ Choose,",
+  "replace": "saying: “ Choose,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0069",
+  "find": "‘‘",
+  "replace": "“",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0069",
+  "find": "Do fort me",
+  "replace": "Do for me",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0069",
+  "find": "“‘",
+  "replace": "“",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0070",
+  "find": "_My",
+  "replace": "My",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0070",
+  "find": "Ino",
+  "replace": "I no",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0071",
+  "find": "impurity.?",
+  "replace": "impurity.1",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0071",
+  "find": "feat",
+  "replace": "fear",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0071",
+  "find": "petsecutor.",
+  "replace": "persecutor.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0071",
+  "find": "[had",
+  "replace": "I had",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0072",
+  "find": "Ba Weak. habeas and",
+  "replace": "and",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0072",
+  "find": "crea-the",
+  "replace": "creatures",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0072",
+  "find": "secutions of Satan frequently",
+  "replace": "frequently",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0072",
+  "find": "and is sustained by J",
+  "replace": "I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0072",
+  "find": "her angel guardian: i:\n\nme,",
+  "replace": "me,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0072",
+  "find": "who reproves her > when necessary. ‘*",
+  "replace": "“",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0072",
+  "find": "_ ted-hot",
+  "replace": "red-hot",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0072",
+  "find": "injury;.",
+  "replace": "injury;",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0072",
+  "find": "cotrec-ted",
+  "replace": "corrected",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0073",
+  "find": "mottification;",
+  "replace": "mortification;",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0073",
+  "find": "ovetcome",
+  "replace": "overcome",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0074",
+  "find": "“Had",
+  "replace": "“",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0074",
+  "find": "“ la thousand",
+  "replace": "“ Had I a thousand",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0075",
+  "find": "‘This",
+  "replace": "This",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0076",
+  "find": "per-These",
+  "replace": "performed an act",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0076",
+  "find": "supplied from another MS. formed",
+  "replace": "supplied formed",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0076",
+  "find": "thus!”?",
+  "replace": "thus!”",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0076",
+  "find": "Heatt",
+  "replace": "Heart",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0077",
+  "find": "“T",
+  "replace": "“I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0077",
+  "find": "yy",
+  "replace": "My",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0077",
+  "find": "Ae: See hoe teligious",
+  "replace": "religious",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0077",
+  "find": "‘Thereupon",
+  "replace": "Thereupon",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0077",
+  "find": "itled",
+  "replace": "it led",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0077",
+  "find": "mannet,",
+  "replace": "manner,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0077",
+  "find": "mann¢r",
+  "replace": "manner",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0079",
+  "find": "‘‘",
+  "replace": "“",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0080",
+  "find": "terments",
+  "replace": "torments",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0080",
+  "find": "other- _",
+  "replace": "otherwise",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0081",
+  "find": "al]",
+  "replace": "all",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0081",
+  "find": "1",
+  "replace": "I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0081",
+  "find": "day:;",
+  "replace": "day",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0081",
+  "find": "2 Of",
+  "replace": "of",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0081",
+  "find": "therefrom of from",
+  "replace": "therefrom or from",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0083",
+  "find": "77. They look J",
+  "replace": "I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0083",
+  "find": "ee, being devil,",
+  "replace": "devil,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0083",
+  "find": "thre",
+  "replace": "threw",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0083",
+  "find": "uantity of possessed by the > Y ‘w @",
+  "replace": "a",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0083",
+  "find": "© devil.",
+  "replace": "of",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0083",
+  "find": "1",
+  "replace": "I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0083",
+  "find": "Ihave",
+  "replace": "I have",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0083",
+  "find": "‘‘",
+  "replace": "“",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0084",
+  "find": "Corts,",
+  "replace": "efforts,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0084",
+  "find": "ptoofs",
+  "replace": "proofs",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0085",
+  "find": "cteatures.",
+  "replace": "creatures.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0086",
+  "find": "howevet",
+  "replace": "however",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0086",
+  "find": "gteat",
+  "replace": "great",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0086",
+  "find": "is nothing tome. When,",
+  "replace": "is When,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0086",
+  "find": "peace.:",
+  "replace": "peace.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0086",
+  "find": "theolo- 80. Our Lord gians,",
+  "replace": "theologians,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0086",
+  "find": "in Sane oe my",
+  "replace": "in my",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0086",
+  "find": "difficul-Gotomblére. ties,",
+  "replace": "difficulties,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0087",
+  "find": "Colombiére",
+  "replace": "Colombière",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0087",
+  "find": "here.1_",
+  "replace": "here.1",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0088",
+  "find": "‘“",
+  "replace": "“",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0088",
+  "find": "days; *",
+  "replace": "days;3",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0088",
+  "find": "to do so, I told",
+  "replace": "to do so. I told",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0088",
+  "find": "gteatly",
+  "replace": "greatly",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0088",
+  "find": "‘Ovements,",
+  "replace": "movements,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0089",
+  "find": "othets.",
+  "replace": "others.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0090",
+  "find": "tome.",
+  "replace": "to me.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0090",
+  "find": "reort",
+  "replace": "Heart",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0090",
+  "find": "tome:",
+  "replace": "to me:",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0090",
+  "find": "‘“",
+  "replace": "“",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0090",
+  "find": "in out first",
+  "replace": "in our first",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "oF me,",
+  "replace": "me,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "wrote\n\nonly",
+  "replace": "wrote only",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "83. Father de la\n\nthe",
+  "replace": "the",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "suffi-Colombiére",
+  "replace": "sufficiently",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "orders\n\nciently",
+  "replace": "orders ciently",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "given me, her",
+  "replace": "given me. her",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "her to write an account of what\n\nBut",
+  "replace": "But",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "takes place within\n\nit",
+  "replace": "it",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "her.\n\nme",
+  "replace": "me",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "again. On",
+  "replace": "again.\n\nOn",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "entire\n\nand",
+  "replace": "entire and",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "84. Deed drawn up by Mother Greyfié.\n\ndo",
+  "replace": "do",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "In return Our Lord\n\nspiritual",
+  "replace": "spiritual",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "makes Margaret\n\nfor",
+  "replace": "for",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "Mary a donation which she writes in\n\nmy",
+  "replace": "my",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "her blood and signs\n\nto",
+  "replace": "to",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "on her heart in\n\nHimself",
+  "replace": "Himself",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "letters of blood.\n\nthat",
+  "replace": "that",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "my-",
+  "replace": "myself",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "(Dec. 31st, 1678.)\n\nself",
+  "replace": "self",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0091",
+  "find": "Colombiére.",
+  "replace": "Colombière.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0092",
+  "find": "Heatt,",
+  "replace": "Heart,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0092",
+  "find": "vety",
+  "replace": "very",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0092",
+  "find": "tome.",
+  "replace": "to me.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0093",
+  "find": "where than in Our;;:; Lord. this",
+  "replace": "this",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0093",
+  "find": "resoutce",
+  "replace": "resource",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0093",
+  "find": "be,\n\nPure",
+  "replace": "be, Pure",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0094",
+  "find": "gtatitude",
+  "replace": "gratitude",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0094",
+  "find": "gteat",
+  "replace": "great",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0094",
+  "find": "‘“",
+  "replace": "“",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0094",
+  "find": "forthe",
+  "replace": "for the",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0094",
+  "find": "”\n\nAh!",
+  "replace": "” Ah!",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0094",
+  "find": "Lassure",
+  "replace": "I assure",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0094",
+  "find": "ctoss",
+  "replace": "cross",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0094",
+  "find": "length\n\nf of",
+  "replace": "length of",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0094",
+  "find": "86.",
+  "replace": "I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0094",
+  "find": "“ Without the 11,.ve",
+  "replace": "have",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0094",
+  "find": "Blessed Sacrament and the cross I diminish.",
+  "replace": "diminish.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0094",
+  "find": "my could not live.” body",
+  "replace": "my body",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0094",
+  "find": "rejoiced A perfect copy of and",
+  "replace": "rejoiced and",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0094",
+  "find": "with Jesus Crucified.::",
+  "replace": "with",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0095",
+  "find": "Sovet-eign",
+  "replace": "Sovereign",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0095",
+  "find": "therein.\n\nOn",
+  "replace": "therein. On",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0096",
+  "find": "desert, 87. She passes but",
+  "replace": "desert, but",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0096",
+  "find": "fifty days without where",
+  "replace": "where",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0096",
+  "find": "with sede Bat His",
+  "replace": "with His",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0096",
+  "find": "thirst on the Cross. friend",
+  "replace": "friend",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0096",
+  "find": "withfriend;",
+  "replace": "with friend;",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0096",
+  "find": "give;",
+  "replace": "give",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0097",
+  "find": "otdered",
+  "replace": "ordered",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0098",
+  "find": "petsecutor",
+  "replace": "persecutor",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0098",
+  "find": "Until",
+  "replace": "until",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0098",
+  "find": "©X°¢Pt",
+  "replace": "except",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0098",
+  "find": "nevet-theless",
+  "replace": "nevertheless",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0099",
+  "find": "IT",
+  "replace": "I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0099",
+  "find": "ptaise",
+  "replace": "praise",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0099",
+  "find": "‘‘",
+  "replace": "“",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0100",
+  "find": "91. Our Lord wills ™YSClf;",
+  "replace": "myself;",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0100",
+  "find": "that she should /im",
+  "replace": "Him",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0100",
+  "find": "anything; accept all as com- and",
+  "replace": "anything; and",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0100",
+  "find": "from Him and ing as",
+  "replace": "as",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0100",
+  "find": "be occupied solely most",
+  "replace": "most",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0100",
+  "find": "occasions aoe I",
+  "replace": "occasions I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0100",
+  "find": "out cf Him,",
+  "replace": "out of Him,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0100",
+  "find": "cf",
+  "replace": "of",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0102",
+  "find": "Cust",
+  "replace": "canst",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0102",
+  "find": "‘‘",
+  "replace": "“",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0102",
+  "find": "‘Then,",
+  "replace": "Then,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0102",
+  "find": "Methus.",
+  "replace": "Me thus.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0102",
+  "find": "honoured.”’",
+  "replace": "honoured.”",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0102",
+  "find": "1",
+  "replace": "I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0102",
+  "find": "design.\n\nHaving",
+  "replace": "design. Having",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0102",
+  "find": "93. She is to ae address herself to COlombiére)",
+  "replace": "Colombière)",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0102",
+  "find": "to Father de la writing",
+  "replace": "to writing",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0102",
+  "find": "Colombiére for the him",
+  "replace": "him",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0102",
+  "find": "Heart of iii of",
+  "replace": "Heart of",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0103",
+  "find": "thee, 1 Who",
+  "replace": "thee, I Who",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0103",
+  "find": "‘This",
+  "replace": "This",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0103",
+  "find": "lived.\n\nThe",
+  "replace": "lived. The",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0103",
+  "find": "good- 94. The feast of ress",
+  "replace": "goodness",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0103",
+  "find": "Feast St. Margaret, July;;\n\n20th, 1685. of",
+  "replace": "Feast of",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0103",
+  "find": "Sacted",
+  "replace": "Sacred",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0103",
+  "find": "endea-J oured",
+  "replace": "endeavoured",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0104",
+  "find": "dis-honouted;",
+  "replace": "dishonoured;",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0104",
+  "find": "private.?",
+  "replace": "private.1",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0104",
+  "find": "Werte",
+  "replace": "were",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0104",
+  "find": "gteater",
+  "replace": "greater",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0104",
+  "find": "prince,}",
+  "replace": "prince,1",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0104",
+  "find": "weaty.",
+  "replace": "weary.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0104",
+  "find": "I desire for Holy P:",
+  "replace": "I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0105",
+  "find": "Communion wins WS",
+  "replace": "was",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0105",
+  "find": "for her from Our Sweepings",
+  "replace": "sweepings",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0105",
+  "find": "thus: Lord anineompar- “",
+  "replace": "thus: “",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0105",
+  "find": "able answer which 444",
+  "replace": "and",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0105",
+  "find": "so fills her with love:: ane: and gratitude. pleasing",
+  "replace": "so pleasing",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0105",
+  "find": "sonow",
+  "replace": "so now",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0105",
+  "find": "creature |”?",
+  "replace": "creature!”",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0106",
+  "find": "Coveloped",
+  "replace": "enveloped",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0106",
+  "find": "Pcnetrated",
+  "replace": "penetrated",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0108",
+  "find": "des-ctibe",
+  "replace": "describe it",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0108",
+  "find": "herself.””",
+  "replace": "herself.”",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0108",
+  "find": "atmed",
+  "replace": "armed",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0108",
+  "find": "appeated",
+  "replace": "appeared",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0109",
+  "find": "Cite eee beneath",
+  "replace": "beneath",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0109",
+  "find": "herself",
+  "replace": "was,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0109",
+  "find": "to bear the WS» J",
+  "replace": "I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0109",
+  "find": "weight of the tecovering.",
+  "replace": "recovering.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0109",
+  "find": "Divine wrath in painful",
+  "replace": "painful",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0109",
+  "find": "the place of guilly 6",
+  "replace": "me",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0109",
+  "find": "souls. we\n\ninflict",
+  "replace": "inflict",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0109",
+  "find": "“‘O",
+  "replace": "“O",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0109",
+  "find": "“Tt",
+  "replace": "“It",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0109",
+  "find": "nct",
+  "replace": "not",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0110",
+  "find": "coutt-yard,",
+  "replace": "court-yard,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0110",
+  "find": "‘“",
+  "replace": "“",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0110",
+  "find": "te-ptoved",
+  "replace": "reproved",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0110",
+  "find": "otder",
+  "replace": "order",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0110",
+  "find": "pute",
+  "replace": "pure",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0111",
+  "find": "Mother,?",
+  "replace": "Mother,2",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0111",
+  "find": "46",
+  "replace": "me",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0111",
+  "find": "avetsion",
+  "replace": "aversion",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0111",
+  "find": "‘“O",
+  "replace": "“O",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0112",
+  "find": "fot",
+  "replace": "for",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0112",
+  "find": "ptevent",
+  "replace": "prevent",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0112",
+  "find": "Thee?.",
+  "replace": "Thee?",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0112",
+  "find": "‘Touched",
+  "replace": "Touched",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0112",
+  "find": "teceiving",
+  "replace": "receiving",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0112",
+  "find": "thereof?",
+  "replace": "thereof 2",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0113",
+  "find": "Sacted",
+  "replace": "Sacred",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0113",
+  "find": "inspited",
+  "replace": "inspired",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0115",
+  "find": "morn- 29g",
+  "replace": "mornmorning",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0115",
+  "find": "gave te a",
+  "replace": "gave me a",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0115",
+  "find": "}¢",
+  "replace": "be",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0115",
+  "find": "took: ifs",
+  "replace": "took",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0115",
+  "find": "desired,!",
+  "replace": "desired,1",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0116",
+  "find": "Retreat,?",
+  "replace": "Retreat,2",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0116",
+  "find": "Qur",
+  "replace": "Our",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0116",
+  "find": "S0VC™,",
+  "replace": "govern,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0116",
+  "find": "Will.””",
+  "replace": "Will.”",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0116",
+  "find": "Allis",
+  "replace": "All is",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0116",
+  "find": "‘At",
+  "replace": "“ At",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0117",
+  "find": "Jord",
+  "replace": "Lord",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0118",
+  "find": "teceives",
+  "replace": "receives",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0119",
+  "find": "1,",
+  "replace": "In",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0119",
+  "find": "Lord a % holding",
+  "replace": "Lord holding",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0119",
+  "find": "alas |",
+  "replace": "alas!",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0119",
+  "find": "eatth,",
+  "replace": "earth,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0119",
+  "find": "_",
+  "replace": "Master",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0119",
+  "find": "Ishould",
+  "replace": "I should",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0120",
+  "find": "108.",
+  "replace": "of",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0120",
+  "find": "She carries ‘: the cross with Of 41",
+  "replace": "an",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0120",
+  "find": "Our Lord andeon- coveted",
+  "replace": "covered",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0120",
+  "find": "His sents to be eruci- Adorable",
+  "replace": "His Adorable",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0120",
+  "find": "Ae by a severe tye",
+  "replace": "He",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0120",
+  "find": "of\n\nness.;",
+  "replace": "of",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0121",
+  "find": "ovet-whelmed",
+  "replace": "overwhelmed",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0121",
+  "find": "*",
+  "replace": "“",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0121",
+  "find": "©",
+  "replace": "O",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0121",
+  "find": "‘“‘",
+  "replace": "“",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0121",
+  "find": "att,",
+  "replace": "art,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0121",
+  "find": "crimes |",
+  "replace": "crimes!",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0121",
+  "find": "‘This",
+  "replace": "This",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0122",
+  "find": "ithout",
+  "replace": "without",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0122",
+  "find": "consola-. z.",
+  "replace": "consolation",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0122",
+  "find": "gratifyme",
+  "replace": "gratify me",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0122",
+  "find": "favours\n\nand",
+  "replace": "favours and",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0122",
+  "find": "110. Our Lord::\n\nGabe herotcasion- they",
+  "replace": "they",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0122",
+  "find": "been ally spiritual de- impossible",
+  "replace": "been impossible",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0122",
+  "find": "lights, instead of such",
+  "replace": "such",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0122",
+  "find": "tas Love,",
+  "replace": "Love,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0123",
+  "find": "\"Thee!",
+  "replace": "Thee!",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0123",
+  "find": "self-interest |”?",
+  "replace": "self-interest!”",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0123",
+  "find": "Pe ree chit deprives",
+  "replace": "deprives",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0123",
+  "find": "Presence. Presence becomes But",
+  "replace": "Presence. But",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0123",
+  "find": "very painful toher I",
+  "replace": "I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0123",
+  "find": "agin lactone torment",
+  "replace": "torment",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0123",
+  "find": "sweeter His displeasure.",
+  "replace": "sweeter to displeasure.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0123",
+  "find": "displeasure. tOme",
+  "replace": "me",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0124",
+  "find": "agitated,.either",
+  "replace": "agitated, either",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0124",
+  "find": "mote",
+  "replace": "more",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0124",
+  "find": "S1stER",
+  "replace": "SISTER",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0124",
+  "find": "BANSIERE,",
+  "replace": "BANSIÈRE,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0124",
+  "find": "Bouance,",
+  "replace": "BOUANGE,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0034",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0046",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0056",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0059",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0061",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0062",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0083",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0087",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0091",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0095",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0096",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0103",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0105",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0121",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0123",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0124",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0125",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0002",
+  "find": "“ vow”",
+  "replace": "“vow”",
+  "why": "'“ vow”' is printed '“vow”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0002",
+  "find": "“ chastity,”",
+  "replace": "“chastity,”",
+  "why": "'“ chastity,”' is printed '“chastity,”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0004",
+  "find": "“ that",
+  "replace": "“that",
+  "why": "'“ that' is printed '“that': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0009",
+  "find": "“ Secondly,",
+  "replace": "“Secondly,",
+  "why": "'“ Secondly,' is printed '“Secondly,': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0010",
+  "find": "“ “Thirdly,",
+  "replace": "““Thirdly,",
+  "why": "'“ “Thirdly,' is printed '““Thirdly,': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0024",
+  "find": "“ It",
+  "replace": "“It",
+  "why": "'“ It' is printed '“It': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0025",
+  "find": "“ Poor",
+  "replace": "“Poor",
+  "why": "'“ Poor' is printed '“Poor': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0030",
+  "find": "“ How",
+  "replace": "“How",
+  "why": "'“ How' is printed '“How': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0030",
+  "find": "“ This",
+  "replace": "“This",
+  "why": "'“ This' is printed '“This': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0033",
+  "find": "“ Alas!",
+  "replace": "“Alas!",
+  "why": "'“ Alas!' is printed '“Alas!': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0033",
+  "find": "“ Am",
+  "replace": "“Am",
+  "why": "'“ Am' is printed '“Am': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0033",
+  "find": "Omnipotent? ”",
+  "replace": "Omnipotent?”",
+  "why": "'Omnipotent? ”' is printed 'Omnipotent?”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0036",
+  "find": "“ Fear",
+  "replace": "“Fear",
+  "why": "'“ Fear' is printed '“Fear': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0036",
+  "find": "“ They",
+  "replace": "“They",
+  "why": "'“ They' is printed '“They': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0038",
+  "find": "“ It",
+  "replace": "“It",
+  "why": "'“ It' is printed '“It': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0038",
+  "find": "“ Look",
+  "replace": "“Look",
+  "why": "'“ Look' is printed '“Look': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0039",
+  "find": "“ It",
+  "replace": "“It",
+  "why": "'“ It' is printed '“It': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0041",
+  "find": "austerities? ”",
+  "replace": "austerities?”",
+  "why": "'austerities? ”' is printed 'austerities?”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0042",
+  "find": "love's",
+  "replace": "love’s",
+  "why": "\"love's\" is printed 'love’s': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0042",
+  "find": "He'll",
+  "replace": "He’ll",
+  "why": "\"He'll\" is printed 'He’ll': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0043",
+  "find": "“ Alas!",
+  "replace": "“Alas!",
+  "why": "'“ Alas!' is printed '“Alas!': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0045",
+  "find": "“ O",
+  "replace": "“O",
+  "why": "'“ O' is printed '“O': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0047",
+  "find": "“ Let",
+  "replace": "“Let",
+  "why": "'“ Let' is printed '“Let': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0047",
+  "find": "“‘ Be",
+  "replace": "“Be",
+  "why": "'“‘ Be' is printed '“Be': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0049",
+  "find": "“ especially,”",
+  "replace": "“especially,”",
+  "why": "'“ especially,”' is printed '“especially,”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0051",
+  "find": "“ Why,",
+  "replace": "“Why,",
+  "why": "'“ Why,' is printed '“Why,': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0051",
+  "find": "“ Let",
+  "replace": "“Let",
+  "why": "'“ Let' is printed '“Let': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0051",
+  "find": "“ Be",
+  "replace": "“Be",
+  "why": "'“ Be' is printed '“Be': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0052",
+  "find": "“ Provided,",
+  "replace": "“Provided,",
+  "why": "'“ Provided,' is printed '“Provided,': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0052",
+  "find": "suffering? ”",
+  "replace": "suffering?”",
+  "why": "'suffering? ”' is printed 'suffering?”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0055",
+  "find": "“ Learn,”",
+  "replace": "“Learn,”",
+  "why": "'“ Learn,”' is printed '“Learn,”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0055",
+  "find": "“ that",
+  "replace": "“that",
+  "why": "'“ that' is printed '“that': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0056",
+  "find": "devil's,”",
+  "replace": "devil’s,”",
+  "why": "\"devil's,”\" is printed 'devil’s,”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0056",
+  "find": "“ I",
+  "replace": "“I",
+  "why": "'“ I' is printed '“I': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0058",
+  "find": "“ See,",
+  "replace": "“See,",
+  "why": "'“ See,' is printed '“See,': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0060",
+  "find": "“ Behold,",
+  "replace": "“Behold,",
+  "why": "'“ Behold,' is printed '“Behold,': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0063",
+  "find": "“ See,",
+  "replace": "“See,",
+  "why": "'“ See,' is printed '“See,': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0063",
+  "find": "“ And",
+  "replace": "“And",
+  "why": "'“ And' is printed '“And': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0064",
+  "find": "“ Take",
+  "replace": "“Take",
+  "why": "'“ Take' is printed '“Take': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0066",
+  "find": "“ What",
+  "replace": "“What",
+  "why": "'“ What' is printed '“What': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0066",
+  "find": "“ Alas!",
+  "replace": "“Alas!",
+  "why": "'“ Alas!' is printed '“Alas!': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0067",
+  "find": "meditation. “ Naught is",
+  "replace": "meditation. “Naught is",
+  "why": "'meditation. “ Naught is' is printed 'meditation. “Naught is': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0067",
+  "find": "innocence ”—that",
+  "replace": "innocence”—that",
+  "why": "'innocence ”—that' is printed 'innocence”—that': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0067",
+  "find": "“ Naught",
+  "replace": "“Naught",
+  "why": "'“ Naught' is printed '“Naught': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0067",
+  "find": "power ”—by",
+  "replace": "power”—by",
+  "why": "'power ”—by' is printed 'power”—by': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0067",
+  "find": "“ Why",
+  "replace": "“Why",
+  "why": "'“ Why' is printed '“Why': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0068",
+  "find": "“ Behold",
+  "replace": "“Behold",
+  "why": "'“ Behold' is printed '“Behold': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0069",
+  "find": "“ Choose,",
+  "replace": "“Choose,",
+  "why": "'“ Choose,' is printed '“Choose,': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0069",
+  "find": "“ O",
+  "replace": "“O",
+  "why": "'“ O' is printed '“O': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0069",
+  "find": "“ Thou",
+  "replace": "“Thou",
+  "why": "'“ Thou' is printed '“Thou': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0069",
+  "find": "“ Behold,”",
+  "replace": "“Behold,”",
+  "why": "'“ Behold,”' is printed '“Behold,”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0069",
+  "find": "“ what",
+  "replace": "“what",
+  "why": "'“ what' is printed '“what': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0071",
+  "find": "“ Accursed",
+  "replace": "“Accursed",
+  "why": "'“ Accursed' is printed '“Accursed': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0072",
+  "find": "“ Oh,",
+  "replace": "“Oh,",
+  "why": "'“ Oh,' is printed '“Oh,': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0074",
+  "find": "“ Had",
+  "replace": "“Had",
+  "why": "'“ Had' is printed '“Had': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0075",
+  "find": "“ Now",
+  "replace": "“Now",
+  "why": "'“ Now' is printed '“Now': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0076",
+  "find": "[“ The",
+  "replace": "[“The",
+  "why": "'[“ The' is printed '[“The': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0077",
+  "find": "“ It",
+  "replace": "“It",
+  "why": "'“ It' is printed '“It': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0079",
+  "find": "“ My",
+  "replace": "“My",
+  "why": "'“ My' is printed '“My': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0080",
+  "find": "“ At",
+  "replace": "“At",
+  "why": "'“ At' is printed '“At': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0083",
+  "find": "“ Yes,",
+  "replace": "“Yes,",
+  "why": "'“ Yes,' is printed '“Yes,': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0084",
+  "find": "“ What",
+  "replace": "“What",
+  "why": "'“ What' is printed '“What': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0085",
+  "find": "“ Abandon",
+  "replace": "“Abandon",
+  "why": "'“ Abandon' is printed '“Abandon': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0088",
+  "find": "“ This",
+  "replace": "“This",
+  "why": "'“ This' is printed '“This': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0090",
+  "find": "“ It",
+  "replace": "“It",
+  "why": "'“ It' is printed '“It': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0090",
+  "find": "“ The",
+  "replace": "“The",
+  "why": "'“ The' is printed '“The': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0094",
+  "find": "“ What",
+  "replace": "“What",
+  "why": "'“ What' is printed '“What': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0094",
+  "find": "” Ah!",
+  "replace": "“Ah!",
+  "why": "'” Ah!' is printed '“Ah!': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0098",
+  "find": "“ Go",
+  "replace": "“Go",
+  "why": "'“ Go' is printed '“Go': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0098",
+  "find": "and _ take",
+  "replace": "and take",
+  "why": "'and _ take' is printed 'and take': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0098",
+  "find": "“ © my",
+  "replace": "“my",
+  "why": "'“ © my' is printed '“my': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0099",
+  "find": "“ O",
+  "replace": "“O",
+  "why": "'“ O' is printed '“O': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0099",
+  "find": "confusion! ”",
+  "replace": "confusion!”",
+  "why": "'confusion! ”' is printed 'confusion!”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0102",
+  "find": "“ Thou",
+  "replace": "“Thou",
+  "why": "'“ Thou' is printed '“Thou': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0102",
+  "find": "“ than",
+  "replace": "“than",
+  "why": "'“ than' is printed '“than': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0102",
+  "find": "“ Behold",
+  "replace": "“Behold",
+  "why": "'“ Behold' is printed '“Behold': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0104",
+  "find": "“ Fear",
+  "replace": "“Fear",
+  "why": "'“ Fear' is printed '“Fear': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0105",
+  "find": "“ My",
+  "replace": "“My",
+  "why": "'“ My' is printed '“My': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0108",
+  "find": "“ Behold",
+  "replace": "“Behold",
+  "why": "'“ Behold' is printed '“Behold': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0108",
+  "find": "“ Strike,",
+  "replace": "“Strike,",
+  "why": "'“ Strike,' is printed '“Strike,': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0109",
+  "find": "“ But",
+  "replace": "“But",
+  "why": "'“ But' is printed '“But': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0110",
+  "find": "“ Love",
+  "replace": "“Love",
+  "why": "'“ Love' is printed '“Love': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0112",
+  "find": "“ O",
+  "replace": "“O",
+  "why": "'“ O' is printed '“O': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0116",
+  "find": "“ All",
+  "replace": "“All",
+  "why": "'“ All' is printed '“All': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0116",
+  "find": "“ provided",
+  "replace": "“provided",
+  "why": "'“ provided' is printed '“provided': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0116",
+  "find": "“ At",
+  "replace": "“At",
+  "why": "'“ At' is printed '“At': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0119",
+  "find": "“ Receive",
+  "replace": "“Receive",
+  "why": "'“ Receive' is printed '“Receive': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0120",
+  "find": "___ after",
+  "replace": "after",
+  "why": "'___ after' is printed 'after': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0121",
+  "find": "“ O",
+  "replace": "“O",
+  "why": "'“ O' is printed '“O': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0121",
+  "find": "“ how",
+  "replace": "“how",
+  "why": "'“ how' is printed '“how': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0002",
+  "find": "daughter,1",
+  "replace": "daughter,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0011",
+  "find": "Master1",
+  "replace": "Master",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0014",
+  "find": "communicate.1",
+  "replace": "communicate.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0026",
+  "find": "purgatory),1",
+  "replace": "purgatory),",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0028",
+  "find": "uncles2",
+  "replace": "uncles",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0028",
+  "find": "daughter3",
+  "replace": "daughter",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0036",
+  "find": "[livres],1",
+  "replace": "[livres],",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0038",
+  "find": "be.” 1 Turning",
+  "replace": "be.” Turning",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0039",
+  "find": "gladness.1",
+  "replace": "gladness.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0039",
+  "find": "Mistress,1",
+  "replace": "Mistress,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0039",
+  "find": "Superior2",
+  "replace": "Superior",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0046",
+  "find": "Superioress 1 that",
+  "replace": "Superioress that",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0058",
+  "find": "1 as",
+  "replace": "as",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0062",
+  "find": "Mother.1",
+  "replace": "Mother.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0071",
+  "find": "impurity.1",
+  "replace": "impurity.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0087",
+  "find": "here.1",
+  "replace": "here.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0087",
+  "find": "Him 2 that",
+  "replace": "Him that",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0088",
+  "find": "days;3",
+  "replace": "days;",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0103",
+  "find": "heretics,1",
+  "replace": "heretics,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0104",
+  "find": "private.1",
+  "replace": "private.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0104",
+  "find": "prince,1",
+  "replace": "prince,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0111",
+  "find": "Sisters 1 was",
+  "replace": "Sisters was",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0111",
+  "find": "Mother,2",
+  "replace": "Mother,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0112",
+  "find": "heart.1",
+  "replace": "heart.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0112",
+  "find": "2 who",
+  "replace": "who",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0115",
+  "find": "desired,1",
+  "replace": "desired,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0116",
+  "find": "Retreat,2",
+  "replace": "Retreat,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0124",
+  "find": "disquietude.1",
+  "replace": "disquietude.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0012",
+  "find": "like unto abe.",
+  "replace": "like unto Thee.”\n\n",
+  "why": "pp. 28–29: read on the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "wasting\n\nSf,; most",
+  "replace": "wasting most",
+  "why": "pp. 33–34: read on the page image."
+ },
+ {
+  "passage": "0021",
+  "continues": true,
+  "why": "p. 35: the sentence runs on."
+ },
+ {
+  "passage": "0021",
+  "find": "ia Lives",
+  "replace": "Lives",
+  "why": "pp. 35–36: read on the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "bealmostover- 2Dleto persevere, andhow",
+  "replace": "able to persevere, and how",
+  "why": "pp. 39–40: read on the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "‘ the Holy",
+  "replace": "‘the Holy",
+  "why": "pp. 41–42: read on the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "what ‘ direction’",
+  "replace": "what ‘direction’",
+  "why": "pp. 45–46: read on the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "‘ the Holy",
+  "replace": "‘the Holy",
+  "why": "pp. 47–48: read on the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "‘ my dear",
+  "replace": "‘my dear",
+  "why": "pp. 49–50: read on the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "to ‘ Holy Mary,’",
+  "replace": "to ‘Holy Mary,’",
+  "why": "pp. 50–51: read on the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "say ‘ yes,’",
+  "replace": "say ‘yes,’",
+  "why": "pp. 84–85: read on the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "niaster!”? I said, “that Thou wilt 3; never",
+  "replace": "Master!” I said, “that Thou wilt never",
+  "why": "p. 62: read on the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "nevet-theless",
+  "replace": "nevertheless",
+  "why": "pp. 64–65: read on the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "compared to a;: Fi",
+  "replace": "compared to a",
+  "why": "pp. 64–65: read on the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "a long Bia: time, during which I knew not whether\n\n. I was",
+  "replace": "a long time, during which I knew not whether I was",
+  "why": "pp. 67–68: read on the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "rays of hich",
+  "replace": "rays of which",
+  "why": "pp. 69–70: read on the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "heart, é::; which",
+  "replace": "heart, which",
+  "why": "pp. 69–70: read on the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "creatures butt of the per- tutes and",
+  "replace": "creatures and",
+  "why": "pp. 80–81: read on the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "nothing] 1 without",
+  "replace": "nothing] without",
+  "why": "p. 83: read on the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "incapable of of leaving",
+  "replace": "incapable of leaving",
+  "why": "pp. 85–86: the printer's slip \"of of\" at the line's turn corrected."
+ },
+ {
+  "passage": "0108",
+  "find": "describe it it.",
+  "replace": "describe it.",
+  "why": "pp. 111–112: read on the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "mornmorning",
+  "replace": "morning",
+  "why": "pp. 117–118: read on the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "Master Master",
+  "replace": "Master",
+  "why": "pp. 120–121: read on the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "to me\n\nafter",
+  "replace": "to me after",
+  "why": "p. 121: read on the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "consolation tion or",
+  "replace": "consolation or",
+  "why": "pp. 122–123: read on the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "; which referred",
+  "replace": "which referred",
+  "why": "pp. 107–108: read on the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "if evet thou",
+  "replace": "if ever thou",
+  "why": "pp. 49–50: read on the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "what thou att, Iwill",
+  "replace": "what thou art, I will",
+  "why": "pp. 74–75: read on the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "painful to Shier All",
+  "replace": "painful to me. All",
+  "why": "pp. 87–89: read on the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "which ate the treasutes",
+  "replace": "which are the treasures",
+  "why": "pp. 112–113: read on the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "an act four words are torn in the original and have been supplied formed an act so",
+  "replace": "an act so",
+  "why": "pp. 83–84: read on the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "Ave Maria. I lost my father",
+  "replace": "Ave Maria.\n\nI lost my father",
+  "why": "pp. 20–21: read on the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "damnation. On the other hand, my Divine",
+  "replace": "damnation.\n\nOn the other hand, my Divine",
+  "why": "pp. 43–44: read on the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "austerities?” Thus I spent",
+  "replace": "austerities?”\n\nThus I spent",
+  "why": "pp. 52–53: read on the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "love. The explanation of these",
+  "replace": "love.\n\nThe explanation of these",
+  "why": "pp. 75–77: read on the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "sinner! “Ah! I assure",
+  "replace": "sinner!\n\nAh! I assure",
+  "why": "pp. 99–100: read on the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "therein. On one occasion my",
+  "replace": "therein.\n\nOn one occasion my",
+  "why": "pp. 100–101: read on the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "to exclaim: “my Sovereign Good!",
+  "replace": "to exclaim: “O my Sovereign Good!",
+  "why": "pp. 102–104: read on the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "Himself tome,",
+  "replace": "Himself to me,",
+  "why": "pp. 69–70: read on the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "saying tome:",
+  "replace": "saying to me:",
+  "why": "p. 118: read on the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "Thee.”\n\n In the",
+  "replace": "Thee.”\n\nIn the",
+  "why": "pp. 28–29: read on the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "LIVE ✠ JESUS!",
+  "replace": "1. The Saint undertakes to write this account through obedience.\n\nLIVE ✠ JESUS!",
+  "why": "p. 19: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0001",
+  "find": "O my only Love! how much I am",
+  "replace": "2. Her horror of sin. Vow of Chastity.\n\nO my only Love! how much I am",
+  "why": "p. 19: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0002",
+  "find": "The Blessed Virgin has always taken great care",
+  "replace": "3. Protection of the Blessed Virgin.\n\nThe Blessed Virgin has always taken great care",
+  "why": "p. 20: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0002",
+  "find": "I lost my father when I was very",
+  "replace": "4. Death of her father, 1655.\n\nI lost my father when I was very",
+  "why": "p. 20: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0003",
+  "find": "I was then sent to a Convent where",
+  "replace": "5. She is placed in the school of the Urbanist nuns at Charolles, where she makes her First Communion.\n\nI was then sent to a Convent where",
+  "why": "p. 21: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0004",
+  "find": "I fell, however, into so pitiable a state",
+  "replace": "6. Her long illness. She is cured by the Blessed Virgin.\n\nI fell, however, into so pitiable a state",
+  "why": "p. 21: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0005",
+  "find": "On recovering my health, I thought only of",
+  "replace": "7. She gives way to dissipation.\n\nOn recovering my health, I thought only of",
+  "why": "p. 22: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0006",
+  "find": "My mother having despoiled herself of all authority",
+  "replace": "8. Domestic Persecution.\n\nMy mother having despoiled herself of all authority",
+  "why": "p. 23: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0008",
+  "find": "My soul was henceforth so penetrated with this",
+  "replace": "9. Ecce Homo. Love of suffering.\n\nMy soul was henceforth so penetrated with this",
+  "why": "p. 25: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0009",
+  "find": "I have always taken every care and precaution",
+  "replace": "10. Repugnance to write her Life. Our Lord obliges her thereto and gives His reasons.\n\nI have always taken every care and precaution",
+  "why": "p. 26: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0011",
+  "find": "The heaviest of my crosses was that of",
+  "replace": "11. Her mother's illness.\n\nThe heaviest of my crosses was that of",
+  "why": "p. 27: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0012",
+  "find": "In the midst of all this, I felt",
+  "replace": "12. Her attraction for mental prayer.\n\nIn the midst of all this, I felt",
+  "why": "p. 28: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0014",
+  "find": "I could have passed whole days and nights",
+  "replace": "13. Her love for the Blessed Sacrament and her desire for Holy Communion.\n\nI could have passed whole days and nights",
+  "why": "p. 30: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0015",
+  "find": "I had indeed committed great crimes, for once",
+  "replace": "14. Her greatest fault.\n\nI had indeed committed great crimes, for once",
+  "why": "p. 30: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0015",
+  "find": "Alas! my Lord, have pity upon my weakness",
+  "replace": "15. Her confusion at having to write this account.\n\nAlas! my Lord, have pity upon my weakness",
+  "why": "p. 30: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0016",
+  "find": "But to continue: as I grew up, my",
+  "replace": "16. She is sought in marriage.\n\nBut to continue: as I grew up, my",
+  "why": "p. 31: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0017",
+  "find": "I therefore began to frequent society and to",
+  "replace": "17. The world attracts her. Interior conflict.\n\nI therefore began to frequent society and to",
+  "why": "p. 32: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0019",
+  "find": "As I had never been instructed in the",
+  "replace": "18. Corporal penances.\n\nAs I had never been instructed in the",
+  "why": "p. 34: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0020",
+  "find": "After several years had thus passed in the",
+  "replace": "19. Her desire for religious life.\n\nAfter several years had thus passed in the",
+  "why": "p. 35: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0022",
+  "find": "I therefore asked Him to teach me and",
+  "replace": "20. Her charity towards the poor and infirm.\n\nI therefore asked Him to teach me and",
+  "why": "p. 36: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0023",
+  "find": "I was also naturally drawn to the love",
+  "replace": "21. Our Lord reproaches her and begins to reveal His designs in her regard.\n\nI was also naturally drawn to the love",
+  "why": "p. 37: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0024",
+  "find": "“I then confided thee to the care of",
+  "replace": "22. He confides her to the care of the Blessed Virgin.\n\n“I then confided thee to the care of",
+  "why": "p. 38: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0025",
+  "find": "She reproved me, however, severely when she saw",
+  "replace": "23. She lets herself be almost overcome by affection for her relations, and by the deceit of the evil one.\n\nShe reproved me, however, severely when she saw",
+  "why": "p. 39: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0026",
+  "find": "One day after Communion He showed me, if",
+  "replace": "24. Our Lord restores her peace.\n\nOne day after Communion He showed me, if",
+  "why": "p. 40: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0027",
+  "find": "Having thus decided for the religious life, the",
+  "replace": "25. She will be a religious in spite of all.\n\nHaving thus decided for the religious life, the",
+  "why": "p. 41: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0028",
+  "find": "I was now sent to one of my",
+  "replace": "26. They try to induce her to enter the Ursulines at Mâcon.\n\nI was now sent to one of my",
+  "why": "p. 41: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0029",
+  "find": "I was not allowed, however, to visit them,",
+  "replace": "27. They wish to turn her from the Visitation.\n\nI was not allowed, however, to visit them,",
+  "why": "p. 42: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0030",
+  "find": "As they were ready to open the convent",
+  "replace": "28. She is suddenly recalled home.\n\nAs they were ready to open the convent",
+  "why": "p. 43: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0030",
+  "find": "On the other hand, my Divine Master urged",
+  "replace": "29. Conformity with Christ Suffering.\n\nOn the other hand, my Divine Master urged",
+  "why": "p. 43: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0032",
+  "find": "My greatest joy in the prospect of leaving",
+  "replace": "30. Her ardent desire for Holy Communion.\n\nMy greatest joy in the prospect of leaving",
+  "why": "p. 44: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0033",
+  "find": "I did not know what ‘direction’ meant; but",
+  "replace": "31. Jubilee Confession to a Franciscan Father.\n\nI did not know what ‘direction’ meant; but",
+  "why": "p. 45: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0036",
+  "find": "He went, therefore, to make arrangements about my",
+  "replace": "32. Steps are taken to place her with the Ursulines.\n\nHe went, therefore, to make arrangements about my",
+  "why": "p. 47: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0037",
+  "find": "Several Convents were proposed, but I could not",
+  "replace": "33. She chooses the Visitation. She is drawn to Paray at the outset.\n\nSeveral Convents were proposed, but I could not",
+  "why": "p. 48: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0038",
+  "find": "But I will pass over all the other",
+  "replace": "34. Her dear Paray. “It is here I would have thee to be.”\n\nBut I will pass over all the other",
+  "why": "p. 49: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0039",
+  "find": "At last the long-wished for day dawned on",
+  "replace": "35. Margaret bids farewell to the world and enters the Monastery. June 12th, 1671.\n\nAt last the long-wished for day dawned on",
+  "why": "p. 50: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0040",
+  "find": "As I asked my Mistress to teach me",
+  "replace": "36. The blank canvas.\n\nAs I asked my Mistress to teach me",
+  "why": "p. 51: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0041",
+  "find": "Although I concealed nothing from my Mistress, I",
+  "replace": "37. Her too great eagerness for penance. She is brought back to obedience by Saint Francis of Sales.\n\nAlthough I concealed nothing from my Mistress, I",
+  "why": "p. 52: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0041",
+  "find": "Thus I spent the time of my probation,",
+  "replace": "38. Her Clothing. (August 25th, 1671.)\n\nThus I spent the time of my probation,",
+  "why": "p. 52: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0042",
+  "find": "This distressed me greatly, and I made every",
+  "replace": "39. Efforts are made to keep her in the ordinary ways of the spiritual life.\n\nThis distressed me greatly, and I made every",
+  "why": "p. 53: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0043",
+  "find": "Although my sensitive nature felt keenly all humiliations",
+  "replace": "40. Her thirst for humiliations and mortifications.\n\nAlthough my sensitive nature felt keenly all humiliations",
+  "why": "p. 54: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0044",
+  "find": "I will mention only one of these occasions",
+  "replace": "41. Heroic efforts to overcome a natural repugnance.\n\nI will mention only one of these occasions",
+  "why": "p. 55: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0045",
+  "find": "After this sacrifice, my Sovereign Lord redoubled His",
+  "replace": "42. This sacrifice obtains for her a fresh abundance of graces.\n\nAfter this sacrifice, my Sovereign Lord redoubled His",
+  "why": "p. 56: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0045",
+  "find": "All this gave rise to fresh trials as",
+  "replace": "43. They have fears concerning her vocation. Our Lord becomes her surety.\n\nAll this gave rise to fresh trials as",
+  "why": "p. 56: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0047",
+  "find": "Having at last attained the long desired happiness",
+  "replace": "44. Margaret Mary is professed. (Nov. 6th, 1672.)\n\nHaving at last attained the long desired happiness",
+  "why": "p. 58: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0048",
+  "find": "From that time forward, He allowed me continually",
+  "replace": "45. She is gratified with a mysterious presence of her Divine Master.\n\nFrom that time forward, He allowed me continually",
+  "why": "p. 58: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0049",
+  "find": "He deigned to converse with me sometimes as",
+  "replace": "46. The two sanctities of love and of justice.\n\nHe deigned to converse with me sometimes as",
+  "why": "p. 59: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0051",
+  "find": "As I held nothing back from my Superior",
+  "replace": "47. She endeavours to turn aside from extraordinary ways and complains to Our Lord.\n\nAs I held nothing back from my Superior",
+  "why": "p. 60: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0052",
+  "find": "After Holy Communion He asked me to renew",
+  "replace": "48. Our Lord again requires her to abandon herself to Him.\n\nAfter Holy Communion He asked me to renew",
+  "why": "p. 62: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0053",
+  "find": "Immediately a large cross was shown me, the",
+  "replace": "49. The flowers and the thorns of the cross. Three imperious desires.\n\nImmediately a large cross was shown me, the",
+  "why": "p. 62: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0054",
+  "find": "I no longer cared for time or place,",
+  "replace": "50. She looks after the ass and foal of the Monastery during her retreat before Profession, and receives the grace of a burning love of the cross.\n\nI no longer cared for time or place,",
+  "why": "p. 63: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0055",
+  "find": "One day on account of some fault which",
+  "replace": "51. Exigencies of the Sanctity of God.\n\nOne day on account of some fault which",
+  "why": "p. 64: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0055",
+  "find": "Although His pure and penetrating (Eyes) discover even",
+  "replace": "52. He rejects the works performed through self-will.\n\nAlthough His pure and penetrating (Eyes) discover even",
+  "why": "p. 64: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0057",
+  "find": "One day, having a little more leisure,—for the",
+  "replace": "53. She rests upon the Breast of Our Lord Who for the first time reveals to her His Heart, inflaming hers with love.\n\nOne day, having a little more leisure,—for the",
+  "why": "p. 67: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0058",
+  "find": "After such a signal favour which lasted for",
+  "replace": "54. As a sign she continues to suffer from a pain in her side, and she becomes “the disciple of the Sacred Heart.”\n\nAfter such a signal favour which lasted for",
+  "why": "p. 67: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0060",
+  "find": "On the First Friday of each month, the",
+  "replace": "55. On the First Friday of each month the Sacred Heart is shown to her as a resplendent sun or a glowing furnace.\n\n56. She is to supply for the ingratitude of men.\n\n57. She must communicate as often as obedience will permit, especially on the First Fridays. She is to make the Holy Hour.\n\nOn the First Friday of each month, the",
+  "why": "p. 69: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0061",
+  "find": "I lost all consciousness during that time and",
+  "replace": "58. Her Superior mortifies her and refuses her everything. Margaret Mary is seized with a violent fever.\n\nI lost all consciousness during that time and",
+  "why": "p. 70: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0063",
+  "find": "Our Lord still continued to favour me with",
+  "replace": "59. The Three Persons of the Blessed Trinity appear to her.\n\nOur Lord still continued to favour me with",
+  "why": "p. 72: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0064",
+  "find": "Being ordered to ask Our Lord for health,",
+  "replace": "60. She is ordered to ask for health as a proof of the divine origin of her revelations.\n\nBeing ordered to ask Our Lord for health,",
+  "why": "p. 73: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0065",
+  "find": "My Sovereign Lord continued to favour me with",
+  "replace": "61. The sanctity of God cannot endure the least stain.\n\nMy Sovereign Lord continued to favour me with",
+  "why": "p. 74: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0066",
+  "find": "On one occasion I yielded to a slight",
+  "replace": "62. Our Lord shows her in a picture the summary of all her misery.\n\nOn one occasion I yielded to a slight",
+  "why": "p. 74: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0067",
+  "find": "When I was preparing to make my annual",
+  "replace": "63. God requires humility and sincerity in confession.\n\nWhen I was preparing to make my annual",
+  "why": "p. 75: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0068",
+  "find": "But as this Sovereign Spirit which acted in",
+  "replace": "64. She fears that the Spirit by which she is led is not the Spirit of God.\n\nBut as this Sovereign Spirit which acted in",
+  "why": "p. 77: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0068",
+  "find": "I therefore made my annual confession, after which",
+  "replace": "65. The robe of innocence.\n\nI therefore made my annual confession, after which",
+  "why": "p. 77: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0069",
+  "find": "This only Love of my soul appeared to",
+  "replace": "66. Double picture of a happy life and of a crucified life.\n\nThis only Love of my soul appeared to",
+  "why": "p. 78: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0070",
+  "find": "My dispositions were so changed that I no",
+  "replace": "67. God enlightens the Superior as to the manner in which she should direct her.\n\nMy dispositions were so changed that I no",
+  "why": "p. 79: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0071",
+  "find": "As it was at Holy Communion and during",
+  "replace": "68. Satan is permitted to tempt her.\n\nAs it was at Holy Communion and during",
+  "why": "p. 79: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0072",
+  "find": "I was at that time placed as aid",
+  "replace": "69. She becomes the butt of the persecutions of Satan and is sustained by her angel guardian who reproves her when necessary.\n\nI was at that time placed as aid",
+  "why": "p. 80: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0073",
+  "find": "This Sanctity of Love urged me so strongly",
+  "replace": "70. The salutary bread of suffering.\n\nThis Sanctity of Love urged me so strongly",
+  "why": "p. 81: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0074",
+  "find": "I was so extremely dainty that the least",
+  "replace": "71. She overcomes her natural delicacy by heroic actions.\n\nI was so extremely dainty that the least",
+  "why": "p. 82: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0077",
+  "find": "“I will give thee My Heart, but thou",
+  "replace": "72. Our Lord asks her for a painful sacrifice on behalf of her community.\n\n73. Having at first resisted, the sacrifice is required of her under more painful conditions.\n\n“I will give thee My Heart, but thou",
+  "why": "p. 84: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0080",
+  "find": "Having at length done what my Sovereign Lord",
+  "replace": "74. The night of agony.\n\nHaving at length done what my Sovereign Lord",
+  "why": "p. 87: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0081",
+  "find": "These sacred instructions were given me by my",
+  "replace": "75. She continues to suffer in order to appease the justice of God.\n\nThese sacred instructions were given me by my",
+  "why": "p. 87: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0082",
+  "find": "It was observed that I ate nothing for",
+  "replace": "76. The refectory is a place of torture to her.\n\nIt was observed that I ate nothing for",
+  "why": "p. 89: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0082",
+  "find": "But to return to the state of suffering",
+  "replace": "77. They look upon her as being possessed by the devil.\n\nBut to return to the state of suffering",
+  "why": "p. 89: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0084",
+  "find": "This was a terrible blow to me, for",
+  "replace": "78. She tries to free herself from the Spirit which governs her.\n\nThis was a terrible blow to me, for",
+  "why": "p. 90: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0085",
+  "find": "O my Lord and my God, Who alone",
+  "replace": "79. Repeated expression of her repugnance to write her life.\n\nO my Lord and my God, Who alone",
+  "why": "p. 91: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0086",
+  "find": "In the midst of all my fears and",
+  "replace": "80. Our Lord sends her the Rev. Father de la Colombière.\n\nIn the midst of all my fears and",
+  "why": "p. 92: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0088",
+  "find": "When that holy man came and was addressing",
+  "replace": "81. The Rev. Father reassures her and teaches her to value the gifts of God.\n\nWhen that holy man came and was addressing",
+  "why": "p. 93: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0090",
+  "find": "One day when he came to say Mass",
+  "replace": "82. “Pure love unites these three hearts for ever.”\n\n83. Father de la Colombière orders her to write an account of what takes place within her.\n\nOne day when he came to say Mass",
+  "why": "p. 95: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0091",
+  "find": "On one occasion my Sovereign Sacrificer asked me",
+  "replace": "84. Deed drawn up by Mother Greyfié. In return Our Lord makes Margaret Mary a donation which she writes in her blood and signs on her heart in letters of blood. (Dec. 31st, 1678.)\n\nOn one occasion my Sovereign Sacrificer asked me",
+  "why": "p. 97: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0093",
+  "find": "For, in the midst of all that I",
+  "replace": "85. Everything becomes a source of humiliation to her, without her being able to seek consolation elsewhere than in Our Lord.\n\nFor, in the midst of all that I",
+  "why": "p. 98: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0094",
+  "find": "Ah! I assure you, that without the Blessed",
+  "replace": "86. “Without the Blessed Sacrament and the cross I could not live.” A perfect copy of Jesus Crucified.\n\nAh! I assure you, that without the Blessed",
+  "why": "p. 99: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0095",
+  "find": "On one occasion my Sovereign Lord gave me",
+  "replace": "87. She passes fifty days without drinking in honour of Our Lord's thirst on the Cross.\n\nOn one occasion my Sovereign Lord gave me",
+  "why": "p. 100: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0097",
+  "find": "During that time I endured great assaults on",
+  "replace": "88. She is violently tempted to despair, pride and gluttony.\n\nDuring that time I endured great assaults on",
+  "why": "p. 101: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0098",
+  "find": "My persecutor did not cease to attack me",
+  "replace": "89. She is assailed one day with a certain temptation while taking the place of the King before the Blessed Sacrament.\n\nMy persecutor did not cease to attack me",
+  "why": "p. 102: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0098",
+  "find": "In the first place He wished me to",
+  "replace": "90. Everywhere she finds the bitterness of Calvary.\n\nIn the first place He wished me to",
+  "why": "p. 102: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0100",
+  "find": "Moreover, He willed that I should receive everything",
+  "replace": "91. Our Lord wills that she should accept all as coming from Him and be occupied solely with Him.\n\nMoreover, He willed that I should receive everything",
+  "why": "p. 104: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0102",
+  "find": "Being before the Blessed Sacrament one day of",
+  "replace": "92. The great revelation of the devotion to the Sacred Heart. (June, 1675.)\n\n93. She is to address herself to Father de la Colombière for the accomplishment of this design.\n\nBeing before the Blessed Sacrament one day of",
+  "why": "p. 106: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0103",
+  "find": "As yet I had been unable to find",
+  "replace": "94. The feast of St. Margaret, July 20th, 1685.\n\n95. The little feast in the novitiate gives rise to contradictions.\n\nAs yet I had been unable to find",
+  "why": "p. 107: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0104",
+  "find": "As for myself these sufferings were a great",
+  "replace": "96. Persecution on account of the dismissal of Mlle. de Chambron.\n\nAs for myself these sufferings were a great",
+  "why": "p. 108: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0104",
+  "find": "If only I had been free to communicate",
+  "replace": "97. Her ardent desire for Holy Communion wins for her from Our Lord an incomparable answer which fills her with love and gratitude.\n\nIf only I had been free to communicate",
+  "why": "p. 108: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0106",
+  "find": "On one occasion when I was praying before",
+  "replace": "98. She relieves the suffering soul of a Benedictine.\n\nOn one occasion when I was praying before",
+  "why": "p. 109: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0108",
+  "find": "My Sovereign Lord also made known to me",
+  "replace": "99. Our Lord causes her to endure the anguish of a soul threatened with damnation.\n\nMy Sovereign Lord also made known to me",
+  "why": "p. 111: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0109",
+  "find": "I acknowledge that I could not long have",
+  "replace": "100. She offers herself to bear the weight of the Divine wrath in the place of guilty souls.\n\nI acknowledge that I could not long have",
+  "why": "p. 112: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0110",
+  "find": "Another time, when the Sisters were working in",
+  "replace": "101. The harmony of the Seraphim, her divine associates.\n\nAnother time, when the Sisters were working in",
+  "why": "p. 113: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0111",
+  "find": "Once when one of our Sisters was in",
+  "replace": "102. She obtains by a painful sacrifice the grace of the last Sacraments for the little Sister de Senecé.\n\nOnce when one of our Sisters was in",
+  "why": "p. 114: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0112",
+  "find": "In order to show the extent of my",
+  "replace": "103. The Holy Name of Jesus on her heart.\n\nIn order to show the extent of my",
+  "why": "p. 115: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0115",
+  "find": "My infirmities were so continual that I was",
+  "replace": "104. Mother Greyfié orders her to ask for five months of health, as a proof that it is truly the Spirit of God Which guides her.\n\nMy infirmities were so continual that I was",
+  "why": "p. 117: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0116",
+  "find": "At another time when I was suffering from",
+  "replace": "105. Mother Greyfié makes her leave the Infirmary in spite of the fever from which she is suffering in order to send her into Retreat. Our Lord cures her.\n\nAt another time when I was suffering from",
+  "why": "p. 118: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0117",
+  "find": "I never spent a retreat in such joy",
+  "replace": "106. She experiences exquisite joys in this retreat and exercises the greatest rigour upon herself. Our Lord restrains her in the excess of her penances.\n\nI never spent a retreat in such joy",
+  "why": "p. 119: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0119",
+  "find": "Once, as I was approaching the Holy Table,",
+  "replace": "107. He places on her head a crown of thorns.\n\nOnce, as I was approaching the Holy Table,",
+  "why": "p. 120: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0120",
+  "find": "Another time during the carnival, that is to",
+  "replace": "108. She carries the cross with Our Lord and consents to be crucified by a severe illness.\n\nAnother time during the carnival, that is to",
+  "why": "p. 121: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0122",
+  "find": "These desires for suffering generally lasted the whole",
+  "replace": "109. Her sufferings during the time of Carnival.\n\nThese desires for suffering generally lasted the whole",
+  "why": "p. 122: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0122",
+  "find": "When He intended to gratify me with some",
+  "replace": "110. Our Lord gives her occasionally spiritual delights, instead of the sufferings for which she begs.\n\nWhen He intended to gratify me with some",
+  "why": "p. 122: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0123",
+  "find": "Yet, however great my faults may be, that",
+  "replace": "111. The Divine Presence becomes very painful to her when she has in any way incurred His displeasure.\n\nYet, however great my faults may be, that",
+  "why": "p. 123: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ }
+]
