@@ -118,15 +118,17 @@ def test_a_book_builds_from_its_checked_text(book):
     assert (doc.title, doc.author) == (book.title, book.author)
     assert len({p.anchor for p in doc.passages}) == len(doc.passages)
     pieces: dict[str, list[str]] = {}
+    heads: set[str] = set()
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert all(p.metadata["pages"]), p.anchor
         assert not any(mark in p.content for mark in "^|*†‡«»"), p.anchor
         # A mark turned the wrong way stands against a space or a word on its wrong side.
-        assert not re.search(r"“[\s’]|[\w,;:.]“|[(]”|\s”(?!$)", p.content), p.anchor
+        assert not re.search(r"“(?:\s|’(?!Tis\b))|[\w,;:.]“|[(]”|\s”(?!$)", p.content), p.anchor
         # A piece numbered "from-p1-2" goes on with the paragraph the passage before it cut.
         goes_on = re.search(r"/from-p\d+-\d+$", p.anchor)
         pieces.setdefault(list(pieces)[-1] if goes_on else p.anchor, []).append(p.content)
+        heads |= {p.content[h["at"]:h["end"]] for h in p.metadata.get("headings", [])}
     # A paragraph too long for one passage can be cut inside a quotation, so its pieces are
     # read together. A speech of several paragraphs opens a mark at each and closes one at its
     # end, so a paragraph may end inside it where the next opens with its mark again.
@@ -135,7 +137,9 @@ def test_a_book_builds_from_its_checked_text(book):
         text = "".join(paras)
         if text.count("“") == text.count("”"):
             continue
-        for para, following in zip(paras, [*paras[1:], after[0]]):
+        # A speech can also go on under the next section's heading.
+        opening = next((para for para in after if para not in heads), "")
+        for para, following in zip(paras, [*paras[1:], opening]):
             unclosed = para.count("“") - para.count("”")
             unclosed -= sum(para.count(opening) for opening in LEFT_OPEN)
             # A speech's own paragraph may hold a closed quotation in the same marks.
