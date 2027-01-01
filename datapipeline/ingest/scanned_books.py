@@ -72,6 +72,8 @@ class Book:
     # A caution on every passage of one section: (its key, the note in `card_notes.PASSAGE_NOTES`).
     section_notes: tuple[tuple[str, str], ...] = ()
     outline: str = ""     # the outline's name, where two books are read from one OCR work
+    # A pattern for the verse a chapter prints under its title: it stays with the text it opens.
+    epigraph: str | None = None
 
 
 MARMION_LIFE = Book(
@@ -269,7 +271,8 @@ BERNARD_SEASONS = Book(
     "the Year, vol. I (Dublin: Browne and Nolan, 1921), the sermons for Advent, on the Glories of "
     "the Virgin Mother, and from Christmas Eve to the Octave of the Circumcision, Internet Archive "
     "scan, OCR checked against the page images (5.6c)",
-    date_display="12th century", parts=("melleray-bernard-seasons-1b",))
+    date_display="12th century", parts=("melleray-bernard-seasons-1b",),
+    epigraph=r"“[^”]+”—")
 
 LITTLE_FLOWERS = Book(
     "kegan-little-flowers", "littleflowersofs00unse", "little-flowers",
@@ -619,7 +622,11 @@ def build_document(book: Book, data: dict | None = None,
     for section in sections(book, data, outline):
         chapter_key = make_anchor(book.slug, *section.key.split("/"))
         heads = {clean_text(section.paragraphs[j]): lv for j, lv in section.heads.items()}
-        pieces = _pieces(section.paragraphs, frozenset(section.heads),
+        kept = set(section.heads)
+        for j, text in enumerate(section.paragraphs[:-1]):
+            if book.epigraph and j - 1 in kept and re.match(book.epigraph, text):
+                kept.add(j)
+        pieces = _pieces(section.paragraphs, frozenset(kept),
                          re.compile(book.whole) if book.whole else None)
         label = clip_label(section.label)
         anchors = piece_anchors(chapter_key, pieces)

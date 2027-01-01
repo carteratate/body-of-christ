@@ -5689,5 +5689,34 @@
   "find": "see— and",
   "replace": "see—and",
   "why": "the spacing of the dash"
+ },
+ {
+  "passage": "0092",
+  "continues": true,
+  "why": "p. 114: the paragraph runs on from the page before."
+ },
+ {
+  "passage": "0019",
+  "find": "grace thou has found",
+  "replace": "grace thou hast found",
+  "why": "the print's slip, corrected: 'grace thou has found'"
+ },
+ {
+  "passage": "0083",
+  "find": "thou shall be pregnant",
+  "replace": "thou shalt be pregnant",
+  "why": "the print's slip, corrected: 'thou shall be pregnant'"
+ },
+ {
+  "passage": "0038",
+  "find": "his body, Therefore",
+  "replace": "his body. Therefore",
+  "why": "the print's slip, corrected: 'his body, Therefore'"
+ },
+ {
+  "passage": "0087",
+  "find": "the Eternal, Nor",
+  "replace": "the Eternal. Nor",
+  "why": "the print's slip, corrected: 'the Eternal, Nor'"
  }
 ]
