@@ -731,7 +731,7 @@ def test_bonaventure_holiness_of_life():
     assert "fulfilment of duty" in text and "inmost recesses" in text   # words broken over a page
     # No note call, page-foot note or stray mark; the one figure is the 118th Psalm's.
     assert re.findall(r"\d+\w*", text) == ["118th"]
-    assert not re.search(r"[*†‡|^§¶\"]|“ | ”", text)
+    assert not re.search(r"[*†‡|^§¶\"]|“ | ”|\s—|nesss", text)
 
 
 def test_montfort_secret_of_mary():
