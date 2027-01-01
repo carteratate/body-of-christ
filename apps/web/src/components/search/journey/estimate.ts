@@ -15,7 +15,8 @@ export interface Estimate {
 }
 export interface ExpectedLane { readonly kind: LaneKind; readonly usual: number; readonly most: number }
 
-/** Thousands of words in each collection, estimated. */
+/** Thousands of words in each collection, counted on 31 Dec 2026. Never shown: they only set
+ *  the order and widths of the library bar, which can trail a growing library unnoticed. */
 const WORDS = measured.words as Record<string, number>;
 export const wordsIn = (key: string): number => (WORDS[key] ?? 400) * 1000;
 

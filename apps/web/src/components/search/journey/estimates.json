@@ -1,14 +1,14 @@
 {
  "words": {
-  "church-fathers": 12981,
-  "theologians": 9705,
-  "papal": 2979,
-  "summa": 2422,
-  "bible": 845,
-  "roman-curia": 456,
-  "catechism": 444,
-  "councils": 414,
-  "church-law": 353
+  "church-fathers": 15686,
+  "theologians": 11920,
+  "papal": 2916,
+  "summa": 2465,
+  "bible": 892,
+  "catechism": 446,
+  "roman-curia": 432,
+  "councils": 404,
+  "church-law": 258
  },
  "lanes": {
   "bible/10": {
@@ -168,7 +168,7 @@
    "sent": 24.9,
    "joined": 1.1,
    "kept": 19.1,
-   "shown": 9.5
+   "shown": 10.5
   },
   "3": {
    "at": {
@@ -176,12 +176,12 @@
     "found": 5.1,
     "named": 7.9,
     "rated": 12.9,
-    "results": 15.3
+    "results": 15.5
    },
    "sent": 24.1,
    "joined": 1.2,
    "kept": 47.5,
-   "shown": 14.3
+   "shown": 15.6
   },
   "9": {
    "at": {
@@ -189,12 +189,12 @@
     "found": 6.9,
     "named": 6.9,
     "rated": 13.4,
-    "results": 15.9
+    "results": 17.0
    },
    "sent": 9.8,
    "joined": 5.6,
    "kept": 68.8,
-   "shown": 16.1
+   "shown": 18.1
   }
  }
 }
