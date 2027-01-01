@@ -35,6 +35,9 @@ function readInk(element: HTMLElement): Ink {
   return { text, ground, light, muted: token("--color-brand-muted"), onColour: light ? text : ground, font: style.fontFamily };
 }
 
+const searchingIn = (collections: readonly string[]) =>
+  `Searching in ${collections.map((key) => getCollectionMeta(key)?.label ?? key).join(", ")}…`;
+
 export function SearchJourney(props: Props) {
   const box = useRef<HTMLDivElement>(null);
   const base = useRef<HTMLCanvasElement>(null);
@@ -137,7 +140,7 @@ export function SearchJourney(props: Props) {
         }
         fresh = false;
         calm = still;
-        const next = captionFor(scene, plan, time);
+        const next = captionFor(scene, plan, time, searchingIn(scene.seen.started!.collections));
         if (next !== said) { said = next; setCaption(next); }
       }
       if (gone === 1 && said) { said = ""; setCaption(""); }
@@ -148,14 +151,12 @@ export function SearchJourney(props: Props) {
     return () => { cancelAnimationFrame(frame); sizes.disconnect(); themes.disconnect(); };
   }, []);
 
-  const started = props.events.find((e) => e.type === "started");
-  const names = started?.collections.map((key) => getCollectionMeta(key)?.label ?? key).join(", ");
   return (
     <div ref={box} className="absolute inset-0 z-10 bg-brand-bg" data-still={props.still ?? reducedMotion}>
       <canvas ref={base} aria-hidden="true" className="absolute inset-0 h-full w-full" />
       <canvas ref={top} aria-hidden="true" className="absolute inset-0 h-full w-full" />
       <p role="status" className="sr-only">
-        {caption.startsWith("Searching") ? `Searching in ${names}…` : caption}
+        {caption}
       </p>
       <div ref={border} aria-hidden="true" className="pointer-events-none absolute inset-0"
         style={{ boxShadow: `inset 0 0 0 8px ${FALLBACK_HEX}`, opacity: 0 }} />
