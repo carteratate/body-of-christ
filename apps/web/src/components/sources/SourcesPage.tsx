@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useCallback, useDeferredValue, useEffect, useId, useMemo, useRef, useState, startTransition, type ReactNode } from "react";
+import { memo, useCallback, useDeferredValue, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, startTransition, type ReactNode } from "react";
 import { ExternalLink } from "lucide-react";
 import { useAppContext } from "@/components/layout/AppContext";
 import { useGuestGate } from "@/components/layout/guestGate";
@@ -411,6 +411,11 @@ function CollectionSection({ collectionKey, docs, limit, opener }: { collectionK
   return <GenericSection collectionKey={collectionKey} docs={docs} limit={limit} opener={opener} />;
 }
 
+function onResize(changed: () => void): () => void {
+  window.addEventListener("resize", changed);
+  return () => window.removeEventListener("resize", changed);
+}
+
 /** The documents themselves: sections by collection, or a text search's flat list. The first
  *  screens come with the page and the rest just after (useGrowingCount); every heading
  *  counts its whole section from the start. */
@@ -424,6 +429,21 @@ const LibraryList = memo(function LibraryList({ docs, total, flat, collections, 
   nameBible: boolean;
 }) {
   const count = useGrowingCount(total, ROWS);
+  // Once every row has been drawn, and so measured, a phone may skip those off the screen
+  // (`data-rows` in globals.css). Other rows, or another width, start over: a row skipped
+  // before it was drawn has a guessed height, and the list would jump as it is scrolled.
+  const width = useSyncExternalStore(onResize, () => window.innerWidth, () => 0);
+  const rows = useMemo(() => ({ docs, flat, width }), [docs, flat, width]);
+  const [settledRows, setSettledRows] = useState<typeof rows | null>(null);
+  const settled = settledRows === rows;
+  const whole = count >= total;
+  useEffect(() => {
+    if (!whole) return;
+    let cancel: (() => void) | undefined;
+    // From the next frame, which draws them.
+    const frame = requestAnimationFrame(() => { cancel = whenIdle(() => setSettledRows(rows), 1000, 200); });
+    return () => { cancelAnimationFrame(frame); cancel?.(); };
+  }, [whole, rows]);
   const sections = useMemo(() => {
     if (flat) return [];
     const byCollection = new Map<string, SourceDocument[]>();
@@ -445,7 +465,7 @@ const LibraryList = memo(function LibraryList({ docs, total, flat, collections, 
 
   if (flat) {
     return (
-      <section>
+      <section data-rows={settled ? "settled" : ""}>
         <p className="mb-3 text-xs text-brand-muted">{docs.length} {docs.length === 1 ? "document" : "documents"}</p>
         <ul className="space-y-1.5">
           {docs.slice(0, count).map((doc) => <DocRow key={doc.id} doc={doc} opener={opener} nameBible={nameBible} />)}
@@ -454,7 +474,7 @@ const LibraryList = memo(function LibraryList({ docs, total, flat, collections, 
     );
   }
   return (
-    <div className="space-y-8">
+    <div className="space-y-8" data-rows={settled ? "settled" : ""}>
       {sections.filter(({ before }) => before < count).map(({ key, docs: own, before }) => (
         <CollectionSection key={key} collectionKey={key} docs={own} limit={count - before} opener={opener} />
       ))}

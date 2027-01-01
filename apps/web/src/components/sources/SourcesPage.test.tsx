@@ -475,3 +475,24 @@ describe("SourcesPage for a guest (pre-outreach sprint, workstream 2)", () => {
     expect(state.guestGate.requestSignup).toHaveBeenCalledWith("library");
   });
 });
+
+describe("SourcesPage rows a phone may skip", () => {
+  it("waits for each new set of rows, and each new width, to be drawn", async () => {
+    state.listReadingProgress.mockResolvedValue([]);
+    state.sources = ["Confessions", "City of God"].map((title, index) => ({
+      id: `doc-${index}`, title, author: "Augustine", year: 400, collection: "papal", translation: null, chunk_count: 10, metadata: {},
+    })) as unknown as SourceDocument[];
+    const { container } = render(<SourcesPage />);
+    const rows = () => container.querySelector<HTMLElement>("[data-rows]")!.dataset.rows;
+    await waitFor(() => expect(rows()).toBe("settled"));
+
+    fireEvent.change(screen.getByLabelText("Search the Library"), { target: { value: "city" } });
+    expect(screen.queryByText("Confessions")).toBeNull();
+    expect(rows()).toBe("");
+    await waitFor(() => expect(rows()).toBe("settled"));
+
+    act(() => { window.innerWidth += 100; window.dispatchEvent(new Event("resize")); });
+    expect(rows()).toBe("");
+    await waitFor(() => expect(rows()).toBe("settled"));
+  });
+});

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useIntentPrefetch } from "@/lib/useIntentPrefetch";
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import type { SearchSummaryV2 } from "@/lib/api";
 import { trackHistoryRestored } from "@/lib/analytics";
@@ -18,14 +18,16 @@ interface HistorySearchRowProps {
   deleting?: boolean;
   showDate?: boolean;
   /** The pointer rests on, or keyboard focus reaches, the row's link. */
-  onIntent?: () => void;
+  onIntent?: (search: SearchSummaryV2) => void;
   onIntentEnd?: () => void;
-  onReveal: () => void;
+  onReveal: (id: string) => void;
   onClose: () => void;
-  onDelete: () => void;
+  onDelete: (id: string) => void;
 }
 
-export function HistorySearchRow({
+/** Memoized, so that a letter typed above a long history does not draw every row again: the
+ *  callbacks must stay the same between renders. */
+export const HistorySearchRow = memo(function HistorySearchRow({
   search,
   active = false,
   revealed,
@@ -96,7 +98,7 @@ export function HistorySearchRow({
     dragStart.current = null;
     dragCurrentX.current = null;
     setDragX(null);
-    if (finalX <= -SWIPE_THRESHOLD_PX) onReveal();
+    if (finalX <= -SWIPE_THRESHOLD_PX) onReveal(search.id);
     else onClose();
   }
 
@@ -130,7 +132,7 @@ export function HistorySearchRow({
       className="group relative overflow-hidden rounded-md transition-shadow duration-200 hover:shadow-lift has-[a:focus-visible]:shadow-lift"
       onContextMenu={(event) => {
         event.preventDefault();
-        if (!deleting) onReveal();
+        if (!deleting) onReveal(search.id);
       }}
       onKeyDown={(event) => {
         if (event.key === "Escape" && revealed) {
@@ -157,7 +159,7 @@ export function HistorySearchRow({
           onPointerEnter={(event) => {
             if (event.pointerType !== "mouse") return;
             routeIntent.onPointerEnter(event);
-            onIntent?.();
+            if (!search.question_slug) onIntent?.(search);
           }}
           onPointerLeave={() => {
             routeIntent.onPointerLeave();
@@ -167,7 +169,7 @@ export function HistorySearchRow({
           onFocus={(event) => {
             if (!event.currentTarget.matches(":focus-visible")) return;
             routeIntent.onFocus(event);
-            onIntent?.();
+            if (!search.question_slug) onIntent?.(search);
           }}
           onBlur={() => {
             routeIntent.onBlur();
@@ -199,7 +201,7 @@ export function HistorySearchRow({
             event.preventDefault();
             event.stopPropagation();
             focusDeleteAfterReveal.current = event.detail === 0;
-            onReveal();
+            onReveal(search.id);
           }}
           disabled={deleting}
           tabIndex={revealed ? -1 : 0}
@@ -234,7 +236,7 @@ export function HistorySearchRow({
             event.stopPropagation();
             return;
           }
-          onDelete();
+          onDelete(search.id);
         }}
         className={`absolute inset-y-0 right-0 z-20 flex w-[88px] items-center justify-center bg-brand-delete px-3 text-sm font-semibold text-white transition-transform duration-200 hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white disabled:opacity-60 ${
           revealed ? "translate-x-0" : "pointer-events-none translate-x-full"
@@ -244,4 +246,4 @@ export function HistorySearchRow({
       </button>
     </div>
   );
-}
+});

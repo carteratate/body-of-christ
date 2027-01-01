@@ -43,7 +43,9 @@ const toc1 = await json(`${BASE}/v1/documents/${CATENA}/toc`), toc2 = await json
 const long = (toc) => encodeURIComponent(toc.chapters[Math.min(3, toc.chapters.length - 1)].chapter_key);
 const sitemap = await (await fetch(plain(`${BASE}/sitemaps/books.xml`))).text();
 const book = new URL((sitemap.match(/<loc>([^<]*confessions[^<]*)/i) ?? sitemap.match(/<loc>([^<]+)/))[1]).pathname;
-const fix = (p) => (p === "@book" ? book : p.replace("@c1", long(toc1)).replace("@s1", long(toc2)));
+const summaBook = new URL(sitemap.match(/<loc>([^<]*\/summa-theologiae-[^<]*)/)[1]).pathname;
+const summa = [...(await (await fetch(plain(BASE + summaBook))).text()).matchAll(/href="(\/library\/[^"/]+\/[^"]+)"/g)][6][1];
+const fix = (p) => (p === "@book" ? book : p === "@summa" ? summa : p.replace("@c1", long(toc1)).replace("@s1", long(toc2)));
 
 function init() {
   const m = (window.__m = { tasks: [], cls: 0, lcp: 0, inp: 0, seen: {} });
@@ -105,6 +107,7 @@ const nav = async (page, device, label) => { if (device === "phone") { await pag
 const MOVES = [
   ["go search→library", "heavy", "/search", "textarea", async (p, d) => tap(p, await nav(p, d, "Library"), T("span", "^Summa Theologiae$"))],
   ["go library→history", "heavy", "/sources", T("span", "^Summa Theologiae$"), async (p, d) => tap(p, await nav(p, d, "Search History"), "[data-history-row]")],
+  ["browse library, then history", "heavy", "/sources", T("span", "^Summa Theologiae$"), async (p, d) => { await p.waitForTimeout(6000); return tap(p, await nav(p, d, "Search History"), "[data-history-row]"); }],
   ["go history→saved", "heavy", "/history", "[data-history-row]", async (p, d) => tap(p, await nav(p, d, "Saved Passages"), "[data-testid='bookmark-card'],blockquote,.space-y-3 > *:not(.rounded)")],
   ["open saved search", "heavy", "/history", "[data-history-row]", async (p) => tap(p, p.locator("[data-history-row] a").nth(3), "button[aria-controls^='chunk-body-']")],
   ["open book from library, then back", "heavy", "/sources", T("span", "^Summa Theologiae$"), async (p) => {
@@ -116,6 +119,11 @@ const MOVES = [
     const f = p.getByRole("searchbox").or(p.locator("input[placeholder^='Search titles']")).first(); await f.click(); await p.evaluate(() => { __m.inp = 0; __m.tasks = []; });
     await f.pressSequentially("augustine", { delay: 60 }); await p.waitForTimeout(700);
     return p.evaluate(() => ({ main: __m.inp, inp: __m.inp, long: Math.max(0, ...__m.tasks.map((x) => x[1])) })); }],
+  ["type in long history", "heavy", "/history", "[data-history-row]", async (p) => { for (let i = 0; i < 4; i++) { const n = await p.locator("[data-history-row]").count(); await p.getByRole("button", { name: "Load older searches" }).click(); await p.waitForFunction((m) => document.querySelectorAll("[data-history-row]").length > m, n); }
+    await p.getByRole("searchbox").click(); await p.evaluate(() => { __m.inp = 0; __m.tasks = []; }); await p.keyboard.type("gra", { delay: 70 });
+    return p.evaluate(() => ({ main: __m.inp, inp: __m.inp, long: Math.max(0, ...__m.tasks.map((x) => x[1])) })); }],
+  ["public next chapter", null, "@summa", "[id^='anchor-']", async (p) => { await p.waitForTimeout(Number(arg("settle", 2500)));
+    return tap(p, p.getByRole("link", { name: /^next/i }).first(), "[id^='anchor-']:not([data-old])", { mark: () => document.querySelectorAll("[id^='anchor-']").forEach((e) => e.setAttribute("data-old", "1")) }); }],
   ["switch theme", "heavy", "/settings", "[role=switch]", async (p) => { const cur = await p.evaluate(() => document.documentElement.getAttribute("data-theme"));
     return tap(p, p.getByRole("switch", { name: /light/ }), `html[data-theme='${cur === "light" ? "dark" : "light"}'] body`); }],
 ];
