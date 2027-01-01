@@ -108,6 +108,9 @@ PASSAGE_NOTES: dict[str, Note | None] = {
     "The fifteen prayers of this chapter have long gone under the saint's name, but are "
     "probably not hers.": caution(
         "authorship", "Long published under the saint's name, but probably not by her."),
+    # 5.6c: the poems of St. Teresa their editor does not vouch for (`scanned_books.TERESA_POEMS`).
+    "It is not certain that St. Teresa wrote this poem.": caution(
+        "authorship", "It is not certain that St. Teresa wrote this poem."),
     # 5.6b: Campion's Tenth Reason, one sentence of which Rickaby paraphrased.
     **_as_is("card", "wording", "The translator paraphrases one sentence of this chapter."),
     # 5.6a: Ambrose's Letter XXIII (Quasten III).

@@ -11730,6 +11730,46 @@
   "sha1": "98a0cdc9b01120fae5e0938462602c9680c7599d"
  },
  {
+  "document_id": "4b68bc85-8229-5978-bd05-5a61515ee495",
+  "anchor": "poems/21",
+  "collection": "medieval",
+  "title": "Poems of St. Teresa",
+  "language": "it",
+  "words": 8,
+  "starts": "holy cross en la cruz está",
+  "sha1": "72479ef2fe549fa2d329cbfd9f7cf54e692269fd"
+ },
+ {
+  "document_id": "4b68bc85-8229-5978-bd05-5a61515ee495",
+  "anchor": "poems/24",
+  "collection": "medieval",
+  "title": "Poems of St. Teresa",
+  "language": "la",
+  "words": 9,
+  "starts": "crib pues el amor mihi autem",
+  "sha1": "4124f57a2686288ef730c6dbb9e22155d58a0286"
+ },
+ {
+  "document_id": "4b68bc85-8229-5978-bd05-5a61515ee495",
+  "anchor": "poems/28",
+  "collection": "medieval",
+  "title": "Poems of St. Teresa",
+  "language": "fr",
+  "words": 7,
+  "starts": "epiphany pues que la estrella since",
+  "sha1": "3ca7af32d63ecbd87cbf5360e7f7e1af0afb2e3e"
+ },
+ {
+  "document_id": "4b68bc85-8229-5978-bd05-5a61515ee495",
+  "anchor": "poems/29",
+  "collection": "medieval",
+  "title": "Poems of St. Teresa",
+  "language": "it",
+  "words": 7,
+  "starts": "st andrew si el padecer con",
+  "sha1": "f3e1c0babaee37f6c634a951c75b3151e0c5b901"
+ },
+ {
   "document_id": "4c53f2e6-cb18-5922-a96e-41b5b30b84d1",
   "anchor": "letters-to-persons-in-religion/book-6/letter-4",
   "collection": "medieval",

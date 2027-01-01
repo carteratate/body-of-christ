@@ -60,5 +60,23 @@
   "unit": "work"
  },
  "reader_view": "ingest.scanned_books:reader_view",
- "names": []
+ "names": [
+  "camest",
+  "choosest",
+  "forsakest",
+  "givest",
+  "grandeurs",
+  "hadst",
+  "hearest",
+  "heartedness",
+  "holdest",
+  "knowest",
+  "lovest",
+  "needest",
+  "pleaseth",
+  "provest",
+  "providest",
+  "seekest",
+  "sheddedst"
+ ]
 }

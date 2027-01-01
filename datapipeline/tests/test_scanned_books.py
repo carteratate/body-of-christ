@@ -709,6 +709,10 @@ def test_teresa_minor_works():
     poems = texts["poems"]
     assert "Draws near" not in poems and "so clear!\n—Angels, for the Dawn draws near.\n\nHark!" in poems
     assert "—God and my happy destiny!" in poems           # lost at the foot of p. 28
+    # A caution stands on the 20 poems the editor does not vouch for.
+    doubted = {p.chapter_key.split("/")[1] for p in M.build_document(M.TERESA_POEMS).passages
+               if p.note == M.TERESA_POEM_DOUBT}
+    assert len(doubted) == 20 and not doubted & {"1", "2", "3", "4", "12", "21", "25", "prayer"}
     # Poems 35 and 36 are not hers.
     assert "I am not moved, my God" not in poems and "Jesus of Nazareth" not in poems
 

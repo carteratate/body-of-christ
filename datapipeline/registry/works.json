@@ -88022,6 +88022,122 @@
   "card_translator": ""
  },
  {
+  "work_id": "medieval/theologians-minorworksofstte00tere-0-conceptions-of-the-love-of-god",
+  "document_id": "a85c200b-8f5f-54be-821a-ca3adf852a50",
+  "collection": "medieval",
+  "source_key": "theologians/minorworksofstte00tere_0/conceptions-of-the-love-of-god",
+  "title": "Conceptions of the Love of God",
+  "author": "Teresa of Avila",
+  "frozen_on": "2027-01-01",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": []
+ },
+ {
+  "work_id": "medieval/theologians-minorworksofstte00tere-0-exclamations",
+  "document_id": "d74e3182-5884-5eec-bd3d-a70323e3437b",
+  "collection": "medieval",
+  "source_key": "theologians/minorworksofstte00tere_0/exclamations",
+  "title": "Exclamations of the Soul to God",
+  "author": "Teresa of Avila",
+  "frozen_on": "2027-01-01",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": []
+ },
+ {
+  "work_id": "medieval/theologians-minorworksofstte00tere-0-maxims",
+  "document_id": "e7f653d6-c0e9-5905-9e96-629ffac10367",
+  "collection": "medieval",
+  "source_key": "theologians/minorworksofstte00tere_0/maxims",
+  "title": "Maxims of St. Teresa",
+  "author": "Teresa of Avila",
+  "frozen_on": "2027-01-01",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": []
+ },
+ {
+  "work_id": "medieval/theologians-minorworksofstte00tere-0-poems",
+  "document_id": "4b68bc85-8229-5978-bd05-5a61515ee495",
+  "collection": "medieval",
+  "source_key": "theologians/minorworksofstte00tere_0/poems",
+  "title": "Poems of St. Teresa",
+  "author": "Teresa of Avila",
+  "frozen_on": "2027-01-01",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": []
+ },
+ {
   "work_id": "medieval/theologians-moraltheology01kochuoft-moral-theology-introduction-morality",
   "document_id": "5e82052d-a521-5155-9e52-661c867bcbc2",
   "collection": "medieval",

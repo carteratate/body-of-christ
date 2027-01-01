@@ -300,12 +300,15 @@ TERESA_MAXIMS = Book(
 TERESA_POEMS_NOTE = ("Not every poem here is certainly Teresa's. The 1913 editor, Benedict Zimmerman, "
                      "is sure of Poems 1 to 4, 6, 8, 10, 13, 14, 20, 22 and 25, and almost sure of 12 "
                      "and 21. He leaves some of the others open.")
+TERESA_POEM_DOUBT = "It is not certain that St. Teresa wrote this poem."
 TERESA_POEMS = Book(
     "baker-teresa-poems", "minorworksofstte00tere_0", "poems",
     "Poems of St. Teresa", "Teresa of Avila", 1582, "poem",
     "Minor Works of St. Teresa, translated by the Benedictines of Stanbrook, revised by Benedict "
     "Zimmerman (London: Thomas Baker, 1913), the Poems, Internet Archive scan, OCR checked against "
-    "the page images (5.6c)", date_display="by 1582", notes=TERESA_POEMS_NOTE)
+    "the page images (5.6c)", date_display="by 1582", notes=TERESA_POEMS_NOTE,
+    section_notes=tuple((str(n), TERESA_POEM_DOUBT)
+                        for n in (5, 7, 9, 11, *range(15, 20), 23, 24, *range(26, 35))))
 
 LITTLE_FLOWERS = Book(
     "kegan-little-flowers", "littleflowersofs00unse", "little-flowers",
