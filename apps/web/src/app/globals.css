@@ -195,6 +195,11 @@ html[data-missing~="reader"] :is(.missing-account, .missing-guest) header { disp
   /* The control's own text colour: accent on outline buttons, the page colour
      on an accent-filled button, so the line shows in both themes and on hover. */
   background-color: currentColor;
+}
+
+/* Only while it shows. Running unseen, one in each of the Library's thousand rows kept the
+   browser drawing every frame for as long as the page was open. */
+.nav-pending[data-pending="true"] > span {
   animation: nav-pending-sweep 0.9s ease-in-out infinite;
 }
 
@@ -204,7 +209,8 @@ html[data-missing~="reader"] :is(.missing-account, .missing-guest) header { disp
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-pending > span {
+  .nav-pending > span,
+  .nav-pending[data-pending="true"] > span {
     width: 100%;
     animation: none;
   }
