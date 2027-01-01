@@ -6,6 +6,7 @@ import {
   EVENTS,
   campaignSlug,
   capture,
+  capturePageview,
   analyticsPath,
   beforeSend,
   initAnalytics,
@@ -17,7 +18,11 @@ import {
 import { claimMovedWork } from "./analytics-rules";
 
 const posthog = vi.hoisted(() => ({ init: vi.fn(), capture: vi.fn(), register: vi.fn(), register_once: vi.fn(), onSessionId: vi.fn() }));
-vi.mock("posthog-js", () => ({ default: posthog }));
+vi.mock("posthog-js/dist/module.slim", () => ({ default: posthog }));
+
+/** PostHog's code arrives after the page: wait for it, and for what waited on it. */
+const arrived = () => vi.waitFor(() => expect(posthog.onSessionId).toHaveBeenCalled());
+const now = { timestamp: expect.any(Date) };
 
 beforeEach(() => {
   process.env.NEXT_PUBLIC_POSTHOG_KEY = "test-key";
@@ -53,11 +58,12 @@ describe("event properties", () => {
     })).toEqual({});
   });
 
-  it("names a question page by the ID the API served, and by nothing else", () => {
+  it("names a question page by the ID the API served, and by nothing else", async () => {
     expect(sanitizeEventProperties("example_search_started", { slug: "why-forgive" })).toEqual({});
     trackQuestionViewed({ questionId: "why-forgive", passageCount: 12, isGuest: true });
+    await arrived();
     expect(posthog.capture).toHaveBeenLastCalledWith("example_viewed",
-      expect.objectContaining({ audience: "guest", slug: "why-forgive", available: true, passage_count: 12 }));
+      expect.objectContaining({ audience: "guest", slug: "why-forgive", available: true, passage_count: 12 }), now);
     expect(sanitizeEventProperties("example_search_started", { slug: "why-forgive" })).toEqual({ slug: "why-forgive" });
     expect(sanitizeEventProperties("example_search_started", { slug: "why does God allow it" })).toEqual({});
     expect(analyticsPath("/questions/why-does-god-allow-suffering")).toBe("/questions/[question]");
@@ -86,24 +92,61 @@ describe("event properties", () => {
 });
 
 describe("capture", () => {
-  it("sends the sanitized properties only", () => {
+  it("sends the sanitized properties only", async () => {
+    initAnalytics();
+    await arrived();
     capture("passage_copied", { audience: "guest", collection: "bible", text: "In the beginning" } as never);
     expect(posthog.capture).toHaveBeenCalledWith("passage_copied", { audience: "guest", collection: "bible" });
   });
 
-  it("sends nothing without a key", () => {
+  it("keeps what happens before PostHog arrives, in order, with its own page and time", async () => {
+    window.history.replaceState(null, "", "/reader/guest/3f2b8c1e-1d2a-4c5b-9e8f-0a1b2c3d4e5f?anchor=x");
+    const before = Date.now();
+    capturePageview(window.location.pathname);
+    capture("passage_copied", { audience: "guest", collection: "bible", text: "In the beginning" } as never);
+    window.history.replaceState(null, "", "/search/guest");
+    expect(posthog.capture).not.toHaveBeenCalled();
+    await arrived();
+    const page = { $current_url: "/reader/guest/[id]", $pathname: "/reader/guest/[id]" };
+    expect(posthog.capture.mock.calls).toEqual([
+      ["$pageview", page, now],
+      ["passage_copied", { ...page, audience: "guest", collection: "bible" }, now],
+    ]);
+    const { timestamp } = posthog.capture.mock.calls[0][2] as { timestamp: Date };
+    expect(timestamp.getTime()).toBeGreaterThanOrEqual(before);
+  });
+
+  it("does not ask for PostHog's code before the page has loaded", async () => {
+    const state = vi.spyOn(document, "readyState", "get").mockReturnValue("interactive");
+    capture("passage_copied", { audience: "guest", collection: "bible" });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(posthog.init).not.toHaveBeenCalled();
+    window.dispatchEvent(new Event("load"));
+    await arrived();
+    expect(posthog.capture).toHaveBeenCalledTimes(1);
+    state.mockRestore();
+  });
+
+  it("sends nothing without a key", async () => {
     delete process.env.NEXT_PUBLIC_POSTHOG_KEY;
     capture("passage_copied", { audience: "guest", collection: "bible" });
+    await new Promise((resolve) => setTimeout(resolve, 20));
     expect(posthog.init).not.toHaveBeenCalled();
     expect(posthog.capture).not.toHaveBeenCalled();
   });
 
-  it("never throws when PostHog fails", () => {
+  it("never throws when PostHog fails", async () => {
+    initAnalytics();
+    await arrived();
     posthog.capture.mockImplementationOnce(() => { throw new Error("blocked"); });
     expect(() => capture("passage_copied", { audience: "guest", collection: "bible" })).not.toThrow();
     posthog.init.mockImplementationOnce(() => { throw new Error("blocked"); });
     resetAnalyticsForTests();
+    vi.clearAllMocks();
     expect(() => capture("passage_copied", { audience: "guest", collection: "bible" })).not.toThrow();
+    await vi.waitFor(() => expect(posthog.init).toHaveBeenCalled());
+    expect(() => capture("passage_copied", { audience: "guest", collection: "bible" })).not.toThrow();
+    expect(posthog.capture).not.toHaveBeenCalled();
   });
 });
 
@@ -187,11 +230,12 @@ describe("link markers", () => {
     expect(readLinkMarkers("?restore=abc")).toEqual({ internal: null, campaign: null, remainingSearch: "?restore=abc", changed: false });
   });
 
-  it("marks the browser internal, keeps the first campaign, and cleans the address bar", () => {
+  it("marks the browser internal, keeps the first campaign, and cleans the address bar", async () => {
     window.history.replaceState(null, "", "/search/guest?internal=1&ref=fr-mike&x=1#top");
     let searchAtInit = "";
     posthog.init.mockImplementationOnce(() => { searchAtInit = window.location.search; });
     initAnalytics();
+    await arrived();
     // Gone before PostHog starts, so not even its session-entry fields see them.
     expect(searchAtInit).toBe("?x=1");
     expect(posthog.register).toHaveBeenCalledWith({ internal: true });
@@ -200,29 +244,48 @@ describe("link markers", () => {
     expect(window.location.pathname + window.location.search + window.location.hash).toBe("/search/guest?x=1#top");
   });
 
-  it("does not register a rejected campaign", () => {
+  it("hands the markers to the next page when this one is left before PostHog starts", async () => {
+    // What a page left early leaves in the tab: its address was already cleaned.
+    window.sessionStorage.setItem("tc_link_markers", JSON.stringify({ internal: true, campaign: "fr-mike" }));
+    window.history.replaceState(null, "", "/search/guest");
+    initAnalytics();
+    expect(window.sessionStorage.getItem("tc_link_markers")).not.toBeNull();
+    await arrived();
+    expect(posthog.register).toHaveBeenCalledWith({ internal: true });
+    expect(posthog.register_once).toHaveBeenCalledWith({ campaign: "fr-mike" });
+    expect(window.sessionStorage.getItem("tc_link_markers")).toBeNull();
+  });
+
+  it("does not register a rejected campaign", async () => {
     window.history.replaceState(null, "", "/?ref=someone@example.com");
     initAnalytics();
+    await arrived();
     expect(posthog.register_once).not.toHaveBeenCalledWith(expect.objectContaining({ campaign: expect.anything() }));
     expect(window.location.search).toBe("");
   });
 });
 
 describe("signup_completed", () => {
-  it("is sent once from the auth callback's cookie, which is then deleted", () => {
+  it("is sent once from the auth callback's cookie, which is then deleted", async () => {
     document.cookie = "tc_signup_completed=google; path=/";
     initAnalytics();
-    expect(posthog.capture).toHaveBeenCalledWith("signup_completed", { method: "google" });
+    // Still there for the next page, should this one be left before PostHog starts.
+    expect(document.cookie).toContain("tc_signup_completed=google");
+    initAnalytics();
+    await arrived();
+    expect(posthog.capture).toHaveBeenCalledWith("signup_completed", expect.objectContaining({ method: "google" }), now);
     expect(document.cookie).not.toContain("tc_signup_completed");
     resetAnalyticsForTests();
     vi.clearAllMocks();
     initAnalytics();
+    await arrived();
     expect(posthog.capture).not.toHaveBeenCalled();
   });
 
-  it("ignores a cookie value outside the closed set", () => {
+  it("ignores a cookie value outside the closed set", async () => {
     document.cookie = "tc_signup_completed=someone%40example.com; path=/";
     initAnalytics();
+    await arrived();
     expect(posthog.capture).not.toHaveBeenCalled();
   });
 });

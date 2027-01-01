@@ -1,6 +1,6 @@
 "use client";
 
-import posthog from "posthog-js";
+import type posthogSlim from "posthog-js/dist/module.slim";
 import { ALL_COLLECTION_KEYS, canonicalCollectionKey } from "@/lib/collections";
 import {
   analyticsPath,
@@ -25,9 +25,14 @@ export { analyticsPath, campaignSlug, readLinkMarkers } from "@/lib/analytics-ru
  *   text, passage text, notes, document IDs, emails, tokens and URLs cannot leave.
  * - Analytics never block or break the app: capture is synchronous, never awaited,
  *   and every call is wrapped so a failing or absent PostHog changes nothing.
+ * - PostHog's code is fetched only once the page has loaded, in its slim build: the
+ *   features it leaves out (replay, surveys, autocapture) are off in `analyticsConfig`.
+ *   Events before then wait in `waiting`, with their own time and page.
  * - Nothing is sent without `NEXT_PUBLIC_POSTHOG_KEY` (unset in development and in
  *   Vercel previews) or from a development build.
  */
+
+type PostHog = typeof posthogSlim;
 
 // ── Property specs ────────────────────────────────────────────────────────────
 
@@ -263,22 +268,60 @@ function consumeLinkMarkers(): LinkMarkers {
     // Keeps Next's history state, so the router does not treat it as a navigation.
     window.history.replaceState(window.history.state, "", `${pathname}${markers.remainingSearch}${hash}`);
   }
-  return markers;
+  const kept = keptMarkers();
+  const all = { ...markers, internal: markers.internal ?? kept.internal, campaign: kept.campaign ?? markers.campaign };
+  if (markers.changed) keepMarkers(all);
+  return all;
 }
 
-function applyLinkMarkers(markers: LinkMarkers) {
+// The address loses its markers before PostHog is there to store them. Until it is, they are
+// kept for the tab, so a page left early hands them to the next.
+const KEPT_MARKERS_KEY = "tc_link_markers";
+
+function keepMarkers({ internal, campaign }: LinkMarkers) {
+  try {
+    window.sessionStorage.setItem(KEPT_MARKERS_KEY, JSON.stringify({ internal, campaign }));
+  } catch {
+    // Storage is off: this page load still has them.
+  }
+}
+
+function keptMarkers(): Pick<LinkMarkers, "internal" | "campaign"> {
+  try {
+    const { internal, campaign } = JSON.parse(window.sessionStorage.getItem(KEPT_MARKERS_KEY) ?? "{}");
+    return {
+      internal: typeof internal === "boolean" ? internal : null,
+      campaign: typeof campaign === "string" && campaignSlug(campaign) === campaign ? campaign : null,
+    };
+  } catch {
+    return { internal: null, campaign: null };
+  }
+}
+
+function applyLinkMarkers(posthog: PostHog, markers: LinkMarkers) {
   if (markers.internal !== null) posthog.register({ internal: markers.internal });
   posthog.register_once({ internal: false });
   if (markers.campaign) posthog.register_once({ campaign: markers.campaign });
+  try {
+    window.sessionStorage.removeItem(KEPT_MARKERS_KEY);
+  } catch {
+    // Storage is off, so nothing was kept.
+  }
 }
 
-/** The method the auth callback left for a just-confirmed new account, consumed once. */
-function consumeSignupCookie(): SignupMethod | null {
+/** The method the auth callback left for a just-confirmed new account. The cookie stays
+ *  until PostHog has the event (`forgetSignupCookie`). */
+function readSignupCookie(): SignupMethod | null {
   const match = document.cookie.split("; ").find((part) => part.startsWith(`${SIGNUP_COOKIE}=`));
   if (!match) return null;
-  document.cookie = `${SIGNUP_COOKIE}=; Max-Age=0; Path=/; SameSite=Lax`;
   const value = match.slice(SIGNUP_COOKIE.length + 1);
-  return value === "email" || value === "google" ? value : null;
+  if (value === "email" || value === "google") return value;
+  forgetSignupCookie();
+  return null;
+}
+
+function forgetSignupCookie() {
+  document.cookie = `${SIGNUP_COOKIE}=; Max-Age=0; Path=/; SameSite=Lax`;
 }
 
 // ── PostHog setup and capture ─────────────────────────────────────────────────
@@ -290,6 +333,10 @@ export function analyticsKey(): string | null {
 }
 
 let initialized = false;
+let sdk: PostHog | null = null;
+/** Events from before PostHog's code arrived, oldest first. */
+let waiting: { event: string; properties: Record<string, unknown>; at: Date }[] = [];
+const MOST_WAITING = 100;
 
 /** The PostHog configuration: every automatic capture off, the allowlist last. */
 export function analyticsConfig() {
@@ -342,6 +389,15 @@ function referrerOrigin(referrer: unknown): unknown {
   }
 }
 
+// The page this visit opened on, until PostHog has started. It starts after the page has
+// loaded, when the reader may have moved on, and would name that page as the session's first.
+let landing: string | null = null;
+
+function startedOnThisPage(state: StoredState): boolean {
+  const started = (state.props.$sesid as unknown[] | undefined)?.[2];
+  return typeof started === "number" && started >= Math.floor(performance.timeOrigin);
+}
+
 /** Rewrites the stored state so it holds no full URL or referrer. Keeps the anonymous IDs. */
 function scrubStoredState(state: StoredState | undefined) {
   if (!state) return;
@@ -354,7 +410,8 @@ function scrubStoredState(state: StoredState | undefined) {
     const origin = typeof window === "undefined" ? "" : window.location.origin;
     const scrubbed = {
       r: referrerOrigin(entry.r),
-      u: typeof entry.u === "string" ? `${origin}${analyticsPath(entry.u)}` : undefined,
+      u: typeof entry.u !== "string" ? undefined
+        : `${origin}${landing !== null && startedOnThisPage(state) ? landing : analyticsPath(entry.u)}`,
     };
     if (scrubbed.r !== entry.r || scrubbed.u !== entry.u) {
       state.register({ [SESSION_PROPS_KEY]: { ...session, props: scrubbed } });
@@ -368,7 +425,7 @@ function scrubStoredState(state: StoredState | undefined) {
  * rewritten to the referrer's origin and the route template now, and again whenever a
  * new session starts. Stale `$initial_*` keys from older builds are removed.
  */
-export function guardPersistedState(instance: typeof posthog) {
+export function guardPersistedState(instance: PostHog) {
   const internals = instance as unknown as { persistence?: StoredState; sessionPersistence?: StoredState };
   // Stop the writers that copy the referrer's search terms and URL into storage.
   for (const state of [internals.persistence, internals.sessionPersistence]) {
@@ -396,23 +453,64 @@ export function guardPersistedState(instance: typeof posthog) {
   }
 }
 
-/** Starts PostHog once, if a key is configured. Safe to call any number of times. */
+/** Resolves once the page and what it needs have loaded. */
+function pageLoaded(): Promise<void> {
+  if (document.readyState === "complete") return Promise.resolve();
+  return new Promise((resolve) => window.addEventListener("load", () => resolve(), { once: true }));
+}
+
+async function startPostHog(key: string, markers: LinkMarkers, signup: boolean) {
+  try {
+    await pageLoaded();
+    const { default: posthog } = await import("posthog-js/dist/module.slim");
+    posthog.init(key, analyticsConfig());
+    guardPersistedState(posthog);
+    applyLinkMarkers(posthog, markers);
+    sdk = posthog;
+  } catch {
+    // Analytics must never break the page.
+  }
+  const events = waiting;
+  waiting = [];
+  for (const { event, properties, at } of events) {
+    try {
+      sdk?.capture(event, properties, { timestamp: at });
+    } catch {
+      // Analytics must never break the page.
+    }
+  }
+  landing = null;
+  if (sdk && signup) forgetSignupCookie();
+}
+
+/** Starts PostHog once, if a key is configured. Safe to call any number of times. What the
+ *  address bar and the cookie hold is read now; the code itself follows the page. */
 export function initAnalytics(): boolean {
   if (initialized) return true;
   const key = analyticsKey();
   if (!key) return false;
   try {
     const markers = consumeLinkMarkers();
-    const signup = consumeSignupCookie();
-    posthog.init(key, analyticsConfig());
+    const signup = readSignupCookie();
     initialized = true;
-    guardPersistedState(posthog);
-    applyLinkMarkers(markers);
+    landing = analyticsPath(window.location.pathname);
+    void startPostHog(key, markers, signup !== null);
     if (signup) capture("signup_completed", { method: signup });
   } catch {
     // Analytics must never break the page.
   }
   return initialized;
+}
+
+/** To PostHog, or to wait for it with the page it happened on, which may have changed. */
+function send(event: string, properties: Record<string, unknown>) {
+  if (sdk) {
+    sdk.capture(event, properties);
+    return;
+  }
+  if (waiting.length >= MOST_WAITING) return;
+  const page = analyticsPath(window.location.pathname);
+  waiting.push({ event, at: new Date(), properties: { $current_url: page, $pathname: page, ...properties } });
 }
 
 /** Sends one declared event with its sanitized properties. Never throws, never blocks. */
@@ -421,7 +519,7 @@ export function capture<E extends AnalyticsEvent>(event: E, properties?: EventPr
     if (!initAnalytics()) return;
     const sanitized = sanitizeEventProperties(event, properties as Record<string, unknown> | undefined);
     if (sanitized === null) return;
-    posthog.capture(event, sanitized);
+    send(event, sanitized);
   } catch {
     // Analytics must never break the page.
   }
@@ -431,7 +529,7 @@ export function capture<E extends AnalyticsEvent>(event: E, properties?: EventPr
 export function capturePageview(pathname: string): void {
   try {
     if (!initAnalytics()) return;
-    posthog.capture("$pageview", { $current_url: analyticsPath(pathname) });
+    send("$pageview", { $current_url: analyticsPath(pathname) });
   } catch {
     // Analytics must never break the page.
   }
@@ -440,6 +538,8 @@ export function capturePageview(pathname: string): void {
 /** Test hook: lets a test start PostHog again. */
 export function resetAnalyticsForTests() {
   initialized = false;
+  sdk = null;
+  waiting = [];
 }
 
 // ── Helpers the components call ──────────────────────────────────────────────
