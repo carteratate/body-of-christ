@@ -14868,7 +14868,7 @@
   "passage": "0048",
   "find": "there crosses",
   "replace": "their crosses",
-  "why": "pp. 36–37: a printer's slip, printed 'there crosses'."
+  "why": "p. 37: the scan misread 'their crosses'."
  },
  {
   "passage": "0054",
@@ -14935,5 +14935,377 @@
   "find": "unforseen",
   "replace": "unforeseen",
   "why": "pp. 16–17: a printer's slip, printed 'unforseen'."
+ },
+ {
+  "passage": "0184",
+  "find": "example ee of",
+  "replace": "example of",
+  "why": "read on the page image: a stray mark"
+ },
+ {
+  "passage": "0085",
+  "find": ") O dear",
+  "replace": "O dear",
+  "why": "read on the page image: a stray mark"
+ },
+ {
+  "passage": "0123",
+  "find": "‘ But as",
+  "replace": "But as",
+  "why": "read on the page image: a speck"
+ },
+ {
+  "passage": "0083",
+  "find": "and. confessors and Virgins",
+  "replace": "and confessors and virgins",
+  "why": "read on the page image: a speck, and a small letter"
+ },
+ {
+  "passage": "0128",
+  "find": "I,if",
+  "replace": "I, if",
+  "why": "read on the page image: the space after the comma"
+ },
+ {
+  "passage": "0141",
+  "find": "and depend,",
+  "replace": "and depend",
+  "why": "read on the page image: no comma"
+ },
+ {
+  "passage": "0092",
+  "find": "exclaimed,” Indeed this was the Son of God;",
+  "replace": "exclaimed, “Indeed this was the Son of God;”",
+  "why": "read on the page image: the opening mark; the closing quotation mark the print leaves out, where the italics end"
+ },
+ {
+  "passage": "0097",
+  "find": "even until now;",
+  "replace": "even until now;”",
+  "why": "the closing quotation mark the print leaves out, where the italics end"
+ },
+ {
+  "passage": "0175",
+  "find": "the head of the book—that",
+  "replace": "the head of the book”—that",
+  "why": "the closing quotation mark the print leaves out, where the italics end"
+ },
+ {
+  "passage": "0092",
+  "find": "overspead",
+  "replace": "overspread",
+  "why": "the print's slip, corrected: 'overspead'"
+ },
+ {
+  "passage": "0143",
+  "find": "on oblation",
+  "replace": "an oblation",
+  "why": "the print's slip, corrected: 'on oblation'"
+ },
+ {
+  "passage": "0139",
+  "find": "St. Peter tell us",
+  "replace": "St. Peter tells us",
+  "why": "the print's slip, corrected: 'St. Peter tell us'"
+ },
+ {
+  "passage": "0051",
+  "find": "which springs from",
+  "replace": "which spring from",
+  "why": "the print's slip, corrected: 'which springs from'"
+ },
+ {
+  "passage": "0145",
+  "find": "if it is time, as",
+  "replace": "if it is true, as",
+  "why": "the print's slip, corrected: 'if it is time, as'"
+ },
+ {
+  "passage": "0105",
+  "find": "after death, or is still-born",
+  "replace": "after birth, or is still-born",
+  "why": "the print's slip, corrected: 'after death, or is still-born'"
+ },
+ {
+  "passage": "0008",
+  "find": "CHRIST",
+  "replace": "Christ",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0008",
+  "find": "JESUS",
+  "replace": "Jesus",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0018",
+  "find": "JESUS",
+  "replace": "Jesus",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0042",
+  "find": "JESUS",
+  "replace": "Jesus",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0054",
+  "find": "MARY",
+  "replace": "Mary",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0059",
+  "find": "MARY",
+  "replace": "Mary",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0069",
+  "find": "down— “Honour",
+  "replace": "down—“Honour",
+  "why": "the spacing of the dash"
+ },
+ {
+  "passage": "0073",
+  "find": "Star, from MARY the Star",
+  "replace": "Star, from Mary the Star",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0073",
+  "find": "MARY",
+  "replace": "Mary",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0074",
+  "find": "think of MARY; in all",
+  "replace": "think of Mary; in all",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0074",
+  "find": "think of MARY, call upon",
+  "replace": "think of Mary, call upon",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0074",
+  "find": "to honour MARY Who has",
+  "replace": "to honour Mary Who has",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0074",
+  "find": "MARY",
+  "replace": "Mary",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0075",
+  "find": "is called MARY, which name",
+  "replace": "is called Mary, which name",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0075",
+  "find": "MARY",
+  "replace": "Mary",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0075",
+  "find": "Mother of our Lord JESUS CHRIST with an unspeakable",
+  "replace": "Mother of our Lord Jesus CHRIST with an unspeakable",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0075",
+  "find": "Lord Jesus CHRIST with an",
+  "replace": "Lord Jesus Christ with an",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0075",
+  "find": "JESUS",
+  "replace": "Jesus",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0075",
+  "find": "CHRIST",
+  "replace": "Christ",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0091",
+  "find": "JESUS",
+  "replace": "Jesus",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0095",
+  "find": "says— “Despised",
+  "replace": "says—“Despised",
+  "why": "the spacing of the dash"
+ },
+ {
+  "passage": "0099",
+  "find": "JESUS",
+  "replace": "Jesus",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0099",
+  "find": "CHRIST",
+  "replace": "Christ",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0112",
+  "find": "thirst —to",
+  "replace": "thirst—to",
+  "why": "the spacing of the dash"
+ },
+ {
+  "passage": "0129",
+  "find": "JESUS",
+  "replace": "Jesus",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0129",
+  "find": "CHRIST",
+  "replace": "Christ",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0141",
+  "find": "themselves— which",
+  "replace": "themselves—which",
+  "why": "the spacing of the dash"
+ },
+ {
+  "passage": "0145",
+  "find": "JESUS",
+  "replace": "Jesus",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0145",
+  "find": "CHRIST",
+  "replace": "Christ",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0146",
+  "find": "JESUS",
+  "replace": "Jesus",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0146",
+  "find": "CHRIST",
+  "replace": "Christ",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0149",
+  "find": "Church— disfigured",
+  "replace": "Church—disfigured",
+  "why": "the spacing of the dash"
+ },
+ {
+  "passage": "0153",
+  "find": "JESUS",
+  "replace": "Jesus",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0153",
+  "find": "CHRIST",
+  "replace": "Christ",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0154",
+  "find": "JESUS",
+  "replace": "Jesus",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0160",
+  "find": "JESUS",
+  "replace": "Jesus",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0160",
+  "find": "CHRIST",
+  "replace": "Christ",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0163",
+  "find": "CHRIST",
+  "replace": "Christ",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0163",
+  "find": "JESUS",
+  "replace": "Jesus",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0167",
+  "find": "JESUS",
+  "replace": "Jesus",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0167",
+  "find": "CHRIST",
+  "replace": "Christ",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0169",
+  "find": "own —many",
+  "replace": "own—many",
+  "why": "the spacing of the dash"
+ },
+ {
+  "passage": "0171",
+  "find": "prayer of JESUS CHRIST was",
+  "replace": "prayer of Jesus CHRIST was",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0171",
+  "find": "of Jesus CHRIST was heard",
+  "replace": "of Jesus Christ was heard",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0171",
+  "find": "JESUS",
+  "replace": "Jesus",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0171",
+  "find": "CHRIST",
+  "replace": "Christ",
+  "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0174",
+  "find": "CHRIST",
+  "replace": "Christ",
+  "why": "small capitals in the print, set as ordinary letters"
  }
 ]
