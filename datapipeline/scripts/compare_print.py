@@ -14,6 +14,10 @@ editors' bracketed notes, page heads and spelling (honour, honor) are left out o
 comparison. `votes` counts the scans that agree on the reading given; `scans` those that
 cover the place. The list still holds OCR noise and wording the publisher revised: each
 place is judged by reading it, and settled from the page image before a text is changed.
+Small words count: a lost "to" or "is" is as much a slip as a lost line.
+
+What it cannot see: a changed word at the very start or end of a paragraph (a scan's own page
+matter stands there), and paragraphs under eight words or found in no scan, which it counts.
 
 Record the result in `checks/print_comparison.json`, which `tests/test_print_comparison.py`
 requires for every source of this kind. Reads files only.
@@ -36,11 +40,16 @@ _ROMAN = re.compile(r"[ivxlc]{2,}|[ivxlc]", re.IGNORECASE)
 _PAGE_HEAD = re.compile(r"^\s*\d+\s*$|^\W*[A-Z ,’'.:\-]{12,}\W*$")
 _WORD = re.compile(r"[^\s—\-]+(?:-[^\s—\-]+)*")
 # Spellings that differ between printings, folded to one form before two readings are held
-# to differ: "honour", "honor"; "baptise", "baptize"; "centre", "center"; "fulness".
-_SPELLING = (("ae", "e"), ("oe", "e"), ("our", "or"), ("dgement", "dgment"), ("ence", "ense"),
-             ("shew", "show"), ("behove", "behoove"), ("burthen", "burden"), ("xion", "ction"))
+# to differ: "honour", "honor"; "baptise", "baptize"; "centre", "center"; "fulness". Never so
+# widely that two real words meet ("four" and "for", "good" and "God", "holly" and "holy").
+_SPELLING = tuple((re.compile(old), new) for old, new in (
+    (r"ae|oe(?!s?$)", "e"), (r"(?<=[a-z]{2})our(?!s?$)|(?<=[a-z]{3})our(?=s?$)", "or"),
+    (r"dgement", "dgment"), (r"ence(?=s?$)", "ense"), (r"^shew", "show"), (r"behove", "behoove"),
+    (r"burthen", "burden"), (r"xion(?=s?$)", "ction"), (r"(?<=[iy])z(?=e|i|a)", "s"),
+    (r"(?<=[^aeiou])re$", "er"), (r"full(?=ness)", "ful"), (r"(ski|wi)ll(?=ful)", r"\1l"),
+    (r"(trave|counse|enro|marve|quarre)ll", r"\1l")))
 _LEAD = 60          # words of the scan read before and after the place a paragraph is found
-_LONGEST = 60       # words a scan may have more than ours: beyond it, a page's other matter
+_LONGEST = 60       # words a scan may have more than ours before the place is marked `long`
 _COMMON = 12        # a run of four words found more often than this places nothing
 
 
@@ -89,12 +98,9 @@ def same_reading(a: str, b: str) -> bool:
 
 
 def _fold(reading: str) -> str:
-    out = []
-    for word in reading.split():
-        for old, new in _SPELLING:
-            word = word.replace(old, new)
-        out.append(re.sub(r"re$", "er", re.sub(r"(.)\1+", r"\1", word).replace("z", "s")))
-    return "".join(out)
+    for old, new in _SPELLING:
+        reading = " ".join(old.sub(new, word) for word in reading.split())
+    return reading.replace(" ", "")
 
 
 @dataclass
@@ -131,13 +137,16 @@ class Scan:
                  if tag != "equal" and low <= i1 < high and low < i2 <= high], low, high)
 
 
-def places(paragraphs: list[tuple[str, str]], scans: dict[str, Scan]) -> tuple[list[dict], int]:
-    """Every place where no scan has our words, and how many paragraphs no scan holds."""
+def places(paragraphs: list[tuple[str, str]], scans: dict[str, Scan]) -> tuple[list[dict], int, int]:
+    """Every place where no scan has our words, how many paragraphs no scan holds, and how
+    many are too short to place. Where the scans have a long run more than ours, lost text or
+    a page's other matter, the place is marked `long`."""
     out: list[dict] = []
-    unplaced = 0
+    unplaced = short = 0
     for name, text in paragraphs:
         ours = words_of(text)
         if len(ours) < 8:
+            short += 1
             continue
         found = {k: a for k, s in scans.items() if (a := s.align(ours)) is not None}
         if not found:
@@ -161,9 +170,11 @@ def places(paragraphs: list[tuple[str, str]], scans: dict[str, Scan]) -> tuple[l
                         words += ours[i:i1] + theirs.split()
                         i = i2
                 words += ours[i:right]
-                if len(words) <= right - left + _LONGEST:
-                    readings.append(" ".join(words))
+                readings.append(" ".join(words))
             mine = " ".join(ours[left:right])
+            near = [r for r in readings if len(r.split()) <= right - left + _LONGEST]
+            far = not near
+            readings = near or readings
             if not readings or any(same_reading(mine, r) for r in readings):
                 continue
             best, votes = Counter(_fold(r) for r in readings).most_common(1)[0]
@@ -171,8 +182,8 @@ def places(paragraphs: list[tuple[str, str]], scans: dict[str, Scan]) -> tuple[l
                 "paragraph": name, "votes": votes, "scans": len(readings),
                 "ours": f"{' '.join(ours[max(0, low - 8):low])} [{' '.join(ours[low:high])}] "
                         f"{' '.join(ours[high:high + 8])}",
-                "print": next(r for r in readings if _fold(r) == best)})
-    return out, unplaced
+                "print": next(r for r in readings if _fold(r) == best)} | ({"long": True} if far else {}))
+    return out, unplaced, short
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -184,10 +195,11 @@ def main(argv: list[str] | None = None) -> int:
     paragraphs = source_paragraphs(args.source)
     scans = {str(p): Scan(scan_words(p.read_text(encoding="utf-8", errors="replace")))
              for p in args.scans}
-    found, unplaced = places(paragraphs, scans)
+    found, unplaced, short = places(paragraphs, scans)
     args.out.write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     agreed = sum(p["votes"] > 1 for p in found)
-    print(f"{len(paragraphs)} paragraphs, {unplaced} found in no scan; {len(found)} places where "
+    print(f"{len(paragraphs)} paragraphs, {unplaced} found in no scan, {short} too short "
+          f"to place; {len(found)} places where "
           f"no scan has our words, {agreed} of them read alike in two scans or more")
     return 0
 

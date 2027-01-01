@@ -670,6 +670,8 @@ def test_source_wording_follows_the_print(built):
             "by our prayers") in texts["summa/SS_Q83_A2/p9"]
 
 
+@pytest.mark.sources
+@_needs_sources
 def test_source_supplement_against_the_leonine(built):
     """#360's source checks: the Supplement read against the Leonine page images."""
     by_anchor = {p.anchor: p for p in built.passages}
