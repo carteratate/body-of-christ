@@ -237,6 +237,11 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "law see the Catechism of the Catholic Church": (caution(
         "authority", "A historical catechism (1921 text); for current teaching and Church law see "
                      "the Catechism of the Catholic Church."),),
+    # The Catechism of Pius X (`ingest.pius_x_catechism.NOTE`).
+    "Catechism of Pius X, a historical catechism (1905); for current teaching and Church law see "
+    "the Catechism of the Catholic Church": (caution(
+        "authority", "A historical catechism (1905); for current teaching and Church law see the "
+                     "Catechism of the Catholic Church."),),
     # The Code of Canon Law: excerpt-only, so its Library row shows it.
     **_fact_as_is("overview", "incomplete",
         "Canons 295, 296, 579, 695 and 700 are not shown: their current text has no "
@@ -286,6 +291,14 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         "His words as others recorded them: the catechisms and homilies in Alfred Monnin's book, the "
         "exhortations in a French book of 1856. Monnin's introductions and his portrait of the saint "
         "are not included here."),
+    # 5.6c's Flowers of the Passion (`ingest.scanned_books.PAUL_CROSS_FLOWERS_NOTE`).
+    **_fact_as_is("overview", "incomplete",
+        "Passages from his letters, with some of his sayings, translated from a French collection."),
+    # 5.6c's Book of Divine Consolation (`ingest.scanned_books.ANGELA_NOTE`).
+    **_fact_as_is("overview", "authorship",
+        "Dictated to her confessor, the Franciscan friar Arnaldo, who wrote it down in Latin; the "
+        "account of her death is by her companions. Translated from an old Italian version, which put "
+        "the parts in another order."),
     # 5.6c's Dialogue of Catherine of Siena (`ingest.scanned_books.CATHERINE_NOTE`).
     **_fact_as_is("overview", "incomplete",
         "This edition leaves out a later group of chapters on God's providence, 135 to 153 in the "
@@ -917,6 +930,7 @@ _TRANSLATIONS_AS_IS = frozenset({
     "Anonymous translation (Burns and Lambert, 1863)",
     "Anonymous translation (Burns & Oates, about 1870)",
     "Anonymous translation (Burns and Oates, 1877)",
+    "Anonymous translation (S. Anselm's Society, 1890)",
     # The Catena Aurea's Oxford translation names no single translator (5.6b; R6).
     "Oxford translation, edited by John Henry Newman (1842)",
     # The Statues' Oxford translation names no translator in NPNF1-09 (5.6a).
