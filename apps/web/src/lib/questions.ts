@@ -16,6 +16,10 @@ export function questionPath(slug: string): string {
   return `${QUESTIONS_PATH}/${slug}`;
 }
 
+/** Under a question page's path: the same page, drawn from the start in a signed-in reader's
+ *  frame. Only the middleware leads there; the address stays the question's own. */
+export const SIGNED_IN_SEGMENT = "signed-in";
+
 /** The slug in a question page's path, or null for any other path. */
 export function questionSlugOf(pathname: string): string | null {
   const slug = pathname.startsWith(`${QUESTIONS_PATH}/`) ? pathname.slice(QUESTIONS_PATH.length + 1) : "";

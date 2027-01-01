@@ -2,7 +2,7 @@
 
 import { Suspense } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { questionSlugOf } from "@/lib/questions";
+import { questionSlugOf, SIGNED_IN_SEGMENT } from "@/lib/questions";
 import { ReaderMobileStatusHeader } from "@/components/reader/ReaderMobileStatusHeader";
 
 function Pulse({ className }: { className: string }) {
@@ -98,7 +98,7 @@ export function DestinationPageSkeleton() {
   if (pathname.startsWith("/about")) return <AboutPageSkeleton />;
   if (pathname === "/guest/about" || pathname === "/guest/about/sources") return <AboutPageSkeleton />;
   if (pathname === "/guest/feedback") return <FeedbackPageSkeleton />;
-  if (questionSlugOf(pathname)) return <QuestionPageSkeleton />;
+  if (questionSlugOf(pathname.replace(`/${SIGNED_IN_SEGMENT}`, ""))) return <QuestionPageSkeleton />;
   if (pathname === "/login") return <AuthPageSkeleton />;
   if (pathname === "/signup") return <AuthPageSkeleton signUp />;
   if (pathname === "/update-password") return <PasswordResetSkeleton />;

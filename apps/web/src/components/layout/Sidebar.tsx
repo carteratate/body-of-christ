@@ -3,7 +3,7 @@
 import { GOLD_LIFT } from "@/lib/lift";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { BarChart3, Bookmark, Church, History, Library, MessageSquareText, Search, Settings } from "lucide-react";
 import { trackNavigationSelected } from "@/lib/analytics";
 import { clearFeedbackContext } from "@/lib/feedbackContext";
@@ -14,6 +14,7 @@ import { guestSearchHref } from "@/lib/readerNavigation";
 import { GUEST_SEARCH_LIMIT } from "@/lib/trial";
 import { NavPendingBar, usePendingNavigation } from "@/components/common/NavPending";
 import { useIntentPrefetch } from "@/lib/useIntentPrefetch";
+import { usePreviewParam } from "@/lib/usePreviewParam";
 
 interface SidebarProps {
   isMobileOpen: boolean;
@@ -55,13 +56,13 @@ function NavLink({ href, label, icon, active, onClick, prefetch, onIntent }: Nav
 export function Sidebar({ isMobileOpen, onCloseMobile }: SidebarProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const preview = usePreviewParam();
   const { newSearch, warmSources } = useAppContext();
   const guestGate = useGuestGate();
   const [mobileViewport, setMobileViewport] = useState(false);
   const newSearchNavigation = usePendingNavigation();
   const searchHref = guestGate
-    ? guestSearchHref(searchParams.get("preview") === "1")
+    ? guestSearchHref(preview)
     : "/search";
   const guestAtLimit = Boolean(guestGate && guestGate.searchCount >= GUEST_SEARCH_LIMIT);
   // New Search is a button (it runs the guest limit gate and resets search state),

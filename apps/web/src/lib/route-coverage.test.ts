@@ -36,6 +36,18 @@ describe("every page has a shell", () => {
   });
 });
 
+describe("what a browser may keep", () => {
+  it("asks for every page that shows an account, or answers by who is signed in, each time", async () => {
+    // Kept, such a page comes back with Back after the session has ended.
+    const kept = (await nextConfig.headers!()).filter(({ headers }) =>
+      headers.some(({ key, value }) => key === "Cache-Control" && value.includes("no-store"))).map(({ source }) => source);
+    for (const route of [...AUTHENTICATED_ROUTES, ...GUEST, ...EITHER, "/login", "/signup", "/update-password"]) {
+      expect(kept.some((source) => under(route, source.replace("/:path*", ""))), route).toBe(true);
+    }
+    expect(kept).toContain("/");
+  });
+});
+
 describe("colour tokens", () => {
   const css = readFileSync(at("../app/globals.css"), "utf8");
   const tokens = (block: string) => new Set([...block.matchAll(/(--color-[\w-]+):/g)].map((m) => m[1]));

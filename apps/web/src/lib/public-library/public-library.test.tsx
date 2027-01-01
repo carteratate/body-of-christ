@@ -454,7 +454,7 @@ it("says nothing of its own about a document that has no page", async () => {
 
 it("asks for a decision on every new page of the app", () => {
   // A page is kept out of Google unless it is named here as showing no document.
-  const LISTED = ["/", "/login", "/signup", "/update-password", "/privacy", "/questions/[slug]"];
+  const LISTED = ["/", "/login", "/signup", "/update-password", "/privacy", "/questions/[slug]", "/questions/[slug]/signed-in"];
   const pages = (readdirSync(new URL("../../app", import.meta.url), { recursive: true }) as string[])
     .filter((file) => /(^|\/)page\.tsx$/.test(file)).map((file) => `/${file.replace(/\/?page\.tsx$/, "")}`);
   expect(pages).toContain("/search");

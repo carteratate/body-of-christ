@@ -3,7 +3,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { authStateFromClaims, redirectWithSession, withSession, type AuthState } from "@/lib/supabase/middleware";
 import { carriedLinkMarkers } from "@/lib/analytics-rules";
 import { questionSlugs } from "@/lib/question-server";
-import { afterSignIn, QUESTIONS_PATH, questionSlugOf } from "@/lib/questions";
+import { afterSignIn, questionPath, QUESTIONS_PATH, questionSlugOf, SIGNED_IN_SEGMENT } from "@/lib/questions";
+import { isSessionCookie } from "@/lib/session-cookie";
 
 export default async function middleware(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
@@ -82,8 +83,15 @@ export default async function middleware(request: NextRequest) {
   if (pathname.startsWith(`${QUESTIONS_PATH}/`)) {
     const slugs = await questionSlugs();
     const slug = questionSlugOf(pathname);
-    if (!slugs || (slug && slugs.includes(slug))) return supabaseResponse;
-    return withSession(NextResponse.rewrite(new URL("/questions/missing/page", request.url), { request }), supabaseResponse);
+    const rewrite = (path: string) => {
+      const target = request.nextUrl.clone();
+      target.pathname = path;
+      return withSession(NextResponse.rewrite(target, { request }), supabaseResponse);
+    };
+    if (slugs && !(slug && slugs.includes(slug))) return rewrite("/questions/missing/page");
+    // A session the refresh above has just ended is still listed, emptied.
+    const hasSession = request.cookies.getAll().some((cookie) => cookie.value !== "" && isSessionCookie(cookie.name));
+    return slug && hasSession ? rewrite(`${questionPath(slug)}/${SIGNED_IN_SEGMENT}`) : supabaseResponse;
   }
 
   if (pathname === "/guest/about" || pathname === "/guest/about/sources" || pathname === "/guest/feedback" || pathname === "/guest/sources") {

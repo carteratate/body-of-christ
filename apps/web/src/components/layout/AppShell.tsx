@@ -468,8 +468,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const needsAccount = pathname === "/search" || pathname === "/history";
   const showPage = ready && (accountLoaded || !needsAccount);
 
-  // The account's theme, whichever device chose it, and the cookie copy the server render
-  // reads (app/layout.tsx), so this browser's next page load starts in it.
+  // The account's theme, whichever device chose it, and the cookie copy the page's
+  // first script reads (lib/theme-cookie.ts), so this browser's next page load starts in it.
   useEffect(() => {
     const theme = preferences?.theme;
     if (!theme) return;

@@ -1,10 +1,6 @@
 import Document, { Head, Html, Main, NextScript, type DocumentContext, type DocumentInitialProps } from "next/document";
 import { ChapterLinks, getChapterLinks, type ChapterLink } from "@/components/public-library/ChapterLinks";
-import { THEME_COOKIE } from "@/lib/theme-cookie";
-
-// One cached page serves both themes, so the server cannot read the visitor's choice (the
-// app's layout does). This runs before the page is first painted, so nothing flashes.
-const THEME = `if(/(?:^|; )${THEME_COOKIE}=light(?:;|$)/.test(document.cookie))document.documentElement.setAttribute("data-theme","light")`;
+import { THEME_SCRIPT } from "@/lib/theme-cookie";
 
 export default class PublicPagesDocument extends Document<{ links: ChapterLink[] }> {
   static async getInitialProps(ctx: DocumentContext): Promise<DocumentInitialProps & { links: ChapterLink[] }> {
@@ -18,7 +14,7 @@ export default class PublicPagesDocument extends Document<{ links: ChapterLink[]
     return (
       <Html lang="en">
         <Head>
-          <script dangerouslySetInnerHTML={{ __html: THEME }} />
+          <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
           <link rel="icon" href="/favicon.ico" />
           <link rel="apple-touch-icon" href="/icons/theocorpus-192.png" />
           <link rel="manifest" href="/manifest.webmanifest" />
