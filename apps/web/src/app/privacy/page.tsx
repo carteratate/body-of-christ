@@ -21,7 +21,7 @@ export default function PrivacyPage() {
           ← TheoCorpus
         </Link>
         <h1 className="mb-1 mt-4 text-2xl font-semibold text-brand-primary">Privacy Policy</h1>
-        <p className="mb-8 text-sm text-brand-muted">Effective December 16, 2026</p>
+        <p className="mb-8 text-sm text-brand-muted">Effective January 1, 2027</p>
 
         <div className="mb-10 rounded-xl border border-brand-surface bg-brand-surface p-5">
           <p className="mb-3 text-sm font-semibold text-brand-primary">The short version</p>
@@ -46,9 +46,15 @@ export default function PrivacyPage() {
           </p>
           <p>
             You can try a few searches before making an account. Those are saved under a random code in your
-            browser, not under a name. If you sign up later, we move them into your account.
+            browser, not under a name. Your browser also keeps the searches and the passages they found, so you
+            can open them again. If you sign up later, we move them into your account and clear them from the
+            browser.
           </p>
-          <p>If you send us feedback, we keep what you wrote.</p>
+          <p>
+            If you send us feedback, we keep what you wrote, the page it came from, which browser you use, and the
+            size of its window. If you&apos;re signed in, it&apos;s attached to your account, along with the
+            search or passage you sent it from.
+          </p>
         </Section>
 
         <Section title="Analytics">
@@ -65,12 +71,15 @@ export default function PrivacyPage() {
             ours. We use it to cap free trial searches and block feedback spam. For that we store a one-way hash of
             it, which can&apos;t be turned back into the address.
           </p>
+          <p>
+            Supabase, which runs our sign-in, also keeps the IP address and browser type of each signed-in session.
+          </p>
         </Section>
 
         <Section title="Cookies and browser storage">
           <p>
             One cookie keeps you signed in and another remembers light or dark mode. Your browser also holds your
-            trial code, passages you saved before signing up, and reader settings like font and line spacing.
+            trial code, your searches and saved passages from before you signed up, and reader settings like font and line spacing.
             PostHog, our analytics tool, sets its own cookie so a returning visitor isn&apos;t counted twice. We
             don&apos;t use ad cookies.
           </p>
@@ -87,11 +96,15 @@ export default function PrivacyPage() {
         <Section title="Deleting your data">
           <p>
             You can delete any search from your history, and remove any saved passage, whenever you want. To delete
-            your whole account, or to find out what we hold about you, send a note through the{" "}
-            <Link href="/guest/feedback" className="text-brand-accent hover:opacity-80">
+            your whole account, or to find out what we hold about you, sign in and send a note through the{" "}
+            <Link href="/feedback" className="text-brand-accent hover:opacity-80">
               feedback form
-            </Link>{" "}
-            with your account&apos;s email address and we&apos;ll handle it.
+            </Link>
+            , so we know the account is yours. Tick the box that lets us email you, and we&apos;ll write back.
+          </p>
+          <p>
+            If you can&apos;t sign in, use the same form and give your account&apos;s email address. We&apos;ll
+            answer only at that address.
           </p>
         </Section>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { GOLD_LIFT } from "@/lib/lift";
+import Link from "next/link";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { Bug, CheckCircle2, Lightbulb, MessageSquareText, ShieldCheck } from "lucide-react";
 
@@ -105,7 +106,13 @@ export function FeedbackPage() {
               <span>You may contact me at the email connected to my account if you need more information.</span>
             </label>
           ) : (
-            <p className="rounded-md bg-brand-surface p-3 text-sm text-brand-muted">This report is anonymous. Please do not include contact information or other sensitive personal details.</p>
+            <div className="space-y-2 rounded-md bg-brand-surface p-3 text-sm text-brand-muted">
+              <p>This report is anonymous. Please leave out contact information and other personal details.</p>
+              <p>
+                To delete your account or ask what we hold about you, <Link href="/login" className="text-brand-accent hover:underline">sign in</Link>{" "}
+                first, so we know it&apos;s yours. If you can&apos;t sign in, give the account&apos;s email address here. We&apos;ll answer only at that address.
+              </p>
+            </div>
           )}
           {error && <div role="alert" className="rounded-md border border-brand-danger/40 bg-brand-danger/10 px-4 py-3 text-sm text-brand-danger">{error}</div>}
           <button type="submit" disabled={pending || message.trim().length < 10} className={`min-h-11 w-full rounded-md bg-brand-accent px-4 py-2 font-medium text-brand-bg disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto ${GOLD_LIFT}`}>{pending ? "Sending…" : "Send feedback"}</button>
