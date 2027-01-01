@@ -11640,6 +11640,416 @@
   "sha1": "9f1e7e5c4b579cd4e540d582cb15b42e691e35a9"
  },
  {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-11/from-p45",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "it",
+  "words": 7,
+  "starts": "la vie de la mère françoise",
+  "sha1": "21a5da41463076013d5b1ade9cb31a395ad5b34c"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-13/from-p71",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 6,
+  "starts": "léon boré les extatiques du tyrol",
+  "sha1": "2c049b0c24a7a3103e8888885921489fff67adc4"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-14/from-p131",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 8,
+  "starts": "prayer instruction sur les états d’oraison",
+  "sha1": "24710275eb2cc4f973310b938af500fc4f93ce6b"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-18/from-p121",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 11,
+  "starts": "learned work entitled des indes à",
+  "sha1": "00d0f8e7e1c5b98ce1d2e58efd1dd984db393e95"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-18/from-p220",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "it",
+  "words": 17,
+  "starts": "supernal things dialogues book ii ch",
+  "sha1": "22c5108f3a86a2d8dcc6df68eba37cd7a3fdc046"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-18/from-p229",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 7,
+  "starts": "book les maladies du sentiment religieux",
+  "sha1": "9927fbbe12c98bdb0e3b282ed8ec273328904f4b"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-18/from-p233",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 13,
+  "starts": "felt affective state la logique des",
+  "sha1": "52ee0b3e8caac9d4f56fc0857cdd528cd2bb3a8f"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-2/from-p220",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "it",
+  "words": 9,
+  "starts": "peace réponses sur le coutumier art",
+  "sha1": "fcada2ecc3795caf124d55a4359a3eaa20cae212"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-2/from-p227",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "it",
+  "words": 10,
+  "starts": "us réponses sur le coutumier art",
+  "sha1": "752583337d9f70cf90c202efda43de8848dc4567"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-2/from-p227",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "it",
+  "words": 15,
+  "starts": "mother favre nov th plon ed",
+  "sha1": "92445c9abb331eeee0dd092719c32400d2c51b47"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-2/from-p233",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 11,
+  "starts": "describing affective prayer opuscule sur la",
+  "sha1": "b4877d7f957cf4faf6b986bdda024fcfe5fb6de1"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-2/from-p245",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "it",
+  "words": 9,
+  "starts": "experience shows works migne ed vol",
+  "sha1": "171d650dfb73912609c56dd73ee16000b372afef"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-2/from-p253",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "it",
+  "words": 7,
+  "starts": "saint’s works migne ed vol ii",
+  "sha1": "35bab0a3b43cf57d3c25d7a359466a3b34f1836d"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-2/from-p259",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "it",
+  "words": 15,
+  "starts": "spirit opuscule de la meilleure manière",
+  "sha1": "971633035baa1575d57b703ed62f5230374e22a8"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-2/from-p76",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "it",
+  "words": 9,
+  "starts": "beginning réponses sur le coutumier art",
+  "sha1": "587281c7be27f7b0750d5980347f27a243b0fd39"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-2/from-p84",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 20,
+  "starts": "holy interior simplicity oeuvres ed plon",
+  "sha1": "3b27c1aa713c902784790f66ef864be5fd103c9b"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-2/from-p84",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 7,
+  "starts": "god réponses sur le coutumier art",
+  "sha1": "fb65c36eda5d16ffaeb1c97c485770b7114b7f47"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-21/from-p115",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 10,
+  "starts": "fr pouplard’s book un mot sur",
+  "sha1": "c21d1fda7f125ac4dc171577e361a74e0013c6f9"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-21/from-p80",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 7,
+  "starts": "see bossuet remarques sur la mystique",
+  "sha1": "61c5027895d0990e815eebb00b675f8a2ea57e48"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-22/from-p106",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "it",
+  "words": 6,
+  "starts": "sales migne ed vol v col",
+  "sha1": "35b354cdb1f276c4255e84bfb34ae83629c25ef2"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-24/from-p135",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 16,
+  "starts": "encouraging aquaviva industries pour guérir les",
+  "sha1": "1f8b8cc119ff910852d94c681a92cd73342d7de4"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-24/from-p201",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "it",
+  "words": 8,
+  "starts": "boudon part iii ch vii migne",
+  "sha1": "7a4b939c9328b4f84f9f8f288ed3f313f68a0995"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-24/from-p208",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "la",
+  "words": 5,
+  "starts": "devil exorcista cautus esse debet",
+  "sha1": "5206a856b0ec5931009e96d8fdd02397d5a5c55c"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-24/from-p220",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 5,
+  "starts": "book des démoniaques dans l’art",
+  "sha1": "4a4b78b1518fb4eee48a5d0e00bbf4efb6ced3c4"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-24/from-p220",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "it",
+  "words": 7,
+  "starts": "la folie religieuse et la possession",
+  "sha1": "99501881848ca2d571f578cc27f4b2afe469c8eb"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-25/from-p127",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 12,
+  "starts": "word contemplation beschauung p canon lejeune",
+  "sha1": "2ea52d8bf137a2c30a0e8aabf1224f2cf2d0dc6c"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-25/from-p70",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "it",
+  "words": 7,
+  "starts": "book vi ch x migne ed",
+  "sha1": "1f08143dd31d9470c443b386c5685021a05fdf60"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-25/from-p70",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "it",
+  "words": 14,
+  "starts": "perfect liberty de la perfection monastique",
+  "sha1": "293a97a94016e1eb9ef61122bf69e3d968ea2214"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-26/from-p41",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 22,
+  "starts": "fr balthasar alvarez conseils à une",
+  "sha1": "e67f1f491744820974328572c57f85c70296ec63"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-26/from-p49",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 12,
+  "starts": "master alone etc conseils à une",
+  "sha1": "e994174071dc65aae8049a410b9cb69f59a221c1"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-27-extracts/from-p13",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 5,
+  "starts": "lettre à une fille spirituelle",
+  "sha1": "96ce4cdab03367060c219c1fde44998fa9207316"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-27-extracts/from-p13",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 8,
+  "starts": "something règle des associés à l’enfance",
+  "sha1": "afe28a540bbaf273a9cc24a9435749fe67a3f014"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-27-extracts/from-p82",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 8,
+  "starts": "anything sur le cantique ch viii",
+  "sha1": "4dca8148d94ab303cf0db6b1e04d1baf8250f78a"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-27/from-p54",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 9,
+  "starts": "perform bossuet instruction sur les états",
+  "sha1": "e4dae5f264a70563ffb09e5f079a6ac32e6746c3"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-27/from-p82",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 5,
+  "starts": "writer la maîtresse des novices",
+  "sha1": "5c21fc91422c9f0c08ced0b3a26e737949f24b21"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-27/from-p82",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 10,
+  "starts": "la retraite de dix jours sur",
+  "sha1": "f29191af27d2ffd21eaaa219c243fb331e31ff34"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-5/from-p76",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 13,
+  "starts": "ven louis du pont vie du",
+  "sha1": "fa31ceea4805517ec0e2ef2cd719260f773e9184"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-6/from-p143",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "it",
+  "words": 9,
+  "starts": "heart migne ed vol ii col",
+  "sha1": "92bc58556ee0672efc0a33eb7518748699b0e152"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-6/from-p38",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 10,
+  "starts": "water vie par une ursuline de",
+  "sha1": "d19b6366c35100625a020270420066305bb6b95e"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-6/from-p76",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "it",
+  "words": 7,
+  "starts": "thy servant migne ed col st",
+  "sha1": "cb67832bd41cccc57bd70ef6c05f372f41b33044"
+ },
+ {
+  "document_id": "3be5fd4c-914a-5a40-a643-f8afa1e1b363",
+  "anchor": "graces-of-interior-prayer/chapter-9/from-p95",
+  "collection": "medieval",
+  "title": "The Graces of Interior Prayer",
+  "language": "fr",
+  "words": 10,
+  "starts": "discursive reasoning traité de la perfection",
+  "sha1": "ab3b128c08e4689d88f0e78db1fc6feac0c09547"
+ },
+ {
   "document_id": "3c82080a-9174-5c8b-a3bf-a29a9d4fbe76",
   "anchor": "letters-4/letter-1",
   "collection": "medieval",

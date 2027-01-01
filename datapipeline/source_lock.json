@@ -13389,6 +13389,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/bwb_S0-BQL-691/bwb_S0-BQL-691_djvu.xml",
+  "sha256": "7ad2c8f13202a0825360936bfc6ded896a4404bf76a80010ba4de435e707a9b5",
+  "bytes": 23408519,
+  "url": "https://archive.org/download/bwb_S0-BQL-691/bwb_S0-BQL-691_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/bwb_S0-BQL-691/bwb_S0-BQL-691_page_numbers.json",
+  "sha256": "3c06708424ce695f58c1dd8a95d3d5bd03b3147e4ebcbbff6e2301d48b4a53bf",
+  "bytes": 113108,
+  "url": "https://archive.org/download/bwb_S0-BQL-691/bwb_S0-BQL-691_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/bwb_S0-EJP-278/bwb_S0-EJP-278_djvu.xml",
   "sha256": "cd7180776f782e5d677858278c736bf4ce5421e6f306e97fac4c6297f9063746",
   "bytes": 15278759,
