@@ -4,6 +4,7 @@ import "./globals.css";
 import { PostHogProvider } from "@/components/layout/PostHogProvider";
 import { AuthenticatedRouteShell } from "@/components/layout/AuthenticatedRouteShell";
 import { SITE_TAGLINE } from "@/lib/site-description";
+import { EARLY_ANSWERS_SCRIPT } from "@/lib/early-answers";
 import { THEME_SCRIPT } from "@/lib/theme-cookie";
 
 // Brand heading font, set in capitals by .font-brand in globals.css.
@@ -46,6 +47,7 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: EARLY_ANSWERS_SCRIPT }} />
       </head>
       <body className="h-full antialiased">
         <PostHogProvider>
