@@ -16,7 +16,7 @@ The site's Summa comes from CCEL's digital copy of the English Dominican transla
 6. Two fresh readers (Opus) read all 983 and checked 135 against the photographs. They found three corrections with a new mistake in them, one that did not follow the print, one citing the wrong page, and 15 with a second slip beside them; all were put right.
 7. Because one of them showed that the first pass had set small words aside, those places were compared again. Where our sentence was broken, or two scans and a third edition agreed against it, the small word was restored: 132 more, and one lost clause (II-II q.164 a.1 ad 8). Differences that read well either way were left.
 
-The result is `ingest/summa_wording.json`: 1,116 corrections in 1,049 paragraphs, 425 of them read from the page image and 691 from the scan's text. About 250 mend a slip that changed or hid the meaning. No human has checked them. The 132 small words had no second reader.
+The result is `ingest/summa_wording.json`: 1,116 corrections in 1,049 paragraphs, 426 of them read from the page image and 690 from the scan's text. About 250 mend a slip that changed or hid the meaning. No human has checked them. A third fresh reader read the 133 later ones and checked 43 against the photographs: one was put right.
 
 ## What it changes
 
