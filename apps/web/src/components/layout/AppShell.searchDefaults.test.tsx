@@ -33,7 +33,7 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
   useSearchParams: () => new URLSearchParams(),
 }));
-vi.mock("next/dynamic", () => ({ default: () => () => null }));
+vi.mock("./Sidebar", () => ({ Sidebar: () => null }));
 vi.mock("next/link", () => import("@/test/next-link-mock"));
 vi.mock("./MobileTopBar", () => ({ MobileTopBar: () => null }));
 vi.mock("./guestGate", () => ({ useGuestGate: () => null }));

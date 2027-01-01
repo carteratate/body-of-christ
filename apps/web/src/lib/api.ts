@@ -661,6 +661,7 @@ function trackBookmarkMutation<T>(token: string, mutation: Promise<T>): Promise<
     bookmarkMutations.set(scope, active);
   }
   active.add(mutation);
+  bookmarkChanges += 1;
   const cleanup = () => {
     active.delete(mutation);
     if (active.size === 0) bookmarkMutations.delete(scope);
@@ -710,6 +711,30 @@ export async function getBookmarks(token: string, forceRefresh = false): Promise
   }
 }
 
+/** Which passages are saved: bookmark IDs by passage ID, without the passages. */
+export async function getBookmarkIds(token: string): Promise<Record<string, string>> {
+  const active = bookmarkMutations.get(userScope(token));
+  if (active?.size) {
+    await Promise.allSettled([...active]);
+    return getBookmarkIds(token);
+  }
+  const changes = bookmarkChanges;
+  const res = await fetchBookmarkEndpoint(`${API_URL}/v1/bookmarks/ids`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  // An API from before this endpoint: only its changes by bookmark ID match the address.
+  if (res.status === 404 || res.status === 405) {
+    return Object.fromEntries((await getBookmarks(token)).map((b) => [b.chunk_id, b.id]));
+  }
+  if (!res.ok) throw new Error(`API error ${res.status}`);
+  const { bookmarks } = await res.json() as { bookmarks: { id: string; chunk_id: string }[] };
+  // A passage saved or removed meanwhile may be missing from this answer.
+  if (changes !== bookmarkChanges) return getBookmarkIds(token);
+  return Object.fromEntries(bookmarks.map((b) => [b.chunk_id, b.id]));
+}
+
+/** Counts saves and removals as they start. */
+let bookmarkChanges = 0;
 let bookmarksCache: Bookmark[] | null = null;
 let bookmarksRequest: Promise<Bookmark[]> | null = null;
 let bookmarksCacheScope: string | null = null;
