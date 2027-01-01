@@ -77,6 +77,21 @@ class JsonFormatter(logging.Formatter):
             return json.dumps(safe)
 
 
+class _PathOnly(logging.Filter):
+    """Keep what readers type out of the access log: a query string holds it (the words
+    History is filtered by), so the line names the path alone."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        # uvicorn's arguments: client, method, path with query, HTTP version, status.
+        if isinstance(record.args, tuple) and len(record.args) == 5:
+            client, method, path, *rest = record.args
+            record.args = (client, method, str(path).partition("?")[0], *rest)
+        return True
+
+
+_PATH_ONLY = _PathOnly()
+
+
 def _resolve_format(log_format: LogFormat, stream: TextIO) -> Literal["json", "text"]:
     if log_format != "auto":
         return log_format
@@ -112,6 +127,8 @@ def configure_logging(
         if uvicorn_logger.handlers:
             uvicorn_logger.handlers.clear()
             uvicorn_logger.propagate = True
+
+    logging.getLogger("uvicorn.access").addFilter(_PATH_ONLY)  # adding it again is a no-op
 
     # `warnings.warn` (e.g. qdrant-client's compatibility check) otherwise prints
     # straight to stderr; route it through the "py.warnings" logger instead. This

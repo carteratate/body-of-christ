@@ -189,3 +189,38 @@ def test_a_message_that_is_not_valid_unicode_still_encodes():
 
     line.encode("utf-8")  # a lone surrogate written raw would raise here
     assert json.loads(line)["message"] == "caf\u00e9 \udcff"
+
+
+@pytest.mark.parametrize("log_format", ["json", "text"])
+def test_the_access_log_names_the_path_without_its_query(log_format):
+    """Through uvicorn's own server, so its way of logging a request is what is tested."""
+    import asyncio
+
+    import httpx
+    import uvicorn
+
+    async def app(scope, receive, send):
+        await send({"type": "http.response.start", "status": 204, "headers": []})
+        await send({"type": "http.response.body"})
+
+    async def ask() -> None:
+        server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=0, lifespan="off"))
+        for _ in range(2):  # as when a module is loaded twice
+            configure_logging(log_format, stream=stream)
+        running = asyncio.create_task(server.serve())
+        while not server.started:
+            await asyncio.sleep(0.01)
+        port = server.servers[0].sockets[0].getsockname()[1]
+        async with httpx.AsyncClient() as client:
+            for path in ("/v1/searches?q=private+words", "/v1/searches"):
+                await client.get(f"http://127.0.0.1:{port}{path}", headers={"connection": "close"})
+        server.should_exit = True
+        await running
+
+    stream = io.StringIO()
+    asyncio.run(ask())
+    lines = [line for line in stream.getvalue().splitlines() if "uvicorn.access" in line]
+    assert len(lines) == 2
+    for line in lines:
+        assert "GET /v1/searches HTTP/1.1" in line and "204" in line
+    assert "private" not in "".join(lines)
