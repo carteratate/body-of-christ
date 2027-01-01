@@ -159,7 +159,9 @@ LIVE_MODULES = {"live.py", "corpus_identity.py", "final_selection/freeze_live.py
                 # Experiment 013 runs the live site's runner: its paid `buy`, and reads of the library.
                 "rerank_ab/__main__.py", "rerank_ab/old_side.py", "landmarks/__main__.py", "no_floor/__main__.py",
                 # Experiment 017 looks named passages up in the live library, in read-only transactions.
-                "more_ways/library.py"}
+                "more_ways/library.py",
+                # Experiment 018 copies the library in a read-only transaction, and buys embeddings under its own cap.
+                "never_find/library.py", "never_find/embedders.py"}
 
 
 def test_no_theoeval_module_imports_a_provider_or_database_client():

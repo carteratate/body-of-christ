@@ -82,6 +82,18 @@ class TocEntry(BaseModel):
     chapter_label: str
 
 
+class ChapterSize(BaseModel):
+    chapter_key: str
+    # Characters of visible passage text in the chapter.
+    characters: int
+
+
+class ChapterSizesResponse(BaseModel):
+    """How long each chapter is, for the sitemap, which leaves out the very short ones."""
+    document_id: str
+    chapters: list[ChapterSize]
+
+
 class ContentsNode(BaseModel):
     """One heading of a document's contents tree (migration 0040, issue #250). Opening
     it loads `chapter_key` and, when set, scrolls to the passage `anchor`."""

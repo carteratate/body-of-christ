@@ -870,29 +870,29 @@
    "pct": 98.13
   },
   "church-fathers/second-century.xml": {
-   "body_chars": 2279158,
-   "covered_chars": 2209050,
-   "pct": 96.92
+   "body_chars": 2277253,
+   "covered_chars": 2272913,
+   "pct": 99.81
   },
   "church-fathers/third-century-2.xml": {
-   "body_chars": 1683730,
-   "covered_chars": 1641859,
-   "pct": 97.51
+   "body_chars": 1679046,
+   "covered_chars": 1675846,
+   "pct": 99.81
   },
   "church-fathers/third-century-3.xml": {
-   "body_chars": 1294333,
-   "covered_chars": 1141031,
-   "pct": 88.16
+   "body_chars": 1293955,
+   "covered_chars": 1277569,
+   "pct": 98.73
   },
   "church-fathers/third-century.xml": {
-   "body_chars": 416996,
-   "covered_chars": 275238,
-   "pct": 66.0
+   "body_chars": 416486,
+   "covered_chars": 356578,
+   "pct": 85.62
   },
   "church-fathers/third-fourth-century.xml": {
-   "body_chars": 1734818,
-   "covered_chars": 1584170,
-   "pct": 91.32
+   "body_chars": 1733865,
+   "covered_chars": 1722459,
+   "pct": 99.34
   },
   "church-law/normas-nonnullas.html": {
    "body_chars": 11194,
@@ -3463,6 +3463,11 @@
    "body_chars": 260242,
    "covered_chars": 260242,
    "pct": 100.0
+  },
+  "medieval/../theologians/therese-poems.xml": {
+   "body_chars": 139586,
+   "covered_chars": 133857,
+   "pct": 95.9
   },
   "church-fathers/bede-history.xml": {
    "body_chars": 608540,

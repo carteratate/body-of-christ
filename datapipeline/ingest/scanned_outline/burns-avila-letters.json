@@ -1,0 +1,417 @@
+[
+ {
+  "kind": "section",
+  "key": "letter-1",
+  "level": 1,
+  "label": "Letter 1. To Saint Teresa, Discussing Her Account of Her Spiritual Life",
+  "short": "Letter 1",
+  "paras": [
+   "LETTER I",
+   "TO SAINT TERESA, DISCUSSING HER ACCOUNT OF HER SPIRITUAL LIFE."
+  ],
+  "show": [
+   "Letter I",
+   "To Saint Teresa, Discussing Her Account of Her Spiritual Life"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-2",
+  "level": 1,
+  "label": "Letter 2. To Don Diego de Gusman and Dr. Loarte on Their Entering the Society of Jesus",
+  "short": "Letter 2",
+  "paras": [
+   "LETTER II",
+   "TO DON DIEGO DE GUSMAN AND DR. LOARTE ON THEIR ENTERING THE SOCIETY OF JESUS."
+  ],
+  "show": [
+   "Letter II",
+   "To Don Diego de Gusman and Dr. Loarte on Their Entering the Society of Jesus"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "Five grades of humility."
+  ],
+  "show": [
+   "Five grades of humility"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "Twelve other degrees of humility.1"
+  ],
+  "show": [
+   "Twelve other degrees of humility"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "Ten counsels to lead the soul in the way of salvation."
+  ],
+  "show": [
+   "Ten counsels to lead the soul in the way of salvation"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "Fifteen rules for one who purposes entering the religious state."
+  ],
+  "show": [
+   "Fifteen rules for one who purposes entering the religious state"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-3",
+  "level": 1,
+  "label": "Letter 3. A Letter to a Young Lady About to Consecrate Herself by Vow to Our Lord",
+  "short": "Letter 3",
+  "paras": [
+   "LETTER III",
+   "A LETTER TO A YOUNG LADY ABOUT TO CONSECRATE HERSELF BY VOW TO OUR LORD."
+  ],
+  "show": [
+   "Letter III",
+   "A Letter to a Young Lady About to Consecrate Herself by Vow to Our Lord"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-4",
+  "level": 1,
+  "label": "Letter 4. To a Priest, on Due Preparation for Saying Mass",
+  "short": "Letter 4",
+  "paras": [
+   "LETTER IV",
+   "TO A PRIEST, ON DUE PREPARATION FOR SAYING MASS."
+  ],
+  "show": [
+   "Letter IV",
+   "To a Priest, on Due Preparation for Saying Mass"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-5",
+  "level": 1,
+  "label": "Letter 5. To a Widow, Consoling Her for the Death of Her Husband",
+  "short": "Letter 5",
+  "paras": [
+   "LETTER V",
+   "TO A WIDOW, CONSOLING HER FOR THE DEATH OF HER HUSBAND."
+  ],
+  "show": [
+   "Letter V",
+   "To a Widow, Consoling Her for the Death of Her Husband"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-6",
+  "level": 1,
+  "label": "Letter 6. To an Invalid Lady",
+  "short": "Letter 6",
+  "paras": [
+   "LETTER VI",
+   "TO AN INVALID LADY."
+  ],
+  "show": [
+   "Letter VI",
+   "To an Invalid Lady"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-7",
+  "level": 1,
+  "label": "Letter 7. To a Gentleman Who Was Ill",
+  "short": "Letter 7",
+  "paras": [
+   "LETTER VII",
+   "TO A GENTLEMAN WHO WAS ILL."
+  ],
+  "show": [
+   "Letter VII",
+   "To a Gentleman Who Was Ill"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-8",
+  "level": 1,
+  "label": "Letter 8. On Preparation for Death",
+  "short": "Letter 8",
+  "paras": [
+   "LETTER VIII",
+   "ON PREPARATION FOR DEATH."
+  ],
+  "show": [
+   "Letter VIII",
+   "On Preparation for Death"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-9",
+  "level": 1,
+  "label": "Letter 9. Written to a Dying Jesuit Who Was One of Blessed John of Avila's Disciples",
+  "short": "Letter 9",
+  "paras": [
+   "LETTER IX",
+   "WRITTEN TO A DYING JESUIT WHO WAS ONE OF BLESSED JOHN OF AVILA'S DISCIPLES."
+  ],
+  "show": [
+   "Letter IX",
+   "Written to a Dying Jesuit Who Was One of Blessed John of Avila's Disciples"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-10",
+  "level": 1,
+  "label": "Letter 10. To Some Friends, Possibly the Jesuits of Salamanca, Who Were Undergoing Certain Persecutions",
+  "short": "Letter 10",
+  "paras": [
+   "LETTER X",
+   "TO SOME FRIENDS, POSSIBLY THE JESUITS OF SALAMANCA, WHO WERE UNDERGOING CERTAIN PERSECUTIONS."
+  ],
+  "show": [
+   "Letter X",
+   "To Some Friends, Possibly the Jesuits of Salamanca, Who Were Undergoing Certain Persecutions"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-11",
+  "level": 1,
+  "label": "Letter 11. To Console a Lady Grieving for the Absence of Her Son",
+  "short": "Letter 11",
+  "paras": [
+   "LETTER XI",
+   "TO CONSOLE A LADY GRIEVING FOR THE ABSENCE OF HER SON."
+  ],
+  "show": [
+   "Letter XI",
+   "To Console a Lady Grieving for the Absence of Her Son"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-12",
+  "level": 1,
+  "label": "Letter 12. To a Friend, on the Management of a Household",
+  "short": "Letter 12",
+  "paras": [
+   "LETTER XII",
+   "TO A FRIEND, ON THE MANAGEMENT OF A HOUSEHOLD."
+  ],
+  "show": [
+   "Letter XII",
+   "To a Friend, on the Management of a Household"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-13",
+  "level": 1,
+  "label": "Letter 13. To a Friend, on Tepidity",
+  "short": "Letter 13",
+  "paras": [
+   "LETTER XIII",
+   "TO A FRIEND, ON TEPIDITY."
+  ],
+  "show": [
+   "Letter XIII",
+   "To a Friend, on Tepidity"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-14",
+  "level": 1,
+  "label": "Letter 14. On Scruples, Addressed to a Lady",
+  "short": "Letter 14",
+  "paras": [
+   "LETTER XIV",
+   "ON SCRUPLES, ADDRESSED TO A LADY."
+  ],
+  "show": [
+   "Letter XIV",
+   "On Scruples, Addressed to a Lady"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-15",
+  "level": 1,
+  "label": "Letter 15. To a Lady, on What Constitutes True Holiness",
+  "short": "Letter 15",
+  "paras": [
+   "LETTER XV",
+   "TO A LADY, ON WHAT CONSTITUTES TRUE HOLINESS."
+  ],
+  "show": [
+   "Letter XV",
+   "To a Lady, on What Constitutes True Holiness"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-16",
+  "level": 1,
+  "label": "Letter 16. To a Lady of Rank, Encouraging Her to Serve God",
+  "short": "Letter 16",
+  "paras": [
+   "LETTER XVI",
+   "TO A LADY OF RANK, ENCOURAGING HER TO SERVE GOD."
+  ],
+  "show": [
+   "Letter XVI",
+   "To a Lady of Rank, Encouraging Her to Serve God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-17",
+  "level": 1,
+  "label": "Letter 17. To a Lady, on Confidence in God",
+  "short": "Letter 17",
+  "paras": [
+   "LETTER XVII",
+   "TO A LADY, ON CONFIDENCE IN GOD."
+  ],
+  "show": [
+   "Letter XVII",
+   "To a Lady, on Confidence in God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-18",
+  "level": 1,
+  "label": "Letter 18. To Console a Young Lady in Great Affliction",
+  "short": "Letter 18",
+  "paras": [
+   "LETTER XVIII",
+   "TO CONSOLE A YOUNG LADY IN GREAT AFFLICTION."
+  ],
+  "show": [
+   "Letter XVIII",
+   "To Console a Young Lady in Great Affliction"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-19",
+  "level": 1,
+  "label": "Letter 19. To One of His Disciples, Teaching Him How to Lead a Good Life",
+  "short": "Letter 19",
+  "paras": [
+   "LETTER XIX",
+   "TO ONE OF HIS DISCIPLES, TEACHING HIM HOW TO LEAD A GOOD LIFE."
+  ],
+  "show": [
+   "Letter XIX",
+   "To One of His Disciples, Teaching Him How to Lead a Good Life"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-20",
+  "level": 1,
+  "label": "Letter 20. To a Lady Who Had Asked What Charity Was",
+  "short": "Letter 20",
+  "paras": [
+   "LETTER XX",
+   "TO A LADY WHO HAD ASKED WHAT CHARITY WAS."
+  ],
+  "show": [
+   "Letter XX",
+   "To a Lady Who Had Asked What Charity Was"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-21",
+  "level": 1,
+  "label": "Letter 21. To a Young Lady Telling Her How to Make Ready to Receive the New-born Jesus",
+  "short": "Letter 21",
+  "paras": [
+   "LETTER XXI",
+   "TO A YOUNG LADY TELLING HER HOW TO MAKE READY TO RECEIVE THE NEW-BORN JESUS."
+  ],
+  "show": [
+   "Letter XXI",
+   "To a Young Lady Telling Her How to Make Ready to Receive the New-born Jesus"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-22",
+  "level": 1,
+  "label": "Letter 22. To a Lady, on the Feast of the Epiphany, Telling Her How to Adore the Infant Jesus and Offer Him the Gold of Divine Love",
+  "short": "Letter 22",
+  "paras": [
+   "LETTER XXII",
+   "TO A LADY, ON THE FEAST OF THE EPIPHANY, TELLING HER HOW TO ADORE THE INFANT JESUS AND OFFER HIM THE GOLD OF DIVINE LOVE."
+  ],
+  "show": [
+   "Letter XXII",
+   "To a Lady, on the Feast of the Epiphany, Telling Her How to Adore the Infant Jesus and Offer Him the Gold of Divine Love"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-23",
+  "level": 1,
+  "label": "Letter 23. To a Devout Person, Treating of Humility, Pride, and the Perfect Love of God",
+  "short": "Letter 23",
+  "paras": [
+   "LETTER XXIII",
+   "TO A DEVOUT PERSON, TREATING OF HUMILITY, PRIDE, AND THE PERFECT LOVE OF GOD."
+  ],
+  "show": [
+   "Letter XXIII",
+   "To a Devout Person, Treating of Humility, Pride, and the Perfect Love of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-24",
+  "level": 1,
+  "label": "Letter 24. To a Lady on the Feast of Pentecost",
+  "short": "Letter 24",
+  "paras": [
+   "LETTER XXIV",
+   "TO A LADY ON THE FEAST OF PENTECOST."
+  ],
+  "show": [
+   "Letter XXIV",
+   "To a Lady on the Feast of Pentecost"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter-25",
+  "level": 1,
+  "label": "Letter 25. To a Lady on the Feasts of Pentecost and Corpus Christi",
+  "short": "Letter 25",
+  "paras": [
+   "LETTER XXV",
+   "TO A LADY ON THE FEASTS OF PENTECOST AND CORPUS CHRISTI."
+  ],
+  "show": [
+   "Letter XXV",
+   "To a Lady on the Feasts of Pentecost and Corpus Christi"
+  ]
+ }
+]

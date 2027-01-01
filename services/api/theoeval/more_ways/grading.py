@@ -17,11 +17,11 @@ from theoeval.rerankers import study
 from theoeval.two_calls import confirm
 
 
-def run_of(name: str) -> str:
-    return f"{EXPERIMENT}-{name}"
+def run_of(name: str, experiment: str = EXPERIMENT) -> str:
+    return f"{experiment}-{name}"
 
 
-async def queue(name: str, wanted: Mapping[str, Iterable[str]], home: Path | None = None) -> int:
+async def queue(name: str, wanted: Mapping[str, Iterable[str]], home: Path | None = None, experiment: str = EXPERIMENT) -> int:
     """Prepare the grades still missing. Sends nothing."""
     have, earlier = await library.passages({i for v in wanted.values() for i in v}), judging.earlier_grades(home)
     todo = {}
@@ -41,7 +41,7 @@ async def queue(name: str, wanted: Mapping[str, Iterable[str]], home: Path | Non
     n = sum(len(i) for _, i in todo.values())
     if todo:
         with mock.patch.object(study, "SUITE", confirm.SUITE):  # fresh-30 alone there; the questions asked here may be others
-            run = await study.grading_run(run_of(name), todo)
+            run = await study.grading_run(run_of(name, experiment), todo)
         print(f"{study.plan_grading(run.path.name, home).run.path.name}: {n} grades, about {n * study.JUDGE_EACH / 1e6:.2f}M tokens")
     else:
         print("every passage has a grade")

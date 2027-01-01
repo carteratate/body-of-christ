@@ -1050,6 +1050,214 @@ def _letters_heading(heads: list[str], title: str | None) -> str:
     return "Letters" + text[i:] if text.upper().startswith("LETTERS") else text
 
 
+# The Poems (Susan L. Emery, 1907): her five parts' poems (vi to x), the eight in honour of
+# Joan of Arc (x.vi) named as a group. Left out: the title page, dedication, contents,
+# index of dates and Emery's introduction (i to v), her note on the metres of the Eternal
+# Canticle and the French editors' line on the stanza Thérèse drew (`_POEM_EDITORS`), the
+# stanza numbers and printers' rules. A poem's own title is its label; a subtitle or a
+# speaker's name inside it is a level-2 heading, and what it sets over its verse (a
+# quotation, a dedication) an epigraph. `_POEM_FIXES` are CCEL's misreadings, read against
+# the print (Internet Archive `poemsofsrteresac00thrs`), by the id of the line.
+_POEM_PARTS = ("vi", "vii", "viii", "ix", "x")
+_JOAN = "x.vi"
+_POEM_EDITORS = ("Note. —", "The following was the stanza that was drawn")
+_POEM_HEAD = "poem-head"
+# What opens The Little Divine Beggar of Christmas is her stage direction.
+_POEM_DIRECTIONS = frozenset({"x.iv"})
+# Apostrophes CCEL's curling opened ("‘tis"), and a stop set off by a space.
+_POEM_APOSTROPHE = re.compile(r"‘(?=(?:tis|twas|twill|twere|mid|midst|neath|mongst|gainst|gan)\b)",
+                              re.IGNORECASE)
+_POEM_SPACED_STOP = re.compile(r"(?<=\w)\s+([?!:;])")
+_POEM_LABELS = {"‘Thou Hast Broken My Bonds O Lord.’": "Thou Hast Broken My Bonds, O Lord",
+                "Why I Love Thee Mary.": "Why I Love Thee, Mary",
+                "Prayer of a Child of a Saint.": "Prayer of the Child of a Saint",
+                "Bird Cage of the Infant Jesus.": "The Bird Cage of the Infant Jesus",
+                "To the Venerable Teophane Venard, Martyred.":
+                    "To the Venerable Theophane Venard, Martyred"}
+_POEM_FIXES = {
+    "vi.ii-p2.10": ("dwelling above", "dwelling blest"), "vi.ii-p2.22": ("always", "alway"),
+    "vi.ii-p2.51": ("An never", "And never"), "vi.ii-p2.55": ("has given", "have given"),
+    "vi.ii-p2.151": ("will be", "shall be"), "vi.iii-p0.5": ("the start", "the star"),
+    "vi.iii-p0.6": ("They countenance", "Thy countenance"), "vi.iii-p0.7": ("for me", "to me"),
+    "vi.iii-p0.29": ("the divinest", "divinest"), "vi.v-p2.249": ("always", "alway"),
+    "vi.v-p2.325": ("morel", "more!"),
+    "vii.i-p1.12": ("cast", "east"),
+    "vii.iii-p0.49": ("fail", "fall"), "vii.iii-p0.84": ("Ioved", "loved"),
+    "vii.iv-p0.141": ("notthose", "not those"), "vii.iv-p0.173": ("lie wrought", "He wrought"),
+    "vii.ii-p0.2": ("APOSTLE’S", "APOSTLES"), "viii.ii-p2.97": ("that it place", "that a place"),
+    "ix.i-p3": ("20,1894", "20, 1894"),
+    "ix.ii-p2.76": ("dose", "close"), "ix.iii-p2": ("amorus", "amorous"),
+    "ix.iii-p2.52": (", ah, prove,", "."), "ix.iii-p2.94": ("Thefairest", "The fairest"),
+    "ix.iii-p3.50": ("the dear", "the clear"), "ix.iii-p3.131": ("tire", "fire"),
+    "x.ii-p1.9": ("wail", "wall"), "x.ii-p1.26": ("Theardent", "The ardent"),
+    "x.iii-p0.25": ("Flee, from", "Flees from"),
+    "x.iii-p0.114": ("openstand", "open stand,"), "x.iv-p1.31": ("Andall", "And all"),
+    "x.v-p0.17": ("fies", "lies"), "x.v-p0.146": ("biest piace", "blest place"),
+    "x.v-p3.21": ("attar", "altar"),
+    "x.vi.iv-p0.30": ("JEANE", "JEANNE"), "x.vi.v-p0.13": ("Even in", "Ever in"),
+    "x.vi.viii-p0.86": ("afid", "and"),
+    # Quotation marks CCEL dropped or turned.
+    "vi.ii-p2.13": ("love.", "love.”"), "vi.vi-p0.28": ("O brilliant", "“O brilliant"),
+    "vi.viii-p0.51": ("alway!", "alway!”"), "vii.i-p1.42": ("Lamb “", "Lamb”"),
+    "vii.iv-p0.124": ("eyes?", "eyes?”"), "viii.ii-p2": ("Happy", "“Happy"),
+    "viii.iii-p4.6": ("friend! “", "friend!” "), "viii.iii-p4.42": ("Oh!", "“Oh!"),
+    "viii.iii-p4.65": ("to-day’", "to-day!”"), "ix.iii-p2.55": ("Alway!", "Alway!”"),
+    "x.vi.i-p0.89": ("God!", "God!”"),
+    "vi.v-p2.225": ("cry: ” Soon", "cry: “Soon"), "vi.v-p2.226": ("praised! “", "praised!”"),
+    # Words and marks the scan's lines and page images settle (28 Dec 2026).
+    "vi.i-p0.8": ("Lord, to-day.", "Lord, to-day!"), "vi.ii-p2.74": ("beloved", "belovèd"),
+    "vi.iii-p0.14": ("heart.", "heart!"), "vi.v-p2.98": ("Truth the", "Truth, the"),
+    "vi.v-p2.295": ("my, heart", "my heart"), "vi.v-p2.317": ("seems’t", "seem’st"),
+    "vi.vi-p0.37": ("else my", "else! my"), "vi.vi-p0.43": ("makest Thy", "makest now Thy"),
+    "vi.vi-p0.45": ("heav’nly", "heavenly"), "vi.vii-p0.18": ("come I", "come!"),
+    "vi.ix-p0.8": ("aspire — ,", "aspire;"), "vi.xiv-p0.18": ("to-day", "to-day;"),
+    "vi.xv-p2.1": ("vi. II", "vi. 11"), "vi.xv-p2.21": ("power", "power."),
+    "vi.xvi-p0.13": ("is,", "is;"), "vi.xvii-p0.15": ("great", "great;"),
+    "vi.xvii-p0.16": ("sought", "sought,"), "vi.xvii-p0.17": ("wait", "wait."),
+    "vi.xix-p2.10": ("found", "found;"),
+    "vii.i-p1.45": ("Son, all, then", "Son, — ah, then"), "vii.iii-p0.59": ("enclothed", "enclothèd"),
+    "vii.iv-p0.20": ("am 1.", "am I."), "viii.iii-p4.43": ("Cecile", "Cécile"),
+    "viii.v-p0.53": ("below;", "below!"),
+    "ix.ii-p2.10": ("in Heaven", "In Heaven"), "ix.ii-p2.18": ("the band", "the hand"),
+    "ix.iii-p2.10": ("utterly", "utterly,"), "ix.iii-p2.112": ("And. in", "And, in"),
+    "x.i-p0.40": ("thee", "thee;"), "x.i-p0.45": ("pain", "pain,"), "x.i-p0.54": ("years", "years,"),
+    "x.i-p0.78": ("arms", "arms,"), "x.i-p0.88": ("rare", "rare;"), "x.i-p0.99": ("bring", "bring,"),
+    "x.iii-p0.65": ("looked. the", "looked the"), "x.iii-p0.88": ("night", "night."),
+    "x.iii-p0.108": ("done", "done."), "x.iii-p0.113": ("alight", "alight;"),
+    "x.iv-p2.24": ("beggar He", "beggar He!"), "x.iv-p2.118": ("above", "above."),
+    "x.iv-p2.119": ("Noël Noël", "Noël! Noël!"),
+    "x.iv-p3.19": ("we how", "see how"), "x.v-p4.12": ("Ecstasy", "Ecstasy."),
+    "x.v-p4.28": ("sword", "sword!"), "x.v-p5": ("1894 —", "1894."),
+    "x.vi.i-p0.22": ("stream", "stream,"),
+    "x.vi.i-p0.137": ("car.", "ear."), "x.vi.iv-p0.34": ("view", "view."),
+    "x.vi.viii-p0.64": ("Glorious’", "Glorious!"),
+}
+# Where a page turn hid or made a stanza break, by the stanza's first line: the poem's own
+# measure and the print settle them. Then two lines CCEL ran together or cut, and three
+# speakers' lines it set as verse.
+_POEM_JOINS = frozenset({
+    "vi.xv-p2.23", "vii.iv-p0.222", "viii.v-p0.29", "viii.v-p0.66", "ix.i-p1.31", "ix.i-p2.21",
+    "ix.ii-p2.58", "x.i-p0.32", "x.ii-p1.25", "x.iii-p0.35", "x.iv-p2.26", "x.iv-p2.100",
+    "x.v-p0.72", "x.vi.iii-p0.27"})
+_POEM_BREAKS = frozenset({
+    "vi.iv-p2.22", "vi.vii-p0.32", "vi.xiv-p0.31", "vi.xv-p2.60", "vii.iv-p0.13", "vii.iv-p0.219",
+    "viii.iii-p3.24", "x.v-p0.146"})
+_POEM_CUT_LINE = ("viii.ii-p2.87", "Earth’s")
+_POEM_RUN_ON = "vi.iv-p2.24"
+_POEM_SPEAKERS = frozenset({"x.v-p4.57", "x.vi.i-p0.170"})
+
+
+def _flat(elem):
+    """A poem's blocks in order, out of the `<div>`s that set them in columns."""
+    for child in elem:
+        if child.tag == "div":
+            yield from _flat(child)
+        elif isinstance(child.tag, str):
+            yield child
+
+
+def _stanzas(blocks):
+    """The blocks with their stanzas as the print divides them (`_POEM_JOINS` and the rest)."""
+    out = []
+    for block in blocks:
+        if block.tag != "verse":
+            out.append(block)
+            continue
+        fresh = True
+        for line in list(block):
+            key = line.get("id")
+            if key == _POEM_RUN_ON:
+                last = out[-1][-1]
+                last.text = f"{(last.text or '').rstrip()} {(line.text or '').strip()}"
+                continue
+            if key in _POEM_SPEAKERS:
+                line.tag = "p"
+                line.set("class", _POEM_HEAD)
+                out.append(line)
+                fresh = True
+                continue
+            if key in _POEM_JOINS:
+                fresh = False
+            if fresh or key in _POEM_BREAKS:
+                out.append(Element("verse", {"id": block.get("id") if fresh else key}))
+                fresh = False
+            out[-1].append(line)
+            if key == _POEM_CUT_LINE[0]:
+                head, word, rest = line.text.partition(_POEM_CUT_LINE[1])
+                line.text = head.rstrip()
+                second = Element("l", {"id": f"{key}b"})
+                second.text = word + rest
+                out[-1].append(second)
+    return out
+
+
+def _poem(div) -> tuple[tuple[str, int | None, bool], ...]:
+    """Set one poem's div as a chapter, in place; its headings."""
+    blocks, marks, begun, titled = [], [], False, False
+    for block in _stanzas(_flat(div)):
+        text = _text(block)
+        if block.tag == "p" and block.get("class") == _POEM_HEAD:
+            marks.append((block.get("id"), 2, False))
+        elif block.tag in _HEAD_TAGS:
+            numeral = re.fullmatch(r"(?:\d+|[IVXL]+)\.?", text)
+            title = block.tag == "h2" and not numeral or (
+                block.tag == "h3" and not titled and div.get("id") == "x.vi.i" and not numeral)
+            if title or numeral or not text:
+                titled = titled or bool(title)
+                continue
+            block.tag = "p"
+            block.set("class", _POEM_HEAD)
+            marks.append((block.get("id"), 2, False))
+        elif block.tag == "verse":
+            begun = True
+        elif not text or _SEPARATOR.fullmatch(text) or text.startswith(_POEM_EDITORS):
+            continue
+        elif not begun and text.isupper():        # "WRITTEN FOR A NOVICE."
+            block.set("class", _POEM_HEAD)
+            marks.append((block.get("id"), 2, False))
+        elif not begun and div.get("id") not in _POEM_DIRECTIONS:
+            marks.append((block.get("id"), None, False))
+        blocks.append(block)
+    for child in list(div):
+        div.remove(child)
+    div.extend(blocks)
+    return tuple(marks)
+
+
+def _poem_chapters(root):
+    fixes = dict(_POEM_FIXES)
+    for elem in root.iter():
+        if elem.tag == "i" and re.match(r"\w", elem.tail or ""):
+            elem.tail = f" {elem.tail}"           # CCEL drops the space after italics
+        for k in ("text", "tail"):
+            if (value := getattr(elem, k)) and isinstance(elem.tag, str):
+                value = _POEM_APOSTROPHE.sub("’", value.replace("\u00ad", ""))
+                value = value.replace("Noel", "Noël")
+                value = _POEM_SPACED_STOP.sub(r"\1", value)
+                setattr(elem, k, re.sub(r"“\s+(?=\w)", "“", value))
+        if elem.get("id") in fixes:
+            printed, read = fixes.pop(elem.get("id"))
+            pattern = re.compile(r"\s+".join(map(re.escape, printed.split())))
+            at = next(((e, k) for e in elem.iter() for k in ("text", "tail")
+                       if (e is not elem or k == "text") and pattern.search(getattr(e, k) or "")),
+                      None)
+            if at is None:
+                raise ValueError(f"therese-poems.xml: {elem.get('id')} lacks {printed!r}")
+            setattr(*at, pattern.sub(read, getattr(*at), count=1))
+    if fixes:
+        raise ValueError(f"therese-poems.xml: no lines {sorted(fixes)}")
+    out = []
+    for part in _POEM_PARTS:
+        for poem in _div2s(_div(root, part)):
+            joan = poem.get("id") == _JOAN
+            for div in ([d for d in poem if d.tag == "div3"] if joan else [poem]):
+                title = " ".join((div.get("title") or "").split())
+                label = _POEM_LABELS.get(title, title.rstrip("."))
+                out.append(("Poems in Honor of Jeanne D’Arc" if joan else None, div,
+                            ChapterPlan(label=label, any_length=True, headings=_poem(div))))
+    return out
+
+
 # --------------------------------------------------------------------------- Ignatius
 
 # The Spiritual Exercises (Mullan, 1914): the Annotations (ix), the work's own title over
@@ -2567,7 +2775,7 @@ _BODY_CLASSES = (None, "Body", "noindent")
 _RUN_ON_FILES = frozenset({"julian-revelations.xml", "therese-autobio.xml"})
 # Files with no page breaks, whose paragraphs are the printed ones: nothing is rejoined
 # (The Everlasting Man's four paragraphs that lack their full stop are not broken ones).
-_NO_REJOIN_FILES = frozenset({"chesterton-everlasting.xml"})
+_NO_REJOIN_FILES = frozenset({"therese-poems.xml", "chesterton-everlasting.xml"})
 
 
 def _rejoin_split_paragraphs(chapters, work: ThmlWork) -> int:
@@ -4408,6 +4616,10 @@ WORKS: tuple[ThmlWork, ...] = (
              title="The Story of a Soul", author="Thérèse of Lisieux", year=1897,
              translation="T. N. Taylor (1912)", chapters=_therese_chapters, genre="other",
              notes=THERESE_NOTE),
+    ThmlWork(file="therese-poems.xml", url="https://ccel.org/ccel/t/therese/poems.xml",
+             title="Poems of Sister Teresa", author="Thérèse of Lisieux", year=1897,
+             translation="Susan L. Emery (1907)", chapters=_poem_chapters, genre="poem",
+             title_classes=frozenset({_POEM_HEAD})),
     ThmlWork(file="ignatius-exercises.xml", url="https://ccel.org/ccel/i/ignatius/exercises.xml",
              title="The Spiritual Exercises of St. Ignatius of Loyola",
              author="Ignatius of Loyola", year=1548,

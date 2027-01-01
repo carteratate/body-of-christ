@@ -2,9 +2,11 @@
 and the adapters that use them."""
 import random
 import re
+from difflib import SequenceMatcher
 
 from ingest.common import DISPLAY_PASSAGE_MAX_OVERSHOOT, split_display_passage
-from ingest.pieces import Segment, cut_at_units, pack_text, pack_units, piece_reference
+from ingest.pieces import (Segment, WordMatcher, cut_at_units, pack_text, pack_units,
+                           piece_reference)
 
 CAP = 3500
 
@@ -200,3 +202,17 @@ def test_bible_verse_over_the_cap_gets_distinct_references():
     verses = [(8, 13, _sentences(random.Random(2), 8000))]
     refs = [ref for _, ref, *_ in _pieces("Esther", 8, verses, verses[0][2], "esther/8/13")]
     assert refs == [f"Esther 8:13 (part {k} of {len(refs)})" for k in range(1, len(refs) + 1)]
+
+
+def test_word_matcher_finds_what_the_standard_matcher_finds():
+    """Piece anchors are frozen identities, so the faster search must settle every tie the
+    way `SequenceMatcher` does. Few distinct words make ties common."""
+    rng = random.Random(5)
+    for _ in range(2000):
+        words = [str(rng.randrange(rng.choice([1, 2, 5, 40]))) for _ in range(rng.randrange(60))]
+        changed = list(words)
+        for _ in range(rng.randrange(6)):
+            at = rng.randrange(len(changed) + 1)
+            changed[at:at + rng.randrange(12)] = rng.choice([[], ["x"], changed[:9]])
+        assert WordMatcher(words, changed).get_opcodes() == SequenceMatcher(
+            None, words, changed, autojunk=False).get_opcodes()

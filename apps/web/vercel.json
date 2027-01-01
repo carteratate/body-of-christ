@@ -2,5 +2,13 @@
   "framework": "nextjs",
   "buildCommand": "npm run build",
   "installCommand": "npm ci",
-  "outputDirectory": ".next"
+  "outputDirectory": ".next",
+  "git": {
+    "deploymentEnabled": {
+      "feat/5.*": false,
+      "docs/*": false,
+      "publish/*": false,
+      "data/*": false
+    }
+  }
 }

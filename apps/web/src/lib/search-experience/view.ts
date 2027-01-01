@@ -1,4 +1,5 @@
 import type { CollectionOutcome, DeliveryOutcome, SearchOutcome } from "@/lib/search-stream";
+import type { SearchStep } from "@/lib/search-progress";
 import type {
   ActiveSearchSnapshot,
   FailureSnapshot,
@@ -6,7 +7,6 @@ import type {
   RestoredPassagesSnapshot,
   SearchCompletionFailure,
   SearchExperienceSnapshot,
-  SearchPhase,
   SearchRateLimit,
 } from "./types";
 
@@ -30,11 +30,10 @@ export interface SearchExperienceView {
   readonly historicalOutcomeUnknown: boolean;
   readonly collectionOutcomes: Readonly<Record<string, CollectionOutcome>>;
   readonly saveWarning: string | null;
-  readonly phase: SearchPhase | null;
   readonly showAnimation: boolean;
   readonly animationRunId: number;
-  readonly queryDone: boolean;
-  readonly retrievalStarted: boolean;
+  readonly startedAt: number;
+  readonly steps: readonly SearchStep[];
   readonly filterBarActive: boolean;
   readonly submittedCollections: readonly string[];
   readonly submittedQuota: number | null;
@@ -68,9 +67,7 @@ export function searchExperienceView(snapshot: SearchExperienceSnapshot): Search
     searchId: restored?.searchId
       ?? (transport?.status === "complete" ? transport.searchId : null),
     submittedQuery: request?.query ?? null,
-    queryBubbleVisible: restored !== null
-      || failure?.request != null
-      || (active !== null && active.presentation.status !== "animating"),
+    queryBubbleVisible: request !== null,
     error: failure?.failure.message ?? null,
     errorCode: failure?.failure.code ?? null,
     errorStage: failure?.failure.stage ?? null,
@@ -92,12 +89,10 @@ export function searchExperienceView(snapshot: SearchExperienceSnapshot): Search
         ? transport.collectionOutcomes
         : restored?.collectionOutcomes ?? {}),
     saveWarning: restored?.warning ?? active?.saveWarning ?? null,
-    phase: transport?.status === "searching" ? transport.phase : null,
     showAnimation: active !== null && active.presentation.status !== "revealed",
     animationRunId: snapshot.runId,
-    queryDone: active?.presentation.status === "animating"
-      && active.presentation.resultsReady,
-    retrievalStarted: transport !== null && transport.status !== "preparing",
+    startedAt: active?.startedAt ?? 0,
+    steps: active?.steps ?? [],
     filterBarActive: active?.presentation.filtersReady ?? false,
     submittedCollections: request?.collections ?? [],
     submittedQuota: request?.quota ?? null,

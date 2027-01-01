@@ -17,7 +17,7 @@ from app.reader_access import (part_urls, passage_source_url, restricted_error, 
 from app.models.corpus import DocumentFacts, RedirectedFrom, WorkInfo
 from app.rag.steps import document_facts
 from app.models.documents import (
-    ContentsNode, DocumentResponse, ReaderPassage, ReaderChapter, TocEntry, TocResponse,
+    ChapterSize, ChapterSizesResponse, ContentsNode, DocumentResponse, ReaderPassage, ReaderChapter, TocEntry, TocResponse,
 )
 from app.routes.common import parse_uuid, require_pool
 
@@ -469,6 +469,42 @@ async def get_document_toc(
                               {r["anchor"]: r["chapter_key"] for r in held_rows})
     return TocResponse(document=_document_response(doc_row, works), chapters=chapters,
                        contents=contents, held_texts=held)
+
+
+_CHAPTER_SIZES_SQL = """
+    SELECT chapter_key, sum(char_length(content))::int AS characters
+    FROM chunks c WHERE document_id = $1 AND chapter_key IS NOT NULL{visible}
+    GROUP BY chapter_key ORDER BY min(position)
+"""
+
+
+@router.get("/documents/{doc_id}/chapter-sizes", response_model=ChapterSizesResponse)
+async def get_chapter_sizes(
+    doc_id: str,
+    request: Request,
+    user: AuthUser | None = Depends(require_document_access),
+) -> ChapterSizesResponse:
+    """Each chapter's length in characters, in reading order, under the reader's rules."""
+    doc_uuid = parse_uuid(doc_id, "doc_id")
+    example_documents = getattr(request.state, "example_documents", None)
+    pool = require_pool(get_pool())
+    try:
+        async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
+            async def load(schema: CorpusSchema):
+                doc_row = await _fetch_document(
+                    conn, doc_uuid, schema,  # pyright: ignore[reportArgumentType]
+                    example_documents=example_documents)
+                _require_full_reader(doc_row)
+                return await conn.fetch(_with_visible(_CHAPTER_SIZES_SQL, schema), doc_uuid)
+
+            rows = await corpus_schema.run_with_fallback(load, conn)
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.error("get_chapter_sizes query failed (%s)", exc.__class__.__name__)
+        raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
+    return ChapterSizesResponse(document_id=str(doc_uuid), chapters=[
+        ChapterSize(chapter_key=r["chapter_key"], characters=r["characters"]) for r in rows])
 
 
 _PASSAGE_FIELDS = f""",

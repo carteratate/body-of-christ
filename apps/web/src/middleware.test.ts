@@ -21,6 +21,7 @@ vi.mock("@supabase/ssr", () => ({
   },
 }));
 
+const { forgetQuestions } = await import("@/lib/question-server");
 const { default: middleware, config } = await import("./middleware");
 
 const REFRESHED = [
@@ -97,11 +98,37 @@ describe("middleware session check", () => {
     expect(config.matcher).toContain("/sources");
   });
 
-  it("shows the curated example to a visitor with no session and sends a signed-in one to /search", async () => {
-    supabaseState.getClaims.mockResolvedValue(signedOut());
-    expect(location(await run("/guest/example"))).toBeNull();
+  it("shows a question page to everyone, and answers 404 for one that does not exist", async () => {
+    vi.stubEnv("API_URL", "http://api");
+    const fetched = vi.spyOn(globalThis, "fetch").mockImplementation(async () => Response.json({ questions: [{ slug: "why-pray" }] }));
+    const missing = (response: Response) => response.headers.get("x-middleware-rewrite") !== null;
+    for (const auth of [signedOut(), signedIn()]) {
+      supabaseState.getClaims.mockResolvedValue(auth);
+      const known = await run("/questions/why-pray?save=x");
+      expect([location(known), missing(known)]).toEqual([null, false]);
+      expect(missing(await run("/questions/why-not"))).toBe(true);
+      expect(missing(await run("/questions/why-pray/more"))).toBe(true);
+    }
+    // One list for all of them.
+    expect(fetched).toHaveBeenCalledTimes(1);
+    // A refreshed session survives the 404.
+    supabaseState.getClaims.mockImplementation(refreshingThen(signedIn()));
+    expect((await run("/questions/why-not")).cookies.get("sb-test-auth-token")?.value).toBe("rotated");
+
+    // Without the list, the page answers for itself.
+    forgetQuestions();
+    fetched.mockImplementation(async () => new Response(null, { status: 503 }));
+    expect(missing(await run("/questions/why-not"))).toBe(false);
+    fetched.mockRestore();
+    vi.unstubAllEnvs();
+    forgetQuestions();
+  });
+
+  it("returns a reader who signs in to the question page they came from, and nowhere else", async () => {
     supabaseState.getClaims.mockResolvedValue(signedIn());
-    expect(location(await run("/guest/example"))).toBe("/search");
+    const save = "/questions/why-pray?save=e6ecda70-a4c6-536b-8c72-c0da877b6cb0";
+    expect(location(await run(`/signup?next=${encodeURIComponent(save)}`))).toBe(save);
+    expect(location(await run("/login?next=//evil.example"))).toBe("/search");
   });
 
   it("carries an analytics link's validated markers through a redirect, and nothing else", async () => {

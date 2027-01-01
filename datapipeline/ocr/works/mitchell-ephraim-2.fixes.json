@@ -1,0 +1,542 @@
+[
+ {
+  "passage": "0003",
+  "find": "are sw&mata and",
+  "replace": "are σώματα and",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0003",
+  "find": "also a0sw&mata",
+  "replace": "also ἀσώματα",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0004",
+  "find": "are sw&mata and a0sw&mata",
+  "replace": "are σώματα and ἀσώματα",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0005",
+  "find": "(to_ trixh~ diastaton)",
+  "replace": "(τὸ τριχῆ διάστατον)",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0010",
+  "find": "shmei~on",
+  "replace": "σημεῖον",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0013",
+  "find": "a0sw&mata",
+  "replace": "ἀσώματα",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0014",
+  "find": "a0sw&mata",
+  "replace": "ἀσώματα",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0015",
+  "find": "a0sw&mata",
+  "replace": "ἀσώματα",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0015",
+  "find": "9Hliodro&moj",
+  "replace": "Ἡλιοδρόμος",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0015",
+  "find": "Purola&mpoj",
+  "replace": "Πυρολάμπος",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0015",
+  "find": "Ph&gasoj",
+  "replace": "Πήγασος",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0018",
+  "find": "a0sw&mata",
+  "replace": "ἀσώματα",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0018",
+  "find": "e0pifa&neia",
+  "replace": "ἐπιφάνεια",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0021",
+  "find": "si/fwnej",
+  "replace": "σίφωνες",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0061",
+  "find": "shmei~on",
+  "replace": "σημεῖον",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0072",
+  "find": "diaqh&kh",
+  "replace": "διαθήκη",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0020",
+  "find": "(so) conies to",
+  "replace": "(so) comes to",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0029",
+  "find": "Nebuchadnezzarand",
+  "replace": "Nebuchadnezzar and",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0030",
+  "find": "isblessed",
+  "replace": "is blessed",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0047",
+  "find": "beenpossible",
+  "replace": "been possible",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0047",
+  "find": "reason ofhis",
+  "replace": "reason of his",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0058",
+  "find": "not be denied",
+  "replace": "not be defiled",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0058",
+  "find": "was denied when",
+  "replace": "was defiled when",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0059",
+  "find": "[exaltjation",
+  "replace": "[exalt]ation",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0068",
+  "find": "[separated from",
+  "replace": "[separa]ted from",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0072",
+  "find": "Ho who instituted",
+  "replace": "He who instituted",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0077",
+  "find": "and . continued",
+  "replace": "and continued",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0078",
+  "find": "BAKDAISAN",
+  "replace": "BARDAISAN",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0083",
+  "find": "brought in lulling",
+  "replace": "brought in killing",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0083",
+  "find": "by the lulling",
+  "replace": "by the killing",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0097",
+  "find": "do notin",
+  "replace": "do not in",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0099",
+  "find": "hut because",
+  "replace": "but because",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0002",
+  "find": "which has. not",
+  "replace": "which has not",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0005",
+  "find": "as.I have",
+  "replace": "as I have",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0006",
+  "find": "thy mind, 0 hearer",
+  "replace": "thy mind, O hearer",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0009",
+  "find": "speech.For",
+  "replace": "speech. For",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0018",
+  "find": "invisible,which",
+  "replace": "invisible, which",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0019",
+  "find": "(intervening) l. 19. distance",
+  "replace": "(intervening) distance",
+  "why": "a line number of the print's margin"
+ },
+ {
+  "passage": "0026",
+  "find": "moon reaches, the",
+  "replace": "moon reaches the",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0027",
+  "find": "if a p. 48. perfume",
+  "replace": "if a perfume",
+  "why": "a page number of the print's margin"
+ },
+ {
+  "passage": "0029",
+  "find": "which he says. 'Learn",
+  "replace": "which he says, 'Learn",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0030",
+  "find": "whom we proclaim, the",
+  "replace": "whom we proclaim the",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0030",
+  "find": "who spoke, by",
+  "replace": "who spoke by",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0035",
+  "find": "grace,then",
+  "replace": "grace, then",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0037",
+  "find": "King of the. nations",
+  "replace": "King of the nations",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0039",
+  "find": "'(It is.) for",
+  "replace": "'(It is,) for",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0040",
+  "find": "follow\").Or",
+  "replace": "follow\"). Or",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0047",
+  "find": "him(saying)",
+  "replace": "him (saying)",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0050",
+  "find": "And what. pray",
+  "replace": "And what, pray",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0051",
+  "find": "would surely, not",
+  "replace": "would surely not",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0056",
+  "find": "make a. mistake",
+  "replace": "make a mistake",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0058",
+  "find": "And so too. the",
+  "replace": "And so too the",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0059",
+  "find": "But. just as",
+  "replace": "But just as",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0066",
+  "find": "thou sayest. that",
+  "replace": "thou sayest that",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0066",
+  "find": "even the angels, and",
+  "replace": "even the angels and",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0073",
+  "find": "visible to Him: But",
+  "replace": "visible to Him. But",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0076",
+  "find": "their owners; it",
+  "replace": "their owners, it",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0082",
+  "find": "a question . which",
+  "replace": "a question which",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0089",
+  "find": "cast down everything. --",
+  "replace": "cast down everything, --",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0089",
+  "find": "raise everything. --",
+  "replace": "raise everything, --",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0089",
+  "find": "LXXVIIL But",
+  "replace": "LXXVIII. But",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0091",
+  "find": "about our Lord.--that",
+  "replace": "about our Lord--that",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0091",
+  "find": "LXXXVIL If",
+  "replace": "LXXXVII. If",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0095",
+  "find": "mouth of his. snare",
+  "replace": "mouth of his snare",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0097",
+  "find": "Stammerer,the",
+  "replace": "Stammerer, the",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0098",
+  "find": "enter the chamber; the",
+  "replace": "enter the chamber, the",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0099",
+  "find": "trove of Eve. that",
+  "replace": "trove of Eve, that",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0114",
+  "find": "the Ox,and",
+  "replace": "the Ox, and",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0118",
+  "find": "the Good One. female",
+  "replace": "the Good One female",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0098",
+  "find": "desire and ruined him,",
+  "replace": "desire and ruined him.",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0102",
+  "find": "profit thee, ?)",
+  "replace": "profit thee ?)",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0018",
+  "find": "unless them hast",
+  "replace": "unless thou hast",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0005",
+  "find": "height, nor do they",
+  "replace": "height, \"nor do they",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0040",
+  "find": "equally follow\"). Or",
+  "replace": "equally follow). Or",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0058",
+  "find": "His own. \" And",
+  "replace": "His own. And",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0009",
+  "find": "{that}",
+  "replace": "[that]",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0087",
+  "find": "substances' both",
+  "replace": "substances both",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0003",
+  "find": "fasehood",
+  "replace": "falsehood",
+  "why": "a plain misspelling, put right"
+ },
+ {
+  "passage": "0021",
+  "find": "beomes",
+  "replace": "becomes",
+  "why": "a plain misspelling, put right"
+ },
+ {
+  "passage": "0006",
+  "find": "above have been confuted. For if one",
+  "replace": "above have been confuted.\n\nFor if one",
+  "why": "the scan begins a paragraph"
+ },
+ {
+  "passage": "0026",
+  "find": "in its lower parts. Let the moon",
+  "replace": "in its lower parts.\n\nLet the moon",
+  "why": "the scan begins a paragraph"
+ },
+ {
+  "passage": "0089",
+  "find": "His dying. -- the Watchers",
+  "replace": "His dying, -- the Watchers",
+  "why": "the scan prints a comma"
+ },
+ {
+  "passage": "0014",
+  "find": "called them ἀσώματα.\n\n* *",
+  "replace": "called them ἀσώματα\n\n* *",
+  "why": "the scan prints no stop: the text breaks off"
+ },
+ {
+  "passage": "0088",
+  "find": " LXVI. Lo",
+  "replace": "\n\nLXVI. Lo",
+  "why": "the print opens the stanza on a line of its own"
+ },
+ {
+  "passage": "0088",
+  "find": " LXXII. For",
+  "replace": "\n\nLXXII. For",
+  "why": "the print opens the stanza on a line of its own"
+ },
+ {
+  "passage": "0091",
+  "find": " LXXXIV. He",
+  "replace": "\n\nLXXXIV. He",
+  "why": "the print opens the stanza on a line of its own"
+ },
+ {
+  "passage": "0088",
+  "find": "it is refined--, . . .",
+  "replace": "it is refined-- . . .",
+  "why": "the print has no comma"
+ },
+ {
+  "passage": "0054",
+  "find": "Beloved,'whom",
+  "replace": "Beloved,' whom",
+  "why": "spacing"
+ },
+ {
+  "passage": "0060",
+  "find": "him—' Did",
+  "replace": "him—'Did",
+  "why": "spacing"
+ },
+ {
+  "passage": "0089",
+  "find": "--\" Our Lord also",
+  "replace": "--\"Our Lord also",
+  "why": "spacing"
+ }
+]

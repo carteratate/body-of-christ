@@ -9,7 +9,7 @@
 // into an address bar (an email, a search) can reach analytics through a URL.
 const KNOWN_PATHS = new Set([
   "/", "/about", "/about/sources", "/auth/callback", "/bookmarks", "/chat", "/discover",
-  "/feedback", "/guest/about", "/guest/about/sources", "/guest/example", "/guest/feedback", "/guest/sources",
+  "/feedback", "/guest/about", "/guest/about/sources", "/guest/feedback", "/guest/sources",
   "/history", "/login", "/onboarding-preview", "/privacy", "/search", "/search/guest",
   "/settings", "/signup", "/sources", "/update-password",
 ]);
@@ -25,6 +25,9 @@ export function analyticsPath(url: string): string {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   if (KNOWN_PATHS.has(path)) return path;
   if (/^\/reader\/guest\/[^/]+$/.test(path)) return "/reader/guest/[id]";
+  if (/^\/questions\/[^/]+$/.test(path)) return "/questions/[question]";
+  if (/^\/library\/[^/]+$/.test(path)) return "/library/[book]";
+  if (/^\/library\/[^/]+\/.+$/.test(path)) return "/library/[book]/[chapter]";
   if (/^\/reader\/[^/]+$/.test(path) && path !== "/reader/guest") return "/reader/[id]";
   return "/other";
 }

@@ -275,7 +275,7 @@ export function HistoryPage() {
                   revealed={revealedId === search.id}
                   deleting={deletingId === search.id}
                   showDate={group.showDate}
-                  onIntent={() => prefetch.schedule(search)}
+                  onIntent={search.question_slug ? undefined : () => prefetch.schedule(search)}
                   onIntentEnd={prefetch.cancel}
                   onReveal={() => setRevealedId(search.id)}
                   onClose={() => setRevealedId(null)}

@@ -22,7 +22,7 @@ import bisect
 import re
 import unicodedata
 from dataclasses import dataclass
-from difflib import SequenceMatcher
+from difflib import Match, SequenceMatcher
 
 from identity import PIECE_MARK
 from headings import piece_starts
@@ -45,6 +45,51 @@ def _words(text: str) -> list[tuple[int, str]]:
             for m in _WORD.finditer(text)]
 
 
+class WordMatcher(SequenceMatcher):
+    """`SequenceMatcher` over two lists of words, without autojunk: the same blocks, found
+    faster. The standard search visits every pairing of a common word ("the" with every
+    "the"), which made it half of a Church Fathers build. This one first searches runs of
+    `_RUN` words, which hardly repeat. A block at least that long is a chain of matching
+    runs, and shifting every end by the same amount keeps the order that settles ties, so
+    the longest block and the one chosen among equals are the same. Where no run matches,
+    the standard search decides; by then the gap is short."""
+
+    _RUN = 8
+
+    def __init__(self, a: list[str], b: list[str]):
+        super().__init__(None, a, b, autojunk=False)
+        ids: dict[tuple[str, ...], int] = {}
+        n = self._RUN
+        self._a_runs = [ids.setdefault(tuple(a[i:i + n]), len(ids)) for i in range(len(a) - n + 1)]
+        self._b_at: dict[int, list[int]] = {}
+        for j in range(len(b) - n + 1):
+            run = ids.get(tuple(b[j:j + n]))
+            if run is not None:
+                self._b_at.setdefault(run, []).append(j)
+
+    def find_longest_match(self, alo: int = 0, ahi: int | None = None,
+                           blo: int = 0, bhi: int | None = None) -> Match:
+        ahi = len(self.a) if ahi is None else ahi
+        bhi = len(self.b) if bhi is None else bhi
+        shift = self._RUN - 1
+        besti, bestj, best = alo, blo, 0
+        ending: dict[int, int] = {}     # run position in b -> matching runs ending there
+        for i in range(alo, ahi - shift):
+            here: dict[int, int] = {}
+            for j in self._b_at.get(self._a_runs[i], ()):
+                if j < blo:
+                    continue
+                if j >= bhi - shift:
+                    break
+                k = here[j] = ending.get(j - 1, 0) + 1
+                if k > best:
+                    besti, bestj, best = i - k + 1, j - k + 1, k
+            ending = here
+        if best:
+            return Match(besti, bestj, best + shift)
+        return super().find_longest_match(alo, ahi, blo, bhi)
+
+
 class SourceMap:
     """Offsets in a cleaned unit text, mapped to the segments it was read from."""
 
@@ -60,9 +105,10 @@ class SourceMap:
         self.starts = [at for at, _ in clean]
         words = [word for _, word in clean]
         self.raw_index = [0] * len(words)
-        if raw:
-            matcher = SequenceMatcher(None, raw, words, autojunk=False)
-            for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if raw == words:            # nothing was cleaned out: each word is itself
+            self.raw_index = list(range(len(words)))
+        elif raw:
+            for tag, i1, i2, j1, j2 in WordMatcher(raw, words).get_opcodes():
                 for j in range(j1, j2):
                     if tag == "equal":
                         i = i1 + (j - j1)

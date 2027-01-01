@@ -21,6 +21,13 @@ The reader `lectionary` reads Lectionary Central's transcriptions (Gregory's Mor
 5.6a; `ocr/lectionary.py`), which carry no page markers: each paragraph's page comes from
 aligning its words with the scan's OCR, so the config's `leaf_pages` range must cover the
 files' text.
+
+The reader `ecw` reads Early Christian Writings' text of Connolly's Didascalia (5.6a;
+`ocr/ecw.py`), which gives the print's page numbers in brackets.
+
+The reader `collated` reads a text made by collating two scans' OCR of one printing (Basil's
+*Ascetic Works*, 5.6a): paragraphs with blank lines between them, and "[[14]]" where page 14
+opens.
 """
 from __future__ import annotations
 
@@ -31,11 +38,15 @@ from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from pathlib import Path
 
+from normalize.roman import from_roman
 from ocr.work import PASSAGE_WORDS, SOURCES, WORKS_DIR, OcrPassage, WorkDir, group_passages
 from ocr.words import english_words, fold
 
 PEARSE = "pearse"
 LECTIONARY = "lectionary"     # Lectionary Central (ocr/lectionary.py)
+ECW = "ecw"                   # Early Christian Writings (ocr/ecw.py)
+COLLATED = "collated"       # two scans of one printing, collated
+COLLATED_VERSE = "collated-verse"     # the same, a stanza's lines kept
 
 
 @dataclass(frozen=True)
@@ -47,11 +58,25 @@ class TypedSource:
     # block before his first page marker (the title line it sits on). "after-heading": after
     # the page's last heading or set-apart summary before that marker, for pages whose
     # first paragraph opens before any marker (Chrysostom's Discourses on Lazarus, II).
+    # "after-rule": after the last rule before that marker, for pages where the rule closes
+    # his list of contents and the headings after it are the print's (Cyril on S. Luke).
+    # "own-page": from his "[Translated by …]" line, where a file does not open on the page
+    # the one before it ended on (Pacian).
     start: str = ""
+    # Pages whose marker the transcription lacks: how the first paragraph opening on the page
+    # begins, and the page. The paragraph before it runs on to that page, and those after it
+    # stay there up to the next marker.
+    unmarked: dict[str, str] = field(default_factory=dict)
+    # Elements left out, as a CSS selector: the print's marginal headings, which the
+    # transcription sets in tables or small type beside the text (Ephraim).
+    left_out: str = ""
+    # Text left out, as a regular expression: the manuscript's pages, set in brackets.
+    marks: str = ""
 
     @classmethod
     def from_dict(cls, d: dict) -> "TypedSource":
-        return cls(d["reader"], tuple(d["files"]), d.get("volume", 1), d.get("start", ""))
+        return cls(d["reader"], tuple(d["files"]), d.get("volume", 1), d.get("start", ""),
+                   d.get("unmarked", {}), d.get("left_out", ""), d.get("marks", ""))
 
 
 @dataclass
@@ -79,13 +104,24 @@ _PEARSE_LINES = re.compile(r"^(Cyril Arch-Bishop of Alexandria on the Gospel acc
 _BLOCKS = ("p", "h1", "h2", "h3", "h4", "hr")
 
 
-def _marker(el) -> tuple[int | None, str] | None:
+def _marker(el, before: str | None = None) -> tuple[int | None, str] | None:
+    """The volume and page of a marker, a page in Roman numerals as a number. `before` is
+    the page before it: one transcription writes "lx" to "lxix" for pages xl to xlix.
+    (Up to two pages on: its next file may open a page without a marker.)"""
     m = _MARKER.match(el.get_text().strip())
-    return (int(m.group(1)) if m.group(1) else None, m.group(2)) if m else None
+    if not m:
+        return None
+    page = m.group(2)
+    if not page.isdigit():
+        number = from_roman(page.upper())
+        if before and before.isdigit() and number - 20 - int(before) in (1, 2):
+            number -= 20
+        page = str(number)
+    return int(m.group(1)) if m.group(1) else None, page
 
 
-def read_pearse(path: Path, volume: int = 1, page: str | None = None, start_at: str = ""
-                ) -> tuple[list[TypedParagraph], int, str | None]:
+def read_pearse(path: Path, volume: int = 1, page: str | None = None, start_at: str = "",
+                left_out: str = "") -> tuple[list[TypedParagraph], int, str | None]:
     """One of Pearse's pages as paragraphs, each with the printed pages it runs over.
     The text runs to the first rule after his last page marker; after it come the running
     titles, the notes and his own matter. Note calls are dropped, and so are his bracketed
@@ -93,8 +129,17 @@ def read_pearse(path: Path, volume: int = 1, page: str | None = None, start_at: 
     from bs4 import BeautifulSoup
 
     soup = BeautifulSoup(path.read_bytes(), "lxml")
+    came = page                    # the page the file before this one ended on
     for sup in soup.find_all("sup"):
+        for node in sup.find_all("span", class_="pb"):   # a page marker caught in a note call
+            sup.insert_before(node.extract())
         sup.decompose()
+    for el in soup.select(left_out) if left_out else ():
+        marked = el.find_all("span", class_="pb")
+        after = None if el.find_parent("p") else el.find_next_sibling("p")
+        for node in reversed(marked) if after else marked:   # beside a paragraph, or before one
+            after.insert(0, node.extract()) if after else el.insert_before(node.extract())
+        el.decompose()
     markers = soup.find_all("span", class_="pb")
     if not markers:
         raise ValueError(f"{path.name}: no page markers")
@@ -104,6 +149,8 @@ def read_pearse(path: Path, volume: int = 1, page: str | None = None, start_at: 
     start = next((i for i, el in enumerate(blocks)
                   if el.name == "p" and el.get_text().strip().startswith("[Translated by")),
                  None)
+    if start is not None and start_at == "own-page":
+        page = None                # text before the first marker is on the page before it
     if start is None:
         first_marked = next(i for i, el in enumerate(blocks) if el.find("span", class_="pb"))
     if start is None and start_at == "after-heading":
@@ -111,6 +158,12 @@ def read_pearse(path: Path, volume: int = 1, page: str | None = None, start_at: 
                      if el.name in ("h1", "h2", "h3", "h4") or el.find_parent("blockquote")),
                     default=first_marked - 1)
         page = None                # text before the first marker is on the page before it
+    if start is None and start_at == "after-rule":
+        start = max((i for i, el in enumerate(blocks[:first_marked]) if el.name == "hr"),
+                    default=None)
+        if start is None:
+            raise ValueError("start is after-rule, but no rule comes before the first page marker")
+        page = None
     if start is None:
         start = first_marked - 1
     last = markers[-1]
@@ -120,7 +173,7 @@ def read_pearse(path: Path, volume: int = 1, page: str | None = None, start_at: 
     # A page marker set before the start line ("|237" over the title) gives the page.
     for el in blocks[:start + 1]:
         for node in el.find_all("span", class_="pb"):
-            vol, page = _marker(node) or (None, page)
+            vol, page = _marker(node, page or came) or (None, page)
             volume = vol or volume
     out: list[TypedParagraph] = []
     for el in blocks[start + 1:end]:
@@ -131,7 +184,7 @@ def read_pearse(path: Path, volume: int = 1, page: str | None = None, start_at: 
         flags: list[bool] = []     # each part in italics or not
         for node in el.descendants:
             if getattr(node, "name", None) == "span" and "pb" in (node.get("class") or []):
-                vol, page = _marker(node) or (None, page)
+                vol, page = _marker(node, page or came) or (None, page)
                 volume = vol or volume
             elif isinstance(node, str) and not _in_marker(node):
                 parts.append(str(node))
@@ -146,7 +199,7 @@ def read_pearse(path: Path, volume: int = 1, page: str | None = None, start_at: 
             setting = " ".join(["quote", *(el.get("class") or [])])
         out.append(TypedParagraph(text, volume, pages, italics=italics, setting=setting))
     # Text before the first file's first marker is on the page before it.
-    first = _marker(markers[0])[1]
+    first = _marker(markers[0], came)[1]
     for para in out:
         if None in para.pages:
             para.pages = [str(int(first) - 1) if p is None else p for p in para.pages]
@@ -192,6 +245,22 @@ def _normalized(parts: list[str], flags: list[bool]) -> tuple[str, list[tuple[in
     return text, runs
 
 
+def _without(text: str, italics: list[tuple[int, int]], pattern: str
+             ) -> tuple[str, list[tuple[int, int]]]:
+    """The paragraph without what `pattern` matches, its spaces closed up again."""
+    parts, flags, at = [], [], 0
+    cuts = [m.span() for m in re.finditer(pattern, text)]
+    if not cuts:
+        return text, italics
+    for i, ch in enumerate(text):
+        while at < len(cuts) and i >= cuts[at][1]:
+            at += 1
+        if at == len(cuts) or i < cuts[at][0]:
+            parts.append(ch)
+            flags.append(any(s <= i < e for s, e in italics))
+    return _normalized(parts, flags)
+
+
 def _in_marker(node) -> bool:
     return any(getattr(a, "name", None) == "span" and "pb" in (a.get("class") or [])
                for a in node.parents)
@@ -200,13 +269,63 @@ def _in_marker(node) -> bool:
 def read_typed(source: TypedSource, sources: Path, config) -> list[TypedParagraph]:
     if source.reader == LECTIONARY:
         return read_lectionary_typed(source, sources, config)
+    if source.reader == ECW:
+        from ocr.ecw import read_ecw
+
+        return [TypedParagraph(text, source.volume, pages, italics=italics)
+                for rel in source.files
+                for text, pages, italics in read_ecw(
+                    sources / rel, int(config.pages[0]), source.unmarked)]
+    if source.reader in (COLLATED, COLLATED_VERSE):
+        return [para for rel in source.files
+                for para in read_collated(sources / rel, source.volume,
+                                          verse=source.reader == COLLATED_VERSE)]
     if source.reader != PEARSE:
         raise ValueError(f"no reader {source.reader!r}")
     out: list[TypedParagraph] = []
     volume, page = 1, None
     for rel in source.files:
-        paras, volume, page = read_pearse(sources / rel, volume, page, source.start)
+        paras, volume, page = read_pearse(sources / rel, volume, page, source.start,
+                                          source.left_out)
         out += paras
+    if source.marks:
+        for para in out:
+            para.text, para.italics = _without(para.text, para.italics, source.marks)
+        out = [para for para in out if para.text]
+    for opening, page in source.unmarked.items():
+        (at,) = [i for i, para in enumerate(out) if para.text.startswith(opening)]
+        before = out[at - 1].pages[-1]
+        for para in out[at:]:   # and those after it, up to the next marker
+            if para.pages[0] != before:
+                break
+            para.pages[0] = page
+            if len(para.pages) > 1:
+                break
+        out[at - 1].pages.append(page)
+    return out
+
+
+_TURN = re.compile(r"\[\[(\d+)\]\]\s?")
+
+
+def read_collated(path: Path, volume: int = 1, verse: bool = False) -> list[TypedParagraph]:
+    """The file's paragraphs, each with the printed pages it runs over; `verse` keeps their
+    line breaks. A page number out of order stops the read."""
+    out, page = [], None
+    for block in re.split(r"\n\s*\n", path.read_text(encoding="utf-8").strip()):
+        pages: list[str] = []
+        turns = list(_TURN.finditer(block))
+        if page is None and not (turns and turns[0].start() == 0):
+            raise ValueError(f"{path.name}: the text opens on no page")
+        if not (turns and turns[0].start() == 0):
+            pages.append(page)
+        for turn in turns:
+            if page is not None and int(turn[1]) <= int(page):
+                raise ValueError(f"{path.name}: page {turn[1]} after page {page}")
+            page = turn[1]
+            pages.append(page)
+        lines = [" ".join(line.split()) for line in _TURN.sub("", block).split("\n")]
+        out.append(TypedParagraph(("\n" if verse else " ").join(filter(None, lines)), volume, pages))
     return out
 
 
@@ -249,6 +368,8 @@ def build_typed(workdir: WorkDir, sources: Path = SOURCES) -> int:
     paras = [p for p in read_typed(source, sources, config)
              if p.volume == source.volume and _in_pages(p.pages[0], config.pages)]
     leaf_of = {page: int(leaf) for leaf, page in config.leaf_pages.items()}
+    for para in paras:
+        para.pages = _facing(para.pages, leaf_of)
     # The scan's OCR, cleaned as for any scanned work, aside.
     with tempfile.TemporaryDirectory() as tmp:
         ocr = WorkDir(config, root=Path(tmp))
@@ -273,6 +394,13 @@ def build_typed(workdir: WorkDir, sources: Path = SOURCES) -> int:
                                                "files": list(source.files),
                                                "paragraphs": len(paras)}})
     return len(passages)
+
+
+def _facing(pages: list[str], leaf_of: dict[str, int]) -> list[str]:
+    """The page before a file's first marker is taken to be the number before it. Where the
+    translation faces its original, that is the original's page: one page further back."""
+    return [p if p in leaf_of or str(int(p) - 1) not in leaf_of else str(int(p) - 1)
+            for p in pages]
 
 
 def _joined_spans(group: list[TypedParagraph]) -> list[list[int]]:

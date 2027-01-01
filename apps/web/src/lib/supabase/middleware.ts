@@ -37,17 +37,20 @@ export function authStateFromClaims({ data, error }: ClaimsResult): AuthState {
 }
 
 /**
- * A redirect that carries everything the session refresh wrote onto `from`:
+ * `response`, carrying everything the session refresh wrote onto `from`:
  * rotated auth cookies and the no-store headers Supabase sends with them.
  * Without the cookies the browser keeps an already-used refresh token, and
  * its next request can sign the person out.
  */
-export function redirectWithSession(url: URL, from: NextResponse): NextResponse {
-  const redirect = NextResponse.redirect(url);
-  from.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
+export function withSession(response: NextResponse, from: NextResponse): NextResponse {
+  from.cookies.getAll().forEach((cookie) => response.cookies.set(cookie));
   for (const name of ["Cache-Control", "Expires", "Pragma"]) {
     const value = from.headers.get(name);
-    if (value !== null) redirect.headers.set(name, value);
+    if (value !== null) response.headers.set(name, value);
   }
-  return redirect;
+  return response;
+}
+
+export function redirectWithSession(url: URL, from: NextResponse): NextResponse {
+  return withSession(NextResponse.redirect(url), from);
 }

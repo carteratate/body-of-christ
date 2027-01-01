@@ -1,0 +1,2023 @@
+[
+ {
+  "passage": "0001",
+  "find": "APPENDIX\n\nTHE LAST RETREAT OF \" LAUDEM GLORT^\"*",
+  "replace": "THE LAST RETREAT OF \"LAUDEM GLORIÆ\"*",
+  "why": "p. 227: the heading 'APPENDIX' is left out on purpose (book notes), and OCR 'GLORT^' is 'GLORIÆ' in the print. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "\" NesciviT \"I knew not.\"f So",
+  "replace": "\"Nescivi!\" \"I knew not.\"* So",
+  "why": "p. 227: OCR '\" NesciviT \"I knew not.\"f So' for '\"Nescivi!\" \"I knew not.\"* So' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "cc Whom He",
+  "replace": "\"Whom He",
+  "why": "p. 228: OCR 'cc Whom He' for '\"Whom He'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "His Son,\" f Who",
+  "replace": "His Son,\"* Who",
+  "why": "p. 228: OCR 'His Son,\" f Who' for 'His Son,\"* Who' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "in aternum,",
+  "replace": "in æternum,",
+  "why": "p. 228: OCR 'in aternum,' for 'in æternum,'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "laudem gloria ejus.%",
+  "replace": "laudem gloriæ ejus.*",
+  "why": "p. 228: OCR 'laudem gloria ejus.%' for 'laudem gloriæ ejus.*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "It might be added that\n\n\" It seems to me that it would give immense joy to the Heart of God if we were to imitate, within the heaven of our soul, the ceaseless occupation of the blessed … living in the bosom of the tranquil Trinity, in the inner abyss, the invincible fortress of holy recollection spoken of by St. John of the Cross.\"",
+  "replace": "It might be added that",
+  "why": "p. 228: the prioress's foot-note to the title, in small type below the rule, had run into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "Like her incomparable Father, the greater the heights to which Sister Elizabeth rises the more practical she becomes. After having seen in the light of God how infinite is His sanctity, how wondrous the work His grace desires to accomplish in us, and how sublime the union to which we can attain while yet on earth, she became merciless regarding any movement of nature that could prove an obstacle, and pursued self into its last strongholds.\n\nThe same idea is followed every day in connection with a different text of Holy Scripture, the same end aimed at, the same means given to attain it: Nescivi! to know naught but Him. May not these pages be called her \" Canticle,\" and the prelude to the eternal Sanctus? * Phil. iii. 10. f Rom. viii. 29. J Eph. i. 12. J St. John i. 18. none has",
+  "replace": "none has",
+  "why": "p. 228: the end of the prioress's foot-note to the title and the page's reference notes, in small type below the rule, had run into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "continues": true,
+  "why": "p. 229: 'none has penetrated' continues 0001's last paragraph ('It might be added that'); no indent in print. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "\" knowledge \"*••*\" he",
+  "replace": "\" knowledge \"* he",
+  "why": "p. 229: OCR '\" knowledge \"*••*\" he' for '\" knowledge \"* he'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "\"Firstborn,\"*)* the",
+  "replace": "\"Firstborn,\"* the",
+  "why": "p. 229: OCR '\"Firstborn,\"*)* the' for '\"Firstborn,\"* the'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "Second Day,",
+  "replace": "Second Day.",
+  "why": "p. 229: OCR 'Second Day,' for 'Second Day.'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "hands.\" J This",
+  "replace": "hands.\"* This",
+  "why": "p. 229: OCR 'hands.\" J This' for 'hands.\"* This' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "necessarium t How",
+  "replace": "necessarium? How",
+  "why": "p. 230: OCR 'necessarium t How' for 'necessarium? How'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "little word \" Nescivi /\"",
+  "replace": "little word \" Nescivi!\"",
+  "why": "p. 230: OCR 'little word \" Nescivi /\"' for 'little word \" Nescivi!\"'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "around her: \"Nescivi /\"",
+  "replace": "around her: \"Nescivi!\"",
+  "why": "p. 230: OCR 'around her: \"Nescivi /\"' for 'around her: \"Nescivi!\"'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "blamed: <( Nescivi /\"",
+  "replace": "blamed: \"Nescivi!\"",
+  "why": "p. 230: OCR 'blamed: <( Nescivi /\"' for 'blamed: \"Nescivi!\"'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "outside or\n\n* St. Luke x. 39. tempests",
+  "replace": "outside or tempests",
+  "why": "p. 230: a foot-note had run into the text and broken the paragraph at the page turn; removed and joined. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "assailed: \" Nescivi /\"",
+  "replace": "assailed: \" Nescivi!\"",
+  "why": "p. 231: OCR 'assailed: \" Nescivi /\"' for 'assailed: \" Nescivi!\"'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "grace: \" Nescivi /\"",
+  "replace": "grace: \" Nescivi!\"",
+  "why": "p. 231: OCR 'grace: \" Nescivi /\"' for 'grace: \" Nescivi!\"'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "own measure^ and",
+  "replace": "own measure, and",
+  "why": "p. 231: OCR 'own measure^ and' for 'own measure, and'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "glory-\" t",
+  "replace": "glory.\"*",
+  "why": "p. 231: OCR 'glory-\" t' for 'glory.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "charity.\" \\",
+  "replace": "charity.\"*",
+  "why": "p. 231: OCR 'charity.\" \\' for 'charity.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "Laudem gloria •, I",
+  "replace": "Laudem gloriæ, I",
+  "why": "p. 231: OCR 'Laudem gloria •, I' for 'Laudem gloriæ, I'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "presence of Gcd.",
+  "replace": "presence of God.",
+  "why": "p. 231: OCR 'presence of Gcd.' for 'presence of God.'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "\" in charitate^ that",
+  "replace": "\" in charitate,\" that",
+  "why": "p. 231: OCR '\" in charitate^ that' for '\" in charitate,\" that'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "charitas est\" and",
+  "replace": "charitas est,\" and",
+  "why": "p. 231: OCR 'charitas est\" and' for 'charitas est,\" and'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "repose of the abyss \" that is,",
+  "replace": "repose of the abyss \" — that is,",
+  "why": "p. 232: OCR dropped the dash at the line's end after 'abyss \"'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "known \"f by",
+  "replace": "known \"* by",
+  "why": "p. 232: OCR 'known \"f by' for 'known \"* by' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "Lord. \"J There",
+  "replace": "Lord.\"* There",
+  "why": "p. 232: OCR 'Lord. \"J There' for 'Lord.\"* There' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "1 believe that",
+  "replace": "I believe that",
+  "why": "p. 232: OCR '1 believe that' for 'I believe that'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "image/' § Such",
+  "replace": "image.\"* Such",
+  "why": "p. 232: OCR 'image/' § Such' for 'image.\"* Such' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "of God,\" || because",
+  "replace": "of God,\"|| because",
+  "why": "p. 232: the note call stands close to the quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "\"canticum magnum\" the \" canticum novum\" and",
+  "replace": "\"canticum magnum,\" the \" canticum novum,\" and",
+  "why": "p. 233: OCR '\"canticum magnum\" the \" canticum novum\" and' for '\"canticum magnum,\" the \" canticum novum,\" and'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "w Thy light,\"",
+  "replace": "\"Thy light,\"",
+  "why": "p. 233: OCR 'w Thy light,\"' for '\"Thy light,\"'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "Laudem Gloria,",
+  "replace": "Laudem Gloriæ.",
+  "why": "p. 233: OCR 'Laudem Gloria,' for 'Laudem Gloriæ.'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "eternal gates \"f for",
+  "replace": "eternal gates \"* for",
+  "why": "p. 233: OCR 'eternal gates \"f for' for 'eternal gates \"* for' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "peace!\" J He",
+  "replace": "peace!\"* He",
+  "why": "p. 233: OCR 'peace!\" J He' for 'peace!\"* He' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "thereof.\" §",
+  "replace": "thereof.\"§",
+  "why": "p. 233: the note call stands close to the quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "with a garment.\" t This",
+  "replace": "with a garment.\"* This",
+  "why": "p. 234: OCR 'with a garment.\" t This' for 'with a garment.\"* This' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "glory of God.\" J",
+  "replace": "glory of God.\"*",
+  "why": "p. 234: OCR 'glory of God.\" J' for 'glory of God.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "invisible \"; § such",
+  "replace": "invisible \";§ such",
+  "why": "p. 234: the note call stands close to the stop. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "charity \"! u We",
+  "replace": "charity \"! \"We",
+  "why": "p. 234: OCR 'charity \"! u We' for 'charity \"! \"We'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "hath to us,\"||",
+  "replace": "hath to us.\"||",
+  "why": "p. 234: OCR 'hath to us,\"||' for 'hath to us.\"||'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "unseen.\" IF",
+  "replace": "unseen.\"*",
+  "why": "p. 234: OCR 'unseen.\" IF' for 'unseen.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "u I saw",
+  "replace": "\"I saw",
+  "why": "p. 235: OCR 'u I saw' for '\"I saw'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "havewashed their robes,and have",
+  "replace": "have washed their robes, and have",
+  "why": "p. 235: OCR 'havewashed their robes,and have' for 'have washed their robes, and have'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "from their eyes, f",
+  "replace": "from their eyes.\"*",
+  "why": "p. 235: OCR 'from their eyes, f' for 'from their eyes.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "the sea,\"J; sung",
+  "replace": "the sea,\"* sung",
+  "why": "p. 235: OCR 'the sea,\"J; sung' for 'the sea,\"* sung' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "the divine M they",
+  "replace": "the divine \" they",
+  "why": "p. 236: OCR 'the divine M they' for 'the divine \" they'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "Jesus Christ!\"f …",
+  "replace": "Jesus Christ!\"* …",
+  "why": "p. 236: OCR 'Jesus Christ!\"f …' for 'Jesus Christ!\"* …' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "the cross.\"J And",
+  "replace": "the cross.\"* And",
+  "why": "p. 236: OCR 'the cross.\"J And' for 'the cross.\"* And' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "right hand.\"! Such",
+  "replace": "right hand.\"* Such",
+  "why": "p. 236: OCR 'right hand.\"! Such' for 'right hand.\"* Such' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "His grace.\" 11",
+  "replace": "His grace.\"*",
+  "why": "p. 236: OCR 'His grace.\" 11' for 'His grace.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "can u serve",
+  "replace": "can \"serve",
+  "why": "p. 236: OCR 'can u serve' for 'can \"serve'. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "the tc Lamb",
+  "replace": "the \"Lamb",
+  "why": "p. 237: OCR 'the tc Lamb' for 'the \"Lamb'. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "waters of life/' where",
+  "replace": "waters of life,\" where",
+  "why": "p. 237: OCR 'waters of life/' where' for 'waters of life,\" where'. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "€t And I beheld",
+  "replace": "\"And I beheld",
+  "why": "p. 237: OCR '€t And I beheld' for '\"And I beheld'. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "forty - four",
+  "replace": "forty-four",
+  "why": "p. 237: OCR 'forty - four' for 'forty-four'. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "goeth.\"t",
+  "replace": "goeth.\"*",
+  "why": "p. 237: OCR 'goeth.\"t' for 'goeth.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "the u Faithful",
+  "replace": "the \"Faithful",
+  "why": "p. 238: OCR 'the u Faithful' for 'the \"Faithful'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "canticum novum,",
+  "replace": "canticum novum.",
+  "why": "p. 238: OCR 'canticum novum,' for 'canticum novum.'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "daily l\" *",
+  "replace": "daily!\"*",
+  "why": "p. 238: OCR 'daily l\" *' for 'daily!\"*'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "in God.\"f This",
+  "replace": "in God.\"* This",
+  "why": "p. 238: OCR 'in God.\"f This' for 'in God.\"* This' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "full of light,\n\n* i Cor. xv. 31. t Col. iii. 3. is \"kept",
+  "replace": "full of light, is \"kept",
+  "why": "p. 239: the foot-notes of p. 238 had run into the text and broken the paragraph at the page turn; removed and joined. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "spacious place,\"\"]\" which",
+  "replace": "spacious place,\"* which",
+  "why": "p. 239: OCR 'spacious place,\"\"]\" which' for 'spacious place,\"* which' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "that 1 live",
+  "replace": "that I live",
+  "why": "p. 239: OCR 'that 1 live' for 'that I live'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "for me.\" J",
+  "replace": "for me.\"*",
+  "why": "p. 239: OCR 'for me.\" J' for 'for me.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "Cceli enarrant gloriam T)ei.% This",
+  "replace": "Cœli enarrant gloriam Dei.* This",
+  "why": "p. 239: OCR 'Cceli enarrant gloriam T)ei.% This' for 'Cœli enarrant gloriam Dei.* This' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "speech.',|| All",
+  "replace": "speech.\"|| All",
+  "why": "p. 239: OCR 'speech.',|| All' for 'speech.\"|| All'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "the eyes,\" IF sings",
+  "replace": "the eyes,\"* sings",
+  "why": "p. 239: OCR 'the eyes,\" IF sings' for 'the eyes,\"* sings' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "is a M day",
+  "replace": "is a \"day",
+  "why": "p. 240: OCR 'is a M day' for 'is a \"day'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "to-day n of",
+  "replace": "to-day \" of",
+  "why": "p. 240: OCR 'to-day n of' for 'to-day \" of'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "repug-nances",
+  "replace": "repugnances",
+  "why": "p. 240: the word is broken at a line end in the print; joined. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "salvation.\"\")\" If",
+  "replace": "salvation.\"* If",
+  "why": "p. 240: OCR 'salvation.\"\")\" If' for 'salvation.\"* If' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "His heat.\";}; This",
+  "replace": "His heat.\"* This",
+  "why": "p. 240: OCR 'His heat.\";}; This' for 'His heat.\"* This' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "the other ^ and",
+  "replace": "the other, and",
+  "why": "p. 240: OCR 'the other ^ and' for 'the other, and'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "charity …,\"f",
+  "replace": "charity …\"*",
+  "why": "p. 241: OCR 'charity …,\"f' for 'charity …\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "Laudem Gloria. The",
+  "replace": "Laudem Gloriæ. The",
+  "why": "p. 241: OCR 'Laudem Gloria. The' for 'Laudem Gloriæ. The'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "Sanctusy a",
+  "replace": "Sanctus, a",
+  "why": "p. 241: OCR 'Sanctusy a' for 'Sanctus, a'. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "is holy,\" | as",
+  "replace": "is holy,\"* as",
+  "why": "p. 242: OCR 'is holy,\" | as' for 'is holy,\"* as' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "own sake.\" \\ A",
+  "replace": "own sake.\"* A",
+  "why": "p. 242: OCR 'own sake.\" \\ A' for 'own sake.\"* A' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "am holy.\"t Who",
+  "replace": "am holy.\"* Who",
+  "why": "p. 243: OCR 'am holy.\"t Who' for 'am holy.\"* Who' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "our being. \"J",
+  "replace": "our being.\"*",
+  "why": "p. 243: OCR 'our being. \"J' for 'our being.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "likeness. \"§",
+  "replace": "likeness.\"§",
+  "why": "p. 243: OCR put a space inside the closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "nature. \"||",
+  "replace": "nature.\"||",
+  "why": "p. 243: OCR put a space inside the closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "end \";% and",
+  "replace": "end \";* and",
+  "why": "p. 243: OCR 'end \";% and' for 'end \";* and' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "declares: c< We",
+  "replace": "declares: \"We",
+  "why": "p. 243: OCR 'declares: c< We' for 'declares: \"We'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "\n\n* Ps. xlv. 5. + Lev. xix. 2. I Acts xvii. 28. § Gen. i. 26. II St. Peter ii. I, 4. fl Heb. iii. 14.\n\n** I St. John iii. 2, 3.\n\n",
+  "replace": "\n\n",
+  "why": "p. 243: the foot-notes had run into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "children. \"f",
+  "replace": "children.\"*",
+  "why": "p. 244: OCR 'children. \"f' for 'children.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "His u right hand,\" J \" over",
+  "replace": "His \"right hand,\"* \"over",
+  "why": "p. 244: OCR 'His u right hand,\" J \" over' for 'His \"right hand,\"* \"over' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "of truth.\" ||",
+  "replace": "of truth.\"||",
+  "why": "p. 244: the note call stands close to the quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "follow Me \"?%",
+  "replace": "follow Me \"?*",
+  "why": "p. 244: OCR 'follow Me \"?%' for 'follow Me \"?*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "in victory.\"\")* \" O",
+  "replace": "in victory.\"* \"O",
+  "why": "p. 245: OCR 'in victory.\"\")* \" O' for 'in victory.\"* \"O'. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "says the Lord j —",
+  "replace": "says the Lord* —",
+  "why": "p. 245: OCR 'says the Lord j —' for 'says the Lord* —' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "perfect.\"^ When",
+  "replace": "perfect.\"* When",
+  "why": "p. 245: OCR 'perfect.\"^ When' for 'perfect.\"* When' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "the u eternal",
+  "replace": "the \"eternal",
+  "why": "p. 245: OCR 'the u eternal' for 'the \"eternal'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "early,\" || she",
+  "replace": "early,\"|| she",
+  "why": "p. 245: the note call stands close to the quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "all things \"fl —",
+  "replace": "all things \"* —",
+  "why": "p. 245: OCR 'all things \"fl —' for 'all things \"* —' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "say: u I walked",
+  "replace": "say: \"I walked",
+  "why": "p. 246: OCR 'say: u I walked' for 'say: \"I walked'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "He Jives",
+  "replace": "He lives",
+  "why": "p. 246: OCR 'He Jives' for 'He lives'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "great Solitary!' My",
+  "replace": "great Solitary.\" My",
+  "why": "p. 246: OCR 'great Solitary!' My' for 'great Solitary.\" My'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "K Hearken, O",
+  "replace": "\"Hearken, O",
+  "why": "p. 246: OCR 'K Hearken, O' for '\"Hearken, O'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "thy beauty.\"f",
+  "replace": "thy beauty.\"*",
+  "why": "p. 246: OCR 'thy beauty.\"f' for 'thy beauty.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "this c* people",
+  "replace": "this \"people",
+  "why": "p. 247: OCR 'this c* people' for 'this \"people'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "with me.\"f",
+  "replace": "with me.\"*",
+  "why": "p. 247: OCR 'with me.\"f' for 'with me.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "very Self: u I will",
+  "replace": "very Self: \"I will",
+  "why": "p. 247: OCR 'very Self: u I will' for 'very Self: \"I will'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "her heart.\" § The",
+  "replace": "her heart.\"§ The",
+  "why": "p. 247: the note call stands close to the quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "marrow.\" ||",
+  "replace": "marrow.\"||",
+  "why": "p. 247: the note call stands close to the quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "abode in himr\\",
+  "replace": "abode in him.\"*",
+  "why": "p. 248: OCR 'abode in himr\\' for 'abode in him.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "workefh",
+  "replace": "worketh",
+  "why": "p. 248: OCR 'workefh' for 'worketh'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "His will,\" J and",
+  "replace": "His will,\"* and",
+  "why": "p. 248: OCR 'His will,\" J and' for 'His will,\"* and' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "in nobis''* God",
+  "replace": "in nobis.\"* God",
+  "why": "p. 249: OCR 'in nobis''* God' for 'in nobis.\"* God'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "in truth, \"f I",
+  "replace": "in truth.\"* I",
+  "why": "p. 249: OCR 'in truth, \"f I' for 'in truth.\"* I' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "glory,\" J says",
+  "replace": "glory,\"* says",
+  "why": "p. 249: OCR 'glory,\" J says' for 'glory,\"* says' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "then, *from",
+  "replace": "then, from",
+  "why": "p. 249: an ink mark on the page was read as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "Christ. \"§",
+  "replace": "Christ.\"§",
+  "why": "p. 249: OCR put a space inside the closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "Father,\" || \" because",
+  "replace": "Father,\"|| \" because",
+  "why": "p. 249: the note call stands close to the quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "in heaven. \"IF \"And",
+  "replace": "in heaven.\"* \"And",
+  "why": "p. 249: OCR 'in heaven. \"IF \"And' for 'in heaven.\"* \"And' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "before Him.\"f This",
+  "replace": "before Him.\"* This",
+  "why": "p. 250: OCR 'before Him.\"f This' for 'before Him.\"* This' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "Christus est.\" J",
+  "replace": "Christus est.\"*",
+  "why": "p. 250: OCR 'Christus est.\" J' for 'Christus est.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "Then\n\n* Col. ii. 10, 12-15. f Ibid,, i. 22. J Phil. L 21. I shall",
+  "replace": "Then I shall",
+  "why": "p. 250: the foot-notes of p. 250 had run into the text and broken the paragraph at the page turn; removed and joined. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "\" Inst aur are omnia in Christo.\" *",
+  "replace": "\" Instaurare omnia in Christo.\"*",
+  "why": "p. 251: OCR '\" Inst aur are omnia in Christo.\" *' for '\" Instaurare omnia in Christo.\"*'. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "life: tt Walk",
+  "replace": "life: \"Walk",
+  "why": "p. 251: OCR 'life: tt Walk' for 'life: \"Walk'. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "thanksgiving.\" f m",
+  "replace": "thanksgiving.\"*",
+  "why": "p. 251: OCR 'thanksgiving.\" f m' for 'thanksgiving.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "to be c< rooted",
+  "replace": "to be \"rooted",
+  "why": "p. 251: OCR 'to be c< rooted' for 'to be \"rooted'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "Psalmist: u If",
+  "replace": "Psalmist: \"If",
+  "why": "p. 252: OCR 'Psalmist: u If' for 'Psalmist: \"If'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "enemies.\"f Is",
+  "replace": "enemies.\"* Is",
+  "why": "p. 252: OCR 'enemies.\"f Is' for 'enemies.\"* Is' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "soul cc built",
+  "replace": "soul \"built",
+  "why": "p. 252: OCR 'soul cc built' for 'soul \"built'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "the soul u according",
+  "replace": "the soul \"according",
+  "why": "p. 252: OCR 'the soul u according' for 'the soul \"according'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "dispose of\n\n* Ps. xxvi. 3, 5. f Ibid., 6. it as",
+  "replace": "dispose of it as",
+  "why": "p. 252: the foot-notes of p. 252 had run into the text and broken the paragraph at the page turn; removed and joined. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "a I count all",
+  "replace": "\"I count all",
+  "why": "p. 253: OCR 'a I count all' for '\"I count all'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "charity.\"\")* \"We",
+  "replace": "charity.\"* \"We",
+  "why": "p. 253: OCR 'charity.\"\")* \"We' for 'charity.\"* \"We'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "His glory. \"J",
+  "replace": "His glory.\"*",
+  "why": "p. 253: OCR 'His glory. \"J' for 'His glory.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "Chris tus est.% Vivo enim^ jam",
+  "replace": "Christus est.* Vivo enim, jam",
+  "why": "p. 253: OCR 'Chris tus est.% Vivo enim^ jam' for 'Christus est.* Vivo enim, jam' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "Christus …,,# We",
+  "replace": "Christus …\"* We",
+  "why": "p. 254: OCR 'Christus …,,# We' for 'Christus …\"* We' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "O God/'f",
+  "replace": "O God.\"*",
+  "why": "p. 254: OCR 'O God/'f' for 'O God.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "the will or Him",
+  "replace": "the will of Him",
+  "why": "p. 254: OCR 'the will or Him' for 'the will of Him'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "sent Me. \"J This",
+  "replace": "sent Me.\"* This",
+  "why": "p. 254: OCR 'sent Me. \"J This' for 'sent Me.\"* This' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "His Name.\" IF And",
+  "replace": "His Name.\"* And",
+  "why": "p. 254: OCR 'His Name.\" IF And' for 'His Name.\"* And' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "tacebat\"* and",
+  "replace": "tacebat,\"* and",
+  "why": "p. 255: OCR 'tacebat\"* and' for 'tacebat,\"* and'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "forsaken Me?\"f she",
+  "replace": "forsaken Me?\"* she",
+  "why": "p. 255: OCR 'forsaken Me?\"f she' for 'forsaken Me?\"* she' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "themselves.\" J And",
+  "replace": "themselves.\"* And",
+  "why": "p. 255: OCR 'themselves.\" J And' for 'themselves.\"* And' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "the Father, § she",
+  "replace": "the Father,§ she",
+  "why": "p. 255: the note call stands close to the comma. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "consummated || …",
+  "replace": "consummated|| …",
+  "why": "p. 255: the note call stands close to the word. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "my spirit. \"1\" Then",
+  "replace": "my spirit.\"* Then",
+  "why": "p. 255: OCR 'my spirit. \"1\" Then' for 'my spirit.\"* Then' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "see light/'** \" Know",
+  "replace": "see light.\"** \" Know",
+  "why": "p. 255: OCR 'see light/'** \" Know' for 'see light.\"** \" Know'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "wonderful,\" ff sang",
+  "replace": "wonderful,\"* sang",
+  "why": "p. 255: OCR 'wonderful,\" ff sang' for 'wonderful,\"* sang' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "decrease. \"J J",
+  "replace": "decrease.\"*",
+  "why": "p. 255: OCR 'decrease. \"J J' for 'decrease.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "Fifteenth Day. §§",
+  "replace": "Fifteenth Day.*",
+  "why": "p. 255: the heading's foot-note call (§§) set as a plain * close to the stop. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "(Speculum jus titi<e}",
+  "replace": "(Speculum justitiæ)",
+  "why": "p. 256: OCR 'jus titi<e}' for 'justitiæ)'; the print has the slip 'Spæculum', kept as 'Speculum'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "Juda,\"f to",
+  "replace": "Juda,\"* to",
+  "why": "p. 256: OCR 'Juda,\"f to' for 'Juda,\"* to' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "« Ecce!\"— \" Here",
+  "replace": "\"Ecce!\" — \" Here",
+  "why": "p. 256: OCR '« Ecce!\"— \" Here' for '\"Ecce!\" — \" Here'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "to me 1\" J",
+  "replace": "to me!\"*",
+  "why": "p. 256: OCR 'to me 1\" J' for 'to me!\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "consummatum est> it",
+  "replace": "consummatum est, it",
+  "why": "p. 257: OCR 'consummatum est> it' for 'consummatum est, it'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "Janua cceli,",
+  "replace": "Janua cœli,",
+  "why": "p. 257: OCR 'Janua cceli,' for 'Janua cœli,'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "\" Latatus sum in his qua dicta sunt mifn, in",
+  "replace": "\" Lætatus sum in his quæ dicta sunt mihi, in",
+  "why": "p. 257: OCR '\" Latatus sum in his qua dicta sunt mifn, in' for '\" Lætatus sum in his quæ dicta sunt mihi, in'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "face of God?\"*\n\n* Ps. xli. 1, 2.",
+  "replace": "face of God?\"*",
+  "why": "p. 257: a foot-note had run into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "\" Beata pads visio^'i Laudem Gloria has",
+  "replace": "\" Beata pacis visio,\"* Laudem Gloriæ has",
+  "why": "p. 258: OCR '\" Beata pads visio^'i Laudem Gloria has' for '\" Beata pacis visio,\"* Laudem Gloriæ has' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "no more I\"J",
+  "replace": "no more!\"*",
+  "why": "p. 258: OCR 'no more I\"J' for 'no more!\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "thy house. \"§",
+  "replace": "thy house.\"§",
+  "why": "p. 258: OCR put a space inside the closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "of God,\" || as",
+  "replace": "of God,\"|| as",
+  "why": "p. 258: the note call stands close to the quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "the Lord.\"T",
+  "replace": "the Lord.\"*",
+  "why": "p. 258: OCR 'the Lord.\"T' for 'the Lord.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "its end \"# —",
+  "replace": "its end \"* —",
+  "why": "p. 259: OCR 'its end \"# —' for 'its end \"* —' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "Filiusy immensus",
+  "replace": "Filius, immensus",
+  "why": "p. 259: OCR 'Filiusy immensus' for 'Filius, immensus'. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "Sanctus.\"\\",
+  "replace": "Sanctus.\"*",
+  "why": "p. 259: OCR 'Sanctus.\"\\' for 'Sanctus.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "ail joy",
+  "replace": "all joy",
+  "why": "p. 259: OCR 'ail joy' for 'all joy'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "His glory,\" J or",
+  "replace": "His glory,\"* or",
+  "why": "p. 259: OCR 'His glory,\" J or' for 'His glory,\"* or' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "\" Praise of glory ' of",
+  "replace": "\" Praise of glory \" of",
+  "why": "p. 259: OCR '\" Praise of glory ' of' for '\" Praise of glory \" of'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "perfections. PRAYER OF SISTER ELIZABETH OF THE TRINITY *",
+  "replace": "perfections.\n\nPRAYER OF SISTER ELIZABETH OF THE TRINITY.*",
+  "why": "p. 260: the heading had run into the paragraph before it, and OCR dropped its full stop. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "until 1 die",
+  "replace": "until I die",
+  "why": "p. 260: OCR 'until 1 die' for 'until I die'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "\" consuming Fire /\"",
+  "replace": "\" consuming Fire!\"",
+  "why": "p. 261: OCR '\" consuming Fire /\"' for '\" consuming Fire!\"'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "0 my \" Three,\"",
+  "replace": "O my \" Three,\"",
+  "why": "p. 261: OCR '0 my \" Three,\"' for 'O my \" Three,\"'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "Letter i„",
+  "replace": "Letter 1.",
+  "why": "p. 261: OCR 'Letter i„' for 'Letter 1.'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "1 901. 1 see that my little N is",
+  "replace": "1901.\n\nI see that my little N—— is",
+  "why": "p. 261: the date, set at the right, is a paragraph of its own; OCR '1 901. 1 see' for '1901. I see', and the long dash after N was dropped. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "my little N. Whenever",
+  "replace": "my little N——. Whenever",
+  "why": "p. 262: OCR dropped the long dash after N. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "solely I I beg",
+  "replace": "solely! I beg",
+  "why": "p. 262: OCR 'solely I I beg' for 'solely! I beg'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "with Him. ♦ You",
+  "replace": "with Him.\n\nYou",
+  "why": "p. 262: a new paragraph opens here in the print; a speck in the margin was read as '♦'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "conquer in, the end",
+  "replace": "conquer in the end",
+  "why": "p. 262: OCR 'conquer in, the end' for 'conquer in the end'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Letter 3. -.,",
+  "replace": "Letter 3.",
+  "why": "p. 263: specks read as marks after the heading. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "0 April, 1902.",
+  "replace": "April, 1902.",
+  "why": "p. 263: a speck read as '0'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "them. 1 will",
+  "replace": "them. I will",
+  "why": "p. 263: OCR 'them. 1 will' for 'them. I will'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "Letter 4. ^.",
+  "replace": "Letter 4.",
+  "why": "p. 264: specks read as marks after the heading. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "T July 24, 1905.",
+  "replace": "July 24, 1905.",
+  "why": "p. 264: a speck read as 'T'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "CHANOINE A >",
+  "replace": "CHANOINE A——.",
+  "why": "p. 265: OCR 'CHANOINE A >' for 'CHANOINE A——.'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "Letter i.",
+  "replace": "Letter 1.",
+  "why": "p. 265: OCR 'Letter i.' for 'Letter 1.'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "dear Canon A,",
+  "replace": "dear Canon A——,",
+  "why": "p. 265: OCR dropped the long dash after A. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "blessed a lot It is",
+  "replace": "blessed a lot. It is",
+  "why": "p. 265: OCR 'blessed a lot It is' for 'blessed a lot. It is'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "\\Letter 2. A",
+  "replace": "Letter 2.",
+  "why": "p. 266: pen marks beside the heading read as characters. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "in the light: He",
+  "replace": "in the light. He",
+  "why": "p. 266: OCR ':' for the stop (a speck stands above and to the right of it). Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "act in Jove,",
+  "replace": "act in love,",
+  "why": "p. 267: OCR 'act in Jove,' for 'act in love,'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "full I am \\ of",
+  "replace": "full I am of",
+  "why": "p. 267: a pencil line in the margin read as a character. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "Letter 7. „",
+  "replace": "Letter 3.",
+  "why": "p. 267: OCR 'Letter 7. „' for 'Letter 3.'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "^ January, 1904.",
+  "replace": "January, 1904.",
+  "why": "p. 267: a speck read as '^'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "saying to 1 myself",
+  "replace": "saying to myself",
+  "why": "p. 267: a pencil line in the margin read as a character. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "only All.\" \\ What",
+  "replace": "only All.\" What",
+  "why": "p. 267: a pencil line in the margin read as a character. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "a drop in J the",
+  "replace": "a drop in the",
+  "why": "p. 267: a pencil line in the margin read as a character. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "and peace 1 St. Paul",
+  "replace": "and peace! St. Paul",
+  "why": "p. 267: OCR 'and peace 1 St. Paul' for 'and peace! St. Paul'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "understanding.\"*\n\n* Phil. iv. 7.",
+  "replace": "understanding.\"*",
+  "why": "p. 267: a foot-note had run into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "Canon A, I",
+  "replace": "Canon A——, I",
+  "why": "p. 268: OCR dropped the long dash after A. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "Letter 4. _",
+  "replace": "Letter 4.",
+  "why": "p. 268: a speck read as '_'. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "true: c< He",
+  "replace": "true: \"He",
+  "why": "p. 268: OCR 'true: c< He' for 'true: \"He'. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "Letter c. r,",
+  "replace": "Letter 5.",
+  "why": "p. 269: OCR 'Letter c. r,' for 'Letter 5.'. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "J February, 1905.",
+  "replace": "February, 1905.",
+  "why": "p. 269: a speck read as 'J'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "while 1 pass",
+  "replace": "while I pass",
+  "why": "p. 270: OCR 'while 1 pass' for 'while I pass'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "wholly cc of",
+  "replace": "wholly \"of",
+  "why": "p. 270: OCR 'wholly cc of' for 'wholly \"of'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "Canon A! the",
+  "replace": "Canon A——! the",
+  "why": "p. 270: OCR dropped the long dash after A. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "Ascension, 1905,",
+  "replace": "Ascension, 1905.",
+  "why": "p. 270: the stop is worn in the print and was read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "Spirit of God.\" * The",
+  "replace": "Spirit of God.\"* The",
+  "why": "p. 271: the note call stands close to the quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "the c< unction",
+  "replace": "the \"unction",
+  "why": "p. 271: OCR 'the c< unction' for 'the \"unction'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "Holy One,\" f of",
+  "replace": "Holy One,\"* of",
+  "why": "p. 271: OCR 'Holy One,\" f of' for 'Holy One,\"* of' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "things of God.\" J Oh!",
+  "replace": "things of God.\"* Oh!",
+  "why": "p. 271: OCR 'things of God.\" J Oh!' for 'things of God.\"* Oh!' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "Canon A. Bless",
+  "replace": "Canon A——. Bless",
+  "why": "p. 271: OCR dropped the long dash after A. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "LETTERS TO MADAME",
+  "replace": "LETTERS TO MADAME ——.",
+  "why": "p. 271: OCR dropped the long dash and the full stop. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "Letter i.",
+  "replace": "Letter 1.",
+  "why": "p. 271: OCR 'Letter i.' for 'Letter 1.'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "11 My meat",
+  "replace": "\"My meat",
+  "why": "p. 272: OCR '11 My meat' for '\"My meat'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "dear Madame, to",
+  "replace": "dear Madame ——, to",
+  "why": "p. 272: OCR dropped the long dash after 'Madame'. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "Dear Madame, let",
+  "replace": "Dear Madame ——, let",
+  "why": "p. 273: OCR dropped the long dash after 'Madame'. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "Dear Madame\n\n, He",
+  "replace": "Dear Madame ——, He",
+  "why": "p. 274: OCR dropped the long dash after 'Madame' at the line's end and broke the paragraph there; joined. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "dear Madame, what",
+  "replace": "dear Madame ——, what",
+  "why": "p. 275: OCR dropped the long dash after 'Madame'. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "it was I What",
+  "replace": "it was! What",
+  "why": "p. 275: OCR 'it was I What' for 'it was! What'. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "Sun of Love I",
+  "replace": "Sun of Love!",
+  "why": "p. 275: OCR 'Sun of Love I' for 'Sun of Love!'. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "His will;\" * con",
+  "replace": "His will;\"* con",
+  "why": "p. 275: the note call stands close to the quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "abound \";f \" God",
+  "replace": "abound \";* \" God",
+  "why": "p. 276: OCR 'abound \";f \" God' for 'abound \";* \" God' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "loved us.\" £ Then",
+  "replace": "loved us.\"* Then",
+  "why": "p. 276: OCR 'loved us.\" £ Then' for 'loved us.\"* Then' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "in light.\" § St.",
+  "replace": "in light.\"§ St.",
+  "why": "p. 276: the note call stands close to the quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "loved much.\" | I",
+  "replace": "loved much.\"* I",
+  "why": "p. 276: OCR 'loved much.\" | I' for 'loved much.\"* I' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "infinite sanctity 1 I",
+  "replace": "infinite sanctity! I",
+  "why": "p. 276: OCR 'infinite sanctity 1 I' for 'infinite sanctity! I'. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "we [die to",
+  "replace": "we die to",
+  "why": "p. 276: a reader's pen mark read as a bracket. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "God.^ Do",
+  "replace": "God. Do",
+  "why": "p. 276: a reader's pen mark read as '^'. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "him.\"f [It is",
+  "replace": "him.\"* It is",
+  "why": "p. 277: a note call misread as 'f' (set as a plain *), and a reader's pen mark read as a bracket. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "separating / ourselves",
+  "replace": "separating ourselves",
+  "why": "p. 277: a pencil line in the margin read as a character. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "not God.\"] Then the soul ' no",
+  "replace": "not God. Then the soul no",
+  "why": "p. 277: a reader's pen marks read as '\"]' and an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "Lord: c< Elizabeth",
+  "replace": "Lord: \"Elizabeth",
+  "why": "p. 277: OCR 'Lord: c< Elizabeth' for 'Lord: \"Elizabeth'. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "Me, 1 will",
+  "replace": "Me, I will",
+  "why": "p. 277: OCR 'Me, 1 will' for 'Me, I will'. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "Dear Madame\n\n, did",
+  "replace": "Dear Madame ——, did",
+  "why": "p. 277: OCR dropped the long dash after 'Madame' at the line's end and broke the paragraph there; joined. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "for me.\"# This",
+  "replace": "for me.\"* This",
+  "why": "p. 278: OCR 'for me.\"# This' for 'for me.\"* This' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "dear Madame, let",
+  "replace": "dear Madame ——, let",
+  "why": "p. 278: OCR dropped the long dash after 'Madame'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "charity.\" f Shall",
+  "replace": "charity.\"* Shall",
+  "why": "p. 278: OCR 'charity.\" f Shall' for 'charity.\"* Shall' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "Letter 6. -.",
+  "replace": "Letter 6.",
+  "why": "p. 278: specks read as marks after the heading. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "January, 1905. In the",
+  "replace": "January, 1905.\n\nIn the",
+  "why": "p. 278: the date, set at the right, is a paragraph of its own. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "hearts.\"^ To",
+  "replace": "hearts.\"* To",
+  "why": "p. 278: OCR 'hearts.\"^ To' for 'hearts.\"* To' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "decrease. \"§ Dear Madame, let",
+  "replace": "decrease.\"§ Dear Madame ——, let",
+  "why": "p. 278: OCR put a space inside the closing quotation mark and dropped the long dash after 'Madame'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "let \\self",
+  "replace": "let self",
+  "why": "p. 278: a pen mark in the margin read as a character. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "expression,",
+  "replace": "expression.",
+  "why": "p. 279: OCR 'expression,' for 'expression.'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "dear Madame, in",
+  "replace": "dear Madame ——, in",
+  "why": "p. 279: OCR dropped the long dash after 'Madame'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "ourselves to j God",
+  "replace": "ourselves to God",
+  "why": "p. 279: a pencil mark in the margin read as a character. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "whatever J you",
+  "replace": "whatever you",
+  "why": "p. 279: a pencil line in the margin read as a character. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "LETTER 7. January, 1906.",
+  "replace": "Letter 7.\n\nJanuary, 1906.",
+  "why": "p. 279: the heading is in small capitals like the others, and the date, set at the right, is a paragraph of its own. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "dear Madame: that",
+  "replace": "dear Madame ——: that",
+  "why": "p. 280: OCR dropped the long dash after 'Madame'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "you 'totally",
+  "replace": "you totally",
+  "why": "p. 280: a pencil mark in the margin read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "exclaimed: <c I live",
+  "replace": "exclaimed: \"I live",
+  "why": "p. 280: OCR 'exclaimed: <c I live' for 'exclaimed: \"I live'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "in me.\"f The",
+  "replace": "in me.\"* The",
+  "why": "p. 280: OCR 'in me.\"f The' for 'in me.\"* The' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "Me to do.\" J We",
+  "replace": "Me to do.\"* We",
+  "why": "p. 280: OCR 'Me to do.\" J We' for 'Me to do.\"* We' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "brides, dear Madame, ought",
+  "replace": "brides, dear Madame ——, ought",
+  "why": "p. 280: OCR dropped the long dash after 'Madame'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "each j day",
+  "replace": "each day",
+  "why": "p. 280: a pencil line in the margin read as a character. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "me \\how",
+  "replace": "me how",
+  "why": "p. 280: a reader's pen mark read as a character. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "Me.\"§ (Cling closely to the, will",
+  "replace": "Me.\"§ Cling closely to the will",
+  "why": "p. 280: a reader's pen marks read as a bracket and a comma. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "divided. ( His",
+  "replace": "divided. His",
+  "why": "p. 280: a reader's pen mark read as a bracket. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "things,^and",
+  "replace": "things, and",
+  "why": "p. 280: a reader's pen mark read as '^'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "WISHED TO\n\nBECOME",
+  "replace": "WISHED TO BECOME",
+  "why": "p. 281: one heading printed over two lines; joined. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "Letter i.",
+  "replace": "Letter 1.",
+  "why": "p. 281: OCR 'Letter i.' for 'Letter 1.'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "ever | listen",
+  "replace": "ever listen",
+  "why": "p. 281: a pencil line in the margin read as a character. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "everywhere. ( Is",
+  "replace": "everywhere. Is",
+  "why": "p. 281: a reader's pen mark read as a bracket. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "deprived of 1 receiving",
+  "replace": "deprived of receiving",
+  "why": "p. 281: a pencil line in the margin read as a character. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "as you J wish",
+  "replace": "as you wish",
+  "why": "p. 281: a pencil line in the margin read as a character. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "He is Jiving",
+  "replace": "He is living",
+  "why": "p. 282: OCR 'He is Jiving' for 'He is living'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "soul. ■ Listen",
+  "replace": "soul. Listen",
+  "why": "p. 282: a reader's pen mark read as a character. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "I \" O thou soul, most beautiful of creatures,\\who",
+  "replace": "\"O thou soul, most beautiful of creatures, who",
+  "why": "p. 282: a reader's pen marks read as 'I' and '\\'. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "to know, the",
+  "replace": "to know the",
+  "why": "p. 282: a reader's pen mark read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "lo, ( the kingdom of God is within you.' \"*",
+  "replace": "lo, 'the kingdom of God is within you.'\"*",
+  "why": "p. 282: OCR '(' for the opening single quotation mark; no space inside the quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "now!\n\n* \" Spiritual Canticle,\" St. John of the Cross, stanza i., 8.",
+  "replace": "now!",
+  "why": "p. 282: a foot-note had run into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "My dear Madame\n\n",
+  "replace": "My dear Madame ——,\n\n",
+  "why": "p. 283: OCR dropped the long dash and the comma after 'Madame'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "so that 1 may",
+  "replace": "so that I may",
+  "why": "p. 283: OCR 'so that 1 may' for 'so that I may'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "just.heard",
+  "replace": "just heard",
+  "why": "p. 283: a speck read as a stop. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "our\" predestination\" according",
+  "replace": "our \"predestination,\" according",
+  "why": "p. 284: OCR 'our\" predestination\" according' for 'our \"predestination,\" according'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "household <c those",
+  "replace": "household \"those",
+  "why": "p. 284: OCR 'household <c those' for 'household \"those'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "My dear Madame",
+  "replace": "My dear Madame ——,",
+  "why": "p. 284: OCR dropped the long dash and the comma after 'Madame'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "themselves. t It",
+  "replace": "themselves.\"* It",
+  "why": "p. 284: a note call misread as 't' (set as a plain *); the print has the slip of leaving out the closing quotation mark of '\"I come to Thee', supplied. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "dear Madame, which",
+  "replace": "dear Madame ——, which",
+  "why": "p. 284: OCR dropped the long dash after 'Madame'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "Dear Madame, will",
+  "replace": "Dear Madame ——, will",
+  "why": "p. 285: OCR dropped the long dash after 'Madame'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "think of thee.'* We",
+  "replace": "think of thee.\" We",
+  "why": "p. 285: OCR 'think of thee.'* We' for 'think of thee.\" We'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "to you, dear Madame, among",
+  "replace": "to you, dear Madame ——, among",
+  "why": "p. 285: OCR dropped the long dash after 'Madame'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "in one.\"f\n\nLETTER FROM M. L'ABBE D TO MME. CATEZ.\n\nMadame, Mareb 2±> l^'\n\nIt is easier to perceive the divine action in a soul, to witness its strength and sweetness, than to put into words, in our poor human speech, the im-\n\n* St. Luke x. 42. t St. John xvii. 23. A SECOND",
+  "replace": "in one.\"*\n\nA SECOND",
+  "why": "p. 285: a note call misread as 'f' (set as a plain *); the priest's letter about Elizabeth that follows ('LETTER FROM M. L'ABBÉ D—— TO MME. CATEZ.') is left out on purpose (book notes), with the page's foot-notes. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "First Day",
+  "replace": "First Day.",
+  "why": "p. 291: the print leaves out the full stop that the other days' headings have; supplied (book notes). Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "' Verily, Thou art a hidden God!' \"f Yet",
+  "replace": "'Verily, Thou art a hidden God!'\"* Yet",
+  "why": "p. 291: OCR '' Verily, Thou art a hidden God!' \"f Yet' for ''Verily, Thou art a hidden God!'\"* Yet' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "unity of love, \" Buried",
+  "replace": "unity of love. \" Buried",
+  "why": "p. 291: OCR ',' for the stop, which is worn in the print. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "St. Paul. J",
+  "replace": "St. Paul.*",
+  "why": "p. 291: OCR 'St. Paul. J' for 'St. Paul.*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "domestics of God.\"f The",
+  "replace": "domestics of God.\"* The",
+  "why": "p. 292: OCR 'domestics of God.\"f The' for 'domestics of God.\"* The' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "for ever. \"J",
+  "replace": "for ever.\"*",
+  "why": "p. 292: OCR 'for ever. \"J' for 'for ever.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "within you.\"f",
+  "replace": "within you.\"*",
+  "why": "p. 293: OCR 'within you.\"f' for 'within you.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "to them.J The",
+  "replace": "to them.* The",
+  "why": "p. 293: OCR 'to them.J The' for 'to them.* The' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "Pere Lacor-daire's",
+  "replace": "Père Lacordaire's",
+  "why": "p. 294: OCR dropped the accent, and the name is broken at a line end in the print; joined. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "plus le Maitre a personne sur la terre, a personne dans le ciel, car Lui c'est votre ame, et votre ame, c'est Lui.\"f",
+  "replace": "plus le Maître à personne sur la terre, à personne dans le ciel, car Lui c'est votre âme, et votre âme, c'est Lui.\"*",
+  "why": "p. 294: OCR dropped the French accents; a note call misread as 'f' (set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "him, a id We",
+  "replace": "him, and We",
+  "why": "p. 294: the 'n' is broken in the print. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "with him. \"J",
+  "replace": "with him.\"*",
+  "why": "p. 294: OCR 'with him. \"J' for 'with him.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "quench; § which",
+  "replace": "quench;§ which",
+  "why": "p. 294: the note call stands close to the stop. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "Fifth Day. \" You",
+  "replace": "Fifth Day.\n\n\" You",
+  "why": "p. 295: the heading had run into the paragraph after it. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "\" QLuotidie morior.\"\\ \" I die daily: 1 master",
+  "replace": "\" Quotidie morior.\"* \" I die daily \": I master",
+  "why": "p. 295: OCR '\" QLuotidie morior.\"\\ \" I die daily: 1 master' for '\" Quotidie morior.\"* \" I die daily \": I master' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "emotion) j in",
+  "replace": "emotion) in",
+  "why": "p. 295: a pencil line in the margin read as a character. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "that 1 may ■ give",
+  "replace": "that I may give",
+  "why": "p. 295: OCR '1' for 'I', and a pencil mark in the margin read as a character. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "in me\";J I",
+  "replace": "in me\";* I",
+  "why": "p. 295: OCR 'in me\";J I' for 'in me\";* I' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "into | Christ",
+  "replace": "into Christ",
+  "why": "p. 295: a pencil line in the margin read as a character. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "« Our God",
+  "replace": "\"Our God",
+  "why": "p. 295: OCR '« Our God' for '\"Our God'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "consuming fire — that",
+  "replace": "consuming fire \" — that",
+  "why": "p. 295: OCR dropped the closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "mystic death ot",
+  "replace": "mystic death of",
+  "why": "p. 295: OCR 'mystic death ot' for 'mystic death of'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "their beins They",
+  "replace": "their being. They",
+  "why": "p. 295: OCR 'their beins They' for 'their being. They'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "kindled?\"f The",
+  "replace": "kindled?\"* The",
+  "why": "p. 296: OCR 'kindled?\"f The' for 'kindled?\"* The' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "whatsoever 1 have",
+  "replace": "whatsoever I have",
+  "why": "p. 296: OCR 'whatsoever 1 have' for 'whatsoever I have'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "unto you. \"J But",
+  "replace": "unto you.\"* But",
+  "why": "p. 296: OCR 'unto you. \"J But' for 'unto you.\"* But' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "unseen.f That",
+  "replace": "unseen.* That",
+  "why": "p. 297: OCR 'unseen.f That' for 'unseen.* That' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "everlasting.\"^ Thus",
+  "replace": "everlasting.\"* Thus",
+  "why": "p. 297: OCR 'everlasting.\"^ Thus' for 'everlasting.\"* Thus' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "hidden \"f in",
+  "replace": "hidden \"* in",
+  "why": "p. 297: OCR 'hidden \"f in' for 'hidden \"* in' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "Eighth Day",
+  "replace": "Eighth Day.",
+  "why": "p. 298: the print leaves out the full stop that the other days' headings have; supplied (book notes). Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "prudence.\"f Such",
+  "replace": "prudence.\"* Such",
+  "why": "p. 298: OCR 'prudence.\"f Such' for 'prudence.\"* Such' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "again: « We",
+  "replace": "again: \"We",
+  "why": "p. 298: OCR 'again: « We' for 'again: \"We'. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "with Him. \"J It",
+  "replace": "with Him.\"* It",
+  "why": "p. 298: OCR 'with Him. \"J It' for 'with Him.\"* It' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "\n\n* St. Luke vii. 50. f Eph. i. 5-8.\n\nX Rom. viii. 14-17.\n\n",
+  "replace": "\n\n",
+  "why": "p. 298: the foot-notes had run into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "H Behold, \" says St. John, u what",
+  "replace": "\"Behold,\" says St. John, \"what",
+  "why": "p. 299: OCR 'H Behold, \" says St. John, u what' for '\"Behold,\" says St. John, \"what'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "in heaven.\"f We",
+  "replace": "in heaven.\"* We",
+  "why": "p. 299: OCR 'in heaven.\"f We' for 'in heaven.\"* We' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "in truth/'J Let",
+  "replace": "in truth.\"* Let",
+  "why": "p. 299: OCR 'in truth/'J Let' for 'in truth.\"* Let' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "our \\ spirit",
+  "replace": "our spirit",
+  "why": "p. 299: a pencil line in the margin read as a character. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "thy heart.\"f",
+  "replace": "thy heart.\"*",
+  "why": "p. 300: OCR 'thy heart.\"f' for 'thy heart.\"*' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "gift of God \"),J said",
+  "replace": "gift of God \"),* said",
+  "why": "p. 300: OCR 'gift of God \"),J said' for 'gift of God \"),* said' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "v/oman",
+  "replace": "woman",
+  "why": "p. 300: OCR 'v/oman' for 'woman'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "disciple. § To",
+  "replace": "disciple.§ To",
+  "why": "p. 300: the note call stands close to the stop. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "Speculum justitia;",
+  "replace": "Speculum justitiæ;",
+  "why": "p. 300: OCR 'Speculum justitia;' for 'Speculum justitiæ;'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "Virgo fi delis",
+  "replace": "Virgo fidelis",
+  "why": "p. 300: OCR 'Virgo fi delis' for 'Virgo fidelis'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "in her heart.\"H She",
+  "replace": "in her heart.\"* She",
+  "why": "p. 300: OCR 'in her heart.\"H She' for 'in her heart.\"* She' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "for ail eternity",
+  "replace": "for all eternity",
+  "why": "p. 301: OCR 'for ail eternity' for 'for all eternity'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "Thy Word\"f: the",
+  "replace": "Thy Word \"*: the",
+  "why": "p. 301: OCR 'Thy Word\"f: the' for 'Thy Word \"*: the' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "Elizabeth.^ The",
+  "replace": "Elizabeth.* The",
+  "why": "p. 301: OCR 'Elizabeth.^ The' for 'Elizabeth.* The' (a misread or detached note call, set as a plain *). Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "for <c though",
+  "replace": "for \"though",
+  "why": "p. 301: OCR 'for <c though' for 'for \"though'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "tenderness.\\ But",
+  "replace": "tenderness. But",
+  "why": "p. 302: a reader's pen mark read as a character. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "Laudem Gloria.\n\n* Apoc. iv. 8, 10.\n\nK~. &> T. Washbo^^^^ Ltd., Paternoster Row, London",
+  "replace": "Laudem Gloriæ.",
+  "why": "p. 303: OCR 'Gloria' for 'Gloriæ'; the page's foot-note and the printer's imprint had run into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "detached …\"",
+  "replace": "detached …",
+  "why": "p. 238: misprint, a closing quotation mark that nothing opens. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "bring on earth …\"",
+  "replace": "bring on earth …",
+  "why": "p. 279: misprint, a closing quotation mark that nothing opens. Checked against the page image."
+ }
+]

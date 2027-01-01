@@ -9502,5 +9502,11 @@
   "find": "THE LETTERS. OF SAINT TERESA TRANSLATED AND PRINTED BY THE BENEDICTINES OF\n\nSTANBROOK",
   "replace": "THE LETTERS OF SAINT TERESA TRANSLATED AND PRINTED BY THE BENEDICTINES OF STANBROOK",
   "why": "p. 382: closing line kept as one paragraph; speck read as '.' after LETTERS removed."
+ },
+ {
+  "passage": "0249",
+  "find": "write,tell",
+  "replace": "write, tell",
+  "why": "the page separates the two words; the space was lost in the transcription"
  }
 ]

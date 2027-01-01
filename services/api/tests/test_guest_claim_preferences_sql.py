@@ -35,11 +35,11 @@ def cluster():
         yield c
 
 
-async def _claim(cluster, user_id):
+async def _claim(cluster, user_id, draft=GUEST_DRAFT):
     conn = await asyncpg.connect(host=str(cluster.socket), user="postgres", database="postgres")
     try:
         async with conn.transaction():
-            row = await conn.fetchrow(_CLAIM_PREFERENCES_SQL, user_id, *GUEST_DRAFT)
+            row = await conn.fetchrow(_CLAIM_PREFERENCES_SQL, user_id, *draft)
             if row is None:
                 row = await conn.fetchrow(_ACCOUNT_PREFERENCES_SQL, user_id)
         return row
@@ -52,6 +52,11 @@ async def test_a_new_account_takes_the_guests_settings(cluster):
     assert (row["preferred_translation"], row["default_collections"],
             row["default_quota"], row["last_standard_quota"]) == GUEST_DRAFT
     assert row["theme"] == "dark"
+
+
+async def test_a_guests_douay_rheims_moves_into_the_new_account(cluster):
+    row = await _claim(cluster, uuid.uuid4(), ("DRA", ["bible"], 3, 3))
+    assert PreferencesResponse.from_stored(row).preferred_translation == "DRA"
 
 
 async def test_an_existing_account_keeps_its_saved_settings(cluster):

@@ -1,0 +1,72 @@
+[
+ {
+  "passage": "0001",
+  "typed": "CONFESSION",
+  "ocr": "used",
+  "before": "",
+  "why": "the title; the scan's OCR gives the last word of the translator's note under it, which the text leaves out"
+ },
+ {
+  "passage": "0001",
+  "typed": "Taberniæ",
+  "ocr": "Taberniae",
+  "before": "the village of Banavem",
+  "why": "the scan's OCR gives the joined letter æ as two"
+ },
+ {
+  "passage": "0002",
+  "typed": "It",
+  "ocr": "",
+  "before": "And again he saith,",
+  "why": "the scan's OCR misreads the italic word; read on the page image"
+ },
+ {
+  "passage": "0019",
+  "typed": "more",
+  "ocr": "x",
+  "before": "I shall restore you",
+  "why": "the scan's OCR reads a note's number as x; read on the page image"
+ },
+ {
+  "passage": "0020",
+  "typed": "",
+  "ocr": "more",
+  "before": "",
+  "why": "the word closes the section before; the scan's OCR sets a note's number beside it"
+ },
+ {
+  "passage": "0020",
+  "typed": "for",
+  "ocr": "or",
+  "before": "Behold, I call God",
+  "why": "the scan's OCR misreads the italic words; read on the page image"
+ },
+ {
+  "passage": "0021",
+  "typed": "57. Wherefore then, I shall render unto him for all his benefits towards me. But what shall I say, or what shall I promise to my Lord? For I am only worth what he himself",
+  "ocr": "self",
+  "before": "of his least ministers.",
+  "why": "the scan's OCR gives the word broken at the page's foot, \"him-self\", without its first half"
+ },
+ {
+  "passage": "0024",
+  "typed": "bread",
+  "ocr": "breads",
+  "before": "Lord as it were",
+  "why": "the scan's OCR takes in the note's number; read on the page image"
+ },
+ {
+  "passage": "0025",
+  "typed": "fury",
+  "ocr": "jury",
+  "before": "be tormented by the",
+  "why": "the scan's OCR misreads the italic word; read on the page image"
+ },
+ {
+  "passage": "0028",
+  "typed": "If",
+  "ocr": "",
+  "before": "that weep, and again,",
+  "why": "the scan's OCR misreads the italic word; read on the page image"
+ }
+]

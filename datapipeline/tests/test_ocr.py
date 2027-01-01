@@ -13,7 +13,7 @@ import pytest
 from model import Passage
 from ocr import correct as correct_mod
 from ocr.correct import ModelReply, allowed_words, changed_words, judge, run_correction
-from ocr.furniture import clean_pages, clean_work, strip_edge
+from ocr.furniture import clean_pages, clean_work, strip_edge, strip_specks
 from ocr.gate import draw_sample, evaluate, rate_check, record, start_check, text_hash
 from ocr.label import is_scanned, label_passage, ocr_metadata
 from ocr.layout import (NotesInTwoColumns, ParallelRight, SingleColumn, StackedLower, ThreeColumn,
@@ -118,6 +118,41 @@ def test_running_head_found_by_repetition_without_page_number():
     result = clean_pages([page(i, h) for i, h in enumerate(heads)])
     assert [r.text for r in result.removals] == heads[:3]
     assert any("THE NINTH GENERAL COUNCIL" in p.text for p in result.paragraphs)
+
+
+def test_a_page_number_read_above_its_running_head_goes_with_it():
+    # Robinson's Eugippius: the even page's number sits a little higher than its head, and
+    # the OCR misreads some of them ("i6"); both go when a recurring head is below.
+    def page(leaf, number, read, number_top=410):
+        lines = sorted([Line(read, 150, number_top, 230, number_top + 60),
+                        Line("EUGIPPIUS", 900, 415, 1200, 465)], key=lambda ln: ln.top) + [
+            Line(f"Body line {k} of the page with ordinary words in it", 150, 560 + 90 * k,
+                 1850, 620 + 90 * k) for k in range(5)]
+        return Page(leaf, 2000, 3800, lines, number=number)
+    # Most pages set the head a little higher, which is how it is known to recur.
+    pages = [page(0, "16", "i6"), page(1, "18", "18", 420), page(2, "20", "20", 420),
+             page(3, "22", "22", 420)]
+    result = clean_pages(pages)
+    assert [(r.kind, r.text) for r in result.removals if r.leaf == 0] == [
+        ("page_number", "i6"), ("running_head", "EUGIPPIUS")]
+    assert not any("EUGIPPIUS" in p.text or "i6" in p.text for p in result.paragraphs)
+
+
+def test_superscript_calls_go_but_not_a_lines_first_word():
+    from ocr.furniture import strip_superscript_calls
+    words = ["the", "Huns,", "1", "confusion"]
+    spans = ((2525, 2579), (2526, 2580), (2528, 2558), (2525, 2578))
+    body = Line(" ".join(words), 600, 2525, 1600, 2580, spans=spans,
+                edges=((600, 700), (720, 900), (905, 920), (940, 1600)))
+    note = Line("1 Georg Kaufmann says", 700, 2750, 1300, 2804,
+                spans=((2751, 2777), (2750, 2803), (2751, 2793), (2765, 2804)))
+    year = Line("In 453 there", 600, 2600, 1200, 2655,
+                spans=((2600, 2654), (2601, 2655), (2600, 2655)))
+    lines, removed = strip_superscript_calls(Page(43, 2000, 3800, [body, note, year], number="36"))
+    assert [ln.text for ln in lines] == ["the Huns, confusion", "1 Georg Kaufmann says",
+                                         "In 453 there"]
+    assert lines[0].spans == (spans[0], spans[1], spans[3])
+    assert [(r.kind, r.text) for r in removed] == [("note_call", "Huns,|1")]
 
 
 def test_specks_signatures_and_catchwords_removed():
@@ -1003,6 +1038,15 @@ def test_note_opens_starts_the_pages_notes_where_the_measure_sees_none():
     assert "Surely" not in " ".join(p.text for p in result.paragraphs)
 
 
+def test_note_opens_can_name_the_leaf_of_a_note_printed_alike_on_several_pages():
+    pages = [Page(leaf, 1000, 2000, [_body_and_notes(100 + 40 * k) for k in range(3)]
+                  + [Line("1 by", 100, 220, 200, 245)], str(leaf)) for leaf in (37, 38)]
+    with pytest.raises(ValueError, match="matches 2 lines"):
+        clean_pages(pages, note_opens=("^1 by",))
+    result = clean_pages(pages, note_opens=("@37 1 by", "@38 1 by"))
+    assert [n.text for n in result.notes] == ["1 by", "1 by"]
+
+
 def test_a_bounded_text_can_open_and_close_inside_a_paragraph():
     paras = _paras("Anathema to John! If anyone does not confess that Christ, let him be anathema! "
                    "If anyone rejects the tradition, let him be anathema! Eternal remembrance.")
@@ -1081,6 +1125,20 @@ def test_edge_strip_words_keeps_the_pages_own_words_on_a_line():
     assert kept == [] and [r.text for r in removed] == ["nuary", "is priests both"]
 
 
+def test_strip_specks_takes_a_dirty_edge_and_keeps_every_word():
+    """Dornin's Spiritual Combat: marks at a line's ends and a scrap at the image's right
+    edge go; a hyphen read with a second mark, or as a stop, still breaks its word."""
+    def line(*words, y):
+        return Line(" ".join(w for w, _ in words), words[0][1], y, 900, y + 30,
+                    edges=tuple((x, x + 40) for _, x in words), spans=((0, 0),) * len(words))
+    lines = [line((".", 20), ("we", 100), ("shall", 200), ("be-—", 800), ("il", 980), y=100),
+             line(("gin", 100), ("with", 200), ("com.", 800), y=140),
+             line(("placency", 100), ("a", 300), ("—", 400), y=180)]
+    kept, removed = strip_specks(Page(0, 1000, 2000, lines))
+    assert [ln.text for ln in kept] == ["we shall be-", "gin with com", "placency a —"]
+    assert [r.text for r in removed] == [". il"]
+
+
 def test_stacked_lower_keeps_the_text_below_the_gap_between_the_two():
     """Mercier's Retreat sets Haerent Animo's Latin over its English on each page: the
     heading stays, and the English is the block after the widest gap near the middle."""
@@ -1131,6 +1189,27 @@ def test_bounded_text_keeps_its_quotes_when_asked():
     dropped = Bounded().split(paras, bounds=(bound,))[0].paragraphs[0].text
     kept = Bounded().split(paras, bounds=({**bound, "keep_quotes": True},))[0].paragraphs[0].text
     assert '"' not in dropped and kept == 'He wrote: "Mirari vos" is cited.'
+
+
+def test_narrow_columns_cuts_the_lines_the_ocr_ran_across_the_gutter():
+    from ocr.layout import NarrowColumns
+
+    def line(top, *words):
+        """A line of (text, left, right) words, 45 pixels high."""
+        return Line(" ".join(w for w, _, _ in words), words[0][1], top, words[-1][2], top + 45,
+                    edges=tuple((a, b) for _, a, b in words),
+                    spans=tuple((top, top + 45) for _ in words))
+
+    lines = [line(266, ("v.]", 319, 410), ("ACTS", 592, 940), ("109", 1450, 1530)),
+             # A heading centred on the page: a word stands on the gutter.
+             line(340, ("SIXTH", 700, 850), ("EXERCISE.", 870, 1130))]
+    for k in range(4):
+        left, right = ("left", 317, 780), (f"{k}", 803, 915)
+        lines.append(line(420 + 60 * k, left, right, ("right", 964, 1148), (f"{k}", 1422, 1578)))
+    lines += [line(660, ("left", 317, 780), ("4", 803, 915)), line(662, ("right", 964, 1300))]
+    kept = [ln.text for ln in NarrowColumns().reading_order(Page(0, 1813, 2840, lines))]
+    assert kept == ["v.] ACTS 109", "SIXTH EXERCISE.", *(f"left {k}" for k in range(5)),
+                    *(f"right {k}" for k in range(4)), "right"]
 
 
 def test_two_column_reads_the_head_then_left_then_right_by_row():
@@ -1783,3 +1862,16 @@ def test_a_note_running_on_from_the_page_before_is_left_out_by_its_closer_lines(
     # An introduction is set as close, under its psalm's title.
     title = Line("PSALM III., WHICH IS PSALM XX. OF THE PSALTER.", 500, 2020, 1500, 2060)
     assert _read(*text[:19], title, *rest) == [ln.text for ln in [*text[:19], title, *rest]]
+
+
+def test_a_running_head_split_from_its_page_number_is_joined_and_taken_out():
+    """Growth in Holiness's scan reads "14" and "TRUE SIGNS OF PROGRESS", on one row, as two
+    lines (5.6c). Without the option the head stays in the text."""
+    lines = [Line("14", 200, 100, 260, 140), Line("TRUE SIGNS OF PROGRESS", 500, 102, 1400, 141),
+             Line("desire, provided it be not inordinate.", 200, 220, 1900, 270)]
+    page = Page(leaf=19, number="14", width=2100, height=3200, lines=lines)
+    joined = clean_pages([page], split_head=True)
+    assert [p.text for p in joined.paragraphs] == ["desire, provided it be not inordinate."]
+    assert [(r.kind, r.text) for r in joined.removals] == [
+        ("running_head", "14 TRUE SIGNS OF PROGRESS")]
+    assert "TRUE SIGNS OF PROGRESS" in [p.text for p in clean_pages([page]).paragraphs]

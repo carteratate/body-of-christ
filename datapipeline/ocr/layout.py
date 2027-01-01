@@ -6,7 +6,8 @@ IV: Anastasius's Latin on the left, the Greek on the right); `parallel-right` ke
 right (Unam Sanctam's English beside its Latin, 1.3d); `two-column` reads running text in
 two columns, the left then the right (Appletons' Annual Cyclopaedia, 1.3d); `three-column` reads
 three (The Jesuit, 1.3d); `notes-in-two-columns` reads one column of text whose page-foot
-notes stand in two columns (Pohle-Preuss, Koch-Preuss, 5.6c). A page in two columns of
+notes stand in two columns (Pohle-Preuss, Koch-Preuss, 5.6c); `narrow-columns` reads two
+narrow columns whose lines the OCR runs together (St. Gertrude's *Exercises*, 5.6c). A page in two columns of
 running text, or in parallel Latin and English columns (R8: Unam Sanctam, Ubi Primum
 1849), would be another `Layout` that returns the lines it keeps in reading order;
 `furniture.py` works on whatever a layout returns, so adding one does not change the
@@ -738,10 +739,89 @@ class VerseColumns:
         return block
 
 
+class NarrowColumns(TwoColumn):
+    """Running text in two narrow columns of about five words, whose lines the OCR often
+    runs across the gutter (*The Exercises of Saint Gertrude*, 1863, 5.6c). Read as
+    `TwoColumn`, after two repairs:
+
+    - each line is cut at the gutter: the widest strip near the page's middle that the
+      fewest words cross, where the line leaves at least `GUTTER` of the page's width free
+      there (a heading centred on the page has a word, or only a word space, on it);
+    - the page's head is its first printed row. `TwoColumn` finds it by the first line of
+      six words, which such a column rarely has."""
+    name = "narrow-columns"
+
+    GUTTER = 0.013
+
+    def reading_order(self, page: Page) -> list[Line]:
+        lines = [ln for ln in page.lines if ln.bottom > ln.top]
+        if not lines:
+            return []
+        first = min(lines, key=lambda ln: ln.top)
+        head = [ln for ln in lines if (ln.top + ln.bottom) / 2 <= first.bottom]
+        body = self._cut([ln for ln in lines if ln not in head], page.width)
+        out = sorted(head, key=lambda ln: ln.x0)
+        if not body:
+            return out
+        middle = self._gutter(body, page.width)
+        across = self.ACROSS * page.width
+        band: list[Line] = []
+
+        def flush() -> None:
+            out.extend(_rows([ln for ln in band if (ln.x0 + ln.x1) / 2 < middle]))
+            out.extend(_rows([ln for ln in band if (ln.x0 + ln.x1) / 2 >= middle]))
+            band.clear()
+
+        for ln in sorted(body, key=lambda ln: (ln.top, ln.x0)):
+            if ln.x0 < middle - across / 2 and ln.x1 > middle + across / 2:
+                flush()
+                out.append(ln)
+            else:
+                band.append(ln)
+        flush()
+        return out
+
+    @staticmethod
+    def _gutter(lines: list[Line], width: int) -> float:
+        """The middle of the widest strip, in the page's middle fifth, that the fewest
+        words stand on."""
+        first, last = int(width * 0.4), int(width * 0.6)
+        crossed = [0] * (last - first)
+        for ln in lines:
+            for x0, x1 in ln.edges:
+                for x in range(max(x0, first), min(x1, last)):
+                    crossed[x - first] += 1
+        fewest = min(crossed)
+        best, start = (0, 0), None
+        for k, n in enumerate([*crossed, fewest + 1]):
+            if n == fewest and start is None:
+                start = k
+            elif n != fewest and start is not None:
+                best, start = max(best, (k - start, start)), None
+        return first + best[1] + best[0] / 2
+
+    def _cut(self, lines: list[Line], width: int) -> list[Line]:
+        gutter = self._gutter(lines, width) if lines else 0
+        out: list[Line] = []
+        for ln in lines:
+            words = ln.text.split()
+            if len(words) == len(ln.edges) == len(ln.spans):
+                ws = list(zip(words, ln.edges, ln.spans))
+                left = [w for w in ws if w[1][1] <= gutter]
+                right = [w for w in ws if w[1][0] >= gutter]
+                if left and right and len(left) + len(right) == len(ws) \
+                        and right[0][1][0] - left[-1][1][1] >= self.GUTTER * width:
+                    out += [_piece(ln, left), _piece(ln, right)]
+                    continue
+            out.append(ln)
+        return out
+
+
 LAYOUTS: dict[str, Layout] = {SingleColumn.name: SingleColumn(), ParallelLeft.name: ParallelLeft(),
                               ParallelRight.name: ParallelRight(), TwoColumn.name: TwoColumn(),
                               StackedLower.name: StackedLower(),
                               TwoColumnNotes.name: TwoColumnNotes(),
+                              NarrowColumns.name: NarrowColumns(),
                               ThreeColumn.name: ThreeColumn(),
                               NotesInTwoColumns.name: NotesInTwoColumns(),
                               VerseColumns.name: VerseColumns()}

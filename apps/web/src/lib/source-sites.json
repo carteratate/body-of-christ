@@ -23,6 +23,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "b6982664-3189-5c95-a475-123efb7a02c7",
+     "title": "A Letter to Origen About the History of Susanna",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "419ab97d-8237-5a73-a5cf-9d9ee125a1cc",
      "title": "A Plea for the Christians",
      "collection": "church-fathers"
@@ -230,6 +235,11 @@
     {
      "document_id": "3ff1f1d7-da63-5b47-afff-6473e8b50410",
      "title": "Concerning Faith of Things Not Seen",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "31388f9d-c795-5001-a760-7ef477d4524c",
+     "title": "Concerning Free-Will",
      "collection": "church-fathers"
     },
     {
@@ -693,6 +703,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "a53bc099-e554-59eb-9e4a-fdd122dc362c",
+     "title": "Narrative of Events Happening in Persia on the Birth of Christ",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "37a98c7b-a494-586b-9c2f-5ea0897d8d10",
      "title": "Of Holy Virginity",
      "collection": "church-fathers"
@@ -735,6 +750,11 @@
     {
      "document_id": "f39c025e-78a6-5737-a94f-7896c84fc857",
      "title": "On Continence",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "2487241a-46a1-581a-9cb9-439e4fe5a3eb",
+     "title": "On Easter",
      "collection": "church-fathers"
     },
     {
@@ -820,6 +840,11 @@
     {
      "document_id": "74d752e6-92eb-5fa0-a504-a84e227a79b2",
      "title": "On the Councils of Ariminum and Seleucia",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "ce60a451-739f-5be4-9d74-8a3294be1f12",
+     "title": "On the Creation of the World",
      "collection": "church-fathers"
     },
     {
@@ -993,6 +1018,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "7eead997-866e-552f-a550-637bd648eb84",
+     "title": "Oration Concerning Simeon and Anna",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "2ac6445a-0528-500f-8574-0e62ef1d4b9e",
      "title": "Oration on the Palms",
      "collection": "church-fathers"
@@ -1020,6 +1050,11 @@
     {
      "document_id": "bb35c577-ee5b-546e-abb6-41a0764cd6a7",
      "title": "Pierius of Alexandria",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "71aef860-5f28-5153-b54d-6f2c55127948",
+     "title": "Poems Formerly Ascribed to Tertullian",
      "collection": "church-fathers"
     },
     {
@@ -1193,6 +1228,16 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "27dd9a38-2139-5093-90dd-40228adf9eae",
+     "title": "The Divine Liturgy of James",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "104d1a44-9395-5c50-96aa-e4adbca6107c",
+     "title": "The Divine Liturgy of Mark",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
      "title": "The Ecclesiastical History of Socrates Scholasticus",
      "collection": "church-fathers"
@@ -1253,6 +1298,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "b3a251e5-251a-583c-98ef-517abb7937ee",
+     "title": "The Genuine Acts of Peter of Alexandria",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "d59e29e0-ab4c-591d-9eae-b8c3c97fa0f0",
      "title": "The Great Catechism",
      "collection": "church-fathers"
@@ -1293,6 +1343,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "c648c9ed-1d5a-5823-9a35-13c1be9ad5ff",
+     "title": "The Life and Passion of Cyprian, Bishop and Martyr",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "c93e5b84-c68c-523a-9ba0-0c440a287b41",
      "title": "The Life of Malchus, the Captive Monk",
      "collection": "church-fathers"
@@ -1310,6 +1365,11 @@
     {
      "document_id": "80f9c905-264e-598c-8e55-9751e5f11960",
      "title": "The Life of St. Martin",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "56a0233c-74c9-5219-a1b9-5a9cd0b5b3b7",
+     "title": "The Liturgy of the Blessed Apostles",
      "collection": "church-fathers"
     },
     {
@@ -1340,6 +1400,11 @@
     {
      "document_id": "9e93f3ef-cd33-598f-9aac-f2a5886d3e21",
      "title": "The Octavius of Minucius Felix",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "1cfb7f18-87c8-5fdf-9c60-60fbe38bb358",
+     "title": "The Passion of St. Symphorosa and Her Seven Sons",
      "collection": "church-fathers"
     },
     {
@@ -1380,6 +1445,11 @@
     {
      "document_id": "1d63d229-1283-53b8-91d1-2d79e06e7628",
      "title": "The Second Apology",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "a62b186b-3321-56f4-9c14-e86ad1f5075c",
+     "title": "The Second Epistle of Clement",
      "collection": "church-fathers"
     },
     {
@@ -1493,6 +1563,11 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "8b4964cf-c8cc-580a-9a8d-2c759fb0d24a",
+     "title": "Who Is the Rich Man That Shall Be Saved?",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "758019ee-d1fe-59c6-97cd-3b9ab03ae8a9",
      "title": "Council of Chalcedon",
      "collection": "councils"
@@ -1590,6 +1665,11 @@
     {
      "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
      "title": "Pensées",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "1f6dbabb-7b72-5990-98ef-64591f85f185",
+     "title": "Poems of Sister Teresa",
      "collection": "medieval"
     },
     {
@@ -4316,9 +4396,10 @@
    "key": "ebible",
    "name": "eBible.org",
    "url": "https://ebible.org",
-   "taken": "The World English Bible, Catholic Edition.",
+   "taken": "The World English Bible, Catholic Edition, and the Douay-Rheims Bible.",
    "basis": [
-    "Dedicated to the public domain."
+    "Dedicated to the public domain.",
+    "Public domain in the United States: published before 1931."
    ],
    "excerpt_bases": [],
    "documents": [
@@ -4328,7 +4409,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "c4e73235-9bc4-509d-89cb-eb78a3a5786a",
+     "title": "1 Chronicles",
+     "collection": "bible"
+    },
+    {
      "document_id": "ed8488e7-a406-5b9f-9d4b-e523d20a88cc",
+     "title": "1 Corinthians",
+     "collection": "bible"
+    },
+    {
+     "document_id": "d09f7c07-d7f3-55ab-8b55-8ee5932f7f3b",
      "title": "1 Corinthians",
      "collection": "bible"
     },
@@ -4338,7 +4429,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "0de1463b-b94d-5b02-a98e-102218592b3a",
+     "title": "1 John",
+     "collection": "bible"
+    },
+    {
      "document_id": "eb751d44-93fd-5d00-82c7-cc2906a4597c",
+     "title": "1 Kings",
+     "collection": "bible"
+    },
+    {
+     "document_id": "fb6f42a4-5a2b-5798-a81d-4449f6f04667",
      "title": "1 Kings",
      "collection": "bible"
     },
@@ -4348,7 +4449,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "8ed2c716-0d6a-58de-81c6-b96b95b54b21",
+     "title": "1 Maccabees",
+     "collection": "bible"
+    },
+    {
      "document_id": "472c9b91-ff68-5c62-aea1-68fbdecde874",
+     "title": "1 Peter",
+     "collection": "bible"
+    },
+    {
+     "document_id": "ed1d096b-26e0-513c-9bff-0d480af2cc77",
      "title": "1 Peter",
      "collection": "bible"
     },
@@ -4358,7 +4469,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "dc9ee06e-8326-59d0-92ad-c32cb6b4d262",
+     "title": "1 Samuel",
+     "collection": "bible"
+    },
+    {
      "document_id": "cc97bad6-b510-55d5-809f-e61c9a7359b1",
+     "title": "1 Thessalonians",
+     "collection": "bible"
+    },
+    {
+     "document_id": "46cc6cc0-9c57-591d-a281-d0f152352926",
      "title": "1 Thessalonians",
      "collection": "bible"
     },
@@ -4368,7 +4489,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "3d32d4c1-447c-5115-bc7d-03ac5311c4b1",
+     "title": "1 Timothy",
+     "collection": "bible"
+    },
+    {
      "document_id": "462aeb50-8fbb-5ac3-9ab2-60cdf8283d45",
+     "title": "2 Chronicles",
+     "collection": "bible"
+    },
+    {
+     "document_id": "85a94275-9d60-5203-a942-e4d49b3f1855",
      "title": "2 Chronicles",
      "collection": "bible"
     },
@@ -4378,7 +4509,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "07b0ab2b-ab77-5e81-bec4-fb6dd09d7e17",
+     "title": "2 Corinthians",
+     "collection": "bible"
+    },
+    {
      "document_id": "29e36b93-c859-56d0-9993-54c2fd175491",
+     "title": "2 John",
+     "collection": "bible"
+    },
+    {
+     "document_id": "d77e60ce-f43a-559c-b7ee-0f1657a0d239",
      "title": "2 John",
      "collection": "bible"
     },
@@ -4388,7 +4529,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "e6fce842-8aca-55cb-85e1-6084f7d7755f",
+     "title": "2 Kings",
+     "collection": "bible"
+    },
+    {
      "document_id": "0d56e1f8-53ee-55b4-9ac1-9996d018fc1a",
+     "title": "2 Maccabees",
+     "collection": "bible"
+    },
+    {
+     "document_id": "cd58f04d-7f76-5a37-b19e-17f7b95b46f2",
      "title": "2 Maccabees",
      "collection": "bible"
     },
@@ -4398,7 +4549,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "798dde2e-91c1-56e1-b013-fc67ea21fbfd",
+     "title": "2 Peter",
+     "collection": "bible"
+    },
+    {
      "document_id": "408091b7-f2ac-51c2-b903-7483e7645e8a",
+     "title": "2 Samuel",
+     "collection": "bible"
+    },
+    {
+     "document_id": "5c7102f1-5e77-5370-9215-4103e1142027",
      "title": "2 Samuel",
      "collection": "bible"
     },
@@ -4408,7 +4569,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "6b442864-34aa-5721-ac86-a3cb35eefb1b",
+     "title": "2 Thessalonians",
+     "collection": "bible"
+    },
+    {
      "document_id": "bdb26799-46d1-56d9-ab96-44dfc8bb0e6c",
+     "title": "2 Timothy",
+     "collection": "bible"
+    },
+    {
+     "document_id": "09017980-1d3f-5a09-8773-632055cc7e26",
      "title": "2 Timothy",
      "collection": "bible"
     },
@@ -4418,7 +4589,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "2058ddc7-9c3c-5445-ab93-af911730fe63",
+     "title": "3 John",
+     "collection": "bible"
+    },
+    {
      "document_id": "c9f41cfa-5cb5-5c6a-a85a-25e06045e431",
+     "title": "Acts",
+     "collection": "bible"
+    },
+    {
+     "document_id": "ef92aa86-8d20-5fc4-9d01-1a0ed9095e7d",
      "title": "Acts",
      "collection": "bible"
     },
@@ -4428,7 +4609,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "35375820-5da2-53de-9d14-d664c4d00a4c",
+     "title": "Amos",
+     "collection": "bible"
+    },
+    {
      "document_id": "ea58df56-89c8-581e-ae09-9d16af8c37b8",
+     "title": "Baruch",
+     "collection": "bible"
+    },
+    {
+     "document_id": "4308a5af-479a-52ef-9921-e91c2d6257d6",
      "title": "Baruch",
      "collection": "bible"
     },
@@ -4438,7 +4629,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "b63d2d63-d614-58fd-86b7-48a9e511ffa2",
+     "title": "Colossians",
+     "collection": "bible"
+    },
+    {
      "document_id": "5ec478ab-5d1d-596a-b7cf-f54747d840fa",
+     "title": "Daniel",
+     "collection": "bible"
+    },
+    {
+     "document_id": "ee000ad5-08bf-532b-8995-56bd30dc4f7e",
      "title": "Daniel",
      "collection": "bible"
     },
@@ -4448,7 +4649,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "e857d525-d45a-504d-8559-b8977282d8fb",
+     "title": "Deuteronomy",
+     "collection": "bible"
+    },
+    {
      "document_id": "dd90f9a6-6cb3-5667-a517-caf987e350e7",
+     "title": "Ecclesiastes",
+     "collection": "bible"
+    },
+    {
+     "document_id": "b2fd6b2c-8fe3-5019-bff1-fad9b0f98fbf",
      "title": "Ecclesiastes",
      "collection": "bible"
     },
@@ -4458,7 +4669,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "8a770b37-74b4-5974-b2e5-9fba3a224254",
+     "title": "Ephesians",
+     "collection": "bible"
+    },
+    {
      "document_id": "fc355007-b825-5a68-bdb7-f2732d4a79b9",
+     "title": "Esther",
+     "collection": "bible"
+    },
+    {
+     "document_id": "3aff137d-2176-515e-a242-3aef2725af25",
      "title": "Esther",
      "collection": "bible"
     },
@@ -4468,7 +4689,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "410517f7-ab41-5d82-809d-1357f7acede6",
+     "title": "Exodus",
+     "collection": "bible"
+    },
+    {
      "document_id": "d44a6347-ff16-5dba-9b55-7df50fe05aaa",
+     "title": "Ezekiel",
+     "collection": "bible"
+    },
+    {
+     "document_id": "418ec8cb-5a1e-5761-8afc-3c6b06c993ab",
      "title": "Ezekiel",
      "collection": "bible"
     },
@@ -4478,7 +4709,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "fc1c406b-31f1-5940-af36-5ff6e5e3a7cc",
+     "title": "Ezra",
+     "collection": "bible"
+    },
+    {
      "document_id": "6490507e-9475-55c0-9a64-cb20082a637c",
+     "title": "Galatians",
+     "collection": "bible"
+    },
+    {
+     "document_id": "d26da5ca-bb40-512b-aabd-24d583b953e2",
      "title": "Galatians",
      "collection": "bible"
     },
@@ -4488,7 +4729,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "dc535a4d-5bca-561c-a17f-8663683c4635",
+     "title": "Genesis",
+     "collection": "bible"
+    },
+    {
      "document_id": "fb3702f6-6084-5d97-a3cc-e004424bd352",
+     "title": "Habakkuk",
+     "collection": "bible"
+    },
+    {
+     "document_id": "03a62e91-3e2a-5b78-8fd2-342109de5861",
      "title": "Habakkuk",
      "collection": "bible"
     },
@@ -4498,7 +4749,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "e8209cbe-d094-562a-827a-435cccbe916b",
+     "title": "Haggai",
+     "collection": "bible"
+    },
+    {
      "document_id": "aab26640-78db-55d5-a667-17defe433306",
+     "title": "Hebrews",
+     "collection": "bible"
+    },
+    {
+     "document_id": "ca358e16-c4df-5f31-b42a-6c186fd980ac",
      "title": "Hebrews",
      "collection": "bible"
     },
@@ -4508,7 +4769,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "01972a36-77de-5b2a-83e7-93a5956d8b35",
+     "title": "Hosea",
+     "collection": "bible"
+    },
+    {
      "document_id": "00a90547-96e4-5f48-afbe-4fd954bcf7c9",
+     "title": "Isaiah",
+     "collection": "bible"
+    },
+    {
+     "document_id": "aa0c131d-a0d5-53c1-b15b-f03a46096ddf",
      "title": "Isaiah",
      "collection": "bible"
     },
@@ -4518,7 +4789,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "963b8fdc-8e6f-5112-93a7-c4dc6d1124bb",
+     "title": "James",
+     "collection": "bible"
+    },
+    {
      "document_id": "b50d9641-c9ef-5b83-a3c2-c206cf64f31c",
+     "title": "Jeremiah",
+     "collection": "bible"
+    },
+    {
+     "document_id": "07e68529-3d27-5687-975c-2c64bad9ed62",
      "title": "Jeremiah",
      "collection": "bible"
     },
@@ -4528,7 +4809,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "dee8e6bc-2854-5bd5-bbb1-aa2db9b4e166",
+     "title": "Job",
+     "collection": "bible"
+    },
+    {
      "document_id": "46de14ac-d399-5ce6-8b1f-44cf65e26bf2",
+     "title": "Joel",
+     "collection": "bible"
+    },
+    {
+     "document_id": "8283c168-1089-53b5-a3dc-68c66723714d",
      "title": "Joel",
      "collection": "bible"
     },
@@ -4538,7 +4829,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "24c1da76-a505-5959-b3bf-aa32ee3c15c2",
+     "title": "John",
+     "collection": "bible"
+    },
+    {
      "document_id": "2e227e08-9120-559e-9be1-c5cffb2672bc",
+     "title": "Jonah",
+     "collection": "bible"
+    },
+    {
+     "document_id": "00b8c717-db01-577d-ab22-1badce84fb50",
      "title": "Jonah",
      "collection": "bible"
     },
@@ -4548,7 +4849,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "c20521a3-3389-5fca-8708-3f7b34a6ece3",
+     "title": "Joshua",
+     "collection": "bible"
+    },
+    {
      "document_id": "ad120ce1-d694-50d9-9732-3843f5d755be",
+     "title": "Jude",
+     "collection": "bible"
+    },
+    {
+     "document_id": "58d6a378-f1db-5c2a-99e9-279bde013dd3",
      "title": "Jude",
      "collection": "bible"
     },
@@ -4558,7 +4869,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "bdb825f1-3f9d-573e-8b98-8866e56907f0",
+     "title": "Judges",
+     "collection": "bible"
+    },
+    {
      "document_id": "67913772-1e12-5250-ba90-26ba06a0be7f",
+     "title": "Judith",
+     "collection": "bible"
+    },
+    {
+     "document_id": "29f9e536-be0b-5023-9321-408dc6552b22",
      "title": "Judith",
      "collection": "bible"
     },
@@ -4568,7 +4889,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "3f8ba6bd-4e40-513e-aa66-80df93f596b5",
+     "title": "Lamentations",
+     "collection": "bible"
+    },
+    {
      "document_id": "a68727db-80e3-589e-bbb7-8a8cfd7dec88",
+     "title": "Leviticus",
+     "collection": "bible"
+    },
+    {
+     "document_id": "5fe07c04-6aa1-5af1-8f85-5bc24b6d11af",
      "title": "Leviticus",
      "collection": "bible"
     },
@@ -4578,7 +4909,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "38f4238b-8eb8-535a-894d-b47db6ee90cc",
+     "title": "Luke",
+     "collection": "bible"
+    },
+    {
      "document_id": "24045146-8f8f-5865-adfb-b93e97780dd6",
+     "title": "Malachi",
+     "collection": "bible"
+    },
+    {
+     "document_id": "d1dac50f-16a3-514a-9fa8-fa8ff6fa2f52",
      "title": "Malachi",
      "collection": "bible"
     },
@@ -4588,7 +4929,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "48977c81-57f5-5f69-8978-74b023752aee",
+     "title": "Mark",
+     "collection": "bible"
+    },
+    {
      "document_id": "0c26d540-c66c-526c-9d8a-2f831f0b2277",
+     "title": "Matthew",
+     "collection": "bible"
+    },
+    {
+     "document_id": "88eb1cc8-7bdc-56c3-838b-adf04f31f3a0",
      "title": "Matthew",
      "collection": "bible"
     },
@@ -4598,7 +4949,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "6736de36-96c0-5983-bbb3-324b6c29245a",
+     "title": "Micah",
+     "collection": "bible"
+    },
+    {
      "document_id": "375903fd-f9e2-5f24-9a42-69b2e01a3686",
+     "title": "Nahum",
+     "collection": "bible"
+    },
+    {
+     "document_id": "ffa7739a-897b-51e0-979e-5cf359a8decd",
      "title": "Nahum",
      "collection": "bible"
     },
@@ -4608,7 +4969,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "e901289b-2182-5661-a8c9-388e11edc4b3",
+     "title": "Nehemiah",
+     "collection": "bible"
+    },
+    {
      "document_id": "9e3bf9bd-efe3-50f5-81bc-6849f12d70a4",
+     "title": "Numbers",
+     "collection": "bible"
+    },
+    {
+     "document_id": "22bb964f-f916-577c-8f13-8eac6491876c",
      "title": "Numbers",
      "collection": "bible"
     },
@@ -4618,7 +4989,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "d503276e-531d-538b-98d4-2cc8c294ae36",
+     "title": "Obadiah",
+     "collection": "bible"
+    },
+    {
      "document_id": "8b217fbe-7da2-515d-a9ad-3041866b7c63",
+     "title": "Philemon",
+     "collection": "bible"
+    },
+    {
+     "document_id": "4336e0be-3cac-51f2-8850-b860269635c6",
      "title": "Philemon",
      "collection": "bible"
     },
@@ -4628,7 +5009,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "b1704d2b-d3f3-525e-bd0e-7851bfa11d4d",
+     "title": "Philippians",
+     "collection": "bible"
+    },
+    {
      "document_id": "ff77001d-a2db-55f9-854b-cc1b3d0f7ab7",
+     "title": "Proverbs",
+     "collection": "bible"
+    },
+    {
+     "document_id": "d70c78fe-6f6f-5db3-b2ae-f754f9d93f3b",
      "title": "Proverbs",
      "collection": "bible"
     },
@@ -4638,7 +5029,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "c7d24c66-cb31-58c2-8aa4-a73a5c49fe90",
+     "title": "Psalms",
+     "collection": "bible"
+    },
+    {
      "document_id": "ce6927aa-b244-5d1c-8100-e16114c3403e",
+     "title": "Revelation",
+     "collection": "bible"
+    },
+    {
+     "document_id": "3ea98dfd-4b8c-5840-b03a-13100d3fddda",
      "title": "Revelation",
      "collection": "bible"
     },
@@ -4648,7 +5049,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "025d483a-1493-519d-8dff-2975616a2a7f",
+     "title": "Romans",
+     "collection": "bible"
+    },
+    {
      "document_id": "186c865c-bc24-52ad-ad32-65986feca2b5",
+     "title": "Ruth",
+     "collection": "bible"
+    },
+    {
+     "document_id": "3574ee67-4a4c-5261-b714-9595b447a10f",
      "title": "Ruth",
      "collection": "bible"
     },
@@ -4658,7 +5069,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "a156a7d8-ce07-549a-a4f9-cddc4e9d60f6",
+     "title": "Sirach",
+     "collection": "bible"
+    },
+    {
      "document_id": "9df0b246-febf-52e3-b56f-fa7bf1c002de",
+     "title": "Song of Songs",
+     "collection": "bible"
+    },
+    {
+     "document_id": "6200b41b-3382-5759-9b3b-49aebda93ebc",
      "title": "Song of Songs",
      "collection": "bible"
     },
@@ -4668,7 +5089,17 @@
      "collection": "bible"
     },
     {
+     "document_id": "7cdd753f-1ba0-5c7e-9dd1-de67d7398c69",
+     "title": "Titus",
+     "collection": "bible"
+    },
+    {
      "document_id": "51f1b4df-505c-571a-be5c-208d11aa6936",
+     "title": "Tobit",
+     "collection": "bible"
+    },
+    {
+     "document_id": "711864f7-4179-5a8f-a9c5-ec3cbfcee9e1",
      "title": "Tobit",
      "collection": "bible"
     },
@@ -4678,12 +5109,27 @@
      "collection": "bible"
     },
     {
+     "document_id": "1f161718-82c7-5f43-ad28-fbc9731b8a61",
+     "title": "Wisdom",
+     "collection": "bible"
+    },
+    {
      "document_id": "c1dd7a2a-5604-56e2-888f-bb093a183314",
      "title": "Zechariah",
      "collection": "bible"
     },
     {
+     "document_id": "7487f92a-83d6-5f71-9a68-aa40f2a4526a",
+     "title": "Zechariah",
+     "collection": "bible"
+    },
+    {
      "document_id": "66287a86-1fc8-5183-99c8-2ec70772bca4",
+     "title": "Zephaniah",
+     "collection": "bible"
+    },
+    {
+     "document_id": "b0a7afba-6854-5a28-8070-1487f2e00202",
      "title": "Zephaniah",
      "collection": "bible"
     }
@@ -4716,13 +5162,68 @@
      "collection": "catechism"
     },
     {
+     "document_id": "fd8a7e95-555f-5efc-9d3b-de6164272972",
+     "title": "Address to Young Men on the Right Use of Greek Literature",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "f65130c4-caf6-5be9-a383-41682529302c",
+     "title": "Against the Donatists",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "ea834db9-fe46-54a2-8c93-d82009fa5e2e",
      "title": "Apologia against Those Who Decry Holy Images",
      "collection": "church-fathers"
     },
     {
+     "document_id": "a1dc69c7-9088-530c-ba7d-90c56dd2c5c9",
+     "title": "Ascetic Discourses",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "9ca50111-b880-5ddd-b420-c59286799f32",
+     "title": "Bishop Sarapion's Prayer-Book",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "5dc3b00f-d6d9-589e-904d-67c505017444",
      "title": "Commentary on the Gospel according to S. John",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "f647b66a-156b-5129-ac1c-d9701890bfe5",
+     "title": "Commentary upon the Gospel according to S. Luke",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "0b3f419a-b829-531c-8950-7eb9ef78be24",
+     "title": "Concerning Faith",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "814abc47-3be7-50f2-8669-e71dfa12a09e",
+     "title": "Dialogue on the Life of Chrysostom",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "38cd18f0-6b70-5bfe-a820-7f295f3f697b",
+     "title": "Didascalia Apostolorum",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "a27e4ea6-bf08-5196-b51d-ee5ff03ff56a",
+     "title": "Discourse on Baptism",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "9755f58c-b36b-5167-9529-2e7e5c1f2c6b",
+     "title": "Discourse on Virginity",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "85704a42-b461-53ea-8c0f-2fc54e601505",
+     "title": "Exhortation to Penance",
      "collection": "church-fathers"
     },
     {
@@ -4749,6 +5250,26 @@
      ]
     },
     {
+     "document_id": "1b4f87ed-7d9c-5bdb-89dd-1e57371ac017",
+     "title": "Letter to the Soldiers of Coroticus",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "927d7bf4-9309-5a68-907b-2581d4050b63",
+     "title": "Letters (Library of the Fathers)",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "c096207c-b23e-5fc5-aa39-07c667f4395a",
+     "title": "Letters to Sympronian",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "ef21d155-b4b7-572c-b332-13bbff7aecd3",
+     "title": "Life of St. Augustine",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "61c78e9f-3edf-5205-98e8-d9a688349496",
      "title": "Morals on the Book of Job",
      "collection": "church-fathers"
@@ -4759,8 +5280,43 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "aa38c53c-b120-5c17-b014-a2b6aea191a9",
+     "title": "On the Judgment of God",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "574bc53f-d1fb-52a7-b6d8-2c53f003c10f",
+     "title": "On the Sacraments",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "14bcc4a5-2bbc-580e-86fd-fa8a1f2dfdda",
+     "title": "Preliminary Sketch of the Ascetic Life",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "27e34f84-d7f7-5406-8ea1-038c9c9b929b",
+     "title": "Prose Refutations of Mani, Marcion, and Bardaisan",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "fc6e9b7b-5e6c-5fbe-85f1-429256e2d0b9",
+     "title": "Rhythms upon the Faith, against the Disputers",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "a8493faa-d8ad-533d-8c0a-8b700f88a2e7",
      "title": "Scholia on the Incarnation of the Only-Begotten",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "90988a5d-e95c-53ab-9b06-2373c3bb70ca",
+     "title": "Select Metrical Homilies",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "a1ecaa7d-6a05-5228-aac5-6e145d5b1135",
+     "title": "Select Metrical Hymns",
      "collection": "church-fathers"
     },
     {
@@ -4769,8 +5325,83 @@
      "collection": "church-fathers"
     },
     {
+     "document_id": "2cb0f6cc-ecd6-5455-8da2-dae1c2b3534d",
+     "title": "The Asketikon, or the History of the Monks of Tabenna",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "a0411b4b-ac50-5494-8e0d-f5bc8e77ec8e",
+     "title": "The Confession of St. Patrick",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "41d8fa12-1820-54b5-a86d-5f9fbf28892e",
+     "title": "The Dialogues of St. Gregory the Great",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "d356fba6-3809-5b4d-a250-9b09cb3f46d6",
+     "title": "The Histories of the Monks of Egypt",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "8a72708b-f1ef-5357-9ee5-6527670e3d42",
+     "title": "The History of the Franks",
+     "collection": "church-fathers"
+    },
+    {
      "document_id": "96ef4a78-4ac3-5e21-9225-691ac889dfdf",
      "title": "The Lausiac History",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "64bb0187-b135-560c-8f9b-8d1b7efbc2a4",
+     "title": "The Life of Saint Severinus",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "bb89033a-77da-511e-a1db-5302b677b50e",
+     "title": "The Life of St. Columba",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "1ebd4f6f-730a-5c56-b8c6-04d84ba91b8e",
+     "title": "The Life of St. Macrina",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "6c4d5094-fa80-5d2b-baeb-1485c574b733",
+     "title": "The Longer Rules",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "d386f6e0-4a15-5829-b605-da40db234e9a",
+     "title": "The Morals",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "1f293df0-a0bc-52db-8818-8a0147f790ae",
+     "title": "The Pilgrimage of Etheria",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "5daa4c44-2e19-538b-9323-6fbcf4c08479",
+     "title": "The Rule of St. Benedict",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "d41b9f07-6a97-5a60-a85c-99f229f04de8",
+     "title": "The Sayings of the Holy Fathers",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "ec295c6d-b5b9-5ff3-94e7-076e20be101f",
+     "title": "The Second Book of the Histories of the Fathers and Monks",
+     "collection": "church-fathers"
+    },
+    {
+     "document_id": "5348202d-4fb6-550c-8d7f-c0277b6578b4",
+     "title": "The Shorter Rules",
      "collection": "church-fathers"
     },
     {
@@ -4780,6 +5411,11 @@
      "texts": [
       "Book III, On Marriage, chapters 1 to 18 (Stählin's sections 1 to 110; pp. 40–92), which the Ante-Nicene Fathers left in Latin"
      ]
+    },
+    {
+     "document_id": "ab5c1ca7-b78a-5bde-beea-c07d019b6a5b",
+     "title": "Three Rhythms concerning the Faith",
+     "collection": "church-fathers"
     },
     {
      "document_id": "9c2761ec-22ee-50a9-84e0-8f60ef18607b",
@@ -5038,6 +5674,11 @@
      "collection": "medieval"
     },
     {
+     "document_id": "43f97e9a-4002-51a9-ac6c-740be8eaf6a2",
+     "title": "All for Jesus",
+     "collection": "medieval"
+    },
+    {
      "document_id": "0b818002-e5d2-59b8-aeee-c47ff0918617",
      "title": "Catena Aurea: Gospel of John",
      "collection": "medieval"
@@ -5060,6 +5701,11 @@
     {
      "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
      "title": "Christology",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "1fcafd03-1b27-5956-9f55-8e07c6e85930",
+     "title": "Commentary on the Seven Penitential Psalms",
      "collection": "medieval"
     },
     {
@@ -5090,6 +5736,16 @@
     {
      "document_id": "bf78a3b8-5381-5ad6-b64a-f4331dd8077d",
      "title": "Grace, Actual and Habitual",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "9c2ad2a0-0e2a-53d9-8065-d50cc4eb9541",
+     "title": "Growth in Holiness",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "828712a3-c518-5ac0-9cb8-7e2e11e88508",
+     "title": "Letters of Blessed John of Avila",
      "collection": "medieval"
     },
     {
@@ -5173,6 +5829,11 @@
      "collection": "medieval"
     },
     {
+     "document_id": "4505e1f3-3b06-5a9b-b8e4-dc590fefe1f4",
+     "title": "Revelations of St. Bridget on the Life and Passion of Our Lord",
+     "collection": "medieval"
+    },
+    {
      "document_id": "c1c4a2d5-e093-51c6-9e04-c1f01f02bc78",
      "title": "Sermons on the Canticle of Canticles",
      "collection": "medieval"
@@ -5188,6 +5849,29 @@
      "collection": "medieval"
     },
     {
+     "document_id": "efe306e3-2d39-5227-aa51-40502d3605e3",
+     "title": "Summa Contra Gentiles, Book I",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "34b39448-cb87-56e2-bb7f-9db973c66854",
+     "title": "Summa Contra Gentiles, Book II",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "4d65a652-0990-509e-8a22-23e51865c3c5",
+     "title": "Summa Contra Gentiles, Book III",
+     "collection": "medieval",
+     "texts": [
+      "chapters LXXXIV to CLXIII (Part II, printed as a separate volume)"
+     ]
+    },
+    {
+     "document_id": "73944058-a5dc-5b71-9fab-08b58ec75140",
+     "title": "Symbolism",
+     "collection": "medieval"
+    },
+    {
      "document_id": "2d5b7529-6528-5900-a874-672ed0490c83",
      "title": "The Art of Dying Well",
      "collection": "medieval"
@@ -5195,6 +5879,16 @@
     {
      "document_id": "d28b5fff-a191-5d03-82c9-00341c628cb0",
      "title": "The Ascent of Mount Carmel",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "d9c7197c-f766-50cb-8b8b-17827330c5f6",
+     "title": "The Ascent of the Mind to God",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "42198974-41b9-52eb-bbc6-9327113e931a",
+     "title": "The Belief of Catholics",
      "collection": "medieval"
     },
     {
@@ -5213,6 +5907,11 @@
      "collection": "medieval"
     },
     {
+     "document_id": "73f981ec-c032-5be0-be4c-0dbd67619868",
+     "title": "The Dialogue of the Seraphic Virgin Catherine of Siena",
+     "collection": "medieval"
+    },
+    {
      "document_id": "0bafd4ef-20a8-5836-a9db-02a98a77fbe5",
      "title": "The Divine Office: Explanation of the Psalms and Canticles",
      "collection": "medieval"
@@ -5225,6 +5924,21 @@
     {
      "document_id": "cdf55667-33d2-52c3-8e4c-63cabb47ce2b",
      "title": "The Eternal Happiness of the Saints",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "7611a9c7-9a66-5212-8067-e399f48234b1",
+     "title": "The Exercises of Saint Gertrude",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "7ce7ed34-9573-5b67-aacf-6ff6ec5f3c0c",
+     "title": "The Glories of Divine Grace",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "5082bdb8-2b8a-5313-a408-d88feb3d69e4",
+     "title": "The Golden Epistle",
      "collection": "medieval"
     },
     {
@@ -5253,8 +5967,18 @@
      "collection": "medieval"
     },
     {
+     "document_id": "1e5c8eb4-5cbd-56cb-8df0-c1038f9d4690",
+     "title": "The Life and Revelations of Saint Gertrude",
+     "collection": "medieval"
+    },
+    {
      "document_id": "904e6cf6-8d43-5007-9f7f-1ccc9d487104",
      "title": "The Life of Saint Francis",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "724d137d-f640-5335-aed6-a78171ef4e71",
+     "title": "The Little Flowers of Saint Francis",
      "collection": "medieval"
     },
     {
@@ -5265,6 +5989,16 @@
     {
      "document_id": "9d751546-86ea-5ac6-94d1-4765dcd92cb2",
      "title": "The Passion and the Death of Jesus Christ",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "2d1b9bf3-980c-5b45-9395-0dff75abba75",
+     "title": "The Peace of the Soul",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "4eed3d71-2e49-5a19-ab0b-2442a19fc368",
+     "title": "The Praise of Glory",
      "collection": "medieval"
     },
     {
@@ -5293,6 +6027,26 @@
      "collection": "medieval"
     },
     {
+     "document_id": "5bb0dd3b-e1de-54fa-9de5-ad2bd259f1c3",
+     "title": "The Spirit of the Curé of Ars",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "2286dc93-b7b6-5e74-890a-4c2eeeab7cc1",
+     "title": "The Spiritual Combat",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "a6967cdf-010e-5cfb-9c3f-65b4a27de4eb",
+     "title": "The Spiritual Doctrine of Father Louis Lallemant",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "0e895033-8789-5e24-b476-65b6cfba52b7",
+     "title": "The Thing: Why I Am a Catholic",
+     "collection": "medieval"
+    },
+    {
      "document_id": "7128bd15-6daa-550f-a7c8-dfafb445134b",
      "title": "The True Spouse of Jesus Christ",
      "collection": "medieval"
@@ -5305,6 +6059,16 @@
     {
      "document_id": "54a57b83-126f-5c69-8aa6-1863ff0c2e3f",
      "title": "The Way of Salvation and of Perfection",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "ffef4b60-5ecf-5c94-a97b-9a5732eaee2a",
+     "title": "The Writings of Saint Francis of Assisi",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "2e3819fa-9a6f-54b5-8a61-7070016bf667",
+     "title": "Thoughts of the Curé of Ars",
      "collection": "medieval"
     },
     {

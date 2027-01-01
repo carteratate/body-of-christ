@@ -28,6 +28,7 @@ from typing import Any
 from app.models.corpus import (CardCaution, CardLink, DocumentFacts, OverviewNote,
                                PassageCard)
 from app.rag.constants import CURIA_GENRES, CURIA_ISSUERS, PAPAL_GENRES
+from app.translations import DOUAY_RHEIMS, DOUAY_RHEIMS_NAME
 
 CARD_VERSION = 1
 CAUTION_KINDS = ("incomplete", "wording", "authorship", "authority")
@@ -181,6 +182,9 @@ def build(*, card_version_value: Any, card_notes: Any, card_translator: Any,
         if named is None:
             named = (_text(card_translator) if isinstance(card_translator, str)
                      else _text(facts.translation))
+        # The default Bible's card names no translation; the other always says it is one.
+        if facts.translation == DOUAY_RHEIMS and named in (None, DOUAY_RHEIMS):
+            named = DOUAY_RHEIMS_NAME
         if named:
             record.append(named)
     if text_labels.get("text_source") == "ocr":

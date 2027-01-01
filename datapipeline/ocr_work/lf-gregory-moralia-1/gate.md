@@ -3,7 +3,7 @@
 **Result: PASS**
 
 - Work `lf-gregory-moralia-1`; scan [`moralsonbookofj01greg`](https://archive.org/details/moralsonbookofj01greg), pp. 1–621 (621 pages); layout `single-column`.
-- 726 passages, 254,951 words of body text; 83 note blocks kept apart.
+- 726 passages, 254,952 words of body text; 83 note blocks kept apart.
 
 ## 1. Unrecognized-word rate
 
@@ -16,7 +16,7 @@ Limit: baseline + 1 point = 2.36%. **Within the limit.** Word list `ocr/data/en_
 
 ## 2. Clean-up
 
-- Text from the typed transcription (lectionary, 12 files), compared word by word with the OCR below. Disagreements settled from the page images: 329 tracked fixes, 477 read as the transcription.
+- Text from the typed transcription (lectionary, 12 files), compared word by word with the OCR below. Disagreements settled from the page images: 401 tracked fixes, 477 read as the transcription.
 
 - Page numbers read in the furniture agree with the page map on 513 of 515 pages.
 - Furniture removed: page number 7, running head 513, side note 2269, signature 25, speck 48.

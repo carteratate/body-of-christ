@@ -27,7 +27,7 @@ class SearchFilters(BaseModel):
     @field_validator("translation")
     @classmethod
     def normalize_translation(cls, value: str) -> str:
-        # Only a label: an old alias or an unknown value is searched and saved as WEB-C.
+        # An old alias or an unknown value is searched and saved as WEB-C.
         return canonical_translation(value) or BIBLE_TRANSLATION
 
     def scope_filters(self) -> dict[str, dict] | None:
@@ -167,6 +167,9 @@ class SearchSummary(BaseModel):
     filters: Optional[dict] = None
     result_count: Optional[int] = None
     created_at: str
+    # Set when the entry is a question page the reader opened: its address. A page since
+    # withdrawn has none, and opens as the saved search it was stored as.
+    question_slug: Optional[str] = None
 
 
 class SearchHistoryResponse(BaseModel):

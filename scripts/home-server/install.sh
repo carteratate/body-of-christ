@@ -13,6 +13,13 @@ install -m 644 "$src/shell.sh" "$dest/"
 install -m 755 "$src/home-agents" "$HOME/.local/bin/home-agents"
 install -m 644 "$src/home-agent@.service" "$HOME/.config/systemd/user/"
 
+# The pipeline's libraries for the plain `python3`, which agents use for one-off scripts.
+# Virtual environments ignore this folder.
+uv="$dest/uv/bin/uv"
+[ -x "$uv" ] || { python3 -m venv "$dest/uv" && "$dest/uv/bin/pip" install -q uv; }
+"$uv" pip install -q --python "$(command -v python3)" --target "$(python3 -m site --user-site)" \
+  --require-hashes -r "$src/../../datapipeline/requirements.lock"
+
 line='[ -f ~/.local/share/home-server/shell.sh ] && . ~/.local/share/home-server/shell.sh'
 grep -qxF "$line" "$HOME/.bashrc" || echo "$line" >> "$HOME/.bashrc"
 

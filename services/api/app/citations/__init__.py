@@ -1,9 +1,9 @@
 """Citation resolution: a reusable corpus capability (#728).
 
 Resolves a citation ("Summa II-II, q. 83, a. 2", "CCC 2559", "City of God XIX.13") to the
-corpus's passages, deterministically, and says why when it cannot. It is wired into no
-API route: the evaluation's citation-directed arms use it, and a direct citation lookup
-or Deep Research can later. It imports no database, network or model client.
+corpus's passages, deterministically, and says why when it cannot. Search
+uses it to find the passages a model names (`rag/steps/named_passages.py`), as do the
+evaluation's citation-directed arms. It imports no database, network or model client.
 """
 from app.citations.model import (
     OUTCOMES,

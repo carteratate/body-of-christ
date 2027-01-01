@@ -125,6 +125,8 @@ which transaction mode (port 6543) could leave held on a pooled connection.
   redirect. Vectors come from the embedding cache (`cache.db`), then from the live point
   with the same `embed_sha256`, then OpenAI, and a new vector goes into the cache before
   its point is written, so restaging an unchanged build costs nothing.
+  The Douay-Rheims's passages get no vector and no point: a stage refuses any that names no
+  searchable WEB-C passage in `metadata.parallel` (`writers/search_writer.link_problems`).
   `QDRANT_WRITE_COLLECTION` overrides the collection name for a local run.
   The collection is int8 scalar-quantized (`qdrant_schema.py`): the int8 copy (1.5 KB a
   passage) stays in RAM and the float32 originals (6 KB a passage) go on disk, where the
@@ -292,9 +294,10 @@ a document whose adapter stops emitting a tree loses its staged rows.
 
 Any write that changes chunks outside `publish.py` must call `refresh_document_outline(doc)`
 for each document it touches and write the document's contents tree with its chunks: a stale
-tree still shows its old labels. After any publish that touches a curated example's documents,
-check its passages against `services/api/app/curated_examples.json`; the API drops one that
-differs, and a changed passage needs Carter's review.
+tree still shows its old labels. After any publish that touches a question page's documents,
+check its passages against `services/api/app/curated_examples.json`; the API hides one that
+differs, with its reason, and a changed passage needs Carter's review, then
+`services/api/scripts/question_page.py`.
 
 Prefer a publish for a change to a collection's text or structure: it writes Postgres
 and Qdrant from one staging build. This tool fixes Qdrant payload drift in place. It

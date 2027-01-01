@@ -178,6 +178,11 @@ FATHERS_DATES = {
     _CF + "second-century/ii.iv": (140, "c. 140 to 150", "I, The Shepherd of Hermas"),
     _CF + "second-century/iv.ii": (180, "shortly after 180", "I, Theophilus"),
     _CF + "second-century/v.ii": (177, "c. 177", "I, Athenagoras, the Plea"),
+    # 5.6a: the ANF volumes' whole works (1.8e).
+    _CF + "third-century/vi.vi": (240, "c. 240", "I (Spanish), Julius Africanus"),
+    _CF + "third-fourth-century/iv.i": (None, "6th century",
+                                        "ANF VII, note to On Easter: Venantius Fortunatus"),
+    _CF + "third-fourth-century/x.iii": (150, "c. 150", "I (Spanish), Second Clement, p. 64"),
     _CF + "third-fourth-century/viii.iii": (None, "1st century", "I, The Didache"),
     _CF + "third-century/iii.v": (200, "200 to 206", "II, Tertullian, To His Wife"),
     _CF + "third-century-2/iv.iv": (249, "249 to 258", "II, Cyprian, his episcopate"),
@@ -331,6 +336,10 @@ FATHERS_DATES = {
     # in 425 and finished in 428.
     _CF + "commentaryongosp01cyri-commentary-on-john": (
         425, "425 to 428", "II (Spanish), Cyril of Alexandria, pp. 132-133"),
+    # 5.6a: Cyril on S. Luke (Payne Smith, 1859): the sermons argue with Nestorius, and one
+    # alludes to the anathemas, so Quasten dates them from the last months of 430 on.
+    _CF + "commentaryluke01cyriuoft-commentary-on-luke": (
+        430, "from late 430", "II (Spanish), Cyril of Alexandria, p. 133"),
     # 5.6c: Cyril, LFC 47. Quasten does not date That Christ is One ("one of the last").
     _CF + "fivetomesagainst47cyri-five-tomes-against-nestorius": (
         430, "spring 430", "II (Spanish), Cyril of Alexandria, p. 136"),
@@ -354,6 +363,9 @@ FATHERS_DATES = {
        for slug in ("trinity", "father-son-spirit", "how-substances-are-good")},
     _CF + "boethius-tractates-pg13316-txt/eutyches-nestorius": (
         512, "about 512", "Quasten, Patrología IV (BAC 2000), p. 257"),
+    # 5.6a: Eugippius's Life of Severinus (Robinson, 1914), finished in 511.
+    _CF + "saintseverinus00eugiuoft-life-of-saint-severinus": (
+        511, "511", "IV (Spanish), Eugippius, p. 240"),
     # NPNF2-09 (5.6a part 2): Quasten vol. IV, read in the Spanish edition (Patrología III,
     # BAC 1981): De Trinitate written in exile (356 to 360), De Synodis early in 359, the
     # Homilies on the Psalms after his return. John of Damascus's Exposition, the third part
@@ -418,6 +430,74 @@ FATHERS_DATES = {
     # 5.6a: Palladius's Lausiac History (Clarke, 1918), written in 419-420.
     _CF + "lausiachistoryof00palluoft-the-lausiac-history": (
         420, "419 to 420", "II (Spanish), Palladius, p. 194"),
+    # 5.6a: Ambrose's On the Sacraments (Thompson, 1919), of the time of On the Mysteries.
+    _CF + "stambroseonmyste00ambr-on-the-sacraments": (
+        390, "c. 390", "III (Spanish), Ambrose, pp. 199-200"),
+    # 5.6a: the Didascalia (Connolly, 1929): the first half, perhaps the first decades, of the
+    # 3rd century.
+    _CF + "didascaliaaposto0000unse-didascalia-apostolorum": (
+        None, "early 3rd century", "I (Spanish), Didascalia, p. 453"),
+    # 5.6a: Basil's Ascetic Works (Clarke, 1925). The Morals, with the two discourses that open
+    # them, from his years in Pontus; the Rules grew from his first answers to the monks.
+    **{_CF + f"spckbasil-{k}": (363, "c. 363", "Clarke (1925), pp. 14-16; II (Spanish), Basil, "
+                                                  "p. 233")
+       for k in ("on-the-judgment-of-god", "concerning-faith", "the-morals")},
+    _CF + "spckbasil-the-longer-rules": (
+        358, "c. 358 to 378", "II (Spanish), Basil, pp. 233-234"),
+    # The Shorter Rules were given in his episcopate, from 370.
+    _CF + "spckbasil-the-shorter-rules": (
+        370, "c. 370 to 378", "Clarke (1925), p. 17; II (Spanish), Basil, pp. 233-234"),
+    # 5.6a: Gregory the Great's Dialogues (1608, ed. Gardner, 1911).
+    _CF + "dialoguesofsaint00greg-dialogues": (593, "593", "Gardner (1911), p. xix"),
+    # 5.6a: Gregory of Tours, the History of the Franks (Dalton, 1927).
+    _CF + "historyoffranks0002greg-history-of-the-franks": (594, "594", "the closing dates of Book 10, Chapter 31"),
+    # 5.6a: Gregory of Nyssa, the Life of St. Macrina (Clarke, 1916).
+    _CF + "ldpd-11899093-000-life-of-st-macrina": (380, "c. 380", "Quasten II, Spanish, pp. 306-307: soon after her death in December 379"),
+    # 5.6a: Optatus of Milevis, Against the Donatists (Vassall-Phillips, 1917).
+    _CF + "theworkofstoptat00philuoft-against-the-donatists": (370, "370 to 374, revised 385 to 390", "Quasten III, Spanish, p. 142"),
+    # 5.6a: Ephrem's metrical homilies (Burgess, 1853), from his hymns on Faith, on Paradise and
+    # against Heresies; the hymns beside them are mostly disputed and stay undated.
+    _CF + "selectmetricalhy00ephrrich-metrical-homilies": (None, "before 373", "GEDSH, Ephrem (Brock): he died in 373"),
+    # 5.6a: Ephrem's Rhythms on the Faith (Morris, 1847): his Hymns on Faith, dated as The Pearl
+    # (which closes them), and his six verse homilies on Faith, a work of his years in Nisibis.
+    _CF + "selectworksofsep41ephr-rhythms-upon-the-faith": (363, "363 to 373", "Brock, Brief Guide, Chronology"),
+    _CF + "selectworksofsep41ephr-three-rhythms-concerning-the-faith": (None, "before 363", "Brock, Brief Guide, Chronology"),
+    # 5.6a: Bishop Sarapion's Prayer-Book (Wordsworth, 1923).
+    _CF + "bishopsarapionsp0000john-prayer-book": (350, "c. 350", "Quasten II (Spanish), p. 88"),
+    # 5.6a: Budge's Paradise of the Holy Fathers (1907).
+    _CF + "paradiseorgarden02ann-the-sayings-of-the-holy-fathers":
+        (None, "perhaps late 5th century", "Quasten II (Spanish), p. 204"),
+    _CF + "paradiseorgarden01ann-the-second-book-of-the-histories":
+        (None, "by the 7th century", "Budge 1907, I, pp. xxvii-xxviii: in the collection arranged for the Patriarch George"),
+    _CF + "paradiseorgarden01ann-the-asketikon-of-the-monks-of-tabenna":
+        (None, "by the 7th century", "Budge 1907, I, pp. xxvii-xxviii; Quasten II (Spanish), p. 172, on the Lives"),
+    _CF + "paradiseorgarden01ann-the-histories-of-the-monks-of-egypt":
+        (400, "c. 400", "Quasten II (Spanish), p. 194"),
+    # 5.6a: Adomnán's Life of St. Columba (Reeves, 1874).
+    _CF + "lifesaintcolumb00adamgoog-life-of-columba": (692, "c. 692 to 697", "Quasten IV, Spanish, p. 579: probably"),
+    # 5.6a: Egeria's Pilgrimage (McClure and Feltoe, 1919).
+    _CF + "pilgrimageofethe00mccliala-pilgrimage": (384, "c. 384", "Quasten III, Spanish, p. 679: she writes from Constantinople after the journey Devos dates 381 to 384"),
+    # 5.6a: Patrick's two writings (White, 1920). Neither names its year.
+    _CF + "stpatrickhiswrit00whituoft-confession": (None, "before c. 461", "Quasten IV, Spanish, pp. 546, 549: written in old age; he died towards 461"),
+    _CF + "stpatrickhiswrit00whituoft-letter-to-the-soldiers-of-coroticus": (None, "before c. 461", "Quasten IV, Spanish, pp. 546-548: he died towards 461"),
+    # 5.6a: the Rule of St. Benedict (Hunter Blair, 1906).
+    _CF + "ruleofstbenedict00bene-1-the-rule": (535, "c. 535", "Hunter Blair (1906), p. vii"),
+    # 5.6a: Possidius's Life of St. Augustine (Weiskotten, 1919).
+    _CF + "sanctiaugustiniv00poss-life-of-augustine": (
+        431, "431 to 439", "III (Spanish), Augustine, p. 409"),
+    # 5.6a: Pacian (Library of the Fathers 17, 1844). None of his works is dated; Jerome
+    # reports him dead when he wrote De viris illustribus, in 392.
+    **{_CF + f"epistlesofscypri00cypruoft-{slug}": (
+        392, "before 392", "III (Spanish), Pacian of Barcelona, p. 156")
+       for slug in ("letters-to-sympronian", "exhortation-to-penance", "on-baptism")},
+    # 5.6a: Ephrem's Prose Refutations (Mitchell, 1912 and 1921): Brock dates them to his
+    # years at Edessa, 363 to 373. The discourse On Virginity is not dated.
+    _CF + "proserefutations01ephruoft-prose-refutations": (
+        363, "363 to 373", "GEDSH, Ephrem (Brock)"),
+    # 5.6a: Palladius's Dialogue on the Life of Chrysostom (Moore, 1921), written about 408,
+    # in exile at Syene.
+    _CF + "thedialogueofpal00mooruoft-dialogue-on-the-life-of-chrysostom": (
+        408, "c. 408", "II (Spanish), Palladius, p. 196"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -513,7 +593,41 @@ FATHERS_GENRES = {
     _CF + "fourdiscoursesc00johngoog-four-discourses-on-lazarus": "sermon",
     _CF + "ongovernmentofgo00salv-on-the-government-of-god": "treatise",
     _CF + "lausiachistoryof00palluoft-the-lausiac-history": "other",   # 5.6a
+    _CF + "sanctiaugustiniv00poss-life-of-augustine": "other",
+    _CF + "stambroseonmyste00ambr-on-the-sacraments": "sermon",
+    **{_CF + f"spckbasil-{k}": v for k, v in (   # 5.6a
+        ("preliminary-sketch", "treatise"), ("ascetic-discourses", "sermon"),
+        ("on-the-judgment-of-god", "treatise"), ("concerning-faith", "treatise"),
+        ("the-morals", "rule"), ("the-longer-rules", "rule"), ("the-shorter-rules", "rule"))},
+    _CF + "ruleofstbenedict00bene-1-the-rule": "rule",
+    _CF + "dialoguesofsaint00greg-dialogues": "treatise",
+    _CF + "historyoffranks0002greg-history-of-the-franks": "other",
+    _CF + "ldpd-11899093-000-life-of-st-macrina": "other",
+    _CF + "theworkofstoptat00philuoft-against-the-donatists": "treatise",
+    _CF + "pilgrimageofethe00mccliala-pilgrimage": "other",
+    _CF + "selectmetricalhy00ephrrich-metrical-hymns": "poem",
+    _CF + "selectmetricalhy00ephrrich-metrical-homilies": "poem",
+    _CF + "selectworksofsep41ephr-rhythms-upon-the-faith": "poem",
+    _CF + "selectworksofsep41ephr-three-rhythms-concerning-the-faith": "poem",
+    _CF + "lifesaintcolumb00adamgoog-life-of-columba": "other",
+    _CF + "stpatrickhiswrit00whituoft-confession": "other",
+    _CF + "stpatrickhiswrit00whituoft-letter-to-the-soldiers-of-coroticus": "letter",
+    _CF + "didascaliaaposto0000unse-didascalia-apostolorum": "manual",
+    _CF + "bishopsarapionsp0000john-prayer-book": "manual",
+    _CF + "paradiseorgarden02ann-the-sayings-of-the-holy-fathers": "other",
+    _CF + "paradiseorgarden01ann-the-second-book-of-the-histories": "other",
+    _CF + "paradiseorgarden01ann-the-asketikon-of-the-monks-of-tabenna": "other",
+    _CF + "paradiseorgarden01ann-the-histories-of-the-monks-of-egypt": "other",
     _CF + "moralsonbookofj01greg-morals-on-the-book-of-job": "commentary",   # 5.6a
+    _CF + "commentaryluke01cyriuoft-commentary-on-luke": "commentary",   # 5.6a
+    _CF + "lettersofsambros45ambr-letters": "letter",   # 5.6a
+    _CF + "epistlesofscypri00cypruoft-letters-to-sympronian": "letter",   # 5.6a
+    _CF + "epistlesofscypri00cypruoft-exhortation-to-penance": "treatise",
+    _CF + "epistlesofscypri00cypruoft-on-baptism": "sermon",
+    _CF + "proserefutations01ephruoft-prose-refutations": "treatise",   # 5.6a
+    _CF + "cu31924092341670-on-virginity": "sermon",
+    _CF + "essaysonstudyuse00plutrich-address-to-young-men": "treatise",
+    _CF + "thedialogueofpal00mooruoft-dialogue-on-the-life-of-chrysostom": "other",   # 5.6a
     **{_CF + f"fivetomesagainst47cyri-{k}": "treatise"
        for k in ("five-tomes-against-nestorius", "scholia-on-the-incarnation",
                  "that-christ-is-one", "against-diodore-and-theodore")},
@@ -522,6 +636,8 @@ FATHERS_GENRES = {
     **{f"{_CF}boethius-tractates-pg13316-txt/{slug}": "treatise"
        for slug in ("trinity", "father-son-spirit", "how-substances-are-good",
                     "catholic-faith", "eutyches-nestorius")},
+    # A saint's Life, as the Life of Antony.
+    _CF + "saintseverinus00eugiuoft-life-of-saint-severinus": "other",
     **{_CF + k: "sermon" for k in ("on-the-holy-trinity/iv.vii", "third-century-3/xi.ix",
                                    "third-century-3/xi.x", "npnf208/viii", "npnf207/ii",
                                    "npnf207/iii", "npnf210/iv.iii", "npnf212/ii.v", "npnf106/vii",
@@ -561,6 +677,15 @@ FATHERS_GENRES = {
     # Theodoret: the History a chronicle (other), the Eranistes dialogues (a treatise).
     _CF + "npnf203/iv.viii": "other", _CF + "npnf203/iv.ix": "treatise",
     _CF + "npnf203/iv.x": "letter",
+    # The ANF volumes' whole works (5.6a, 1.8e); the liturgies are service books (manual).
+    **{_CF + k: "sermon" for k in ("second-century/vi.v", "third-century-3/xi.viii",
+                                   "third-fourth-century/x.iii")},
+    **{_CF + k: "treatise" for k in ("third-century-3/xi.iv", "third-fourth-century/vi.i")},
+    **{_CF + k: "poem" for k in ("third-century/iii.xi", "third-fourth-century/iv.i")},
+    **{_CF + k: "other" for k in ("third-century-2/iv.iii", "third-century-3/ix.iii",
+                                  "third-century-3/v.iv", "third-century-3/v.vi")},
+    **{_CF + f"third-fourth-century/xii.{k}": "manual" for k in ("ii", "iii", "iv")},
+    _CF + "third-century/vi.vi": "letter",
     # NPNF2-05 (5.6a part 2): the treatises addressed to one person (To Eustathius, To
     # Ablabius, To Simplicius, On Pilgrimages) are letters; On the Soul and the Resurrection
     # is a dialogue.
@@ -874,6 +999,8 @@ def _form(document: Document) -> str | None:
 
 
 def _translation(document: Document, key: str, credit: str | None) -> str:
+    if document.collection == "bible":      # search tells the two Bibles apart by it
+        return document.translation
     if credit_names_translation(credit):
         return ""
     if credit == VATICAN_CREDIT:

@@ -4,25 +4,25 @@
   "approved_applies": [
     {
       "collection": "bible",
-      "release": "bible-fix-2026-12",
+      "release": "douay-rheims-2026-12",
       "steps": [
         "stage",
         "apply",
         "rollback"
       ],
-      "reason": "The Bible fixes of #837 and #838 (Carter, 26 Dec 2026): the 25 verses cut short after a stanza break or speaker line, the stray numbers in five Sirach passages, small spacing slips, and Sirach 51's title. Bible only. The stage goes ahead when its embedding cost is under $1; the apply waits for Carter's approval after the stage.",
+      "reason": "The Douay-Rheims as a second Bible beside the World English (#931): 73 new documents, 3,638 passages, no vectors; the World English is unchanged. Carter approved the merge, the stage and up to $1 of test searches on 31 Dec 2026; the apply waits for his approval after the stage. The search that reads two Bibles (#930) must be deployed before the apply, and the data rolled back before that code.",
       "approved_by": "Carter",
-      "pr": 841
+      "pr": 935
     },
     {
       "collection": "all",
-      "release": "bible-fix-2026-12",
+      "release": "douay-rheims-2026-12",
       "steps": [
         "apply"
       ],
-      "reason": "Only to delete the Qdrant collection this publish replaces, chunks-batch-16-2026-12, once its smoke checks pass (Carter's standing decision, 23 Nov 2026). Batch 16's entries are removed here: its smoke checks passed and chunks-batch-15-2026-12 was deleted on 24 Dec 2026 (#205).",
+      "reason": "Only to delete the Qdrant collection this publish replaces, chunks-batch-17-2026-12, once its smoke checks pass (Carter's standing decision, 23 Nov 2026). Batch 17's entries are removed here: it is live, and its replaced collection was deleted (#205).",
       "approved_by": "Carter",
-      "pr": 841
+      "pr": 935
     }
   ]
 }

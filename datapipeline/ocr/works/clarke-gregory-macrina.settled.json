@@ -1,0 +1,65 @@
+[
+ {
+  "passage": "0001",
+  "typed": "TO THE",
+  "ocr": "",
+  "before": "[",
+  "why": "the print's heading, which the scan's OCR reads out of order"
+ },
+ {
+  "passage": "0003",
+  "typed": "of",
+  "ocr": "or",
+  "before": "her life. The Birth",
+  "why": "the scan's OCR misreads the title's small capitals"
+ },
+ {
+  "passage": "0017",
+  "typed": "these different accessions of trouble, in every",
+  "ocr": "",
+  "before": "had been tested by",
+  "why": "the scan's OCR drops the line; read on the page image"
+ },
+ {
+  "passage": "0021",
+  "typed": "said—\n\n\"It is time, brother, for you to rest your",
+  "ocr": "",
+  "before": "conversation was finished, she",
+  "why": "the scan's OCR drops the line; read on the page image"
+ },
+ {
+  "passage": "0029",
+  "typed": "The light of our eyes has gone out, The light that guided our souls has been taken away",
+  "ocr": "",
+  "before": "in this manner— \"",
+  "why": "the scan's OCR drops the line; read on the page image"
+ },
+ {
+  "passage": "0035",
+  "typed": "the",
+  "ocr": "t lie",
+  "before": "Martyrs, in which also",
+  "why": "the scan's OCR misreads the word; the sense and the print's other uses agree with the text"
+ },
+ {
+  "passage": "0036",
+  "typed": "the",
+  "ocr": "t hr",
+  "before": "psalmody was still, and",
+  "why": "the scan's OCR misreads the word; the sense and the print's other uses agree with the text"
+ },
+ {
+  "passage": "0036",
+  "typed": "The",
+  "ocr": "Tin",
+  "before": "at last to prayer.",
+  "why": "the scan's OCR misreads the title's small capitals"
+ },
+ {
+  "passage": "0037",
+  "typed": "Sebastopolis",
+  "ocr": "Scbastopolis",
+  "before": "city of Pontus named",
+  "why": "the scan's OCR misreads one letter of the name"
+ }
+]

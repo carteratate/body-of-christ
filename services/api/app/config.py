@@ -184,6 +184,10 @@ class Settings(BaseSettings):
     # The two calls together took 7 s, 9 s at the slow end, in Experiment 011; past this
     # the search shows the site's own choice instead of waiting.
     arrange_timeout_s: float = Field(default=20.0, gt=0, validation_alias="ARRANGE_TIMEOUT_S")
+    # How long a search that is otherwise ready to rank waits for named passages
+    # (`steps/named_passages.py`) before going on without them. The loading animation
+    # hides most of it: results never appear before 15.6 s (one collection) to 21.6 s (nine).
+    naming_wait_s: float = Field(default=5.0, gt=0, validation_alias="NAMING_WAIT_S")
 
     # Hard deadline for one judge call. The judge streams, so this bounds a stuck
     # request rather than normal generation; a batch suite must not stall on one

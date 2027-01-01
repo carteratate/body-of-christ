@@ -2,7 +2,7 @@
 """Named pipeline configurations.
 
 Naming:
-`<hyde|nohyde|hyde6>[_nolex]_<rerank>[_rrf<k>][_seats<min>[t<total>]][_ftsminmatch][_arranged]`.
+`<hyde|nohyde|hyde6>[_nolex]_<rerank>[_rrf<k>][_seats<min>[t<total>]][_ftsminmatch][_named][_arranged]`.
 The axes configured here — which retrieval paths run and how keyword search matches,
 which rerankers (and, for Luna, which model and reasoning effort), how the paths are
 fused, and how many candidates reach the terminal listwise call — let the eval harness (`scripts/run_eval_suite.py`) A/B
@@ -21,6 +21,7 @@ from dataclasses import dataclass
 from app.rag.steps.arrange import ArrangeConfig
 from app.rag.steps.budget import TerminalSeats
 from app.rag.steps.citation_retrieval import CitationConfig
+from app.rag.steps.named_passages import NamingConfig
 from app.rag.steps.retrieve_fts import FTS_MODES, FtsMode
 from app.rag.steps.rerank import FastlaneRerankConfig, RerankConfig
 
@@ -103,10 +104,14 @@ class PipelineConfig:
     # listwise call only rates, and a second call picks and orders the list. A search that
     # sends a quota ignores it and ranks as the same pipeline without it.
     two_calls: ArrangeConfig | None = None
+    # Passages a model names join what the first of the two calls rates (Experiment 017).
+    naming: NamingConfig | None = None
 
     def __post_init__(self) -> None:
         if self.two_calls is not None and self.rerank.llm_provider != "luna":
             raise ValueError(f"{self.name}: two-call ranking needs the Luna listwise call")
+        if self.naming is not None and self.two_calls is None:
+            raise ValueError(f"{self.name}: named passages need two-call ranking")
 
 
 def _p(name: str, *, hyde: bool = True, fts: bool = True,
@@ -118,7 +123,8 @@ def _p(name: str, *, hyde: bool = True, fts: bool = True,
        seats: TerminalSeats | None = None,
        oversampling: float | None = None,
        rescore: bool | None = None,
-       two_calls: ArrangeConfig | None = None) -> PipelineConfig:
+       two_calls: ArrangeConfig | None = None,
+       naming: NamingConfig | None = None) -> PipelineConfig:
     return PipelineConfig(
         name=name,
         retrieval=RetrievalConfig(
@@ -133,6 +139,7 @@ def _p(name: str, *, hyde: bool = True, fts: bool = True,
             terminal_seats=seats,
         ),
         two_calls=two_calls,
+        naming=naming,
     )
 
 
@@ -203,12 +210,19 @@ PIPELINES: dict[str, PipelineConfig] = {
         "hyde_cohere_luna_seats10t80_ftsminmatch", cohere=True, llm="luna",
         seats=TerminalSeats(minimum=10, total=80, maximum=25), fts_mode="min_match",
     ),
-    # Experiment 011, production since: Luna rates every candidate without reasoning, then
+    # Experiment 011, production until Experiment 017: Luna rates every candidate without reasoning, then
     # Terra picks and orders the list (`steps/arrange.py`).
     "hyde_cohere_luna_seats10t80_ftsminmatch_arranged": _p(
         "hyde_cohere_luna_seats10t80_ftsminmatch_arranged", cohere=True, llm="luna",
         seats=TerminalSeats(minimum=10, total=80, maximum=25), fts_mode="min_match",
         two_calls=ArrangeConfig(),
+    ),
+    # Experiment 017, production since: the same, and Terra also names passages it knows,
+    # which are rated beside what search found (`steps/named_passages.py`).
+    "hyde_cohere_luna_seats10t80_ftsminmatch_named_arranged": _p(
+        "hyde_cohere_luna_seats10t80_ftsminmatch_named_arranged", cohere=True, llm="luna",
+        seats=TerminalSeats(minimum=10, total=80, maximum=25), fts_mode="min_match",
+        two_calls=ArrangeConfig(), naming=NamingConfig(),
     ),
     # The quota-sending pipeline with its own HyDE draw: the noise floor any change to it
     # must clear. The two seats10t80 arms above are the pre-#233 pair.

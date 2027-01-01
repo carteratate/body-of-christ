@@ -87,8 +87,14 @@ Filter every insight on `internal = false`.
 - **Library:** browsers with `$pageview` on `/sources` or `/guest/sources`, and
   `library_searched` by `has_results`.
 - **Retention:** PostHog retention on `$pageview`, day 1, 7 and 30.
-- **Curated example:** `$pageview` path `/` → `example_viewed` (`available = true`) →
-  `example_search_started` → `search_started` (guest, `guest_search_number = 1`). The
-  example sends no `search_*` event; its card engagement carries `example: true`, so
-  exclude `example = true` to keep the passage-engagement funnel to real searches.
-  The slug is from a closed list (`EXAMPLE_SLUGS`), never question text.
+- **Question pages:** `$pageview` path `/` → `example_viewed` (`available = true`) →
+  `example_search_started` → `search_started` (guest, `guest_search_number = 1`), by `slug`,
+  the question's permanent ID (never question text). The names are from when there was one
+  such page, "Try an Example" at `/guest/example`. A question page sends no `search_*`
+  event; its card engagement carries `example: true`, so exclude `example = true` to keep
+  the passage-engagement funnel to real searches.
+  The numbers break where the page moved to `/questions/…`: since then visitors also come
+  from Google, shared links and their own history, signed in or not, and find 10 passages,
+  not 6. To compare with before, keep `audience = guest` (absent on older events) and
+  sessions with `$session_entry_pathname = "/"`. Page views moved from `/guest/example` to
+  `/questions/[question]`.

@@ -5,6 +5,19 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { trackSignupCompleted } from "@/lib/analytics";
+import { afterSignIn } from "@/lib/questions";
+
+/** Where the visitor was going, from this page's `next`: read when needed, in the browser. */
+function destination(): string {
+  return afterSignIn(new URLSearchParams(window.location.search).get("next"));
+}
+
+/** Where the confirmation email and Google come back to. `/search` stays as Supabase's list
+ *  of allowed addresses has always seen it; a question page's own query needs encoding. */
+function callbackUrl(extra = ""): string {
+  const next = destination();
+  return `${window.location.origin}/auth/callback?next=${next === "/search" ? next : encodeURIComponent(next)}${extra}`;
+}
 
 type AuthMode = "sign-in" | "sign-up" | "forgot-password";
 
@@ -52,7 +65,7 @@ export function LoginForm({ initialMode = "sign-in" }: { initialMode?: "sign-in"
       if (event === "PASSWORD_RECOVERY") {
         router.replace("/update-password");
       } else if (session) {
-        router.replace("/search");
+        router.replace(destination());
       }
     });
     // Back from Google can restore this page from the back-forward cache with
@@ -86,7 +99,7 @@ export function LoginForm({ initialMode = "sign-in" }: { initialMode?: "sign-in"
       const { error: oauthError } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: `${window.location.origin}/auth/callback?next=/search&flow=google`,
+          redirectTo: callbackUrl("&flow=google"),
         },
       });
       if (oauthError) {
@@ -123,7 +136,7 @@ export function LoginForm({ initialMode = "sign-in" }: { initialMode?: "sign-in"
           email,
           password,
           options: {
-            emailRedirectTo: `${window.location.origin}/auth/callback?next=/search`,
+            emailRedirectTo: callbackUrl(),
           },
         });
         if (signUpError) {

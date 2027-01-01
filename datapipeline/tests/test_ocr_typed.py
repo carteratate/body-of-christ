@@ -199,3 +199,76 @@ def test_a_disagreement_names_the_page_its_paragraph_opens_on():
     assert [d.page for d in disagreements(passage)] == ["12"]      # pages not recorded
     passage.paragraph_pages = ["12", "13"]
     assert [d.page for d in disagreements(passage)] == ["13"]
+
+
+def test_after_rule_keeps_the_prints_own_headings_and_not_his_contents(tmp_path):
+    path = tmp_path / "page.htm"
+    path.write_text("""<html><body>
+<p>Sermon I. Sermon II.</p>
+<hr>
+<p>SERMON I.</p>
+<p>The first words.</p>
+<p>And again <A NAME="p20"><SPAN CLASS=pb>|20</SPAN></A> he says.</p>
+<hr>
+</body></html>""", encoding="utf-8")
+    paras, _, _ = read_pearse(path, 1, "19", start_at="after-rule")
+    assert [p.text for p in paras] == ["SERMON I.", "The first words.", "And again he says."]
+
+
+OWN_PAGE = """<html><body><p>[Translated by the Rev. C. H. Collyns]</p>
+<p>1. On the first <sup><A NAME="p6"><SPAN CLASS=pb>|6</SPAN></A> </sup>page.</p>
+<p>2. Then more.</p><p>3. And the last page.</p><hr></body></html>"""
+
+
+def test_a_file_that_opens_on_its_own_page_and_a_page_the_transcriber_left_unmarked(tmp_path):
+    from types import SimpleNamespace
+
+    from ocr.typed import TypedSource, read_typed
+    (tmp_path / "page.htm").write_text(OWN_PAGE, encoding="utf-8")
+    source = TypedSource.from_dict({"reader": "pearse", "files": ["page.htm"],
+                                    "start": "own-page", "unmarked": {"3. And": "7"}})
+    paras = read_typed(source, tmp_path, SimpleNamespace())
+    # The marker caught in a note's call still counts.
+    assert [(p.text, p.pages) for p in paras] == [
+        ("1. On the first page.", ["5", "6"]), ("2. Then more.", ["6", "7"]),
+        ("3. And the last page.", ["7"])]
+
+
+def test_an_unmarked_page_holds_until_the_next_marker(tmp_path):
+    from types import SimpleNamespace
+
+    from ocr.typed import TypedSource, read_typed
+    (tmp_path / "page.htm").write_text(
+        """<html><body><p>Title</p><hr><p><span class="pb">|5</span> On five.</p>
+<p>On six.</p><p>Still six.</p><p>Six, <span class="pb">|7</span> then seven.</p><p>Seven.</p>
+<hr></body></html>""", encoding="utf-8")
+    paras = read_typed(TypedSource.from_dict(
+        {"reader": "pearse", "files": ["page.htm"], "start": "after-rule",
+         "unmarked": {"On six.": "6"}}), tmp_path, SimpleNamespace())
+    assert [p.pages for p in paras] == [["5", "6"], ["6"], ["6"], ["6", "7"], ["7"]]
+
+
+ROMAN_PAGES = """<html><body><p>Title</p><hr>
+<p>On page 39. <span class="pb">|lx</span> On page 40, <span class="pb">|lxi</span> then 41. [P. 7. l. 3.] End.</p>
+<table><tr><td>An index <span class="pb">|lxii</span></td></tr></table>
+<p>Page 42 [and more].</p><hr></body></html>"""
+
+
+def test_roman_pages_a_part_left_out_and_marks_in_brackets(tmp_path):
+    from types import SimpleNamespace
+
+    from ocr.typed import TypedSource, read_typed
+    (tmp_path / "one.htm").write_text(ROMAN_PAGES.replace("|lx<", "|xl<").replace("|lxi<", "|xli<")
+                                      .replace("|lxii<", "|xlii<"), encoding="utf-8")
+    (tmp_path / "two.htm").write_text(ROMAN_PAGES, encoding="utf-8")
+    more = {"reader": "pearse", "start": "after-rule", "left_out": "table", "marks": r"\[P\.[^\]]*\]"}
+    want = [("On page 39. On page 40, then 41. End.", ["39", "40", "41"]), ("Page 42 [and more].", ["42"])]
+    paras = read_typed(TypedSource.from_dict({"files": ["one.htm"], **more}), tmp_path, SimpleNamespace())
+    assert [(p.text, p.pages) for p in paras] == want
+
+
+def test_a_translation_facing_its_original_stays_on_its_own_pages():
+    from ocr.typed import _facing
+    odd = {"39": 42, "41": 44}
+    assert _facing(["40", "41"], odd) == ["39", "41"]      # p. 40 is the original's
+    assert _facing(["38"], odd) == ["38"]                  # before the first page: left alone

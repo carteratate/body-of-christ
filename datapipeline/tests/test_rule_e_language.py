@@ -179,6 +179,6 @@ def test_approved_file_is_sorted_and_holds_no_long_text():
 @pytest.mark.sources
 def test_the_build_is_english():
     from publication import SOURCE_BUILDS
-    with build_cache.active():
-        docs = [d for c in ("church-fathers", "encyclicals") for d in SOURCE_BUILDS[c]()]
+    # Every collection: the release report refuses any it finds, after the stage (batch 17).
+    docs = [d for ds in build_cache.source_builds(SOURCE_BUILDS).values() for d in ds]
     assert [(d.title, p.anchor, x) for d, p, x in english_only(docs)] == []

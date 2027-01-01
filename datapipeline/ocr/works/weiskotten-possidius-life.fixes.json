@@ -1,0 +1,32 @@
+[
+ {
+  "passage": "0026",
+  "find": "in the truth of. the divine",
+  "replace": "in the truth of the divine",
+  "why": "a speck on the scan, not a stop"
+ },
+ {
+  "passage": "0032",
+  "find": "sa'fety",
+  "replace": "safety",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0056",
+  "find": "Pie left to the Church",
+  "replace": "He left to the Church",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0017",
+  "find": "But is was only after",
+  "replace": "But it was only after",
+  "why": "a misprint of the 1919 edition (p. 71)"
+ },
+ {
+  "passage": "0040",
+  "find": "a short time after his it came",
+  "replace": "a short time after this it came",
+  "why": "a misprint of the 1919 edition (p. 111)"
+ }
+]

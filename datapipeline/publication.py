@@ -59,7 +59,8 @@ SOURCE_BUILDS: dict[str, SourceAdapter] = {
     "apostolic-exhortations": lambda: _build_from(
         "apostolic_exhortations", "build_documents"
     ),
-    "bible": lambda: _build_from("bible", "build_documents"),
+    # The World English Bible, then the Douay-Rheims, whose passages are linked to its.
+    "bible": lambda: _build_each("bible", "douay_rheims"),
     "canon-law": lambda: _build_from("canon_law", "build_documents"),
     # The Catechism of the Catholic Church, then the Compendium and the Roman Catechism (5.5).
     "catechism": lambda: (_build_from("catechism", "build_document", single=True)
@@ -77,7 +78,31 @@ SOURCE_BUILDS: dict[str, SourceAdapter] = {
         "boethius_tractates",
         "salvian_government",
         "palladius_lausiac",
+        "palladius_dialogue",
         "gregory_moralia",
+        "cyril_luke",
+        "ambrose_letters",
+        "optatus_donatists",
+        "patrick",
+        "egeria",
+        "adomnan",
+        "pacian",
+        "ephrem_burgess",
+        "ephrem_morris",
+        "sarapion_prayers",
+        "budge_paradise",
+        "ephrem_refutations",
+        "basil_address",
+        "basil_ascetic",
+        "benedict_rule",
+        "gregory_dialogues",
+        "gregory_macrina",
+        "gregory_tours",
+        "possidius_augustine",
+        "ambrose_sacraments",
+        "didascalia",
+        "eugippius_severinus",
+        "anf_whole_works",
     ),
     # Universal law outside the Code: Universi Dominici Gregis and its history (5.4), then
     # the popes' laws since 1947 (papal coverage plan, phase 3).
@@ -422,7 +447,7 @@ class StageRunner:
         from config import settings
         from qdrant_schema import create_chunks_collection
         from writers import qdrant as qd
-        from writers.search_writer import VectorSource, write_document
+        from writers.search_writer import VectorSource, link_problems, write_document
 
         collections = list(request.collections)
         for c in collections:
@@ -441,6 +466,9 @@ class StageRunner:
                                          registry=self._registry), self._registry)
             documents += built
             new_ids += fresh
+        if unlinked := link_problems(documents):
+            raise StageRefused(f"REFUSING: {len(unlinked)} passages are not linked between the "
+                               "Bibles: " + "; ".join(unlinked[:10]))
         registry = self._registry or reg.current()
 
         alias = self._live_alias or settings.QDRANT_LIVE_ALIAS
@@ -573,16 +601,20 @@ async def refuse_moves_out_of_scope(conn: asyncpg.Connection, documents: list[Do
 
 async def check_point_counts(conn: asyncpg.Connection, client, name: str,
                              staged: list[str], copied: dict[str, int]) -> None:
-    """Stage step 7: each staged collection's points equal its staged passages, each
-    copied collection's equal its source count, and the total is their sum."""
+    """Stage step 7: each staged collection's points equal its staged passages (but for
+    the translations found through links, `search_writer.has_points`), each copied collection's equal its source count, and the total is their sum."""
     from writers.qdrant import count_points
+    from writers.search_writer import LINKED_TRANSLATIONS
 
     problems = []
     total = 0
     for c in staged:
         want = await conn.fetchval(
             """SELECT count(*) FROM staging.chunks s JOIN staging.documents d
-               ON d.id = s.document_id WHERE d.collection = $1""", c)
+               ON d.id = s.document_id WHERE d.collection = $1
+               AND NOT (d.collection = 'bible'
+                        AND coalesce(d.translation, '') = ANY($2::text[]))""",
+            c, sorted(LINKED_TRANSLATIONS))
         got = await count_points(client, name, c)
         total += want
         if got != want:

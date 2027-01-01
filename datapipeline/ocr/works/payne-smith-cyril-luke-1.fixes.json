@@ -1,0 +1,6247 @@
+[
+ {
+  "passage": "0001",
+  "find": "put down riders",
+  "replace": "put down rulers",
+  "why": "p. 1: the print reads 'down rulers' in 2 of three scans; the transcription has 'down riders'"
+ },
+ {
+  "passage": "0001",
+  "find": "For those things",
+  "replace": "For these things",
+  "why": "p. 1: the print reads 'these' in 3 of three scans; the transcription has 'those'"
+ },
+ {
+  "passage": "0002",
+  "find": "the Gentiles.",
+  "replace": "the Gentiles,",
+  "why": "p. 3: the print reads 'Gentiles,' in 3 of three scans; the transcription has 'Gentiles.'"
+ },
+ {
+  "passage": "0004",
+  "find": "father Abraham,",
+  "replace": "father Abraham.",
+  "why": "p. 4: the print reads 'Abraham.' in 3 of three scans; the transcription has 'Abraham,'"
+ },
+ {
+  "passage": "0007",
+  "find": "without the;",
+  "replace": "without the",
+  "why": "p. 7: the print reads 'the' in 3 of three scans; the transcription has 'the;'"
+ },
+ {
+  "passage": "0009",
+  "find": "He might; make",
+  "replace": "He might make",
+  "why": "p. 9: the print reads 'might' in 3 of three scans; the transcription has 'might;'"
+ },
+ {
+  "passage": "0009",
+  "find": "as (his exists",
+  "replace": "as (this exists",
+  "why": "p. 9: the print reads '(this' in 3 of three scans; the transcription has '(his'"
+ },
+ {
+  "passage": "0011",
+  "find": "flesh.\n\nFrom",
+  "replace": "flesh.\n\nfrom",
+  "why": "p. 10: the print reads 'from' in 3 of three scans; the transcription has 'From'"
+ },
+ {
+  "passage": "0012",
+  "find": "you to-day, in",
+  "replace": "you to-day in",
+  "why": "p. 12: the print reads 'to-day' in 2 of three scans; the transcription has 'to-day,'"
+ },
+ {
+  "passage": "0012",
+  "find": "joy, which, shall",
+  "replace": "joy, which shall",
+  "why": "p. 12: the print reads 'which' in 2 of three scans; the transcription has 'which,'"
+ },
+ {
+  "passage": "0012",
+  "find": "of the, Lord",
+  "replace": "of the Lord",
+  "why": "p. 12: the print reads 'the' in 3 of three scans; the transcription has 'the,'"
+ },
+ {
+  "passage": "0013",
+  "find": "praise the Lord,",
+  "replace": "praise the",
+  "why": "p. 12: the print reads 'the' in 2 of three scans; the transcription has 'the Lord,'"
+ },
+ {
+  "passage": "0021",
+  "find": "therefore them",
+  "replace": "therefore thou",
+  "why": "p. 18: the print reads 'thou' in 3 of three scans; the transcription has 'them'"
+ },
+ {
+  "passage": "0026",
+  "find": "the law. O! how",
+  "replace": "the law. a O! how",
+  "why": "p. 22: the print reads 'a O!' in 2 of three scans; the transcription has 'O!'"
+ },
+ {
+  "passage": "0032",
+  "find": "for over and",
+  "replace": "for ever and",
+  "why": "p. 27: the print reads 'ever' in 3 of three scans; the transcription has 'over'"
+ },
+ {
+  "passage": "0032",
+  "find": "unto them,\n\nThe",
+  "replace": "unto them.\n\nThe",
+  "why": "p. 27: the print reads 'them.' in 2 of three scans; the transcription has 'them,'"
+ },
+ {
+  "passage": "0034",
+  "find": "body grow little",
+  "replace": "body grew little",
+  "why": "p. 29: the print reads 'grew' in 3 of three scans; the transcription has 'grow'"
+ },
+ {
+  "passage": "0036",
+  "find": "paths straight,",
+  "replace": "paths straight.",
+  "why": "p. 32: the print reads 'straight.' in 3 of three scans; the transcription has 'straight,'"
+ },
+ {
+  "passage": "0036",
+  "find": "voice docs the",
+  "replace": "voice does the",
+  "why": "p. 32: the print reads 'does' in 3 of three scans; the transcription has 'docs'"
+ },
+ {
+  "passage": "0039",
+  "find": "the coining wrath?\"",
+  "replace": "the coming wrath?\"",
+  "why": "p. 34: the print reads 'coming' in 3 of three scans; the transcription has 'coining'"
+ },
+ {
+  "passage": "0040",
+  "find": "is the send of",
+  "replace": "is the seed of",
+  "why": "p. 34: the print reads 'seed' in 3 of three scans; the transcription has 'send'"
+ },
+ {
+  "passage": "0048",
+  "find": "heaven, \"Those",
+  "replace": "heaven, \"These",
+  "why": "p. 43: the print reads '\"These' in 3 of three scans; the transcription has '\"Those'"
+ },
+ {
+  "passage": "0048",
+  "find": "beloved Son;",
+  "replace": "beloved Son:",
+  "why": "p. 43: the print reads 'Son:' in 3 of three scans; the transcription has 'Son;'"
+ },
+ {
+  "passage": "0050",
+  "find": "baptized when,",
+  "replace": "baptized when",
+  "why": "p. 44: the print reads 'when' in 3 of three scans; the transcription has 'when,'"
+ },
+ {
+  "passage": "0050",
+  "find": "into two sous:",
+  "replace": "into two sons:",
+  "why": "p. 44: the print reads 'two sons:' in 2 of three scans; the transcription has 'two sous:'"
+ },
+ {
+  "passage": "0052",
+  "find": "of Whoso kingdom",
+  "replace": "of Whose kingdom",
+  "why": "p. 46: the print reads 'Whose' in 3 of three scans; the transcription has 'Whoso'"
+ },
+ {
+  "passage": "0055",
+  "find": "having put oil",
+  "replace": "having off",
+  "why": "p. 47: the print reads 'off' in 2 of three scans; the transcription has 'put oil'"
+ },
+ {
+  "passage": "0060",
+  "find": "also last? What",
+  "replace": "also fast? What",
+  "why": "p. 51: the print reads 'fast?' in 3 of three scans; the transcription has 'last?'"
+ },
+ {
+  "passage": "0062",
+  "find": "the skilfulncss",
+  "replace": "the skilfulness",
+  "why": "p. 53: the print reads 'skilfulness' in 3 of three scans; the transcription has 'skilfulncss'"
+ },
+ {
+  "passage": "0062",
+  "find": "[From Mai.] Lo!",
+  "replace": "[from Mai.] Lo!",
+  "why": "p. 53: the print reads '[from' in 3 of three scans; the transcription has '[From'"
+ },
+ {
+  "passage": "0066",
+  "find": "same. Wo therefore",
+  "replace": "same. We therefore",
+  "why": "p. 56: the print reads 'We' in 3 of three scans; the transcription has 'Wo'"
+ },
+ {
+  "passage": "0067",
+  "find": "the versos together",
+  "replace": "the verses together",
+  "why": "p. 56: the print reads 'verses' in 3 of three scans; the transcription has 'versos'"
+ },
+ {
+  "passage": "0068",
+  "find": "man, or oven as",
+  "replace": "man, or even as",
+  "why": "p. 57: the print reads 'even' in 3 of three scans; the transcription has 'oven'"
+ },
+ {
+  "passage": "0069",
+  "find": "having deceived",
+  "replace": "having received",
+  "why": "p. 58: the print reads 'received' in 3 of three scans; the transcription has 'deceived'"
+ },
+ {
+  "passage": "0072",
+  "find": "and showed Himself",
+  "replace": "and shewed Himself",
+  "why": "p. 60: the print reads 'shewed' in 3 of three scans; the transcription has 'showed'"
+ },
+ {
+  "passage": "0072",
+  "find": "Paul's word,",
+  "replace": "Paul's word.",
+  "why": "p. 60: the print reads 'word.' in 3 of three scans; the transcription has 'word,'"
+ },
+ {
+  "passage": "0073",
+  "find": "poor in spirit,",
+  "replace": "poor in spirit.",
+  "why": "p. 61: the print reads 'spirit.' in 3 of three scans; the transcription has 'spirit,'"
+ },
+ {
+  "passage": "0073",
+  "find": "and car hath",
+  "replace": "and ear hath",
+  "why": "p. 61: the print reads 'ear' in 3 of three scans; the transcription has 'car'"
+ },
+ {
+  "passage": "0076",
+  "find": "were fullilled,",
+  "replace": "were fulfilled,",
+  "why": "p. 62: the print reads 'fulfilled,' in 3 of three scans; the transcription has 'fullilled,'"
+ },
+ {
+  "passage": "0079",
+  "find": "and confirming;",
+  "replace": "and confirming",
+  "why": "p. 65: the print reads 'confirming' in 3 of three scans; the transcription has 'confirming;'"
+ },
+ {
+  "passage": "0079",
+  "find": "had said. To-day",
+  "replace": "had said, To-day",
+  "why": "p. 65: the print reads 'said,' in 3 of three scans; the transcription has 'said.'"
+ },
+ {
+  "passage": "0080",
+  "find": "in health, have",
+  "replace": "in health have",
+  "why": "p. 65: the print reads 'health' in 2 of three scans; the transcription has 'health,'"
+ },
+ {
+  "passage": "0080",
+  "find": "were suffering",
+  "replace": "K were suffering",
+  "why": "p. 65: the print reads 'K were suffering' in 2 of three scans; the transcription has 'were suffering'"
+ },
+ {
+  "passage": "0084",
+  "find": "left her, Now",
+  "replace": "left her. Now",
+  "why": "p. 68: the print reads 'her.' in 3 of three scans; the transcription has 'her,'"
+ },
+ {
+  "passage": "0086",
+  "find": "both driven away",
+  "replace": "both drives away",
+  "why": "p. 70: the print reads 'drives' in 3 of three scans; the transcription has 'driven'"
+ },
+ {
+  "passage": "0087",
+  "find": "known hy the",
+  "replace": "known by the",
+  "why": "p. 71: the print reads 'by the' in 2 of three scans; the transcription has 'hy the'"
+ },
+ {
+  "passage": "0089",
+  "find": "a human, act:",
+  "replace": "a human act:",
+  "why": "p. 74: the print reads 'human' in 3 of three scans; the transcription has 'human,'"
+ },
+ {
+  "passage": "0089",
+  "find": "join with mo in",
+  "replace": "join with me in",
+  "why": "p. 74: the print reads 'me' in 2 of three scans; the transcription has 'mo'"
+ },
+ {
+  "passage": "0090",
+  "find": "and transfbrm",
+  "replace": "and transform",
+  "why": "p. 75: the print reads 'transform' in 3 of three scans; the transcription has 'transfbrm'"
+ },
+ {
+  "passage": "0091",
+  "find": "and farther baptized",
+  "replace": "and further baptized",
+  "why": "p. 76: the print reads 'further' in 2 of three scans; the transcription has 'farther'"
+ },
+ {
+  "passage": "0091",
+  "find": "in which he is",
+  "replace": "in which 2. he is",
+  "why": "p. 76: the print reads '2. he' in 2 of three scans; the transcription has 'he'"
+ },
+ {
+  "passage": "0092",
+  "find": "justly east out",
+  "replace": "justly cast out",
+  "why": "p. 77: the print reads 'cast' in 3 of three scans; the transcription has 'east'"
+ },
+ {
+  "passage": "0092",
+  "find": "when showing,",
+  "replace": "when shewing,",
+  "why": "p. 77: the print reads 'shewing,' in 3 of three scans; the transcription has 'showing,'"
+ },
+ {
+  "passage": "0093",
+  "find": "hereby show that",
+  "replace": "hereby shew that",
+  "why": "p. 78: the print reads 'shew' in 3 of three scans; the transcription has 'show'"
+ },
+ {
+  "passage": "0097",
+  "find": "were present;",
+  "replace": "were present",
+  "why": "p. 81: the print reads 'present' in 3 of three scans; the transcription has 'present;'"
+ },
+ {
+  "passage": "0098",
+  "find": "upon a bod a",
+  "replace": "upon a bed a",
+  "why": "p. 82: the print reads 'bed' in 3 of three scans; the transcription has 'bod'"
+ },
+ {
+  "passage": "0101",
+  "find": "surety, whore",
+  "replace": "surety, where",
+  "why": "p. 84: the print reads 'where' in 3 of three scans; the transcription has 'whore'"
+ },
+ {
+  "passage": "0101",
+  "find": "SERMON XXI. Explanation",
+  "replace": "SERMON XXL Explanation",
+  "why": "p. 84: the print reads 'XXL' in 3 of three scans; the transcription has 'XXI.'"
+ },
+ {
+  "passage": "0101",
+  "find": "followed Him,\"",
+  "replace": "followed Him.\"",
+  "why": "p. 84: the print reads 'Him.\"' in 3 of three scans; the transcription has 'Him,\"'"
+ },
+ {
+  "passage": "0105",
+  "find": "virtue oven without",
+  "replace": "virtue even without",
+  "why": "p. 88: the print reads 'even' in 3 of three scans; the transcription has 'oven'"
+ },
+ {
+  "passage": "0106",
+  "find": "world's groat",
+  "replace": "world's great",
+  "why": "p. 88: the print reads 'great' in 3 of three scans; the transcription has 'groat'"
+ },
+ {
+  "passage": "0107",
+  "find": "puts now wine",
+  "replace": "puts new wine",
+  "why": "p. 89: the print reads 'new' in 3 of three scans; the transcription has 'now'"
+ },
+ {
+  "passage": "0108",
+  "find": "whatsoever, tho",
+  "replace": "whatsoever, the",
+  "why": "p. 91: the print reads 'the' in 3 of three scans; the transcription has 'tho'"
+ },
+ {
+  "passage": "0108",
+  "find": "fathers in tho day",
+  "replace": "fathers in the day",
+  "why": "p. 91: the print reads 'the' in 3 of three scans; the transcription has 'tho'"
+ },
+ {
+  "passage": "0108",
+  "find": "with tho house",
+  "replace": "with the house",
+  "why": "p. 91: the print reads 'the' in 3 of three scans; the transcription has 'tho'"
+ },
+ {
+  "passage": "0108",
+  "find": "one of tho holy",
+  "replace": "one of the holy",
+  "why": "p. 91: the print reads 'the' in 3 of three scans; the transcription has 'tho'"
+ },
+ {
+  "passage": "0109",
+  "find": "what tho law",
+  "replace": "what the law",
+  "why": "p. 91: the print reads 'the' in 3 of three scans; the transcription has 'tho'"
+ },
+ {
+  "passage": "0110",
+  "find": "[From Mai.] But",
+  "replace": "[from Mai.] But",
+  "why": "p. 92: the print reads '[from' in 3 of three scans; the transcription has '[From'"
+ },
+ {
+  "passage": "0111",
+  "find": "they ware filled",
+  "replace": "they were filled",
+  "why": "p. 93: the print reads 'were' in 2 of three scans; the transcription has 'ware'"
+ },
+ {
+  "passage": "0113",
+  "find": "and train or",
+  "replace": "and framer",
+  "why": "p. 94: the print reads 'framer' in 3 of three scans; the transcription has 'train or'"
+ },
+ {
+  "passage": "0113",
+  "find": "then do yo still",
+  "replace": "then do ye still",
+  "why": "p. 94: the print reads 'ye' in 3 of three scans; the transcription has 'yo'"
+ },
+ {
+  "passage": "0116",
+  "find": "the broad of",
+  "replace": "the bread of",
+  "why": "p. 98: the print reads 'bread' in 3 of three scans; the transcription has 'broad'"
+ },
+ {
+  "passage": "0116",
+  "find": "loaves, sot before",
+  "replace": "loaves, set before",
+  "why": "p. 98: the print reads 'set' in 3 of three scans; the transcription has 'sot'"
+ },
+ {
+  "passage": "0122",
+  "find": "without fruit.",
+  "replace": "without fruit,",
+  "why": "p. 104: the print reads 'fruit,' in 3 of three scans; the transcription has 'fruit.'"
+ },
+ {
+  "passage": "0126",
+  "find": "soweth sparingly,",
+  "replace": "soweth 2 sparingly,",
+  "why": "p. 108: the print reads '2 sparingly,' in 2 of three scans; the transcription has 'sparingly,'"
+ },
+ {
+  "passage": "0127",
+  "find": "say, hut rather",
+  "replace": "say, but rather",
+  "why": "p. 109: the print reads 'but' in 3 of three scans; the transcription has 'hut'"
+ },
+ {
+  "passage": "0128",
+  "find": "stones wore smiting",
+  "replace": "stones were smiting",
+  "why": "p. 110: the print reads 'were' in 3 of three scans; the transcription has 'wore'"
+ },
+ {
+  "passage": "0128",
+  "find": "befal, oven though",
+  "replace": "befal, even though",
+  "why": "p. 110: the print reads 'even' in 3 of three scans; the transcription has 'oven'"
+ },
+ {
+  "passage": "0128",
+  "find": "ways, if then",
+  "replace": "ways, If then",
+  "why": "p. 110: the print reads 'If' in 3 of three scans; the transcription has 'if'"
+ },
+ {
+  "passage": "0128",
+  "find": "different ways,",
+  "replace": "different ways.",
+  "why": "p. 110: the print reads 'ways.' in 3 of three scans; the transcription has 'ways,'"
+ },
+ {
+  "passage": "0128",
+  "find": "[From Mai.] The",
+  "replace": "[from Mai.] The",
+  "why": "p. 110: the print reads '[from' in 3 of three scans; the transcription has '[From'"
+ },
+ {
+  "passage": "0131",
+  "find": "check, offer",
+  "replace": "cheek, offer",
+  "why": "p. 112: the print reads 'cheek, offer' in 2 of three scans; the transcription has 'check, offer'"
+ },
+ {
+  "passage": "0133",
+  "find": "since them art",
+  "replace": "since thou art",
+  "why": "p. 113: the print reads 'thou' in 3 of three scans; the transcription has 'them'"
+ },
+ {
+  "passage": "0135",
+  "find": "XXXIII.\n\nFrom",
+  "replace": "XXXIII.\n\nfrom",
+  "why": "p. 114: the print reads 'from' in 3 of three scans; the transcription has 'From'"
+ },
+ {
+  "passage": "0137",
+  "find": "unclcanness.\"",
+  "replace": "uncleanness.\"",
+  "why": "p. 117: the print reads 'uncleanness.\"' in 2 of three scans; the transcription has 'unclcanness.\"'"
+ },
+ {
+  "passage": "0143",
+  "find": "of servitude;",
+  "replace": "of servitude,",
+  "why": "p. 122: the print reads 'servitude,' in 3 of three scans; the transcription has 'servitude;'"
+ },
+ {
+  "passage": "0143",
+  "find": "with tear: and",
+  "replace": "with fear: and",
+  "why": "p. 122: the print reads 'fear:' in 3 of three scans; the transcription has 'tear:'"
+ },
+ {
+  "passage": "0148",
+  "find": "so that, even",
+  "replace": "so that even",
+  "why": "p. 125: the print reads 'that' in 3 of three scans; the transcription has 'that,'"
+ },
+ {
+  "passage": "0148",
+  "find": "us all. Lord,",
+  "replace": "us all, Lord,",
+  "why": "p. 125: the print reads 'all,' in 3 of three scans; the transcription has 'all.'"
+ },
+ {
+  "passage": "0149",
+  "find": "all His words",
+  "replace": "all his words",
+  "why": "p. 126: the print reads 'his' in 3 of three scans; the transcription has 'His'"
+ },
+ {
+  "passage": "0149",
+  "find": "7:1-10. And when",
+  "replace": "7:1-10. and when",
+  "why": "p. 126: the print reads 'and' in 3 of three scans; the transcription has 'And'"
+ },
+ {
+  "passage": "0153",
+  "find": "heathen wore",
+  "replace": "heathen were",
+  "why": "p. 129: the print reads 'were' in 3 of three scans; the transcription has 'wore'"
+ },
+ {
+  "passage": "0153",
+  "find": "had now sot out",
+  "replace": "had now set out",
+  "why": "p. 129: the print reads 'set' in 3 of three scans; the transcription has 'sot'"
+ },
+ {
+  "passage": "0155",
+  "find": "Mai and Cramer]",
+  "replace": "Mai And Cramer]",
+  "why": "p. 132: the print reads 'And' in 3 of three scans; the transcription has 'and'"
+ },
+ {
+  "passage": "0156",
+  "find": "had boon dead,",
+  "replace": "had been dead,",
+  "why": "p. 132: the print reads 'been' in 3 of three scans; the transcription has 'boon'"
+ },
+ {
+  "passage": "0156",
+  "find": "of death:'----for",
+  "replace": "of death----for",
+  "why": "p. 132: the print reads 'death' in 3 of three scans; the transcription has 'death:''"
+ },
+ {
+  "passage": "0159",
+  "find": "of lire, and",
+  "replace": "of fire, and",
+  "why": "p. 134: the print reads 'fire,' in 3 of three scans; the transcription has 'lire,'"
+ },
+ {
+  "passage": "0161",
+  "find": "\"He must grow great, but I must be made small.\"",
+  "replace": "\"He must grow great, but 1 must be made small.\"",
+  "why": "p. 136: the print reads '1' in 3 of three scans; the transcription has 'I'"
+ },
+ {
+  "passage": "0161",
+  "find": "but He who sent",
+  "replace": "but He Who sent",
+  "why": "p. 136: the print reads 'Who' in 3 of three scans; the transcription has 'who'"
+ },
+ {
+  "passage": "0161",
+  "find": "finally, oven",
+  "replace": "finally, even",
+  "why": "p. 136: the print reads 'even' in 3 of three scans; the transcription has 'oven'"
+ },
+ {
+  "passage": "0162",
+  "find": "be to Mo a people.\"",
+  "replace": "be to Me a people.\"",
+  "why": "p. 139: the print reads 'Me' in 3 of three scans; the transcription has 'Mo'"
+ },
+ {
+  "passage": "0162",
+  "find": "Lord?\" it means",
+  "replace": "Lord?\" It means",
+  "why": "p. 139: the print reads 'It' in 3 of three scans; the transcription has 'it'"
+ },
+ {
+  "passage": "0162",
+  "find": "forerunner he know the",
+  "replace": "forerunner he knew the",
+  "why": "p. 139: the print reads 'knew' in 3 of three scans; the transcription has 'know'"
+ },
+ {
+  "passage": "0163",
+  "find": "offended, cither",
+  "replace": "offended, either",
+  "why": "p. 140: the print reads 'either' in 3 of three scans; the transcription has 'cither'"
+ },
+ {
+  "passage": "0164",
+  "find": "for over and",
+  "replace": "for ever and",
+  "why": "p. 141: the print reads 'ever' in 3 of three scans; the transcription has 'over'"
+ },
+ {
+  "passage": "0164",
+  "find": "to those things,",
+  "replace": "to these things,",
+  "why": "p. 141: the print reads 'these' in 3 of three scans; the transcription has 'those'"
+ },
+ {
+  "passage": "0166",
+  "find": "sent them. He",
+  "replace": "sent them, He",
+  "why": "p. 143: the print reads 'them,' in 3 of three scans; the transcription has 'them.'"
+ },
+ {
+  "passage": "0166",
+  "find": "When then: He",
+  "replace": "When then He",
+  "why": "p. 143: the print reads 'then' in 2 of three scans; the transcription has 'then:'"
+ },
+ {
+  "passage": "0166",
+  "find": "treasure-house of",
+  "replace": "treasure-house 01",
+  "why": "p. 143: the print reads '01' in 2 of three scans; the transcription has 'of'"
+ },
+ {
+  "passage": "0167",
+  "find": "works of. the",
+  "replace": "works of the",
+  "why": "p. 144: the print reads 'of' in 3 of three scans; the transcription has 'of.'"
+ },
+ {
+  "passage": "0167",
+  "find": "or oven perhaps",
+  "replace": "or even perhaps",
+  "why": "p. 144: the print reads 'even' in 3 of three scans; the transcription has 'oven'"
+ },
+ {
+  "passage": "0168",
+  "find": "then, saying",
+  "replace": "then, saying,",
+  "why": "p. 145: the print reads 'saying,' in 2 of three scans; the transcription has 'saying'"
+ },
+ {
+  "passage": "0168",
+  "find": "come now. and",
+  "replace": "come now, and",
+  "why": "p. 145: the print reads 'now,' in 3 of three scans; the transcription has 'now.'"
+ },
+ {
+  "passage": "0171",
+  "find": "the paints; nor",
+  "replace": "the saints; nor",
+  "why": "p. 148: the print reads 'saints;' in 3 of three scans; the transcription has 'paints;'"
+ },
+ {
+  "passage": "0173",
+  "find": "as this; \"For",
+  "replace": "as this \"For",
+  "why": "p. 150: the print reads 'this' in 3 of three scans; the transcription has 'this;'"
+ },
+ {
+  "passage": "0175",
+  "find": "righteous, hut",
+  "replace": "righteous, but",
+  "why": "p. 153: the print reads 'but' in 3 of three scans; the transcription has 'hut'"
+ },
+ {
+  "passage": "0176",
+  "find": "like a roc from",
+  "replace": "like a roe from",
+  "why": "p. 154: the print reads 'roe' in 3 of three scans; the transcription has 'roc'"
+ },
+ {
+  "passage": "0178",
+  "find": "But He said, to",
+  "replace": "But He said to",
+  "why": "p. 156: the print reads 'said' in 3 of three scans; the transcription has 'said,'"
+ },
+ {
+  "passage": "0178",
+  "find": "she hath, washed",
+  "replace": "she hath washed",
+  "why": "p. 156: the print reads 'hath' in 3 of three scans; the transcription has 'hath,'"
+ },
+ {
+  "passage": "0178",
+  "find": "and kissed, His",
+  "replace": "and kissed His",
+  "why": "p. 156: the print reads 'kissed' in 3 of three scans; the transcription has 'kissed,'"
+ },
+ {
+  "passage": "0181",
+  "find": "sacred commands,",
+  "replace": "sacred commands",
+  "why": "p. 158: the print reads 'commands' in 3 of three scans; the transcription has 'commands,'"
+ },
+ {
+  "passage": "0182",
+  "find": "accept the faith",
+  "replace": "accept 6. the faith",
+  "why": "p. 159: the print reads '6. the' in 2 of three scans; the transcription has 'the'"
+ },
+ {
+  "passage": "0183",
+  "find": "men clown to",
+  "replace": "men down to",
+  "why": "p. 160: the print reads 'down' in 3 of three scans; the transcription has 'clown'"
+ },
+ {
+  "passage": "0184",
+  "find": "rock, and, when",
+  "replace": "rock, and when",
+  "why": "p. 162: the print reads 'and' in 2 of three scans; the transcription has 'and,'"
+ },
+ {
+  "passage": "0187",
+  "find": "choked: hut that",
+  "replace": "choked: but that",
+  "why": "p. 163: the print reads 'but' in 3 of three scans; the transcription has 'hut'"
+ },
+ {
+  "passage": "0193",
+  "find": "brought forth,",
+  "replace": "brought forth",
+  "why": "p. 167: the print reads 'forth' in 2 of three scans; the transcription has 'forth,'"
+ },
+ {
+  "passage": "0196",
+  "find": "greatest honours;",
+  "replace": "greatest honours,",
+  "why": "p. 169: the print reads 'honours,' in 2 of three scans; the transcription has 'honours;'"
+ },
+ {
+  "passage": "0199",
+  "find": "who hath, looked",
+  "replace": "who hath looked",
+  "why": "p. 171: the print reads 'hath' in 3 of three scans; the transcription has 'hath,'"
+ },
+ {
+  "passage": "0203",
+  "find": "the clangor made",
+  "replace": "the danger made",
+  "why": "p. 174: the print reads 'danger' in 2 of three scans; the transcription has 'clangor'"
+ },
+ {
+  "passage": "0204",
+  "find": "this of Him, And",
+  "replace": "this of Him. And",
+  "why": "p. 175: the print reads 'Him.' in 3 of three scans; the transcription has 'Him,'"
+ },
+ {
+  "passage": "0205",
+  "find": "it wore, placed",
+  "replace": "it were, placed",
+  "why": "p. 176: the print reads 'were,' in 3 of three scans; the transcription has 'wore,'"
+ },
+ {
+  "passage": "0205",
+  "find": "the whip the",
+  "replace": "the ship the",
+  "why": "p. 176: the print reads 'ship' in 3 of three scans; the transcription has 'whip'"
+ },
+ {
+  "passage": "0206",
+  "find": "to boar upon",
+  "replace": "to bear upon",
+  "why": "p. 176: the print reads 'bear' in 3 of three scans; the transcription has 'boar'"
+ },
+ {
+  "passage": "0209",
+  "find": "was driven, by",
+  "replace": "was driven by",
+  "why": "p. 179: the print reads 'driven' in 3 of three scans; the transcription has 'driven,'"
+ },
+ {
+  "passage": "0214",
+  "find": "of tire about",
+  "replace": "of fire about",
+  "why": "p. 182: the print reads 'fire' in 3 of three scans; the transcription has 'tire'"
+ },
+ {
+  "passage": "0215",
+  "find": "the coining of",
+  "replace": "the coming of",
+  "why": "p. 182: the print reads 'coming' in 3 of three scans; the transcription has 'coining'"
+ },
+ {
+  "passage": "0215",
+  "find": "As therefore",
+  "replace": "as therefore",
+  "why": "p. 182: the print reads 'as' in 3 of three scans; the transcription has 'As'"
+ },
+ {
+  "passage": "0216",
+  "find": "has scaled, and",
+  "replace": "has sealed, and",
+  "why": "p. 184: the print reads 'sealed,' in 3 of three scans; the transcription has 'scaled,'"
+ },
+ {
+  "passage": "0217",
+  "find": "God's permission,",
+  "replace": "God's permission",
+  "why": "p. 184: the print reads 'permission' in 3 of three scans; the transcription has 'permission,'"
+ },
+ {
+  "passage": "0217",
+  "find": "power.\n\nif therefore",
+  "replace": "power.\n\nIf therefore",
+  "why": "p. 184: the print reads 'If' in 3 of three scans; the transcription has 'if'"
+ },
+ {
+  "passage": "0225",
+  "find": "incurable pain?,",
+  "replace": "incurable pain?",
+  "why": "p. 191: the print reads 'pain?' in 2 of three scans; the transcription has 'pain?,'"
+ },
+ {
+  "passage": "0228",
+  "find": "all Israel; who",
+  "replace": "all Israel, who",
+  "why": "p. 192: the print reads 'Israel,' in 3 of three scans; the transcription has 'Israel;'"
+ },
+ {
+  "passage": "0229",
+  "find": "in with Him,",
+  "replace": "in ivith Him,",
+  "why": "p. 194: the print reads 'ivith' in 2 of three scans; the transcription has 'with'"
+ },
+ {
+  "passage": "0235",
+  "find": "its moans. For",
+  "replace": "its means. For",
+  "why": "p. 197: the print reads 'means.' in 3 of three scans; the transcription has 'moans.'"
+ },
+ {
+  "passage": "0240",
+  "find": "sons east them",
+  "replace": "sons cast them",
+  "why": "p. 201: the print reads 'cast' in 3 of three scans; the transcription has 'east'"
+ },
+ {
+  "passage": "0241",
+  "find": "this be true if",
+  "replace": "this be true? if",
+  "why": "p. 202: the print reads 'true?' in 3 of three scans; the transcription has 'true'"
+ },
+ {
+  "passage": "0249",
+  "find": "argument thai can",
+  "replace": "argument that",
+  "why": "p. 207: the print reads 'that' in 2 of three scans; the transcription has 'thai can'"
+ },
+ {
+  "passage": "0251",
+  "find": "deliver thorn",
+  "replace": "deliver them",
+  "why": "p. 208: the print reads 'them' in 3 of three scans; the transcription has 'thorn'"
+ },
+ {
+  "passage": "0252",
+  "find": "break bread;",
+  "replace": "break bread,",
+  "why": "p. 209: the print reads 'bread,' in 3 of three scans; the transcription has 'bread;'"
+ },
+ {
+  "passage": "0253",
+  "find": "reap blessings,\"",
+  "replace": "reap blessings\"",
+  "why": "p. 209: the print reads 'blessings\"' in 3 of three scans; the transcription has 'blessings,\"'"
+ },
+ {
+  "passage": "0258",
+  "find": "or inquiry, For",
+  "replace": "or inquiry. For",
+  "why": "p. 213: the print reads 'inquiry.' in 3 of three scans; the transcription has 'inquiry,'"
+ },
+ {
+  "passage": "0262",
+  "find": "man is?\" and",
+  "replace": "man is\" and",
+  "why": "p. 216: the print reads 'is\"' in 3 of three scans; the transcription has 'is?\"'"
+ },
+ {
+  "passage": "0262",
+  "find": "Son of man is\"",
+  "replace": "Son of man. is\"",
+  "why": "p. 216: the print reads 'man.' in 3 of three scans; the transcription has 'man'"
+ },
+ {
+  "passage": "0262",
+  "find": "Word that, is",
+  "replace": "Word that is",
+  "why": "p. 216: the print reads 'that' in 3 of three scans; the transcription has 'that,'"
+ },
+ {
+  "passage": "0269",
+  "find": "and Damascus,",
+  "replace": "and Damascus.",
+  "why": "p. 222: the print reads 'Damascus.' in 3 of three scans; the transcription has 'Damascus,'"
+ },
+ {
+  "passage": "0271",
+  "find": "Christ, He shows us",
+  "replace": "Christ, He shews us",
+  "why": "p. 224: the print reads 'shews' in 3 of three scans; the transcription has 'shows'"
+ },
+ {
+  "passage": "0275",
+  "find": "at the. consummation",
+  "replace": "at the consummation",
+  "why": "p. 227: the print reads 'the' in 3 of three scans; the transcription has 'the.'"
+ },
+ {
+  "passage": "0276",
+  "find": "what he said .",
+  "replace": "what he said, .",
+  "why": "p. 228: the print reads 'said,' in 2 of three scans; the transcription has 'said'"
+ },
+ {
+  "passage": "0278",
+  "find": "wrote of Me .\"",
+  "replace": "wrote of Me. .\"",
+  "why": "p. 229: the print reads 'Me.' in 2 of three scans; the transcription has 'Me'"
+ },
+ {
+  "passage": "0284",
+  "find": "of it. it was",
+  "replace": "of it. It was",
+  "why": "p. 234: the print reads 'It' in 3 of three scans; the transcription has 'it'"
+ },
+ {
+  "passage": "0289",
+  "find": "made them, superior",
+  "replace": "made them superior",
+  "why": "p. 238: the print reads 'them' in 3 of three scans; the transcription has 'them,'"
+ },
+ {
+  "passage": "0294",
+  "find": "before it grow up",
+  "replace": "before it grew up",
+  "why": "p. 243: the print reads 'grew' in 3 of three scans; the transcription has 'grow'"
+ },
+ {
+  "passage": "0296",
+  "find": "that recciveth",
+  "replace": "that receiveth",
+  "why": "p. 245: the print reads 'receiveth' in 3 of three scans; the transcription has 'recciveth'"
+ },
+ {
+  "passage": "0297",
+  "find": "Christ: and lot us",
+  "replace": "Christ: and let us",
+  "why": "p. 245: the print reads 'let' in 3 of three scans; the transcription has 'lot'"
+ },
+ {
+  "passage": "0297",
+  "find": "on an. equality",
+  "replace": "on an equality",
+  "why": "p. 245: the print reads 'an' in 3 of three scans; the transcription has 'an.'"
+ },
+ {
+  "passage": "0297",
+  "find": "enemies whoso",
+  "replace": "enemies whose",
+  "why": "p. 245: the print reads 'whose' in 3 of three scans; the transcription has 'whoso'"
+ },
+ {
+  "passage": "0297",
+  "find": "sake off honour",
+  "replace": "sake of honour",
+  "why": "p. 245: the print reads 'of' in 3 of three scans; the transcription has 'off'"
+ },
+ {
+  "passage": "0297",
+  "find": "this he? The",
+  "replace": "this be? The",
+  "why": "p. 245: the print reads 'be?' in 3 of three scans; the transcription has 'he?'"
+ },
+ {
+  "passage": "0299",
+  "find": "Paul tcacheth,",
+  "replace": "Paul teacheth,",
+  "why": "p. 248: the print reads 'teacheth,' in 2 of three scans; the transcription has 'tcacheth,'"
+ },
+ {
+  "passage": "0311",
+  "find": "heaven a place, to",
+  "replace": "heaven a place to",
+  "why": "p. 257: the print reads 'place' in 2 of three scans; the transcription has 'place,'"
+ },
+ {
+  "passage": "0311",
+  "find": "ever and. ever,",
+  "replace": "ever and ever,",
+  "why": "p. 257: the print reads 'and' in 3 of three scans; the transcription has 'and.'"
+ },
+ {
+  "passage": "0312",
+  "find": "say, \"I shall",
+  "replace": "say, \"1 shall",
+  "why": "p. 258: the print reads '\"1' in 3 of three scans; the transcription has '\"I'"
+ },
+ {
+  "passage": "0315",
+  "find": "perfect and surpassing",
+  "replace": "perfect aud surpassing",
+  "why": "p. 261: the print reads 'aud' in 3 of three scans; the transcription has 'and'"
+ },
+ {
+  "passage": "0317",
+  "find": "last meeting;",
+  "replace": "last meeting",
+  "why": "p. 263: the print reads 'meeting' in 3 of three scans; the transcription has 'meeting;'"
+ },
+ {
+  "passage": "0320",
+  "find": "again, oven from",
+  "replace": "again, even from",
+  "why": "p. 264: the print reads 'even' in 3 of three scans; the transcription has 'oven'"
+ },
+ {
+  "passage": "0322",
+  "find": "ONE RECEIVES",
+  "replace": "ONE",
+  "why": "p. 266: the print reads 'ONE' in 2 of three scans; the transcription has 'ONE RECEIVES'"
+ },
+ {
+  "passage": "0322",
+  "find": "for ever, and",
+  "replace": "for ever and",
+  "why": "p. 266: the print reads 'ever' in 3 of three scans; the transcription has 'ever,'"
+ },
+ {
+  "passage": "0322",
+  "find": "if I am. a Master,",
+  "replace": "if I am a Master,",
+  "why": "p. 266: the print reads 'am' in 3 of three scans; the transcription has 'am.'"
+ },
+ {
+  "passage": "0326",
+  "find": "my failings are",
+  "replace": "my fatlings are",
+  "why": "p. 270: the print reads 'fatlings' in 2 of three scans; the transcription has 'failings'"
+ },
+ {
+  "passage": "0329",
+  "find": "that at first",
+  "replace": "that 273 at first",
+  "why": "p. 272: the print reads '273 at first' in 2 of three scans; the transcription has 'at first'"
+ },
+ {
+  "passage": "0330",
+  "find": "bitterness; and.",
+  "replace": "bitterness; and",
+  "why": "p. 274: the print reads 'and' in 3 of three scans; the transcription has 'and.'"
+ },
+ {
+  "passage": "0334",
+  "find": "its host teachers;",
+  "replace": "its best teachers;",
+  "why": "p. 276: the print reads 'best' in 3 of three scans; the transcription has 'host'"
+ },
+ {
+  "passage": "0334",
+  "find": "ever, Amen .\n\nSERMON",
+  "replace": "ever, Amen. .\n\nSERMON",
+  "why": "p. 276: the print reads 'Amen.' in 2 of three scans; the transcription has 'Amen'"
+ },
+ {
+  "passage": "0334",
+  "find": "house, oven into",
+  "replace": "house, even into",
+  "why": "p. 276: the print reads 'even' in 3 of three scans; the transcription has 'oven'"
+ },
+ {
+  "passage": "0341",
+  "find": "all those things.",
+  "replace": "all these things.",
+  "why": "p. 282: the print reads 'these' in 3 of three scans; the transcription has 'those'"
+ },
+ {
+  "passage": "0341",
+  "find": "from whom cometh",
+  "replace": "from Whom cometh",
+  "why": "p. 282: the print reads 'Whom' in 3 of three scans; the transcription has 'whom'"
+ },
+ {
+  "passage": "0342",
+  "find": "attack, us taking",
+  "replace": "attack, as taking",
+  "why": "p. 282: the print reads 'as' in 3 of three scans; the transcription has 'us'"
+ },
+ {
+  "passage": "0351",
+  "find": "so much as. a",
+  "replace": "so much as a",
+  "why": "p. 289: the print reads 'as' in 3 of three scans; the transcription has 'as.'"
+ },
+ {
+  "passage": "0357",
+  "find": "world's inhabitants",
+  "replace": "world's inhabitants?",
+  "why": "p. 294: the print reads 'inhabitants?' in 2 of three scans; the transcription has 'inhabitants'"
+ },
+ {
+  "passage": "0357",
+  "find": "it is capable",
+  "replace": "It is capable",
+  "why": "p. 294: the print reads 'It' in 3 of three scans; the transcription has 'it'"
+ },
+ {
+  "passage": "0358",
+  "find": "in heaven.\":",
+  "replace": "in heaven.",
+  "why": "p. 294: the print reads 'heaven.' in 3 of three scans; the transcription has 'heaven.\":'"
+ },
+ {
+  "passage": "0360",
+  "find": "that were, in",
+  "replace": "that were in",
+  "why": "p. 296: the print reads 'were' in 3 of three scans; the transcription has 'were,'"
+ },
+ {
+  "passage": "0363",
+  "find": "of stylo, and",
+  "replace": "of style, and",
+  "why": "p. 299: the print reads 'style,' in 3 of three scans; the transcription has 'stylo,'"
+ },
+ {
+  "passage": "0364",
+  "find": "one knows Who",
+  "replace": "one knoweth Who",
+  "why": "p. 300: the print reads 'knoweth' in 3 of three scans; the transcription has 'knows'"
+ },
+ {
+  "passage": "0364",
+  "find": "to Me by My Father;",
+  "replace": "to Me of My Father;",
+  "why": "p. 300: the print reads 'of' in 3 of three scans; the transcription has 'by'"
+ },
+ {
+  "passage": "0364",
+  "find": "delivered to",
+  "replace": "delivered unto",
+  "why": "p. 300: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0364",
+  "find": "Every thing has",
+  "replace": "Every thing hath",
+  "why": "p. 300: the print reads 'thing hath' in 2 of three scans; the transcription has 'thing has'"
+ },
+ {
+  "passage": "0364",
+  "find": "is in. them,",
+  "replace": "is in them,",
+  "why": "p. 300: the print reads 'in' in 3 of three scans; the transcription has 'in.'"
+ },
+ {
+  "passage": "0365",
+  "find": "speak, thirsty,",
+  "replace": "speak, athirst,",
+  "why": "p. 302: the print reads 'athirst,' in 3 of three scans; the transcription has 'thirsty,'"
+ },
+ {
+  "passage": "0365",
+  "find": "lo! you have",
+  "replace": "lo! ye have",
+  "why": "p. 302: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0365",
+  "find": "and makes the",
+  "replace": "and maketh the",
+  "why": "p. 302: the print reads 'maketh' in 3 of three scans; the transcription has 'makes'"
+ },
+ {
+  "passage": "0365",
+  "find": "and gives wisdom",
+  "replace": "and giveth wisdom",
+  "why": "p. 302: the print reads 'giveth' in 3 of three scans; the transcription has 'gives'"
+ },
+ {
+  "passage": "0365",
+  "find": "are hidden; and",
+  "replace": "are hid; and",
+  "why": "p. 302: the print reads 'hid;' in 3 of three scans; the transcription has 'hidden;'"
+ },
+ {
+  "passage": "0365",
+  "find": "and brings to",
+  "replace": "and bringeth to",
+  "why": "p. 302: the print reads 'bringeth' in 3 of three scans; the transcription has 'brings'"
+ },
+ {
+  "passage": "0365",
+  "find": "\"Who reveals",
+  "replace": "\"Who revealeth",
+  "why": "p. 302: the print reads 'revealeth' in 3 of three scans; the transcription has 'reveals'"
+ },
+ {
+  "passage": "0365",
+  "find": "plainly shows",
+  "replace": "plainly shews",
+  "why": "p. 302: the print reads 'shews' in 3 of three scans; the transcription has 'shows'"
+ },
+ {
+  "passage": "0365",
+  "find": "reveals to us",
+  "replace": "reveals unto us",
+  "why": "p. 302: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0366",
+  "find": "delivered to Me",
+  "replace": "delivered unto Me",
+  "why": "p. 302: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0366",
+  "find": "man comes to",
+  "replace": "man cometh unto",
+  "why": "p. 302: the print reads 'cometh unto' in 3 of three scans; the transcription has 'comes to'"
+ },
+ {
+  "passage": "0366",
+  "find": "world to Himself.",
+  "replace": "world unto Himself.",
+  "why": "p. 302: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0366",
+  "find": "things now in",
+  "replace": "things new in",
+  "why": "p. 302: the print reads 'new' in 3 of three scans; the transcription has 'now'"
+ },
+ {
+  "passage": "0366",
+  "find": "to Him by the",
+  "replace": "to Him of the",
+  "why": "p. 302: the print reads 'of' in 3 of three scans; the transcription has 'by'"
+ },
+ {
+  "passage": "0366",
+  "find": "delivered to",
+  "replace": "delivered unto",
+  "why": "p. 302: the print reads 'delivered unto' in 2 of three scans; the transcription has 'delivered to'"
+ },
+ {
+  "passage": "0367",
+  "find": "Father, as you in",
+  "replace": "Father, as ye in",
+  "why": "p. 303: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0367",
+  "find": "Father, as you say,",
+  "replace": "Father, as ye say,",
+  "why": "p. 303: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0367",
+  "find": "Father gives",
+  "replace": "Father giveth",
+  "why": "p. 303: the print reads 'giveth' in 3 of three scans; the transcription has 'gives'"
+ },
+ {
+  "passage": "0368",
+  "find": "Who fathered",
+  "replace": "Who begat",
+  "why": "p. 303: the print reads 'begat' in 3 of three scans; the transcription has 'fathered'"
+ },
+ {
+  "passage": "0368",
+  "find": "no one knows Who",
+  "replace": "no one knoweth Who",
+  "why": "p. 303: the print reads 'knoweth' in 3 of three scans; the transcription has 'knows'"
+ },
+ {
+  "passage": "0368",
+  "find": "How do you say",
+  "replace": "How sayest thou",
+  "why": "p. 303: the print reads 'sayest thou' in 3 of three scans; the transcription has 'do you say'"
+ },
+ {
+  "passage": "0368",
+  "find": "alone knows Itself,",
+  "replace": "alone knoweth Itself,",
+  "why": "p. 303: the print reads 'knoweth' in 3 of three scans; the transcription has 'knows'"
+ },
+ {
+  "passage": "0368",
+  "find": "Himself does,",
+  "replace": "Himself doth,",
+  "why": "p. 303: the print reads 'doth,' in 3 of three scans; the transcription has 'does,'"
+ },
+ {
+  "passage": "0368",
+  "find": "exactly know who He",
+  "replace": "exactly know Who He",
+  "why": "p. 303: the print reads 'Who' in 3 of three scans; the transcription has 'who'"
+ },
+ {
+  "passage": "0368",
+  "find": "though you exactly",
+  "replace": "though ye exactly",
+  "why": "p. 303: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0368",
+  "find": "one knows the",
+  "replace": "one knoweth the",
+  "why": "p. 303: the print reads 'knoweth' in 3 of three scans; the transcription has 'knows'"
+ },
+ {
+  "passage": "0368",
+  "find": "do you, while",
+  "replace": "do ye, while",
+  "why": "p. 303: the print reads 'ye,' in 3 of three scans; the transcription has 'you,'"
+ },
+ {
+  "passage": "0368",
+  "find": "He speaks truth,",
+  "replace": "He speaketh truth,",
+  "why": "p. 303: the print reads 'speaketh' in 3 of three scans; the transcription has 'speaks'"
+ },
+ {
+  "passage": "0368",
+  "find": "if you believe",
+  "replace": "if ye believe",
+  "why": "p. 303: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0368",
+  "find": "having drunk",
+  "replace": "having drank",
+  "why": "p. 303: the print reads 'drank' in 3 of three scans; the transcription has 'drunk'"
+ },
+ {
+  "passage": "0368",
+  "find": "case, you are",
+  "replace": "case, ye are",
+  "why": "p. 303: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0368",
+  "find": "is truly the",
+  "replace": "is verily the",
+  "why": "p. 303: the print reads 'verily' in 3 of three scans; the transcription has 'truly'"
+ },
+ {
+  "passage": "0368",
+  "find": "and you affirm",
+  "replace": "and ye affirm",
+  "why": "p. 303: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0368",
+  "find": "He speaks falsely,",
+  "replace": "He speak falsely,",
+  "why": "p. 303: the print reads 'speak' in 3 of three scans; the transcription has 'speaks'"
+ },
+ {
+  "passage": "0368",
+  "find": "one knows Who",
+  "replace": "one knoweth Who",
+  "why": "p. 303: the print reads 'knoweth' in 3 of three scans; the transcription has 'knows'"
+ },
+ {
+  "passage": "0368",
+  "find": "spoke? ----\"No",
+  "replace": "spake No",
+  "why": "p. 303: the print reads 'spake No' in 2 of three scans; the transcription has 'spoke? ----\"No'"
+ },
+ {
+  "passage": "0368",
+  "find": "and shows that",
+  "replace": "and shews that",
+  "why": "p. 303: the print reads 'shews' in 3 of three scans; the transcription has 'shows'"
+ },
+ {
+  "passage": "0368",
+  "find": "delivered to",
+  "replace": "delivered unto",
+  "why": "p. 303: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0368",
+  "find": "\"Everything has",
+  "replace": "\"Every thing hath",
+  "why": "p. 303: the print reads '\"Every thing hath' in 2 of three scans; the transcription has '\"Everything has'"
+ },
+ {
+  "passage": "0369",
+  "find": "to true God?",
+  "replace": "to very God?",
+  "why": "p. 304: the print reads 'very' in 3 of three scans; the transcription has 'true'"
+ },
+ {
+  "passage": "0369",
+  "find": "can true God",
+  "replace": "can very God",
+  "why": "p. 304: the print reads 'very' in 3 of three scans; the transcription has 'true'"
+ },
+ {
+  "passage": "0369",
+  "find": "yet say that",
+  "replace": "yet sayest that",
+  "why": "p. 304: the print reads 'sayest' in 3 of three scans; the transcription has 'say'"
+ },
+ {
+  "passage": "0369",
+  "find": "is true God,",
+  "replace": "is very God,",
+  "why": "p. 304: the print reads 'very' in 3 of three scans; the transcription has 'true'"
+ },
+ {
+  "passage": "0369",
+  "find": "hand, you affirm",
+  "replace": "hand, thou affirmest",
+  "why": "p. 304: the print reads 'thou affirmest' in 3 of three scans; the transcription has 'you affirm'"
+ },
+ {
+  "passage": "0369",
+  "find": "as you affirm,",
+  "replace": "as ye affirm,",
+  "why": "p. 304: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0369",
+  "find": "if He is made,",
+  "replace": "if He be made,",
+  "why": "p. 304: the print reads 'be' in 3 of three scans; the transcription has 'is'"
+ },
+ {
+  "passage": "0369",
+  "find": "that appertains",
+  "replace": "that appertaineth",
+  "why": "p. 304: the print reads 'appertaineth' in 2 of three scans; the transcription has 'appertains'"
+ },
+ {
+  "passage": "0369",
+  "find": "made, you canst",
+  "replace": "made, thou canst",
+  "why": "p. 304: the print reads 'thou' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0369",
+  "find": "is \"true God",
+  "replace": "is \"very God",
+  "why": "p. 304: the print reads '\"very' in 3 of three scans; the transcription has '\"true'"
+ },
+ {
+  "passage": "0369",
+  "find": "being \"true God,\"",
+  "replace": "being \"very God,\"",
+  "why": "p. 304: the print reads '\"very' in 2 of three scans; the transcription has '\"true'"
+ },
+ {
+  "passage": "0369",
+  "find": "I will add this too; Do you",
+  "replace": "I will add this too; Dost thou",
+  "why": "p. 304: the print reads 'I will add this too; Dost thou' in 2 of three scans; the transcription has 'I will add this too; Do you'"
+ },
+ {
+  "passage": "0370",
+  "find": "that has endured",
+  "replace": "that hath endured",
+  "why": "p. 304: the print reads 'hath' in 3 of three scans; the transcription has 'has'"
+ },
+ {
+  "passage": "0370",
+  "find": "alone has suffered",
+  "replace": "alone hath suffered",
+  "why": "p. 304: the print reads 'hath' in 3 of three scans; the transcription has 'has'"
+ },
+ {
+  "passage": "0370",
+  "find": "has fathered",
+  "replace": "hath begotten",
+  "why": "p. 304: the print reads 'hath begotten' in 3 of three scans; the transcription has 'has fathered'"
+ },
+ {
+  "passage": "0370",
+  "find": "Who is true God",
+  "replace": "Who is very God",
+  "why": "p. 304: the print reads 'very' in 3 of three scans; the transcription has 'true'"
+ },
+ {
+  "passage": "0370",
+  "find": "He is true God,",
+  "replace": "He be very God,",
+  "why": "p. 304: the print reads 'be very' in 3 of three scans; the transcription has 'is true'"
+ },
+ {
+  "passage": "0370",
+  "find": "while you extol",
+  "replace": "while ye extol",
+  "why": "p. 304: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0370",
+  "find": "said, you must",
+  "replace": "said, ye must",
+  "why": "p. 304: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0370",
+  "find": "in so arguing?",
+  "replace": "in thus arguing?",
+  "why": "p. 304: the print reads 'thus' in 3 of three scans; the transcription has 'so'"
+ },
+ {
+  "passage": "0370",
+  "find": "this is true,",
+  "replace": "this be true,",
+  "why": "p. 304: the print reads 'be' in 3 of three scans; the transcription has 'is'"
+ },
+ {
+  "passage": "0370",
+  "find": "that appertains",
+  "replace": "that appertaineth",
+  "why": "p. 304: the print reads 'appertaineth' in 2 of three scans; the transcription has 'appertains'"
+ },
+ {
+  "passage": "0371",
+  "find": "us to eternal",
+  "replace": "us unto eternal",
+  "why": "p. 305: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0371",
+  "find": "of cold sentiments;",
+  "replace": "of frigid sentiments;",
+  "why": "p. 305: the print reads 'frigid' in 2 of three scans; the transcription has 'cold'"
+ },
+ {
+  "passage": "0371",
+  "find": "things which you hear,",
+  "replace": "things which ye hear,",
+  "why": "p. 305: the print reads 'which ye' in 2 of three scans; the transcription has 'which you'"
+ },
+ {
+  "passage": "0371",
+  "find": "things which you",
+  "replace": "things which ye",
+  "why": "p. 305: the print reads 'things which ye' in 2 of three scans; the transcription has 'things which you'"
+ },
+ {
+  "passage": "0371",
+  "find": "say to you, that",
+  "replace": "say unto you, that",
+  "why": "p. 305: the print reads 'unto you,' in 2 of three scans; the transcription has 'to you,'"
+ },
+ {
+  "passage": "0371",
+  "find": "that you see.",
+  "replace": "that ye see.",
+  "why": "p. 305: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0371",
+  "find": "turned to the",
+  "replace": "turned Himself unto the",
+  "why": "p. 305: the print reads 'Himself unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0371",
+  "find": "indistinguishable",
+  "replace": "undistinguishable",
+  "why": "p. 305: the print reads 'undistinguishable' in 2 of three scans; the transcription has 'indistinguishable'"
+ },
+ {
+  "passage": "0372",
+  "find": "the disciples.",
+  "replace": "the disciples,",
+  "why": "p. 306: the print reads 'disciples,' in 3 of three scans; the transcription has 'disciples.'"
+ },
+ {
+  "passage": "0372",
+  "find": "that you hear?\"",
+  "replace": "that ye hear?\"",
+  "why": "p. 306: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0372",
+  "find": "that you see,",
+  "replace": "that ye see,",
+  "why": "p. 306: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0372",
+  "find": "heard from My",
+  "replace": "heard of My",
+  "why": "p. 306: the print reads 'of' in 3 of three scans; the transcription has 'from'"
+ },
+ {
+  "passage": "0372",
+  "find": "known to you",
+  "replace": "known unto you",
+  "why": "p. 306: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0372",
+  "find": "lord does: but",
+  "replace": "lord doeth: but",
+  "why": "p. 306: the print reads 'doeth:' in 2 of three scans; the transcription has 'does:'"
+ },
+ {
+  "passage": "0372",
+  "find": "doesn't know",
+  "replace": "knoweth not",
+  "why": "p. 306: the print reads 'knoweth not' in 3 of three scans; the transcription has 'doesn't know'"
+ },
+ {
+  "passage": "0372",
+  "find": "servants; you",
+  "replace": "servants; ye",
+  "why": "p. 306: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0372",
+  "find": "His friends are",
+  "replace": "His friends, are",
+  "why": "p. 306: the print reads 'friends,' in 3 of three scans; the transcription has 'friends'"
+ },
+ {
+  "passage": "0372",
+  "find": "that you see?\"'",
+  "replace": "that ye see?\"'",
+  "why": "p. 306: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0372",
+  "find": "that you see.\"",
+  "replace": "that ye see.\"",
+  "why": "p. 306: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0372",
+  "find": "says, \"to the",
+  "replace": "says, \"unto the",
+  "why": "p. 306: the print reads '\"unto' in 3 of three scans; the transcription has '\"to'"
+ },
+ {
+  "passage": "0372",
+  "find": "He turned,\" it",
+  "replace": "He turned\" it",
+  "why": "p. 306: the print reads 'turned\"' in 3 of three scans; the transcription has 'turned,\"'"
+ },
+ {
+  "passage": "0373",
+  "find": "\"you shall take part in",
+  "replace": "\"thou shalt partake of",
+  "why": "p. 307: the print reads '\"thou shalt partake of' in 3 of three scans; the transcription has '\"you shall take part in'"
+ },
+ {
+  "passage": "0373",
+  "find": "\"And you shall",
+  "replace": "\"And thou shalt",
+  "why": "p. 307: the print reads 'thou shalt' in 3 of three scans; the transcription has 'you shall'"
+ },
+ {
+  "passage": "0375",
+  "find": "made like to us,",
+  "replace": "made like unto us,",
+  "why": "p. 309: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0375",
+  "find": "like to you,",
+  "replace": "like unto you,",
+  "why": "p. 309: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0375",
+  "find": "of God, then",
+  "replace": "of God then",
+  "why": "p. 309: the print reads 'God' in 3 of three scans; the transcription has 'God,'"
+ },
+ {
+  "passage": "0375",
+  "find": "cast out devils by Beelzebub,",
+  "replace": "cast out devils, by Beelzebub,",
+  "why": "p. 309: the print reads 'devils,' in 3 of three scans; the transcription has 'devils'"
+ },
+ {
+  "passage": "0375",
+  "find": "man casts not",
+  "replace": "man casteth not",
+  "why": "p. 309: the print reads 'casteth' in 2 of three scans; the transcription has 'casts'"
+ },
+ {
+  "passage": "0376",
+  "find": "with tho Holy",
+  "replace": "with the Holy",
+  "why": "p. 309: the print reads 'the' in 3 of three scans; the transcription has 'tho'"
+ },
+ {
+  "passage": "0376",
+  "find": "Who has called",
+  "replace": "Who hath called",
+  "why": "p. 309: the print reads 'hath' in 3 of three scans; the transcription has 'has'"
+ },
+ {
+  "passage": "0376",
+  "find": "that you may",
+  "replace": "that ye may",
+  "why": "p. 309: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0376",
+  "find": "\"But you are",
+  "replace": "\"But ye are",
+  "why": "p. 309: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0376",
+  "find": "Your people.\"And",
+  "replace": "Thy people. And",
+  "why": "p. 309: the print reads 'Thy people. And' in 2 of three scans; the transcription has 'Your people.\"And'"
+ },
+ {
+  "passage": "0376",
+  "find": "of Your chosen,",
+  "replace": "of Thy chosen,",
+  "why": "p. 309: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0376",
+  "find": "we may see the",
+  "replace": "we may behold the",
+  "why": "p. 309: the print reads 'behold' in 3 of three scans; the transcription has 'see'"
+ },
+ {
+  "passage": "0376",
+  "find": "with Your Salvation:",
+  "replace": "with Thy Salvation:",
+  "why": "p. 309: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0376",
+  "find": "of Your people:",
+  "replace": "of Thy people:",
+  "why": "p. 309: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0376",
+  "find": "us Your salvation.\"",
+  "replace": "us Thy salvation.\"",
+  "why": "p. 309: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0376",
+  "find": "me Your mercy,",
+  "replace": "me Thy mercy,",
+  "why": "p. 309: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0376",
+  "find": "saying, \"Show",
+  "replace": "saying, \"Shew",
+  "why": "p. 309: the print reads '\"Shew' in 3 of three scans; the transcription has '\"Show'"
+ },
+ {
+  "passage": "0376",
+  "find": "things; yes,",
+  "replace": "things; yea,",
+  "why": "p. 309: the print reads 'yea,' in 3 of three scans; the transcription has 'yes,'"
+ },
+ {
+  "passage": "0376",
+  "find": "has shown Him",
+  "replace": "has shewn Him",
+  "why": "p. 309: the print reads 'shewn' in 3 of three scans; the transcription has 'shown'"
+ },
+ {
+  "passage": "0376",
+  "find": "whatsoever you",
+  "replace": "whatsoever ye",
+  "why": "p. 309: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0376",
+  "find": "Whatsoever you",
+  "replace": "Whatsoever ye",
+  "why": "p. 309: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0376",
+  "find": "\"I say to you,",
+  "replace": "\"I say unto you,",
+  "why": "p. 309: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0376",
+  "find": "words are, \"I say",
+  "replace": "words are, \"1 say",
+  "why": "p. 309: the print reads '\"1' in 3 of three scans; the transcription has '\"I'"
+ },
+ {
+  "passage": "0377",
+  "find": "Jesus said to him,",
+  "replace": "Jesus said unto him,",
+  "why": "p. 311: the print reads 'unto' in 2 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0377",
+  "find": "was merciful to",
+  "replace": "wrought mercy with",
+  "why": "p. 311: the print reads 'wrought mercy with' in 3 of three scans; the transcription has 'was merciful to'"
+ },
+ {
+  "passage": "0377",
+  "find": "neighbour to",
+  "replace": "neighbour of",
+  "why": "p. 311: the print reads 'of' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0377",
+  "find": "repay you. Which",
+  "replace": "repay thee. Which",
+  "why": "p. 311: the print reads 'thee.' in 3 of three scans; the transcription has 'you.'"
+ },
+ {
+  "passage": "0377",
+  "find": "if you spend",
+  "replace": "if thou spendest",
+  "why": "p. 311: the print reads 'if thou spendest' in 2 of three scans; the transcription has 'if you spend'"
+ },
+ {
+  "passage": "0377",
+  "find": "he felt pity:",
+  "replace": "his bowels yearned:",
+  "why": "p. 311: the print reads 'his bowels yearned:' in 3 of three scans; the transcription has 'he felt pity:'"
+ },
+ {
+  "passage": "0377",
+  "find": "said to Jesus;",
+  "replace": "said unto Jesus;",
+  "why": "p. 311: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0377",
+  "find": "justify himself",
+  "replace": "justify himself,",
+  "why": "p. 311: the print reads 'himself,' in 3 of three scans; the transcription has 'himself'"
+ },
+ {
+  "passage": "0377",
+  "find": "he, wanting to",
+  "replace": "he, willing to",
+  "why": "p. 311: the print reads 'willing' in 3 of three scans; the transcription has 'wanting'"
+ },
+ {
+  "passage": "0377",
+  "find": "and you shall",
+  "replace": "and thou shalt",
+  "why": "p. 311: the print reads 'thou shalt' in 3 of three scans; the transcription has 'you shall'"
+ },
+ {
+  "passage": "0377",
+  "find": "He said to him,",
+  "replace": "He said unto him,",
+  "why": "p. 311: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0377",
+  "find": "as yourself.",
+  "replace": "as thyself.",
+  "why": "p. 311: the print reads 'thyself.' in 3 of three scans; the transcription has 'yourself.'"
+ },
+ {
+  "passage": "0377",
+  "find": "and your neighbour",
+  "replace": "and thy neighbour",
+  "why": "p. 311: the print reads 'thy' in 3 of three scans; the transcription has 'your'"
+ },
+ {
+  "passage": "0377",
+  "find": "all your mind:",
+  "replace": "all thy mind:",
+  "why": "p. 311: the print reads 'thy' in 3 of three scans; the transcription has 'your'"
+ },
+ {
+  "passage": "0377",
+  "find": "all your strength,",
+  "replace": "all thy strength,",
+  "why": "p. 311: the print reads 'thy' in 3 of three scans; the transcription has 'your'"
+ },
+ {
+  "passage": "0377",
+  "find": "all your heart,",
+  "replace": "all thy heart,",
+  "why": "p. 311: the print reads 'thy heart,' in 2 of three scans; the transcription has 'your heart,'"
+ },
+ {
+  "passage": "0377",
+  "find": "Lord your God",
+  "replace": "Lord thy God",
+  "why": "p. 311: the print reads 'thy' in 3 of three scans; the transcription has 'your'"
+ },
+ {
+  "passage": "0377",
+  "find": "That you shall",
+  "replace": "That thou shalt",
+  "why": "p. 311: the print reads 'thou shalt' in 3 of three scans; the transcription has 'you shall'"
+ },
+ {
+  "passage": "0377",
+  "find": "how do you read?",
+  "replace": "how readest thou?",
+  "why": "p. 311: the print reads 'how readest thou?' in 2 of three scans; the transcription has 'how do you read?'"
+ },
+ {
+  "passage": "0377",
+  "find": "said to Him,",
+  "replace": "said unto Him,",
+  "why": "p. 311: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0378",
+  "find": "he speaks peacefully",
+  "replace": "he speaketh peacefully",
+  "why": "p. 311: the print reads 'speaketh' in 2 of three scans; the transcription has 'speaks'"
+ },
+ {
+  "passage": "0379",
+  "find": "and spoke to",
+  "replace": "and spake to",
+  "why": "p. 312: the print reads 'spake' in 3 of three scans; the transcription has 'spoke'"
+ },
+ {
+  "passage": "0379",
+  "find": "of no use, and",
+  "replace": "of no avail, and",
+  "why": "p. 312: the print reads 'avail,' in 3 of three scans; the transcription has 'use,'"
+ },
+ {
+  "passage": "0379",
+  "find": "\"For see,\" it",
+  "replace": "\"For behold/\" it",
+  "why": "p. 312: the print reads 'behold/\"' in 2 of three scans; the transcription has 'see,\"'"
+ },
+ {
+  "passage": "0380",
+  "find": "world. You saw",
+  "replace": "world. Thou sawest",
+  "why": "p. 312: the print reads 'Thou sawest' in 3 of three scans; the transcription has 'You saw'"
+ },
+ {
+  "passage": "0380",
+  "find": "and gives life",
+  "replace": "and giveth life",
+  "why": "p. 312: the print reads 'giveth' in 3 of three scans; the transcription has 'gives'"
+ },
+ {
+  "passage": "0380",
+  "find": "tabernacle. You saw",
+  "replace": "tabernacle. Thou sawest",
+  "why": "p. 312: the print reads 'Thou sawest' in 3 of three scans; the transcription has 'You saw'"
+ },
+ {
+  "passage": "0380",
+  "find": "who hurry into",
+  "replace": "who hasten into",
+  "why": "p. 312: the print reads 'hasten' in 3 of three scans; the transcription has 'hurry'"
+ },
+ {
+  "passage": "0380",
+  "find": "throne. You saw",
+  "replace": "throne. Thou sawest",
+  "why": "p. 312: the print reads 'Thou sawest' in 3 of three scans; the transcription has 'You saw'"
+ },
+ {
+  "passage": "0380",
+  "find": "and just like",
+  "replace": "and even as",
+  "why": "p. 312: the print reads 'even as' in 3 of three scans; the transcription has 'just like'"
+ },
+ {
+  "passage": "0380",
+  "find": "sins. Yes! and",
+  "replace": "sins. Yea! and",
+  "why": "p. 312: the print reads 'Yea!' in 3 of three scans; the transcription has 'Yes!'"
+ },
+ {
+  "passage": "0380",
+  "find": "nature. You saw",
+  "replace": "nature. Thou sawest",
+  "why": "p. 312: the print reads 'Thou sawest' in 3 of three scans; the transcription has 'You saw'"
+ },
+ {
+  "passage": "0380",
+  "find": "was fathered",
+  "replace": "was begotten",
+  "why": "p. 312: the print reads 'begotten' in 3 of three scans; the transcription has 'fathered'"
+ },
+ {
+  "passage": "0380",
+  "find": "blood. You saw",
+  "replace": "blood. Thou sawest",
+  "why": "p. 312: the print reads 'Thou sawest' in 3 of three scans; the transcription has 'You saw'"
+ },
+ {
+  "passage": "0380",
+  "find": "Moses. You saw",
+  "replace": "Moses. Thou sawest",
+  "why": "p. 312: the print reads 'Thou sawest' in 2 of three scans; the transcription has 'You saw'"
+ },
+ {
+  "passage": "0380",
+  "find": "depicted to you by",
+  "replace": "depicted to thee by",
+  "why": "p. 312: the print reads 'thee' in 2 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0380",
+  "find": "Who knows what",
+  "replace": "Who knoweth what",
+  "why": "p. 312: the print reads 'knoweth' in 3 of three scans; the transcription has 'knows'"
+ },
+ {
+  "passage": "0380",
+  "find": "For you thought",
+  "replace": "For thou thoughtest",
+  "why": "p. 312: the print reads 'thou thoughtest' in 3 of three scans; the transcription has 'you thought'"
+ },
+ {
+  "passage": "0380",
+  "find": "is you venture",
+  "replace": "is thou venturest",
+  "why": "p. 312: the print reads 'thou venturest' in 3 of three scans; the transcription has 'you venture'"
+ },
+ {
+  "passage": "0380",
+  "find": "escaped you Who",
+  "replace": "escaped thee Who",
+  "why": "p. 312: the print reads 'thee' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0380",
+  "find": "it would not",
+  "replace": "it had not",
+  "why": "p. 312: the print reads 'had' in 3 of three scans; the transcription has 'would'"
+ },
+ {
+  "passage": "0380",
+  "find": "If you had been",
+  "replace": "If thou hadst been",
+  "why": "p. 312: the print reads 'thou hadst' in 3 of three scans; the transcription has 'you had'"
+ },
+ {
+  "passage": "0381",
+  "find": "near to Him,",
+  "replace": "near unto Him,",
+  "why": "p. 313: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0381",
+  "find": "shall I do to be",
+  "replace": "shall I s s do to be",
+  "why": "p. 313: the print reads 's s do' in 2 of three scans; the transcription has 'do'"
+ },
+ {
+  "passage": "0381",
+  "find": "what would you",
+  "replace": "what wouldst thou",
+  "why": "p. 313: the print reads 'wouldst thou' in 3 of three scans; the transcription has 'would you'"
+ },
+ {
+  "passage": "0381",
+  "find": "upon your hook",
+  "replace": "upon thy hook",
+  "why": "p. 313: the print reads 'thy' in 3 of three scans; the transcription has 'your'"
+ },
+ {
+  "passage": "0381",
+  "find": "do you place",
+  "replace": "placest thou",
+  "why": "p. 313: the print reads 'placest thou' in 3 of three scans; the transcription has 'do you place'"
+ },
+ {
+  "passage": "0381",
+  "find": "Whom you hope",
+  "replace": "Whom thou hopest",
+  "why": "p. 313: the print reads 'thou hopest' in 3 of three scans; the transcription has 'you hope'"
+ },
+ {
+  "passage": "0381",
+  "find": "a pretence of",
+  "replace": "a show of",
+  "why": "p. 313: the print reads 'show' in 3 of three scans; the transcription has 'pretence'"
+ },
+ {
+  "passage": "0381",
+  "find": "learn? Do you make",
+  "replace": "learn? Makest thou",
+  "why": "p. 313: the print reads 'Makest thou' in 2 of three scans; the transcription has 'Do you make'"
+ },
+ {
+  "passage": "0381",
+  "find": "when you wilt",
+  "replace": "when thou wilt",
+  "why": "p. 313: the print reads 'thou' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0381",
+  "find": "life?\" Do you call",
+  "replace": "life Callest thou",
+  "why": "p. 313: the print reads 'life Callest thou' in 2 of three scans; the transcription has 'life?\" Do you call'"
+ },
+ {
+  "passage": "0381",
+  "find": "he says, \"Teacher,",
+  "replace": "he saith, \"Teacher,",
+  "why": "p. 313: the print reads 'saith,' in 3 of three scans; the transcription has 'says,'"
+ },
+ {
+  "passage": "0381",
+  "find": "is hidden? For",
+  "replace": "is hid? For",
+  "why": "p. 313: the print reads 'hid?' in 3 of three scans; the transcription has 'hidden?'"
+ },
+ {
+  "passage": "0381",
+  "find": "Who tries the",
+  "replace": "Who trieth the",
+  "why": "p. 313: the print reads 'trieth' in 3 of three scans; the transcription has 'tries'"
+ },
+ {
+  "passage": "0381",
+  "find": "drawn near to Him",
+  "replace": "drawn near unto Him",
+  "why": "p. 313: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0382",
+  "find": "because you have",
+  "replace": "because thou hast",
+  "why": "p. 314: the print reads 'thou hast' in 3 of three scans; the transcription has 'you have'"
+ },
+ {
+  "passage": "0382",
+  "find": "Jeremiah, \"You are",
+  "replace": "Jeremiah, \"Thou art",
+  "why": "p. 314: the print reads '\"Thou art' in 3 of three scans; the transcription has '\"You are'"
+ },
+ {
+  "passage": "0382",
+  "find": "and you shall",
+  "replace": "and thou shalt",
+  "why": "p. 314: the print reads 'thou shalt' in 3 of three scans; the transcription has 'you shall'"
+ },
+ {
+  "passage": "0382",
+  "find": "says, \"You have",
+  "replace": "saith, Thou hast",
+  "why": "p. 314: the print reads 'saith, Thou hast' in 3 of three scans; the transcription has 'says, \"You have'"
+ },
+ {
+  "passage": "0382",
+  "find": "do you read?\"",
+  "replace": "readest thou V\"",
+  "why": "p. 314: the print reads 'readest thou V\"' in 2 of three scans; the transcription has 'do you read?\"'"
+ },
+ {
+  "passage": "0382",
+  "find": "\"What,\" says",
+  "replace": "\"What,\" saith",
+  "why": "p. 314: the print reads 'saith' in 3 of three scans; the transcription has 'says'"
+ },
+ {
+  "passage": "0382",
+  "find": "Him, you will",
+  "replace": "Him, thou wilt",
+  "why": "p. 314: the print reads 'thou wilt' in 3 of three scans; the transcription has 'you will'"
+ },
+ {
+  "passage": "0382",
+  "find": "wickedly tempt",
+  "replace": "wickedly temptest",
+  "why": "p. 314: the print reads 'temptest' in 3 of three scans; the transcription has 'tempt'"
+ },
+ {
+  "passage": "0382",
+  "find": "as you wickedly",
+  "replace": "as thou wickedly",
+  "why": "p. 314: the print reads 'thou' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0382",
+  "find": "learning, you would",
+  "replace": "learning, thou wouldst",
+  "why": "p. 314: the print reads 'thou wouldst' in 3 of three scans; the transcription has 'you would'"
+ },
+ {
+  "passage": "0382",
+  "find": "Now had you been",
+  "replace": "Now hadst thou been",
+  "why": "p. 314: the print reads 'hadst thou' in 3 of three scans; the transcription has 'had you'"
+ },
+ {
+  "passage": "0383",
+  "find": "rather, and gives",
+  "replace": "rather, and giveth",
+  "why": "p. 314: the print reads 'and giveth' in 2 of three scans; the transcription has 'and gives'"
+ },
+ {
+  "passage": "0383",
+  "find": "all looks at",
+  "replace": "all looketh at",
+  "why": "p. 314: the print reads 'looketh' in 3 of three scans; the transcription has 'looks'"
+ },
+ {
+  "passage": "0383",
+  "find": "raise yourself",
+  "replace": "raise thyself",
+  "why": "p. 314: the print reads 'thyself' in 3 of three scans; the transcription has 'yourself'"
+ },
+ {
+  "passage": "0383",
+  "find": "like you? Do you",
+  "replace": "like thee? Dost thou",
+  "why": "p. 314: the print reads 'thee? Dost thou' in 2 of three scans; the transcription has 'you? Do you'"
+ },
+ {
+  "passage": "0383",
+  "find": "him wherever",
+  "replace": "him whithersoever",
+  "why": "p. 314: the print reads 'whithersoever' in 3 of three scans; the transcription has 'wherever'"
+ },
+ {
+  "passage": "0383",
+  "find": "on to another,",
+  "replace": "on unto another,",
+  "why": "p. 314: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0384",
+  "find": "virtues, accepts",
+  "replace": "virtues, accepteth",
+  "why": "p. 315: the print reads 'accepteth' in 2 of three scans; the transcription has 'accepts'"
+ },
+ {
+  "passage": "0384",
+  "find": "Who loves our",
+  "replace": "Who loveth our",
+  "why": "p. 315: the print reads 'loveth' in 3 of three scans; the transcription has 'loves'"
+ },
+ {
+  "passage": "0384",
+  "find": "accepted by Him.\"",
+  "replace": "accepted of Him.\"",
+  "why": "p. 315: the print reads 'of' in 3 of three scans; the transcription has 'by'"
+ },
+ {
+  "passage": "0384",
+  "find": "and works righteousness,",
+  "replace": "and worketh righteousness,",
+  "why": "p. 315: the print reads 'worketh' in 3 of three scans; the transcription has 'works'"
+ },
+ {
+  "passage": "0384",
+  "find": "whosoever fears",
+  "replace": "whosoever feareth",
+  "why": "p. 315: the print reads 'feareth' in 3 of three scans; the transcription has 'fears'"
+ },
+ {
+  "passage": "0384",
+  "find": "who loves his",
+  "replace": "who loveth his",
+  "why": "p. 315: the print reads 'loveth' in 2 of three scans; the transcription has 'loves'"
+ },
+ {
+  "passage": "0384",
+  "find": "manner.\" You have",
+  "replace": "manner.\" Thou has",
+  "why": "p. 315: the print reads 'Thou has' in 3 of three scans; the transcription has 'You have'"
+ },
+ {
+  "passage": "0384",
+  "find": "\"Go you also,",
+  "replace": "\"Go thou also,",
+  "why": "p. 315: the print reads 'thou' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0385",
+  "find": "which become",
+  "replace": "which becometh",
+  "why": "p. 317: the print reads 'which becometh' in 2 of three scans; the transcription has 'which become'"
+ },
+ {
+  "passage": "0385",
+  "find": "her.\n\nYou who",
+  "replace": "her.\n\nYE who",
+  "why": "p. 317: the print reads 'YE' in 3 of three scans; the transcription has 'You'"
+ },
+ {
+  "passage": "0385",
+  "find": "and Mary has",
+  "replace": "and Mary hath",
+  "why": "p. 317: the print reads 'Mary hath' in 2 of three scans; the transcription has 'Mary has'"
+ },
+ {
+  "passage": "0385",
+  "find": "Martha, you are",
+  "replace": "Martha, thou art",
+  "why": "p. 317: the print reads 'thou art' in 2 of three scans; the transcription has 'you are'"
+ },
+ {
+  "passage": "0385",
+  "find": "said to her,",
+  "replace": "said unto her,",
+  "why": "p. 317: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0385",
+  "find": "sister has left",
+  "replace": "sister hath left",
+  "why": "p. 317: the print reads 'hath' in 3 of three scans; the transcription has 'has'"
+ },
+ {
+  "passage": "0385",
+  "find": "Lord, do You",
+  "replace": "Lord, dost Thou",
+  "why": "p. 317: the print reads 'dost Thou' in 3 of three scans; the transcription has 'do You'"
+ },
+ {
+  "passage": "0386",
+  "find": "that you may",
+  "replace": "that ye may",
+  "why": "p. 317: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0386",
+  "find": "a message to",
+  "replace": "a message unto",
+  "why": "p. 317: the print reads 'message unto' in 2 of three scans; the transcription has 'message to'"
+ },
+ {
+  "passage": "0386",
+  "find": "Martha, you are",
+  "replace": "Martha, thou art",
+  "why": "p. 317: the print reads 'thou art' in 3 of three scans; the transcription has 'you are'"
+ },
+ {
+  "passage": "0387",
+  "find": "temporal. You will",
+  "replace": "temporal. Thou wilt",
+  "why": "p. 318: the print reads 'Thou wilt' in 3 of three scans; the transcription has 'You will'"
+ },
+ {
+  "passage": "0387",
+  "find": "you receive from",
+  "replace": "thou receivest of",
+  "why": "p. 318: the print reads 'thou receivest of' in 2 of three scans; the transcription has 'you receive from'"
+ },
+ {
+  "passage": "0387",
+  "find": "therefore will give",
+  "replace": "therefore wilt give",
+  "why": "p. 318: the print reads 'wilt give' in 2 of three scans; the transcription has 'will give'"
+ },
+ {
+  "passage": "0387",
+  "find": "sakes?\" You therefore",
+  "replace": "sakes?\" Thou therefore",
+  "why": "p. 318: the print reads 'Thou' in 3 of three scans; the transcription has 'You'"
+ },
+ {
+  "passage": "0387",
+  "find": "oxen? Or does He",
+  "replace": "oxen? Or saith He",
+  "why": "p. 318: the print reads 'saith' in 3 of three scans; the transcription has 'does'"
+ },
+ {
+  "passage": "0387",
+  "find": "care about oxen?",
+  "replace": "care for oxen?",
+  "why": "p. 318: the print reads 'for' in 3 of three scans; the transcription has 'about'"
+ },
+ {
+  "passage": "0387",
+  "find": "said, \"Does God",
+  "replace": "said, \"Doth God",
+  "why": "p. 318: the print reads '\"Doth' in 3 of three scans; the transcription has '\"Does'"
+ },
+ {
+  "passage": "0387",
+  "find": "manner, \"You shall",
+  "replace": "manner, \"Thou shalt",
+  "why": "p. 318: the print reads '\"Thou shalt' in 3 of three scans; the transcription has '\"You shall'"
+ },
+ {
+  "passage": "0387",
+  "find": "truth, says somewhere",
+  "replace": "truth, saith somewhere",
+  "why": "p. 318: the print reads 'saith' in 3 of three scans; the transcription has 'says'"
+ },
+ {
+  "passage": "0387",
+  "find": "workman, He says, is",
+  "replace": "workman, He saith, is",
+  "why": "p. 318: the print reads 'saith,' in 3 of three scans; the transcription has 'says,'"
+ },
+ {
+  "passage": "0387",
+  "find": "this has happened,",
+  "replace": "this have happened,",
+  "why": "p. 318: the print reads 'have' in 3 of three scans; the transcription has 'has'"
+ },
+ {
+  "passage": "0387",
+  "find": "if anything like",
+  "replace": "if ought like",
+  "why": "p. 318: the print reads 'ought' in 3 of three scans; the transcription has 'anything'"
+ },
+ {
+  "passage": "0389",
+  "find": "us, even to the",
+  "replace": "us, even unto the",
+  "why": "p. 320: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0389",
+  "find": "wine gladdens",
+  "replace": "wine gladdeneth",
+  "why": "p. 320: the print reads 'gladdeneth' in 3 of three scans; the transcription has 'gladdens'"
+ },
+ {
+  "passage": "0389",
+  "find": "\"Bread strengthens",
+  "replace": "\"Bread strengthened",
+  "why": "p. 320: the print reads 'strengthened' in 2 of three scans; the transcription has 'strengthens'"
+ },
+ {
+  "passage": "0389",
+  "find": "Psalmist says,",
+  "replace": "Psalmist saith,",
+  "why": "p. 320: the print reads 'saith,' in 3 of three scans; the transcription has 'says,'"
+ },
+ {
+  "passage": "0389",
+  "find": "and prepares",
+  "replace": "and prepareth",
+  "why": "p. 320: the print reads 'prepareth' in 3 of three scans; the transcription has 'prepares'"
+ },
+ {
+  "passage": "0389",
+  "find": "which you wish",
+  "replace": "which ye wish",
+  "why": "p. 320: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0389",
+  "find": "again satisfies",
+  "replace": "again satisfieth",
+  "why": "p. 320: the print reads 'satisfieth' in 3 of three scans; the transcription has 'satisfies'"
+ },
+ {
+  "passage": "0389",
+  "find": "and you have",
+  "replace": "and ye have",
+  "why": "p. 320: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0389",
+  "find": "we see God's",
+  "replace": "we behold God's",
+  "why": "p. 320: the print reads 'behold' in 3 of three scans; the transcription has 'see'"
+ },
+ {
+  "passage": "0389",
+  "find": "also you have",
+  "replace": "also ye have",
+  "why": "p. 320: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0389",
+  "find": "Name, Your kingdom",
+  "replace": "Name, Thy kingdom",
+  "why": "p. 320: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0389",
+  "find": "be Your Name,",
+  "replace": "be Thy Name,",
+  "why": "p. 320: the print reads 'Thy' in 2 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0389",
+  "find": "When you pray,",
+  "replace": "When ye pray,",
+  "why": "p. 320: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0389",
+  "find": "said to them,",
+  "replace": "said unto them,",
+  "why": "p. 320: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0389",
+  "find": "said to Him,",
+  "replace": "said unto Him,",
+  "why": "p. 320: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0390",
+  "find": "and needs nothing",
+  "replace": "and needeth nothing",
+  "why": "p. 321: the print reads 'needeth' in 3 of three scans; the transcription has 'needs'"
+ },
+ {
+  "passage": "0390",
+  "find": "Father has is",
+  "replace": "Father hath is",
+  "why": "p. 321: the print reads 'hath' in 3 of three scans; the transcription has 'has'"
+ },
+ {
+  "passage": "0390",
+  "find": "that belongs",
+  "replace": "that belongeth",
+  "why": "p. 321: the print reads 'belongeth' in 2 of three scans; the transcription has 'belongs'"
+ },
+ {
+  "passage": "0390",
+  "find": "is true God,",
+  "replace": "is very God,",
+  "why": "p. 321: the print reads 'very' in 3 of three scans; the transcription has 'true'"
+ },
+ {
+  "passage": "0391",
+  "find": "Father Who sees in",
+  "replace": "Father Who seeth in",
+  "why": "p. 322: the print reads 'seeth' in 3 of three scans; the transcription has 'sees'"
+ },
+ {
+  "passage": "0391",
+  "find": "and your Father",
+  "replace": "and thy Father",
+  "why": "p. 322: the print reads 'thy' in 3 of three scans; the transcription has 'your'"
+ },
+ {
+  "passage": "0391",
+  "find": "to your Father",
+  "replace": "to thy Father",
+  "why": "p. 322: the print reads 'thy' in 3 of three scans; the transcription has 'your'"
+ },
+ {
+  "passage": "0391",
+  "find": "shut your door,",
+  "replace": "shut thy door,",
+  "why": "p. 322: the print reads 'thy' in 3 of three scans; the transcription has 'your'"
+ },
+ {
+  "passage": "0391",
+  "find": "enter your chamber,",
+  "replace": "enter thy chamber,",
+  "why": "p. 322: the print reads 'thy' in 3 of three scans; the transcription has 'your'"
+ },
+ {
+  "passage": "0391",
+  "find": "when you pray,",
+  "replace": "when thou prayest,",
+  "why": "p. 322: the print reads 'thou prayest,' in 3 of three scans; the transcription has 'you pray,'"
+ },
+ {
+  "passage": "0391",
+  "find": "But you, when",
+  "replace": "But thou, when",
+  "why": "p. 322: the print reads 'thou,' in 3 of three scans; the transcription has 'you,'"
+ },
+ {
+  "passage": "0391",
+  "find": "He wishes, and",
+  "replace": "He willeth, and",
+  "why": "p. 322: the print reads 'willeth,' in 3 of three scans; the transcription has 'wishes,'"
+ },
+ {
+  "passage": "0392",
+  "find": "\"God has scattered",
+  "replace": "\"God hath scattered",
+  "why": "p. 322: the print reads 'hath' in 3 of three scans; the transcription has 'has'"
+ },
+ {
+  "passage": "0392",
+  "find": "of your artifices?",
+  "replace": "of thy artifices?",
+  "why": "p. 322: the print reads 'thy' in 3 of three scans; the transcription has 'your'"
+ },
+ {
+  "passage": "0392",
+  "find": "Would you see",
+  "replace": "Wouldst thou see",
+  "why": "p. 322: the print reads 'Wouldst thou see' in 2 of three scans; the transcription has 'Would you see'"
+ },
+ {
+  "passage": "0392",
+  "find": "and you shall",
+  "replace": "and thou shalt",
+  "why": "p. 322: the print reads 'thou shalt' in 3 of three scans; the transcription has 'you shall'"
+ },
+ {
+  "passage": "0392",
+  "find": "labour; you have",
+  "replace": "labour; thou hast",
+  "why": "p. 322: the print reads 'thou hast' in 3 of three scans; the transcription has 'you have'"
+ },
+ {
+  "passage": "0392",
+  "find": "but you have",
+  "replace": "but thou hast",
+  "why": "p. 322: the print reads 'thou hast' in 3 of three scans; the transcription has 'you have'"
+ },
+ {
+  "passage": "0392",
+  "find": "religious; you have",
+  "replace": "religious; thou hast",
+  "why": "p. 322: the print reads 'thou hast' in 3 of three scans; the transcription has 'you have'"
+ },
+ {
+  "passage": "0392",
+  "find": "fulfilled; you have",
+  "replace": "fulfilled; thou hast",
+  "why": "p. 322: the print reads 'thou hast' in 3 of three scans; the transcription has 'you have'"
+ },
+ {
+  "passage": "0392",
+  "find": "God. Your wish",
+  "replace": "God. Thy wish",
+  "why": "p. 322: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0392",
+  "find": "since you pray",
+  "replace": "since ye pray",
+  "why": "p. 322: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0392",
+  "find": "Saviour, \"You",
+  "replace": "Saviour, \"Ye",
+  "why": "p. 322: the print reads '\"Ye' in 3 of three scans; the transcription has '\"You'"
+ },
+ {
+  "passage": "0393",
+  "find": "art in heaven\"",
+  "replace": "art in heaven.\"",
+  "why": "p. 323: the print reads 'heaven.\"' in 3 of three scans; the transcription has 'heaven\"'"
+ },
+ {
+  "passage": "0393",
+  "find": "becoming like to",
+  "replace": "becoming like unto",
+  "why": "p. 323: the print reads 'like unto' in 2 of three scans; the transcription has 'like to'"
+ },
+ {
+  "passage": "0393",
+  "find": "became like to us",
+  "replace": "became like unto us",
+  "why": "p. 323: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0393",
+  "find": "Who fills all,",
+  "replace": "Who filleth all,",
+  "why": "p. 323: the print reads 'filleth' in 2 of three scans; the transcription has 'fills'"
+ },
+ {
+  "passage": "0393",
+  "find": "that you may",
+  "replace": "that thou mayest",
+  "why": "p. 323: the print reads 'thou mayest' in 2 of three scans; the transcription has 'you may'"
+ },
+ {
+  "passage": "0393",
+  "find": "therefore you se",
+  "replace": "therefore thou seest",
+  "why": "p. 323: the print reads 'thou seest' in 3 of three scans; the transcription has 'you se'"
+ },
+ {
+  "passage": "0393",
+  "find": "offer to God",
+  "replace": "offer unto God",
+  "why": "p. 323: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0394",
+  "find": "adds, \"who is in",
+  "replace": "adds, \"who art in",
+  "why": "p. 325: the print reads 'art' in 3 of three scans; the transcription has 'is'"
+ },
+ {
+  "passage": "0394",
+  "find": "\"When you pray,",
+  "replace": "\"When ye pray,",
+  "why": "p. 325: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0394",
+  "find": "near to Christ,",
+  "replace": "near unto Christ,",
+  "why": "p. 325: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0394",
+  "find": "religious to",
+  "replace": "religious unto",
+  "why": "p. 325: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0394",
+  "find": "OUR Lord Jesus",
+  "replace": "Our Lord Jesus",
+  "why": "p. 325: the print reads 'Our' in 3 of three scans; the transcription has 'OUR'"
+ },
+ {
+  "passage": "0395",
+  "find": "became like to us,",
+  "replace": "became like unto us,",
+  "why": "p. 325: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0395",
+  "find": "preach Your name",
+  "replace": "preach Thy name",
+  "why": "p. 325: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0395",
+  "find": "heaven: and you all",
+  "replace": "heaven: and ye 9 all",
+  "why": "p. 325: the print reads 'ye 9' in 2 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0395",
+  "find": "He said to us,",
+  "replace": "He said unto us,",
+  "why": "p. 325: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0395",
+  "find": "things are Your",
+  "replace": "things are Thy",
+  "why": "p. 325: the print reads 'are Thy' in 2 of three scans; the transcription has 'are Your'"
+ },
+ {
+  "passage": "0395",
+  "find": "Psalmist sings to",
+  "replace": "Psalmist singeth unto",
+  "why": "p. 325: the print reads 'singeth unto' in 3 of three scans; the transcription has 'sings to'"
+ },
+ {
+  "passage": "0395",
+  "find": "and truly free.",
+  "replace": "and verily free.",
+  "why": "p. 325: the print reads 'verily' in 3 of three scans; the transcription has 'truly'"
+ },
+ {
+  "passage": "0395",
+  "find": "and rules over",
+  "replace": "and ruleth over",
+  "why": "p. 325: the print reads 'ruleth' in 3 of three scans; the transcription has 'rules'"
+ },
+ {
+  "passage": "0395",
+  "find": "I say to you,",
+  "replace": "I say unto you,",
+  "why": "p. 325: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0395",
+  "find": "He fathered us",
+  "replace": "He begat us",
+  "why": "p. 325: the print reads 'begat' in 3 of three scans; the transcription has 'fathered'"
+ },
+ {
+  "passage": "0395",
+  "find": "fashioned to",
+  "replace": "fashioned unto",
+  "why": "p. 325: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0395",
+  "find": "said, You are",
+  "replace": "said, Ye are",
+  "why": "p. 325: the print reads 'Ye' in 3 of three scans; the transcription has 'You'"
+ },
+ {
+  "passage": "0395",
+  "find": "as surpasses",
+  "replace": "as surpasseth",
+  "why": "p. 325: the print reads 'surpasseth' in 3 of three scans; the transcription has 'surpasses'"
+ },
+ {
+  "passage": "0395",
+  "find": "that befits Him",
+  "replace": "that befitteth Him",
+  "why": "p. 325: the print reads 'befitteth' in 3 of three scans; the transcription has 'befits'"
+ },
+ {
+  "passage": "0396",
+  "find": "intractable,",
+  "replace": "untractable,",
+  "why": "p. 327: the print reads 'untractable,' in 3 of three scans; the transcription has 'intractable,'"
+ },
+ {
+  "passage": "0396",
+  "find": "aside to those",
+  "replace": "aside unto those",
+  "why": "p. 327: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0396",
+  "find": "persons judges",
+  "replace": "per i sons judgeth",
+  "why": "p. 327: the print reads 'per i sons judgeth' in 2 of three scans; the transcription has 'persons judges'"
+ },
+ {
+  "passage": "0396",
+  "find": "\"If you call",
+  "replace": "\"If ye call",
+  "why": "p. 327: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0396",
+  "find": "apostles spoke:",
+  "replace": "apostles spake:",
+  "why": "p. 327: the print reads 'spake:' in 3 of three scans; the transcription has 'spoke:'"
+ },
+ {
+  "passage": "0397",
+  "find": "be Your Name.\"",
+  "replace": "be Thy Name.\"",
+  "why": "p. 327: the print reads 'Thy' in 2 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0397",
+  "find": "Lord has spoken:",
+  "replace": "Lord hath spoken:",
+  "why": "p. 327: the print reads 'hath' in 3 of three scans; the transcription has 'has'"
+ },
+ {
+  "passage": "0397",
+  "find": "lest of you also",
+  "replace": "lest of thee also",
+  "why": "p. 327: the print reads 'thee' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0397",
+  "find": "than you love",
+  "replace": "than thou lovest",
+  "why": "p. 327: the print reads 'thou lovest' in 3 of three scans; the transcription has 'you love'"
+ },
+ {
+  "passage": "0397",
+  "find": "bestowed, you are",
+  "replace": "bestowed, thou art",
+  "why": "p. 327: the print reads 'thou art' in 3 of three scans; the transcription has 'you are'"
+ },
+ {
+  "passage": "0397",
+  "find": "therefore heed",
+  "replace": "therefore heedest",
+  "why": "p. 327: the print reads 'heedest' in 3 of three scans; the transcription has 'heed'"
+ },
+ {
+  "passage": "0397",
+  "find": "for yourself,",
+  "replace": "for thyself,",
+  "why": "p. 327: the print reads 'thyself,' in 3 of three scans; the transcription has 'yourself,'"
+ },
+ {
+  "passage": "0397",
+  "find": "if you have no",
+  "replace": "if thou hast no",
+  "why": "p. 327: the print reads 'thou hast' in 3 of three scans; the transcription has 'you have'"
+ },
+ {
+  "passage": "0397",
+  "find": "by nature, For",
+  "replace": "by nature. For",
+  "why": "p. 327: the print reads 'nature.' in 3 of three scans; the transcription has 'nature,'"
+ },
+ {
+  "passage": "0397",
+  "find": "appoint you fellow-heir",
+  "replace": "appoint thee fellow-heir",
+  "why": "p. 327: the print reads 'thee' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0397",
+  "find": "may honour you",
+  "replace": "may honour thee",
+  "why": "p. 327: the print reads 'honour thee' in 2 of three scans; the transcription has 'honour you'"
+ },
+ {
+  "passage": "0397",
+  "find": "not yourself",
+  "replace": "not thyself",
+  "why": "p. 327: the print reads 'thyself' in 3 of three scans; the transcription has 'yourself'"
+ },
+ {
+  "passage": "0397",
+  "find": "pleases: show",
+  "replace": "pleaseth: shew",
+  "why": "p. 327: the print reads 'pleaseth: shew' in 2 of three scans; the transcription has 'pleases: show'"
+ },
+ {
+  "passage": "0397",
+  "find": "us. You call",
+  "replace": "us. Thou callest",
+  "why": "p. 327: the print reads 'Thou callest' in 3 of three scans; the transcription has 'You call'"
+ },
+ {
+  "passage": "0398",
+  "find": "\" Hallowed be Your",
+  "replace": "\" Hallowed be Thy",
+  "why": "p. 329: the print reads 'Hallowed be Thy' in 2 of three scans; the transcription has 'Hallowed be Your'"
+ },
+ {
+  "passage": "0398",
+  "find": "advance to something",
+  "replace": "advance unto something",
+  "why": "p. 329: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0398",
+  "find": "that you are,",
+  "replace": "that ye are,",
+  "why": "p. 329: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0398",
+  "find": "Father.\" And you, I",
+  "replace": "Father.\" And ye, I",
+  "why": "p. 329: the print reads 'ye,' in 3 of three scans; the transcription has 'you,'"
+ },
+ {
+  "passage": "0398",
+  "find": "discoursed to",
+  "replace": "discoursed unto",
+  "why": "p. 329: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0398",
+  "find": "Now see! already",
+  "replace": "Now behold! already",
+  "why": "p. 329: the print reads 'behold!' in 3 of three scans; the transcription has 'see!'"
+ },
+ {
+  "passage": "0398",
+  "find": "be Your Name.\"",
+  "replace": "be Thy Name.\"",
+  "why": "p. 329: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0398",
+  "find": "When you pray,",
+  "replace": "When ye pray,",
+  "why": "p. 329: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0398",
+  "find": "Christ waters",
+  "replace": "Christ watereth",
+  "why": "p. 329: the print reads 'watereth' in 3 of three scans; the transcription has 'waters'"
+ },
+ {
+  "passage": "0398",
+  "find": "down to them",
+  "replace": "down unto them",
+  "why": "p. 329: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0398",
+  "find": "of Your pleasure.",
+  "replace": "of Thy pleasure.",
+  "why": "p. 329: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0398",
+  "find": "and You shall",
+  "replace": "and Thou shalt",
+  "why": "p. 329: the print reads 'Thou shalt' in 3 of three scans; the transcription has 'You shall'"
+ },
+ {
+  "passage": "0398",
+  "find": "of Your house:",
+  "replace": "of Thy house:",
+  "why": "p. 329: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0398",
+  "find": "of Him to God",
+  "replace": "of Him unto God",
+  "why": "p. 329: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0398",
+  "find": "thus speaks of",
+  "replace": "thus speaketh of",
+  "why": "p. 329: the print reads 'speaketh' in 3 of three scans; the transcription has 'speaks'"
+ },
+ {
+  "passage": "0398",
+  "find": "him come to Me",
+  "replace": "him come unto Me",
+  "why": "p. 329: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0398",
+  "find": "\"Whosoever thirsts,",
+  "replace": "\"Whosoever thirsteth,",
+  "why": "p. 329: the print reads 'thirsteth,' in 3 of three scans; the transcription has 'thirsts,'"
+ },
+ {
+  "passage": "0398",
+  "find": "somewhere said to us,",
+  "replace": "somewhere said unto us,",
+  "why": "p. 329: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0398",
+  "find": "saying; \"You",
+  "replace": "saying; \"Ye",
+  "why": "p. 329: the print reads '\"Ye' in 3 of three scans; the transcription has '\"You'"
+ },
+ {
+  "passage": "0399",
+  "find": "be Your Name?\"",
+  "replace": "be Thy Name?\"",
+  "why": "p. 330: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0399",
+  "find": "are His. and",
+  "replace": "are His, and",
+  "why": "p. 330: the print reads 'His,' in 3 of three scans; the transcription has 'His.'"
+ },
+ {
+  "passage": "0399",
+  "find": "accrue to the",
+  "replace": "accrue unto the",
+  "why": "p. 330: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0400",
+  "find": "be Your Name,\"",
+  "replace": "be Thy Name,\"",
+  "why": "p. 330: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0400",
+  "find": "May Your Name",
+  "replace": "May Thy Name",
+  "why": "p. 330: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0400",
+  "find": "nigh to Me.'\"",
+  "replace": "nigh unto Me.'\"",
+  "why": "p. 330: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0400",
+  "find": "\"Become you holy:",
+  "replace": "\"Become ye holy:",
+  "why": "p. 330: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0400",
+  "find": "be near to the",
+  "replace": "be near unto the",
+  "why": "p. 330: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0400",
+  "find": "granted to them",
+  "replace": "granted unto them",
+  "why": "p. 330: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0400",
+  "find": "accrue to God",
+  "replace": "accrue unto God",
+  "why": "p. 330: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0401",
+  "find": "His rove are",
+  "replace": "His love are",
+  "why": "p. 331: the print reads 'love' in 3 of three scans; the transcription has 'rove'"
+ },
+ {
+  "passage": "0402",
+  "find": "being true God,",
+  "replace": "being very God,",
+  "why": "p. 331: the print reads 'very' in 3 of three scans; the transcription has 'true'"
+ },
+ {
+  "passage": "0402",
+  "find": "then you will",
+  "replace": "then ye will",
+  "why": "p. 331: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0402",
+  "find": "holiness to you;\"",
+  "replace": "holiness unto thee;\"",
+  "why": "p. 331: the print reads 'unto thee;\"' in 3 of three scans; the transcription has 'to you;\"'"
+ },
+ {
+  "passage": "0402",
+  "find": "be your fear,",
+  "replace": "be thy fear,",
+  "why": "p. 331: the print reads 'thy' in 3 of three scans; the transcription has 'your'"
+ },
+ {
+  "passage": "0402",
+  "find": "that you have",
+  "replace": "that thou hast",
+  "why": "p. 331: the print reads 'thou hast' in 3 of three scans; the transcription has 'you have'"
+ },
+ {
+  "passage": "0402",
+  "find": "\"What have you",
+  "replace": "\"What hast thou",
+  "why": "p. 331: the print reads 'hast thou' in 3 of three scans; the transcription has 'have you'"
+ },
+ {
+  "passage": "0402",
+  "find": "distributes to",
+  "replace": "distributes unto",
+  "why": "p. 331: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0402",
+  "find": "unto you.\" Do",
+  "replace": "unto thee.\" Do",
+  "why": "p. 331: the print reads 'thee.\"' in 2 of three scans; the transcription has 'you.\"'"
+ },
+ {
+  "passage": "0402",
+  "find": "be Your fear:",
+  "replace": "be Thy fear:",
+  "why": "p. 331: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0403",
+  "find": "Upon \"Your kingdom",
+  "replace": "Upon \"Thy kingdom",
+  "why": "p. 332: the print reads '\"Thy' in 3 of three scans; the transcription has '\"Your'"
+ },
+ {
+  "passage": "0403",
+  "find": "be Your Name.\"",
+  "replace": "be Thy Name.\"",
+  "why": "p. 332: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0404",
+  "find": "say, Your kingdom",
+  "replace": "say, Thy kingdom",
+  "why": "p. 333: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0404",
+  "find": "says, \"Your kingdom",
+  "replace": "says, \"Thy kingdom",
+  "why": "p. 333: the print reads '\"Thy' in 3 of three scans; the transcription has '\"Your'"
+ },
+ {
+  "passage": "0404",
+  "find": "said to Him,",
+  "replace": "said unto Him,",
+  "why": "p. 333: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0404",
+  "find": "and truly, that",
+  "replace": "and verily, that",
+  "why": "p. 333: the print reads 'verily,' in 3 of three scans; the transcription has 'truly,'"
+ },
+ {
+  "passage": "0404",
+  "find": "\"Your kingdom",
+  "replace": "\"Thy kingdom",
+  "why": "p. 333: the print reads '\"Thy kingdom' in 2 of three scans; the transcription has '\"Your kingdom'"
+ },
+ {
+  "passage": "0404",
+  "find": "Saviour says,",
+  "replace": "Saviour saith,",
+  "why": "p. 333: the print reads 'saith,' in 3 of three scans; the transcription has 'says,'"
+ },
+ {
+  "passage": "0405",
+  "find": "he has done,",
+  "replace": "he hath done,",
+  "why": "p. 333: the print reads 'hath' in 3 of three scans; the transcription has 'has'"
+ },
+ {
+  "passage": "0405",
+  "find": "to show them",
+  "replace": "to shew them",
+  "why": "p. 333: the print reads 'shew' in 3 of three scans; the transcription has 'show'"
+ },
+ {
+  "passage": "0405",
+  "find": "as becomes God,",
+  "replace": "as becometh God,",
+  "why": "p. 333: the print reads 'becometh' in 3 of three scans; the transcription has 'becomes'"
+ },
+ {
+  "passage": "0405",
+  "find": "estate like to us,",
+  "replace": "estate like unto us,",
+  "why": "p. 333: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0405",
+  "find": "to see Christ",
+  "replace": "to behold Christ",
+  "why": "p. 333: the print reads 'behold' in 3 of three scans; the transcription has 'see'"
+ },
+ {
+  "passage": "0406",
+  "find": "Lord be to you?",
+  "replace": "Lord be unto you?",
+  "why": "p. 334: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0406",
+  "find": "\"Woe to those",
+  "replace": "\"Woe unto those",
+  "why": "p. 334: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0406",
+  "find": "say, Your kingdom",
+  "replace": "say, Thy kingdom",
+  "why": "p. 334: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0406",
+  "find": "pray to see that",
+  "replace": "pray to behold that",
+  "why": "p. 334: the print reads 'behold' in 3 of three scans; the transcription has 'see'"
+ },
+ {
+  "passage": "0407",
+  "find": "say, \"Your kingdom",
+  "replace": "say, \"Thy kingdom",
+  "why": "p. 335: the print reads '\"Thy' in 3 of three scans; the transcription has '\"Your'"
+ },
+ {
+  "passage": "0407",
+  "find": "They know that",
+  "replace": "They knew that",
+  "why": "p. 335: the print reads 'knew' in 3 of three scans; the transcription has 'know'"
+ },
+ {
+  "passage": "0407",
+  "find": "looked to the",
+  "replace": "looked unto the",
+  "why": "p. 335: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0407",
+  "find": "even to life",
+  "replace": "even unto life",
+  "why": "p. 335: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0407",
+  "find": "pound has made",
+  "replace": "pound hath made",
+  "why": "p. 335: the print reads 'hath' in 3 of three scans; the transcription has 'has'"
+ },
+ {
+  "passage": "0407",
+  "find": "\"Lord, Your pound",
+  "replace": "\"Lord, Thy pound",
+  "why": "p. 335: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0407",
+  "find": "You have Your",
+  "replace": "Thou hast Thine",
+  "why": "p. 335: the print reads 'Thou hast Thine' in 3 of three scans; the transcription has 'You have Your'"
+ },
+ {
+  "passage": "0407",
+  "find": "where others scattered:",
+  "replace": "whence thou scatteredst not:",
+  "why": "p. 335: the print reads 'whence thou scatteredst not:' in 3 of three scans; the transcription has 'where others scattered:'"
+ },
+ {
+  "passage": "0407",
+  "find": "others sowed,",
+  "replace": "Thou sowedst not,",
+  "why": "p. 335: the print reads 'Thou sowedst not,' in 3 of three scans; the transcription has 'others sowed,'"
+ },
+ {
+  "passage": "0407",
+  "find": "that You are",
+  "replace": "that Thou art",
+  "why": "p. 335: the print reads 'Thou art' in 3 of three scans; the transcription has 'You are'"
+ },
+ {
+  "passage": "0407",
+  "find": "\"Freely you have",
+  "replace": "\"Freely ye have",
+  "why": "p. 335: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0407",
+  "find": "\"Come, you blessed",
+  "replace": "\"Come, ye blessed",
+  "why": "p. 335: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0408",
+  "find": "Lord all you His",
+  "replace": "Lord all ye His",
+  "why": "p. 336: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0408",
+  "find": "heaven, \"Your",
+  "replace": "heaven, \"Thy",
+  "why": "p. 336: the print reads '\"Thy' in 3 of three scans; the transcription has '\"Your'"
+ },
+ {
+  "passage": "0408",
+  "find": "to say to God",
+  "replace": "to say unto God",
+  "why": "p. 336: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0408",
+  "find": "shall see Your",
+  "replace": "shall behold Thy",
+  "why": "p. 336: the print reads 'behold Thy' in 3 of three scans; the transcription has 'see Your'"
+ },
+ {
+  "passage": "0408",
+  "find": "that You are",
+  "replace": "that Thou art",
+  "why": "p. 336: the print reads 'Thou art' in 3 of three scans; the transcription has 'You are'"
+ },
+ {
+  "passage": "0408",
+  "find": "me to Your truth,",
+  "replace": "me unto Thy truth,",
+  "why": "p. 336: the print reads 'unto Thy' in 3 of three scans; the transcription has 'to Your'"
+ },
+ {
+  "passage": "0408",
+  "find": "Upon \" Your will",
+  "replace": "Upon \" Thy will",
+  "why": "p. 336: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0409",
+  "find": "also requires",
+  "replace": "also requireth",
+  "why": "p. 337: the print reads 'requireth' in 3 of three scans; the transcription has 'requires'"
+ },
+ {
+  "passage": "0409",
+  "find": "also says, even",
+  "replace": "also saith, even",
+  "why": "p. 337: the print reads 'saith,' in 3 of three scans; the transcription has 'says,'"
+ },
+ {
+  "passage": "0410",
+  "find": "powerless to",
+  "replace": "powerless unto",
+  "why": "p. 338: the print reads 'unto' in 2 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0410",
+  "find": "of your flocks:",
+  "replace": "of thy flocks:",
+  "why": "p. 338: the print reads 'thy' in 3 of three scans; the transcription has 'your'"
+ },
+ {
+  "passage": "0410",
+  "find": "from your house,",
+  "replace": "from thy house,",
+  "why": "p. 338: the print reads 'thy' in 3 of three scans; the transcription has 'your'"
+ },
+ {
+  "passage": "0410",
+  "find": "David, \"I will",
+  "replace": "David, \"1 will",
+  "why": "p. 338: the print reads '\"1' in 3 of three scans; the transcription has '\"I'"
+ },
+ {
+  "passage": "0411",
+  "find": "submission to",
+  "replace": "submission unto",
+  "why": "p. 339: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0411",
+  "find": "earth, see I",
+  "replace": "earth, behold I",
+  "why": "p. 339: the print reads 'behold' in 3 of three scans; the transcription has 'see'"
+ },
+ {
+  "passage": "0411",
+  "find": "draws near to Me;",
+  "replace": "draws near unto Me;",
+  "why": "p. 339: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0411",
+  "find": "people draws",
+  "replace": "people draweth",
+  "why": "p. 339: the print reads 'draweth' in 3 of three scans; the transcription has 'draws'"
+ },
+ {
+  "passage": "0411",
+  "find": "given to the",
+  "replace": "given unto the",
+  "why": "p. 339: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0411",
+  "find": "petition \"Your",
+  "replace": "petition \"Thy",
+  "why": "p. 339: the print reads '\"Thy' in 3 of three scans; the transcription has '\"Your'"
+ },
+ {
+  "passage": "0411",
+  "find": "utter to God",
+  "replace": "utter unto God",
+  "why": "p. 339: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0412",
+  "find": "says, you must",
+  "replace": "says, ye must",
+  "why": "p. 339: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0412",
+  "find": "when you pray,",
+  "replace": "when ye pray,",
+  "why": "p. 339: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0412",
+  "find": "pray, \"Your will",
+  "replace": "pray, \"Thy will",
+  "why": "p. 339: the print reads '\"Thy' in 3 of three scans; the transcription has '\"Your'"
+ },
+ {
+  "passage": "0413",
+  "find": "Father knows",
+  "replace": "Father knoweth",
+  "why": "p. 340: the print reads 'knoweth' in 3 of three scans; the transcription has 'knows'"
+ },
+ {
+  "passage": "0413",
+  "find": "added to you.",
+  "replace": "added unto you.",
+  "why": "p. 340: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0413",
+  "find": "seek you chiefly",
+  "replace": "seek ye chiefly",
+  "why": "p. 340: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0413",
+  "find": "body what you shall",
+  "replace": "body what ye shall",
+  "why": "p. 340: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0413",
+  "find": "or what you shall",
+  "replace": "or what ye shall",
+  "why": "p. 340: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0413",
+  "find": "what you shall",
+  "replace": "what ye shall",
+  "why": "p. 340: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0413",
+  "find": "Lord does not",
+  "replace": "Lord doth not",
+  "why": "p. 340: the print reads 'doth' in 3 of three scans; the transcription has 'does'"
+ },
+ {
+  "passage": "0413",
+  "find": "nothing, say to",
+  "replace": "nothing, say unto",
+  "why": "p. 340: the print reads 'nothing, say unto' in 2 of three scans; the transcription has 'nothing, say to'"
+ },
+ {
+  "passage": "0414",
+  "find": "of perfection.",
+  "replace": "of perfectness.",
+  "why": "p. 341: the print reads 'perfectness.' in 3 of three scans; the transcription has 'perfection.'"
+ },
+ {
+  "passage": "0414",
+  "find": "is coining, and",
+  "replace": "is coming, and",
+  "why": "p. 341: the print reads 'coming,' in 3 of three scans; the transcription has 'coining,'"
+ },
+ {
+  "passage": "0415",
+  "find": "For he does not",
+  "replace": "For he goeth not",
+  "why": "p. 342: the print reads 'goeth' in 2 of three scans; the transcription has 'does'"
+ },
+ {
+  "passage": "0415",
+  "find": "who has chosen",
+  "replace": "who hath chosen",
+  "why": "p. 342: the print reads 'hath' in 3 of three scans; the transcription has 'has'"
+ },
+ {
+  "passage": "0415",
+  "find": "wars entangles",
+  "replace": "warreth entangleth",
+  "why": "p. 342: the print reads 'warreth entangleth' in 3 of three scans; the transcription has 'wars entangles'"
+ },
+ {
+  "passage": "0416",
+  "find": "Who does whatsoever",
+  "replace": "Who doeth whatsoever",
+  "why": "p. 343: the print reads 'doeth' in 3 of three scans; the transcription has 'does'"
+ },
+ {
+  "passage": "0416",
+  "find": "who knows no",
+  "replace": "who knoweth no",
+  "why": "p. 343: the print reads 'knoweth' in 3 of three scans; the transcription has 'knows'"
+ },
+ {
+  "passage": "0416",
+  "find": "that He has promised?",
+  "replace": "that He hath promised?",
+  "why": "p. 343: the print reads 'hath' in 3 of three scans; the transcription has 'has'"
+ },
+ {
+  "passage": "0416",
+  "find": "savour to God:",
+  "replace": "savour unto God:",
+  "why": "p. 343: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0416",
+  "find": "sacrifice to",
+  "replace": "sacrifice unto",
+  "why": "p. 343: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0416",
+  "find": "up to worldly",
+  "replace": "up unto worldly",
+  "why": "p. 343: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0416",
+  "find": "well prepared",
+  "replace": "well girt",
+  "why": "p. 343: the print reads 'girt' in 3 of three scans; the transcription has 'prepared'"
+ },
+ {
+  "passage": "0416",
+  "find": "It becomes therefore",
+  "replace": "It becometh therefore",
+  "why": "p. 343: the print reads 'becometh' in 3 of three scans; the transcription has 'becomes'"
+ },
+ {
+  "passage": "0417",
+  "find": "indebted to us.",
+  "replace": "indebted to us",
+  "why": "p. 344: the print reads 'us' in 3 of three scans; the transcription has 'us.'"
+ },
+ {
+  "passage": "0417",
+  "find": "what suffices",
+  "replace": "what sufficeth",
+  "why": "p. 344: the print reads 'sufficeth' in 3 of three scans; the transcription has 'suffices'"
+ },
+ {
+  "passage": "0418",
+  "find": "mercy to every",
+  "replace": "mercy unto every",
+  "why": "p. 345: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0418",
+  "find": "to show mercy",
+  "replace": "to shew mercy",
+  "why": "p. 345: the print reads 'shew' in 3 of three scans; the transcription has 'show'"
+ },
+ {
+  "passage": "0418",
+  "find": "and knows how",
+  "replace": "and knoweth how",
+  "why": "p. 345: the print reads 'knoweth' in 3 of three scans; the transcription has 'knows'"
+ },
+ {
+  "passage": "0418",
+  "find": "Who gives justly,",
+  "replace": "Who giveth justly,",
+  "why": "p. 345: the print reads 'giveth' in 3 of three scans; the transcription has 'gives'"
+ },
+ {
+  "passage": "0418",
+  "find": "they show to",
+  "replace": "they shew to",
+  "why": "p. 345: the print reads 'shew' in 3 of three scans; the transcription has 'show'"
+ },
+ {
+  "passage": "0418",
+  "find": "indebted to us.\"",
+  "replace": "indebted unto us.\"",
+  "why": "p. 345: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0418",
+  "find": "slow to anger,",
+  "replace": "slow unto anger,",
+  "why": "p. 345: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0418",
+  "find": "in Christ,\" He",
+  "replace": "in Christ.\" He",
+  "why": "p. 345: the print reads 'Christ.\"' in 3 of three scans; the transcription has 'Christ,\"'"
+ },
+ {
+  "passage": "0418",
+  "find": "pharisees, you",
+  "replace": "pharisees, ye",
+  "why": "p. 345: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0418",
+  "find": "I say to you,",
+  "replace": "I say unto you,",
+  "why": "p. 345: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0418",
+  "find": "thereon to holiness",
+  "replace": "thereon unto holiness",
+  "why": "p. 345: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0419",
+  "find": "That judges me",
+  "replace": "That judgeth me",
+  "why": "p. 345: the print reads 'judgeth' in 2 of three scans; the transcription has 'judges'"
+ },
+ {
+  "passage": "0419",
+  "find": "spare Your servant,",
+  "replace": "spare Thy servant,",
+  "why": "p. 345: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0419",
+  "find": "We ought rather",
+  "replace": "We 2. ought rather",
+  "why": "p. 345: the print reads '2. ought' in 2 of three scans; the transcription has 'ought'"
+ },
+ {
+  "passage": "0419",
+  "find": "I say to you,",
+  "replace": "I say unto you,",
+  "why": "p. 345: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0419",
+  "find": "Scripture says,",
+  "replace": "Scripture saith,",
+  "why": "p. 345: the print reads 'saith,' in 3 of three scans; the transcription has 'says,'"
+ },
+ {
+  "passage": "0420",
+  "find": "Who purifies",
+  "replace": "Who purifieth",
+  "why": "p. 346: the print reads 'purifieth' in 3 of three scans; the transcription has 'purifies'"
+ },
+ {
+  "passage": "0420",
+  "find": "because you say,",
+  "replace": "because thou sayest,",
+  "why": "p. 346: the print reads 'thou sayest,' in 3 of three scans; the transcription has 'you say,'"
+ },
+ {
+  "passage": "0420",
+  "find": "against you,",
+  "replace": "against thee,",
+  "why": "p. 346: the print reads 'thee,' in 3 of three scans; the transcription has 'you,'"
+ },
+ {
+  "passage": "0420",
+  "find": "He said to one",
+  "replace": "He said unto one",
+  "why": "p. 346: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0420",
+  "find": "not forgot their",
+  "replace": "not forget their",
+  "why": "p. 346: the print reads 'forget' in 3 of three scans; the transcription has 'forgot'"
+ },
+ {
+  "passage": "0420",
+  "find": "and You forgave",
+  "replace": "and Thou forgavest",
+  "why": "p. 346: the print reads 'Thou forgavest' in 2 of three scans; the transcription has 'You forgave'"
+ },
+ {
+  "passage": "0420",
+  "find": "iniquity to the",
+  "replace": "iniquity unto the",
+  "why": "p. 346: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0420",
+  "find": "that you may",
+  "replace": "that thou mayest",
+  "why": "p. 346: the print reads 'thou mayest' in 3 of three scans; the transcription has 'you may'"
+ },
+ {
+  "passage": "0420",
+  "find": "first your unlawfulnesses,",
+  "replace": "first thy unlawfulnesses,",
+  "why": "p. 346: the print reads 'thy' in 3 of three scans; the transcription has 'your'"
+ },
+ {
+  "passage": "0420",
+  "find": "\"Declare you",
+  "replace": "\"Declare thou",
+  "why": "p. 346: the print reads 'thou' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0420",
+  "find": "Who loves what",
+  "replace": "Who loveth what",
+  "why": "p. 346: the print reads 'loveth' in 2 of three scans; the transcription has 'loves'"
+ },
+ {
+  "passage": "0421",
+  "find": "iniquity, He says, of",
+  "replace": "iniquity, He saith, of",
+  "why": "p. 347: the print reads 'saith,' in 2 of three scans; the transcription has 'says,'"
+ },
+ {
+  "passage": "0421",
+  "find": "that becomes",
+  "replace": "that becometh",
+  "why": "p. 347: the print reads 'becometh' in 3 of three scans; the transcription has 'becomes'"
+ },
+ {
+  "passage": "0421",
+  "find": "he has done,",
+  "replace": "he hath done,",
+  "why": "p. 347: the print reads 'hath' in 3 of three scans; the transcription has 'has'"
+ },
+ {
+  "passage": "0421",
+  "find": "those truly who",
+  "replace": "those verily who",
+  "why": "p. 347: the print reads 'verily' in 3 of three scans; the transcription has 'truly'"
+ },
+ {
+  "passage": "0422",
+  "find": "then to anger,",
+  "replace": "then unto anger,",
+  "why": "p. 347: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0422",
+  "find": "Scripture says,",
+  "replace": "Scripture saith,",
+  "why": "p. 347: the print reads 'saith,' in 3 of three scans; the transcription has 'says,'"
+ },
+ {
+  "passage": "0422",
+  "find": "as becomes saints.",
+  "replace": "as becometh saints.",
+  "why": "p. 347: the print reads 'becometh' in 3 of three scans; the transcription has 'becomes'"
+ },
+ {
+  "passage": "0423",
+  "find": "that judges righteously.\"",
+  "replace": "that judgeth righteously.\"",
+  "why": "p. 348: the print reads 'judgeth' in 3 of three scans; the transcription has 'judges'"
+ },
+ {
+  "passage": "0423",
+  "find": "which comes from",
+  "replace": "which cometh from",
+  "why": "p. 348: the print reads 'cometh' in 3 of three scans; the transcription has 'comes'"
+ },
+ {
+  "passage": "0423",
+  "find": "does he see with",
+  "replace": "does he behold with",
+  "why": "p. 348: the print reads 'behold' in 3 of three scans; the transcription has 'see'"
+ },
+ {
+  "passage": "0423",
+  "find": "Ever does he",
+  "replace": "Ever doth he",
+  "why": "p. 348: the print reads 'doth' in 3 of three scans; the transcription has 'does'"
+ },
+ {
+  "passage": "0424",
+  "find": "now leads us",
+  "replace": "now leadeth us",
+  "why": "p. 349: the print reads 'leadeth' in 3 of three scans; the transcription has 'leads'"
+ },
+ {
+  "passage": "0424",
+  "find": "Who gives to",
+  "replace": "Who giveth to",
+  "why": "p. 349: the print reads 'giveth' in 2 of three scans; the transcription has 'gives'"
+ },
+ {
+  "passage": "0424",
+  "find": "\"Without Me you can",
+  "replace": "\"Without Me ye can",
+  "why": "p. 349: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0424",
+  "find": "He teaches us",
+  "replace": "He teacheth us",
+  "why": "p. 349: the print reads 'teacheth' in 3 of three scans; the transcription has 'teaches'"
+ },
+ {
+  "passage": "0424",
+  "find": "good comes to",
+  "replace": "good cometh unto",
+  "why": "p. 349: the print reads 'good cometh unto' in 2 of three scans; the transcription has 'good comes to'"
+ },
+ {
+  "passage": "0424",
+  "find": "me Your paths.\"",
+  "replace": "me Thy paths.\"",
+  "why": "p. 349: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0424",
+  "find": "me Your ways,",
+  "replace": "me Thy ways,",
+  "why": "p. 349: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0424",
+  "find": "say, \"Show me",
+  "replace": "say, \"4. Shew me",
+  "why": "p. 349: the print reads '\"4. Shew' in 2 of three scans; the transcription has '\"Show'"
+ },
+ {
+  "passage": "0424",
+  "find": "draw near to God",
+  "replace": "draw near unto God",
+  "why": "p. 349: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0424",
+  "find": "ALL you who love",
+  "replace": "ALL ye who love",
+  "why": "p. 349: the print reads 'ye who' in 2 of three scans; the transcription has 'you who'"
+ },
+ {
+  "passage": "0424",
+  "find": "ready to show us",
+  "replace": "ready to shew us",
+  "why": "p. 349: the print reads 'shew' in 3 of three scans; the transcription has 'show'"
+ },
+ {
+  "passage": "0424",
+  "find": "they do to us,",
+  "replace": "they do unto us,",
+  "why": "p. 349: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0425",
+  "find": "have shown himself",
+  "replace": "have shewn himself",
+  "why": "p. 350: the print reads 'shewn' in 3 of three scans; the transcription has 'shown'"
+ },
+ {
+  "passage": "0425",
+  "find": "somewhere says,",
+  "replace": "somewhere saith,",
+  "why": "p. 350: the print reads 'saith,' in 3 of three scans; the transcription has 'says,'"
+ },
+ {
+  "passage": "0425",
+  "find": "firm, all you who",
+  "replace": "firm, all ye who",
+  "why": "p. 350: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0426",
+  "find": "leads to life,",
+  "replace": "leadeth unto life,",
+  "why": "p. 351: the print reads 'leadeth unto life,' in 2 of three scans; the transcription has 'leads to life,'"
+ },
+ {
+  "passage": "0426",
+  "find": "and constricted",
+  "replace": "and strait",
+  "why": "p. 351: the print reads 'strait' in 3 of three scans; the transcription has 'constricted'"
+ },
+ {
+  "passage": "0427",
+  "find": "God has promised",
+  "replace": "God hath promised",
+  "why": "p. 351: the print reads 'hath' in 3 of three scans; the transcription has 'has'"
+ },
+ {
+  "passage": "0427",
+  "find": "that endures",
+  "replace": "that endureth",
+  "why": "p. 351: the print reads 'endureth' in 3 of three scans; the transcription has 'endures'"
+ },
+ {
+  "passage": "0427",
+  "find": "\"Fear you not",
+  "replace": "\"Fear ye not",
+  "why": "p. 351: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0427",
+  "find": "endure to the",
+  "replace": "endure unto the",
+  "why": "p. 351: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0428",
+  "find": "can do you, nor",
+  "replace": "can do thee, nor",
+  "why": "p. 352: the print reads 'thee,' in 3 of three scans; the transcription has 'you,'"
+ },
+ {
+  "passage": "0428",
+  "find": "not you found",
+  "replace": "not thou found",
+  "why": "p. 352: the print reads 'thou' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0428",
+  "find": "God:\" yes, and",
+  "replace": "God:\" yea, and",
+  "why": "p. 352: the print reads 'yea,' in 3 of three scans; the transcription has 'yes,'"
+ },
+ {
+  "passage": "0428",
+  "find": "Psalmist says,",
+  "replace": "Psalmist saith,",
+  "why": "p. 352: the print reads 'saith,' in 3 of three scans; the transcription has 'says,'"
+ },
+ {
+  "passage": "0428",
+  "find": "are, we must",
+  "replace": "are, it behoves us to",
+  "why": "p. 352: the print reads 'it behoves us to' in 3 of three scans; the transcription has 'we must'"
+ },
+ {
+  "passage": "0428",
+  "find": "these are, it",
+  "replace": "these are it",
+  "why": "p. 352: the print reads 'are' in 3 of three scans; the transcription has 'are,'"
+ },
+ {
+  "passage": "0429",
+  "find": "who knows how",
+  "replace": "who knoweth how",
+  "why": "p. 353: the print reads 'knoweth' in 3 of three scans; the transcription has 'knows'"
+ },
+ {
+  "passage": "0429",
+  "find": "have shown in",
+  "replace": "have shewed in",
+  "why": "p. 353: the print reads 'shewed' in 3 of three scans; the transcription has 'shown'"
+ },
+ {
+  "passage": "0429",
+  "find": "which you have",
+  "replace": "which ye have",
+  "why": "p. 353: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0429",
+  "find": "upon Laving to",
+  "replace": "upon having to",
+  "why": "p. 353: the print reads 'having' in 3 of three scans; the transcription has 'Laving'"
+ },
+ {
+  "passage": "0430",
+  "find": "grant you victory",
+  "replace": "grant thee victory",
+  "why": "p. 353: the print reads 'thee' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0430",
+  "find": "will aid you and",
+  "replace": "will aid thee and",
+  "why": "p. 353: the print reads 'thee' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0430",
+  "find": "saying, \"Load",
+  "replace": "saying, \"Lead",
+  "why": "p. 353: the print reads '\"Lead' in 3 of three scans; the transcription has '\"Load'"
+ },
+ {
+  "passage": "0430",
+  "find": "be led. away",
+  "replace": "be led away",
+  "why": "p. 353: the print reads 'led' in 3 of three scans; the transcription has 'led.'"
+ },
+ {
+  "passage": "0430",
+  "find": "consummated brings",
+  "replace": "consummated bringeth",
+  "why": "p. 353: the print reads 'bringeth' in 2 of three scans; the transcription has 'brings'"
+ },
+ {
+  "passage": "0430",
+  "find": "neither does",
+  "replace": "neither doth",
+  "why": "p. 353: the print reads 'doth' in 3 of three scans; the transcription has 'does'"
+ },
+ {
+  "passage": "0430",
+  "find": "God does not",
+  "replace": "God doth not",
+  "why": "p. 353: the print reads 'doth' in 3 of three scans; the transcription has 'does'"
+ },
+ {
+  "passage": "0431",
+  "find": "which comes from",
+  "replace": "which cometh from",
+  "why": "p. 354: the print reads 'cometh' in 2 of three scans; the transcription has 'comes'"
+ },
+ {
+  "passage": "0431",
+  "find": "they attain to",
+  "replace": "they attain unto",
+  "why": "p. 354: the print reads 'attain unto' in 2 of three scans; the transcription has 'attain to'"
+ },
+ {
+  "passage": "0431",
+  "find": "opened to him.\n\nTHE",
+  "replace": "opened unto him.\n\nTHE",
+  "why": "p. 354: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0431",
+  "find": "whosoever knocks,",
+  "replace": "whosoever knocketh,",
+  "why": "p. 354: the print reads 'knocketh,' in 3 of three scans; the transcription has 'knocks,'"
+ },
+ {
+  "passage": "0431",
+  "find": "seeks finds:",
+  "replace": "seeketh findeth:",
+  "why": "p. 354: the print reads 'seeketh findeth:' in 2 of three scans; the transcription has 'seeks finds:'"
+ },
+ {
+  "passage": "0431",
+  "find": "asks receives;",
+  "replace": "asketh receiveth;",
+  "why": "p. 354: the print reads 'asketh receiveth;' in 2 of three scans; the transcription has 'asks receives;'"
+ },
+ {
+  "passage": "0431",
+  "find": "opened to you.",
+  "replace": "opened unto you.",
+  "why": "p. 354: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0431",
+  "find": "and you shall",
+  "replace": "and ye shall",
+  "why": "p. 354: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0431",
+  "find": "also say to you,",
+  "replace": "also say unto you,",
+  "why": "p. 354: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0431",
+  "find": "he needs. And",
+  "replace": "he needeth. And",
+  "why": "p. 354: the print reads 'needeth.' in 3 of three scans; the transcription has 'needs.'"
+ },
+ {
+  "passage": "0431",
+  "find": "him as much as",
+  "replace": "him as many as",
+  "why": "p. 354: the print reads 'many' in 3 of three scans; the transcription has 'much'"
+ },
+ {
+  "passage": "0431",
+  "find": "I say to you,",
+  "replace": "I say unto you,",
+  "why": "p. 354: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0431",
+  "find": "and give you. I",
+  "replace": "and give thee. I",
+  "why": "p. 354: the print reads 'thee.' in 3 of three scans; the transcription has 'you.'"
+ },
+ {
+  "passage": "0431",
+  "find": "and say to him,",
+  "replace": "and say unto him,",
+  "why": "p. 354: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0431",
+  "find": "said to them,",
+  "replace": "said unto them,",
+  "why": "p. 354: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0432",
+  "find": "him as much as",
+  "replace": "him as many as",
+  "why": "p. 354: the print reads 'many' in 3 of three scans; the transcription has 'much'"
+ },
+ {
+  "passage": "0432",
+  "find": "plainly shows",
+  "replace": "plainly shews",
+  "why": "p. 354: the print reads 'shews' in 3 of three scans; the transcription has 'shows'"
+ },
+ {
+  "passage": "0433",
+  "find": "vineyard workers,",
+  "replace": "vintagers,",
+  "why": "p. 355: the print reads 'vintagers,' in 3 of three scans; the transcription has 'vineyard workers,'"
+ },
+ {
+  "passage": "0433",
+  "find": "in your requests,",
+  "replace": "in thy requests,",
+  "why": "p. 355: the print reads 'thy' in 3 of three scans; the transcription has 'your'"
+ },
+ {
+  "passage": "0433",
+  "find": "duo accomplishment",
+  "replace": "due accomplishment",
+  "why": "p. 355: the print reads 'due accomplishment' in 2 of three scans; the transcription has 'duo accomplishment'"
+ },
+ {
+  "passage": "0433",
+  "find": "Himself knows",
+  "replace": "Himself knoweth",
+  "why": "p. 355: the print reads 'knoweth' in 3 of three scans; the transcription has 'knows'"
+ },
+ {
+  "passage": "0433",
+  "find": "which you are",
+  "replace": "which thou art",
+  "why": "p. 355: the print reads 'thou art' in 3 of three scans; the transcription has 'you are'"
+ },
+ {
+  "passage": "0433",
+  "find": "measure; you wish",
+  "replace": "measure; thou wishest",
+  "why": "p. 355: the print reads 'thou wishest' in 3 of three scans; the transcription has 'you wish'"
+ },
+ {
+  "passage": "0433",
+  "find": "beyond your measure;",
+  "replace": "beyond thy measure;",
+  "why": "p. 355: the print reads 'thy' in 3 of three scans; the transcription has 'your'"
+ },
+ {
+  "passage": "0433",
+  "find": "him. You ask",
+  "replace": "him. Thou askest",
+  "why": "p. 355: the print reads 'Thou askest' in 3 of three scans; the transcription has 'You ask'"
+ },
+ {
+  "passage": "0433",
+  "find": "He weighs to",
+  "replace": "He weigheth to",
+  "why": "p. 355: the print reads 'weigheth' in 3 of three scans; the transcription has 'weighs'"
+ },
+ {
+  "passage": "0433",
+  "find": "better knows",
+  "replace": "better knoweth",
+  "why": "p. 355: the print reads 'knoweth' in 3 of three scans; the transcription has 'knows'"
+ },
+ {
+  "passage": "0433",
+  "find": "within yourself, that",
+  "replace": "within thyself, that",
+  "why": "p. 355: the print reads 'thyself,' in 3 of three scans; the transcription has 'yourself,'"
+ },
+ {
+  "passage": "0433",
+  "find": "within yourself,",
+  "replace": "within thyself,",
+  "why": "p. 355: the print reads 'thyself,' in 3 of three scans; the transcription has 'yourself,'"
+ },
+ {
+  "passage": "0433",
+  "find": "before you; nor",
+  "replace": "before thee; nor",
+  "why": "p. 355: the print reads 'thee;' in 3 of three scans; the transcription has 'you;'"
+ },
+ {
+  "passage": "0433",
+  "find": "if you see that",
+  "replace": "if thou seest that",
+  "why": "p. 355: the print reads 'thou seest' in 3 of three scans; the transcription has 'you see'"
+ },
+ {
+  "passage": "0433",
+  "find": "Who loves to",
+  "replace": "Who loveth to",
+  "why": "p. 355: the print reads 'loveth' in 3 of three scans; the transcription has 'loves'"
+ },
+ {
+  "passage": "0433",
+  "find": "draw near to God",
+  "replace": "draw near unto God",
+  "why": "p. 355: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0433",
+  "find": "was shown in",
+  "replace": "was shewn in",
+  "why": "p. 355: the print reads 'shewn' in 3 of three scans; the transcription has 'shown'"
+ },
+ {
+  "passage": "0434",
+  "find": "say to you.\"",
+  "replace": "say unto you.\"",
+  "why": "p. 356: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0434",
+  "find": "\"Verily, truly,",
+  "replace": "\"Verily, verily,",
+  "why": "p. 356: the print reads 'verily,' in 3 of three scans; the transcription has 'truly,'"
+ },
+ {
+  "passage": "0434",
+  "find": "to show that",
+  "replace": "to shew that",
+  "why": "p. 356: the print reads 'shew' in 3 of three scans; the transcription has 'show'"
+ },
+ {
+  "passage": "0434",
+  "find": "\"I say to you\"",
+  "replace": "\"I say unto you\"",
+  "why": "p. 356: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0434",
+  "find": "In those words,",
+  "replace": "In these words,",
+  "why": "p. 356: the print reads 'these' in 3 of three scans; the transcription has 'those'"
+ },
+ {
+  "passage": "0434",
+  "find": "opened to him.\"",
+  "replace": "opened unto him.\"",
+  "why": "p. 356: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0434",
+  "find": "whosoever knocks,",
+  "replace": "whosoever knocketh,",
+  "why": "p. 356: the print reads 'knocketh,' in 3 of three scans; the transcription has 'knocks,'"
+ },
+ {
+  "passage": "0434",
+  "find": "seeks finds:",
+  "replace": "seeketh findeth:",
+  "why": "p. 356: the print reads 'seeketh findeth:' in 2 of three scans; the transcription has 'seeks finds:'"
+ },
+ {
+  "passage": "0434",
+  "find": "asks receives;",
+  "replace": "asketh receiveth;",
+  "why": "p. 356: the print reads 'asketh receiveth;' in 3 of three scans; the transcription has 'asks receives;'"
+ },
+ {
+  "passage": "0434",
+  "find": "opened to you:",
+  "replace": "opened unto you:",
+  "why": "p. 356: the print reads 'unto' in 2 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0434",
+  "find": "and you shall",
+  "replace": "and ye shall",
+  "why": "p. 356: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0434",
+  "find": "also say to you,",
+  "replace": "also say unto you,",
+  "why": "p. 356: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0434",
+  "find": "say to you;\"",
+  "replace": "say unto you;\"",
+  "why": "p. 356: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0434",
+  "find": "this you say;",
+  "replace": "this thou sayest;",
+  "why": "p. 356: the print reads 'thou sayest;' in 3 of three scans; the transcription has 'you say;'"
+ },
+ {
+  "passage": "0435",
+  "find": "Scripture says \"are",
+  "replace": "Scripture saith \"are",
+  "why": "p. 356: the print reads 'saith' in 3 of three scans; the transcription has 'says'"
+ },
+ {
+  "passage": "0435",
+  "find": "Scripture says,",
+  "replace": "Scripture saith,",
+  "why": "p. 356: the print reads 'saith,' in 2 of three scans; the transcription has 'says,'"
+ },
+ {
+  "passage": "0435",
+  "find": "us to baseness",
+  "replace": "us unto baseness",
+  "why": "p. 356: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0435",
+  "find": "to your profit.",
+  "replace": "to thy profit.",
+  "why": "p. 356: the print reads 'thy' in 3 of three scans; the transcription has 'your'"
+ },
+ {
+  "passage": "0436",
+  "find": "form like to us.",
+  "replace": "form like unto us.",
+  "why": "p. 357: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0436",
+  "find": "us to prayer.",
+  "replace": "us unto prayer.",
+  "why": "p. 357: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0437",
+  "find": "He knows whatsoever",
+  "replace": "He knoweth whatsoever",
+  "why": "p. 358: the print reads 'knoweth' in 3 of three scans; the transcription has 'knows'"
+ },
+ {
+  "passage": "0437",
+  "find": "requests to God:",
+  "replace": "requests unto God:",
+  "why": "p. 358: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0437",
+  "find": "birds. You therefore",
+  "replace": "birds. Ye therefore",
+  "why": "p. 358: the print reads 'Ye' in 3 of three scans; the transcription has 'You'"
+ },
+ {
+  "passage": "0437",
+  "find": "hearing becomes",
+  "replace": "hearing becometh",
+  "why": "p. 358: the print reads 'becometh' in 3 of three scans; the transcription has 'becomes'"
+ },
+ {
+  "passage": "0437",
+  "find": "If you therefore,",
+  "replace": "If ye therefore,",
+  "why": "p. 358: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0438",
+  "find": "rather do you",
+  "replace": "rather dost thou",
+  "why": "p. 358: the print reads 'dost thou' in 3 of three scans; the transcription has 'do you'"
+ },
+ {
+  "passage": "0438",
+  "find": "eat, do you,",
+  "replace": "eat, dost thou,",
+  "why": "p. 358: the print reads 'dost thou,' in 3 of three scans; the transcription has 'do you,'"
+ },
+ {
+  "passage": "0438",
+  "find": "of you wholesome",
+  "replace": "of thee wholesome",
+  "why": "p. 358: the print reads 'thee' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0438",
+  "find": "pleasure you give",
+  "replace": "pleasure thou givest",
+  "why": "p. 358: the print reads 'thou givest' in 3 of three scans; the transcription has 'you give'"
+ },
+ {
+  "passage": "0438",
+  "find": "of you bread,",
+  "replace": "of thee bread,",
+  "why": "p. 358: the print reads 'thee' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0438",
+  "find": "way you wish",
+  "replace": "way thou wishest",
+  "why": "p. 358: the print reads 'thou wishest' in 3 of three scans; the transcription has 'you wish'"
+ },
+ {
+  "passage": "0438",
+  "find": "have in you the",
+  "replace": "have in thee the",
+  "why": "p. 358: the print reads 'thee' in 2 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0438",
+  "find": "children; you have",
+  "replace": "children; thou hast",
+  "why": "p. 358: the print reads 'thou hast' in 3 of three scans; the transcription has 'you have'"
+ },
+ {
+  "passage": "0438",
+  "find": "say; You are",
+  "replace": "say; Thou art",
+  "why": "p. 358: the print reads 'Thou art' in 3 of three scans; the transcription has 'You are'"
+ },
+ {
+  "passage": "0438",
+  "find": "rather, you have",
+  "replace": "rather, thou hast",
+  "why": "p. 358: the print reads 'thou hast' in 3 of three scans; the transcription has 'you have'"
+ },
+ {
+  "passage": "0439",
+  "find": "all; \"you know",
+  "replace": "all; \"ye know",
+  "why": "p. 359: the print reads '\"ye' in 3 of three scans; the transcription has '\"you'"
+ },
+ {
+  "passage": "0439",
+  "find": "means, you whose",
+  "replace": "means, ye whose",
+  "why": "p. 359: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0439",
+  "find": "says, \"You who",
+  "replace": "says, \"Ye who",
+  "why": "p. 359: the print reads '\"Ye' in 3 of three scans; the transcription has '\"You'"
+ },
+ {
+  "passage": "0439",
+  "find": "do, you will,",
+  "replace": "do, thou wilt,",
+  "why": "p. 359: the print reads 'thou wilt,' in 3 of three scans; the transcription has 'you will,'"
+ },
+ {
+  "passage": "0439",
+  "find": "egg, you will",
+  "replace": "egg, thou wilt",
+  "why": "p. 359: the print reads 'egg, thou wilt' in 2 of three scans; the transcription has 'egg, you will'"
+ },
+ {
+  "passage": "0439",
+  "find": "it, you will",
+  "replace": "it, thou wilt",
+  "why": "p. 359: the print reads 'thou wilt' in 3 of three scans; the transcription has 'you will'"
+ },
+ {
+  "passage": "0439",
+  "find": "fish, you will",
+  "replace": "fish, thou wilt",
+  "why": "p. 359: the print reads 'thou wilt' in 3 of three scans; the transcription has 'you will'"
+ },
+ {
+  "passage": "0440",
+  "find": "He loves virtue,",
+  "replace": "He loveth virtue,",
+  "why": "p. 360: the print reads 'loveth' in 3 of three scans; the transcription has 'loves'"
+ },
+ {
+  "passage": "0440",
+  "find": "therefore you wish",
+  "replace": "therefore thou wishest",
+  "why": "p. 360: the print reads 'thou wishest' in 3 of three scans; the transcription has 'you wish'"
+ },
+ {
+  "passage": "0440",
+  "find": "in tho pursuit",
+  "replace": "in the pursuit",
+  "why": "p. 360: the print reads 'the' in 3 of three scans; the transcription has 'tho'"
+ },
+ {
+  "passage": "0440",
+  "find": "making tho law",
+  "replace": "making the law",
+  "why": "p. 360: the print reads 'the' in 3 of three scans; the transcription has 'tho'"
+ },
+ {
+  "passage": "0441",
+  "find": "have given you a",
+  "replace": "have given thee a",
+  "why": "p. 360: the print reads 'thee' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0441",
+  "find": "you said: see!",
+  "replace": "thou spakest: behold!",
+  "why": "p. 360: the print reads 'thou spakest: behold!' in 3 of three scans; the transcription has 'you said: see!'"
+ },
+ {
+  "passage": "0441",
+  "find": "judgment: see!",
+  "replace": "judgment: behold!",
+  "why": "p. 360: the print reads 'behold!' in 3 of three scans; the transcription has 'see!'"
+ },
+ {
+  "passage": "0441",
+  "find": "for you understanding,",
+  "replace": "for thee understanding,",
+  "why": "p. 360: the print reads 'thee' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0441",
+  "find": "but have asked",
+  "replace": "but hast asked",
+  "why": "p. 360: the print reads 'hast' in 3 of three scans; the transcription has 'have'"
+ },
+ {
+  "passage": "0441",
+  "find": "of your enemies;",
+  "replace": "of thy enemies;",
+  "why": "p. 360: the print reads 'thy' in 3 of three scans; the transcription has 'your'"
+ },
+ {
+  "passage": "0441",
+  "find": "nor have asked",
+  "replace": "nor hast asked",
+  "why": "p. 360: the print reads 'hast' in 3 of three scans; the transcription has 'have'"
+ },
+ {
+  "passage": "0441",
+  "find": "for you many",
+  "replace": "for thee many",
+  "why": "p. 360: the print reads 'thee' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0441",
+  "find": "\"Because you have",
+  "replace": "\"Because thou hast",
+  "why": "p. 360: the print reads 'thou hast' in 3 of three scans; the transcription has 'you have'"
+ },
+ {
+  "passage": "0441",
+  "find": "Who loves virtue,",
+  "replace": "Who loveth virtue,",
+  "why": "p. 360: the print reads 'loveth' in 3 of three scans; the transcription has 'loves'"
+ },
+ {
+  "passage": "0441",
+  "find": "judge Your people",
+  "replace": "judge Thy people",
+  "why": "p. 360: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0441",
+  "find": "give Your servant",
+  "replace": "give Thy servant",
+  "why": "p. 360: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0441",
+  "find": "\"And you shall",
+  "replace": "\"And thou shalt",
+  "why": "p. 360: the print reads 'thou shalt' in 3 of three scans; the transcription has 'you shall'"
+ },
+ {
+  "passage": "0441",
+  "find": "prayers to God,",
+  "replace": "prayers unto God,",
+  "why": "p. 360: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0441",
+  "find": "For He wills us",
+  "replace": "For He willeth us",
+  "why": "p. 360: the print reads 'willeth' in 3 of three scans; the transcription has 'wills'"
+ },
+ {
+  "passage": "0441",
+  "find": "molested you",
+  "replace": "molested thee",
+  "why": "p. 360: the print reads 'thee' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0441",
+  "find": "dignities. When you ask for",
+  "replace": "dignities. When thou askest for",
+  "why": "p. 360: the print reads 'thou askest' in 3 of three scans; the transcription has 'you ask'"
+ },
+ {
+  "passage": "0441",
+  "find": "When you ask worldly",
+  "replace": "When thou askest worldly",
+  "why": "p. 360: the print reads 'thou askest' in 3 of three scans; the transcription has 'you ask'"
+ },
+ {
+  "passage": "0441",
+  "find": "that you may",
+  "replace": "that ye may",
+  "why": "p. 360: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0441",
+  "find": "because you ask",
+  "replace": "because ye ask",
+  "why": "p. 360: the print reads 'ye' in 2 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0441",
+  "find": "not: you ask,",
+  "replace": "not: ye ask,",
+  "why": "p. 360: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0441",
+  "find": "not: you seek,",
+  "replace": "not: ye seek,",
+  "why": "p. 360: the print reads 'ye seek,' in 2 of three scans; the transcription has 'you seek,'"
+ },
+ {
+  "passage": "0441",
+  "find": "members? You",
+  "replace": "members? Ye",
+  "why": "p. 360: the print reads 'Ye' in 3 of three scans; the transcription has 'You'"
+ },
+ {
+  "passage": "0441",
+  "find": "wealth, you will",
+  "replace": "wealth, thou wilt",
+  "why": "p. 360: the print reads 'thou wilt' in 3 of three scans; the transcription has 'you will'"
+ },
+ {
+  "passage": "0441",
+  "find": "When you ask",
+  "replace": "When thou askest",
+  "why": "p. 360: the print reads 'thou askest' in 3 of three scans; the transcription has 'you ask'"
+ },
+ {
+  "passage": "0441",
+  "find": "let you harm yourself",
+  "replace": "thou be harmed thyself",
+  "why": "p. 360: the print reads 'thou be harmed thyself' in 3 of three scans; the transcription has 'let you harm yourself'"
+ },
+ {
+  "passage": "0441",
+  "find": "give nothing",
+  "replace": "give ought",
+  "why": "p. 360: the print reads 'ought' in 3 of three scans; the transcription has 'nothing'"
+ },
+ {
+  "passage": "0441",
+  "find": "to do you an",
+  "replace": "to do thee an",
+  "why": "p. 360: the print reads 'thee' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0441",
+  "find": "which you will",
+  "replace": "which thou wilt",
+  "why": "p. 360: the print reads 'thou wilt' in 3 of three scans; the transcription has 'you will'"
+ },
+ {
+  "passage": "0441",
+  "find": "if you ask ought",
+  "replace": "if thou askest ought",
+  "why": "p. 360: the print reads 'thou askest' in 3 of three scans; the transcription has 'you ask'"
+ },
+ {
+  "passage": "0441",
+  "find": "therefore your",
+  "replace": "therefore thy",
+  "why": "p. 360: the print reads 'thy' in 3 of three scans; the transcription has 'your'"
+ },
+ {
+  "passage": "0442",
+  "find": "Because you say",
+  "replace": "Because ye say",
+  "why": "p. 361: the print reads 'ye' in 3 of three scans; the transcription has 'you'"
+ },
+ {
+  "passage": "0442",
+  "find": "against himself",
+  "replace": "against himself,",
+  "why": "p. 361: the print reads 'himself,' in 3 of three scans; the transcription has 'himself'"
+ },
+ {
+  "passage": "0442",
+  "find": "house falls.",
+  "replace": "house falleth.",
+  "why": "p. 361: the print reads 'falleth.' in 3 of three scans; the transcription has 'falls.'"
+ },
+ {
+  "passage": "0442",
+  "find": "said to them;",
+  "replace": "said unto them;",
+  "why": "p. 361: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0442",
+  "find": "He casts out",
+  "replace": "He casteth out",
+  "why": "p. 361: the print reads 'casteth' in 3 of three scans; the transcription has 'casts'"
+ },
+ {
+  "passage": "0442",
+  "find": "dumb spoke. And",
+  "replace": "dumb spake. And",
+  "why": "p. 361: the print reads 'spake.' in 3 of three scans; the transcription has 'spoke.'"
+ },
+ {
+  "passage": "0442",
+  "find": "rapidly load",
+  "replace": "rapidly lead",
+  "why": "p. 361: the print reads 'lead' in 3 of three scans; the transcription has 'load'"
+ },
+ {
+  "passage": "0442",
+  "find": "that has never",
+  "replace": "that hath never",
+  "why": "p. 361: the print reads 'hath' in 3 of three scans; the transcription has 'has'"
+ },
+ {
+  "passage": "0442",
+  "find": "that comes from",
+  "replace": "that cometh from",
+  "why": "p. 361: the print reads 'cometh' in 3 of three scans; the transcription has 'comes'"
+ },
+ {
+  "passage": "0442",
+  "find": "that you may",
+  "replace": "that thou mayest",
+  "why": "p. 361: the print reads 'thou mayest' in 3 of three scans; the transcription has 'you may'"
+ },
+ {
+  "passage": "0442",
+  "find": "You, therefore,",
+  "replace": "You, therefore",
+  "why": "p. 361: the print reads 'therefore' in 3 of three scans; the transcription has 'therefore,'"
+ },
+ {
+  "passage": "0443",
+  "find": "shall Your enemies",
+  "replace": "shall Thy enemies",
+  "why": "p. 362: the print reads 'Thy' in 3 of three scans; the transcription has 'Your'"
+ },
+ {
+  "passage": "0443",
+  "find": "of your power",
+  "replace": "of thy power",
+  "why": "p. 362: the print reads 'thy' in 3 of three scans; the transcription has 'your'"
+ },
+ {
+  "passage": "0443",
+  "find": "Scripture says;",
+  "replace": "Scripture saith;",
+  "why": "p. 362: the print reads 'saith;' in 3 of three scans; the transcription has 'says;'"
+ },
+ {
+  "passage": "0444",
+  "find": "if You have expelled",
+  "replace": "if Thou hast expelled",
+  "why": "p. 362: the print reads 'Thou hast' in 3 of three scans; the transcription has 'You have'"
+ },
+ {
+  "passage": "0444",
+  "find": "out devils,\"",
+  "replace": "out devils.\"",
+  "why": "p. 362: the print reads 'devils.\"' in 2 of three scans; the transcription has 'devils,\"'"
+ },
+ {
+  "passage": "0444",
+  "find": "He casts out",
+  "replace": "He casteth out",
+  "why": "p. 362: the print reads 'casteth' in 3 of three scans; the transcription has 'casts'"
+ },
+ {
+  "passage": "0444",
+  "find": "Him tree from",
+  "replace": "Him free from",
+  "why": "p. 362: the print reads 'free' in 3 of three scans; the transcription has 'tree'"
+ },
+ {
+  "passage": "0444",
+  "find": "was brought to Him one",
+  "replace": "was brought unto Him one",
+  "why": "p. 362: the print reads 'unto' in 3 of three scans; the transcription has 'to'"
+ },
+ {
+  "passage": "0445",
+  "find": "him You borrow",
+  "replace": "him Thou borrowest",
+  "why": "p. 363: the print reads 'Thou borrowest' in 3 of three scans; the transcription has 'You borrow'"
+ },
+ {
+  "passage": "0445",
+  "find": "these. You cast",
+  "replace": "these. Thou castest",
+  "why": "p. 363: the print reads 'Thou castest' in 3 of three scans; the transcription has 'You cast'"
+ },
+ {
+  "passage": "0445",
+  "find": "But You show",
+  "replace": "But Thou shewest",
+  "why": "p. 363: the print reads 'Thou shewest' in 3 of three scans; the transcription has 'You show'"
+ },
+ {
+  "passage": "0445",
+  "find": "old. Show us",
+  "replace": "old. Shew us",
+  "why": "p. 363: the print reads 'Shew' in 3 of three scans; the transcription has 'Show'"
+ },
+ {
+  "passage": "0446",
+  "find": "truly you err,",
+  "replace": "verily ye err,",
+  "why": "p. 364: the print reads 'verily ye err,' in 2 of three scans; the transcription has 'truly you err,'"
+ },
+ {
+  "passage": "0446",
+  "find": "Him, You depart",
+  "replace": "Him, Ye depart",
+  "why": "p. 364: the print reads 'Ye' in 2 of three scans; the transcription has 'You'"
+ },
+ {
+  "passage": "0446",
+  "find": "house falls.",
+  "replace": "house falleth.",
+  "why": "p. 364: the print reads 'falleth.' in 3 of three scans; the transcription has 'falls.'"
+ },
+ {
+  "passage": "0447",
+  "find": "It remains, therefore",
+  "replace": "It remains therefore",
+  "why": "p. 364: the print reads 'remains' in 3 of three scans; the transcription has 'remains,'"
+ },
+ {
+  "passage": "0447",
+  "find": "house, falls:",
+  "replace": "house, falleth:",
+  "why": "p. 364: the print reads 'falleth:' in 3 of three scans; the transcription has 'falls:'"
+ },
+ {
+  "passage": "0448",
+  "find": "Scripture says.",
+  "replace": "Scripture saith.",
+  "why": "p. 365: the print reads 'saith.' in 3 of three scans; the transcription has 'says.'"
+ },
+ {
+  "passage": "0001",
+  "find": "coining scattered",
+  "replace": "coming scattered",
+  "why": "the page prints 'coming scattered'; the transcription had 'coining scattered'"
+ },
+ {
+  "passage": "0032",
+  "find": "and grace with God and men.",
+  "replace": "and grace with God and to men.",
+  "why": "the page prints 'and grace with God and to men.'; the transcription had 'and grace with God and men.'"
+ },
+ {
+  "passage": "0080",
+  "find": "He oven",
+  "replace": "He even",
+  "why": "the page prints 'He even'; the transcription had 'He oven'"
+ },
+ {
+  "passage": "0095",
+  "find": "things travelling",
+  "replace": "things travailling",
+  "why": "the page prints 'things travailling'; the transcription had 'things travelling'"
+ },
+ {
+  "passage": "0118",
+  "find": "himself, and whoso",
+  "replace": "himself, and whose",
+  "why": "the page prints 'himself, and whose'; the transcription had 'himself, and whoso'"
+ },
+ {
+  "passage": "0194",
+  "find": "multitude. Bui",
+  "replace": "multitude. But",
+  "why": "the page prints 'multitude. But'; the transcription had 'multitude. Bui'"
+ },
+ {
+  "passage": "0241",
+  "find": "be true? if For",
+  "replace": "be true? For",
+  "why": "the page prints 'be true? For'; the transcription had 'be true? if For'"
+ },
+ {
+  "passage": "0274",
+  "find": "and so those whoso",
+  "replace": "and so those whose",
+  "why": "the page prints 'and so those whose'; the transcription had 'and so those whoso'"
+ },
+ {
+  "passage": "0317",
+  "find": "tit-ting love",
+  "replace": "fitting love",
+  "why": "the page prints 'fitting love'; the transcription had 'tit-ting love'"
+ },
+ {
+  "passage": "0366",
+  "find": "become like to us",
+  "replace": "become like unto us",
+  "why": "the page prints 'become like unto us'; the transcription had 'become like to us'"
+ },
+ {
+  "passage": "0368",
+  "find": "understanding, you",
+  "replace": "understanding, ye",
+  "why": "the page prints 'understanding, ye'; the transcription had 'understanding, you'"
+ },
+ {
+  "passage": "0372",
+  "find": "\"And He turned\" it says, \"unto",
+  "replace": "\"And He turned Himself,\" it says, \"unto",
+  "why": "the page prints '\"And He turned Himself,\" it says, \"unto'; the transcription had '\"And He turned\" it says, \"unto'"
+ },
+ {
+  "passage": "0372",
+  "find": "made Him turn to the",
+  "replace": "made Him turn Himself to the",
+  "why": "the page prints 'made Him turn Himself to the'; the transcription had 'made Him turn to the'"
+ },
+ {
+  "passage": "0372",
+  "find": "But His friends, are whosoever",
+  "replace": "But those are His friends, whosoever",
+  "why": "the page prints 'But those are His friends, whosoever'; the transcription had 'But His friends, are whosoever'"
+ },
+ {
+  "passage": "0375",
+  "find": "\"If I cast out devils, by Beelzebub, by whom",
+  "replace": "\"If I by Beelzebub cast out devils, by whom",
+  "why": "the page prints '\"If I by Beelzebub cast out devils, by whom'; the transcription had '\"If I cast out devils, by Beelzebub, by whom'"
+ },
+ {
+  "passage": "0375",
+  "find": "But if I cast out devils by the Spirit of God then",
+  "replace": "But if I by the Spirit of God cast out devils, then",
+  "why": "the page prints 'But if I by the Spirit of God cast out devils, then'; the transcription had 'But if I cast out devils by the Spirit of God then'"
+ },
+ {
+  "passage": "0377",
+  "find": "all your soul",
+  "replace": "all thy soul",
+  "why": "the page prints 'all thy soul'; the transcription had 'all your soul'"
+ },
+ {
+  "passage": "0377",
+  "find": "You have answered",
+  "replace": "Thou hast answered",
+  "why": "the page prints 'Thou hast answered'; the transcription had 'You have answered'"
+ },
+ {
+  "passage": "0377",
+  "find": "do you think was",
+  "replace": "thinkest thou was",
+  "why": "the page prints 'thinkest thou was'; the transcription had 'do you think was'"
+ },
+ {
+  "passage": "0377",
+  "find": "Go, and do likewise.",
+  "replace": "Go, and do thou also likewise.",
+  "why": "the page prints 'Go, and do thou also likewise.'; the transcription had 'Go, and do likewise.'"
+ },
+ {
+  "passage": "0380",
+  "find": "it had not have escaped",
+  "replace": "it had not escaped",
+  "why": "the page prints 'it had not escaped'; the transcription had 'it had not have escaped'"
+ },
+ {
+  "passage": "0387",
+  "find": "saith He say it",
+  "replace": "saith He it",
+  "why": "the page prints 'saith He it'; the transcription had 'saith He say it'"
+ },
+ {
+  "passage": "0389",
+  "find": "Your will be",
+  "replace": "Thy will be",
+  "why": "the page prints 'Thy will be'; the transcription had 'Your will be'"
+ },
+ {
+  "passage": "0401",
+  "find": "Your Name",
+  "replace": "Thy Name",
+  "why": "the page prints 'Thy Name'; the transcription had 'Your Name'"
+ },
+ {
+  "passage": "0402",
+  "find": "you may understand hence",
+  "replace": "thou mayest understand hence",
+  "why": "the page prints 'thou mayest understand hence'; the transcription had 'you may understand hence'"
+ },
+ {
+  "passage": "0402",
+  "find": "you trust in Him",
+  "replace": "thou trustest in Him",
+  "why": "the page prints 'thou trustest in Him'; the transcription had 'you trust in Him'"
+ },
+ {
+  "passage": "0402",
+  "find": "Him to be true God",
+  "replace": "Him to be very God",
+  "why": "the page prints 'Him to be very God'; the transcription had 'Him to be true God'"
+ },
+ {
+  "passage": "0406",
+  "find": "as becomes",
+  "replace": "as becometh",
+  "why": "the page prints 'as becometh'; the transcription had 'as becomes'"
+ },
+ {
+  "passage": "0407",
+  "find": "\"Lord, I knew that Thou",
+  "replace": "\"Lord, I knew Thee that Thou",
+  "why": "the page prints '\"Lord, I knew Thee that Thou'; the transcription had '\"Lord, I knew that Thou'"
+ },
+ {
+  "passage": "0408",
+  "find": "Your law",
+  "replace": "Thy law",
+  "why": "the page prints 'Thy law'; the transcription had 'Your law'"
+ },
+ {
+  "passage": "0410",
+  "find": "Why do you bring Me",
+  "replace": "Why bring ye unto Me",
+  "why": "the page prints 'Why bring ye unto Me'; the transcription had 'Why do you bring Me'"
+ },
+ {
+  "passage": "0415",
+  "find": "he goeth not go forth",
+  "replace": "he goeth not forth",
+  "why": "the page prints 'he goeth not forth'; the transcription had 'he goeth not go forth'"
+ },
+ {
+  "passage": "0416",
+  "find": "promises",
+  "replace": "promiseth",
+  "why": "the page prints 'promiseth'; the transcription had 'promises'"
+ },
+ {
+  "passage": "0428",
+  "find": "only-fathered",
+  "replace": "only-begotten",
+  "why": "the page prints 'only-begotten'; the transcription had 'only-fathered'"
+ },
+ {
+  "passage": "0430",
+  "find": "brings forth",
+  "replace": "bringeth forth",
+  "why": "the page prints 'bringeth forth'; the transcription had 'brings forth'"
+ },
+ {
+  "passage": "0442",
+  "find": "therefore should ask",
+  "replace": "therefore ask",
+  "why": "the page prints 'therefore ask'; the transcription had 'therefore should ask'"
+ },
+ {
+  "passage": "0126",
+  "find": "if anyone hath",
+  "replace": "if any one hath",
+  "why": "the page prints 'if any one hath'; the transcription had 'if anyone hath'"
+ },
+ {
+  "passage": "0448",
+  "find": "to the Holy Spirit, now",
+  "replace": "to the Holy Ghost, now",
+  "why": "the page prints 'to the Holy Ghost, now'; the transcription had 'to the Holy Spirit, now'"
+ },
+ {
+  "passage": "0002",
+  "find": "used to he the",
+  "replace": "used to be the",
+  "why": "the page prints 'used to be the'"
+ },
+ {
+  "passage": "0101",
+  "find": "\nFROM SERMON XXL Expla",
+  "replace": "\nFROM SERMON XXI. Expla",
+  "why": "the page prints 'SERMON XXI.'"
+ },
+ {
+  "passage": "0109",
+  "find": "in duo order",
+  "replace": "in due order",
+  "why": "the page prints 'in due order'"
+ },
+ {
+  "passage": "0118",
+  "find": ", and hi3 heart gentl",
+  "replace": ", and his heart gentl",
+  "why": "the page prints 'his heart'"
+ },
+ {
+  "passage": "0126",
+  "find": "soweth 2 sparingly",
+  "replace": "soweth sparingly",
+  "why": "the page prints 'soweth sparingly'"
+ },
+ {
+  "passage": "0026",
+  "find": "law. a O! how",
+  "replace": "law. O! how",
+  "why": "the page prints 'law. O! how'"
+ },
+ {
+  "passage": "0032",
+  "find": "God and to men.",
+  "replace": "God and men.",
+  "why": "the page prints 'God and men.'"
+ },
+ {
+  "passage": "0038",
+  "find": "came to he baptized",
+  "replace": "came to be baptized",
+  "why": "the page prints 'came to be baptized'"
+ },
+ {
+  "passage": "0080",
+  "find": "those who K were suffe",
+  "replace": "those who were suffe",
+  "why": "the page prints 'who were'"
+ },
+ {
+  "passage": "0091",
+  "find": "in which 2. he",
+  "replace": "in which he",
+  "why": "the page prints 'in which he'"
+ },
+ {
+  "passage": "0140",
+  "find": "false Aposties: dece",
+  "replace": "false Apostles: dece",
+  "why": "the page prints 'Apostles'"
+ },
+ {
+  "passage": "0151",
+  "find": "these wore the",
+  "replace": "these were the",
+  "why": "the page prints 'these were the'"
+ },
+ {
+  "passage": "0161",
+  "find": "reat, but 1 must be ma",
+  "replace": "reat, but I must be ma",
+  "why": "the page prints 'but I must'"
+ },
+ {
+  "passage": "0166",
+  "find": "house 01 your",
+  "replace": "house of your",
+  "why": "the page prints 'house of your'"
+ },
+ {
+  "passage": "0182",
+  "find": "accept 6. the",
+  "replace": "accept the",
+  "why": "the page prints 'accept the'"
+ },
+ {
+  "passage": "0208",
+  "find": "for ever and over,",
+  "replace": "for ever and ever,",
+  "why": "the page prints 'for ever and ever,'"
+ },
+ {
+  "passage": "0224",
+  "find": "then wont to",
+  "replace": "then went to",
+  "why": "the page prints 'then went to'"
+ },
+ {
+  "passage": "0229",
+  "find": "in ivith Him",
+  "replace": "in with Him",
+  "why": "the page prints 'in with Him'"
+ },
+ {
+  "passage": "0262",
+  "find": "Son of man. is\"",
+  "replace": "Son of man is?\"",
+  "why": "the page prints 'Son of man is?\"'"
+ },
+ {
+  "passage": "0276",
+  "find": " what he said, .",
+  "replace": " what he said.",
+  "why": "the page prints 'he said.'"
+ },
+ {
+  "passage": "0278",
+  "find": "wrote of Me. .\" But a",
+  "replace": "wrote of Me.\" But a",
+  "why": "the page prints 'of Me.\"'"
+ },
+ {
+  "passage": "0312",
+  "find": " say, \"1 shall promo",
+  "replace": " say, \"I shall promo",
+  "why": "the page prints '\"I shall'"
+ },
+ {
+  "passage": "0314",
+  "find": "suit: for 1 have no pl",
+  "replace": "suit: for I have no pl",
+  "why": "the page prints 'for I have'"
+ },
+ {
+  "passage": "0315",
+  "find": "those perfect aud surpa",
+  "replace": "those perfect and surpa",
+  "why": "the page prints 'perfect and'"
+ },
+ {
+  "passage": "0329",
+  "find": "this: that 273 at first",
+  "replace": "this: that at first",
+  "why": "the page prints 'that at'"
+ },
+ {
+  "passage": "0334",
+  "find": "ever, Amen. .\n\nSERM",
+  "replace": "ever, Amen.\n\nSERM",
+  "why": "the page prints 'Amen.'"
+ },
+ {
+  "passage": "0365",
+  "find": "truth shine forth",
+  "replace": "truth to shine forth",
+  "why": "the page prints 'truth to shine forth'"
+ },
+ {
+  "passage": "0366",
+  "find": "f the Father.\"For He ha",
+  "replace": "f the Father.\" For He ha",
+  "why": "the page prints 'Father.\" For'"
+ },
+ {
+  "passage": "0368",
+  "find": "next spake No one",
+  "replace": "next spake? \"No one",
+  "why": "the page prints 'next spake? \"No one'"
+ },
+ {
+  "passage": "0370",
+  "find": "God and. Father,",
+  "replace": "God and Father,",
+  "why": "the page prints 'God and Father,'"
+ },
+ {
+  "passage": "0376",
+  "find": " are, \"1 say unto ",
+  "replace": " are, \"I say unto ",
+  "why": "the page prints '\"I say'"
+ },
+ {
+  "passage": "0379",
+  "find": " \"For behold/\" it sa",
+  "replace": " \"For behold,\" it sa",
+  "why": "the page prints 'behold,\"'"
+ },
+ {
+  "passage": "0381",
+  "find": "shall I s s do",
+  "replace": "shall I do",
+  "why": "the page prints 'shall I do'"
+ },
+ {
+  "passage": "0381",
+  "find": "life Callest",
+  "replace": "life?\" Callest",
+  "why": "the page prints 'life?\" Callest'"
+ },
+ {
+  "passage": "0382",
+  "find": "readest thou V\"",
+  "replace": "readest thou?\"",
+  "why": "the page prints 'readest thou?\"'"
+ },
+ {
+  "passage": "0395",
+  "find": ": and ye 9 all are b",
+  "replace": ": and ye all are b",
+  "why": "the page prints 'ye all'"
+ },
+ {
+  "passage": "0396",
+  "find": "ct of per i sons judge",
+  "replace": "ct of persons judge",
+  "why": "the page prints 'persons'"
+ },
+ {
+  "passage": "0410",
+  "find": "avid, \"1 will not t",
+  "replace": "avid, \"I will not t",
+  "why": "the page prints '\"I will'"
+ },
+ {
+  "passage": "0419",
+  "find": "lame. We 2. ought rathe",
+  "replace": "lame. We ought rathe",
+  "why": "the page prints 'We ought'"
+ },
+ {
+  "passage": "0442",
+  "find": "e say that 1 cast out d",
+  "replace": "e say that I cast out d",
+  "why": "the page prints 'that I cast'"
+ },
+ {
+  "passage": "0398",
+  "find": "namely, \" Hallowed",
+  "replace": "namely, \"Hallowed",
+  "why": "the page prints 'namely, \"Hallowed'"
+ },
+ {
+  "passage": "0400",
+  "find": "word \" Hallowed",
+  "replace": "word \"Hallowed",
+  "why": "the page prints 'word \"Hallowed'"
+ },
+ {
+  "passage": "0408",
+  "find": "\n11:2 Upon \" Thy will ",
+  "replace": "\n11:2 Upon \"Thy will ",
+  "why": "the page prints 'Upon \"Thy'"
+ },
+ {
+  "passage": "0011",
+  "find": " world .\n\n2:7",
+  "replace": " world.\n\n2:7",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0014",
+  "find": " death . But ",
+  "replace": " death. But ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0015",
+  "find": "Spirit .\" Wha",
+  "replace": "Spirit.\" Wha",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0015",
+  "find": "bodies , and ",
+  "replace": "bodies, and ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0016",
+  "find": "ue Son , that",
+  "replace": "ue Son, that",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0048",
+  "find": ":21-23 . And ",
+  "replace": ":21-23. And ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0050",
+  "find": "nction , was ",
+  "replace": "nction, was ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0052",
+  "find": "tation . The ",
+  "replace": "tation. The ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0061",
+  "find": "d all things .",
+  "replace": "d all things.",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0062",
+  "find": "he two , He W",
+  "replace": "he two, He W",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0065",
+  "find": " serve .\" Sea",
+  "replace": " serve.\" Sea",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0078",
+  "find": "sition , by s",
+  "replace": "sition, by s",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0103",
+  "find": "inst Himself .",
+  "replace": "inst Himself.",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0124",
+  "find": " linen , at w",
+  "replace": " linen, at w",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0129",
+  "find": "osophy . But ",
+  "replace": "osophy. But ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0159",
+  "find": "uption . May ",
+  "replace": "uption. May ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0199",
+  "find": "he law , and ",
+  "replace": "he law, and ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0208",
+  "find": ", Amen .\n\nSER",
+  "replace": ", Amen.\n\nSER",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0222",
+  "find": "e seal , cowa",
+  "replace": "e seal, cowa",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0226",
+  "find": "s Thee ,\" He ",
+  "replace": "s Thee,\" He ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0228",
+  "find": ", Amen .\n\nSER",
+  "replace": ", Amen.\n\nSER",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0280",
+  "find": "powers , and ",
+  "replace": "powers, and ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0284",
+  "find": "t ways . And ",
+  "replace": "t ways. And ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0287",
+  "find": "hearts ; for ",
+  "replace": "hearts; for ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0303",
+  "find": "ations , and ",
+  "replace": "ations, and ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0303",
+  "find": "ot out Satan .",
+  "replace": "ot out Satan.",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0310",
+  "find": "h them . Had ",
+  "replace": "h them. Had ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0322",
+  "find": " THE TONSURE .",
+  "replace": " THE TONSURE.",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0330",
+  "find": " Marah : and ",
+  "replace": " Marah: and ",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0346",
+  "find": ", Amen .\n\nSER",
+  "replace": ", Amen.\n\nSER",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0346",
+  "find": "That sent Me .",
+  "replace": "That sent Me.",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0361",
+  "find": "e Thee .\" For",
+  "replace": "e Thee.\" For",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0425",
+  "find": "tation , in w",
+  "replace": "tation, in w",
+  "why": "a space left before the stop where a footnote number was taken out"
+ },
+ {
+  "passage": "0068",
+  "find": "impassable",
+  "replace": "unpassable",
+  "why": "the page prints 'unpassable'; the transcription had 'impassable'"
+ },
+ {
+  "passage": "0013",
+  "find": "praise the and sing",
+  "replace": "praise the Lord, and sing",
+  "why": "the page prints 'praise the Lord, and sing'; the transcription had 'praise the and sing'"
+ },
+ {
+  "passage": "0322",
+  "find": "WHEN ANY ONE THE TONSURE",
+  "replace": "WHEN ANY ONE RECEIVES THE TONSURE",
+  "why": "the page prints 'WHEN ANY ONE RECEIVES THE TONSURE'; the transcription had 'WHEN ANY ONE THE TONSURE'"
+ },
+ {
+  "passage": "0389",
+  "find": "Bread strengthened man",
+  "replace": "Bread strengtheneth man",
+  "why": "the page prints 'Bread strengtheneth man'; the transcription had 'Bread strengthened man'"
+ },
+ {
+  "passage": "0368",
+  "find": "spake? \"No one",
+  "replace": "spake?----\"No one",
+  "why": "the page prints 'spake?----\"No one'; the transcription had 'spake? \"No one'"
+ },
+ {
+  "passage": "0365",
+  "find": "Every thing has been delivered to Me by My Father",
+  "replace": "Every thing hath been delivered to Me of My Father",
+  "why": "the page prints 'Every thing hath been delivered to Me of My Father'; the transcription had 'Every thing has been delivered to Me by My Father'"
+ },
+ {
+  "passage": "0391",
+  "find": "shall reward you.",
+  "replace": "shall reward thee.",
+  "why": "the page prints 'shall reward thee.'; the transcription had 'shall reward you.'"
+ },
+ {
+  "passage": "0411",
+  "find": "as Scripture says.",
+  "replace": "as Scripture saith.",
+  "why": "the page prints 'as Scripture saith.'; the transcription had 'as Scripture says.'"
+ },
+ {
+  "passage": "0417",
+  "find": "indebted to us",
+  "replace": "indebted unto us",
+  "why": "the page prints 'indebted unto us'; the transcription had 'indebted to us'"
+ },
+ {
+  "passage": "0432",
+  "find": "as he needs.",
+  "replace": "as he needeth.",
+  "why": "the page prints 'as he needeth.'; the transcription had 'as he needs.'"
+ },
+ {
+  "passage": "0442",
+  "find": "You, therefore ask",
+  "replace": "Do thou therefore ask",
+  "why": "the page prints 'Do thou therefore ask'; the transcription had 'You, therefore ask'"
+ },
+ {
+  "passage": "0443",
+  "find": "liars to You.",
+  "replace": "liars unto Thee.",
+  "why": "the page prints 'liars unto Thee.'; the transcription had 'liars to You.'"
+ },
+ {
+  "passage": "0440",
+  "find": "incline His car.",
+  "replace": "incline His ear.",
+  "why": "the page prints 'incline His ear.'; the transcription had 'incline His car.'"
+ },
+ {
+  "passage": "0076",
+  "find": "4:11. And all bare",
+  "replace": "4:22. And all bare",
+  "why": "Luke 4:22, which these words are; the transcription had 4:11"
+ },
+ {
+  "passage": "0028",
+  "find": "burn as a torch. But the",
+  "replace": "burn as a torch.\" But the",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0045",
+  "find": "stoop down \"and loose",
+  "replace": "stoop down and loose",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0049",
+  "find": "retains that \"which He was",
+  "replace": "retains that which He was",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0049",
+  "find": "guile found \"in His mouth",
+  "replace": "guile found in His mouth",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0080",
+  "find": "unto heaven, \"shalt be",
+  "replace": "unto heaven, shalt be",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0081",
+  "find": "He says, \"that I have",
+  "replace": "He says, that I have",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0092",
+  "find": "redness of \"His garments",
+  "replace": "redness of His garments",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0101",
+  "find": "said unto him, Follow Me: and",
+  "replace": "said unto him, \"Follow Me: and",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0107",
+  "find": "commanded also to put off",
+  "replace": "commanded also \"to put off",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0115",
+  "find": "he is a vessel of election",
+  "replace": "he is \"a vessel of election",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0116",
+  "find": "to be ranked as loaves.\"",
+  "replace": "to be ranked as loaves.",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0118",
+  "find": "\"the supplanting \"of the",
+  "replace": "\"the supplanting of the",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0142",
+  "find": "old time; A son honoureth",
+  "replace": "old time; \"A son honoureth",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0207",
+  "find": "Son of man \"is?\"",
+  "replace": "Son of man is?\"",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0213",
+  "find": "Son of God Most High? Thou knowest",
+  "replace": "Son of God Most High?\" Thou knowest",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0236",
+  "find": "last trump,\"\"",
+  "replace": "last trump,\"",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0246",
+  "find": "bodily things? \"So the Lord",
+  "replace": "bodily things? So the Lord",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0254",
+  "find": "table for His people? Thou wast",
+  "replace": "table for His people?\" Thou wast",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0258",
+  "find": "say of Me that I am? Now",
+  "replace": "say of Me that I am?\" Now",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0259",
+  "find": "correct faith, \"Whom, therefore, He asks, do the multitudes say that I am?",
+  "replace": "correct faith. \"Whom, therefore, He asks, do the multitudes say that I am?\"",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0260",
+  "find": "say that I am? but refers",
+  "replace": "say that I am?\" but refers",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0265",
+  "find": "third day \"He shall",
+  "replace": "third day He shall",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0296",
+  "find": "by Him;\"\"",
+  "replace": "by Him;\"",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0299",
+  "find": "he saith; for he followeth not",
+  "replace": "he saith; \"for he followeth not",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0350",
+  "find": "not yea and nay? For how",
+  "replace": "not yea and nay?\" For how",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0356",
+  "find": "make Thyself God? And yet",
+  "replace": "make Thyself God?\" And yet",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0357",
+  "find": "inhabitants? \"Not without",
+  "replace": "inhabitants? Not without",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0358",
+  "find": "written in heaven. 'Dost",
+  "replace": "written in heaven.\" 'Dost",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0365",
+  "find": "that love Him. And among",
+  "replace": "that love Him.\" And among",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0366",
+  "find": "cometh unto the \"Father",
+  "replace": "cometh unto the Father",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0371",
+  "find": "10:23-34.",
+  "replace": "10:23, 24.",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0376",
+  "find": "with Thy people. And who",
+  "replace": "with Thy people.\" And who",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0395",
+  "find": "abiding Word of God,' as",
+  "replace": "abiding Word of God,\" as",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0402",
+  "find": "not received? When",
+  "replace": "not received?\" When",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0428",
+  "find": "And again, For let no one",
+  "replace": "And again, \"For let no one",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0446",
+  "find": "his kingdom stand? For He",
+  "replace": "his kingdom stand?\" For He",
+  "why": "a quotation mark the transcription drops, doubles or keeps from a line's start"
+ },
+ {
+  "passage": "0402",
+  "find": "holiness.'' And",
+  "replace": "holiness.' And",
+  "why": "a single quotation mark opens it"
+ },
+ {
+  "passage": "0006",
+  "find": "Luke ii. 1. And it came",
+  "replace": "2:1. And it came",
+  "why": "the verse, numbered as the others are"
+ },
+ {
+  "passage": "0038",
+  "find": "objections, saying, Every valley",
+  "replace": "objections, saying, \"Every valley",
+  "why": "Opening quotation mark in the print; the transcription dropped it."
+ },
+ {
+  "passage": "0036",
+  "find": "foreshowing",
+  "replace": "foreshewing",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0060",
+  "find": "when he tempts. be",
+  "replace": "when he tempts, be",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0106",
+  "find": "most suitably.",
+  "replace": "most suitably,",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0131",
+  "find": "striketh thee. He",
+  "replace": "striketh thee, He",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0133",
+  "find": "condemn him. having",
+  "replace": "condemn him, having",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0137",
+  "find": "pharisces",
+  "replace": "pharisees",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0156",
+  "find": "unto thee. Arise",
+  "replace": "unto thee, Arise",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0207",
+  "find": "and majesty. He",
+  "replace": "and majesty, He",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0225",
+  "find": "and. as it were",
+  "replace": "and, as it were",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0259",
+  "find": "correct faith. ",
+  "replace": "correct faith, ",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0287",
+  "find": "the mountain. He",
+  "replace": "the mountain, He",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0309",
+  "find": "mind immovable",
+  "replace": "mind unmovable",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0365",
+  "find": "delivered to Me",
+  "replace": "delivered unto Me",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0377",
+  "find": "And see, a certain",
+  "replace": "And behold, a certain",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0417",
+  "find": "indebted unto us",
+  "replace": "indebted unto us.",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0424",
+  "find": "\"4. Shew",
+  "replace": "\"Shew",
+  "why": "checked on the print and two other scans"
+ },
+ {
+  "passage": "0055",
+  "find": "for having off the",
+  "replace": "for having put off the",
+  "why": "checked on the print and two other scans (review)"
+ },
+ {
+  "passage": "0249",
+  "find": "argument that serve before",
+  "replace": "argument that can serve before",
+  "why": "checked on the print and two other scans (review)"
+ },
+ {
+  "passage": "0118",
+  "find": "Those are the Saviour's",
+  "replace": "These are the Saviour's",
+  "why": "checked on the print and two other scans (review)"
+ },
+ {
+  "passage": "0416",
+  "find": "promiseth to men",
+  "replace": "promiseth unto men",
+  "why": "checked on the print and two other scans (review)"
+ },
+ {
+  "passage": "0414",
+  "find": "ἐπιούσις",
+  "replace": "ἐπιούσιος",
+  "why": "checked on the print and two other scans (review)"
+ },
+ {
+  "passage": "0149",
+  "find": "and when He had ended all his",
+  "replace": "And when He had ended all His",
+  "why": "checked on the print and two other scans (review)"
+ },
+ {
+  "passage": "0215",
+  "find": "as therefore the Psalmist",
+  "replace": "As therefore the Psalmist",
+  "why": "checked on the print and two other scans (review)"
+ },
+ {
+  "passage": "0233",
+  "find": "commands us to\n\nmake use",
+  "replace": "commands us to make use",
+  "why": "one paragraph on the print"
+ },
+ {
+  "passage": "0445",
+  "continues": true,
+  "why": "one paragraph on the print"
+ },
+ {
+  "passage": "0117",
+  "find": "observingthe",
+  "replace": "observing the",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0349",
+  "find": "asScripture",
+  "replace": "as Scripture",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0175",
+  "find": "abominable.Our",
+  "replace": "abominable. Our",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0199",
+  "find": "doer,he",
+  "replace": "doer, he",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0348",
+  "find": "Me.\"He",
+  "replace": "Me.\" He",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0360",
+  "find": "Name.\"And",
+  "replace": "Name.\" And",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0404",
+  "find": "yet.\"And",
+  "replace": "yet.\" And",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0439",
+  "find": "spirit'He",
+  "replace": "spirit\" He",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0265",
+  "find": "apostle-ship",
+  "replace": "apostleship",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0116",
+  "find": "frank-incense and",
+  "replace": "frankincense and",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0095",
+  "find": "first fruits of",
+  "replace": "firstfruits of",
+  "why": "words the typed copy joins or splits; the print does not"
+ },
+ {
+  "passage": "0024",
+  "find": "sakes. as",
+  "replace": "sakes, as",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0087",
+  "find": "and, were washing",
+  "replace": "and were washing",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0173",
+  "find": "as this \"For",
+  "replace": "as this; \"For",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0382",
+  "find": "Moses\". For",
+  "replace": "Moses. For",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0382",
+  "find": "saith, Thou hast answered",
+  "replace": "saith, \"Thou hast answered",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0419",
+  "find": "themselves,\"",
+  "replace": "themselves.\"",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0427",
+  "find": "love Him,\"",
+  "replace": "love Him.\"",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0400",
+  "find": "Me.'\"",
+  "replace": "Me.\"",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0421",
+  "find": "iniquity.'\"",
+  "replace": "iniquity.\"",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0213",
+  "find": "not.'\"",
+  "replace": "not.\"",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0206",
+  "find": "faith.\"'",
+  "replace": "faith.\"",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0182",
+  "find": "'Who is he",
+  "replace": "Who is he",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0158",
+  "find": "\"'He hath",
+  "replace": "\"He hath",
+  "why": "printer's or typist's slip in the punctuation; corrected (review)"
+ },
+ {
+  "passage": "0351",
+  "find": "the the",
+  "replace": "the",
+  "why": "the printer doubled the word"
+ },
+ {
+  "passage": "0106",
+  "find": " a a ",
+  "replace": " a ",
+  "why": "the printer doubled the word"
+ },
+ {
+  "passage": "0289",
+  "find": "for for",
+  "replace": "for",
+  "why": "the printer doubled the word"
+ },
+ {
+  "passage": "0079",
+  "find": "for for",
+  "replace": "for",
+  "why": "the printer doubled the word"
+ }
+]

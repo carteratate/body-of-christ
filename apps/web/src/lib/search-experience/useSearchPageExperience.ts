@@ -12,12 +12,12 @@ import {
   type SearchOutcome,
   type SearchResultsResponse,
 } from "@/lib/api";
+import { BIBLE_TRANSLATION, canonicalTranslation } from "@/lib/bible-translations";
 import {
   canonicalSearchFilters, parseScopeSelections, type ScopeSelection,
 } from "@/lib/collection-scopes";
 import { ALL_COLLECTION_KEYS, canonicalCollectionKey } from "@/lib/collections";
 import { loadSavedSearchResults } from "@/lib/saved-search-cache";
-import { BIBLE_TRANSLATION, canonicalTranslation } from "@/lib/search-draft";
 import {
   isDeliveryOutcome,
   isSearchOutcome,
@@ -664,7 +664,7 @@ export function useSearchPageExperience(options: SearchPageExperienceOptions) {
   const snapshot = useSearchExperience(binding.experience, { disposeOnRelease: !slot });
   const view = searchExperienceView(snapshot);
   // A held runtime may be mid-animation from an earlier visit; this page's
-  // LoadingAnimation starts over, so let the runtime catch it up first.
+  // SearchJourney sends its milestones afresh, so let the runtime catch it up first.
   useLayoutEffect(() => {
     binding.experience.send({ type: "resume-presentation" });
   }, [binding]);

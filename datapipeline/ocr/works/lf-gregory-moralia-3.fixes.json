@@ -1,0 +1,842 @@
+[
+ {
+  "passage": "0011",
+  "find": "of his ii. home",
+  "replace": "of his home",
+  "why": "p. 9: the print reads 'of his home'; the transcription had 'of his ii. home'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "Wretched wan that I am I who",
+  "replace": "Wretched man that I am! who",
+  "why": "p. 47: the print reads 'Wretched man that I am! who'; the transcription had 'Wretched wan that I am I who'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "shall be a messenger speaking",
+  "replace": "shall be a messenger [or Angel] speaking",
+  "why": "p. 50: the print reads 'shall be a messenger [or Angel] speaking'; the transcription had 'shall be a messenger speaking'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "He will he favourable",
+  "replace": "He will be favourable",
+  "why": "p. 55: the print reads 'He will be favourable'; the transcription had 'He will he favourable'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "beasts rolled in",
+  "replace": "beasts rotted in",
+  "why": "p. 59: the print reads 'beasts rotted in'; the transcription had 'beasts rolled in'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "shall lake",
+  "replace": "shall take",
+  "why": "p. 63: the print reads 'shall take'; the transcription had 'shall lake'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "may have lasted",
+  "replace": "may have tasted",
+  "why": "p. 75: the print reads 'may have tasted'; the transcription had 'may have lasted'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "immutably at the firm",
+  "replace": "immutably firm",
+  "why": "p. 100: the print reads 'immutably firm'; the transcription had 'immutably at the firm'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0169",
+  "find": "hurt, or profiled",
+  "replace": "hurt, or profited",
+  "why": "p. 146: the print reads 'hurt, or profited'; the transcription had 'hurt, or profiled'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0177",
+  "find": "secretly pulled up",
+  "replace": "secretly puffed up",
+  "why": "p. 152: the print reads 'secretly puffed up'; the transcription had 'secretly pulled up'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0180",
+  "find": "ignorant that we would",
+  "replace": "ignorant that he would",
+  "why": "p. 155: the print reads 'ignorant that he would'; the transcription had 'ignorant that we would'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0254",
+  "find": "many blasts",
+  "replace": "many beasts",
+  "why": "p. 216: the print reads 'many beasts'; the transcription had 'many blasts'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0256",
+  "find": "Ver. 38.",
+  "replace": "Ver. 33.",
+  "why": "p. 218: the print reads 'Ver. 33.'; the transcription had 'Ver. 38.'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0259",
+  "find": "it is filly",
+  "replace": "it is fitly",
+  "why": "p. 221: the print reads 'it is fitly'; the transcription had 'it is filly'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0263",
+  "find": "arm of the Lord is revealed",
+  "replace": "arm of the Lord revealed",
+  "why": "p. 224: the print reads 'arm of the Lord revealed'; the transcription had 'arm of the Lord is revealed'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0272",
+  "find": "persecutor, &e.",
+  "replace": "persecutor, &c.",
+  "why": "p. 231: the print reads 'persecutor, &c.'; the transcription had 'persecutor, &e.'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0272",
+  "find": "whether ice be",
+  "replace": "whether we be",
+  "why": "p. 231: the print reads 'whether we be'; the transcription had 'whether ice be'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0291",
+  "find": "he were saving",
+  "replace": "he were saying",
+  "why": "p. 248: the print reads 'he were saying'; the transcription had 'he were saving'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0306",
+  "find": "commanded their dawn",
+  "replace": "commanded the dawn",
+  "why": "p. 260: the print reads 'commanded the dawn'; the transcription had 'commanded their dawn'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0320",
+  "find": "borne the freight",
+  "replace": "borne the weight",
+  "why": "p. 272: the print reads 'borne the weight'; the transcription had 'borne the freight'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0340",
+  "find": "the earner stone",
+  "replace": "the corner stone",
+  "why": "p. 287: the print reads 'the corner stone'; the transcription had 'the earner stone'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0349",
+  "find": "it is filly",
+  "replace": "it is fitly",
+  "why": "p. 294: the print reads 'it is fitly'; the transcription had 'it is filly'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0349",
+  "find": "Thou shaft not",
+  "replace": "Thou shalt not",
+  "why": "p. 294: the print reads 'Thou shalt not'; the transcription had 'Thou shaft not'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0371",
+  "find": "openly shown",
+  "replace": "openly shewn",
+  "why": "p. 314: the print reads 'openly shewn'; the transcription had 'openly shown'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0387",
+  "find": "thou earnest hither",
+  "replace": "thou camest hither",
+  "why": "p. 326: the print reads 'thou camest hither'; the transcription had 'thou earnest hither'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0390",
+  "find": "from qesiV",
+  "replace": "from θέσις",
+  "why": "p. 328: the print reads 'from θέσις'; the transcription had 'from qesiV'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "desparing",
+  "replace": "despairing",
+  "why": "p. 329: misprint of the book put right. Read on a crop of the page image."
+ },
+ {
+  "passage": "0418",
+  "find": "pleistoV",
+  "replace": "πλεῖστος",
+  "why": "p. 350: the print reads 'πλεῖστος'; the transcription had 'pleistoV'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0425",
+  "find": "made tinder",
+  "replace": "made under",
+  "why": "p. 356: the print reads 'made under'; the transcription had 'made tinder'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0413",
+  "find": "subjoined; The water are hardened",
+  "replace": "subjoined; The waters are hardened",
+  "why": "the page prints 'subjoined; The waters are hardened'; the transcription had 'subjoined; The water are hardened'"
+ },
+ {
+  "passage": "0086",
+  "find": "if the feel of",
+  "replace": "if the feet of",
+  "why": "the page prints 'if the feet of'; the transcription had 'if the feel of'"
+ },
+ {
+  "passage": "0160",
+  "find": "take thee a brick, and thou shall place",
+  "replace": "take thee a brick, and thou shalt place",
+  "why": "the page prints 'take thee a brick, and thou shalt place'; the transcription had 'take thee a brick, and thou shall place'"
+ },
+ {
+  "passage": "0160",
+  "find": "and thou shall describe",
+  "replace": "and thou shalt describe",
+  "why": "the page prints 'and thou shalt describe'; the transcription had 'and thou shall describe'"
+ },
+ {
+  "passage": "0211",
+  "find": "it is denied with",
+  "replace": "it is defiled with",
+  "why": "the page prints 'it is defiled with'; the transcription had 'it is denied with'"
+ },
+ {
+  "passage": "0315",
+  "find": "to show in",
+  "replace": "to shew in",
+  "why": "the page prints 'to shew in'; the transcription had 'to show in'"
+ },
+ {
+  "passage": "0318",
+  "find": "think anything",
+  "replace": "think any thing",
+  "why": "the page prints 'think any thing'; the transcription had 'think anything'"
+ },
+ {
+  "passage": "0347",
+  "find": "Hitherto shall thou come, and thou shall",
+  "replace": "Hitherto shalt thou come, and thou shalt",
+  "why": "the page prints 'Hitherto shalt thou come, and thou shalt'; the transcription had 'Hitherto shall thou come, and thou shall'"
+ },
+ {
+  "passage": "0347",
+  "find": "And here shall thou",
+  "replace": "And here shalt thou",
+  "why": "the page prints 'And here shalt thou'; the transcription had 'And here shall thou'"
+ },
+ {
+  "passage": "0355",
+  "find": "Hitherto shall thou",
+  "replace": "Hitherto shalt thou",
+  "why": "the page prints 'Hitherto shalt thou'; the transcription had 'Hitherto shall thou'"
+ },
+ {
+  "passage": "0404",
+  "find": "and Thou shall renew",
+  "replace": "and Thou shalt renew",
+  "why": "the page prints 'and Thou shalt renew'; the transcription had 'and Thou shall renew'"
+ },
+ {
+  "passage": "0417",
+  "find": "Will thou be able",
+  "replace": "Wilt thou be able",
+  "why": "the page prints 'Wilt thou be able'; the transcription had 'Will thou be able'"
+ },
+ {
+  "passage": "0350",
+  "find": "and thou shall not proceed",
+  "replace": "and thou shalt not proceed",
+  "why": "the page prints 'and thou shalt not proceed'; the transcription had 'and thou shall not proceed'"
+ },
+ {
+  "passage": "0253",
+  "find": "plain that he condemned",
+  "replace": "plain that He condemned",
+  "why": "the page prints 'plain that He condemned'; the transcription had 'plain that he condemned'"
+ },
+ {
+  "passage": "0318",
+  "find": "are his judgments",
+  "replace": "are His judgments",
+  "why": "the page prints 'are His judgments'; the transcription had 'are his judgments'"
+ },
+ {
+  "passage": "0342",
+  "find": "And yet he Who",
+  "replace": "And yet He Who",
+  "why": "the page prints 'And yet He Who'; the transcription had 'And yet he Who'"
+ },
+ {
+  "passage": "0349",
+  "find": "Because, namely, he then",
+  "replace": "Because, namely, He then",
+  "why": "the page prints 'Because, namely, He then'; the transcription had 'Because, namely, he then'"
+ },
+ {
+  "passage": "0263",
+  "find": "God works is all things",
+  "replace": "God works all things",
+  "why": "the page prints 'God works all things'; the transcription had 'God works is all things'"
+ },
+ {
+  "passage": "0007",
+  "find": "to smite, by attacking",
+  "replace": "to smite by attacking",
+  "why": "the page prints 'to smite by attacking'; the transcription had 'to smite, by attacking'"
+ },
+ {
+  "passage": "0035",
+  "find": "perfect in. weakness",
+  "replace": "perfect in weakness",
+  "why": "the page prints 'perfect in weakness'; the transcription had 'perfect in. weakness'"
+ },
+ {
+  "passage": "0070",
+  "find": "to be; to the",
+  "replace": "to be to the",
+  "why": "the page prints 'to be to the'; the transcription had 'to be; to the'"
+ },
+ {
+  "passage": "0074",
+  "find": "temple of God. is",
+  "replace": "temple of God is",
+  "why": "the page prints 'temple of God is'; the transcription had 'temple of God. is'"
+ },
+ {
+  "passage": "0075",
+  "find": "living: creatures",
+  "replace": "living creatures",
+  "why": "the page prints 'living creatures'; the transcription had 'living: creatures'"
+ },
+ {
+  "passage": "0085",
+  "find": "For, if bitter",
+  "replace": "For if bitter",
+  "why": "the page prints 'For if bitter'; the transcription had 'For, if bitter'"
+ },
+ {
+  "passage": "0254",
+  "find": "are enslaved with",
+  "replace": "are enslaved, with",
+  "why": "the page prints 'are enslaved, with'; the transcription had 'are enslaved with'"
+ },
+ {
+  "passage": "0281",
+  "find": "in the earth that they",
+  "replace": "in the earth, that they",
+  "why": "the page prints 'in the earth, that they'; the transcription had 'in the earth that they'"
+ },
+ {
+  "passage": "0309",
+  "find": "eyes of the body sometimes",
+  "replace": "eyes of the body, sometimes",
+  "why": "the page prints 'eyes of the body, sometimes'; the transcription had 'eyes of the body sometimes'"
+ },
+ {
+  "passage": "0329",
+  "find": "ministering, the",
+  "replace": "ministering the",
+  "why": "the page prints 'ministering the'; the transcription had 'ministering, the'"
+ },
+ {
+  "passage": "0411",
+  "find": "object: of",
+  "replace": "object of",
+  "why": "the page prints 'object of'; the transcription had 'object: of'"
+ },
+ {
+  "passage": "0419",
+  "find": "stars the, Pleiades",
+  "replace": "stars the Pleiades",
+  "why": "the page prints 'stars the Pleiades'; the transcription had 'stars the, Pleiades'"
+ },
+ {
+  "passage": "0420",
+  "find": "alike concerning God",
+  "replace": "alike, concerning God",
+  "why": "the page prints 'alike, concerning God'; the transcription had 'alike concerning God'"
+ },
+ {
+  "passage": "0093",
+  "find": "added immediately. Hold",
+  "replace": "added immediately, Hold",
+  "why": "the page prints 'added immediately, Hold'; the transcription had 'added immediately. Hold'"
+ },
+ {
+  "passage": "0141",
+  "find": "said therefore. For when",
+  "replace": "said therefore, For when",
+  "why": "the page prints 'said therefore, For when'; the transcription had 'said therefore. For when'"
+ },
+ {
+  "passage": "0196",
+  "find": "fitly subjoined. Ver",
+  "replace": "fitly subjoined, Ver",
+  "why": "the page prints 'fitly subjoined, Ver'; the transcription had 'fitly subjoined. Ver'"
+ },
+ {
+  "passage": "0204",
+  "find": "from their ways? These",
+  "replace": "from their ways. These",
+  "why": "the page prints 'from their ways. These'; the transcription had 'from their ways? These'"
+ },
+ {
+  "passage": "0291",
+  "find": "every one; who",
+  "replace": "every one, who",
+  "why": "the page prints 'every one, who'; the transcription had 'every one; who'"
+ },
+ {
+  "passage": "0407",
+  "find": "gendered it What",
+  "replace": "gendered it? What",
+  "why": "the page prints 'gendered it? What'; the transcription had 'gendered it What'"
+ },
+ {
+  "passage": "0185",
+  "find": "subjoined,: Ver",
+  "replace": "subjoined, Ver",
+  "why": "the page prints 'subjoined, Ver'; the transcription had 'subjoined,: Ver'"
+ },
+ {
+  "passage": "0025",
+  "find": "correct “those",
+  "replace": "correct those",
+  "why": "the page prints 'correct those'; the transcription had 'correct “those'"
+ },
+ {
+  "passage": "0100",
+  "find": "to “truth",
+  "replace": "to truth",
+  "why": "the page prints 'to truth'; the transcription had 'to “truth'"
+ },
+ {
+  "passage": "0309",
+  "find": "from “heavenly",
+  "replace": "from heavenly",
+  "why": "the page prints 'from heavenly'; the transcription had 'from “heavenly'"
+ },
+ {
+  "passage": "0076",
+  "find": "at ‘such",
+  "replace": "at such",
+  "why": "the page prints 'at such'; the transcription had 'at ‘such'"
+ },
+ {
+  "passage": "0099",
+  "find": "immediately ‘added",
+  "replace": "immediately added",
+  "why": "the page prints 'immediately added'; the transcription had 'immediately ‘added'"
+ },
+ {
+  "passage": "0347",
+  "find": "waves of ‘your",
+  "replace": "waves of your",
+  "why": "the page prints 'waves of your'; the transcription had 'waves of ‘your'"
+ },
+ {
+  "passage": "0419",
+  "find": "different ‘times",
+  "replace": "different times",
+  "why": "the page prints 'different times'; the transcription had 'different ‘times'"
+ },
+ {
+  "passage": "0098",
+  "find": "wrath to come’? Were",
+  "replace": "wrath to come? Were",
+  "why": "the page prints 'wrath to come? Were'; the transcription had 'wrath to come’? Were'"
+ },
+ {
+  "passage": "0396",
+  "find": "‘divided: doubtless",
+  "replace": "‘divided:’ doubtless",
+  "why": "the page prints '‘divided:’ doubtless'; the transcription had '‘divided: doubtless'"
+ },
+ {
+  "passage": "0248",
+  "find": "because he was invisibly",
+  "replace": "because He was invisibly",
+  "why": "the page prints 'because He was invisibly'; the transcription had 'because he was invisibly'"
+ },
+ {
+  "passage": "0306",
+  "find": "Chap, xxxviii",
+  "replace": "Chap. xxxviii",
+  "why": "the page prints 'Chap. xxxviii'; the transcription had 'Chap, xxxviii'"
+ },
+ {
+  "passage": "0112",
+  "find": "work of His hands. And it is immediately",
+  "replace": "work of His hands.\n\nAnd it is immediately",
+  "why": "p. 95: the print opens a new paragraph here. Read on the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "his lips ) sinned",
+  "replace": "his lips) sinned",
+  "why": "the page prints 'his lips) sinned'; the transcription had 'his lips ) sinned'"
+ },
+ {
+  "passage": "0013",
+  "find": "of us, ) yet",
+  "replace": "of us,) yet",
+  "why": "the page prints 'of us,) yet'; the transcription had 'of us, ) yet'"
+ },
+ {
+  "passage": "0087",
+  "find": "bear it, ) He",
+  "replace": "bear it,) He",
+  "why": "the page prints 'bear it,) He'; the transcription had 'bear it, ) He'"
+ },
+ {
+  "passage": "0130",
+  "find": "wrath ) it",
+  "replace": "wrath,) it",
+  "why": "the page prints 'wrath,) it'; the transcription had 'wrath ) it'"
+ },
+ {
+  "passage": "0263",
+  "find": "Him; ) so",
+  "replace": "Him;) so",
+  "why": "the page prints 'Him;) so'; the transcription had 'Him; ) so'"
+ },
+ {
+  "passage": "0093",
+  "find": "Chap, xxxiv",
+  "replace": "Chap. xxxiv",
+  "why": "the page prints 'Chap. xxxiv'; the transcription had 'Chap, xxxiv'"
+ },
+ {
+  "passage": "0308",
+  "find": "Holy Spirit; Suddenly",
+  "replace": "Holy Spirit; (Suddenly",
+  "why": "the page prints 'Holy Spirit; (Suddenly'; the transcription had 'Holy Spirit; Suddenly'"
+ },
+ {
+  "passage": "0130",
+  "find": "ah, For thou shall spr",
+  "replace": "ah, For thou shalt spr",
+  "why": "p. 111: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "Me, and thou shall sta",
+  "replace": "Me, and thou shalt sta",
+  "why": "p. 116: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "ck, and thou shall pla",
+  "replace": "ck, and thou shalt pla",
+  "why": "p. 139: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "it, and thou shall bui",
+  "replace": "it, and thou shalt bui",
+  "why": "p. 139: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "ed, And thou shall bui",
+  "replace": "ed, And thou shalt bui",
+  "why": "p. 139: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "l said, Thou shall pla",
+  "replace": "l said, Thou shalt pla",
+  "why": "p. 140: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0183",
+  "find": "en when thou shall say",
+  "replace": "en when thou shalt say",
+  "why": "p. 158: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "en when thou shall say",
+  "replace": "en when thou shalt say",
+  "why": "p. 159: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "ngodly, thou shall rec",
+  "replace": "ngodly, thou shalt rec",
+  "why": "p. 185: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0219",
+  "find": "o thee; thou shall mak",
+  "replace": "o thee; thou shalt mak",
+  "why": "p. 189: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0266",
+  "find": " an ass thou shall exc",
+  "replace": " an ass thou shalt exc",
+  "why": "p. 227: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0290",
+  "find": "I live, thou shall be ",
+  "replace": "I live, thou shalt be ",
+  "why": "p. 247: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0345",
+  "find": "itherto shall thou com",
+  "replace": "itherto shalt thou com",
+  "why": "p. 292: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0345",
+  "find": "nd here shall thou bre",
+  "replace": "nd here shalt thou bre",
+  "why": "p. 292: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0348",
+  "find": "he law, Thou shall not",
+  "replace": "he law, Thou shalt not",
+  "why": "p. 293: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0348",
+  "find": "t kill. Thou shall not",
+  "replace": "t kill. Thou shalt not",
+  "why": "p. 293: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0348",
+  "find": "ultery. Thou shall not",
+  "replace": "ultery. Thou shalt not",
+  "why": "p. 293: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0350",
+  "find": "nd here shall thou bre",
+  "replace": "nd here shalt thou bre",
+  "why": "p. 296: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0354",
+  "find": "itherto shall thou com",
+  "replace": "itherto shalt thou com",
+  "why": "p. 299: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0354",
+  "find": "nd here shall thou bre",
+  "replace": "nd here shalt thou bre",
+  "why": "p. 299: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0355",
+  "find": "me, and thou shall not",
+  "replace": "me, and thou shalt not",
+  "why": "p. 299: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0366",
+  "find": "e Lord, thou shall sur",
+  "replace": "e Lord, thou shalt sur",
+  "why": "p. 309: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0366",
+  "find": "overing shall thou cha",
+  "replace": "overing shalt thou cha",
+  "why": "p. 309: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0373",
+  "find": "o earth shall thou go.",
+  "replace": "o earth shalt thou go.",
+  "why": "p. 315: the print reads 'shalt'; the transcription had 'shall'. Read on a crop of the page image."
+ },
+ {
+  "passage": "0293",
+  "find": "shall he swallowed",
+  "replace": "shall be swallowed",
+  "why": "the page prints 'shall be swallowed'; the transcription had 'shall he swallowed'"
+ },
+ {
+  "passage": "0314",
+  "find": "shall he inhabited",
+  "replace": "shall be inhabited",
+  "why": "the page prints 'shall be inhabited'; the transcription had 'shall he inhabited'"
+ },
+ {
+  "passage": "0365",
+  "find": "shall he restored",
+  "replace": "shall be restored",
+  "why": "the page prints 'shall be restored'; the transcription had 'shall he restored'"
+ },
+ {
+  "passage": "0368",
+  "find": "mount of the testament, the sides",
+  "replace": "mount of the testament, in the sides",
+  "why": "the page prints 'mount of the testament, in the sides'; the transcription had 'mount of the testament, the sides'"
+ },
+ {
+  "passage": "0051",
+  "find": "typifies the congregation the heretics",
+  "replace": "typifies the congregation of the heretics",
+  "why": "the page prints 'typifies the congregation of the heretics'; the transcription had 'typifies the congregation the heretics'"
+ },
+ {
+  "passage": "0061",
+  "find": "the very fact ‘that He",
+  "replace": "the very fact that He",
+  "why": "the page prints 'the very fact that He'; the transcription had 'the very fact ‘that He'"
+ },
+ {
+  "passage": "0071",
+  "find": "in their dung For for beasts",
+  "replace": "in their dung. For for beasts",
+  "why": "the page prints 'in their dung. For for beasts'; the transcription had 'in their dung For for beasts'"
+ },
+ {
+  "passage": "0085",
+  "find": "the sins they bad abandoned",
+  "replace": "the sins they had abandoned",
+  "why": "the page prints 'the sins they had abandoned'; the transcription had 'the sins they bad abandoned'"
+ },
+ {
+  "passage": "0112",
+  "find": "by His power, is fitly added",
+  "replace": "by His power, it is fitly added",
+  "why": "the page prints 'by His power, it is fitly added'; the transcription had 'by His power, is fitly added'"
+ },
+ {
+  "passage": "0119",
+  "find": "approach unto. But since we",
+  "replace": "approach unto. But, since we",
+  "why": "the page prints 'approach unto. But, since we'; the transcription had 'approach unto. But since we'"
+ },
+ {
+  "passage": "0126",
+  "find": "mockings and scourging, moreover",
+  "replace": "mockings and scourgings, moreover",
+  "why": "the page prints 'mockings and scourgings, moreover'; the transcription had 'mockings and scourging, moreover'"
+ },
+ {
+  "passage": "0134",
+  "find": "yet always rejoicing",
+  "replace": "yet alway rejoicing",
+  "why": "the page prints 'yet alway rejoicing'; the transcription had 'yet always rejoicing'"
+ },
+ {
+  "passage": "0137",
+  "find": "because 1 did it",
+  "replace": "because I did it",
+  "why": "the page prints 'because I did it'; the transcription had 'because 1 did it'"
+ },
+ {
+  "passage": "0143",
+  "find": "My Fathers name",
+  "replace": "My Father’s name",
+  "why": "the page prints 'My Father’s name'; the transcription had 'My Fathers name'"
+ },
+ {
+  "passage": "0173",
+  "find": "in our way, ‘that we pass",
+  "replace": "in our way, that we pass",
+  "why": "the page prints 'in our way, that we pass'; the transcription had 'in our way, ‘that we pass'"
+ },
+ {
+  "passage": "0183",
+  "find": "A helper opportunities, in tribulation",
+  "replace": "A helper in opportunities, in tribulation",
+  "why": "the page prints 'A helper in opportunities, in tribulation'; the transcription had 'A helper opportunities, in tribulation'"
+ },
+ {
+  "passage": "0199",
+  "find": "with the. elders",
+  "replace": "with the elders",
+  "why": "the page prints 'with the elders'; the transcription had 'with the. elders'"
+ },
+ {
+  "passage": "0206",
+  "find": "dead men's bones",
+  "replace": "dead men’s bones",
+  "why": "the page prints 'dead men’s bones'; the transcription had 'dead men's bones'"
+ },
+ {
+  "passage": "0228",
+  "find": "when he was saying. My Protector",
+  "replace": "when he was saying, My Protector",
+  "why": "the page prints 'when he was saying, My Protector'; the transcription had 'when he was saying. My Protector'"
+ },
+ {
+  "passage": "0258",
+  "find": "if our earthly house this habitation",
+  "replace": "if our earthly house of this habitation",
+  "why": "the page prints 'if our earthly house of this habitation'; the transcription had 'if our earthly house this habitation'"
+ },
+ {
+  "passage": "0302",
+  "find": "I will play before Lord, Who",
+  "replace": "I will play before the Lord, Who",
+  "why": "the page prints 'I will play before the Lord, Who'; the transcription had 'I will play before Lord, Who'"
+ },
+ {
+  "passage": "0322",
+  "find": "because narrow the gate",
+  "replace": "because narrow is the gate",
+  "why": "the page prints 'because narrow is the gate'; the transcription had 'because narrow the gate'"
+ },
+ {
+  "passage": "0329",
+  "find": "Became I am not the eye",
+  "replace": "Because I am not the eye",
+  "why": "the page prints 'Because I am not the eye'; the transcription had 'Became I am not the eye'"
+ },
+ {
+  "passage": "0344",
+  "find": "pleasures Thou presented, by",
+  "replace": "pleasures Thou presentest, by",
+  "why": "the page prints 'pleasures Thou presentest, by'; the transcription had 'pleasures Thou presented, by'"
+ },
+ {
+  "passage": "0365",
+  "find": "returns to ‘God, by penitence",
+  "replace": "returns to God, by penitence",
+  "why": "the page prints 'returns to God, by penitence'; the transcription had 'returns to ‘God, by penitence'"
+ },
+ {
+  "passage": "0375",
+  "find": "is crushed forever by",
+  "replace": "is crushed for ever by",
+  "why": "the page prints 'is crushed for ever by'; the transcription had 'is crushed forever by'"
+ },
+ {
+  "passage": "0403",
+  "find": "earthly goods, because preferred them",
+  "replace": "earthly goods, because it preferred them",
+  "why": "the page prints 'earthly goods, because it preferred them'; the transcription had 'earthly goods, because preferred them'"
+ },
+ {
+  "passage": "0410",
+  "find": "said, Out of whose womb",
+  "replace": "said, (ver. 29.) Out of whose womb",
+  "why": "the page prints 'said, (ver. 29.) Out of whose womb'; the transcription had 'said, Out of whose womb'"
+ },
+ {
+  "passage": "0410",
+  "find": "gendered it? (ver. 29.) nothing",
+  "replace": "gendered it? nothing",
+  "why": "the page prints 'gendered it? nothing'; the transcription had 'gendered it? (ver. 29.) nothing'"
+ },
+ {
+  "passage": "0427",
+  "find": "his mother's milk",
+  "replace": "his mother’s milk",
+  "why": "the page prints 'his mother’s milk'; the transcription had 'his mother's milk'"
+ }
+]

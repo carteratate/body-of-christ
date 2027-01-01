@@ -52,5 +52,11 @@
   "find": "shall wo escape",
   "replace": "shall we escape",
   "why": "p. 374 prints 'we'; the transcription had 'wo' (OCR 'we')"
+ },
+ {
+  "passage": "0036",
+  "find": "Him,, he",
+  "replace": "Him, he",
+  "why": "the page prints 'Him, he'; the transcription had 'Him,, he'"
  }
 ]

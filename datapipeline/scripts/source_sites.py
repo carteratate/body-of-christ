@@ -67,7 +67,7 @@ SITES = (
                               "use-catechism-catholic-church"}},
     {"key": "ebible", "hosts": ("ebible.org",),
      "name": "eBible.org", "url": "https://ebible.org",
-     "taken": "The World English Bible, Catholic Edition."},
+     "taken": "The World English Bible, Catholic Edition, and the Douay-Rheims Bible."},
     {"key": "archive", "hosts": ("archive.org",),
      "name": "Internet Archive", "url": "https://archive.org",
      "taken": "Scans of printed translations, read from the page images. A passage taken "

@@ -1,0 +1,219 @@
+[
+ {
+  "kind": "drop",
+  "paras": [
+   "This treatise concerning the fruitful sayings of David the King and Prophet in the seven Penitential Psalms, divided in Seven Sermons, was made and compiled by the Right Reverend Father in God, John Fisher, Doctor of Divinity, and Bishop of Rochester, at the exhortation and stirring of the most excellent Princess Margaret, Countess of Richmond and Derby, and mother to our Sovereign Lord King Henry the VII."
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "prologue",
+  "level": 1,
+  "label": "Prologue",
+  "short": "Prologue",
+  "paras": [
+   "Here Beginneth the Prologue."
+  ],
+  "show": [
+   "Here beginneth the Prologue"
+  ]
+ },
+ {
+  "kind": "drop",
+  "paras": [
+   "Here Endeth the Prologue."
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "psalm-1",
+  "level": 1,
+  "label": "First Penitential Psalm: Psalm 6",
+  "short": "First Penitential Psalm",
+  "paras": [
+   "THE FIRST PENITENTIAL PSALM.",
+   "DOMINE NE IN FURORE.",
+   "Psalm vi"
+  ],
+  "show": [
+   "The First Penitential Psalm",
+   "Domine ne in furore",
+   "Psalm VI"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "psalm-2",
+  "level": 1,
+  "label": "Second Penitential Psalm: Psalm 31 (32)",
+  "short": "Second Penitential Psalm",
+  "paras": [
+   "THE SECOND PENITENTIAL PSALM.",
+   "BEATI QUORUM.",
+   "Psalm xxxi"
+  ],
+  "show": [
+   "The Second Penitential Psalm",
+   "Beati quorum",
+   "Psalm XXXI"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "psalm-3/part-1",
+  "level": 1,
+  "label": "Third Penitential Psalm, Part I: Psalm 37 (38)",
+  "short": "Third Penitential Psalm, Part I",
+  "paras": [
+   "THE THIRD PENITENTIAL PSALM.",
+   "DOMINE NE IN FURORE.",
+   "Psalm xxxvii (Part I)"
+  ],
+  "show": [
+   "The Third Penitential Psalm",
+   "Domine ne in furore",
+   "Psalm XXXVII, Part I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "QUÆ EST ISTA QUÆ PROGREDITUR QUASI AURORA CONSURGENS?2"
+  ],
+  "show": [
+   "Quæ est ista quæ progreditur quasi aurora consurgens?"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "QUÆ EST ISTA QUÆ PROGREDITUR QUASI AURORA CONSURGENS?"
+  ],
+  "show": [
+   "Quæ est ista quæ progreditur quasi aurora consurgens?"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "psalm-3/part-2",
+  "level": 1,
+  "label": "Third Penitential Psalm, Part II: Psalm 37 (38)",
+  "short": "Third Penitential Psalm, Part II",
+  "paras": [
+   "THE THIRD PENITENTIAL PSALM.",
+   "DOMINE NE IN FURORE.",
+   "Psalm xxxvii (Part II)"
+  ],
+  "show": [
+   "The Third Penitential Psalm",
+   "Domine ne in furore",
+   "Psalm XXXVII, Part II"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "psalm-4/part-1",
+  "level": 1,
+  "label": "Fourth Penitential Psalm, Part I: Psalm 50 (51)",
+  "short": "Fourth Penitential Psalm, Part I",
+  "paras": [
+   "THE FOURTH PENITENTIAL PSALM.",
+   "MISERERE MEI DEUS.",
+   "Psalm l (Part I)"
+  ],
+  "show": [
+   "The Fourth Penitential Psalm",
+   "Miserere mei Deus",
+   "Psalm L, Part I"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "psalm-4/part-2",
+  "level": 1,
+  "label": "Fourth Penitential Psalm, Part II: Psalm 50 (51)",
+  "short": "Fourth Penitential Psalm, Part II",
+  "paras": [
+   "AVERTE FACIEM TUAM A PECCATIS MEIS ET OMNES INIQUITATES MEAS DELE",
+   "Psalm l (Part II)"
+  ],
+  "show": [
+   "Averte faciem tuam a peccatis meis et omnes iniquitates meas dele",
+   "Psalm L, Part II"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "psalm-5/part-1",
+  "level": 1,
+  "label": "Fifth Penitential Psalm, Part I: Psalm 101 (102)",
+  "short": "Fifth Penitential Psalm, Part I",
+  "paras": [
+   "THE FIFTH PENITENTIAL PSALM.",
+   "DOMINE EXAUDI.",
+   "Psalm ci (Part I)"
+  ],
+  "show": [
+   "The Fifth Penitential Psalm",
+   "Domine exaudi",
+   "Psalm CI, Part I"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "psalm-5/part-2",
+  "level": 1,
+  "label": "Fifth Penitential Psalm, Part II: Psalm 101 (102)",
+  "short": "Fifth Penitential Psalm, Part II",
+  "paras": [
+   "DOMINE EXAUDI.",
+   "Psalm ci (Part II)"
+  ],
+  "show": [
+   "Domine exaudi",
+   "Psalm CI, Part II"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "psalm-6",
+  "level": 1,
+  "label": "Sixth Penitential Psalm: Psalm 129 (130)",
+  "short": "Sixth Penitential Psalm",
+  "paras": [
+   "THE SIXTH PENITENTIAL PSALM.",
+   "DE PROFUNDIS CLAMAVI AD TE DOMINE: DOMINE EXAUDI VOCEM MEAM.",
+   "(Psalm cxxix.)"
+  ],
+  "show": [
+   "The Sixth Penitential Psalm",
+   "De profundis clamavi ad te Domine: Domine exaudi vocem meam",
+   "Psalm CXXIX"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "psalm-7",
+  "level": 1,
+  "label": "Seventh Penitential Psalm: Psalm 142 (143)",
+  "short": "Seventh Penitential Psalm",
+  "paras": [
+   "THE SEVENTH PENITENTIAL PSALM.",
+   "DOMINE EXAUDI.",
+   "Psalm cxlii"
+  ],
+  "show": [
+   "The Seventh Penitential Psalm",
+   "Domine exaudi",
+   "Psalm CXLII"
+  ]
+ },
+ {
+  "kind": "drop",
+  "paras": [
+   "Here endeth the exposition of the Seven Psalms. Imprinted at London in the Fleet Street, at the sign of the Sun, by Wynkyn de Worde, printer unto the most excellent princess, my lady the King’s grandame. In the year of our Lord God 1509 the 12th day of the month of June."
+  ]
+ }
+]

@@ -1,0 +1,401 @@
+[
+ {
+  "passage": "0001",
+  "typed": "The",
+  "ocr": "",
+  "before": "",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0012",
+  "typed": "Helias",
+  "ocr": "Hellas",
+  "before": "now the God of",
+  "why": "the scan's OCR misreads the word; the second scan reads as the text"
+ },
+ {
+  "passage": "0022",
+  "typed": "Mephibosheth",
+  "ocr": "Mephi bosheth",
+  "before": "pronounced sentence against innocent",
+  "why": "the scan's OCR breaks one word in two, or joins two"
+ },
+ {
+  "passage": "0023",
+  "typed": "St. Stephen",
+  "ocr": "t",
+  "before": "of the Church of",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0026",
+  "typed": "Mount Soracte",
+  "ocr": "Amount 0",
+  "before": "of the Abbey in",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0048",
+  "typed": "shipwrack",
+  "ocr": "ship wrack",
+  "before": "in the sea suffered",
+  "why": "the scan's OCR breaks one word in two, or joins two"
+ },
+ {
+  "passage": "0050",
+  "typed": "Benedictus",
+  "ocr": "Benedicts",
+  "before": "for he was called",
+  "why": "the scan's OCR misreads the word; read on the page image"
+ },
+ {
+  "passage": "0061",
+  "typed": "his",
+  "ocr": "to",
+  "before": "would not stay at",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0063",
+  "typed": "by",
+  "ocr": "ftp",
+  "before": "top of a mountain,",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0065",
+  "typed": "bill",
+  "ocr": "ML",
+  "before": "iron head of a",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0066",
+  "typed": "by a crow",
+  "ocr": "",
+  "before": "and carried far off",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0073",
+  "typed": "",
+  "ocr": "stone l",
+  "before": "",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0073",
+  "typed": "boy, crushed",
+  "ocr": "bop crusted",
+  "before": "venerable Bennet revived a",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0075",
+  "typed": "God",
+  "ocr": "Son",
+  "before": "whom the man of",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0077",
+  "typed": "found out by venerable Bennet",
+  "ocr": "",
+  "before": "Totilas was discovered and",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0089",
+  "typed": "the Abbey of Taracina",
+  "ocr": "",
+  "before": "disposed the building of",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0098",
+  "typed": "Monk from",
+  "ocr": "",
+  "before": "how Bennet delivered a",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0100",
+  "typed": "the",
+  "ocr": "tU",
+  "before": "the only sight of",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0131",
+  "typed": "God, Isaac",
+  "ocr": "od",
+  "before": "of the servant of",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0140",
+  "typed": "commandments",
+  "ocr": "command",
+  "before": "God in observing his",
+  "why": "the scan's OCR misreads the word; the second scan reads as the text"
+ },
+ {
+  "passage": "0146",
+  "typed": "forbad",
+  "ocr": "for bad",
+  "before": "man of God modestly",
+  "why": "the scan's OCR breaks one word in two, or joins two"
+ },
+ {
+  "passage": "0151",
+  "typed": "Pronulphus",
+  "ocr": "Pro nulphus",
+  "before": "that, when the Earl",
+  "why": "the scan's OCR breaks one word in two, or joins two"
+ },
+ {
+  "passage": "0155",
+  "typed": "his grave",
+  "ocr": "bis gratis I",
+  "before": "detained a thief at",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0165",
+  "typed": "strooken blind",
+  "ocr": "",
+  "before": "Bishop that was miraculously",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0168",
+  "typed": "death by his father",
+  "ocr": "",
+  "before": "Catholic faith, put to",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0172",
+  "typed": "GREGORY",
+  "ocr": "",
+  "before": "",
+  "why": "the scan misreads a speaker's name, printed in black letter"
+ },
+ {
+  "passage": "0172",
+  "typed": "well",
+  "ocr": "",
+  "before": "say pleaseth me very",
+  "why": "the scan's OCR misreads the word; the second scan reads as the text"
+ },
+ {
+  "passage": "0173",
+  "typed": "God, Eleutherius",
+  "ocr": "od dBl",
+  "before": "of the servant of",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0174",
+  "typed": "more",
+  "ocr": "",
+  "before": "to molest him any",
+  "why": "the scan's OCR misreads the word; the second scan reads as the text"
+ },
+ {
+  "passage": "0177",
+  "typed": "compunction",
+  "ocr": "com",
+  "before": "the divers kinds of",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0178",
+  "typed": "blessings",
+  "ocr": "blessing",
+  "before": "thus: Give me your",
+  "why": "the scan's OCR misreads the word; the second scan reads as the text"
+ },
+ {
+  "passage": "0178",
+  "typed": "beneath",
+  "ocr": "",
+  "before": "that which was wet",
+  "why": "the scan's OCR misreads the word; the second scan reads as the text"
+ },
+ {
+  "passage": "0181",
+  "typed": "Marimianus, Bishop",
+  "ocr": "apartmtanus IBis op",
+  "before": "citizens. Chapter Thirty-six: of",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0198",
+  "typed": "return",
+  "ocr": "re Mm",
+  "before": "into the earth they",
+  "why": "the scan's OCR misreads the word; the second scan reads as the text"
+ },
+ {
+  "passage": "0198",
+  "typed": "is",
+  "ocr": "",
+  "before": "of men and beasts",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0201",
+  "typed": "goest",
+  "ocr": "go est",
+  "before": "in hell whither thou",
+  "why": "the scan's OCR breaks one word in two, or joins two"
+ },
+ {
+  "passage": "0208",
+  "typed": "",
+  "ocr": "be Departure of abbot ope",
+  "before": "afterward in the same",
+  "why": "the scan takes in a running head, which the text leaves out"
+ },
+ {
+  "passage": "0208",
+  "typed": "Hope's",
+  "ocr": "pope's",
+  "before": "the departure of Abbot",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0210",
+  "typed": "Priest's soul, called Ursinus",
+  "ocr": "IPnest's 0 OUl CalleO ftJrSinUS I",
+  "before": "the departure of a",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0213",
+  "typed": "Galla",
+  "ocr": "al a H",
+  "before": "of a Nun called",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0215",
+  "typed": "sick",
+  "ocr": "mk",
+  "before": "of a poor man,",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0218",
+  "typed": "engraven",
+  "ocr": "en graven",
+  "before": "arms as excellently well",
+  "why": "the scan's OCR breaks one word in two, or joins two"
+ },
+ {
+  "passage": "0225",
+  "typed": "Bethel",
+  "ocr": "",
+  "before": "that was sent to",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0226",
+  "typed": "bodies",
+  "ocr": "",
+  "before": "general resurrection of our",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0237",
+  "typed": "of",
+  "ocr": "or",
+  "before": "did in the company",
+  "why": "the scan's OCR misreads the word; the second scan reads as the text"
+ },
+ {
+  "passage": "0246",
+  "typed": "",
+  "ocr": "con",
+  "before": "dead. And so, by",
+  "why": "the print has a slip, \"con-conferring\" (p. 221); the text has \"conferring\""
+ },
+ {
+  "passage": "0248",
+  "typed": "reviving",
+  "ocr": "retiring",
+  "before": "of the death and",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0254",
+  "typed": "Sodom",
+  "ocr": "",
+  "before": "of the men of",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0255",
+  "typed": "the boy Theodorus",
+  "ocr": "toe",
+  "before": "that which happened to",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0257",
+  "typed": "Monk of Iconia",
+  "ocr": "ajionfeof 31 conia I",
+  "before": "and of a certain",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0275",
+  "typed": "",
+  "ocr": "Concerning Dreams",
+  "before": "reverence insinuate that the",
+  "why": "the scan takes in a running head, which the text leaves out"
+ },
+ {
+  "passage": "0278",
+  "typed": "his burial",
+  "ocr": "W initial",
+  "before": "Valentinus, that was after",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0280",
+  "typed": "of a monk called Justus",
+  "ocr": "",
+  "before": "and of the soul",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0281",
+  "typed": "called Tauriana",
+  "ocr": "calledTauriana",
+  "before": "John in the place",
+  "why": "the scan's OCR breaks one word in two, or joins two"
+ },
+ {
+  "passage": "0283",
+  "typed": "of Bishop Cassius",
+  "ocr": "",
+  "before": "the life and departure",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0284",
+  "typed": "by his",
+  "ocr": "bp W",
+  "before": "one that was taken",
+  "why": "the scan misreads the title, printed in black letter; the title was read on the page image"
+ },
+ {
+  "passage": "0275",
+  "typed": "soothsayings",
+  "ocr": "sooth sayings",
+  "before": "that are compared with",
+  "why": "the scan's OCR breaks one word in two, or joins two"
+ }
+]

@@ -104,8 +104,15 @@ def _fact_as_is(show: str, kind: str | None, *texts: str) -> dict[str, tuple[Not
 # build carries must be here: the check refuses one
 # that is not, so a new note is given its kind before it ships.
 PASSAGE_NOTES: dict[str, Note | None] = {
+    # 5.6c: the prayers on the Passion in St. Bridget's Revelations.
+    "The fifteen prayers of this chapter have long gone under the saint's name, but are "
+    "probably not hers.": caution(
+        "authorship", "Long published under the saint's name, but probably not by her."),
     # 5.6b: Campion's Tenth Reason, one sentence of which Rickaby paraphrased.
     **_as_is("card", "wording", "The translator paraphrases one sentence of this chapter."),
+    # 5.6a: Ambrose's Letter XXIII (Quasten III).
+    "This letter is thought not to be Ambrose's.": caution(
+        "authorship", "This letter is thought not to be genuine."),
     "Abridged in Schroeder (1937).": ABRIDGED,
     "Summarised by Schroeder (1937); not the full text of this canon.": SUMMARY,
     "Extract, in R. J. Deferrari's translation of Denzinger, The Sources of Catholic Dogma "
@@ -189,6 +196,10 @@ PASSAGE_NOTES: dict[str, Note | None] = {
     **_as_is("card", "incomplete",
         "The Creed of Nicaea, which this letter quotes in full, is omitted: the translator left "
         "it in Greek."),
+    # 5.6a: Ambrose's Letters, the Council of Aquileia (381), whose speakers include the two.
+    **_as_is("card", "authority",
+        "Palladius and Secundianus, who speak in these Proceedings, are the Arian bishops the "
+        "Council condemned."),
 }
 # `summa._missing_note`'s wordings, each exactly as built: a new one stops the build
 # until it is added here.
@@ -239,6 +250,67 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     **_fact_as_is("overview", None,
         "Written between 1875 and 1889 and first published in 1918, in Robert Bridges's "
         "edition."),
+    # 5.6c's Life and Revelations of Saint Gertrude (`ingest.scanned_books.GERTRUDE_NOTE`).
+    **_fact_as_is("overview", "incomplete",
+        "Gertrude wrote Part II herself; the nuns of her monastery compiled Parts III to V. "
+        "The translator left out some chapters and passages; Part I, the translator's own life of "
+        "her, is not included here."),
+    # 5.6c's Spiritual Doctrine (`ingest.scanned_books.LALLEMANT_NOTE`).
+    **_fact_as_is("overview", "authorship",
+        "Father Lallemant's teaching as Fathers John Rigoleu and John Joseph Seurin wrote it down; "
+        "Father Peter Champion published it in 1694."),
+    # 5.6c's Letters of John of Avila (`ingest.scanned_books.AVILA_NOTE`).
+    "Twenty-five of his letters, chosen from the whole collection by the Benedictines of "
+    "Stanbrook.": (overview("Twenty-five of his letters, chosen from the whole collection by "
+                            "the translators.", "incomplete"),),
+    # 5.6c's Praise of Glory (`ingest.scanned_books.ELIZABETH_NOTE`).
+    **_fact_as_is("overview", "incomplete",
+        "Her own writings only: two retreats, her prayer to the Trinity, and letters. The book prints "
+        "them after her prioress's life of her, which is not included here."),
+    # 5.6c's Thoughts of the Curé of Ars (`ingest.scanned_books.VIANNEY_THOUGHTS_NOTE`).
+    **_fact_as_is("overview", "authorship",
+        "His sayings, as those who heard him wrote them down, in a selection whose preface is dated "
+        "1867."),
+    # 5.6c's Spirit of the Curé of Ars (`ingest.scanned_books.VIANNEY_SPIRIT_NOTE`).
+    **_fact_as_is("overview", "incomplete",
+        "His words as others recorded them: the catechisms and homilies in Alfred Monnin's book, the "
+        "exhortations in a French book of 1856. Monnin's introductions and his portrait of the saint "
+        "are not included here."),
+    # 5.6c's Dialogue of Catherine of Siena (`ingest.scanned_books.CATHERINE_NOTE`).
+    **_fact_as_is("overview", "incomplete",
+        "This edition leaves out a later group of chapters on God's providence, 135 to 153 in the "
+        "usual numbering. Its chapters 135 to 148, on obedience, are the usual 154 to 167."),
+    # 5.6c's Revelations of St. Bridget (`ingest.scanned_books.BRIDGET_NOTE`).
+    "Extracts, chosen from her collected revelations for what they say of the life and Passion "
+    "of Christ and the life of his Mother. They are private revelations: the Church permits them "
+    "to be read but does not require anyone to believe them. Where no speaker is named, it is "
+    "usually the Blessed Virgin.": (
+        overview("Extracts, chosen from her collected revelations for what they say of the life "
+                 "and Passion of Christ and the life of his Mother.", "incomplete"),
+        overview("They are private revelations: the Church permits them to be read but does not "
+                 "require anyone to believe them. Where no speaker is named, it is usually the "
+                 "Blessed Virgin.", "authority")),
+    # 5.6c's Spiritual Combat and Fisher's Penitential Psalms (`SCUPOLI_NOTE`, `FISHER_NOTE`).
+    **_fact_as_is("overview", "incomplete",
+        "This printing's preface, and the short pieces on death and penitence at its end, by an "
+        "unknown hand, are not included here.",
+        "The edition's preface, glossary and notes on older words are not included here."),
+    # 5.6c's Peace of the Soul (`ingest.scanned_books.BONILLA_NOTE`).
+    **_fact_as_is("overview", "authorship",
+        "Long printed with The Spiritual Combat and taken for Scupoli's; now generally held to be "
+        "the work of the Spanish Franciscan named here."),
+    "First published in 1877; this is the third edition (1890), to which Patmore added "
+    "Amelia and his other poems in the same verse.": (
+        overview("First published in 1877; this is the third edition (1890), to which "
+                 "Patmore added Amelia and his other poems in the same verse."),),
+    "Only the six poems first collected here, after his death; the rest of the selection is "
+    "in his Poems, Sister Songs and New Poems.": (
+        overview("Only the six poems first collected here, after his death; the rest of the "
+                 "selection is in his Poems, Sister Songs and New Poems.", "incomplete"),),
+    "Written between 1875 and 1889 and first published in 1918, in Robert Bridges's "
+    "edition.": (
+        overview("Written between 1875 and 1889 and first published in 1918, in Robert "
+                 "Bridges's edition."),),
     # 5.6c's Divine Office (`ingest.alphonsus_scans.DIVINE_OFFICE_NOTE`).
     **_fact_as_is("overview", None,
         "The psalms are numbered as in the Vulgate, for most of the Psalter one lower than in "
@@ -343,6 +415,28 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     # 5.6a: Salvian's On the Government of God (`ingest.salvian_government.NOTE`): the
     # whole work is cut short, so the overview says so once.
     **_fact_as_is("overview", "incomplete", "The surviving text breaks off in Book VIII."),
+    # 5.6a: the ANF volumes' whole works (1.8e).
+    "Not by Methodius: no ancient writer mentions it.": (
+        caution("authorship", "No ancient writer mentions it."),),
+    "Not by Julius Africanus; an apocryphal legend.": (
+        caution("authorship", "An apocryphal legend."),),
+    "The manuscripts give it to Julius Africanus, but no ancient writer does.": (caution(
+        "authorship", "The manuscripts give it to Julius Africanus, but no ancient writer "
+                      "does."),),
+    **_fact_as_is("card", "authorship",
+        "A later legend of Peter of Alexandria's martyrdom, not an authentic record of his "
+        "trial. The end is lost.",
+        "Not by Tertullian. The poems are by several unknown writers, most of them later than "
+        "he.",
+        "Not a letter and not by Clement of Rome: a homily, the oldest Christian sermon that "
+        "survives."),
+    **_fact_as_is("overview", None,
+        "The ancient liturgy of Jerusalem, named after the apostle James; the text grew over "
+        "centuries.",
+        "The ancient liturgy of Alexandria, named after the evangelist Mark; the text grew "
+        "over centuries.",
+        "The East Syrian liturgy named after Addai and Mari, held to be the apostles of "
+        "Mesopotamia."),
     "Not by Justin Martyr.": (),
     "Not by Justin Martyr. Riedweg (1994) proposes Marcellus of Ancyra, with a question "
     "mark.": (caution("authorship", "Riedweg (1994) proposes Marcellus of Ancyra as the "
@@ -357,6 +451,19 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "Its attribution to Lactantius is doubtful.": (),
     "Its attribution to Basil is doubtful.": (),
     "Not by Gregory Thaumaturgus.": (),
+    # The Commentary on S. Luke (5.6a): its "(fragments)" sections and parts of other
+    # sermons.
+    **_fact_as_is("overview", None,
+        "Where the Syriac is lost, in whole sermons or parts of them, the text comes from "
+        "extracts in medieval Greek commentaries, some of which may not be Cyril's."),
+    # Ambrose's Letters (Library of the Fathers 45, 5.6a).
+    "Letter XXIII is thought not to be Ambrose's.": (
+        overview("Letter XXIII is thought not to be genuine."),),
+    # The Dialogue on the Life of Chrysostom (5.6a): its "Palladius" is spoken of in it.
+    "The work names no author and is generally attributed to Palladius, Bishop of "
+    "Helenopolis; the bishop who speaks in it is unnamed.": (
+        overview("The work names no author; the attribution given here is the general one. The "
+                 "bishop who speaks in it is unnamed."),),
     "Written by Hegemonius; Archelaus is the bishop who debates Mani in it.": (
         overview("Archelaus is the bishop who debates Mani in it."),),
     "This is Jerome's revision of the commentary: he replaced Victorinus's comments on the "
@@ -411,6 +518,39 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     **_fact_as_is("card", "authorship",
         "Some manuscripts give these lectures to Cyril's successor, John of Jerusalem; the "
         "Catechism cites them as Cyril's."),
+    # 5.6a: De Sacramentis (Thompson, 1919).
+    **_fact_as_is("card", "authorship",
+        "Long thought another writer's, as this translation's title has it; scholars now "
+        "generally hold it genuine, written down as it was preached."),
+    # 5.6a: the Didascalia (Connolly, 1929).
+    **_fact_as_is("card", "authorship",
+        "Written in the name of the twelve apostles by an unknown bishop, probably in northern "
+        "Syria, and known whole only in Syriac; the Greek is lost but for a fragment."),
+    # 5.6a: Bishop Sarapion's Prayer-Book (Wordsworth, 1923).
+    "Authorship disputed: two of the prayers bear Sarapion's name, and Quasten gives him them all; "
+    "a later study finds several hands, with Sarapion perhaps the compiler.": (caution(
+        "authorship", "Two of the prayers bear his name; Quasten gives him them all, a later study "
+                      "finds several hands and makes him perhaps the compiler."),),
+    # 5.6a: Budge's Paradise of the Holy Fathers (1907).
+    **_fact_as_is("card", "authorship",
+        "Sayings of the monks of the Egyptian desert, first gathered by unknown hands, perhaps "
+        "at the end of the 5th century; some pieces are later, and the order is that of a "
+        "Syriac collection made in the 7th century in the Church of the East.",
+        "Stories of monks and nuns by unknown writers, as a Syriac collection of the 7th "
+        "century, made in the Church of the East, has them; it gave them to Palladius.",
+        "Stories of Pachomius and his monks by an unknown writer, one of several early "
+        "accounts of his life, from a Syriac collection of the 7th century made in the Church "
+        "of the East.",
+        "By an unknown writer, one of seven travellers who visited the monks of Egypt in 394 "
+        "and 395; the Syriac wrongly gives it to Jerome."),
+    # 5.6a: Basil's Ascetic Works (Clarke, 1925).
+    "Its attribution to Basil is disputed: some modern scholars have rejected it, but "
+    "this edition's translator, among others, holds it his.": (caution(
+        "authorship", "This attribution is disputed: some modern scholars have rejected it, but "
+                      "this edition's translator, among others, holds the work genuine."),),
+    **_fact_as_is("card", "authorship",
+        "Handed down among Basil's ascetic works, but scholars now generally hold that "
+        "others wrote them."),
     # 5.6a: Boethius's De fide catholica. The header names Boethius.
     "Its attribution to Boethius is disputed: the best manuscripts give it no title or "
     "author, though they hold it among his theological works.": (caution(
@@ -447,6 +587,18 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "Beck holds only its core to be Ephrem's, the rest a later expansion.": (caution(
         "authorship", "Beck holds only its core to be genuine, the rest a later "
                       "expansion."),),
+    # 5.6a: his Select Metrical Hymns and Homilies (Burgess, 1853).
+    "Authorship disputed: Brock calls the attribution of Hymns 1 to 22 and 26 to Ephrem "
+    "dubious; the others are not among those Beck re-edited.": (caution(
+        "authorship", "Brock calls the attribution of Hymns 1 to 22 and 26 dubious; the "
+                      "others to 34 are not among those Beck re-edited."),),
+    "Hymn 35 is Hymn 49 on Faith.": (record("Hymn 49 on Faith"),),
+    **_fact_as_is("overview", None,
+        "Homilies 1 and 2 are Hymns 11 and 12 on Paradise; 3, 4, 7, 8 and 9 are Hymns 23, 67, "
+        "42, 29 and 1 on Faith; 5 and 6 are Hymns 14 and 27 against Heresies.",
+        # 5.6a: his Rhythms on the Faith (Morris, 1847).
+        "The first 80 of the 87 Hymns on Faith.",
+        "The six verse homilies on Faith, which the edition translated here divides into three."),
     "The letter of the friend whose questions the Demonstrations answer.": (
         record("The letter of the friend whose questions the Demonstrations answer"),),
     # 5.6a: Cassian's Conference XIII (Carter, 7 Dec 2026: kept, with this note), as the
@@ -633,6 +785,17 @@ DOCUMENT_NOTES: dict[str, tuple[Note, ...]] = {
     # Its translator "revised, rearranged, and … abridged" it (Introduction, 1883; 5.6c).
     "medieval/theologians-sinnersguide00luis-sinners-guide": (caution(
         "incomplete", "This translation is revised and abridged."),),
+    # Gregory's Dialogues in the English of 1608 (5.6a).
+    "church-fathers/dialoguesofsaint00greg-dialogues": (caution(
+        "wording", "A translation of 1608: it calls St. Benedict \"Bennet\"."),),
+    # The title is the edition's; her name is now usually given as Egeria (5.6a).
+    "church-fathers/pilgrimageofethe00mccliala-pilgrimage": (overview(
+        "Etheria is the translators' form of the author's name. The only manuscript has lost "
+        "its opening, its end and some leaves between.", "incomplete"),),
+    # The edition calls him Adamnan (5.6a).
+    "church-fathers/lifesaintcolumb00adamgoog-life-of-columba": (overview(
+        "Adamnan is this edition's form of the author's name. The place names and dates in "
+        "brackets are the translation's.", "wording"),),
 }
 
 # The translator of each scanned edition a council takes passages from (the passage's
@@ -718,6 +881,7 @@ _TRANSLATIONS = {
     "Vatican English": "The Vatican's English translation",
     # The Bible's badge names it (rule 1), and so does the Catechism's required notice.
     "WEB-C": "",
+    "DRA": "",
     "United States edition (1997)": "",
 }
 # The translations the card names as stored.
@@ -729,6 +893,12 @@ _TRANSLATIONS_AS_IS = frozenset({
     "Anonymous translation (Revell, about 1895)",
     "Anonymous translation (Burns Oates & Washbourne, about 1910)",
     "Anonymous translation (Christian Press Association, 1907)",
+    "Anonymous translation (D. & J. Sadlier, 1862)",
+    "Anonymous translation (Dornin, 1817)",
+    "Anonymous translation (Burns, Lambert, and Oates, 1865)",
+    "Anonymous translation (Burns & Lambert, 1855)",
+    "Anonymous translation (Burns and Lambert, 1863)",
+    "Anonymous translation (Burns & Oates, about 1870)",
     # The Catena Aurea's Oxford translation names no single translator (5.6b; R6).
     "Oxford translation, edited by John Henry Newman (1842)",
     # The Statues' Oxford translation names no translator in NPNF1-09 (5.6a).
@@ -759,6 +929,7 @@ _BODIES = ("Fathers of ", "Benedictines of ")
 # Documents written in English, whose card names no translator (5.6b): Newman's works,
 # Chesterton's.
 WRITTEN_IN_ENGLISH = frozenset({
+    "1fcafd03-1b27-5956-9f55-8e07c6e85930",   # Fisher, Seven Penitential Psalms
     "dc1ce3df-36b5-53c0-a8d6-2f667dd900ec",   # Apologia pro Vita Sua
     "a510ccd1-2127-5472-830a-ed0d9263207f",   # An Essay on the Development of Christian Doctrine
     "95f2b6c0-0997-5555-8ba3-86dde970c3bc",   # The Idea of a University
@@ -783,6 +954,10 @@ WRITTEN_IN_ENGLISH = frozenset({
     "9b979088-9281-5c1d-93d5-8802b1e44852",   # Selected Poems of Francis Thompson
     "928c3580-57d8-5fed-8379-32a6b8163fd8",   # The Unknown Eros
     "210db2cb-b9b9-5550-be1b-4ca40934e0a8",   # Principle in Art
+    "9c2ad2a0-0e2a-53d9-8065-d50cc4eb9541",   # Growth in Holiness
+    "43f97e9a-4002-51a9-ac6c-740be8eaf6a2",   # All for Jesus
+    "42198974-41b9-52eb-bbc6-9327113e931a",   # The Belief of Catholics
+    "0e895033-8789-5e24-b476-65b6cfba52b7",   # The Thing: Why I Am a Catholic
     "94b9de03-f2f7-5c0d-b28c-e656a846dc39",   # A Letter to the Duke of Norfolk
     "aca61adb-6996-588e-b4d0-ef742ecc9935",   # Discourses to Mixed Congregations
     "fbacf825-ac91-5867-a593-849ec982eefe",   # Meditations and Devotions (Newman)

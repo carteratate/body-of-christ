@@ -1,0 +1,464 @@
+[
+ {
+  "passage": "0001",
+  "find": "taldng",
+  "replace": "taking",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0003",
+  "find": "thce",
+  "replace": "thee",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0016",
+  "find": "frorm",
+  "replace": "from",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0016",
+  "find": "cnvelopest",
+  "replace": "envelopest",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0029",
+  "find": "His fail",
+  "replace": "His fan",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0038",
+  "find": "Bock was",
+  "replace": "Rock was",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0041",
+  "find": "thisremedy",
+  "replace": "this remedy",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0048",
+  "find": "82. Your",
+  "replace": "32. Your",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0058",
+  "find": "tenderplumage",
+  "replace": "tender plumage",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0064",
+  "find": "belter",
+  "replace": "better",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0072",
+  "find": "clone,",
+  "replace": "done,",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0072",
+  "find": "Jlesh",
+  "replace": "flesh",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0077",
+  "find": "sackcloths He",
+  "replace": "sackcloth. He",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0080",
+  "find": "deliriously",
+  "replace": "deliciously",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0083",
+  "find": "usmore",
+  "replace": "us more",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0084",
+  "find": "augels",
+  "replace": "angels",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0085",
+  "find": "8. When Adam",
+  "replace": "3. When Adam",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0002",
+  "find": "howmanifold",
+  "replace": "how manifold",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0004",
+  "find": "wiliest",
+  "replace": "willest",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0007",
+  "find": "ye he obedient",
+  "replace": "ye be obedient",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0007",
+  "find": "about with, divers",
+  "replace": "about with divers",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0009",
+  "find": "the , envious",
+  "replace": "the envious",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0010",
+  "find": "This,you",
+  "replace": "This, you",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0012",
+  "find": "To whom, ye",
+  "replace": "To whom ye",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0014",
+  "find": "I. had rather",
+  "replace": "I had rather",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0016",
+  "find": "Catholics, derived",
+  "replace": "Catholics derived",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0017",
+  "find": "of the , Apostles",
+  "replace": "of the Apostles",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0019",
+  "find": "thou shall have",
+  "replace": "thou shalt have",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0020",
+  "find": "own, profit",
+  "replace": "own profit",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0028",
+  "find": "moreover that:",
+  "replace": "moreover that",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0028",
+  "find": "wrought about: with",
+  "replace": "wrought about with",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0028",
+  "find": "chosen' of",
+  "replace": "chosen of",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0028",
+  "find": "having, been",
+  "replace": "having been",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0029",
+  "find": "sword? \" There",
+  "replace": "sword? \"There",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0029",
+  "find": "say, \" but",
+  "replace": "say, \"but",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0030",
+  "find": "A \" Spouse",
+  "replace": "A \"Spouse",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0032",
+  "find": "because fully Where",
+  "replace": "because fully. Where",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0032",
+  "find": "the \" people",
+  "replace": "the \"people",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0037",
+  "find": "When thou shall return and mourn, then shall thou",
+  "replace": "When thou shalt return and mourn, then shalt thou",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0040",
+  "find": "eyes. , He",
+  "replace": "eyes. He",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0043",
+  "find": "And 1 will",
+  "replace": "And I will",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0043",
+  "find": "thou shall bind",
+  "replace": "thou shalt bind",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0044",
+  "find": "on earthy &c.",
+  "replace": "on earth, &c.",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0047",
+  "find": "and, mingled",
+  "replace": "and mingled",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0048",
+  "find": "the. devil",
+  "replace": "the devil",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0050",
+  "find": "ask,and",
+  "replace": "ask, and",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0050",
+  "find": "thou shall pray",
+  "replace": "thou shalt pray",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0057",
+  "find": "you,never",
+  "replace": "you, never",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0059",
+  "find": "Though. Noah",
+  "replace": "Though Noah",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0060",
+  "find": "Job,could",
+  "replace": "Job, could",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0065",
+  "find": "indi-ligently",
+  "replace": "indiligently",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0071",
+  "find": "will 1 look",
+  "replace": "will I look",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0074",
+  "find": "What will, thou",
+  "replace": "What wilt thou",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0075",
+  "find": "when: sick",
+  "replace": "when sick",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0085",
+  "find": "dust thou shall",
+  "replace": "dust thou shalt",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0085",
+  "find": "Thou shall not commit adultery, thou shall not kill, thou shall not covet",
+  "replace": "Thou shalt not commit adultery, thou shalt not kill, thou shalt not covet",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0087",
+  "find": "victim,.",
+  "replace": "victim.",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0089",
+  "find": "earthy,so",
+  "replace": "earthy, so",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0089",
+  "find": "is what, we",
+  "replace": "is what we",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0089",
+  "find": "is, life, eternal",
+  "replace": "is, life eternal",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0089",
+  "find": "it. blessedly",
+  "replace": "it blessedly",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0041",
+  "find": "Wiliest thou not that the",
+  "replace": "Willest thou not that the",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0041",
+  "find": "Wiliest thou not that what",
+  "replace": "Willest thou not that what",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0016",
+  "find": "or Synedrium?",
+  "replace": "or Synedrium?'",
+  "why": "the print leaves the quotation open; its end is certain"
+ },
+ {
+  "passage": "0033",
+  "find": "Which is in heaven. Why",
+  "replace": "Which is in heaven.\" Why",
+  "why": "the print leaves the quotation open; its end is certain"
+ },
+ {
+  "passage": "0040",
+  "find": "in newness of life. What",
+  "replace": "in newness of life.\" What",
+  "why": "the print leaves the quotation open; its end is certain"
+ },
+ {
+  "passage": "0050",
+  "find": "pray for it. Thou",
+  "replace": "pray for it.\" Thou",
+  "why": "the print leaves the quotation open; its end is certain"
+ },
+ {
+  "passage": "0011",
+  "find": "fellow-soldier;",
+  "replace": "fellow-soldier,",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0087",
+  "find": "did no sin, neither",
+  "replace": "did no sin; neither",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0053",
+  "find": "he saith. Sufficient",
+  "replace": "he saith, Sufficient",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0078",
+  "find": "he saith. when",
+  "replace": "he saith, when",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0083",
+  "find": "return!\n\nAmen.",
+  "replace": "return! Amen.",
+  "why": "the scan runs the line on"
+ },
+ {
+  "passage": "0089",
+  "find": "not by sight. 8. This",
+  "replace": "not by sight.\n\n8. This",
+  "why": "the scan opens a paragraph here"
+ },
+ {
+  "passage": "0055",
+  "find": "Phoenicians",
+  "replace": "Phenicians",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0050",
+  "find": "have anyhow proved",
+  "replace": "have any how proved",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0028",
+  "find": "the Holy Spirit\" Well! say",
+  "replace": "the Holy Spirit.\" Well! say",
+  "why": "the scan prints the full stop"
+ },
+ {
+  "passage": "0029",
+  "find": "the Name of Christ' Are there",
+  "replace": "the Name of Christ.' Are there",
+  "why": "the scan prints the full stop"
+ }
+]

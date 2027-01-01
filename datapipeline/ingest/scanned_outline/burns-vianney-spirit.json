@@ -1,0 +1,669 @@
+[
+ {
+  "kind": "section",
+  "key": "catechism-1",
+  "level": 1,
+  "label": "Catechism 1. On Salvation",
+  "short": "Catechism 1",
+  "paras": [
+   "I.",
+   "CATECHISM ON SALVATION."
+  ],
+  "show": [
+   "Catechism 1",
+   "On Salvation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "catechism-2",
+  "level": 1,
+  "label": "Catechism 2. On the Love of God",
+  "short": "Catechism 2",
+  "paras": [
+   "II.",
+   "CATECHISM ON THE LOVE OF GOD."
+  ],
+  "show": [
+   "Catechism 2",
+   "On the Love of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "catechism-3",
+  "level": 1,
+  "label": "Catechism 3. On the Prerogatives of the Pure Soul",
+  "short": "Catechism 3",
+  "paras": [
+   "III.",
+   "CATECHISM ON THE PREROGATIVES OF THE PURE SOUL."
+  ],
+  "show": [
+   "Catechism 3",
+   "On the Prerogatives of the Pure Soul"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "catechism-4",
+  "level": 1,
+  "label": "Catechism 4. On the Holy Spirit",
+  "short": "Catechism 4",
+  "paras": [
+   "IV.",
+   "CATECHISM ON THE HOLY SPIRIT."
+  ],
+  "show": [
+   "Catechism 4",
+   "On the Holy Spirit"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "catechism-5",
+  "level": 1,
+  "label": "Catechism 5. On the Blessed Virgin",
+  "short": "Catechism 5",
+  "paras": [
+   "V.",
+   "CATECHISM ON THE BLESSED VIRGIN."
+  ],
+  "show": [
+   "Catechism 5",
+   "On the Blessed Virgin"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "catechism-6",
+  "level": 1,
+  "label": "Catechism 6. On the Sanctification of Sunday",
+  "short": "Catechism 6",
+  "paras": [
+   "VI.",
+   "CATECHISM ON THE SANCTIFICATION OF SUNDAY."
+  ],
+  "show": [
+   "Catechism 6",
+   "On the Sanctification of Sunday"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "catechism-7",
+  "level": 1,
+  "label": "Catechism 7. On the Word of God",
+  "short": "Catechism 7",
+  "paras": [
+   "VII.",
+   "CATECHISM ON THE WORD OF GOD."
+  ],
+  "show": [
+   "Catechism 7",
+   "On the Word of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "catechism-8",
+  "level": 1,
+  "label": "Catechism 8. On Prayer",
+  "short": "Catechism 8",
+  "paras": [
+   "VIII.",
+   "CATECHISM ON PRAYER."
+  ],
+  "show": [
+   "Catechism 8",
+   "On Prayer"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "catechism-9",
+  "level": 1,
+  "label": "Catechism 9. On the Priesthood",
+  "short": "Catechism 9",
+  "paras": [
+   "IX.",
+   "CATECHISM ON THE PRIESTHOOD."
+  ],
+  "show": [
+   "Catechism 9",
+   "On the Priesthood"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "catechism-10",
+  "level": 1,
+  "label": "Catechism 10. On the Holy Sacrifice of the Mass",
+  "short": "Catechism 10",
+  "paras": [
+   "X.",
+   "CATECHISM ON THE HOLY SACRIFICE OF THE MASS."
+  ],
+  "show": [
+   "Catechism 10",
+   "On the Holy Sacrifice of the Mass"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "catechism-11",
+  "level": 1,
+  "label": "Catechism 11. On the Real Presence",
+  "short": "Catechism 11",
+  "paras": [
+   "XI.",
+   "CATECHISM ON THE REAL PRESENCE."
+  ],
+  "show": [
+   "Catechism 11",
+   "On the Real Presence"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "catechism-12",
+  "level": 1,
+  "label": "Catechism 12. On Communion",
+  "short": "Catechism 12",
+  "paras": [
+   "XII.",
+   "CATECHISM ON COMMUNION."
+  ],
+  "show": [
+   "Catechism 12",
+   "On Communion"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "catechism-13",
+  "level": 1,
+  "label": "Catechism 13. On Frequent Communion",
+  "short": "Catechism 13",
+  "paras": [
+   "XIII.",
+   "CATECHISM ON FREQUENT COMMUNION."
+  ],
+  "show": [
+   "Catechism 13",
+   "On Frequent Communion"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "catechism-14",
+  "level": 1,
+  "label": "Catechism 14. On Sin",
+  "short": "Catechism 14",
+  "paras": [
+   "XIV.",
+   "CATECHISM ON SIN."
+  ],
+  "show": [
+   "Catechism 14",
+   "On Sin"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "catechism-15",
+  "level": 1,
+  "label": "Catechism 15. On Sin (continued)",
+  "short": "Catechism 15",
+  "paras": [
+   "XV.",
+   "ON THE SAME SUBJECT."
+  ],
+  "show": [
+   "Catechism 15",
+   "On the Same Subject"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "catechism-16",
+  "level": 1,
+  "label": "Catechism 16. On Pride",
+  "short": "Catechism 16",
+  "paras": [
+   "XVI.",
+   "CATECHISM ON PRIDE."
+  ],
+  "show": [
+   "Catechism 16",
+   "On Pride"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "catechism-17",
+  "level": 1,
+  "label": "Catechism 17. On Impurity",
+  "short": "Catechism 17",
+  "paras": [
+   "XVII.",
+   "CATECHISM ON IMPURITY."
+  ],
+  "show": [
+   "Catechism 17",
+   "On Impurity"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "catechism-18",
+  "level": 1,
+  "label": "Catechism 18. On Confession",
+  "short": "Catechism 18",
+  "paras": [
+   "XVIII.",
+   "CATECHISM ON CONFESSION."
+  ],
+  "show": [
+   "Catechism 18",
+   "On Confession"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "catechism-19",
+  "level": 1,
+  "label": "Catechism 19. On the Cardinal Virtues",
+  "short": "Catechism 19",
+  "paras": [
+   "XIX.",
+   "CATECHISM ON THE CARDINAL VIRTUES."
+  ],
+  "show": [
+   "Catechism 19",
+   "On the Cardinal Virtues"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "catechism-20",
+  "level": 1,
+  "label": "Catechism 20. On Hope",
+  "short": "Catechism 20",
+  "paras": [
+   "XX.",
+   "CATECHISM ON HOPE."
+  ],
+  "show": [
+   "Catechism 20",
+   "On Hope"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "catechism-21",
+  "level": 1,
+  "label": "Catechism 21. On Suffering",
+  "short": "Catechism 21",
+  "paras": [
+   "XXI.",
+   "CATECHISM ON SUFFERING."
+  ],
+  "show": [
+   "Catechism 21",
+   "On Suffering"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "homily-1",
+  "level": 1,
+  "label": "Homily 1. On the Parable of the Cockle",
+  "short": "Homily 1",
+  "paras": [
+   "I.",
+   "HOMILY ON THE PARABLE OF THE COCKLE."
+  ],
+  "show": [
+   "Homily 1",
+   "On the Parable of the Cockle"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "homily-2",
+  "level": 1,
+  "label": "Homily 2. On the Parable of the Labourers",
+  "short": "Homily 2",
+  "paras": [
+   "II.",
+   "HOMILY ON THE PARABLE OF THE LABOURERS."
+  ],
+  "show": [
+   "Homily 2",
+   "On the Parable of the Labourers"
+  ]
+ },
+ {
+  "kind": "drop",
+  "paras": [
+   "[We seem to find here, in a simple form, adapted to a country audience, the method of the ancient Fathers; their broad and luminous manner of interpreting and developing the sense of the Gospel — not stopping at the letter of it, but penetrating into the mysteries it contains, revealing its treasures of wisdom and of love, showing the harmony of the two Testaments, the accomplishment of prophecy, the relations of the past and the future, of doctrines and commandments."
+  ]
+ },
+ {
+  "kind": "drop",
+  "paras": [
+   "Every one will observe the beauty of the comparison of the little fishes just hatched swimming in the wide seas, with the Blessed Virgin plunged from her birth in the ocean of divine grace.]"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "homily-3",
+  "level": 1,
+  "label": "Homily 3. On the Gospel for the First Sunday in Lent",
+  "short": "Homily 3",
+  "paras": [
+   "III.",
+   "HOMILY ON THE GOSPEL FOR THE FIRST SUNDAY IN LENT."
+  ],
+  "show": [
+   "Homily 3",
+   "On the Gospel for the First Sunday in Lent"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "homily-4",
+  "level": 1,
+  "label": "Homily 4. On the Gospel for the Twenty-First Sunday after Pentecost",
+  "short": "Homily 4",
+  "paras": [
+   "IV.",
+   "HOMILY ON THE GOSPEL FOR THE TWENTY-FIRST SUNDAY AFTER PENTECOST."
+  ],
+  "show": [
+   "Homily 4",
+   "On the Gospel for the Twenty-First Sunday after Pentecost"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "homily-5",
+  "level": 1,
+  "label": "Homily 5. For the Last Sunday in the Year",
+  "short": "Homily 5",
+  "paras": [
+   "V.",
+   "HOMILY FOR THE LAST SUNDAY IN THE YEAR."
+  ],
+  "show": [
+   "Homily 5",
+   "For the Last Sunday in the Year"
+  ]
+ },
+ {
+  "kind": "drop",
+  "paras": [
+   "PART IV."
+  ]
+ },
+ {
+  "kind": "drop",
+  "paras": [
+   "SEVENTEEN EXHORTATIONS OF THE CURÉ OF ARS."
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "exhortation-1",
+  "level": 1,
+  "label": "Exhortation 1",
+  "short": "Exhortation 1",
+  "paras": [
+   "I."
+  ],
+  "show": [
+   "Exhortation 1"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "exhortation-2",
+  "level": 1,
+  "label": "Exhortation 2. On Death",
+  "short": "Exhortation 2",
+  "paras": [
+   "II.",
+   "ON DEATH."
+  ],
+  "show": [
+   "Exhortation 2",
+   "On Death"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "exhortation-3",
+  "level": 1,
+  "label": "Exhortation 3. On the Last Judgment",
+  "short": "Exhortation 3",
+  "paras": [
+   "III.",
+   "ON THE LAST JUDGMENT."
+  ],
+  "show": [
+   "Exhortation 3",
+   "On the Last Judgment"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "exhortation-4",
+  "level": 1,
+  "label": "Exhortation 4. On Sin",
+  "short": "Exhortation 4",
+  "paras": [
+   "IV.",
+   "ON SIN."
+  ],
+  "show": [
+   "Exhortation 4",
+   "On Sin"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "exhortation-5",
+  "level": 1,
+  "label": "Exhortation 5. On Temptations",
+  "short": "Exhortation 5",
+  "paras": [
+   "V.",
+   "ON TEMPTATIONS."
+  ],
+  "show": [
+   "Exhortation 5",
+   "On Temptations"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "exhortation-6",
+  "level": 1,
+  "label": "Exhortation 6. On Pride",
+  "short": "Exhortation 6",
+  "paras": [
+   "VI.",
+   "ON PRIDE."
+  ],
+  "show": [
+   "Exhortation 6",
+   "On Pride"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "exhortation-7",
+  "level": 1,
+  "label": "Exhortation 7. On Avarice",
+  "short": "Exhortation 7",
+  "paras": [
+   "VII.",
+   "ON AVARICE."
+  ],
+  "show": [
+   "Exhortation 7",
+   "On Avarice"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "exhortation-8",
+  "level": 1,
+  "label": "Exhortation 8. On Luxury",
+  "short": "Exhortation 8",
+  "paras": [
+   "VIII.",
+   "ON LUXURY."
+  ],
+  "show": [
+   "Exhortation 8",
+   "On Luxury"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "exhortation-9",
+  "level": 1,
+  "label": "Exhortation 9. On Envy",
+  "short": "Exhortation 9",
+  "paras": [
+   "IX.",
+   "ON ENVY."
+  ],
+  "show": [
+   "Exhortation 9",
+   "On Envy"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "exhortation-10",
+  "level": 1,
+  "label": "Exhortation 10. On Gluttony",
+  "short": "Exhortation 10",
+  "paras": [
+   "X.",
+   "ON GLUTTONY."
+  ],
+  "show": [
+   "Exhortation 10",
+   "On Gluttony"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "exhortation-11",
+  "level": 1,
+  "label": "Exhortation 11. On Anger",
+  "short": "Exhortation 11",
+  "paras": [
+   "XI.",
+   "ON ANGER."
+  ],
+  "show": [
+   "Exhortation 11",
+   "On Anger"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "exhortation-12",
+  "level": 1,
+  "label": "Exhortation 12. On Sloth",
+  "short": "Exhortation 12",
+  "paras": [
+   "XII.",
+   "ON SLOTH."
+  ],
+  "show": [
+   "Exhortation 12",
+   "On Sloth"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "exhortation-13",
+  "level": 1,
+  "label": "Exhortation 13. On Grace",
+  "short": "Exhortation 13",
+  "paras": [
+   "XIII.",
+   "ON GRACE."
+  ],
+  "show": [
+   "Exhortation 13",
+   "On Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "exhortation-14",
+  "level": 1,
+  "label": "Exhortation 14. On Habitual Grace",
+  "short": "Exhortation 14",
+  "paras": [
+   "XIV.",
+   "ON HABITUAL GRACE."
+  ],
+  "show": [
+   "Exhortation 14",
+   "On Habitual Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "exhortation-15",
+  "level": 1,
+  "label": "Exhortation 15. On Prayer",
+  "short": "Exhortation 15",
+  "paras": [
+   "XV.",
+   "ON PRAYER."
+  ],
+  "show": [
+   "Exhortation 15",
+   "On Prayer"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "exhortation-16",
+  "level": 1,
+  "label": "Exhortation 16. On the Love of God",
+  "short": "Exhortation 16",
+  "paras": [
+   "XVI.",
+   "ON THE LOVE OF GOD.*"
+  ],
+  "show": [
+   "Exhortation 16",
+   "On the Love of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "exhortation-17",
+  "level": 1,
+  "label": "Exhortation 17. On Paradise",
+  "short": "Exhortation 17",
+  "paras": [
+   "XVII.",
+   "ON PARADISE."
+  ],
+  "show": [
+   "Exhortation 17",
+   "On Paradise"
+  ]
+ }
+]

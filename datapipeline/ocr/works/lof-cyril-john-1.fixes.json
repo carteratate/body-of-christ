@@ -922,5 +922,251 @@
   "find": "him, in the sepulchre",
   "replace": "him in the sepulchre",
   "why": "p. 508 prints 'him in the sepulchre'; the transcription had 'him, in the sepulchre'"
+ },
+ {
+  "passage": "0024",
+  "find": "Son,, and",
+  "replace": "Son, and",
+  "why": "the page prints 'Son, and'; the transcription had 'Son,, and'"
+ },
+ {
+  "passage": "0145",
+  "find": "Adam,, giving",
+  "replace": "Adam, giving",
+  "why": "the page prints 'Adam, giving'; the transcription had 'Adam,, giving'"
+ },
+ {
+  "passage": "0145",
+  "find": "Father,as",
+  "replace": "Father, as",
+  "why": "the page separates the two words; the space was lost in the transcription"
+ },
+ {
+  "passage": "0150",
+  "find": "Flesh,. He",
+  "replace": "Flesh, He",
+  "why": "the page prints 'Flesh, He'; the transcription had 'Flesh,. He'"
+ },
+ {
+  "passage": "0302",
+  "find": "him,, yet",
+  "replace": "him, yet",
+  "why": "the page prints 'him, yet'; the transcription had 'him,, yet'"
+ },
+ {
+  "passage": "0543",
+  "find": "Life,. For",
+  "replace": "Life. For",
+  "why": "the page prints 'Life. For'; the transcription had 'Life,. For'"
+ },
+ {
+  "passage": "0570",
+  "find": "rather,the",
+  "replace": "rather, the",
+  "why": "the page separates the two words; the space was lost in the transcription"
+ },
+ {
+  "passage": "0584",
+  "find": "brutish,, and",
+  "replace": "brutish, and",
+  "why": "the page prints 'brutish, and'; the transcription had 'brutish,, and'"
+ },
+ {
+  "passage": "0587",
+  "find": "reading,for",
+  "replace": "reading, for",
+  "why": "the page separates the two words; the space was lost in the transcription"
+ },
+ {
+  "passage": "0691",
+  "find": "reverse:must",
+  "replace": "reverse must",
+  "why": "the page prints 'reverse must'; the transcription had 'reverse:must'"
+ },
+ {
+  "passage": "0702",
+  "find": "view,we",
+  "replace": "view, we",
+  "why": "the page separates the two words; the space was lost in the transcription"
+ },
+ {
+  "passage": "0024",
+  "find": "fire from, the Lord",
+  "replace": "fire from the Lord",
+  "why": "the page prints 'fire from the Lord'; the transcription had 'fire from, the Lord'"
+ },
+ {
+  "passage": "0046",
+  "find": "the Father and, the Father",
+  "replace": "the Father and the Father",
+  "why": "the page prints 'the Father and the Father'; the transcription had 'the Father and, the Father'"
+ },
+ {
+  "passage": "0117",
+  "find": "deliver me from, the body",
+  "replace": "deliver me from the body",
+  "why": "the page prints 'deliver me from the body'; the transcription had 'deliver me from, the body'"
+ },
+ {
+  "passage": "0136",
+  "find": "nor did lie receive",
+  "replace": "nor did he receive",
+  "why": "the page prints 'nor did he receive'; the transcription had 'nor did lie receive'"
+ },
+ {
+  "passage": "0154",
+  "find": "that are horn of",
+  "replace": "that are born of",
+  "why": "the page prints 'that are born of'; the transcription had 'that are horn of'"
+ },
+ {
+  "passage": "0160",
+  "find": "essentially into, the",
+  "replace": "essentially into the",
+  "why": "the page prints 'essentially into the'; the transcription had 'essentially into, the'"
+ },
+ {
+  "passage": "0194",
+  "find": "For Ho would",
+  "replace": "For He would",
+  "why": "the page prints 'For He would'; the transcription had 'For Ho would'"
+ },
+ {
+  "passage": "0257",
+  "find": "ceconomy",
+  "replace": "oeconomy",
+  "why": "the page prints 'oeconomy'; the transcription had 'ceconomy'"
+ },
+ {
+  "passage": "0281",
+  "find": "bat shines",
+  "replace": "but shines",
+  "why": "the page prints 'but shines'; the transcription had 'bat shines'"
+ },
+ {
+  "passage": "0288",
+  "find": "see that Ho is",
+  "replace": "see that He is",
+  "why": "the page prints 'see that He is'; the transcription had 'see that Ho is'"
+ },
+ {
+  "passage": "0296",
+  "find": "for ho is",
+  "replace": "for he is",
+  "why": "the page prints 'for he is'; the transcription had 'for ho is'"
+ },
+ {
+  "passage": "0305",
+  "find": "say that Ho is",
+  "replace": "say that He is",
+  "why": "the page prints 'say that He is'; the transcription had 'say that Ho is'"
+ },
+ {
+  "passage": "0316",
+  "find": "powerfnl",
+  "replace": "powerful",
+  "why": "the page prints 'powerful'; the transcription had 'powerfnl'"
+ },
+ {
+  "passage": "0357",
+  "find": "all bat teaching",
+  "replace": "all but teaching",
+  "why": "the page prints 'all but teaching'; the transcription had 'all bat teaching'"
+ },
+ {
+  "passage": "0357",
+  "find": "(says Ho)",
+  "replace": "(says He)",
+  "why": "the page prints '(says He)'; the transcription had '(says Ho)'"
+ },
+ {
+  "passage": "0390",
+  "find": "not Ms writings",
+  "replace": "not his writings",
+  "why": "the page prints 'not his writings'; the transcription had 'not Ms writings'"
+ },
+ {
+  "passage": "0435",
+  "find": "which strengthened the heart",
+  "replace": "which strengtheneth the heart",
+  "why": "the page prints 'which strengtheneth the heart'; the transcription had 'which strengthened the heart'"
+ },
+ {
+  "passage": "0448",
+  "find": "the tvork of",
+  "replace": "the work of",
+  "why": "the page prints 'the work of'; the transcription had 'the tvork of'"
+ },
+ {
+  "passage": "0469",
+  "find": "of whom if is",
+  "replace": "of whom it is",
+  "why": "the page prints 'of whom it is'; the transcription had 'of whom if is'"
+ },
+ {
+  "passage": "0496",
+  "find": "might he made like",
+  "replace": "might be made like",
+  "why": "the page prints 'might be made like'; the transcription had 'might he made like'"
+ },
+ {
+  "passage": "0518",
+  "find": "how earnest thou",
+  "replace": "how camest thou",
+  "why": "the page prints 'how camest thou'; the transcription had 'how earnest thou'"
+ },
+ {
+  "passage": "0574",
+  "find": "how earnest thou",
+  "replace": "how camest thou",
+  "why": "the page prints 'how camest thou'; the transcription had 'how earnest thou'"
+ },
+ {
+  "passage": "0623",
+  "find": "thou shall circumcise",
+  "replace": "thou shalt circumcise",
+  "why": "the page prints 'thou shalt circumcise'; the transcription had 'thou shall circumcise'"
+ },
+ {
+  "passage": "0696",
+  "find": "I hear record of Myself",
+  "replace": "I bear record of Myself",
+  "why": "the page prints 'I bear record of Myself'; the transcription had 'I hear record of Myself'"
+ },
+ {
+  "passage": "0722",
+  "find": "slack in, his",
+  "replace": "slack in his",
+  "why": "the page prints 'slack in his'; the transcription had 'slack in, his'"
+ },
+ {
+  "passage": "0753",
+  "find": "wise Ho asked",
+  "replace": "wise He asked",
+  "why": "the page prints 'wise He asked'; the transcription had 'wise Ho asked'"
+ },
+ {
+  "passage": "0754",
+  "find": "lowly than Ho is",
+  "replace": "lowly than He is",
+  "why": "the page prints 'lowly than He is'; the transcription had 'lowly than Ho is'"
+ },
+ {
+  "passage": "0755",
+  "find": "nor over overstep",
+  "replace": "nor ever overstep",
+  "why": "the page prints 'nor ever overstep'; the transcription had 'nor over overstep'"
+ },
+ {
+  "passage": "0763",
+  "find": "talte away",
+  "replace": "take away",
+  "why": "the page prints 'take away'; the transcription had 'talte away'"
+ },
+ {
+  "passage": "0226",
+  "find": "ye shall, eat the good",
+  "replace": "ye shall eat the good",
+  "why": "the page prints 'ye shall eat the good'; the transcription had 'ye shall, eat the good'"
  }
 ]

@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import { COLLECTION_SCOPES } from "./collection-scopes";
-import { canonicalTranslation, createSearchDraft, transitionSearchDraft, type SearchDraftInitial } from "./search-draft";
+import { canonicalTranslation } from "./bible-translations";
+import { createSearchDraft, transitionSearchDraft, type SearchDraftInitial } from "./search-draft";
 
 
 const biblePreferences = {
@@ -13,6 +14,19 @@ const biblePreferences = {
 describe("Bible translation", () => {
   it.each(["cpdv", "NABRE", "", null, undefined, 3])("does not read %s as a translation", (value) => {
     expect(canonicalTranslation(value)).toBeNull();
+  });
+
+  it("changes only the translation when one is chosen, and saves it", () => {
+    const { papal } = COLLECTION_SCOPES;
+    const narrowed = transitionSearchDraft(
+      createSearchDraft({ ...biblePreferences, default_collections: ["bible", "papal"] }),
+      { type: "scope-only", collection: "papal", facet: "genres", value: papal.genres[0].value });
+    const chosen = transitionSearchDraft(narrowed, { type: "translation-chosen", translation: "DRA" });
+    expect(chosen).toEqual({ ...narrowed, translation: "DRA", preferences: { ...narrowed.preferences, preferred_translation: "DRA" } });
+    expect(createSearchDraft(chosen.preferences!).translation).toBe("DRA");
+    for (const translation of ["DRA", "douay-rheims", "NABRE"]) {
+      expect(transitionSearchDraft(chosen, { type: "translation-chosen", translation })).toBe(chosen);
+    }
   });
 });
 

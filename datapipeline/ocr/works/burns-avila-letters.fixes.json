@@ -1,0 +1,1183 @@
+[
+ {
+  "passage": "0001",
+  "find": "letter i",
+  "replace": "LETTER I",
+  "why": "p. 17: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "TO SAINT TERESA,\n\nDISCUSSING HER",
+  "replace": "TO SAINT TERESA, DISCUSSING HER",
+  "why": "p. 17: heading over two printed lines joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "St. Teresa was led by God along such extraordinary paths and granted so many sublime and miraculous favours, as to cause both the Saint herself, as well as many other people, to fear that she was deluded by the devil. She consulted several theologians who were unable to agree on the subject and the Inquisitor, Soto de Salazar, advised her to write a clear account of her spiritual life and prayer and submit it to the judgment of Blessed John of Avila, \" who\" he said, had \" so much experience and authority, that, if he approve of your book, your mind may be set at rest for ever.\" This narration of the Saint constitutes the well known \" Life of St. Teresa, written by herself\" which is considered by the Church a standard treatise on mystical 'Theology. The following favourable reply from Blessed John of dvila, made probably about 1563, brought her great comfort, as she tells us in her letters. On hearing of his death, St. Teresa wept, saying, \" the Church has lost one of her chief pillars, and many souls are deprived of a guide and support, of whom I am one\"\n\n",
+  "replace": "",
+  "why": "p. 17: the translators' own introduction, printed in italics, left out per the book notes. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "because\n\nyd. i. I considered",
+  "replace": "because I considered",
+  "why": "p. 17-18: printer's signature 'Vol. I.' at the page foot (OCR 'yd. i.') removed and the paragraph it split joined. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "com municate",
+  "replace": "communicate",
+  "why": "p. 20: OCR split 'communicate', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "continues": true,
+  "why": "p. 22: 'our neighbour.' continues 0004's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "O * our neighbour",
+  "replace": "our neighbour",
+  "why": "p. 22: OCR 'O *' for nothing in print. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "Continue in in this path",
+  "replace": "Continue in this path",
+  "why": "p. 23: the print doubles 'in' over the line end ('Continue in / in this path'), a typesetting slip. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "a knowledge or yourself",
+  "replace": "a knowledge of yourself",
+  "why": "p. 23: OCR 'or' for 'of'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "letter it",
+  "replace": "LETTER II",
+  "why": "p. 24: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "AND DR. LOARTE ON\n\nTHEIR ENTERING",
+  "replace": "AND DR. LOARTE ON THEIR ENTERING",
+  "why": "p. 24: heading over two printed lines joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "\n\nFather Diego de Gusman and Doctor Loarte were amongst the earliest disciples of Blessed John of Avila to enter the Society of Jesus.",
+  "replace": "",
+  "why": "p. 24: the translators' own introduction, printed in italics, left out per the book notes. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "'The former, who may be called his first-born spiritual child, was son of Count Baylen, but renounced his rank and wealth in early youth to become a priest. He spent fifteen years in preaching with great fruit and was then, in 1552, received into the Society of Jesus by St. Francis Borgia. He continued his former work until called to Rome by St. Ignatius Loyola, who sent him to preach in different parts of Italy: he died in Andalusia with the reputation of a Saint.\n\nDoctor Loarte was a famous theologian and assisted Father Gusman in his work in Spain, but his great humility made him choose the office of catechising children and hearing confessions. They were received together into the Society of Jesus and went to Rome at the same time. Doctor Loarte was afterwards made head of the college at Genoa, and died in Spain in 1582.\n\n",
+  "replace": "",
+  "why": "p. 24: the translators' own introduction, printed in italics, left out per the book notes. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "\" 1 am come",
+  "replace": "\" I am come",
+  "why": "p. 25: OCR '1' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "confi dence",
+  "replace": "confidence",
+  "why": "p. 25: OCR split 'confidence', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "main tenance",
+  "replace": "maintenance",
+  "why": "p. 26: OCR split 'maintenance', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "Re member",
+  "replace": "Remember",
+  "why": "p. 27: OCR split 'Remember', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "being despised. The fifth",
+  "replace": "being despised.\n\nThe fifth",
+  "why": "p. 28: paragraph break restored (the print indents the line). Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "humility.1 The first degree is the fear of God. The second,",
+  "replace": "humility.1\n\nThe first degree is the fear of God.\n\nThe second,",
+  "why": "p. 28: centred heading set apart as its own paragraph, and the break before 'The second' restored (indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "our own will. The third",
+  "replace": "our own will.\n\nThe third",
+  "why": "p. 28: paragraph break restored (the print indents the line). Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "is patience. The fifth, is the confession of sins. The sixth, is contempt of oneself. The seventh",
+  "replace": "is patience.\n\nThe fifth, is the confession of sins.\n\nThe sixth, is contempt of oneself.\n\nThe seventh",
+  "why": "p. 28: paragraph breaks restored (the print indents each degree). Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "spoken to. The tenth",
+  "replace": "spoken to.\n\nThe tenth",
+  "why": "p. 28: paragraph break restored (the print indents the line). Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "1 These are a short epitome of the famous twelve degrees of humility, contained in the 7th chapter of the Holy Rule of St. Benedict. Ten counsels to lead the soul in the way\n\nof salvation.",
+  "replace": "Ten counsels to lead the soul in the way of salvation.",
+  "why": "p. 28-29: page-foot note of p. 28 removed, and the centred heading of p. 29, over two printed lines, joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "suf ferings",
+  "replace": "sufferings",
+  "why": "p. 29: OCR split 'sufferings', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "imper fections",
+  "replace": "imperfections",
+  "why": "p. 29: OCR split 'imperfections', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "(Job VII. i.)",
+  "replace": "(Job VII. 1.)",
+  "why": "p. 30: OCR 'i' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "(i. Pet. V. 5.)",
+  "replace": "(1. Pet. V. 5.)",
+  "why": "p. 30: OCR 'i' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "who purposes entering\n\nthe religious state.",
+  "replace": "who purposes entering the religious state.",
+  "why": "p. 31: heading over two printed lines joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "contra dictions",
+  "replace": "contradictions",
+  "why": "p. 32: OCR split 'contradictions', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "un necessary",
+  "replace": "unnecessary",
+  "why": "p. 32: OCR split 'unnecessary', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "XL Do not",
+  "replace": "XI. Do not",
+  "why": "p. 32: OCR 'XL' for 'XI.'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "rot. /.\n\nLetter in",
+  "replace": "LETTER III",
+  "why": "p. 33-34: printer's signature 'Vol. I.' (OCR 'rot. /.') removed and the letter's black-letter number retyped. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "// was the custom in Spain at the time this letter was written, as we often read in St. Teresa's works, for young girls to consecrate themselves to our Lord by a vow of virginity and to live henceforth a life of penance in the world, like the consecrated virgins of the early Church. The letter is probably addressed to Dona Sancha Carillo, a court beauty, who on the eve of a brilliant marriage made her confession to B. John of Avila, and at once decided to renounce the world. She made a vow of chastity and lived a most austere life in a hermitage adjoining her father s house at Quadakazar. At the age of twenty-four, Andalusia being threatened with famine for want of water, Dona Sancha offered herself as a victim to appease Divine Justice that the country might be spared: God accepted the sacrifice, a time of plenty followed and the virgin was afflicted with the terrible disease of which she died on August i^th 1537. // was for Dona Sancha that B. John of Avila wrote his celebrated treatise called \" Audi Filial Her life has been written by Father Martin de Roa, S. J.\n\n",
+  "replace": "",
+  "why": "p. 34: the translators' own introduction, printed in italics, left out per the book notes. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "thou sand",
+  "replace": "thousand",
+  "why": "p. 37: OCR split 'thousand', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "hap piness",
+  "replace": "happiness",
+  "why": "p. 38: OCR split 'happiness', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "letter to\n",
+  "replace": "LETTER IV\n",
+  "why": "p. 40: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "DUE PREPARATION FOR\n\nSAYING MASS.",
+  "replace": "DUE PREPARATION FOR SAYING MASS.",
+  "why": "p. 40: heading over two printed lines joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "From bis childhood Blessed John of Avila had a most ardent love for the Blessed Sacrament of the Altar. He spent two hours every morning in preparing to say Holy Mass and another hour in thanksgiving; and sometimes he took two or three hours to celebrate it. His great zeal for training priests was an outcome of this devotion, and he spared no effort to inculcate a like affection for this sacred Mystery on priests under his direction. During the infirmities of his later years, his greatest relief was to write about the Holy Eucharist and he has left many treatises and sermons on this subject.\n\n",
+  "replace": "",
+  "why": "p. 40: the translators' own introduction, printed in italics, left out per the book notes. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "dis positions",
+  "replace": "dispositions",
+  "why": "p. 41: OCR split 'dispositions', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "dis similarity",
+  "replace": "dissimilarity",
+  "why": "p. 41: OCR split 'dissimilarity', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "ought tc consult",
+  "replace": "ought to consult",
+  "why": "p. 41: OCR 'tc' for 'to' (broken 'o' in print). Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "con siderations",
+  "replace": "considerations",
+  "why": "p. 43: OCR split 'considerations', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "stand ing",
+  "replace": "standing",
+  "why": "p. 44: OCR split 'standing', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "Letter t)",
+  "replace": "LETTER V",
+  "why": "p. 49: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "FOR THE DEATH\n\nOF HER HUSBAND.",
+  "replace": "FOR THE DEATH OF HER HUSBAND.",
+  "why": "p. 49: heading over two printed lines joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "for his son\n\nFel. I., Isaac",
+  "replace": "for his son Isaac",
+  "why": "p. 49-50: printer's signature 'Vol. I.' (OCR 'Fel. I.,') removed and the paragraph it split joined. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "is only grier a to us",
+  "replace": "is only a grief to us",
+  "why": "p. 51: OCR 'grier' for 'grief'; the print has the two words transposed ('only / grief a to us'), a typesetting slip. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "with draw",
+  "replace": "withdraw",
+  "why": "p. 53: OCR split 'withdraw', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "continues": true,
+  "why": "p. 53: 'excessive grief' continues 0028's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "' O excessive",
+  "replace": "excessive",
+  "why": "p. 53: OCR specks before 'excessive' removed. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "continues": true,
+  "why": "p. 55: 'earnestly during' continues 0029's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "1 Esther v. 2. earnestly",
+  "replace": "earnestly",
+  "why": "p. 54-55: page-foot note of p. 54 removed. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "widow hood",
+  "replace": "widowhood",
+  "why": "p. 55: OCR split 'widowhood', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "Letter tu",
+  "replace": "LETTER VI",
+  "why": "p. 56: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "true chanty",
+  "replace": "true charity",
+  "why": "p. 57: OCR 'chanty' for 'charity'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "therefore 1 renounce",
+  "replace": "therefore I renounce",
+  "why": "p. 61: OCR '1' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "end! 6 2 Saint yohn of Avila\n\nletter fcii",
+  "replace": "end!\n\nLETTER VII",
+  "why": "p. 61-62: running head of p. 62 ('62 Saint John of Avila') removed and the letter's black-letter number retyped. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "tempt ations",
+  "replace": "temptations",
+  "why": "p. 62: OCR split 'temptations', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "Some times",
+  "replace": "Sometimes",
+  "why": "p. 63: OCR split 'Sometimes', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "Letter tnii",
+  "replace": "LETTER VIII",
+  "why": "p. 65: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "a nouey-Fol. I. making bee",
+  "replace": "a honey-making bee",
+  "why": "p. 65-66: OCR 'nouey' for 'honey', and the printer's signature 'Vol. I.' removed from the middle of the word. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "charitable away as",
+  "replace": "charitable a way as",
+  "why": "p. 67: OCR ran together 'a way'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "letter ir",
+  "replace": "LETTER IX",
+  "why": "p. 68: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "WHO WAS ONE\n\nOF BLESSED JOHN",
+  "replace": "WHO WAS ONE OF BLESSED JOHN",
+  "why": "p. 68: heading over two printed lines joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "AVILA's",
+  "replace": "AVILA'S",
+  "why": "p. 68: small capital S after the apostrophe read as lower case. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "THE grace",
+  "replace": "The grace",
+  "why": "p. 68: opening word in small capitals written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "(i Kings n. 8.)",
+  "replace": "(1 Kings II. 8.)",
+  "why": "p. 69: OCR 'i' for '1' and 'n' for the chapter number, printed in small capitals ('II'). Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "\"joy-\"",
+  "replace": "\"joy.\"",
+  "why": "p. 70: OCR '-' for the full stop. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "letter r",
+  "replace": "LETTER X",
+  "why": "p. 72: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "UNDERGOING CERTAIN\n\nPERSECUTIONS.",
+  "replace": "UNDERGOING CERTAIN PERSECUTIONS.",
+  "why": "p. 72: heading over two printed lines joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "BLESSED be",
+  "replace": "Blessed be",
+  "why": "p. 72: opening word in small capitals written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "IV. n.)",
+  "replace": "IV. 11.)",
+  "why": "p. 72: OCR 'n' for '11'. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "* the narrow way",
+  "replace": "' the narrow way",
+  "why": "p. 74: OCR '*' for the opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "doing so.. Who",
+  "replace": "doing so. Who",
+  "why": "p. 74: a speck read as a second full stop. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "Well do 1 know",
+  "replace": "Well do I know",
+  "why": "p. 75: OCR '1' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "can see, that Thou",
+  "replace": "can see that Thou",
+  "why": "p. 77: a speck below the line read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "yet Fie is",
+  "replace": "yet He is",
+  "why": "p. 77: OCR 'Fie' for 'He'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "per secutors",
+  "replace": "persecutors",
+  "why": "p. 78: OCR split 'persecutors', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "give them glcry",
+  "replace": "give them glory",
+  "why": "p. 78: OCR 'glcry' for 'glory' (broken 'o' in print). Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "dis honoured",
+  "replace": "dishonoured",
+  "why": "p. 78: OCR split 'dishonoured', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "think ing",
+  "replace": "thinking",
+  "why": "p. 80: OCR split 'thinking', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "himself and and of",
+  "replace": "himself and of",
+  "why": "p. 80: the print doubles 'and' over the line end ('himself and / and of'), a typesetting slip. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "(i. Cor.",
+  "replace": "(1. Cor.",
+  "why": "p. 80: OCR 'i' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "Letter ri",
+  "replace": "LETTER XI",
+  "why": "p. 81: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "FOR THE ABSENCE\n\nOF HER SON.",
+  "replace": "FOR THE ABSENCE OF HER SON.",
+  "why": "p. 81: heading over two printed lines joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "separated\n\nVol. I. 6 long years",
+  "replace": "separated long years",
+  "why": "p. 81-82: printer's signature 'Vol. I. 6' removed and the paragraph it split joined. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "a soul rilled as",
+  "replace": "a soul filled as",
+  "why": "p. 82: OCR 'rilled' for 'filled'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "remem-bereth",
+  "replace": "remembereth",
+  "why": "p. 84: word broken over two lines in print, joined. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "Hetter rii",
+  "replace": "LETTER XII",
+  "why": "p. 85: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "ON THE MANAGEMENT\n\nOF A HOUSEHOLD.",
+  "replace": "ON THE MANAGEMENT OF A HOUSEHOLD.",
+  "why": "p. 85: heading over two printed lines joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "I CONSIDER that",
+  "replace": "I consider that",
+  "why": "p. 85: opening word in small capitals written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "al though",
+  "replace": "although",
+  "why": "p. 85: OCR split 'although', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "personal satifaction",
+  "replace": "personal satisfaction",
+  "why": "p. 88: the print has 'satifaction', a typesetting slip. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "slacldy",
+  "replace": "slackly",
+  "why": "p. 88: OCR 'slacldy' for 'slackly'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "as 1 have said",
+  "replace": "as I have said",
+  "why": "p. 88: OCR '1' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "accus tomed",
+  "replace": "accustomed",
+  "why": "p. 88: OCR split 'accustomed', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "pains me to to see",
+  "replace": "pains me to see",
+  "why": "p. 88: the print doubles 'to', a typesetting slip. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "against me.' Thus",
+  "replace": "against me.'\" Thus",
+  "why": "p. 88: the print never closes the quotation opened at '\"Behave as if you were deaf'; the closing mark is supplied where the companion's words end, after the inner quotation. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "correction,\n\nif this",
+  "replace": "correction, and if this",
+  "why": "p. 88-89: 'and', the first word of the page's last line, lost by the OCR and the paragraph wrongly split there; restored and joined. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "under stand",
+  "replace": "understand",
+  "why": "p. 89: OCR split 'understand', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "strict ness",
+  "replace": "strictness",
+  "why": "p. 89: OCR split 'strictness', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "Letter riri",
+  "replace": "LETTER XIII",
+  "why": "p. 90: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "YOUR letter",
+  "replace": "Your letter",
+  "why": "p. 90: opening word in small capitals written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "afflic tions",
+  "replace": "afflictions",
+  "why": "p. 91: OCR split 'afflictions', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "mortifica tion",
+  "replace": "mortification",
+  "why": "p. 92: OCR split 'mortification', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "(Prov. VI. n.)",
+  "replace": "(Prov. VI. 11.)",
+  "why": "p. 93: OCR 'n' for '11'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "Letter r\n",
+  "replace": "LETTER XIV\n",
+  "why": "p. 95: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "IT is very",
+  "replace": "It is very",
+  "why": "p. 95: opening word in small capitals written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "discourage ment",
+  "replace": "discouragement",
+  "why": "p. 96: OCR split 'discouragement', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "letter rto",
+  "replace": "LETTER XV",
+  "why": "p. 98: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "CONSTITUTES TRUE\n\nHOLINESS.",
+  "replace": "CONSTITUTES TRUE HOLINESS.",
+  "why": "p. 98: heading over two printed lines joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "I HAVE received",
+  "replace": "I have received",
+  "why": "p. 98: opening word in small capitals written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "himself^\"",
+  "replace": "himself.\"",
+  "why": "p. 99: OCR '^' for the full stop. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "oppor tunity",
+  "replace": "opportunity",
+  "why": "p. 99: OCR split 'opportunity', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "letter rtoi",
+  "replace": "LETTER XVI",
+  "why": "p. 100: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "ENCOURAGING HER TO\n\nSERVE GOD.",
+  "replace": "ENCOURAGING HER TO SERVE GOD.",
+  "why": "p. 100: heading over two printed lines joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "aban doned",
+  "replace": "abandoned",
+  "why": "p. 100: OCR split 'abandoned', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "and net at the",
+  "replace": "and not at the",
+  "why": "p. 102: OCR 'net' for 'not' (broken 'o' in print). Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "pos session",
+  "replace": "possession",
+  "why": "p. 103: OCR split 'possession', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "0 Lord",
+  "replace": "O Lord",
+  "why": "p. 105: OCR '0' for 'O'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "In conclusion, 1 would",
+  "replace": "In conclusion, I would",
+  "why": "p. 105: OCR '1' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "Letter Mi",
+  "replace": "LETTER XVII",
+  "why": "p. 106: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "IN GOD. Your Grace,",
+  "replace": "IN GOD.\n\nYour Grace,",
+  "why": "p. 106: greeting set apart from the heading as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "when we we were",
+  "replace": "when we were",
+  "why": "p. 108: the print doubles 'we' over the line end ('when / we we were'), a typesetting slip. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "absti nence",
+  "replace": "abstinence",
+  "why": "p. 110: OCR split 'abstinence', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "letter jrtriit",
+  "replace": "LETTER XVIII",
+  "why": "p. 111: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "IN GREAT\n\nAFFLICTION.",
+  "replace": "IN GREAT AFFLICTION.",
+  "why": "p. 111: heading over two printed lines joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "but 1 hope",
+  "replace": "but I hope",
+  "why": "p. 111: OCR '1' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "con solations",
+  "replace": "consolations",
+  "why": "p. 111: OCR split 'consolations', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "confi dence",
+  "replace": "confidence",
+  "why": "p. 113: OCR split 'confidence', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "(i. Cor.",
+  "replace": "(1. Cor.",
+  "why": "p. 113: OCR 'i' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "continues": true,
+  "why": "p. 114: 'with them, how they are tempted' continues 0077's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "Vol. I. g with them",
+  "replace": "with them",
+  "why": "p. 113-114: printer's signature 'Vol. I. 8' removed. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "He docs not",
+  "replace": "He does not",
+  "why": "p. 115: OCR 'docs' for 'does'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "great ness",
+  "replace": "greatness",
+  "why": "p. 116: OCR split 'greatness', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "Letter rir",
+  "replace": "LETTER XIX",
+  "why": "p. 119: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "TEACHING HIM HOW\n\nTO LEAD A GOOD LIFE.",
+  "replace": "TEACHING HIM HOW TO LEAD A GOOD LIFE.",
+  "why": "p. 119: heading over two printed lines joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "I HAVE received",
+  "replace": "I have received",
+  "why": "p. 119: opening word in small capitals written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "according.to",
+  "replace": "according to",
+  "why": "p. 119: a speck read as a full stop, running two words together. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "mur muring",
+  "replace": "murmuring",
+  "why": "p. 120: OCR split 'murmuring', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "Cor poral",
+  "replace": "Corporal",
+  "why": "p. 120: OCR split 'Corporal', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "great merey,",
+  "replace": "great mercy,",
+  "why": "p. 121: the print has 'merey', a turned or wrong letter for 'mercy'. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "llettct rr",
+  "replace": "LETTER XX",
+  "why": "p. 125: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "HAD ASKKD WHAT\n\nCHARITY WAS.",
+  "replace": "HAD ASKED WHAT CHARITY WAS.",
+  "why": "p. 125: OCR 'ASKKD' for 'ASKED' (broken E in print), and the heading over two printed lines joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "(i Cor.",
+  "replace": "(1 Cor.",
+  "why": "p. 125: OCR 'i' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "through • a golden",
+  "replace": "through a golden",
+  "why": "p. 126: a speck read as a bullet. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "what- must",
+  "replace": "what must",
+  "why": "p. 127: a speck read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "(i. Cor.",
+  "replace": "(1. Cor.",
+  "why": "p. 128: OCR 'i' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "\"chanty\"",
+  "replace": "\"charity\"",
+  "why": "p. 128: OCR 'chanty' for 'charity'. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "continues": true,
+  "why": "p. 130: 'Him and cannot exist' continues 0090's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Vol. I. 9 Him and",
+  "replace": "Him and",
+  "why": "p. 129-130: printer's signature 'Vol. I. 9' removed. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "let us j< sing",
+  "replace": "let us joyfully sing",
+  "why": "p. 131: OCR 'j<' for 'joyfully' at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "(Ps. XGIV. i\".)",
+  "replace": "(Ps. XCIV. 1.)",
+  "why": "p. 131: OCR 'XGIV. i\"' for 'XCIV. 1'. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "LXXX11I",
+  "replace": "LXXXIII",
+  "why": "p. 131: OCR '11' for 'II'. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "letter m\n",
+  "replace": "LETTER XXI\n",
+  "why": "p. 135: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "must withraw its",
+  "replace": "must withdraw its",
+  "why": "p. 136: the print has 'withraw', a typesetting slip. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "(i. John",
+  "replace": "(1. John",
+  "why": "p. 136: OCR 'i' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "how every thing on",
+  "replace": "how everything on",
+  "why": "p. 138: word broken over two lines in print ('every-/thing'); the book prints 'everything' inside a line (p. 63). Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "itetter mi",
+  "replace": "LETTER XXII",
+  "why": "p. 141: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "THE INFANT JESUS\n\nAND OFFER HIM",
+  "replace": "THE INFANT JESUS AND OFFER HIM",
+  "why": "p. 141: heading over two printed lines joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "I WROTE to",
+  "replace": "I wrote to",
+  "why": "p. 141: opening word in small capitals written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "per petual",
+  "replace": "perpetual",
+  "why": "p. 141: OCR split 'perpetual', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "continues": true,
+  "why": "p. 141: 'Him when they found Him' continues 0100's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "o Him when they",
+  "replace": "Him when they",
+  "why": "p. 141: OCR 'o' for nothing in print ('to' already ends the line before). Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "swad dling",
+  "replace": "swaddling",
+  "why": "p. 142: OCR split 'swaddling', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "motive or our",
+  "replace": "motive of our",
+  "why": "p. 144: OCR 'or' for 'of'. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "accom panied",
+  "replace": "accompanied",
+  "why": "p. 144: OCR split 'accompanied', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "continues": true,
+  "why": "p. 146: 'not run in the treacherous path' continues 0103's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "Vol. I. »o not run",
+  "replace": "not run",
+  "why": "p. 145-146: printer's signature 'Vol. I. 10' removed. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "Letter mii",
+  "replace": "LETTER XXIII",
+  "why": "p. 147: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "TREATING OF HUMILITY,",
+  "replace": "TREATING OF HUMILITY, PRIDE, AND THE PERFECT LOVE OF GOD.",
+  "why": "p. 147: the heading's second printed line, cut off into 0105, joined to its first. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "PRIDE, AND THE PERFECT LOVE OF GOD. MAY God",
+  "replace": "May God",
+  "why": "p. 147: the heading's second printed line moved to 0104 with its first, and the opening word in small capitals written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "with maledictions, (Ecclus",
+  "replace": "with maledictions,\" (Ecclus",
+  "why": "p. 147: the print omits the closing quotation mark after 'maledictions,', a typesetting slip; supplied where the verse ends. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "insup portable",
+  "replace": "insupportable",
+  "why": "p. 148: OCR split 'insupportable', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "man think, basely",
+  "replace": "man think basely",
+  "why": "p. 148: a speck read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "concu piscence",
+  "replace": "concupiscence",
+  "why": "p. 150: OCR split 'concupiscence', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "If.selfishness",
+  "replace": "If selfishness",
+  "why": "p. 150: a speck read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "im perfect",
+  "replace": "imperfect",
+  "why": "p. 150: OCR split 'imperfect', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "praise worthy",
+  "replace": "praiseworthy",
+  "why": "p. 155: word broken over two lines in print; the book prints 'praiseworthy' inside a line (p. 157). Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "page dees not",
+  "replace": "page does not",
+  "why": "p. 155: OCR 'dees' for 'does' (broken 'o' in print). Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "truth fully",
+  "replace": "truthfully",
+  "why": "p. 155: OCR split 'truthfully', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "transi tory",
+  "replace": "transitory",
+  "why": "p. 157: OCR split 'transitory', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "them selves",
+  "replace": "themselves",
+  "why": "p. 158: OCR split 'themselves', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "(Ps. CV.i.)",
+  "replace": "(Ps. CV. 1.)",
+  "why": "p. 158: OCR 'i' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "Letter rrto",
+  "replace": "LETTER XXIV",
+  "why": "p. 159: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "GOD grant",
+  "replace": "God grant",
+  "why": "p. 159: opening word in small capitals written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "par ticipation",
+  "replace": "participation",
+  "why": "p. 159: OCR split 'participation', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "such av wonderful",
+  "replace": "such a wonderful",
+  "why": "p. 161: a speck read as 'v'. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "of His\n\nit Father",
+  "replace": "of His Father",
+  "why": "p. 161-162: printer's signature '11' (OCR 'it') removed and the paragraph it split joined. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "all things.\n\n* O ' might",
+  "replace": "all things, might",
+  "why": "p. 162: OCR specks '* O \\'' removed, full stop for comma, and the paragraph wrongly split there joined. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "defile ment",
+  "replace": "defilement",
+  "why": "p. 163: OCR split 'defilement', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "Letter rrto",
+  "replace": "LETTER XXV",
+  "why": "p. 164: letter's black-letter number, garbled by the OCR, retyped. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "PENTECOST AND\n\nCORPUS CHRISTI.",
+  "replace": "PENTECOST AND CORPUS CHRISTI.",
+  "why": "p. 164: heading over two printed lines joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "observ ances",
+  "replace": "observances",
+  "why": "p. 166: OCR split 'observances', broken over two lines in print. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "far-ofT",
+  "replace": "far-off",
+  "why": "p. 166: OCR 'ofT' for 'off'. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "\n\nm f f\\ /> f-f CV\n\n4 G 6052\n\nPrinted at Stanbrook Abbey, Worcester.",
+  "replace": "",
+  "why": "p. 168: library stamp ('406052'), specks and the printer's imprint ('Printed at Stanbrook Abbey, Worcester.') after the end of the text removed. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "cometh,\"-(St.",
+  "replace": "cometh,\"—(St.",
+  "why": "p. 43: OCR hyphen for the print's dash. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "He calls ' the narrow",
+  "replace": "He calls 'the narrow",
+  "why": "p. 74: stray space after the opening quotation mark. Checked against the page image."
+ }
+]

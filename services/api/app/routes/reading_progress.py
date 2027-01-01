@@ -33,6 +33,7 @@ def _item(row) -> ReadingProgressItem:
         collection=row["collection"],
         document_title=row["document_title"],
         author=row["author"],
+        translation=row.get("translation"),
     )
 
 
@@ -41,7 +42,7 @@ def _item(row) -> ReadingProgressItem:
 # `visible` empty, to say the document was removed.
 _SELECT_BASE = """
     SELECT rp.document_id, rp.chapter_key, rp.anchor, rp.updated_at,
-           d.collection, d.title AS document_title, d.author,
+           d.collection, d.title AS document_title, d.author, d.translation,
            chapter.chapter_label{retired}
     FROM reading_progress rp
     JOIN documents d ON d.id = rp.document_id

@@ -24,8 +24,9 @@ from dataclasses import dataclass
 from typing import Any
 
 from app.config import settings
+from app.rag import progress
 from app.rag.pipelines import trace as stage_trace
-from app.rag.steps import arrange, budget, rerank_cohere
+from app.rag.steps import arrange, budget, named_passages, rerank_cohere
 from app.rag.steps.cost_tracker import CostTracker
 from app.rag.steps.llm_rerank import listwise
 from app.rag.steps.llm_rerank.openai_provider import PROVIDER as LUNA_PROVIDER
@@ -306,7 +307,8 @@ def _trace_listwise(pool: list[RankedChunk], ranked: list[RankedChunk]) -> None:
         return
     trace.narrow(
         "listwise", pool, ranked, reason="", opaque=True,
-        parents=tuple(s.stage_id for s in trace.stages if s.stage == "seat_trim"),
+        parents=tuple(s.stage_id for s in trace.stages if s.stage == "named_passages")
+        or tuple(s.stage_id for s in trace.stages if s.stage == "seat_trim"),
         info={"fallback": "upstream_order_used"} if ranked is pool else None,
     )
 
@@ -373,6 +375,7 @@ async def run(
     terminal_candidate_budget: int | None = None,
     citations: Any = None,
     two_calls: arrange.ArrangeConfig | None = None,
+    names: named_passages.Names | None = None,
 ) -> tuple[list[RankedChunk], list[RankedChunk]]:
     """Rerank per `config`.
 
@@ -385,6 +388,8 @@ async def run(
 
     `two_calls`: the listwise call only rates, with its own prompt and reasoning setting,
     because a second call will pick and order the list (`steps/arrange.py`).
+
+    `names`: passages a model named, which join the listwise pool (`steps/named_passages.py`).
     """
     mode = config.mode
 
@@ -424,6 +429,12 @@ async def run(
     provider = config.provider()
     if two_calls is not None:
         provider = two_calls.rater(provider)
+    searched = pool
+    progress.report("scored", lambda: {"sent": progress.by_collection(searched)})
+    if names is not None:
+        pool = await names.join(pool)
+    progress.report("pooled", lambda: {
+        "total": len(pool), "joined": len(pool) - len(searched)})
     terminal_started = time.perf_counter()
     cost_before_terminal = cost_tracker.total_cost()
     ranked = await listwise.rerank_pool(
@@ -431,6 +442,10 @@ async def run(
         **({} if two_calls is None else {"prompt": arrange.rating_prompt}),
     )
     _trace_listwise(pool, ranked)
+    if ranked is pool:
+        # The call failed. What Cohere scored stands; nothing has judged the named passages.
+        ranked = searched
+    progress.report("rated", lambda: {"kept": sum(1 for r in ranked if r.include)})
     if terminal_candidate_budget is not None:
         logger.info(
             "focused terminal rerank: candidates=%d duration_seconds=%.3f cost=$%.6f",

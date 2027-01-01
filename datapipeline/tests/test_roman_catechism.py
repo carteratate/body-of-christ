@@ -201,3 +201,50 @@ def test_our_and_the_meaning_of_amen_are_marked_where_the_print_sets_them(docume
     assert amen.metadata["headings"] == [
         {"at": 0, "end": 26, "level": 3, "role": "heading"}]
     assert amen.content.startswith("Meaning of the Word “Amen”\n\nThe word amen")
+
+
+# The Eucharist's repeated sub-headings, and the topic each reference names.
+_TOPIC_REFERENCES = {
+    "26": "The Real Presence, Proof from Scripture",
+    "27": "The Real Presence, Proof from the Teaching of the Church",
+    "40": "Transubstantiation, Proof from Scripture",
+    "48": "The Accidents without a Subject, Proof from the Teaching of the Church",
+    "77": "The Mass Is a True Sacrifice, Proof from Scripture",
+}
+
+
+@needs_text
+def test_the_eucharists_repeated_sub_headings_name_their_topic(document):
+    by_anchor = {p.anchor: p for p in document.passages}
+    for n, words in _TOPIC_REFERENCES.items():
+        p = by_anchor[f"sacraments/eucharist/{n}"]
+        assert p.reference == f"Roman Catechism, Sacraments, The Eucharist, {words}"
+        assert p.unit_label == words.split(", ")[-1]      # the heading as printed
+    # Every other reference is its chapter and its heading alone.
+    others = [p for p in document.passages if p.unit_label and "part " not in p.reference
+              and p.anchor not in R._REFERENCE_TOPICS]
+    short = {f"roman-catechism/{c.key}": c.short for c in R.CHAPTERS}
+    assert all(p.reference == f"Roman Catechism, {short[p.chapter_key]}, {p.unit_label}"
+               for p in others)
+    assert len({p.reference for p in document.passages}) == len(document.passages)
+
+
+def test_a_topic_never_lands_on_another_section():
+    labels = {anchor: heading for anchor, (heading, _) in R._REFERENCE_TOPICS.items()}
+    assert R.topics(labels)["sacraments/eucharist/40"] == "Transubstantiation"
+    for anchor in labels:
+        with pytest.raises(ValueError, match=anchor):
+            R.topics({**labels, anchor: "Proof from the Fathers"})
+        with pytest.raises(ValueError, match=anchor):
+            R.topics({k: v for k, v in labels.items() if k != anchor})
+
+
+@needs_text
+def test_the_build_refuses_a_text_whose_eucharist_sections_moved():
+    def without(heading):
+        data = R.read_text(R.WORK)
+        return {**data, "passages": [
+            {**p, "text": "\n\n".join(q for q in p["text"].split("\n\n") if q != heading)}
+            for p in data["passages"]]}
+    with pytest.raises(ValueError, match="sacraments/eucharist/26 is headed"):
+        R.build_document(without("The Mystery of the Real Presence"))

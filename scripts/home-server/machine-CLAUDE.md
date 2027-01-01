@@ -25,3 +25,19 @@ you want him to look at must be reachable over Tailscale.
   shell. Its `ANTHROPIC_API_KEY` would switch Claude Code to billing that key.
 - **Remote control services** (`home-agents status`, tmux sockets `claude-a`,
   `claude-b`, `codex`) keep this machine reachable. Leave them running unless Carter asks.
+
+## Working with Carter
+
+- **Write so he can act without having read anything else.** Lead with the answer or the
+  decision. Say what each thing is and what it changes for readers: no item numbers, branch
+  names or experiment labels standing alone. For a table, say what is compared, what the
+  number means and which way is better.
+- **Answer every question in his message.**
+- **Check before you state.** Look at the thing itself, and say what you did not check. If
+  he doubts a result, measure again before you defend it or give way.
+- **Do it yourself before you send him to do it**, after looking for a tool or login that
+  can. Check a settings page's current layout before you describe it.
+- **Do what he asked, and only that.** Offer extra ideas; don't build them.
+- **He decides** what goes live, what costs money, and what an experiment compares or how it
+  is judged. Tell him about such a choice before acting on it. Decide the rest yourself and
+  say what you picked.

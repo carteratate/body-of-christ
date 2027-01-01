@@ -6,13 +6,16 @@ import { useAppContext } from "@/components/layout/AppShell";
 import { BottomBar } from "@/components/search/BottomBar";
 import { EmptyState } from "@/components/search/EmptyState";
 import { SearchResults } from "@/components/search/SearchResults";
-import { LoadingAnimation } from "@/components/search/LoadingAnimation";
+import { SearchJourney } from "@/components/search/journey/SearchJourney";
+import { secondsSince } from "@/lib/search-progress";
 import { SearchFailureScreen } from "@/components/search/SearchFailureScreen";
 import { IntentLink, RateLimitModal } from "@/components/common";
 import { useHydrated } from "@/lib/useHydrated";
 import {
   getGuestPreferenceDraft, GUEST_SEARCH_LIMIT, guestSearchesLeftLabel, saveGuestPreferenceDraft,
 } from "@/lib/trial";
+import { BIBLE_TRANSLATION, DOUAY_RHEIMS } from "@/lib/bible-translations";
+import { useLiveTranslations } from "@/lib/useLiveTranslations";
 import {
   createSearchDraft,
   DEFAULT_GUEST_SEARCH_PREFERENCES,
@@ -64,13 +67,17 @@ function SearchPageInner({
       : preferences ?? DEFAULT_GUEST_SEARCH_PREFERENCES,
   ));
   const activeCollections = draft.collections;
-  const translation = draft.translation;
+  const liveTranslations = useLiveTranslations();
+  // A remembered choice that is not live is searched as the default. Until the API says
+  // what is live the choice goes out as it is: the API decides the same way.
+  const translation = liveTranslations && !liveTranslations.includes(draft.translation)
+    ? BIBLE_TRANSLATION : draft.translation;
   const [searchValue, setSearchValue] = useState<string>("");
   const [visibleCollections, setVisibleCollections] = useState<string[]>(
     () => [...(restoredGuestSearch?.visibleCollections ?? [])],
   );
-  // Measured footprint of the query bubble shown during the animation — passed to
-  // LoadingAnimation so its radial constellation shrinks to never overlap the bubble.
+  // Measured footprint of the query bubble shown during the animation, which
+  // SearchJourney keeps its picture clear of.
   const [bubbleSize, setBubbleSize] = useState<{ width: number; height: number } | null>(null);
   const [showFirstSearchHint, setShowFirstSearchHint] = useState(false);
   const [showFirstContextHint, setShowFirstContextHint] = useState(false);
@@ -215,6 +222,13 @@ function SearchPageInner({
     if (next !== draft) setDraft(next);
   }
 
+  function handleChooseTranslation(chosen: string) {
+    const next = transitionSearchDraft(draft, { type: "translation-chosen", translation: chosen });
+    if (next === draft) return;
+    saveDefault(next);
+    setDraft(next);
+  }
+
   function handleSelectQuery(text: string) {
     setSearchValue(text);
     handleSearch(text);
@@ -247,12 +261,10 @@ function SearchPageInner({
       <div className="relative flex-1 min-h-0 overflow-y-auto px-4 pt-4 pb-2">
         {/* Animation overlay — scoped to content area only, BottomBar stays visible */}
         {searchView.showAnimation && (
-          <LoadingAnimation
+          <SearchJourney
             key={searchView.animationRunId}
-            collections={searchView.submittedCollections.length > 0 ? [...searchView.submittedCollections] : [...activeCollections]}
-            isQueryDone={searchView.queryDone}
-            retrievalStarted={searchView.retrievalStarted}
-            ranking={searchView.phase === "ranking"}
+            events={searchView.steps}
+            clock={() => secondsSince(searchView.startedAt)}
             onFiltersReady={() => sendMilestone("filters-ready")}
             onReadyToShow={() => sendMilestone("ready-to-reveal")}
             onFadeComplete={() => sendMilestone("fade-complete")}
@@ -265,7 +277,7 @@ function SearchPageInner({
         )}
 
         {/* Keep the revealed query in normal flow so results reserve its height.
-            During the animation fade, z-20 places it above the z-10 overlay. */}
+            During the animation, z-20 places it above the z-10 overlay. */}
         {searchView.queryBubbleVisible && searchView.submittedQuery && (
           <div
             ref={bubbleRef}
@@ -356,6 +368,8 @@ function SearchPageInner({
         onToggleCollection={handleToggleCollection}
         excluded={draft.excluded}
         onScopeEvent={handleScopeEvent}
+        translation={translation}
+        onChooseTranslation={liveTranslations?.includes(DOUAY_RHEIMS) ? handleChooseTranslation : undefined}
         preferenceSaveStatus={isGuest ? null : searchDefaultPhase}
         searchValue={searchValue}
         onSearchChange={setSearchValue}

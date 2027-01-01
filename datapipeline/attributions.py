@@ -86,6 +86,67 @@ DOCUMENTS: dict[str, dict] = {
     "church-fathers/third-century-3/vi.ix": {
         "certainty": "disputed", "attribution_note": _DOUBTFUL.format("Pamphilus"),
         "basis": f"{PLAN}, Labels for works that stay"},
+    # The whole works of the ANF volumes (1.8e, added under 5.6a, 28 Dec 2026).
+    "church-fathers/second-century/vi.v": {
+        "certainty": "genuine", "basis": "Quasten I (Spanish), Clement of Alexandria, pp. 330-331"},
+    "church-fathers/third-century-2/iv.iii": {
+        "certainty": "genuine", "basis": "Quasten I (Spanish), Cyprian, the Vita Cypriani"},
+    "church-fathers/third-century-3/xi.iv": {
+        "certainty": "genuine", "basis": "Quasten I (Spanish), Methodius, On Free Will"},
+    "church-fathers/third-century-3/xi.viii": {
+        "certainty": "pseudonymous",
+        "attribution_note": "Not by Methodius: no ancient writer mentions it.",
+        "basis": "ANF 6, the editor's notice (Dupin); not among Methodius's works in "
+                 "Quasten I (Spanish)"},
+    "church-fathers/third-century-3/ix.iii": {
+        "certainty": "anonymous",
+        "attribution_note": "A later legend of Peter of Alexandria's martyrdom, not an "
+                            "authentic record of his trial. The end is "
+                            "lost.",
+        "basis": "Quasten I (Spanish), Peter of Alexandria, pp. 422-426"},
+    "church-fathers/third-century-3/v.iv": {
+        "certainty": "pseudonymous",
+        "attribution_note": "Not by Julius Africanus; an apocryphal legend.",
+        "basis": "ANF 6, the editors' notice; not among Africanus's works in Quasten I "
+                 "(Spanish)"},
+    "church-fathers/third-century-3/v.vi": {
+        "certainty": "anonymous",
+        "attribution_note": "The manuscripts give it to Julius Africanus, but no ancient "
+                            "writer does.",
+        "basis": "ANF 6, the Introductory Notice to Julius Africanus"},
+    "church-fathers/third-century/vi.vi": {
+        "certainty": "genuine", "basis": "Quasten I (Spanish), Julius Africanus"},
+    "church-fathers/third-century/iii.xi": {
+        "certainty": "anonymous",
+        "attribution_note": "Not by Tertullian. The poems are by several unknown writers, "
+                            "most of them later than he.",
+        "basis": "Quasten I (Spanish), pp. 615-616 (Against Marcion, On the Judgment of the "
+                 "Lord); III (Spanish), pp. 370-375 (Genesis, Sodom, Jonah)"},
+    "church-fathers/third-fourth-century/vi.i": {
+        "credited_as": "Victorinus of Pettau", "certainty": "genuine",
+        "basis": "Quasten I (Spanish), Victorinus of Pettau"},
+    "church-fathers/third-fourth-century/iv.i": {
+        "certainty": "genuine", "basis": "ANF 7, the editors' notices to On Easter"},
+    "church-fathers/third-fourth-century/x.iii": {
+        "certainty": "anonymous",
+        "attribution_note": "Not a letter and not by Clement of Rome: a homily, the oldest "
+                            "Christian sermon that survives.",
+        "basis": "Quasten I (Spanish), The Second Epistle of Clement, pp. 63-64"},
+    "church-fathers/third-fourth-century/xii.ii": {
+        "certainty": "anonymous",
+        "attribution_note": "The ancient liturgy of Jerusalem, named after the apostle James; "
+                            "the text grew over centuries.",
+        "basis": "ANF 7, the Introductory Notice to the Early Liturgies"},
+    "church-fathers/third-fourth-century/xii.iii": {
+        "certainty": "anonymous",
+        "attribution_note": "The ancient liturgy of Alexandria, named after the evangelist "
+                            "Mark; the text grew over centuries.",
+        "basis": "ANF 7, the Introductory Notice to the Early Liturgies"},
+    "church-fathers/third-fourth-century/xii.iv": {
+        "certainty": "anonymous",
+        "attribution_note": "The East Syrian liturgy named after Addai and Mari, held to be "
+                            "the apostles of Mesopotamia.",
+        "basis": "ANF 7, the Introductory Notice to the Early Liturgies"},
     # Notes on works that stay as credited (plan, "Labels"; D10).
     "church-fathers/apostolic-fathers/v.xxv": {
         "attribution_note": "A legendary account.",
@@ -100,6 +161,21 @@ DOCUMENTS: dict[str, dict] = {
                             "20 to 22) with his own.",
         "basis": f"{MEMO} §8, Victorinus of Pettau; the text's chapter 20 is the "
                  "non-millenarian reading Jerome substituted"},
+    # The Commentary on S. Luke (5.6a): the sections marked "(fragments)"
+    # and passages the print brackets inside other sermons.
+    "church-fathers/commentaryluke01cyriuoft-commentary-on-luke": {
+        "certainty": "genuine",
+        "attribution_note": "Where the Syriac is lost, in whole sermons or parts of them, the text "
+                            "comes from extracts in medieval Greek commentaries, some of "
+                            "which may not be Cyril's.",
+        "basis": "Quasten II (Spanish), Cyril of Alexandria, pp. 133-134 (Rücker's examination of "
+                 "the catena fragments); Payne Smith's preface (1859), pp. xvii-xix"},
+    # The Dialogue on the Life of Chrysostom (5.6a).
+    "church-fathers/thedialogueofpal00mooruoft-dialogue-on-the-life-of-chrysostom": {
+        "certainty": "genuine",
+        "attribution_note": "The work names no author and is generally attributed to Palladius, "
+                            "Bishop of Helenopolis; the bishop who speaks in it is unnamed.",
+        "basis": "Herbert Moore's introduction to the translation (S.P.C.K., 1921), pp. xiv–xix"},
     # On Loving God: the translation credit is 1.9's and 2.3's (R5); 3.2's table marks
     # the attribution genuine.
     "medieval/on-loving-god": {
@@ -261,6 +337,9 @@ for _work_id, _clavis in (("church-fathers/npnf208/vii", "CPG 2839"),
                           (_BASIL_LETTERS, "CPG 2900")):
     DOCUMENTS[_work_id] = {"certainty": "genuine", "clavis": _clavis, "basis": R1_BASIL}
 SILVAS = "A. M. Silvas, Gregory of Nyssa: The Letters (Brill, 2007), Letters 26 to 28"
+# The Address to Young Men (Padelford, 1902).
+DOCUMENTS["church-fathers/essaysonstudyuse00plutrich-address-to-young-men"] = {
+    "certainty": "genuine", "basis": "Quasten, Patrología II (BAC 1978), p. 236"}
 QUASTEN_BASIL_NYSSA = "Quasten, Patrología II (BAC 1978), p. 315"
 _NOT_BASIL = "Transmitted among Basil's letters, but not his."
 _NYSSA = "Transmitted among Basil's letters; scholars now assign it to Gregory of Nyssa."
@@ -375,6 +454,14 @@ for _div in ("iv.i", "iv.ii", "iv.iii", "iv.iv", "iv.v", "iv.vi", "iv.vii", "iv.
     DOCUMENTS[f"church-fathers/npnf210/{_div}"] = {"certainty": "genuine",
                                                    "basis": R1_AMBROSE}
 DOCUMENTS["church-fathers/npnf210/iv.i"]["clavis"] = "CPL 144"
+# The Library of the Fathers' Letters (45, 1881), which does print Ep. 23: its passages say so.
+DOCUMENTS["church-fathers/lettersofsambros45ambr-letters"] = {
+    "certainty": "genuine", "notes": "Letter XXIII is thought not to be Ambrose's.",
+    "basis": f"{R1_AMBROSE}; Quasten III (Spanish), Ambrose, p. 204"}
+# Pacian (Library of the Fathers 17, 1844): Quasten counts all three as his.
+for _slug in ("letters-to-sympronian", "exhortation-to-penance", "on-baptism"):
+    DOCUMENTS[f"church-fathers/epistlesofscypri00cypruoft-{_slug}"] = {
+        "certainty": "genuine", "basis": "Quasten III (Spanish), Pacian of Barcelona, pp. 156-158"}
 
 # ---------------------------------------------------------- 5.6a: Chrysostom, NPNF1-09
 
@@ -502,6 +589,9 @@ for _div in ("iii.iv", "iii.v", "iii.vii", "iii.viii"):
 DOCUMENTS["church-fathers/npnf213/iii.ix"] = {
     "certainty": "genuine", "basis": f"S. P. Brock, \"Aphrahat\", Gorgias Encyclopedic "
                                      f"Dictionary of the Syriac Heritage (2011); {R1_EPHREM}"}
+# Mitchell's Prose Refutations (1912, 1921): Brock counts both volumes among Ephrem's works.
+for _slug in ("proserefutations01ephruoft-prose-refutations", "cu31924092341670-on-virginity"):
+    DOCUMENTS[f"church-fathers/{_slug}"] = {"certainty": "genuine", "basis": _GEDSH}
 WORKS.update({
     ("church-fathers/npnf213/iii.vi", "iii.vi.ii"): {
         "author": "Ephrem the Syrian", "certainty": "disputed",
@@ -749,6 +839,136 @@ DOCUMENTS[f"{_BOETHIUS}/catholic-faith"] = {
                         "it no title or author, though they hold it among his theological "
                         "works.",
     "basis": f"{QUASTEN_BOETHIUS}; Stewart and Rand (1918), note to its title"}
+
+# De Sacramentis (Thompson, 1919), credited as the Catechism credits it (the sweep, section 5).
+DOCUMENTS["church-fathers/stambroseonmyste00ambr-on-the-sacraments"] = {
+    "certainty": "disputed",
+    "attribution_note": "Long thought another writer's, as this translation's title has it; scholars now "
+                        "generally hold it genuine, written down as it was preached.",
+    "basis": "Quasten, Patrología III (BAC 1981), p. 200; the edition's title page"}
+
+# The Didascalia (Connolly, 1929): unnamed, as the Didache (the sweep, section 5).
+DOCUMENTS["church-fathers/didascaliaaposto0000unse-didascalia-apostolorum"] = {
+    "credited_as": "Anonymous", "certainty": "anonymous",
+    "attribution_note": "Written in the name of the twelve apostles by an unknown bishop, probably in northern "
+                        "Syria, and known whole only in Syriac; the Greek is lost but for a fragment.",
+    "basis": f"Quasten, Patrología I (BAC), pp. 453-455; {PLAN}, Labels for works that stay "
+             "(the Didache)"}
+
+# Basil's Ascetic Works (Clarke, 1925; the sweep, section 5).
+_ASCETIC = "church-fathers/spckbasil-"
+CLARKE_BASIL = "Clarke (1925), pp. 9-12"
+QUASTEN_ASCETIC = "Quasten, Patrología II (BAC 1978), pp. 232-234"
+for _slug in ("on-the-judgment-of-god", "concerning-faith", "the-morals", "the-longer-rules",
+              "the-shorter-rules"):
+    DOCUMENTS[_ASCETIC + _slug] = {
+        "certainty": "genuine", "basis": f"{QUASTEN_ASCETIC}; {CLARKE_BASIL}"}
+DOCUMENTS[_ASCETIC + "preliminary-sketch"] = {
+    "certainty": "disputed",
+    "attribution_note": "Its attribution to Basil is disputed: some modern scholars have rejected it, but "
+                        "this edition's translator, among others, holds it his.",
+    "basis": f"{CLARKE_BASIL} (against Morison and Batiffol); {QUASTEN_ASCETIC} (Gribomont)"}
+DOCUMENTS[_ASCETIC + "ascetic-discourses"] = {
+    "certainty": "pseudonymous",
+    "attribution_note": "Handed down among Basil's ascetic works, but scholars now generally hold that "
+                        "others wrote them.",
+    "basis": f"{CLARKE_BASIL}; {QUASTEN_ASCETIC} (Gribomont)"}
+
+# The Rule of St. Benedict (Hunter Blair, 1906; the sweep, section 5).
+DOCUMENTS["church-fathers/ruleofstbenedict00bene-1-the-rule"] = {
+    "certainty": "genuine",
+    "basis": "Hunter Blair (1906), pp. vii-ix; Gregory the Great, Dialogues II, 36"}
+
+# Gregory the Great's Dialogues (1608, ed. Gardner, 1911; the sweep, section 5).
+DOCUMENTS["church-fathers/dialoguesofsaint00greg-dialogues"] = {
+    "certainty": "genuine", "basis": "Gardner (1911), p. xix, from Gregory's Letters III, 5"}
+
+# Gregory of Tours, the History of the Franks (Dalton, 1927; the sweep, section 5).
+DOCUMENTS["church-fathers/historyoffranks0002greg-history-of-the-franks"] = {
+    "certainty": "genuine", "basis": "the work's own Preface and Book 10, Chapter 31"}
+# Gregory of Nyssa, the Life of St. Macrina (Clarke, 1916; the sweep, section 5).
+DOCUMENTS["church-fathers/ldpd-11899093-000-life-of-st-macrina"] = {
+    "certainty": "genuine", "basis": "Quasten II (Spanish), pp. 306-307"}
+# Optatus, Against the Donatists (Vassall-Phillips, 1917; the sweep, section 5).
+DOCUMENTS["church-fathers/theworkofstoptat00philuoft-against-the-donatists"] = {
+    "certainty": "genuine", "basis": "Quasten III (Spanish), pp. 141-142, Book 7 included"}
+# Ephrem's Select Metrical Hymns and Homilies (Burgess, 1853; the sweep, section 5). Burgess's
+# headings give each piece its place in the Roman edition, and Brock's guide says what that is:
+# Hymns 1 to 22 and 26 are Necrosima, whose attribution he calls dubious; the rest to 34 are
+# Paraenetica, none of them in Beck's edition; Hymn 35 and the homilies are in Beck's genuine
+# cycles.
+WORKS.update({
+    ("church-fathers/selectmetricalhy00ephrrich-metrical-hymns", "hymns-1-34"): {
+        "author": "Ephrem the Syrian", "certainty": "disputed",
+        "attribution_note": "Authorship disputed: Brock calls the attribution of Hymns 1 to 22 and "
+                            "26 to Ephrem dubious; the others are not among those Beck re-edited.",
+        "basis": f"{_GUIDE} (Necrosima and Paraenetica), with Burgess's references to the Roman edition"},
+    ("church-fathers/selectmetricalhy00ephrrich-metrical-hymns", "hymn-35"): {
+        "author": "Ephrem the Syrian", "certainty": "genuine",
+        "notes": "Hymn 35 is Hymn 49 on Faith.",
+        "basis": f"{_GEDSH}; Burgess's reference to the Roman edition (Hymns on Faith 49)"},
+})
+DOCUMENTS["church-fathers/selectmetricalhy00ephrrich-metrical-homilies"] = {
+    "certainty": "genuine",
+    "notes": "Homilies 1 and 2 are Hymns 11 and 12 on Paradise; 3, 4, 7, 8 and 9 are Hymns 23, 67, "
+             "42, 29 and 1 on Faith; 5 and 6 are Hymns 14 and 27 against Heresies.",
+    "basis": f"{_GUIDE}; {_GEDSH}; Burgess's references to the Roman edition"}
+# Ephrem's Rhythms on the Faith (Morris, 1847; the sweep, section 5): Beck's edition has both cycles
+# among the genuine works.
+DOCUMENTS["church-fathers/selectworksofsep41ephr-rhythms-upon-the-faith"] = {
+    "certainty": "genuine",
+    "notes": "The first 80 of the 87 Hymns on Faith.",
+    "basis": f"{_GUIDE}; {_GEDSH} (Hymns on Faith, CSCO 154-155)"}
+DOCUMENTS["church-fathers/selectworksofsep41ephr-three-rhythms-concerning-the-faith"] = {
+    "certainty": "genuine",
+    "notes": "The six verse homilies on Faith, which the edition translated here divides into three.",
+    "basis": f"{_GUIDE}; {_GEDSH} (Sermones de Fide, CSCO 212-213)"}
+# Bishop Sarapion's Prayer-Book (Wordsworth, 1923; the sweep, section 5).
+DOCUMENTS["church-fathers/bishopsarapionsp0000john-prayer-book"] = {
+    "certainty": "disputed",
+    "attribution_note": "Authorship disputed: two of the prayers bear Sarapion's name, and Quasten gives him them all; "
+                        "a later study finds several hands, with Sarapion perhaps the compiler.",
+    "basis": "Quasten II (Spanish), pp. 88-90; M. E. Johnson, The Prayers of Sarapion of Thmuis "
+             "(1995), as reviewed by B. D. Spinks, Journal of Theological Studies, October 1997; Quasten "
+             "also lists B. Botte, L'Eucologe de Sérapion est-il authentique? (1964)"}
+# Budge's Paradise of the Holy Fathers (1907; the sweep, section 5): four anonymous works.
+DOCUMENTS["church-fathers/paradiseorgarden02ann-the-sayings-of-the-holy-fathers"] = {
+    "certainty": "anonymous",
+    "attribution_note": "Sayings of the monks of the Egyptian desert, first gathered by unknown "
+                        "hands, perhaps at the end of the 5th century; some pieces are later, and "
+                        "the order is that of a Syriac collection made in the 7th century in the "
+                        "Church of the East.",
+    "basis": "Quasten II (Spanish), pp. 204-206, which lists this Syriac collection; Budge "
+             "1907, I, pp. xxvii-xxviii and xxxvii"}
+DOCUMENTS["church-fathers/paradiseorgarden01ann-the-second-book-of-the-histories"] = {
+    "certainty": "anonymous",
+    "attribution_note": "Stories of monks and nuns by unknown writers, as a Syriac collection of "
+                        "the 7th century, made in the Church of the East, has them; it gave them "
+                        "to Palladius.",
+    "basis": "Budge 1907, I, pp. xxvii-xxviii, and the heading on p. 197"}
+DOCUMENTS["church-fathers/paradiseorgarden01ann-the-asketikon-of-the-monks-of-tabenna"] = {
+    "certainty": "anonymous",
+    "attribution_note": "Stories of Pachomius and his monks by an unknown writer, one of several "
+                        "early accounts of his life, from a Syriac collection of the 7th century "
+                        "made in the Church of the East.",
+    "basis": "Quasten II (Spanish), p. 172, on the Lives of Pachomius; Budge 1907, I, pp. "
+             "xxvii-xxviii"}
+DOCUMENTS["church-fathers/paradiseorgarden01ann-the-histories-of-the-monks-of-egypt"] = {
+    "certainty": "anonymous",
+    "attribution_note": "By an unknown writer, one of seven travellers who visited the monks of "
+                        "Egypt in 394 and 395; the Syriac wrongly gives it to Jerome.",
+    "basis": "Quasten II (Spanish), p. 194; Budge 1907, I, introduction"}
+# Adomnán's Life of St. Columba (Reeves, 1874; the sweep, section 5).
+DOCUMENTS["church-fathers/lifesaintcolumb00adamgoog-life-of-columba"] = {
+    "certainty": "genuine", "basis": "Quasten IV (Spanish), pp. 577-579"}
+# Egeria's Pilgrimage (McClure and Feltoe, 1919; the sweep, section 5).
+DOCUMENTS["church-fathers/pilgrimageofethe00mccliala-pilgrimage"] = {
+    "certainty": "genuine", "basis": "Quasten III (Spanish), pp. 678-681"}
+# Patrick's Confession and Letter (White, 1920; the sweep, section 5).
+DOCUMENTS["church-fathers/stpatrickhiswrit00whituoft-confession"] = {
+    "certainty": "genuine", "basis": "Quasten IV (Spanish), pp. 549-550"}
+DOCUMENTS["church-fathers/stpatrickhiswrit00whituoft-letter-to-the-soldiers-of-coroticus"] = {
+    "certainty": "genuine", "basis": "Quasten IV (Spanish), pp. 547-549"}
 
 # Fields the registry's `attribution` object takes from DOCUMENTS; the rest are facts.
 ATTRIBUTION_KEYS = ("credited_as", "certainty", "clavis", "basis")

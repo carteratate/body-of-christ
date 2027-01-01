@@ -1,0 +1,2837 @@
+[
+ {
+  "passage": "0001",
+  "find": "noble progeny I )",
+  "replace": "noble progeny!)",
+  "why": "p. 1: OCR 'I' for the exclamation mark. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "Here Enddth the Prologue. THE FIRST",
+  "replace": "Here Endeth the Prologue.\n\nTHE FIRST",
+  "why": "p. 1: OCR 'Enddth' for 'Endeth'; the psalm heading (p. 2) run onto the closing line of the Prologue. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "uls' he",
+  "replace": "uls’ he",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0004",
+  "find": "her's s",
+  "replace": "her’s s",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0005",
+  "find": "man's w",
+  "replace": "man’s w",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0005",
+  "find": "God's l",
+  "replace": "God’s l",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0005",
+  "find": "ing's w",
+  "replace": "ing’s w",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0006",
+  "find": "great unkindness I He",
+  "replace": "great unkindness! He",
+  "why": "p. 5: OCR 'I' for the exclamation mark. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "would not let1 to",
+  "replace": "would not let4 to",
+  "why": "p. 5: note call 4 misread as 1. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "purchase\" and",
+  "replace": "purchase and",
+  "why": "p. 6: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "oul's h",
+  "replace": "oul’s h",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0008",
+  "find": "Apnd Deum nulla Iransmutatio est neque vicissitudinis obumb ratio:",
+  "replace": "Apud Deum nulla transmutatio est neque vicissitudinis obumbratio:",
+  "why": "p. 7: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "infirm us sum",
+  "replace": "infirmus sum",
+  "why": "p. 8: misread Latin quotation, word split. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "God. he maledicti in ignem eeternum:",
+  "replace": "God. Ite maledicti in ignem æternum:",
+  "why": "p. 8: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "in ignem ester num.",
+  "replace": "in ignem æternum.",
+  "why": "p. 8: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "Prceparatus est",
+  "replace": "Præparatus est",
+  "why": "p. 8: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "Domine?ie in",
+  "replace": "Domine ne in",
+  "why": "p. 8: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "Vanmn esset et inutile pro dejunctis exorare ut a pec cat is solvantur:",
+  "replace": "Vanum esset et inutile pro defunctis exorare ut a peccatis solvantur:",
+  "why": "pp. 8-9: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "Ncque in ira",
+  "replace": "Neque in ira",
+  "why": "p. 9: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "Miserere met, Do??iine, quoniam in-firmus sum:",
+  "replace": "Miserere mei, Domine, quoniam infirmus sum:",
+  "why": "p. 9: misread Latin quotation; line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "Sana vie Domine",
+  "replace": "Sana me Domine",
+  "why": "p. 10: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "non ■potest",
+  "replace": "non potest",
+  "why": "p. 10: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "conturbala sunt omnia ossa?nea, et anivia mea",
+  "replace": "conturbata sunt omnia ossa mea, et anima mea",
+  "why": "p. 10: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "signi-fyeth",
+  "replace": "signifyeth",
+  "why": "p. 11: line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "mitigate and clone away",
+  "replace": "mitigate and done away",
+  "why": "p. 11: OCR 'clone' for 'done'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "unto Thee I Therefore",
+  "replace": "unto Thee! Therefore",
+  "why": "p. 11: OCR 'I' for the exclamation mark. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "man's c",
+  "replace": "man’s c",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0012",
+  "find": "usquequol ",
+  "replace": "usquequo? ",
+  "why": "p. 11: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "eripe animam meant:",
+  "replace": "eripe animam meam:",
+  "why": "p. 11: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "Salvtun me fac",
+  "replace": "Salvum me fac",
+  "why": "p. 11: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "Miser icors et miser ator Dominus, pattens et mullum misericors:",
+  "replace": "Misericors et miserator Dominus, patiens et multum misericors:",
+  "why": "p. 12: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "What necdeth that",
+  "replace": "What needeth that",
+  "why": "p. 12: OCR 'necdeth' for 'needeth'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "Non Us qui",
+  "replace": "Non iis qui",
+  "why": "p. 12: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "the rich man,\" and",
+  "replace": "the rich man; and",
+  "why": "p. 12: semicolon misread as a comma and quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "superabundant et gratia",
+  "replace": "superabundavit et gratia",
+  "why": "p. 12: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "Domini el propitiatio illius convertenli-bus ad",
+  "replace": "Domini et propitiatio illius convertentibus ad",
+  "why": "p. 13: misread Latin quotation; line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "het's p",
+  "replace": "het’s p",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0014",
+  "find": "great mercy.1' Not",
+  "replace": "great mercy.\" Not",
+  "why": "p. 13: closing quotation mark misread as 1'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "est in?norle qui",
+  "replace": "est in morte qui",
+  "why": "p. 13: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "inferno aute??i quis conjitebitur tibi",
+  "replace": "inferno autem quis confitebitur tibi",
+  "why": "p. 14: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "God is right wise, wherefore",
+  "replace": "God is rightwise, wherefore",
+  "why": "p. 14: 'rightwise' split in two. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "dijadi car emus non",
+  "replace": "dijudicaremus non",
+  "why": "p. 14: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "Laboravi i?i gemitu",
+  "replace": "Laboravi in gemitu",
+  "why": "p. 14: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "singulas nodes tectum meum",
+  "replace": "singulas noctes lectum meum",
+  "why": "p. 15: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "Stratum meu?n rigabo",
+  "replace": "Stratum meum rigabo",
+  "why": "p. 15: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "or a Hood of them",
+  "replace": "or a flood of them",
+  "why": "p. 15: OCR 'Hood' for 'flood'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "propter no men suu?n ut -no tarn face ret potentiam",
+  "replace": "propter nomen suum ut notam faceret potentiam",
+  "why": "p. 16: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "beasts that acknowledged their",
+  "replace": "beasts that acknowledgeth their",
+  "why": "p. 16: OCR 'acknowledged' for 'acknowledgeth'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "Par cere prostratis",
+  "replace": "Parcere prostratis",
+  "why": "p. 16: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "furore oculus mens. He",
+  "replace": "furore oculus meus. He",
+  "why": "p. 16: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "potestatem ira tua?: aut prce timore",
+  "replace": "potestatem iræ tuæ: aut præ timore",
+  "why": "p. 16: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "furore oculus mens: ",
+  "replace": "furore oculus meus: ",
+  "why": "p. 17: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "inter ojnnes inimicos",
+  "replace": "inter omnes inimicos",
+  "why": "p. 17: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "a me o???ves qui operamini iniquitatem; ",
+  "replace": "a me omnes qui operamini iniquitatem: ",
+  "why": "p. 17: misread Latin quotation, colon misread as a semicolon. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "vocem fletus?nei:",
+  "replace": "vocem fletus mei:",
+  "why": "p. 18: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "vocem fletus met.",
+  "replace": "vocem fletus mei.",
+  "why": "p. 18: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "man's s",
+  "replace": "man’s s",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0018",
+  "find": "men's s",
+  "replace": "men’s s",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0019",
+  "find": "Dominus ora-iioucm meam su see pit:",
+  "replace": "Dominus orationem meam suscepit:",
+  "why": "p. 18: misread Latin quotation; line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "et con-turbentur vehementer onines inimici",
+  "replace": "et conturbentur vehementer omnes inimici",
+  "why": "p. 19: misread Latin quotation; line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "Convert ant ur et",
+  "replace": "Convertantur et",
+  "why": "p. 19: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "Tins Psalm, of a good congruence and not unworthy,'1 is",
+  "replace": "This Psalm, of a good congruence and not unworthy,3 is",
+  "why": "p. 19: OCR 'Tins' for 'This'; note call 3 misread as '1. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "that ref useth penance",
+  "replace": "that refuseth penance",
+  "why": "p. 20: 'refuseth' split in two. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "perfect. 'This holy",
+  "replace": "perfect. This holy",
+  "why": "p. 20: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "Beali quorum remissce sunt",
+  "replace": "Beati quorum remissæ sunt",
+  "why": "p. 21: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "sins be forgiven.1' Behold",
+  "replace": "sins be forgiven.\" Behold",
+  "why": "p. 21: closing quotation mark misread as 1'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "remission of ein by",
+  "replace": "remission of sin by",
+  "why": "p. 21: OCR 'ein' for 'sin' (worn type). Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "Beat us vir cut 11011 imfiutavit Dominus peccatuiii:",
+  "replace": "Beatus vir cui non imputavit Dominus peccatum:",
+  "why": "p. 22: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "Nee est in",
+  "replace": "Nec est in",
+  "why": "p. 23: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "peccata remittuulur cis.",
+  "replace": "peccata remittuntur eis.",
+  "why": "p. 23: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "man's s",
+  "replace": "man’s s",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0023",
+  "find": "man's o",
+  "replace": "man’s o",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0024",
+  "find": "est obedienlia quam stultorum victimce:",
+  "replace": "est obedientia quam stultorum victimæ:",
+  "why": "p. 23: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "the vessel and cor-rupteth it",
+  "replace": "the vessel and corrupteth it",
+  "why": "p. 23: line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "picrceth to the bone- and cor-rupteth them",
+  "replace": "pierceth to the bones and corrupteth them",
+  "why": "pp. 23-24: OCR 'picrceth' for 'pierceth', 'bone-' for 'bones'; page-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "Quoniam lacui,",
+  "replace": "Quoniam tacui,",
+  "why": "p. 24: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "the filthincss of",
+  "replace": "the filthiness of",
+  "why": "p. 24: OCR 'filthincss' for 'filthiness'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "clamarem lota die",
+  "replace": "clamarem tota die",
+  "why": "p. 24: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "clamarem tola die",
+  "replace": "clamarem tota die",
+  "why": "p. 24: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "Domini ex-pellil peccaium:",
+  "replace": "Domini expellit peccatum:",
+  "why": "p. 24: misread Latin quotation; line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "cor impamitens thesaurizas Ubi iram in die irce.",
+  "replace": "cor impœnitens thesaurizas tibi iram in die iræ.",
+  "why": "p. 25: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "die ac node gravata",
+  "replace": "die ac nocte gravata",
+  "why": "p. 25: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "Venus est ibi",
+  "replace": "Verius est ibi",
+  "why": "p. 25: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "in ecru in na mea",
+  "replace": "in ærumna mea",
+  "why": "p. 26: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "man's b",
+  "replace": "man’s b",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0027",
+  "find": "and shew them. He shall",
+  "replace": "and shew them, He shall",
+  "why": "p. 26: comma misread as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "Delictum tneum cogmtum tibi",
+  "replace": "Delictum meum cognitum tibi",
+  "why": "p. 27: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "certain sacrifice?, certain",
+  "replace": "certain sacrifices, certain",
+  "why": "p. 27: OCR 'sacrifice?' for 'sacrifices'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "whereby amendo should",
+  "replace": "whereby amends should",
+  "why": "p. 27: OCR 'amendo' for 'amends'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "injustitiam meant non",
+  "replace": "injustitiam meam non",
+  "why": "p. 27: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "to be confessed if.",
+  "replace": "to be confessed if",
+  "why": "p. 28: a red speck in the margin read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "injustitiam?neam Domino",
+  "replace": "injustitiam meam Domino",
+  "why": "p. 28: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "Injustitiam meant:",
+  "replace": "Injustitiam meam:",
+  "why": "p. 29: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "Neque eriim est 'homo qui",
+  "replace": "Neque enim est homo qui",
+  "why": "p. 29: misread Latin quotation, a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "man's t",
+  "replace": "man’s t",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0029",
+  "find": "oul's h",
+  "replace": "oul’s h",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0030",
+  "find": "ad te o?n-nis sanctus",
+  "replace": "ad te omnis sanctus",
+  "why": "p. 29: misread Latin quotation; line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "much holden clown,",
+  "replace": "much holden down,",
+  "why": "p. 29: OCR 'clown' for 'down'. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "no con-veniency,",
+  "replace": "no conveniency,",
+  "why": "p. 30: line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "the beginning\" of",
+  "replace": "the beginning of",
+  "why": "p. 30: a stray quotation mark, not in the print. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "out a Hood divided",
+  "replace": "out a flood divided",
+  "why": "p. 30: OCR 'Hood' for 'flood'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "aquarum vntltariim ad eum non approximabiml:",
+  "replace": "aquarum multarum ad eum non approximabunt:",
+  "why": "p. 30: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "aurum uon abLiL:",
+  "replace": "aurum non abiit:",
+  "why": "p. 31: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "Gluttony. 'Edward",
+  "replace": "Gluttony. Edward",
+  "why": "p. 31: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "me fac, Domino,",
+  "replace": "me fac, Domine,",
+  "why": "p. 31: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "God's s",
+  "replace": "God’s s",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0032",
+  "find": "intraverunt agues usque ad animam mea7ii:",
+  "replace": "intraverunt aquæ usque ad animam meam:",
+  "why": "p. 31: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "Psalm):Tues refugium mourn a tribulations qua? circum-dedit me:",
+  "replace": "Psalm): Tu es refugium meum a tribulatione quæ circumdedit me:",
+  "why": "p. 31: misread Latin quotation; line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "in mundo aid est concupiscentia car-tas aid concupiscentia oculorum aid, superbia vita:",
+  "replace": "in mundo aut est concupiscentia carnis aut concupiscentia oculorum aut superbia vitæ:",
+  "why": "p. 31: misread Latin quotation; line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "and makcth it",
+  "replace": "and maketh it",
+  "why": "p. 31: OCR 'makcth' for 'maketh'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "erue?ne a",
+  "replace": "erue me a",
+  "why": "p. 32: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "comfort and, consolation",
+  "replace": "comfort and consolation",
+  "why": "p. 32: the red margin speck read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "1 ntellectum tibi",
+  "replace": "Intellectum tibi",
+  "why": "p. 33: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "oculos?neos:",
+  "replace": "oculos meos:",
+  "why": "p. 33: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "this world I •Which",
+  "replace": "this world! Which",
+  "why": "p. 33: OCR 'I' for the exclamation mark; a speck read as a bullet. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "sicat equits et mitlus,",
+  "replace": "sicut equus et mulus,",
+  "why": "p. 34: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "patre??i et",
+  "replace": "patrem et",
+  "why": "p. 34: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "commandment— alas",
+  "replace": "commandment—alas",
+  "why": "p. 34: a space the print does not have."
+ },
+ {
+  "passage": "0036",
+  "find": "ad pcenitenliam te invitatl",
+  "replace": "ad pœnitentiam te invitat?",
+  "why": "p. 35: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "qui noil approximant",
+  "replace": "qui non approximant",
+  "why": "p. 35: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "with other,* or",
+  "replace": "with other,2 or",
+  "why": "p. 35: note call 2 misread as *. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "Hie lire, hie seca:",
+  "replace": "Hic ure, hic seca:",
+  "why": "p. 35: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "Malta flagella -peccatoris:",
+  "replace": "Multa flagella peccatoris:",
+  "why": "p. 36: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "this life will-do penance",
+  "replace": "this life will do penance",
+  "why": "p. 36: the red margin speck read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "cir-cumdabit:",
+  "replace": "circumdabit:",
+  "why": "p. 36: line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "man's t",
+  "replace": "man’s t",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0038",
+  "find": "left behind unpurged I Therefore",
+  "replace": "left behind unpurged! Therefore",
+  "why": "p. 37: OCR 'I' for the exclamation mark. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "Lcetamini i?t Doniino et exultate fasti:",
+  "replace": "Lætamini in Domino et exultate justi:",
+  "why": "p. 37: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "saith Laetamini in",
+  "replace": "saith Lætamini in",
+  "why": "p. 38: printed ligature æ read as 'ae'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "in our Lord.1'",
+  "replace": "in our Lord.\"",
+  "why": "p. 38: closing quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "QU.E EST ISTA QU.E PROGREDITUR QUASI\n\nAURORA",
+  "replace": "QUÆ EST ISTA QUÆ PROGREDITUR QUASI AURORA",
+  "why": "p. 38: heading misread (Æ) and its two lines split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "Visi-tavit",
+  "replace": "Visitavit",
+  "why": "p. 39: line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "Abraha??i vidit",
+  "replace": "Abraham vidit",
+  "why": "p. 39: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "Vidit die?n meum",
+  "replace": "Vidit diem meum",
+  "why": "p. 39: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "J/ulti reges et firophetce voluerunt videre quce",
+  "replace": "Multi reges et prophetæ voluerunt videre quæ",
+  "why": "p. 39: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "Almighty God. He caused",
+  "replace": "Almighty God, He caused",
+  "why": "p. 40: comma read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "in a jus: and",
+  "replace": "in a just and",
+  "why": "p. 40: OCR 'jus:' for 'just'. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "darkness o'f the",
+  "replace": "darkness of the",
+  "why": "p. 40: a speck read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "both to Nal Scripture",
+  "replace": "both to Nature, Scripture",
+  "why": "p. 40: 'Nature,' garbled. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "light of the day. a certain",
+  "replace": "light of the day, a certain",
+  "why": "p. 40: comma read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "Ever)- man",
+  "replace": "Every man",
+  "why": "p. 40: OCR 'Ever)-' for 'Every'. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "cleamess gave",
+  "replace": "clearness gave",
+  "why": "p. 40: OCR 'cleamess' for 'clearness'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "continues": true,
+  "why": "p. 40: 'in the beginning of Genesis' continues 0040's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "_.ruling of Genes:;. Reason",
+  "replace": "in the beginning of Genesis. Reason",
+  "why": "p. 40: line garbled. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "when one\n\nj> is changed",
+  "replace": "when one thing is changed",
+  "why": "p. 40: 'thing' garbled and a false paragraph break. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "to heat, i: is done",
+  "replace": "to heat, it is done",
+  "why": "p. 40: OCR 'i:' for 'it'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "warmness. as we might lukewarm",
+  "replace": "warmness, as we might say lukewarm",
+  "why": "p. 40: comma read as a full stop; 'say' dropped. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "is green\n\naxeth no: suddenly",
+  "replace": "is green waxeth not suddenly",
+  "why": "p. 40: 'waxeth not' garbled and a false paragraph break. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "continues": true,
+  "why": "p. 40: 'so soon and immediately' continues 0041's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "jn and immediately",
+  "replace": "so soon and immediately",
+  "why": "p. 40: 'so soon' garbled. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "night of sin. without rising",
+  "replace": "night of sin, without rising",
+  "why": "p. 40: comma read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "which is mean between bo:..:.: is so then",
+  "replace": "which is a mean between both. Since it is so then",
+  "why": "p. 40: words dropped and garbled over the library stamp. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "whereby, salutem operatus est in medio terrce:",
+  "replace": "whereby salutem operatus est in medio terræ:",
+  "why": "p. 41: misread Latin quotation; a speck after 'whereby' read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "sayingQuce-cunque",
+  "replace": "saying Quæcunque",
+  "why": "p. 41: misread Latin quotation, run on to the word before; line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "nox quce lucem",
+  "replace": "nox quæ lucem",
+  "why": "p. 41: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "forth light.1'",
+  "replace": "forth light.\"",
+  "why": "p. 41: closing quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "man's r",
+  "replace": "man’s r",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0043",
+  "find": "es, arnica mea",
+  "replace": "es, amica mea",
+  "why": "p. 42: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "or *blemish",
+  "replace": "or blemish",
+  "why": "p. 42: a speck read as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "homine?n",
+  "replace": "hominem",
+  "why": "p. 42: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "God's S",
+  "replace": "God’s S",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0044",
+  "find": "Midler, ecce filius tuns:",
+  "replace": "Mulier, ecce filius tuus:",
+  "why": "p. 43: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "Mater miserorum;",
+  "replace": "Mater miserorum:",
+  "why": "p. 43: colon read as a semicolon. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "Quce est ista quce",
+  "replace": "Quæ est ista quæ",
+  "why": "p. 44: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "aurora con sur gens?",
+  "replace": "aurora consurgens?",
+  "why": "p. 44: misread Latin quotation, word split. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "ay ' the",
+  "replace": "ay ‘the",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0044",
+  "find": "od,' si",
+  "replace": "od,’ si",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0044",
+  "find": "God's g",
+  "replace": "God’s g",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0044",
+  "find": "ist's C",
+  "replace": "ist’s C",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0045",
+  "find": "advocate. QUJE EST ISTA QU.E PROGREDITUR QUASI\n\nAURORA",
+  "replace": "advocate.\n\nQUÆ EST ISTA QUÆ PROGREDITUR QUASI AURORA",
+  "why": "p. 45: heading (p. 45) run onto the paragraph before it, misread (Æ), and its two lines split. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": ".We shall mark",
+  "replace": "We shall mark",
+  "why": "p. 45: a speck read as punctuation. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "God's v",
+  "replace": "God’s v",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0048",
+  "find": "vultns titi:",
+  "replace": "vultus tui:",
+  "why": "p. 46: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "maledicli, in ignem ceternmn qui parattis est",
+  "replace": "maledicti, in ignem æternum qui paratus est",
+  "why": "p. 46: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "furore tno arguas 7?ie:",
+  "replace": "furore tuo arguas me:",
+  "why": "p. 47: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "saying Hie ignis",
+  "replace": "saying Ille ignis",
+  "why": "p. 47: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "quic-quid homo pati -potest",
+  "replace": "quicquid homo pati potest",
+  "why": "p. 47: misread Latin quotation; line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "in this life?, Those",
+  "replace": "in this life? Those",
+  "why": "p. 47: a speck read as punctuation. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "followeth* Et?ie in",
+  "replace": "followeth: Et ne in",
+  "why": "p. 47: misread Latin quotation; the colon, beside an ink blot, read as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "Quod tarn ei quam universes poster itati eius mo r tern in ferret:",
+  "replace": "Quod tam ei quam universæ posteritati eius mortem inferret:",
+  "why": "p. 48: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "Tetendit or cum suum",
+  "replace": "Tetendit arcum suum",
+  "why": "p. 48: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "little while,. and",
+  "replace": "little while, and",
+  "why": "p. 48: the red margin speck read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "sagittce tuce in/ixce sunt",
+  "replace": "sagittæ tuæ infixæ sunt",
+  "why": "p. 48: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "to a man, having",
+  "replace": "to a man having",
+  "why": "p. 48: a speck read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "by any craft I We",
+  "replace": "by any craft! We",
+  "why": "p. 49: OCR 'I' for the exclamation mark. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "O nines morimur",
+  "replace": "Omnes morimur",
+  "why": "p. 49: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "manum tuani:",
+  "replace": "manum tuam:",
+  "why": "p. 49: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "jaciem irce Del.",
+  "replace": "faciem iræ Dei.",
+  "why": "p. 49: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "Jaciem irce Dei",
+  "replace": "faciem iræ Dei",
+  "why": "p. 49: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "quoniam aclinic esca juil in",
+  "replace": "quoniam adhuc esca fuit in",
+  "why": "p. 49: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "God's p",
+  "replace": "God’s p",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0052",
+  "find": "ans' fl",
+  "replace": "ans’ fl",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0053",
+  "find": "ATo?i est sanitas in came mea",
+  "replace": "Non est sanitas in carne mea",
+  "why": "p. 50: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "No?i est pax",
+  "replace": "Non est pax",
+  "why": "p. 51: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "het's s",
+  "replace": "het’s s",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0055",
+  "find": "con-senteth",
+  "replace": "consenteth",
+  "why": "p. 51: line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "ful-filleth",
+  "replace": "fulfilleth",
+  "why": "p. 51: line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "iniquitates mea; super gressce sunt",
+  "replace": "iniquitates meæ supergressæ sunt",
+  "why": "p. 51: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "ent's h",
+  "replace": "ent’s h",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0056",
+  "find": "To' whom",
+  "replace": "To whom",
+  "why": "p. 52: the red margin speck read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "tower, he f eeleth",
+  "replace": "tower, he feeleth",
+  "why": "p. 52: word split. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "Hell f eeleth",
+  "replace": "Hell feeleth",
+  "why": "p. 52: word split. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "of sin f eeleth",
+  "replace": "of sin feeleth",
+  "why": "p. 52: word split. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "grave gravatce sunt",
+  "replace": "grave gravatæ sunt",
+  "why": "p. 52: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "qua?7i felices",
+  "replace": "quam felices",
+  "why": "p. 52: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "difRciles",
+  "replace": "difficiles",
+  "why": "p. 52: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "corruptee stmt cicatrices mece a facie iiisipi entice mea:",
+  "replace": "corruptæ sunt cicatrices meæ a facie insipientiæ meæ:",
+  "why": "p. 53: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "Miser os facit",
+  "replace": "Miseros facit",
+  "why": "p. 53: misread Latin quotation, word split. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "man's s",
+  "replace": "man’s s",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0057",
+  "find": "liber abit de cor pore mortis hit ills'?",
+  "replace": "liberabit de corpore mortis huius?",
+  "why": "p. 53: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "Miser f actus sum",
+  "replace": "Miser factus sum",
+  "why": "p. 54: misread Latin quotation, word split. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "reason, will,- and",
+  "replace": "reason, will, and",
+  "why": "p. 54: the red margin speck read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "will is unwisely,",
+  "replace": "will is unwisely",
+  "why": "p. 54: a speck at the line end read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "not to buy, penance",
+  "replace": "not to buy penance",
+  "why": "p. 54: a speck at the line end read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "con-tristatus",
+  "replace": "contristatus",
+  "why": "p. 55: line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "phan-tasies",
+  "replace": "phantasies",
+  "why": "p. 55: line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "Peccatu?n quodcumque",
+  "replace": "Peccatum quodcumque",
+  "why": "p. 55: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "autem jornicatur",
+  "replace": "autem fornicatur",
+  "why": "p. 55: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "offendcth",
+  "replace": "offendeth",
+  "why": "p. 55: OCR 'offendcth' for 'offendeth'. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "Et no?i est sanitas i?i came mea",
+  "replace": "Et non est sanitas in carne mea",
+  "why": "p. 56: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "my -flesh",
+  "replace": "my flesh",
+  "why": "p. 56: a speck read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "and. last",
+  "replace": "and last",
+  "why": "p. 56: a speck read as punctuation. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "Afjlictus",
+  "replace": "Afflictus",
+  "why": "p. 56: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "enim peccalum,",
+  "replace": "enim peccatum,",
+  "why": "p. 56: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "Stipeiidia peccati?nors est",
+  "replace": "Stipendia peccati mors est",
+  "why": "p. 56: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "ner's p",
+  "replace": "ner’s p",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0059",
+  "find": "vil's h",
+  "replace": "vil’s h",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0060",
+  "find": "cuncta qnce fecerat",
+  "replace": "cuncta quæ fecerat",
+  "why": "p. 57: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "goodly!a creature",
+  "replace": "goodly a creature",
+  "why": "p. 57: a speck read as an exclamation mark. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "peccatu?n, matte m in",
+  "replace": "peccatum, mallem in",
+  "why": "p. 57: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "man's a",
+  "replace": "man’s a",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0061",
+  "find": "man's s",
+  "replace": "man’s s",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0063",
+  "find": "everything\" spoken",
+  "replace": "everything spoken",
+  "why": "p. 59: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "Cor meitm turbalum est",
+  "replace": "Cor meum turbatum est",
+  "why": "p. 59: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "conlur-batum",
+  "replace": "conturbatum",
+  "why": "p. 59: misread Latin quotation; line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "virtus?nea:",
+  "replace": "virtus mea:",
+  "why": "p. 60: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "God's p",
+  "replace": "God’s p",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0064",
+  "find": "despair,' but",
+  "replace": "despair, but",
+  "why": "p. 60: a speck read as punctuation. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "person Pcenitentiam agite",
+  "replace": "person Pœnitentiam agite",
+  "why": "p. 62: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "Idem Domifius omniu?n et",
+  "replace": "Idem Dominus omnium et",
+  "why": "p. 62: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "invocant eu?n:",
+  "replace": "invocant eum:",
+  "why": "p. 62: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "operatur juslitiam, hie acceptus est Mi:",
+  "replace": "operatur justitiam, hic acceptus est illi:",
+  "why": "p. 62: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "ing's H",
+  "replace": "ing’s H",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0067",
+  "find": "ing's p",
+  "replace": "ing’s p",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0070",
+  "find": "so much than anon",
+  "replace": "so much that anon",
+  "why": "p. 65: the print has the slip 'than' for 'that' ('so much that anon we sin in vainglory'). Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "go by as* they",
+  "replace": "go by as4 they",
+  "why": "p. 65: note call 4 misread as *. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "Amici met et proximi mei adversum?ne appropinquaverunt",
+  "replace": "Amici mei et proximi mei adversum me appropinquaverunt",
+  "why": "p. 65: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "Bealus qui",
+  "replace": "Beatus qui",
+  "why": "p. 65: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "Et qui fuxta me",
+  "replace": "Et qui juxta me",
+  "why": "p. 66: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "corripe earn:",
+  "replace": "corripe eum:",
+  "why": "p. 66: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "by ' the",
+  "replace": "by ‘the",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0070",
+  "find": "nds ' su",
+  "replace": "nds’ su",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0070",
+  "find": "by ' tho",
+  "replace": "by ‘tho",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0070",
+  "find": " us' he",
+  "replace": " us’ he",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0071",
+  "find": "Et vim jacie-bant qui qucerebant animam?neam:",
+  "replace": "Et vim faciebant qui quærebant animam meam:",
+  "why": "p. 67: misread Latin quotation; line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "super terrain qiMB comparelur eis:",
+  "replace": "super terram quæ comparetur eis:",
+  "why": "p. 67: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "vil's p",
+  "replace": "vil’s p",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0071",
+  "find": "ils' st",
+  "replace": "ils’ st",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0072",
+  "find": "nihil invener-unt omnes viri divitiarum in?na?iibus suis:",
+  "replace": "nihil invenerunt omnes viri divitiarum in manibus suis:",
+  "why": "p. 67: misread Latin quotation; line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "El qui inquirebanl?nala mi hi locuti",
+  "replace": "Et qui inquirebant mala mihi locuti",
+  "why": "p. 67: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "be so 'they may",
+  "replace": "be so they may",
+  "why": "p. 67: a printing-space mark before 'they' read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "those vanities/then they",
+  "replace": "those vanities, then they",
+  "why": "p. 67: the comma and a printing-space mark before 'then' read as a slash. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "so he f alleth into",
+  "replace": "so he falleth into",
+  "why": "p. 68: word split. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "but he f alleth down",
+  "replace": "but he falleth down",
+  "why": "p. 68: word split. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "man's m",
+  "replace": "man’s m",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0073",
+  "find": "meditaban-tur:",
+  "replace": "meditabantur:",
+  "why": "p. 68: line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "tanquam sar-dus 11011 audiebam:",
+  "replace": "tanquam surdus non audiebam:",
+  "why": "p. 69: misread Latin quotation; line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "diligent Inquisition made",
+  "replace": "diligent inquisition made",
+  "why": "p. 69: a heavily inked small 'i' read as a capital. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "it followcth Et",
+  "replace": "it followeth Et",
+  "why": "p. 69: OCR 'followcth' for 'followeth'. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "aperiens os sit urn ': ",
+  "replace": "aperiens os suum: ",
+  "why": "p. 69: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "diabolo et jugiet a",
+  "replace": "diabolo et fugiet a",
+  "why": "p. 69: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "counsel-leth us",
+  "replace": "counselleth us",
+  "why": "p. 69: line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "Scspi aures",
+  "replace": "Sæpi aures",
+  "why": "p. 69: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "h the devil's temptatio",
+  "replace": "h the devil’s temptatio",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0073",
+  "find": "y, ' If ",
+  "replace": "y, ‘If ",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0073",
+  "find": "s the devil's temptatio",
+  "replace": "s the devil’s temptatio",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0073",
+  "find": "ns.' So",
+  "replace": "ns.’ So",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0073",
+  "find": "y, ' wit",
+  "replace": "y, ‘wit",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0073",
+  "find": "ly.'",
+  "replace": "ly.’",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0074",
+  "find": "Et f actus sum sicut homo non audi ens et non Imbens in",
+  "replace": "Et factus sum sicut homo non audiens et non habens in",
+  "why": "p. 70: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "moved to forgiveness.' Among",
+  "replace": "moved to forgiveness. Among",
+  "why": "p. 70: the red margin speck read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "Judas pesnitentia duc-tus rettulit",
+  "replace": "Judas pœnitentia ductus rettulit",
+  "why": "p. 70: misread Latin quotation; line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "principibus sacerdotuvi:",
+  "replace": "principibus sacerdotum:",
+  "why": "p. 70: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "tradens sail-guinem justum:",
+  "replace": "tradens sanguinem justum:",
+  "why": "p. 70: misread Latin quotation; line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "Abie ns laqueo",
+  "replace": "Abiens laqueo",
+  "why": "p. 70: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "seipsum nou potest:",
+  "replace": "seipsum non potest:",
+  "why": "p. 71: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "beams of PI is grace",
+  "replace": "beams of His grace",
+  "why": "p. 71: OCR 'PI is' for 'His'. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "Domine Deus mens:",
+  "replace": "Domine Deus meus:",
+  "why": "p. 71: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "ews' La",
+  "replace": "ews’ La",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0075",
+  "find": "t of God's grace ",
+  "replace": "t of God’s grace ",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0075",
+  "find": "oul's h",
+  "replace": "oul’s h",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0075",
+  "find": "p of God's grace ",
+  "replace": "p of God’s grace ",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0075",
+  "find": "God's c",
+  "replace": "God’s c",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0076",
+  "find": "nequando super gaudeant mihi",
+  "replace": "nequando supergaudeant mihi",
+  "why": "p. 71: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "magna locuti stmt:",
+  "replace": "magna locuti sunt:",
+  "why": "p. 72: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "evil doings I Which",
+  "replace": "evil doings! Which",
+  "why": "p. 73: OCR 'I' for the exclamation mark. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "dolor incus in conspeclu tuo",
+  "replace": "dolor meus in conspectu tuo",
+  "why": "p. 73: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "heavy un-shewed:",
+  "replace": "heavy unshewed:",
+  "why": "p. 73: line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "iniquitatem??ieam annuntiabo:",
+  "replace": "iniquitatem meam annuntiabo:",
+  "why": "p. 74: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "men's f",
+  "replace": "men’s f",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0079",
+  "find": "Et cdgitabo pro",
+  "replace": "Et cogitabo pro",
+  "why": "p. 74: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "ife's e",
+  "replace": "ife’s e",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0079",
+  "find": "oul's h",
+  "replace": "oul’s h",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0081",
+  "find": "Qui relribuuut mala",
+  "replace": "Qui retribuunt mala",
+  "why": "p. 76: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "sequebar bonita-tem:",
+  "replace": "sequebar bonitatem:",
+  "why": "p. 76: line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "Si de mnndo fuissetis",
+  "replace": "Si de mundo fuissetis",
+  "why": "p. 76: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "Scd quia de mtindo 11011 estis",
+  "replace": "Sed quia de mundo non estis",
+  "why": "p. 76: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "What shall wc do?",
+  "replace": "What shall we do?",
+  "why": "p. 76: OCR 'wc' for 'we'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "semper or are:",
+  "replace": "semper orare:",
+  "why": "p. 76: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "in adjutorium memn:",
+  "replace": "in adjutorium meum:",
+  "why": "p. 77: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "when they 'see a",
+  "replace": "when they see a",
+  "why": "p. 77: a printing-space mark before 'see' read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "Ne dere-Imquas me, Domine Deus mens:",
+  "replace": "Ne derelinquas me, Domine Deus meus:",
+  "why": "p. 77: misread Latin quotation; line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "Deus salutis mea2:",
+  "replace": "Deus salutis meæ:",
+  "why": "p. 77: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "Dominus Dens salutis nostra.",
+  "replace": "Dominus Deus salutis nostræ.",
+  "why": "p. 78: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "Psalm 1 (Part I)",
+  "replace": "Psalm l (Part I)",
+  "why": "p. 78: the roman numeral l (fifty) read as the figure 1. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "Denies best/arum immittam",
+  "replace": "Dentes bestiarum immittam",
+  "why": "p. 79: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "trahentium at que set -pentam:",
+  "replace": "trahentium atque serpentum:",
+  "why": "p. 79: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "in die bus juventu-tis tucty anteq7ia?n conteratur hydria super Jontem:",
+  "replace": "in diebus juventutis tuæ, antequam conteratur hydria super fontem:",
+  "why": "p. 79: misread Latin quotation; line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "El antequam rumpatur funiculus argen-teus:",
+  "replace": "Et antequam rumpatur funiculus argenteus:",
+  "why": "p. 80: misread Latin quotation; line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": " man's bo",
+  "replace": " man’s bo",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0084",
+  "find": "(man's bo",
+  "replace": "(man’s bo",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0085",
+  "find": "est anima {id est vita)",
+  "replace": "est anima (id est vita)",
+  "why": "p. 80: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "cried out uponl Heaven",
+  "replace": "cried out upon! Heaven",
+  "why": "p. 80: OCR 'l' for the exclamation mark. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "above us,wherein",
+  "replace": "above us, wherein",
+  "why": "p. 80: words run together at the comma. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "of our sin. whereby",
+  "replace": "of our sin, whereby",
+  "why": "p. 80: comma read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "man's l",
+  "replace": "man’s l",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0087",
+  "find": "be in, Jet us",
+  "replace": "be in, let us",
+  "why": "p. 81: OCR 'Jet' for 'let'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "Nam quis -palest di milt ere peccata nisi solus Deusl",
+  "replace": "Nam quis potest dimittere peccata nisi solus Deus?",
+  "why": "p. 81: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "Miserere met Dens:",
+  "replace": "Miserere mei Deus:",
+  "why": "p. 82: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "upon sin, hoAv shall",
+  "replace": "upon sin, how shall",
+  "why": "p. 82: OCR 'hoAv' for 'how'. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "much curse'd-ness and",
+  "replace": "much cursedness and",
+  "why": "p. 82: a speck over the word read as an apostrophe; line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "usque ad cozlos",
+  "replace": "usque ad cœlos",
+  "why": "p. 83: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "ex inferno inferi-ori:",
+  "replace": "ex inferno inferiori:",
+  "why": "p. 83: line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "ejus ab ceterno et usque in cEternum super",
+  "replace": "ejus ab æterno et usque in æternum super",
+  "why": "p. 83: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "Miserere met, Deus, secundu?n magnam",
+  "replace": "Miserere mei, Deus, secundum magnam",
+  "why": "p. 83: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "inwardly. 1 Miserator '",
+  "replace": "inwardly. ' Miserator '",
+  "why": "p. 83: opening quotation mark read as the figure 1. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "innumerable beamsf so",
+  "replace": "innumerable beams, so",
+  "why": "p. 84: a comma with a speck above it read as 'f'. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "is ' mis",
+  "replace": "is ‘mis",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0089",
+  "find": "ors ' th",
+  "replace": "ors’ th",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0089",
+  "find": "y. ' Mis",
+  "replace": "y. ‘Mis",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0089",
+  "find": "tor ' is",
+  "replace": "tor’ is",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0090",
+  "find": "multitudinem miser ationum tuarum dele iniquitatem meant:",
+  "replace": "multitudinem miserationum tuarum dele iniquitatem meam:",
+  "why": "p. 84: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "first we rase\" it",
+  "replace": "first we rase it",
+  "why": "p. 84: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Sceculi tristitia",
+  "replace": "Sæculi tristitia",
+  "why": "p. 85: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "ffcec tristitia pcenitentiam in salute m siabilem operatur:",
+  "replace": "Hæc tristitia pœnitentiam in salutem stabilem operatur:",
+  "why": "p. 85: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Hce lachrima>. lavant",
+  "replace": "Hæ lachrimæ lavant",
+  "why": "p. 85: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "ejus el fluent aquce:",
+  "replace": "ejus et fluent aquæ:",
+  "why": "p. 85: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "aer ac pur us e/Hcitur:",
+  "replace": "aer ac purus efficitur:",
+  "why": "p. 86: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "sequitur at que trauquillitas:",
+  "replace": "sequitur atque tranquillitas:",
+  "why": "p. 86: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "Am-plius Lava me ab iniquitate?nea:",
+  "replace": "Amplius lava me ab iniquitate mea:",
+  "why": "p. 86: misread Latin quotation; line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "sumus suMcientes cogitare",
+  "replace": "sumus sufficientes cogitare",
+  "why": "p. 86: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "sed stifUcientia nostra",
+  "replace": "sed sufficientia nostra",
+  "why": "p. 86: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "iniquitatem meant ego",
+  "replace": "iniquitatem meam ego",
+  "why": "p. 87: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "I do mot hide",
+  "replace": "I do not hide",
+  "why": "p. 88: OCR 'mot' for 'not' (a speck joined to the n). Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "peccavi: \" That only to Thee I have",
+  "replace": "peccavi: “That only to Thee I have",
+  "why": "p. 87: the opening quotation mark, read without its space."
+ },
+ {
+  "passage": "0095",
+  "find": "in sermonibus tuts:",
+  "replace": "in sermonibus tuis:",
+  "why": "p. 89: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "lmpietas impii",
+  "replace": "Impietas impii",
+  "why": "p. 89: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "die converses fuerit",
+  "replace": "die conversus fuerit",
+  "why": "p. 89: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "egerit pcenitenliam a",
+  "replace": "egerit pœnitentiam a",
+  "why": "p. 89: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "fill hominis, die ad",
+  "replace": "fili hominis, dic ad",
+  "why": "p. 89: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "Non est cequa via",
+  "replace": "Non est æqua via",
+  "why": "p. 90: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "mea non est cequa, et non mag is vice vestrce p raves sunt?",
+  "replace": "mea non est æqua, et non magis viæ vestræ pravæ sunt?",
+  "why": "p. 90: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "omnia peccata ejus que peccavit",
+  "replace": "omnia peccata ejus quæ peccavit",
+  "why": "p. 89: the print has \"que\", a printer's slip for \"quæ\" (Ezekiel 18:22)."
+ },
+ {
+  "passage": "0096",
+  "find": "in sermouibus tuis",
+  "replace": "in sermonibus tuis",
+  "why": "p. 90: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "Ecce enitn in",
+  "replace": "Ecce enim in",
+  "why": "p. 91: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "concepit me maler men:",
+  "replace": "concepit me mater mea:",
+  "why": "p. 91: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "me in sin/' This",
+  "replace": "me in sin.\" This",
+  "why": "p. 91: the full stop and closing quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "continues": true,
+  "why": "p. 91: 'good Lord, we know that Thou art true' continues 0096's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "veui vocare juslos sed peccatores ad pmnitentiam:",
+  "replace": "veni vocare justos sed peccatores ad pœnitentiam:",
+  "why": "p. 91: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "Venile ad me omnes qui labor atis et onerati estis et ego refictam vos",
+  "replace": "Venite ad me omnes qui laboratis et onerati estis et ego reficiam vos",
+  "why": "p. 91: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "Qui veuit ad me non ejiciam joras:",
+  "replace": "Qui venit ad me non ejiciam foras:",
+  "why": "p. 91: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "dil-existi",
+  "replace": "dilexisti",
+  "why": "p. 92: line-end hyphen kept inside the Latin word. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "unto the highest/ The",
+  "replace": "unto the highest. The",
+  "why": "p. 92: full stop misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "et r ever tatter a furore irce suce et non peribhnusl",
+  "replace": "et revertatur a furore iræ suæ et non peribimus?",
+  "why": "p. 93: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "Abscond isti hcec a",
+  "replace": "Abscondisti hæc a",
+  "why": "p. 93: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "Qucvcumque audivi",
+  "replace": "Quæcumque audivi",
+  "why": "p. 93: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "sapientice tuce manifestasti tnihil",
+  "replace": "sapientiæ tuæ manifestasti mihi?",
+  "why": "pp. 93-94: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "cog-noscere viam justit'uz, (/nam post agnitionem retrorsUm converti",
+  "replace": "cognoscere viam justitiæ, quam post agnitionem retrorsum converti",
+  "why": "p. 94: misread Latin quotation and line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "het's s",
+  "replace": "het’s s",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0099",
+  "find": "any other mariner thing",
+  "replace": "any other manner thing",
+  "why": "p. 95: OCR 'mariner' for 'manner'. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "shall say,\"we see what is done",
+  "replace": "shall say, “we see what is done",
+  "why": "p. 94: the opening quotation mark, read without its space."
+ },
+ {
+  "passage": "0100",
+  "find": "Asperger vie, Domino, Jiyssopo et",
+  "replace": "Asperges me, Domine, hyssopo et",
+  "why": "p. 95: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "me et sit per nivem",
+  "replace": "me et super nivem",
+  "why": "p. 96: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "undcrstandeth",
+  "replace": "understandeth",
+  "why": "p. 96: OCR 'undcrstandeth' for 'understandeth'. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "Dom'mus",
+  "replace": "Dominus",
+  "why": "p. 96: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "ist's C",
+  "replace": "ist’s C",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0101",
+  "find": "Icetitiam",
+  "replace": "lætitiam",
+  "why": "p. 96: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "benedict/ Patris?nei, percipite",
+  "replace": "benedicti Patris mei, percipite",
+  "why": "p. 96: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "par alum est a consti-tutione mundii",
+  "replace": "paratum est a constitutione mundi:",
+  "why": "p. 96: misread Latin quotation and line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "and [Memory",
+  "replace": "and Memory",
+  "why": "p. 97: a printer's spacing mark read as '['. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "AVERTE FACIE 31 TUAM A PEC CAT IS }MEIS ET\n\nOMNES IN1QU1TATES ME AS DELE",
+  "replace": "AVERTE FACIEM TUAM A PECCATIS MEIS ET OMNES INIQUITATES MEAS DELE",
+  "why": "p. 97: heading garbled, and split over two paragraphs because it runs over two lines. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "Psalm 1 (Part II)",
+  "replace": "Psalm l (Part II)",
+  "why": "p. 97: roman numeral l (fifty) misread as the figure 1. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "FOR as much",
+  "replace": "For as much",
+  "why": "p. 97: small capitals opening the paragraph set in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "if wc remember",
+  "replace": "if we remember",
+  "why": "p. 97: OCR 'wc' for 'we'. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "Averle facle?n tuam",
+  "replace": "Averte faciem tuam",
+  "why": "p. 99: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "Sapiens3 saith",
+  "replace": "Sapiens2 saith",
+  "why": "p. 99: note call 2 misread as 3. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "in cor pore subdito",
+  "replace": "in corpore subdito",
+  "why": "p. 99: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "pit of Hell. Peradventure our",
+  "replace": "pit of Hell.\n\nPeradventure our",
+  "why": "p. 100: the print indents 'Peradventure': new paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "Averle faciem",
+  "replace": "Averte faciem",
+  "why": "p. 100: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "Et o nines iniquitates",
+  "replace": "Et omnes iniquitates",
+  "why": "p. 101: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "cogilationes males, homicidia, adulter ia,",
+  "replace": "cogitationes malæ, homicidia, adulteria,",
+  "why": "p. 101: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "fomicationes, furta, falsa testimonia, bias phemiaz:",
+  "replace": "fornicationes, furta, falsa testimonia, blasphemiæ:",
+  "why": "p. 101: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "Hcec sunt quce coinqui-nant honiinem:",
+  "replace": "Hæc sunt quæ coinquinant hominem:",
+  "why": "p. 101: misread Latin quotation and line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "Et spiritual rectum",
+  "replace": "Et spiritum rectum",
+  "why": "p. 102: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "con-trarying",
+  "replace": "contrarying",
+  "why": "p. 102: line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "Hccc ovinia operatur",
+  "replace": "Hæc omnia operatur",
+  "why": "p. 102: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "Spiritism sapiential et",
+  "replace": "Spiritum sapientiæ et",
+  "why": "p. 102: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "for-titudinis, spiritum sci entice et pie tat is ac",
+  "replace": "fortitudinis, spiritum scientiæ et pietatis ac",
+  "why": "p. 102: misread Latin quotation and line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "si cut columba",
+  "replace": "sicut columba",
+  "why": "p. 102: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "remittun-tur eis.'",
+  "replace": "remittuntur eis.",
+  "why": "p. 103: line-end hyphen kept inside the Latin word; the print also has the slip of a stray single closing quotation mark after 'eis.' (none opens). Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "the Holy-Ghost appeared",
+  "replace": "the Holy Ghost appeared",
+  "why": "p. 103: no hyphen in print between 'Holy' and 'Ghost' at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "Apparuerunt Mis dispertitce Ungues tanquam",
+  "replace": "Apparuerunt illis dispertitæ linguæ tanquam",
+  "why": "p. 103: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "ist's R",
+  "replace": "ist’s R",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0108",
+  "find": "ist's A",
+  "replace": "ist’s A",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0109",
+  "find": "vital a?nbulent",
+  "replace": "vitæ ambulent",
+  "why": "p. 103: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "colionbaz",
+  "replace": "columbæ",
+  "why": "p. 103: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "re-frigescet",
+  "replace": "refrigescet",
+  "why": "p. 103: line-end hyphen kept inside the Latin word. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "fluent aqua.",
+  "replace": "fluent aquæ.",
+  "why": "p. 103: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "a-wecping",
+  "replace": "a-weeping",
+  "why": "p. 103: OCR 'a-wecping' for 'a-weeping'. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "man's b",
+  "replace": "man’s b",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0111",
+  "find": "Sancl um tuum",
+  "replace": "Sanctum tuum",
+  "why": "p. 104: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "'And or ever1",
+  "replace": "And or ever1",
+  "why": "p. 105: a printer's spacing mark read as an opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "a cons pec tu consilil quoniam",
+  "replace": "a conspectu consilii quoniam",
+  "why": "p. 105: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "contumeliam pa//:",
+  "replace": "contumeliam pati:",
+  "why": "p. 105: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "El spiritu principali con fir ma me:",
+  "replace": "Et spiritu principali confirma me:",
+  "why": "p. 105: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "Icp/it/am",
+  "replace": "lætitiam",
+  "why": "p. 105: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "Icb-litiam Salutaris tut et spiritu principals con fir ma me:",
+  "replace": "lætitiam Salutaris tui et spiritu principali confirma me:",
+  "why": "p. 106: misread Latin quotation and line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "ter's s",
+  "replace": "ter’s s",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0112",
+  "find": "ter's d",
+  "replace": "ter’s d",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0113",
+  "find": "Spiritum princi paletn. The. cause why",
+  "replace": "Spiritum principalem. The cause why",
+  "why": "p. 106: misread Latin, and a speck after 'The' read as a stop. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "his sins, be utterly",
+  "replace": "his sins be utterly",
+  "why": "p. 106: a speck in the margin read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "ab crrorc vice sua, salvabit an imam ejus a morte et o per it",
+  "replace": "ab errore viæ suæ, salvabit animam ejus a morte et operit",
+  "why": "p. 106: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "our doing Is but",
+  "replace": "our doing is but",
+  "why": "p. 107: OCR 'Is' for 'is'. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "Si cacus cceco due at urn prcestet, am bo in fovea?n cadunt",
+  "replace": "Si cæcus cæco ducatum præstet, ambo in foveam cadunt",
+  "why": "p. 107: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "Fee mini si non",
+  "replace": "Væ mihi si non",
+  "why": "p. 107: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "God's l",
+  "replace": "God’s l",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0114",
+  "find": "aul's s",
+  "replace": "aul’s s",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0115",
+  "find": "pecuniam meant ad",
+  "replace": "pecuniam meam ad",
+  "why": "p. 107: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "marvel if wc offend",
+  "replace": "marvel if we offend",
+  "why": "p. 107: OCR 'wc' for 'we'. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "to say, \"if first",
+  "replace": "to say, if first",
+  "why": "p. 107: a printer's spacing mark read as an opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "ist's C",
+  "replace": "ist’s C",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0116",
+  "find": "te f rater tuus cor ripe eum",
+  "replace": "te frater tuus corripe eum",
+  "why": "p. 108: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "Nanus vestrce plena: sunt",
+  "replace": "Manus vestræ plenæ sunt",
+  "why": "p. 108: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "munda-bantur",
+  "replace": "mundabantur",
+  "why": "p. 109: line-end hyphen kept inside the Latin word. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "kircorum",
+  "replace": "hircorum",
+  "why": "p. 109: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "ats' bl",
+  "replace": "ats’ bl",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0117",
+  "find": "lls'.\" ",
+  "replace": "lls’.\" ",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0117",
+  "find": "ist's C",
+  "replace": "ist’s C",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0118",
+  "find": "F actus est nobis justilia",
+  "replace": "Factus est nobis justitia",
+  "why": "p. 110: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "Libera vie de sanguinibus, Dens, Deus salutis?nece, et exuliabit lingua mea justitiam tua?n:",
+  "replace": "Libera me de sanguinibus, Deus, Deus salutis meæ, et exultabit lingua mea justitiam tuam:",
+  "why": "p. 110: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "ist's p",
+  "replace": "ist’s p",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0119",
+  "find": "gavcst",
+  "replace": "gavest",
+  "why": "p. 110: OCR 'gavcst' for 'gavest'. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "so 'Christ Jesus",
+  "replace": "so Christ Jesus",
+  "why": "p. 111: a printer's spacing mark read as an opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "carries tanrorum aut sanguinem Mr coram potabol",
+  "replace": "carnes taurorum aut sanguinem hircorum potabo?",
+  "why": "p. 112: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "ses' in",
+  "replace": "ses’ in",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0122",
+  "find": "utiqne holocaustis",
+  "replace": "utique holocaustis",
+  "why": "p. 112: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "Sacrificimn was",
+  "replace": "Sacrificium was",
+  "why": "p. 112: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "holocauslum",
+  "replace": "holocaustum",
+  "why": "p. 112: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "question maybe asked",
+  "replace": "question may be asked",
+  "why": "p. 113: 'may' and 'be' run together at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "spirit us contribulalus",
+  "replace": "spiritus contribulatus",
+  "why": "p. 113: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "man's s",
+  "replace": "man’s s",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ },
+ {
+  "passage": "0124",
+  "find": "inter fecturum",
+  "replace": "interfecturum",
+  "why": "p. 115: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "scant a clog",
+  "replace": "scant a dog",
+  "why": "p. 115: OCR 'clog' for 'dog'. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "vidisli humili-atum Achab coram me 1 Et",
+  "replace": "vidisti humiliatum Achab coram me? Et",
+  "why": "p. 115: misread Latin quotation, and line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "est met causa",
+  "replace": "est mei causa",
+  "why": "p. 115: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "conlribulatus, cor contritum et humi-liatum",
+  "replace": "contribulatus, cor contritum et humiliatum",
+  "why": "p. 115: misread Latin quotation and line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "entreat l hardly",
+  "replace": "entreat1 hardly",
+  "why": "p. 116: note call 1 misread as l. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "David,which",
+  "replace": "David, which",
+  "why": "p. 117: the print sets the two words without a space."
+ },
+ {
+  "passage": "0126",
+  "find": "cedipcentur",
+  "replace": "ædificentur",
+  "why": "p. 117: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0127",
+  "find": "sacripcium jus tit ice, oblationes",
+  "replace": "sacrificium justitiæ, oblationes",
+  "why": "p. 117: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0127",
+  "find": "im-ponenl super altare tuimi vitulos",
+  "replace": "imponent super altare tuum vitulos",
+  "why": "p. 117: misread Latin quotation and line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0127",
+  "find": "sacrificium justitice,",
+  "replace": "sacrificium justitiæ,",
+  "why": "p. 118: misread Latin quotation. Checked against the page image."
+ },
+ {
+  "passage": "0127",
+  "find": "oul's h",
+  "replace": "oul’s h",
+  "why": "A straight single mark set curly, as elsewhere in the text."
+ }
+]

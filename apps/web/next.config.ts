@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { EXAMPLE_QUESTION_SLUG, questionPath } from "./src/lib/questions";
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "";
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
@@ -17,12 +18,34 @@ const cspDirectives = [
   "frame-ancestors 'none'",
 ].join("; ");
 
+// Pages that can show or list a document we only have in excerpt (the Library, search, the
+// reader, About), and the API's own answers. They work as before for readers;
+// this only keeps them out of Google. robots.txt must keep letting Google fetch them, or it
+// never sees the header. The public book pages (`/library`) decide for themselves,
+// and a question page marks such passages `data-nosnippet`.
+export const NOINDEX_PATHS = [
+  "/guest", "/search", "/reader", "/sources", "/about", "/feedback", "/history", "/bookmarks",
+  "/discover", "/chat", "/settings", "/onboarding-preview",
+  "/search-animation-preview", "/v1",
+];
+
 const nextConfig: NextConfig = {
   // Without this, `next dev` writes its own apps/web/AGENTS.md whenever an agent runs it.
   agentRules: false,
   ...(process.env.NODE_ENV === "development"
-    ? { allowedDevOrigins: ["127.0.0.1"] }
+    ? // `lenovo` is the home server's Tailscale name. A page opened from a host missing here
+      // loads but never becomes interactive: `next dev` refuses it its scripts.
+      { allowedDevOrigins: ["127.0.0.1", "lenovo"] }
     : {}),
+  // The public book pages have no list of their own: the Library is the one there is. Not
+  // permanent, so a browser never keeps it if that changes.
+  async redirects() {
+    return [
+      { source: "/library", destination: "/guest/sources", permanent: false },
+      // "Try an Example" before there were question pages.
+      { source: "/guest/example", destination: questionPath(EXAMPLE_QUESTION_SLUG), permanent: false },
+    ];
+  },
   async headers() {
     return [
       {
@@ -34,6 +57,10 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      ...NOINDEX_PATHS.map((path) => ({
+        source: `${path}/:path*`,
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      })),
     ];
   },
 };

@@ -8,6 +8,15 @@ import { LIFT } from "@/lib/lift";
 
 /** A cell of the overview's section grid, the size of a chapter cell, without an ordinal. */
 export function HeldCell({ held }: { held: HeldText }) {
+  // The public pages send no outside link, only the note that the text is left out.
+  if (!held.url) {
+    return (
+      <div data-testid="held-text" className="flex min-h-12 min-w-0 flex-col gap-1 rounded-md border border-dashed border-brand-muted/40 px-3 py-3 text-left">
+        <span className="min-w-0 text-sm leading-snug text-brand-muted">{held.label} · {held.heading}</span>
+        <span className="text-xs text-brand-muted">Not on TheoCorpus at present</span>
+      </div>
+    );
+  }
   return (
     <a
       href={held.url}
@@ -28,6 +37,13 @@ export function HeldCell({ held }: { held: HeldText }) {
 
 /** One line in the reading flow, where the text would stand. */
 export function HeldLine({ held }: { held: HeldText }) {
+  if (!held.url) {
+    return (
+      <p data-testid="held-text" className="my-4 rounded-md border border-dashed border-brand-muted/40 px-3 py-2 text-sm leading-snug text-brand-muted">
+        {held.label}: {held.heading} — not on TheoCorpus at present.
+      </p>
+    );
+  }
   return (
     <a
       href={held.url}

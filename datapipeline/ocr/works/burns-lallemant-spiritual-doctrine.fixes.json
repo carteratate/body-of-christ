@@ -1,0 +1,3719 @@
+[
+ {
+  "passage": "0001",
+  "find": "f f)t Spiritual |artrine",
+  "replace": "The Spiritual Doctrine",
+  "why": "p. 37: black-letter title garbled by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "OP\n\nFATHER",
+  "replace": "OF\n\nFATHER",
+  "why": "p. 37: OCR 'OP' for 'OF'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "may he reduced",
+  "replace": "may be reduced",
+  "why": "p. 37: OCR 'may he reduced' for 'may be reduced'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "§ i-There is",
+  "replace": "§ I.\n\nThere is",
+  "why": "p. 37: section number misread and run into the paragraph after it ('§ i-There is'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "§ ii-Creatures desire",
+  "replace": "§ II.\n\nCreatures desire",
+  "why": "p. 38: section number misread and run into the paragraph after it ('§ ii-Creatures desire'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "§ ni.",
+  "replace": "§ III.",
+  "why": "p. 38: section number misread ('§ ni.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "would not he content",
+  "replace": "would not be content",
+  "why": "p. 39: OCR 'would not he content' for 'would not be content'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 39: section number misread ('§ iv.' for '§ IV.'). Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "never he happy",
+  "replace": "never be happy",
+  "why": "p. 40: OCR 'never he happy' for 'never be happy'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "§ vi.",
+  "replace": "§ VI.",
+  "why": "p. 40: section number misread ('§ vi.' for '§ VI.'). Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "TO GOD,\n\nWHO OUGHT",
+  "replace": "TO GOD, WHO OUGHT",
+  "why": "p. 41: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "§i-Our true",
+  "replace": "§ I.\n\nOur true",
+  "why": "p. 41: section number misread and run into the paragraph after it ('§i-Our true'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "§ n.",
+  "replace": "§ II.",
+  "why": "p. 41: section number misread ('§ n.' for '§ II.'). Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "§ ni.",
+  "replace": "§ III.",
+  "why": "p. 41: section number misread ('§ ni.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "to God • than",
+  "replace": "to God than",
+  "why": "p. 41: a speck in the margin read as '•'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "our heart The heart",
+  "replace": "our heart. The heart",
+  "why": "p. 41: full stop dropped by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "The delight of God",
+  "replace": "§ IV.\n\nThe delight of God",
+  "why": "p. 42: section number '§ IV.', printed on its own line, lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "0 blessed interior",
+  "replace": "O blessed interior",
+  "why": "p. 42: OCR '0 blessed interior' for 'O blessed interior'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "§ v -",
+  "replace": "§ V.",
+  "why": "p. 42: section number misread ('§ v -' for '§ V.'). Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "ARTICLE 1.",
+  "replace": "ARTICLE I.",
+  "why": "p. 43: OCR 'ARTICLE 1.' for 'ARTICLE I.'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "God in aU things, and to seek but\n\nHim alone.",
+  "replace": "God in all things, and to seek but Him alone.",
+  "why": "p. 43: 'aU' for 'all', and one heading set over two lines split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "§i-To seek",
+  "replace": "§ I.\n\nTo seek",
+  "why": "p. 43: section number misread and run into the paragraph after it ('§i-To seek'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "§ n.",
+  "replace": "§ II.",
+  "why": "p. 44: section number misread ('§ n.' for '§ II.'). Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "its object And hence",
+  "replace": "its object. And hence",
+  "why": "p. 45: full stop dropped by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "§ ni.",
+  "replace": "§ III.",
+  "why": "p. 45: section number misread ('§ ni.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 46: section number misread ('§ iv.' for '§ IV.'). Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "pleasure hut in",
+  "replace": "pleasure but in",
+  "why": "p. 46: OCR 'pleasure hut in' for 'pleasure but in'. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "we must he always",
+  "replace": "we must be always",
+  "why": "p. 47: OCR 'we must he always' for 'we must be always'. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "A great misfortune",
+  "replace": "§ V.\n\nA great misfortune",
+  "why": "p. 47: section number '§ V.', printed on its own line, lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "It is a great help",
+  "replace": "§ I.\n\nIt is a great help",
+  "why": "p. 47: section number '§ I.', printed on its own line, lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "§ ii.",
+  "replace": "§ II.",
+  "why": "p. 47: section number misread ('§ ii.' for '§ II.'). Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "him^lf",
+  "replace": "himself",
+  "why": "p. 47: OCR 'him^lf' for 'himself'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "you *■ will find",
+  "replace": "you will find",
+  "why": "p. 48: a speck read as '*■'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "§ in.",
+  "replace": "§ III.",
+  "why": "p. 48: section number misread ('§ in.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "ARTICLE HI.",
+  "replace": "ARTICLE III.",
+  "why": "p. 49: OCR 'ARTICLE HI.' for 'ARTICLE III.'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "§ i-",
+  "replace": "§ I.",
+  "why": "p. 49: section number misread ('§ i-' for '§ I.'). Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "§ ii.",
+  "replace": "§ II.",
+  "why": "p. 49: section number misread ('§ ii.' for '§ II.'). Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "§ hi.",
+  "replace": "§ III.",
+  "why": "p. 50: section number misread ('§ hi.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "ARTICLE 1.",
+  "replace": "ARTICLE I.",
+  "why": "p. 50: OCR 'ARTICLE 1.' for 'ARTICLE I.'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "acquiring\n\nperfection.",
+  "replace": "acquiring perfection.",
+  "why": "p. 50: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "§ i-The chief",
+  "replace": "§ I.\n\nThe chief",
+  "why": "p. 50: section number misread and run into the paragraph after it ('§ i-The chief'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "§ n.",
+  "replace": "§ II.",
+  "why": "p. 50: section number misread ('§ n.' for '§ II.'). Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "these, two Sacraments",
+  "replace": "these two Sacraments",
+  "why": "p. 51: a speck read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "§ hi.",
+  "replace": "§ III.",
+  "why": "p. 51: section number misread ('§ hi.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "littl.e.",
+  "replace": "little.",
+  "why": "p. 51: OCR 'littl.e.' for 'little.'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "and needs. CHAPTER III.",
+  "replace": "and needs.\n\nCHAPTER III.",
+  "why": "p. 52: heading at the top of p. 52 run into the last paragraph of p. 51. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "NECESSARY TO\n\nPERFECTION.",
+  "replace": "NECESSARY TO PERFECTION.",
+  "why": "p. 52: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "Of faith.",
+  "replace": "Of faith.\n\n§ I.",
+  "why": "p. 52: section number '§ I.', printed on its own line, lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "§ n.",
+  "replace": "§ II.",
+  "why": "p. 52: section number misread ('§ n.' for '§ II.'). Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "§ in.",
+  "replace": "§ III.",
+  "why": "p. 52: section number misread ('§ in.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 53: section number misread ('§ iv.' for '§ IV.'). Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "Nothing better proves",
+  "replace": "§ VI.\n\nNothing better proves",
+  "why": "p. 54: section number '§ VI.', printed on its own line, lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "ARTICLE IT.",
+  "replace": "ARTICLE II.",
+  "why": "p. 54: OCR 'ARTICLE IT.' for 'ARTICLE II.'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "God and\n\ninjures",
+  "replace": "God and injures",
+  "why": "p. 54: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "§ i-One of",
+  "replace": "§ I.\n\nOne of",
+  "why": "p. 54: section number misread and run into the paragraph after it ('§ i-One of'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "given us Him V 9",
+  "replace": "given us Him?”",
+  "why": "p. 54: OCR 'given us Him V 9' for 'given us Him?”'. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "inconceivable.' Yet",
+  "replace": "inconceivable. Yet",
+  "why": "p. 55: a speck read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "Kedeemer",
+  "replace": "Redeemer",
+  "why": "p. 55: OCR 'Kedeemer' for 'Redeemer'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "§ ii-We wrong",
+  "replace": "§ II.\n\nWe wrong",
+  "why": "p. 55: section number misread and run into the paragraph after it ('§ ii-We wrong'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "gift of prayer T As",
+  "replace": "gift of prayer?” As",
+  "why": "p. 55: OCR 'gift of prayer T As' for 'gift of prayer?” As'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "§ ni.",
+  "replace": "§ III.",
+  "why": "p. 55: section number misread ('§ ni.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "only, 0 Lord",
+  "replace": "only, O Lord",
+  "why": "p. 55: OCR 'only, 0 Lord' for 'only, O Lord'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "We must hope and expect",
+  "replace": "§ IV.\n\nWe must hope and expect",
+  "why": "p. 56: section number '§ IV.', printed on its own line, lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "§ i-St. Lawrence",
+  "replace": "§ I.\n\nSt. Lawrence",
+  "why": "p. 56: section number misread and run into the paragraph after it ('§ i-St. Lawrence'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "kitchen, (fee.",
+  "replace": "kitchen, &c.",
+  "why": "p. 56: OCR 'kitchen, (fee.' for 'kitchen, &c.'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "Offices of humility",
+  "replace": "§ II.\n\nOffices of humility",
+  "why": "p. 57: section number '§ II.', printed on its own line, lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "§ ni.",
+  "replace": "§ III.",
+  "why": "p. 57: section number misread ('§ ni.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "the sight of\n\nd 2 God.",
+  "replace": "the sight of God.",
+  "why": "p. 57: the printer's signature 'D 2' at the foot of p. 57 run into the text, and the paragraph broken at the page turn. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 58: section number misread ('§ iv.' for '§ IV.'). Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "§ v.",
+  "replace": "§ V.",
+  "why": "p. 58: section number misread ('§ v.' for '§ V.'). Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "un spiritual",
+  "replace": "unspiritual",
+  "why": "p. 58: OCR 'un spiritual' for 'unspiritual'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "secrets winch are",
+  "replace": "secrets which are",
+  "why": "p. 59: OCR 'secrets winch are' for 'secrets which are'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "§ i-St. Ignatius",
+  "replace": "§ I.\n\nSt. Ignatius",
+  "why": "p. 59: section number misread and run into the paragraph after it ('§ i-St. Ignatius'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "no more he exulted",
+  "replace": "no more:” he exulted",
+  "why": "p. 59: colon and closing quotation mark dropped by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "§ ii-As our",
+  "replace": "§ II.\n\nAs our",
+  "why": "p. 59: section number misread and run into the paragraph after it ('§ ii-As our'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "§ in.",
+  "replace": "§ III.",
+  "why": "p. 60: section number misread ('§ in.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 60: section number misread ('§ iv.' for '§ IV.'). Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "OP THE PERFECTION",
+  "replace": "OF THE PERFECTION",
+  "why": "p. 61: OCR 'OP THE PERFECTION' for 'OF THE PERFECTION'. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "COMPANY OF\n\nJESUS.",
+  "replace": "COMPANY OF JESUS.",
+  "why": "p. 61: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "of Jesus, amd\n\nthe means",
+  "replace": "of Jesus, and the means",
+  "why": "p. 61: 'amd' for 'and', and one heading set over two lines split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "J esuits",
+  "replace": "Jesuits",
+  "why": "p. 62: OCR 'J esuits' for 'Jesuits'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "might nqt be",
+  "replace": "might not be",
+  "why": "p. 62: OCR 'might nqt be' for 'might not be'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "glo-riam",
+  "replace": "gloriam",
+  "why": "p. 63: line-end hyphen kept inside a whole word. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "want no more since",
+  "replace": "want no more;” since",
+  "why": "p. 63: semicolon and closing quotation mark dropped by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "knowing Hum",
+  "replace": "knowing Him",
+  "why": "p. 64: OCR 'knowing Hum' for 'knowing Him'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "conversion 1 What",
+  "replace": "conversion? What",
+  "why": "p. 64: OCR 'conversion 1 What' for 'conversion? What'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "constitutions 1 What",
+  "replace": "constitutions? What",
+  "why": "p. 65: OCR 'constitutions 1 What' for 'constitutions? What'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "than his 1 What",
+  "replace": "than his? What",
+  "why": "p. 65: OCR 'than his 1 What' for 'than his? What'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "unchangeable 1 What",
+  "replace": "unchangeable? What",
+  "why": "p. 65: OCR 'unchangeable 1 What' for 'unchangeable? What'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "sublime 1 What",
+  "replace": "sublime? What",
+  "why": "p. 65: OCR 'sublime 1 What' for 'sublime? What'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "OP THE DIFFERENT",
+  "replace": "OF THE DIFFERENT",
+  "why": "p. 65: OCR 'OP THE DIFFERENT' for 'OF THE DIFFERENT'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "REGARD TO\n\nPERFECTION.",
+  "replace": "REGARD TO PERFECTION.",
+  "why": "p. 65: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "wdl-regylated",
+  "replace": "well-regulated",
+  "why": "p. 68: OCR 'wdl-regylated' for 'well-regulated'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "First Cause,, from",
+  "replace": "First Cause, from",
+  "why": "p. 68: comma doubled by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "persons a/re",
+  "replace": "persons are",
+  "why": "p. 69: OCR 'persons a/re' for 'persons are'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "Beligion",
+  "replace": "Religion",
+  "why": "p. 69: OCR 'Beligion' for 'Religion'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "to God; hut we",
+  "replace": "to God; but we",
+  "why": "p. 70: OCR 'to God; hut we' for 'to God; but we'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "in the Company\n\nshould be",
+  "replace": "in the Company should be",
+  "why": "p. 70: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "rules peculiar\n\nto our",
+  "replace": "rules peculiar to our",
+  "why": "p. 72: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "of charity. CHAPTER V.",
+  "replace": "of charity.\n\nCHAPTER V.",
+  "why": "p. 74: heading at the top of p. 74 run into the last paragraph of p. 73. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "abide in him V 9 1 John",
+  "replace": "abide in him?” 1 John",
+  "why": "p. 74: OCR 'abide in him V 9 1 John' for 'abide in him?” 1 John'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "knowledge, ajter the\n\nexample",
+  "replace": "knowledge, after the example",
+  "why": "p. 74: 'ajter' for 'after', and one heading set over two lines split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "influence of\n\nthe Company",
+  "replace": "influence of the Company",
+  "why": "p. 75: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "on their\n\ncoming out",
+  "replace": "on their coming out",
+  "why": "p. 77: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "Be Reformations Vitce,",
+  "replace": "De Reformatione Vitæ,",
+  "why": "p. 78: OCR 'Be Reformations Vitce,' for 'De Reformatione Vitæ,'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "as,a maxim",
+  "replace": "as a maxim",
+  "why": "p. 78: a speck in the margin read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "may often, grant",
+  "replace": "may often grant",
+  "why": "p. 79: a speck read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "with extems",
+  "replace": "with externs",
+  "why": "p. 81: OCR 'with extems' for 'with externs'. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "prin-e 2 ciples",
+  "replace": "principles",
+  "why": "p. 81: the printer's signature 'E 2' at the foot of p. 81 run into a word broken at the page turn. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "for the time\n\nof their",
+  "replace": "for the time of their",
+  "why": "p. 82: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "§ i-The third",
+  "replace": "§ I.\n\nThe third",
+  "why": "p. 82: section number misread and run into the paragraph after it ('§ i-The third'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "§ h.",
+  "replace": "§ II.",
+  "why": "p. 83: section number misread ('§ h.' for '§ II.'). Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "ordmary",
+  "replace": "ordinary",
+  "why": "p. 84: OCR 'ordmary' for 'ordinary'. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "§ hi.",
+  "replace": "§ III.",
+  "why": "p. 84: section number misread ('§ hi.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "a man bad done",
+  "replace": "a man had done",
+  "why": "p. 85: OCR 'a man bad done' for 'a man had done'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 85: section number misread ('§ iv.' for '§ IV.'). Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "Eigoleu",
+  "replace": "Rigoleu",
+  "why": "p. 86: OCR 'Eigoleu' for 'Rigoleu'. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "cooperating",
+  "replace": "co-operating",
+  "why": "p. 89: 'co-' ends a line; the book prints 'co-operate' and 'co-operation' with the hyphen inside a line (pp. 55, 96). Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "foro extemo",
+  "replace": "foro externo",
+  "why": "p. 90: OCR 'foro extemo' for 'foro externo'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "Advice to preachers,",
+  "replace": "Advice to preachers.",
+  "why": "p. 90: full stop read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "§ i-If a",
+  "replace": "§ I.\n\nIf a",
+  "why": "p. 90: section number misread and run into the paragraph after it ('§ i-If a'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "How it is not knowledge",
+  "replace": "Now it is not knowledge",
+  "why": "p. 90: OCR 'How it is not knowledge' for 'Now it is not knowledge'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "The true way of",
+  "replace": "§ II.\n\nThe true way of",
+  "why": "p. 90: section number '§ II.', printed on its own line, lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "§ ni.",
+  "replace": "§ III.",
+  "why": "p. 91: section number misread ('§ ni.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 92: section number misread ('§ iv.' for '§ IV.'). Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "§ i-The Company",
+  "replace": "§ I.\n\nThe Company",
+  "why": "p. 92: section number misread and run into the paragraph after it ('§ i-The Company'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "§ ii.",
+  "replace": "§ II.",
+  "why": "p. 93: section number misread ('§ ii.' for '§ II.'). Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "if it he in",
+  "replace": "if it be in",
+  "why": "p. 93: OCR 'if it he in' for 'if it be in'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "§ hi.",
+  "replace": "§ III.",
+  "why": "p. 94: section number misread ('§ hi.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 94: section number misread ('§ iv.' for '§ IV.'). Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "aversion. THIRD PRINCIPLE.",
+  "replace": "aversion.\n\nTHIRD PRINCIPLE.",
+  "why": "p. 96: heading at the top of p. 96 run into the last paragraph of p. 95. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "what 'purity",
+  "replace": "what purity",
+  "why": "p. 96: quotation mark not in the print. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "§ r -",
+  "replace": "§ I.",
+  "why": "p. 96: section number misread ('§ r -' for '§ I.'). Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "§ n -",
+  "replace": "§ II.",
+  "why": "p. 97: section number misread ('§ n -' for '§ II.'). Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "§ HI.",
+  "replace": "§ III.",
+  "why": "p. 98: section number misread ('§ HI.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 98: section number misread ('§ iv.' for '§ IV.'). Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "hea/rt, and the\n\ndifferent",
+  "replace": "heart, and the different",
+  "why": "p. 98: 'hea/rt' for 'heart', and one heading set over two lines split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "§ i-The order",
+  "replace": "§ I.\n\nThe order",
+  "why": "p. 98: section number misread and run into the paragraph after it ('§ i-The order'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "§ ii.",
+  "replace": "§ II.",
+  "why": "p. 99: section number misread ('§ ii.' for '§ II.'). Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "our renewal The",
+  "replace": "our renewal. The",
+  "why": "p. 99: full stop dropped by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "We conceive of",
+  "replace": "§ I.\n\nWe conceive of",
+  "why": "p. 100: section number '§ I.', printed on its own line, lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "Yenial",
+  "replace": "Venial",
+  "why": "p. 100: OCR 'Yenial' for 'Venial'. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "§u-That which",
+  "replace": "§ II.\n\nThat which",
+  "why": "p. 101: section number misread and run into the paragraph after it ('§u-That which'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "cod science",
+  "replace": "conscience",
+  "why": "p. 102: OCR 'cod science' for 'conscience'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "§ ni.",
+  "replace": "§ III.",
+  "why": "p. 102: section number misread ('§ ni.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "wilful. ^ iy",
+  "replace": "wilful.\n\n§ IV.",
+  "why": "p. 102: section number '§ IV.' misread and run into the paragraph before it. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "§V.",
+  "replace": "§ V.",
+  "why": "p. 102: section number misread ('§V.' for '§ V.'). Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "returti",
+  "replace": "return",
+  "why": "p. 102: OCR 'returti' for 'return'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "§ i-Clement",
+  "replace": "§ I.\n\nClement",
+  "why": "p. 103: section number misread and run into the paragraph after it ('§ i-Clement'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "§ n.",
+  "replace": "§ II.",
+  "why": "p. 103: section number misread ('§ n.' for '§ II.'). Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "the -passions",
+  "replace": "the passions",
+  "why": "p. 104: a speck read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "§ in-Concupiscence",
+  "replace": "§ III.\n\nConcupiscence",
+  "why": "p. 104: section number misread and run into the paragraph after it ('§ in-Concupiscence'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "§ i-Pride is",
+  "replace": "§ I.\n\nPride is",
+  "why": "p. 105: section number misread and run into the paragraph after it ('§ i-Pride is'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "continues": true,
+  "why": "p. 106: 'itself to their personal superiority' continues 0068's last paragraph over the page turn (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "f 2 itself",
+  "replace": "itself",
+  "why": "p. 106: the printer's signature 'F 2' at the foot of p. 105 run into the text. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "To become like to God",
+  "replace": "§ II.\n\nTo become like to God",
+  "why": "p. 106: section number '§ II.', printed on its own line, lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "about bur faults",
+  "replace": "about our faults",
+  "why": "p. 106: OCR 'about bur faults' for 'about our faults'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "least defect,, although",
+  "replace": "least defect, although",
+  "why": "p. 107: a speck read as a second comma. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "§ in.",
+  "replace": "§ III.",
+  "why": "p. 107: section number misread ('§ in.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "vain -glory",
+  "replace": "vain-glory",
+  "why": "p. 107: one hyphenated word split. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 107: section number misread ('§ iv.' for '§ IV.'). Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "glory of. God",
+  "replace": "glory of God",
+  "why": "p. 108: a speck read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "§ V-We sometimes",
+  "replace": "§ V.\n\nWe sometimes",
+  "why": "p. 108: section number misread and run into the paragraph after it ('§ V-We sometimes'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "some annoyance If we",
+  "replace": "some annoyance? If we",
+  "why": "p. 108: question mark dropped by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "§ vi.",
+  "replace": "§ VI.",
+  "why": "p. 108: section number misread ('§ vi.' for '§ VI.'). Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "§ vii.",
+  "replace": "§ VII.",
+  "why": "p. 108: section number misread ('§ vii.' for '§ VII.'). Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "§ i-We ought",
+  "replace": "§ I.\n\nWe ought",
+  "why": "p. 109: section number misread and run into the paragraph after it ('§ i-We ought'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "§ ii.",
+  "replace": "§ II.",
+  "why": "p. 109: section number misread ('§ ii.' for '§ II.'). Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "§ ni.",
+  "replace": "§ III.",
+  "why": "p. 110: section number misread ('§ ni.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "§ i-We commonly",
+  "replace": "§ I.\n\nWe commonly",
+  "why": "p. 110: section number misread and run into the paragraph after it ('§ i-We commonly'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "to their wilL",
+  "replace": "to their will.",
+  "why": "p. 111: OCR 'to their wilL' for 'to their will.'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "§ n -",
+  "replace": "§ II.",
+  "why": "p. 111: section number misread ('§ n -' for '§ II.'). Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "gratification to he found",
+  "replace": "gratification to be found",
+  "why": "p. 112: OCR 'gratification to he found' for 'gratification to be found'. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "we shall he for ever",
+  "replace": "we shall be for ever",
+  "why": "p. 112: OCR 'we shall he for ever' for 'we shall be for ever'. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "§ ni.",
+  "replace": "§ III.",
+  "why": "p. 112: section number misread ('§ ni.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "ARTICLE VI. How we",
+  "replace": "ARTICLE VI.\n\nHow we",
+  "why": "p. 113: the article's number and its title are two lines in the print, run together. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "self -abnegation",
+  "replace": "self-abnegation",
+  "why": "p. 113: one hyphenated word split. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "§ i-Self-abnegation",
+  "replace": "§ I.\n\nSelf-abnegation",
+  "why": "p. 113: section number misread and run into the paragraph after it ('§ i-Self-abnegation'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "God acts' thus",
+  "replace": "God acts thus",
+  "why": "p. 114: a speck read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "sensible, devotion",
+  "replace": "sensible devotion",
+  "why": "p. 114: a speck read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "§ n.",
+  "replace": "§ II.",
+  "why": "p. 114: section number misread ('§ n.' for '§ II.'). Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "brief me* morandum",
+  "replace": "brief memorandum",
+  "why": "p. 114: a word broken at a line end, its hyphen read as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "§ ni.",
+  "replace": "§ III.",
+  "why": "p. 115: section number misread ('§ ni.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 115: section number misread ('§ iv.' for '§ IV.'). Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "No sooner do we attach",
+  "replace": "§ V.\n\nNo sooner do we attach",
+  "why": "p. 116: section number '§ V.', printed on its own line, lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "repeating the. same",
+  "replace": "repeating the same",
+  "why": "p. 116: a stray stop in the middle of the sentence. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "PURITY OP HEART IN\n\nACTION.",
+  "replace": "PURITY OF HEART IN ACTION.",
+  "why": "p. 117: 'OP' for 'OF', and one heading set over two lines split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "must 'perform",
+  "replace": "must perform",
+  "why": "p. 117: quotation mark not in the print. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "poor in spirit and these",
+  "replace": "poor in spirit;” and these",
+  "why": "p. 119: semicolon and closing quotation mark dropped by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "good and evil This",
+  "replace": "good and evil. This",
+  "why": "p. 120: full stop dropped by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "nesdentia",
+  "replace": "nescientia",
+  "why": "p. 121: OCR 'nesdentia' for 'nescientia'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "friendships and\n\nthe conversation",
+  "replace": "friendships and the conversation",
+  "why": "p. 122: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "some\" one",
+  "replace": "some one",
+  "why": "p. 123: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "§ i-We should",
+  "replace": "§ I.\n\nWe should",
+  "why": "p. 123: section number misread and run into the paragraph after it ('§ i-We should'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "§ n.",
+  "replace": "§ II.",
+  "why": "p. 123: section number misread ('§ n.' for '§ II.'). Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "carpiDg",
+  "replace": "carping",
+  "why": "p. 124: OCR 'carpiDg' for 'carping'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "fully possessed by it\n\n§ in.",
+  "replace": "fully possessed by it.\n\n§ III.",
+  "why": "p. 124: full stop dropped, and section number misread ('§ in.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "§ i-A large",
+  "replace": "§ I.\n\nA large",
+  "why": "p. 124: section number misread and run into the paragraph after it ('§ i-A large'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "We must mortify",
+  "replace": "§ II.\n\nWe must mortify",
+  "why": "p. 124: section number '§ II.', printed on its own line, lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "retail it. nothing is",
+  "replace": "retail it. Nothing is",
+  "why": "p. 124: OCR 'retail it. nothing is' for 'retail it. Nothing is'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "§ ni.",
+  "replace": "§ III.",
+  "why": "p. 124: section number misread ('§ ni.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "withdrawn from. the",
+  "replace": "withdrawn from the",
+  "why": "p. 125: a speck read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "do this 1 what",
+  "replace": "do this? what",
+  "why": "p. 125: OCR 'do this 1 what' for 'do this? what'. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "Fasdnatio nugacitatis obscwrat",
+  "replace": "Fascinatio nugacitatis obscurat",
+  "why": "p. 125: OCR 'Fasdnatio nugacitatis obscwrat' for 'Fascinatio nugacitatis obscurat'. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "prevent its. knowing",
+  "replace": "prevent its knowing",
+  "why": "p. 125: a speck read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "same sweetness! FOURTH PRINCIPLE.",
+  "replace": "same sweetness!\n\nFOURTH PRINCIPLE.",
+  "why": "p. 126: heading at the top of p. 126 run into the last paragraph of p. 125. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "SPIRIT, AND\n\nDOCILITY",
+  "replace": "SPIRIT, AND DOCILITY",
+  "why": "p. 126: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "§i-When",
+  "replace": "§ I.\n\nWhen",
+  "why": "p. 126: section number misread and run into the paragraph after it ('§i-When'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "§ ii-We have",
+  "replace": "§ II.\n\nWe have",
+  "why": "p. 126: section number misread and run into the paragraph after it ('§ ii-We have'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "Jerusalem;’’",
+  "replace": "Jerusalem;”",
+  "why": "p. 127: closing quotation mark read as two apostrophes. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "guidance of the\n\nHoly Spirit.",
+  "replace": "guidance of the Holy Spirit.",
+  "why": "p. 128: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "grace of all interior",
+  "replace": "grace of an interior",
+  "why": "p. 128: OCR 'grace of all interior' for 'grace of an interior'. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "dreaips",
+  "replace": "dreams",
+  "why": "p. 129: OCR 'dreaips' for 'dreams'. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "ignQr-ant",
+  "replace": "ignorant",
+  "why": "p. 129: OCR 'ignQr-ant' for 'ignorant'. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "nor knowledge.\n\ng 2\n\nThe third",
+  "replace": "nor knowledge.\n\nThe third",
+  "why": "p. 129: the printer's signature 'G 2' at the foot of the page taken for a paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "wanting to thena particularly",
+  "replace": "wanting to them, particularly",
+  "why": "p. 130: OCR 'wanting to thena particularly' for 'wanting to them, particularly'. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "LEAD DS TO",
+  "replace": "LEAD US TO",
+  "why": "p. 131: OCR 'LEAD DS TO' for 'LEAD US TO'. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "on docility\n\nto grace.",
+  "replace": "on docility to grace.",
+  "why": "p. 131: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "§ i-The two",
+  "replace": "§ I.\n\nThe two",
+  "why": "p. 131: section number misread and run into the paragraph after it ('§ i-The two'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "Some exercise themselves",
+  "replace": "§ II.\n\nSome exercise themselves",
+  "why": "p. 132: section number '§ II.', printed on its own line, lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "§ in.",
+  "replace": "§ III.",
+  "why": "p. 132: section number misread ('§ in.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 132: section number misread ('§ iv.' for '§ IV.'). Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "§ v -",
+  "replace": "§ V.",
+  "why": "p. 133: section number misread ('§ v -' for '§ V.'). Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "§ vi.",
+  "replace": "§ VI.",
+  "why": "p. 134: section number misread ('§ vi.' for '§ VI.'). Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "§ vii.",
+  "replace": "§ VII.",
+  "why": "p. 134: section number misread ('§ vii.' for '§ VII.'). Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "§ vm.",
+  "replace": "§ VIII.",
+  "why": "p. 135: section number misread ('§ vm.' for '§ VIII.'). Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "are but few\n\nwho foUow",
+  "replace": "are but few who follow",
+  "why": "p. 135: 'foUow' for 'follow', and one heading set over two lines split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "§ i-The reason",
+  "replace": "§ I.\n\nThe reason",
+  "why": "p. 135: section number misread and run into the paragraph after it ('§ i-The reason'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "We may say with truth",
+  "replace": "§ II.\n\nWe may say with truth",
+  "why": "p. 136: section number '§ II.', printed on its own line, lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "ARTICLE ill.",
+  "replace": "ARTICLE III.",
+  "why": "p. 137: OCR 'ARTICLE ill.' for 'ARTICLE III.'. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "§i-We ought",
+  "replace": "§ I.\n\nWe ought",
+  "why": "p. 137: section number misread and run into the paragraph after it ('§i-We ought'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "without end V ’",
+  "replace": "without end?”",
+  "why": "p. 137: OCR 'without end V ’' for 'without end?”'. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "§ H-If we",
+  "replace": "§ II.\n\nIf we",
+  "why": "p. 137: section number misread and run into the paragraph after it ('§ H-If we'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "§ in.",
+  "replace": "§ III.",
+  "why": "p. 138: section number misread ('§ in.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "Apd nevertheless",
+  "replace": "And nevertheless",
+  "why": "p. 138: OCR 'Apd nevertheless' for 'And nevertheless'. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 138: section number misread ('§ iv.' for '§ IV.'). Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "Pcuraclitus",
+  "replace": "Paraclitus",
+  "why": "p. 139: OCR 'Pcuraclitus' for 'Paraclitus'. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "says Bichard",
+  "replace": "says Richard",
+  "why": "p. 140: OCR 'says Bichard' for 'says Richard'. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "in-tenor",
+  "replace": "interior",
+  "why": "p. 140: OCR 'in-tenor' for 'interior'. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "Sanctifying grace requires",
+  "replace": "§ I.\n\nSanctifying grace requires",
+  "why": "p. 141: section number '§ I.', printed on its own line, lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "they* have",
+  "replace": "they have",
+  "why": "p. 141: a speck read as '*'; the page has no foot-note. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "The gifts of the Holy Spirit are habits",
+  "replace": "§ II.\n\nThe gifts of the Holy Spirit are habits",
+  "why": "p. 142: section number '§ II.', printed on its own line, lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "§ in.",
+  "replace": "§ III.",
+  "why": "p. 142: section number misread ('§ in.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 143: section number misread ('§ iv.' for '§ IV.'). Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "§ i-We have",
+  "replace": "§ I.\n\nWe have",
+  "why": "p. 143: section number misread and run into the paragraph after it ('§ i-We have'); it stands on its own line. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "§ ii.",
+  "replace": "§ II.",
+  "why": "p. 144: section number misread ('§ ii.' for '§ II.'). Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "§ in.",
+  "replace": "§ III.",
+  "why": "p. 144: section number misread ('§ in.' for '§ III.'). Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "in their favour.\n\nk",
+  "replace": "in their favour.",
+  "why": "p. 144: an ink blot at the foot of the page read as 'k'. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "It is by the gifts",
+  "replace": "§ IV.\n\nIt is by the gifts",
+  "why": "p. 145: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "as they wilL",
+  "replace": "as they will.",
+  "why": "p. 145: OCR 'as they wilL' for 'as they will.'. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "We who as yet",
+  "replace": "§ V.\n\nWe who as yet",
+  "why": "p. 145: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "§ vi.",
+  "replace": "§ VI.",
+  "why": "p. 145: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "a hill experience",
+  "replace": "a full experience",
+  "why": "p. 146: OCR 'a hill experience' for 'a full experience'. Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "§ vii.",
+  "replace": "§ VII.",
+  "why": "p. 146: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "produce\n\nso little",
+  "replace": "produce so little",
+  "why": "p. 147: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "§ i-It is asked",
+  "replace": "§ I.\n\nIt is asked",
+  "why": "p. 147: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "§ ii.",
+  "replace": "§ II.",
+  "why": "p. 148: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "§ hi.",
+  "replace": "§ III.",
+  "why": "p. 149: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 149: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "CHAPTER IY.",
+  "replace": "CHAPTER IV.",
+  "why": "p. 150: OCR 'CHAPTER IY.' for 'CHAPTER IV.'. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "sayour",
+  "replace": "savour",
+  "why": "p. 150: OCR 'sayour' for 'savour'. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "ccmnaturcditatem",
+  "replace": "connaturalitatem",
+  "why": "p. 151: OCR 'ccmnaturcditatem' for 'connaturalitatem'. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "aUissima",
+  "replace": "altissima",
+  "why": "p. 153: OCR 'aUissima' for 'altissima'. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "observes, u the",
+  "replace": "observes, “ the",
+  "why": "p. 153: OCR 'observes, u the' for 'observes, “ the'. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "in God, Each",
+  "replace": "in God. Each",
+  "why": "p. 154: OCR 'in God, Each' for 'in God. Each'. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "animali8",
+  "replace": "animalis",
+  "why": "p. 154: OCR 'animali8' for 'animalis'. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "infdmous",
+  "replace": "infamous",
+  "why": "p. 155: OCR 'infdmous' for 'infamous'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "no. relish",
+  "replace": "no relish",
+  "why": "p. 156: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "devotion* they",
+  "replace": "devotion, they",
+  "why": "p. 156: OCR 'devotion* they' for 'devotion, they'. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "your reputation “ cor - poralis",
+  "replace": "your reputation;” “ corporalis",
+  "why": "p. 156: OCR 'your reputation “ cor - poralis' for 'your reputation;” “ corporalis'. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "to little “ rationahile",
+  "replace": "to little;” “ rationabile",
+  "why": "p. 156: OCR 'to little “ rationahile' for 'to little;” “ rationabile'. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "<fcc.",
+  "replace": "&c.",
+  "why": "p. 156: OCR '<fcc.' for '&c.'. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "flivine",
+  "replace": "divine",
+  "why": "p. 158: OCR 'flivine' for 'divine'. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "in ' such",
+  "replace": "in such",
+  "why": "p. 159: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "last hour •”",
+  "replace": "last hour;”",
+  "why": "p. 159: OCR 'last hour •”' for 'last hour;”'. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "through h hundred",
+  "replace": "through a hundred",
+  "why": "p. 159: OCR 'through h hundred' for 'through a hundred'. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "allegorical f which",
+  "replace": "allegorical, which",
+  "why": "p. 159: OCR 'allegorical f which' for 'allegorical, which'. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "anagogtca which",
+  "replace": "anagogical, which",
+  "why": "p. 159: the print shows \"anagogica\" with the last letter and the comma dropped out of the type; \"anagogical,\" as in the parallel \"allegorical,\". Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "state o the blessed",
+  "replace": "state of the blessed",
+  "why": "p. 159: the \"f\" of \"of\" has dropped out of the type. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "give.peace",
+  "replace": "give peace",
+  "why": "p. 160: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "war of Beam",
+  "replace": "war of Bearn",
+  "why": "p. 160: OCR 'war of Beam' for 'war of Bearn'. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "inconsideration _ on",
+  "replace": "inconsideration on",
+  "why": "p. 160: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "ARTICLE ill.",
+  "replace": "ARTICLE III.",
+  "why": "p. 162: OCR 'ARTICLE ill.' for 'ARTICLE III.'. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "th$",
+  "replace": "the",
+  "why": "p. 164: OCR 'th$' for 'the'. Checked against the page image."
+ },
+ {
+  "passage": "0127",
+  "find": "try you p but",
+  "replace": "try you; but",
+  "why": "p. 165: OCR 'try you p but' for 'try you; but'. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "that our\n\n1C7\n\nPRINCIPLE IV. CHAP. IV.\n\nemployment",
+  "replace": "that our employment",
+  "why": "p. 167: page number and running head left in the text, splitting a sentence. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "“ Ccepit Jesus facere et docere and David",
+  "replace": "“ Cœpit Jesus facere et docere:” and David",
+  "why": "p. 169: OCR '“ Ccepit Jesus facere et docere and David' for '“ Cœpit Jesus facere et docere:” and David'. Checked against the page image."
+ },
+ {
+  "passage": "0132",
+  "find": "sense of the original. The following description of oraison de simple vue, here translated “ prayer of simple regard,” is taken from the Spiritual Conferences of Father Guillore, S. J. C.: — “ 1. It regards some one single truth, or holy object, by a simple contemplation of that which is before the mind, unaccompanied by any chain of reasoning. 2. The mind consequently does not, as thus engaged, perform any distinct act which multiplies it, or marks a diversity in its operations. 3. It is not to be denied, nevertheless, that certain indistinct and imperceptible acts are formed by the mind, not easily to be discerned on account of their delicate nature. 4. Generally speaking, the mind while occupied with this simple regard is not cognisant of its own acts by any conscious reflection on them; for this would be to come out of its state of simplicity, and to destroy by this self-retrospection what we described as essentially constituting it.” ",
+  "replace": "",
+  "why": "p. 169: the end of the page-foot note begun on p. 168 (foot of p. 169) run into the text. Checked against the page image."
+ },
+ {
+  "passage": "0132",
+  "continues": true,
+  "why": "p. 170: 'because I have sought Thy commandments' continues 0131's sentence (no indent in print)."
+ },
+ {
+  "passage": "0133",
+  "find": "mourn f for",
+  "replace": "mourn;” for",
+  "why": "p. 170: OCR 'mourn f for' for 'mourn;” for'. Checked against the page image."
+ },
+ {
+  "passage": "0135",
+  "find": "aud weakness",
+  "replace": "and weakness",
+  "why": "p. 172: OCR 'aud weakness' for 'and weakness'. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "the* provinces",
+  "replace": "the provinces",
+  "why": "p. 174: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "tribute to Caesar",
+  "replace": "tribute to Cæsar",
+  "why": "p. 176: OCR 'tribute to Caesar' for 'tribute to Cæsar'. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "that of Caesar",
+  "replace": "that of Cæsar",
+  "why": "p. 177: OCR 'that of Caesar' for 'that of Cæsar'. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "Kashness",
+  "replace": "Rashness",
+  "why": "p. 177: OCR 'Kashness' for 'Rashness'. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "i 2\n\n",
+  "replace": "",
+  "why": "p. 177: printer's signature (I 2) left in the text. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "miserabitur Deus It",
+  "replace": "miserabitur Deus. It",
+  "why": "p. 178: OCR 'miserabitur Deus It' for 'miserabitur Deus. It'. Checked against the page image."
+ },
+ {
+  "passage": "0141",
+  "find": "justice j it",
+  "replace": "justice; it",
+  "why": "p. 179: OCR 'justice j it' for 'justice; it'. Checked against the page image."
+ },
+ {
+  "passage": "0141",
+  "find": "St Augustine",
+  "replace": "St. Augustine",
+  "why": "p. 179: OCR 'St Augustine' for 'St. Augustine'. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "unction\" and",
+  "replace": "unction and",
+  "why": "p. 179: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "understanding \\ in",
+  "replace": "understanding; in",
+  "why": "p. 179: OCR 'understanding \\\\\\\\ in' for 'understanding; in'. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "grounded on I theological",
+  "replace": "grounded on theological",
+  "why": "p. 180: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "unjust. w ” Of all",
+  "replace": "unjust.\n\nOf all",
+  "why": "p. 180: specks read as \"w ”\", and two paragraphs run together. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "mid he said",
+  "replace": "and he said",
+  "why": "p. 180: OCR 'mid he said' for 'and he said'. Checked against the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "piffty",
+  "replace": "piety",
+  "why": "p. 181: OCR 'piffty' for 'piety'. Checked against the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "qonsequently",
+  "replace": "consequently",
+  "why": "p. 181: OCR 'qonsequently' for 'consequently'. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "the meek and the",
+  "replace": "the meek;” and the",
+  "why": "p. 182: OCR 'the meek and the' for 'the meek;” and the'. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "ARTICLE VF.",
+  "replace": "ARTICLE VI.",
+  "why": "p. 182: OCR 'ARTICLE VF.' for 'ARTICLE VI.'. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "discharging Our",
+  "replace": "discharging our",
+  "why": "p. 183: OCR 'discharging Our' for 'discharging our'. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "Lori-catus",
+  "replace": "Loricatus",
+  "why": "p. 184: line-end break 'Lori-|catus' kept its hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0147",
+  "find": "betray Me.” *",
+  "replace": "betray Me.”",
+  "why": "p. 184: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0147",
+  "find": "trust in God and that",
+  "replace": "trust in God;” and that",
+  "why": "p. 185: OCR 'trust in God and that' for 'trust in God;” and that'. Checked against the page image."
+ },
+ {
+  "passage": "0147",
+  "find": "are main-\n\n9 taining",
+  "replace": "are maintaining",
+  "why": "p. 185: a word broken at a line end split over two paragraphs, with a speck read as \"9\". Checked against the page image."
+ },
+ {
+  "passage": "0148",
+  "find": "Koinan",
+  "replace": "Roman",
+  "why": "p. 186: OCR 'Koinan' for 'Roman'. Checked against the page image."
+ },
+ {
+  "passage": "0148",
+  "find": "ser-moni8",
+  "replace": "sermonis",
+  "why": "p. 186: OCR 'ser-moni8' for 'sermonis'. Checked against the page image."
+ },
+ {
+  "passage": "0148",
+  "find": "the 1 grace of speech a free",
+  "replace": "the ‘grace of speech;’ a free",
+  "why": "p. 186: OCR 'the 1 grace of speech a free' for 'the ‘grace of speech;’ a free'. Checked against the page image."
+ },
+ {
+  "passage": "0149",
+  "find": "over jis",
+  "replace": "over us",
+  "why": "p. 187: OCR 'over jis' for 'over us'. Checked against the page image."
+ },
+ {
+  "passage": "0150",
+  "find": "succeed, 'and",
+  "replace": "succeed, and",
+  "why": "p. 188: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0150",
+  "find": "after justice because",
+  "replace": "after justice;” because",
+  "why": "p. 188: OCR 'after justice because' for 'after justice;” because'. Checked against the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "time the, sins",
+  "replace": "time the sins",
+  "why": "p. 192: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "stones 1 What",
+  "replace": "stones? What",
+  "why": "p. 192: OCR 'stones 1 What' for 'stones? What'. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "in spirit for that",
+  "replace": "in spirit;” for that",
+  "why": "p. 193: OCR 'in spirit for that' for 'in spirit;” for that'. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "HOLT",
+  "replace": "HOLY",
+  "why": "p. 193: OCR 'HOLT' for 'HOLY'. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "ARTICLE 1.",
+  "replace": "ARTICLE I.",
+  "why": "p. 193: OCR 'ARTICLE 1.' for 'ARTICLE I.'. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "natwre",
+  "replace": "nature",
+  "why": "p. 193: OCR 'natwre' for 'nature'. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "corruption^",
+  "replace": "corruption,",
+  "why": "p. 194: OCR 'corruption^' for 'corruption,'. Checked against the page image."
+ },
+ {
+  "passage": "0157",
+  "find": "jjf",
+  "replace": "of",
+  "why": "p. 195: OCR 'jjf' for 'of'. Checked against the page image."
+ },
+ {
+  "passage": "0157",
+  "find": "ARTICLE IT.",
+  "replace": "ARTICLE II.",
+  "why": "p. 195: OCR 'ARTICLE IT.' for 'ARTICLE II.'. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "sun im its",
+  "replace": "sun in its",
+  "why": "p. 196: OCR 'sun im its' for 'sun in its'. Checked against the page image."
+ },
+ {
+  "passage": "0163",
+  "find": "THE OET1L PUTS",
+  "replace": "THE DEVIL PUTS",
+  "why": "p. 202: OCR 'THE OET1L PUTS' for 'THE DEVIL PUTS'. Checked against the page image."
+ },
+ {
+  "passage": "0163",
+  "find": "PRAC-TICE OP DOCILITY",
+  "replace": "PRACTICE OF DOCILITY",
+  "why": "p. 202: OCR 'PRAC-TICE OP DOCILITY' for 'PRACTICE OF DOCILITY'. Checked against the page image."
+ },
+ {
+  "passage": "0163",
+  "find": "GUIDANCE OP THE",
+  "replace": "GUIDANCE OF THE",
+  "why": "p. 202: OCR 'GUIDANCE OP THE' for 'GUIDANCE OF THE'. Checked against the page image."
+ },
+ {
+  "passage": "0163",
+  "find": "deoil",
+  "replace": "devil",
+  "why": "p. 202: OCR 'deoil' for 'devil'. Checked against the page image."
+ },
+ {
+  "passage": "0164",
+  "find": "die a& we",
+  "replace": "die as we",
+  "why": "p. 203: OCR 'die a& we' for 'die as we'. Checked against the page image."
+ },
+ {
+  "passage": "0164",
+  "find": "pas-* sions",
+  "replace": "passions",
+  "why": "p. 203: a word broken at a line end left in two, with a speck read as \"*\". Checked against the page image."
+ },
+ {
+  "passage": "0164",
+  "find": "deceive us s\n\n§ i-The Way",
+  "replace": "deceive us.\n\n§ I.\n\nThe way",
+  "why": "p. 203: stop of the heading misread, section number misread and run into the paragraph after, and \"Way\" for \"way\". Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "§ ii-There",
+  "replace": "§ II.\n\nThere",
+  "why": "p. 203: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "§ ni.",
+  "replace": "§ III.",
+  "why": "p. 204: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "was 'vfith the",
+  "replace": "was with the",
+  "why": "p. 204: OCR \"was 'vfith the\" for 'was with the'. Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 204: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0166",
+  "find": "§ v.",
+  "replace": "§ V.",
+  "why": "p. 205: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0166",
+  "find": "God and\n\nthose",
+  "replace": "God and those",
+  "why": "p. 205: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0166",
+  "find": "Every thing that destroys",
+  "replace": "§ I.\n\nEvery thing that destroys",
+  "why": "p. 205: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0166",
+  "find": "at once? or",
+  "replace": "at once, or",
+  "why": "p. 205: OCR 'at once? or' for 'at once, or'. Checked against the page image."
+ },
+ {
+  "passage": "0167",
+  "find": "All hypothetical",
+  "replace": "§ II.\n\nAll hypothetical",
+  "why": "p. 206: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0167",
+  "find": "§ i-It happens",
+  "replace": "§ I.\n\nIt happens",
+  "why": "p. 206: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0167",
+  "find": "§ ii-When",
+  "replace": "§ II.\n\nWhen",
+  "why": "p. 206: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0167",
+  "find": "§ hi.",
+  "replace": "§ III.",
+  "why": "p. 207: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0168",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 207: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0168",
+  "find": "a * deluded",
+  "replace": "a deluded",
+  "why": "p. 207: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0168",
+  "find": "§ i-To be",
+  "replace": "§ I.\n\nTo be",
+  "why": "p. 207: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0168",
+  "find": "§ n.",
+  "replace": "§ II.",
+  "why": "p. 208: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0168",
+  "find": "leading\n\nus",
+  "replace": "leading us",
+  "why": "p. 208: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0169",
+  "find": "upon fit.",
+  "replace": "upon it.",
+  "why": "p. 208: OCR 'upon fit.' for 'upon it.'. Checked against the page image."
+ },
+ {
+  "passage": "0169",
+  "find": "CAUSES OP",
+  "replace": "CAUSES OF",
+  "why": "p. 209: OCR 'CAUSES OP' for 'CAUSES OF'. Checked against the page image."
+ },
+ {
+  "passage": "0169",
+  "find": "§ i-The",
+  "replace": "§ I.\n\nThe",
+  "why": "p. 209: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0169",
+  "find": "§ n.",
+  "replace": "§ II.",
+  "why": "p. 209: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0170",
+  "find": "according ( o truth",
+  "replace": "according to truth",
+  "why": "p. 209: OCR 'according ( o truth' for 'according to truth'. Checked against the page image."
+ },
+ {
+  "passage": "0170",
+  "find": "§ hi.",
+  "replace": "§ III.",
+  "why": "p. 209: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0170",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 210: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "vbique",
+  "replace": "ubique",
+  "why": "p. 211: OCR 'vbique' for 'ubique'. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "adyice",
+  "replace": "advice",
+  "why": "p. 212: OCR 'adyice' for 'advice'. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "progress in the\n\ninterior",
+  "replace": "progress in the interior",
+  "why": "p. 212: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0173",
+  "find": "OP THE MOTIVES",
+  "replace": "OF THE MOTIVES",
+  "why": "p. 213: OCR 'OP THE MOTIVES' for 'OF THE MOTIVES'. Checked against the page image."
+ },
+ {
+  "passage": "0173",
+  "find": "unless\n\nwe give",
+  "replace": "unless we give",
+  "why": "p. 213: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0174",
+  "find": "gradully",
+  "replace": "gradually",
+  "why": "p. 213: the print has the slip \"gradully\" for \"gradually\". Checked against the page image."
+ },
+ {
+  "passage": "0175",
+  "find": "will of. God",
+  "replace": "will of God",
+  "why": "p. 214: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0176",
+  "find": "me to do 1 It",
+  "replace": "me to do? It",
+  "why": "p. 215: OCR 'me to do 1 It' for 'me to do? It'. Checked against the page image."
+ },
+ {
+  "passage": "0176",
+  "find": "•prayer",
+  "replace": "prayer",
+  "why": "p. 215: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0176",
+  "find": "ministrations. *",
+  "replace": "ministrations.",
+  "why": "p. 215: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0176",
+  "find": "§ i-Without",
+  "replace": "§ I.\n\nWithout",
+  "why": "p. 215: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0177",
+  "find": "§ ii.",
+  "replace": "§ II.",
+  "why": "p. 216: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0177",
+  "find": "§ in.",
+  "replace": "§ III.",
+  "why": "p. 216: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0178",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 217: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0179",
+  "find": "The Company does much",
+  "replace": "§ V.\n\nThe Company does much",
+  "why": "p. 218: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0179",
+  "find": "c}o not",
+  "replace": "do not",
+  "why": "p. 218: OCR 'c}o not' for 'do not'. Checked against the page image."
+ },
+ {
+  "passage": "0179",
+  "find": "§ Vi.",
+  "replace": "§ VI.",
+  "why": "p. 218: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0179",
+  "find": "interior men 1 Hence",
+  "replace": "interior men? Hence",
+  "why": "p. 218: OCR 'interior men 1 Hence' for 'interior men? Hence'. Checked against the page image."
+ },
+ {
+  "passage": "0179",
+  "find": "cymbal.*'",
+  "replace": "cymbal.”",
+  "why": "p. 218: OCR \"cymbal.*'\" for 'cymbal.”'. Checked against the page image."
+ },
+ {
+  "passage": "0180",
+  "find": "§ i-Never",
+  "replace": "§ I.\n\nNever",
+  "why": "p. 219: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0180",
+  "find": "Grod. Kepose",
+  "replace": "God. Repose",
+  "why": "p. 219: OCR 'Grod. Kepose' for 'God. Repose'. Checked against the page image."
+ },
+ {
+  "passage": "0180",
+  "find": "§ n.",
+  "replace": "§ II.",
+  "why": "p. 219: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0180",
+  "find": "no* peace",
+  "replace": "no peace",
+  "why": "p. 219: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0180",
+  "find": "§ hi.",
+  "replace": "§ III.",
+  "why": "p. 219: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0180",
+  "find": "pe-jora prwribus. § iv",
+  "replace": "pejora prioribus.\n\n§ IV.",
+  "why": "p. 220: OCR 'pe-jora prwribus' for 'pejora prioribus', and the section number run into the paragraph before. Checked against the page image."
+ },
+ {
+  "passage": "0181",
+  "find": "OCCUPATIONS OP",
+  "replace": "OCCUPATIONS OF",
+  "why": "p. 220: OCR 'OCCUPATIONS OP' for 'OCCUPATIONS OF'. Checked against the page image."
+ },
+ {
+  "passage": "0181",
+  "find": "Our principal study",
+  "replace": "§ I.\n\nOur principal study",
+  "why": "p. 220: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0181",
+  "find": "ijever",
+  "replace": "never",
+  "why": "p. 221: OCR 'ijever' for 'never'. Checked against the page image."
+ },
+ {
+  "passage": "0182",
+  "find": "§H-",
+  "replace": "§ II.",
+  "why": "p. 222: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0183",
+  "find": "natu-y",
+  "replace": "naturally",
+  "why": "p. 222: the print breaks \"natu-|\" at the foot of p. 222 and has lost the letters \"rall\" at the head of p. 223, where only \"y,\" is left. Checked against the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "§ ni.",
+  "replace": "§ III.",
+  "why": "p. 223: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "Bigoleu",
+  "replace": "Rigoleu",
+  "why": "p. 224: OCR 'Bigoleu' for 'Rigoleu'. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "yGoogk\n\n",
+  "replace": "",
+  "why": "p. 224: the scanner's \"Digitized by Google\" stamp read into the text. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "interior life\n\nwith our",
+  "replace": "interior life with our",
+  "why": "p. 225: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "§ i.",
+  "replace": "§ I.",
+  "why": "p. 225: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "§ n.",
+  "replace": "§ II.",
+  "why": "p. 225: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "§ ni.",
+  "replace": "§ III.",
+  "why": "p. 225: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0186",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 226: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0187",
+  "find": "motives 1 Do",
+  "replace": "motives? Do",
+  "why": "p. 226: OCR 'motives 1 Do' for 'motives? Do'. Checked against the page image."
+ },
+ {
+  "passage": "0187",
+  "find": "hut is it",
+  "replace": "but is it",
+  "why": "p. 227: OCR 'hut is it' for 'but is it'. Checked against the page image."
+ },
+ {
+  "passage": "0188",
+  "find": "good men. ^\n\nWe must",
+  "replace": "good men.\n\n§ VI.\n\nWe must",
+  "why": "p. 227: section number read as \"^\". Checked against the page image."
+ },
+ {
+  "passage": "0188",
+  "find": "occupations of\n\nour own",
+  "replace": "occupations of our own",
+  "why": "p. 227: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0188",
+  "find": "Louis • Gonzaga",
+  "replace": "Louis Gonzaga",
+  "why": "p. 228: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0188",
+  "find": "ARTICLE 1.",
+  "replace": "ARTICLE I.",
+  "why": "p. 228: OCR 'ARTICLE 1.' for 'ARTICLE I.'. Checked against the page image."
+ },
+ {
+  "passage": "0189",
+  "find": "perfection them\n\nthat of",
+  "replace": "perfection than that of",
+  "why": "p. 229: OCR 'them' for 'than', and one heading set over two lines split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0189",
+  "find": "virtues. #",
+  "replace": "virtues.",
+  "why": "p. 229: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "§ i-We ought",
+  "replace": "§ I.\n\nWe ought",
+  "why": "p. 229: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "§ H-There",
+  "replace": "§ II.\n\nThere",
+  "why": "p. 230: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "OP THE KNOWLEDGE OP OUR",
+  "replace": "OF THE KNOWLEDGE OF OUR",
+  "why": "p. 231: OCR 'OP THE KNOWLEDGE OP OUR' for 'OF THE KNOWLEDGE OF OUR'. Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "excdlence",
+  "replace": "excellence",
+  "why": "p. 231: OCR 'excdlence' for 'excellence'. Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "Irvcwrnaiion",
+  "replace": "Incarnation",
+  "why": "p. 231: OCR 'Irvcwrnaiion' for 'Incarnation'. Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "§ i.",
+  "replace": "§ I.",
+  "why": "p. 231: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0191",
+  "find": "It is in the incarnation that God",
+  "replace": "§ II.\n\nIt is in the incarnation that God",
+  "why": "p. 231: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0191",
+  "find": "A mb stemtial",
+  "replace": "A substantial",
+  "why": "p. 231: OCR 'A mb stemtial' for 'A substantial'. Checked against the page image."
+ },
+ {
+  "passage": "0191",
+  "find": "of the winds but",
+  "replace": "of the winds:” but",
+  "why": "p. 232: OCR 'of the winds but' for 'of the winds:” but'. Checked against the page image."
+ },
+ {
+  "passage": "0192",
+  "find": "sumect£f£i*0 n and",
+  "replace": "subject and",
+  "why": "p. 232: a reader's pen brackets and margin note at \"subject\" read as letters; no comma is visible in the print. Checked against the page image."
+ },
+ {
+  "passage": "0192",
+  "find": "§ in.",
+  "replace": "§ III.",
+  "why": "p. 232: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0192",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 232: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0192",
+  "find": "Every thing in our Lord",
+  "replace": "§ V.\n\nEvery thing in our Lord",
+  "why": "p. 233: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0192",
+  "find": "§ i-In",
+  "replace": "§ I.\n\nIn",
+  "why": "p. 233: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "tlie",
+  "replace": "the",
+  "why": "p. 234: OCR 'tlie' for 'the'. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "§ ii-We",
+  "replace": "§ II.\n\nWe",
+  "why": "p. 234: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0194",
+  "find": "and not\n\nthe Father",
+  "replace": "and not the Father",
+  "why": "p. 235: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0194",
+  "find": "by way of\n\ngeneration",
+  "replace": "by way of generation",
+  "why": "p. 235: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0195",
+  "find": "§ i-The Word",
+  "replace": "§ I.\n\nThe Word",
+  "why": "p. 236: section number misread and run into the sub-heading after. Checked against the page image."
+ },
+ {
+  "passage": "0196",
+  "find": "God. might",
+  "replace": "God might",
+  "why": "p. 237: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0196",
+  "find": "Jesus Christ, by virtue",
+  "replace": "§ II.\n\nJesus Christ, by virtue",
+  "why": "p. 238: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0197",
+  "find": "with\n\nthe three",
+  "replace": "with the three",
+  "why": "p. 238: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0197",
+  "find": "Hu-inanity",
+  "replace": "Humanity",
+  "why": "p. 238: OCR 'Hu-inanity' for 'Humanity'. Checked against the page image."
+ },
+ {
+  "passage": "0198",
+  "find": "from His\n\nholy",
+  "replace": "from His holy",
+  "why": "p. 239: one heading set over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0200",
+  "find": "exit finis",
+  "replace": "erit finis",
+  "why": "p. 241: OCR 'exit finis' for 'erit finis'. Checked against the page image."
+ },
+ {
+  "passage": "0202",
+  "find": "Jesus Christ\n\n§ i-The",
+  "replace": "Jesus Christ.\n\n§ I.\n\nThe",
+  "why": "p. 243: stop of the heading lost, section number misread and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0203",
+  "find": "§ n-Our",
+  "replace": "§ II.\n\nOur",
+  "why": "p. 244: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0203",
+  "find": "guided\n\n24 5\n\nPRINCIPLE VI. CHAP. III.\n\nin all",
+  "replace": "guided in all",
+  "why": "p. 245: page number and running head left in the text, splitting a sentence. Checked against the page image."
+ },
+ {
+  "passage": "0204",
+  "find": "§ i-Few",
+  "replace": "§ I.\n\nFew",
+  "why": "p. 246: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0204",
+  "find": "mind3",
+  "replace": "minds",
+  "why": "p. 246: OCR 'mind3' for 'minds'. Checked against the page image."
+ },
+ {
+  "passage": "0205",
+  "find": "such a state. His",
+  "replace": "such a state, His",
+  "why": "p. 246: OCR 'such a state. His' for 'such a state, His'. Checked against the page image."
+ },
+ {
+  "passage": "0205",
+  "find": "Innocence is of all",
+  "replace": "§ II.\n\nInnocence is of all",
+  "why": "p. 247: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0205",
+  "find": "Jems",
+  "replace": "Jesus",
+  "why": "p. 247: OCR 'Jems' for 'Jesus'. Checked against the page image."
+ },
+ {
+  "passage": "0205",
+  "find": "love3",
+  "replace": "loves",
+  "why": "p. 247: OCR 'love3' for 'loves'. Checked against the page image."
+ },
+ {
+  "passage": "0206",
+  "find": "The glorious life of our",
+  "replace": "§ I.\n\nThe glorious life of our",
+  "why": "p. 248: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0206",
+  "find": "In this state of glory",
+  "replace": "§ II.\n\nIn this state of glory",
+  "why": "p. 248: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0206",
+  "find": "purity..",
+  "replace": "purity.",
+  "why": "p. 248: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0208",
+  "find": "§ m.",
+  "replace": "§ III.",
+  "why": "p. 250: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0208",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 250: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "Hu r manity",
+  "replace": "Humanity",
+  "why": "p. 250: a word broken at the page end left split, with a speck read as \"r\". Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "united 1 St.",
+  "replace": "united? St.",
+  "why": "p. 251: OCR 'united 1 St.' for 'united? St.'. Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "lust Judgment",
+  "replace": "last Judgment",
+  "why": "p. 251: OCR 'lust Judgment' for 'last Judgment'. Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "who have\n\nCoogI\n\ne excelled",
+  "replace": "who have excelled",
+  "why": "p. 251: the scanner's \"Digitized by Google\" stamp read into the text at the page break, splitting a sentence. Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "proves dispositionis",
+  "replace": "pravæ dispositionis",
+  "why": "p. 252: OCR 'proves dispositionis' for 'pravæ dispositionis'. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "scmctus",
+  "replace": "sanctus",
+  "why": "p. 253: OCR 'scmctus' for 'sanctus'. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "cdtissimus, Jem Ch/riste",
+  "replace": "altissimus, Jesu Christe",
+  "why": "p. 253: OCR 'cdtissimus, Jem Ch/riste' for 'altissimus, Jesu Christe'. Checked against the page image."
+ },
+ {
+  "passage": "0213",
+  "find": "\n\n2 55 PRINCIPLE VI. CHAP. IV.",
+  "replace": "",
+  "why": "p. 255: running head and page number removed. Checked against the page image."
+ },
+ {
+  "passage": "0213",
+  "find": "angels aud men",
+  "replace": "angels and men",
+  "why": "p. 255: OCR 'angels aud men' for 'angels and men'. Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "hyperduHa",
+  "replace": "hyperdulia",
+  "why": "p. 256: OCR 'hyperduHa' for 'hyperdulia'. Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "alliances\n\nwith",
+  "replace": "alliances with",
+  "why": "p. 256: heading printed over two lines, joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "it! \"What",
+  "replace": "it! What",
+  "why": "p. 257: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "§i.",
+  "replace": "§ I.",
+  "why": "p. 257: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "§ n.",
+  "replace": "§ II.",
+  "why": "p. 258: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0216",
+  "find": "§ hi.",
+  "replace": "§ III.",
+  "why": "p. 258: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0216",
+  "find": "place Himself. SECOND SECTION.",
+  "replace": "place Himself.\n\nSECOND SECTION.",
+  "why": "p. 259: heading run into the paragraph before; set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0216",
+  "find": "LOVE OP OUR",
+  "replace": "LOVE OF OUR",
+  "why": "p. 259: OCR 'LOVE OP OUR' for 'LOVE OF OUR'. Checked against the page image."
+ },
+ {
+  "passage": "0216",
+  "find": "§ I*",
+  "replace": "§ I.",
+  "why": "p. 259: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0217",
+  "find": "united, to",
+  "replace": "united to",
+  "why": "p. 259: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0217",
+  "find": "Thee … Sit",
+  "replace": "Thee. … Sit",
+  "why": "p. 259: the full stop before the points of omission, dropped by the OCR, restored. Checked against the page image."
+ },
+ {
+  "passage": "0218",
+  "find": "men. Judge",
+  "replace": "men, Judge",
+  "why": "p. 260: OCR 'men. Judge' for 'men, Judge'. Checked against the page image."
+ },
+ {
+  "passage": "0220",
+  "find": "diflusing",
+  "replace": "diffusing",
+  "why": "p. 261: OCR 'diflusing' for 'diffusing'. Checked against the page image."
+ },
+ {
+  "passage": "0221",
+  "find": "We ought to consult our Lord",
+  "replace": "§ II.\n\nWe ought to consult our Lord",
+  "why": "p. 262: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0221",
+  "find": "§ ni.",
+  "replace": "§ III.",
+  "why": "p. 262: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0221",
+  "find": "in the Gospel CHAPTER II.",
+  "replace": "in the Gospel.\n\nCHAPTER II.",
+  "why": "p. 262: full stop lost, and the heading at the top of p. 263 run into the paragraph; set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0221",
+  "find": "HOLT SACRAMENT OF THE\n\nALTAR.",
+  "replace": "HOLY SACRAMENT OF THE ALTAR.",
+  "why": "p. 263: OCR 'HOLT' for 'HOLY'; heading printed over two lines, joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0221",
+  "find": "especially the\n\nsacramental",
+  "replace": "especially the sacramental",
+  "why": "p. 263: heading printed over two lines, joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0221",
+  "find": "§ i-Our",
+  "replace": "§ I.\n\nOur",
+  "why": "p. 263: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0222",
+  "find": "admire % honour",
+  "replace": "admire? honour",
+  "why": "p. 263: OCR 'admire % honour' for 'admire? honour'. Checked against the page image."
+ },
+ {
+  "passage": "0222",
+  "find": "§H-This",
+  "replace": "§ II.\n\nThis",
+  "why": "p. 264: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "excdlence",
+  "replace": "excellence",
+  "why": "p. 264: OCR 'excdlence' for 'excellence'. Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "which Tt is",
+  "replace": "which It is",
+  "why": "p. 265: OCR 'which Tt is' for 'which It is'. Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "infinite honour 1",
+  "replace": "infinite honour?",
+  "why": "p. 265: OCR 'infinite honour 1' for 'infinite honour?'. Checked against the page image."
+ },
+ {
+  "passage": "0224",
+  "find": "new law and that",
+  "replace": "new law; and that",
+  "why": "p. 265: OCR 'new law and that' for 'new law; and that'. Checked against the page image."
+ },
+ {
+  "passage": "0224",
+  "find": "profitable\n\nto us them His",
+  "replace": "profitable to us than His",
+  "why": "p. 266: OCR 'them' for 'than'; heading printed over two lines, joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0226",
+  "find": "little fruit 1",
+  "replace": "little fruit?",
+  "why": "p. 267: OCR 'little fruit 1' for 'little fruit?'. Checked against the page image."
+ },
+ {
+  "passage": "0228",
+  "find": "WTio",
+  "replace": "Who",
+  "why": "p. 269: OCR 'WTio' for 'Who'. Checked against the page image."
+ },
+ {
+  "passage": "0229",
+  "find": "it consist 1 Four",
+  "replace": "it consist? Four",
+  "why": "p. 270: OCR 'it consist 1 Four' for 'it consist? Four'. Checked against the page image."
+ },
+ {
+  "passage": "0229",
+  "find": "Philip Heri",
+  "replace": "Philip Neri",
+  "why": "p. 270: OCR 'Philip Heri' for 'Philip Neri'. Checked against the page image."
+ },
+ {
+  "passage": "0230",
+  "find": "extinguishes\\herein",
+  "replace": "extinguishes therein",
+  "why": "p. 271: OCR 'extinguishes\\\\herein' for 'extinguishes therein'. Checked against the page image."
+ },
+ {
+  "passage": "0231",
+  "find": "§ i-Souls",
+  "replace": "§ I.\n\nSouls",
+  "why": "p. 272: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0231",
+  "find": "When we are united to Jesus Christ",
+  "replace": "§ II.\n\nWhen we are united to Jesus Christ",
+  "why": "p. 273: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0231",
+  "find": "for men every",
+  "replace": "for men; every",
+  "why": "p. 273: OCR 'for men every' for 'for men; every'. Checked against the page image."
+ },
+ {
+  "passage": "0231",
+  "find": "§ in.",
+  "replace": "§ III.",
+  "why": "p. 273: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0232",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 273: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0232",
+  "find": "Mass and\n\nn 2 communicating",
+  "replace": "Mass and communicating",
+  "why": "p. 273: printer's signature removed. Checked against the page image."
+ },
+ {
+  "passage": "0232",
+  "find": "To what holiness",
+  "replace": "§ V.\n\nTo what holiness",
+  "why": "p. 274: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0232",
+  "find": "in them V* How",
+  "replace": "in them?” How",
+  "why": "p. 274: OCR 'in them V* How' for 'in them?” How'. Checked against the page image."
+ },
+ {
+  "passage": "0232",
+  "find": "§ vi.",
+  "replace": "§ VI.",
+  "why": "p. 274: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "§ vti.",
+  "replace": "§ VII.",
+  "why": "p. 274: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "FOB IMITATING",
+  "replace": "FOR IMITATING",
+  "why": "p. 275: OCR 'FOB IMITATING' for 'FOR IMITATING'. Checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "§ I-Jesus",
+  "replace": "§ I.\n\nJesus",
+  "why": "p. 275: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "§ n.",
+  "replace": "§ II.",
+  "why": "p. 275: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0234",
+  "find": "§ m.",
+  "replace": "§ III.",
+  "why": "p. 275: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0235",
+  "find": "children/' he",
+  "replace": "children,” he",
+  "why": "p. 276: OCR \"children/' he\" for 'children,” he'. Checked against the page image."
+ },
+ {
+  "passage": "0236",
+  "find": "but the\n\nSon of Man",
+  "replace": "but the Son of Man",
+  "why": "p. 278: heading printed over two lines, joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0238",
+  "find": "hut the Son",
+  "replace": "but the Son",
+  "why": "p. 279: OCR 'hut the Son' for 'but the Son'. Checked against the page image."
+ },
+ {
+  "passage": "0239",
+  "find": "reputation/ and",
+  "replace": "reputation, and",
+  "why": "p. 280: OCR 'reputation/ and' for 'reputation, and'. Checked against the page image."
+ },
+ {
+  "passage": "0239",
+  "find": "§ i- “ Oh",
+  "replace": "§ I.\n\n“ Oh",
+  "why": "p. 280: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0240",
+  "find": "all sin. 4",
+  "replace": "all sin.",
+  "why": "p. 281: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0240",
+  "find": "Ilis conception",
+  "replace": "His conception",
+  "why": "p. 281: OCR 'Ilis conception' for 'His conception'. Checked against the page image."
+ },
+ {
+  "passage": "0240",
+  "find": "§ ii.",
+  "replace": "§ II.",
+  "why": "p. 282: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0241",
+  "find": "§ ni.",
+  "replace": "§ III.",
+  "why": "p. 282: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0241",
+  "find": "We ought to celebrate",
+  "replace": "§ IV.\n\nWe ought to celebrate",
+  "why": "p. 283: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0242",
+  "find": "modems",
+  "replace": "moderns",
+  "why": "p. 283: OCR 'modems' for 'moderns'. Checked against the page image."
+ },
+ {
+  "passage": "0244",
+  "find": "eviL",
+  "replace": "evil.",
+  "why": "p. 285: OCR 'eviL' for 'evil.'. Checked against the page image."
+ },
+ {
+  "passage": "0245",
+  "find": "upon us hut such",
+  "replace": "upon us but such",
+  "why": "p. 286: OCR 'upon us hut such' for 'upon us but such'. Checked against the page image."
+ },
+ {
+  "passage": "0246",
+  "find": "by His disobedience",
+  "replace": "by his disobedience",
+  "why": "p. 286: the print has 'His'; a clear slip, the disobedience is Adam's. Checked against the page image."
+ },
+ {
+  "passage": "0246",
+  "find": "\n\nN,\n\n28 7 PRINCIPLE VI. SECT. III. CHAP. VI.",
+  "replace": "",
+  "why": "p. 287: a mark on p. 286 read as 'N,', and the running head and page number of p. 287, removed. Checked against the page image."
+ },
+ {
+  "passage": "0249",
+  "find": "Spirit-faith",
+  "replace": "Spirit—faith",
+  "why": "p. 289: OCR 'Spirit-faith' for 'Spirit—faith'. Checked against the page image."
+ },
+ {
+  "passage": "0249",
+  "find": "converse\n\na with God",
+  "replace": "converse with God",
+  "why": "p. 289: printer's signature (O) read as 'a' removed, and the sentence joined across the page break. Checked against the page image."
+ },
+ {
+  "passage": "0249",
+  "find": "SERVES TO\n\nADVANCE",
+  "replace": "SERVES TO ADVANCE",
+  "why": "p. 290: heading printed over two lines, joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0251",
+  "find": "theological, virtues",
+  "replace": "theological virtues",
+  "why": "p. 291: the print has a stray comma after 'theological'; a clear slip. Checked against the page image."
+ },
+ {
+  "passage": "0251",
+  "find": "an y thing",
+  "replace": "any thing",
+  "why": "p. 292: OCR 'an y thing' for 'any thing'. Checked against the page image."
+ },
+ {
+  "passage": "0251",
+  "find": "▲ MODS",
+  "replace": "A MODE",
+  "why": "p. 292: OCR '▲ MODS' for 'A MODE'. Checked against the page image."
+ },
+ {
+  "passage": "0251",
+  "find": "WORD, THX\n\nBLESSED",
+  "replace": "WORD, THE BLESSED",
+  "why": "p. 292: OCR 'THX' for 'THE'; heading printed over two lines, joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0251",
+  "find": "§ i.",
+  "replace": "§ I.",
+  "why": "p. 292: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0252",
+  "find": "§ ii.",
+  "replace": "§ II.",
+  "why": "p. 293: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0253",
+  "find": "self love",
+  "replace": "self-love",
+  "why": "p. 295: OCR 'self love' for 'self-love'. Checked against the page image."
+ },
+ {
+  "passage": "0254",
+  "find": "humilily",
+  "replace": "humility",
+  "why": "p. 296: OCR 'humilily' for 'humility'. Checked against the page image."
+ },
+ {
+  "passage": "0255",
+  "find": "the future* We",
+  "replace": "the future. We",
+  "why": "p. 297: OCR 'the future* We' for 'the future. We'. Checked against the page image."
+ },
+ {
+  "passage": "0256",
+  "find": "un-assailed",
+  "replace": "unassailed",
+  "why": "p. 297: word broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0256",
+  "find": "been the\n\no 2 source",
+  "replace": "been the source",
+  "why": "p. 297: printer's signature removed. Checked against the page image."
+ },
+ {
+  "passage": "0256",
+  "find": "pardon me 1",
+  "replace": "pardon me?",
+  "why": "p. 298: OCR 'pardon me 1' for 'pardon me?'. Checked against the page image."
+ },
+ {
+  "passage": "0256",
+  "find": "OP AFFECTIVE",
+  "replace": "OF AFFECTIVE",
+  "why": "p. 298: OCR 'OP AFFECTIVE' for 'OF AFFECTIVE'. Checked against the page image."
+ },
+ {
+  "passage": "0256",
+  "find": "<kc.",
+  "replace": "&c.",
+  "why": "p. 298: OCR '<kc.' for '&c.'. Checked against the page image."
+ },
+ {
+  "passage": "0256",
+  "find": "God’s perfection, as His wisdom. His",
+  "replace": "God’s perfections, as His wisdom, His",
+  "why": "p. 298: OCR 'God’s perfection, as His wisdom. His' for 'God’s perfections, as His wisdom, His'. Checked against the page image."
+ },
+ {
+  "passage": "0256",
+  "find": "sorts of contemplation. 1. We",
+  "replace": "sorts of contemplation.\n\n1. We",
+  "why": "p. 298: heading run into the paragraph after; set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0258",
+  "find": "into it Others",
+  "replace": "into it. Others",
+  "why": "p. 300: OCR 'into it Others' for 'into it. Others'. Checked against the page image."
+ },
+ {
+  "passage": "0258",
+  "find": "step in\n\ncorUemplation",
+  "replace": "step in contemplation",
+  "why": "p. 300: OCR 'corUemplation' for 'contemplation'; heading printed over two lines, joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0258",
+  "find": "§ i-When",
+  "replace": "§ I.\n\nWhen",
+  "why": "p. 300: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0258",
+  "find": "In vain do we labour",
+  "replace": "§ II.\n\nIn vain do we labour",
+  "why": "p. 300: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0259",
+  "find": "desire to he free",
+  "replace": "desire to be free",
+  "why": "p. 301: OCR 'desire to he free' for 'desire to be free'. Checked against the page image."
+ },
+ {
+  "passage": "0259",
+  "find": "I stand — a presence",
+  "replace": "I stand;”—a presence",
+  "why": "p. 301: OCR 'I stand — a presence' for 'I stand;”—a presence'. Checked against the page image."
+ },
+ {
+  "passage": "0259",
+  "find": "by faith. -",
+  "replace": "by faith.",
+  "why": "p. 301: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0260",
+  "find": "§ i-Contemplation",
+  "replace": "§ I.\n\nContemplation",
+  "why": "p. 301: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0260",
+  "find": "§ n.",
+  "replace": "§ II.",
+  "why": "p. 302: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0260",
+  "find": "§ ni.",
+  "replace": "§ III.",
+  "why": "p. 302: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0261",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 303: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0262",
+  "find": "By contemplation we obtain",
+  "replace": "§ VI.\n\nBy contemplation we obtain",
+  "why": "p. 304: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0262",
+  "find": "§ vii.",
+  "replace": "§ VII.",
+  "why": "p. 304: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0262",
+  "find": "ARTICLE IV,",
+  "replace": "ARTICLE IV.",
+  "why": "p. 304: OCR 'ARTICLE IV,' for 'ARTICLE IV.'. Checked against the page image."
+ },
+ {
+  "passage": "0262",
+  "find": "Contemplation -, so",
+  "replace": "Contemplation, so",
+  "why": "p. 304: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0262",
+  "find": "thereto, is\n\nnecessary",
+  "replace": "thereto, is necessary",
+  "why": "p. 304: heading printed over two lines, joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0262",
+  "find": "Contemplation, far from hindering",
+  "replace": "§ I.\n\nContemplation, far from hindering",
+  "why": "p. 304: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0262",
+  "find": "'that souls",
+  "replace": "that souls",
+  "why": "p. 305: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0263",
+  "find": "§ ii-Without",
+  "replace": "§ II.\n\nWithout",
+  "why": "p. 305: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0263",
+  "find": "§ m.",
+  "replace": "§ III.",
+  "why": "p. 305: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0263",
+  "find": "§ i-Contemplation",
+  "replace": "§ I.\n\nContemplation",
+  "why": "p. 306: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0264",
+  "find": "Suarez holds",
+  "replace": "§ II.\n\nSuarez holds",
+  "why": "p. 307: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0264",
+  "find": "virtues. •",
+  "replace": "virtues.",
+  "why": "p. 307: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0264",
+  "find": "§ in.",
+  "replace": "§ III.",
+  "why": "p. 307: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0265",
+  "find": "to* the",
+  "replace": "to the",
+  "why": "p. 307: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0265",
+  "find": "St Anthony",
+  "replace": "St. Anthony",
+  "why": "p. 308: OCR 'St Anthony' for 'St. Anthony'. Checked against the page image."
+ },
+ {
+  "passage": "0265",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 308: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0265",
+  "find": "change in the heart",
+  "replace": "change in the heart.",
+  "why": "p. 308: OCR 'change in the heart' for 'change in the heart.'. Checked against the page image."
+ },
+ {
+  "passage": "0266",
+  "find": "The Will, then",
+  "replace": "The will, then",
+  "why": "p. 309: OCR 'The Will, then' for 'The will, then'. Checked against the page image."
+ },
+ {
+  "passage": "0269",
+  "find": "degrees of contemplation",
+  "replace": "degrees of contemplation.",
+  "why": "p. 312: OCR 'degrees of contemplation' for 'degrees of contemplation.'. Checked against the page image."
+ },
+ {
+  "passage": "0270",
+  "find": "§i-The",
+  "replace": "§ I.\n\nThe",
+  "why": "p. 312: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0270",
+  "find": "vulneram",
+  "replace": "vulnerans",
+  "why": "p. 313: OCR 'vulneram' for 'vulnerans'. Checked against the page image."
+ },
+ {
+  "passage": "0271",
+  "find": "p to the keeping",
+  "replace": "to the keeping",
+  "why": "p. 313: printer's signature (P) at the foot of p. 313 removed. Checked against the page image."
+ },
+ {
+  "passage": "0271",
+  "continues": true,
+  "why": "p. 314: 'to the keeping of his own heart' continues 0270's paragraph (the sentence runs across the page break). Checked against the page image."
+ },
+ {
+  "passage": "0272",
+  "find": "§ n..",
+  "replace": "§ II.",
+  "why": "p. 315: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0273",
+  "find": "§ ni.",
+  "replace": "§ III.",
+  "why": "p. 316: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0274",
+  "find": "his shadow such",
+  "replace": "his shadow;” such",
+  "why": "p. 316: OCR 'his shadow such' for 'his shadow;” such'. Checked against the page image."
+ },
+ {
+  "passage": "0274",
+  "find": "contempleUion",
+  "replace": "contemplation",
+  "why": "p. 317: OCR 'contempleUion' for 'contemplation'. Checked against the page image."
+ },
+ {
+  "passage": "0278",
+  "find": "and. as",
+  "replace": "and as",
+  "why": "p. 320: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0278",
+  "find": "abqve divisions oj the degrees of\n\ncontemplation",
+  "replace": "above divisions of the degrees of contemplation",
+  "why": "p. 321: OCR 'abqve' and 'oj' for 'above' and 'of'; heading printed over two lines, joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0279",
+  "find": "§ i-Of",
+  "replace": "§ I.\n\nOf",
+  "why": "p. 321: section number misread or in small letters, and run into the paragraph after. Checked against the page image."
+ },
+ {
+  "passage": "0279",
+  "find": "prop 2 gress",
+  "replace": "progress",
+  "why": "p. 321: printer's signature (P 2) removed from inside 'progress'. Checked against the page image."
+ },
+ {
+  "passage": "0279",
+  "find": "§ ii.",
+  "replace": "§ II.",
+  "why": "p. 322: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0280",
+  "find": "§ ni.",
+  "replace": "§ III.",
+  "why": "p. 323: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0281",
+  "find": "afid",
+  "replace": "and",
+  "why": "p. 324: OCR 'afid' for 'and'. Checked against the page image."
+ },
+ {
+  "passage": "0282",
+  "find": "§ iv.",
+  "replace": "§ IV.",
+  "why": "p. 325: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0283",
+  "find": "§ v.",
+  "replace": "§ V.",
+  "why": "p. 325: section number misread or in small letters. Checked against the page image."
+ },
+ {
+  "passage": "0283",
+  "find": "In the various gifts",
+  "replace": "§ VI.\n\nIn the various gifts",
+  "why": "p. 326: section number lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0283",
+  "find": "perfection,.",
+  "replace": "perfection.",
+  "why": "p. 327: OCR 'perfection,.' for 'perfection.'. Checked against the page image."
+ },
+ {
+  "passage": "0283",
+  "find": "dispositions we\n\nought",
+  "replace": "dispositions we ought",
+  "why": "p. 327: heading printed over two lines, joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0284",
+  "find": "accomplishment.of",
+  "replace": "accomplishment of",
+  "why": "p. 328: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0285",
+  "find": "'practice",
+  "replace": "practice",
+  "why": "p. 329: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0287",
+  "find": "vain -glory",
+  "replace": "vain-glory",
+  "why": "p. 332: OCR 'vain -glory' for 'vain-glory'. Checked against the page image."
+ },
+ {
+  "passage": "0290",
+  "find": "muMiplicity",
+  "replace": "multiplicity",
+  "why": "p. 334: OCR 'muMiplicity' for 'multiplicity'. Checked against the page image."
+ },
+ {
+  "passage": "0290",
+  "find": "questionings, & c.",
+  "replace": "questionings, &c.",
+  "why": "p. 335: OCR 'questionings, & c.' for 'questionings, &c.'. Checked against the page image."
+ },
+ {
+  "passage": "0290",
+  "find": "SPIRIT? OF",
+  "replace": "SPIRIT OF",
+  "why": "p. 335: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0291",
+  "find": "Taillery",
+  "replace": "raillery",
+  "why": "p. 336: OCR 'Taillery' for 'raillery'. Checked against the page image."
+ },
+ {
+  "passage": "0291",
+  "find": "7 CHAPTER VIII.",
+  "replace": "CHAPTER VIII.",
+  "why": "p. 337: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0291",
+  "find": "THAT ARE\n\nMOST",
+  "replace": "THAT ARE MOST",
+  "why": "p. 337: heading printed over two lines, joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0292",
+  "find": "example, t as",
+  "replace": "example, as",
+  "why": "p. 338: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0293",
+  "find": "SPIRIT OP THE",
+  "replace": "SPIRIT OF THE",
+  "why": "p. 338: OCR 'SPIRIT OP THE' for 'SPIRIT OF THE'. Checked against the page image."
+ },
+ {
+  "passage": "0294",
+  "find": "<fcc.:",
+  "replace": "&c.:",
+  "why": "p. 340: OCR '<fcc.:' for '&c.:'. Checked against the page image."
+ },
+ {
+  "passage": "0294",
+  "find": "<kc.",
+  "replace": "&c.",
+  "why": "p. 340: OCR '<kc.' for '&c.'. Checked against the page image."
+ },
+ {
+  "passage": "0294",
+  "find": "be.disposed",
+  "replace": "be disposed",
+  "why": "p. 340: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0298",
+  "find": "J esus",
+  "replace": "Jesus",
+  "why": "p. 342: OCR 'J esus' for 'Jesus'. Checked against the page image."
+ },
+ {
+  "passage": "0299",
+  "find": "years 1 probation",
+  "replace": "years’ probation",
+  "why": "p. 343: OCR 'years 1 probation' for 'years’ probation'. Checked against the page image."
+ },
+ {
+  "passage": "0299",
+  "find": "How it is plain",
+  "replace": "Now it is plain",
+  "why": "p. 343: OCR 'How it is plain' for 'Now it is plain'. Checked against the page image."
+ },
+ {
+  "passage": "0300",
+  "find": "<fec.",
+  "replace": "&c.",
+  "why": "p. 344: OCR '<fec.' for '&c.'. Checked against the page image."
+ },
+ {
+  "passage": "0300",
+  "find": "tlie King",
+  "replace": "the King",
+  "why": "p. 345: OCR 'tlie King' for 'the King'. Checked against the page image."
+ },
+ {
+  "passage": "0301",
+  "find": "per-versities",
+  "replace": "perversities",
+  "why": "p. 345: word broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0301",
+  "find": "onr-selves",
+  "replace": "ourselves",
+  "why": "p. 346: OCR 'onr-selves' for 'ourselves'. Checked against the page image."
+ },
+ {
+  "passage": "0302",
+  "find": "evil, hut also",
+  "replace": "evil, but also",
+  "why": "p. 346: OCR 'evil, hut also' for 'evil, but also'. Checked against the page image."
+ },
+ {
+  "passage": "0302",
+  "find": "virtual which",
+  "replace": "virtual, which",
+  "why": "p. 346: the comma after 'virtual', partly cut off at the edge of the page, restored. Checked against the page image."
+ },
+ {
+  "passage": "0302",
+  "find": "supernatural ' light",
+  "replace": "supernatural light",
+  "why": "p. 346: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0302",
+  "find": "How this process",
+  "replace": "Now this process",
+  "why": "p. 347: OCR 'How this process' for 'Now this process'. Checked against the page image."
+ },
+ {
+  "passage": "0303",
+  "find": "kingdom, of God",
+  "replace": "kingdom of God",
+  "why": "p. 347: OCR 'kingdom, of God' for 'kingdom of God'. Checked against the page image."
+ },
+ {
+  "passage": "0304",
+  "find": "king- • dom",
+  "replace": "kingdom",
+  "why": "p. 348: word broken at a line end, and a speck beside the hyphen, joined. Checked against the page image."
+ },
+ {
+  "passage": "0305",
+  "find": "'practice",
+  "replace": "practice",
+  "why": "p. 349: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0305",
+  "find": "or the\n\nmeans",
+  "replace": "or the means",
+  "why": "p. 349: heading printed over two lines, joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0305",
+  "find": "ill-regulated\n\nu affection",
+  "replace": "ill-regulated affection",
+  "why": "p. 349: printer's signature (R) read as 'u' removed, and the sentence joined across the page break. Checked against the page image."
+ },
+ {
+  "passage": "0307",
+  "find": "regnvm twwm. Veni, Do-mine Jem, aufer sccmdcda",
+  "replace": "regnum tuum. Veni, Domine Jesu, aufer scandala",
+  "why": "p. 351: OCR 'regnvm twwm. Veni, Do-mine Jem, aufer sccmdcda' for 'regnum tuum. Veni, Domine Jesu, aufer scandala'. Checked against the page image."
+ },
+ {
+  "passage": "0307",
+  "find": "\n\nLONDON: PRINTED BY ROBSON, LEYEY, AND FRANKLYN, Great New Street and Fetter Lane.",
+  "replace": "",
+  "why": "p. 351: printer's line at the foot of the last page removed. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "causes it a holy inebriation.",
+  "replace": "causes it a holy inebriation.”",
+  "why": "p. 141: the print never closes Richard of St. Victor's words; the mark is supplied at the paragraph's end. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "sweetest and the most excellent.",
+  "replace": "sweetest and the most excellent.”",
+  "why": "p. 153: the print never closes St. Bernard's words; the mark is supplied at the paragraph's end. Checked against the page image."
+ },
+ {
+  "passage": "0306",
+  "find": "we act only on law and unmortified principles",
+  "replace": "we act only on low and unmortified principles",
+  "why": "p. 350: the print has the slip 'law' for 'low' (principles 'unmortified' and self-seeking). Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "‘ ways’",
+  "replace": "‘ways’",
+  "why": "p. 47: the space the OCR leaves inside a single quotation mark. Spacing only."
+ },
+ {
+  "passage": "0133",
+  "find": "‘ On purity of heart.’",
+  "replace": "‘On purity of heart.’",
+  "why": "p. 170: the space the OCR leaves inside a single quotation mark. Spacing only."
+ }
+]

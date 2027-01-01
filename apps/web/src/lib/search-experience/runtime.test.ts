@@ -72,6 +72,32 @@ function guestFixture(
 }
 
 describe("search-experience runtime", () => {
+  it("times each step of the search from its start, and ends with the results", () => {
+    vi.useFakeTimers({ now: 1_000_000 });
+    try {
+      const { runtime, runs } = guestFixture();
+      runtime.send({ type: "submit", request: REQUEST });
+      runs[0].callbacks.onStatus("ranking");
+      vi.advanceTimersByTime(2500);
+      runs[0].callbacks.onProgress({ type: "keyword" });
+      vi.advanceTimersByTime(1500);
+      runs[0].callbacks.onResultsReady(7);
+      vi.advanceTimersByTime(1000);
+      runs[0].callbacks.onDone("search-1", 7, "success", {}, true);
+      runs[0].callbacks.onProgress({ type: "named" });
+      expect(searchExperienceView(runtime.read())).toMatchObject({
+        startedAt: 1_000_000,
+        steps: [
+          { type: "started", at: 0, collections: REQUEST.collections },
+          { type: "keyword", at: 2.5 },
+          { type: "results", at: 4, count: 7 },
+        ],
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("keeps the focused fallback reason through result reveal", () => {
     const { runtime, runs } = authenticatedFixture();
     runtime.send({ type: "submit", request: { ...REQUEST, collections: ["bible"], quota: 10 } });

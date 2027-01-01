@@ -184,5 +184,11 @@
   "find": "of honour and dishonour; and of all",
   "replace": "of honour and dishonour, and of all",
   "why": "p. 95 prints 'dishonour, and of all' (the image); the transcription had a semicolon"
+ },
+ {
+  "passage": "0005",
+  "find": "Again, it the mariner",
+  "replace": "Again, if the mariner",
+  "why": "a misread \"f\": the sentence is a condition (\"if the mariner … were to abandon his work\") (the final read before the December 2026 publish)"
  }
 ]

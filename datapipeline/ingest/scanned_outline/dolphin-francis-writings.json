@@ -1,0 +1,1389 @@
+[
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "ADMONITIONS."
+  ],
+  "show": [
+   "Admonitions"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/1",
+  "level": 2,
+  "label": "Admonition 1. Of the Lord’s Body",
+  "short": "Admonition 1",
+  "paras": [
+   "1. Of the Lord’s Body."
+  ],
+  "show": [
+   "1. Of the Lord’s Body"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/2",
+  "level": 2,
+  "label": "Admonition 2. The Evil of Self-will",
+  "short": "Admonition 2",
+  "paras": [
+   "2. The Evil of Self-will."
+  ],
+  "show": [
+   "2. The Evil of Self-will"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/3",
+  "level": 2,
+  "label": "Admonition 3. Of Perfect and Imperfect Obedience",
+  "short": "Admonition 3",
+  "paras": [
+   "3. Of Perfect and Imperfect Obedience."
+  ],
+  "show": [
+   "3. Of Perfect and Imperfect Obedience"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/4",
+  "level": 2,
+  "label": "Admonition 4. That no one should take Superiorship upon himself",
+  "short": "Admonition 4",
+  "paras": [
+   "4. That no one should take Superiorship upon himself."
+  ],
+  "show": [
+   "4. That no one should take Superiorship upon himself"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/5",
+  "level": 2,
+  "label": "Admonition 5. That no one should glory save in the Cross of the Lord",
+  "short": "Admonition 5",
+  "paras": [
+   "5. That no one should glory save in the Cross of the Lord."
+  ],
+  "show": [
+   "5. That no one should glory save in the Cross of the Lord"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/6",
+  "level": 2,
+  "label": "Admonition 6. Of the Imitation of the Lord",
+  "short": "Admonition 6",
+  "paras": [
+   "6. Of the Imitation of the Lord."
+  ],
+  "show": [
+   "6. Of the Imitation of the Lord"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/7",
+  "level": 2,
+  "label": "Admonition 7. That Good Works should accompany Knowledge",
+  "short": "Admonition 7",
+  "paras": [
+   "7. That Good Works should accompany Knowledge."
+  ],
+  "show": [
+   "7. That Good Works should accompany Knowledge"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/8",
+  "level": 2,
+  "label": "Admonition 8. Of avoiding the Sin of Envy",
+  "short": "Admonition 8",
+  "paras": [
+   "8. Of avoiding the Sin of Envy."
+  ],
+  "show": [
+   "8. Of avoiding the Sin of Envy"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/9",
+  "level": 2,
+  "label": "Admonition 9. Of Love",
+  "short": "Admonition 9",
+  "paras": [
+   "9. Of Love."
+  ],
+  "show": [
+   "9. Of Love"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/10",
+  "level": 2,
+  "label": "Admonition 10. Of Bodily Mortification",
+  "short": "Admonition 10",
+  "paras": [
+   "10. Of Bodily Mortification."
+  ],
+  "show": [
+   "10. Of Bodily Mortification"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/11",
+  "level": 2,
+  "label": "Admonition 11. That one must not be seduced by Bad Example",
+  "short": "Admonition 11",
+  "paras": [
+   "11. That one must not be seduced by Bad Example."
+  ],
+  "show": [
+   "11. That one must not be seduced by Bad Example"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/12",
+  "level": 2,
+  "label": "Admonition 12. Of Knowing the Spirit of God",
+  "short": "Admonition 12",
+  "paras": [
+   "12. Of Knowing the Spirit of God."
+  ],
+  "show": [
+   "12. Of Knowing the Spirit of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/13",
+  "level": 2,
+  "label": "Admonition 13. Of Patience",
+  "short": "Admonition 13",
+  "paras": [
+   "13. Of Patience."
+  ],
+  "show": [
+   "13. Of Patience"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/14",
+  "level": 2,
+  "label": "Admonition 14. Of Poverty of Spirit",
+  "short": "Admonition 14",
+  "paras": [
+   "14. Of Poverty of Spirit."
+  ],
+  "show": [
+   "14. Of Poverty of Spirit"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/15",
+  "level": 2,
+  "label": "Admonition 15. Of Peacemakers",
+  "short": "Admonition 15",
+  "paras": [
+   "15. Of Peacemakers."
+  ],
+  "show": [
+   "15. Of Peacemakers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/16",
+  "level": 2,
+  "label": "Admonition 16. Of Cleanness of Heart",
+  "short": "Admonition 16",
+  "paras": [
+   "16. Of Cleanness of Heart."
+  ],
+  "show": [
+   "16. Of Cleanness of Heart"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/17",
+  "level": 2,
+  "label": "Admonition 17. Of the Humble Servant of God",
+  "short": "Admonition 17",
+  "paras": [
+   "17. Of the Humble Servant of God."
+  ],
+  "show": [
+   "17. Of the Humble Servant of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/18",
+  "level": 2,
+  "label": "Admonition 18. Of Compassion toward one’s Neighbor",
+  "short": "Admonition 18",
+  "paras": [
+   "18. Of Compassion toward one’s Neighbor."
+  ],
+  "show": [
+   "18. Of Compassion toward one’s Neighbor"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/19",
+  "level": 2,
+  "label": "Admonition 19. Of the Happy and Unhappy Servant",
+  "short": "Admonition 19",
+  "paras": [
+   "19. Of the Happy and Unhappy Servant."
+  ],
+  "show": [
+   "19. Of the Happy and Unhappy Servant"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/20",
+  "level": 2,
+  "label": "Admonition 20. Of the Good and Humble Religious",
+  "short": "Admonition 20",
+  "paras": [
+   "20. Of the Good and Humble Religious."
+  ],
+  "show": [
+   "20. Of the Good and Humble Religious"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/21",
+  "level": 2,
+  "label": "Admonition 21. Of the Happy and the Vain Religious",
+  "short": "Admonition 21",
+  "paras": [
+   "21. Of the Happy and the Vain Religious."
+  ],
+  "show": [
+   "21. Of the Happy and the Vain Religious"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/22",
+  "level": 2,
+  "label": "Admonition 22. Of the Frivolous and Talkative Religious",
+  "short": "Admonition 22",
+  "paras": [
+   "22. Of the Frivolous and Talkative Religious."
+  ],
+  "show": [
+   "22. Of the Frivolous and Talkative Religious"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/23",
+  "level": 2,
+  "label": "Admonition 23. Of True Correction",
+  "short": "Admonition 23",
+  "paras": [
+   "23. Of True Correction."
+  ],
+  "show": [
+   "23. Of True Correction"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/24",
+  "level": 2,
+  "label": "Admonition 24. Of True Humility",
+  "short": "Admonition 24",
+  "paras": [
+   "24. Of True Humility."
+  ],
+  "show": [
+   "24. Of True Humility"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/25",
+  "level": 2,
+  "label": "Admonition 25. Of True Love",
+  "short": "Admonition 25",
+  "paras": [
+   "25. Of True Love."
+  ],
+  "show": [
+   "25. Of True Love"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/26",
+  "level": 2,
+  "label": "Admonition 26. That the Servants of God should honor Clerics",
+  "short": "Admonition 26",
+  "paras": [
+   "26. That the Servants of God should honor Clerics."
+  ],
+  "show": [
+   "26. That the Servants of God should honor Clerics"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/27",
+  "level": 2,
+  "label": "Admonition 27. Of the Virtues putting Vices to flight",
+  "short": "Admonition 27",
+  "paras": [
+   "27. Of the Virtues putting Vices to flight."
+  ],
+  "show": [
+   "27. Of the Virtues putting Vices to flight"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "admonition/28",
+  "level": 2,
+  "label": "Admonition 28. Of hiding Good lest it be lost",
+  "short": "Admonition 28",
+  "paras": [
+   "28. Of hiding Good lest it be lost."
+  ],
+  "show": [
+   "28. Of hiding Good lest it be lost"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "virtues",
+  "level": 1,
+  "label": "Salutation of the Virtues",
+  "short": "Salutation of the Virtues",
+  "paras": [
+   "SALUTATION OF THE VIRTUES."
+  ],
+  "show": [
+   "Salutation of the Virtues"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "reverence",
+  "level": 1,
+  "label": "On Reverence for the Lord’s Body",
+  "short": "On Reverence for the Lord’s Body",
+  "paras": [
+   "ON REVERENCE FOR THE LORD’S BODY AND ON THE CLEANLINESS OF THE ALTAR."
+  ],
+  "show": [
+   "On Reverence for the Lord’s Body and on the Cleanliness of the Altar"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule",
+  "level": 1,
+  "label": "The First Rule: Opening",
+  "short": "First Rule, Opening",
+  "paras": [
+   "FIRST RULE OF THE FRIARS MINOR",
+   "Which St. Francis made and which Pope Innocent III confirmed without a Bull."
+  ],
+  "show": [
+   "First Rule of the Friars Minor",
+   "Which St. Francis made and which Pope Innocent III confirmed without a Bull"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/1",
+  "level": 2,
+  "label": "First Rule, Chapter 1. That the Brothers ought to live in Obedience, without Property and in Chastity",
+  "short": "First Rule, Chapter 1",
+  "paras": [
+   "1.—That the Brothers ought to live in Obedience, without Property and in Chastity."
+  ],
+  "show": [
+   "1. That the Brothers ought to live in Obedience, without Property and in Chastity"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/2",
+  "level": 2,
+  "label": "First Rule, Chapter 2. Of the Reception and Clothing of the Brothers",
+  "short": "First Rule, Chapter 2",
+  "paras": [
+   "2.—Of the Reception and Clothing of the Brothers."
+  ],
+  "show": [
+   "2. Of the Reception and Clothing of the Brothers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/3",
+  "level": 2,
+  "label": "First Rule, Chapter 3. Of the Divine Office and of the Fast",
+  "short": "First Rule, Chapter 3",
+  "paras": [
+   "3.—Of the Divine Office and of the Fast."
+  ],
+  "show": [
+   "3. Of the Divine Office and of the Fast"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/4",
+  "level": 2,
+  "label": "First Rule, Chapter 4. Of the Ministers and the other Brothers: how they shall be ranged",
+  "short": "First Rule, Chapter 4",
+  "paras": [
+   "4.—Of the Ministers and the other Brothers: how they shall be ranged."
+  ],
+  "show": [
+   "4. Of the Ministers and the other Brothers: how they shall be ranged"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/5",
+  "level": 2,
+  "label": "First Rule, Chapter 5. Of the Correction of the Brothers who offend",
+  "short": "First Rule, Chapter 5",
+  "paras": [
+   "5.—Of the Correction of the Brothers who offend."
+  ],
+  "show": [
+   "5. Of the Correction of the Brothers who offend"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/6",
+  "level": 2,
+  "label": "First Rule, Chapter 6. Of the Recourse of the Brothers to their Ministers and that no Brother may be called Prior",
+  "short": "First Rule, Chapter 6",
+  "paras": [
+   "6.—Of the Recourse of the Brothers to their Ministers and that no Brother may be called Prior."
+  ],
+  "show": [
+   "6. Of the Recourse of the Brothers to their Ministers and that no Brother may be called Prior"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/7",
+  "level": 2,
+  "label": "First Rule, Chapter 7. Of the Manner of serving and working",
+  "short": "First Rule, Chapter 7",
+  "paras": [
+   "7.—Of the Manner of serving and working."
+  ],
+  "show": [
+   "7. Of the Manner of serving and working"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/8",
+  "level": 2,
+  "label": "First Rule, Chapter 8. That the Brothers must not receive Money",
+  "short": "First Rule, Chapter 8",
+  "paras": [
+   "8.—That the Brothers must not receive Money."
+  ],
+  "show": [
+   "8. That the Brothers must not receive Money"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/9",
+  "level": 2,
+  "label": "First Rule, Chapter 9. Of asking for Alms",
+  "short": "First Rule, Chapter 9",
+  "paras": [
+   "9.—Of asking for Alms."
+  ],
+  "show": [
+   "9. Of asking for Alms"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/10",
+  "level": 2,
+  "label": "First Rule, Chapter 10. Of the sick Brothers",
+  "short": "First Rule, Chapter 10",
+  "paras": [
+   "10.—Of the sick Brothers."
+  ],
+  "show": [
+   "10. Of the sick Brothers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/11",
+  "level": 2,
+  "label": "First Rule, Chapter 11. That the Brothers ought not to speak evil or detract, but ought to love one another",
+  "short": "First Rule, Chapter 11",
+  "paras": [
+   "11.—That the Brothers ought not to speak evil or detract, but ought to love one another."
+  ],
+  "show": [
+   "11. That the Brothers ought not to speak evil or detract, but ought to love one another"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/12",
+  "level": 2,
+  "label": "First Rule, Chapter 12. Of avoiding unbecoming Looks and the Company of Women",
+  "short": "First Rule, Chapter 12",
+  "paras": [
+   "12.—Of avoiding unbecoming Looks and the Company of Women."
+  ],
+  "show": [
+   "12. Of avoiding unbecoming Looks and the Company of Women"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/13",
+  "level": 2,
+  "label": "First Rule, Chapter 13. Of the Punishment of Fornicators",
+  "short": "First Rule, Chapter 13",
+  "paras": [
+   "13.—Of the Punishment of Fornicators."
+  ],
+  "show": [
+   "13. Of the Punishment of Fornicators"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/14",
+  "level": 2,
+  "label": "First Rule, Chapter 14. How the Brothers should go through the World",
+  "short": "First Rule, Chapter 14",
+  "paras": [
+   "14.—How the Brothers should go through the World."
+  ],
+  "show": [
+   "14. How the Brothers should go through the World"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/15",
+  "level": 2,
+  "label": "First Rule, Chapter 15. That the Brothers may not keep Beasts nor ride",
+  "short": "First Rule, Chapter 15",
+  "paras": [
+   "15.—That the Brothers may not keep Beasts nor ride."
+  ],
+  "show": [
+   "15. That the Brothers may not keep Beasts nor ride"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/16",
+  "level": 2,
+  "label": "First Rule, Chapter 16. Of those who go among the Saracens and other Infidels",
+  "short": "First Rule, Chapter 16",
+  "paras": [
+   "16.—Of those who go among the Saracens and other Infidels."
+  ],
+  "show": [
+   "16. Of those who go among the Saracens and other Infidels"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/17",
+  "level": 2,
+  "label": "First Rule, Chapter 17. Of Preachers",
+  "short": "First Rule, Chapter 17",
+  "paras": [
+   "17.—Of Preachers."
+  ],
+  "show": [
+   "17. Of Preachers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/18",
+  "level": 2,
+  "label": "First Rule, Chapter 18. How the Ministers should meet together",
+  "short": "First Rule, Chapter 18",
+  "paras": [
+   "18.—How the Ministers should meet together."
+  ],
+  "show": [
+   "18. How the Ministers should meet together"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/19",
+  "level": 2,
+  "label": "First Rule, Chapter 19. That all the Brothers must live in a Catholic way",
+  "short": "First Rule, Chapter 19",
+  "paras": [
+   "19.—That all the Brothers must live in a Catholic way."
+  ],
+  "show": [
+   "19. That all the Brothers must live in a Catholic way"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/20",
+  "level": 2,
+  "label": "First Rule, Chapter 20. Of the Confession of the Brothers and of the Reception of the Body and Blood of our Lord Jesus Christ",
+  "short": "First Rule, Chapter 20",
+  "paras": [
+   "20.—Of the Confession of the Brothers and of the Reception of the Body and Blood of our Lord Jesus Christ."
+  ],
+  "show": [
+   "20. Of the Confession of the Brothers and of the Reception of the Body and Blood of our Lord Jesus Christ"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/21",
+  "level": 2,
+  "label": "First Rule, Chapter 21. Of the Praise and Exhortation which all the Brothers may make",
+  "short": "First Rule, Chapter 21",
+  "paras": [
+   "21.—Of the Praise and Exhortation which all the Brothers may make."
+  ],
+  "show": [
+   "21. Of the Praise and Exhortation which all the Brothers may make"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/22",
+  "level": 2,
+  "label": "First Rule, Chapter 22. Of the Admonition of the Brothers",
+  "short": "First Rule, Chapter 22",
+  "paras": [
+   "22.—Of the Admonition of the Brothers."
+  ],
+  "show": [
+   "22. Of the Admonition of the Brothers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "first-rule/23",
+  "level": 2,
+  "label": "First Rule, Chapter 23. Prayer, Praise, and Thanksgiving",
+  "short": "First Rule, Chapter 23",
+  "paras": [
+   "23.—Prayer, Praise, and Thanksgiving."
+  ],
+  "show": [
+   "23. Prayer, Praise, and Thanksgiving"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "SECOND RULE OF THE FRIARS MINOR."
+  ],
+  "show": [
+   "Second Rule of the Friars Minor"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "second-rule/1",
+  "level": 2,
+  "label": "Second Rule, Chapter 1. In the Name of the Lord begins the life of the Minor Brothers",
+  "short": "Second Rule, Chapter 1",
+  "paras": [
+   "1.—In the Name of the Lord begins the life of the Minor Brothers."
+  ],
+  "show": [
+   "1. In the Name of the Lord begins the life of the Minor Brothers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "second-rule/2",
+  "level": 2,
+  "label": "Second Rule, Chapter 2. Of those who wish to embrace this Life and how they ought to be received",
+  "short": "Second Rule, Chapter 2",
+  "paras": [
+   "2.—Of those who wish to embrace this Life and how they ought to be received."
+  ],
+  "show": [
+   "2. Of those who wish to embrace this Life and how they ought to be received"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "second-rule/3",
+  "level": 2,
+  "label": "Second Rule, Chapter 3. Of the Divine Office, and of Fasting; and how the Brothers must go through the world",
+  "short": "Second Rule, Chapter 3",
+  "paras": [
+   "3.—Of the Divine Office, and of Fasting; and how the Brothers must go through the world."
+  ],
+  "show": [
+   "3. Of the Divine Office, and of Fasting; and how the Brothers must go through the world"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "second-rule/4",
+  "level": 2,
+  "label": "Second Rule, Chapter 4. That the Brothers must not receive money",
+  "short": "Second Rule, Chapter 4",
+  "paras": [
+   "4.—That the Brothers must not receive money."
+  ],
+  "show": [
+   "4. That the Brothers must not receive money"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "second-rule/5",
+  "level": 2,
+  "label": "Second Rule, Chapter 5. Of the manner of working",
+  "short": "Second Rule, Chapter 5",
+  "paras": [
+   "5.—Of the manner of working."
+  ],
+  "show": [
+   "5. Of the manner of working"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "second-rule/6",
+  "level": 2,
+  "label": "Second Rule, Chapter 6. That the Brothers shall appropriate nothing to themselves: and of seeking Alms and of the Sick Brothers",
+  "short": "Second Rule, Chapter 6",
+  "paras": [
+   "6.—That the Brothers shall appropriate nothing to themselves: and of seeking Alms and of the Sick Brothers."
+  ],
+  "show": [
+   "6. That the Brothers shall appropriate nothing to themselves: and of seeking Alms and of the Sick Brothers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "second-rule/7",
+  "level": 2,
+  "label": "Second Rule, Chapter 7. Of the Penance to be imposed on Brothers who sin",
+  "short": "Second Rule, Chapter 7",
+  "paras": [
+   "7.—Of the Penance to be imposed on Brothers who sin."
+  ],
+  "show": [
+   "7. Of the Penance to be imposed on Brothers who sin"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "second-rule/8",
+  "level": 2,
+  "label": "Second Rule, Chapter 8. Of the Election of the Minister General of this Brotherhood, and of the Whitsun Chapter",
+  "short": "Second Rule, Chapter 8",
+  "paras": [
+   "8.—Of the Election of the Minister General of this Brotherhood, and of the Whitsun Chapter."
+  ],
+  "show": [
+   "8. Of the Election of the Minister General of this Brotherhood, and of the Whitsun Chapter"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "second-rule/9",
+  "level": 2,
+  "label": "Second Rule, Chapter 9. Of Preachers",
+  "short": "Second Rule, Chapter 9",
+  "paras": [
+   "9.—Of Preachers."
+  ],
+  "show": [
+   "9. Of Preachers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "second-rule/10",
+  "level": 2,
+  "label": "Second Rule, Chapter 10. Of the Admonition and Correction of the Brothers",
+  "short": "Second Rule, Chapter 10",
+  "paras": [
+   "10.—Of the Admonition and Correction of the Brothers."
+  ],
+  "show": [
+   "10. Of the Admonition and Correction of the Brothers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "second-rule/11",
+  "level": 2,
+  "label": "Second Rule, Chapter 11. That the Brothers must not enter the Monasteries of Nuns",
+  "short": "Second Rule, Chapter 11",
+  "paras": [
+   "11.—That the Brothers must not enter the Monasteries of Nuns."
+  ],
+  "show": [
+   "11. That the Brothers must not enter the Monasteries of Nuns"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "second-rule/12",
+  "level": 2,
+  "label": "Second Rule, Chapter 12. Of those who go among the Saracens and other Infidels",
+  "short": "Second Rule, Chapter 12",
+  "paras": [
+   "12.—Of those who go among the Saracens and other Infidels."
+  ],
+  "show": [
+   "12. Of those who go among the Saracens and other Infidels"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "clare-form-of-life",
+  "level": 1,
+  "label": "Form of Life for St. Clare",
+  "short": "Form of Life for St. Clare",
+  "paras": [
+   "1. FORM OF LIFE WHICH ST. FRANCIS WROTE FOR ST. CLARE."
+  ],
+  "show": [
+   "Form of Life Which St. Francis Wrote for St. Clare"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "clare-last-wish",
+  "level": 1,
+  "label": "Last Wish to St. Clare",
+  "short": "Last Wish to St. Clare",
+  "paras": [
+   "2. LAST WISH WHICH ST. FRANCIS WROTE TO ST. CLARE."
+  ],
+  "show": [
+   "Last Wish Which St. Francis Wrote to St. Clare"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "testament",
+  "level": 1,
+  "label": "The Testament",
+  "short": "The Testament",
+  "paras": [
+   "TESTAMENT OF THE HOLY FATHER ST. FRANCIS."
+  ],
+  "show": [
+   "Testament of the Holy Father St. Francis"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "hermitage",
+  "level": 1,
+  "label": "Of Living Religiously in a Hermitage",
+  "short": "Of Living Religiously in a Hermitage",
+  "paras": [
+   "OF LIVING RELIGIOUSLY IN A HERMITAGE."
+  ],
+  "show": [
+   "Of Living Religiously in a Hermitage"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter/faithful",
+  "level": 1,
+  "label": "Letter to All the Faithful",
+  "short": "Letter to All the Faithful",
+  "paras": [
+   "1.—LETTER TO ALL THE FAITHFUL."
+  ],
+  "show": [
+   "Letter to All the Faithful"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter/friars",
+  "level": 1,
+  "label": "Letter to All the Friars",
+  "short": "Letter to All the Friars",
+  "paras": [
+   "TO ALL THE FRIARS."
+  ],
+  "show": [
+   "To All the Friars"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter/minister",
+  "level": 1,
+  "label": "Letter to a Certain Minister",
+  "short": "Letter to a Certain Minister",
+  "paras": [
+   "TO A CERTAIN MINISTER."
+  ],
+  "show": [
+   "To a Certain Minister"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter/rulers",
+  "level": 1,
+  "label": "Letter to the Rulers of the People",
+  "short": "Letter to the Rulers of the People",
+  "paras": [
+   "TO THE RULERS OF THE PEOPLE."
+  ],
+  "show": [
+   "To the Rulers of the People"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter/custodes",
+  "level": 1,
+  "label": "Letter to All the Custodes",
+  "short": "Letter to All the Custodes",
+  "paras": [
+   "TO ALL THE CUSTODES."
+  ],
+  "show": [
+   "To All the Custodes"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "letter/leo",
+  "level": 1,
+  "label": "Letter to Brother Leo",
+  "short": "Letter to Brother Leo",
+  "paras": [
+   "TO BROTHER LEO."
+  ],
+  "show": [
+   "To Brother Leo"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "praises",
+  "level": 1,
+  "label": "Praises on the Our Father, and Praises Said at All the Hours",
+  "short": "Praises on the Our Father, and Praises Said at All the Hours",
+  "paras": [
+   "PRAISES."
+  ],
+  "show": [
+   "Praises"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "Prayer."
+  ],
+  "show": [
+   "Prayer"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "blessed-virgin",
+  "level": 1,
+  "label": "Salutation of the Blessed Virgin",
+  "short": "Salutation of the Blessed Virgin",
+  "paras": [
+   "SALUTATION OF THE BLESSED VIRGIN."
+  ],
+  "show": [
+   "Salutation of the Blessed Virgin"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "prayer",
+  "level": 1,
+  "label": "Prayer to Obtain Divine Love",
+  "short": "Prayer to Obtain Divine Love",
+  "paras": [
+   "PRAYER."
+  ],
+  "show": [
+   "Prayer"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "praises-of-god",
+  "level": 1,
+  "label": "Praises of God",
+  "short": "Praises of God",
+  "paras": [
+   "PRAISES OF GOD."
+  ],
+  "show": [
+   "Praises of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "blessing-leo",
+  "level": 1,
+  "label": "The Blessing of Brother Leo",
+  "short": "The Blessing of Brother Leo",
+  "paras": [
+   "THE BLESSING OF BROTHER LEO."
+  ],
+  "show": [
+   "The Blessing of Brother Leo"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "canticle",
+  "level": 1,
+  "label": "The Canticle of the Sun",
+  "short": "The Canticle of the Sun",
+  "paras": [
+   "HERE BEGIN THE PRAISES OF THE CREATURES WHICH THE BLESSED FRANCIS MADE TO THE PRAISE AND HONOR OF GOD WHILE HE WAS ILL AT ST. DAMIAN’S:"
+  ],
+  "show": [
+   "Here Begin the Praises of the Creatures Which the Blessed Francis Made to the Praise and Honor of God While He Was Ill at St. Damian’s"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "office/holy-week",
+  "level": 1,
+  "label": "Office of the Passion: Holy Week",
+  "short": "Office of the Passion: Holy Week",
+  "paras": [
+   "OFFICE OF THE PASSION OF THE LORD."
+  ],
+  "show": [
+   "Office of the Passion of the Lord"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "1.—AT COMPLINE."
+  ],
+  "show": [
+   "At Compline"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT MATINS."
+  ],
+  "show": [
+   "At Matins"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT PRIME."
+  ],
+  "show": [
+   "At Prime"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT TIERCE."
+  ],
+  "show": [
+   "At Tierce"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT SEXT."
+  ],
+  "show": [
+   "At Sext"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT NONES."
+  ],
+  "show": [
+   "At Nones"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT VESPERS."
+  ],
+  "show": [
+   "At Vespers"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "HOLY SATURDAY AT COMPLINE."
+  ],
+  "show": [
+   "Holy Saturday at Compline"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "office/easter",
+  "level": 1,
+  "label": "Office of the Passion: Easter, Sundays and Advent",
+  "short": "Office of the Passion: Easter, Sundays and Advent",
+  "paras": [
+   "EASTER SUNDAY AT MATINS."
+  ],
+  "show": [
+   "Easter Sunday at Matins"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT PRIME."
+  ],
+  "show": [
+   "At Prime"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT TIERCE, SEXT AND NONES."
+  ],
+  "show": [
+   "At Tierce, Sext and Nones"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT VESPERS."
+  ],
+  "show": [
+   "At Vespers"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT COMPLINE."
+  ],
+  "show": [
+   "At Compline"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT MATINS."
+  ],
+  "show": [
+   "At Matins"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT PRIME."
+  ],
+  "show": [
+   "At Prime"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT TIERCE."
+  ],
+  "show": [
+   "At Tierce"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT SEXT."
+  ],
+  "show": [
+   "At Sext"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT NONES."
+  ],
+  "show": [
+   "At Nones"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT VESPERS."
+  ],
+  "show": [
+   "At Vespers"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT COMPLINE."
+  ],
+  "show": [
+   "At Compline"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT MATINS."
+  ],
+  "show": [
+   "At Matins"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT PRIME."
+  ],
+  "show": [
+   "At Prime"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT TIERCE."
+  ],
+  "show": [
+   "At Tierce"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT SEXT."
+  ],
+  "show": [
+   "At Sext"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT NONES."
+  ],
+  "show": [
+   "At Nones"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "AT VESPERS."
+  ],
+  "show": [
+   "At Vespers"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "office/christmas",
+  "level": 1,
+  "label": "Office of the Passion: Christmas Day",
+  "short": "Office of the Passion: Christmas Day",
+  "paras": [
+   "CHRISTMAS DAY AT VESPERS."
+  ],
+  "show": [
+   "Christmas Day at Vespers"
+  ]
+ }
+]

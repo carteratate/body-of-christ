@@ -1,0 +1,32 @@
+[
+ {
+  "passage": "0011",
+  "find": "without plan or purpose,",
+  "replace": "without plan or purpose.",
+  "why": "the scan prints the full stop"
+ },
+ {
+  "passage": "0001",
+  "find": "under the sun,'",
+  "replace": "under the sun.'",
+  "why": "the scan prints the full stop"
+ },
+ {
+  "passage": "0005",
+  "find": "to the stage. I have the same",
+  "replace": "to the stage.\n\nI have the same",
+  "why": "the scan begins a paragraph"
+ },
+ {
+  "passage": "0007",
+  "find": "Phaeacians.' And, indeed",
+  "replace": "Phaeacians.'\n\nAnd, indeed",
+  "why": "the scan begins a paragraph"
+ },
+ {
+  "passage": "0018",
+  "find": "ornament? Again, shall",
+  "replace": "ornament?\n\nAgain, shall",
+  "why": "the scan begins a paragraph"
+ }
+]

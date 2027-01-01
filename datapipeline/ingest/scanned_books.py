@@ -15,6 +15,8 @@ headings in reading order, each with the paragraphs that print it, what it is, a
 reader shows it. An entry is
 
 - `drop`: a heading left out;
+- `skip`: everything from this heading to the next entry's, or to the end, left out: another
+  author's work in the same volume (its own book has its own `outline`);
 - `group`: a Part, whose headings open the first section under it;
 - `section`: a chapter or conference, the reader's unit (its `key` and `label`);
 - `head`: a heading inside a section, kept in the text and marked.
@@ -38,7 +40,7 @@ from identity import anchor as make_anchor  # noqa: E402
 from ingest.alphonsus_scans import _Para, _pieces, read_paragraphs  # noqa: E402
 from ingest.pieces import piece_anchors, piece_reference  # noqa: E402
 from ingest.teresa_scans import strip_marks  # noqa: E402
-from ingest.thml_doc import _clip as clip_label  # noqa: E402
+from ingest.thml_doc import LABEL_MAX_CHARS  # noqa: E402
 from model import Document, Passage  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
@@ -61,7 +63,15 @@ class Book:
     genre: str
     source: str          # the document's `source` line
     date_display: str | None = None
-    notes: str | None = None   # the document's note (`card_notes.py` says where it shows)
+    # The OCR works of a book printed in more than one volume, after the first, in order: each
+    # is its own scan, and the one outline (named after `work`) covers them all.
+    parts: tuple[str, ...] = ()
+    translation: str = ""     # where the credit line cannot name the translator
+    notes: str | None = None   # a fact about the whole document, worded in `card_notes.FACT_NOTES`
+    whole: str | None = None   # a pattern no passage may be cut inside
+    # A caution on every passage of one section: (its key, the note in `card_notes.PASSAGE_NOTES`).
+    section_notes: tuple[tuple[str, str], ...] = ()
+    outline: str = ""     # the outline's name, where two books are read from one OCR work
 
 
 MARMION_LIFE = Book(
@@ -78,6 +88,240 @@ MARMION_MYSTERIES = Book(
     "of Maredsous, translated from the French (10th ed.) by a nun of Tyburn Convent (London and "
     "Edinburgh: Sands; St. Louis: B. Herder, 1924), Internet Archive scan, OCR checked against "
     "the page images (1.2f)")
+
+CONTRA_GENTILES_1 = Book(
+    "dominican-aquinas-contra-gentiles-1", "summacontragenti01thomuoft", "contra-gentiles-1",
+    "Summa Contra Gentiles, Book I", "Thomas Aquinas", 1259, "treatise",
+    "The Summa Contra Gentiles of Saint Thomas Aquinas, the First Book, literally translated by "
+    "the English Dominican Fathers from the latest Leonine edition (London: Burns Oates & "
+    "Washbourne, 1924), Internet Archive scan, OCR checked against the page images (1.2f)",
+    date_display="1259 to 1265")
+
+CONTRA_GENTILES_2 = Book(
+    "dominican-aquinas-contra-gentiles-2", "summacontragenti0002unse", "contra-gentiles-2",
+    "Summa Contra Gentiles, Book II", "Thomas Aquinas", 1259, "treatise",
+    "The Summa Contra Gentiles of Saint Thomas Aquinas, the Second Book, literally translated by "
+    "the English Dominican Fathers from the latest Leonine edition (London: Burns Oates & "
+    "Washbourne, 1923), Internet Archive scan, OCR checked against the page images (1.2f)",
+    date_display="1259 to 1265")
+
+CONTRA_GENTILES_3 = Book(
+    "dominican-aquinas-contra-gentiles-3a", "summacontragenti0000lond", "contra-gentiles-3",
+    "Summa Contra Gentiles, Book III", "Thomas Aquinas", 1259, "treatise",
+    "The Summa Contra Gentiles of Saint Thomas Aquinas, the Third Book, literally translated by "
+    "the English Dominican Fathers from the latest Leonine edition, in two volumes (London: Burns "
+    "Oates & Washbourne, 1928), Internet Archive scans, OCR checked against the page images (1.2f)",
+    date_display="1259 to 1265", parts=("dominican-aquinas-contra-gentiles-3b",))
+
+MOEHLER_SYMBOLISM = Book(
+    "robertson-moehler-symbolism", "symbolismorexpos00mhrich", "symbolism", "Symbolism",
+    "Johann Adam Möhler", 1832, "treatise",
+    "Symbolism: or, Exposition of the Doctrinal Differences between Catholics and Protestants, "
+    "as Evidenced by Their Symbolical Writings, by John Adam Moehler, D.D., translated from the "
+    "German by James Burton Robertson (New York: Edward Dunigan, 1844), Internet Archive scan, "
+    "OCR checked against the page images (1.2f)")
+
+FABER_GROWTH = Book(
+    "murphy-faber-growth-in-holiness", "GrowthInHoliness1855", "growth-in-holiness",
+    "Growth in Holiness", "Frederick William Faber", 1854, "treatise",
+    "Growth in Holiness; or, The Progress of the Spiritual Life, by Frederick William Faber, D.D. "
+    "(Baltimore: John Murphy, 1855), Internet Archive scan, OCR checked against the page images "
+    "(1.2f)")
+
+FABER_ALL_FOR_JESUS = Book(
+    "murphy-faber-all-for-jesus", "allforjesusoreas00fabeuoft", "all-for-jesus",
+    "All for Jesus", "Frederick William Faber", 1853, "treatise",
+    "All for Jesus; or, The Easy Ways of Divine Love, by Frederick William Faber, D.D., Fortieth "
+    "American Edition (Baltimore: John Murphy Company, undated), Internet Archive scan, OCR "
+    "checked against the page images (1.2f)")
+
+SCHEEBEN_GLORIES = Book(
+    "benziger-scheeben-glories-of-divine-grace", "gloriesofdivineg00sche_1",
+    "glories-of-divine-grace", "The Glories of Divine Grace",
+    "Matthias Joseph Scheeben, after Juan Eusebio Nieremberg", 1862, "treatise",
+    "The Glories of Divine Grace: a free rendering of the original treatise of P. Eusebius "
+    "Nieremberg, S.J., by Dr. M. Jos. Scheeben, translated from the fourth revised German edition "
+    "by a Benedictine monk of St. Meinrad's Abbey (New York: Benziger Brothers, 1886), Internet "
+    "Archive scan, OCR checked against the page images (1.2f)")
+
+# Its headings say who wrote each Part: "Written by herself" and "Compiled by the religious of
+# her monastery". Part I is the editor's own life of the saint (rule G).
+GERTRUDE_NOTE = ("Gertrude wrote Part II herself; the nuns of her monastery compiled Parts III to V. "
+                 "The translator left out some chapters and passages; Part I, the "
+                 "translator's own life of her, is not included here.")
+GERTRUDE_REVELATIONS = Book(
+    "burns-gertrude-revelations", "thelifeandrevela00gertuoft", "revelations-of-saint-gertrude",
+    "The Life and Revelations of Saint Gertrude", "Gertrude the Great", 1289, "treatise",
+    "The Life and Revelations of Saint Gertrude, Virgin and Abbess, of the Order of St. Benedict, "
+    "New Edition (London: Burns & Oates; New York: Benziger Brothers, undated; approval of 1870), "
+    "Parts II to V, Internet Archive scan, OCR checked against the page images (1.2f)",
+    date_display="begun 1289", notes=GERTRUDE_NOTE,
+    translation="Anonymous translation (Burns & Oates, about 1870)")
+
+GERTRUDE_EXERCISES = Book(
+    "burns-gertrude-exercises", "exercisessaintg00gertgoog", "exercises-of-saint-gertrude",
+    "The Exercises of Saint Gertrude", "Gertrude the Great", 1281, "treatise",
+    "The Exercises of Saint Gertrude, Virgin and Abbess, of the Order of St. Benedict, translated "
+    "from Dom Guéranger's edition (London: Burns and Lambert, 1863), Internet Archive scan, OCR "
+    "checked against the page images (1.2f)",
+    date_display="between 1281 and 1302",
+    translation="Anonymous translation (Burns and Lambert, 1863)")
+
+LALLEMANT_NOTE = ("Father Lallemant's teaching as Fathers John Rigoleu and John Joseph Seurin wrote it "
+                  "down; Father Peter Champion published it in 1694.")
+LALLEMANT_DOCTRINE = Book(
+    "burns-lallemant-spiritual-doctrine", "SpiritualDoctrineOfFrLouisLallemant",
+    "spiritual-doctrine-of-louis-lallemant", "The Spiritual Doctrine of Father Louis Lallemant",
+    "Louis Lallemant", 1694, "treatise",
+    "The Spiritual Doctrine of Father Louis Lallemant, of the Company of Jesus, translated from "
+    "the French (London: Burns & Lambert, 1855), Internet Archive scan, OCR checked against the "
+    "page images (1.2f)", date_display="first published 1694", notes=LALLEMANT_NOTE,
+    translation="Anonymous translation (Burns & Lambert, 1855)")
+
+WILLIAM_GOLDEN_EPISTLE = Book(
+    "sheed-william-golden-epistle", "goldenepistleofa0000domj", "golden-epistle",
+    "The Golden Epistle", "William of St Thierry", 1145, "letter",
+    "The Golden Epistle of Abbot William of St. Thierry to the Carthusians of Mont Dieu, translated "
+    "by Walter Shewring and edited by Dom Justin McCann (London: Sheed and Ward, 1930), Internet "
+    "Archive scan, OCR checked against the page images (1.2f)", date_display="about 1145")
+
+AVILA_NOTE = ("Twenty-five of his letters, chosen from the whole collection by the Benedictines of "
+              "Stanbrook.")
+AVILA_LETTERS = Book(
+    "burns-avila-letters", "lettersofblessed00johnuoft", "letters-of-john-of-avila",
+    "Letters of Blessed John of Avila", "John of Avila", 1569, "letter",
+    "Letters of Blessed John of Avila, translated and selected from the Spanish by the Benedictines "
+    "of Stanbrook, with a preface by the Right Rev. Abbot Gasquet, O.S.B. (London: Burns & Oates, "
+    "1904), Internet Archive scan, OCR checked against the page images (1.2f)",
+    date_display="by 1569", notes=AVILA_NOTE)
+
+ELIZABETH_NOTE = ("Her own writings only: two retreats, her prayer to the Trinity, and letters. The "
+                  "book prints them after her prioress's life of her, which is not included here.")
+ELIZABETH_PRAISE = Book(
+    "washbourne-elizabeth-praise-of-glory", "thepraiseofglory00elizuoft", "praise-of-glory",
+    "The Praise of Glory", "Elizabeth of the Trinity", 1906, "treatise",
+    "The Praise of Glory: Reminiscences of Sister Elizabeth of the Trinity, a Carmelite Nun of "
+    "Dijon, authorized translation by the Benedictines of Stanbrook, Second English Edition "
+    "(London: R. & T. Washbourne, 1914), her own writings, pp. 227–285 and 291–303, Internet "
+    "Archive scan, OCR checked against the page images (1.2f)",
+    date_display="1901 to 1906", notes=ELIZABETH_NOTE)
+
+VIANNEY_THOUGHTS_NOTE = ("His sayings, as those who heard him wrote them down, in a selection whose "
+                         "preface is dated 1867.")
+VIANNEY_THOUGHTS = Book(
+    "flynn-vianney-thoughts", "thoughtsofcurofa00vian", "thoughts-of-the-cure-of-ars",
+    "Thoughts of the Curé of Ars", "John Vianney", 1859, "other",
+    "Thoughts of the Curé of Ars (John Baptist Vianney), translated by Pauline P. Stump (Boston: "
+    "Flynn & Mahony, 1896), Internet Archive scan, OCR checked against the page images (1.2f)",
+    date_display="by 1859", notes=VIANNEY_THOUGHTS_NOTE)
+
+VIANNEY_SPIRIT_NOTE = ("His words as others recorded them: the catechisms and homilies in Alfred "
+                       "Monnin's book, the exhortations in a French book of 1856. Monnin's "
+                       "introductions and his portrait of the saint are not included here.")
+VIANNEY_SPIRIT = Book(
+    "burns-vianney-spirit", "TheSpiritOfTheCureOfArs", "spirit-of-the-cure-of-ars",
+    "The Spirit of the Curé of Ars", "John Vianney", 1859, "sermon",
+    "The Spirit of the Curé of Ars, translated from the French of M. l'Abbé Monnin, with "
+    "seventeen additional exhortations, edited by John Edward Bowden, of the Oratory (London: "
+    "Burns, Lambert, and Oates, 1865), the saint's own words, pp. 36–122, 129–150 and 215–276, "
+    "Internet Archive scan, OCR checked against the page images (1.2f)", date_display="by 1859", notes=VIANNEY_SPIRIT_NOTE,
+    translation="Anonymous translation (Burns, Lambert, and Oates, 1865)")
+
+KNOX_BELIEF = Book(
+    "harper-knox-belief-of-catholics", "beliefofcatholic0000knox_h2r4", "belief-of-catholics",
+    "The Belief of Catholics", "Ronald Knox", 1927, "treatise",
+    "The Belief of Catholics, by Ronald Knox (New York and London: Harper & Brothers, 1927), "
+    "Internet Archive scan, OCR checked against the page images (1.2f)")
+
+CHESTERTON_THING = Book(
+    "dodd-chesterton-the-thing", "thingwhyiamcatho00ches_0", "the-thing",
+    "The Thing: Why I Am a Catholic", "G. K. Chesterton", 1929, "other",
+    "The Thing: Why I Am a Catholic, by G. K. Chesterton (New York: Dodd, Mead & Company, 1930), "
+    "Internet Archive scan, OCR checked against the page images (1.2f)")
+
+BELLARMINE_ASCENT = Book(
+    "burns-bellarmine-ascent", "ascentofmindtogo0000unse", "ascent-of-the-mind-to-god",
+    "The Ascent of the Mind to God", "Robert Bellarmine", 1615, "treatise",
+    "The Ascent of the Mind to God by a Ladder of Things Created, by Robert Bellarmine, S.J., "
+    "translated by T. B., Gent. (Douay, 1616; London: Burns Oates and Washbourne, 1928), Internet "
+    "Archive scan, OCR checked against the page images (1.2f)")
+
+LITTLE_FLOWERS = Book(
+    "kegan-little-flowers", "littleflowersofs00unse", "little-flowers",
+    "The Little Flowers of Saint Francis", "Anonymous", 1390, "other",
+    "The Little Flowers of Saint Francis of Assisi, the translation of the Franciscan Fathers at "
+    "Upton revised by Thomas Okey (London: Kegan Paul, Trench, Trübner, 1899), Internet Archive "
+    "scan, OCR checked against the page images (1.2f)", date_display="14th century")
+
+FRANCIS_WRITINGS = Book(
+    "dolphin-francis-writings", "writingsofsaintf00fran_0", "writings-of-saint-francis",
+    "The Writings of Saint Francis of Assisi", "Francis of Assisi", 1226, "other",
+    "The Writings of Saint Francis of Assisi, newly translated by Father Paschal Robinson "
+    "(Philadelphia: The Dolphin Press, 1906), Internet Archive scan, OCR checked against the page "
+    "images (1.2f)", date_display="by 1226")
+
+CATHERINE_NOTE = ("This edition leaves out a later group of chapters on God's providence, 135 to 153 "
+                  "in the usual numbering. Its chapters 135 to 148, on obedience, are the usual 154 "
+                  "to 167.")
+CATHERINE_DIALOGUE = Book(
+    "kegan-catherine-dialogue", "seraphicvirginca00cathuoft", "dialogue-of-catherine-of-siena",
+    "The Dialogue of the Seraphic Virgin Catherine of Siena", "Catherine of Siena", 1378,
+    "treatise",
+    "The Dialogue of the Seraphic Virgin Catherine of Siena, translated by Algar Thorold (London: "
+    "Kegan Paul, Trench, Trübner, 1896), Internet Archive scan, OCR checked against the page "
+    "images (1.2f)", notes=CATHERINE_NOTE,
+    # The stop of "S. Peter" and "oh! Sea Profound" ends no sentence: from the sentence's start.
+    whole=r"(?=[^\s.;?!”’])(?:[^.;?!]*\b(?:S\.|[Oo]h!)(?= [A-Z]))+ [A-Z]")
+
+# Its preface says how the extracts were chosen. The fifteen prayers ("the Fifteen Oes") are held
+# today to be the work of another hand, in England.
+BRIDGET_NOTE = ("Extracts, chosen from her collected revelations for what they say of the life and "
+                "Passion of Christ and the life of his Mother. They are private revelations: the "
+                "Church permits them to be read but does not require anyone to believe them. Where "
+                "no speaker is named, it is usually the Blessed Virgin.")
+BRIDGET_PRAYERS_NOTE = ("The fifteen prayers of this chapter have long gone under the saint's name, but "
+                        "are probably not hers.")
+BRIDGET_REVELATIONS = Book(
+    "sadlier-bridget-revelations", "RevelationsOfStBridget", "revelations-of-saint-bridget",
+    "Revelations of St. Bridget on the Life and Passion of Our Lord", "Bridget of Sweden", 1373,
+    "treatise",
+    "Revelations of St. Bridget, on the Life and Passion of Our Lord, and the Life of His Blessed "
+    "Mother, translated from the Latin (New York: D. & J. Sadlier, 1862), Internet Archive scan, "
+    "OCR checked against the page images (1.2f)", date_display="by 1373", notes=BRIDGET_NOTE,
+    translation="Anonymous translation (D. & J. Sadlier, 1862)",
+    section_notes=(("25", BRIDGET_PRAYERS_NOTE),))
+
+SCUPOLI_NOTE = ("This printing's preface, and the short pieces on death and penitence at its end, by an "
+                "unknown hand, are not included here.")
+SCUPOLI_COMBAT = Book(
+    "dornin-scupoli-spiritual-combat", "the_spiritual_combat_1817", "spiritual-combat",
+    "The Spiritual Combat", "Lorenzo Scupoli", 1589, "treatise",
+    "The Spiritual Combat, by Lorenzo Scupoli (Philadelphia: Bernard Dornin, 1817), Internet "
+    "Archive scan, OCR checked against the page images (1.2f)",
+    notes=SCUPOLI_NOTE,
+    translation="Anonymous translation (Dornin, 1817)")
+# The same volume prints it after the Combat with no author named.
+BONILLA_NOTE = ("Long printed with The Spiritual Combat and taken for Scupoli's; now generally "
+                "held to be the work of the Spanish Franciscan named here.")
+BONILLA_PEACE = Book(
+    "dornin-scupoli-spiritual-combat", "the_spiritual_combat_1817", "peace-of-the-soul",
+    "The Peace of the Soul", "Juan de Bonilla", 1580, "treatise",
+    "The Peace of the Soul, and the Happiness of the Heart, which Dies to Itself in Order to Live "
+    "to God, printed with The Spiritual Combat (Philadelphia: Bernard Dornin, 1817), Internet "
+    "Archive scan, OCR checked against the page images (1.2f)", date_display="about 1580",
+    notes=BONILLA_NOTE,
+    translation="Anonymous translation (Dornin, 1817)", outline="dornin-bonilla-peace-of-the-soul")
+
+FISHER_NOTE = ("The edition's preface, glossary and notes on older words are not included here.")
+FISHER_PSALMS = Book(
+    "phillimore-fisher-penitential-psalms-1", "commentaryonseve01fishuoft",
+    "commentary-on-the-seven-penitential-psalms", "Commentary on the Seven Penitential Psalms",
+    "John Fisher", 1508, "sermon",
+    "Commentary on the Seven Penitential Psalms, by John Fisher, Bishop of Rochester, edited by "
+    "J. S. Phillimore, in two volumes (London: Manresa Press, 1914–1915), Internet Archive scans, "
+    "OCR checked against the page images (1.2f)",
+    parts=("phillimore-fisher-penitential-psalms-2",), notes=FISHER_NOTE,
+    whole=r"\bSt\. [A-Z]")
 
 # Newman's own later text, with the Postscript; the volume's first work, the Letter to Pusey,
 # is not read. The second scan (certaindifficult02newmuoft, 1914) is from the same plates.
@@ -111,8 +355,15 @@ NEWMAN_MEDITATIONS = Book(
     "Green, 1893, reprinted 1916), Internet Archive scan, OCR checked against the page images "
     "(1.2f)", notes=MEDITATIONS_NOTE)
 
-BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, NEWMAN_NORFOLK, NEWMAN_MIXED,
-                           NEWMAN_MEDITATIONS)
+BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
+                           CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH, FABER_ALL_FOR_JESUS,
+                           SCHEEBEN_GLORIES, GERTRUDE_REVELATIONS, GERTRUDE_EXERCISES,
+                           LALLEMANT_DOCTRINE, WILLIAM_GOLDEN_EPISTLE, AVILA_LETTERS,
+                           ELIZABETH_PRAISE, VIANNEY_THOUGHTS, VIANNEY_SPIRIT,
+                           KNOX_BELIEF, CHESTERTON_THING, BELLARMINE_ASCENT, LITTLE_FLOWERS,
+                           FRANCIS_WRITINGS, CATHERINE_DIALOGUE, BRIDGET_REVELATIONS,
+                           SCUPOLI_COMBAT, BONILLA_PEACE, FISHER_PSALMS,
+                           NEWMAN_NORFOLK, NEWMAN_MIXED, NEWMAN_MEDITATIONS)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
@@ -127,10 +378,44 @@ _NUMBERED = re.compile(
     r"|Dist|Sess)\.)$")
 
 
+# A section sign the text means ("§ 5", "(see § xvi.;)") stands apart from the word before it and
+# has its number after it; one set close after a word calls a note, and `strip_marks` takes it
+# off with the other marks. It stands in the text under this sign while they go.
+_SECTION_SIGN = re.compile(r"(?<![^\s(—])§(?=\s?(?:\d|[ivxlc]+\b))")
+_HELD_SIGN = "\ue000"
+# The "t" of a contraction ("don’t"), which `strip_marks` would take for a misread dagger, and
+# the figure of a grade ("C3 men"), which `_CALL` would take for a note call. The grade's letter
+# is never "A", "I" or "O": those are words, and a call can stand after them.
+_CONTRACTION = re.compile(r"(?<=n)[’']t\b")
+_HELD_CONTRACTION = "\ue001"
+_GRADE = re.compile(r"\b[B-HJ-NP-Z]$")
+
+
 def strip_calls(text: str) -> str:
-    text = _CALL.sub(lambda m: m.group() if _NUMBERED.search(text[max(0, m.start() - 12):m.start()])
-                     else "", text)
-    return strip_marks(re.sub(r"[ ]{2,}", " ", text))
+    def call(m: re.Match) -> str:
+        before = text[max(0, m.start() - 12):m.start()]
+        return m.group() if _NUMBERED.search(before) or _GRADE.search(before) else ""
+
+    clean = _SECTION_SIGN.sub(_HELD_SIGN, re.sub(r"[ ]{2,}", " ", _CALL.sub(call, text)))
+    clean = strip_marks(_CONTRACTION.sub(_HELD_CONTRACTION, clean))
+    return clean.replace(_HELD_SIGN, "§").replace(_HELD_CONTRACTION, "’t")
+
+
+# Where a long chapter title may end: after a clause, never after "St." or an initial.
+_CLAUSE_END = re.compile(r"(?:\s+—|[;:]|(?<=\w{3})\.)(?=\s)")
+
+
+def clip_label(label: str) -> str:
+    """A chapter label within the length limit, ending with a whole clause where the title has
+    one late enough, or else with an ellipsis. The full title still stands at the chapter's head."""
+    if len(label) <= LABEL_MAX_CHARS:
+        return label
+    head = label[:LABEL_MAX_CHARS]
+    if ends := [m.start() for m in _CLAUSE_END.finditer(head) if m.start() >= 60]:
+        return head[:ends[-1]].rstrip()
+    if (comma := head.rfind(", ")) >= 90:
+        return head[:comma] + "…"
+    return head.rsplit(None, 1)[0].rstrip(" ,;:.—-") + "…"
 
 
 _QUOTES = "\"“”«»"
@@ -196,6 +481,19 @@ def _text(para: str) -> str:
     return "\n".join(curl_quotes(line) for line in text.split("\n"))
 
 
+def read_book(book: Book, texts: dict[str, dict] | None = None) -> dict:
+    """The book's text as one frozen text. Where it has parts, their passages follow the first
+    volume's: each ID carries its work's name and each passage its scan, for its label.
+    `texts` stands in for the frozen text of the works it names."""
+    texts = texts or {}
+    works = {w: texts.get(w) or read_text(w) for w in (book.work, *book.parts)}
+    if not book.parts:
+        return works[book.work]
+    return {"work": book.work, "metadata": works[book.work]["metadata"], "passages": [
+        {**p, "id": f"{w}/{p['id']}", "scan": data["metadata"]["scan_id"]}
+        for w, data in works.items() for p in data["passages"]]}
+
+
 def load_outline(work: str) -> list[dict]:
     with open(os.path.join(OUTLINE_DIR, f"{work}.json"), encoding="utf-8") as f:
         return json.load(f)
@@ -209,11 +507,13 @@ class _Section:
     paragraphs: list[str] = field(default_factory=list)
     heads: dict[int, int] = field(default_factory=dict)   # paragraph index → level
     pages: list[str] = field(default_factory=list)
+    scans: list[str] = field(default_factory=list)       # each paragraph's scan
 
     def add(self, para: _Para, text: str, level: int | None = None) -> None:
         if level:
             self.heads[len(self.paragraphs)] = level
         self.paragraphs.append(text)
+        self.scans.append(para.scan)
         for page in para.pages:
             if page and page not in self.pages:
                 self.pages.append(page)
@@ -223,7 +523,7 @@ def sections(book: Book, data: dict, outline: list[dict] | None = None,
              trace: list[tuple[_Para, str, str]] | None = None) -> list[_Section]:
     """The book's sections in order. `trace`, where given, gets each paragraph as the build
     sets it: (the paragraph read, its text, its role: text, heading or dropped)."""
-    outline = outline if outline is not None else load_outline(book.work)
+    outline = outline if outline is not None else load_outline(book.outline or book.work)
     paras = read_paragraphs(data)
     trace = trace if trace is not None else []
     out: list[_Section] = []
@@ -235,11 +535,11 @@ def sections(book: Book, data: dict, outline: list[dict] | None = None,
         if entry and [p.text for p in paras[k:k + len(printed)]] == printed:
             shown = entry.get("show", printed)
             kind, level = entry["kind"], entry.get("level", 1)
-            if kind not in ("drop", "group", "section", "head") or len(shown) != len(printed):
+            if kind not in ("drop", "skip", "group", "section", "head") or len(shown) != len(printed):
                 raise ValueError(f"{book.title}: outline entry {i} ({printed!r}): unknown "
                                  "kind, or not one line shown for each printed")
             for para, text in zip(paras[k:k + len(printed)], shown):
-                if kind == "drop":
+                if kind in ("drop", "skip"):
                     trace.append((para, para.text, "dropped"))
                 elif kind == "group":
                     held.append((para, text, level))
@@ -260,6 +560,11 @@ def sections(book: Book, data: dict, outline: list[dict] | None = None,
                     trace.append((para, text, "heading"))
             k += len(printed)
             i += 1
+            if kind == "skip":
+                ends = outline[i]["paras"] if i < len(outline) else None
+                while k < len(paras) and [p.text for p in paras[k:k + len(ends or "")]] != ends:
+                    trace.append((paras[k], paras[k].text, "dropped"))
+                    k += 1
             continue
         if not out or held:
             raise ValueError(f"{book.title}: text outside a section, or a heading out of "
@@ -282,13 +587,14 @@ def source_key(book: Book) -> str:
 
 def build_document(book: Book, data: dict | None = None,
                    outline: list[dict] | None = None) -> Document:
-    data = data if data is not None else read_text(book.work)
+    data = data if data is not None else read_book(book)
     did = resolve_document_id(SOURCE, source_key(book), (SOURCE, book.slug))
     passages: list[Passage] = []
     for section in sections(book, data, outline):
         chapter_key = make_anchor(book.slug, *section.key.split("/"))
         heads = {clean_text(section.paragraphs[j]): lv for j, lv in section.heads.items()}
-        pieces = _pieces(section.paragraphs, frozenset(section.heads))
+        pieces = _pieces(section.paragraphs, frozenset(section.heads),
+                         re.compile(book.whole) if book.whole else None)
         label = clip_label(section.label)
         anchors = piece_anchors(chapter_key, pieces)
         for n, (anchor, (first, body)) in enumerate(zip(anchors, pieces), 1):
@@ -301,8 +607,10 @@ def build_document(book: Book, data: dict | None = None,
                                           None, None, n, len(pieces)),
                 anchor=anchor, chapter_key=chapter_key, chapter_label=label,
                 position=len(passages), unit_label=None,
-                metadata=with_headings({"pages": section.pages}, marks))
-            passages.append(label_passage(passage, data["metadata"]["scan_id"]))
+                metadata=with_headings({"pages": section.pages}, marks),
+                note=dict(book.section_notes).get(section.key))
+            passages.append(label_passage(
+                passage, section.scans[first] or data["metadata"]["scan_id"]))
     return Document(
         id=did, collection=SOURCE, title=book.title, author=book.author, year=book.year,
         metadata={"source": book.source, "source_key": source_key(book),
@@ -310,16 +618,23 @@ def build_document(book: Book, data: dict | None = None,
                   "source_file": f"../theologians/{book.scan}/",
                   "url": f"https://archive.org/details/{book.scan}",
                   "genre": book.genre, "anchor_scheme": ANCHOR_SCHEME},
-        passages=passages, date_display=book.date_display, notes=book.notes)
+        passages=passages, translation=book.translation,
+        date_display=book.date_display, notes=book.notes)
 
 
 def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:
     """A checked passage as the build sets it, for the check page (1.2f)."""
-    book = next(b for b in BOOKS if b.work == data["work"])
-    trace: list[tuple[_Para, str, str]] = []
-    sections(book, data, trace=trace)
-    return [(clean_text(text), role) for para, text, role in trace
-            if para.from_passage(passage_id)]
+    view: list[tuple[str, str]] = []
+    for book in (b for b in BOOKS if data["work"] in (b.work, *b.parts)):
+        key, read = passage_id, data
+        if book.parts:
+            key, read = f"{data['work']}/{passage_id}", read_book(book, {data["work"]: data})
+        trace: list[tuple[_Para, str, str]] = []
+        sections(book, read, trace=trace)
+        view = [(clean_text(text), role) for para, text, role in trace if para.from_passage(key)]
+        if any(role != "dropped" for _, role in view):   # else it is the volume's other book's
+            break
+    return view
 
 
 def build_documents() -> list[Document]:

@@ -1,0 +1,1005 @@
+[
+ {
+  "kind": "section",
+  "key": "preface-first-edition",
+  "level": 1,
+  "label": "Author's Preface to the First Edition",
+  "short": "Author's Preface to the First Edition",
+  "paras": [
+   "AUTHOR’S PREFACE",
+   "To the First Edition."
+  ],
+  "show": [
+   "Author's Preface",
+   "To the First Edition"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "preface-fourth-edition",
+  "level": 1,
+  "label": "Author's Preface to the Fourth Edition",
+  "short": "Author's Preface to the Fourth Edition",
+  "paras": [
+   "AUTHOR’S PREFACE",
+   "To the Fourth Edition."
+  ],
+  "show": [
+   "Author's Preface",
+   "To the Fourth Edition"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "introduction",
+  "level": 1,
+  "label": "Introduction",
+  "short": "Introduction",
+  "paras": [
+   "INTRODUCTION."
+  ],
+  "show": [
+   "Introduction"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "FIRST BOOK.",
+   "Of the Nature of Grace."
+  ],
+  "show": [
+   "First Book",
+   "Of the Nature of Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1/1",
+  "level": 2,
+  "label": "Book I, Chapter 1. How Deplorable It Is That Men Should Have So Little Regard for Grace",
+  "short": "Book I, Chapter 1",
+  "paras": [
+   "FIRST CHAPTER.",
+   "How Deplorable it is that Men should have so Little Regard for Grace."
+  ],
+  "show": [
+   "First Chapter",
+   "How Deplorable It Is That Men Should Have So Little Regard for Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1/2",
+  "level": 2,
+  "label": "Book I, Chapter 2. Grace Should Be Prized Very Highly, Because It Is Infinitely Superior to All Natural Things",
+  "short": "Book I, Chapter 2",
+  "paras": [
+   "SECOND CHAPTER.",
+   "Grace should be Prized very highly, because it is Infinitely Superior to all Natural Things."
+  ],
+  "show": [
+   "Second Chapter",
+   "Grace Should Be Prized Very Highly, Because It Is Infinitely Superior to All Natural Things"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1/3",
+  "level": 2,
+  "label": "Book I, Chapter 3. Grace Is Still More Sublime than Miracles",
+  "short": "Book I, Chapter 3",
+  "paras": [
+   "THIRD CHAPTER.",
+   "Grace is still more Sublime than Miracles."
+  ],
+  "show": [
+   "Third Chapter",
+   "Grace Is Still More Sublime than Miracles"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1/4",
+  "level": 2,
+  "label": "Book I, Chapter 4. We Ourselves Are Elevated Far Above Our Nature by Grace",
+  "short": "Book I, Chapter 4",
+  "paras": [
+   "FOURTH CHAPTER.",
+   "We Ourselves are Elevated far above our Nature by Grace."
+  ],
+  "show": [
+   "Fourth Chapter",
+   "We Ourselves Are Elevated Far Above Our Nature by Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1/5",
+  "level": 2,
+  "label": "Book I, Chapter 5. Grace Is a Participation in the Uncreated Divine Nature",
+  "short": "Book I, Chapter 5",
+  "paras": [
+   "FIFTH CHAPTER.",
+   "Grace is a Participation in the Uncreated Divine Nature.1"
+  ],
+  "show": [
+   "Fifth Chapter",
+   "Grace Is a Participation in the Uncreated Divine Nature"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1/6",
+  "level": 2,
+  "label": "Book I, Chapter 6. The Participation in the Divine Nature Effects a Supernatural Similarity to This Nature",
+  "short": "Book I, Chapter 6",
+  "paras": [
+   "SIXTH CHAPTER.",
+   "The Participation in the Divine Nature Effects a Supernatural Similarity to this Nature."
+  ],
+  "show": [
+   "Sixth Chapter",
+   "The Participation in the Divine Nature Effects a Supernatural Similarity to This Nature"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1/7",
+  "level": 2,
+  "label": "Book I, Chapter 7. With the Participation in the Divine Nature Grace Confers Upon Us the Highest Perfection",
+  "short": "Book I, Chapter 7",
+  "paras": [
+   "SEVENTH CHAPTER.",
+   "With the Participation in the Divine Nature Grace Confers upon us the Highest Perfection."
+  ],
+  "show": [
+   "Seventh Chapter",
+   "With the Participation in the Divine Nature Grace Confers Upon Us the Highest Perfection"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1/8",
+  "level": 2,
+  "label": "Book I, Chapter 8. Grace Elevates Man to the Participation in the Divine Cognition, to the Immediate Vision of Divine Glory",
+  "short": "Book I, Chapter 8",
+  "paras": [
+   "EIGHTH CHAPTER.",
+   "Grace Elevates Man to the Participation in the Divine Cognition, to the Immediate Vision of Divine Glory."
+  ],
+  "show": [
+   "Eighth Chapter",
+   "Grace Elevates Man to the Participation in the Divine Cognition, to the Immediate Vision of Divine Glory"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1/9",
+  "level": 2,
+  "label": "Book I, Chapter 9. Grace Makes Us Partakers of the Sanctity of the Divine Nature",
+  "short": "Book I, Chapter 9",
+  "paras": [
+   "NINTH CHAPTER.",
+   "Grace makes us Partakers of the Sanctity of the Divine Nature."
+  ],
+  "show": [
+   "Ninth Chapter",
+   "Grace Makes Us Partakers of the Sanctity of the Divine Nature"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1/10",
+  "level": 2,
+  "label": "Book I, Chapter 10. Grace Gives Us a New, Higher Nature",
+  "short": "Book I, Chapter 10",
+  "paras": [
+   "TENTH CHAPTER.",
+   "Grace gives us a New, Higher Nature."
+  ],
+  "show": [
+   "Tenth Chapter",
+   "Grace Gives Us a New, Higher Nature"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1/11",
+  "level": 2,
+  "label": "Book I, Chapter 11. Grace Is in a Certain Sense Infinite",
+  "short": "Book I, Chapter 11",
+  "paras": [
+   "ELEVENTH CHAPTER.",
+   "Grace is in a Certain Sense Infinite."
+  ],
+  "show": [
+   "Eleventh Chapter",
+   "Grace Is in a Certain Sense Infinite"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1/12",
+  "level": 2,
+  "label": "Book I, Chapter 12. Grace and the Incarnation of the Son of God",
+  "short": "Book I, Chapter 12",
+  "paras": [
+   "TWELFTH CHAPTER.",
+   "Grace and the Incarnation of the Son of God."
+  ],
+  "show": [
+   "Twelfth Chapter",
+   "Grace and the Incarnation of the Son of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1/13",
+  "level": 2,
+  "label": "Book I, Chapter 13. Grace and the Dignity of the Mother of God",
+  "short": "Book I, Chapter 13",
+  "paras": [
+   "THIRTEENTH CHAPTER.",
+   "Grace and the Dignity of the Mother of God."
+  ],
+  "show": [
+   "Thirteenth Chapter",
+   "Grace and the Dignity of the Mother of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1/14",
+  "level": 2,
+  "label": "Book I, Chapter 14. How Much God Himself Esteems Grace",
+  "short": "Book I, Chapter 14",
+  "paras": [
+   "FOURTEENTH CHAPTER.",
+   "How much God Himself Esteems Grace."
+  ],
+  "show": [
+   "Fourteenth Chapter",
+   "How Much God Himself Esteems Grace"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "SECOND BOOK.",
+   "Of the Sublime and Incomprehensible Union with God to which Grace Introduces us."
+  ],
+  "show": [
+   "Second Book",
+   "Of the Sublime and Incomprehensible Union with God to Which Grace Introduces Us"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2/1",
+  "level": 2,
+  "label": "Book II, Chapter 1. By Grace We Receive the Person of the Holy Spirit into Our Soul",
+  "short": "Book II, Chapter 1",
+  "paras": [
+   "FIRST CHAPTER.",
+   "By Grace we Receive the Person of the Holy Spirit into our Soul."
+  ],
+  "show": [
+   "First Chapter",
+   "By Grace We Receive the Person of the Holy Spirit into Our Soul"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2/2",
+  "level": 2,
+  "label": "Book II, Chapter 2. The Whole Blessed Trinity Is Introduced into Our Soul by Grace",
+  "short": "Book II, Chapter 2",
+  "paras": [
+   "SECOND CHAPTER.",
+   "The Whole Blessed Trinity is Introduced into our Soul by Grace."
+  ],
+  "show": [
+   "Second Chapter",
+   "The Whole Blessed Trinity Is Introduced into Our Soul by Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2/3",
+  "level": 2,
+  "label": "Book II, Chapter 3. By Grace the Holy Ghost Communicates to Us His Own Life",
+  "short": "Book II, Chapter 3",
+  "paras": [
+   "THIRD CHAPTER.",
+   "By Grace the Holy Ghost Communicates to us His own Life."
+  ],
+  "show": [
+   "Third Chapter",
+   "By Grace the Holy Ghost Communicates to Us His Own Life"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2/4",
+  "level": 2,
+  "label": "Book II, Chapter 4. Grace Makes Us Children of God, First by Adoption",
+  "short": "Book II, Chapter 4",
+  "paras": [
+   "FOURTH CHAPTER.",
+   "Grace makes us Children of God, First by Adoption."
+  ],
+  "show": [
+   "Fourth Chapter",
+   "Grace Makes Us Children of God, First by Adoption"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2/5",
+  "level": 2,
+  "label": "Book II, Chapter 5. The Divine Sonship — Regeneration",
+  "short": "Book II, Chapter 5",
+  "paras": [
+   "FIFTH CHAPTER.",
+   "The Divine Sonship. — Regeneration."
+  ],
+  "show": [
+   "Fifth Chapter",
+   "The Divine Sonship — Regeneration"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2/6",
+  "level": 2,
+  "label": "Book II, Chapter 6. The Wonderful Nourishment of the Children of God",
+  "short": "Book II, Chapter 6",
+  "paras": [
+   "SIXTH CHAPTER.",
+   "The Wonderful Nourishment of the Children of God."
+  ],
+  "show": [
+   "Sixth Chapter",
+   "The Wonderful Nourishment of the Children of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2/7",
+  "level": 2,
+  "label": "Book II, Chapter 7. Grace Establishes the Relation of a True Friendship Between God and Ourselves",
+  "short": "Book II, Chapter 7",
+  "paras": [
+   "SEVENTH CHAPTER.",
+   "Grace Establishes the Relation of a True Friendship between God and Ourselves."
+  ],
+  "show": [
+   "Seventh Chapter",
+   "Grace Establishes the Relation of a True Friendship Between God and Ourselves"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2/8",
+  "level": 2,
+  "label": "Book II, Chapter 8. The Ineffable Love God Bears Us, When We Are in the State of Grace",
+  "short": "Book II, Chapter 8",
+  "paras": [
+   "EIGHTH CHAPTER.",
+   "The Ineffable Love God Bears us, when we are in the State of Grace."
+  ],
+  "show": [
+   "Eighth Chapter",
+   "The Ineffable Love God Bears Us, When We Are in the State of Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2/9",
+  "level": 2,
+  "label": "Book II, Chapter 9. The Heavenly Beauty Which Grace Confers Upon the Soul",
+  "short": "Book II, Chapter 9",
+  "paras": [
+   "NINTH CHAPTER.",
+   "The Heavenly Beauty which Grace Confers upon the Soul."
+  ],
+  "show": [
+   "Ninth Chapter",
+   "The Heavenly Beauty Which Grace Confers Upon the Soul"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2/10",
+  "level": 2,
+  "label": "Book II, Chapter 10. Grace Makes the Soul a True Spouse of God",
+  "short": "Book II, Chapter 10",
+  "paras": [
+   "TENTH CHAPTER.",
+   "Grace makes the Soul a True Spouse of God."
+  ],
+  "show": [
+   "Tenth Chapter",
+   "Grace Makes the Soul a True Spouse of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2/11",
+  "level": 2,
+  "label": "Book II, Chapter 11. By Grace We Participate in the Empire of God and His Dominion Over All Things",
+  "short": "Book II, Chapter 11",
+  "paras": [
+   "ELEVENTH CHAPTER.",
+   "By Grace we Participate in the Empire of God and His Dominion over All Things."
+  ],
+  "show": [
+   "Eleventh Chapter",
+   "By Grace We Participate in the Empire of God and His Dominion Over All Things"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2/12",
+  "level": 2,
+  "label": "Book II, Chapter 12. The Exceedingly Intimate Union with God, Which Grace Effects in Us",
+  "short": "Book II, Chapter 12",
+  "paras": [
+   "TWELFTH CHAPTER.",
+   "The Exceedingly Intimate Union with God, which Grace Effects in Us."
+  ],
+  "show": [
+   "Twelfth Chapter",
+   "The Exceedingly Intimate Union with God, Which Grace Effects in Us"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "THIRD BOOK.",
+   "On the Effects and Fruits of Grace."
+  ],
+  "show": [
+   "Third Book",
+   "On the Effects and Fruits of Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3/1",
+  "level": 2,
+  "label": "Book III, Chapter 1. Light, a Symbol of Grace",
+  "short": "Book III, Chapter 1",
+  "paras": [
+   "FIRST CHAPTER.",
+   "Light, a Symbol of Grace."
+  ],
+  "show": [
+   "First Chapter",
+   "Light, a Symbol of Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3/2",
+  "level": 2,
+  "label": "Book III, Chapter 2. The Wonderful Power Which Grace Has to Destroy Mortal Sin in Us",
+  "short": "Book III, Chapter 2",
+  "paras": [
+   "SECOND CHAPTER.",
+   "The Wonderful Power which Grace has to Destroy Mortal Sin in us."
+  ],
+  "show": [
+   "Second Chapter",
+   "The Wonderful Power Which Grace Has to Destroy Mortal Sin in Us"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3/3",
+  "level": 2,
+  "label": "Book III, Chapter 3. Grace Infuses into Our Hearts the Supernatural Divine Virtues",
+  "short": "Book III, Chapter 3",
+  "paras": [
+   "THIRD CHAPTER.",
+   "Grace Infuses into our Hearts the Supernatural Divine Virtues."
+  ],
+  "show": [
+   "Third Chapter",
+   "Grace Infuses into Our Hearts the Supernatural Divine Virtues"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3/4",
+  "level": 2,
+  "label": "Book III, Chapter 4. Supernatural Divine Faith",
+  "short": "Book III, Chapter 4",
+  "paras": [
+   "FOURTH CHAPTER.",
+   "Supernatural Divine Faith."
+  ],
+  "show": [
+   "Fourth Chapter",
+   "Supernatural Divine Faith"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3/5",
+  "level": 2,
+  "label": "Book III, Chapter 5. Supernatural Divine Hope",
+  "short": "Book III, Chapter 5",
+  "paras": [
+   "FIFTH CHAPTER.",
+   "Supernatural Divine Hope."
+  ],
+  "show": [
+   "Fifth Chapter",
+   "Supernatural Divine Hope"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3/6",
+  "level": 2,
+  "label": "Book III, Chapter 6. Supernatural Divine Charity",
+  "short": "Book III, Chapter 6",
+  "paras": [
+   "SIXTH CHAPTER.",
+   "Supernatural Divine Charity."
+  ],
+  "show": [
+   "Sixth Chapter",
+   "Supernatural Divine Charity"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3/7",
+  "level": 2,
+  "label": "Book III, Chapter 7. The Supernatural Moral Virtues",
+  "short": "Book III, Chapter 7",
+  "paras": [
+   "SEVENTH CHAPTER.",
+   "The Supernatural Moral Virtues."
+  ],
+  "show": [
+   "Seventh Chapter",
+   "The Supernatural Moral Virtues"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3/8",
+  "level": 2,
+  "label": "Book III, Chapter 8. By Grace We Receive the Seven Gifts of the Holy Ghost Which Are Accompanied by the Eight Beatitudes of Christ and the Fruits of the Holy Ghost",
+  "short": "Book III, Chapter 8",
+  "paras": [
+   "EIGHTH CHAPTER.",
+   "By Grace we receive the Seven Gifts of the Holy Ghost which are accompanied by the Eight Beatitudes of Christ and the Fruits of the Holy Ghost."
+  ],
+  "show": [
+   "Eighth Chapter",
+   "By Grace We Receive the Seven Gifts of the Holy Ghost Which Are Accompanied by the Eight Beatitudes of Christ and the Fruits of the Holy Ghost"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3/9",
+  "level": 2,
+  "label": "Book III, Chapter 9. Sanctifying Grace Brings with It the Supernatural Actual Grace of the Holy Ghost",
+  "short": "Book III, Chapter 9",
+  "paras": [
+   "NINTH CHAPTER.",
+   "Sanctifying Grace brings with it the Supernatural Actual Grace of the Holy Ghost."
+  ],
+  "show": [
+   "Ninth Chapter",
+   "Sanctifying Grace Brings with It the Supernatural Actual Grace of the Holy Ghost"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3/10",
+  "level": 2,
+  "label": "Book III, Chapter 10. The Infinite Value Which Grace Communicates to Our Works for Meriting Eternal Glory",
+  "short": "Book III, Chapter 10",
+  "paras": [
+   "TENTH CHAPTER.",
+   "The Infinite Value which Grace communicates to our Works for meriting Eternal Glory."
+  ],
+  "show": [
+   "Tenth Chapter",
+   "The Infinite Value Which Grace Communicates to Our Works for Meriting Eternal Glory"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3/11",
+  "level": 2,
+  "label": "Book III, Chapter 11. The Inestimable Privilege of Grace, That by the Works Performed in It, We May Render Satisfaction for the Punishments of Sin Deserved",
+  "short": "Book III, Chapter 11",
+  "paras": [
+   "ELEVENTH CHAPTER.",
+   "The Inestimable Privilege of Grace, that by the Works performed in it, we may render Satisfaction for the Punishments of Sin Deserved."
+  ],
+  "show": [
+   "Eleventh Chapter",
+   "The Inestimable Privilege of Grace, That by the Works Performed in It, We May Render Satisfaction for the Punishments of Sin Deserved"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3/12",
+  "level": 2,
+  "label": "Book III, Chapter 12. By Grace We Enter into a Wonderful Communion of Goods with Christ and the Saints",
+  "short": "Book III, Chapter 12",
+  "paras": [
+   "TWELFTH CHAPTER.",
+   "By Grace we enter into a Wonderful Communion of Goods with Christ and the Saints."
+  ],
+  "show": [
+   "Twelfth Chapter",
+   "By Grace We Enter into a Wonderful Communion of Goods with Christ and the Saints"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3/13",
+  "level": 2,
+  "label": "Book III, Chapter 13. The Wonderful Power Which Grace Manifests in the Weakness of Our Nature",
+  "short": "Book III, Chapter 13",
+  "paras": [
+   "THIRTEENTH CHAPTER.",
+   "The Wonderful Power which Grace manifests in the Weakness of our Nature."
+  ],
+  "show": [
+   "Thirteenth Chapter",
+   "The Wonderful Power Which Grace Manifests in the Weakness of Our Nature"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "FOURTH BOOK.",
+   "On some other Effects and Prerogatives of Divine Grace."
+  ],
+  "show": [
+   "Fourth Book",
+   "On Some Other Effects and Prerogatives of Divine Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "4/1",
+  "level": 2,
+  "label": "Book IV, Chapter 1. Grace Makes Us Worthy, in Every Respect, of a Special Divine Providence",
+  "short": "Book IV, Chapter 1",
+  "paras": [
+   "FIRST CHAPTER.",
+   "Grace makes us Worthy, in Every Respect, of a Special Divine Providence."
+  ],
+  "show": [
+   "First Chapter",
+   "Grace Makes Us Worthy, in Every Respect, of a Special Divine Providence"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "4/2",
+  "level": 2,
+  "label": "Book IV, Chapter 2. Grace Enjoys the Company of Numerous Hosts of Angels",
+  "short": "Book IV, Chapter 2",
+  "paras": [
+   "SECOND CHAPTER.",
+   "Grace Enjoys the Company of Numerous Hosts of Angels."
+  ],
+  "show": [
+   "Second Chapter",
+   "Grace Enjoys the Company of Numerous Hosts of Angels"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "4/3",
+  "level": 2,
+  "label": "Book IV, Chapter 3. Outside of Grace There Is No True Happiness in This World",
+  "short": "Book IV, Chapter 3",
+  "paras": [
+   "THIRD CHAPTER.",
+   "Outside of Grace there is no True Happiness in this World."
+  ],
+  "show": [
+   "Third Chapter",
+   "Outside of Grace There Is No True Happiness in This World"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "4/4",
+  "level": 2,
+  "label": "Book IV, Chapter 4. The Grace of God Makes Us Far Happier than Does the Grace of Man",
+  "short": "Book IV, Chapter 4",
+  "paras": [
+   "FOURTH CHAPTER.",
+   "The Grace of God makes us far Happier than does the Grace of Man."
+  ],
+  "show": [
+   "Fourth Chapter",
+   "The Grace of God Makes Us Far Happier than Does the Grace of Man"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "4/5",
+  "level": 2,
+  "label": "Book IV, Chapter 5. In Grace We Find the Highest Enlightenment, the Truest Liberty, and the Greatest Progress",
+  "short": "Book IV, Chapter 5",
+  "paras": [
+   "FIFTH CHAPTER.",
+   "In Grace we find the Highest Enlightenment, the Truest Liberty, and the Greatest Progress."
+  ],
+  "show": [
+   "Fifth Chapter",
+   "In Grace We Find the Highest Enlightenment, the Truest Liberty, and the Greatest Progress"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "4/6",
+  "level": 2,
+  "label": "Book IV, Chapter 6. How Much the Angels Esteem Grace",
+  "short": "Book IV, Chapter 6",
+  "paras": [
+   "SIXTH CHAPTER.",
+   "How much the Angels esteem Grace."
+  ],
+  "show": [
+   "Sixth Chapter",
+   "How Much the Angels Esteem Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "4/7",
+  "level": 2,
+  "label": "Book IV, Chapter 7. We Must Have a Greater Esteem for Grace in Us, than the Angels and the Saints of the Old Law",
+  "short": "Book IV, Chapter 7",
+  "paras": [
+   "SEVENTH CHAPTER.",
+   "We must have a Greater Esteem for Grace in us, than the Angels and the Saints of the Old Law."
+  ],
+  "show": [
+   "Seventh Chapter",
+   "We Must Have a Greater Esteem for Grace in Us, than the Angels and the Saints of the Old Law"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "4/8",
+  "level": 2,
+  "label": "Book IV, Chapter 8. How the Saints of the New Law Valued Grace, and How Much They Did for Its Sake",
+  "short": "Book IV, Chapter 8",
+  "paras": [
+   "EIGHTH CHAPTER.",
+   "How the Saints of the New Law valued Grace, and how much they did for its sake."
+  ],
+  "show": [
+   "Eighth Chapter",
+   "How the Saints of the New Law Valued Grace, and How Much They Did for Its Sake"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "FIFTH BOOK.",
+   "The Acquisition, Exercise, Increase, and Preservation of Grace."
+  ],
+  "show": [
+   "Fifth Book",
+   "The Acquisition, Exercise, Increase, and Preservation of Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5/1",
+  "level": 2,
+  "label": "Book V, Chapter 1. The Acquisition of Grace",
+  "short": "Book V, Chapter 1",
+  "paras": [
+   "FIRST CHAPTER.",
+   "The Acquisition of Grace."
+  ],
+  "show": [
+   "First Chapter",
+   "The Acquisition of Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5/2",
+  "level": 2,
+  "label": "Book V, Chapter 2. Supernatural Faith as the First Preparation for the Reception of Grace",
+  "short": "Book V, Chapter 2",
+  "paras": [
+   "SECOND CHAPTER.",
+   "Supernatural Faith as the First Preparation for the Reception of Grace."
+  ],
+  "show": [
+   "Second Chapter",
+   "Supernatural Faith as the First Preparation for the Reception of Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5/3",
+  "level": 2,
+  "label": "Book V, Chapter 3. The Fear of God as the Second Preparation for the Reception of Grace",
+  "short": "Book V, Chapter 3",
+  "paras": [
+   "THIRD CHAPTER.",
+   "The Fear of God as the Second Preparation for the Reception of Grace."
+  ],
+  "show": [
+   "Third Chapter",
+   "The Fear of God as the Second Preparation for the Reception of Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5/4",
+  "level": 2,
+  "label": "Book V, Chapter 4. Supernatural Hope in God as the Third Preparation for Grace",
+  "short": "Book V, Chapter 4",
+  "paras": [
+   "FOURTH CHAPTER.",
+   "Supernatural Hope in God as the Third Preparation for Grace."
+  ],
+  "show": [
+   "Fourth Chapter",
+   "Supernatural Hope in God as the Third Preparation for Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5/5",
+  "level": 2,
+  "label": "Book V, Chapter 5. Contrition as the Fourth and Last Preparation for Grace",
+  "short": "Book V, Chapter 5",
+  "paras": [
+   "FIFTH CHAPTER.",
+   "Contrition as the Fourth and Last Preparation for Grace."
+  ],
+  "show": [
+   "Fifth Chapter",
+   "Contrition as the Fourth and Last Preparation for Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5/6",
+  "level": 2,
+  "label": "Book V, Chapter 6. The Supernatural Life That We Must Lead in the State of Grace",
+  "short": "Book V, Chapter 6",
+  "paras": [
+   "SIXTH CHAPTER.",
+   "The Supernatural Life that we must lead in the State of Grace."
+  ],
+  "show": [
+   "Sixth Chapter",
+   "The Supernatural Life That We Must Lead in the State of Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5/7",
+  "level": 2,
+  "label": "Book V, Chapter 7. The Exercise of Supernatural Love of God",
+  "short": "Book V, Chapter 7",
+  "paras": [
+   "SEVENTH CHAPTER.",
+   "The Exercise of Supernatural Love of God."
+  ],
+  "show": [
+   "Seventh Chapter",
+   "The Exercise of Supernatural Love of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5/8",
+  "level": 2,
+  "label": "Book V, Chapter 8. The Exercise of Supernatural Love of Our Neighbor",
+  "short": "Book V, Chapter 8",
+  "paras": [
+   "EIGHTH CHAPTER.",
+   "The Exercise of Supernatural Love of our Neighbor."
+  ],
+  "show": [
+   "Eighth Chapter",
+   "The Exercise of Supernatural Love of Our Neighbor"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5/9",
+  "level": 2,
+  "label": "Book V, Chapter 9. The Exercise of Supernatural Humility and Chastity",
+  "short": "Book V, Chapter 9",
+  "paras": [
+   "NINTH CHAPTER.",
+   "The Exercise of Supernatural Humility and Chastity."
+  ],
+  "show": [
+   "Ninth Chapter",
+   "The Exercise of Supernatural Humility and Chastity"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5/10",
+  "level": 2,
+  "label": "Book V, Chapter 10. Faith, the Food of the Life of Grace",
+  "short": "Book V, Chapter 10",
+  "paras": [
+   "TENTH CHAPTER.",
+   "Faith, the Food of the Life of Grace."
+  ],
+  "show": [
+   "Tenth Chapter",
+   "Faith, the Food of the Life of Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5/11",
+  "level": 2,
+  "label": "Book V, Chapter 11. The Continual Progress We Must Make in the Supernatural Life of Grace, and the Facility of Such Progress",
+  "short": "Book V, Chapter 11",
+  "paras": [
+   "ELEVENTH CHAPTER.",
+   "The Continual Progress we must make in the Supernatural Life of Grace, and the Facility of such Progress."
+  ],
+  "show": [
+   "Eleventh Chapter",
+   "The Continual Progress We Must Make in the Supernatural Life of Grace, and the Facility of Such Progress"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5/12",
+  "level": 2,
+  "label": "Book V, Chapter 12. How Careful We Should Be Not to Stain and Dishonor Grace by Venial Sin",
+  "short": "Book V, Chapter 12",
+  "paras": [
+   "TWELFTH CHAPTER.",
+   "How Careful we should be not to Stain and Dishonor Grace by Venial Sin."
+  ],
+  "show": [
+   "Twelfth Chapter",
+   "How Careful We Should Be Not to Stain and Dishonor Grace by Venial Sin"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5/13",
+  "level": 2,
+  "label": "Book V, Chapter 13. The Preservation of Grace Until the End",
+  "short": "Book V, Chapter 13",
+  "paras": [
+   "THIRTEENTH CHAPTER.",
+   "The Preservation of Grace until the End."
+  ],
+  "show": [
+   "Thirteenth Chapter",
+   "The Preservation of Grace Until the End"
+  ]
+ }
+]

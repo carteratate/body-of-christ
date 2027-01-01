@@ -315,7 +315,8 @@
    "43bb63fa-cd01-5d77-b4ba-dd1a3371a001",
    "eebb4b1e-2d95-5f73-848f-1051c182ba11",
    "6ee02613-3246-5295-8f23-28af744e4e79",
-   "282e26ed-f388-544c-9b52-0b841b64fbd0"
+   "282e26ed-f388-544c-9b52-0b841b64fbd0",
+   "1f6dbabb-7b72-5990-98ef-64591f85f185"
   ],
   "authors": {
    "councils": [
@@ -1101,6 +1102,28 @@
     {
      "text": "16. Nowhere then let human pride raise itself up: God giveth good rewards unto His own gifts.…",
      "reason": "a numbered paragraph of Augustine's on Psalm CXIX (Gimel), short in Coxe's condensation"
+    }
+   ],
+   "1f6dbabb-7b72-5990-98ef-64591f85f185": [
+    {
+     "text": "February 25, 1895",
+     "reason": "the date printed under a poem"
+    },
+    {
+     "text": "June 28, 1896",
+     "reason": "the date printed under a poem"
+    },
+    {
+     "text": "May, 1897",
+     "reason": "the date printed under a poem"
+    },
+    {
+     "text": "February 2, 1893",
+     "reason": "the date printed under a poem"
+    },
+    {
+     "text": "Christmas, 1894",
+     "reason": "the date printed under a poem"
     }
    ]
   }

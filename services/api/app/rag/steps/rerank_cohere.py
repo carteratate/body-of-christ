@@ -237,6 +237,16 @@ def _billed_units(response) -> tuple[int, bool]:
     return max(1, int(units)), True
 
 
+def packed(query: str, candidates: list[ChunkCandidate]) -> tuple[list[ChunkCandidate], list[str], int]:
+    """(the candidates one call has room for, their documents, estimated billing chunks)."""
+    query_tokens = budget.estimate_tokens(query)
+    documents = [cohere_document(c) for c in candidates]
+    doc_sizes = [budget.estimate_tokens(d) for d in documents]
+    pool = budget.cohere_pool(doc_sizes, query_tokens)
+    return (candidates[:pool], documents[:pool],
+            sum(budget.billing_chunks(t, query_tokens) for t in doc_sizes[:pool]))
+
+
 async def _rerank_one_collection(
     collection: str,
     candidates: list[ChunkCandidate],
@@ -247,17 +257,10 @@ async def _rerank_one_collection(
     if not candidates:
         return []
 
-    query_tokens = budget.estimate_tokens(query)
-    documents = [cohere_document(c) for c in candidates]
-    doc_sizes = [budget.estimate_tokens(d) for d in documents]
-    pool = budget.cohere_pool(doc_sizes, query_tokens)
-
-    sent = candidates[:pool]
-    sent_docs = documents[:pool]
+    sent, sent_docs, est_chunks = packed(query, candidates)
     logger.info(
         "rerank_cohere: collection=%s candidates=%d sent=%d est_chunks=%d",
-        collection, len(candidates), len(sent),
-        sum(budget.billing_chunks(t, query_tokens) for t in doc_sizes[:pool]),
+        collection, len(candidates), len(sent), est_chunks,
     )
 
     async with semaphore:

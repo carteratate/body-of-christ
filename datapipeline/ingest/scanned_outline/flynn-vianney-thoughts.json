@@ -1,0 +1,182 @@
+[
+ {
+  "kind": "section",
+  "key": "chapter-1",
+  "level": 1,
+  "label": "Chapter 1. Salvation",
+  "short": "Chapter 1",
+  "paras": [
+   "I.",
+   "SALVATION."
+  ],
+  "show": [
+   "Chapter 1",
+   "Salvation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-2",
+  "level": 1,
+  "label": "Chapter 2. Love for God",
+  "short": "Chapter 2",
+  "paras": [
+   "II.",
+   "LOVE FOR GOD."
+  ],
+  "show": [
+   "Chapter 2",
+   "Love for God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-3",
+  "level": 1,
+  "label": "Chapter 3. The Pure Soul",
+  "short": "Chapter 3",
+  "paras": [
+   "III.",
+   "THE PURE SOUL."
+  ],
+  "show": [
+   "Chapter 3",
+   "The Pure Soul"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-4",
+  "level": 1,
+  "label": "Chapter 4. The Holy Spirit",
+  "short": "Chapter 4",
+  "paras": [
+   "IV.",
+   "THE HOLY SPIRIT."
+  ],
+  "show": [
+   "Chapter 4",
+   "The Holy Spirit"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-5",
+  "level": 1,
+  "label": "Chapter 5. The Blessed Virgin",
+  "short": "Chapter 5",
+  "paras": [
+   "V.",
+   "THE BLESSED VIRGIN."
+  ],
+  "show": [
+   "Chapter 5",
+   "The Blessed Virgin"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-6",
+  "level": 1,
+  "label": "Chapter 6. Prayer",
+  "short": "Chapter 6",
+  "paras": [
+   "VI.",
+   "PRAYER."
+  ],
+  "show": [
+   "Chapter 6",
+   "Prayer"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-7",
+  "level": 1,
+  "label": "Chapter 7. The Priest",
+  "short": "Chapter 7",
+  "paras": [
+   "VII.",
+   "THE PRIEST."
+  ],
+  "show": [
+   "Chapter 7",
+   "The Priest"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-8",
+  "level": 1,
+  "label": "Chapter 8. The Eucharist",
+  "short": "Chapter 8",
+  "paras": [
+   "VIII.",
+   "THE EUCHARIST."
+  ],
+  "show": [
+   "Chapter 8",
+   "The Eucharist"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-9",
+  "level": 1,
+  "label": "Chapter 9. Sin",
+  "short": "Chapter 9",
+  "paras": [
+   "IX.",
+   "SIN."
+  ],
+  "show": [
+   "Chapter 9",
+   "Sin"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-10",
+  "level": 1,
+  "label": "Chapter 10. Hell",
+  "short": "Chapter 10",
+  "paras": [
+   "X.",
+   "HELL."
+  ],
+  "show": [
+   "Chapter 10",
+   "Hell"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-11",
+  "level": 1,
+  "label": "Chapter 11. Suffering",
+  "short": "Chapter 11",
+  "paras": [
+   "XI.",
+   "SUFFERING."
+  ],
+  "show": [
+   "Chapter 11",
+   "Suffering"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-12",
+  "level": 1,
+  "label": "Chapter 12. Hope and Heaven",
+  "short": "Chapter 12",
+  "paras": [
+   "XII.",
+   "HOPE AND HEAVEN."
+  ],
+  "show": [
+   "Chapter 12",
+   "Hope and Heaven"
+  ]
+ }
+]

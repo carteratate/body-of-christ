@@ -66,10 +66,14 @@ def test_no_note_text_in_passages(built):
         root = _root(collection, name)
         body = " | ".join(_flat(_block_text(b)) for b in _blocks(root))
         corpus = " | ".join(" ".join(p.content.split()) for p in passages)
+        tokens = set(corpus.split())
         for note in _notes(root):
             text = _flat(_strip_tags(tostring(note, encoding="unicode")))
             # An editor's note may repeat the author's own words; those stay.
-            if len(text) >= NOTE_MIN and text not in body and text in corpus:
+            # The set rules most notes out before a search of megabytes: a passage holding
+            # the note holds each of its words, the first and last perhaps inside longer ones.
+            if (len(text) >= NOTE_MIN and tokens.issuperset(text.split()[1:-1])
+                    and text in corpus and text not in body):
                 leaks.append((name, note.get("id"), text[:80]))
     assert leaks == []
 

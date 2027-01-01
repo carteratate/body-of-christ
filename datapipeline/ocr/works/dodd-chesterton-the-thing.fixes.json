@@ -1,0 +1,1525 @@
+[
+ {
+  "passage": "0001",
+  "find": "Ir will be",
+  "replace": "It will be",
+  "why": "p. v: OCR 'Ir' for the small-capital 'IT'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "an undig-Vi INTRODUCTION",
+  "replace": "an undignified",
+  "why": "p. v–vi: the word is broken over the page ('undig-|nified') and the running head of p. vi leaked in; the whole word is put here. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "continues": true,
+  "why": "p. vi: the page opens inside the sentence begun on p. v (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "nified dance;",
+  "replace": "dance;",
+  "why": "p. vi: second half of 'undignified', put whole at the end of the passage before. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "get on easily INTRODUCTION Vil",
+  "replace": "get on easily",
+  "why": "p. vii: running head and page number of p. vii leaked into the text. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "continues": true,
+  "why": "p. vii: the page opens inside the sentence begun on p. vi (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "men to die in Vill INTRODUCTION",
+  "replace": "men to die in",
+  "why": "p. viii: running head and page number of p. viii leaked into the text. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "continues": true,
+  "why": "p. viii: the page opens inside the sentence begun on p. vii (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "melodrama;_ it",
+  "replace": "melodrama; it",
+  "why": "p. viii: OCR underscore from a speck. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "except that it is right. Ir takes three",
+  "replace": "except that it is right.\n\nTHE SCEPTIC AS A CRITIC\n\nIt takes three",
+  "why": "p. viii–1: the introduction ends on p. viii; the title of the essay that opens p. 1 was lost, and its small-capital 'IT' misread as 'Ir'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "Mercury's scoring",
+  "replace": "Mercury’s scoring",
+  "why": "p. 2: straight apostrophe made curly, as the rest of the text. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "Eliot; * especially",
+  "replace": "Eliot;* especially",
+  "why": "p. 2: note call set right after the punctuation. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "jargon of the | idiots",
+  "replace": "jargon of the idiots",
+  "why": "p. 3: a pencil stroke in the margin read as '|'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "Walkurie",
+  "replace": "Walkürie",
+  "why": "p. 4: OCR lost the umlaut (the print spells it 'Walkürie'). Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "ad hominem, | will",
+  "replace": "ad hominem, I will",
+  "why": "p. 5: OCR '|' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "bitten off,’ he says",
+  "replace": "bitten off,” he says",
+  "why": "p. 7: OCR single closing quotation mark for the double one. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "solid ege—something",
+  "replace": "solid egg—something",
+  "why": "p. 7: OCR 'ege' for 'egg'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "Babbitt * and Mr. 'T. S.",
+  "replace": "Babbitt* and Mr. T. S.",
+  "why": "p. 10: note call set right after the word; a speck read as a quotation mark before 'T.' Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "city of paralytics. I wave just",
+  "replace": "city of paralytics.\n\nIS HUMANISM A RELIGION?\n\nI have just",
+  "why": "p. 11–12: the first essay ends on p. 11; the title of the essay that opens p. 12 was lost, and small-capital 'HAVE' misread as 'wave'. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "medieval hands",
+  "replace": "mediæval hands",
+  "why": "p. 14: the print has the ligature, 'mediæval'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "inherent “dignity of man’",
+  "replace": "inherent ‘dignity of man’",
+  "why": "p. 15: OCR double opening quotation mark for the single one. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "‘perfectibility. It",
+  "replace": "‘perfectibility.’ It",
+  "why": "p. 15: OCR lost the closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "foundations … The",
+  "replace": "foundations. … The",
+  "why": "p. 16: the print has a full stop and three points. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "democracy …In",
+  "replace": "democracy. … In",
+  "why": "p. 16: the print has a full stop and three points. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "least - because",
+  "replace": "least because",
+  "why": "p. 20: a speck read as a dash. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "over again, They",
+  "replace": "over again. They",
+  "why": "p. 22: OCR comma for the full stop. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "eighteenth and ninteenth centuries",
+  "replace": "eighteenth and nineteenth centuries",
+  "why": "p. 25: the print has the slip 'ninteenth' (misprint); put right as 'nineteenth'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "mid-ninteenth century",
+  "replace": "mid-nineteenth century",
+  "why": "p. 25: the print has the slip 'ninteenth' (misprint, 'mid-|ninteenth'); put right as 'nineteenth'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "an aqueduct of Rome. In the matter",
+  "replace": "an aqueduct of Rome.\n\nTHE DRIFT FROM DOMESTICITY\n\nIn the matter",
+  "why": "p. 26–27: the essay before ends on p. 26; the title of the essay that opens p. 27 was lost. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "says, “T don’t",
+  "replace": "says, “I don’t",
+  "why": "p. 27: OCR 'T' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "certainly won't let",
+  "replace": "certainly won’t let",
+  "why": "p. 27: straight apostrophe made curly, as the rest of the text. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "‘This paradox",
+  "replace": "This paradox",
+  "why": "p. 27: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "only proves: how",
+  "replace": "only proves how",
+  "why": "p. 29: a speck read as a colon. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "a wild’ illusion",
+  "replace": "a wild illusion",
+  "why": "p. 31: a speck read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "a natural _ force",
+  "replace": "a natural force",
+  "why": "p. 31: a speck read as an underscore. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "refused to | use",
+  "replace": "refused to use",
+  "why": "p. 31: a pencil mark read as '|'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "convention. ‘The jazz",
+  "replace": "convention. The jazz",
+  "why": "p. 34: OCR quotation mark that the print does not have. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "pursuit of happiness. WHEN we say",
+  "replace": "pursuit of happiness.\n\nLOGIC—AND LAWN TENNIS\n\nWhen we say",
+  "why": "p. 37–38: the essay before ends on p. 37; the title of the essay that opens p. 38 was lost; small-capital opening word in ordinary case. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "And. nobody",
+  "replace": "And nobody",
+  "why": "p. 40: a speck read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "higher — duty",
+  "replace": "higher duty",
+  "why": "p. 40: OCR dash that the print does not have. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "to whick it",
+  "replace": "to which it",
+  "why": "p. 41: OCR 'whick' for 'which' (a worn 'h'). Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "and the medieval theologians",
+  "replace": "and the mediæval theologians",
+  "why": "p. 41: the print has the ligature, 'mediæval'. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "of medieval metaphysics",
+  "replace": "of mediæval metaphysics",
+  "why": "p. 41: the print has the ligature, 'mediæval'. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "If the medieval mystic",
+  "replace": "If the mediæval mystic",
+  "why": "p. 41: the print has the ligature, 'mediæval'. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "The medizval mystic",
+  "replace": "The mediæval mystic",
+  "why": "p. 42: OCR 'z' for the ligature 'æ'. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "angels. The medieval mystic",
+  "replace": "angels. The mediæval mystic",
+  "why": "p. 42: the print has the ligature, 'mediæval'. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "For medieval mystics",
+  "replace": "For mediæval mystics",
+  "why": "p. 42: the print has the ligature, 'mediæval'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "one medizval instrument",
+  "replace": "one mediæval instrument",
+  "why": "p. 42: OCR 'z' for the ligature 'æ'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "as it is played. I wave been",
+  "replace": "as it is played.\n\nOBSTINATE ORTHODOXY\n\nI have been",
+  "why": "p. 43–44: the essay before ends on p. 43; the title of the essay that opens p. 44 was lost, and small-capital 'HAVE' misread as 'wave'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "it is sensibility, but because it is",
+  "replace": "it is sensibility, but because it is sense.",
+  "why": "p. 44: the last line of the page, 'sense.', had been filed as a note; put back. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "given in print. |",
+  "replace": "given in print.",
+  "why": "p. 45: a speck read as '|'. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "many stories ) of",
+  "replace": "many stories of",
+  "why": "p. 47: a pencil mark in the margin read as ')'. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "Wilde was / aman of",
+  "replace": "Wilde was a man of",
+  "why": "p. 48: a pencil line in the margin read as '/', and 'a man' run together. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "an immoral | woman",
+  "replace": "an immoral woman",
+  "why": "p. 48: a pencil line in the margin read as '|'. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "in ficticious things",
+  "replace": "in fictitious things",
+  "why": "p. 52: the print has the slip 'ficticious' (misprint); put right as 'fictitious'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "and esthetic modes",
+  "replace": "and æsthetic modes",
+  "why": "p. 52: the print has the ligature, 'æsthetic'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "and plays’and pictures",
+  "replace": "and plays and pictures",
+  "why": "p. 53: a speck read as an apostrophe, running two words together. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "Tue Editor",
+  "replace": "The Editor",
+  "why": "p. 57: small-capital 'THE' misread as 'Tue'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "dif- _ ference",
+  "replace": "difference",
+  "why": "p. 58: a word broken at the line end, with a margin speck between its halves. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "A‘sculapius",
+  "replace": "Æsculapius",
+  "why": "p. 59: the capital ligature Æ misread. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "‘There may be",
+  "replace": "There may be",
+  "why": "p. 60: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "say: ing",
+  "replace": "saying",
+  "why": "p. 61: a worn line-end hyphen read as a colon, splitting the word. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "this grave _ disadvantage",
+  "replace": "this grave disadvantage",
+  "why": "p. 61: a margin speck read as an underscore. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "to _be born",
+  "replace": "to be born",
+  "why": "p. 62: a margin speck read as an underscore. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "crimes. ‘This",
+  "replace": "crimes. This",
+  "why": "p. 62: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "for the last time. A weEapINc article",
+  "replace": "for the last time.\n\nWHY I AM A CATHOLIC\n\nA leading article",
+  "why": "p. 63: the essay's title, left out by the OCR, restored as its own paragraph where the new essay opens; small-capital 'LEADING' misread. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "re spectfully",
+  "replace": "respectfully",
+  "why": "p. 64: a word broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "what ne religion",
+  "replace": "what no religion",
+  "why": "p. 64: a worn 'o' read as 'e'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "very hegative",
+  "replace": "very negative",
+  "why": "p. 68: 'n' misread as 'h'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "words, _ he",
+  "replace": "words, he",
+  "why": "p. 68: a pencil stroke in the margin read as an underscore. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "in \\ Hell",
+  "replace": "in Hell",
+  "why": "p. 68: a pencil stroke in the margin read as a character. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "‘the Protestant",
+  "replace": "the Protestant",
+  "why": "p. 68: a pencil stroke in the margin read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "of __wWhat a Liberal is now expected to say. | I found",
+  "replace": "of what a Liberal is now expected to say.\n\nI found",
+  "why": "p. 68: pencil strokes in the margin read as characters; 'I found' is indented and opens a new paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "continues": true,
+  "why": "p. 68: the passage goes on in the middle of the sentence 'there was no longer any question'. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "simply _.a question",
+  "replace": "simply a question",
+  "why": "p. 68: a pencil stroke in the margin read as characters. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "feud.\n\nAnd to my",
+  "replace": "feud. And to my",
+  "why": "p. 68: the line is not indented in the print; no new paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "trafic",
+  "replace": "traffic",
+  "why": "p. 70: the 'ffi' ligature misread. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "‘fifties",
+  "replace": "’fifties",
+  "why": "p. 70: the print has an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "ALL science",
+  "replace": "All science",
+  "why": "p. 72: small-capital opening word put in ordinary case. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "What zs the",
+  "replace": "What is the",
+  "why": "p. 73: italic 'is' misread. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "\n\n‘é",
+  "replace": "",
+  "why": "p. 74: a stray mark read as characters. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "continues": true,
+  "why": "p. 74: 'And then, I suppose' runs on in the same paragraph, with no indent. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "brood-ings",
+  "replace": "broodings",
+  "why": "p. 76: a word broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "the. blaze",
+  "replace": "the blaze",
+  "why": "p. 78: a speck read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "nor forget. Sir Artuur Kerru, in",
+  "replace": "nor forget.\n\nTHE MASK OF THE AGNOSTIC\n\nSir Arthur Keith, in",
+  "why": "p. 79: the essay's title, left out by the OCR, restored as its own paragraph where the new essay opens; small-capital name misread. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "the-cat",
+  "replace": "the cat",
+  "why": "p. 79: a speck read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "upon him, And",
+  "replace": "upon him. And",
+  "why": "p. 80: the print has a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "‘There is always",
+  "replace": "There is always",
+  "why": "p. 81: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "about it, That",
+  "replace": "about it. That",
+  "why": "p. 81: the print has a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "encyclopedia",
+  "replace": "encyclopædia",
+  "why": "p. 83: the print has the ligature. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "(Keith",
+  "replace": "Keith",
+  "why": "p. 84: a mark before the letter read as a bracket. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "out of — date",
+  "replace": "out of date",
+  "why": "p. 86: a margin mark read as a dash. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "has ‘happened",
+  "replace": "has happened",
+  "why": "p. 87: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "Joan oF Arc",
+  "replace": "Joan of Arc",
+  "why": "p. 88: small-capital 'OF' put in ordinary case. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "ago, go THE *EHiMsG\n\nhad done",
+  "replace": "ago, had done",
+  "why": "p. 89–90: the running head of p. 90 leaked in and cut the sentence; no indent in print. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "Maccabeus",
+  "replace": "Maccabæus",
+  "why": "p. 90: the print has the ligature. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "generally happen Pn EARLY BERD OTN, HES TORY gI",
+  "replace": "generally happen",
+  "why": "p. 91: running head and page number of p. 91 leaked into the text. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "continues": true,
+  "why": "p. 91: the page opens inside the sentence begun on p. 90 (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "Thomas More, It is",
+  "replace": "Thomas More. It is",
+  "why": "p. 91: OCR comma for the full stop. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "medizval",
+  "replace": "mediæval",
+  "why": "p. 92: OCR 'medizval'; the print has the ligature. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "medizval",
+  "replace": "mediæval",
+  "why": "p. 92: OCR 'medizval'; the print has the ligature. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "to be forgotten. I pave been",
+  "replace": "to be forgotten.\n\nPROTESTANTISM: A PROBLEM NOVEL\n\nI have been",
+  "why": "p. 95–96: the title of the essay that opens p. 96 was lost, and its small-capital 'HAVE' misread as 'pave'. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "practise— especially",
+  "replace": "practise—especially",
+  "why": "p. 98: false space after a dash at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "meckly",
+  "replace": "meekly",
+  "why": "p. 99: OCR 'meckly' for 'meekly'. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "it was ’ (as it was)",
+  "replace": "it was (as it was)",
+  "why": "p. 101: a pencil mark in the margin read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "from — all that",
+  "replace": "from all that",
+  "why": "p. 101: false dash at the line end; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "to talk sense. Most men",
+  "replace": "to talk sense.\n\nA SIMPLE THOUGHT\n\nMost men",
+  "why": "p. 102–103: the title of the essay that opens p. 103 was lost and the essays run together. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "the-obvious fact that a// human",
+  "replace": "the obvious fact that all human",
+  "why": "p. 105: a speck read as a hyphen, and italic 'all' misread as 'a//'. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "Mr, Jones",
+  "replace": "Mr. Jones",
+  "why": "p. 105: OCR comma for the full stop. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "which it mot true",
+  "replace": "which is not true",
+  "why": "p. 106: OCR 'mot' for italic 'not'; the print itself has the slip 'which it not true' for 'which is not true', put right. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "to-have odd",
+  "replace": "to have odd",
+  "why": "p. 106: a speck read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "of the ~ Church",
+  "replace": "of the Church",
+  "why": "p. 107: a speck in the margin read as a tilde. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "have - been infected",
+  "replace": "have been infected",
+  "why": "p. 108: a speck in the margin read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "what has happened. A BooK was",
+  "replace": "what has happened.\n\nTHE CALL TO THE BARBARIANS\n\nA book was",
+  "why": "p. 109–110: the title of the essay that opens p. 110 was lost, and its small-capital 'BOOK' misread as 'BooK'. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "continues": true,
+  "why": "p. 111: the page opens inside the sentence begun on p. 110 (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "Iio Pre CALL YTV OVREE BARBARIANS III\n\nthey will",
+  "replace": "they will",
+  "why": "p. 110–111: page number of p. 110 and running head and number of p. 111 leaked into the text. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "a monk named Bebe",
+  "replace": "a monk named Bede",
+  "why": "p. 112: the print has the slip 'Bebe' for 'Bede', put right. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "other religions, Great",
+  "replace": "other religions. Great",
+  "why": "p. 114: OCR comma for the full stop. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "into the the street",
+  "replace": "into the street",
+  "why": "p. 115: the print has the slip 'the' twice (line end and line start), put right. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "for despair. I sre that",
+  "replace": "for despair.\n\nON THE NOVEL WITH A PURPOSE\n\nI see that",
+  "why": "p. 115–116: the title of the essay that opens p. 116 was lost, and its small-capital 'SEE' misread as 'sre'. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "a-curious",
+  "replace": "a curious",
+  "why": "p. 117: a speck read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "isn’t.:",
+  "replace": "isn’t.",
+  "why": "p. 117: false colon from a speck. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "sensible » thing",
+  "replace": "sensible thing",
+  "why": "p. 120: a speck in the margin read as a guillemet. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "even define his,",
+  "replace": "even define his.",
+  "why": "p. 120: OCR comma for the full stop. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "in our fictions. Ar the time",
+  "replace": "in our fictions.\n\nTHE REVOLT AGAINST IDEAS\n\nAt the time",
+  "why": "p. 122–123: the title of the essay that opens p. 123 was lost, and its small-capital 'AT' misread as 'Ar'. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "East Croydon, But",
+  "replace": "East Croydon. But",
+  "why": "p. 124: OCR comma for the full stop. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "medizval",
+  "replace": "mediæval",
+  "why": "p. 125: the print has the ligature. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "medizval",
+  "replace": "mediæval",
+  "why": "p. 127: the print has the ligature. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "ideals to violate, For",
+  "replace": "ideals to violate. For",
+  "why": "p. 127: OCR comma for the full stop. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "the medieval make-up",
+  "replace": "the mediæval make-up",
+  "why": "p. 129: the print has the ligature. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "Medieval sins",
+  "replace": "Mediæval sins",
+  "why": "p. 129: the print has the ligature. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "medizval ideas",
+  "replace": "mediæval ideas",
+  "why": "p. 129: the print has the ligature. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "Many medieval men",
+  "replace": "Many mediæval men",
+  "why": "p. 129: the print has the ligature. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "under- - stand",
+  "replace": "understand",
+  "why": "p. 129: the word is broken at the line end and a speck in the margin was read as a second hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "“Tf there",
+  "replace": "“If there",
+  "why": "p. 130: OCR 'Tf' for 'If'. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "a little peace. I was reflecting",
+  "replace": "a little peace.\n\nTHE FEASTS AND THE ASCETIC\n\nI was reflecting",
+  "why": "p. 130–131: the title of the essay that opens p. 131 was lost and the essays run together. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "pottering.about",
+  "replace": "pottering about",
+  "why": "p. 133: a speck read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "happy children, A cripple",
+  "replace": "happy children. A cripple",
+  "why": "p. 134: OCR comma for the full stop. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "‘They are exactly",
+  "replace": "They are exactly",
+  "why": "p. 134: false quotation mark before 'They'; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "would have - understood",
+  "replace": "would have understood",
+  "why": "p. 134: a speck in the margin read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "of the. human",
+  "replace": "of the human",
+  "why": "p. 135: a pencil mark in the margin read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "water of life.” I caME across",
+  "replace": "water of life.”\n\nWHO ARE THE CONSPIRATORS?\n\nI came across",
+  "why": "p. 135–136: the title of the essay that opens p. 136 was lost, and its small-capital 'CAME' misread as 'caME'. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "medieval",
+  "replace": "mediæval",
+  "why": "p. 137: the print has the ligature. Checked against the page image."
+ },
+ {
+  "passage": "0128",
+  "find": "Klosed Doors. Prruaps it is",
+  "replace": "Klosed Doors.\n\nTHE HAT AND THE HALO\n\nPerhaps it is",
+  "why": "p. 141–142: the title of the essay that opens p. 142 was lost, and its small-capital 'PERHAPS' misread as 'Prruaps'. Checked against the page image."
+ },
+ {
+  "passage": "0132",
+  "find": "medieval",
+  "replace": "mediæval",
+  "why": "p. 145: the print has the ligature. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "“a Creed,” zs nonsense",
+  "replace": "“a Creed,” is nonsense",
+  "why": "p. 147: OCR 'zs' for italic 'is'. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "medieval conditions",
+  "replace": "mediæval conditions",
+  "why": "p. 148: the print has the ligature. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "who cannot understand. Peruaprs it is",
+  "replace": "who cannot understand.\n\nON TWO ALLEGORIES\n\nPerhaps it is",
+  "why": "p. 148–149: the title of the essay that opens p. 149 was lost, and its small-capital 'PERHAPS' misread as 'Peruaprs'. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "Mr. Noyes _ has",
+  "replace": "Mr. Noyes has",
+  "why": "p. 149: a speck in the margin read as an underscore. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "to ‘thinking",
+  "replace": "to thinking",
+  "why": "p. 149: a speck in the margin read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "medieval medley",
+  "replace": "mediæval medley",
+  "why": "p. 149: the print has the ligature. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "medieval allegory",
+  "replace": "mediæval allegory",
+  "why": "p. 149: the print has the ligature. Checked against the page image."
+ },
+ {
+  "passage": "0135",
+  "find": "theology zs obsolete",
+  "replace": "theology is obsolete",
+  "why": "p. 150: OCR 'zs' for italic 'is'. Checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "Daily Express, 1 doubt",
+  "replace": "Daily Express, I doubt",
+  "why": "p. 151: OCR '1' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "‘Top-lady’s",
+  "replace": "Toplady’s",
+  "why": "p. 151: a speck read as a quotation mark; the name Toplady is broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "insolent ‘Troubadour",
+  "replace": "insolent Troubadour",
+  "why": "p. 152: false quotation mark before 'Troubadour'; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "in » the last",
+  "replace": "in the last",
+  "why": "p. 152: a speck in the margin read as a guillemet. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "and new. | It is",
+  "replace": "and new. It is",
+  "why": "p. 154: a mark in the margin read as an upright bar. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "the most alive. Tuat delightful",
+  "replace": "the most alive.\n\nTHE PROTESTANT SUPERSTITIONS\n\nThat delightful",
+  "why": "p. 154–155: the title of the essay that opens p. 155 was lost, and its small-capital 'THAT' misread as 'Tuat'. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "St. Pauls introducing",
+  "replace": "St. Paul’s introducing",
+  "why": "p. 155: the print has 'St. Pauls', a slip for 'St. Paul’s', which the same essay prints on p. 156. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "Revealed —that",
+  "replace": "Revealed—that",
+  "why": "p. 155: the dash opens a line; stray space before it closed. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "mystics. ‘Then",
+  "replace": "mystics. Then",
+  "why": "p. 159: false quotation mark before 'Then'; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "centainly",
+  "replace": "certainly",
+  "why": "p. 159: the print has 'centainly', a plain misprint for 'certainly'. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "from it— that",
+  "replace": "from it—that",
+  "why": "p. 160: the dash ends a line; stray space after it closed. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "to Superstition. WHEN we are",
+  "replace": "to Superstition.\n\nON COURAGE AND INDEPENDENCE\n\nWhen we are",
+  "why": "p. 160–161: the title of the essay that opens p. 161 was lost, and its first word is in small capitals. Checked against the page image."
+ },
+ {
+  "passage": "0147",
+  "find": "unctous rectitude",
+  "replace": "unctuous rectitude",
+  "why": "p. 161: the print has 'unctous', a plain misprint for 'unctuous'. Checked against the page image."
+ },
+ {
+  "passage": "0147",
+  "find": "flaming - heart",
+  "replace": "flaming heart",
+  "why": "p. 161: a speck in the margin read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0149",
+  "find": "never martyred of defying",
+  "replace": "never martyred or defying",
+  "why": "p. 163: the print has 'of', a slip for 'or': 'martyrs who are never martyred or defying tyrants who have been dead'. Checked against the page image."
+ },
+ {
+  "passage": "0150",
+  "find": "They say of medizvalism",
+  "replace": "They say of mediævalism",
+  "why": "p. 164: the print has the ligature. Checked against the page image."
+ },
+ {
+  "passage": "0150",
+  "find": "against medizvalism",
+  "replace": "against mediævalism",
+  "why": "p. 164: the print has the ligature. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "a// such",
+  "replace": "all such",
+  "why": "p. 165: OCR 'a//' for italic 'all'. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "unfre-quently",
+  "replace": "unfrequently",
+  "why": "p. 166: the word is only broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "I caNNoT",
+  "replace": "I cannot",
+  "why": "p. 170: small capitals of the essay's opening word misread. Checked against the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "amusing.:",
+  "replace": "amusing.",
+  "why": "p. 170: a speck read as a colon. Checked against the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "derived? 2. To what",
+  "replace": "derived?\n\n2. To what",
+  "why": "p. 170: each numbered question is its own paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "refer? 3. If Athens",
+  "replace": "refer?\n\n3. If Athens",
+  "why": "p. 170: each numbered question is its own paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "g. Why is",
+  "replace": "9. Why is",
+  "why": "p. 171: OCR 'g' for the figure 9. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "Teutonic. |",
+  "replace": "Teutonic.",
+  "why": "p. 172: a mark on the page read as an upright bar. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "Py epolcan",
+  "replace": "Napoleon",
+  "why": "p. 172: OCR garble of 'Napoleon'. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "WE hear",
+  "replace": "We hear",
+  "why": "p. 174: small capitals of the essay's opening word set in ordinary case. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "M. Coné",
+  "replace": "M. Coué",
+  "why": "p. 174: the print has 'Coné', a turned letter for 'Coué' (Émile Coué). Checked against the page image."
+ },
+ {
+  "passage": "0159",
+  "find": "manceuvre",
+  "replace": "manœuvre",
+  "why": "p. 175: the print has the ligature. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "strictly. as",
+  "replace": "strictly as",
+  "why": "p. 177: a speck read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "Liberty— “Who",
+  "replace": "Liberty—“Who",
+  "why": "p. 177: the dash ends a line; stray space after it closed. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "v-hole",
+  "replace": "whole",
+  "why": "p. 177: the 'w' is broken in print and was misread. Checked against the page image."
+ },
+ {
+  "passage": "0166",
+  "find": "Tue Dean",
+  "replace": "The Dean",
+  "why": "p. 181: the opening word is in small capitals ('THE'), misread 'Tue'; ordinary case. Checked against the page image."
+ },
+ {
+  "passage": "0169",
+  "find": "cannibalism— or",
+  "replace": "cannibalism—or",
+  "why": "p. 184: the dash ends a line; stray space after it closed. Checked against the page image."
+ },
+ {
+  "passage": "0170",
+  "find": "medizval",
+  "replace": "mediæval",
+  "why": "p. 185: the print has the ligature, 'mediæval'. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "lf they followed",
+  "replace": "If they followed",
+  "why": "p. 186: OCR 'lf' for 'If'. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "form,.a matter",
+  "replace": "form, a matter",
+  "why": "p. 186: a speck read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "also reasonable. Tue thoughtful",
+  "replace": "also reasonable.\n\nSOME OF OUR ERRORS\n\nThe thoughtful",
+  "why": "p. 186–187: the essay ends here; the next essay's title was lost and its opening, in small capitals ('THE', misread 'Tue'), run on. Title restored as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "medieval syllogism",
+  "replace": "mediæval syllogism",
+  "why": "p. 187: the print has the ligature, 'mediæval'. Checked against the page image."
+ },
+ {
+  "passage": "0174",
+  "find": "and that — we ought",
+  "replace": "and that we ought",
+  "why": "p. 189: a mark at the line's edge read as a dash; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0176",
+  "find": "“Sweet” is not. the",
+  "replace": "“Sweet” is not the",
+  "why": "p. 190: a speck read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0177",
+  "find": "salvationism-.of",
+  "replace": "salvationism of",
+  "why": "p. 192: a speck between the words read as '-.'. Checked against the page image."
+ },
+ {
+  "passage": "0178",
+  "find": "onerescape",
+  "replace": "one escape",
+  "why": "p. 193: a raised spacing mark between the words read as 'r'. Checked against the page image."
+ },
+ {
+  "passage": "0178",
+  "find": "to Jerusalem,’ we",
+  "replace": "to Jerusalem,” we",
+  "why": "p. 194: the closing double quotation mark misread as a single one. Checked against the page image."
+ },
+ {
+  "passage": "0181",
+  "find": "I wave chosen",
+  "replace": "I have chosen",
+  "why": "p. 196: the opening words are in small capitals ('HAVE'), misread 'wave'; ordinary case. Checked against the page image."
+ },
+ {
+  "passage": "0183",
+  "find": "Conquer we. must",
+  "replace": "Conquer we must",
+  "why": "p. 198: a speck read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0183",
+  "find": "their Opponents",
+  "replace": "their opponents",
+  "why": "p. 198: OCR capital 'O' for the print's 'o'. Checked against the page image."
+ },
+ {
+  "passage": "0183",
+  "find": "especially Americans. |",
+  "replace": "especially Americans.",
+  "why": "p. 198: a mark in the margin read as '|'. Checked against the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "hard to understand. None of us",
+  "replace": "hard to understand.\n\nINGE VERSUS BARNES\n\nNone of us",
+  "why": "p. 199–200: the essay ends here; the next essay's title was lost and its opening run on. Title restored as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "disgusting about. it.",
+  "replace": "disgusting about it.",
+  "why": "p. 201: a speck read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0186",
+  "find": "CAristiani ad leones",
+  "replace": "Christiani ad leones",
+  "why": "p. 203: OCR 'CA' for the italic 'Ch'. Checked against the page image."
+ },
+ {
+  "passage": "0188",
+  "find": "whether there zs anything",
+  "replace": "whether there is anything",
+  "why": "p. 205: the italic 'is' misread 'zs'. Checked against the page image."
+ },
+ {
+  "passage": "0188",
+  "find": "to be crucified. I was looking",
+  "replace": "to be crucified.\n\nWHAT WE THINK ABOUT\n\nI was looking",
+  "why": "p. 206–207: the essay ends here; the next essay's title was lost and its opening run on. Title restored as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0188",
+  "find": "the Opposite point",
+  "replace": "the opposite point",
+  "why": "p. 207: OCR capital 'O' for the print's 'o'. Checked against the page image."
+ },
+ {
+  "passage": "0189",
+  "find": "Johnson or, the",
+  "replace": "Johnson or the",
+  "why": "p. 207: a speck read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0191",
+  "find": "‘That is the joke",
+  "replace": "That is the joke",
+  "why": "p. 210: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "have come to. talk",
+  "replace": "have come to talk",
+  "why": "p. 211: a speck at the line end read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0198",
+  "find": "@eoroxos, In short",
+  "replace": "Θεοτοκος. In short",
+  "why": "p. 215: the Greek word, printed without an accent, was misread as '@eoroxos', and its full stop as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0200",
+  "find": "FREETHINKERS are",
+  "replace": "Freethinkers are",
+  "why": "p. 217: the opening word is in small capitals; ordinary case. Checked against the page image."
+ },
+ {
+  "passage": "0200",
+  "find": "monist cosmos, The",
+  "replace": "monist cosmos. The",
+  "why": "p. 217: the print has a full stop, not a comma. Checked against the page image."
+ },
+ {
+  "passage": "0200",
+  "find": "when I see In some",
+  "replace": "when I see in some",
+  "why": "p. 218: OCR capital 'I' for the print's 'in'. Checked against the page image."
+ },
+ {
+  "passage": "0202",
+  "find": "somewhat simpleminded sceptic",
+  "replace": "somewhat simple-minded sceptic",
+  "why": "p. 219: the compound breaks at a line end ('simple-|minded') and keeps its hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0203",
+  "find": "practical “ pleasure",
+  "replace": "practical pleasure",
+  "why": "p. 219: a reader's pencil mark at the line end read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0204",
+  "find": "zf they are taken",
+  "replace": "if they are taken",
+  "why": "p. 220: the italic 'if' misread 'zf'. Checked against the page image."
+ },
+ {
+  "passage": "0206",
+  "find": "I nave remarked",
+  "replace": "I have remarked",
+  "why": "p. 223: the opening words are in small capitals ('HAVE'), misread 'nave'; ordinary case. Checked against the page image."
+ },
+ {
+  "passage": "0206",
+  "find": "400,000 B.c. or possible, 8.0o.u., or",
+  "replace": "400,000 B.C. or possible, B.O.H., or",
+  "why": "p. 223: small capitals 'B.C.' and 'B.O.H.' misread. 'Possible' is as printed. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "told that / in a flood",
+  "replace": "told that in a flood",
+  "why": "p. 224: a reader's pencil mark in the margin read as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0208",
+  "find": "that zs provinciality",
+  "replace": "that is provinciality",
+  "why": "p. 225: the italic 'is' misread 'zs'. Checked against the page image."
+ },
+ {
+  "passage": "0208",
+  "find": "philosophical “Buddhist",
+  "replace": "philosophical Buddhist",
+  "why": "p. 226: a red speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "detail of medieval history",
+  "replace": "detail of mediæval history",
+  "why": "p. 228: the print has the ligature, 'mediæval'. Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "luminous and _ profound",
+  "replace": "luminous and profound",
+  "why": "p. 228: a stray mark read as '_'; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "great medieval metaphysic",
+  "replace": "great mediæval metaphysic",
+  "why": "p. 229: the print has the ligature, 'mediæval'. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "Tue thing",
+  "replace": "The thing",
+  "why": "p. 230: the opening word is in small capitals ('THE'), misread 'Tue'; ordinary case. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "Grahame is - interested",
+  "replace": "Grahame is interested",
+  "why": "p. 230: a speck past the line end read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "Sab-batarianism",
+  "replace": "Sabbatarianism",
+  "why": "p. 233: one word broken at a line end ('Sab-|batarianism'); joined. Checked against the page image."
+ },
+ {
+  "passage": "0220",
+  "find": "Moliére",
+  "replace": "Molière",
+  "why": "p. 239: the print has the grave accent, 'Molière'. Checked against the page image."
+ },
+ {
+  "passage": "0221",
+  "find": "sort of * man",
+  "replace": "sort of man",
+  "why": "p. 240: a speck in the margin read as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0222",
+  "find": "than the medizval theology",
+  "replace": "than the mediæval theology",
+  "why": "p. 241: the print has the ligature, 'mediæval'. Checked against the page image."
+ },
+ {
+  "passage": "0222",
+  "find": "not with medizval theology",
+  "replace": "not with mediæval theology",
+  "why": "p. 241: the print has the ligature, 'mediæval'. Checked against the page image."
+ },
+ {
+  "passage": "0222",
+  "find": "with medieval religion",
+  "replace": "with mediæval religion",
+  "why": "p. 241: the print has the ligature, 'mediæval'. Checked against the page image."
+ },
+ {
+  "passage": "0222",
+  "find": "see medieval Melrose",
+  "replace": "see mediæval Melrose",
+  "why": "p. 241: the print has the ligature, 'mediæval'. Checked against the page image."
+ },
+ {
+  "passage": "0222",
+  "find": "that the medizval religion",
+  "replace": "that the mediæval religion",
+  "why": "p. 241: the print has the ligature, 'mediæval'. Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "profound medizval mysteries",
+  "replace": "profound mediæval mysteries",
+  "why": "p. 241: the print has the ligature, 'mediæval'. Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "a happier England. THERE is",
+  "replace": "a happier England.\n\nPEACE AND THE PAPACY\n\nThere is",
+  "why": "p. 242–243: the essay ends here; the next essay's title was lost and its opening, in small capitals, run on. Title restored as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0224",
+  "find": "‘There are not a few",
+  "replace": "There are not a few",
+  "why": "p. 244: a speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0225",
+  "find": "social reformers — would",
+  "replace": "social reformers would",
+  "why": "p. 244: a speck past the line end read as a dash. Checked against the page image."
+ },
+ {
+  "passage": "0227",
+  "find": "medizval history",
+  "replace": "mediæval history",
+  "why": "p. 246: the print has the ligature, 'mediæval'. Checked against the page image."
+ },
+ {
+  "passage": "0227",
+  "find": "not have — substituted",
+  "replace": "not have substituted",
+  "why": "p. 246: a hair on the page at the line end read as a dash. Checked against the page image."
+ },
+ {
+  "passage": "0228",
+  "find": "ordinary standard’ of",
+  "replace": "ordinary standard of",
+  "why": "p. 248: a speck read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0228",
+  "find": "wider than the world. I nave rather",
+  "replace": "wider than the world.\n\nTHE SPIRIT OF CHRISTMAS\n\nI have rather",
+  "why": "p. 248–249: the essay ends here; the next essay's title was lost and its opening, in small capitals ('HAVE', misread 'nave'), run on. Title restored as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0229",
+  "find": "Snod-grass",
+  "replace": "Snodgrass",
+  "why": "p. 250: one name broken at a line end ('Snod-|grass'); joined. Checked against the page image."
+ },
+ {
+  "passage": "0230",
+  "find": "when I say\n\nZ\n\n7 that their",
+  "replace": "when I say that their",
+  "why": "p. 251: a reader's pencil mark in the margin read as 'Z' and '7', splitting the paragraph; removed and the sentence joined. Checked against the page image."
+ },
+ {
+  "passage": "0231",
+  "find": "intentional ~ paradox",
+  "replace": "intentional paradox",
+  "why": "p. 251: a reader's pencil mark read as '~'. Checked against the page image."
+ },
+ {
+  "passage": "0231",
+  "find": "intentional / and",
+  "replace": "intentional and",
+  "why": "p. 251: a reader's pencil mark read as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0231",
+  "find": "cannot’ altogether",
+  "replace": "cannot altogether",
+  "why": "p. 251: a reader's pencil mark read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0231",
+  "find": "and slums, But",
+  "replace": "and slums. But",
+  "why": "p. 251: the print has a full stop, not a comma. Checked against the page image."
+ },
+ {
+  "passage": "0232",
+  "find": "fayour-ites",
+  "replace": "favourites",
+  "why": "p. 252: 'favour-|ites' broken at a line end and misread; joined. Checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "milking-stool, Now",
+  "replace": "milking-stool. Now",
+  "why": "p. 253: the print has a full stop, not a comma. Checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "Christmas spirit— the",
+  "replace": "Christmas spirit—the",
+  "why": "p. 253: the dash ends a line; stray space after it closed. Checked against the page image."
+ },
+ {
+  "passage": "0234",
+  "find": "conviction _ that",
+  "replace": "conviction that",
+  "why": "p. 255: a stray mark read as '_'; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0234",
+  "find": "men seck for",
+  "replace": "men seek for",
+  "why": "p. 255: OCR 'seck' for 'seek'. Checked against the page image."
+ },
+ {
+  "passage": "0235",
+  "find": "THE END",
+  "replace": "",
+  "why": "p. 255: the closing line 'THE END' is furniture and is left out (book notes). Checked against the page image."
+ }
+]

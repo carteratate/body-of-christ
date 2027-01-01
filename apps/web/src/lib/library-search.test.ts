@@ -483,3 +483,39 @@ describe("Library search by a work's full title", () => {
     expect(found("Odd Volume")).toEqual(["Odd Volume"]);
   });
 });
+
+describe("library search with two Bibles", () => {
+  const web = docs.filter((doc) => doc.collection === "bible");
+  const douay = web.map((doc) => ({ ...doc, id: `dra-${doc.id}`, translation: "DRA" }));
+  // Listed first, to show that the Library's own order puts them second.
+  const both = buildLibraryIndex(libraryOrder([...douay, ...docs]));
+  const found = (query: string) => searchLibrary(both, query)
+    .filter((doc) => doc.collection === "bible").map((doc) => `${doc.title} ${doc.translation}`);
+
+  it.each([
+    ["Psalm 23", ["Psalms WEB-C", "Psalms DRA"]],
+    ["Matthew 5", ["Matthew WEB-C", "Matthew DRA"]],
+    ["John 3:16", ["John WEB-C", "John DRA"]],
+    ["Romans", ["Romans WEB-C", "Romans DRA"]],
+  ])("%s gives the World English book, then the Douay-Rheims", (query, books) => {
+    expect(found(query).slice(0, 2)).toEqual(books);
+  });
+
+  it("gives John before every other John, World English first", () => {
+    expect(found("John").slice(0, 2)).toEqual(["John WEB-C", "John DRA"]);
+  });
+
+  it("finds the Douay-Rheims by its name", () => {
+    for (const query of ["Douay-Rheims", "douay", "Challoner"]) {
+      expect(new Set(found(query).map((book) => book.split(" ").at(-1))), query).toEqual(new Set(["DRA"]));
+    }
+    expect(found("Douay John")[0]).toBe("John DRA");
+  });
+
+  it("keeps every other search as it was", () => {
+    const rest = (all: SourceDocument[]) => all.filter((doc) => doc.translation !== "DRA").map((doc) => doc.id);
+    for (const [query] of TOP) {
+      expect(rest(searchLibrary(both, query)), query).toEqual(rest(searchLibrary(index, query)));
+    }
+  });
+});

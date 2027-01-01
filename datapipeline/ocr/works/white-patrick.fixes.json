@@ -1,0 +1,26 @@
+[
+ {
+  "passage": "0002",
+  "find": "I wish my brethen",
+  "replace": "I wish my brethren",
+  "why": "the print has a slip, \"brethen\" (p. 33)"
+ },
+ {
+  "passage": "0028",
+  "find": "beloved brethen",
+  "replace": "beloved brethren",
+  "why": "the print has a slip, \"brethen\" (p. 58)"
+ },
+ {
+  "passage": "0029",
+  "find": "everlasting fire Not",
+  "replace": "everlasting fire. Not",
+  "why": "the print lacks the full stop (p. 59)"
+ },
+ {
+  "passage": "0026",
+  "find": "noble rank —I blush",
+  "replace": "noble rank—I blush",
+  "why": "a space left where two pages join (pp. 56–57); the print has none"
+ }
+]

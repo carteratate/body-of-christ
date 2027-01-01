@@ -1,0 +1,948 @@
+[
+ {
+  "passage": "0001",
+  "find": "Imtatfonja of ft. §Mpt",
+  "replace": "REVELATIONS OF ST. BRIDGET.",
+  "why": "p. 9: OCR garbled the black-letter title, printed 'Revelations of St. Bridget.'; set in capitals as the book notes ask. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "PRATER OF PRAISE AND THANKSGIVING, ON THE\n\nLIFE AND",
+  "replace": "PRAYER OF PRAISE AND THANKSGIVING, ON THE LIFE AND",
+  "why": "p. 9: OCR 'PRATER' for 'PRAYER', and the chapter title runs over two lines of one heading. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "in the J or-dan,",
+  "replace": "in the Jordan,",
+  "why": "p. 10: OCR split 'Jordan', broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "didst wish to. do,",
+  "replace": "didst wish to do,",
+  "why": "p. 11: a speck on the scan was read as '.'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "rapacious hands;",
+  "replace": "rapacious hands.",
+  "why": "p. 11: OCR semicolon for a full stop with a speck beside it. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "sent back. again",
+  "replace": "sent back again",
+  "why": "p. 11: a speck on the scan was read as '.'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "were filled # with",
+  "replace": "were filled with",
+  "why": "p. 13: a speck on the scan was read as '#'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "PRATER OF PRAI8E AND THANK8GIVING, ON THE\n\nLIFE OF",
+  "replace": "PRAYER OF PRAISE AND THANKSGIVING, ON THE LIFE OF",
+  "why": "p. 16: OCR 'PRATER', 'PRAI8E', 'THANK8GIVING' for 'PRAYER', 'PRAISE', 'THANKSGIVING', and the title runs over two lines of one heading. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "conceived and bora in",
+  "replace": "conceived and born in",
+  "why": "p. 16: OCR 'bora' for 'born'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "virginity t<o God",
+  "replace": "virginity to God",
+  "why": "p. 17: OCR 't<o' for 'to'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "blood. * And",
+  "replace": "blood. And",
+  "why": "p. 17: a speck on the scan was read as '*'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "didst t>uch with",
+  "replace": "didst touch with",
+  "why": "p. 18: OCR 't>uch' for 'touch', whose 'o' is half printed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "despising. him",
+  "replace": "despising him",
+  "why": "p. 19: a speck on the scan was read as '.'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "from the cross,, and",
+  "replace": "from the cross, and",
+  "why": "p. 19: a speck on the scan was read as ','; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "and his v whole",
+  "replace": "and his whole",
+  "why": "p. 19: a speck on the scan was read as 'v'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "behold tny Son",
+  "replace": "behold thy Son",
+  "why": "p. 20: 'thy' with a worn 'h' was read as 'tny'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "known to.thee",
+  "replace": "known to thee",
+  "why": "p. 20: a speck on the scan was read as '.'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "in the sight o many",
+  "replace": "in the sight of many",
+  "why": "p. 20: the 'f' of 'of' did not print at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "by angels. »",
+  "replace": "by angels.",
+  "why": "p. 20: a speck on the scan was read as '»'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "Mary, • that",
+  "replace": "Mary, that",
+  "why": "p. 21: a speck on the scan was read as '•'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "was conoeived without",
+  "replace": "was conceived without",
+  "why": "p. 25: OCR 'conoeived' for 'conceived'. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "I was bora.",
+  "replace": "I was born.",
+  "why": "p. 25: OCR 'bora' for 'born'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "that his Mends should",
+  "replace": "that his friends should",
+  "why": "p. 25: OCR 'Mends' for 'friends'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "Lib* vi.. c. 55.",
+  "replace": "Lib. vi., c. 55.",
+  "why": "p. 25: OCR 'Lib* vi..' for 'Lib. vi.,'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "thought: 44 So a",
+  "replace": "thought: “So a",
+  "why": "p. 26: OCR '44' for the opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "desirable is bom on",
+  "replace": "desirable is born on",
+  "why": "p. 26: OCR 'bom' for 'born'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "peace s^ll be",
+  "replace": "peace shall be",
+  "why": "p. 26: OCR 's^ll' for 'shall', blotted on the scan. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "but.most sweet",
+  "replace": "but most sweet",
+  "why": "p. 30: a speck on the scan was read as '.'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "pass, <fcc. Hearing",
+  "replace": "pass, &c. Hearing",
+  "why": "p. 31: OCR '<fcc.' for '&c.'. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "‘‘Depart not",
+  "replace": "“Depart not",
+  "why": "p. 34: OCR two single marks for the double opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "such a ‘mother,",
+  "replace": "such a mother,",
+  "why": "p. 36: a speck on the scan was read as '‘'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "a»\n\n8T. BRIDGET.\n\nCHAPTER VIII.",
+  "replace": "CHAPTER VIII.",
+  "why": "p. 37: the running head 'ST. BRIDGET.' and its page number leaked into the text. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "was at, the crib",
+  "replace": "was at the crib",
+  "why": "p. 37: a speck on the scan was read as ','; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "I.beheld a most",
+  "replace": "I beheld a most",
+  "why": "p. 37: a speck on the scan was read as '.'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "filth or impurity I then",
+  "replace": "filth or impurity. . . . . I then",
+  "why": "p. 38: OCR dropped the row of points the print has here. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "great sweetness When the",
+  "replace": "great sweetness. . . . . When the",
+  "why": "p. 38: OCR dropped the row of points the print has here. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "in her lap, and began",
+  "replace": "in her lap, . . . . . and began",
+  "why": "p. 39: OCR dropped the row of points the print has here. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "Lib. vil, o. 21.",
+  "replace": "Lib. vii., c. 21.",
+  "why": "p. 39: OCR 'vil, o.' for 'vii., c.'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "hast seen. — Lib. vii., c. 28.",
+  "replace": "hast seen. — Lib. vii., c. 23.",
+  "why": "p. 40: OCR 'c. 28' for 'c. 23'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "least staiji, who",
+  "replace": "least stain, who",
+  "why": "p. 41: OCR 'staiji' for 'stain', which has a speck on it. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "live like* worldly",
+  "replace": "live like worldly",
+  "why": "p. 41: a speck on the scan was read as '*'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "fresh griet^ for",
+  "replace": "fresh grief, for",
+  "why": "p. 42: OCR 'griet^' for 'grief,'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "Oh,*, how",
+  "replace": "Oh, how",
+  "why": "p. 43: a speck on the scan was read as '*,'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "till ‘I was",
+  "replace": "till I was",
+  "why": "p. 43: a speck on the scan was read as '‘'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "God, oame to",
+  "replace": "God, came to",
+  "why": "p. 44: OCR 'oame' for 'came'. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "inter, xii.",
+  "replace": "inter. xii.",
+  "why": "p. 45: OCR comma for the stop of 'inter.'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "is unnecessaxy for",
+  "replace": "is unnecessary for",
+  "why": "p. 46: OCR 'unnecessaxy' for 'unnecessary'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "to J erusalem",
+  "replace": "to Jerusalem",
+  "why": "p. 47: OCR split 'Jerusalem'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "were liis sight",
+  "replace": "were his sight",
+  "why": "p. 47: OCR 'liis' for 'his'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "said: w Let us",
+  "replace": "said: “Let us",
+  "why": "p. 47: OCR 'w' for the opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "we may' be",
+  "replace": "we may be",
+  "why": "p. 47: a speck on the scan was read as '''; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "sadness, * he",
+  "replace": "sadness, he",
+  "why": "p. 48: a speck on the scan was read as '*'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "whioh could",
+  "replace": "which could",
+  "why": "p. 48: OCR 'whioh' for 'which'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "exoroists",
+  "replace": "exorcists",
+  "why": "p. 48: OCR 'exoroists' for 'exorcists'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "OUR lord’s appearance.",
+  "replace": "OUR LORD’S APPEARANCE.",
+  "why": "p. 49: the chapter title is printed in capitals throughout. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "as long as, they",
+  "replace": "as long as they",
+  "why": "p. 49: a speck on the scan was read as ','; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "BAPTISM OP OUR",
+  "replace": "BAPTISM OF OUR",
+  "why": "p. 50: OCR 'OP' for 'OF'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "# Jesus speaketh",
+  "replace": "Jesus speaketh",
+  "why": "p. 50: a speck on the scan was read as '#'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "heaven w$a shown",
+  "replace": "heaven was shown",
+  "why": "p. 50: OCR 'w$a' for 'was', blotted on the scan. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "and I, ' the Son",
+  "replace": "and I, the Son",
+  "why": "p. 51: a speck on the scan was read as '''; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "man, th&t the",
+  "replace": "man, that the",
+  "why": "p. 51: OCR 'th&t' for 'that', blotted on the scan. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "inter, x., sol. 0.",
+  "replace": "inter. x., sol. 6.",
+  "why": "p. 51: OCR 'inter, x., sol. 0.' for 'inter. x., sol. 6.'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "CHRIST BEGAN\n\nTO PREACH.",
+  "replace": "CHRIST BEGAN TO PREACH.",
+  "why": "p. 52: the chapter title runs over two lines of one heading. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "a wilderness* in",
+  "replace": "a wilderness, in",
+  "why": "p. 52: OCR '*' for the comma. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "other said: w Drink",
+  "replace": "other said: “Drink",
+  "why": "p. 52: OCR 'w' for the opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "Gentiles said: w Use",
+  "replace": "Gentiles said: “Use",
+  "why": "p. 53: OCR 'w' for the opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "when man v stood",
+  "replace": "when man stood",
+  "why": "p. 53: a speck on the scan was read as 'v'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "world, and* assuming",
+  "replace": "world, and assuming",
+  "why": "p. 53: a speck on the scan was read as '*'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "oppro-brinm,",
+  "replace": "opprobrium,",
+  "why": "p. 53: OCR 'brinm', and the word is broken at the line end (p. 42 prints 'opprobriums' whole). Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "pain and con tempt.",
+  "replace": "pain and contempt.",
+  "why": "p. 53: 'contempt' is broken at the line end, where its hyphen did not print. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "life everlasting. ^ Before I",
+  "replace": "life everlasting.\n\nBefore I",
+  "why": "p. 54: the print opens a new paragraph here (indented), and a speck was read as '^'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "saying: 44 The axe",
+  "replace": "saying: “The axe",
+  "why": "p. 54: OCR '44' for the opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "John •. the",
+  "replace": "John the",
+  "why": "p. 54: a speck on the scan was read as '•.'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "cried out* in",
+  "replace": "cried out in",
+  "why": "p. 54: a speck on the scan was read as '*'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "desert: 44 The axe is laid to the tree as if to say: 44 Man",
+  "replace": "desert: “The axe is laid to the tree;” as if to say: “Man",
+  "why": "p. 54: OCR '44' for the opening quotation marks, and it dropped the semicolon and closing mark after 'tree'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "way to * the",
+  "replace": "way to the",
+  "why": "p. 54: a speck on the scan was read as '*'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "them m myself that",
+  "replace": "them in myself, that",
+  "why": "p. 55: OCR 'm' for 'in', and it dropped the comma after 'myself'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "me lip to",
+  "replace": "me up to",
+  "why": "p. 55: OCR 'lip' for 'up'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "faith of • eternal",
+  "replace": "faith of eternal",
+  "why": "p. 56: a speck on the scan was read as '•'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "Lib. L, c. 39.",
+  "replace": "Lib. i., c. 39.",
+  "why": "p. 57: OCR 'L,' for 'i.,'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "CHAPTER XYI.",
+  "replace": "CHAPTER XVI.",
+  "why": "p. 57: OCR 'XYI' for 'XVI'. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "asked: u Will",
+  "replace": "asked: “Will",
+  "why": "p. 58: OCR 'u' for the opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "spot whSre my",
+  "replace": "spot where my",
+  "why": "p. 59: OCR 'whSre' for 'where', blotted on the scan. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "handed him a doth, with",
+  "replace": "handed him a cloth, with",
+  "why": "p. 59: OCR 'doth' for 'cloth'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "right hand.to the",
+  "replace": "right hand to the",
+  "why": "p. 60: a speck on the scan was read as '.'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "with a T.ope,",
+  "replace": "with a rope,",
+  "why": "p. 60: OCR 'T.ope' for 'rope'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "stood mourn* ing,",
+  "replace": "stood mourning,",
+  "why": "p. 60: OCR '*' for the line-end hyphen of 'mourning'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "before be was",
+  "replace": "before he was",
+  "why": "p. 61: OCR 'be' for 'he'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "it could | not",
+  "replace": "it could not",
+  "why": "p. 61: a line in the margin was read as '|'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "tortured, this' pain",
+  "replace": "tortured, this pain",
+  "why": "p. 62: a speck on the scan was read as '''; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "shrunk a ittle from",
+  "replace": "shrunk a little from",
+  "why": "p. 62: OCR 'ittle' for 'little', whose 'l' is worn. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "and the % feet",
+  "replace": "and the feet",
+  "why": "p. 62: a speck on the scan was read as '%'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "Others said:• “",
+  "replace": "Others said: “",
+  "why": "p. 63: a speck on the scan was read as '•'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "attending lie-tors:",
+  "replace": "attending lictors:",
+  "why": "p. 65: OCR 'lie-tors' for 'lictors', broken at the line end (p. 64 prints 'lictor’s' whole). Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "sense said: u O lady",
+  "replace": "sense said: “O lady",
+  "why": "p. 67: OCR 'u' for the opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "was pierced.. This",
+  "replace": "was pierced. This",
+  "why": "p. 67: a speck on the scan was read as '.'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "time of my Passion and I immediately",
+  "replace": "time of my Passion;” and I immediately",
+  "why": "p. 68: OCR dropped the semicolon and closing quotation mark after 'Passion'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "his lovely And beautiful",
+  "replace": "his lovely and beautiful",
+  "why": "p. 71: OCR 'And' for 'and'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "pain thal^ he",
+  "replace": "pain that he",
+  "why": "p. 71: OCR 'thal^' for 'that', which has a speck on it. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "Then his. lips",
+  "replace": "Then his lips",
+  "why": "p. 71: a speck on the scan was read as '.'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "no pair; or penalty",
+  "replace": "no pain or penalty",
+  "why": "p. 73: OCR 'pair;' for 'pain'. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "grieves, neverthe- ( less, in",
+  "replace": "grieves, nevertheless, in",
+  "why": "p. 74: 'nevertheless' is broken at the line end, and a speck in the margin was read as '('. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "death ot my Son",
+  "replace": "death of my Son",
+  "why": "p. 74: OCR 'ot' for 'of', whose 'f' is worn. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "that hour y and",
+  "replace": "that hour, and",
+  "why": "p. 74: OCR 'y' for the comma. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "his members* Second",
+  "replace": "his members. Second",
+  "why": "p. 75: OCR '*' for the full stop. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "the third to 1 6\n\nREVELATIONS OP",
+  "replace": "the third to",
+  "why": "p. 76: the page number '76' and the running head 'REVELATIONS OF' leaked into the text. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "continues": true,
+  "why": "p. 76: 'the middle of his body' continues 0041's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "I knew Tor certain",
+  "replace": "I knew for certain",
+  "why": "p. 76: OCR 'Tor' for 'for'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "child is bora never",
+  "replace": "child is born never",
+  "why": "p. 76: OCR 'bora' for 'born'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "he came. Sb, though",
+  "replace": "he came. So, though",
+  "why": "p. 77: OCR 'Sb' for 'So', blotted on the scan. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "OUR lady’s compassion.",
+  "replace": "OUR LADY’S COMPASSION.",
+  "why": "p. 77: the chapter title is printed in capitals throughout. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "just and truth- * 1 8\n\nBEVEL ATI ONS OF",
+  "replace": "just and truthful,",
+  "why": "p. 78: 'truthful,' is broken over the turn of the page, and the page number '78' and running head 'REVELATIONS OF' leaked into the text. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "fW, offending and",
+  "replace": "offending and",
+  "why": "p. 78: OCR 'fW,' for 'ful,', the end of 'truthful,', which now stands whole in 0043. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "continues": true,
+  "why": "p. 78: 'offending and wishing' continues 0043's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "His half closed eyes",
+  "replace": "His half-closed eyes",
+  "why": "p. 78: OCR dropped the hyphen printed in 'half-closed'. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "keener to. me",
+  "replace": "keener to me",
+  "why": "p. 80: a speck on the scan was read as '.'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "leave the world. Lib. i., c. 27.",
+  "replace": "leave the world. — Lib. i., c. 27.",
+  "why": "p. 80: the print leaves out the dash it has before every other such reference; supplied to match them, as the book notes set it. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "THE PAS8ION.",
+  "replace": "THE PASSION.",
+  "why": "p. 81: OCR 'PAS8ION' for 'PASSION'. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "my enemies,\" and",
+  "replace": "my enemies, and",
+  "why": "p. 81: a speck over the comma was read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "CRUCIFY OUR LORD,",
+  "replace": "CRUCIFY OUR LORD.",
+  "why": "p. 83: OCR comma for the full stop. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "v Christ speaks.",
+  "replace": "Christ speaks.",
+  "why": "p. 83: a speck on the scan was read as 'v'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "The Jews made made me",
+  "replace": "The Jews made me",
+  "why": "p. 83: the print doubles 'made' over the line end; a misprint. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "three kgids of",
+  "replace": "three kinds of",
+  "why": "p. 83: OCR 'kgids' for 'kinds', blotted on the scan. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "OUR LORD’S\n\nASCENSION.",
+  "replace": "OUR LORD’S ASCENSION.",
+  "why": "p. 84: the chapter title runs over two lines of one heading. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "The 9lessed Virgin speaks,",
+  "replace": "The Blessed Virgin speaks.",
+  "why": "p. 84: OCR '9lessed' for 'Blessed', blotted on the scan, and a comma for the full stop. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "in turn, tom by",
+  "replace": "in turn, torn by",
+  "why": "p. 84: OCR 'tom' for 'torn'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "disappeared, arid I",
+  "replace": "disappeared, and I",
+  "why": "p. 85: OCR 'arid' for 'and'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "buried in the the earth",
+  "replace": "buried in the earth",
+  "why": "p. 86: the print doubles 'the' over the line end; a misprint. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "X.\n\nCHAPTER XX I Y.",
+  "replace": "CHAPTER XXIV.",
+  "why": "p. 87: OCR 'XX I Y.' for 'XXIV.', and the ornamental rule above it was read as 'X.'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "PRAYERS OP ST.",
+  "replace": "PRAYERS OF ST.",
+  "why": "p. 87: OCR 'OP' for 'OF'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "\n\nn.\n\n",
+  "replace": "\n\nII.\n\n",
+  "why": "p. 87: OCR 'n.' for the prayer's number 'II.'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "\n\nm.\n\n",
+  "replace": "\n\nIII.\n\n",
+  "why": "p. 88: OCR 'm.' for the prayer's number 'III.'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "who is the the father",
+  "replace": "who is the father",
+  "why": "p. 90: the print doubles 'the' over the line end; a misprint. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "that is: a Mary, take pity /” for",
+  "replace": "that is: “Mary, take pity!” for",
+  "why": "p. 90: OCR 'a' for the opening quotation mark and '/' for the exclamation mark. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "worldliness.-— Lib.",
+  "replace": "worldliness. — Lib.",
+  "why": "p. 90: a speck on the dash was read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "before the agetf.",
+  "replace": "before the ages.",
+  "why": "p. 91: OCR 'agetf' for 'ages'. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "his 7 whole",
+  "replace": "his whole",
+  "why": "p. 91: a speck on the scan was read as '7'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "PRATERS ON",
+  "replace": "PRAYERS ON",
+  "why": "p. 92: OCR 'PRATERS' for 'PRAYERS'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "people, ac-eused by",
+  "replace": "people, accused by",
+  "why": "p. 93: OCR 'ac-eused' for 'accused', broken over the turn of the page. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "Give ine, O",
+  "replace": "Give me, O",
+  "why": "p. 93: OCR 'ine' for 'me'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "Hail Mai'y.\n\nm.\n\n",
+  "replace": "Hail Mary.\n\nIII.\n\n",
+  "why": "p. 94: OCR 'Mai'y' for 'Mary' and 'm.' for the prayer's number 'III.'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "Hail Mary..",
+  "replace": "Hail Mary.",
+  "why": "p. 94: a speck on the scan was read as '.'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "O J esus, true",
+  "replace": "O Jesus, true",
+  "why": "p. 94: OCR split 'Jesus'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "merciful J esus, show",
+  "replace": "merciful Jesus, show",
+  "why": "p. 95: OCR split 'Jesus'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "death. Amen. ^",
+  "replace": "death. Amen.",
+  "why": "p. 95: a speck on the scan was read as '^'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "O Jesus, amiable king",
+  "replace": "VI.\n\nO Jesus, amiable king",
+  "why": "p. 96: OCR dropped the prayer's number 'VI.'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "behold thy son I beseech",
+  "replace": "behold thy son:” I beseech",
+  "why": "p. 96: OCR dropped the colon and closing quotation mark after 'son'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "in us tlft thirst",
+  "replace": "in us the thirst",
+  "why": "p. 96: OCR 'tlft' for 'the', blotted on the scan. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "Qur Father.",
+  "replace": "Our Father.",
+  "why": "p. 96: OCR 'Qur' for 'Our'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "O Jesus, sweetness of hearts",
+  "replace": "VIII.\n\nO Jesus, sweetness of hearts",
+  "why": "p. 97: OCR dropped the prayer's number 'VIII.'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "wast W'ounded from",
+  "replace": "wast wounded from",
+  "why": "p. 98: OCR 'W'ounded' for 'wounded'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "to the. sole",
+  "replace": "to the sole",
+  "why": "p. 98: a speck on the scan was read as '.'; the print has nothing there. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "endure onthy virginal",
+  "replace": "endure on thy virginal",
+  "why": "p. 98: OCR ran 'on' and 'thy' together over a speck. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "thee, 0 merciful",
+  "replace": "thee, O merciful",
+  "why": "p. 98: OCR '0' for 'O'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "Ilail Mary.",
+  "replace": "Hail Mary.",
+  "why": "p. 99: OCR 'Ilail' for 'Hail'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "commend my spirit and then",
+  "replace": "commend my spirit;” and then",
+  "why": "p. 99: OCR dropped the semicolon and closing quotation mark after 'spirit'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "Out Father.",
+  "replace": "Our Father.",
+  "why": "p. 100: OCR 'Out' for 'Our'. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "\n\nTHE END*",
+  "replace": "",
+  "why": "p. 101: 'THE END.' is left out on purpose (book notes). Checked against the page image."
+ }
+]

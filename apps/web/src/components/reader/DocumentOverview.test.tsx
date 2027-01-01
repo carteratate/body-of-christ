@@ -194,12 +194,12 @@ describe("DocumentOverview chapter batches", () => {
 describe("DocumentOverview Back", () => {
   afterEach(() => { readerFrom.value = "library"; });
 
-  it("names the example when the reader was opened from it", async () => {
-    readerFrom.value = "example";
+  it("names the question page when the reader was opened from one", async () => {
+    readerFrom.value = "question";
     session.token = null;
     session.guestToken = "guest-1";
     api.getToc.mockResolvedValue(constance(HELD));
     render(<DocumentOverview docId="constance" mobileHeader={null} isGuest />);
-    expect(await screen.findByRole("button", { name: /Back to Example/ })).toBeTruthy();
+    expect(await screen.findByRole("button", { name: /Back to Question/ })).toBeTruthy();
   });
 });

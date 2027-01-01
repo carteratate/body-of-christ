@@ -7,6 +7,7 @@ import { passageTextLabels } from "@/lib/search-stream";
 import { trackDocumentOpened } from "@/lib/analytics";
 import { getCollectionMeta } from "@/lib/collections";
 import { parseFootnotes } from "@/lib/footnotes";
+import { namedBible } from "@/lib/bible-translations";
 import { passageCopyText } from "@/lib/passage-copy";
 import { parseHeadings } from "@/lib/passage-headings";
 import { readerHref } from "@/lib/readerNavigation";
@@ -76,6 +77,7 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
   const attributionLine = attributed
     ? [attribution, formatDate(source.facts)].filter(Boolean).join(" · ") || null
     : null;
+  const bible = namedBible(collection, source.facts?.translation);
   const certainty = attributed ? certaintyTag(source.facts?.certainty) : null;
   const displayReference = attributed && reference
     ? withoutAuthorPrefix(reference, document_title, source.author)
@@ -105,7 +107,7 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
       role,
       voice,
       author: source.author,
-      collectionLabel: collectionMeta?.label ?? collection,
+      collectionLabel: [collectionMeta?.label ?? collection, bible].filter(Boolean).join(", "),
       card,
       sourceCredit,
     });
@@ -181,6 +183,7 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
           <span className="text-sm text-brand-primary font-medium truncate">
             {displayReference}
           </span>
+          {bible && <span className="text-xs text-brand-muted">{bible}</span>}
         </div>
 
         <div className="flex items-center gap-1 shrink-0">

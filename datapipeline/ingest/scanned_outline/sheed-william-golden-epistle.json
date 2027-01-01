@@ -1,0 +1,255 @@
+[
+ {
+  "kind": "section",
+  "key": "preface",
+  "level": 1,
+  "label": "The Preface",
+  "short": "Preface",
+  "paras": [
+   "THE PREFACE"
+  ],
+  "show": [
+   "The Preface"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-1",
+  "level": 1,
+  "label": "Chapter 1. A Congratulation on the Renewing of the Fervour of Ancient Religion",
+  "short": "Chapter 1",
+  "paras": [
+   "THE FIRST CHAPTER",
+   "A CONGRATULATION ON THE RENEWING OF THE FERVOUR OF ANCIENT RELIGION"
+  ],
+  "show": [
+   "The First Chapter",
+   "A Congratulation on the Renewing of the Fervour of Ancient Religion"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-2",
+  "level": 1,
+  "label": "Chapter 2. How Arduous and Sublime Their Profession Is",
+  "short": "Chapter 2",
+  "paras": [
+   "THE SECOND CHAPTER",
+   "HOW ARDUOUS AND SUBLIME THEIR PROFESSION IS"
+  ],
+  "show": [
+   "The Second Chapter",
+   "How Arduous and Sublime Their Profession Is"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-3",
+  "level": 1,
+  "label": "Chapter 3. That Virtue Is Fervently to Be Pursued for an Example to Them that Come After",
+  "short": "Chapter 3",
+  "paras": [
+   "THE THIRD CHAPTER",
+   "THAT VIRTUE IS FERVENTLY TO BE PURSUED FOR AN EXAMPLE TO THEM THAT COME AFTER"
+  ],
+  "show": [
+   "The Third Chapter",
+   "That Virtue Is Fervently to Be Pursued for an Example to Them that Come After"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-4",
+  "level": 1,
+  "label": "Chapter 4. What True Piety Is; and What Solitude or What Enclosure in His Cell Becometh a Religious",
+  "short": "Chapter 4",
+  "paras": [
+   "THE FOURTH CHAPTER",
+   "WHAT TRUE PIETY IS; AND WHAT SOLITUDE OR WHAT ENCLOSURE IN HIS CELL BECOMETH A RELIGIOUS"
+  ],
+  "show": [
+   "The Fourth Chapter",
+   "What True Piety Is; and What Solitude or What Enclosure in His Cell Becometh a Religious"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-5",
+  "level": 1,
+  "label": "Chapter 5. The Threefold State of the Religious Life, the Animal, the Rational and the Spiritual",
+  "short": "Chapter 5",
+  "paras": [
+   "THE FIFTH CHAPTER",
+   "THE THREEFOLD STATE OF THE RELIGIOUS LIFE, THE ANIMAL, THE RATIONAL AND THE SPIRITUAL: THAT IS TO SAY, OF THOSE BEGINNING, OF THOSE ADVANCING, AND OF THE PERFECT."
+  ],
+  "show": [
+   "The Fifth Chapter",
+   "The Threefold State of the Religious Life, the Animal, the Rational and the Spiritual: That Is to Say, of Those Beginning, of Those Advancing, and of the Perfect"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-6",
+  "level": 1,
+  "label": "Chapter 6. That God Hath Given to Man an Understanding that May Receive Divers Arts and Sciences",
+  "short": "Chapter 6",
+  "paras": [
+   "THE SIXTH CHAPTER",
+   "THAT GOD HATH GIVEN TO MAN AN UNDERSTANDING THAT MAY RECEIVE DIVERS ARTS AND SCIENCES; BUT THAT SOME USE IT ILL AND SOME WELL"
+  ],
+  "show": [
+   "The Sixth Chapter",
+   "That God Hath Given to Man an Understanding that May Receive Divers Arts and Sciences; But that Some Use It Ill and Some Well"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-7",
+  "level": 1,
+  "label": "Chapter 7. What Things the Novice, or Unskilful Hermit, Should First Be Taught",
+  "short": "Chapter 7",
+  "paras": [
+   "THE SEVENTH CHAPTER",
+   "WHAT THINGS THE NOVICE, OR UNSKILFUL HERMIT, SHOULD FIRST BE TAUGHT"
+  ],
+  "show": [
+   "The Seventh Chapter",
+   "What Things the Novice, or Unskilful Hermit, Should First Be Taught"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-8",
+  "level": 1,
+  "label": "Chapter 8. How Every Religious, and Especially Every Solitary, Ought to Flee from Idleness",
+  "short": "Chapter 8",
+  "paras": [
+   "THE EIGHTH CHAPTER",
+   "HOW EVERY RELIGIOUS, AND ESPECIALLY EVERY SOLITARY, OUGHT TO FLEE FROM IDLENESS1; AND WHAT OCCUPATIONS ARE FITTING TO HIM"
+  ],
+  "show": [
+   "The Eighth Chapter",
+   "How Every Religious, and Especially Every Solitary, Ought to Flee from Idleness; and What Occupations Are Fitting to Him"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-9",
+  "level": 1,
+  "label": "Chapter 9. Steadfastness in the Cell Is Praised, and Guardians Are Set",
+  "short": "Chapter 9",
+  "paras": [
+   "THE NINTH CHAPTER",
+   "STEADFASTNESS IN THE CELL IS PRAISED, AND GUARDIANS ARE SET"
+  ],
+  "show": [
+   "The Ninth Chapter",
+   "Steadfastness in the Cell Is Praised, and Guardians Are Set"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-10",
+  "level": 1,
+  "label": "Chapter 10. The Duties and Exercises of the Cell",
+  "short": "Chapter 10",
+  "paras": [
+   "THE TENTH CHAPTER",
+   "THE DUTIES AND EXERCISES OF THE CELL"
+  ],
+  "show": [
+   "The Tenth Chapter",
+   "The Duties and Exercises of the Cell"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-11",
+  "level": 1,
+  "label": "Chapter 11. Measure Is Appointed in Bodily Exercises, in Food and in Sleep",
+  "short": "Chapter 11",
+  "paras": [
+   "THE ELEVENTH CHAPTER",
+   "MEASURE IS APPOINTED IN BODILY EXERCISES, IN FOOD AND IN SLEEP"
+  ],
+  "show": [
+   "The Eleventh Chapter",
+   "Measure Is Appointed in Bodily Exercises, in Food and in Sleep"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-12",
+  "level": 1,
+  "label": "Chapter 12. Who Are the Meet Inhabitants of a Cell; Sumptuous Buildings Are Reproved",
+  "short": "Chapter 12",
+  "paras": [
+   "THE TWELFTH CHAPTER",
+   "WHO ARE THE MEET INHABITANTS OF A CELL; SUMPTUOUS BUILDINGS ARE REPROVED"
+  ],
+  "show": [
+   "The Twelfth Chapter",
+   "Who Are the Meet Inhabitants of a Cell; Sumptuous Buildings Are Reproved"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-13",
+  "level": 1,
+  "label": "Chapter 13. By the Example of Ancient Monks, Hermits, and the Apostles of Christ and First Faithful Souls, He Exhorteth to Modesty",
+  "short": "Chapter 13",
+  "paras": [
+   "THE THIRTEENTH CHAPTER",
+   "BY THE EXAMPLE OF ANCIENT MONKS, HERMITS, AND THE APOSTLES OF CHRIST AND FIRST FAITHFUL SOULS, HE EXHORTETH TO MODESTY, TO SHUNNING OF IDLENESS, AND TO LOVE OF POVERTY"
+  ],
+  "show": [
+   "The Thirteenth Chapter",
+   "By the Example of Ancient Monks, Hermits, and the Apostles of Christ and First Faithful Souls, He Exhorteth to Modesty, to Shunning of Idleness, and to Love of Poverty"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-14",
+  "level": 1,
+  "label": "Chapter 14. How the Sensual Beginner, or Religious Novice, Is to Be Taught to Draw Nigh to God by Love and Prayer",
+  "short": "Chapter 14",
+  "paras": [
+   "THE FOURTEENTH CHAPTER",
+   "HOW THE SENSUAL BEGINNER, OR RELIGIOUS NOVICE, IS TO BE TAUGHT TO DRAW NIGH TO GOD BY LOVE AND PRAYER"
+  ],
+  "show": [
+   "The Fourteenth Chapter",
+   "How the Sensual Beginner, or Religious Novice, Is to Be Taught to Draw Nigh to God by Love and Prayer"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-15",
+  "level": 1,
+  "label": "Chapter 15. Of the Second State of the Religious Life, that Is the Rational",
+  "short": "Chapter 15",
+  "paras": [
+   "THE FIFTEENTH CHAPTER",
+   "OF THE SECOND STATE OF THE RELIGIOUS LIFE, THAT IS THE RATIONAL"
+  ],
+  "show": [
+   "The Fifteenth Chapter",
+   "Of the Second State of the Religious Life, that Is the Rational"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "chapter-16",
+  "level": 1,
+  "label": "Chapter 16. He Expoundeth the Third State of the Religious Life, that Is the Spiritual",
+  "short": "Chapter 16",
+  "paras": [
+   "THE SIXTEENTH CHAPTER",
+   "HE EXPOUNDETH THE THIRD STATE OF THE RELIGIOUS LIFE, THAT IS THE SPIRITUAL"
+  ],
+  "show": [
+   "The Sixteenth Chapter",
+   "He Expoundeth the Third State of the Religious Life, that Is the Spiritual"
+  ]
+ }
+]

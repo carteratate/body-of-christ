@@ -130,3 +130,25 @@ So single passages are about as good as before; the lists as wholes are preferre
 **Before it could go live:** the site needs the lookup table in memory (about 160 MB on this machine, 9 s to load), a time limit so a slow answer is skipped, and a check of the saved wait on real searches.
 
 Whole experiment: $3.01 of $7 and 5.3 million of 7 million Claude subscription tokens. One judging run was briefly started with a wrong date on the extra-usage confirmation; it was stopped and resumed with the right one.
+
+## Going live: how long the wait is (28 Dec 2026)
+
+Carter chose to turn it on for every search, waiting at most 5 s for Terra once everything else is ready (PR #905).
+
+Twenty searches of the live code, run from the home server with a 3 s limit, three at a time:
+
+| Collections | Searches | Got their names | Cut off at 3 s | Results appear no earlier than | Readers kept longer |
+|---|---|---|---|---|---|
+| Nine | 8 | 8 | 0 | 21.6 s | 0 |
+| Three | 6 | 4 | 2 | 17.1 s | 1, by 0.7 s |
+| One | 6 | 3 | 3 | 15.6 s | 0 |
+
+The loading animation has a minimum length (14.85 s and 0.75 s per collection), so a wait inside it is not seen. A reader who leaves the page and comes back skips it.
+
+The five that were cut off, run again with a 5 s limit: four got their names. Two would have kept the reader longer, by about 0.7 and 1.3 s. Terra took 6.1 to 11.8 s.
+
+- Small samples, not timed on the live server, and without saving and network time.
+- The gain on three- and one-collection searches is still not proven (17 to 9).
+- If the animation is shortened, look at this limit again.
+
+Timing cost $1.02.

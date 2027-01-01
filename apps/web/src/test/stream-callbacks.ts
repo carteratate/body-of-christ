@@ -10,6 +10,7 @@ export function callbacks() {
     onError: vi.fn(),
     onRateLimit: vi.fn(),
     onStatus: vi.fn(),
+    onProgress: vi.fn(),
     onResultsReady: vi.fn(),
   } satisfies SearchStreamCallbacks;
 }

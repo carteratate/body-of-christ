@@ -142,6 +142,10 @@ apps/web/            Next.js frontend (Vercel)
   src/app/           Routes: /search, /history, /bookmarks, /sources, /discover,
                      /settings, /about, /feedback, /reader/[docId], auth flows,
                      and the guest mirrors (/search/guest, /reader/guest, /guest/*)
+  src/pages/library/ The public book and chapter pages Google may list: the reader itself.
+                     Only documents the API marks `open_to_guests` have one; the rule is
+                     `openBooks` in src/lib/public-library/source.ts. In `pages/` because
+                     an App Router page cannot answer 503.
   src/app/v1/        [...path] proxy route → the API host
   src/components/    Feature-grouped UI (search/, reader/, bookmarks/, layout/, …)
   src/lib/           api.ts (HTTP), search-stream.ts (the only SSE decoder),
@@ -184,7 +188,7 @@ migration extending the DB collection constraint.
 
 | Key | Collection |
 |---|---|
-| `bible` | Bible (WEB-C) |
+| `bible` | Bible (WEB-C, and the Douay-Rheims, `DRA`) |
 | `catechism` | Catechism of the Catholic Church |
 | `summa` | Summa Theologica |
 | `encyclicals` | Papal Encyclicals |
@@ -197,10 +201,10 @@ migration extending the DB collection constraint.
 
 Source provenance for each collection is documented in `datapipeline/SOURCES.md`.
 
-> ⚠️ The Bible collection is published as **WEB-C only**. `preferred_translation` still
-> accepts `CPDV` and `douay-rheims` (`services/api/app/models/preferences.py`,
-> `apps/web/src/lib/search-draft.ts`), but no published document carries either value.
-> That enum is stale, not a second translation.
+The Bible collection holds two translations, and a search reads one of them: `WEB-C` (the
+default; the old values `CPDV` and `douay-rheims` still mean it) and `DRA`, the Douay-Rheims.
+Every Douay-Rheims passage names the WEB-C passages it renders in `metadata.parallel`, and
+has no vector of its own: vector search finds the WEB-C passage and swaps the linked one in.
 
 ---
 

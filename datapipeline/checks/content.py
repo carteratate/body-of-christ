@@ -47,8 +47,8 @@ Church Fathers and medieval (`:<collection>/<document_id>`, units are anchors):
   resolved display author (C-15, Opus-2 B-003).
 - `labels.unique_reference`: no two passages of a document share a reference (1.10c).
   Split pieces cite their own text, so a shared reference is two units cited alike: two
-  chapters with one label, or a paragraph number the adapter reads twice. Not run on the
-  Catechism until 1.6 adopts the piece citations. Units: the shared references.
+  chapters with one label, or a paragraph number the adapter reads twice.
+  Units: the shared references.
 - `labels.roman_case`: no Roman numeral title-cased ("Ii", "Vi") in a chapter or unit label
   (C-22, Opus A-022). Run on every collection.
 
@@ -57,7 +57,8 @@ Registry and collection:
   row titled "Martyrdom…", "Passion…" or "Acts of…" credits the martyr it names without a
   note (C-15, Opus A-008).
 - `registry.unique_title_per_collection:<collection>`: no two documents of a collection
-  share a title once case, punctuation and ligatures are set aside (C-15, Opus A-016).
+  share a title once case, punctuation and ligatures are set aside (C-15, Opus A-016);
+  in the Bible, no two of a translation.
   Units: the shared normalized titles.
 - `text.canon_law.ligature_corruption:canon-law`: no lowercase word holds a capital V or Y
   standing for a lost "ff" or "ffi" ligature (C-16, Sol A-005). Units: canon numbers.
@@ -346,7 +347,7 @@ def source_letter_lines(document: Document, chapter_key: str) -> list[str] | Non
 
     meta = document.metadata or {}
     path = os.path.join(SOURCES, document.collection, meta.get("source_file") or "")
-    if not meta.get("source_file") or not os.path.exists(path):
+    if not meta.get("source_file") or not os.path.isfile(path):   # a scan's is its folder
         return None
     if path not in _source_roots:
         _source_roots[path] = {el.get("id"): el for el in _read_thml(path).iter()
@@ -534,14 +535,6 @@ def roman_case(collection: str, documents: list[Document]) -> Failures:
     return out
 
 
-# References known to be shared, by source key, with how many passages carry each: the Roman
-# Catechism prints two headings more than once in its chapter on the Eucharist.
-SHARED_REFERENCES = {"catechism/roman-catechism": {
-    "Roman Catechism, Sacraments, The Eucharist, Proof from Scripture": 3,
-    "Roman Catechism, Sacraments, The Eucharist, Proof from the Teaching of the Church": 2,
-}}
-
-
 # A law's closing holding an article: a numbered paragraph, or this much text.
 LAW_CLOSING_MAX = 1500
 # The numbering the parser reads as an article or an item: "§ 2.", "3.", "3)", "a)", "(a)",
@@ -578,17 +571,18 @@ def law_closings(collection: str, documents: list[Document]) -> Failures:
 def unique_references(collection: str, documents: list[Document]) -> Failures:
     out: Failures = {}
     for d in documents:
-        known = SHARED_REFERENCES.get(_source_key(d), {})
         shared = sorted(r for r, n in Counter(p.reference for p in d.passages).items()
-                        if n > known.get(r, 1))
+                        if n > 1)
         if shared:
             out[f"labels.unique_reference:{collection}/{d.id}"] = shared
     return out
 
 
 def unique_titles(collection: str, documents: list[Document]) -> Failures:
-    titles = Counter(_fold(d.title) for d in documents)
-    shared = sorted(t for t, n in titles.items() if n > 1)
+    # The two Bibles hold the same books: a title is unique in its translation.
+    titles = Counter((_fold(d.title), d.translation if collection == "bible" else "")
+                     for d in documents)
+    shared = sorted({t for (t, _), n in titles.items() if n > 1})
     return {f"registry.unique_title_per_collection:{collection}": shared} if shared else {}
 
 

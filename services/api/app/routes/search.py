@@ -9,7 +9,7 @@ import uuid
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from fastapi.responses import StreamingResponse
 
-from app import corpus_lifecycle, corpus_schema
+from app import corpus_lifecycle, corpus_schema, curated_examples
 from app.config import settings
 from app.db import get_pool
 from app.footnotes import fetch_footnotes, has_footnotes
@@ -34,6 +34,7 @@ from app.rag.search_plan import SearchPlan, SearchPlanError, http_detail, resolv
 from app.rag.steps import document_facts, fetch_context, stitch
 from app.rag.steps.types import RankedChunk
 from app.routes.common import parse_uuid, require_pool, seconds_until_utc_midnight
+from app.translations import searchable
 
 logger = logging.getLogger(__name__)
 
@@ -51,6 +52,7 @@ async def _resolve_search_plan(body: SearchRequest) -> SearchPlan:
     try:
         return resolve_search_plan(
             body.filters.collections, body.quota, body.filters.scope_filters(),
+            translation=await searchable(body.filters.translation),
         )
     except SearchPlanError as exc:
         logger.info("search refused: code=%s", exc.code)
@@ -118,13 +120,11 @@ async def search(
     _: None = Depends(check_search_rate_limit),
 ) -> StreamingResponse:
     """Stream RAG search results as Server-Sent Events."""
-    translation = body.filters.translation  # WEB-C: SearchFilters maps old and unknown values
-
     async def event_stream():
         async for event in run_search_pipeline(
             query=body.query,
             collections=list(plan.collections),
-            translation=translation,
+            translation=plan.translation,
             quota=plan.quota,
             user_id=user.user_id,
             search_plan=plan,
@@ -165,6 +165,13 @@ def _filters_dict(raw) -> dict | None:
         except ValueError:
             return None
     return raw if isinstance(raw, dict) else None
+
+
+def _question_slug(filters: dict | None) -> str | None:
+    """The address of the question page a history entry opens, or None for a search."""
+    question_id = (filters or {}).get(curated_examples.HISTORY_KEY)
+    page = curated_examples.get(question_id) if isinstance(question_id, str) else None
+    return page.slug if page else None
 
 
 @router.get("/searches", response_model=SearchHistoryResponse)
@@ -214,11 +221,13 @@ async def list_searches(
             SearchSummary(
                 id=str(row["id"]),
                 query=row["query"],
-                filters=_filters_dict(row["filters"]),
+                filters=filters,
                 result_count=row["result_count"],
                 created_at=row["created_at"].isoformat(),
+                question_slug=_question_slug(filters),
             )
             for row in page_rows
+            for filters in (_filters_dict(row["filters"]),)
         ],
         next_cursor=next_cursor,
     )

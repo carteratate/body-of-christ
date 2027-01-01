@@ -17,6 +17,7 @@ from app.db import get_pool
 from app.footnotes import fetch_footnotes, has_footnotes
 from app.headings import fetch_headings
 from app.reader_access import access_fields, document_access
+from app.rag import progress
 from app.rag.constants import VALID_COLLECTIONS
 from app.rag.outcomes import CollectionOutcome, PersistedSearchOutcome
 from app.rag.pipelines.registry import PIPELINES, PipelineConfig
@@ -31,12 +32,13 @@ from app.rag.steps.types import PipelineResult
 logger = logging.getLogger(__name__)
 
 # Two-call ranking (Experiment 011, Dec 2026): Luna rates, then Terra picks and orders the
-# list. A search that still sends a quota skips the second call. Underneath it is
+# list. Passages Terra names join what Luna rates (Experiment 017). A search that still
+# sends a quota skips both. Underneath it is
 # hyde_cohere_luna with the issue #235 seat rule (10-25 Cohere candidates per
 # collection reach the listwise call instead of quota+3 under a 40-seat cap) and the
 # issue #233 keyword match (passages holding at least half the question's terms,
 # instead of all of them, which matched nothing for most questions).
-_PRODUCTION_PIPELINE = "hyde_cohere_luna_seats10t80_ftsminmatch_arranged"
+_PRODUCTION_PIPELINE = "hyde_cohere_luna_seats10t80_ftsminmatch_named_arranged"
 _PIPELINE_HEARTBEAT_SECONDS = 10.0
 _PERSIST_TIMEOUT_SECONDS = 10.0
 
@@ -72,6 +74,9 @@ def _models_used(config: PipelineConfig, site_chooses: bool = False) -> dict:
         models["rerank_reasoning_effort"] = config.two_calls.rating_effort
         models["arrange"] = config.two_calls.model
         models["arrange_reasoning_effort"] = config.two_calls.effort
+        if config.naming is not None:
+            models["named_passages"] = config.naming.model
+            models["named_passages_reasoning_effort"] = config.naming.effort
     return models
 
 
@@ -240,7 +245,6 @@ async def _persist_search(
     *,
     user_id: str | None,
     query: str,
-    translation: str,
     plan: SearchPlan,
     result: PipelineResult,
 ) -> str | None:
@@ -257,7 +261,7 @@ async def _persist_search(
     try:
         # Inside the try: an outcome the enums do not know must not end the search either.
         filters = _saved_search_filters(
-            list(plan.collections), translation, plan.quota, result.delivery_outcome,
+            list(plan.collections), plan.translation, plan.quota, result.delivery_outcome,
             PersistedSearchOutcome(result.outcome),
             {collection: CollectionOutcome(value)
              for collection, value in result.collection_outcomes.items()},
@@ -297,7 +301,8 @@ async def run_search_pipeline(
 ):
     """Async generator yielding SSE-compatible dicts.
 
-    Event types: "status", "chunk", "explanation_delta", "done", "error"
+    Event types: "status", "chunk", "explanation_delta", "done", "error". A status may
+    carry `progress` (`progress.py`), one step of the search that has just finished.
     """
     collections = [c for c in collections if c in VALID_COLLECTIONS]
     if not collections:
@@ -323,7 +328,7 @@ async def run_search_pipeline(
     try:
         _t0 = time.perf_counter()
 
-        plan = search_plan or resolve_search_plan(collections, quota)
+        plan = search_plan or resolve_search_plan(collections, quota, translation=translation)
         collections = list(plan.collections)
         quota = plan.quota
 
@@ -338,26 +343,35 @@ async def run_search_pipeline(
         # idle-stream timeout (especially when Cohere asks us to back off). Keep the
         # SSE response active while the runner is working instead of emitting two
         # status events and then going completely silent until every result is ready.
-        pipeline_task = asyncio.create_task(
-            run_pipeline(
-                config=config,
-                query=query,
-                collections=collections,
-                quota=quota,
-                user_id=user_id,
-                search_plan=plan,
-                cost_tracker=runner_cost,
-            )
-        )
+        reports: asyncio.Queue[dict | None] = asyncio.Queue()
+
+        async def run_and_report(run_config: PipelineConfig, run_plan: SearchPlan) -> PipelineResult:
+            with progress.reporting(reports.put_nowait):
+                return await run_pipeline(
+                    config=run_config,
+                    query=query,
+                    collections=collections,
+                    quota=quota,
+                    user_id=user_id,
+                    search_plan=run_plan,
+                    cost_tracker=runner_cost,
+                )
+
+        pipeline_task = asyncio.create_task(run_and_report(config, plan))
+        pipeline_task.add_done_callback(lambda _: reports.put_nowait(None))
         runner_started = True
         try:
-            while not pipeline_task.done():
-                done, _ = await asyncio.wait(
-                    {pipeline_task},
-                    timeout=_PIPELINE_HEARTBEAT_SECONDS,
-                )
-                if not done:
+            while True:
+                try:
+                    said = await asyncio.wait_for(reports.get(), _PIPELINE_HEARTBEAT_SECONDS)
+                except TimeoutError:
                     yield {"type": "status", "phase": "ranking", "heartbeat": True}
+                    continue
+                if said is None:
+                    break
+                # Inside a status event, which every page already open accepts: they fail
+                # the whole search on an event type they do not know.
+                yield {"type": "status", "phase": "ranking", "progress": said}
             pipeline_result = await pipeline_task
         finally:
             if not pipeline_task.done():
@@ -406,7 +420,7 @@ async def run_search_pipeline(
 
         if not final_results:
             cost_search_id = await _persist_search(
-                user_id=user_id, query=query, translation=translation, plan=plan,
+                user_id=user_id, query=query, plan=plan,
                 result=pipeline_result,
             )
             yield {
@@ -486,7 +500,7 @@ async def run_search_pipeline(
             }
 
         search_id = await _persist_search(
-            user_id=user_id, query=query, translation=translation, plan=plan,
+            user_id=user_id, query=query, plan=plan,
             result=pipeline_result,
         )
         if search_id is not None:
@@ -579,7 +593,7 @@ async def run_search_pipeline(
                 "The query could not be prepared for semantic retrieval.",
             )
         elif exc.stage in {
-            "hyde", "retrieve_vector", "retrieve_fts", "rrf", "fetch_positions"
+            "hyde", "retrieve_vector", "bible_translation", "retrieve_fts", "rrf", "fetch_positions"
         }:
             code, stage, detail = (
                 "retrieval_failed",

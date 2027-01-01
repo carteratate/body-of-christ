@@ -994,8 +994,10 @@ def plan(reg: registry.WorkRegistry, today: str):
     """The updated registry, 5.6a's entries, the rights rows and any problems."""
     reg = dataclasses.replace(reg, works=[dict(w) for w in reg.works])
     documents, log = build(reg)
+    before = [dict(w) for w in reg.works]
     register(reg, documents, today)
-    documents, log = build(reg)
+    if reg.works != before:     # a newly registered work can change what is built
+        documents, log = build(reg)
     seed_works(reg, documents)
     rec = registry.reconcile(reg, documents, item=ITEM, today=today)
     problems = list(rec.problems)

@@ -31,7 +31,7 @@ if DATAPIPELINE not in sys.path:
 import health  # noqa: E402
 from checks import content, structure, unit_coverage  # noqa: E402
 from checks import sequence as seq  # noqa: E402
-from checks.coverage import CoverageResult, coverage, documents_by_file  # noqa: E402
+from checks.coverage import CoverageResult, coverage, documents_by_file, web_c  # noqa: E402
 from checks.source_text import SOURCES, collection_files, editorial_divs, file_units  # noqa: E402
 from ingest.pieces import unit_reference  # noqa: E402
 from model import Document  # noqa: E402
@@ -106,6 +106,8 @@ def sentinel_value(sentinel: Sentinel, documents: list[Document],
                    units: list | None = None, sources: str = SOURCES) -> int:
     """`units` are the collection's source units, which the 0.1d sentinels read."""
     name = sentinel.name
+    if sentinel.collection == "bible":
+        documents = web_c(documents)
     if name == "ccc_1471_definition":
         return unit_coverage.ccc_1471_definition(ccc_documents(documents), units or [])
     if name == "sirach_prologue":
@@ -184,7 +186,7 @@ def run(collections: list[str] | tuple[str, ...] = COLLECTIONS,
 
         if collection == "bible":
             result.sequence.setdefault("bible_verses", {})[collection] = \
-                seq.bible_verses(documents, units)
+                seq.bible_verses(web_c(documents), units)
         elif collection == "catechism":
             result.sequence.setdefault("ccc_paragraphs", {})[collection] = \
                 seq.ccc_paragraphs(ccc_documents(documents))
@@ -240,7 +242,7 @@ def run_review(result: RunResult, collection: str, documents: list[Document],
     if collection == "catechism":
         review.update(unit_coverage.catechism_paragraph_words(ccc_documents(documents), units))
     if collection == "bible":
-        review.update(unit_coverage.bible_superscriptions(documents, units))
+        review.update(unit_coverage.bible_superscriptions(web_c(documents), units))
     review.update(health.tracked_check_ids(violations))
     result.review.update(review)
     counts = {rule: sum(1 for v in violations if v.rule == rule) for rule in REPORT_ONLY_RULES}

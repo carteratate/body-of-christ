@@ -60,6 +60,13 @@ describe("GET /auth/callback", () => {
     expect(response.headers.get("location")).toBe("http://localhost:3000/login?error=auth");
   });
 
+  it("keeps the question page to return to when a link was opened in another browser", async () => {
+    exchangeCodeForSession.mockResolvedValue({ error: new Error("no verifier") });
+    const next = "/questions/why-pray?save=e6ecda70-a4c6-536b-8c72-c0da877b6cb0";
+    const url = new URL((await callback(`code=abc&next=${encodeURIComponent(next)}`)).headers.get("location")!);
+    expect([url.pathname, url.searchParams.get("error"), url.searchParams.get("next")]).toEqual(["/login", "auth", next]);
+  });
+
   it("reports a failed code exchange from Google as a Google failure", async () => {
     exchangeCodeForSession.mockResolvedValue({ error: new Error("bad code") });
     const response = await callback("code=abc&next=/search&flow=google");

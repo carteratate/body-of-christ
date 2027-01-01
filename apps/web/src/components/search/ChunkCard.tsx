@@ -21,6 +21,7 @@ import {
 } from "@/lib/analytics";
 import { AttachedPassage } from "./AttachedPassage";
 import { RelevanceExplanation } from "./RelevanceExplanation";
+import { namedBible } from "@/lib/bible-translations";
 import { FALLBACK_HEX, canonicalCollectionKey, getCollectionMeta, hexToRgb } from "@/lib/collections";
 import { displayRole, opensWithRole, voiceCaption } from "@/lib/passageRole";
 import { RejectedVoice, RoleCaption } from "@/components/common/RejectedVoice";
@@ -31,6 +32,7 @@ import { parseHeadings } from "@/lib/passage-headings";
 import { PassageNotes, PassageText } from "@/components/common/PassageText";
 import { useAppContext } from "@/components/layout/AppShell";
 import { saveFeedbackContext } from "@/lib/feedbackContext";
+import { signupToSaveHref } from "@/lib/questions";
 import { readerHref } from "@/lib/readerNavigation";
 import { excerptSourceCredit, excerptSourceUrl, isExcerptOnly } from "@/lib/reader-access";
 import { SourceLink } from "@/components/common/SourceLink";
@@ -97,12 +99,12 @@ interface ChunkCardProps {
   onExpand?: () => void;
   showOpenContextHint?: boolean;
   onDismissOpenContextHint?: () => void;
-  /** Opened when first drawn (a curated example's chosen passage). */
+  /** Opened when first drawn (a question page's chosen passage). */
   defaultExpanded?: boolean;
-  /** A card of a curated example (pre-outreach WS5), not a search result: saving asks
-   *  for an account instead of keeping the passage for a trial, and its analytics say
-   *  so. */
-  example?: boolean;
+  /** Set on a card of a question page, not a search result: the page's slug. Its text is
+   *  in the HTML while it is closed, a guest's save asks for an account and comes back
+   *  here, there is no search to rate it for, and its analytics say so. */
+  questionSlug?: string;
 }
 
 export function ChunkCard(props: ChunkCardProps) {
@@ -205,7 +207,8 @@ function RemovedChunkCard({ result, tombstone, isGuest = false }: {
   );
 }
 
-function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onExpand, showOpenContextHint = false, onDismissOpenContextHint, defaultExpanded = false, example = false }: ChunkCardProps) {
+function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onExpand, showOpenContextHint = false, onDismissOpenContextHint, defaultExpanded = false, questionSlug }: ChunkCardProps) {
+  const example = questionSlug !== undefined;
   const searchParams = useSearchParams();
   const cardStyle = useResultCardStyle();
   const { chunk_id, content, source } = result;
@@ -242,9 +245,11 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   const headerAuthor = formatAttribution(author, facts, source.passage_author, { ...attributionOptions, certainty: false });
   const certainty = certaintyTag(facts?.certainty);
   const date = formatDate(facts);
+  // A Bible passage has no author; the line names the Bible when it is not the default.
+  const bible = namedBible(collection, facts?.translation);
   const displayAuthor = headerAuthor?.trim() === "Catholic Church"
     ? null
-    : [headerAuthor, date].filter(Boolean).join(" · ") || null;
+    : [headerAuthor, date, bible].filter(Boolean).join(" · ") || null;
   const showAuthor = !!displayAuthor;
   const includeAuthorInCopy = !!attribution && (
     collection === "church-fathers" || collection === "papal" || !!source.passage_author || !!certainty
@@ -264,10 +269,11 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   const [bookmarkPending, setBookmarkPending] = useState(false);
 
   async function handleBookmark() {
-    // An example's passages belong to no trial, so a guest's save could not move into
-    // an account (the claim keeps only the trial's own results): ask for one instead.
-    if (example && isGuest) {
-      guestGate?.requestSignup("feature");
+    // A question page's passages belong to no trial, so a guest's save could not move
+    // into an account (the claim keeps only the trial's own results): ask for one, and
+    // let the page save the passage on the way back.
+    if (questionSlug && isGuest) {
+      guestGate?.requestSignup("feature", signupToSaveHref(questionSlug, chunk_id));
       return;
     }
     if (isGuest) {
@@ -288,12 +294,12 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
       if (isBookmarked && bookmarkId) {
         setBookmarkForChunk(chunk_id, null);
         await removeBookmark(token, bookmarkId);
-        trackPassageUnsaved({ collection, isGuest: false });
+        trackPassageUnsaved({ collection, isGuest: false, example });
       } else {
         setBookmarkForChunk(chunk_id, "pending");
         const res = await addBookmark(token, chunk_id);
         setBookmarkForChunk(chunk_id, res.id);
-        trackPassageSaved({ collection, rank: index + 1, isGuest: false });
+        trackPassageSaved({ collection, rank: index + 1, isGuest: false, example });
         showToast("Saved to your passages");
       }
     } catch {
@@ -312,7 +318,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
       ? `${primaryReference} (${attribution})` : primaryReference;
     const text = passageCopyText({
       content, footnotes, citation, role, voice, author,
-      collectionLabel: collectionMeta?.label ?? collection,
+      collectionLabel: [collectionMeta?.label ?? collection, bible].filter(Boolean).join(", "),
       card, sourceCredit,
     });
     try {
@@ -330,7 +336,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   // navigations, so it is exactly the URL a hover prefetch warmed. The marker is
   // written only for a same-tab navigation (see useReaderReturnKey); a new tab
   // takes the reader's deep-link fallback.
-  const { returnKey, markReturn } = useReaderReturnKey(example ? "example" : "search");
+  const { returnKey, markReturn } = useReaderReturnKey(example ? "question" : "search");
   // An excerpt-only document has no reader; the card links to its source (#265).
   const excerptOnly = isExcerptOnly(source);
   const sourceHref = excerptSourceUrl(source);
@@ -341,7 +347,8 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   const canOpenContext = isUuid(document_id) && !excerptOnly;
   const contextHref = readerHref({
     docId: document_id,
-    origin: example ? "example" : "search",
+    origin: example ? "question" : "search",
+    question: questionSlug,
     returnKey,
     anchor: source.anchor,
     chapter: source.chapter_key,
@@ -401,6 +408,8 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
     <div
       className="min-w-0 overflow-hidden"
       style={cardShellStyle(color, rgb, cardStyle)}
+      // The page is public; a rights holder's text is not for Google's results.
+      data-nosnippet={example && excerptOnly ? "" : undefined}
     >
       {/* ── Header disclosure ── */}
       <div className="flex h-[96px] items-stretch p-3 sm:h-[68px]" style={headerRule(color, rgb, cardStyle, isExpanded)}>
@@ -452,8 +461,8 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
       </div>
 
       {/* ── Expanded body ── */}
-      {isExpanded && (
-        <div id={`chunk-body-${chunk_id}`} style={{ background: "transparent", padding: "16px" }}>
+      {(isExpanded || example) && (
+        <div id={`chunk-body-${chunk_id}`} hidden={!isExpanded} style={{ background: "transparent", padding: "16px" }}>
           {/* Content, with the passage that completes it. `relation` decides the side:
               a matched objection is followed by Aquinas's answer; a matched reply is
               PRECEDED by the objection it answers, because it opens mid-thought. */}
@@ -479,7 +488,8 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
               : null}
           />
 
-          <RelevanceExplanation explanation={result.explanation} chunkId={chunk_id} rgb={rgb} isGuest={isGuest} />
+          {/* Closed again whenever the card is, also where the body stays in the page. */}
+          <RelevanceExplanation key={String(isExpanded)} explanation={result.explanation} chunkId={chunk_id} rgb={rgb} isGuest={isGuest} example={example} />
 
           {/* Action row */}
           <div className="flex items-center justify-between mt-3 gap-2 max-md:flex-wrap">
@@ -498,7 +508,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
 
             <div className="flex max-w-full flex-wrap items-center justify-end gap-1.5">
               {/* A label needs the saved search, so a search that was not saved cannot take one. */}
-              {!isGuest && <>
+              {!isGuest && !example && <>
                 <ThemedTooltip label="Tell TheoCorpus this result helped answer your question.">
                   <button onClick={() => handleFeedback("up")} aria-label="Mark as relevant" disabled={!searchId || feedbackPending || feedback === "up"} className={`p-1.5 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${feedback === "up" ? "text-brand-accent" : "text-brand-muted hover:text-brand-primary disabled:opacity-50"}`}><ThumbsUp size={15} /></button>
                 </ThemedTooltip>
@@ -523,7 +533,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
                     Open in Context
                   </IntentLink>
                 )}
-                {sourceHref && <SourceLink href={sourceHref} surface="result_card" />}
+                {sourceHref && <SourceLink href={sourceHref} surface="result_card" example={example} />}
               </div>
             </div>
           </div>
