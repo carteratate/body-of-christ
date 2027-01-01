@@ -14036,6 +14036,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/manualforinterio00grouiala/manualforinterio00grouiala_djvu.xml",
+  "sha256": "53d6338142517ffd71329c7b0aae124d9082e1daf0db19a3ca4aff7b3e12e274",
+  "bytes": 9807751,
+  "url": "https://archive.org/download/manualforinterio00grouiala/manualforinterio00grouiala_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/manualforinterio00grouiala/manualforinterio00grouiala_page_numbers.json",
+  "sha256": "9e2a9a6b7cb148aae46bf8df9a633894430afb25f49095ddb96b3ea762627546",
+  "bytes": 75665,
+  "url": "https://archive.org/download/manualforinterio00grouiala/manualforinterio00grouiala_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/mariologydogmati00pohl/mariologydogmati00pohl_djvu.xml",
   "sha256": "f8921c16096f10b5803a1a80fe53163f767b102d95fffbff12f52399eea401c2",
   "bytes": 4314274,

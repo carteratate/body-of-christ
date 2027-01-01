@@ -88148,6 +88148,48 @@
   "card_translator": ""
  },
  {
+  "work_id": "medieval/theologians-manualforinterio00grouiala-manual-for-interior-souls",
+  "document_id": "b80f7307-5703-52b1-bca3-a4c859f8f0d9",
+  "collection": "medieval",
+  "source_key": "theologians/manualforinterio00grouiala/manual-for-interior-souls",
+  "title": "Manual for Interior Souls",
+  "author": "Jean-Nicolas Grou",
+  "frozen_on": "2027-01-01",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1803,
+  "date_display": "by 1803",
+  "translation": "Anonymous translation (S. Anselm's Society, 1890)",
+  "source_credit": "Sourced via Internet Archive",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Anonymous translation (S. Anselm's Society, 1890)"
+ },
+ {
   "work_id": "medieval/theologians-mariologydogmati00pohl-mariology",
   "document_id": "7604c0e5-a364-53d4-bfe4-ff73f81e1774",
   "collection": "medieval",

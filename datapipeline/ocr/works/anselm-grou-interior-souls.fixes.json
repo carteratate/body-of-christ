@@ -6453,5 +6453,11 @@
   "find": "Jesus Christ.”\n\n—St. Paul",
   "replace": "Jesus Christ.”—St. Paul",
   "why": "pp. 351–352: the motto and its source are one paragraph, as at the other chapters."
+ },
+ {
+  "passage": "0114",
+  "find": "as possible—we must",
+  "replace": "as possible; we must",
+  "why": "pp. 110–111: a semicolon in the book."
  }
 ]

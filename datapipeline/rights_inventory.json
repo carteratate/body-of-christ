@@ -22299,6 +22299,24 @@
   "planned_for": null
  },
  {
+  "work": "Manual for Interior Souls",
+  "author": "Jean-Nicolas Grou",
+  "collection": "medieval",
+  "source_path": "theologians/manualforinterio00grouiala/",
+  "document_id": "b80f7307-5703-52b1-bca3-a4c859f8f0d9",
+  "edition": "Manual for Interior Souls, a collection of unpublished writings by the Reverend Father Grou, translated, by permission, from the new edition of Victor Lecoffre, second edition (London: S. Anselm's Society, 1890; imprimatur of John, Bishop of Southwark), pp. 1-402; Internet Archive scan manualforinterio00grouiala",
+  "translator": null,
+  "first_published": 1890,
+  "source_url": "https://archive.org/details/manualforinterio00grouiala",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Sourced via Internet Archive",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "Mariology",
   "author": "Joseph Pohle, adapted by Arthur Preuss",
   "collection": "medieval",
