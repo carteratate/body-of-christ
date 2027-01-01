@@ -9055,5 +9055,279 @@
   "find": "eternity Thou was sufficient for",
   "replace": "eternity Thou wast sufficient for",
   "why": "p. 367: \"was\", a slip the 1893 printing has not."
+ },
+ {
+  "passage": "0003",
+  "find": "Hers,",
+  "replace": "hers,",
+  "why": "p. 6: a line-by-line reading against the page image: 'Hers,' is printed 'hers,'."
+ },
+ {
+  "passage": "0003",
+  "find": "VIRGIN",
+  "replace": "VIRGIN.",
+  "why": "p. 8: a line-by-line reading against the page image: 'VIRGIN' is printed 'VIRGIN.'."
+ },
+ {
+  "passage": "0005",
+  "find": "souls.",
+  "replace": "souls,",
+  "why": "p. 9: a line-by-line reading against the page image: 'souls.' is printed 'souls,'."
+ },
+ {
+  "passage": "0007",
+  "find": "them, has",
+  "replace": "them, has grown,",
+  "why": "p. 12: a line-by-line reading against the page image: 'them, has' is printed 'them, has grown,'."
+ },
+ {
+  "passage": "0012",
+  "find": "are!\"",
+  "replace": "are we!\"",
+  "why": "p. 19: a line-by-line reading against the page image: 'are!\"' is printed 'are we!\"'."
+ },
+ {
+  "passage": "0016",
+  "find": "oi",
+  "replace": "of",
+  "why": "p. 24: a line-by-line reading against the page image: 'oi' is printed 'of'."
+ },
+ {
+  "passage": "0018",
+  "find": "grace\"",
+  "replace": "grace.\"",
+  "why": "p. 28: a line-by-line reading against the page image: 'grace\"' is printed 'grace.\"'."
+ },
+ {
+  "passage": "0031",
+  "find": "earth.",
+  "replace": "earth,",
+  "why": "p. 45: a line-by-line reading against the page image: 'earth.' is printed 'earth,'."
+ },
+ {
+  "passage": "0031",
+  "find": "for?",
+  "replace": "for",
+  "why": "p. 46: a line-by-line reading against the page image: 'for?' is printed 'for'."
+ },
+ {
+  "passage": "0031",
+  "find": "lost\"",
+  "replace": "lost.\"",
+  "why": "p. 46: a line-by-line reading against the page image: 'lost\"' is printed 'lost.\"'."
+ },
+ {
+  "passage": "0034",
+  "find": "HONOUR",
+  "replace": "HONOUR.",
+  "why": "p. 52: a line-by-line reading against the page image: 'HONOUR' is printed 'HONOUR.'."
+ },
+ {
+  "passage": "0035",
+  "find": "honorabile \"",
+  "replace": "honorabile,\"",
+  "why": "p. 52: a line-by-line reading against the page image: 'honorabile \"' is printed 'honorabile,\"'."
+ },
+ {
+  "passage": "0035",
+  "find": "rude",
+  "replace": "rude dishonour",
+  "why": "p. 52: a line-by-line reading against the page image: 'rude' is printed 'rude dishonour'."
+ },
+ {
+  "passage": "0035",
+  "find": "Spiritual",
+  "replace": "spiritual",
+  "why": "p. 54: a line-by-line reading against the page image: 'Spiritual' is printed 'spiritual'."
+ },
+ {
+  "passage": "0047",
+  "find": "wheat harvest.",
+  "replace": "wheat-harvest.",
+  "why": "p. 71: a line-by-line reading against the page image: 'wheat harvest.' is printed 'wheat-harvest.'."
+ },
+ {
+  "passage": "0053",
+  "find": "(i),",
+  "replace": "(1),",
+  "why": "p. 81: a line-by-line reading against the page image: '(i),' is printed '(1),'."
+ },
+ {
+  "passage": "0058",
+  "find": "it the",
+  "replace": "it when the",
+  "why": "p. 85: a line-by-line reading against the page image: 'it the' is printed 'it when the'."
+ },
+ {
+  "passage": "0008",
+  "find": "sight of him. Hence we learn two",
+  "replace": "sight of him.\n\nHence we learn two",
+  "why": "pp. 13–14: the print opens a paragraph here; read on the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "attribute of holiness.\n\nHence we say",
+  "replace": "attribute of holiness. Hence we say",
+  "why": "pp. 24–26: the line is set in beside the large opening letter: no new paragraph."
+ },
+ {
+  "passage": "0019",
+  "continues": true,
+  "why": "p. 29: the line is set in beside the large opening letter: no new paragraph."
+ },
+ {
+  "passage": "0029",
+  "find": "one true Christ. It was in",
+  "replace": "one true Christ.\n\nIt was in",
+  "why": "pp. 42–44: the print opens a paragraph here; read on the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "Now I wish it observed",
+  "replace": "IV\n\nNow I wish it observed",
+  "why": "pp. 85–86: the number of the section, which the OCR lost."
+ },
+ {
+  "passage": "0060",
+  "find": "Nothing is so calculated",
+  "replace": "… Nothing is so calculated",
+  "why": "pp. 87–92: points open the paragraph in the print."
+ },
+ {
+  "passage": "0070",
+  "find": "wast",
+  "replace": "was",
+  "why": "p. 105: a line-by-line reading against the page image: 'wast' is printed 'was'."
+ },
+ {
+  "passage": "0079",
+  "find": "Contrition.",
+  "replace": "Contrition",
+  "why": "p. 129: a line-by-line reading against the page image: 'Contrition.' is printed 'Contrition'."
+ },
+ {
+  "passage": "0079",
+  "find": "upon.",
+  "replace": "upon,",
+  "why": "p. 129: a line-by-line reading against the page image: 'upon.' is printed 'upon,'."
+ },
+ {
+  "passage": "0086",
+  "find": "doing,",
+  "replace": "doing.",
+  "why": "p. 140: a line-by-line reading against the page image: 'doing,' is printed 'doing.'."
+ },
+ {
+  "passage": "0091",
+  "find": "the:",
+  "replace": "the",
+  "why": "p. 144: a line-by-line reading against the page image: 'the:' is printed 'the'."
+ },
+ {
+  "passage": "0095",
+  "find": "protection.",
+  "replace": "protection,",
+  "why": "p. 152: a line-by-line reading against the page image: 'protection.' is printed 'protection,'."
+ },
+ {
+  "passage": "0095",
+  "find": "Contrition.",
+  "replace": "Contrition",
+  "why": "p. 155: a line-by-line reading against the page image: 'Contrition.' is printed 'Contrition'."
+ },
+ {
+  "passage": "0099",
+  "find": "EIGHTH STATION",
+  "replace": "EIGHTH STATION.",
+  "why": "p. 162: a line-by-line reading against the page image: 'EIGHTH STATION' is printed 'EIGHTH STATION.'."
+ },
+ {
+  "passage": "0107",
+  "find": "i);",
+  "replace": "1);",
+  "why": "p. 176: a line-by-line reading against the page image: 'i);' is printed '1);'."
+ },
+ {
+  "passage": "0112",
+  "find": "know,",
+  "replace": "know.",
+  "why": "p. 183: a line-by-line reading against the page image: 'know,' is printed 'know.'."
+ },
+ {
+  "passage": "0114",
+  "find": "Station",
+  "replace": "station",
+  "why": "p. 187: a line-by-line reading against the page image: 'Station' is printed 'station'."
+ },
+ {
+  "passage": "0118",
+  "find": "CREATION",
+  "replace": "CREATION.",
+  "why": "p. 193: a line-by-line reading against the page image: 'CREATION' is printed 'CREATION.'."
+ },
+ {
+  "passage": "0128",
+  "find": "God",
+  "replace": "O God",
+  "why": "p. 205: a line-by-line reading against the page image: 'God' is printed 'O God'."
+ },
+ {
+  "passage": "0130",
+  "find": "i.",
+  "replace": "i,",
+  "why": "p. 209: a line-by-line reading against the page image: 'i.' is printed 'i,'."
+ },
+ {
+  "passage": "0071",
+  "find": "already there. One day",
+  "replace": "already there.\n\nOne day",
+  "why": "pp. 106–107: the print opens a paragraph here; read on the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "draws iron.\" With a view",
+  "replace": "draws iron.\"\n\nWith a view",
+  "why": "pp. 111–112: the print opens a paragraph here; read on the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "so will;but",
+  "replace": "so will; but",
+  "why": "pp. 159–161: read on the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "redemisti mundum.\n\"Consummatum",
+  "replace": "redemisti mundum.\n\n\"Consummatum",
+  "why": "pp. 165–166: the print opens a paragraph here; read on the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "years reestablish",
+  "replace": "years re-establish",
+  "why": "pp. 180–182: the print's hyphen, lost at the line's end."
+ },
+ {
+  "passage": "0113",
+  "continues": true,
+  "why": "p. 185: the paragraph runs on (the clean-up cut it at the large capital)."
+ },
+ {
+  "passage": "0132",
+  "find": "in a picture. 4. Then",
+  "replace": "in a picture.\n\n4. Then",
+  "why": "pp. 213–217: the print opens a paragraph here; read on the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "\"ANIMA CHRISTI\"\n\nSoul",
+  "replace": "\"ANIMA CHRISTI\"\n\n(Translated)\n\nSoul",
+  "why": "pp. 244–256: the line under the heading, which the clean-up left out."
+ },
+ {
+  "passage": "0228",
+  "find": "outward forms, O Amor",
+  "replace": "outward forms. O Amor",
+  "why": "pp. 372–373: read on the page image."
  }
 ]

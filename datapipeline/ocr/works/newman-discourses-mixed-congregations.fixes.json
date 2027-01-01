@@ -1577,5 +1577,118 @@
   "find": "deformity. Think not, my brethren,that",
   "replace": "deformity. Think you not, my brethren,that",
   "why": "pp. 302–303: the last word of p. 302, which the OCR lost; read on the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "martyr of",
+  "replace": "martyr of.",
+  "why": "p. 91: a line-by-line reading against the page image: 'martyr of' is printed 'martyr of.'."
+ },
+ {
+  "passage": "0077",
+  "find": "of,",
+  "replace": "of.",
+  "why": "p. 94: a line-by-line reading against the page image: 'of,' is printed 'of.'."
+ },
+ {
+  "passage": "0093",
+  "find": "upper of",
+  "replace": "upper or",
+  "why": "p. 116: a line-by-line reading against the page image: 'upper of' is printed 'upper or'."
+ },
+ {
+  "passage": "0094",
+  "find": "or Saints,",
+  "replace": "or Saints.",
+  "why": "p. 117: a line-by-line reading against the page image: 'or Saints,' is printed 'or Saints.'."
+ },
+ {
+  "passage": "0122",
+  "find": "God,",
+  "replace": "God.",
+  "why": "p. 154: a line-by-line reading against the page image: 'God,' is printed 'God.'."
+ },
+ {
+  "passage": "0076",
+  "find": "are its witnesses, Notoriety,",
+  "replace": "are its witnesses. Notoriety,",
+  "why": "pp. 90–92: a stop with specks under it at the foot of p. 90; a new sentence follows."
+ },
+ {
+  "passage": "0091",
+  "find": "ears, tongue steeped",
+  "replace": "ears, tongue, steeped",
+  "why": "pp. 112–114: a broken comma at the line's end; read on the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "shielded.Times",
+  "replace": "shielded. Times",
+  "why": "pp. 122–124: two sentences run together."
+ },
+ {
+  "passage": "0071",
+  "find": "them is darkness \". Attend to me,",
+  "replace": "them is darkness \".\n\nAttend to me,",
+  "why": "pp. 83–86: the print opens a paragraph here; read on the page image."
+ },
+ {
+  "passage": "0116",
+  "continues": true,
+  "why": "p. 145: the line stands flush left at the top of the page: no new paragraph."
+ },
+ {
+  "passage": "0139",
+  "find": "distances",
+  "replace": "distances,",
+  "why": "p. 172: a line-by-line reading against the page image: 'distances' is printed 'distances,'."
+ },
+ {
+  "passage": "0143",
+  "find": "that be",
+  "replace": "that be,",
+  "why": "p. 178: a line-by-line reading against the page image: 'that be' is printed 'that be,'."
+ },
+ {
+  "passage": "0161",
+  "find": "characteristic ot",
+  "replace": "characteristic of",
+  "why": "p. 204: a line-by-line reading against the page image: 'characteristic ot' is printed 'characteristic of'."
+ },
+ {
+  "passage": "0164",
+  "find": "re warder",
+  "replace": "rewarder",
+  "why": "p. 209: a line-by-line reading against the page image: 're warder' is printed 'rewarder'."
+ },
+ {
+  "passage": "0155",
+  "find": "reject tomorrow,",
+  "replace": "reject to-morrow,",
+  "why": "pp. 196–197: the print's hyphen, lost at the line's end."
+ },
+ {
+  "passage": "0173",
+  "find": "world's imagination,",
+  "replace": "world's imagination;",
+  "why": "pp. 221–222: read on the page image."
+ },
+ {
+  "passage": "0167",
+  "find": "disperse His",
+  "replace": "disperse. His",
+  "why": "pp. 212–213: the stop failed to ink; the print leaves a sentence's space."
+ },
+ {
+  "passage": "0202",
+  "find": "will nor hesitate",
+  "replace": "will not hesitate",
+  "why": "pp. 260–261: printer's error: the print has \"nor\"."
+ },
+ {
+  "passage": "0204",
+  "find": "quite rooms for",
+  "replace": "quite room for",
+  "why": "p. 262: printer's error: the print has \"rooms\"."
  }
 ]
