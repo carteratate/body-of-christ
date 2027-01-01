@@ -3,6 +3,7 @@ from typing import Literal, Optional
 
 from app.models.corpus import (DocumentFacts, PassageCard, PassageStatus, Redirect,
                                Tombstone)
+from app.models.text import RequestText
 from app.rag.outcomes import CollectionOutcome, PersistedSearchOutcome
 from app.translations import BIBLE_TRANSLATION, canonical_translation
 
@@ -13,16 +14,16 @@ SearchQuota = Literal[3, 4, 5, 10]
 class ScopeSelection(BaseModel):
     """What to search inside one collection (5.1a, and the work filter's documents). An
     absent list is every value."""
-    genres: Optional[list[str]] = Field(default=None, max_length=50)
-    issuers: Optional[list[str]] = Field(default=None, max_length=100)
-    documents: Optional[list[str]] = Field(default=None, max_length=100)
+    genres: Optional[list[RequestText]] = Field(default=None, max_length=50)
+    issuers: Optional[list[RequestText]] = Field(default=None, max_length=100)
+    documents: Optional[list[RequestText]] = Field(default=None, max_length=100)
 
 
 class SearchFilters(BaseModel):
-    collections: list[str]
-    translation: str = BIBLE_TRANSLATION
+    collections: list[RequestText]
+    translation: RequestText = BIBLE_TRANSLATION
     # Per collection; absent is the whole of every collection.
-    scopes: Optional[dict[str, ScopeSelection]] = None
+    scopes: Optional[dict[RequestText, ScopeSelection]] = None
 
     @field_validator("translation")
     @classmethod
@@ -37,7 +38,7 @@ class SearchFilters(BaseModel):
 
 
 class SearchRequest(BaseModel):
-    query: str = Field(..., min_length=1, max_length=1000)
+    query: RequestText = Field(..., min_length=1, max_length=1000)
     filters: SearchFilters
     # None: the site picks how many passages to show. Pages loaded before Dec 2026 send one.
     quota: SearchQuota | None = None

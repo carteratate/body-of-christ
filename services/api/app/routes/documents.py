@@ -22,6 +22,7 @@ from app.rag.steps import document_facts
 from app.models.documents import (
     ChapterSize, ChapterSizesResponse, ContentsCut, ContentsNode, DocumentResponse, ReaderPassage, ReaderChapter, TocEntry, TocResponse,
 )
+from app.models.text import RequestText
 from app.routes.common import parse_uuid, require_pool
 
 logger = logging.getLogger(__name__)
@@ -584,8 +585,8 @@ async def _follow_location(conn, doc_row, doc_uuid: uuid.UUID, *, anchor: str | 
 @router.get("/documents/{doc_id}/reader", response_model=ReaderChapter)
 async def get_document_reader(
     doc_id: str,
-    anchor: str | None = Query(default=None, description="Deep-link passage anchor"),
-    chapter: str | None = Query(default=None, description="chapter_key to load directly"),
+    anchor: RequestText | None = Query(default=None, description="Deep-link passage anchor"),
+    chapter: RequestText | None = Query(default=None, description="chapter_key to load directly"),
     user: AuthUser | None = Depends(require_document_access),
     request: Request = None,  # type: ignore[assignment]
 ) -> ReaderChapter:

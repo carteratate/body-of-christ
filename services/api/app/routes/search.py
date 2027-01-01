@@ -27,6 +27,7 @@ from app.models.search import (
     SearchResultsResponse,
     SearchSummary,
 )
+from app.models.text import RequestText
 from app.rag.constants import VALID_COLLECTIONS
 from app.rag.outcomes import CollectionOutcome, PersistedSearchOutcome
 from app.rag.pipeline import run_search_pipeline
@@ -151,8 +152,9 @@ def _decode_history_cursor(cursor: str) -> tuple[datetime.datetime, uuid.UUID]:
         created_at = datetime.datetime.fromisoformat(created_at_raw)
         if created_at.tzinfo is None:
             raise ValueError("cursor timestamp must include a timezone")
-        return created_at, uuid.UUID(search_id_raw)
-    except (ValueError, UnicodeDecodeError, binascii.Error) as exc:
+        # In UTC here, as the query sends it: a date at the edge of the calendar overflows.
+        return created_at.astimezone(datetime.timezone.utc), uuid.UUID(search_id_raw)
+    except (ValueError, OverflowError, UnicodeDecodeError, binascii.Error) as exc:
         raise HTTPException(status_code=422, detail="Invalid history cursor") from exc
 
 
@@ -178,7 +180,7 @@ def _question_slug(filters: dict | None) -> str | None:
 async def list_searches(
     limit: int = Query(default=50, ge=1, le=50),
     cursor: str | None = Query(default=None, max_length=256),
-    q: str | None = Query(default=None, min_length=1, max_length=200),
+    q: RequestText | None = Query(default=None, min_length=1, max_length=200),
     user: AuthUser = Depends(get_current_user),
 ) -> SearchHistoryResponse:
     """Return one cursor-paginated page of the user's search history."""

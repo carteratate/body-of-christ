@@ -1,8 +1,10 @@
 from pydantic import BaseModel, Field
 
+from app.models.text import RequestText
+
 
 class EvaluateRequest(BaseModel):
-    query: str = Field(..., min_length=1, max_length=500)
+    query: RequestText = Field(..., min_length=1, max_length=500)
 
 
 class CollectionScore(BaseModel):
@@ -17,5 +19,5 @@ class EvaluateResponse(BaseModel):
 
 
 class ExplainRequest(BaseModel):
-    query: str = Field(..., min_length=1, max_length=500)
+    query: RequestText = Field(..., min_length=1, max_length=500)
     scores: list[CollectionScore] = Field(..., min_length=1, max_length=15)

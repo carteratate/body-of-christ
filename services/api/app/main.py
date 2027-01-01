@@ -9,6 +9,8 @@ from app.logging_setup import configure_logging
 configure_logging(settings.log_format)
 
 from fastapi import FastAPI
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
@@ -196,6 +198,23 @@ async def _corpus_lifecycle_error(request: Request, exc: CorpusLifecycleError) -
     """A removed (410, with its tombstone) or moved (404, with its redirect) document or
     passage in the reader (corpus cleanup 2.4a)."""
     return JSONResponse(status_code=exc.status_code, content=exc.body)
+
+
+@app.exception_handler(RequestValidationError)
+async def _invalid_request(request: Request, exc: RequestValidationError) -> JSONResponse:
+    """FastAPI's own 422. It repeats the value it refuses, which JSON may be unable to
+    carry (NaN, text that is not Unicode): then each error is sent without it."""
+    try:
+        return await request_validation_exception_handler(request, exc)
+    except Exception:
+        def text(value: object) -> str:
+            return str(value).encode("utf-8", "replace").decode("utf-8")
+
+        return JSONResponse(status_code=422, content={"detail": [
+            {"type": text(error.get("type")), "msg": text(error.get("msg")),
+             "loc": [part if isinstance(part, int) else text(part)
+                     for part in error.get("loc", ())]}
+            for error in exc.errors()]})
 
 
 class InternalSecretMiddleware(BaseHTTPMiddleware):

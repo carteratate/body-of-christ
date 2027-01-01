@@ -18,6 +18,7 @@ from app.guest_identity import client_ip, hash_ip, hash_session_token
 from app.models.auth import AuthUser
 from app.models.preferences import PreferenceValues, PreferencesResponse
 from app.models.search import SearchFilters, SearchQuota
+from app.models.text import RequestText
 from app.rag.pipeline import run_search_pipeline
 from app.rag.search_plan import SearchPlanError, http_detail, resolve_search_plan
 from app.routes.common import require_pool
@@ -59,7 +60,7 @@ class GuestTransferOwnershipLost(RuntimeError):
 
 
 class GuestSearchRequest(BaseModel):
-    query: str = Field(..., min_length=1, max_length=1000)
+    query: RequestText = Field(..., min_length=1, max_length=1000)
     filters: SearchFilters
     quota: SearchQuota | None = None  # None: the site picks the amount
     session_token: str = Field(..., min_length=32, max_length=128)
