@@ -2510,6 +2510,12 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - OCR works `newman-letter-duke-of-norfolk`, `newman-discourses-mixed-congregations`, `newman-meditations-devotions`: each scan compared word by word with a second scan of the book, then AI readers (Opus) checked every printed line against its photograph, with planted errors among the lines: 2,725 tracked fixes, no model-correction step. Certain printer's errors are corrected and recorded in the fixes.
   - Checks: blind scan check of 94 passages, 6 of them holding 18 planted errors, all found; what else it reported were the printer's slips we had put right. An independent review read the three books whole and 45 pages against the images: no lost text; two words doubled by our own fixes, two pairs of quotation marks turned round, a false paragraph and a few headings are put right.
   - At merge: move the three scan folders (`a5996187c202newmuoft`, `a599715300newmuoft`, `meditationsdevot00newmuoft`) into the shared `sources/theologians/`.
+- **As built (*Summa Contra Gentiles*, Book IV, PR, Thomas Aquinas, 1 Jan 2027; held for the books publish batch; stacked on Newman's three books; ordered by Carter 31 Dec 2026):**
+  - Edition: the same as Books I–III, Fourth Book (London: Burns Oates & Washbourne, 1929; both imprimaturs 1929, read on the title leaf), Internet Archive `summacontragenti0000vari_m0e0`, pp. 1–321. It is the scan the Decision log of 16 Nov 2026 was waiting for. Credit "Translated by the English Dominican Fathers (1929)"; genre treatise, "1259 to 1265".
+  - One document, 97 chapters, 246 passages, 629,912 characters. Chapter 1, printed under the title "Foreword", is Aquinas's own. Left out: page-foot notes, running heads, note numbers.
+  - OCR work `dominican-aquinas-contra-gentiles-4`: AI readers (Opus) checked every printed line against its photograph, with 35 planted errors among the lines, all found: 847 tracked fixes, no model-correction step. One wrong reference put right from the page-foot note (Prov. viii. 24, 25 in chapter 3, printed "24, 35").
+  - Checks: each chapter's length against the Leonine Latin (corpusthomisticum.org, used only to check): median 1.09, no chapter short. Blind scan check of 54 passages, 4 of them holding 12 planted errors, all found; no error of ours.
+  - At merge: move the scan folder into the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"

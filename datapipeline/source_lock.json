@@ -14463,6 +14463,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/summacontragenti0000vari_m0e0/summacontragenti0000vari_m0e0_djvu.xml",
+  "sha256": "cfe3eda1793ffe267ebb24edce2720ad3595970a4b586ebf9613c87eb0b3f9d3",
+  "bytes": 9282657,
+  "url": "https://archive.org/download/summacontragenti0000vari_m0e0/summacontragenti0000vari_m0e0_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/summacontragenti0000vari_m0e0/summacontragenti0000vari_m0e0_page_numbers.json",
+  "sha256": "dadb9870fdf01f0c84086b688a721134619f7baa5a202e5619b2ea41346909e7",
+  "bytes": 58352,
+  "url": "https://archive.org/download/summacontragenti0000vari_m0e0/summacontragenti0000vari_m0e0_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/summacontragenti0002unse/summacontragenti0002unse_djvu.xml",
   "sha256": "132f7dfd7fd9efe318515371287bd197185a544b697e28096a2367085491278b",
   "bytes": 8889932,
