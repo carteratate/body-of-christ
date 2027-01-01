@@ -293,8 +293,8 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         "are not included here."),
     # 5.6c's Flowers of the Passion (`ingest.scanned_books.PAUL_CROSS_FLOWERS_NOTE`).
     **_fact_as_is("overview", "incomplete",
-        "A selection of passages from the letters of St Paul of the Cross, translated from a French "
-        "collection."),
+        "Passages from the letters of St Paul of the Cross, with some of his sayings, translated from a "
+        "French collection."),
     # 5.6c's Dialogue of Catherine of Siena (`ingest.scanned_books.CATHERINE_NOTE`).
     **_fact_as_is("overview", "incomplete",
         "This edition leaves out a later group of chapters on God's providence, 135 to 153 in the "

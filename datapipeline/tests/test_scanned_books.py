@@ -810,6 +810,9 @@ def test_paul_of_the_cross_flowers_of_the_passion():
     assert "I would fain say much, but in order" in text
     assert "6. After dinner take some recreation in company with others" in text
     assert "miraculously recovered" not in text
+    # Words broken at a page's end, and paragraphs that open beside a speck and at a page's top.
+    assert "dryness, desolation, abandonment" in text and "their derisions, and" in text
+    assert "\n\nFar from consoling me" in text and "\n\nLord, dispose of me as Thou" in text
     assert not re.search(r"[*†‡|^§¶\"«»<>]|“ | ”|\s—|— |no paragraph|[a-z]\d", text)
 
 

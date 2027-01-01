@@ -704,8 +704,8 @@
  {
   "passage": "0026",
   "find": "day.\n\n. Far",
-  "replace": "day. Far",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+  "replace": "day.\n\nFar",
+  "why": "p. 74: a speck read as a full stop."
  },
  {
   "passage": "0026",
@@ -1257,12 +1257,6 @@
   "passage": "0042",
   "find": "acts\n\nof",
   "replace": "acts of",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
- },
- {
-  "passage": "0042",
-  "find": "it.\n\nLord,",
-  "replace": "it. Lord,",
   "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
  },
  {
@@ -3367,7 +3361,7 @@
   "passage": "0012",
   "find": "thirst … In",
   "replace": "thirst. … In",
-  "why": "pp. 35–38: the full stop before the points, which the scan lost."
+  "why": "pp. 35–38: a full stop, then points: the print has four points."
  },
  {
   "passage": "0030",
@@ -3385,19 +3379,19 @@
   "passage": "0052",
   "find": "by new combats … Storms",
   "replace": "by new combats. … Storms",
-  "why": "pp. 144–146: the full stop before the points, which the scan lost."
+  "why": "pp. 144–146: a full stop, then points: the print has four points."
  },
  {
   "passage": "0052",
   "find": "favorable to us … If",
   "replace": "favorable to us. … If",
-  "why": "pp. 144–146: the full stop before the points, which the scan lost."
+  "why": "pp. 144–146: a full stop, then points: the print has four points."
  },
  {
   "passage": "0058",
   "find": "He loves most … Repose",
   "replace": "He loves most. … Repose",
-  "why": "pp. 159–161: the full stop before the points, which the scan lost."
+  "why": "pp. 159–161: a full stop, then points: the print has four points."
  },
  {
   "passage": "0005",
@@ -3624,5 +3618,17 @@
   "find": "one of them. What",
   "replace": "one of them, What",
   "why": "pp. 66–69: a comma in the book, its tail worn."
+ },
+ {
+  "passage": "0042",
+  "find": "dryness, desola tion,",
+  "replace": "dryness, desolation,",
+  "why": "pp. 117–121: one word, broken at the page's end."
+ },
+ {
+  "passage": "0053",
+  "find": "their de-risions,",
+  "replace": "their derisions,",
+  "why": "pp. 146–148: one word, broken at the page's end."
  }
 ]
