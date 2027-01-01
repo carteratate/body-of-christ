@@ -8,7 +8,9 @@ import { MissingPage } from "./MissingPage";
 vi.mock("next/navigation", () => ({ usePathname: () => "/_not-found", useRouter: () => ({ push: () => {}, prefetch: () => {} }) }));
 
 const html = renderToString(<MissingPage><p>The page itself</p></MissingPage>);
-const script = /<script>([\s\S]*?)<\/script>/.exec(html)![1];
+const drawn = document.createElement("template");
+drawn.innerHTML = html;
+const script = drawn.content.querySelector("script")!.textContent!;
 
 afterEach(() => {
   document.documentElement.removeAttribute("data-missing");

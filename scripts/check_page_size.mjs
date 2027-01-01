@@ -42,7 +42,8 @@ const problems = [];
 // the import became, found by words only AppShell.tsx has.
 const IN_FRAME = ["/about", "/feedback", "/discover", "/search", "/history", "/bookmarks", "/sources", "/settings", "/reader/[docId]", "/questions/[slug]/signed-in"];
 const chunks = readdirSync(new URL("static/chunks/", next)).filter((name) => name.endsWith(".js")).map((name) => `static/chunks/${name}`);
-const shell = chunks.find((path) => text(path).includes("Session check timed out"));
+const shells = chunks.filter((path) => text(path).includes("Session check timed out")), [shell] = shells;
+if (shells.length > 1) problems.push("The signed-in frame was built twice, so what the sign-in page fetches ahead is not what the frame uses. Import AppShell in one place (LazyAppShell.ts), in a build folder that started empty.");
 const lists = chunks.flatMap((path) => text(path).match(/\[(?:"static\/chunks\/[^"]+\.js",?)+\]/g) ?? []);
 const frame = JSON.parse(lists.find((list) => shell && list.includes(shell)) ?? "[]");
 if (frame.length === 0) problems.push("Found no signed-in frame (LazyAppShell.ts) among the scripts; if it loads another way now, change this check.");
@@ -61,6 +62,9 @@ for (const [page, limit] of Object.entries(LIMITS)) {
   const scripts = [...text(file).matchAll(/<(?:script|link)\b[^>]*?(?:src|href)="\/_next\/(static\/chunks\/[^"?]+\.js)[^>]*>/g)]
     .filter(([tag]) => !/\bnomodule\b/i.test(tag)).map(([, path]) => path);
   if (scripts.length === 0) problems.push(`${page}: found no scripts in ${file}; Next may write them another way now, and this check needs to follow.`);
+  const named = frame.filter((path) => scripts.includes(path)).length;
+  if (IN_FRAME.includes(page) && named < frame.length) problems.push(`${page} does not name the signed-in frame's scripts in its HTML, so they load only after the page's own code has run. Keep the import() inside dynamic() in LazyAppShell.ts.`);
+  if (!IN_FRAME.includes(page) && scripts.includes(shell)) problems.push(`${page} downloads the signed-in frame, which it does not show.`);
   check(page, scripts, limit);
 }
 for (const [page, limit] of Object.entries(SERVED_LIMITS)) {
