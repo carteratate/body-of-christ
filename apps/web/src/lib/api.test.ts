@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { jwtForSubject } from "@/test/jwt";
 import { callbacks } from "@/test/stream-callbacks";
-import { claimGuestSession, addBookmark, deleteSearch, getBookmarkIds, getBookmarks, getReaderChapter, getReadingProgress, getSearchHistoryPage, getSearchResults, getToc, GuestClaimHttpError, invalidateBookmarksCache, putReadingProgress, ReaderMovedError, ReaderRemovedError, ReaderRestrictedError, removeBookmark, SearchRestoreHttpError, streamGuestSearch, streamSearch, submitProductFeedback, type Bookmark } from "./api";
+import { claimGuestSession, addBookmark, deleteSearch, getBookmarkIds, getBookmarks, getReaderChapter, getReadingProgress, getSearchHistoryPage, getSearchResults, getToc, GuestClaimHttpError, invalidateBookmarksCache, putReadingProgress, ReaderMovedError, ReaderRemovedError, ReaderRestrictedError, removeBookmark, saveFailureMessage, SearchRestoreHttpError, streamGuestSearch, streamSearch, submitProductFeedback, type Bookmark } from "./api";
 
 function response(...events: unknown[]): Response {
   const body = events.map((event) => `data: ${JSON.stringify(event)}\n`).join("");
@@ -47,6 +47,22 @@ describe("getBookmarkIds", () => {
       .mockResolvedValueOnce(new Response(null, { status: 405 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ bookmarks: [bookmarkFixture("one")] }), { status: 200 })));
     await expect(getBookmarkIds("token")).resolves.toEqual({ "chunk-one": "one" });
+  });
+});
+
+describe("a save that is refused", () => {
+  it("says why when the account is full, and to try again otherwise", async () => {
+    const full = "You have saved 2,000 passages, the most an account can keep. Remove one to save another.";
+    for (const [answer, message] of [
+      [Response.json({ detail: full }, { status: 409 }), full],
+      [Response.json({ detail: "Chunk not found" }, { status: 404 }), "Couldn't save. Try again."],
+      [new Response("", { status: 409 }), "Couldn't save. Try again."],
+    ] as const) {
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(answer));
+      const error = await addBookmark("token", "c1").catch((caught: unknown) => caught);
+      expect(error).toBeInstanceOf(Error);
+      expect(saveFailureMessage(error)).toBe(message);
+    }
   });
 });
 
