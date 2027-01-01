@@ -829,12 +829,6 @@
  },
  {
   "passage": "0019",
-  "find": "fast?\n\nCATECHISM\n\nOF PIUS x 515\n\nA.",
-  "replace": "fast?\n\nA.",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
- },
- {
-  "passage": "0019",
   "find": "mortification?\n\nA Those",
   "replace": "mortification?\n\nA. Those",
   "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
@@ -1107,7 +1101,7 @@
   "passage": "0005",
   "find": "necsesary,",
   "replace": "necessary,",
-  "why": "the page's columns, headings and paragraphs as they are printed."
+  "why": "the printer's slip 'necsesary' corrected."
  },
  {
   "passage": "0006",
@@ -1137,7 +1131,7 @@
   "passage": "0008",
   "find": "Father",
   "replace": "Father.",
-  "why": "the page's columns, headings and paragraphs as they are printed."
+  "why": "the printer's slip: the closing full stop is not printed."
  },
  {
   "passage": "0008",
@@ -1185,7 +1179,7 @@
   "passage": "0015",
   "find": "especiallly",
   "replace": "especially",
-  "why": "the page's columns, headings and paragraphs as they are printed."
+  "why": "the printer's slip 'especiallly' corrected."
  },
  {
   "passage": "0015",
@@ -1233,42 +1227,42 @@
   "passage": "0019",
   "find": "pneance",
   "replace": "penance",
-  "why": "the page's columns, headings and paragraphs as they are printed."
+  "why": "the printer's slip 'pneance' corrected."
  },
  {
   "passage": "0020",
   "find": "usuage",
   "replace": "usage",
-  "why": "the page's columns, headings and paragraphs as they are printed."
+  "why": "the printer's slip 'usuage' corrected."
  },
  {
   "passage": "0005",
   "find": "Q. When is an oath Q. When is an oath",
   "replace": "Q. When is an oath",
-  "why": "pp. 79–80: read twice at the page turn."
+  "why": "pp. 80–81: read twice at the page turn."
  },
  {
   "passage": "0007",
   "find": "from grave sin?",
   "replace": "from grave sin.",
-  "why": "pp. 123–148: p. 123: the printer's slip: the page ends this answer with a question mark."
+  "why": "pp. 124–149: p. 123: the printer's slip: the page ends this answer with a question mark."
  },
  {
   "passage": "0003",
   "find": "recourse course also",
   "replace": "recourse also",
-  "why": "p. 31: the second half of the word, broken at the line end, was read twice."
+  "why": "p. 32: the second half of the word, broken at the line end, was read twice."
  },
  {
   "passage": "0021",
   "find": "forbidden bidden by",
   "replace": "forbidden by",
-  "why": "p. 515: the second half of the word, broken at the line end, was read twice."
+  "why": "p. 516: the second half of the word, broken at the line end, was read twice."
  },
  {
   "passage": "0001",
   "find": "we ate bound",
   "replace": "we are bound",
-  "why": "pp. 8–30: p. 8: read on the page image."
+  "why": "pp. 9–31: p. 8: read on the page image."
  }
 ]

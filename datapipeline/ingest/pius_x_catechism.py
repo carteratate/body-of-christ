@@ -2,10 +2,12 @@
 English of Monsignor John Hagan.
 
 Hagan printed it in pieces inside *A Compendium of Catechetical Instruction* (4 volumes, New York:
-Benziger, 1928), each set of questions before the instructions that explain it. Only the
+Benziger, 1928), each set of questions before the instructions that explain it. His
+preface is dated 1911; the 1928 printing has his note on the Code of Canon Law of 1917. Only the
 catechism's own pages are read, from four frozen OCR texts, `ocr/texts/hagan-pius-x-catechism-1`
-to `-4`. That book leaves out what the original has on the feasts, the history of religion and
-the daily prayers.
+to `-4`, and its questions on the gifts of the Holy Ghost, which stand in a note under an
+instruction (volume 1, p. 261). That book leaves out what the original has on the feasts, the
+history of religion, the daily prayers and civil marriage.
 
 The questions bear no numbers. `CHAPTERS` names each set in the order printed, with the headings
 that stand over it; a heading it does not hold, or one out of its place, is refused. A passage
@@ -164,8 +166,9 @@ _HEADING = re.compile(r"[^a-z]+(?:—(?:Continued|\(?continued\)?|concluded))?")
 
 
 def chapters(volumes: list[dict]) -> list[tuple[Chapter, str]]:
-    """The chapters with their questions, and the scan each is printed in. Refuses headings other than `CHAPTERS` gives, in its
-    order, and text under no question; a question with no answer or an answer with no question."""
+    """The chapters with their questions, and the scan each is printed in. Refuses headings other
+    than `CHAPTERS` gives, in its order, and text under no question; a question with no answer or
+    an answer with no question."""
     expected = [(label, head) for label, heads in CHAPTERS for head in heads]
     out: list[tuple[Chapter, str]] = []
     at = 0
@@ -174,7 +177,8 @@ def chapters(volumes: list[dict]) -> list[tuple[Chapter, str]]:
             text = para.text
             if _HEADING.fullmatch(text):
                 if at == len(expected) or expected[at][1] != text:
-                    raise ValueError(f"pius x: heading {text!r} where {expected[at:at + 1]} belongs")
+                    raise ValueError(f"pius x: heading {text!r} where {expected[at:at + 1]} "
+                                     "belongs")
                 label = expected[at][0]
                 if not out or out[-1][0].label != label:
                     out.append((Chapter(make_anchor(label), label, label),
@@ -185,7 +189,8 @@ def chapters(volumes: list[dict]) -> list[tuple[Chapter, str]]:
             else:
                 unit = out[-1][0].units[-1]
                 if text.startswith("A. ") != (len(unit.paragraphs) == 1):
-                    raise ValueError(f"pius x: not one answer to {unit.paragraphs[0]!r}: {text[:60]!r}")
+                    raise ValueError(f"pius x: not one answer to {unit.paragraphs[0]!r}: "
+                                     f"{text[:60]!r}")
                 unit.paragraphs.append(text)
                 unit.pages += [page for page in para.pages if page not in unit.pages]
     if at != len(expected):

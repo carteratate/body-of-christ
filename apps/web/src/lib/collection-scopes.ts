@@ -99,7 +99,7 @@ export const WORK_LABELS: Readonly<Record<string, ScopeValue & { readonly collec
   },
   "3e8187be-7166-52d3-bf81-3ca31ae0ea74": {
     collection: "catechism", value: "3e8187be-7166-52d3-bf81-3ca31ae0ea74",
-    label: "Catechism of Pius X", detail: "1905 · Hagan, 1928",
+    label: "Catechism of Pius X", detail: "1905 · Hagan, 1911",
   },
 };
 
