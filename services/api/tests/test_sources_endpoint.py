@@ -212,3 +212,17 @@ def test_public_library_marks_only_public_domain_full_text_documents_open_to_gue
         pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}]]
         with patch.object(public_domain, "document_ids", return_value=frozenset()):
             assert not any(s.open_to_guests for s in asyncio.run(sources.get_public_library()).sources)
+
+
+def test_signed_in_library_can_leave_out_the_metadata_no_page_reads():
+    pool = FakePool()
+    pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}], [{"id": "d-ccc"}]]
+    user = AuthUser(user_id="u", email=None)
+    with _fresh_public(pool):
+        full = asyncio.run(get_sources(user=user))
+        short = asyncio.run(get_sources(user=user, metadata="library"))
+    for whole, trimmed in zip(full.sources, short.sources, strict=True):
+        assert trimmed.metadata == sources._public_metadata(whole.metadata)
+        assert trimmed.model_dump(exclude={"metadata"}) == whole.model_dump(exclude={"metadata"})
+    # The cached list itself is untouched.
+    assert "source_file" in next(s for s in full.sources if s.id == "d-lg").metadata
