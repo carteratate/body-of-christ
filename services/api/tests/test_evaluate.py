@@ -1,4 +1,5 @@
 """Tests for the evaluate endpoint models and helpers."""
+import json
 from datetime import timedelta
 from unittest.mock import AsyncMock, MagicMock
 
@@ -69,3 +70,32 @@ async def test_explanations_stop_at_the_daily_limit(monkeypatch):
     await evaluate.explain_collections(body, other)  # counted per user
     evaluate._explain_day -= timedelta(days=1)
     await evaluate.explain_collections(body, user)  # and per day
+
+
+def test_explanations_cover_each_known_collection_once_in_order():
+    from app.models.evaluate import ExplainRequest
+
+    sent = [("summa", 0.9), ("x" * 100_000, 0.8), ("bible", 0.7), ("summa", 0.1)]
+    body = ExplainRequest.model_validate({
+        "query": "grace", "scores": [{"collection": c, "score": s} for c, s in sent]})
+    assert [(i.collection, i.score) for i in body.scores] == [("summa", 0.9), ("bible", 0.7)]
+
+
+def test_explanations_take_every_score_an_evaluation_returns():
+    from app.models.evaluate import ExplainRequest
+    from app.rag.constants import VALID_COLLECTIONS
+
+    answer = _extract_scores(json.dumps(
+        [{"collection": c, "score": 0.5} for c in sorted(VALID_COLLECTIONS)]))
+    body = ExplainRequest.model_validate({"query": "grace", "scores": [s.model_dump() for s in answer]})
+    assert {i.collection for i in body.scores} == VALID_COLLECTIONS
+
+
+def test_explanations_of_no_known_collection_are_refused():
+    from pydantic import ValidationError
+
+    from app.models.evaluate import ExplainRequest
+
+    with pytest.raises(ValidationError, match="No known collection"):
+        ExplainRequest.model_validate(
+            {"query": "grace", "scores": [{"collection": "encyclicals", "score": 1}]})
