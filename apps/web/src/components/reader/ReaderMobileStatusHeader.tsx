@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu } from "lucide-react";
-import { useAppContext } from "@/components/layout/AppShell";
+import { useAppContext } from "@/components/layout/AppContext";
 
 export function ReaderMobileStatusHeader({ embedded = false }: { embedded?: boolean }) {
   const { mobileNavigationOpen, openMobileNavigation } = useAppContext();

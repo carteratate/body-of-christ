@@ -1,7 +1,5 @@
 "use client";
 
-import posthog from "posthog-js";
-import { PostHogProvider as PHProvider } from "posthog-js/react";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { capturePageview, initAnalytics } from "@/lib/analytics";
@@ -28,5 +26,5 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
     return <>{children}</>;
   }
 
-  return <PHProvider client={posthog}><PrivacySafePageView />{children}</PHProvider>;
+  return <><PrivacySafePageView />{children}</>;
 }

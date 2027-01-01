@@ -194,7 +194,7 @@ async def test_a_document_without_the_key_serves_todays_toc(db):
             "status": "current", "held_count": 0, "overview_notes": None,
         },
         "chapters": [{"chapter_key": "t", "chapter_label": "Session 1"}],
-        "contents": None,
+        "contents": None, "contents_cut": None,
         "held_texts": [],
     }
 

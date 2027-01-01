@@ -2,7 +2,7 @@
 
 import { GOLD_LIFT } from "@/lib/lift";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useAppContext } from "@/components/layout/AppShell";
+import { useAppContext } from "@/components/layout/AppContext";
 import { RelevanceChart } from "@/components/discover/RelevanceChart";
 import { COLLECTIONS } from "@/lib/collections";
 import {

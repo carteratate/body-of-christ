@@ -6,6 +6,9 @@
 # Which checks run comes from scripts/ci_changes.sh, as in CI. The datapipeline suite runs
 # only when datapipeline/ or a file its tests read changed, and waits for the machine-wide
 # lock: it can hold several GB, and two at once have run the Lenovo out of memory.
+#
+# Left to CI: `next build` and scripts/check_page_size.mjs, because a build here would replace
+# the one a running copy of the site serves.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
 base=${1:-$(git merge-base HEAD origin/master 2>/dev/null || git rev-list --max-parents=0 HEAD | tail -1)}

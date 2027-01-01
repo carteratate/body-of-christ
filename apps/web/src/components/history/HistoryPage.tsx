@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useAppContext } from "@/components/layout/AppShell";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useAppContext } from "@/components/layout/AppContext";
 import { Toast, useToast } from "@/components/common";
 import { getSearchHistoryPage, type SearchSummaryV2 } from "@/lib/api";
 import { HistorySearchRow } from "./HistorySearchRow";
@@ -221,6 +221,12 @@ export function HistoryPage() {
     }
   }
 
+  // The same functions from one render to the next, for the memoized rows.
+  const closeRevealed = useCallback(() => setRevealedId(null), []);
+  const deleteByIdRef = useRef(deleteById);
+  useEffect(() => { deleteByIdRef.current = deleteById; });
+  const deleteRow = useCallback((id: string) => void deleteByIdRef.current(id), []);
+
   const groups = useMemo(() => groupSearchesByLocalDate(searches), [searches]);
 
   if (!opened) return <HistorySkeleton />;
@@ -275,11 +281,11 @@ export function HistoryPage() {
                   revealed={revealedId === search.id}
                   deleting={deletingId === search.id}
                   showDate={group.showDate}
-                  onIntent={search.question_slug ? undefined : () => prefetch.schedule(search)}
+                  onIntent={prefetch.schedule}
                   onIntentEnd={prefetch.cancel}
-                  onReveal={() => setRevealedId(search.id)}
-                  onClose={() => setRevealedId(null)}
-                  onDelete={() => void deleteById(search.id)}
+                  onReveal={setRevealedId}
+                  onClose={closeRevealed}
+                  onDelete={deleteRow}
                 />
               ))}
             </div>

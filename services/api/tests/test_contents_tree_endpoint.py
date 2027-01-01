@@ -9,6 +9,7 @@ import subprocess
 
 import pytest
 
+from app.routes import documents
 from app.routes.documents import get_document_toc
 from tests.pg_cluster import CORPUS_SCHEMA, local_cluster
 from tests.test_reader_outline_endpoints import DOC, SEED, USER, _routes_on
@@ -61,6 +62,26 @@ async def test_toc_serves_the_tree_beside_the_chapters(db):
     [first, _] = toc.contents
     assert (first.kind, first.short_label, first.range_label) == ("part", "I · First Part",
                                                                  "Qq. 1–2")
+
+
+async def test_a_long_tree_can_be_sent_with_its_top_alone(db, monkeypatch):
+    """What `contents=top` leaves out it names; everything else is the same answer."""
+    db.sql(TREE)
+    full = await get_document_toc(DOC, user=USER)
+    assert await get_document_toc(DOC, user=USER, contents="top") == full  # a short tree is whole
+
+    monkeypatch.setattr(documents, "_TOP_ONLY_ABOVE", 5)
+    top = await get_document_toc(DOC, user=USER, contents="top")
+
+    assert _shape(top.contents) == [
+        ("I", "q1", None, [("I/q1", "q1", None, []), ("I/q2", "q2", None, [])]),
+        ("II", "q3", None, [("II/q3", "q3", None, []), ("II/q4", "q4", None, [])]),
+    ]
+    assert top.contents_cut.model_dump() == {
+        "counts": {"part": 2, "question": 4, "heading": 1}, "keys": ["I/q1"]}
+    apart = {"contents", "contents_cut"}
+    assert top.model_dump(exclude=apart) == full.model_dump(exclude=apart)
+    assert await get_document_toc(DOC, user=USER) == full
 
 
 async def test_a_document_with_no_rows_has_no_tree(db):

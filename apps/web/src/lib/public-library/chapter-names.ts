@@ -1,4 +1,5 @@
 import type { TocEntry } from "@/lib/api";
+import { whenIdle } from "@/lib/whenIdle";
 
 /**
  * What a chapter is about, read out of its label, for page titles and descriptions.
@@ -96,13 +97,42 @@ function names(label: string): ChapterNaming & { choices: string[] } {
   };
 }
 
+/** What a label alone decides, which is nearly all the work: kept per entry, so that it can
+ *  be done ahead (`warmChapterNames`). */
+type Read = ReturnType<typeof names> & { subjectTitle: string | null };
+const readings = new WeakMap<TocEntry, Read>();
+
+function read(entry: TocEntry): Read {
+  let reading = readings.get(entry);
+  if (!reading) {
+    const own = names(clean(entry.chapter_label));
+    readings.set(entry, reading = { ...own, subjectTitle: own.subject && asTitle(own.subject) });
+  }
+  return reading;
+}
+
+const SLICE_MS = 8;
+
+/** Reads a book's labels a few at a time while the browser is idle, so that the first turn
+ *  to another chapter does not wait for all of them: on a phone the Summa's take a second. */
+export function warmChapterNames(chapters: TocEntry[]): void {
+  if (named.has(chapters)) return;
+  let next = 0;
+  const slice = () => {
+    const end = performance.now() + SLICE_MS;
+    while (next < chapters.length && performance.now() < end) read(chapters[next++]);
+    if (next < chapters.length) whenIdle(slice, 200, 16);
+  };
+  whenIdle(slice, 200, 16);
+}
+
 const named = new WeakMap<TocEntry[], Map<string, ChapterNaming>>();
 
 /** Every chapter's name, no two alike. Kept per contents, since the Summa has 3,740. */
 export function chapterNames(chapters: TocEntry[]): Map<string, ChapterNaming> {
   const known = named.get(chapters);
   if (known) return known;
-  const all = chapters.map((entry) => ({ key: entry.chapter_key, at: 0, ...names(clean(entry.chapter_label)) }));
+  const all = chapters.map((entry) => ({ key: entry.chapter_key, at: 0, ...read(entry) }));
   for (let settled = false; !settled;) {
     settled = true;
     const groups = Map.groupBy(all, (one) => one.choices[one.at]);
@@ -117,7 +147,7 @@ export function chapterNames(chapters: TocEntry[]): Map<string, ChapterNaming> {
   const result = new Map(all.map((one) => {
     const name = one.choices[one.at];
     nth.set(name, (nth.get(name) ?? 0) + 1);
-    return [one.key, { place: one.place, subject: one.subject && asTitle(one.subject), name: seen.get(name)! > 1 ? `${name} (${nth.get(name)})` : name }];
+    return [one.key, { place: one.place, subject: one.subjectTitle, name: seen.get(name)! > 1 ? `${name} (${nth.get(name)})` : name }];
   }));
   named.set(chapters, result);
   return result;

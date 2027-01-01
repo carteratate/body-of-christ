@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { AppShell, useAppContext } from "./AppShell";
+import { AppShell } from "./AppShell";
+import { useAppContext } from "./AppContext";
 import { GuestClaimHttpError, type SearchHistoryPage } from "@/lib/api";
 import { stubMatchMedia } from "@/test/match-media";
 
@@ -10,14 +11,21 @@ const state = vi.hoisted(() => ({
   getSession: vi.fn(),
   claimGuestSession: vi.fn(),
   getSearchHistoryPage: vi.fn(),
+  getPreferences: vi.fn(),
+  getSources: vi.fn(),
+  getBookmarkIds: vi.fn(),
+  prefetch: vi.fn(),
+  authChange: (() => {}) as (event: string, session: unknown) => void,
   guestToken: null as string | null,
+  pathname: "/history",
 }));
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/history" }));
-vi.mock("next/dynamic", () => ({ default: () => () => null }));
+const router = { prefetch: vi.fn() };
+vi.mock("next/navigation", () => ({ usePathname: () => state.pathname, useRouter: () => router }));
+vi.mock("./Sidebar", () => ({ Sidebar: () => null }));
 vi.mock("./MobileTopBar", () => ({ MobileTopBar: () => null }));
-vi.mock("@/components/common/PageSkeletons", () => ({ DestinationPageSkeleton: () => null }));
-vi.mock("@/lib/whenIdle", () => ({ whenIdle: () => {} }));
+vi.mock("@/components/common/PageSkeletons", () => ({ DestinationPageSkeleton: () => <p>skeleton</p> }));
+vi.mock("@/lib/whenIdle", () => ({ whenIdle: (run: () => void) => { run(); return () => {}; } }));
 vi.mock("@/lib/analytics", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/analytics")>(),
   trackGuestClaim: vi.fn(),
@@ -30,15 +38,21 @@ vi.mock("@/lib/supabase/client", () => ({
   createClient: () => ({
     auth: {
       getSession: state.getSession,
-      onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }),
+      onAuthStateChange: (listener: (event: string, session: unknown) => void) => {
+        state.authChange = listener;
+        return { data: { subscription: { unsubscribe: () => {} } } };
+      },
     },
   }),
 }));
+vi.mock("@/lib/saved-search-cache", () => ({ prefetchSavedSearchResults: state.prefetch }));
 vi.mock("@/lib/api", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/api")>(),
   claimGuestSession: state.claimGuestSession,
   getSearchHistoryPage: state.getSearchHistoryPage,
-  getPreferences: vi.fn().mockRejectedValue(new Error("not needed here")),
+  getPreferences: state.getPreferences,
+  getSources: state.getSources,
+  getBookmarkIds: state.getBookmarkIds,
 }));
 
 function session(accessToken: string | null) {
@@ -65,9 +79,14 @@ function Probe() {
 
 beforeEach(() => {
   state.guestToken = null;
+  state.pathname = "/history";
+  state.getPreferences.mockReset().mockRejectedValue(new Error("not needed here"));
+  state.getSources.mockReset().mockResolvedValue([]);
+  state.getBookmarkIds.mockReset().mockResolvedValue({});
   state.getSession.mockReset().mockResolvedValue(session("token-1"));
   state.claimGuestSession.mockReset();
   state.getSearchHistoryPage.mockReset().mockResolvedValue(historyPage());
+  state.prefetch.mockReset();
   stubMatchMedia(false);
 });
 
@@ -118,5 +137,77 @@ describe("search history", () => {
     await act(async () => answer(historyPage("new", "old", "doomed")));
 
     expect(screen.getByText("loaded: new,old")).toBeTruthy();
+  });
+});
+
+describe("what a page waits for", () => {
+  const pages = (pathname: string) => {
+    state.pathname = pathname;
+    return render(<AppShell><Probe /></AppShell>);
+  };
+
+  it.each(["/reader/a", "/bookmarks", "/sources", "/settings", "/about", "/questions/why-pray"])(
+    "%s shows once the session is settled", async (pathname) => {
+      state.getPreferences.mockReturnValue(new Promise(() => {}));
+      state.getSearchHistoryPage.mockReturnValue(new Promise(() => {}));
+      pages(pathname);
+      await screen.findByText(/^stale:/);
+    });
+
+  it.each(["/search", "/history"])("%s waits for the account's defaults and history", async (pathname) => {
+    let answer!: (page: SearchHistoryPage) => void;
+    state.getSearchHistoryPage.mockReturnValue(new Promise((resolve) => { answer = resolve; }));
+    pages(pathname);
+    await vi.waitFor(() => expect(state.getPreferences).toHaveBeenCalled());
+    await act(async () => {});
+    expect(screen.getByText("skeleton")).toBeTruthy();
+    await act(async () => answer(historyPage("one")));
+    expect(screen.getByText("loaded: one")).toBeTruthy();
+  });
+
+  it("waits for a guest's trial activity to move, on every page", async () => {
+    state.guestToken = "guest-token";
+    state.claimGuestSession.mockReturnValue(new Promise(() => {}));
+    pages("/reader/a");
+    await vi.waitFor(() => expect(state.claimGuestSession).toHaveBeenCalled());
+    await act(async () => {});
+    expect(screen.getByText("skeleton")).toBeTruthy();
+  });
+
+  it("asks for a saved search early, and lets go of a stalled one before its page tries again", async () => {
+    const id = "10000000-0000-4000-8000-000000000005";
+    window.history.replaceState(null, "", `/search?restore=${id}`);
+    const timers = vi.spyOn(window, "setTimeout");
+    pages("/search");
+    await waitFor(() => expect(state.prefetch).toHaveBeenCalledWith("token-1", id, expect.any(AbortSignal)));
+    await screen.findByText(/^loaded:/);
+    const signal = state.prefetch.mock.calls[0][2] as AbortSignal;
+    expect(signal.aborted).toBe(false);
+    timers.mock.calls.filter(([, delay]) => delay === 5000).forEach(([run]) => (run as () => void)());
+    expect(signal.aborted).toBe(true);
+    timers.mockRestore();
+    window.history.replaceState(null, "", "/");
+  });
+
+  it("shows nothing when another account has signed in meanwhile", async () => {
+    state.pathname = "/bookmarks";
+    let answer!: (value: unknown) => void;
+    state.getSession.mockResolvedValueOnce(session("token-1")).mockReturnValueOnce(new Promise((resolve) => { answer = resolve; }));
+    render(<AppShell><Probe /></AppShell>);
+    await waitFor(() => expect(state.getSession).toHaveBeenCalledTimes(2));
+    act(() => state.authChange("SIGNED_IN", { access_token: "token-b", user: { id: "user-b" } }));
+    await act(async () => answer({ data: { session: { access_token: "token-b", user: { id: "user-b" } } }, error: null }));
+    expect(screen.getByText("skeleton")).toBeTruthy();
+    expect(state.getPreferences).not.toHaveBeenCalled();
+  });
+
+  it("loads the Library's list once: ahead, when the browser is idle, or for the Library itself", async () => {
+    const view = pages("/settings");
+    await vi.waitFor(() => expect(state.getBookmarkIds).toHaveBeenCalled());
+    await vi.waitFor(() => expect(state.getSources).toHaveBeenCalledTimes(1));
+    state.pathname = "/sources";
+    view.rerender(<AppShell><Probe /></AppShell>);
+    await act(async () => {});
+    expect(state.getSources).toHaveBeenCalledTimes(1);
   });
 });

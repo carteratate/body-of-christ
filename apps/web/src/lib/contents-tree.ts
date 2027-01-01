@@ -8,6 +8,9 @@ export function normalizeForSearch(value: string): string {
   return value.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
 }
 
+/** Starts the key of the row that stands in for a node's children until they are loaded. */
+export const UNLOADED = "unloaded:";
+
 export interface IndexedNode {
   node: ContentsNode;
   parentKey: string | null;
@@ -80,6 +83,7 @@ export function matchingKeys(index: ContentsIndex, rawFilter: string): Set<strin
   const hasRanges = paragraph !== null
     && [...index.values()].some(({ node }) => PARAGRAPH_RANGE.test(node.range_label ?? ""));
   for (const [key, { node, searchText }] of index) {
+    if (key.startsWith(UNLOADED)) continue;
     const matched = hasRanges ? inParagraphRange(node.range_label, paragraph!) : searchText.includes(term);
     if (matched) keys.add(key);
   }

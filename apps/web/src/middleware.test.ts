@@ -47,8 +47,8 @@ function refreshingThen(result: unknown) {
   };
 }
 
-function run(path: string) {
-  return middleware(new NextRequest(new URL(path, "http://localhost:3000")));
+function run(path: string, cookie = "") {
+  return middleware(new NextRequest(new URL(path, "http://localhost:3000"), { headers: { cookie } }));
 }
 
 function location(response: Response) {
@@ -101,7 +101,7 @@ describe("middleware session check", () => {
   it("shows a question page to everyone, and answers 404 for one that does not exist", async () => {
     vi.stubEnv("API_URL", "http://api");
     const fetched = vi.spyOn(globalThis, "fetch").mockImplementation(async () => Response.json({ questions: [{ slug: "why-pray" }] }));
-    const missing = (response: Response) => response.headers.get("x-middleware-rewrite") !== null;
+    const missing = (response: Response) => (response.headers.get("x-middleware-rewrite") ?? "").includes("/questions/missing/");
     for (const auth of [signedOut(), signedIn()]) {
       supabaseState.getClaims.mockResolvedValue(auth);
       const known = await run("/questions/why-pray?save=x");
@@ -109,6 +109,10 @@ describe("middleware session check", () => {
       expect(missing(await run("/questions/why-not"))).toBe(true);
       expect(missing(await run("/questions/why-pray/more"))).toBe(true);
     }
+    // A session cookie, even one the page will find does not work, picks the frame.
+    const frame = async (cookie: string) => (await run("/questions/why-pray?save=x", cookie)).headers.get("x-middleware-rewrite");
+    expect(await frame("sb-test-auth-token.0=x")).toMatch(/\/questions\/why-pray\/signed-in\?save=x$/);
+    expect(await frame("sb-test-auth-token=; sb-test-auth-token-code-verifier=x")).toBeNull();
     // One list for all of them.
     expect(fetched).toHaveBeenCalledTimes(1);
     // A refreshed session survives the 404.

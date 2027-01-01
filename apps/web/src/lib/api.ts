@@ -12,7 +12,9 @@ import { excerptSourceUrl, READER_RESTRICTED_CODE, type ReaderAccess } from "./r
 import type { Footnote } from "./footnotes";
 import type { ScopeSelection } from "./collection-scopes";
 import type { DocumentFacts, WorkInfo } from "./attribution";
+import { withAbort } from "./with-abort";
 import { withRestoreTimeout } from "./restore-timeout";
+import { takeEarlyAnswer } from "./early-answers";
 import type { ResultCardStyle } from "./result-card-style";
 import {
   parseRedirect,
@@ -38,6 +40,15 @@ export {
 
 const API_URL = "";
 
+/** `fetch` for a signed-in GET, which the page's head script may have made already. */
+async function askEarly(path: string, token: string, init: RequestInit): Promise<Response> {
+  const early = takeEarlyAnswer(path, token);
+  const res = early && await withAbort(early, init.signal);
+  // A refusal that asking again would not change is an answer. After any other failure the page
+  // asks for itself, as it would have.
+  return res && (res.ok || [403, 404, 410, 429].includes(res.status)) ? res : fetch(path, init);
+}
+
 /** A signed-in JSON call whose every failure status is the same "API error". Endpoints
  *  that read a status or an error body make their own request. */
 async function authedJson<T>(
@@ -45,7 +56,8 @@ async function authedJson<T>(
   path: string,
   { method, body, signal }: { method?: string; body?: unknown; signal?: AbortSignal } = {},
 ): Promise<T> {
-  const res = await fetch(`${API_URL}${path}`, {
+  const ask = method ? fetch : (url: string, init: RequestInit) => askEarly(url, token, init);
+  const res = await ask(`${API_URL}${path}`, {
     ...(method ? { method } : {}),
     headers: {
       ...(body === undefined ? {} : { "Content-Type": "application/json" }),
@@ -217,6 +229,9 @@ export interface TocResponse {
   chapters: TocEntry[];
   /** The tree's roots; null or absent when the document has no current tree. */
   contents?: ContentsNode[] | null;
+  /** Set when `contents` holds only the top of a long tree: how many nodes of each kind the
+   *  whole tree has, and the nodes sent without their children. */
+  contents_cut?: { counts: Record<string, number>; keys: string[] } | null;
   /** In reading order; absent from an older API, empty when the document holds none. */
   held_texts?: HeldText[];
 }
@@ -445,7 +460,7 @@ export async function getSearchResults(
   timeoutMs = 10_000,
 ): Promise<SearchResultsResponse> {
   return withRestoreTimeout(signal, timeoutMs, async (requestSignal) => {
-    const res = await fetch(`${API_URL}/v1/searches/${searchId}/results`, {
+    const res = await askEarly(`${API_URL}/v1/searches/${searchId}/results`, token, {
       headers: { Authorization: `Bearer ${token}` },
       signal: requestSignal,
     });
@@ -511,8 +526,11 @@ async function throwReaderFailure(res: Response): Promise<never> {
   throw new Error(`API error ${res.status}`);
 }
 
-export async function getToc(token: string, docId: string, signal?: AbortSignal, guestToken?: string): Promise<TocResponse> {
-  const res = await fetch(`${API_URL}/v1/documents/${docId}/toc`, {
+/** `contents: "top"` leaves out the lower levels of a very long contents tree. */
+export async function getToc(
+  token: string, docId: string, signal?: AbortSignal, guestToken?: string, contents: "all" | "top" = "all",
+): Promise<TocResponse> {
+  const res = await askEarly(`${API_URL}/v1/documents/${docId}/toc${contents === "top" ? "?contents=top" : ""}`, token, {
     headers: readerHeaders(token, guestToken),
     signal,
   });
@@ -529,7 +547,7 @@ export async function getReaderChapter(
   if (opts.anchor) params.set("anchor", opts.anchor);
   if (opts.chapter) params.set("chapter", opts.chapter);
   const qs = params.toString();
-  const res = await fetch(`${API_URL}/v1/documents/${docId}/reader${qs ? `?${qs}` : ""}`, {
+  const res = await askEarly(`${API_URL}/v1/documents/${docId}/reader${qs ? `?${qs}` : ""}`, token, {
     headers: readerHeaders(token, opts.guestToken),
     signal: opts.signal,
   });
@@ -564,7 +582,7 @@ export async function getReadingProgress(
   docId: string,
   signal?: AbortSignal,
 ): Promise<ReadingProgress | null> {
-  const res = await fetch(`${API_URL}/v1/reading-progress/${docId}`, {
+  const res = await askEarly(`${API_URL}/v1/reading-progress/${docId}`, token, {
     headers: { Authorization: `Bearer ${token}` },
     signal,
   });
@@ -638,11 +656,12 @@ export function userScope(token: string): string {
   }
 }
 
-async function fetchBookmarkEndpoint(url: string, init: RequestInit = {}): Promise<Response> {
+async function fetchBookmarkEndpoint(url: string, { early, ...init }: RequestInit & { early?: string } = {}): Promise<Response> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), BOOKMARK_REQUEST_TIMEOUT_MS);
   try {
-    return await fetch(url, { ...init, signal: controller.signal });
+    const request = { ...init, signal: controller.signal };
+    return await (early ? askEarly(url, early, request) : fetch(url, request));
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") {
       throw new Error("Bookmark request timed out. Please try again.");
@@ -661,6 +680,7 @@ function trackBookmarkMutation<T>(token: string, mutation: Promise<T>): Promise<
     bookmarkMutations.set(scope, active);
   }
   active.add(mutation);
+  bookmarkChanges += 1;
   const cleanup = () => {
     active.delete(mutation);
     if (active.size === 0) bookmarkMutations.delete(scope);
@@ -710,6 +730,30 @@ export async function getBookmarks(token: string, forceRefresh = false): Promise
   }
 }
 
+/** Which passages are saved: bookmark IDs by passage ID, without the passages. */
+export async function getBookmarkIds(token: string): Promise<Record<string, string>> {
+  const active = bookmarkMutations.get(userScope(token));
+  if (active?.size) {
+    await Promise.allSettled([...active]);
+    return getBookmarkIds(token);
+  }
+  const changes = bookmarkChanges;
+  const res = await fetchBookmarkEndpoint(`${API_URL}/v1/bookmarks/ids`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  // An API from before this endpoint: only its changes by bookmark ID match the address.
+  if (res.status === 404 || res.status === 405) {
+    return Object.fromEntries((await getBookmarks(token)).map((b) => [b.chunk_id, b.id]));
+  }
+  if (!res.ok) throw new Error(`API error ${res.status}`);
+  const { bookmarks } = await res.json() as { bookmarks: { id: string; chunk_id: string }[] };
+  // A passage saved or removed meanwhile may be missing from this answer.
+  if (changes !== bookmarkChanges) return getBookmarkIds(token);
+  return Object.fromEntries(bookmarks.map((b) => [b.chunk_id, b.id]));
+}
+
+/** Counts saves and removals as they start. */
+let bookmarkChanges = 0;
 let bookmarksCache: Bookmark[] | null = null;
 let bookmarksRequest: Promise<Bookmark[]> | null = null;
 let bookmarksCacheScope: string | null = null;
@@ -719,6 +763,7 @@ let bookmarksCacheUpdatedAt = 0;
 
 async function fetchBookmarks(token: string): Promise<Bookmark[]> {
   const res = await fetchBookmarkEndpoint(`${API_URL}/v1/bookmarks`, {
+    early: token,
     headers: { Authorization: `Bearer ${token}` },
   });
   if (!res.ok) throw new Error(`API error ${res.status}`);
@@ -841,8 +886,11 @@ export async function getSources(token: string): Promise<SourceDocument[]> {
 let sourcesCache: SourceDocument[] | null = null;
 let sourcesRequest: Promise<SourceDocument[]> | null = null;
 
+/** Without the metadata no page reads; an older API sends it all. */
+const SOURCES_PATH = "/v1/sources?metadata=library";
+
 async function fetchSources(token: string): Promise<SourceDocument[]> {
-  const data = await authedJson<{ sources: SourceDocument[] }>(token, "/v1/sources");
+  const data = await authedJson<{ sources: SourceDocument[] }>(token, SOURCES_PATH);
   return data.sources;
 }
 
@@ -858,7 +906,10 @@ export async function getPublicLibrary(): Promise<SourceDocument[]> {
   if (publicLibraryCache) return publicLibraryCache;
   if (!publicLibraryRequest) {
     publicLibraryRequest = (async () => {
-      const res = await fetch(`${API_URL}/v1/library`);
+      const page = globalThis as typeof globalThis & { __guestLibrary?: Promise<Response | undefined> };
+      const early = page.__guestLibrary;
+      delete page.__guestLibrary; // once: a retry asks again
+      const res = await early ?? await fetch(`${API_URL}/v1/library`);
       if (!res.ok) throw new Error(`API error ${res.status}`);
       const data = await res.json() as { sources: SourceDocument[] };
       return data.sources;

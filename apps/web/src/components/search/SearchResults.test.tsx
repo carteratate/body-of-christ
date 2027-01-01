@@ -10,7 +10,7 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-vi.mock("@/components/layout/AppShell", () => ({
+vi.mock("@/components/layout/AppContext", () => ({
   useAppContext: () => ({ bookmarkIds: {}, setBookmarkForChunk: vi.fn() }),
 }));
 

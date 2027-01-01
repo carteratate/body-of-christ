@@ -1,14 +1,17 @@
 // @vitest-environment jsdom
 
+import { renderToString } from "react-dom/server";
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { refuseSession } from "./useHasSession";
 import { AuthenticatedRouteShell } from "./AuthenticatedRouteShell";
 
-const state = vi.hoisted(() => ({ pathname: "/search", mounts: 0 }));
+const state = vi.hoisted(() => ({ pathname: "/search", mounts: 0, segments: [] as string[] }));
 
 vi.mock("next/navigation", () => ({
   usePathname: () => state.pathname,
+  useRouter: () => ({ push: () => {}, prefetch: () => {} }),
+  useSelectedLayoutSegments: () => state.segments,
 }));
 
 vi.mock("./AppShell", async () => {
@@ -28,16 +31,18 @@ vi.mock("./GuestShell", () => ({
 }));
 
 beforeEach(() => {
+  vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener: () => {}, removeEventListener: () => {} }));
   state.pathname = "/search";
   state.mounts = 0;
+  state.segments = [];
 });
 
 afterEach(cleanup);
 
 describe("AuthenticatedRouteShell", () => {
-  it("keeps one AppShell mounted across authenticated navigation", () => {
+  it("keeps one AppShell mounted across authenticated navigation", async () => {
     const view = render(<AuthenticatedRouteShell><div>Search page</div></AuthenticatedRouteShell>);
-    expect(screen.getByTestId("authenticated-shell")).toBeTruthy();
+    expect(await screen.findByTestId("authenticated-shell")).toBeTruthy();
     expect(state.mounts).toBe(1);
 
     state.pathname = "/sources";
@@ -59,7 +64,7 @@ describe("AuthenticatedRouteShell", () => {
     expect(screen.queryByTestId("guest-shell")).toBeNull();
   });
 
-  it("draws a question page in the visitor's own frame, and a guest's once the session is refused", () => {
+  it("draws a question page in the visitor's own frame, and a guest's once the session is refused", async () => {
     state.pathname = "/questions/why-pray";
     const view = render(<AuthenticatedRouteShell><div>Question</div></AuthenticatedRouteShell>);
     expect(screen.getByTestId("guest-shell")).toBeTruthy();
@@ -69,10 +74,28 @@ describe("AuthenticatedRouteShell", () => {
     expect(screen.getByTestId("guest-shell")).toBeTruthy();
     document.cookie = "sb-test-auth-token.0=x; path=/";
     view.rerender(<AuthenticatedRouteShell><div>Question</div></AuthenticatedRouteShell>);
-    expect(screen.getByTestId("authenticated-shell")).toBeTruthy();
+    expect(await screen.findByTestId("authenticated-shell")).toBeTruthy();
     act(refuseSession);
     expect(screen.getByTestId("guest-shell")).toBeTruthy();
     document.cookie = "sb-test-auth-token.0=; path=/; max-age=0";
+  });
+
+  it("draws the signed-in twin of a question page in the signed-in frame, whatever address the server saw", () => {
+    state.pathname = "/questions/why-pray/signed-in";
+    state.segments = ["questions", "why-pray", "signed-in"];
+    expect(renderToString(<AuthenticatedRouteShell><div>Question</div></AuthenticatedRouteShell>)).toContain("authenticated-shell");
+  });
+
+  it("matches the one stored Page not found first, then frames it", async () => {
+    state.pathname = "/guest/nope";
+    state.segments = ["/_not-found"];
+    const shell = <AuthenticatedRouteShell><div>The page itself</div></AuthenticatedRouteShell>;
+    const stored = renderToString(shell);
+    state.pathname = "/_not-found"; // what the server sees, whatever was asked for
+    expect(renderToString(shell)).toBe(stored);
+    state.pathname = "/guest/nope";
+    render(shell);
+    expect(await screen.findByTestId("guest-shell")).toBeTruthy();
   });
 
   it("wraps public guest information pages in the guest shell", () => {

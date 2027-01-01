@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { jwtForSubject } from "@/test/jwt";
 import { callbacks } from "@/test/stream-callbacks";
-import { claimGuestSession, deleteSearch, getBookmarks, getReaderChapter, getReadingProgress, getSearchHistoryPage, getSearchResults, getToc, GuestClaimHttpError, invalidateBookmarksCache, putReadingProgress, ReaderMovedError, ReaderRemovedError, ReaderRestrictedError, removeBookmark, SearchRestoreHttpError, streamGuestSearch, streamSearch, submitProductFeedback, type Bookmark } from "./api";
+import { claimGuestSession, addBookmark, deleteSearch, getBookmarkIds, getBookmarks, getReaderChapter, getReadingProgress, getSearchHistoryPage, getSearchResults, getToc, GuestClaimHttpError, invalidateBookmarksCache, putReadingProgress, ReaderMovedError, ReaderRemovedError, ReaderRestrictedError, removeBookmark, SearchRestoreHttpError, streamGuestSearch, streamSearch, submitProductFeedback, type Bookmark } from "./api";
 
 function response(...events: unknown[]): Response {
   const body = events.map((event) => `data: ${JSON.stringify(event)}\n`).join("");
@@ -24,6 +24,31 @@ function bookmarkFixture(id: string): Bookmark {
     chunk: null,
   };
 }
+
+describe("getBookmarkIds", () => {
+  const ids = (...pairs: [string, string][]) =>
+    new Response(JSON.stringify({ bookmarks: pairs.map(([id, chunk_id]) => ({ id, chunk_id })) }), { status: 200 });
+
+  it("asks again when a passage was saved while it was asking", async () => {
+    let resolveIds!: (response: Response) => void;
+    const fetchMock = vi.fn()
+      .mockReturnValueOnce(new Promise<Response>((resolve) => { resolveIds = resolve; }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ id: "b2", created_at: "" }), { status: 201 }))
+      .mockResolvedValueOnce(ids(["b1", "c1"], ["b2", "c2"]));
+    vi.stubGlobal("fetch", fetchMock);
+    const read = getBookmarkIds("token");
+    await addBookmark("token", "c2");
+    resolveIds(ids(["b1", "c1"]));
+    await expect(read).resolves.toEqual({ c1: "b1", c2: "b2" });
+  });
+
+  it("reads the whole list from an API that has no list of IDs", async () => {
+    vi.stubGlobal("fetch", vi.fn()
+      .mockResolvedValueOnce(new Response(null, { status: 405 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ bookmarks: [bookmarkFixture("one")] }), { status: 200 })));
+    await expect(getBookmarkIds("token")).resolves.toEqual({ "chunk-one": "one" });
+  });
+});
 
 describe("bookmark cache", () => {
   it("does not let an older token request replace the active token cache", async () => {
@@ -556,5 +581,21 @@ describe("reader answers for removed and moved documents (corpus cleanup 2.4b)",
   it("keeps a plain 404 as today's not-found error", async () => {
     const error = await failWith(404, { detail: "Document not found" });
     expect((error as Error).message).toBe("API error 404");
+  });
+});
+
+describe("the guest Library's early request", () => {
+  it("is taken over once, and a failed one is asked again", async () => {
+    vi.resetModules();
+    const { getPublicLibrary } = await import("./api");
+    const page = globalThis as typeof globalThis & { __guestLibrary?: Promise<Response | undefined> };
+    const fetched = vi.spyOn(globalThis, "fetch").mockImplementation(async () => Response.json({ sources: [{ id: "b" }] }));
+    page.__guestLibrary = Promise.resolve(new Response(null, { status: 503 }));
+    await expect(getPublicLibrary()).rejects.toThrow("503");
+    expect(fetched).not.toHaveBeenCalled();
+    page.__guestLibrary = Promise.resolve(undefined); // offline
+    expect(await getPublicLibrary()).toEqual([{ id: "b" }]);
+    expect(fetched).toHaveBeenCalledTimes(1);
+    fetched.mockRestore();
   });
 });

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { AppContext } from "@/components/layout/AppShell";
+import { AppContext } from "@/components/layout/AppContext";
 import type { Preferences } from "@/lib/api";
 import { RESULT_CARD_STYLE_KEY, readResultCardStyle, resetResultCardStyleForTests } from "@/lib/result-card-style";
 import { SettingsPage } from "./SettingsPage";

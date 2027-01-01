@@ -3,9 +3,11 @@
 import { GOLD_LIFT } from "@/lib/lift";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { warmAppShell } from "@/components/layout/LazyAppShell";
 import { createClient } from "@/lib/supabase/client";
 import { trackSignupCompleted } from "@/lib/analytics";
 import { afterSignIn } from "@/lib/questions";
+import { whenIdle } from "@/lib/whenIdle";
 
 /** Where the visitor was going, from this page's `next`: read when needed, in the browser. */
 function destination(): string {
@@ -31,6 +33,9 @@ export function LoginForm({ initialMode = "sign-in" }: { initialMode?: "sign-in"
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  // The signed-in frame, so that it is here when signing in opens it.
+  useEffect(() => whenIdle(warmAppShell, 1000, 300), []);
 
   useEffect(() => {
     const url = new URL(window.location.href);
@@ -172,7 +177,7 @@ export function LoginForm({ initialMode = "sign-in" }: { initialMode?: "sign-in"
     isSignUp && confirmPassword.length > 0 && password !== confirmPassword;
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} onFocus={warmAppShell} className="space-y-4">
       <h2 className="text-center text-lg font-semibold text-brand-primary">
         {mode === "sign-in"
           ? "Sign in"

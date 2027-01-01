@@ -12,13 +12,14 @@ import { peekGuestSessionTag } from "@/lib/trial";
 const state = vi.hoisted(() => ({
   token: "user-a",
   listReadingProgress: vi.fn(),
+  getToc: vi.fn(),
   sources: [] as SourceDocument[],
   guestGate: null as null | { requestSignup: ReturnType<typeof vi.fn> },
 }));
 
 vi.mock("next/link", () => import("@/test/next-link-mock"));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }) }));
-vi.mock("@/components/layout/AppShell", () => ({
+vi.mock("@/components/layout/AppContext", () => ({
   useAppContext: () => ({
     token: state.token,
     sources: state.sources,
@@ -32,6 +33,7 @@ vi.mock("@/components/layout/guestGate", () => ({ useGuestGate: () => state.gues
 vi.mock("@/lib/api", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/api")>(),
   listReadingProgress: state.listReadingProgress,
+  getToc: state.getToc,
 }));
 
 beforeEach(() => {
@@ -473,5 +475,62 @@ describe("SourcesPage for a guest (pre-outreach sprint, workstream 2)", () => {
     // A full-text document not marked open (e.g. not public domain) still asks to sign up.
     fireEvent.click(screen.getByRole("button", { name: /Quadragesimo Anno/ }));
     expect(state.guestGate.requestSignup).toHaveBeenCalledWith("library");
+  });
+});
+
+describe("SourcesPage rows a phone may skip", () => {
+  it("waits for each new set of rows, and each new width, to be drawn", async () => {
+    state.listReadingProgress.mockResolvedValue([]);
+    state.sources = ["Confessions", "City of God"].map((title, index) => ({
+      id: `doc-${index}`, title, author: "Augustine", year: 400, collection: "papal", translation: null, chunk_count: 10, metadata: {},
+    })) as unknown as SourceDocument[];
+    const { container } = render(<SourcesPage />);
+    const rows = () => container.querySelector<HTMLElement>("[data-rows]")!.dataset.rows;
+    await waitFor(() => expect(rows()).toBe("settled"));
+
+    fireEvent.change(screen.getByLabelText("Search the Library"), { target: { value: "city" } });
+    expect(screen.queryByText("Confessions")).toBeNull();
+    expect(rows()).toBe("");
+    await waitFor(() => expect(rows()).toBe("settled"));
+
+    act(() => { window.innerWidth += 100; window.dispatchEvent(new Event("resize")); });
+    expect(rows()).toBe("");
+    await waitFor(() => expect(rows()).toBe("settled"));
+  });
+});
+
+describe("SourcesPage rows in view", () => {
+  it("leaves them out of the rows a phone may skip", async () => {
+    state.listReadingProgress.mockResolvedValue([]);
+    state.sources = ["Confessions", "City of God"].map((title, index) => ({
+      id: `doc-${index}`, title, author: "Augustine", year: 400, collection: "papal", translation: null, chunk_count: 10, metadata: {},
+    })) as unknown as SourceDocument[];
+    const place = vi.spyOn(HTMLLIElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLLIElement) {
+      const top = this.textContent?.includes("Confessions") ? 100 : 5 * window.innerHeight;
+      return new DOMRect(0, top, 300, 64);
+    });
+    try {
+      const { container } = render(<SourcesPage />);
+      await waitFor(() => expect(container.querySelector("[data-rows=settled]")).not.toBeNull());
+      const near = (title: string) => screen.getByText(title).closest("li")!.hasAttribute("data-near");
+      expect([near("Confessions"), near("City of God")]).toEqual([true, false]);
+    } finally {
+      place.mockRestore();
+    }
+  });
+});
+
+describe("SourcesPage opening a book", () => {
+  it("asks for its contents at the tap, and leaves a failure to the reader", async () => {
+    state.listReadingProgress.mockResolvedValue([]);
+    state.getToc.mockRejectedValue(new Error("offline"));
+    state.sources = [
+      { id: "doc-1", title: "Rerum Novarum", author: "Pope Leo XIII", year: 1891, collection: "papal", translation: null, chunk_count: 50, metadata: {}, reader_access: "full" },
+    ] as unknown as SourceDocument[];
+    render(<SourcesPage />);
+    const row = await screen.findByRole("link", { name: /Rerum Novarum/ });
+    expect(state.getToc).not.toHaveBeenCalled();
+    fireEvent.click(row);
+    expect(state.getToc).toHaveBeenCalledExactlyOnceWith("user-a", "doc-1", expect.any(AbortSignal), undefined, "top");
   });
 });

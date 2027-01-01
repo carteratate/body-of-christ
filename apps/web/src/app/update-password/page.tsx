@@ -3,6 +3,7 @@
 import { GOLD_LIFT } from "@/lib/lift";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { PasswordResetSkeleton } from "@/components/common/PageSkeletons";
 import { createClient } from "@/lib/supabase/client";
 
 export default function UpdatePasswordPage() {
@@ -83,11 +84,7 @@ export default function UpdatePasswordPage() {
   }
 
   if (!ready && !verificationFailed) {
-    return (
-      <div className="flex min-h-full items-center justify-center bg-brand-bg">
-        <p className="text-brand-muted text-sm">Verifying reset link…</p>
-      </div>
-    );
+    return <PasswordResetSkeleton note="Verifying reset link…" />;
   }
 
   if (verificationFailed) {

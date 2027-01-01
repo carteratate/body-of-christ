@@ -3,17 +3,19 @@
 import { GOLD_LIFT } from "@/lib/lift";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { BarChart3, Bookmark, Church, History, Library, MessageSquareText, Search, Settings } from "lucide-react";
 import { trackNavigationSelected } from "@/lib/analytics";
 import { clearFeedbackContext } from "@/lib/feedbackContext";
-import { useAppContext } from "./AppShell";
+import { useAppContext } from "./AppContext";
+import { useFramePathname } from "./PendingPage";
 import { useGuestGate } from "./guestGate";
 import { GUEST_LIBRARY_PATH } from "@/lib/guest-library";
 import { guestSearchHref } from "@/lib/readerNavigation";
 import { GUEST_SEARCH_LIMIT } from "@/lib/trial";
 import { NavPendingBar, usePendingNavigation } from "@/components/common/NavPending";
 import { useIntentPrefetch } from "@/lib/useIntentPrefetch";
+import { usePreviewParam } from "@/lib/usePreviewParam";
 
 interface SidebarProps {
   isMobileOpen: boolean;
@@ -28,13 +30,17 @@ interface NavLinkProps {
   onClick: (event: React.MouseEvent<HTMLAnchorElement>) => void;
   /** false for a link that never navigates (a guest-locked feature). */
   prefetch?: boolean;
+  /** Told when the pointer or the keyboard reaches the link. */
+  onIntent?: () => void;
 }
 
-function NavLink({ href, label, icon, active, onClick, prefetch }: NavLinkProps) {
+function NavLink({ href, label, icon, active, onClick, prefetch, onIntent }: NavLinkProps) {
   return (
     <Link
       href={href}
       onClick={onClick}
+      onPointerEnter={onIntent}
+      onFocus={onIntent}
       prefetch={prefetch}
       className={`flex min-h-10 items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${
         active
@@ -50,14 +56,14 @@ function NavLink({ href, label, icon, active, onClick, prefetch }: NavLinkProps)
 
 export function Sidebar({ isMobileOpen, onCloseMobile }: SidebarProps) {
   const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const { newSearch } = useAppContext();
+  const pathname = useFramePathname();
+  const preview = usePreviewParam();
+  const { newSearch, warmSources } = useAppContext();
   const guestGate = useGuestGate();
   const [mobileViewport, setMobileViewport] = useState(false);
   const newSearchNavigation = usePendingNavigation();
   const searchHref = guestGate
-    ? guestSearchHref(searchParams.get("preview") === "1")
+    ? guestSearchHref(preview)
     : "/search";
   const guestAtLimit = Boolean(guestGate && guestGate.searchCount >= GUEST_SEARCH_LIMIT);
   // New Search is a button (it runs the guest limit gate and resets search state),
@@ -75,6 +81,11 @@ export function Sidebar({ isMobileOpen, onCloseMobile }: SidebarProps) {
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, []);
+
+  // On a phone nothing hovers: opening the menu is the sign that the Library may be next.
+  useEffect(() => {
+    if (isMobileOpen) warmSources?.();
+  }, [isMobileOpen, warmSources]);
 
   function handleNewSearch() {
     if (guestGate && guestAtLimit) {
@@ -170,6 +181,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }: SidebarProps) {
                     || (item.label === "Library" && (pathname.startsWith("/reader/") || pathname.startsWith("/library/")))
                   }
                   onClick={handleNavClick}
+                  onIntent={item.label === "Library" ? warmSources : undefined}
                   prefetch={guestGate && item.href !== GUEST_LIBRARY_PATH ? false : undefined}
                 />
                 {/* A guest's earlier trial searches sit under Search History: reopening

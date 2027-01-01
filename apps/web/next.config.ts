@@ -29,9 +29,30 @@ export const NOINDEX_PATHS = [
   "/search-animation-preview", "/v1",
 ];
 
+// Pages whose address answers differently for a signed-in reader and a guest (the middleware
+// decides), and all that shows an account. Vercel keeps one ready-made copy for everyone, but
+// a browser must ask each time: a page it kept would come back with Back, someone's history
+// on it, after their session has ended.
+const ASK_EACH_TIME = ["/", "/login", "/signup", "/update-password", "/questions", ...NOINDEX_PATHS.filter((path) => path !== "/v1")];
+
+// supabase-js brings its database, storage, functions and live-update clients with its sign-in.
+const UNUSED_SUPABASE = ["postgrest-js", "storage-js", "functions-js", "realtime-js"];
+
 const nextConfig: NextConfig = {
+  turbopack: {
+    resolveAlias: Object.fromEntries(UNUSED_SUPABASE.map((name) => [
+      `@supabase/${name}`, { browser: "./src/lib/supabase/unused-parts.ts" },
+    ])),
+  },
   // Without this, `next dev` writes its own apps/web/AGENTS.md whenever an agent runs it.
   agentRules: false,
+  // Everyone gets the page's title and description with its first bytes, not only the crawlers
+  // this setting is for. Sent afterwards, they are pieces of their own, and React waits at least
+  // 300 ms between showing one piece and the next: a question page showed its header and then,
+  // on most first visits, nothing more for that long. So nothing a title waits for may be slow:
+  // see `soon`. Remove it if `cacheComponents` is ever turned on: there it would also skip every
+  // ready-made shell.
+  htmlLimitedBots: /./,
   ...(process.env.NODE_ENV === "development"
     ? // `lenovo` is the home server's Tailscale name. A page opened from a host missing here
       // loads but never becomes interactive: `next dev` refuses it its scripts.
@@ -60,6 +81,10 @@ const nextConfig: NextConfig = {
       ...NOINDEX_PATHS.map((path) => ({
         source: `${path}/:path*`,
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      })),
+      ...ASK_EACH_TIME.map((path) => ({
+        source: path === "/" ? path : `${path}/:path*`,
+        headers: [{ key: "Cache-Control", value: "private, no-cache, no-store, max-age=0, must-revalidate" }],
       })),
     ];
   },

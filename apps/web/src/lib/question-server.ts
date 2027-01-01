@@ -46,6 +46,24 @@ export async function questionSlugs(): Promise<string[] | null> {
   return list.slugs;
 }
 
+// Long enough for an API that is well to answer, and the page then comes whole. React holds what
+// follows a loading screen back for 300 ms, so one shown sooner would slow every visit.
+const PATIENCE_MS = 250;
+// Wide on purpose: a reader taken for one of these only waits without a loading screen.
+const READS_ONCE = /bot|crawl|spider|slurp|archiver|google|yandex|baidu|sogou|yeti|facebook|whatsapp|slack|telegram|discord|skype|bluesky|cardyb|mastodon|tumblr|vkshare|perplexity|gpt|claude|preview|embed|fetch|lighthouse|python|curl|wget|https?:\/\//i;
+/** Set by the middleware when the API has already used up a reader's patience. */
+export const API_IS_SLOW = "x-api-is-slow";
+
+/** `answer`, or undefined once a reader should see a loading screen instead. A crawler or a link
+ *  preview takes the first answer as the page, so it waits for the real one. So does what does not say
+ *  what it is. */
+export function soon<T>(answer: Promise<T>, userAgent: string | null, patience = PATIENCE_MS): Promise<T | undefined> {
+  if (!userAgent?.startsWith("Mozilla/") || READS_ONCE.test(userAgent)) return answer;
+  let timer: ReturnType<typeof setTimeout>;
+  const late = new Promise<undefined>((resolve) => { timer = setTimeout(() => resolve(undefined), patience); });
+  return Promise.race([answer, late]).finally(() => clearTimeout(timer));
+}
+
 /** For tests. */
 export function forgetQuestions(): void {
   list = null;

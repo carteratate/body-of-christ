@@ -43,7 +43,7 @@ vi.mock("@/lib/trial", async (importOriginal) => ({
   getGuestSessionToken: () => trial.guestToken,
 }));
 
-vi.mock("@/components/layout/AppShell", () => ({
+vi.mock("@/components/layout/AppContext", () => ({
   useAppContext: () => ({ token: appContext.token, mobileNavigationOpen: false, openMobileNavigation: vi.fn() }),
 }));
 
@@ -428,7 +428,7 @@ describe("DocumentReader caching", () => {
     await waitFor(() => expect(screen.getByTestId("toc-status").textContent).toBe("ready"));
 
     expect(api.getToc).toHaveBeenCalledTimes(1);
-    expect(api.getToc).toHaveBeenCalledWith("", "doc-a", expect.any(AbortSignal), "guest-1");
+    expect(api.getToc).toHaveBeenCalledWith("", "doc-a", expect.any(AbortSignal), "guest-1", "top");
     expect(chapterCalls("chapter-b")[0].slice(0, 2)).toEqual(["", "doc-a"]);
     expect(chapterCalls("chapter-b")[0][2].guestToken).toBe("guest-1");
     expect(isChapterCached({ token: "token" }, "doc-a", "chapter-b")).toBe(false);

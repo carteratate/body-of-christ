@@ -4,7 +4,7 @@ import { GOLD_LIFT } from "@/lib/lift";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { Bug, CheckCircle2, Lightbulb, MessageSquareText, ShieldCheck } from "lucide-react";
 
-import { useAppContext } from "@/components/layout/AppShell";
+import { useAppContext } from "@/components/layout/AppContext";
 import { trackFeedbackSubmitted } from "@/lib/analytics";
 import { clearFeedbackContext, parseFeedbackContext, readFeedbackContextRaw, subscribeFeedbackContext } from "@/lib/feedbackContext";
 import { submitProductFeedback, type ProductFeedbackCategory } from "@/lib/api";
@@ -69,6 +69,8 @@ export function FeedbackPage() {
 
   return (
     <div className="h-full overflow-y-auto">
+      {/* Fetches the font of the reference number before there is one. */}
+      <span aria-hidden="true" className="invisible absolute font-mono">0</span>
       <div className="mx-auto w-full max-w-2xl px-5 py-8 sm:px-8">
         <h1 className="text-2xl font-semibold text-brand-primary">Feedback &amp; bug reports</h1>
         <p className="mt-2 text-sm leading-relaxed text-brand-muted">Tell us what happened or what would make TheoCorpus more useful. Reports go directly into the product review queue.</p>

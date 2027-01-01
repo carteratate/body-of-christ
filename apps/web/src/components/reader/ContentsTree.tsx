@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { ChevronRight } from "lucide-react";
 import type { ContentsNode } from "@/lib/api";
 import { LIFT } from "@/lib/lift";
@@ -9,6 +9,7 @@ import {
   matchingKeys,
   opensOwnContent,
   pathKeys,
+  UNLOADED,
   visibleRows,
   type VisibleRow,
 } from "@/lib/contents-tree";
@@ -26,6 +27,9 @@ interface Props {
   /** Controlled filter text; empty shows the tree as expanded. */
   filter?: string;
   onOpen: (node: ContentsNode) => void;
+  /** The tree's lower levels are still to come, or did not: a filter has not seen them. */
+  rest?: "loading" | "failed";
+  onRetry?: () => void;
 }
 
 /**
@@ -42,6 +46,8 @@ export function ContentsTree({
   nodes,
   filter = "",
   onOpen,
+  rest,
+  onRetry,
 }: Props) {
   const index = useMemo(() => indexContents(nodes), [nodes]);
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
@@ -64,6 +70,19 @@ export function ContentsTree({
     () => visibleRows(nodes, index, shownExpanded, matches, FILTER_LIMIT),
     [index, matches, nodes, shownExpanded],
   );
+
+  // Whether a row has the focus. React sends no blur for a row it removes, so this still
+  // tells, once a stand-in is gone, that the focus was on it and not elsewhere.
+  const hasFocus = useRef(false);
+  // A stand-in row leaves when the rows it stood for arrive: focus goes to the first of them.
+  useLayoutEffect(() => {
+    if (!hasFocus.current || !focusKey?.startsWith(UNLOADED) || index.has(focusKey)) return;
+    const parent = index.get(focusKey.slice(UNLOADED.length));
+    if (!parent) return;
+    const next = parent.node.children[0]?.key ?? parent.node.key;
+    // Without scrolling: the reader may have read on meanwhile.
+    rowElement(treeRef.current, next)?.focus({ preventScroll: true });
+  }, [focusKey, index]);
 
   const activeKey = rows.some((row) => row.node.key === focusKey)
     ? focusKey
@@ -127,7 +146,7 @@ export function ContentsTree({
 
   return (
     <div>
-      <div ref={treeRef} role="tree" aria-label="Contents" onKeyDown={onKeyDown} className="flex min-w-0 flex-col gap-1">
+      <div ref={treeRef} role="tree" aria-label="Contents" onKeyDown={onKeyDown} onFocus={() => { hasFocus.current = true; }} onBlur={() => { hasFocus.current = false; }} className="flex min-w-0 flex-col gap-1">
         {rows.map((row) => {
           const { node } = row;
           const hasChildren = node.children.length > 0;
@@ -175,7 +194,18 @@ export function ContentsTree({
           );
         })}
       </div>
-      {matches && rows.length === 0 && (
+      {matches && rest === "loading" && (
+        <div role="status" className="mt-1 animate-pulse space-y-1">
+          <span className="sr-only">Loading…</span>
+          {[0, 1, 2].map((row) => <div key={row} className="h-11 rounded-md bg-brand-surface" />)}
+        </div>
+      )}
+      {matches && rest === "failed" && (
+        <p role="status" className="px-2 py-6 text-center text-sm text-brand-muted">
+          <button type="button" onClick={onRetry} className="text-brand-accent hover:underline">Couldn&apos;t load. Try again</button>
+        </p>
+      )}
+      {matches && !rest && rows.length === 0 && (
         <p className="px-2 py-6 text-center text-sm text-brand-muted">Nothing in the contents matches that search.</p>
       )}
       {truncated && (

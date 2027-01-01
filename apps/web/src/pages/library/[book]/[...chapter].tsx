@@ -5,6 +5,7 @@ import { ProblemPage } from "@/components/public-library/ProblemPage";
 import { PublicDocumentReader, type OnPublicChapter, type PublicReader } from "@/components/reader/DocumentReader";
 import type { TocEntry, TocResponse } from "@/lib/api";
 import { chapterPath, findBook, keyFromSegments, LIBRARY_PATH } from "@/lib/public-library/address";
+import { warmChapterNames } from "@/lib/public-library/chapter-names";
 import { chapterData, chapterDescription, chapterTitle, characterCount, isSecondBible, isShort, type PageFacts } from "@/lib/public-library/describe";
 import { serve, type Answer, type Served } from "@/lib/public-library/serve";
 import { bookChapter, bookContents, movedChapter, openBooks, type OpenBook } from "@/lib/public-library/source";
@@ -72,6 +73,7 @@ function OpenChapter({ reader, meta }: Props) {
   // where the reader came from, as in the rest of the reader. The router's own record of
   // the entry is kept with the new address, so coming back to it opens that chapter.
   const follow = useCallback<OnPublicChapter>((entry, contents) => {
+    if (contents) warmChapterNames(contents); // for the next one's title
     const path = chapterPath(document, entry);
     const title = entry.chapter_key === first ? meta.title
       : chapterTitle({ document, chapters: contents ?? [entry] }, entry);

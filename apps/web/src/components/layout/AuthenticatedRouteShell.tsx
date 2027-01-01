@@ -1,42 +1,45 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { AppShell } from "./AppShell";
+import { startTransition, useEffect, useState, useSyncExternalStore } from "react";
+import { usePathname, useSelectedLayoutSegments } from "next/navigation";
 import { GuestShell } from "./GuestShell";
+import { AppShell } from "./LazyAppShell";
+import { frameOf } from "./frames";
+import { MissingPage } from "./MissingPage";
+import { PendingWholePage } from "./StandInFrame";
 import { useHasSession } from "./useHasSession";
-import { questionSlugOf } from "@/lib/questions";
+import { SIGNED_IN_SEGMENT } from "@/lib/questions";
+import { DestinationPageSkeleton } from "@/components/common/PageSkeletons";
+import { addressToAskFor, askAgain, settleAudience } from "@/lib/audience";
+import { keepTheme } from "@/lib/theme-cookie";
 
-/** Routes drawn inside AppShell. route-coverage.test.ts fails until a new page is classified. */
-export const AUTHENTICATED_ROUTES = [
-  "/search",
-  "/bookmarks",
-  "/history",
-  "/sources",
-  "/discover",
-  "/settings",
-  "/feedback",
-  "/about",
-  "/reader",
-  "/chat",
-];
+const never = () => () => {};
 
-function isRoute(pathname: string, route: string) {
-  return pathname === route || pathname.startsWith(`${route}/`);
-}
-
-export function AuthenticatedRouteShell({ hasSession = false, children }: {
-  /** Whether the page's request carried a session cookie. */
-  hasSession?: boolean;
-  children: React.ReactNode;
-}) {
+export function AuthenticatedRouteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const signedIn = useHasSession(hasSession);
-  // One address for everyone, in the reader's own frame.
-  if (questionSlugOf(pathname)) return signedIn ? <AppShell>{children}</AppShell> : <GuestShell>{children}</GuestShell>;
+  // The middleware sends a request with a session cookie to a question page's signed-in twin,
+  // whose own address a server may see here.
+  const segments = useSelectedLayoutSegments();
+  const signedInTwin = segments?.includes(SIGNED_IN_SEGMENT) ?? false;
+  const signedIn = useHasSession(signedInTwin);
+  useEffect(keepTheme, []);
+  useEffect(settleAudience, []);
+  // Signed in or out since this tab fetched the page: load it again, and the middleware decides.
+  const asking = useSyncExternalStore(never, addressToAskFor, () => null) === pathname;
+  useEffect(() => { if (asking) askAgain(); }, [asking]);
+  // One "Page not found" is made for every address, and the first render must match it.
+  const missing = segments?.includes("/_not-found") ?? false;
+  const [started, setStarted] = useState(false);
+  useEffect(() => startTransition(() => setStarted(true)), []);
+  if (!started && missing) return <MissingPage>{children}</MissingPage>;
 
-  const isGuestRoute = isRoute(pathname, "/search/guest") || isRoute(pathname, "/reader/guest") || isRoute(pathname, "/guest");
-  const isAuthenticatedRoute = !isGuestRoute && AUTHENTICATED_ROUTES.some((route) => isRoute(pathname, route));
-
-  if (isGuestRoute) return <GuestShell>{children}</GuestShell>;
-  return isAuthenticatedRoute ? <AppShell>{children}</AppShell> : children;
+  // A question page has one address for everyone, in the reader's own frame.
+  const frame = signedInTwin ? (signedIn ? "account" : "guest") : frameOf(pathname, signedIn);
+  const page = asking ? <DestinationPageSkeleton /> : children;
+  return (
+    <>
+      {frame === "account" ? <AppShell missing={missing}>{page}</AppShell> : frame === "guest" ? <GuestShell>{page}</GuestShell> : page}
+      <PendingWholePage framed={frame !== null} />
+    </>
+  );
 }

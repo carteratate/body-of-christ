@@ -9,7 +9,7 @@ import { resetResultCardStyleForTests, setResultCardStyle } from "@/lib/result-c
 
 vi.mock("next/link", () => import("@/test/next-link-mock"));
 vi.mock("next/navigation", () => import("@/test/chunk-card-mocks").then((m) => m.navigation));
-vi.mock("@/components/layout/AppShell", () => import("@/test/chunk-card-mocks").then((m) => m.appShell));
+vi.mock("@/components/layout/AppContext", () => import("@/test/chunk-card-mocks").then((m) => m.appShell));
 vi.mock("@/lib/analytics", () => import("@/test/chunk-card-mocks").then((m) => m.analytics));
 
 const RESULT = {

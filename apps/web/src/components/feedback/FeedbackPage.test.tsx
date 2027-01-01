@@ -8,7 +8,7 @@ import { saveFeedbackContext } from "@/lib/feedbackContext";
 import { FeedbackPage } from "./FeedbackPage";
 
 const mocks = vi.hoisted(() => ({ submit: vi.fn(), track: vi.fn(), token: "token" as string | null }));
-vi.mock("@/components/layout/AppShell", () => ({ useAppContext: () => ({ token: mocks.token }) }));
+vi.mock("@/components/layout/AppContext", () => ({ useAppContext: () => ({ token: mocks.token }) }));
 vi.mock("@/lib/api", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/api")>(),
   submitProductFeedback: mocks.submit,

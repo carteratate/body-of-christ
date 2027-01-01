@@ -96,3 +96,23 @@ def test_list_bookmarks_carries_unit_label():
     body = response.json()
     bookmark = body["bookmarks"][0] if isinstance(body, dict) else body[0]
     assert bookmark["chunk"]["source"]["unit_label"] == "Objection 1"
+
+
+def test_bookmark_ids_carry_no_passage():
+    pool = AsyncMock()
+    pool.fetch.return_value = [{"id": BOOKMARK_ID, "chunk_id": CHUNK_ID}]
+    with patch("app.routes.bookmarks.get_pool", return_value=pool):
+        response = _client().get("/v1/bookmarks/ids")
+
+    assert response.json() == {"bookmarks": [{"id": BOOKMARK_ID, "chunk_id": CHUNK_ID}]}
+    sql, user = pool.fetch.await_args.args
+    assert "user_id = $1" in sql and "content" not in sql
+    assert user == USER_ID
+
+
+def test_bookmark_ids_need_an_account():
+    from fastapi import FastAPI
+
+    app = FastAPI()
+    app.include_router(router, prefix="/v1")
+    assert TestClient(app).get("/v1/bookmarks/ids").status_code == 401

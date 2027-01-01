@@ -7,7 +7,7 @@ import { COLLECTIONS, UNRELEASED_COLLECTIONS } from "./collections";
 vi.mock("@/components/layout/AppShell", () => ({ AppShell: () => null }));
 vi.mock("@/components/layout/GuestShell", () => ({ GuestShell: () => null }));
 
-import { AUTHENTICATED_ROUTES } from "../components/layout/AuthenticatedRouteShell";
+import { AUTHENTICATED_ROUTES } from "../components/layout/frames";
 
 const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
@@ -33,6 +33,18 @@ describe("every page has a shell", () => {
     const known = BARE.includes(page)
       || [...GUEST, ...EITHER, ...AUTHENTICATED_ROUTES].some((prefix) => under(page, prefix));
     expect(known).toBe(true);
+  });
+});
+
+describe("what a browser may keep", () => {
+  it("asks for every page that shows an account, or answers by who is signed in, each time", async () => {
+    // Kept, such a page comes back with Back after the session has ended.
+    const kept = (await nextConfig.headers!()).filter(({ headers }) =>
+      headers.some(({ key, value }) => key === "Cache-Control" && value.includes("no-store"))).map(({ source }) => source);
+    for (const route of [...AUTHENTICATED_ROUTES, ...GUEST, ...EITHER, "/login", "/signup", "/update-password"]) {
+      expect(kept.some((source) => under(route, source.replace("/:path*", ""))), route).toBe(true);
+    }
+    expect(kept).toContain("/");
   });
 });
 

@@ -27,7 +27,7 @@ const requests = vi.hoisted(() => {
   return sent;
 });
 
-import posthog from "posthog-js";
+import posthog from "posthog-js/dist/module.slim";
 import { analyticsConfig, beforeSend, guardPersistedState } from "./analytics";
 
 const LEAKS = ["private", "despair", "sample", "%40", "@example", "oppref", "bfcid", "gclid", "news", "anchor", "In the beginning", "google.com/search"];

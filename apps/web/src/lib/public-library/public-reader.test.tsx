@@ -15,7 +15,7 @@ vi.mock("@/lib/api", async (original) => ({ ...await original<typeof import("@/l
 vi.mock("@/lib/trial", async (original) => ({ ...await original<typeof import("@/lib/trial")>(), getGuestSessionToken: () => "guest" }));
 vi.mock("next/navigation", () => ({ useRouter: () => router, useSearchParams: () => new URLSearchParams(), usePathname: () => "/library/x" }));
 vi.mock("next/head", () => ({ default: ({ children }: { children: ReactNode }) => children }));
-vi.mock("@/components/layout/AppShell", () => ({ useAppContext: () => ({ token: null, mobileNavigationOpen: false, openMobileNavigation: vi.fn() }) }));
+vi.mock("@/components/layout/AppContext", () => ({ useAppContext: () => ({ token: null, mobileNavigationOpen: false, openMobileNavigation: vi.fn() }) }));
 
 const ID = "11111111-aaaa-5aaa-8aaa-000000000001";
 const BOOK = "/library/on-prayer-11111111";
@@ -116,7 +116,7 @@ it("opens a tree at its top and fills it in, with another try when that fails", 
   const node = (key: string, chapter_key: string, children: unknown[] = []) => ({
     key, kind: "part", label: key, short_label: key, chapter_key, anchor: null, range_label: null, children });
   const contents = [node("Part One", "i.i", [node("Treatise", "i.i", [node("Morning", "i.i"), node("Noon", "i.ii")])])] as unknown as NonNullable<TocResponse["contents"]>;
-  api.getToc.mockRejectedValueOnce(new Error("offline")).mockResolvedValue({ document: document_, chapters, contents });
+  api.getToc.mockRejectedValueOnce(new Error("offline")).mockRejectedValueOnce(new Error("offline")).mockResolvedValue({ document: document_, chapters, contents });
   render(<BookPage overview={{ toc: { document: document_, chapters: chapters.slice(0, 1), contents: topOfTree(contents) }, treeSummary: "1 part" }}
     meta={{ title: "t", description: "d", path: BOOK, data: {}, noindex: false }} />);
   fireEvent.click(screen.getByText("Part One"));

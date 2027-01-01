@@ -26,7 +26,7 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
   usePathname: () => "/questions/why-pray-if-god-knows",
 }));
-vi.mock("@/components/layout/AppShell", () => ({ useAppContext: () => mocks.app }));
+vi.mock("@/components/layout/AppContext", () => ({ useAppContext: () => mocks.app }));
 vi.mock("@/lib/api", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/api")>(),
   getQuestion: mocks.getQuestion, addBookmark: mocks.addBookmark, recordQuestionVisit: mocks.recordQuestionVisit,
@@ -244,7 +244,9 @@ describe("QuestionPage", () => {
       asGuest(null);
       expect(await screen.findByText("This page is not available right now.")).toBeTruthy();
       expect(screen.getByRole("link", { name: "Try Your Own Search" }).getAttribute("href")).toBe("/search/guest");
-      expect(mocks.trackQuestionViewed).toHaveBeenCalledWith({ questionId: null, passageCount: 0, isGuest: true });
+      await waitFor(() =>
+        expect(mocks.trackQuestionViewed).toHaveBeenCalledWith({ questionId: null, passageCount: 0, isGuest: true }),
+      );
     },
   );
 });

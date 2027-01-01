@@ -5,9 +5,9 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { BookOpen } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useAppContext } from "@/components/layout/AppShell";
+import { useAppContext } from "@/components/layout/AppContext";
 import { type TocResponse, getReadingProgress, ReaderMovedError, ReaderRemovedError, ReaderRestrictedError, type ContentsNode, type DocumentInfo, type HeldText, type ReadingProgress, type TocEntry } from "@/lib/api";
-import { loadToc } from "@/lib/reader-cache";
+import { loadToc, loadWholeToc } from "@/lib/reader-cache";
 import { ReaderRestrictedNotice } from "./ReaderRestrictedNotice";
 import { ReaderRemovedNotice } from "./ReaderRemovedNotice";
 import { certaintyTag, formatAttribution, formatDate, formatKind, formatTranslation, factNotes, type WorkInfo } from "@/lib/attribution";
@@ -25,7 +25,7 @@ import { NavPendingBar } from "@/components/common/NavPending";
 import { ReaderBackButton } from "./ReaderBackButton";
 import { useReaderBack } from "./useReaderBack";
 import { getGuestSessionToken } from "@/lib/trial";
-import { countByKind, normalizeForSearch } from "@/lib/contents-tree";
+import { countByKind, normalizeForSearch, UNLOADED } from "@/lib/contents-tree";
 import { chapterPath } from "@/lib/public-library/address";
 import { ContentsTree } from "./ContentsTree";
 import { heldCountLabel, placeHeldTexts, type OverviewEntry } from "@/lib/held-texts";
@@ -40,7 +40,11 @@ const KIND_PLURALS: Record<string, string> = {
 
 /** "6 parts · 612 questions · 3,120 articles", in the order the kinds first appear. */
 export function treeSummary(nodes: ContentsNode[]): string {
-  return [...countByKind(nodes)]
+  return countsSummary(countByKind(nodes));
+}
+
+function countsSummary(counts: Iterable<[string, number]>): string {
+  return [...counts]
     .filter(([kind]) => kind in KIND_PLURALS)
     .map(([kind, count]) => `${count.toLocaleString()} ${count === 1 ? kind : KIND_PLURALS[kind]}`)
     .join(" · ");
@@ -101,14 +105,23 @@ export interface PublicOverview {
   treeSummary?: string;
 }
 
-const UNLOADED = "unloaded:";
+function unloadedRow(node: ContentsNode): ContentsNode {
+  return { ...node, key: `${UNLOADED}${node.key}`, label: "Loading…", short_label: "Loading…", range_label: null, children: [] };
+}
+
+/** A tree the API sent without its lower levels, with a row standing in for each. */
+function withUnloadedRows(nodes: ContentsNode[], cut: ReadonlySet<string>): ContentsNode[] {
+  return nodes.map((node) => ({
+    ...node, children: cut.has(node.key) ? [unloadedRow(node)] : withUnloadedRows(node.children, cut),
+  }));
+}
 
 /** The first two levels of a tree. Below them one row stands in for what is not sent. */
 export function topOfTree(nodes: ContentsNode[], levels = 2): ContentsNode[] {
   return nodes.map((node) => ({
     ...node,
     children: levels > 1 || node.children.length === 0 ? topOfTree(node.children, levels - 1)
-      : [{ ...node, key: `${UNLOADED}${node.key}`, label: "Loading…", short_label: "Loading…", range_label: null, children: [] }],
+      : [unloadedRow(node)],
   }));
 }
 
@@ -139,8 +152,9 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
   // The request the API answered 410: the document was removed (2.4a).
   const [removed, setRemoved] = useState<{ request: string; tombstone: Tombstone } | null>(null);
   const [retryKey, setRetryKey] = useState(0);
-  // A public page's tree, while its lower levels are still to come.
-  const [treeState, setTreeState] = useState<"whole" | "loading" | "failed">(initial?.treeSummary ? "loading" : "whole");
+  // A very long tree, while its lower levels are still to come.
+  const [treeState, setTreeState] = useState<"whole" | "loading" | "again" | "failed">(initial?.treeSummary ? "loading" : "whole");
+  const [cutSummary, setCutSummary] = useState(initial?.treeSummary);
   const [guestToken, setGuestToken] = useState("");
   const requestRef = useRef(0);
   // Keyed by who is reading, not by the access token itself: the hourly token
@@ -170,7 +184,11 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
       if (requestId !== requestRef.current) return;
       setDocumentInfo(toc.document);
       setChapters(toc.chapters);
-      setContents(toc.contents?.length ? toc.contents : null);
+      const cut = toc.contents?.length ? toc.contents_cut : null;
+      setContents(!toc.contents?.length ? null
+        : cut ? withUnloadedRows(toc.contents, new Set(cut.keys)) : toc.contents);
+      setCutSummary(cut ? countsSummary(Object.entries(cut.counts)) : undefined);
+      setTreeState(cut ? "loading" : "whole");
       setHeld(toc.held_texts ?? []);
       setProgress(null);
       setQuery("");
@@ -206,18 +224,26 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
     };
   }, [docId, guestToken, guideBack, initial, isGuest, origin, preview, question, requestKey, retryKey, returnKey, signedIn]);
 
-  // The rest of a public page's tree.
+  // The rest of a very long tree.
   useEffect(() => {
-    if (treeState !== "loading" || !guestToken) return;
+    if ((treeState !== "loading" && treeState !== "again") || (!signedIn && !guestToken)) return;
     const controller = new AbortController();
-    loadToc({ token: null, guestToken }, docId, controller.signal).then((toc) => {
+    const timeout = setTimeout(() => { controller.abort(); setTreeState("failed"); }, 30_000);
+    loadWholeToc({ token: tokenRef.current, guestToken: guestToken || undefined }, docId, controller.signal).then((toc) => {
       if (controller.signal.aborted) return;
+      // All of it, so that nothing here describes an older version than the tree. A public
+      // page's own copy leaves out what such a page may not name, so there it stays.
+      if (!initial) {
+        setDocumentInfo(toc.document);
+        setHeld(toc.held_texts ?? []);
+      }
       setChapters(toc.chapters);
-      if (toc.contents?.length) setContents(toc.contents);
+      setContents(toc.contents?.length ? toc.contents : null);
+      setCutSummary(undefined);
       setTreeState("whole");
-    }, () => { if (!controller.signal.aborted) setTreeState("failed"); });
-    return () => controller.abort();
-  }, [docId, guestToken, treeState]);
+    }, () => { if (!controller.signal.aborted) setTreeState(treeState === "loading" ? "again" : "failed"); }).finally(() => clearTimeout(timeout));
+    return () => { clearTimeout(timeout); controller.abort(); };
+  }, [docId, guestToken, initial, signedIn, treeState]);
   const shownContents = useMemo(() => (contents && treeState === "failed" ? relabel(contents) : contents), [contents, treeState]);
 
   const loading = !initial && resolvedRequest !== requestKey && failedRequest !== requestKey;
@@ -363,7 +389,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
             {works.length > 0 && <WorksList works={works} />}
             <p className="mt-3 text-sm text-brand-muted">
               {documentInfo.chunk_count.toLocaleString()} passages · {contents
-                ? initial?.treeSummary ?? treeSummary(contents)
+                ? cutSummary ?? treeSummary(contents)
                 : `${chapters.length.toLocaleString()} ${chapters.length === 1 ? language.singular : language.plural}`}
               {held.length > 0 && ` · ${heldCountLabel(held.length)}`}
             </p>
@@ -397,6 +423,8 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false, initial
               key={documentInfo.id}
               nodes={shownContents ?? contents}
               filter={query}
+              rest={treeState === "whole" ? undefined : treeState === "failed" ? "failed" : "loading"}
+              onRetry={() => setTreeState("loading")}
               onOpen={(node) => {
                 if (!node.key.startsWith(UNLOADED)) openChapter(node.chapter_key, node.anchor);
                 else if (treeState === "failed") setTreeState("loading");

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useState } from "react";
 import { Bookmark as BookmarkIcon, BookOpen, Copy, ExternalLink, Pencil, Plus } from "lucide-react";
 import { updateBookmarkNote, type Bookmark } from "@/lib/api";
 import { passageTextLabels } from "@/lib/search-stream";
@@ -33,7 +33,7 @@ interface BookmarkCardProps {
   showToast: (message: string, type?: "success" | "error") => void;
 }
 
-export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToast }: BookmarkCardProps) {
+export const BookmarkCard = memo(function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToast }: BookmarkCardProps) {
   const [editing, setEditing] = useState(false);
   const [draftNote, setDraftNote] = useState("");
   const [saving, setSaving] = useState(false);
@@ -342,4 +342,4 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
       </div>
     </div>
   );
-}
+});

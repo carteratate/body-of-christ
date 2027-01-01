@@ -15,7 +15,7 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), prefetch: mocks.prefetch }),
   useSearchParams: () => new URLSearchParams(),
 }));
-vi.mock("@/components/layout/AppShell", () => import("@/test/chunk-card-mocks").then((m) => m.appShell));
+vi.mock("@/components/layout/AppContext", () => import("@/test/chunk-card-mocks").then((m) => m.appShell));
 vi.mock("@/lib/api", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/api")>(),
   submitLabel: mocks.submitLabel,

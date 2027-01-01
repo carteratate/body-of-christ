@@ -23,7 +23,7 @@ vi.mock("@/lib/api", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/api")>(),
   ...api,
 }));
-vi.mock("@/components/layout/AppShell", () => ({ useAppContext: () => shell.value }));
+vi.mock("@/components/layout/AppContext", () => ({ useAppContext: () => shell.value }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }) }));
 vi.mock("@/lib/analytics", () => ({ trackHistoryRestored: vi.fn(), trackSearchDeleted: vi.fn() }));
 

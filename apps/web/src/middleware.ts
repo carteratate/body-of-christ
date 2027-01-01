@@ -2,8 +2,9 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { authStateFromClaims, redirectWithSession, withSession, type AuthState } from "@/lib/supabase/middleware";
 import { carriedLinkMarkers } from "@/lib/analytics-rules";
-import { questionSlugs } from "@/lib/question-server";
-import { afterSignIn, QUESTIONS_PATH, questionSlugOf } from "@/lib/questions";
+import { API_IS_SLOW, questionSlugs, soon } from "@/lib/question-server";
+import { afterSignIn, questionPath, QUESTIONS_PATH, questionSlugOf, SIGNED_IN_SEGMENT } from "@/lib/questions";
+import { isSessionCookie } from "@/lib/session-cookie";
 
 export default async function middleware(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
@@ -80,10 +81,20 @@ export default async function middleware(request: NextRequest) {
   // app's loading screen sends a 200 before a page can say so. If the API cannot list them,
   // the page itself tries.
   if (pathname.startsWith(`${QUESTIONS_PATH}/`)) {
-    const slugs = await questionSlugs();
+    const slugs = await soon(questionSlugs(), request.headers.get("user-agent"));
+    // The page need not wait for it a second time before showing its loading screen.
+    if (slugs === undefined) request.headers.set(API_IS_SLOW, "1");
     const slug = questionSlugOf(pathname);
-    if (!slugs || (slug && slugs.includes(slug))) return supabaseResponse;
-    return withSession(NextResponse.rewrite(new URL("/questions/missing/page", request.url), { request }), supabaseResponse);
+    const rewrite = (path: string) => {
+      const target = request.nextUrl.clone();
+      target.pathname = path;
+      return withSession(NextResponse.rewrite(target, { request }), supabaseResponse);
+    };
+    if (slugs && !(slug && slugs.includes(slug))) return rewrite("/questions/missing/page");
+    // A session the refresh above has just ended is still listed, emptied.
+    const hasSession = request.cookies.getAll().some((cookie) => cookie.value !== "" && isSessionCookie(cookie.name));
+    return slug && hasSession ? rewrite(`${questionPath(slug)}/${SIGNED_IN_SEGMENT}`)
+      : slugs === undefined ? withSession(NextResponse.next({ request }), supabaseResponse) : supabaseResponse;
   }
 
   if (pathname === "/guest/about" || pathname === "/guest/about/sources" || pathname === "/guest/feedback" || pathname === "/guest/sources") {

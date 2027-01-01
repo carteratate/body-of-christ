@@ -4,7 +4,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import ReactDOM from "react-dom";
 import { IntentLink, Toast, useToast } from "@/components/common";
 import { QuestionPageSkeleton } from "@/components/common/PageSkeletons";
-import { useAppContext } from "@/components/layout/AppShell";
+import { useAppContext } from "@/components/layout/AppContext";
 import { useGuestGate } from "@/components/layout/guestGate";
 import { addBookmark, getQuestion, recordQuestionVisit, type QuestionContent } from "@/lib/api";
 import { trackPassageSaved, trackQuestionSearchStarted, trackQuestionViewed } from "@/lib/analytics";
@@ -13,6 +13,9 @@ import { GOLD_LIFT } from "@/lib/lift";
 import { passageToSave, withoutPassageToSave } from "@/lib/questions";
 import { whenVisited } from "@/lib/whenVisited";
 import { ChunkCard } from "./ChunkCard";
+
+/** The title of a page the server could not name. */
+const UNNAMED = "TheoCorpus";
 
 type LoadState =
   | { status: "loading" }
@@ -60,6 +63,13 @@ function QuestionPageInner({ slug, initialQuestion }: { slug: string; initialQue
   const questionId = question?.id ?? null;
   const passageCount = question?.results.length ?? 0;
   const loading = state.status === "loading";
+  // The server names the page, unless the question came too late for it.
+  const title = question && `${question.question} | TheoCorpus`;
+  useEffect(() => {
+    if (!title || document.title !== UNNAMED) return;
+    document.title = title;
+    return () => { if (document.title === title) document.title = UNNAMED; };
+  }, [title]);
   useEffect(() => {
     if (loading) return;
     return whenVisited(() => trackQuestionViewed({ questionId, passageCount, isGuest }));

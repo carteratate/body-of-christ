@@ -3,7 +3,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
-import { AppContext, type AppContextValue } from "./AppShell";
+import { AppContext, type AppContextValue } from "./AppContext";
 import { Sidebar } from "./Sidebar";
 import { ShellFrame } from "./ShellFrame";
 import { GuestGateContext, type GuestGate } from "./guestGate";
@@ -18,6 +18,7 @@ import {
   guestSearchSummaries, subscribeGuestSearches, type GuestSearchSummary,
 } from "@/lib/search-experience/useSearchPageExperience";
 import type { SignupReason } from "@/lib/analytics";
+import { useReaderAhead } from "@/lib/useReaderAhead";
 import { getPublicLibrary, type SourceDocument } from "@/lib/api";
 
 export function GuestShell({ children }: { children: React.ReactNode }) {
@@ -36,6 +37,7 @@ export function GuestShell({ children }: { children: React.ReactNode }) {
   // never needs it.
   const [sources, setSources] = useState<SourceDocument[]>([]);
   const [sourcesStatus, setSourcesStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  useReaderAhead(true, true);
   const onLibrary = pathname === GUEST_LIBRARY_PATH;
   const loadSources = useCallback(() => {
     setSourcesStatus("loading");

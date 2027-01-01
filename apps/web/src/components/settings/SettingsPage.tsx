@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Settings as SettingsIcon, Church, LogOut } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import { useAppContext } from "@/components/layout/AppShell";
+import { useAppContext } from "@/components/layout/AppContext";
 import { updatePreferences, type Preferences } from "@/lib/api";
 import { SettingsPageSkeleton } from "@/components/common/PageSkeletons";
 import { setResultCardStyle, useResultCardStyle, type ResultCardStyle } from "@/lib/result-card-style";
