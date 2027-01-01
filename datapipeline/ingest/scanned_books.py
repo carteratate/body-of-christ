@@ -91,6 +91,14 @@ MARMION_MYSTERIES = Book(
     "Edinburgh: Sands; St. Louis: B. Herder, 1924), Internet Archive scan, OCR checked against "
     "the page images (1.2f)")
 
+MARMION_MONK = Book(
+    "tyburn-marmion-ideal-of-the-monk", "christidealofmon0000unse", "christ-the-ideal-of-the-monk",
+    "Christ the Ideal of the Monk", "Columba Marmion", 1922, "treatise",
+    "Christ the Ideal of the Monk: Spiritual Conferences on the Monastic and Religious Life, by "
+    "D. Columba Marmion, Abbot of Maredsous, translated from the French by a nun of Tyburn "
+    "Convent (8th ed., St. Louis: B. Herder, undated; imprimatur 1926), Internet Archive scan, "
+    "OCR checked against the page images (1.2f)")
+
 CONTRA_GENTILES_1 = Book(
     "dominican-aquinas-contra-gentiles-1", "summacontragenti01thomuoft", "contra-gentiles-1",
     "Summa Contra Gentiles, Book I", "Thomas Aquinas", 1259, "treatise",
@@ -333,12 +341,51 @@ ALCANTARA_TREATISE = Book(
     "M. Fithian, 1844), Internet Archive scan, OCR checked against the page images (5.6c)",
     date_display="about 1556")
 
+ALACOQUE_LIFE = Book(
+    "walmer-alacoque-autobiography", "lifeofsaintmarga0000marg", "life-written-by-herself",
+    "Life of Saint Margaret Mary Alacoque, Written by Herself", "Margaret Mary Alacoque", 1726,
+    "other",
+    "Life of Saint Margaret Mary Alacoque Written by Herself, translation of the authentic French "
+    "text by the Sisters of the Visitation, Roselands, Walmer (Walmer: Visitation Library, 1930), "
+    "Internet Archive scan, OCR checked against the page images (5.6c)",
+    date_display="1685 to 1686")
+
 MONTFORT_SECRET = Book(
     "artbook-montfort-secret-of-mary", "secretofmaryunve00grig", "secret-of-mary",
     "The Secret of Mary", "Louis de Montfort", 1716, "treatise",
     "The Secret of Mary Unveiled to the Devout Soul, translated by A. P. J. Cruikshank (London: "
     "Art and Book Company, 1909), Internet Archive scan, OCR checked against the page images "
     "(5.6c)", date_display="by 1716")
+
+GROU_INTERIOR_SOULS = Book(
+    "anselm-grou-interior-souls", "manualforinterio00grouiala", "manual-for-interior-souls",
+    "Manual for Interior Souls", "Jean-Nicolas Grou", 1803, "treatise",
+    "Manual for Interior Souls, a collection of unpublished writings, 2nd edition (London: "
+    "S. Anselm's Society, 1890), Internet Archive scan, OCR checked against the page images "
+    "(5.6c)", date_display="by 1803",
+    translation="Anonymous translation (S. Anselm's Society, 1890)")
+
+
+PAUL_CROSS_FLOWERS_NOTE = ("Passages from his letters, with some of his sayings, translated from a "
+                           "French collection.")
+PAUL_CROSS_FLOWERS = Book(
+    "benziger-paul-cross-flowers", "FlowersOfThePassion", "flowers-of-the-passion",
+    "Flowers of the Passion", "Paul of the Cross", 1775, "letter",
+    "Flowers of the Passion: Thoughts of St. Paul of the Cross, gathered from his letters by "
+    "Louis Th. de Jésus-Agonisant, translated by Ella A. Mulligan (New York: Benziger Brothers, "
+    "1893), Internet Archive scan, OCR checked against the page images (5.6c)",
+    date_display="by 1775", notes=PAUL_CROSS_FLOWERS_NOTE)
+
+
+ANGELA_NOTE = ("Dictated to her confessor, the Franciscan friar Arnaldo, who wrote it down in Latin; the "
+               "account of her death is by her companions. Translated from an old Italian version, "
+               "which put the parts in another order.")
+ANGELA_CONSOLATION = Book(
+    "chatto-angela-divine-consolation", "divineconsolatio00angeuoft", "book-of-divine-consolation",
+    "The Book of Divine Consolation", "Angela of Foligno", 1309, "treatise",
+    "The Book of Divine Consolation of the Blessed Angela of Foligno, translated from the Italian "
+    "by Mary G. Steegmann (London: Chatto and Windus; New York: Duffield, 1909), Internet Archive "
+    "scan, OCR checked against the page images (5.6c)", date_display="by 1309", notes=ANGELA_NOTE)
 
 LITTLE_FLOWERS = Book(
     "kegan-little-flowers", "littleflowersofs00unse", "little-flowers",
@@ -461,7 +508,8 @@ BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, C
                            BELLARMINE_SEVEN_WORDS, BERNARD_SEASONS,
                            TERESA_EXCLAMATIONS, TERESA_CONCEPTIONS, TERESA_MAXIMS,
                            TERESA_POEMS, BONAVENTURE_HOLINESS, ALCANTARA_TREATISE,
-                           MONTFORT_SECRET)
+                           MONTFORT_SECRET, ALACOQUE_LIFE, GROU_INTERIOR_SOULS,
+                           PAUL_CROSS_FLOWERS, ANGELA_CONSOLATION, MARMION_MONK)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
