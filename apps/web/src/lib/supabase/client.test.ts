@@ -37,3 +37,9 @@ it("keeps a session Supabase is too busy to renew, and ends one it refuses", asy
   expect(await afterRenewal(429)).toMatchObject({ kept: true, signedOut: false, failed: true });
   expect(await afterRenewal(400)).toEqual({ kept: false, signedOut: true, failed: true, asked: 1 });
 });
+
+it("does not keep someone signing in waiting for the old session", async () => {
+  window.history.replaceState(null, "", "/login");
+  expect(await afterRenewal(429)).toMatchObject({ failed: true, asked: 1 });
+  window.history.replaceState(null, "", "/");
+});

@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { claimGuestSession, getBookmarkIds, getPreferences, getSearchHistoryPage, getSources, GuestClaimHttpError, type Preferences, type SearchSummaryV2, type SourceDocument } from "@/lib/api";
 import { clearGuestSession, getGuestPreferenceDraft, getGuestSavedChunkIds, peekGuestSessionToken } from "@/lib/trial";
 import { clearFeedbackContext } from "@/lib/feedbackContext";
-import { clearLibraryFilter } from "@/lib/library-filter";
+import { claimLibraryFilter, clearLibraryFilter } from "@/lib/library-filter";
 import { trackGuestClaim } from "@/lib/analytics";
 import { whenIdle } from "@/lib/whenIdle";
 import { claimMovedWork } from "@/lib/analytics-rules";
@@ -354,6 +354,7 @@ export function AppShell({ missing = false, children }: {
       if (error) throw error;
       const initialUserId = data.session?.user.id ?? null;
       authUserIdRef.current = initialUserId;
+      if (initialUserId) claimLibraryFilter(initialUserId);
       setUserId(initialUserId);
       const t = data.session?.access_token ?? null;
       setToken(t);

@@ -151,6 +151,21 @@ it("forgets what was typed in the Library when the reader signs out or another s
   }
 });
 
+it("forgets another account's Library search when its session ended without a sign-out", async () => {
+  const open = async (id: string) => {
+    state.getSession.mockResolvedValue({ data: { session: { access_token: id, user: { id } } } });
+    render(<AppShell><Probe /></AppShell>);
+    await screen.findByText(/^loaded/);
+    cleanup();
+  };
+  await open("user-1");
+  keepLibraryFilter(false, { query: "on prayer", collection: "all" });
+  await open("user-1");
+  expect(readLibraryFilter(false)?.query).toBe("on prayer");
+  await open("user-2");
+  expect(readLibraryFilter(false)).toBeNull();
+});
+
 describe("search history", () => {
   it("keeps a reload that a deletion overtakes, without the deleted search", async () => {
     state.getSearchHistoryPage.mockResolvedValueOnce(historyPage("old", "doomed"));

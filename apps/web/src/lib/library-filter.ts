@@ -2,6 +2,7 @@
 // returning from a document, until the reader signs out.
 // The guest Library keeps its own, so signing out never shows the account's search.
 const KEYS = { account: "theocorpus-library-search", guest: "theocorpus-guest-library-search" };
+const OWNER_KEY = "theocorpus-library-search-owner";
 const keyFor = (isGuest: boolean) => isGuest ? KEYS.guest : KEYS.account;
 
 export interface LibraryFilter { query: string; collection: string }
@@ -25,6 +26,16 @@ export function keepLibraryFilter(isGuest: boolean, search: LibraryFilter): void
   } catch {
     // Storage unavailable: the search still works, it just is not kept.
   }
+}
+
+/** Forgets the account's search when this tab last belonged to another account, whose session
+ *  ended without a sign-out. Called before the Library is shown. */
+export function claimLibraryFilter(userId: string): void {
+  try {
+    const owner = sessionStorage.getItem(OWNER_KEY);
+    if (owner && owner !== userId) sessionStorage.removeItem(KEYS.account);
+    sessionStorage.setItem(OWNER_KEY, userId);
+  } catch { /* nothing was kept */ }
 }
 
 export function clearLibraryFilter(): void {
