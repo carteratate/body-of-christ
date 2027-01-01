@@ -14,12 +14,18 @@ from app.config import settings
 logger = logging.getLogger(__name__)
 
 
+def from_our_proxy(request: Request) -> bool:
+    """Whether the request carries the secret our own web server sends."""
+    supplied = request.headers.get("x-internal-secret")
+    return bool(settings.internal_api_secret) and supplied is not None and hmac.compare_digest(
+        supplied.encode("utf-8", "replace"), settings.internal_api_secret.encode())
+
+
 def trusted_proxy_ip(request: Request) -> str | None:
     """The client IP our own proxy forwarded, as sent, or None when the request does not
     carry the proxy's secret or names no IP."""
     proxy_ip = request.headers.get("x-theocorpus-client-ip")
-    supplied_secret = request.headers.get("x-internal-secret")
-    if settings.internal_api_secret and supplied_secret == settings.internal_api_secret and proxy_ip:
+    if proxy_ip and from_our_proxy(request):
         return proxy_ip
     return None
 

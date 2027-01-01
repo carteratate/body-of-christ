@@ -19,6 +19,7 @@ from starlette.responses import JSONResponse
 from app import corpus_schema
 from app.corpus_lifecycle import CorpusLifecycleError
 from app.db import close_pool, get_pool, init_pool
+from app.guest_identity import from_our_proxy
 from app.rag.api_keys import close_api_keys, init_api_keys, is_ready as hyde_is_ready
 from app.rag.steps.embed import close_embed, init_embed, is_ready as embed_is_ready
 from app.rag.steps.hyde_luna import close as close_hyde_luna, init as init_hyde_luna
@@ -139,14 +140,17 @@ async def lifespan(app: FastAPI):
             f"CORPUS_READ_SCHEMA is {settings.corpus_read_schema!r}: the API serves only "
             "the public schema"
         )
+    if not settings.internal_api_secret:
+        # Every route trusts the web server to be its only caller.
+        if settings.app_env == "production":
+            raise RuntimeError("INTERNAL_API_SECRET is required in production")
+        logger.warning("INTERNAL_API_SECRET is not set — all requests will bypass the secret check")
     try:
         await init_pool()
     except Exception as exc:
         logger.warning("DB pool init failed (%s); starting without DB", exc.__class__.__name__)
     # Which corpus-cleanup objects (0042) exist; re-read lazily every five minutes.
     await corpus_schema.current()
-    if not settings.internal_api_secret:
-        logger.warning("INTERNAL_API_SECRET is not set — all requests will bypass the secret check")
     init_embed()
     init_qdrant()
     # Whether search can filter on `searchable` yet (2.2b); re-read every five minutes.
@@ -190,7 +194,9 @@ async def lifespan(app: FastAPI):
     await close_pool()
 
 
-app = FastAPI(title="theocorpus-api", lifespan=lifespan)
+# A path with a stray slash at its end is not found, not redirected: behind the proxies the
+# redirect would name this server's own plain http address.
+app = FastAPI(title="theocorpus-api", lifespan=lifespan, redirect_slashes=False)
 
 
 @app.exception_handler(CorpusLifecycleError)
@@ -223,7 +229,7 @@ class InternalSecretMiddleware(BaseHTTPMiddleware):
             return await call_next(request)
         if not settings.internal_api_secret:
             return await call_next(request)
-        if request.headers.get("x-internal-secret") != settings.internal_api_secret:
+        if not from_our_proxy(request):
             return JSONResponse(status_code=401, content={"detail": "Unauthorized"})
         return await call_next(request)
 
