@@ -2541,6 +2541,13 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - OCR work `herder-bonaventure-holiness-of-life`: AI readers (Opus) checked every printed line against its photograph, with planted errors among the lines; 386 tracked fixes, no model-correction step.
   - Checks: a fresh AI checker compared 26 passages, 2 of them holding 6 planted errors, with the page images: all 6 found, and six slips of ours (two word-ends repeated at a page turn, four paragraphs run on at the top of a page), put right. The top of every page was then looked at for paragraph breaks, and one more was put right.
   - At merge: move the scan folder into the shared `sources/theologians/`.
+- **As built (the Baltimore Catechism No. 3, 1 Jan 2027; held for the books publish batch; stacked on Bonaventure's *Holiness of Life*; ordered by Carter 31 Dec 2026):**
+  - Edition: *A Catechism of Christian Doctrine, No. 3*, with Thomas L. Kinkead's supplement (New York: Benziger Brothers, 1921), Internet Archive `baltimore-catechism-no.-3-kinkead-1921`. The copy scanned names Pius XI, so it was printed after February 1922 from the 1921 edition.
+  - One document in the catechism collection: the prayers, the questions on them, and 37 lessons; 1,400 questions in 304 passages. A passage holds whole questions, each with its full answer.
+  - Readers see the caution "A historical catechism (1921 text); for current teaching and Church law see the Catechism of the Catholic Church." (provisional wording, `card_notes.py`).
+  - OCR work `kinkead-baltimore-catechism-3`: 1,395 tracked fixes, no model-correction step. Project Gutenberg's typed copy (14553) helped to find misreadings; it follows a later reprint with changed rules (the one-hour Communion fast, medicine, fasting ages), and wherever it parts from the 1921 print the print was kept from the page image.
+  - Checks: AI readers (Opus) checked every line where the scan and our text part; a fresh AI checker compared 43 passages with the page images, 3 of them holding 9 planted errors: all 9 found, and eight small slips of ours. The whole text was then compared with the OCR of two separate uploads of the print, every place where both read against ours was looked at on the page, and 13 slips were put right in all.
+  - At merge: move the scan folder into the shared `sources/catechism/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"

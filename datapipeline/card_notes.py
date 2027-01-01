@@ -979,6 +979,7 @@ WRITTEN_IN_ENGLISH = frozenset({
     "94b9de03-f2f7-5c0d-b28c-e656a846dc39",   # A Letter to the Duke of Norfolk
     "aca61adb-6996-588e-b4d0-ef742ecc9935",   # Discourses to Mixed Congregations
     "fbacf825-ac91-5867-a593-849ec982eefe",   # Meditations and Devotions (Newman)
+    "92705ecb-a589-523b-b12a-9c2b277b8d70",   # Baltimore Catechism No. 3
 })
 
 

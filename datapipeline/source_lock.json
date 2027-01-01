@@ -3487,6 +3487,28 @@
  },
  {
   "collection": "catechism",
+  "path": "catechism/baltimore-catechism-no.-3-kinkead-1921/baltimore-catechism-no.-3-kinkead-1921_djvu.xml",
+  "sha256": "28983992f6b1f36958a653a4c93104d3c058ac00cde53cc7d100e68a30de198a",
+  "bytes": 6374052,
+  "url": "https://archive.org/download/baltimore-catechism-no.-3-kinkead-1921/baltimore-catechism-no.-3-kinkead-1921_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "catechism",
+  "path": "catechism/baltimore-catechism-no.-3-kinkead-1921/baltimore-catechism-no.-3-kinkead-1921_page_numbers.json",
+  "sha256": "c091e6a0c6ffc4a7a2c7f72f03f5dc986804c99d8d148eea7bf2d3762fa145e8",
+  "bytes": 63031,
+  "url": "https://archive.org/download/baltimore-catechism-no.-3-kinkead-1921/baltimore-catechism-no.-3-kinkead-1921_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "catechism",
   "path": "catechism/catechismofcounc0000jose/catechismofcounc0000jose_djvu.txt",
   "sha256": "16d93090eb45dcd5b99fa724a318e5e1a42107fc8554040019feb81d9f38292c",
   "bytes": 1321558,
