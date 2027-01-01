@@ -5,6 +5,7 @@ import os
 import re
 
 import pytest
+from lxml import etree
 
 from ingest import print_wording
 
@@ -44,6 +45,17 @@ def test_a_fix_the_source_does_not_bear_stops_the_build(fixes, message):
 def test_a_footnote_is_left_alone_and_cannot_hide_a_fix():
     out = print_wording.correct(_XML, [_fix("a-p1", "law, save by", "light, save by")])
     assert "Thy light, save by Thy<note" in out and '<p id="n-p1">law, save by</p>' in out
+
+
+def test_a_lost_chapter_opening_begins_a_chapter_that_holds_the_rest():
+    xml = '<div2 title="I" id="a"><p id="a-p1">Ours, then later.</p><p id="a-p2">End.</p></div2>'
+    out = print_wording.correct(
+        xml, [_fix("a-p1", "then", "so. ¶ § CHAPTER II. | Of it. ¶ It was")], "f.xml")
+    root = etree.fromstring(f"<r>{out}</r>")
+    assert [d.get("id") for d in root] == ["a", "a-s1"]
+    assert ["".join(e.itertext()) for e in root[1]] == ["CHAPTER II.", "Of it.", "It was later.", "End."]
+    with pytest.raises(ValueError, match="not directly in a chapter"):
+        print_wording.correct('<p id="a-p1">then</p>', [_fix("a-p1", "then", "x ¶ § II | y ¶ z")], "f")
 
 
 def _files():

@@ -237,7 +237,11 @@ def _insert_after(div: Element, block: Element, new: list) -> None:
 
 # Passages holding the scan's text, by chapter: the paragraphs (locators) it is in.
 SCANNED: dict[str, set[str]] = {}
+# The words `print_wording` put back in the other homilies, from another scan of the edition:
+# its new paragraphs, and the two of ours that took words without a new one.
 _RESTORED = re.compile(r"-s\d+$")
+_RESTORED_IN = {"iii.IV_1": "p88", "iii.XXV": "p60"}
+RESTORED_SCAN = "nicenepostnicene0010unse_i7n8"
 
 
 def _scan_paragraphs(div: Element, after: Element, texts: list[str], start: int) -> list:
@@ -350,6 +354,9 @@ def label_scanned(document: Document) -> Document:
     `print_wording` put back in the other homilies)."""
     for p in document.passages:
         mine = SCANNED.get(p.chapter_key, set())
-        if any(locator in mine or _RESTORED.search(locator) for locator, _ in (p.source_units or ())):
+        locators = [locator for locator, _ in (p.source_units or ())]
+        if any(x in mine for x in locators):
             label_passage(p, SCAN)
+        elif any(_RESTORED.search(x) or x == _RESTORED_IN.get(p.chapter_key) for x in locators):
+            label_passage(p, RESTORED_SCAN)
     return document

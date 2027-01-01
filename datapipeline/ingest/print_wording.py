@@ -13,7 +13,9 @@ stops the build.
 
 Text the copy lost may run over the print's paragraphs: each `¶` in a `replace` ends our
 paragraph and begins another, `<id>-s1`, `<id>-s2`, ... (`-s` for the scan it was read
-from, as `npnf110` names them); what was left of ours ends the last of them.
+from, as `npnf110` names them); what was left of ours ends the last of them. A part
+`§ <heading> | <summary>` ends our chapter there too and begins another, `<div id>-s1`, that
+holds the rest of it.
 """
 from __future__ import annotations
 
@@ -25,6 +27,7 @@ from functools import lru_cache
 FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "print_wording")
 _PARAGRAPH = re.compile(r'<p\b[^>]*?\bid="([^"]+)"[^>]*?(?<!/)>(.*?)</p>', re.DOTALL)
 _BREAK = re.compile(r"\s*¶\s*")
+_DIV = re.compile(r'<(/?)(div\d)\b(?:[^>]*?\bid="([^"]+)")?[^>]*>')
 _NOTE = re.compile(r"<note\b[^>]*?(?<!/)>.*?</note>", re.DOTALL)
 
 
@@ -75,12 +78,31 @@ def _edit(m: re.Match, fix: dict, name: str) -> tuple[int, int, str]:
     if m[2].count(fix["find"]) != 1:
         raise ValueError(f"{name}: {m[1]}: {fix['find']!r} not found exactly once")
     start = m.start(2) + m[2].index(fix["find"])
-    return start, start + len(fix["find"]), _paragraphs_in(m, fix["replace"])
+    return start, start + len(fix["find"]), _paragraphs_in(m, fix["replace"], name)
 
 
-def _paragraphs_in(m: re.Match, text: str) -> str:
+def _paragraphs_in(m: re.Match, text: str, name: str) -> str:
     first, *rest = _BREAK.split(text)
     opening = m[0][:m.start(2) - m.start()]
-    return first + "".join(
-        "</p>\n" + opening.replace(f'id="{m[1]}"', f'id="{m[1]}-s{n}"') + part
-        for n, part in enumerate(rest, 1))
+    out, close = [first], "</p>\n"
+    for n, part in enumerate(rest, 1):
+        if part.startswith("§ "):
+            out.append(close + _chapter(m, *part[2:].split(" | ")[:2], name))
+            close = ""
+            continue
+        out.append(close + opening.replace(f'id="{m[1]}"', f'id="{m[1]}-s{n}"') + part)
+        close = "</p>\n"
+    return "".join(out)
+
+
+def _chapter(m: re.Match, heading: str, summary: str, name: str) -> str:
+    """The end of the chapter `m` stands in and the opening of the next, in the file's tags."""
+    last = None
+    for last in _DIV.finditer(m.string, 0, m.start()):
+        pass
+    if last is None or last[1]:
+        raise ValueError(f"{name}: {m[1]}: not directly in a chapter")
+    div = f"{last[3]}-s1"
+    return (f'</{last[2]}>\n<{last[2]} title="{heading}" id="{div}">\n'
+            f'<h3 id="{div}-p0.1">{heading}</h3>\n'
+            f'<p class="ChapterSummary" id="{div}-p1">{summary}</p>\n')

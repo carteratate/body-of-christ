@@ -1297,10 +1297,11 @@ def test_gerontius_is_the_poem_in_its_seven_sections_line_by_line():
 def test_genoa_is_its_three_works_chapters():
     doc = _built()["Life and Doctrine of Saint Catherine of Genoa"]
     labels = _labels(doc)
-    assert len(labels) == 103
+    assert len(labels) == 104       # XXXIV, whose opening the copy lost, among them
     assert labels[0].startswith("Life · Chapter I. Of the parents and ancestors")
     assert labels[-1].startswith("Treatise on Purgatory · Chapter XVII.")
     assert any(l.startswith("Spiritual Dialogue · Second Part · Chapter I.") for l in labels)
+    assert any(l.startswith("Life · Chapter XXXIV. How God gave the saint") for l in labels)
     first = doc.passages[0]
     assert [(t, lvl) for t, lvl, _ in _heads(first)] == [
         ("LIFE AND DOCTRINE OF SAINT CATHERINE OF GENOA", 1), ("CHAPTER I", 1),

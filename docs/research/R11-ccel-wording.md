@@ -14,7 +14,7 @@ The same kinds of slip as in the Summa: a word mistyped or misread into another 
 4. Every slip that changes the sense, every doubtful one, and every one that could not be written plainly was settled from a photograph of the printed page: 1,512 places, 1,344 corrected and 168 left. The rest, plain typing slips on which two scans agree, follow the scan's text. A fresh AI reader then read all 2,184 of those corrected sentences and turned down or sent on 51, and another read all 1,344 page-settled ones again, opening the page for 700: one was wrong, and is right now.
 5. A second search looked for print that our copy holds nowhere, between two words that stand side by side in ours. Of 840 places 27 were lost text, and one of those the book's adapter already restores; the rest were footnotes and headings. The other 26, about 10,400 words, were copied from the page images and compared with a second scan (the Life of Catherine of Genoa has one scan only).
 
-The result is `ingest/print_wording/`, one file for each source: 3,487 corrections, each with the printed volume and the page image it rests on. They are made as the source is read (`ingest/print_wording.py`), so the vendored files stay as they came. No human has checked them.
+The result is `ingest/print_wording/`, one file for each source: 3,489 corrections, each with the printed volume and the page image it rests on. They are made as the source is read (`ingest/print_wording.py`), so the vendored files stay as they came. No human has checked them.
 
 ## Limits
 
