@@ -2516,6 +2516,12 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - OCR work `dominican-aquinas-contra-gentiles-4`: AI readers (Opus) checked every printed line against its photograph, with 35 planted errors among the lines, all found: 847 tracked fixes, no model-correction step. One wrong reference put right from the page-foot note (Prov. viii. 24, 25 in chapter 3, printed "24, 35").
   - Checks: each chapter's length against the Leonine Latin (corpusthomisticum.org, used only to check): median 1.09, no chapter short. Blind scan check of 54 passages, 4 of them holding 12 planted errors, all found; no error of ours.
   - At merge: move the scan folder into the shared `sources/theologians/`.
+- **As built (Bellarmine's *Seven Words Spoken by Christ on the Cross*, 1 Jan 2027; held for the books publish batch; stacked on *Summa Contra Gentiles*, Book IV; ordered by Carter 31 Dec 2026):**
+  - Edition: *The Seven Words Spoken by Christ on the Cross*, translated from the Latin, reprinted from the *Messenger of the Sacred Heart* (London: Burns and Oates, 1877), Internet Archive `sevenwordsspoken00bell`, preface and pp. 1–171. The translator is not named, so the card reads "Anonymous translation (Burns and Oates, 1877)". The work dates from 1618; genre treatise.
+  - One document: Bellarmine's preface, Book I (12 chapters) and Book II (24 chapters), 128 passages, 309,859 characters. Left out: the contents, page-foot notes (Scripture references) and running heads.
+  - OCR work `burns-bellarmine-seven-words`: AI readers (Opus) checked every printed line against its photograph, with 55 planted errors among the lines; 2,499 tracked fixes, no model-correction step. The printer often left out the quotation mark where italics begin or end: where the italics show the place it is supplied and recorded, as are a few certain misprints ("there crosses", "proxmity", "wordly").
+  - Checks: a fresh AI checker compared 46 passages and 4 passages with planted errors against the page images; it found all 12 planted errors and no wrong word of ours. 6 tests cover the book.
+  - At merge: move the scan folder into the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"

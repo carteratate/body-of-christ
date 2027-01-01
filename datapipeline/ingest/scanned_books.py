@@ -259,7 +259,8 @@ BELLARMINE_SEVEN_WORDS = Book(
     "The Seven Words Spoken by Christ on the Cross", "Robert Bellarmine", 1618, "treatise",
     "The Seven Words Spoken by Christ on the Cross, translated from the Latin of Cardinal "
     "Bellarmine, reprinted from the Messenger of the Sacred Heart (London: Burns and Oates, "
-    "1877), Internet Archive scan, OCR checked against the page images (5.6c)")
+    "1877), Internet Archive scan, OCR checked against the page images (5.6c)",
+    translation="Anonymous translation (Burns and Oates, 1877)")
 
 LITTLE_FLOWERS = Book(
     "kegan-little-flowers", "littleflowersofs00unse", "little-flowers",
