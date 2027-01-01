@@ -8359,5 +8359,23 @@
   "find": "\nDEAREST brethren,",
   "replace": "\nDearest brethren,",
   "why": "p. 133: the capitals of a chapter’s first word."
+ },
+ {
+  "passage": "0005",
+  "find": "“pusillaniminity of",
+  "replace": "“pusillanimity of",
+  "why": "pp. 138–139: the printer’s slip: letters printed twice."
+ },
+ {
+  "passage": "0057",
+  "find": "obstinancy",
+  "replace": "obstinacy",
+  "why": "pp. 203–204: the printer’s slip: a letter too many."
+ },
+ {
+  "passage": "0003",
+  "find": "some-what",
+  "replace": "somewhat",
+  "why": "pp. 134–136: a word the print divides at a line’s end."
  }
 ]

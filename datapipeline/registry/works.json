@@ -90861,6 +90861,48 @@
   "card_translator": "Translated by a Priest of Mount Melleray (1921)"
  },
  {
+  "work_id": "medieval/theologians-stbernardssermon0001prie-y4z3-sermons-on-psalm-90",
+  "document_id": "c2b92030-5175-51b7-8dc8-0f2aa7c92f65",
+  "collection": "medieval",
+  "source_key": "theologians/stbernardssermon0001prie_y4z3/sermons-on-psalm-90",
+  "title": "Sermons on Psalm 90",
+  "author": "Bernard of Clairvaux",
+  "frozen_on": "2027-01-01",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "sermon",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1153,
+  "date_display": "12th century",
+  "translation": "",
+  "source_credit": "Translated by a Priest of Mount Melleray (1921)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by a Priest of Mount Melleray (1921)"
+ },
+ {
   "work_id": "medieval/theologians-stbernardssermon01bern-sermons-on-the-canticle",
   "document_id": "c1c4a2d5-e093-51c6-9e04-c1f01f02bc78",
   "collection": "medieval",
