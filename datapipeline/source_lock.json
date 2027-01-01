@@ -13602,6 +13602,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/holinessoflifebe00bona/holinessoflifebe00bona_djvu.xml",
+  "sha256": "8808061079f62f6b83890c83d109a0b8b164b40de4b5690e5c610b979ef48754",
+  "bytes": 2039418,
+  "url": "https://archive.org/download/holinessoflifebe00bona/holinessoflifebe00bona_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/holinessoflifebe00bona/holinessoflifebe00bona_page_numbers.json",
+  "sha256": "2f89b0dc43184ea71edcc1ff239a5e846bdf660cac9010716fa9eda951c788e3",
+  "bytes": 25590,
+  "url": "https://archive.org/download/holinessoflifebe00bona/holinessoflifebe00bona_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/hopkins-1918/page-110.wiki",
   "sha256": "28ef1f3e9531d19388a31a6b679f63b565f6e1c09c235809be95c0213ddc1c9d",
   "bytes": 1025,
@@ -13888,6 +13910,28 @@
   "url": "https://archive.org/download/meditationsdevot00newmuoft/meditationsdevot00newmuoft_page_numbers.json",
   "acquired": "2026-12-31",
   "hashed_on": "2026-12-31",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/minorworksofstte00tere_0/minorworksofstte00tere_0_djvu.xml",
+  "sha256": "75ed2f98c733f21eb3b24c018e2ac67ec5be8df8f0cad3adfd0926d585c86ee1",
+  "bytes": 5949055,
+  "url": "https://archive.org/download/minorworksofstte00tere_0/minorworksofstte00tere_0_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/minorworksofstte00tere_0/minorworksofstte00tere_0_page_numbers.json",
+  "sha256": "4b07797752445e3eeda52b03f1504175d1e91825fb04efe8d34a1f696303c323",
+  "bytes": 55497,
+  "url": "https://archive.org/download/minorworksofstte00tere_0/minorworksofstte00tere_0_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
   "role": "vendored-unregistered",
   "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  },

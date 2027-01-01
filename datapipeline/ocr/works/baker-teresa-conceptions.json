@@ -105,5 +105,20 @@
   "unit": "work"
  },
  "reader_view": "ingest.scanned_books:reader_view",
- "names": []
+ "names": [
+  "alcantara",
+  "askest",
+  "bestowest",
+  "comest",
+  "cometh",
+  "cordobilla",
+  "desolations",
+  "domo",
+  "flatteries",
+  "jhs",
+  "mandatum",
+  "seemest",
+  "showest",
+  "wrapt"
+ ]
 }

@@ -1,0 +1,159 @@
+[
+ {
+  "kind": "drop",
+  "paras": [
+   "HOLINESS OF LIFE"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "preface",
+  "level": 1,
+  "label": "Preface",
+  "short": "Preface",
+  "paras": [
+   "PREFACE"
+  ],
+  "show": [
+   "Preface"
+  ]
+ },
+ {
+  "kind": "skip",
+  "paras": [
+   "FOREWORD"
+  ]
+ },
+ {
+  "kind": "drop",
+  "paras": [
+   "HOLINESS OF LIFE"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1",
+  "level": 1,
+  "label": "Chapter 1. True Self-knowledge",
+  "short": "Chapter 1",
+  "paras": [
+   "CHAPTER I",
+   "TRUE SELF-KNOWLEDGE"
+  ],
+  "show": [
+   "Chapter I",
+   "True Self-knowledge"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2",
+  "level": 1,
+  "label": "Chapter 2. True Humility",
+  "short": "Chapter 2",
+  "paras": [
+   "CHAPTER II",
+   "TRUE HUMILITY"
+  ],
+  "show": [
+   "Chapter II",
+   "True Humility"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3",
+  "level": 1,
+  "label": "Chapter 3. Perfect Poverty",
+  "short": "Chapter 3",
+  "paras": [
+   "CHAPTER III",
+   "PERFECT POVERTY"
+  ],
+  "show": [
+   "Chapter III",
+   "Perfect Poverty"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "4",
+  "level": 1,
+  "label": "Chapter 4. Silence",
+  "short": "Chapter 4",
+  "paras": [
+   "CHAPTER IV",
+   "SILENCE"
+  ],
+  "show": [
+   "Chapter IV",
+   "Silence"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5",
+  "level": 1,
+  "label": "Chapter 5. The Practice of Prayer",
+  "short": "Chapter 5",
+  "paras": [
+   "CHAPTER V",
+   "THE PRACTICE OF PRAYER"
+  ],
+  "show": [
+   "Chapter V",
+   "The Practice of Prayer"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "6",
+  "level": 1,
+  "label": "Chapter 6. The Remembrance of Christ’s Passion",
+  "short": "Chapter 6",
+  "paras": [
+   "CHAPTER VI",
+   "THE REMEMBRANCE OF CHRIST’S PASSION"
+  ],
+  "show": [
+   "Chapter VI",
+   "The Remembrance of Christ’s Passion"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "7",
+  "level": 1,
+  "label": "Chapter 7. The Perfect Love of God",
+  "short": "Chapter 7",
+  "paras": [
+   "CHAPTER VII",
+   "THE PERFECT LOVE OF GOD"
+  ],
+  "show": [
+   "Chapter VII",
+   "The Perfect Love of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "8",
+  "level": 1,
+  "label": "Chapter 8. Final Perseverance",
+  "short": "Chapter 8",
+  "paras": [
+   "CHAPTER VIII",
+   "FINAL PERSEVERANCE"
+  ],
+  "show": [
+   "Chapter VIII",
+   "Final Perseverance"
+  ]
+ },
+ {
+  "kind": "drop",
+  "paras": [
+   "THE END"
+  ]
+ }
+]

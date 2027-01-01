@@ -108,6 +108,11 @@ PASSAGE_NOTES: dict[str, Note | None] = {
     "The fifteen prayers of this chapter have long gone under the saint's name, but are "
     "probably not hers.": caution(
         "authorship", "Long published under the saint's name, but probably not by her."),
+    # 5.6c: the poems of St. Teresa their editor does not vouch for (`scanned_books.TERESA_POEMS`).
+    "It is not certain that St. Teresa wrote this poem.": caution(
+        "authorship", "It is not certain that St. Teresa wrote this poem."),
+    "St. Teresa probably did not write this poem.": caution(
+        "authorship", "St. Teresa probably did not write this poem."),
     # 5.6b: Campion's Tenth Reason, one sentence of which Rickaby paraphrased.
     **_as_is("card", "wording", "The translator paraphrases one sentence of this chapter."),
     # 5.6a: Ambrose's Letter XXIII (Quasten III).
@@ -285,6 +290,13 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     **_fact_as_is("overview", "incomplete",
         "This edition leaves out a later group of chapters on God's providence, 135 to 153 in the "
         "usual numbering. Its chapters 135 to 148, on obedience, are the usual 154 to 167."),
+    # 5.6c's Poems of St. Teresa (`ingest.scanned_books.TERESA_POEMS_NOTE`).
+    **_fact_as_is("overview", None,
+        "Not every poem here is certainly Teresa's. The 1913 editor, Benedict Zimmerman, is sure of "
+        "Poems 1 to 4, 6, 8, 10, 13, 14, 20, 22, 25 and 33, and almost sure of 12 and 21. He leaves "
+        "some of the others open.",
+        "The 1913 editor, Benedict Zimmerman, counts 40 of these 69 maxims as certainly Teresa's. "
+        "He had not traced 27 to 38, 50 to 61 and 63 to 67."),
     # 5.6c's Revelations of St. Bridget (`ingest.scanned_books.BRIDGET_NOTE`).
     "Extracts, chosen from her collected revelations for what they say of the life and Passion "
     "of Christ and the life of his Mother. They are private revelations: the Church permits them "

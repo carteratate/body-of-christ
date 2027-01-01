@@ -4003,5 +4003,59 @@
   "find": "Lord!” EXCLAMATION VIII.",
   "replace": "Lord!”\n\nEXCLAMATION VIII.",
   "why": "pp. 87–89: the heading stands on a line of its own."
+ },
+ {
+  "passage": "0005",
+  "find": "mighty works? 3. O",
+  "replace": "mighty works?\n\n3. O",
+  "why": "the numbered section opens a paragraph of its own"
+ },
+ {
+  "passage": "0009",
+  "find": "see it. 4. Oh!",
+  "replace": "see it.\n\n4. Oh!",
+  "why": "the numbered section opens a paragraph of its own"
+ },
+ {
+  "passage": "0011",
+  "find": "them forth. 4. O",
+  "replace": "them forth.\n\n4. O",
+  "why": "the numbered section opens a paragraph of its own"
+ },
+ {
+  "passage": "0012",
+  "find": "of wind. 7. The",
+  "replace": "of wind.\n\n7. The",
+  "why": "the numbered section opens a paragraph of its own"
+ },
+ {
+  "passage": "0016",
+  "find": "compassionate Father! 5. Oh,",
+  "replace": "compassionate Father!\n\n5. Oh,",
+  "why": "the numbered section opens a paragraph of its own"
+ },
+ {
+  "passage": "0017",
+  "find": "of exile. 5. O",
+  "replace": "of exile.\n\n5. O",
+  "why": "the numbered section opens a paragraph of its own"
+ },
+ {
+  "passage": "0018",
+  "find": "this prison? 2. Ah,",
+  "replace": "this prison?\n\n2. Ah,",
+  "why": "the numbered section opens a paragraph of its own"
+ },
+ {
+  "passage": "0020",
+  "find": "profit me? 2. Perhaps",
+  "replace": "profit me?\n\n2. Perhaps",
+  "why": "the numbered section opens a paragraph of its own"
+ },
+ {
+  "passage": "0022",
+  "find": "is eternal. 9. O",
+  "replace": "is eternal.\n\n9. O",
+  "why": "the numbered section opens a paragraph of its own"
  }
 ]
