@@ -1,5 +1,7 @@
 import logging
 import uuid
+from collections import Counter
+from typing import Literal
 
 import asyncpg
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
@@ -17,7 +19,7 @@ from app.reader_access import (part_urls, passage_source_url, restricted_error, 
 from app.models.corpus import DocumentFacts, RedirectedFrom, WorkInfo
 from app.rag.steps import document_facts
 from app.models.documents import (
-    ChapterSize, ChapterSizesResponse, ContentsNode, DocumentResponse, ReaderPassage, ReaderChapter, TocEntry, TocResponse,
+    ChapterSize, ChapterSizesResponse, ContentsCut, ContentsNode, DocumentResponse, ReaderPassage, ReaderChapter, TocEntry, TocResponse,
 )
 from app.routes.common import parse_uuid, require_pool
 
@@ -424,15 +426,35 @@ def _contents_tree(doc_uuid: uuid.UUID, rows: list, chapter_keys: list[str],
     return roots
 
 
+# A tree this short is sent whole: a second request would cost more than it saves.
+_TOP_ONLY_ABOVE = 500
+
+
+def _cut_to_top(roots: list[ContentsNode], rows: list) -> ContentsCut | None:
+    """Drop what lies below the first two levels of a tree, and say what was dropped, or None
+    for a tree with nothing below them."""
+    keys = []
+    for root in roots:
+        for node in root.children:
+            if node.children:
+                node.children = []
+                keys.append(node.key)
+    if not keys:
+        return None
+    return ContentsCut(counts=dict(Counter(row["kind"] for row in rows)), keys=keys)
+
+
 @router.get("/documents/{doc_id}/toc", response_model=TocResponse)
 async def get_document_toc(
     doc_id: str,
     user: AuthUser | None = Depends(require_document_access),
     request: Request = None,  # type: ignore[assignment]
+    contents: Literal["all", "top"] = "all",
 ) -> TocResponse:
     """Ordered chapter list for the reader's pickers + Contents drawer, the document's
     contents tree when it has a current one, and its held texts (4.3) when their list
-    is current."""
+    is current. `contents=top` sends only the first levels of a very long tree: the
+    Summa's is most of a 2.9 MB answer, and a page opens with its top alone."""
     doc_uuid = parse_uuid(doc_id, "doc_id")
     example_documents = getattr(request.state, "example_documents", None) if request else None
     pool = require_pool(get_pool())
@@ -464,11 +486,13 @@ async def get_document_toc(
     chapters = [TocEntry(chapter_key=r["chapter_key"], chapter_label=r["chapter_label"])
                 for r in chapter_rows]
     chapter_keys = [c.chapter_key for c in chapters]
-    contents = _contents_tree(doc_uuid, contents_rows, chapter_keys)
+    tree = _contents_tree(doc_uuid, contents_rows, chapter_keys)
+    cut = (_cut_to_top(tree, contents_rows)
+           if tree and contents == "top" and len(contents_rows) > _TOP_ONLY_ABOVE else None)
     held = held_texts.resolve(doc_uuid, doc_row["metadata"], chapter_keys,
                               {r["anchor"]: r["chapter_key"] for r in held_rows})
     return TocResponse(document=_document_response(doc_row, works), chapters=chapters,
-                       contents=contents, held_texts=held)
+                       contents=tree, contents_cut=cut, held_texts=held)
 
 
 _CHAPTER_SIZES_SQL = """
