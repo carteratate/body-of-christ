@@ -50,6 +50,12 @@ class TrialClaim:
 # producer died without refunding).
 _PENDING_RESERVATION_GRACE = "10 minutes"
 
+# The waits before each try at storing a search about to be shown, and how long one try
+# may take. After the last, the guest sees the passages and only the copy for a later
+# account is missing.
+_STORE_WAITS_SECONDS = (0.0, 1.0)
+_STORE_TIMEOUT_SECONDS = 5.0
+
 
 class TrialStoreUnavailable(RuntimeError):
     pass
@@ -97,6 +103,29 @@ async def cleanup_expired_guest_trials() -> None:
         )
     except Exception as exc:
         logger.warning("expired guest trial cleanup failed (%s)", exc.__class__.__name__)
+    try:
+        async with pool.acquire() as conn, conn.transaction():
+            await _clear_moved_searches(conn)
+    except Exception as exc:
+        logger.warning("moved guest search cleanup failed (%s)", exc.__class__.__name__)
+
+
+async def _clear_moved_searches(conn, session_token_hash: str | None = None) -> None:
+    """Empty the guest copy of searches that now belong to an account (of one session, or
+    of all). The rows stay: they count the guest's searches and name the owner, which is
+    all a repeated claim reads."""
+    await conn.execute(
+        """DELETE FROM guest_trial_retrievals gr USING guest_trials gt
+           WHERE gt.id = gr.guest_trial_id AND gt.claimed_at IS NOT NULL
+             AND ($1::text IS NULL OR gt.session_token_hash = $1)""",
+        session_token_hash,
+    )
+    await conn.execute(
+        """UPDATE guest_trials SET query = NULL, filters = NULL
+           WHERE claimed_at IS NOT NULL AND (query IS NOT NULL OR filters IS NOT NULL)
+             AND ($1::text IS NULL OR session_token_hash = $1)""",
+        session_token_hash,
+    )
 
 
 def _ip_lock_key(ip_hash: str) -> str:
@@ -210,18 +239,20 @@ async def _persist_guest_results(
         raise TrialStoreUnavailable
     async with pool.acquire() as conn:
         async with conn.transaction():
-            await conn.execute(
+            updated = await conn.execute(
                 """UPDATE guest_trials
                    SET query=$2, filters=$3::jsonb, result_count=$4,
                        completed_at=now(), transfer_pending_at=now(),
                        transfer_lease_until=now() + interval '90 seconds'
-                   WHERE id=$1""",
+                   WHERE id=$1 AND claimed_by IS NULL""",
                 claim_id,
                 query,
                 {"collections": collections, "translation": translation, "quota": quota,
                  **({"scopes": scopes} if scopes else {})},
                 len(chunks),
             )
+            if updated == "UPDATE 0":
+                raise GuestTransferOwnershipLost
             if chunks:
                 await conn.executemany(
                     """INSERT INTO guest_trial_retrievals
@@ -238,6 +269,47 @@ async def _persist_guest_results(
                         for rank, chunk in enumerate(chunks, start=1)
                     ],
                 )
+
+
+async def _try_store(
+    claim_id: uuid.UUID, *args, waits: tuple[float, ...] = (0.0,), **kwargs,
+) -> bool:
+    """`_persist_guest_results`, tried once after each of `waits`; whether it was stored."""
+    for wait in waits:
+        await asyncio.sleep(wait)
+        try:
+            async with asyncio.timeout(_STORE_TIMEOUT_SECONDS):
+                await _persist_guest_results(claim_id, *args, **kwargs)
+            return True
+        except GuestTransferOwnershipLost:
+            raise
+        except Exception as exc:
+            logger.warning("guest search not stored (%s)", exc.__class__.__name__)
+    return False
+
+
+async def _settle_unstored_trial(claim_id: uuid.UUID, session_token_hash: str) -> None:
+    """Close the reservation of a search that was shown but never stored. It counts as
+    used, and it has nothing to move, so it must not keep the session's other searches
+    from moving into an account. Best-effort: left open, it stops holding them up after
+    `_PENDING_RESERVATION_GRACE`."""
+    pool = get_pool()
+    if pool is None:
+        return
+    try:
+        async with asyncio.timeout(_STORE_TIMEOUT_SECONDS):
+            async with pool.acquire() as conn, conn.transaction():
+                await _lock_session(conn, session_token_hash)
+                await conn.execute(
+                    """UPDATE guest_trials
+                       SET completed_at=coalesce(completed_at, now()), transfer_ready_at=now(),
+                           transfer_pending_at=NULL, transfer_lease_until=NULL
+                       WHERE id=$1 AND session_token_hash=$2
+                         AND claimed_by IS NULL AND transfer_ready_at IS NULL""",
+                    claim_id, session_token_hash,
+                )
+    except Exception as exc:
+        logger.warning("unstored guest trial not settled (%s)", exc.__class__.__name__)
 
 
 async def _finalize_guest_results(
@@ -335,13 +407,20 @@ async def _produce_guest_events(
     claim: TrialClaim,
     scopes: dict | None = None,
 ) -> None:
-    """Own the paid pipeline lifecycle independently of the browser connection."""
+    """Own the paid pipeline lifecycle independently of the browser connection.
+
+    The passages go out together, once the search has completed: until then any failure
+    gives the trial back, and from then on the trial is used. A search that cannot be
+    stored is shown all the same."""
     refund = False
-    persisted = False
+    shown = False       # the passages have gone to the guest
+    stored = False      # and the search can move into an account
+    failed = False      # an error event went out after them, so no `done` may follow
     chunks: list[dict] = []
     explanations: dict[str, str] = {}
     done_event: dict | None = None
     last_lease_refresh = time.monotonic()
+    to_store = (query, collections, translation, quota, chunks, explanations)
     try:
         async for event in run_search_pipeline(
             query=query,
@@ -354,10 +433,11 @@ async def _produce_guest_events(
         ):
             if event.get("type") == "chunk":
                 chunks.append(event)
-            elif event.get("type") == "explanation_delta":
+                continue
+            if event.get("type") == "explanation_delta":
                 chunk_id = str(event.get("chunk_id"))
                 explanations[chunk_id] = explanations.get(chunk_id, "") + str(event.get("delta", ""))
-                if persisted and claim.claim_id is not None and time.monotonic() - last_lease_refresh >= 30:
+                if stored and claim.claim_id is not None and time.monotonic() - last_lease_refresh >= 30:
                     try:
                         if not await _refresh_guest_transfer_lease(claim.claim_id, session_token_hash):
                             raise GuestTransferOwnershipLost
@@ -365,43 +445,59 @@ async def _produce_guest_events(
                     except Exception as lease_exc:
                         logger.warning("guest transfer lease refresh failed (%s)", lease_exc.__class__.__name__)
             elif event.get("type") == "error":
-                refund = True
-            elif event.get("type") == "done" and claim.claim_id is not None:
-                await _persist_guest_results(
-                    claim.claim_id, query, collections, translation, quota, chunks, explanations,
-                    scopes=scopes,
-                )
-                persisted = True
-                done_event = event
-                ready = {"type": "results_ready", "result_count": len(chunks)}
-                if claim.searches_used is not None:
-                    ready["trial_searches_used"] = claim.searches_used
-                await queue.put(f"data: {json.dumps(ready)}\n\n")
-                continue
+                if shown:
+                    failed = True
+                else:
+                    refund = True
+            elif event.get("type") == "done":
+                if claim.claim_id is not None:
+                    stored = await _try_store(claim.claim_id, *to_store, scopes=scopes,
+                                              waits=_STORE_WAITS_SECONDS)
+                    if not stored and not chunks:
+                        raise TrialStoreUnavailable  # nothing to show: the trial is given back
+                shown = True
+                for chunk in chunks:
+                    await queue.put(f"data: {json.dumps(chunk)}\n\n")
+                if claim.claim_id is not None:
+                    done_event = event
+                    ready = {"type": "results_ready", "result_count": len(chunks)}
+                    if claim.searches_used is not None:
+                        ready["trial_searches_used"] = claim.searches_used
+                    await queue.put(f"data: {json.dumps(ready)}\n\n")
+                    continue
             await queue.put(f"data: {json.dumps(event)}\n\n")
         if not refund and claim.claim_id is not None:
-            if not persisted or done_event is None:
+            if done_event is None:
                 raise RuntimeError("Guest pipeline ended without a completion event")
-            await _finalize_guest_results(claim.claim_id, session_token_hash, explanations)
-            # A browser-visible completion now guarantees the search is already
+            stored = stored or await _try_store(claim.claim_id, *to_store, scopes=scopes)
+            if stored:
+                await _finalize_guest_results(claim.claim_id, session_token_hash, explanations)
+            else:
+                await _settle_unstored_trial(claim.claim_id, session_token_hash)
+            # A browser-visible completion now guarantees a stored search is already
             # transfer-ready; later navigation cannot race account creation.
-            await queue.put(f"data: {json.dumps(done_event)}\n\n")
+            if not failed:
+                await queue.put(f"data: {json.dumps(done_event)}\n\n")
     except GuestTransferOwnershipLost:
         # Account claim recovered this expired lease first. It now owns the
         # durable copy, so this producer must not finalize or emit `done`.
         logger.info("guest transfer producer lost ownership before finalization")
     except asyncio.CancelledError:
-        if persisted and claim.claim_id is not None:
+        if stored and claim.claim_id is not None:
             await asyncio.shield(_mark_guest_transfer_failed(claim.claim_id, session_token_hash))
+        elif shown and claim.claim_id is not None:
+            await asyncio.shield(_settle_unstored_trial(claim.claim_id, session_token_hash))
         else:
             refund = True
         raise
     except Exception as exc:
-        if persisted and claim.claim_id is not None:
+        if stored and claim.claim_id is not None:
             try:
                 await _mark_guest_transfer_failed(claim.claim_id, session_token_hash)
             except Exception as mark_exc:
                 logger.error("could not mark guest transfer failure (%s)", mark_exc.__class__.__name__)
+        elif shown and claim.claim_id is not None:
+            await _settle_unstored_trial(claim.claim_id, session_token_hash)
         else:
             refund = True
         await queue.put(exc)
@@ -475,11 +571,14 @@ async def guest_search(body: GuestSearchRequest, request: Request) -> StreamingR
     )
 
 
-# Whether a session still has a search that cannot be transferred yet.
-_INCOMPLETE_SQL = """SELECT EXISTS (
+# Whether a session still has a search that cannot be transferred yet. A reservation past
+# its grace that stored nothing never will, so the claim does not wait for it.
+_INCOMPLETE_SQL = f"""SELECT EXISTS (
                            SELECT 1 FROM guest_trials
                            WHERE session_token_hash=$1 AND transfer_ready_at IS NULL
                              AND claimed_by IS NULL
+                             AND (transfer_pending_at IS NOT NULL
+                                  OR created_at > now() - interval '{_PENDING_RESERVATION_GRACE}')
                              AND created_at > now() - interval '30 days'
                        )"""
 _PREFERENCE_COLUMNS = ("preferred_translation, default_collections, default_quota, "
@@ -567,6 +666,7 @@ async def claim_guest_session(
                     """SELECT id, query, filters, result_count, created_at
                        FROM guest_trials
                        WHERE session_token_hash=$1 AND transfer_ready_at IS NOT NULL AND claimed_by IS NULL
+                         AND query IS NOT NULL
                          AND created_at > now() - interval '30 days'
                        ORDER BY created_at ASC FOR UPDATE""",
                     token_hash,
@@ -627,6 +727,8 @@ async def claim_guest_session(
                              AND created_at > now() - interval '30 days'""",
                         token_hash, uuid.UUID(user.user_id),
                     )
+                    # In the same transaction: the copy goes only once the move is made.
+                    await _clear_moved_searches(conn, token_hash)
         return ClaimGuestSessionResponse(
             searches_imported=imported,
             passages_saved=len(requested),
