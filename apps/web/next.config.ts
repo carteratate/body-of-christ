@@ -4,11 +4,20 @@ import { EXAMPLE_QUESTION_SLUG, questionPath } from "./src/lib/questions";
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "";
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 
-// script-src and default-src intentionally omitted: Next.js requires inline scripts
-// for hydration (__NEXT_DATA__). Adding 'unsafe-inline' would defeat XSS protection;
-// proper nonce-based CSP requires per-request middleware and is deferred.
-// The directives below still provide meaningful protection.
+const development = process.env.NODE_ENV === "development";
+// Vercel's comment toolbar, which it puts on previews only.
+const toolbar = process.env.VERCEL_ENV === "preview" ? " https://vercel.live" : "";
+
+// Every script comes from this site. 'unsafe-inline' stays: the pages made at build carry Next's
+// own inline scripts, and a nonce would mean drawing each page for each visitor.
 const cspDirectives = [
+  "default-src 'self'",
+  // React's development build turns server errors into stacks with eval.
+  `script-src 'self' 'unsafe-inline'${development ? " 'unsafe-eval'" : ""}${toolbar}`,
+  ...(toolbar ? [`frame-src 'self'${toolbar}`] : []),
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'self'",
   // PostHog's US ingestion and asset hosts. posthog-js sends app.posthog.com to
   // us.i.posthog.com itself, so the legacy host alone would block every event.
   `connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com${apiUrl ? ` ${apiUrl}` : ""}${supabaseUrl ? ` ${supabaseUrl}` : ""}`,
@@ -17,6 +26,14 @@ const cspDirectives = [
   "font-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com",
   "frame-ancestors 'none'",
 ].join("; ");
+
+const EVERY_ANSWER = [
+  { key: "Content-Security-Policy", value: cspDirectives },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  // What the site never asks a browser for. Copying a passage needs the clipboard, so not that.
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+];
 
 // Pages that can show or list a document we only have in excerpt (the Library, search, the
 // reader, About), and the API's own answers. They work as before for readers;
@@ -53,7 +70,8 @@ const nextConfig: NextConfig = {
   // see `soon`. Remove it if `cacheComponents` is ever turned on: there it would also skip every
   // ready-made shell.
   htmlLimitedBots: /./,
-  ...(process.env.NODE_ENV === "development"
+  poweredByHeader: false,
+  ...(development
     ? // `lenovo` is the home server's Tailscale name. A page opened from a host missing here
       // loads but never becomes interactive: `next dev` refuses it its scripts.
       { allowedDevOrigins: ["127.0.0.1", "lenovo"] }
@@ -71,12 +89,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/(.*)",
-        headers: [
-          {
-            key: "Content-Security-Policy",
-            value: cspDirectives,
-          },
-        ],
+        headers: EVERY_ANSWER,
       },
       ...NOINDEX_PATHS.map((path) => ({
         source: `${path}/:path*`,
