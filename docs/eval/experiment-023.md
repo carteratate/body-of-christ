@@ -1,6 +1,6 @@
 # Experiment 023: two checks before fuller lists may go live
 
-**Finished 31 Dec 2026.** The judge gave no credit for fair passages added to a list, so there is no sign that length alone won Experiment 022, and its result stands for searches of all nine collections. On narrow searches the new sentence did not win: 10 to 8, and most of what it adds is fair or weak. Recommended: use it on nine-collection searches only. Whether it goes live is Carter's decision; the live site has not changed.
+**Finished 31 Dec 2026.** The judge gave no credit for fair passages added to a list, so there is no sign that length alone won Experiment 022, and its result stands for searches of all nine collections. On narrow searches the new sentence did not win: 10 to 8, and most of what it adds is fair or weak. Recommended: use it on nine-collection searches only. Carter put the new sentence on the live site for every search, narrow ones too (31 Dec 2026). He prefers its wording.
 
 [Experiment 022](experiment-022.md) changed one sentence of GPT-6.1 Terra's instructions so that it shows about 18 passages instead of 16. The blind judge preferred those lists 27 to 9. Two doubts were left.
 
