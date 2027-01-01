@@ -1,12 +1,13 @@
 import logging
 import time
+from dataclasses import dataclass
 from typing import Literal, Optional
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel
 
 from app import card_notes, corpus_schema, held_texts, public_domain
-from app.conditional import ConditionalRoute
+from app.conditional import ConditionalRoute, etag_of
 from app.db import POOL_ACQUIRE_TIMEOUT_SECONDS, get_pool
 from app.deps.auth import get_current_user
 from app.models.auth import AuthUser
@@ -149,10 +150,36 @@ def _public_metadata(metadata: Optional[dict]) -> Optional[dict]:
     return kept or None
 
 
+@dataclass(frozen=True)
+class _BuiltLibrary:
+    """The public answer as sent, and everything it was built from. It is used only while
+    those are unchanged, so it adds nothing to how long a closed document stays listed."""
+    corpus: SourcesResponse
+    closed: set[str]
+    public_domain: frozenset[str]
+    body: bytes
+    etag: str
+
+
+_built_library: "_BuiltLibrary | None" = None
+
+
 @router.get("/library", response_model=PublicLibraryResponse)
-async def get_public_library() -> PublicLibraryResponse:
-    """The Library's catalogue for visitors without an account (see above)."""
-    library = await _library(public=True)
+async def get_public_library() -> Response:
+    """The Library's catalogue for visitors without an account (see above), built and
+    serialized once for as long as it stays the same."""
+    global _built_library
+    built = _built_library
+    corpus, closed = await _library_parts(public=True)
+    if (built is None or built.corpus is not corpus or built.closed != closed
+            or built.public_domain != public_domain.document_ids()):
+        body = _public_library(_with_access(corpus, closed)).model_dump_json().encode()
+        built = _built_library = _BuiltLibrary(
+            corpus, closed, public_domain.document_ids(), body, etag_of(body))
+    return Response(built.body, media_type="application/json", headers={"ETag": built.etag})
+
+
+def _public_library(library: SourcesResponse) -> PublicLibraryResponse:
     return PublicLibraryResponse(sources=[
         PublicLibraryDocument(
             id=s.id, collection=s.collection, title=s.title, author=s.author, year=s.year,
@@ -185,7 +212,12 @@ async def _excerpt_ids(conn, public: bool) -> set[str]:
 
 
 async def _library(public: bool = False) -> SourcesResponse:
-    """Every visible document, with reader access applied, read now for an account.
+    """Every visible document, with reader access applied."""
+    return _with_access(*await _library_parts(public))
+
+
+async def _library_parts(public: bool = False) -> tuple[SourcesResponse, set[str]]:
+    """Every visible document, and which are excerpt-only, read now for an account.
     `public` reuses a recent read of it, and refuses (503) rather than guess: no list
     read without the retirement filter, and no reader access assumed when its read
     fails."""
@@ -194,11 +226,11 @@ async def _library(public: bool = False) -> SourcesResponse:
         corpus = None
     recent = _recent_excerpt_ids(public)
     if corpus is not None and recent is not None:
-        return _with_access(corpus, recent)
+        return corpus, recent
     pool = get_pool()
     if not pool:
         if corpus is not None and not public:
-            return corpus
+            return corpus, set()
         raise HTTPException(status_code=503, detail="Service temporarily unavailable")
     try:
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
@@ -215,7 +247,7 @@ async def _library(public: bool = False) -> SourcesResponse:
         logger.warning("reader access read failed (%s); serving the cached Library",
                        exc.__class__.__name__)
         excerpt_ids = set()
-    return _with_access(corpus, excerpt_ids)
+    return corpus, excerpt_ids
 
 
 def _with_access(corpus: SourcesResponse, excerpt_ids: set[str]) -> SourcesResponse:

@@ -1,6 +1,7 @@
 import logging
+import time
 import uuid
-from collections import Counter
+from collections import Counter, OrderedDict
 from typing import Literal
 
 import asyncpg
@@ -504,6 +505,34 @@ _CHAPTER_SIZES_SQL = """
 """
 
 
+# When the library last changed: a publish sets one, a rollback the other, in the same
+# transaction as its texts.
+_LIBRARY_CHANGED_SQL = "SELECT max(greatest(applied_at, rolled_back_at)) FROM corpus_publishes"
+_SIZES_KEPT_SECONDS = 60.0
+_MOST_SIZES_KEPT = 64
+_sizes_kept: OrderedDict[tuple, tuple[float, list[ChapterSize]]] = OrderedDict()
+
+
+async def _chapter_sizes(conn, doc_uuid: uuid.UUID, schema: CorpusSchema) -> list[ChapterSize]:
+    """Measuring a book reads all of its text, so a measurement is kept for a minute, and
+    only until the next publish. Callers first check, each time, that the book is open."""
+    # Without 0042 no publish is recorded, so nothing would say that a measurement is old.
+    changed = await conn.fetchval(_LIBRARY_CHANGED_SQL) if schema.lifecycle else None
+    key = (doc_uuid, schema, changed)
+    if schema.lifecycle:
+        kept = _sizes_kept.get(key)
+        if kept is not None and time.monotonic() - kept[0] < _SIZES_KEPT_SECONDS:
+            return kept[1]
+    sizes = [ChapterSize(chapter_key=r["chapter_key"], characters=r["characters"])
+             for r in await conn.fetch(_with_visible(_CHAPTER_SIZES_SQL, schema), doc_uuid)]
+    if schema.lifecycle:
+        _sizes_kept[key] = (time.monotonic(), sizes)
+        _sizes_kept.move_to_end(key)
+        if len(_sizes_kept) > _MOST_SIZES_KEPT:
+            _sizes_kept.popitem(last=False)
+    return sizes
+
+
 @router.get("/documents/{doc_id}/chapter-sizes", response_model=ChapterSizesResponse)
 async def get_chapter_sizes(
     doc_id: str,
@@ -521,16 +550,15 @@ async def get_chapter_sizes(
                     conn, doc_uuid, schema,  # pyright: ignore[reportArgumentType]
                     example_documents=example_documents)
                 _require_full_reader(doc_row)
-                return await conn.fetch(_with_visible(_CHAPTER_SIZES_SQL, schema), doc_uuid)
+                return await _chapter_sizes(conn, doc_uuid, schema)
 
-            rows = await corpus_schema.run_with_fallback(load, conn)
+            sizes = await corpus_schema.run_with_fallback(load, conn)
     except HTTPException:
         raise
     except Exception as exc:
         logger.error("get_chapter_sizes query failed (%s)", exc.__class__.__name__)
         raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
-    return ChapterSizesResponse(document_id=str(doc_uuid), chapters=[
-        ChapterSize(chapter_key=r["chapter_key"], characters=r["characters"]) for r in rows])
+    return ChapterSizesResponse(document_id=str(doc_uuid), chapters=sizes)
 
 
 _PASSAGE_FIELDS = f""",
