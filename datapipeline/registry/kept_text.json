@@ -390,5 +390,33 @@
   "anchor": "ix.ii.iv",
   "reason": "Reviewed with Carter on 1 Nov 2026: it still opens on its live opening words. It scores low because 1.10b removed the notes that were much of its live text, read verse it lacked, or moved its later text into the next piece.",
   "added_by": "1.10b"
+ },
+ {
+  "passage_id": "1193286f-6cb6-50c3-ab87-40f8e47797a2",
+  "document_id": "31b2bc0a-0b16-5002-822a-26d3215dd256",
+  "anchor": "summa/XP_Q10_A1/p4",
+  "reason": "The same passage with a word or two put right from the printed edition (R10, ingest/summa_wording.json). It scores low only because it is one or two short sentences.",
+  "added_by": "R10"
+ },
+ {
+  "passage_id": "3d3f0927-a076-56be-a8fb-dcb57408e282",
+  "document_id": "31b2bc0a-0b16-5002-822a-26d3215dd256",
+  "anchor": "summa/FS_Q87_A2/p5",
+  "reason": "The same passage with a word or two put right from the printed edition (R10, ingest/summa_wording.json). It scores low only because it is one or two short sentences.",
+  "added_by": "R10"
+ },
+ {
+  "passage_id": "6b3d4982-a39b-556c-8124-2efc927738e6",
+  "document_id": "31b2bc0a-0b16-5002-822a-26d3215dd256",
+  "anchor": "summa/FP_Q82_A3/p5",
+  "reason": "The same passage with a word or two put right from the printed edition (R10, ingest/summa_wording.json). It scores low only because it is one or two short sentences.",
+  "added_by": "R10"
+ },
+ {
+  "passage_id": "e3e31f0a-8918-5c97-9890-7c7bede17a39",
+  "document_id": "31b2bc0a-0b16-5002-822a-26d3215dd256",
+  "anchor": "summa/SS_Q47_A13/p5",
+  "reason": "The same passage with a word or two put right from the printed edition (R10, ingest/summa_wording.json). It scores low only because it is one or two short sentences.",
+  "added_by": "R10"
  }
 ]
