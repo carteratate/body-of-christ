@@ -37,7 +37,7 @@
   "language": "la",
   "words": 12,
   "starts": "saint paul saying thus qui adhaeret",
-  "sha1": "c009d1c906f76c71d14f81af95cfddd1f04da881"
+  "sha1": "c38994476936b1813fa23e90f3d66a180f987ea8"
  },
  {
   "document_id": "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
@@ -66,8 +66,8 @@
   "title": "The Cell of Self-Knowledge",
   "language": "la",
   "words": 12,
-  "starts": "defail maria inquit optimam optimam partem",
-  "sha1": "3499b41b72b26e539d0c248c3b97ab286d13879e"
+  "starts": "defail maria inquit optimus optimam partem",
+  "sha1": "018c19888103ed42650a1cf4e2c9c886dcc3d79f"
  },
  {
   "document_id": "055dab6a-725c-5a3a-96b1-474ff9a1bc52",
@@ -4701,7 +4701,7 @@
  },
  {
   "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
-  "anchor": "xiv/from-p107",
+  "anchor": "xiv/from-p106",
   "collection": "theologians",
   "title": "Pensées",
   "language": "la",
@@ -4711,17 +4711,17 @@
  },
  {
   "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
-  "anchor": "xiv/from-p107",
+  "anchor": "xiv/from-p106",
   "collection": "theologians",
   "title": "Pensées",
   "language": "la",
-  "words": 5,
-  "starts": "resurrection nisi videritis non creditis",
-  "sha1": "82c29a627acaf8ccd04f7aecdc2c26c64448a759"
+  "words": 6,
+  "starts": "resurrection nisi videritis signa non creditis",
+  "sha1": "192797d65fb2613c215aa483877b5c6c231d3179"
  },
  {
   "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
-  "anchor": "xiv/from-p107",
+  "anchor": "xiv/from-p106",
   "collection": "theologians",
   "title": "Pensées",
   "language": "la",
@@ -4731,7 +4731,7 @@
  },
  {
   "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
-  "anchor": "xiv/from-p107",
+  "anchor": "xiv/from-p106",
   "collection": "theologians",
   "title": "Pensées",
   "language": "la",
@@ -4741,7 +4741,7 @@
  },
  {
   "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
-  "anchor": "xiv/from-p166",
+  "anchor": "xiv/from-p160",
   "collection": "theologians",
   "title": "Pensées",
   "language": "la",
@@ -4751,7 +4751,7 @@
  },
  {
   "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
-  "anchor": "xiv/from-p194",
+  "anchor": "xiv/from-p189",
   "collection": "theologians",
   "title": "Pensées",
   "language": "la",
@@ -4761,7 +4761,7 @@
  },
  {
   "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
-  "anchor": "xiv/from-p194",
+  "anchor": "xiv/from-p189",
   "collection": "theologians",
   "title": "Pensées",
   "language": "la",
@@ -4811,17 +4811,7 @@
  },
  {
   "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
-  "anchor": "xiv/from-p70",
-  "collection": "theologians",
-  "title": "Pensées",
-  "language": "la",
-  "words": 11,
-  "starts": "clear tu quid dicis dico quia",
-  "sha1": "0209d99f9cd2acc3b55aa2ae1999fd2845bc0618"
- },
- {
-  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
-  "anchor": "xiv/from-p70",
+  "anchor": "xiv/from-p69",
   "collection": "theologians",
   "title": "Pensées",
   "language": "la",
@@ -4831,7 +4821,7 @@
  },
  {
   "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
-  "anchor": "xiv/from-p70",
+  "anchor": "xiv/from-p69",
   "collection": "theologians",
   "title": "Pensées",
   "language": "la",
@@ -4841,13 +4831,23 @@
  },
  {
   "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
-  "anchor": "xiv/from-p70",
+  "anchor": "xiv/from-p69",
   "collection": "theologians",
   "title": "Pensées",
   "language": "la",
   "words": 13,
   "starts": "deo quia sabbatum non custodit alii",
   "sha1": "8adb24e3597011affcfd32471e195fa0c61a864b"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "anchor": "xiv/from-p91",
+  "collection": "theologians",
+  "title": "Pensées",
+  "language": "la",
+  "words": 10,
+  "starts": "tu quid dicis dico quia propheta",
+  "sha1": "187b4aa802a4248888ce515dcb909d6cac8d6f3a"
  },
  {
   "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
@@ -16106,8 +16106,8 @@
   "title": "On Christian Doctrine",
   "language": "la",
   "words": 8,
-  "starts": "quo isti insidunt super eam si",
-  "sha1": "adac49b122a8b7dfe1541ba127f193052cd801d9"
+  "starts": "qua isti insidunt super eam si",
+  "sha1": "b759af4700d1f40cd3ba8ac1f73eadc19fe619a8"
  },
  {
   "document_id": "5e3992d5-a8bb-583b-aaf9-41fedcd890d3",
@@ -18961,6 +18961,16 @@
  },
  {
   "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.i.xxvi/from-p6",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 11,
+  "starts": "psalmist obscurentur oculi eorum ne videant",
+  "sha1": "c58aa9a8285f3367fbce727a2a8f06d229dda7c2"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
   "anchor": "viii.ii.ix/from-p15",
   "collection": "medieval",
   "title": "The Fire of Love and The Mending of Life",
@@ -18968,6 +18978,16 @@
   "words": 11,
   "starts": "god’s works vir insipiens non cognoscet",
   "sha1": "476b8fd4e8dbcb11b6710fea32377cb342eff63c"
+ },
+ {
+  "document_id": "9490505e-f6e5-51b8-8062-cb1e146f326a",
+  "anchor": "viii.ii.ix/from-p8",
+  "collection": "medieval",
+  "title": "The Fire of Love and The Mending of Life",
+  "language": "la",
+  "words": 7,
+  "starts": "psalmist sepulcrum patens est guttur eorum",
+  "sha1": "e994317fccd841e85933361e9e04708fe1ea9c81"
  },
  {
   "document_id": "94b9de03-f2f7-5c0d-b28c-e656a846dc39",

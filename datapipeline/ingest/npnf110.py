@@ -237,6 +237,7 @@ def _insert_after(div: Element, block: Element, new: list) -> None:
 
 # Passages holding the scan's text, by chapter: the paragraphs (locators) it is in.
 SCANNED: dict[str, set[str]] = {}
+_RESTORED = re.compile(r"-s\d+$")
 
 
 def _scan_paragraphs(div: Element, after: Element, texts: list[str], start: int) -> list:
@@ -345,9 +346,10 @@ def prepare(root, parent_map, four: dict | None = None, gaps: dict | None = None
 
 
 def label_scanned(document: Document) -> Document:
-    """The OCR label on each passage holding the scan's text (`SCANNED`)."""
+    """The OCR label on each passage holding the scan's text (`SCANNED`, and the paragraphs
+    `print_wording` put back in the other homilies)."""
     for p in document.passages:
         mine = SCANNED.get(p.chapter_key, set())
-        if any(locator in mine for locator, _ in (p.source_units or ())):
+        if any(locator in mine or _RESTORED.search(locator) for locator, _ in (p.source_units or ())):
             label_passage(p, SCAN)
     return document

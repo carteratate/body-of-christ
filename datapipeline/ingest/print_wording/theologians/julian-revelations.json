@@ -4,6 +4,7 @@
   {"paragraph": "i.iii-p4", "find": "of thy Master and Saviour:", "replace": "of thy Maker and Saviour:", "volume": "revelationsofdiv0000juli_q7m8", "leaf": 93, "read_from": "page image"},
   {"paragraph": "ix.ii-p5", "find": "to the drying, while it", "replace": "to the dying, while it", "volume": "revelationsofdiv0000juli_q7m8", "leaf": 126, "read_from": "page image"},
   {"paragraph": "ix.ii-p8", "find": "see thy Lord suffer. How", "replace": "see thy Love suffer. How", "volume": "revelationsofdiv0000juli_q7m8", "leaf": 127, "read_from": "page image"},
-  {"paragraph": "xiv.xi-p5", "find": "for failing love on", "replace": "for failing of love on", "volume": "revelationsofdiv0000juli_q7m8", "leaf": 163, "read_from": "scan text"}
+  {"paragraph": "xiv.xi-p5", "find": "for failing love on", "replace": "for failing of love on", "volume": "revelationsofdiv0000juli_q7m8", "leaf": 163, "read_from": "scan text"},
+  {"paragraph": "xviii.vii-p1", "find": "as God will give me grace.", "replace": "as God will give me grace. ¶ God shewed two manners of sickness that we have: the one is impatience, or sloth: for we bear our travail and our pains heavily; the other is despair, or doubtful dread, which I shall speak of after.", "volume": "revelationsofdiv0000juli_q7m8", "leaf": 265, "read_from": "page image"}
  ]
 }

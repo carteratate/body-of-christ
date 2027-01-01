@@ -81,6 +81,7 @@
   {"paragraph": "ix.vi.ii-p7", "find": "the earth, by any", "replace": "the earth, nor by any", "volume": "antenicenefather071913robe", "leaf": 454, "read_from": "scan text"},
   {"paragraph": "ix.vi.iii-p2", "find": "crows, thou shall thrice deny", "replace": "crows, thou shalt thrice deny", "volume": "antenicenefather071913robe", "leaf": 455, "read_from": "scan text"},
   {"paragraph": "ix.viii.i-p11", "find": "number. “Thou shall not corrupt", "replace": "number. “Thou shalt not corrupt", "volume": "antenicenefather071913robe", "leaf": 477, "read_from": "scan text"},
+  {"paragraph": "ix.viii.i-p48", "find": "Thou shall not speak evil", "replace": "Thou shalt not speak evil", "volume": "antenicenefather071913robe", "leaf": 477, "read_from": "scan text"},
   {"paragraph": "ix.viii.i-p48", "find": "Thou shall not be double", "replace": "Thou shalt not be double", "volume": "antenicenefather071913robe", "leaf": 477, "read_from": "page image"},
   {"paragraph": "ix.ix.vi-p36", "find": "“Thou shall not avenge", "replace": "“Thou shalt not avenge", "volume": "antenicenefather071913robe", "leaf": 512, "read_from": "page image"},
   {"paragraph": "ix.ix.vi-p84", "find": "Scripture, “Thou shall not speak", "replace": "Scripture, “Thou shalt not speak", "volume": "antenicenefather071913robe", "leaf": 514, "read_from": "scan text"},

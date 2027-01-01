@@ -42,7 +42,7 @@
   {"paragraph": "ii.iv-p73", "find": "Thee, if Thee wilt fall", "replace": "Thee, if Thou wilt fall", "volume": "catenaaureacomme01thom", "leaf": 149, "read_from": "scan text"},
   {"paragraph": "ii.iv-p93", "find": "the Greek words, ‘latria,’ wherever it", "replace": "the Greek word ‘latria,’ wherever it", "volume": "catenaaureacomme01thom", "leaf": 151, "read_from": "page image"},
   {"paragraph": "ii.iv-p93", "find": "to their master) is in", "replace": "to their masters) is in", "volume": "catenaaureacomme01thom", "leaf": 151, "read_from": "scan text"},
-  {"paragraph": "ii.iv-p108", "find": "14. That is might be fulfilled which was spoken by Esaeas the", "replace": "17. That it might be fulfilled which was spoken by Esaias the", "volume": "CatenaAureaNewEdV2", "leaf": 46, "read_from": "page image"},
+  {"paragraph": "ii.iv-p108", "find": "14. That is might be fulfilled which was spoken by Esaeas the", "replace": "14. That it might be fulfilled which was spoken by Esaias the", "volume": "CatenaAureaNewEdV2", "leaf": 46, "read_from": "page image"},
   {"paragraph": "ii.iv-p124", "find": "Gentiles; the remained, of the", "replace": "Gentiles; the remainder, of the", "volume": "catenaaureacomme01thom", "leaf": 155, "read_from": "scan text"},
   {"paragraph": "ii.iv-p128", "find": "walk but safe in darkness;", "replace": "walk but sate in darkness;", "volume": "catenaaureacomme01thom", "leaf": 155, "read_from": "page image"},
   {"paragraph": "ii.iv-p133", "find": "the miracle of Cana, before", "replace": "the miracle in Cana, before", "volume": "catenaaureacomme01thom", "leaf": 156, "read_from": "scan text"},

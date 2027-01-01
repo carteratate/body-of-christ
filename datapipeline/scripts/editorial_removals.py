@@ -163,7 +163,7 @@ NOT_JUDGMENTS: dict[str, str] = {
     "a17a2e5a9131": "Conference XIII 12's title: good will attributed to grace",
     "bb543a5c80c7": "Conference XIV 12's title: forgetfulness of cares",
     "bdf0eaa0e686": "Conference XX 9's title: forgetfulness of sin",
-    "853636e2e7a9": "Institutes VIII 4's title: passions ascribed to God",
+    "9602d9d3a70b": "Institutes VIII 4's title: passions ascribed to God",
     # 5.6a part 2, NPNF2-06: Fremantle's summaries over the letters and treatises (cut), on
     # their content, not on who wrote them.
     "a5aeab202b9a": "Jerome's editor's summary (Letter LXI): repent",
