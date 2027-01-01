@@ -14408,6 +14408,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/secretofmaryunve00grig/secretofmaryunve00grig_djvu.xml",
+  "sha256": "330bae8d02169798ec4218772eb37785258e1c2774154456aa60ea55385684cb",
+  "bytes": 1308116,
+  "url": "https://archive.org/download/secretofmaryunve00grig/secretofmaryunve00grig_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/secretofmaryunve00grig/secretofmaryunve00grig_page_numbers.json",
+  "sha256": "f3058ee5c97855ac1b521616c91247f7293dee7dce6188e6a32fa00f10aebcd1",
+  "bytes": 15643,
+  "url": "https://archive.org/download/secretofmaryunve00grig/secretofmaryunve00grig_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/sevenwordsspoken00bell/sevenwordsspoken00bell_djvu.xml",
   "sha256": "7f0405da718d0e994a9e51baa66825fd107e66c6c372da3b4e5809c5ce01d3da",
   "bytes": 4755742,

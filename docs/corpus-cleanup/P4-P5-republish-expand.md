@@ -2548,6 +2548,12 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - OCR work `kinkead-baltimore-catechism-3`: 1,395 tracked fixes, no model-correction step. Project Gutenberg's typed copy (14553) helped to find misreadings; it follows a later reprint with changed rules (the one-hour Communion fast, medicine, fasting ages), and wherever it parts from the 1921 print the print was kept from the page image.
   - Checks: AI readers (Opus) checked every line where the scan and our text part; a fresh AI checker compared 43 passages with the page images, 3 of them holding 9 planted errors: all 9 found, and eight small slips of ours. The whole text was then compared with the OCR of two separate uploads of the print, every place where both read against ours was looked at on the page, and 13 slips were put right in all.
   - At merge: move the scan folder into the shared `sources/catechism/`.
+- **As built (Montfort's *The Secret of Mary*, 1 Jan 2027; held for the books publish batch; stacked on the Baltimore Catechism; ordered by Carter 31 Dec 2026):**
+  - Edition: *The Secret of Mary Unveiled to the Devout Soul*, translated by A. P. J. Cruikshank (London: Art and Book Company, 1909; imprimatur Westminster, 28 January 1909), Internet Archive `secretofmaryunve00grig`.
+  - One document, the Secret, the Tree of Life and the two prayers, 18 passages, 50,239 characters. Left out: the translator's preface, page-foot notes, and the Offering of our Actions and other devotions added after the prayers.
+  - OCR work `artbook-montfort-secret-of-mary`: AI readers (Opus) checked every printed line against its photograph, with planted errors among the lines; 471 tracked fixes, no model-correction step.
+  - Checks: a fresh AI checker compared 28 passages, 2 of them holding 6 planted errors, with the page images: all 6 found, and one comma of ours, put right.
+  - At merge: move the scan folder into the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"
