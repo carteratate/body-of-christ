@@ -10,7 +10,7 @@ from theoeval.fathers_room.lists import FATHERS_ROOM
 from theoeval.fathers_room.searches import replayed
 from theoeval.more_ways import reach as exp017
 from theoeval.policy import PolicyRefused
-from theoeval.fuller_lists import NOW, WAS, FULLER_LISTS, fuller
+from theoeval.fuller_lists import FULLER_LISTS
 from theoeval.fuller_lists.checks import NARROW, PADDED
 from theoeval.terra_thinks import searches
 
@@ -43,15 +43,6 @@ async def test_spending_stops_at_carters_limit(trial):
 def test_the_experiments_keep_their_lists_apart():
     arms = [a for c in (FATHERS_ROOM, searches.TERRA_THINKS.compared, FULLER_LISTS.compared, NARROW.compared, PADDED) for a in c.arms.values()]
     assert len(set(arms)) == 10
-
-
-def test_fuller_lists_change_one_sentence_of_the_instructions():
-    from app.rag.steps import arrange
-
-    live = arrange.arrange_prompt([])
-    with fuller():
-        new = arrange.arrange_prompt([])
-    assert live.count(WAS) == 1 and new == live.replace(WAS, NOW) and arrange.arrange_prompt([]) == live
 
 
 def test_padding_adds_the_two_best_rated_left_out_passages_at_the_end(monkeypatch):

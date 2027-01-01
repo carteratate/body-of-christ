@@ -1,6 +1,6 @@
 # Experiment 022: should the lists be fuller?
 
-**Finished 31 Dec 2026: recommended by its rule.** The judge preferred the fuller lists on 27 of 45 questions and today's on 9. They show 18 passages instead of 16, and about as good on average. Two things are still open: narrow searches, and how far the judge simply favours longer lists. The live site has not changed.
+**Finished 31 Dec 2026: recommended by its rule.** The judge preferred the fuller lists on 27 of 45 questions and today's on 9. They show 18 passages instead of 16, and about as good on average. [Experiment 023](experiment-023.md) then checked narrow searches and whether the judge simply favours longer lists. Carter put the new sentence on the live site for every search, narrow ones too (31 Dec 2026).
 
 GPT-6.1 Terra may show 20 passages and shows about 16, leaving out strong ones it has read. In past blind comparisons between versions of today's search, the list that was longer by two or more won about 7 times in 10. This was noticed in finished experiments, so it needs its own test.
 

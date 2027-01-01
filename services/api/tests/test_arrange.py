@@ -118,7 +118,7 @@ async def test_no_second_call_without_two_rated_passages(cards):
     assert got is None and not call.called and not degradation.events()
 
 
-def test_what_ships_is_what_experiment_011_tested():
+def test_what_ships_is_what_was_tested():
     """A changed prompt or setting is a new method: test it, then change both."""
     from theoeval.final_selection.prompts import DIRECT, system_for
     from theoeval.two_calls import arrange as tested
@@ -127,9 +127,9 @@ def test_what_ships_is_what_experiment_011_tested():
     for voices in ([None], ["rejected", "condemned"]):
         cards = [_chunk(n, voice=v) for n, v in enumerate(voices)]
         assert arrange.rating_prompt(cards) == system_for(DIRECT, cards)
-        assert arrange.arrange_prompt(cards) == tested.system_for(tested.CURRENT, cards)
+        assert arrange.arrange_prompt(cards) == tested.system_for(tested.LIVE, cards)
     assert arrange.SCHEMA == tested.SCHEMA and arrange.SHORTLIST == tested.SHORTLIST
-    terra = second(B, tested.CURRENT)
+    terra = second(B, tested.LIVE)
     assert (CONFIG.rating_effort, CONFIG.model, CONFIG.effort) == (
         FIRST.reasoning, terra.model, terra.reasoning)
 

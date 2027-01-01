@@ -3,6 +3,9 @@
 One change from the live site (approved by Carter with this wording, 31 Dec 2026): one sentence of the second ranking
 call's instructions. It reads the same passages in the same order as in today's saved search. Everything before it is saved.
 Plan and results: docs/eval/experiment-022.md.
+
+The sentence is on the live site since 31 Dec 2026, so buying here or in ``terra_thinks``, and
+rebuilding older saved lists (``fathers_room check``, ``more_room check``), need the code as it was before, commit f704ee11.
 """
 
 from __future__ import annotations
