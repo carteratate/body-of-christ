@@ -294,6 +294,14 @@ BERNARD_SEASONS = Book(
     date_display="12th century", parts=("melleray-bernard-seasons-1b",),
     epigraph=r"“[^”]+”—")
 
+BERNARD_PSALM_90 = Book(
+    "melleray-bernard-psalm-90", "stbernardssermon0001prie_y4z3", "sermons-on-psalm-90",
+    "Sermons on Psalm 90", "Bernard of Clairvaux", 1153, "sermon",
+    "A Priest of Mount Melleray, St. Bernard's Sermons for the Seasons and Principal Festivals of "
+    "the Year, vol. I (Dublin: Browne and Nolan, 1921), the sermons on Psalm XC, Internet Archive "
+    "scan, OCR checked against the page images (5.6c)",
+    date_display="12th century")
+
 TERESA_EXCLAMATIONS = Book(
     "baker-teresa-exclamations", "minorworksofstte00tere_0", "exclamations",
     "Exclamations of the Soul to God", "Teresa of Avila", 1569, "other",
@@ -522,7 +530,7 @@ BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, C
                            TERESA_POEMS, BONAVENTURE_HOLINESS, ALCANTARA_TREATISE,
                            MONTFORT_SECRET, ALACOQUE_LIFE, GROU_INTERIOR_SOULS,
                            PAUL_CROSS_FLOWERS, ANGELA_CONSOLATION, MARMION_MONK,
-                           POULAIN_GRACES)
+                           POULAIN_GRACES, BERNARD_PSALM_90)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close

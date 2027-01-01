@@ -750,6 +750,25 @@ def test_bernard_sermons_advent_christmas():
     assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
 
 
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.BERNARD_PSALM_90.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_bernard_sermons_psalm_90():
+    doc = M.build_document(M.BERNARD_PSALM_90)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    assert keys == ["preface", *(str(n) for n in range(1, 18))]
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert labels[2] == "Second Sermon: On the Lord’s Care of His Elect"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # Every sermon opens with its title, its subject and the verse it preaches on.
+    assert len(re.findall(r"(?:^|\n\n)\w+ Sermon on Psalm XC\n\nOn [^\n]+\n\n“[^\n]+”\n\n", text)) == 17
+    assert min(len(p.content) for p in doc.passages) > 400
+    # The translator's notes, which the scan read into the text, are left out.
+    assert "Translator" not in text and "Maria Cassabolita" not in text
+    assert text.endswith("Who is over all things, God blessed for ever. Amen.")
+    assert not re.search(r"[*†‡|^§¶\"]|“ | ”", text)
+    assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
+
+
 @pytest.mark.skipif(not (TEXTS_DIR / f"{M.TERESA_CONCEPTIONS.work}.json").exists(),
                     reason="frozen OCR text not present")
 def test_teresa_minor_works():

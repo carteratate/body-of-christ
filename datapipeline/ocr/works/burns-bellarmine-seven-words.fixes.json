@@ -15307,5 +15307,11 @@
   "find": "CHRIST",
   "replace": "Christ",
   "why": "small capitals in the print, set as ordinary letters"
+ },
+ {
+  "passage": "0174",
+  "find": "conceive anything greater. In the first place,",
+  "replace": "conceive anything greater.\n\nIn the first place,",
+  "why": "pp. 159–160: a paragraph the page opens here, run on by the scan’s reading."
  }
 ]
