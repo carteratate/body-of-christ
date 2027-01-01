@@ -326,6 +326,13 @@ BONAVENTURE_HOLINESS = Book(
     "Internet Archive scan, OCR checked against the page images (5.6c)",
     date_display="about 1260")
 
+ALCANTARA_TREATISE = Book(
+    "fithian-alcantara-golden-treatise", "goldentreatiseof00pete", "golden-treatise-of-mental-prayer",
+    "A Golden Treatise of Mental Prayer", "Peter of Alcantara", 1556, "treatise",
+    "A Golden Treatise of Mental Prayer, translated by Giles Willoughby, 1632 (Philadelphia: "
+    "M. Fithian, 1844), Internet Archive scan, OCR checked against the page images (5.6c)",
+    date_display="about 1556")
+
 LITTLE_FLOWERS = Book(
     "kegan-little-flowers", "littleflowersofs00unse", "little-flowers",
     "The Little Flowers of Saint Francis", "Anonymous", 1390, "other",
@@ -446,7 +453,7 @@ BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, C
                            NEWMAN_NORFOLK, NEWMAN_MIXED, NEWMAN_MEDITATIONS, CONTRA_GENTILES_4,
                            BELLARMINE_SEVEN_WORDS, BERNARD_SEASONS,
                            TERESA_EXCLAMATIONS, TERESA_CONCEPTIONS, TERESA_MAXIMS,
-                           TERESA_POEMS, BONAVENTURE_HOLINESS)
+                           TERESA_POEMS, BONAVENTURE_HOLINESS, ALCANTARA_TREATISE)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
