@@ -326,6 +326,13 @@ BONAVENTURE_HOLINESS = Book(
     "Internet Archive scan, OCR checked against the page images (5.6c)",
     date_display="about 1260")
 
+MONTFORT_SECRET = Book(
+    "artbook-montfort-secret-of-mary", "secretofmaryunve00grig", "secret-of-mary",
+    "The Secret of Mary", "Louis de Montfort", 1716, "treatise",
+    "The Secret of Mary Unveiled to the Devout Soul, translated by A. P. J. Cruikshank (London: "
+    "Art and Book Company, 1909), Internet Archive scan, OCR checked against the page images "
+    "(5.6c)", date_display="by 1716")
+
 LITTLE_FLOWERS = Book(
     "kegan-little-flowers", "littleflowersofs00unse", "little-flowers",
     "The Little Flowers of Saint Francis", "Anonymous", 1390, "other",
@@ -446,7 +453,7 @@ BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, C
                            NEWMAN_NORFOLK, NEWMAN_MIXED, NEWMAN_MEDITATIONS, CONTRA_GENTILES_4,
                            BELLARMINE_SEVEN_WORDS, BERNARD_SEASONS,
                            TERESA_EXCLAMATIONS, TERESA_CONCEPTIONS, TERESA_MAXIMS,
-                           TERESA_POEMS, BONAVENTURE_HOLINESS)
+                           TERESA_POEMS, BONAVENTURE_HOLINESS, MONTFORT_SECRET)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
