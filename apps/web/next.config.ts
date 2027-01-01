@@ -35,7 +35,15 @@ export const NOINDEX_PATHS = [
 // on it, after their session has ended.
 const ASK_EACH_TIME = ["/", "/login", "/signup", "/update-password", "/questions", ...NOINDEX_PATHS.filter((path) => path !== "/v1")];
 
+// supabase-js brings its database, storage, functions and live-update clients with its sign-in.
+const UNUSED_SUPABASE = ["postgrest-js", "storage-js", "functions-js", "realtime-js"];
+
 const nextConfig: NextConfig = {
+  turbopack: {
+    resolveAlias: Object.fromEntries(UNUSED_SUPABASE.map((name) => [
+      `@supabase/${name}`, { browser: "./src/lib/supabase/unused-parts.ts" },
+    ])),
+  },
   // Without this, `next dev` writes its own apps/web/AGENTS.md whenever an agent runs it.
   agentRules: false,
   // Everyone gets the page's title and description with its first bytes, not only the crawlers
