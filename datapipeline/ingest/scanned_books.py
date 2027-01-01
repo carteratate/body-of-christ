@@ -254,6 +254,13 @@ BELLARMINE_ASCENT = Book(
     "translated by T. B., Gent. (Douay, 1616; London: Burns Oates and Washbourne, 1928), Internet "
     "Archive scan, OCR checked against the page images (1.2f)")
 
+BELLARMINE_SEVEN_WORDS = Book(
+    "burns-bellarmine-seven-words", "sevenwordsspoken00bell", "seven-words-on-the-cross",
+    "The Seven Words Spoken by Christ on the Cross", "Robert Bellarmine", 1618, "treatise",
+    "The Seven Words Spoken by Christ on the Cross, translated from the Latin of Cardinal "
+    "Bellarmine, reprinted from the Messenger of the Sacred Heart (London: Burns and Oates, "
+    "1877), Internet Archive scan, OCR checked against the page images (5.6c)")
+
 LITTLE_FLOWERS = Book(
     "kegan-little-flowers", "littleflowersofs00unse", "little-flowers",
     "The Little Flowers of Saint Francis", "Anonymous", 1390, "other",
@@ -371,7 +378,8 @@ BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, C
                            KNOX_BELIEF, CHESTERTON_THING, BELLARMINE_ASCENT, LITTLE_FLOWERS,
                            FRANCIS_WRITINGS, CATHERINE_DIALOGUE, BRIDGET_REVELATIONS,
                            SCUPOLI_COMBAT, BONILLA_PEACE, FISHER_PSALMS,
-                           NEWMAN_NORFOLK, NEWMAN_MIXED, NEWMAN_MEDITATIONS, CONTRA_GENTILES_4)
+                           NEWMAN_NORFOLK, NEWMAN_MIXED, NEWMAN_MEDITATIONS, CONTRA_GENTILES_4,
+                           BELLARMINE_SEVEN_WORDS)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close

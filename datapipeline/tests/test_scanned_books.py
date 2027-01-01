@@ -634,6 +634,24 @@ def test_bellarmine_ascent():
     assert not re.search(r"[*†‡|^§¶\"\d]", text.replace("cap. 30", ""))
 
 
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.BELLARMINE_SEVEN_WORDS.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_bellarmine_seven_words():
+    doc = M.build_document(M.BELLARMINE_SEVEN_WORDS)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    assert keys == ["preface", *(f"1/{c}" for c in range(1, 13)), *(f"2/{c}" for c in range(1, 25))]
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    # Titles that a page break cut in two.
+    assert labels[7] == ("Book I, Chapter 7. The Third Fruit to Be Drawn from the Consideration of "
+                         "the Second Word Spoken by Christ upon the Cross")
+    assert labels[19] == "Book II, Chapter 7. The Literal Explanation of the Fifth Word, “I thirst”"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The contents and the page-foot notes the scan read into the sentences they stand under.
+    assert "CONTENTS" not in text and "xxvii" not in text
+    assert not re.search(r"[*†‡|^§¶\"]|“ | ”", text)
+    assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
+
+
 @pytest.mark.skipif(not (TEXTS_DIR / f"{M.LITTLE_FLOWERS.work}.json").exists(),
                     reason="frozen OCR text not present")
 def test_little_flowers():
