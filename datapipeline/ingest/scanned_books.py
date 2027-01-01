@@ -117,8 +117,8 @@ CONTRA_GENTILES_4 = Book(
     "dominican-aquinas-contra-gentiles-4", "summacontragenti0000vari_m0e0", "contra-gentiles-4",
     "Summa Contra Gentiles, Book IV", "Thomas Aquinas", 1259, "treatise",
     "The Summa Contra Gentiles of Saint Thomas Aquinas, the Fourth Book, literally translated by "
-    "the English Dominican Fathers from the latest Leonine edition (London: Burns Oates & "
-    "Washbourne, 1929), Internet Archive scan, OCR checked against the page images (5.6c)",
+    "the English Dominican Fathers (London: Burns Oates & Washbourne, 1929), Internet Archive "
+    "scan, OCR checked against the page images (5.6c)",
     date_display="1259 to 1265")
 
 MOEHLER_SYMBOLISM = Book(
@@ -259,7 +259,8 @@ BELLARMINE_SEVEN_WORDS = Book(
     "The Seven Words Spoken by Christ on the Cross", "Robert Bellarmine", 1618, "treatise",
     "The Seven Words Spoken by Christ on the Cross, translated from the Latin of Cardinal "
     "Bellarmine, reprinted from the Messenger of the Sacred Heart (London: Burns and Oates, "
-    "1877), Internet Archive scan, OCR checked against the page images (5.6c)")
+    "1877), Internet Archive scan, OCR checked against the page images (5.6c)",
+    translation="Anonymous translation (Burns and Oates, 1877)")
 
 BERNARD_SEASONS = Book(
     "melleray-bernard-seasons-1a", "stbernardssermon0001prie_y4z3", "sermons-advent-christmas",

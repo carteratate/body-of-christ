@@ -8890,6 +8890,16 @@
   "sha1": "5a87f6550043072f493686302faaeaeee14e0d1c"
  },
  {
+  "document_id": "3d599fe7-0ae0-5919-a6ba-ce42867e1e2b",
+  "anchor": "seven-words-on-the-cross/2/12/from-p9",
+  "collection": "medieval",
+  "title": "The Seven Words Spoken by Christ on the Cross",
+  "language": "la",
+  "words": 9,
+  "starts": "building hic homo coepit aedificare et",
+  "sha1": "bdd6b9f2a2b1b9955e30c7b3b52800341269e5eb"
+ },
+ {
   "document_id": "3fba95bb-f1a7-50e2-a5ac-8320cad6f428",
   "anchor": "responses-to-some-questions-regarding-certain-aspects-of-the-doctrine-on-the-church/sec-1/part-1",
   "collection": "roman-curia",

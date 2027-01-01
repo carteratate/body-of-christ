@@ -23052,6 +23052,24 @@
   "planned_for": null
  },
  {
+  "work": "The Seven Words Spoken by Christ on the Cross",
+  "author": "Robert Bellarmine",
+  "collection": "medieval",
+  "source_path": "theologians/sevenwordsspoken00bell/",
+  "document_id": "3d599fe7-0ae0-5919-a6ba-ce42867e1e2b",
+  "edition": "The Seven Words Spoken by Christ on the Cross, translated from the Latin of Cardinal Bellarmine, reprinted from the Messenger of the Sacred Heart (London: Burns and Oates, 1877); Internet Archive scan sevenwordsspoken00bell",
+  "translator": null,
+  "first_published": 1877,
+  "source_url": "https://archive.org/details/sevenwordsspoken00bell",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Sourced via Internet Archive",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "The Sinner's Guide",
   "author": "Louis of Granada",
   "collection": "medieval",
@@ -23144,7 +23162,7 @@
   "collection": "medieval",
   "source_path": "theologians/summacontragenti0000vari_m0e0/",
   "document_id": "ba3bacfb-1aa3-5ab6-ba98-312af4b1fee8",
-  "edition": "The Summa Contra Gentiles of Saint Thomas Aquinas, the Fourth Book, literally translated by the English Dominican Fathers from the latest Leonine edition (London: Burns Oates & Washbourne, 1929; imprimatur 29 April 1929); Internet Archive scan summacontragenti0000vari_m0e0",
+  "edition": "The Summa Contra Gentiles of Saint Thomas Aquinas, the Fourth Book, literally translated by the English Dominican Fathers (London: Burns Oates & Washbourne, 1929; imprimatur 29 April 1929); Internet Archive scan summacontragenti0000vari_m0e0",
   "translator": "English Dominican Fathers (Laurence Shapcote)",
   "first_published": 1929,
   "source_url": "https://archive.org/details/summacontragenti0000vari_m0e0",

@@ -14342,6 +14342,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/sevenwordsspoken00bell/sevenwordsspoken00bell_djvu.xml",
+  "sha256": "7f0405da718d0e994a9e51baa66825fd107e66c6c372da3b4e5809c5ce01d3da",
+  "bytes": 4755742,
+  "url": "https://archive.org/download/sevenwordsspoken00bell/sevenwordsspoken00bell_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/sevenwordsspoken00bell/sevenwordsspoken00bell_page_numbers.json",
+  "sha256": "c4768a076a52860d6bf3b17737fce110c000d586aa90aa8e51bcfb19b0dbbb45",
+  "bytes": 33005,
+  "url": "https://archive.org/download/sevenwordsspoken00bell/sevenwordsspoken00bell_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/sinnersguide00luis/sinnersguide00luis_djvu.xml",
   "sha256": "239b74b9e2e6a4e062824c30ec0ed456619aa6b756d7965a215d5af277629834",
   "bytes": 10628334,
