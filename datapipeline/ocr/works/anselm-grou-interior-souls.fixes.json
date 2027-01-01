@@ -6447,5 +6447,11 @@
   "find": "say to them —",
   "replace": "say to them—",
   "why": "pp. 280–281: dashes are set close in the book."
+ },
+ {
+  "passage": "0364",
+  "find": "Jesus Christ.”\n\n—St. Paul",
+  "replace": "Jesus Christ.”—St. Paul",
+  "why": "pp. 351–352: the motto and its source are one paragraph, as at the other chapters."
  }
 ]
