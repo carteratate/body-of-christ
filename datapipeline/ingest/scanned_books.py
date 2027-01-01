@@ -539,8 +539,9 @@ _NUMBERED = re.compile(
 
 # A section sign the text means ("§ 5", "(see § xvi.;)") stands apart from the word before it and
 # has its number after it; one set close after a word calls a note, and `strip_marks` takes it
-# off with the other marks. It stands in the text under this sign while they go.
-_SECTION_SIGN = re.compile(r"(?<![^\s(—])§(?=\s?(?:\d|[ivxlc]+\b))")
+# off with the other marks. A number in capitals counts only before a comma or a bracket, since
+# "heaven. § I will give" calls a note. It stands in the text under this sign while they go.
+_SECTION_SIGN = re.compile(r"(?<![^\s(—])§(?=\s?(?:\d|[ivxlc]+\b|[IVXLC]+[,)]))")
 _HELD_SIGN = "\ue000"
 # The "t" of a contraction ("don’t"), which `strip_marks` would take for a misread dagger, and
 # the figure of a grade ("C3 men"), which `_CALL` would take for a note call. The grade's letter

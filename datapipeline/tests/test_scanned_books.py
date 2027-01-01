@@ -343,6 +343,8 @@ def test_a_section_sign_in_the_text_stays_and_one_that_calls_a_note_goes():
     assert M.strip_calls("as we saw (see § xvi.;) — part") == "as we saw (see § xvi.;) — part"
     assert M.strip_calls("signification (§ 29;) the notion") == "signification (§ 29;) the notion"
     assert M.strip_calls("originally constituted.§ In despite") == "originally constituted. In despite"
+    assert M.strip_calls("a Cistercian (§ IX, and XLIX)") == "a Cistercian (§ IX, and XLIX)"
+    assert "§" not in M.strip_calls("the kingdom of heaven. § I will give unto them")
     assert M.strip_calls("in wrath.”|| Who will") == "in wrath.” Who will"
 
 
