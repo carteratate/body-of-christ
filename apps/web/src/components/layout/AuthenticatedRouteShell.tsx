@@ -4,27 +4,12 @@ import { startTransition, useEffect, useState } from "react";
 import { usePathname, useSelectedLayoutSegments } from "next/navigation";
 import { GuestShell } from "./GuestShell";
 import { AppShell } from "./LazyAppShell";
+import { frameOf } from "./frames";
+import { MissingPage } from "./MissingPage";
+import { PendingWholePage } from "./StandInFrame";
 import { useHasSession } from "./useHasSession";
-import { questionSlugOf, SIGNED_IN_SEGMENT } from "@/lib/questions";
+import { SIGNED_IN_SEGMENT } from "@/lib/questions";
 import { keepTheme } from "@/lib/theme-cookie";
-
-/** Routes drawn inside AppShell. route-coverage.test.ts fails until a new page is classified. */
-export const AUTHENTICATED_ROUTES = [
-  "/search",
-  "/bookmarks",
-  "/history",
-  "/sources",
-  "/discover",
-  "/settings",
-  "/feedback",
-  "/about",
-  "/reader",
-  "/chat",
-];
-
-function isRoute(pathname: string, route: string) {
-  return pathname === route || pathname.startsWith(`${route}/`);
-}
 
 export function AuthenticatedRouteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -34,17 +19,18 @@ export function AuthenticatedRouteShell({ children }: { children: React.ReactNod
   const signedInTwin = segments?.includes(SIGNED_IN_SEGMENT) ?? false;
   const signedIn = useHasSession(signedInTwin);
   useEffect(keepTheme, []);
-  // One "Page not found" is made for every address, so it arrives without a frame. The first
-  // render must match it; the frame for this address follows at once.
+  // One "Page not found" is made for every address, and the first render must match it.
+  const missing = segments?.includes("/_not-found") ?? false;
   const [started, setStarted] = useState(false);
   useEffect(() => startTransition(() => setStarted(true)), []);
-  if (!started && segments?.includes("/_not-found")) return children;
-  // One address for everyone, in the reader's own frame.
-  if (signedInTwin || questionSlugOf(pathname)) return signedIn ? <AppShell>{children}</AppShell> : <GuestShell>{children}</GuestShell>;
+  if (!started && missing) return <MissingPage>{children}</MissingPage>;
 
-  const isGuestRoute = isRoute(pathname, "/search/guest") || isRoute(pathname, "/reader/guest") || isRoute(pathname, "/guest");
-  const isAuthenticatedRoute = !isGuestRoute && AUTHENTICATED_ROUTES.some((route) => isRoute(pathname, route));
-
-  if (isGuestRoute) return <GuestShell>{children}</GuestShell>;
-  return isAuthenticatedRoute ? <AppShell>{children}</AppShell> : children;
+  // A question page has one address for everyone, in the reader's own frame.
+  const frame = signedInTwin ? (signedIn ? "account" : "guest") : frameOf(pathname, signedIn);
+  return (
+    <>
+      {frame === "account" ? <AppShell missing={missing}>{children}</AppShell> : frame === "guest" ? <GuestShell>{children}</GuestShell> : children}
+      <PendingWholePage framed={frame !== null} />
+    </>
+  );
 }

@@ -1,8 +1,8 @@
 "use client";
 
 import type { ComponentType, ReactNode } from "react";
-import { usePathname } from "next/navigation";
 import { MobileTopBar } from "./MobileTopBar";
+import { drawsOwnTop, PendingPageCover, useFramePathname } from "./PendingPage";
 import type { useMobileNavigationDrawer } from "./useMobileNavigationDrawer";
 
 /** The page frame both shells draw: sidebar, mobile menu backdrop, top bar and content.
@@ -13,7 +13,8 @@ export function ShellFrame({ Sidebar, menu, banner, children }: {
   banner?: ReactNode;
   children: ReactNode;
 }) {
-  const pathname = usePathname();
+  const hasTopBar = !drawsOwnTop(useFramePathname());
+  const topBar = <MobileTopBar isOpen={menu.open} onOpenMenu={() => menu.openMenu()} />;
   return (
     <div className="flex h-full bg-brand-bg text-brand-primary">
       <Sidebar isMobileOpen={menu.open} onCloseMobile={menu.close} />
@@ -25,11 +26,10 @@ export function ShellFrame({ Sidebar, menu, banner, children }: {
         />
       )}
       <main inert={menu.open ? true : undefined} className="flex flex-1 min-h-0 min-w-0 flex-col overflow-hidden">
-        {!pathname.startsWith("/reader/") && !pathname.startsWith("/library/") && (
-          <MobileTopBar isOpen={menu.open} onOpenMenu={() => menu.openMenu()} />
-        )}
+        {hasTopBar && topBar}
         {banner}
         {children}
+        <PendingPageCover hasTopBar={hasTopBar} topBar={topBar} />
       </main>
     </div>
   );

@@ -47,8 +47,13 @@ export function ReaderOverviewSkeleton() {
   return <div className="flex h-full flex-col bg-brand-bg" aria-busy="true" aria-live="polite"><ReaderMobileStatusHeader /><div className="mx-auto w-full max-w-3xl flex-1 space-y-4 px-4 py-6 sm:px-6 animate-pulse"><Pulse className="h-5 w-24" /><Pulse className="h-10 w-2/3" /><Pulse className="h-24 w-full" /><div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{[0, 1, 2, 3, 4, 5].map((item) => <Pulse key={item} className="h-12 w-full" />)}</div></div></div>;
 }
 
+/** The chapter's text alone, where the reader's controls stay up while it loads. */
+export function ChapterTextSkeleton() {
+  return <div className="mx-auto w-full max-w-3xl flex-1 space-y-5 overflow-y-auto px-4 py-6 sm:px-6 animate-pulse"><Pulse className="h-7 w-2/3" />{[0, 1, 2, 3, 4].map((item) => <Pulse key={item} className="h-24 w-full" />)}</div>;
+}
+
 export function ReaderChapterSkeleton() {
-  return <div className="flex h-full flex-col" aria-busy="true" aria-live="polite"><header className="border-b border-brand-surface bg-brand-bg px-2 py-2 sm:px-4 animate-pulse"><ReaderMobileStatusHeader embedded /><div className="mt-1 flex min-h-10 flex-wrap items-center gap-2 md:mt-0 md:flex-nowrap"><div className="min-w-0 basis-full px-1 md:max-w-[18rem] md:basis-auto md:shrink"><Pulse className="h-4 w-48" /><Pulse className="mt-1 h-3 w-32" /></div><Pulse className="h-9 w-24" /><Pulse className="h-9 w-32" /><Pulse className="ml-auto h-10 w-10" /></div><div className="mt-1 flex items-center justify-between gap-2 border-t border-brand-surface pt-2"><Pulse className="h-9 w-24" /><Pulse className="h-9 w-20" /></div></header><div className="mx-auto w-full max-w-3xl flex-1 space-y-5 overflow-y-auto px-4 py-6 sm:px-6 animate-pulse"><Pulse className="h-7 w-2/3" />{[0, 1, 2, 3, 4].map((item) => <Pulse key={item} className="h-24 w-full" />)}</div></div>;
+  return <div className="flex h-full flex-col" aria-busy="true" aria-live="polite"><header className="border-b border-brand-surface bg-brand-bg px-2 py-2 sm:px-4 animate-pulse"><ReaderMobileStatusHeader embedded /><div className="mt-1 flex min-h-10 flex-wrap items-center gap-2 md:mt-0 md:flex-nowrap"><div className="min-w-0 basis-full px-1 md:max-w-[18rem] md:basis-auto md:shrink"><Pulse className="h-4 w-48" /><Pulse className="mt-1 h-3 w-32" /></div><Pulse className="h-9 w-24" /><Pulse className="h-9 w-32" /><Pulse className="ml-auto h-10 w-10" /></div><div className="mt-1 flex items-center justify-between gap-2 border-t border-brand-surface pt-2"><Pulse className="h-9 w-24" /><Pulse className="h-9 w-20" /></div></header><ChapterTextSkeleton /></div>;
 }
 
 export function ReaderPageSkeleton() {
@@ -76,8 +81,12 @@ function AuthPageSkeleton({ signUp = false }: { signUp?: boolean }) {
   return <div className="flex min-h-full items-center justify-center bg-brand-bg px-4 py-8" aria-busy="true" aria-live="polite"><div className="w-full max-w-sm animate-pulse"><div className="mb-8 text-center"><h1 className="text-3xl font-semibold text-brand-accent">TheoCorpus</h1><Pulse className="mx-auto mt-2 h-4 w-64" /></div><div className="rounded-xl border border-brand-surface bg-brand-surface p-6"><h2 className="text-center text-lg font-semibold text-brand-primary">{signUp ? "Create an account" : "Sign in"}</h2><div className="mt-4 space-y-4"><Pulse className="h-16 w-full" /><Pulse className="h-16 w-full" />{signUp && <Pulse className="h-16 w-full" />}<Pulse className="h-11 w-full" /></div></div></div></div>;
 }
 
-function PasswordResetSkeleton() {
-  return <div className="flex min-h-full items-center justify-center bg-brand-bg px-4" aria-busy="true" aria-live="polite"><div className="w-full max-w-sm animate-pulse"><div className="mb-8 text-center"><h1 className="text-3xl font-semibold text-brand-accent">TheoCorpus</h1><Pulse className="mx-auto mt-2 h-4 w-44" /></div><Pulse className="h-64 w-full rounded-xl" /></div></div>;
+export function PasswordResetSkeleton({ note }: { note?: string }) {
+  return <div className="flex min-h-full items-center justify-center bg-brand-bg px-4" aria-busy="true" aria-live="polite"><div className="w-full max-w-sm animate-pulse"><div className="mb-8 text-center"><h1 className="text-3xl font-semibold text-brand-accent">TheoCorpus</h1>{note ? <p className="mt-2 text-sm text-brand-muted">{note}</p> : <Pulse className="mx-auto mt-2 h-4 w-44" />}</div><Pulse className="h-64 w-full rounded-xl" /></div></div>;
+}
+
+function PrivacyPageSkeleton() {
+  return <div className="min-h-full bg-brand-bg" aria-busy="true" aria-live="polite"><div className="mx-auto w-full max-w-3xl px-6 py-8 animate-pulse"><Pulse className="h-5 w-28" /><h1 className="mb-1 mt-4 text-2xl font-semibold text-brand-primary">Privacy Policy</h1><Pulse className="mb-8 mt-1 h-4 w-48" /><Pulse className="mb-10 h-56 w-full rounded-xl" />{[0, 1, 2].map((item) => <div key={item} className="mb-8"><Pulse className="mb-3 h-4 w-32" /><Pulse className="h-24 w-full" /></div>)}</div></div>;
 }
 
 function LandingPageSkeleton() {
@@ -85,13 +94,17 @@ function LandingPageSkeleton() {
   return <div className="flex min-h-full flex-col items-center bg-brand-bg px-6 pt-8 pb-6 sm:pt-16" aria-busy="true" aria-live="polite"><div className="flex w-full max-w-2xl flex-1 animate-pulse flex-col justify-center"><Pulse className="mx-auto mb-4 h-20 w-20 rounded-lg sm:mb-6 sm:h-32 sm:w-32" /><h1 className="font-brand mb-8 text-center font-semibold leading-tight text-brand-accent sm:mb-10" style={{ fontSize: "clamp(2.5rem, 8vw, 5rem)" }}>TheoCorpus</h1><div className="mb-8 space-y-[11px] sm:mb-12"><Pulse className="mx-auto h-[18px] w-full" /><Pulse className="mx-auto h-[18px] w-full" /><Pulse className="mx-auto h-[18px] w-full" /><Pulse className="mx-auto h-[18px] w-full sm:hidden" /><Pulse className="mx-auto h-[18px] w-full sm:hidden" /><Pulse className="mx-auto h-[18px] w-full sm:hidden" /><Pulse className="mx-auto h-[18px] w-full hidden max-[359px]:block" /><Pulse className="mx-auto h-[18px] w-full hidden max-[359px]:block" /><Pulse className="mx-auto h-[18px] w-2/3" /></div><Pulse className="mx-auto h-13 w-48 rounded-lg" /><div className="mt-3 h-11" /></div><div className="mt-10 h-4 sm:mt-16" /></div>;
 }
 
-export function DestinationPageSkeleton() {
-  const pathname = usePathname();
+/** The loading screen of the page at `href`, or of the one open now. */
+export function DestinationPageSkeleton({ href }: { href?: string }) {
+  const here = usePathname();
+  const [pathname, search = ""] = (href ?? here).split("?", 2);
   if (pathname.startsWith("/sources") || pathname === "/guest/sources") return <LibrarySkeleton />;
   if (pathname.startsWith("/bookmarks")) return <SavedPassagesSkeleton />;
   if (pathname.startsWith("/history")) return <HistorySkeleton />;
+  if (pathname.startsWith("/reader") && href !== undefined) return /(^|&)(chapter|anchor)=/.test(search) ? <ReaderChapterSkeleton /> : <ReaderOverviewSkeleton />;
+  if (pathname.startsWith("/library/")) return pathname.split("/").length > 3 ? <ReaderChapterSkeleton /> : <ReaderOverviewSkeleton />;
   if (pathname.startsWith("/reader")) return <Suspense fallback={<ReaderOverviewSkeleton />}><ReaderPageSkeleton /></Suspense>;
-  if (pathname.startsWith("/search")) return <SearchPageSkeleton />;
+  if (pathname.startsWith("/search") || pathname === "/chat") return <SearchPageSkeleton />;
   if (pathname.startsWith("/settings")) return <SettingsPageSkeleton />;
   if (pathname.startsWith("/discover")) return <SourceGuideSkeleton />;
   if (pathname.startsWith("/feedback")) return <FeedbackPageSkeleton />;
@@ -101,6 +114,7 @@ export function DestinationPageSkeleton() {
   if (questionSlugOf(pathname.replace(`/${SIGNED_IN_SEGMENT}`, ""))) return <QuestionPageSkeleton />;
   if (pathname === "/login") return <AuthPageSkeleton />;
   if (pathname === "/signup") return <AuthPageSkeleton signUp />;
+  if (pathname === "/privacy") return <PrivacyPageSkeleton />;
   if (pathname === "/update-password") return <PasswordResetSkeleton />;
   return <LandingPageSkeleton />;
 }

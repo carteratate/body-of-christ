@@ -41,8 +41,9 @@ const nextConfig: NextConfig = {
   // Everyone gets the page's title and description with its first bytes, not only the crawlers
   // this setting is for. Sent afterwards, they are pieces of their own, and React waits at least
   // 300 ms between showing one piece and the next: a question page showed its header and then,
-  // on most first visits, nothing more for that long. Remove it if `cacheComponents` is ever
-  // turned on: there it would also skip every ready-made shell.
+  // on most first visits, nothing more for that long. So nothing a title waits for may be slow:
+  // see `soon`. Remove it if `cacheComponents` is ever turned on: there it would also skip every
+  // ready-made shell.
   htmlLimitedBots: /./,
   ...(process.env.NODE_ENV === "development"
     ? // `lenovo` is the home server's Tailscale name. A page opened from a host missing here

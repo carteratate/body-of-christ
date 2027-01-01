@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { authStateFromClaims, redirectWithSession, withSession, type AuthState } from "@/lib/supabase/middleware";
 import { carriedLinkMarkers } from "@/lib/analytics-rules";
-import { questionSlugs } from "@/lib/question-server";
+import { questionSlugs, soon } from "@/lib/question-server";
 import { afterSignIn, questionPath, QUESTIONS_PATH, questionSlugOf, SIGNED_IN_SEGMENT } from "@/lib/questions";
 import { isSessionCookie } from "@/lib/session-cookie";
 
@@ -81,7 +81,7 @@ export default async function middleware(request: NextRequest) {
   // app's loading screen sends a 200 before a page can say so. If the API cannot list them,
   // the page itself tries.
   if (pathname.startsWith(`${QUESTIONS_PATH}/`)) {
-    const slugs = await questionSlugs();
+    const slugs = await soon(questionSlugs(), request.headers.get("user-agent"));
     const slug = questionSlugOf(pathname);
     const rewrite = (path: string) => {
       const target = request.nextUrl.clone();

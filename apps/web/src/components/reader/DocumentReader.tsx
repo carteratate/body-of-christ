@@ -27,7 +27,7 @@ import {
 import { ChapterSection } from "./ChapterSection";
 import { ReaderChrome, type ReaderFontSize, type ReaderSpacing } from "./ReaderChrome";
 import { saveFeedbackContext } from "@/lib/feedbackContext";
-import { ReaderChapterSkeleton, ReaderOverviewSkeleton, ReaderPageSkeleton } from "@/components/common/PageSkeletons";
+import { ChapterTextSkeleton, ReaderChapterSkeleton, ReaderOverviewSkeleton, ReaderPageSkeleton } from "@/components/common/PageSkeletons";
 import { DocumentOverview } from "./DocumentOverview";
 import { isReaderReturnKey, movedReaderHref, parseReaderOrigin, READER_BACK_TARGET, readerHref } from "@/lib/readerNavigation";
 import { NavPendingBar } from "@/components/common/NavPending";
@@ -99,7 +99,7 @@ function Inner({ docId, isGuest = false, initial, onPublicChapter }: { docId: st
   // Set when the API answers 410: the document or passage was removed (2.4a).
   const [removed, setRemoved] = useState<Tombstone | null>(null);
   const [initialRetryKey, setInitialRetryKey] = useState(0);
-  const [chapterLoading, setChapterLoading] = useState<string | null>(null);
+  const [chapterLoading, setChapterLoading] = useState<"append" | "replace" | null>(null);
   const [chapterError, setChapterError] = useState<{ key: string; mode: "append" | "replace" } | null>(null);
   const [progressError, setProgressError] = useState(false);
   const [initialResolved, setInitialResolved] = useState(Boolean(initial));
@@ -367,7 +367,7 @@ function Inner({ docId, isGuest = false, initial, onPublicChapter }: { docId: st
     if (mode === "replace") replacePendingRef.current = true;
     else pendingAppendsRef.current.set(key, requestId);
     // A chapter already in memory swaps in without flashing the loading skeleton.
-    setChapterLoading(isChapterCached(access, docId, key) ? null : key);
+    setChapterLoading(isChapterCached(access, docId, key) ? null : mode);
     setChapterError(null);
     try {
       const loaded = await loadCachedChapter(access, docId, key);
@@ -540,6 +540,11 @@ function Inner({ docId, isGuest = false, initial, onPublicChapter }: { docId: st
         showBackGuide={showBackGuide}
         onDismissBackGuide={() => setShowBackGuide(false)}
       />
+      <div className="relative flex min-h-0 flex-1 flex-col">
+      {/* Over the chapter being left, which keeps its place should the next one not come. */}
+      {chapterLoading === "replace" && (
+        <div className="shown-late absolute inset-0 z-10 flex flex-col bg-brand-bg" role="status" aria-label="Loading chapter"><ChapterTextSkeleton /></div>
+      )}
       <div
         ref={scrollRef}
         onScroll={onScroll}
@@ -555,7 +560,7 @@ function Inner({ docId, isGuest = false, initial, onPublicChapter }: { docId: st
             first={toc ? toc[0]?.chapter_key === chapter.chapter_key : initial?.place.index === 0 && initial.chapter.chapter_key === chapter.chapter_key}
           />
         ))}
-        {chapterLoading && (
+        {chapterLoading === "append" && (
           <div className="animate-pulse space-y-3 px-6 py-8" aria-label="Loading chapter">
             <div className="h-4 w-2/3 rounded bg-brand-surface" />
             <div className="h-4 w-full rounded bg-brand-surface" />
@@ -563,7 +568,7 @@ function Inner({ docId, isGuest = false, initial, onPublicChapter }: { docId: st
           </div>
         )}
         {chapterError && (
-          <div className="px-6 py-6 text-center">
+          <div className={`px-6 py-6 text-center ${chapterError.mode === "replace" ? "sticky bottom-0 border-t border-brand-surface bg-brand-bg" : ""}`}>
             <p className="mb-2 text-sm text-brand-muted">Chapter couldn&apos;t be loaded.</p>
             <button className="text-sm text-brand-accent hover:underline" onClick={() => void loadChapter(chapterError.key, chapterError.mode)}>Retry</button>
           </div>
@@ -574,6 +579,7 @@ function Inner({ docId, isGuest = false, initial, onPublicChapter }: { docId: st
             <button type="button" onClick={retryProgress} className="font-medium text-brand-accent hover:underline">Retry</button>
           </div>
         )}
+      </div>
       </div>
     </div>
   );
