@@ -763,6 +763,21 @@ def test_alcantara_golden_treatise():
     assert not re.search(r"[*†‡|^§¶\"«»\d]|“ | ”|\s—|—\s", text)
 
 
+def test_grou_manual_for_interior_souls():
+    doc = M.build_document(M.GROU_INTERIOR_SOULS)
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == [
+        str(n) for n in range(1, 64)]
+    assert doc.passages[0].content.startswith(
+        "Chapter I\n\nOn True and Solid Devotion\n\nThe word devotion, which is derived")
+    assert text.endswith("What danger can there possibly be in a way so perfect?")
+    # Chapter numbers the scan lost, small words it dropped, and a line it repeated.
+    assert "Chapter XXXIII\n\nOn Humility" in text and "Chapter LVIII\n\n" in text
+    assert "He does not compose his exterior" in text
+    assert text.count("Mary sacrificed herself, and more than herself, by sacrificing") == 1
+    assert not re.search(r"[*†‡|^§¶\"«»]|“ | ”|\s—|—[ ]|““|“”|[a-z]\d", text)
+
+
 def test_no_card_credits_an_anonymous_translation_to_a_translator():
     # An unnamed translation's line is named in `card_notes._TRANSLATIONS_AS_IS`; one left out of
     # it would read "Translated by Anonymous translation (…)".

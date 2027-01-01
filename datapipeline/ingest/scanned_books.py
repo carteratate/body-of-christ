@@ -340,6 +340,13 @@ MONTFORT_SECRET = Book(
     "Art and Book Company, 1909), Internet Archive scan, OCR checked against the page images "
     "(5.6c)", date_display="by 1716")
 
+GROU_INTERIOR_SOULS = Book(
+    "anselm-grou-interior-souls", "manualforinterio00grouiala", "manual-for-interior-souls",
+    "Manual for Interior Souls", "Jean-Nicolas Grou", 1803, "treatise",
+    "Manual for Interior Souls, a collection of unpublished writings, 2nd edition (London: "
+    "S. Anselm's Society, 1890), Internet Archive scan, OCR checked against the page images "
+    "(5.6c)", date_display="by 1803")
+
 LITTLE_FLOWERS = Book(
     "kegan-little-flowers", "littleflowersofs00unse", "little-flowers",
     "The Little Flowers of Saint Francis", "Anonymous", 1390, "other",
@@ -461,7 +468,7 @@ BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, C
                            BELLARMINE_SEVEN_WORDS, BERNARD_SEASONS,
                            TERESA_EXCLAMATIONS, TERESA_CONCEPTIONS, TERESA_MAXIMS,
                            TERESA_POEMS, BONAVENTURE_HOLINESS, ALCANTARA_TREATISE,
-                           MONTFORT_SECRET)
+                           MONTFORT_SECRET, GROU_INTERIOR_SOULS)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
