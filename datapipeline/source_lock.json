@@ -3562,6 +3562,94 @@
  },
  {
   "collection": "catechism",
+  "path": "catechism/compendiumofcate0001revm_202603/compendiumofcate0001revm_djvu.xml",
+  "sha256": "45980318f1cf66e16b2a4331136fdf8b5a6c84dcefd20226e7580e05264ee873",
+  "bytes": 17960742,
+  "url": "https://archive.org/download/compendiumofcate0001revm_202603/compendiumofcate0001revm_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "catechism",
+  "path": "catechism/compendiumofcate0001revm_202603/compendiumofcate0001revm_page_numbers.json",
+  "sha256": "8b711bff3ef47fbb122c2576aff97fa44323c1ffd954a04d14eda9226254ffd6",
+  "bytes": 94430,
+  "url": "https://archive.org/download/compendiumofcate0001revm_202603/compendiumofcate0001revm_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "catechism",
+  "path": "catechism/compendiumofcate0002revm_20260323_0047/compendiumofcate0002revm_djvu.xml",
+  "sha256": "7727178a14a32a0e1f37e312de69ceb3650743d3b96639c42cfc51bc738fcec4",
+  "bytes": 18560334,
+  "url": "https://archive.org/download/compendiumofcate0002revm_20260323_0047/compendiumofcate0002revm_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "catechism",
+  "path": "catechism/compendiumofcate0002revm_20260323_0047/compendiumofcate0002revm_page_numbers.json",
+  "sha256": "2ae8458d994c40b4928833c084610f8535f945f8ff6e52735367f8351f3576c8",
+  "bytes": 94018,
+  "url": "https://archive.org/download/compendiumofcate0002revm_20260323_0047/compendiumofcate0002revm_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "catechism",
+  "path": "catechism/compendiumofcate0003revm/compendiumofcate0003revm_djvu.xml",
+  "sha256": "5a5c82ae3dd48817632b50c41a45f5ac91356cacc380103e0830c738c96eb000",
+  "bytes": 19620857,
+  "url": "https://archive.org/download/compendiumofcate0003revm/compendiumofcate0003revm_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "catechism",
+  "path": "catechism/compendiumofcate0003revm/compendiumofcate0003revm_page_numbers.json",
+  "sha256": "253dd7f88c3d6052dc232c70c1f4457273e7b7a9724c6724f9bd275c589c8756",
+  "bytes": 100436,
+  "url": "https://archive.org/download/compendiumofcate0003revm/compendiumofcate0003revm_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "catechism",
+  "path": "catechism/compendiumofcate0004revm/compendiumofcate0004revm_djvu.xml",
+  "sha256": "bfd21257a3b2b642f8b6cf38ebe5c266a5541d34dc566942ee126f4abc69343c",
+  "bytes": 19320578,
+  "url": "https://archive.org/download/compendiumofcate0004revm/compendiumofcate0004revm_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "catechism",
+  "path": "catechism/compendiumofcate0004revm/compendiumofcate0004revm_page_numbers.json",
+  "sha256": "04b6aa18196c888136352d33eb397c6dee00e90bbe1fe85d0466992e161b1043",
+  "bytes": 96588,
+  "url": "https://archive.org/download/compendiumofcate0004revm/compendiumofcate0004revm_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "catechism",
   "path": "catechism/fordham-romancat.html",
   "sha256": "758d3cf0a94411095b686011c9a75bbffcb82c87fc97dd10316398c1ffc9fedc",
   "bytes": 1412936,
@@ -12855,6 +12943,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/FlowersOfThePassion/FlowersOfThePassion_djvu.xml",
+  "sha256": "ede46909bc88751088033216dcc0acae97e07084630d7ce158d5dd42efa8b6fb",
+  "bytes": 3062050,
+  "url": "https://archive.org/download/FlowersOfThePassion/FlowersOfThePassion_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/FlowersOfThePassion/FlowersOfThePassion_page_numbers.json",
+  "sha256": "46ce8e8bcd47b511523f9a0f0a448a51fa6e83e3ec0af13d27a7bdfb9e77f145",
+  "bytes": 45359,
+  "url": "https://archive.org/download/FlowersOfThePassion/FlowersOfThePassion_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/GodTheAuthorOfNature/GodTheAuthorOfNature_djvu.xml",
   "sha256": "62a554b9d986f561b90622e6dabdf3d4c5b83ebf2ba043e93fa74c2db904da83",
   "bytes": 6261143,
@@ -13916,6 +14026,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/lifeofsaintmarga0000marg/lifeofsaintmarga0000marg_djvu.xml",
+  "sha256": "69e5a2a69cda4c6e3622123f41b9c9cc159c782ece13885342045916754d2ec6",
+  "bytes": 2958031,
+  "url": "https://archive.org/download/lifeofsaintmarga0000marg/lifeofsaintmarga0000marg_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/lifeofsaintmarga0000marg/lifeofsaintmarga0000marg_page_numbers.json",
+  "sha256": "646fa50fbfccdfc8bfc9c9a36bb1a384c512354885e05f569667589503fae394",
+  "bytes": 22556,
+  "url": "https://archive.org/download/lifeofsaintmarga0000marg/lifeofsaintmarga0000marg_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/manning-grounds.xml",
   "sha256": "c4467154f74ec31da9a38545d7b7f24e81b8cded48625b9ba0f2af7eacb05a0c",
   "bytes": 153308,
@@ -13923,6 +14055,28 @@
   "acquired": "2026-12-05",
   "hashed_on": "2026-12-05",
   "role": "adapter-input"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/manualforinterio00grouiala/manualforinterio00grouiala_djvu.xml",
+  "sha256": "53d6338142517ffd71329c7b0aae124d9082e1daf0db19a3ca4aff7b3e12e274",
+  "bytes": 9807751,
+  "url": "https://archive.org/download/manualforinterio00grouiala/manualforinterio00grouiala_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/manualforinterio00grouiala/manualforinterio00grouiala_page_numbers.json",
+  "sha256": "9e2a9a6b7cb148aae46bf8df9a633894430afb25f49095ddb96b3ea762627546",
+  "bytes": 75665,
+  "url": "https://archive.org/download/manualforinterio00grouiala/manualforinterio00grouiala_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  },
  {
   "collection": "theologians",

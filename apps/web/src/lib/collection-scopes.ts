@@ -97,6 +97,10 @@ export const WORK_LABELS: Readonly<Record<string, ScopeValue & { readonly collec
     collection: "catechism", value: "92705ecb-a589-523b-b12a-9c2b277b8d70",
     label: "Baltimore Catechism No. 3", detail: "Kinkead’s edition, 1921",
   },
+  "3e8187be-7166-52d3-bf81-3ca31ae0ea74": {
+    collection: "catechism", value: "3e8187be-7166-52d3-bf81-3ca31ae0ea74",
+    label: "Catechism of Pius X", detail: "1905 · Hagan, 1911",
+  },
 };
 
 export const COLLECTION_SCOPES: Readonly<Record<string, CollectionScopeOptions>> = data;

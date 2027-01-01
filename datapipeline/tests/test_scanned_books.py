@@ -106,6 +106,7 @@ def test_dots_are_one_ellipsis():
 
 
 # Prayers whose opening mark Fisher's printer never closed: each quotes a verse in marks of its own.
+# The last is Angela of Foligno's: a speech of two paragraphs, the first with a saying in the same marks.
 LEFT_OPEN = ("“O my Lord God, behold", "“Good Lord, since Thy time is everlasting",
              "“Blessed Lord, Thou in manner forgettest",
              "“Henceforth, oh my sons, ye will no longer")
@@ -119,15 +120,17 @@ def test_a_book_builds_from_its_checked_text(book):
     assert (doc.title, doc.author) == (book.title, book.author)
     assert len({p.anchor for p in doc.passages}) == len(doc.passages)
     pieces: dict[str, list[str]] = {}
+    heads: set[str] = set()
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert all(p.metadata["pages"]), p.anchor
         assert not any(mark in p.content for mark in "^|*†‡«»"), p.anchor
         # A mark turned the wrong way stands against a space or a word on its wrong side.
-        assert not re.search(r"“[\s’]|[\w,;:.]“|[(]”|\s”(?!$)", p.content), p.anchor
+        assert not re.search(r"“(?:\s|’(?!Tis\b))|[\w,;:.]“|[(]”|\s”(?!$)", p.content), p.anchor
         # A piece numbered "from-p1-2" goes on with the paragraph the passage before it cut.
         goes_on = re.search(r"/from-p\d+-\d+$", p.anchor)
         pieces.setdefault(list(pieces)[-1] if goes_on else p.anchor, []).append(p.content)
+        heads |= {p.content[h["at"]:h["end"]] for h in p.metadata.get("headings", [])}
     # A paragraph too long for one passage can be cut inside a quotation, so its pieces are
     # read together. A speech of several paragraphs opens a mark at each and closes one at its
     # end, so a paragraph may end inside it where the next opens with its mark again.
@@ -136,7 +139,9 @@ def test_a_book_builds_from_its_checked_text(book):
         text = "".join(paras)
         if text.count("“") == text.count("”"):
             continue
-        for para, following in zip(paras, [*paras[1:], after[0]]):
+        # A speech can also go on under the next section's heading.
+        opening = next((para for para in after if para not in heads), "")
+        for para, following in zip(paras, [*paras[1:], opening]):
             unclosed = para.count("“") - para.count("”")
             unclosed -= sum(para.count(opening) for opening in LEFT_OPEN)
             # A speech's own paragraph may hold a closed quotation in the same marks.
@@ -764,6 +769,57 @@ def test_alcantara_golden_treatise():
     assert "nothing more pleasant, nothing more easy, than to insist to prayer" in text
     assert "most addicted, laying open to our heavenly physician" in text
     assert not re.search(r"[*†‡|^§¶\"«»\d]|“ | ”|\s—|—\s", text)
+
+
+def test_alacoque_autobiography():
+    doc = M.build_document(M.ALACOQUE_LIFE)
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The edition's 111 numbered summaries, printed in the side of the text, are its headings.
+    assert [int(n) for n in re.findall(r"^(\d{1,3})\. [A-Z“]", text, re.M)] == list(range(1, 112))
+    assert len({p.chapter_key for p in doc.passages}) == 105
+    assert doc.passages[0].content.split("\n\n")[1] == "LIVE ✠ JESUS!"
+    assert text.endswith("than over a soul in trouble and disquietude.")
+    # Words that stood beside a summary, and a note at a page's foot.
+    assert "I was now sent to one of my uncles whose daughter was a religious" in text
+    assert "both from my quick and sensitive nature as also from creatures and the devil" in text
+    assert "torn in the original" not in text
+    assert "without Whom all the rest is nothing to me. When, therefore" in text and "“”" not in text
+    assert not re.search(r"[*†‡|^§¶\"«»]|“ | ”|\s—|—\s|[a-z]\d", text)
+
+
+def test_grou_manual_for_interior_souls():
+    doc = M.build_document(M.GROU_INTERIOR_SOULS)
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == [
+        str(n) for n in range(1, 64)]
+    assert doc.passages[0].content.startswith(
+        "Chapter I\n\nOn True and Solid Devotion\n\nThe word devotion, which is derived")
+    assert text.endswith("What danger can there possibly be in a way so perfect?")
+    # Chapter numbers the scan lost, small words it dropped, and a line it repeated.
+    assert "Chapter XXXIII\n\nOn Humility" in text and "Chapter LVIII\n\n" in text
+    assert "He does not compose his exterior" in text
+    assert text.count("Mary sacrificed herself, and more than herself, by sacrificing") == 1
+    assert not re.search(r"[*†‡|^§¶\"«»]|“ | ”|\s—|—[ ]|““|“”|[a-z]\d", text)
+
+
+def test_paul_of_the_cross_flowers_of_the_passion():
+    doc = M.build_document(M.PAUL_CROSS_FLOWERS)
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == [
+        str(n) for n in range(1, 33)]
+    # Titles in black letter, which the scan misread or lost, and the summary's eighteen parts.
+    labels = {p.chapter_label for p in doc.passages}
+    assert {"The Passion and Hope", "The Passion and Charity towards God"} <= labels
+    assert re.findall(r"^([IVX]+)\. [A-Z][A-Za-z ]+$", text, re.M) == (
+        "I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII".split())
+    # Thoughts the scan took for page-foot notes, and a true note.
+    assert "I would fain say much, but in order" in text
+    assert "6. After dinner take some recreation in company with others" in text
+    assert "miraculously recovered" not in text
+    # Words broken at a page's end, and paragraphs that open beside a speck and at a page's top.
+    assert "dryness, desolation, abandonment" in text and "their derisions, and" in text
+    assert "\n\nFar from consoling me" in text and "\n\nLord, dispose of me as Thou" in text
+    assert not re.search(r"[*†‡|^§¶\"«»<>]|“ | ”|\s—|— |no paragraph|[a-z]\d", text)
 
 
 def test_no_card_credits_an_anonymous_translation_to_a_translator():
