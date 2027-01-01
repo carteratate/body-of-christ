@@ -475,6 +475,7 @@
           "collection": "summa",
           "reference": "Summa Theologiae II-II, q. 83, a. 4, co.: Whether we ought to pray to God alone?",
           "content_sha256": "803c97094e3f804a1e136f40b90f0c65b62c36e254e0d1dbffdabe5c89e52257",
+          "expanded": true,
           "reason": "Catholics ask Mary and the saints to intercede for them, not to grant grace or glory, which Aquinas says belong to God alone. He distinguishes asking God to fulfill a prayer from asking saints to pray for us, trusting that their intercession may help make the prayer effective."
         },
         {
@@ -483,7 +484,6 @@
           "collection": "bible",
           "reference": "John 2:1–11",
           "content_sha256": "cbcd09262620f78f2c2f214c4f340fa30ead04896167d23e4bdb7763e2493ac3",
-          "expanded": true,
           "reason": "Mary notices the couple’s need and brings it to Jesus, then directs the servants to obey him; Catholics see this as an example of Mary’s intercession, while the miracle itself shows that Jesus is the one who acts. The passage shows Mary’s role, but does not directly explain prayer to the saints generally."
         },
         {
@@ -587,9 +587,9 @@
     },
     {
       "id": "never-heard",
-      "slug": "what-happens-to-someone-who-never-heard-of-jesus",
-      "question": "What happens to someone who never heard of Jesus?",
-      "description": "Can they be saved? Passages to read for yourself, from Paul, Justin Martyr, Thomas Aquinas, the Second Vatican Council, John Paul II and the Catechism.",
+      "slug": "can-people-who-never-heard-of-jesus-go-to-heaven",
+      "question": "Can people who never heard of Jesus go to heaven?",
+      "description": "What the Church teaches about people who never had the chance to hear the Gospel. Passages to read for yourself, from Paul, Justin Martyr, Thomas Aquinas, the Second Vatican Council, John Paul II and the Catechism.",
       "passages": [
         {
           "chunk_id": "1c960b79-c23b-5169-9f60-1528b32d6f79",
@@ -597,7 +597,7 @@
           "collection": "councils",
           "reference": "Lumen Gentium, §16",
           "content_sha256": "305dc1c65d6a916c2c637fde238cb8330be9cbedd0551c672804f86167b5fb58",
-          "reason": "Lumen Gentium teaches that someone who has never heard the Gospel through no fault of their own can attain salvation if they sincerely seek God and, aided by grace, follow what they understand of God’s will through conscience. It does not promise salvation automatically: it also warns that people may reject truth, and says the Church must still proclaim the Gospel to all."
+          "reason": "Yes—Lumen Gentium teaches that people who, through no fault of their own, do not know Christ’s Gospel may attain salvation if they sincerely seek God and, aided by grace, follow the good they recognize through conscience; it does not promise that all such people are saved. It also says God provides necessary helps for salvation, while affirming the Church’s duty to preach the Gospel."
         },
         {
           "chunk_id": "ff837872-a831-57dc-82f0-73d3bdddf029",
@@ -606,7 +606,7 @@
           "reference": "Redemptoris Missio, §10",
           "content_sha256": "2631ce126994068a265ed1642ca6c14f7e50dacf61d0f35feec44e515327cc21",
           "expanded": true,
-          "reason": "A person who has never heard of Jesus is not therefore excluded from salvation: this passage teaches that Christ’s grace, communicated by the Holy Spirit, can reach them in a way known to God, and that they may attain salvation through free cooperation with that grace. It does not say that everyone is automatically saved; it describes a real possibility offered to all."
+          "reason": "Yes—the passage teaches that people who never had the opportunity to know Jesus or enter the Church can receive salvation through grace from Christ, offered by the Holy Spirit, if they freely cooperate with it. It does not say that everyone is automatically saved; it says God offers everyone this possibility in a way known to him."
         },
         {
           "chunk_id": "40dd718c-235d-5066-b2bc-6dd5c7e6c4e8",
@@ -614,7 +614,7 @@
           "collection": "catechism",
           "reference": "CCC §846–848",
           "content_sha256": "f3d731a843bceaaa34daee8b974acc490aebb381af159a6b0f1e203106be8890",
-          "reason": "People who, through no fault of their own, have never heard of Jesus may still attain eternal salvation if they sincerely seek God and, moved by grace, follow what they understand of his will through conscience; the Catechism adds that God can lead them to the faith needed for salvation in ways known to him. This does not make evangelization unnecessary: the Church still has an obligation to share the Gospel."
+          "reason": "Yes—those who through no fault of their own have not heard of Christ or the Church may attain eternal salvation if, moved by grace, they sincerely seek God and follow what they understand of his will; the Catechism adds that salvation still comes through Christ and the Church, and that the Church must continue to evangelize."
         },
         {
           "chunk_id": "c170abb8-151e-53c2-9408-656393ee0620",
@@ -622,7 +622,7 @@
           "collection": "summa",
           "reference": "Summa Theologiae II-II, q. 10, a. 1, co.: Whether unbelief is a sin?",
           "content_sha256": "633834ccc744f17edd9ab8cd5b5727a3e1771b8eb96977f5665b538eef718df0",
-          "reason": "Aquinas distinguishes merely lacking faith because someone has never heard it from rejecting faith after encountering it: the former is not itself a sin of unbelief, though he calls such ignorance a consequence of original sin. He does not say that the unheard person is automatically saved; he says that if such people are damned, it is for other sins, which he holds cannot be removed without faith."
+          "reason": "Aquinas distinguishes lacking faith because one has never heard of it from actively rejecting faith: the former is not itself a sin, though he says such people may still be damned for other sins that cannot be taken away without faith. So this passage does not say that people who never heard of Jesus go to heaven; it leaves their salvation unresolved here."
         },
         {
           "chunk_id": "e75ddf1a-089d-51af-b2bb-65e9c4f34472",
@@ -630,7 +630,7 @@
           "collection": "bible",
           "reference": "Acts 17:22–34",
           "content_sha256": "bbb4d05a482259b32a2aa7a2ea175de61ee0d4f139c65b7b0a1087146d24bb53",
-          "reason": "Acts 17 says God is not far from anyone and calls all people to repent, but it does not explain the final fate of someone who never hears of Jesus; Paul’s message emphasizes that God will judge the world through the risen Jesus."
+          "reason": "Paul says God is near to all people and that people should seek him, but he also calls everyone to repent and points to judgment through the risen Jesus. The passage therefore suggests that ignorance does not mean God is absent from people’s lives, but it does not say whether someone who never hears of Jesus can be saved."
         },
         {
           "chunk_id": "65530c7e-c56e-5cbc-a071-a40fd1160a82",
@@ -638,7 +638,7 @@
           "collection": "bible",
           "reference": "Romans 2:1–16",
           "content_sha256": "110c3be495cf907e76695d10723a90ba553d7136f57f5c76c24a95dc1320f752",
-          "reason": "Paul says God judges people impartially, taking account of the moral light they had—including conscience for Gentiles who did not have the Jewish law—and their actions. He does not specifically explain the fate of someone who never heard of Jesus; he does say that God’s judgment is ultimately through Jesus Christ."
+          "reason": "Paul says God judges impartially, holding people accountable according to the light they have—including conscience for Gentiles who lack the written law—and says judgment is through Jesus Christ. This suggests that not hearing the law does not itself settle someone’s fate, but the passage does not explicitly answer whether someone who never heard of Jesus can be saved."
         },
         {
           "chunk_id": "d8e1a1bc-2d3c-5e81-a8f1-bc3e10d9095d",
@@ -646,7 +646,7 @@
           "collection": "church-fathers",
           "reference": "The First Apology, Chapter XLVI",
           "content_sha256": "9e7b94df9ea563c7388eb75a1143ea22c16175861679c000281b907e6f94f993",
-          "reason": "Justin Martyr argues that people who lived before Christ could belong to Christ by living reasonably according to the divine Word, even if they had never heard the name of Jesus; he cites figures such as Socrates and Abraham. The passage offers this as an account of people before Jesus, but it does not explain what happens to everyone today who has never heard of him."
+          "reason": "Justin Martyr allows that people who lived before Christ’s earthly life could belong to Christ through the divine Word: those who lived reasonably, he says, were Christians even if others regarded them as atheists. He does not directly settle the case of people after Jesus who never hear of him, so the passage offers a related principle rather than a definitive answer to the question."
         }
       ]
     },
