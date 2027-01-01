@@ -765,6 +765,37 @@ def test_alcantara_golden_treatise():
     assert not re.search(r"[*†‡|^§¶\"«»\d]|“ | ”|\s—|—\s", text)
 
 
+def test_alacoque_autobiography():
+    doc = M.build_document(M.ALACOQUE_LIFE)
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The edition's 111 numbered summaries, printed in the side of the text, are its headings.
+    assert [int(n) for n in re.findall(r"^(\d{1,3})\. [A-Z“]", text, re.M)] == list(range(1, 112))
+    assert len({p.chapter_key for p in doc.passages}) == 105
+    assert doc.passages[0].content.split("\n\n")[1] == "LIVE ✠ JESUS!"
+    assert text.endswith("than over a soul in trouble and disquietude.")
+    # Words that stood beside a summary, and a note at a page's foot.
+    assert "I was now sent to one of my uncles whose daughter was a religious" in text
+    assert "both from my quick and sensitive nature as also from creatures and the devil" in text
+    assert "torn in the original" not in text
+    assert "without Whom all the rest is nothing to me. When, therefore" in text and "“”" not in text
+    assert not re.search(r"[*†‡|^§¶\"«»]|“ | ”|\s—|—\s|[a-z]\d", text)
+
+
+def test_grou_manual_for_interior_souls():
+    doc = M.build_document(M.GROU_INTERIOR_SOULS)
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == [
+        str(n) for n in range(1, 64)]
+    assert doc.passages[0].content.startswith(
+        "Chapter I\n\nOn True and Solid Devotion\n\nThe word devotion, which is derived")
+    assert text.endswith("What danger can there possibly be in a way so perfect?")
+    # Chapter numbers the scan lost, small words it dropped, and a line it repeated.
+    assert "Chapter XXXIII\n\nOn Humility" in text and "Chapter LVIII\n\n" in text
+    assert "He does not compose his exterior" in text
+    assert text.count("Mary sacrificed herself, and more than herself, by sacrificing") == 1
+    assert not re.search(r"[*†‡|^§¶\"«»]|“ | ”|\s—|—[ ]|““|“”|[a-z]\d", text)
+
+
 def test_paul_of_the_cross_flowers_of_the_passion():
     doc = M.build_document(M.PAUL_CROSS_FLOWERS)
     text = "\n\n".join(p.content for p in doc.passages)

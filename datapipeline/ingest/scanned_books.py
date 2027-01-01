@@ -333,12 +333,30 @@ ALCANTARA_TREATISE = Book(
     "M. Fithian, 1844), Internet Archive scan, OCR checked against the page images (5.6c)",
     date_display="about 1556")
 
+ALACOQUE_LIFE = Book(
+    "walmer-alacoque-autobiography", "lifeofsaintmarga0000marg", "life-written-by-herself",
+    "Life of Saint Margaret Mary Alacoque, Written by Herself", "Margaret Mary Alacoque", 1726,
+    "other",
+    "Life of Saint Margaret Mary Alacoque Written by Herself, translation of the authentic French "
+    "text by the Sisters of the Visitation, Roselands, Walmer (Walmer: Visitation Library, 1930), "
+    "Internet Archive scan, OCR checked against the page images (5.6c)",
+    date_display="1685 to 1686")
+
 MONTFORT_SECRET = Book(
     "artbook-montfort-secret-of-mary", "secretofmaryunve00grig", "secret-of-mary",
     "The Secret of Mary", "Louis de Montfort", 1716, "treatise",
     "The Secret of Mary Unveiled to the Devout Soul, translated by A. P. J. Cruikshank (London: "
     "Art and Book Company, 1909), Internet Archive scan, OCR checked against the page images "
     "(5.6c)", date_display="by 1716")
+
+GROU_INTERIOR_SOULS = Book(
+    "anselm-grou-interior-souls", "manualforinterio00grouiala", "manual-for-interior-souls",
+    "Manual for Interior Souls", "Jean-Nicolas Grou", 1803, "treatise",
+    "Manual for Interior Souls, a collection of unpublished writings, 2nd edition (London: "
+    "S. Anselm's Society, 1890), Internet Archive scan, OCR checked against the page images "
+    "(5.6c)", date_display="by 1803",
+    translation="Anonymous translation (S. Anselm's Society, 1890)")
+
 
 PAUL_CROSS_FLOWERS_NOTE = ("A selection of passages from the letters of St Paul of the Cross, "
                            "translated from a French collection.")
@@ -471,7 +489,8 @@ BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, C
                            BELLARMINE_SEVEN_WORDS, BERNARD_SEASONS,
                            TERESA_EXCLAMATIONS, TERESA_CONCEPTIONS, TERESA_MAXIMS,
                            TERESA_POEMS, BONAVENTURE_HOLINESS, ALCANTARA_TREATISE,
-                           MONTFORT_SECRET, PAUL_CROSS_FLOWERS)
+                           MONTFORT_SECRET, ALACOQUE_LIFE, GROU_INTERIOR_SOULS,
+                           PAUL_CROSS_FLOWERS)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
