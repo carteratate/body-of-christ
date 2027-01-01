@@ -14,7 +14,8 @@ const supabaseState = vi.hoisted(() => ({
   cookieMethods: null as unknown,
 }));
 
-vi.mock("@supabase/ssr", () => ({
+vi.mock("@supabase/ssr", async (original) => ({
+  ...await original<object>(),
   createServerClient: (_url: string, _key: string, options: { cookies: unknown }) => {
     supabaseState.cookieMethods = options.cookies;
     return { auth: { getClaims: supabaseState.getClaims, getUser: supabaseState.getUser } };

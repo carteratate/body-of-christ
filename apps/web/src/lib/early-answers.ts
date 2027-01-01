@@ -7,6 +7,8 @@
 // session, one about to be renewed, a trial still to be moved into the account, a failure)
 // leaves the page to ask as it always did.
 
+import { SESSION_COOKIE_NAME } from "./session-cookie";
+
 /** Past this age of the page an answer not yet used is out of date. */
 const USABLE_MS = 15_000;
 
@@ -14,9 +16,6 @@ interface Early {
   token: string;
   answers: Record<string, Promise<Response | undefined>>;
 }
-
-/** The cookie Supabase's browser client keeps the session in. */
-const COOKIE = `sb-${new URL(process.env.NEXT_PUBLIC_SUPABASE_URL || "http://localhost").hostname.split(".")[0]}-auth-token`;
 
 /* eslint-disable no-var -- written out as it is, for any browser */
 function early(cookie: string) {
@@ -54,7 +53,7 @@ function early(cookie: string) {
 }
 /* eslint-enable no-var */
 
-export const EARLY_ANSWERS_SCRIPT = `(${early.toString()})(${JSON.stringify(COOKIE)})`;
+export const EARLY_ANSWERS_SCRIPT = `(${early.toString()})(${JSON.stringify(SESSION_COOKIE_NAME)})`;
 
 /** The head script's answer to this request, if it made the same one with the same token. */
 export function takeEarlyAnswer(path: string, token: string): Promise<Response | undefined> | undefined {

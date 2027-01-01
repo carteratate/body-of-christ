@@ -3,6 +3,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppShell } from "./AppShell";
+import { hasSession } from "./useHasSession";
 import { useAppContext } from "./AppContext";
 import { GuestClaimHttpError, type SearchHistoryPage } from "@/lib/api";
 import { stubMatchMedia } from "@/test/match-media";
@@ -121,6 +122,20 @@ describe("a guest claim the API refuses", () => {
     await screen.findByRole("button", { name: "Retry transfer" });
     expect(state.claimGuestSession).toHaveBeenCalledTimes(2);
   });
+});
+
+it("keeps a reader whose session could not be renewed, and lets go of one who signed out", async () => {
+  document.cookie = "sb-test-auth-token=held; path=/";
+  window.history.replaceState(null, "", "/questions/why-pray");
+  state.getSession.mockResolvedValue({ data: { session: null }, error: new Error("busy") });
+  render(<AppShell><Probe /></AppShell>);
+  await screen.findByRole("button", { name: /try again/i });
+  act(() => state.authChange("INITIAL_SESSION", null));
+  expect(hasSession()).toBe(true);
+  act(() => state.authChange("SIGNED_OUT", null));
+  expect(hasSession()).toBe(false);
+  document.cookie = "sb-test-auth-token=; Max-Age=0; path=/";
+  window.history.replaceState(null, "", "/");
 });
 
 describe("search history", () => {

@@ -1,6 +1,6 @@
-import { createServerClient } from "@supabase/ssr";
+import type { SetAllCookies } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { authStateFromClaims, redirectWithSession, withSession, type AuthState } from "@/lib/supabase/middleware";
+import { checkSession, redirectWithSession, withSession } from "@/lib/supabase/middleware";
 import { carriedLinkMarkers } from "@/lib/analytics-rules";
 import { API_IS_SLOW, questionSlugs, soon } from "@/lib/question-server";
 import { afterSignIn, questionPath, QUESTIONS_PATH, questionSlugOf, SIGNED_IN_SEGMENT } from "@/lib/questions";
@@ -8,41 +8,15 @@ import { isSessionCookie } from "@/lib/session-cookie";
 
 export default async function middleware(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
+  const write: SetAllCookies = (cookiesToSet, headers) => {
+    cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+    supabaseResponse = NextResponse.next({ request });
+    cookiesToSet.forEach(({ name, value, options }) => supabaseResponse.cookies.set(name, value, options));
+    Object.entries(headers ?? {}).forEach(([key, value]) => supabaseResponse.headers.set(key, value));
+  };
 
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-        setAll(cookiesToSet, headers) {
-          cookiesToSet.forEach(({ name, value }) =>
-            request.cookies.set(name, value),
-          );
-          supabaseResponse = NextResponse.next({ request });
-          cookiesToSet.forEach(({ name, value, options }) =>
-            supabaseResponse.cookies.set(name, value, options),
-          );
-          Object.entries(headers ?? {}).forEach(([key, value]) =>
-            supabaseResponse.headers.set(key, value),
-          );
-        },
-      },
-    },
-  );
-
-  // Refresh the session, then verify the access token locally against the
-  // project's cached JWKS: no Auth server call unless the token needs refreshing.
-  // Do not add any logic between createServerClient and getClaims, and never
-  // return before it: a refresh writes the rotated cookies during this call.
-  let auth: AuthState;
-  try {
-    auth = authStateFromClaims(await supabase.auth.getClaims());
-  } catch {
-    auth = "unknown";
-  }
+  // Never return before it: a refresh writes the rotated cookies during this call.
+  const auth = await checkSession(() => request.cookies.getAll(), write);
 
   const { pathname } = request.nextUrl;
   // An analytics link's markers (`?internal=`, a valid `?ref=`) survive the redirect,

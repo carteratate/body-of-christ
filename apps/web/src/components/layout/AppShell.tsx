@@ -20,7 +20,7 @@ import { AppContext } from "./AppContext";
 import { PageCover } from "./PendingPage";
 import { ShellFrame } from "./ShellFrame";
 import { Sidebar } from "./Sidebar";
-import { refuseSession } from "./useHasSession";
+import { hasSession, refuseSession } from "./useHasSession";
 import { useMobileNavigationDrawer } from "./useMobileNavigationDrawer";
 import { DestinationPageSkeleton } from "@/components/common/PageSkeletons";
 import { PageErrorState } from "@/components/common/PageStates";
@@ -419,6 +419,9 @@ export function AppShell({ missing = false, children }: {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
+      // Supabase could not renew the session, and its cookies are still here: the check above
+      // has offered to try again, and nobody has signed out.
+      if (event === "INITIAL_SESSION" && !session && hasSession()) return;
       const nextUserId = session?.user.id ?? null;
       if (authUserIdRef.current !== null && authUserIdRef.current !== nextUserId) {
         guestTransferAbortRef.current?.abort();
