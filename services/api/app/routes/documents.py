@@ -14,6 +14,7 @@ from app.guest_identity import hash_session_token
 from app.models.auth import AuthUser
 from app.corpus_lifecycle import CorpusLifecycleError
 from app.corpus_schema import CorpusSchema
+from app.conditional import ConditionalRoute
 from app.reader_access import (part_urls, passage_source_url, restricted_error, source_credit,
                                source_url)
 from app.models.corpus import DocumentFacts, RedirectedFrom, WorkInfo
@@ -25,7 +26,7 @@ from app.routes.common import parse_uuid, require_pool
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter()
+router = APIRouter(route_class=ConditionalRoute)
 _bearer = HTTPBearer(auto_error=False)
 
 # Chapter structure comes from the precomputed outline (migration 0037:

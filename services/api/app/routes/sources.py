@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 from app import card_notes, corpus_schema, held_texts, public_domain
+from app.conditional import ConditionalRoute
 from app.db import POOL_ACQUIRE_TIMEOUT_SECONDS, get_pool
 from app.deps.auth import get_current_user
 from app.models.auth import AuthUser
@@ -13,7 +14,7 @@ from app.models.corpus import OverviewNote
 from app.reader_access import source_url
 
 logger = logging.getLogger(__name__)
-router = APIRouter()
+router = APIRouter(route_class=ConditionalRoute)
 
 _sources_cache: "SourcesResponse | None" = None
 _sources_cache_ts: float = 0.0
@@ -75,7 +76,10 @@ class SourcesResponse(BaseModel):
 
 
 @router.get("/sources", response_model=SourcesResponse)
-async def get_sources(user: AuthUser = Depends(get_current_user)) -> SourcesResponse:
+async def get_sources(
+    user: AuthUser = Depends(get_current_user),
+    metadata: Literal["all", "library"] = "all",
+) -> SourcesResponse:
     """Return all documents in the corpus with passage counts.
 
     Every row carries a real document_id (the reader opens it directly). Bible is
@@ -83,8 +87,13 @@ async def get_sources(user: AuthUser = Depends(get_current_user)) -> SourcesResp
 
     The document list is cached in-memory for 1 hour since the corpus changes only
     at ingestion time; reader access is read fresh on every request.
+    `metadata=library` leaves out the metadata no page reads, a third of the answer.
     """
-    return await _library()
+    library = await _library()
+    if metadata == "all":
+        return library
+    return SourcesResponse(sources=[
+        s.model_copy(update={"metadata": _public_metadata(s.metadata)}) for s in library.sources])
 
 
 # ── The public Library (pre-outreach sprint, workstream 2) ──────────────────────────

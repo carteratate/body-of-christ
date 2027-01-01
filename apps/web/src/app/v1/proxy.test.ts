@@ -31,4 +31,24 @@ describe("Vercel API proxy", () => {
     expect(forwarded.get("x-theocorpus-user-agent")).toBe("Mozilla/5.0 Chrome/126.0 sensitive-extra");
     expect(forwarded.get("x-internal-secret")).toBe("internal");
   });
+
+  it("lets the browser keep only what the API has marked, and ask about it again", async () => {
+    process.env.API_URL = "https://api.example";
+    const answers = [
+      new Response("{}", { headers: { etag: 'W/"a"' } }),
+      new Response(null, { status: 304, headers: { etag: 'W/"a"' } }),
+      new Response("{}"),
+    ];
+    const fetchMock = vi.fn(async () => answers.shift()!);
+    vi.stubGlobal("fetch", fetchMock);
+    const { GET } = await import("./[...path]/route");
+    const ask = (known?: string) => GET(new NextRequest("http://localhost/v1/sources", { headers: known ? { "if-none-match": known } : {} }));
+
+    const first = await ask();
+    expect([first.headers.get("etag"), first.headers.get("cache-control")]).toEqual(['W/"a"', "private, no-cache"]);
+    const again = await ask('W/"a"');
+    expect((fetchMock.mock.calls[1] as unknown as [string, { headers: Headers }])[1].headers.get("if-none-match")).toBe('W/"a"');
+    expect([again.status, await again.text()]).toEqual([304, ""]);
+    expect((await ask()).headers.get("etag")).toBeNull();
+  });
 });
