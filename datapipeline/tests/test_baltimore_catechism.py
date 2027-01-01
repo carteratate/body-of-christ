@@ -46,8 +46,12 @@ def test_the_catechism():
     assert sum(k.startswith("baltimore-catechism-3/lesson-")
                for k in dict.fromkeys(p.chapter_key for p in doc.passages)) == B.LESSONS
     assert len({p.anchor for p in doc.passages}) == len({p.reference for p in doc.passages}) == len(doc.passages)
+    assert {"Lesson 2, On God and His Perfections",
+            "Lesson 8, On Our Lord’s Passion, Death, Resurrection and Ascension"} <= {
+        p.chapter_label for p in doc.passages}
     assert health.check_documents("catechism", [doc], report=False) == []
     # The 1921 rules, which the later reprint behind the typed copy changed.
     assert "is the abstaining from midnight from everything which is taken as food or drink" in text
     assert "have completed their twenty-first year and have not yet begun their sixtieth" in text
+    assert "forbidden to eat flesh-meat, but are allowed the usual number of meals." in text
     assert "does not break the fast" not in text and "under 59 years" not in text

@@ -13,6 +13,9 @@ prayers, on lay baptism and the word "Catechism", and then in 37 lessons. Those 
 chapters (`LESSONS` counts the last). A passage holds whole questions, each with its full
 answer: consecutive ones of a chapter, up to about `FULL` characters. No question is ever cut
 from its answer. Each question is marked as a heading, as the Compendium's are.
+
+The print sets the questions Kinkead added in another type than the Council's own. The scan's
+text does not carry the difference, so neither does ours.
 """
 from __future__ import annotations
 
@@ -53,7 +56,8 @@ _TITLE_LINES = ("Catechism of Christian Doctrine", "CATECHISM")
 # The prayers' titles, as printed.
 PRAYERS = ("The Lord’s Prayer.", "The Angelical Salutation.", "The Apostles’ Creed.",
            "The Confiteor.", "An Act of Faith.", "An Act of Hope.", "An Act of Love.",
-           "An Act of Contrition.", "The Blessing before Meals.", "Grace after Meals.")
+           "An Act of Contrition.", "The Blessing before Meals.", "Grace after Meals.",
+           "The Manner in which a Lay Person is to Baptize in Case of Necessity:")
 _QUESTION = re.compile(r"^Q\. (\d{1,4})\. \S")
 _LESSON = re.compile(r"^LESSON ([A-Z-]+)\. (.+)$")
 _HEADING = re.compile(r"^[A-Z][A-Z ,’]+\.?$")
@@ -192,6 +196,8 @@ def build_document(text: dict | None = None) -> Document:
         metadata={"source": "A Catechism of Christian Doctrine, No. 3, Third Plenary Council of "
                             "Baltimore, supplemented by Thomas L. Kinkead (New York: Benziger "
                             "Brothers, 1921), Internet Archive scan, OCR checked against the page images (5.6c)",
+                  "issuer": "third-plenary-council-of-baltimore",
+                  "issuer_label": "Third Plenary Council of Baltimore",
                   "source_key": SOURCE_KEY, "source_file": f"{SCAN}/",
                   "url": f"https://archive.org/details/{SCAN}",
                   "anchor_scheme": ANCHOR_SCHEME},
