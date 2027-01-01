@@ -68,8 +68,7 @@ COUNTS = {
     ("The Ecclesiastical History of Socrates Scholasticus", "ii.iv.viii/after-p7/after-p20/after-p24/q-p30"): 4,
     ("The Ecclesiastical History of Theodoret", "iv.viii.i.vi"): 2,
     ("The Ecclesiastical History of Theodoret", "iv.viii.i.xii/q-p3"): 3,
-    # 5.6c: the Quietists Poulain quotes to refute them, by the same rule (1 Jan 2027, provisional:
-    # Carter has not confirmed it).
+    # 5.6c: the Quietists Poulain quotes to refute them (Carter, 1 Jan 2027).
     ("The Graces of Interior Prayer", "graces-of-interior-prayer/chapter-27-extracts"): 4,
     ("The Graces of Interior Prayer", "graces-of-interior-prayer/chapter-27-extracts/from-p61"): 3,
 }
