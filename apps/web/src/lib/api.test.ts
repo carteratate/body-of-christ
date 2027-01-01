@@ -583,3 +583,19 @@ describe("reader answers for removed and moved documents (corpus cleanup 2.4b)",
     expect((error as Error).message).toBe("API error 404");
   });
 });
+
+describe("the guest Library's early request", () => {
+  it("is taken over once, and a failed one is asked again", async () => {
+    vi.resetModules();
+    const { getPublicLibrary } = await import("./api");
+    const page = globalThis as typeof globalThis & { __guestLibrary?: Promise<Response | undefined> };
+    const fetched = vi.spyOn(globalThis, "fetch").mockImplementation(async () => Response.json({ sources: [{ id: "b" }] }));
+    page.__guestLibrary = Promise.resolve(new Response(null, { status: 503 }));
+    await expect(getPublicLibrary()).rejects.toThrow("503");
+    expect(fetched).not.toHaveBeenCalled();
+    page.__guestLibrary = Promise.resolve(undefined); // offline
+    expect(await getPublicLibrary()).toEqual([{ id: "b" }]);
+    expect(fetched).toHaveBeenCalledTimes(1);
+    fetched.mockRestore();
+  });
+});

@@ -889,7 +889,10 @@ export async function getPublicLibrary(): Promise<SourceDocument[]> {
   if (publicLibraryCache) return publicLibraryCache;
   if (!publicLibraryRequest) {
     publicLibraryRequest = (async () => {
-      const res = await fetch(`${API_URL}/v1/library`);
+      const page = globalThis as typeof globalThis & { __guestLibrary?: Promise<Response | undefined> };
+      const early = page.__guestLibrary;
+      delete page.__guestLibrary; // once: a retry asks again
+      const res = await early ?? await fetch(`${API_URL}/v1/library`);
       if (!res.ok) throw new Error(`API error ${res.status}`);
       const data = await res.json() as { sources: SourceDocument[] };
       return data.sources;

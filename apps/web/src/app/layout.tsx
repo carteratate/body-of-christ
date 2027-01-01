@@ -21,6 +21,8 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  // Only Feedback's reference number is set in it.
+  preload: false,
 });
 
 export const metadata: Metadata = {
