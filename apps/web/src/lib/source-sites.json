@@ -5162,6 +5162,11 @@
      "collection": "catechism"
     },
     {
+     "document_id": "3e8187be-7166-52d3-bf81-3ca31ae0ea74",
+     "title": "Catechism of Pius X",
+     "collection": "catechism"
+    },
+    {
      "document_id": "c6d78d5e-5f23-5f86-b0ca-97a741e186bf",
      "title": "Catechism of the Council of Trent",
      "collection": "catechism"
@@ -5811,6 +5816,11 @@
     {
      "document_id": "4c53f2e6-cb18-5922-a96e-41b5b30b84d1",
      "title": "Letters to Persons in Religion",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "d1b74cf1-6f5c-5407-9813-b62e14100f62",
+     "title": "Life of Saint Margaret Mary Alacoque, Written by Herself",
      "collection": "medieval"
     },
     {

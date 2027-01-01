@@ -20,7 +20,7 @@ source's adapter in `SOURCE_BUILDS`, and the nine collections a publish writes i
 | Collection (published) | Sources (`sources/<key>/`) | Source adapter |
 |---|---|---|
 | `bible` | `bible` | `ingest/bible.py` |
-| `catechism` | `catechism` | `ingest/catechism.py`, then `ingest/catechism_compendium.py` (the Compendium), `ingest/roman_catechism.py` (the Roman Catechism) and `ingest/baltimore_catechism.py` (the Baltimore Catechism No. 3) |
+| `catechism` | `catechism` | `ingest/catechism.py`, then `ingest/catechism_compendium.py` (the Compendium), `ingest/roman_catechism.py` (the Roman Catechism), `ingest/baltimore_catechism.py` (the Baltimore Catechism No. 3) and `ingest/pius_x_catechism.py` (the Catechism of Pius X) |
 | `church-fathers` | `church-fathers`, and Boethius from `medieval` | `ingest/church_fathers.py`, `ingest/medieval.py` |
 | `church-law` | `canon-law`, `church-law` (Universi Dominici Gregis, 5.4) | `ingest/canon_law.py`, `ingest/universal_law.py` |
 | `councils` | `councils` | `ingest/councils.py` |

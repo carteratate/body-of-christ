@@ -237,6 +237,11 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "law see the Catechism of the Catholic Church": (caution(
         "authority", "A historical catechism (1921 text); for current teaching and Church law see "
                      "the Catechism of the Catholic Church."),),
+    # The Catechism of Pius X (`ingest.pius_x_catechism.NOTE`).
+    "Catechism of Pius X, a historical catechism (1905); for current teaching and Church law see "
+    "the Catechism of the Catholic Church": (caution(
+        "authority", "A historical catechism (1905); for current teaching and Church law see the "
+                     "Catechism of the Catholic Church."),),
     # The Code of Canon Law: excerpt-only, so its Library row shows it.
     **_fact_as_is("overview", "incomplete",
         "Canons 295, 296, 579, 695 and 700 are not shown: their current text has no "
@@ -917,6 +922,7 @@ _TRANSLATIONS_AS_IS = frozenset({
     "Anonymous translation (Burns and Lambert, 1863)",
     "Anonymous translation (Burns & Oates, about 1870)",
     "Anonymous translation (Burns and Oates, 1877)",
+    "Anonymous translation (S. Anselm's Society, 1890)",
     # The Catena Aurea's Oxford translation names no single translator (5.6b; R6).
     "Oxford translation, edited by John Henry Newman (1842)",
     # The Statues' Oxford translation names no translator in NPNF1-09 (5.6a).

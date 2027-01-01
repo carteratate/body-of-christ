@@ -1,0 +1,68 @@
+{
+ "work": "hagan-pius-x-catechism-3",
+ "title": "The Catechism of Pius X, as printed in A Compendium of Catechetical Instruction, edited by John Hagan, vol. 3 (The Commandments) (New York, Cincinnati, Chicago: Benziger Brothers, 1928)",
+ "scan": "compendiumofcate0003revm",
+ "djvu_xml": "catechism/compendiumofcate0003revm/compendiumofcate0003revm_djvu.xml",
+ "pages": [
+  "9",
+  "516"
+ ],
+ "leaf_pages": {
+  "24": "9",
+  "46": "31",
+  "47": "32",
+  "95": "80",
+  "96": "81",
+  "139": "124",
+  "164": "149",
+  "183": "168",
+  "281": "266",
+  "324": "309",
+  "348": "333",
+  "402": "387",
+  "440": "425",
+  "506": "491",
+  "528": "513",
+  "529": "514",
+  "530": "515",
+  "531": "516"
+ },
+ "only_pages": [
+  "9",
+  "31",
+  "32",
+  "80",
+  "81",
+  "124",
+  "149",
+  "168",
+  "266",
+  "309",
+  "333",
+  "387",
+  "425",
+  "491",
+  "513",
+  "514",
+  "515",
+  "516"
+ ],
+ "layout": "two-column",
+ "broken_words_continue": true,
+ "baseline": {
+  "path": "medieval/on-loving-god.xml",
+  "start": "^Hitherto you have been wont to seek prayers",
+  "end": "^1:6 16:2"
+ },
+ "check_note": "Each passage is part of a catechism of questions (Q.) and answers (A.), printed in two columns, with section titles. Left out on purpose: running heads, page numbers and the instructions printed between the catechism's pages.",
+ "model": "claude-sonnet-5-5",
+ "ceiling_usd": 0.0,
+ "sample": {
+  "fraction": 0.25,
+  "minimum": 5,
+  "maximum": 20,
+  "unit": "work"
+ },
+ "reader_view": null,
+ "names": []
+}

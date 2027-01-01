@@ -105,6 +105,7 @@ class WorkConfig:
     note_opens: tuple[str, ...] = ()   # the line opening each page's notes, where the measure misses
     note_start: str | None = None   # a work's own note marker, beside the usual ones
     side_notes: bool = False   # words outside the text block are the editor's side notes
+    inset_notes: bool = False   # the editor's notes are set into the text's left side
     # The OCR reads the superior figures that call the notes as words of their own
     # (`furniture.strip_superscript_calls`).
     superscript_calls: bool = False
