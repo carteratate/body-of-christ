@@ -1,0 +1,12 @@
+# Workflows name each action by commit, so that a moved tag changes nothing here. This keeps
+# them current, in one pull request a month. Packages are updated by hand; GitHub opens a pull
+# request for one only when it has a known vulnerability.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

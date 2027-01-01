@@ -87,9 +87,10 @@ you'll use on every device. Then, in the Tailscale admin console (login.tailscal
 
 - **Machines → lenovo → ⋯ → Disable key expiry.** Otherwise it drops off the network
   in about six months and needs a sign-in at the machine.
-- **Access controls → SSH:** if the rule for your own devices says `"action": "check"`,
-  change it to `"accept"`. `check` asks you to re-approve in a browser every so often,
-  and editors connecting over Remote-SSH can hang on that prompt.
+- **Access controls → SSH:** leave the rule for your own devices at `"action": "check"`.
+  It asks you to re-approve in a browser every so often, so a lost phone or laptop is not
+  enough to get in. If an editor hangs on connecting over Remote-SSH, approve in a browser
+  and try again.
 
 `--accept-dns=false` leaves WSL's own DNS setup alone; Tailscale names still resolve
 from your other devices.
