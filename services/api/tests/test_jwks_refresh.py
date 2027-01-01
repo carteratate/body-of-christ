@@ -6,6 +6,7 @@ share one fetch to Supabase instead of each making their own.
 
 import asyncio
 import json
+import math
 import time
 
 import jwt
@@ -55,6 +56,8 @@ def _fresh_module_state(monkeypatch):
     monkeypatch.setattr(jwks, "_lock", asyncio.Lock())
     monkeypatch.setattr(jwks, "_generation", 0)
     monkeypatch.setattr(jwks, "_last_error", None)
+    monkeypatch.setattr(jwks, "_forced_at", -math.inf)
+    monkeypatch.setattr(jwks, "_failed_at", -math.inf)
 
 
 class FakeRemote:
@@ -124,25 +127,93 @@ async def test_concurrent_verifications_against_an_empty_cache_fetch_once(monkey
     assert remote.calls == 1
 
 
-async def test_failed_fetch_releases_the_lock_and_leaves_the_cache_alone(monkeypatch, old_key):
+def _later(seconds: float) -> None:
+    """Let `seconds` pass for the refresh pauses."""
+    jwks._forced_at -= seconds
+    jwks._failed_at -= seconds
+
+
+async def test_readers_stay_signed_in_while_a_refresh_fails(monkeypatch, old_key):
     remote = FakeRemote(monkeypatch, RuntimeError("supabase down"), {"keys": [old_key[1]]})
     _seed_cache([old_key[1]], stale=True)
     before = dict(jwks._cache)
 
-    results = await _gather_held(remote, [jwks.get_jwks() for _ in range(CONCURRENCY)])
+    results = await _gather_held(remote, [verify_supabase_jwt(_token(old_key)) for _ in range(CONCURRENCY)])
 
-    # Every caller sees the failure, but only one fetch was made: the rest queued behind
-    # it and took its error instead of retrying one after another.
-    assert all(isinstance(r, RuntimeError) for r in results)
+    # One fetch was made; its failure left the keys held in use.
+    assert all(r.user_id == "user-1" for r in results)
     assert remote.calls == 1
     assert not jwks._lock.locked()
     assert jwks._cache == before
 
-    # The next request retries, and a success clears the failure.
-    assert await jwks.get_jwks() == {"keys": [old_key[1]]}
+    # The next ones do not wait on Supabase again until the pause is over.
+    await verify_supabase_jwt(_token(old_key))
+    assert remote.calls == 1
+    _later(31)
+    await verify_supabase_jwt(_token(old_key))
     assert remote.calls == 2
-    assert not jwks._is_stale()
-    assert jwks._last_error is None
+    assert not jwks._is_stale() and not jwks.last_refresh_failed()
+
+
+@pytest.mark.parametrize("answer", [RuntimeError("supabase down"), ["not", "keys"], {"error": "x"}],
+                         ids=["down", "a list", "no keys"])
+async def test_without_any_key_a_failed_refresh_is_a_503_and_the_next_request_tries_again(
+        monkeypatch, old_key, answer):
+    import httpx
+
+    up = []
+
+    def remote(_request):
+        if up:
+            return httpx.Response(200, json={"keys": [old_key[1]]})
+        if isinstance(answer, Exception):
+            raise httpx.ConnectError("down")
+        return httpx.Response(200, json=answer)
+
+    client = httpx.AsyncClient
+    monkeypatch.setattr(jwks.httpx, "AsyncClient",
+                        lambda: client(transport=httpx.MockTransport(remote)))
+    results = await asyncio.gather(
+        *(verify_supabase_jwt(_token(old_key)) for _ in range(5)), return_exceptions=True)
+    assert [(type(r), r.status_code) for r in results] == [(HTTPException, 503)] * 5
+    up.append(True)
+    assert (await verify_supabase_jwt(_token(old_key))).user_id == "user-1"
+
+
+async def test_unknown_keys_ask_for_one_refresh_every_thirty_seconds(monkeypatch, old_key, new_key):
+    remote = FakeRemote(monkeypatch, {"keys": [old_key[1]]})
+    _seed_cache([old_key[1]], stale=False)
+
+    for _ in range(CONCURRENCY):
+        with pytest.raises(HTTPException) as refused:
+            await verify_supabase_jwt(_token(new_key))
+        assert refused.value.status_code == 401
+    assert remote.calls == 1
+    assert (await verify_supabase_jwt(_token(old_key))).user_id == "user-1"
+
+    # The key then appears, and is found as soon as the pause is over.
+    remote.results = [{"keys": [old_key[1], new_key[1]]}]
+    _later(31)
+    assert (await verify_supabase_jwt(_token(new_key))).user_id == "user-1"
+    assert remote.calls == 2
+
+
+async def test_the_ordinary_refresh_does_not_use_up_the_one_for_a_new_key(monkeypatch, old_key, new_key):
+    remote = FakeRemote(monkeypatch, {"keys": [old_key[1]]}, {"keys": [old_key[1], new_key[1]]})
+    _seed_cache([old_key[1]], stale=True)
+    await verify_supabase_jwt(_token(old_key))
+    assert (await verify_supabase_jwt(_token(new_key))).user_id == "user-1"
+    assert remote.calls == 2
+
+
+async def test_a_new_key_that_could_not_be_looked_up_is_a_503(monkeypatch, old_key, new_key):
+    FakeRemote(monkeypatch, RuntimeError("supabase down"))
+    _seed_cache([old_key[1]], stale=False)
+    for _ in range(2):  # the second falls in the pause
+        with pytest.raises(HTTPException) as failed:
+            await verify_supabase_jwt(_token(new_key))
+        assert failed.value.status_code == 503
+    assert (await verify_supabase_jwt(_token(old_key))).user_id == "user-1"
 
 
 async def test_concurrent_requests_signed_by_a_rotated_key_share_one_refresh(monkeypatch, old_key, new_key):

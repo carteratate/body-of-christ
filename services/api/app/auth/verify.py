@@ -5,7 +5,7 @@ import jwt
 from fastapi import HTTPException
 from jwt.algorithms import ECAlgorithm, RSAAlgorithm
 
-from app.auth.jwks import get_jwks
+from app.auth.jwks import JwksUnavailable, get_jwks, last_refresh_failed
 from app.config import settings
 from app.models.auth import AuthUser
 
@@ -52,12 +52,15 @@ async def verify_supabase_jwt(token: str) -> AuthUser:
         raise HTTPException(status_code=401, detail="Token missing kid")
 
     # Try cached JWKS first; refresh once if kid is absent
-    jwks = await get_jwks()
-    jwk = _find_jwk(jwks, kid)
+    try:
+        jwk = (_find_jwk(await get_jwks(), kid)
+               or _find_jwk(await get_jwks(force_refresh=True), kid))
+    except JwksUnavailable as exc:
+        raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
     if jwk is None:
-        jwks = await get_jwks(force_refresh=True)
-        jwk = _find_jwk(jwks, kid)
-    if jwk is None:
+        if last_refresh_failed():
+            # It may be a new key we could not read: not the reader's session at fault.
+            raise HTTPException(status_code=503, detail="Service temporarily unavailable")
         raise HTTPException(status_code=401, detail="Unknown signing key")
 
     try:
