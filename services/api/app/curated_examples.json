@@ -110,8 +110,7 @@
           "collection": "theologians",
           "reference": "Revelations of Divine Love, The Thirteenth Revelation · Chapter XXVII",
           "content_sha256": "7a91663c07248a7f6a4a45ad6e47ded56bc7789d3145838cea8bfad926c290e2",
-          "reason": "Julian of Norwich presents suffering as a consequence of sin that can, for a time, purge us and lead us to seek mercy, while Christ’s Passion comforts us and God promises that “all shall be well.” She does not give a full explanation for why God permits sin and its suffering; she says its reason remains a mystery that God will reveal in Heaven.",
-          "expanded": true
+          "reason": "Julian of Norwich presents suffering as a consequence of sin that can, for a time, purge us and lead us to seek mercy, while Christ’s Passion comforts us and God promises that “all shall be well.” She does not give a full explanation for why God permits sin and its suffering; she says its reason remains a mystery that God will reveal in Heaven."
         },
         {
           "chunk_id": "768e9fd9-f6ac-5dad-8c2a-b066767fd8b7",
@@ -119,6 +118,7 @@
           "collection": "bible",
           "reference": "John 9:1–12",
           "content_sha256": "3af5d23cb19d6c00832259166bbc328c3425df6a01f1e2e1956dc10222dcdc5e",
+          "expanded": true,
           "reason": "Jesus rejects the assumption that this man’s blindness was punishment for his or his parents’ sin, and says God’s works would be revealed in him through his healing. The episode shows one way God can bring healing and reveal his work amid suffering, but it does not explain why God allows suffering in general."
         },
         {
@@ -248,8 +248,7 @@
           "collection": "theologians",
           "reference": "Introduction to the Devout Life, Part II · Chapter IX. Concerning Dryness in Meditation",
           "content_sha256": "79e6843cb9daf5ffb1bb65e070ec312f04f27b6943c8301263dba232d17adf17",
-          "reason": "Prayer can feel dry because consolation or a sense of God’s response is not always given; this passage says that such dryness is not proof that your prayer has failed. It encourages you to keep turning to God—perhaps with simple spoken prayer or a devotional book—and to remain patiently present even when you feel nothing, treating prayer as faithfulness rather than a search for a particular feeling.",
-          "expanded": true
+          "reason": "Prayer can feel dry because consolation or a sense of God’s response is not always given; this passage says that such dryness is not proof that your prayer has failed. It encourages you to keep turning to God—perhaps with simple spoken prayer or a devotional book—and to remain patiently present even when you feel nothing, treating prayer as faithfulness rather than a search for a particular feeling."
         },
         {
           "chunk_id": "aac9f79c-5288-59d6-bef0-145b8fe87eb5",
@@ -265,6 +264,7 @@
           "collection": "roman-curia",
           "reference": "Orationis Formas, §30",
           "content_sha256": "70e07cabcb3040f3ce50a0e2f13f2e4fed56f30ca0b1a8865a23d768f344c799",
+          "expanded": true,
           "reason": "Prayer can feel empty even when it is a real expression of fidelity: the passage says that people who pray seriously may receive no felt consolation, yet remain before God by choice. It advises not to mistake every such dry spell for the mystical “dark night,” and invites you to ask whether you seek God himself rather than a particular feeling."
         },
         {

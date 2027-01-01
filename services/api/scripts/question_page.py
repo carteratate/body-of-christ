@@ -8,6 +8,10 @@ its reason ("why this is relevant"), written by live search's own prompt and mod
 A passage that already has everything is left alone; to have a reason written again,
 delete it from the file and run this again. Read every reason before committing.
 
+Mark one passage `"expanded": true`: the one that starts open. Choose one that a modern
+reader curious about theology can follow easily, near the top but not always first; never
+one in archaic English.
+
 It reads the database in DATABASE_URL on read-only sessions and writes only the file. Each
 reason is a paid OpenAI call (about $0.0002); the total is printed.
 
