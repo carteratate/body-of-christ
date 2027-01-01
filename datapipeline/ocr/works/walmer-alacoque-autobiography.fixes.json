@@ -145,9 +145,9 @@
  },
  {
   "passage": "0010",
-  "find": "Thirdly,",
+  "find": "“ Thirdly,",
   "replace": "“Thirdly,",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+  "why": "p. 27: the quotation marks set as in the book."
  },
  {
   "passage": "0011",
@@ -962,7 +962,7 @@
  {
   "passage": "0046",
   "find": "“‘’Tis",
-  "replace": "“'Tis",
+  "replace": "“’Tis",
   "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
  },
  {
@@ -1579,12 +1579,6 @@
  },
  {
   "passage": "0067",
-  "find": "bear.\n\nAfter",
-  "replace": "bear. After",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
- },
- {
-  "passage": "0067",
   "find": "‘‘",
   "replace": "“",
   "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
@@ -1946,7 +1940,7 @@
  {
   "passage": "0086",
   "find": "is nothing tome. When,",
-  "replace": "is When,",
+  "replace": "is nothing to me. When,",
   "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
  },
  {
@@ -3259,12 +3253,6 @@
   "why": "'“ Secondly,' is printed '“Secondly,': the name of God, a note sign or the quotation marks set as in the book."
  },
  {
-  "passage": "0010",
-  "find": "“ “Thirdly,",
-  "replace": "““Thirdly,",
-  "why": "'“ “Thirdly,' is printed '““Thirdly,': the name of God, a note sign or the quotation marks set as in the book."
- },
- {
   "passage": "0024",
   "find": "“ It",
   "replace": "“It",
@@ -4250,7 +4238,7 @@
  {
   "passage": "0011",
   "find": "The heaviest of my crosses was that of",
-  "replace": "11. Her mother's illness.\n\nThe heaviest of my crosses was that of",
+  "replace": "11. Her mother’s illness.\n\nThe heaviest of my crosses was that of",
   "why": "p. 27: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
  },
  {
@@ -4682,7 +4670,7 @@
  {
   "passage": "0095",
   "find": "On one occasion my Sovereign Lord gave me",
-  "replace": "87. She passes fifty days without drinking in honour of Our Lord's thirst on the Cross.\n\nOn one occasion my Sovereign Lord gave me",
+  "replace": "87. She passes fifty days without drinking in honour of Our Lord’s thirst on the Cross.\n\nOn one occasion my Sovereign Lord gave me",
   "why": "p. 100: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
  },
  {

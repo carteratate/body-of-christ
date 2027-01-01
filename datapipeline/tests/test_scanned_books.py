@@ -777,6 +777,7 @@ def test_alacoque_autobiography():
     assert "I was now sent to one of my uncles whose daughter was a religious" in text
     assert "both from my quick and sensitive nature as also from creatures and the devil" in text
     assert "torn in the original" not in text
+    assert "without Whom all the rest is nothing to me. When, therefore" in text and "“”" not in text
     assert not re.search(r"[*†‡|^§¶\"«»]|“ | ”|\s—|—\s|[a-z]\d", text)
 
 
