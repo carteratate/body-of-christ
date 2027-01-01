@@ -18,4 +18,14 @@ enforce the architecture, and their messages say what to do instead. What they c
 - **Changing a search prompt or a `rag/steps/` module changes what readers get** in every
   pipeline that uses it. Test it as an evaluation arm first.
 
+On the Lenovo:
+
+- **Fresh worktree:** run `~/.local/share/home-server/worktree-setup.sh` once before running
+  the app or tests in it (add `--datapipeline` for datapipeline work). It links the gitignored
+  `.env` files and corpus data from the main checkout.
+- **Dev servers:** `uvicorn app.main:app --host 0.0.0.0 --port <api>` and
+  `API_URL=http://localhost:<api> npm run dev -- -H 0.0.0.0 -p <web>`.
+- **The `.env` files point at the live database and services.** Reading for a test is fine. A
+  migration, a datapipeline `--release`, or any other write needs Carter's OK.
+
 Run `scripts/check.sh` before you commit: it runs CI's checks for what you changed.
