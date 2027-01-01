@@ -254,6 +254,24 @@ def test_summa_contra_gentiles_book_3():
     assert text.endswith("to Him be honour and glory for ever. Amen.")
 
 
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.CONTRA_GENTILES_4.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_summa_contra_gentiles_book_4():
+    doc = M.build_document(M.CONTRA_GENTILES_4)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert [x.split(".")[0] for x in labels] == [f"Chapter {n}" for n in range(1, 98)]
+    # A title the page break cut in two, and one the scan ran on into its text.
+    assert labels[43].endswith("Was Perfect in Body and Soul at the Moment of Conception")
+    assert labels[96] == "Chapter 97. The State of the World After the Judgement"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The scan read page-foot notes into the sentences they stand under.
+    assert "the opposition of affirmation and negation" in text
+    assert not re.search(r"\bBk\.", text)
+    assert "FOURTH BOOK" not in text
+    assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
+    assert text.endswith("AMEN.")
+
+
 def test_a_section_sign_in_the_text_stays_and_one_that_calls_a_note_goes():
     assert M.strip_calls("as we saw (see § xvi.;) — part") == "as we saw (see § xvi.;) — part"
     assert M.strip_calls("signification (§ 29;) the notion") == "signification (§ 29;) the notion"

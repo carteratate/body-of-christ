@@ -113,6 +113,14 @@ CONTRA_GENTILES_3 = Book(
     "Oates & Washbourne, 1928), Internet Archive scans, OCR checked against the page images (1.2f)",
     date_display="1259 to 1265", parts=("dominican-aquinas-contra-gentiles-3b",))
 
+CONTRA_GENTILES_4 = Book(
+    "dominican-aquinas-contra-gentiles-4", "summacontragenti0000vari_m0e0", "contra-gentiles-4",
+    "Summa Contra Gentiles, Book IV", "Thomas Aquinas", 1259, "treatise",
+    "The Summa Contra Gentiles of Saint Thomas Aquinas, the Fourth Book, literally translated by "
+    "the English Dominican Fathers from the latest Leonine edition (London: Burns Oates & "
+    "Washbourne, 1929), Internet Archive scan, OCR checked against the page images (5.6c)",
+    date_display="1259 to 1265")
+
 MOEHLER_SYMBOLISM = Book(
     "robertson-moehler-symbolism", "symbolismorexpos00mhrich", "symbolism", "Symbolism",
     "Johann Adam Möhler", 1832, "treatise",
@@ -363,7 +371,7 @@ BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, C
                            KNOX_BELIEF, CHESTERTON_THING, BELLARMINE_ASCENT, LITTLE_FLOWERS,
                            FRANCIS_WRITINGS, CATHERINE_DIALOGUE, BRIDGET_REVELATIONS,
                            SCUPOLI_COMBAT, BONILLA_PEACE, FISHER_PSALMS,
-                           NEWMAN_NORFOLK, NEWMAN_MIXED, NEWMAN_MEDITATIONS)
+                           NEWMAN_NORFOLK, NEWMAN_MIXED, NEWMAN_MEDITATIONS, CONTRA_GENTILES_4)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
