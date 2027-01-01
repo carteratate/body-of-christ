@@ -768,7 +768,7 @@ def test_newman_letter_to_the_duke_of_norfolk():
     assert heads == ["Postscript", *(f"§ {n}." for n in (1, 3, 4, 5, 6, 7, 8, 9))]
     # The two lines from the Antigone, and the accents the OCR loses.
     assert "Οὔποτε τὰν Διὸς ἁρμονίαν\nθνατῶν παρεξίασι βουλαί" in text
-    assert "ex cathedra " not in text and "ex cathedrâ" in text
+    assert "ex cathedrâ" in text and "hic et nunc" in text
 
 
 def test_newman_discourses_to_mixed_congregations():

@@ -1511,5 +1511,71 @@
   "find": "away a facie",
   "replace": "away à facie",
   "why": "pp. 129–131: the accent read on the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "vultus",
+  "replace": "vultûs",
+  "why": "p. 13: a line-by-line reading against the page image: 'vultus' is printed 'vultûs'."
+ },
+ {
+  "passage": "0016",
+  "find": "beso,,",
+  "replace": "be so,",
+  "why": "p. 16: a line-by-line reading against the page image: 'beso,,' is printed 'be so,'."
+ },
+ {
+  "passage": "0022",
+  "find": "ope",
+  "replace": "one",
+  "why": "p. 25: a line-by-line reading against the page image: 'ope' is printed 'one'."
+ },
+ {
+  "passage": "0050",
+  "find": "sin..The",
+  "replace": "sin. The",
+  "why": "p. 57: a line-by-line reading against the page image: 'sin..The' is printed 'sin. The'."
+ },
+ {
+  "passage": "0064",
+  "find": "then",
+  "replace": "and then",
+  "why": "p. 73: a line-by-line reading against the page image: 'then' is printed 'and then'."
+ },
+ {
+  "passage": "0001",
+  "find": "You see, then, my dear",
+  "replace": "You see then, my dear",
+  "why": "pp. v–1: a speck below the line was read as a comma; read on the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "natural virtue: It matters",
+  "replace": "natural virtue: it matters",
+  "why": "pp. 10–11: a blotted small letter; read on the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "our nextdoor neighbour,",
+  "replace": "our next-door neighbour,",
+  "why": "pp. 30–32: broken at the line's end; the book prints the hyphen on p. 237."
+ },
+ {
+  "passage": "0045",
+  "find": "that triumphed it Magdalen,",
+  "replace": "that triumphed in Magdalen,",
+  "why": "pp. 51–53: p. 53: the print has \"it\", a slip for \"in\" (\"in Magdalen, in Matthew, and in Nicodemus\")."
+ },
+ {
+  "passage": "0053",
+  "find": "sons of God. And O,",
+  "replace": "sons of God.\n\nAnd O,",
+  "why": "pp. 60–61: the print opens a paragraph here; read on the page image."
+ },
+ {
+  "passage": "0235",
+  "find": "deformity. Think not, my brethren,that",
+  "replace": "deformity. Think you not, my brethren,that",
+  "why": "pp. 302–303: the last word of p. 302, which the OCR lost; read on the page image."
  }
 ]

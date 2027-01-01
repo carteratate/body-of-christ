@@ -4289,5 +4289,275 @@
   "find": "factum valet.\"",
   "replace": "factum valet.'\"",
   "why": "p. 305: read on the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "p,",
+  "replace": "p.",
+  "why": "p. 225: a line-by-line reading against the page image: 'p,' is printed 'p.'."
+ },
+ {
+  "passage": "0051",
+  "find": "is a fortiori",
+  "replace": "is à fortiori",
+  "why": "p. 231: a line-by-line reading against the page image: 'is a fortiori' is printed 'is à fortiori'."
+ },
+ {
+  "passage": "0052",
+  "find": "custodita,",
+  "replace": "custoditâ,",
+  "why": "p. 233: a line-by-line reading against the page image: 'custodita,' is printed 'custoditâ,'."
+ },
+ {
+  "passage": "0054",
+  "find": "Theol,",
+  "replace": "Theol.,",
+  "why": "p. 235: a line-by-line reading against the page image: 'Theol,' is printed 'Theol.,'."
+ },
+ {
+  "passage": "0061",
+  "find": "(turban ti",
+  "replace": "(turbanti",
+  "why": "p. 243: a line-by-line reading against the page image: '(turban ti' is printed '(turbanti'."
+ },
+ {
+  "passage": "0068",
+  "find": "arm oi",
+  "replace": "arm of",
+  "why": "p. 249: a line-by-line reading against the page image: 'arm oi' is printed 'arm of'."
+ },
+ {
+  "passage": "0068",
+  "find": "network oi",
+  "replace": "network of",
+  "why": "p. 249: a line-by-line reading against the page image: 'network oi' is printed 'network of'."
+ },
+ {
+  "passage": "0070",
+  "find": "absurda ilia",
+  "replace": "absurda illa",
+  "why": "p. 252: a line-by-line reading against the page image: 'absurda ilia' is printed 'absurda illa'."
+ },
+ {
+  "passage": "0070",
+  "find": "Hand",
+  "replace": "Haud",
+  "why": "p. 252: a line-by-line reading against the page image: 'Hand' is printed 'Haud'."
+ },
+ {
+  "passage": "0075",
+  "find": "hie",
+  "replace": "hic",
+  "why": "p. 256: a line-by-line reading against the page image: 'hie' is printed 'hic'."
+ },
+ {
+  "passage": "0076",
+  "find": "IV,",
+  "replace": "IV.",
+  "why": "p. 257: a line-by-line reading against the page image: 'IV,' is printed 'IV.'."
+ },
+ {
+  "passage": "0079",
+  "find": "Church. \"",
+  "replace": "Church.]\"",
+  "why": "p. 260: a line-by-line reading against the page image: 'Church. \"' is printed 'Church.]\"'."
+ },
+ {
+  "passage": "0092",
+  "find": "whatsoever?",
+  "replace": "whatsoever.",
+  "why": "p. 274: a line-by-line reading against the page image: 'whatsoever?' is printed 'whatsoever.'."
+ },
+ {
+  "passage": "0094",
+  "find": "\"Resume;\"",
+  "replace": "\"Resumé;\"",
+  "why": "p. 276: a line-by-line reading against the page image: '\"Resume;\"' is printed '\"Resumé;\"'."
+ },
+ {
+  "passage": "0097",
+  "find": "complexive",
+  "replace": "complexivè",
+  "why": "p. 279: a line-by-line reading against the page image: 'complexive' is printed 'complexivè'."
+ },
+ {
+  "passage": "0098",
+  "find": "sa id",
+  "replace": "said",
+  "why": "p. 280: a line-by-line reading against the page image: 'sa id' is printed 'said'."
+ },
+ {
+  "passage": "0105",
+  "find": "Civilization,\"",
+  "replace": "Civilization.\"",
+  "why": "p. 286: a line-by-line reading against the page image: 'Civilization,\"' is printed 'Civilization.\"'."
+ },
+ {
+  "passage": "0114",
+  "find": "curiae\"",
+  "replace": "curiae.\"",
+  "why": "p. 295: a line-by-line reading against the page image: 'curiae\"' is printed 'curiae.\"'."
+ },
+ {
+  "passage": "0120",
+  "find": "tanta",
+  "replace": "tantâ",
+  "why": "p. 302: a line-by-line reading against the page image: 'tanta' is printed 'tantâ'."
+ },
+ {
+  "passage": "0017",
+  "find": "o doing violence to",
+  "replace": "doing violence to",
+  "why": "pp. 193–195: the printer's signature at the foot of p. 193 stood in the text; read on the page image."
+ },
+ {
+  "passage": "0181",
+  "find": "fair reasoner. I grant",
+  "replace": "fair reasoner.\n\nI grant",
+  "why": "pp. 364–366: the print opens a paragraph here; read on the page image."
+ },
+ {
+  "passage": "0181",
+  "find": "p. 32, 1 have",
+  "replace": "p. 32, I have",
+  "why": "pp. 364–366: a misreading; read on the page image."
+ },
+ {
+  "passage": "0181",
+  "find": "is not ex cathedrâ,",
+  "replace": "is not ex cathedra,",
+  "why": "pp. 364–366: no accent in the print here."
+ },
+ {
+  "passage": "0181",
+  "find": "ex cathedrâ are not",
+  "replace": "ex cathedra are not",
+  "why": "pp. 364–366: no accent in the print here."
+ },
+ {
+  "passage": "0181",
+  "find": "whether viva voce,",
+  "replace": "whether vivâ voce,",
+  "why": "pp. 364–366: the accent the OCR loses; read on the page image."
+ },
+ {
+  "passage": "0186",
+  "find": "Gladstone;",
+  "replace": "Gladstone",
+  "why": "pp. 370–371: broken type at the line's end, no stop; read on the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "Prod.",
+  "replace": "Prael.",
+  "why": "p. 326: a line-by-line reading against the page image: 'Prod.' is printed 'Prael.'."
+ },
+ {
+  "passage": "0146",
+  "find": "assidentia.\"",
+  "replace": "assistentia.\"",
+  "why": "p. 328: a line-by-line reading against the page image: 'assidentia.\"' is printed 'assistentia.\"'."
+ },
+ {
+  "passage": "0147",
+  "find": "reasons\"",
+  "replace": "reasons,\"",
+  "why": "p. 329: a line-by-line reading against the page image: 'reasons\"' is printed 'reasons,\"'."
+ },
+ {
+  "passage": "0162",
+  "find": "field,",
+  "replace": "fidei,",
+  "why": "p. 345: a line-by-line reading against the page image: 'field,' is printed 'fidei,'."
+ },
+ {
+  "passage": "0163",
+  "find": "Jure",
+  "replace": "jure",
+  "why": "p. 346: a line-by-line reading against the page image: 'Jure' is printed 'jure'."
+ },
+ {
+  "passage": "0164",
+  "find": "dome.",
+  "replace": "do me.",
+  "why": "p. 348: a line-by-line reading against the page image: 'dome.' is printed 'do me.'."
+ },
+ {
+  "passage": "0166",
+  "find": "5, 1",
+  "replace": "5, I",
+  "why": "p. 350: a line-by-line reading against the page image: '5, 1' is printed '5, I'."
+ },
+ {
+  "passage": "0168",
+  "find": "bond",
+  "replace": "bonâ",
+  "why": "p. 352: a line-by-line reading against the page image: 'bond' is printed 'bonâ'."
+ },
+ {
+  "passage": "0170",
+  "find": "Christian\"",
+  "replace": "Christian,\"",
+  "why": "p. 354: a line-by-line reading against the page image: 'Christian\"' is printed 'Christian,\"'."
+ },
+ {
+  "passage": "0178",
+  "find": "Vat,",
+  "replace": "Vat.,",
+  "why": "p. 362: a line-by-line reading against the page image: 'Vat,' is printed 'Vat.,'."
+ },
+ {
+  "passage": "0185",
+  "find": "torn,",
+  "replace": "tom.",
+  "why": "p. 369: a line-by-line reading against the page image: 'torn,' is printed 'tom.'."
+ },
+ {
+  "passage": "0188",
+  "find": "Charles a",
+  "replace": "Charles à",
+  "why": "p. 374: a line-by-line reading against the page image: 'Charles a' is printed 'Charles à'."
+ },
+ {
+  "passage": "0191",
+  "find": "328, 1",
+  "replace": "328, I",
+  "why": "p. 377: a line-by-line reading against the page image: '328, 1' is printed '328, I'."
+ },
+ {
+  "passage": "0162",
+  "find": "hinder it A Catholic",
+  "replace": "hinder it … A Catholic",
+  "why": "pp. 345–346: the points the OCR lost; read on the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "Here Mr, Gladstone",
+  "replace": "Here Mr. Gladstone",
+  "why": "pp. 368–369: a worn stop; the book prints \"Mr.\" everywhere."
+ },
+ {
+  "passage": "0188",
+  "find": "letters of St, Cyril",
+  "replace": "letters of St. Cyril",
+  "why": "pp. 372–374: a worn stop; the book prints \"St.\" everywhere."
+ },
+ {
+  "passage": "0013",
+  "find": "go to headquarters?",
+  "replace": "go to head-quarters?",
+  "why": "pp. 189–190: broken at the line's end; the same words have the hyphen on p. 351."
+ },
+ {
+  "passage": "0057",
+  "find": "two coordinate powers",
+  "replace": "two co-ordinate powers",
+  "why": "pp. 237–239: broken at the line's end; the book prints \"co-operate\" with its hyphen."
+ },
+ {
+  "passage": "0067",
+  "find": "not a longsighted selfishness,",
+  "replace": "not a long-sighted selfishness,",
+  "why": "pp. 248–249: broken at the line's end, where the hyphen belongs to the word."
  }
 ]
