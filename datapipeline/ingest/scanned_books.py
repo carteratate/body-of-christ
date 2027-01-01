@@ -460,9 +460,8 @@ BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, C
                            NEWMAN_NORFOLK, NEWMAN_MIXED, NEWMAN_MEDITATIONS, CONTRA_GENTILES_4,
                            BELLARMINE_SEVEN_WORDS, BERNARD_SEASONS,
                            TERESA_EXCLAMATIONS, TERESA_CONCEPTIONS, TERESA_MAXIMS,
-                           TERESA_POEMS, BONAVENTURE_HOLINESS, ALCANTARA_TREATISE)
-
-                           TERESA_POEMS, BONAVENTURE_HOLINESS, MONTFORT_SECRET)
+                           TERESA_POEMS, BONAVENTURE_HOLINESS, ALCANTARA_TREATISE,
+                           MONTFORT_SECRET)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
