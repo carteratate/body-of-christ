@@ -650,6 +650,9 @@ def test_bellarmine_seven_words():
     text = "\n\n".join(p.content for p in doc.passages)
     # The contents and the page-foot notes the scan read into the sentences they stand under.
     assert "CONTENTS" not in text and "xxvii" not in text
+    # Debris the first checks missed: a stray mark opening a paragraph, a mark with no space after
+    # it, a name left in small capitals.
+    assert not re.search(r"(?m)^(?:[),.;]|‘ )|[,;][A-Za-z]|— |our Lord JESUS|\bMARY\b", text)
     assert not re.search(r"[*†‡|^§¶\"]|“ | ”", text)
     assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
 
@@ -698,6 +701,13 @@ def test_teresa_minor_works():
     assert "Peace proceeding from laxity" not in conceptions and "Migne" not in conceptions
     numbers = [int(n) for n in re.findall(r"(?m)^(\d+)\. ", texts["maxims"])]
     assert numbers == list(range(1, 70))
+
+
+def test_no_card_credits_an_anonymous_translation_to_a_translator():
+    # An unnamed translation's line is named in `card_notes._TRANSLATIONS_AS_IS`; one left out of
+    # it would read "Translated by Anonymous translation (…)".
+    works = (TEXTS_DIR.parents[1] / "registry" / "works.json").read_text(encoding="utf-8")
+    assert "Translated by Anonymous" not in works
 
 
 @pytest.mark.skipif(not (TEXTS_DIR / f"{M.LITTLE_FLOWERS.work}.json").exists(),

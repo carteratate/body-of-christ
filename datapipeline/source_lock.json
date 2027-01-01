@@ -14397,6 +14397,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/stbernardssermon0001prie_y4z3/stbernardssermon0001prie_y4z3_djvu.xml",
+  "sha256": "b45453d69af513fbec2e8202fded271d14c9dd27d40e95818ebe7caed024c57c",
+  "bytes": 11096487,
+  "url": "https://archive.org/download/stbernardssermon0001prie_y4z3/stbernardssermon0001prie_y4z3_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/stbernardssermon0001prie_y4z3/stbernardssermon0001prie_y4z3_page_numbers.json",
+  "sha256": "87f00d712d8b2e0c464d8fabb62d229d2c807f02c09573d0fa91a45fa550f457",
+  "bytes": 81398,
+  "url": "https://archive.org/download/stbernardssermon0001prie_y4z3/stbernardssermon0001prie_y4z3_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/stbernardssermon01bern/stbernardssermon01bern_djvu.xml",
   "sha256": "1aa4a8544b29e38a1b89427985cf0780f952f6d7debad2bca43bd9f016208e3a",
   "bytes": 12647881,
