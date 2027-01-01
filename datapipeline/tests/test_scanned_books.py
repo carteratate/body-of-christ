@@ -718,6 +718,22 @@ def test_teresa_minor_works():
     assert "I am not moved, my God" not in poems and "Jesus of Nazareth" not in poems
 
 
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.BONAVENTURE_HOLINESS.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_bonaventure_holiness_of_life():
+    doc = M.build_document(M.BONAVENTURE_HOLINESS)
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == [
+        "preface", *(str(n) for n in range(1, 9))]
+    # The archbishop's foreword and the editor's introduction, between the Preface and Chapter I.
+    assert "MCINTYRE" not in text.upper() and "Breviloquium" not in text
+    assert "succumbs frequently to temptation.\n\nSt. Isidore realised" in text   # a lost line
+    assert "fulfilment of duty" in text and "inmost recesses" in text   # words broken over a page
+    # No note call, page-foot note or stray mark; the one figure is the 118th Psalm's.
+    assert re.findall(r"\d+\w*", text) == ["118th"]
+    assert not re.search(r"[*†‡|^§¶\"]|“ | ”", text)
+
+
 def test_no_card_credits_an_anonymous_translation_to_a_translator():
     # An unnamed translation's line is named in `card_notes._TRANSLATIONS_AS_IS`; one left out of
     # it would read "Translated by Anonymous translation (…)".

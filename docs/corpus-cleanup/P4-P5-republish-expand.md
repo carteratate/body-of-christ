@@ -2535,6 +2535,12 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - OCR works `baker-teresa-exclamations`, `-conceptions`, `-maxims`, `-poems`: AI readers (Opus) checked every printed line against its photograph, with planted errors among the lines; 3,609 tracked fixes, no model-correction step. Certain misprints are corrected and recorded, among them "wish" for "with" in the Conceptions.
   - Checks: fresh AI checkers compared 52 passages with the page images. All 11 planted errors were found. In the prose their reports led to corrections (missing paragraph breaks before numbered sections, a doubled phrase, "g." for "9."); in the Poems they found no error of ours. An independent review read all 94 passages and compared 91 pages: no misread, lost or doubled word; three note figures, two lost stanza breaks and a caution wrongly set on Poem 33 are put right.
   - At merge: move the scan folder into the shared `sources/theologians/`.
+- **As built (Bonaventure's *Holiness of Life*, 1 Jan 2027; held for the books publish batch; stacked on Teresa's minor works; ordered by Carter 31 Dec 2026):**
+  - Edition: *Holiness of Life, being St. Bonaventure's treatise De Perfectione Vitae ad Sorores*, Englished by Laurence Costello, edited by Father Wilfrid (St. Louis and London: B. Herder, 1923; imprimatur St. Louis, 19 March 1923), Internet Archive `holinessoflifebe00bona`.
+  - One document, his Preface and 8 chapters, 32 passages, 88,855 characters. Left out: the Archbishop of Birmingham's foreword, the editor's introduction, page-foot notes and the index.
+  - OCR work `herder-bonaventure-holiness-of-life`: AI readers (Opus) checked every printed line against its photograph, with planted errors among the lines; 386 tracked fixes, no model-correction step.
+  - Checks: a fresh AI checker compared 26 passages, 2 of them holding 6 planted errors, with the page images: all 6 found, and six slips of ours (two word-ends repeated at a page turn, four paragraphs run on at the top of a page), put right. The top of every page was then looked at for paragraph breaks, and one more was put right.
+  - At merge: move the scan folder into the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"

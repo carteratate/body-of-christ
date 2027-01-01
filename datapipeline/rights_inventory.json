@@ -22065,6 +22065,24 @@
   "planned_for": null
  },
  {
+  "work": "Holiness of Life",
+  "author": "Bonaventure",
+  "collection": "medieval",
+  "source_path": "theologians/holinessoflifebe00bona/",
+  "document_id": "6d18e463-ddb8-5554-b615-41212e54efd3",
+  "edition": "Holiness of Life, being St. Bonaventure's treatise De Perfectione Vitae ad Sorores, Englished by the late Laurence Costello, O.F.M., edited by Father Wilfrid, O.F.M. (St. Louis and London: B. Herder, 1923; imprimatur St. Louis, 19 March 1923), pp. i-iv and 1-98; Internet Archive scan holinessoflifebe00bona",
+  "translator": "Laurence Costello",
+  "first_published": 1923,
+  "source_url": "https://archive.org/details/holinessoflifebe00bona",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by Laurence Costello, edited by Father Wilfrid (1923)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "The Autobiography of St. Ignatius",
   "author": "Ignatius of Loyola",
   "collection": "medieval",

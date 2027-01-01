@@ -87602,6 +87602,48 @@
   "card_translator": "Art and Book Company edition (1901)"
  },
  {
+  "work_id": "medieval/theologians-holinessoflifebe00bona-holiness-of-life",
+  "document_id": "6d18e463-ddb8-5554-b615-41212e54efd3",
+  "collection": "medieval",
+  "source_key": "theologians/holinessoflifebe00bona/holiness-of-life",
+  "title": "Holiness of Life",
+  "author": "Bonaventure",
+  "frozen_on": "2027-01-01",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1260,
+  "date_display": "about 1260",
+  "translation": "",
+  "source_credit": "Translated by Laurence Costello, edited by Father Wilfrid (1923)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by Laurence Costello, edited by Father Wilfrid (1923)"
+ },
+ {
   "work_id": "medieval/theologians-ignatius-autobiography",
   "document_id": "725a33d3-8e0c-5d4b-81e4-7c2dc5aefdf6",
   "collection": "medieval",
