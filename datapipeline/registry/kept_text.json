@@ -7,6 +7,13 @@
   "added_by": "1.10b"
  },
  {
+  "passage_id": "16858e5f-6cae-5994-a02f-21970db32fae",
+  "document_id": "14bfdc74-3c65-531c-a69a-22ce47c34ac4",
+  "anchor": "ii.iv.ii/s-p136/q-p137",
+  "reason": "One word CCEL's file had wrong is corrected from the printed edition (ingest/print_wording); the passage is so short that one word takes it under the threshold.",
+  "added_by": "ccel-wording"
+ },
+ {
   "passage_id": "443aeea8-c09d-5dda-9389-9e970e4c54ea",
   "document_id": "198c81e9-e119-5153-b4b2-a436574d067a",
   "anchor": "iv.v.i",
@@ -210,6 +217,20 @@
   "added_by": "1.10c"
  },
  {
+  "passage_id": "1b330a31-e06a-5d9a-9ed9-8d1f3b5a9a3b",
+  "document_id": "6223b848-d680-53f9-b781-ecddad91aa39",
+  "anchor": "ii.ii/p220",
+  "reason": "One word CCEL's file had wrong is corrected from the printed edition (ingest/print_wording); the passage is so short that one word takes it under the threshold.",
+  "added_by": "ccel-wording"
+ },
+ {
+  "passage_id": "0a693574-3dcf-5722-91cb-07c06c579074",
+  "document_id": "6223b848-d680-53f9-b781-ecddad91aa39",
+  "anchor": "ii.xv/p120",
+  "reason": "One word CCEL's file had wrong is corrected from the printed edition (ingest/print_wording); the passage is so short that one word takes it under the threshold.",
+  "added_by": "ccel-wording"
+ },
+ {
   "passage_id": "a7df7930-0b57-5a31-974c-c47c282d10ad",
   "document_id": "760c4195-f5be-5141-90fc-8958fccd06ba",
   "anchor": "iv.ii.ii.xxxvi",
@@ -336,6 +357,13 @@
   "added_by": "1.8b"
  },
  {
+  "passage_id": "103dd5f8-a4a1-52f5-b64c-d44229ce6490",
+  "document_id": "c4fc1ed4-6b5f-58c0-9f28-65666c45084e",
+  "anchor": "iii/from-p13",
+  "reason": "Words CCEL's file lost here are put back from the printed edition (ingest/print_wording): the passage still opens on its live opening words and now carries the restored text after them.",
+  "added_by": "ccel-wording"
+ },
+ {
   "passage_id": "3dc3635a-3af4-567b-a03d-a4c83d9244bc",
   "document_id": "c7a1cced-c7f1-57aa-b0ea-da3a99edcc33",
   "anchor": "iii.iii.i.i",
@@ -404,6 +432,55 @@
   "anchor": "viii.vii.v",
   "reason": "Reviewed with Carter on 1 Nov 2026: it still opens on its live opening words. It scores low because 1.10b removed the notes that were much of its live text, read verse it lacked, or moved its later text into the next piece.",
   "added_by": "1.10b"
+ },
+ {
+  "passage_id": "00e5ca4c-b932-595e-8027-f400cee3c296",
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "anchor": "iii.VI_1/from-p42",
+  "reason": "Words CCEL's file lost here are put back from the printed edition (ingest/print_wording): the passage still opens on its live opening words and now carries the restored text after them.",
+  "added_by": "ccel-wording"
+ },
+ {
+  "passage_id": "2f78c696-144c-5ba8-821a-8a6d933f5831",
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "anchor": "iii.X/from-p84",
+  "reason": "Words CCEL's file lost here are put back from the printed edition (ingest/print_wording): the passage still opens on its live opening words and now carries the restored text after them.",
+  "added_by": "ccel-wording"
+ },
+ {
+  "passage_id": "32a38241-a6ce-5146-8d1e-3fd62c18026c",
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "anchor": "iii.XLIII/from-p26",
+  "reason": "Words CCEL's file lost here are put back from the printed edition (ingest/print_wording): the passage still opens on its live opening words and now carries the restored text after them.",
+  "added_by": "ccel-wording"
+ },
+ {
+  "passage_id": "f79c66eb-3e36-56f5-bed7-8b5a3ecfa20f",
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "anchor": "iii.XLVIII/from-p65",
+  "reason": "Words CCEL's file lost here are put back from the printed edition (ingest/print_wording): the passage still opens on its live opening words and now carries the restored text after them.",
+  "added_by": "ccel-wording"
+ },
+ {
+  "passage_id": "b0fc331f-78c4-5abf-901d-2d6616dec1b9",
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "anchor": "iii.XVIII/from-p60",
+  "reason": "Words CCEL's file lost here are put back from the printed edition (ingest/print_wording): the passage still opens on its live opening words and now carries the restored text after them.",
+  "added_by": "ccel-wording"
+ },
+ {
+  "passage_id": "036292cc-e479-5f74-a783-547d30a975fe",
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "anchor": "iii.XXVI/from-p40",
+  "reason": "Words CCEL's file lost here are put back from the printed edition (ingest/print_wording): the passage still opens on its live opening words and now carries the restored text after them.",
+  "added_by": "ccel-wording"
+ },
+ {
+  "passage_id": "14bc7d9a-bc9e-5eca-badd-9e12049a55dd",
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "anchor": "iii.XXX/from-p89",
+  "reason": "Words CCEL's file lost here are put back from the printed edition (ingest/print_wording): the passage still opens on its live opening words and now carries the restored text after them.",
+  "added_by": "ccel-wording"
  },
  {
   "passage_id": "ca4c69ed-9538-5993-bb1f-6f44d4e2af8e",
