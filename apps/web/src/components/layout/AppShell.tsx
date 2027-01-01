@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { claimGuestSession, getBookmarkIds, getPreferences, getSearchHistoryPage, getSources, GuestClaimHttpError, type Preferences, type SearchSummaryV2, type SourceDocument } from "@/lib/api";
 import { clearGuestSession, getGuestPreferenceDraft, getGuestSavedChunkIds, peekGuestSessionToken } from "@/lib/trial";
 import { clearFeedbackContext } from "@/lib/feedbackContext";
+import { clearLibraryFilter } from "@/lib/library-filter";
 import { trackGuestClaim } from "@/lib/analytics";
 import { whenIdle } from "@/lib/whenIdle";
 import { claimMovedWork } from "@/lib/analytics-rules";
@@ -427,6 +428,7 @@ export function AppShell({ missing = false, children }: {
         guestTransferAbortRef.current?.abort();
         guestTransferPromiseRef.current = null;
         clearFeedbackContext();
+        clearLibraryFilter();
         userResourceGeneration.current += 1;
         searchHistoryRequestGeneration.current += 1;
         stopSearchDefaults();
@@ -459,6 +461,7 @@ export function AppShell({ missing = false, children }: {
       setToken(t);
       if (event === "SIGNED_OUT" || !session) {
         clearFeedbackContext();
+        if (event === "SIGNED_OUT") clearLibraryFilter();
         const recoveryTarget = authRecoveryTargetRef.current;
         authRecoveryTargetRef.current = null;
         if (recoveryTarget) window.location.replace(recoveryTarget);

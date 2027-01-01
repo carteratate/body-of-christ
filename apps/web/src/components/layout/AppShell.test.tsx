@@ -6,6 +6,7 @@ import { AppShell } from "./AppShell";
 import { hasSession } from "./useHasSession";
 import { useAppContext } from "./AppContext";
 import { GuestClaimHttpError, type SearchHistoryPage } from "@/lib/api";
+import { keepLibraryFilter, readLibraryFilter } from "@/lib/library-filter";
 import { stubMatchMedia } from "@/test/match-media";
 
 const state = vi.hoisted(() => ({
@@ -136,6 +137,18 @@ it("keeps a reader whose session could not be renewed, and lets go of one who si
   expect(hasSession()).toBe(false);
   document.cookie = "sb-test-auth-token=; Max-Age=0; path=/";
   window.history.replaceState(null, "", "/");
+});
+
+it("forgets what was typed in the Library when the reader signs out or another signs in", async () => {
+  for (const next of [null, { access_token: "token-2", user: { id: "user-2" } }]) {
+    keepLibraryFilter(false, { query: "on prayer", collection: "all" });
+    render(<AppShell><Probe /></AppShell>);
+    await screen.findByText(/^loaded/);
+    expect(readLibraryFilter(false)?.query).toBe("on prayer");
+    act(() => state.authChange(next ? "SIGNED_IN" : "SIGNED_OUT", next));
+    expect(readLibraryFilter(false)).toBeNull();
+    cleanup();
+  }
 });
 
 describe("search history", () => {

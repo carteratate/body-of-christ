@@ -24,6 +24,7 @@ import { DOUAY_RHEIMS, translationName } from "@/lib/bible-translations";
 import { certaintyTag, formatAttribution, formatDate, formatTranslation } from "@/lib/attribution";
 import { heldCountLabel } from "@/lib/held-texts";
 import { buildLibraryIndex, searchLibrary } from "@/lib/library-search";
+import { keepLibraryFilter, readLibraryFilter } from "@/lib/library-filter";
 import { whenIdle } from "@/lib/whenIdle";
 import { useGrowingCount } from "@/lib/useGrowingCount";
 import { useLibrarySearchAnalytics } from "@/lib/useLibrarySearchAnalytics";
@@ -34,23 +35,6 @@ const PROGRESS_LIMIT = 6;
 // Rows drawn with the page, enough for a tall screen; the rest follow (useGrowingCount).
 const FIRST_ROWS = 30;
 const PROGRESS_COLLAPSED = 2;
-
-// The Library's search and collection, kept for the tab so they are still there on
-// returning from a document.
-// The guest Library keeps its own, so signing out never shows the account's search.
-const searchStateKey = (isGuest: boolean) => isGuest ? "theocorpus-guest-library-search" : "theocorpus-library-search";
-
-function readSearchState(isGuest: boolean): { query: string; collection: string } | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const parsed: unknown = JSON.parse(sessionStorage.getItem(searchStateKey(isGuest)) ?? "null");
-    if (!parsed || typeof parsed !== "object") return null;
-    const { query, collection } = parsed as Record<string, unknown>;
-    return typeof query === "string" && typeof collection === "string" ? { query, collection } : null;
-  } catch {
-    return null;
-  }
-}
 
 /** How the Library's rows link to the reader: one href per document, one same-tab hook. */
 interface DocOpener {
@@ -511,9 +495,9 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
   const loading = sourcesLoading || !sourcesReady;
   // The page renders only in the browser (its shell waits for the account), so the
   // saved search can be read while the state is created.
-  const [query, setQuery] = useState(() => readSearchState(isGuest)?.query ?? "");
+  const [query, setQuery] = useState(() => readLibraryFilter(isGuest)?.query ?? "");
   const [collection, setCollection] = useState(() => {
-    const saved = readSearchState(isGuest)?.collection;
+    const saved = readLibraryFilter(isGuest)?.collection;
     return saved && COLLECTIONS.some((c) => c.key === saved) ? saved : "all";
   });
   const [progress, setProgress] = useState<ReadingProgress[]>([]);
@@ -590,12 +574,7 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
   const visibleProgressError = progressToken === token && progressError;
 
   useEffect(() => {
-    try {
-      if (query || collection !== "all") sessionStorage.setItem(searchStateKey(isGuest), JSON.stringify({ query, collection }));
-      else sessionStorage.removeItem(searchStateKey(isGuest));
-    } catch {
-      // Storage unavailable: the search still works, it just is not kept.
-    }
+    keepLibraryFilter(isGuest, { query, collection });
   }, [collection, isGuest, query]);
 
   // What is typed shows at once; the documents found follow as soon as they are ready.
