@@ -1053,6 +1053,9 @@ def test_angela_of_foligno_book_of_divine_consolation():
     assert "the love and the enlightened knowledge of God shall be ever with thee" in text
     assert "esteemed spiritual and be beloved of the spiritually minded" in text
     assert "that by nothing whatsoever that could be done or said could it henceforth" in text
+    # Two words in the print, which a broken line's rule must not join.
+    assert "all sin grieved more over this than over any other sin" in text
+    assert "Wherefore I bethought me" in text and "as an evil-doer betwixt" in text
     assert not re.search(r"\b(?:where fore|there fore|under stand|be cause|him self)\b", text)
     # The printer's closing lines, the translator's notes and their calls are left out.
     assert not re.search(r"Here end|noted personage|[*†‡|^§¶\"«»<>\[\]]|“ | ”|\s—|— |[a-z;]\s?\d", text)
