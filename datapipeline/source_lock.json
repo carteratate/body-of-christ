@@ -12921,6 +12921,50 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/a5996187c202newmuoft/a5996187c202newmuoft_djvu.xml",
+  "sha256": "5116626267af12c9e1d7aab8ec2fdea9dc7e6b24c1b0742036e71767cbe8e68a",
+  "bytes": 8676744,
+  "url": "https://archive.org/download/a5996187c202newmuoft/a5996187c202newmuoft_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/a5996187c202newmuoft/a5996187c202newmuoft_page_numbers.json",
+  "sha256": "90c35066bfad4a7c098b97da90c87be8ea7a01dc73b00c5178903bc7d0446cc7",
+  "bytes": 68939,
+  "url": "https://archive.org/download/a5996187c202newmuoft/a5996187c202newmuoft_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/a599715300newmuoft/a599715300newmuoft_djvu.xml",
+  "sha256": "ad2cb6ed81bba76da782d31ee08076bf99ee14e8af8545c8644ca2f57f4eb7b6",
+  "bytes": 9130744,
+  "url": "https://archive.org/download/a599715300newmuoft/a599715300newmuoft_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/a599715300newmuoft/a599715300newmuoft_page_numbers.json",
+  "sha256": "37762c2fde54db48206e6876a00822ce3e539f9c9feb3754a459f47df787a44f",
+  "bytes": 68154,
+  "url": "https://archive.org/download/a599715300newmuoft/a599715300newmuoft_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/alfonsusworks17liguuoft/alfonsusworks17liguuoft_djvu.xml",
   "sha256": "691baa090bcfe172e852b7e8579c0d0de63fa4f614aaf4a313b8e2c7f614a38b",
   "bytes": 13338098,
@@ -13822,6 +13866,28 @@
   "url": "https://archive.org/download/mariologydogmati00pohl/mariologydogmati00pohl_djvu.xml",
   "acquired": "2026-12-08",
   "hashed_on": "2026-12-19",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/meditationsdevot00newmuoft/meditationsdevot00newmuoft_djvu.xml",
+  "sha256": "dcbdf640be6ede94b98c5d47d03c3f479824331ceeb241cd13a3d8ce89a073ca",
+  "bytes": 7336798,
+  "url": "https://archive.org/download/meditationsdevot00newmuoft/meditationsdevot00newmuoft_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2026-12-31",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/meditationsdevot00newmuoft/meditationsdevot00newmuoft_page_numbers.json",
+  "sha256": "f0299b72cb15c598d69a58d87f9ea5742d901a6ddedb6a171ea23de0653cb3b9",
+  "bytes": 82299,
+  "url": "https://archive.org/download/meditationsdevot00newmuoft/meditationsdevot00newmuoft_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2026-12-31",
   "role": "vendored-unregistered",
   "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  },
