@@ -14004,6 +14004,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/lifeofsaintmarga0000marg/lifeofsaintmarga0000marg_djvu.xml",
+  "sha256": "69e5a2a69cda4c6e3622123f41b9c9cc159c782ece13885342045916754d2ec6",
+  "bytes": 2958031,
+  "url": "https://archive.org/download/lifeofsaintmarga0000marg/lifeofsaintmarga0000marg_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/lifeofsaintmarga0000marg/lifeofsaintmarga0000marg_page_numbers.json",
+  "sha256": "646fa50fbfccdfc8bfc9c9a36bb1a384c512354885e05f569667589503fae394",
+  "bytes": 22556,
+  "url": "https://archive.org/download/lifeofsaintmarga0000marg/lifeofsaintmarga0000marg_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/manning-grounds.xml",
   "sha256": "c4467154f74ec31da9a38545d7b7f24e81b8cded48625b9ba0f2af7eacb05a0c",
   "bytes": 153308,

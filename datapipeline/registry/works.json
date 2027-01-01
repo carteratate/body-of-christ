@@ -88022,6 +88022,48 @@
   "card_translator": "Translated by H. B. Mackey (1888)"
  },
  {
+  "work_id": "medieval/theologians-lifeofsaintmarga0000marg-life-written-by-herself",
+  "document_id": "d1b74cf1-6f5c-5407-9813-b62e14100f62",
+  "collection": "medieval",
+  "source_key": "theologians/lifeofsaintmarga0000marg/life-written-by-herself",
+  "title": "Life of Saint Margaret Mary Alacoque, Written by Herself",
+  "author": "Margaret Mary Alacoque",
+  "frozen_on": "2027-01-01",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "other",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1726,
+  "date_display": "1685 to 1686",
+  "translation": "",
+  "source_credit": "Translated by the Sisters of the Visitation, Walmer (1930)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by the Sisters of the Visitation, Walmer (1930)"
+ },
+ {
   "work_id": "medieval/theologians-littleflowersofs00unse-little-flowers",
   "document_id": "724d137d-f640-5335-aed6-a78171ef4e71",
   "collection": "medieval",

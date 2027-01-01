@@ -2572,6 +2572,12 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Checks: a fresh AI checker compared 81 passages, 5 of them holding 15 planted errors, with the page images: all 15 found, and a few slips of ours, put right.
   - An independent AI review then read all 181 passages, compared all 106 catechism pages with their images and searched the four volumes for pages left out (none). It found a line lost from one sentence (Holy Orders), five small slips, the page numbers of volumes 3 and 4 one too low, and the translation's date (1911, not 1928); all are put right. The corrected text was not reviewed a second time.
   - At merge: move the four scan folders into the shared `sources/catechism/`.
+- **As built (Margaret Mary's autobiography, 1 Jan 2027; held for the books publish batch; stacked on the Catechism of Pius X; ordered by Carter 31 Dec 2026):**
+  - Edition: *Life of Saint Margaret Mary Alacoque Written by Herself*, translated by the Sisters of the Visitation, Walmer (Walmer: Visitation Library, 1930; imprimatur 30 June 1930), Internet Archive `lifeofsaintmarga0000marg`. Written 1685 to 1686 by order of Father Rolin and left unfinished; first published by Father de Gallifet in 1726.
+  - One document, 105 sections, 107 passages, 179,791 characters. The edition's 111 numbered summaries (Mgr Gauthey's), printed in the side of the text, are set as headings over the paragraphs they stand beside. The words in square brackets are the edition's own, supplied where the manuscript lacks them. Left out: both prefaces, the page-foot notes, the certificates of 1715 and 1865 and the conclusion.
+  - OCR work `walmer-alacoque-autobiography`: AI readers (Opus) checked every printed line against its photograph, with planted errors among the lines; 812 tracked fixes, no model-correction step. A new option of the OCR step, `inset_notes`, takes out notes set into the side of the text.
+  - Checks: a fresh AI checker compared 41 passages, 3 of them holding 9 planted errors, with the page images: all 9 found, and one slip of ours (a word-end repeated), put right.
+  - At merge: move the scan folder into the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"

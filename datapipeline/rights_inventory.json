@@ -22245,6 +22245,24 @@
   "planned_for": null
  },
  {
+  "work": "Life of Saint Margaret Mary Alacoque, Written by Herself",
+  "author": "Margaret Mary Alacoque",
+  "collection": "medieval",
+  "source_path": "theologians/lifeofsaintmarga0000marg/",
+  "document_id": "d1b74cf1-6f5c-5407-9813-b62e14100f62",
+  "edition": "Life of Saint Margaret Mary Alacoque Written by Herself, translation of the authentic French text by the Sisters of the Visitation, Roselands, Walmer, Kent (Walmer: Visitation Library, 1930; imprimatur 30 June 1930), pp. 19-125; Internet Archive scan lifeofsaintmarga0000marg",
+  "translator": "the Sisters of the Visitation, Walmer",
+  "first_published": 1930,
+  "source_url": "https://archive.org/details/lifeofsaintmarga0000marg",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by the Sisters of the Visitation, Walmer (1930)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "The Little Flowers of Saint Francis",
   "author": "Anonymous",
   "collection": "medieval",
