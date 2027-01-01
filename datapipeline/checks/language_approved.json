@@ -13150,6 +13150,86 @@
   "sha1": "35066ef3ad27579e05f3723ff4bc38412dcd2ec3"
  },
  {
+  "document_id": "600a60ee-23c7-5654-a078-8e718cf26f9a",
+  "anchor": "secret-of-mary/prayer-to-jesus",
+  "collection": "medieval",
+  "title": "The Secret of Mary",
+  "language": "la",
+  "words": 5,
+  "starts": "haec facta est mihi o",
+  "sha1": "eeb01201e231d4e93ac4ccd43893f7b7511e176e"
+ },
+ {
+  "document_id": "600a60ee-23c7-5654-a078-8e718cf26f9a",
+  "anchor": "secret-of-mary/secret/from-p37",
+  "collection": "medieval",
+  "title": "The Secret of Mary",
+  "language": "la",
+  "words": 11,
+  "starts": "us ut eodem alveo ad largitorem",
+  "sha1": "a59d3bb9e42d0c97b131d8681b3fcca311cfd9d1"
+ },
+ {
+  "document_id": "600a60ee-23c7-5654-a078-8e718cf26f9a",
+  "anchor": "secret-of-mary/secret/from-p41",
+  "collection": "medieval",
+  "title": "The Secret of Mary",
+  "language": "la",
+  "words": 14,
+  "starts": "peasant modicum quid offerre desideras manibus",
+  "sha1": "df8e42e0eb117a0ef92ad760c10e0e51f043ce0d"
+ },
+ {
+  "document_id": "600a60ee-23c7-5654-a078-8e718cf26f9a",
+  "anchor": "secret-of-mary/secret/from-p43",
+  "collection": "medieval",
+  "title": "The Secret of Mary",
+  "language": "la",
+  "words": 38,
+  "starts": "thy hands ipsam sequens non devias",
+  "sha1": "0bc6317d253d9ea72f5b3ece20780516308a4a12"
+ },
+ {
+  "document_id": "600a60ee-23c7-5654-a078-8e718cf26f9a",
+  "anchor": "secret-of-mary/secret/from-p43",
+  "collection": "medieval",
+  "title": "The Secret of Mary",
+  "language": "fr",
+  "words": 21,
+  "starts": "again detinet filium ne percutiat detinet",
+  "sha1": "4085b0d47e6ad12d0034e284d1134ccaa4cf4bcd"
+ },
+ {
+  "document_id": "600a60ee-23c7-5654-a078-8e718cf26f9a",
+  "anchor": "secret-of-mary/secret/from-p50",
+  "collection": "medieval",
+  "title": "The Secret of Mary",
+  "language": "la",
+  "words": 7,
+  "starts": "singulis anima mariae ut magnificet dominum",
+  "sha1": "057fa964853ec6db2873379dfcd041a73d3add7f"
+ },
+ {
+  "document_id": "600a60ee-23c7-5654-a078-8e718cf26f9a",
+  "anchor": "secret-of-mary/secret/from-p50",
+  "collection": "medieval",
+  "title": "The Secret of Mary",
+  "language": "la",
+  "words": 5,
+  "starts": "quo dominus posuit thronum suum",
+  "sha1": "c04490844cf364705cb81b9469ebe8dfb6835bb3"
+ },
+ {
+  "document_id": "600a60ee-23c7-5654-a078-8e718cf26f9a",
+  "anchor": "secret-of-mary/secret/from-p50",
+  "collection": "medieval",
+  "title": "The Secret of Mary",
+  "language": "la",
+  "words": 5,
+  "starts": "sinu abrahae qui paradisus quam",
+  "sha1": "d328f9a66017f3b40f7493b9f9690ef5b0836e8d"
+ },
+ {
   "document_id": "6034e483-2014-5e86-a258-b2f13c6908bb",
   "anchor": "ad-catholici-sacerdotii/10",
   "collection": "encyclicals",

@@ -5157,6 +5157,11 @@
      "collection": "apostolic-exhortations"
     },
     {
+     "document_id": "92705ecb-a589-523b-b12a-9c2b277b8d70",
+     "title": "Baltimore Catechism No. 3",
+     "collection": "catechism"
+    },
+    {
      "document_id": "c6d78d5e-5f23-5f86-b0ca-97a741e186bf",
      "title": "Catechism of the Council of Trent",
      "collection": "catechism"
@@ -6069,6 +6074,11 @@
     {
      "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
      "title": "The Sacraments: The Holy Eucharist",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "600a60ee-23c7-5654-a078-8e718cf26f9a",
+     "title": "The Secret of Mary",
      "collection": "medieval"
     },
     {
