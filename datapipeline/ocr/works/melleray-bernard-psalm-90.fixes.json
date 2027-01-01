@@ -39,7 +39,7 @@
   "passage": "0003",
   "find": "HIGH.\n\n“",
   "replace": "HIGH. (one heading)\n\n“",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+  "why": "a reader’s remark entered with the line; a later fix takes it out"
  },
  {
   "passage": "0003",
@@ -189,7 +189,7 @@
   "passage": "0011",
   "find": "PENANCE",
   "replace": "heading)",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+  "why": "a reader’s remark entered with the line; a later fix takes it out"
  },
  {
   "passage": "0012",
@@ -561,7 +561,7 @@
   "passage": "0033",
   "find": "MEANING",
   "replace": "HOUR OF DEATH (one heading)",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+  "why": "a reader’s remark entered with the line; a later fix takes it out"
  },
  {
   "passage": "0033",
@@ -1221,7 +1221,7 @@
   "passage": "0061",
   "find": "ALL OUR",
   "replace": "ALL (one heading) OUR",
-  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+  "why": "a reader’s remark entered with the line; a later fix takes it out"
  },
  {
   "passage": "0061",
@@ -3146,7 +3146,7 @@
   "passage": "0009",
   "find": "“ indented:",
   "replace": "“indented: indented:",
-  "why": "'“ indented:' is printed '“indented: indented:': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "a step of the clean-up that doubled a word; a later fix takes the doubled word out"
  },
  {
   "passage": "0009",
@@ -3356,7 +3356,7 @@
   "passage": "0011",
   "find": "this “ sharp",
   "replace": "this “sharp sharp",
-  "why": "'this “ sharp' is printed 'this “sharp sharp': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "a step of the clean-up that doubled a word; a later fix takes the doubled word out"
  },
  {
   "passage": "0011",
@@ -3452,7 +3452,7 @@
   "passage": "0013",
   "find": "this “ sharp",
   "replace": "this “sharp sharp",
-  "why": "'this “ sharp' is printed 'this “sharp sharp': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "a step of the clean-up that doubled a word; a later fix takes the doubled word out"
  },
  {
   "passage": "0013",
@@ -3500,7 +3500,7 @@
   "passage": "0013",
   "find": "This “ sharp",
   "replace": "This “sharp sharp",
-  "why": "'This “ sharp' is printed 'This “sharp sharp': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "a step of the clean-up that doubled a word; a later fix takes the doubled word out"
  },
  {
   "passage": "0013",
@@ -3608,7 +3608,7 @@
   "passage": "0014",
   "find": "a “ hard",
   "replace": "a “hard hard",
-  "why": "'a “ hard' is printed 'a “hard hard': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "a step of the clean-up that doubled a word; a later fix takes the doubled word out"
  },
  {
   "passage": "0014",
@@ -3626,7 +3626,7 @@
   "passage": "0015",
   "find": "an “ evil",
   "replace": "an “evil evil",
-  "why": "'an “ evil' is printed 'an “evil evil': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "a step of the clean-up that doubled a word; a later fix takes the doubled word out"
  },
  {
   "passage": "0015",
@@ -3644,7 +3644,7 @@
   "passage": "0015",
   "find": "this “ sharp",
   "replace": "this “sharp sharp",
-  "why": "'this “ sharp' is printed 'this “sharp sharp': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "a step of the clean-up that doubled a word; a later fix takes the doubled word out"
  },
  {
   "passage": "0015",
@@ -3662,7 +3662,7 @@
   "passage": "0016",
   "find": "those “ winged",
   "replace": "those “winged winged",
-  "why": "'those “ winged' is printed 'those “winged winged': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "a step of the clean-up that doubled a word; a later fix takes the doubled word out"
  },
  {
   "passage": "0016",
@@ -3686,7 +3686,7 @@
   "passage": "0016",
   "find": "the “ sharp",
   "replace": "the “sharp sharp",
-  "why": "'the “ sharp' is printed 'the “sharp sharp': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "a step of the clean-up that doubled a word; a later fix takes the doubled word out"
  },
  {
   "passage": "0016",
@@ -4064,7 +4064,7 @@
   "passage": "0030",
   "find": "the “ exterior",
   "replace": "the “exterior exterior",
-  "why": "'the “ exterior' is printed 'the “exterior exterior': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "a step of the clean-up that doubled a word; a later fix takes the doubled word out"
  },
  {
   "passage": "0030",
@@ -4328,7 +4328,7 @@
   "passage": "0037",
   "find": "“ indented:",
   "replace": "“indented: indented:",
-  "why": "'“ indented:' is printed '“indented: indented:': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "a step of the clean-up that doubled a word; a later fix takes the doubled word out"
  },
  {
   "passage": "0037",
@@ -4580,7 +4580,7 @@
   "passage": "0043",
   "find": "the “ opposing",
   "replace": "the “opposing opposing",
-  "why": "'the “ opposing' is printed 'the “opposing opposing': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "a step of the clean-up that doubled a word; a later fix takes the doubled word out"
  },
  {
   "passage": "0043",
@@ -4820,7 +4820,7 @@
   "passage": "0052",
   "find": "“ indented:",
   "replace": "“indented: indented:",
-  "why": "'“ indented:' is printed '“indented: indented:': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "a step of the clean-up that doubled a word; a later fix takes the doubled word out"
  },
  {
   "passage": "0052",
@@ -5054,7 +5054,7 @@
   "passage": "0056",
   "find": "it “ weigheth",
   "replace": "it “weigheth weigheth",
-  "why": "'it “ weigheth' is printed 'it “weigheth weigheth': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "a step of the clean-up that doubled a word; a later fix takes the doubled word out"
  },
  {
   "passage": "0056",
@@ -7562,7 +7562,7 @@
   "passage": "0137",
   "find": "which “ worketh",
   "replace": "which “worketh worketh",
-  "why": "'which “ worketh' is printed 'which “worketh worketh': the name of God, a note sign or the quotation marks set as in the book."
+  "why": "a step of the clean-up that doubled a word; a later fix takes the doubled word out"
  },
  {
   "passage": "0137",
@@ -7820,7 +7820,7 @@
   "passage": "0003",
   "find": "DWELL OUTSIDE OUTSIDE THE",
   "replace": "DWELL OUTSIDE THE",
-  "why": "pp. 134–136: words the scan’s reading had doubled at a line’s end."
+  "why": "pp. 134–136: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0003",
@@ -7832,7 +7832,7 @@
   "passage": "0003",
   "find": "abide under under the",
   "replace": "abide under the",
-  "why": "pp. 134–136: words the scan’s reading had doubled at a line’s end."
+  "why": "pp. 134–136: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0009",
@@ -7916,49 +7916,49 @@
   "passage": "0018",
   "find": "under His under His",
   "replace": "under His",
-  "why": "p. 155: words the scan’s reading had doubled at a line’s end."
+  "why": "p. 155: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0023",
   "find": "charity charity",
   "replace": "charity",
-  "why": "pp. 159–160: words the scan’s reading had doubled at a line’s end."
+  "why": "pp. 159–160: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0024",
   "find": "shield: thou shalt not be thou shalt not be afraid of the night.”",
   "replace": "shield: thou shalt not be afraid of the terror of the night.”",
-  "why": "p. 161: words the scan’s reading had doubled at a line’s end."
+  "why": "p. 161: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0027",
   "find": "of the arrow of the arrow",
   "replace": "of the arrow",
-  "why": "pp. 163–165: words the scan’s reading had doubled at a line’s end."
+  "why": "pp. 163–165: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0027",
   "find": "walketh about in walketh about in the dark, or of the noon-day",
   "replace": "walketh about in the dark, of invasion, or of the noon-day",
-  "why": "pp. 163–165: words the scan’s reading had doubled at a line’s end."
+  "why": "pp. 163–165: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0030",
   "find": "something something",
   "replace": "something",
-  "why": "pp. 167–169: words the scan’s reading had doubled at a line’s end."
+  "why": "pp. 167–169: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0034",
   "find": "“going out,” “going out,”",
   "replace": "“going out,”",
-  "why": "pp. 175–176: words the scan’s reading had doubled at a line’s end."
+  "why": "pp. 175–176: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0037",
   "find": "and and I",
   "replace": "and I",
-  "why": "pp. 178–180: words the scan’s reading had doubled at a line’s end."
+  "why": "pp. 178–180: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0039",
@@ -7970,13 +7970,13 @@
   "passage": "0051",
   "find": "see the reward see the reward",
   "replace": "see the reward",
-  "why": "pp. 195–196: words the scan’s reading had doubled at a line’s end."
+  "why": "pp. 195–196: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0052",
   "find": "of no little of no little",
   "replace": "of no little",
-  "why": "pp. 196–197: words the scan’s reading had doubled at a line’s end."
+  "why": "pp. 196–197: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0061",
@@ -7994,37 +7994,37 @@
   "passage": "0061",
   "find": "“Because Because Thou,",
   "replace": "“Because Thou,",
-  "why": "pp. 208–210: words the scan’s reading had doubled at a line’s end."
+  "why": "pp. 208–210: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0061",
   "find": "made the Most made the Most",
   "replace": "made the Most",
-  "why": "pp. 208–210: words the scan’s reading had doubled at a line’s end."
+  "why": "pp. 208–210: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0064",
   "find": "is no cup is no cup",
   "replace": "is no cup",
-  "why": "pp. 212–214: words the scan’s reading had doubled at a line’s end."
+  "why": "pp. 212–214: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0065",
   "find": "no one can one can",
   "replace": "no one can",
-  "why": "pp. 214–215: words the scan’s reading had doubled at a line’s end."
+  "why": "pp. 214–215: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0067",
   "find": "admonished us admonished us",
   "replace": "admonished us",
-  "why": "pp. 216–218: words the scan’s reading had doubled at a line’s end."
+  "why": "pp. 216–218: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0067",
   "find": "hesitate hesitate",
   "replace": "hesitate",
-  "why": "pp. 216–218: words the scan’s reading had doubled at a line’s end."
+  "why": "pp. 216–218: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0033",
@@ -8102,7 +8102,7 @@
   "passage": "0137",
   "find": "our tribulations -lations,”",
   "replace": "our tribulations,”",
-  "why": "pp. 300–301: words the scan’s reading had doubled at a line’s end."
+  "why": "pp. 300–301: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0123",
@@ -8222,13 +8222,13 @@
   "passage": "0033",
   "find": "thousand at thy right at thy right hand; but not come",
   "replace": "thousand at thy right hand; but it shall not come",
-  "why": "pp. 174–175: words the scan’s reading had doubled at a line’s end."
+  "why": "pp. 174–175: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0008",
   "find": "my Protector and my Protector and",
   "replace": "my Protector and",
-  "why": "p. 142: words the scan’s reading had doubled at a line’s end."
+  "why": "p. 142: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0011",
@@ -8240,7 +8240,7 @@
   "passage": "0100",
   "find": "temptations ‘tions are",
   "replace": "temptations are",
-  "why": "pp. 257–259: words the scan’s reading had doubled at a line’s end."
+  "why": "pp. 257–259: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0120",
@@ -8252,7 +8252,7 @@
   "passage": "0022",
   "find": "forth to those",
   "replace": "those",
-  "why": "p. 159: words the scan’s reading had doubled at a line’s end."
+  "why": "p. 159: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0009",
@@ -8352,7 +8352,7 @@
   "passage": "0032",
   "find": "JUST AT THE HOUR",
   "replace": "JUST",
-  "why": "pp. 170–174: words the scan’s reading had doubled at a line’s end."
+  "why": "pp. 170–174: words our own line correction had doubled at a line’s end."
  },
  {
   "passage": "0001",
@@ -8377,5 +8377,113 @@
   "find": "some-what",
   "replace": "somewhat",
   "why": "pp. 134–136: a word the print divides at a line’s end."
+ },
+ {
+  "passage": "0067",
+  "find": "delusive able, delusive",
+  "replace": "delusive",
+  "why": "pp. 216–218: words our own line correction had doubled at a line’s end."
+ },
+ {
+  "passage": "0082",
+  "find": "“wrestling” ofthe “spirits",
+  "replace": "“wrestling” of the “spirits",
+  "why": "pp. 235–237: two words the scan ran together."
+ },
+ {
+  "passage": "0134",
+  "find": "that whiċh is",
+  "replace": "that which is",
+  "why": "pp. 297–299: a misread letter."
+ },
+ {
+  "passage": "0043",
+  "find": "with for more",
+  "replace": "with far more",
+  "why": "pp. 186–187: the printer’s slip: “for” for “far”."
+ },
+ {
+  "passage": "0072",
+  "find": "Similiar",
+  "replace": "Similar",
+  "why": "p. 224: the printer’s slip: a letter too many."
+ },
+ {
+  "passage": "0143",
+  "find": "hath enlighteneth it",
+  "replace": "hath enlightened it",
+  "why": "pp. 306–307: the printer’s slip: the verse is “hath enlightened it” (Apoc. xxi. 23)."
+ },
+ {
+  "passage": "0074",
+  "find": "in hope.”: but",
+  "replace": "in hope”: but",
+  "why": "pp. 226–227: the printer’s slip: a full stop before the colon."
+ },
+ {
+  "passage": "0024",
+  "find": "truth shalt compass",
+  "replace": "truth shall compass",
+  "why": "p. 161: the printer’s slip: “shall” wherever else the verse is quoted."
+ },
+ {
+  "passage": "0016",
+  "find": "delivered Me from",
+  "replace": "delivered me from",
+  "why": "pp. 152–153: the printer’s slip: a small or capital letter in a pronoun, against the sense and the book’s own use."
+ },
+ {
+  "passage": "0122",
+  "find": "deliver Him: I",
+  "replace": "deliver him: I",
+  "why": "pp. 282–284: the printer’s slip: a small or capital letter in a pronoun, against the sense and the book’s own use."
+ },
+ {
+  "passage": "0014",
+  "find": "God in Him.”",
+  "replace": "God in him.”",
+  "why": "pp. 150–151: the printer’s slip: a small or capital letter in a pronoun, against the sense and the book’s own use."
+ },
+ {
+  "passage": "0131",
+  "find": "when will he deliver",
+  "replace": "when will He deliver",
+  "why": "pp. 292–294: the printer’s slip: a small or capital letter in a pronoun, against the sense and the book’s own use."
+ },
+ {
+  "passage": "0080",
+  "find": "“For he hath given His angels",
+  "replace": "“For He hath given His angels",
+  "why": "pp. 232–233: the printer’s slip: a small or capital letter in a pronoun, against the sense and the book’s own use."
+ },
+ {
+  "passage": "0129",
+  "find": "shall cry to me,”",
+  "replace": "shall cry to Me,”",
+  "why": "pp. 290–291: the printer’s slip: a small or capital letter in a pronoun, against the sense and the book’s own use."
+ },
+ {
+  "passage": "0015",
+  "find": "“Depart from me,",
+  "replace": "“Depart from Me,",
+  "why": "pp. 151–152: the printer’s slip: a small or capital letter in a pronoun, against the sense and the book’s own use."
+ },
+ {
+  "passage": "0013",
+  "find": "where to lay his Head,",
+  "replace": "where to lay His Head,",
+  "why": "pp. 148–150: the printer’s slip: a small or capital letter in a pronoun, against the sense and the book’s own use."
+ },
+ {
+  "passage": "0118",
+  "find": "written— “A net is",
+  "replace": "written—“A net is",
+  "why": "pp. 277–278: a dash closed up, as elsewhere."
+ },
+ {
+  "passage": "0010",
+  "find": "cooperates",
+  "replace": "co-operates",
+  "why": "pp. 143–145: a word divided at a line’s end, hyphened as the book has it elsewhere."
  }
 ]
