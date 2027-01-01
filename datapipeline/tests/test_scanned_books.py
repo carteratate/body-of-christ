@@ -652,6 +652,30 @@ def test_bellarmine_seven_words():
     assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
 
 
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.BERNARD_SEASONS.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_bernard_sermons_advent_christmas():
+    doc = M.build_document(M.BERNARD_SEASONS)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    assert keys == [*(f"advent/{n}" for n in range(1, 8)), "glories/preface",
+                    *(f"glories/{n}" for n in range(1, 5)), "glories/apology",
+                    *(f"christmas-eve/{n}" for n in range(1, 7)),
+                    *(f"christmas-day/{n}" for n in range(1, 6)), "holy-innocents",
+                    "circumcision/1", "circumcision/2", "circumcision-octave"]
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert labels[0] == ("First Sermon for Advent: On the Coming of Christ and the Circumstances "
+                         "Which Attended It")
+    text = "\n\n".join(p.content for p in doc.passages)
+    # A heading and two whole lines the scan left out, and a letter that failed to print.
+    assert "Sermons for Christmas Day\n\n" in text and "with the wisdom" in text
+    assert "associates things divine with things human, the lowest with the highest" in text
+    # A page-foot note and the sheets' signatures the scan read into the sentences they stand under.
+    assert "ch. lxxi" not in text and not re.search(r"\b2[A-D]\b", text)
+    assert text.endswith("nothing otherwise than has been commanded.")
+    assert not re.search(r"[*†‡|^§¶\"]|“ | ”", text)
+    assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
+
+
 @pytest.mark.skipif(not (TEXTS_DIR / f"{M.LITTLE_FLOWERS.work}.json").exists(),
                     reason="frozen OCR text not present")
 def test_little_flowers():

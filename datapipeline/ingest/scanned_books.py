@@ -261,6 +261,15 @@ BELLARMINE_SEVEN_WORDS = Book(
     "Bellarmine, reprinted from the Messenger of the Sacred Heart (London: Burns and Oates, "
     "1877), Internet Archive scan, OCR checked against the page images (5.6c)")
 
+BERNARD_SEASONS = Book(
+    "melleray-bernard-seasons-1a", "stbernardssermon0001prie_y4z3", "sermons-advent-christmas",
+    "Sermons for Advent and Christmas", "Bernard of Clairvaux", 1153, "sermon",
+    "A Priest of Mount Melleray, St. Bernard's Sermons for the Seasons and Principal Festivals of "
+    "the Year, vol. I (Dublin: Browne and Nolan, 1921), the sermons for Advent, on the Glories of "
+    "the Virgin Mother, and from Christmas Eve to the Octave of the Circumcision, Internet Archive "
+    "scan, OCR checked against the page images (5.6c)",
+    date_display="12th century", parts=("melleray-bernard-seasons-1b",))
+
 LITTLE_FLOWERS = Book(
     "kegan-little-flowers", "littleflowersofs00unse", "little-flowers",
     "The Little Flowers of Saint Francis", "Anonymous", 1390, "other",
@@ -379,7 +388,7 @@ BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, C
                            FRANCIS_WRITINGS, CATHERINE_DIALOGUE, BRIDGET_REVELATIONS,
                            SCUPOLI_COMBAT, BONILLA_PEACE, FISHER_PSALMS,
                            NEWMAN_NORFOLK, NEWMAN_MIXED, NEWMAN_MEDITATIONS, CONTRA_GENTILES_4,
-                           BELLARMINE_SEVEN_WORDS)
+                           BELLARMINE_SEVEN_WORDS, BERNARD_SEASONS)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
