@@ -62,11 +62,13 @@ SOURCE_BUILDS: dict[str, SourceAdapter] = {
     # The World English Bible, then the Douay-Rheims, whose passages are linked to its.
     "bible": lambda: _build_each("bible", "douay_rheims"),
     "canon-law": lambda: _build_from("canon_law", "build_documents"),
-    # The Catechism of the Catholic Church, then the Compendium and the Roman Catechism (5.5).
+    # The Catechism of the Catholic Church, then the Compendium, the Roman Catechism (5.5) and the
+    # Baltimore Catechism No. 3.
     "catechism": lambda: (_build_from("catechism", "build_document", single=True)
                           + _build_from("catechism_compendium", "build_document",
                                         single=True)
-                          + _build_from("roman_catechism", "build_document", single=True)),
+                          + _build_from("roman_catechism", "build_document", single=True)
+                          + _build_from("baltimore_catechism", "build_document", single=True)),
     # The Fathers from CCEL, then 5.6c's scanned works (Cyril on S. John, Cyril vol. 47) and
     # 5.6a's (John Damascene in Allies's translation), then Boethius's Theological
     # Tractates (Stewart and Rand, Project Gutenberg's text).

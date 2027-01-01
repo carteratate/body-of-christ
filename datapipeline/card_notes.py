@@ -227,6 +227,11 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "the Catechism of the Catholic Church": (caution(
         "authority", "A historical catechism; for current teaching see the Catechism of the "
                      "Catholic Church."),),
+    # The Baltimore Catechism No. 3 (`ingest.baltimore_catechism.NOTE`).
+    "Baltimore Catechism No. 3, a historical catechism (1921 text); for current teaching and Church "
+    "law see the Catechism of the Catholic Church": (caution(
+        "authority", "A historical catechism (1921 text); for current teaching and Church law see "
+                     "the Catechism of the Catholic Church."),),
     # The Code of Canon Law: excerpt-only, so its Library row shows it.
     **_fact_as_is("overview", "incomplete",
         "Canons 295, 296, 579, 695 and 700 are not shown: their current text has no "
