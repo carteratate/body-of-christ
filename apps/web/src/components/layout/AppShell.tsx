@@ -14,6 +14,7 @@ import { parseResultCardStyle, setResultCardStyle } from "@/lib/result-card-styl
 import { writeThemeCookie } from "@/lib/theme-cookie";
 import { questionSlugOf } from "@/lib/questions";
 import { prefetchSavedSearchResults } from "@/lib/saved-search-cache";
+import { useReaderAhead } from "@/lib/useReaderAhead";
 import { isUuid } from "@/lib/uuid";
 import { AppContext } from "./AppContext";
 import { PageCover } from "./PendingPage";
@@ -481,6 +482,7 @@ export function AppShell({ missing = false, children }: {
   // The page loads meanwhile, under its loading screen: shown first, it would change theme or card
   // style before the reader's eyes in a browser that does not know the account's yet.
   const settling = showPage && !missing && !accountLoaded && !preferences && !preferencesError;
+  useReaderAhead(showPage && !settling, false);
 
   // The account's theme, whichever device chose it, and the cookie copy the page's
   // first script reads (lib/theme-cookie.ts), so this browser's next page load starts in it.
