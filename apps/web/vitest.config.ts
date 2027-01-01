@@ -7,4 +7,6 @@ export default defineConfig({
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
+  // So that unused-parts.test.ts can swap parts of it.
+  test: { server: { deps: { inline: [/@supabase\//] } } },
 });
