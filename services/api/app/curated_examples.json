@@ -652,8 +652,8 @@
     },
     {
       "id": "when-we-die",
-      "slug": "what-happens-when-we-die",
-      "question": "What happens when we die?",
+      "slug": "what-do-catholics-believe-happens-when-you-die",
+      "question": "What do Catholics believe happens when you die?",
       "description": "Passages to read for yourself on death, judgment, heaven, purgatory, hell and the resurrection, from the Gospel of John, Paul, Augustine, the Second Vatican Council, Benedict XVI, Pope Francis and the Catechism.",
       "passages": [
         {
@@ -663,7 +663,7 @@
           "reference": "Spes Non Confundit, §21",
           "content_sha256": "64b820126931d8732e6696189fa684b095987c89f68bbe402e7681baa4daa67f",
           "expanded": true,
-          "reason": "The passage teaches that, beyond death, those who are with Jesus enter eternal life: full communion with God, where they see and share in God’s love and find lasting happiness. It presents death not as separation from that love, but as a threshold beyond which hope becomes reality."
+          "reason": "Catholics believe that, beyond death, those who are with Jesus will have eternal life in full communion with God, sharing in a lasting happiness founded on God’s love. This passage describes that hope, though it does not spell out every aspect of Catholic teaching about judgment, purgatory, or the resurrection."
         },
         {
           "chunk_id": "bab8cc15-5872-5395-9048-7ca104d28fce",
@@ -671,7 +671,7 @@
           "collection": "catechism",
           "reference": "CCC §1051–1060",
           "content_sha256": "55e2546d19e4ab4c2a7232c3cc1f6ce6803ac1239ba815c127026aadba57d1e2",
-          "reason": "The Catechism teaches that at death each person faces Christ’s particular judgment and receives an eternal recompense: those who die in God’s grace enter heaven, with purification after death if needed, while hell is eternal separation from God. At the end of time, the dead will be raised in their bodies and Christ’s Kingdom will be fulfilled."
+          "reason": "Catholics believe that at death each person faces a particular judgment and receives an eternal destiny: those who die in God’s grace enter heavenly life, with purification after death for those who still need it, while hell is eternal separation from God. The Church also teaches that the dead will be raised bodily at the end of time, when God’s Kingdom reaches its fullness."
         },
         {
           "chunk_id": "d7e98f4c-4c29-502a-a561-49014ec02188",
@@ -679,7 +679,7 @@
           "collection": "bible",
           "reference": "John 11:17–37",
           "content_sha256": "b7efb98fa551bb7af4f534aad233cc17a8b473b223d7dde5cfd8038274806f50",
-          "reason": "Jesus teaches that death is not the end: those who believe in him will live even after dying, and he points to a future resurrection. The passage offers this hope rather than a detailed account of what happens immediately after death."
+          "reason": "Jesus teaches Martha that death is not the end: those who believe in him will live, and the dead will rise at the last day. The passage supports the Catholic belief in bodily resurrection, but it does not by itself explain the full Catholic teaching about the soul’s immediate state after death."
         },
         {
           "chunk_id": "421e2412-ca27-5bc6-89c0-63c69f9f5f39",
@@ -687,7 +687,7 @@
           "collection": "councils",
           "reference": "Gaudium et Spes, §18",
           "content_sha256": "2d325915ef7a251c4a2cb73ff52bd1fca6d0a86e977f8198f07a9e7e4df01f7e",
-          "reason": "Christian faith teaches that death does not mean the person’s total extinction: through Christ’s death and resurrection, bodily death will be overcome, and God calls people to share in divine life beyond corruption. The passage also offers hope that loved ones who have died may be living with God, though it does not spell out every detail of what happens immediately after death."
+          "reason": "Catholics believe death does not mean the person’s final extinction: God calls human beings to share everlasting life with him, and Christ’s resurrection promises victory over death and bodily restoration. This passage also expresses hope that those who have died may be living with God and that the living can be united with them in Christ."
         },
         {
           "chunk_id": "d3441ac3-2f57-5fc2-a08b-43c8a8f35ae6",
@@ -695,7 +695,7 @@
           "collection": "papal",
           "reference": "Spe Salvi, §47",
           "content_sha256": "e52114eac5f873cdce778182e3049302a92976c0d02b63e68a44181f9fd1d567",
-          "reason": "After death, this passage presents judgment as an encounter with Christ, whose loving gaze exposes and burns away what is false and sinful, painfully transforming those who have reached toward him into communion with God. It offers hope that this purification is both just and gracious, while emphasizing that earthly choices matter; it does not specify the timing or duration of the process."
+          "reason": "Catholics believe that after death a person faces Christ’s judgment and, for those who need purification, is transformed and healed by his love on the way to communion with God. Spe Salvi §47 describes this purifying encounter as painful yet hopeful, while emphasizing that Christ’s judgment is both just and gracious."
         },
         {
           "chunk_id": "d9ba9053-f81e-5923-b329-7381323beddf",
@@ -703,7 +703,7 @@
           "collection": "papal",
           "reference": "Spe Salvi, §48",
           "content_sha256": "688910d4afe6b6c13e57f18bede1ced5beb0731b42cfe069c7ffd77607af1b37",
-          "reason": "Death does not end the communion of love: Benedict teaches that the departed may be in an intermediate state and can receive “solace and refreshment” through the prayers, Eucharist, and almsgiving of the living, with prayer contributing to their purification. The passage offers this as part of Christian hope, but does not describe in detail what happens to every person at death."
+          "reason": "Catholics believe that after death a person enters an intermediate state awaiting final fulfillment, and that those being purified may be helped by the prayers, Eucharist, and acts of charity of the living. This passage emphasizes that death does not end the communion of love between the living and the dead, though it focuses on prayer and purification rather than giving a full account of every person’s final destiny."
         },
         {
           "chunk_id": "157d2621-f355-528e-8939-fa7a88e69d48",
@@ -711,7 +711,7 @@
           "collection": "bible",
           "reference": "1 Corinthians 15:50–58",
           "content_sha256": "398a93be2a0eb22bca072cc76c4df7625310f6d4ebbfe6175208248e5667bce0",
-          "reason": "Paul says that at the last trumpet the dead will be raised imperishable and the living changed, so mortality will give way to immortality and death will be defeated through Christ; he focuses on the final resurrection, not on detailing what happens in the interval immediately after death."
+          "reason": "Catholics believe that death is not the end: the dead will be raised, and the perishable body will be transformed into an imperishable one at the resurrection, through Christ’s victory over death. This passage speaks especially about that future bodily resurrection; by itself, it does not explain the intermediate state immediately after death."
         },
         {
           "chunk_id": "be6a21a3-7735-5d80-a683-7d9807f4e28a",
@@ -719,7 +719,7 @@
           "collection": "church-fathers",
           "reference": "City of God, Book XXII · Chapter 30 (part 1 of 4)",
           "content_sha256": "01185b2a62c8cfa4b9c49f8a8b8f7ca9f624254d1ee571efd5fdaebb3d257a99",
-          "reason": "Augustine describes the final happiness of the redeemed as everlasting life with God, in a resurrected body, free from evil and want and filled with peace and praise. He speaks of the eternal destiny rather than detailing what happens immediately at death."
+          "reason": "Augustine describes the final destiny of the redeemed as eternal bodily life with God, in which there is perfect happiness, peace, and praise, with different degrees of glory but no envy. He is describing the resurrection and life in the world to come, not detailing what happens immediately at the moment of death."
         }
       ]
     }
