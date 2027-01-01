@@ -1,0 +1,2309 @@
+[
+ {
+  "passage": "0001",
+  "find": "God,\n\nPreface",
+  "replace": "God, Preface",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0002",
+  "find": "me.\n\nLet",
+  "replace": "me. Let",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0002",
+  "find": "8",
+  "replace": "6",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0002",
+  "find": "business. FOREWORD",
+  "replace": "business.\n\nFOREWORD",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0002",
+  "find": "ARCHBISHOP\n\nOF",
+  "replace": "ARCHBISHOP OF",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0006",
+  "find": "all.\n\nEDITOR’S",
+  "replace": "all. EDITOR’S",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0007",
+  "find": "VII was",
+  "replace": "VII\n\nwas",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0010",
+  "find": "ravish-ments",
+  "replace": "ravishments",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0014",
+  "find": "disposes/ ’",
+  "replace": "disposes.”",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0014",
+  "find": "Vitae/’",
+  "replace": "Vitae.”",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0016",
+  "find": "asceti-cal",
+  "replace": "ascetical",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0017",
+  "find": "Bona venture",
+  "replace": "Bonaventure",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0018",
+  "find": "resume",
+  "replace": "résumé",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0019",
+  "find": "ascet-ical",
+  "replace": "ascetical",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0021",
+  "find": "dignit)^",
+  "replace": "dignity",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0021",
+  "find": "hand,and",
+  "replace": "hand and",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0023",
+  "find": "the\n\nSERAPHIC",
+  "replace": "the SERAPHIC",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0023",
+  "find": "DOCTOR! HOLINESS",
+  "replace": "DOCTOR!\n\nHOLINESS",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0023",
+  "find": "from\n\nT Cf. S. Bonav., Threefold Way, i. one",
+  "replace": "from one",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0024",
+  "find": "to*",
+  "replace": "to",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0024",
+  "find": "vlirtue.”",
+  "replace": "virtue.”",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0024",
+  "find": "pleasures\n\n8 Cf. Ps. i, 3. of",
+  "replace": "pleasures of",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0026",
+  "find": "10 S. Bernard, The Inter. Dwelling, xxxvi.\n\n11",
+  "replace": "11",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0027",
+  "find": "unlike l",
+  "replace": "unlike!",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0027",
+  "find": "18\n\nCHAPTER",
+  "replace": "18 CHAPTER",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0028",
+  "find": "men.\n\nFrom",
+  "replace": "men. From",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0028",
+  "find": "and\n\nyet",
+  "replace": "and yet",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0029",
+  "find": "ourselves.”'29",
+  "replace": "ourselves.” 29",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0031",
+  "find": "6\n\nwhy",
+  "replace": "6 why",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0032",
+  "find": "ailments tomorrow! Wise",
+  "replace": "ailments to-morrow! Wise",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0032",
+  "find": "tomorrow!",
+  "replace": "to-morrow!",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0035",
+  "find": "66",
+  "replace": "56",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0035",
+  "find": "Keep dear of",
+  "replace": "Keep clear of",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0035",
+  "find": "O\n\n56 Homil. Missus est, i, 5.\n\n57 Prosper, Contemp. Life, viii, 1. dear",
+  "replace": "O dear",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0035",
+  "find": "proud.\n\nCHAPTER",
+  "replace": "proud. CHAPTER",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0036",
+  "find": "•",
+  "replace": "be",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0036",
+  "find": "6e",
+  "replace": "content",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0036",
+  "find": "content.<vwith",
+  "replace": "with",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0036",
+  "find": "du^",
+  "replace": "duty",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0037",
+  "find": "fll Cf. II Cor. viii, 9. speaking",
+  "replace": "speaking",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0037",
+  "find": "6\n\nThese",
+  "replace": "6 These",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0040",
+  "find": "72 II Cor. viii, 9. but",
+  "replace": "but",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0040",
+  "find": "77\n\nSince",
+  "replace": "77 Since",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0041",
+  "find": "78 Cf. Deut. xxxii, 15. great",
+  "replace": "great",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0043",
+  "find": "qitizens",
+  "replace": "citizens",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0043",
+  "find": "Amen.\n\nCHAPTER",
+  "replace": "Amen. CHAPTER",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0046",
+  "find": "man\n\n\"James i, 26. 94 Luke i, 34 & 38. 95 Luke ii, 48; John ii, 3. 90 Luke i, 40 & 46 sqq. 87 John ii, 5. is",
+  "replace": "man is",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0046",
+  "find": "habit\n\n4i\n\nof",
+  "replace": "habit of",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0048",
+  "find": "110\n\nIt",
+  "replace": "110 It",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0048",
+  "find": "111\n\nCHAPTER",
+  "replace": "111 CHAPTER",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0049",
+  "find": "fre-St.",
+  "replace": "frequently to temptation.\n\nSt.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0049",
+  "find": "of\n\n112 S. Isid. Ill Sent, viii, I. information",
+  "replace": "of information",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0051",
+  "find": "116 Luke xviii, 13. 117 Cf. Ps. xxxvii, 9. we",
+  "replace": "we",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0053",
+  "find": "trom",
+  "replace": "from",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0054",
+  "find": "/‘To",
+  "replace": "“To",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0054",
+  "find": "in-\n\n124 Ps. cxviii, 145.\n\n125 S. Aug., on same verse, Serm. xxix.",
+  "replace": "inmost",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0057",
+  "find": "herself,",
+  "replace": "herself.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0057",
+  "find": "oi5t",
+  "replace": "out",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0057",
+  "find": "‘T",
+  "replace": "“I",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0057",
+  "find": "189",
+  "replace": "139",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0058",
+  "find": "is\n\ntransformed.",
+  "replace": "is transformed.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0058",
+  "find": "6o\n\nand",
+  "replace": "6o and",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0059",
+  "find": "143\n\nCHAPTER",
+  "replace": "143 CHAPTER",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0059",
+  "find": "CHRISTAS",
+  "replace": "CHRIST’S",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0059",
+  "find": "146",
+  "replace": "145",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0059",
+  "find": "e.}",
+  "replace": "e.,",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0061",
+  "find": "160",
+  "replace": "150",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0062",
+  "find": "servant/",
+  "replace": "servant.’",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0062",
+  "find": "Lest\n\nyou",
+  "replace": "Lest you",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0063",
+  "find": "bom",
+  "replace": "born",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0063",
+  "find": "sweetest\n\n156 Cf.",
+  "replace": "sweetest Cf.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0063",
+  "find": "Cf. S. Bonav. Ill Sent. d. xvi, 1, qu. 2. Child/’",
+  "replace": "Child,”",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0064",
+  "find": "162\n\nConsider",
+  "replace": "162 Consider",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0065",
+  "find": "Man/",
+  "replace": "Man,’",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0065",
+  "find": "earth/",
+  "replace": "earth,’",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0066",
+  "find": "last\n\n166 S. Bern. Holy Week Serm. ii; cfr. Matt, xxii, 35. flicker",
+  "replace": "last flicker",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0066",
+  "find": "1(59",
+  "replace": "169",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0068",
+  "find": "172 Cf. John x, 15. hands",
+  "replace": "hands",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0068",
+  "find": "servant\n\n174 Cf. Heb. vi, 6; Ps. lxviii, 27. i7» Phil, iii, 18. St.",
+  "replace": "servant St.",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0069",
+  "find": "ori",
+  "replace": "on",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0070",
+  "find": "Christ.”\n\nCHAPTER",
+  "replace": "Christ.” CHAPTER",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0074",
+  "find": "192\n\nCHAPTER",
+  "replace": "192 CHAPTER",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0075",
+  "find": "ful-",
+  "replace": "fulfilment",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0075",
+  "find": "197 S. Chrys., Horn, xxxiii, 5.\n\nFinal Perseverance\n\n89\n\nfilment",
+  "replace": "filment",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0075",
+  "find": "vir-\n\n194",
+  "replace": "virtuous",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0075",
+  "find": "Ibidem.",
+  "replace": "habits",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0076",
+  "find": "195 I Cor. ix, 24. tuous",
+  "replace": "tuous",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0076",
+  "find": "It\n\ncan",
+  "replace": "It can",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0076",
+  "find": "you 204",
+  "replace": "you.204",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0078",
+  "find": "— and",
+  "replace": "—and",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0078",
+  "find": "table.\n\nThere",
+  "replace": "table. There",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0081",
+  "find": "220 S. Anselm, ibid., and Matt. xxv. 21.\n\nTHE",
+  "replace": "THE",
+  "why": "read on the page image, line by line: a misread sign, a line the scan left out, a page-foot note or a paragraph the scan set wrongly"
+ },
+ {
+  "passage": "0002",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0023",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0037",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0040",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0041",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0051",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0068",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0070",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0076",
+  "continues": true,
+  "why": "the sentence runs on from the passage before."
+ },
+ {
+  "passage": "0001",
+  "find": "‘‘Blessed",
+  "replace": "“Blessed",
+  "why": "'‘‘Blessed' is printed '“Blessed': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0001",
+  "find": "one's",
+  "replace": "one’s",
+  "why": "\"one's\" is printed 'one’s': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0004",
+  "find": "‘‘He",
+  "replace": "“He",
+  "why": "'‘‘He' is printed '“He': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0009",
+  "find": "Founder. ”",
+  "replace": "Founder.”",
+  "why": "'Founder. ”' is printed 'Founder.”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0014",
+  "find": "Clares. ”",
+  "replace": "Clares.”",
+  "why": "'Clares. ”' is printed 'Clares.”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0017",
+  "find": "Bonaventure's",
+  "replace": "Bonaventure’s",
+  "why": "\"Bonaventure's\" is printed 'Bonaventure’s': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0021",
+  "find": "“Where, ”",
+  "replace": "“Where,”",
+  "why": "'“Where, ”' is printed '“Where,”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0029",
+  "find": "covering,’’",
+  "replace": "covering,”",
+  "why": "'covering,’’' is printed 'covering,”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0030",
+  "find": "“ I",
+  "replace": "“I",
+  "why": "'“ I' is printed '“I': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0031",
+  "find": "‘‘Our",
+  "replace": "“Our",
+  "why": "'‘‘Our' is printed '“Our': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0031",
+  "find": "Master’’",
+  "replace": "Master”",
+  "why": "'Master’’' is printed 'Master”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0036",
+  "find": "poor.’’",
+  "replace": "poor.”",
+  "why": "'poor.’’' is printed 'poor.”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0037",
+  "find": "twelve.’’",
+  "replace": "twelve.”",
+  "why": "'twelve.’’' is printed 'twelve.”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0039",
+  "find": "Christ's",
+  "replace": "Christ’s",
+  "why": "\"Christ's\" is printed 'Christ’s': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0048",
+  "find": "cause, ”",
+  "replace": "cause,”",
+  "why": "'cause, ”' is printed 'cause,”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0054",
+  "find": "door’’",
+  "replace": "door”",
+  "why": "'door’’' is printed 'door”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0054",
+  "find": "Augustine's",
+  "replace": "Augustine’s",
+  "why": "\"Augustine's\" is printed 'Augustine’s': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0055",
+  "find": "panted.’’",
+  "replace": "panted.”",
+  "why": "'panted.’’' is printed 'panted.”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0059",
+  "find": "Christ's",
+  "replace": "Christ’s",
+  "why": "\"Christ's\" is printed 'Christ’s': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0061",
+  "find": "wicked.’ ’",
+  "replace": "wicked.”",
+  "why": "'wicked.’ ’' is printed 'wicked.”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0062",
+  "find": "“ ‘He",
+  "replace": "“‘He",
+  "why": "'“ ‘He' is printed '“‘He': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0063",
+  "find": "sad,’’",
+  "replace": "sad,”",
+  "why": "'sad,’’' is printed 'sad,”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0063",
+  "find": "sweat’’",
+  "replace": "sweat”",
+  "why": "'sweat’’' is printed 'sweat”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0065",
+  "find": "me.’ ”",
+  "replace": "me.’”",
+  "why": "'me.’ ”' is printed 'me.’”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0070",
+  "find": "touch, ”",
+  "replace": "touch,”",
+  "why": "'touch, ”' is printed 'touch,”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0070",
+  "find": "GOD",
+  "replace": "God",
+  "why": "'GOD' is printed 'God': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0076",
+  "find": "life.’’",
+  "replace": "life.”",
+  "why": "'life.’’' is printed 'life.”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0080",
+  "find": "Christ.’ ”",
+  "replace": "Christ.’”",
+  "why": "'Christ.’ ”' is printed 'Christ.’”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0081",
+  "find": "Lord.’ ”",
+  "replace": "Lord.’”",
+  "why": "'Lord.’ ”' is printed 'Lord.’”': the name of God, a note sign or the quotation marks set as in the book."
+ },
+ {
+  "passage": "0001",
+  "find": "Law.” 1 I",
+  "replace": "Law.” I",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0001",
+  "find": "2 is",
+  "replace": "is",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0001",
+  "find": "truth,” 3 conscientiously,",
+  "replace": "truth,” conscientiously,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0001",
+  "find": "4 Compared",
+  "replace": "Compared",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0001",
+  "find": "God, Preface\n\nin",
+  "replace": "God,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0002",
+  "find": "wise.” 5 I",
+  "replace": "wise.” I",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0002",
+  "find": "6 dear",
+  "replace": "dear",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0009",
+  "find": "Seraphim” 1 he",
+  "replace": "Seraphim” he",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0023",
+  "find": "sin.7",
+  "replace": "sin.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0024",
+  "find": "season.8",
+  "replace": "season.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0024",
+  "find": "virtue.” 9 Take",
+  "replace": "virtue.” Take",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0026",
+  "find": "10 “Listen,",
+  "replace": "“Listen,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0026",
+  "find": "spirit.’ 11 He",
+  "replace": "spirit.’ He",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0026",
+  "find": "worth. 12 A",
+  "replace": "worth. A",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0026",
+  "find": "One\n\n11 Ps. lxxvi, 7. must",
+  "replace": "One must",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0026",
+  "find": "Holies?” 13",
+  "replace": "Holies?”",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0027",
+  "find": "heavens, 14 you",
+  "replace": "heavens, you",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0027",
+  "find": "Him!” 15\n\nOh,",
+  "replace": "Him!”\n\nOh,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0027",
+  "find": "state! 16 O",
+  "replace": "state! O",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0027",
+  "find": "nothing. 17\n\nPut",
+  "replace": "nothing.\n\nPut",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0027",
+  "find": "self.” 18 CHAPTER",
+  "replace": "self.”\n\nCHAPTER",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0028",
+  "find": "God.” 19 I",
+  "replace": "God.” I",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0028",
+  "find": "dross.” 20 Our",
+  "replace": "dross.” Our",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0028",
+  "find": "faults. 21\n\nYou",
+  "replace": "faults.\n\nYou",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0028",
+  "find": "22 To",
+  "replace": "To",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0028",
+  "find": "23 says",
+  "replace": "says",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0028",
+  "find": "sin,” 24 so",
+  "replace": "sin,” so",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0028",
+  "find": "25 “The",
+  "replace": "“The",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0028",
+  "find": "26 So,",
+  "replace": "So,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0029",
+  "find": "us.” 27 Because",
+  "replace": "us.” Because",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0029",
+  "find": "28 have",
+  "replace": "have",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0029",
+  "find": "ourselves.” 29 Such",
+  "replace": "ourselves.” Such",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0029",
+  "find": "things.” 30 It",
+  "replace": "things.” It",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0029",
+  "find": "31 exalted",
+  "replace": "exalted",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0029",
+  "find": "fall,” 32 in",
+  "replace": "fall,” in",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0030",
+  "find": "poor.” 33 The",
+  "replace": "poor.” The",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0030",
+  "find": "34 Humility",
+  "replace": "Humility",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0031",
+  "find": "death. 35 So",
+  "replace": "death. So",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0031",
+  "find": "36 Christ",
+  "replace": "Christ",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0031",
+  "find": "away.” 37 The",
+  "replace": "away.” The",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0031",
+  "find": "master,” 38 so",
+  "replace": "master,” so",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0031",
+  "find": "39 The",
+  "replace": "The",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0031",
+  "find": "herself.” 40 What",
+  "replace": "herself.” What",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0031",
+  "find": "1 6 why",
+  "replace": "why",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0031",
+  "find": "41 A",
+  "replace": "A",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0032",
+  "find": "going.” 42 Reflect",
+  "replace": "going.” Reflect",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0032",
+  "find": "sins.” 43\n\nTake",
+  "replace": "sins.”\n\nTake",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0032",
+  "find": "44 “Why",
+  "replace": "“Why",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0032",
+  "find": "ashes?”45",
+  "replace": "ashes?”",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0032",
+  "find": "gone!46",
+  "replace": "gone!",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0033",
+  "find": "47 This",
+  "replace": "This",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0033",
+  "find": "handmaid.” 48 There",
+  "replace": "handmaid.” There",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0033",
+  "find": "love.” 49 Just",
+  "replace": "love.” Just",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0033",
+  "find": "50 For",
+  "replace": "For",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0033",
+  "find": "prayers.” 51",
+  "replace": "prayers.”",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0034",
+  "find": "hearts.” 52 You",
+  "replace": "hearts.” You",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0034",
+  "find": "53 “In",
+  "replace": "“In",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0034",
+  "find": "patience.” 54\n\nAlas,",
+  "replace": "patience.”\n\nAlas,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0034",
+  "find": "contemptible.” 55",
+  "replace": "contemptible.”",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0035",
+  "find": "humility.” 56\n\nLastly,",
+  "replace": "humility.”\n\nLastly,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0035",
+  "find": "reverence.” 57\n\n“He",
+  "replace": "reverence.”\n\n“He",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0035",
+  "find": "pride.” 58 O",
+  "replace": "pride.” O",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0035",
+  "find": "proud. CHAPTER",
+  "replace": "proud.\n\nCHAPTER",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0036",
+  "find": "poor.” 59 Since",
+  "replace": "poor.” Since",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0036",
+  "find": "perfect.” 60\n\nTwo",
+  "replace": "perfect.”\n\nTwo",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0036",
+  "find": "61 St.",
+  "replace": "St.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0037",
+  "find": "‘'An",
+  "replace": "“An",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0037",
+  "find": "eyes.” 62\n\nAll",
+  "replace": "eyes.”\n\nAll",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0037",
+  "find": "2 6 These",
+  "replace": "These",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0037",
+  "find": "words 63 St.",
+  "replace": "words St.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0037",
+  "find": "64 In",
+  "replace": "In",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0037",
+  "find": "head.” 65",
+  "replace": "head.”",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0038",
+  "find": "moment” 66 how",
+  "replace": "moment” how",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0038",
+  "find": "67 He",
+  "replace": "He",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0038",
+  "find": "68 and",
+  "replace": "and",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0038",
+  "find": "glory,” 69 complains",
+  "replace": "glory,” complains",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0038",
+  "find": "cross.” 70",
+  "replace": "cross.”",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0039",
+  "find": "71 But",
+  "replace": "But",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0039",
+  "find": "sakes,” 72 we",
+  "replace": "sakes,” we",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0039",
+  "find": "73 The",
+  "replace": "The",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0040",
+  "find": "good.” 74 Did",
+  "replace": "good.” Did",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0040",
+  "find": "75 Here",
+  "replace": "Here",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0040",
+  "find": "Nothing.” 76\n\nLiving",
+  "replace": "Nothing.”\n\nLiving",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0040",
+  "find": "you.” 77 Since",
+  "replace": "you.” Since",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0040",
+  "find": "78 The",
+  "replace": "The",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0040",
+  "find": "Christ.79",
+  "replace": "Christ.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0041",
+  "find": "Father,” 80 from",
+  "replace": "Father,” from",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0042",
+  "find": "fear.” 81 So",
+  "replace": "fear.” So",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0042",
+  "find": "82 There",
+  "replace": "There",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0043",
+  "find": "all,” 83 who",
+  "replace": "all,” who",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0043",
+  "find": "vision,84",
+  "replace": "vision,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0043",
+  "find": "God.85",
+  "replace": "God.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0043",
+  "find": "86 The",
+  "replace": "The",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0043",
+  "find": "Lords.” 87 As",
+  "replace": "Lords.” As",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0043",
+  "find": "88 Amen.",
+  "replace": "Amen.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0043",
+  "find": "Amen. CHAPTER",
+  "replace": "Amen.\n\nCHAPTER",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0044",
+  "find": "sin.” 89 I",
+  "replace": "sin.” I",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0044",
+  "find": "90 or",
+  "replace": "or",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0044",
+  "find": "91 he",
+  "replace": "he",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0044",
+  "find": "92 According",
+  "replace": "According",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0045",
+  "find": "vain.” 93\n\nO",
+  "replace": "vain.”\n\nO",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0045",
+  "find": "Angel,94",
+  "replace": "Angel,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0045",
+  "find": "Son,95",
+  "replace": "Son,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0045",
+  "find": "Elisabeth,96",
+  "replace": "Elisabeth,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0045",
+  "find": "Feast.97",
+  "replace": "Feast.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0046",
+  "find": "life.98",
+  "replace": "life.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0046",
+  "find": "renewed.” 99\n\nSilence",
+  "replace": "renewed.”\n\nSilence",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0046",
+  "find": "speaketh.” 100\n\nThe",
+  "replace": "speaketh.”\n\nThe",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0046",
+  "find": "101 and",
+  "replace": "and",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0047",
+  "find": "“precious.” 102 Talking",
+  "replace": "“precious.” Talking",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0047",
+  "find": "103 One",
+  "replace": "One",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0047",
+  "find": "whisper.” 104 O",
+  "replace": "whisper.” O",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0047",
+  "find": "Fathers 105 it",
+  "replace": "Fathers it",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0047",
+  "find": "106 and",
+  "replace": "and",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0048",
+  "find": "cause,” 107 in",
+  "replace": "cause,” in",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0048",
+  "find": "108 Let",
+  "replace": "Let",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0048",
+  "find": "109 Speaking",
+  "replace": "Speaking",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0048",
+  "find": "hearer.” 110 It",
+  "replace": "hearer.” It",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0048",
+  "find": "peace.” 111 CHAPTER",
+  "replace": "peace.”\n\nCHAPTER",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0049",
+  "find": "112 Our",
+  "replace": "Our",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0049",
+  "find": "temptation.” 113 Devout",
+  "replace": "temptation.” Devout",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0050",
+  "find": "lost.114",
+  "replace": "lost.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0050",
+  "find": "115 How",
+  "replace": "How",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0050",
+  "find": "publican.116",
+  "replace": "publican.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0050",
+  "find": "sorrow” 117 with",
+  "replace": "sorrow” with",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0050",
+  "find": "tears.” 118 There",
+  "replace": "tears.” There",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0050",
+  "find": "“When\n\n115 S. Bern. Medit.",
+  "replace": "“When",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0051",
+  "find": "sorrow.” 119\n\nIn",
+  "replace": "sorrow.”\n\nIn",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0051",
+  "find": "120 Nothing",
+  "replace": "Nothing",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0051",
+  "find": "for\n\n119 III Sent, vii, 5. gifts",
+  "replace": "for gifts",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0051",
+  "find": "use?” 121",
+  "replace": "use?”",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0052",
+  "find": "lower. 122 Thanksgiving",
+  "replace": "lower. Thanksgiving",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0053",
+  "find": "grace.” 123",
+  "replace": "grace.”",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0054",
+  "find": "124 St.",
+  "replace": "St.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0054",
+  "find": "nothing.” 125\n\nWhen",
+  "replace": "nothing.”\n\nWhen",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0054",
+  "find": "126 “To",
+  "replace": "“To",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0054",
+  "find": "affection.” 127",
+  "replace": "affection.”",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0055",
+  "find": "mouth.” 128 Do",
+  "replace": "mouth.” Do",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0055",
+  "find": "129 “David",
+  "replace": "“David",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0055",
+  "find": "grace.” 130",
+  "replace": "grace.”",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0056",
+  "find": "yourself.131",
+  "replace": "yourself.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0056",
+  "find": "132 There,",
+  "replace": "There,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0056",
+  "find": "133 and",
+  "replace": "and",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0056",
+  "find": "sweetness.” 134 You",
+  "replace": "sweetness.” You",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0056",
+  "find": "delighted.” 135\n\nThere",
+  "replace": "delighted.”\n\nThere",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0057",
+  "find": "136 When",
+  "replace": "When",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0057",
+  "find": "ever.” 137\n\nElevation",
+  "replace": "ever.”\n\nElevation",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0057",
+  "find": "138 There,",
+  "replace": "There,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0057",
+  "find": "graces.” 139",
+  "replace": "graces.”",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0058",
+  "find": "140 With",
+  "replace": "With",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0058",
+  "find": "God.” 141\n\nThus",
+  "replace": "God.”\n\nThus",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0058",
+  "find": "purified 6o and",
+  "replace": "purified and",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0058",
+  "find": "142 that",
+  "replace": "that",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0059",
+  "find": "desires.” 143 CHAPTER",
+  "replace": "desires.”\n\nCHAPTER",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0059",
+  "find": "day.” 144\n\nLet",
+  "replace": "day.”\n\nLet",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0059",
+  "find": "145 In",
+  "replace": "In",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0060",
+  "find": "side; 146 but",
+  "replace": "side; but",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0060",
+  "find": "me.” 147\n\nWhen",
+  "replace": "me.”\n\nWhen",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0060",
+  "find": "148 reserved",
+  "replace": "reserved",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0061",
+  "find": "Calvary 149 —",
+  "replace": "Calvary —",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0061",
+  "find": "wicked.” 150\n\nConsider",
+  "replace": "wicked.”\n\nConsider",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0062",
+  "find": "151 What",
+  "replace": "What",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0062",
+  "find": "servant.’ 152 He",
+  "replace": "servant.’ He",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0062",
+  "find": "153 He",
+  "replace": "He",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0062",
+  "find": "Pope, 154 but",
+  "replace": "Pope, but",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0062",
+  "find": "155 What",
+  "replace": "What",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0063",
+  "find": "suffer.156",
+  "replace": "suffer.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0063",
+  "find": "157 What",
+  "replace": "What",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0063",
+  "find": "158 “O",
+  "replace": "“O",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0063",
+  "find": "blow!” 159",
+  "replace": "blow!”",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0064",
+  "find": "160 Pilate",
+  "replace": "Pilate",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0064",
+  "find": "Him.” 161 So",
+  "replace": "Him.” So",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0064",
+  "find": "goodness.” 162 Consider",
+  "replace": "goodness.” Consider",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0064",
+  "find": "163 Hence,",
+  "replace": "Hence,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0064",
+  "find": "164 In",
+  "replace": "In",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0065",
+  "find": "165 “Of",
+  "replace": "“Of",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0065",
+  "find": "166 “Who",
+  "replace": "“Who",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0065",
+  "find": "eyes,” 167 that",
+  "replace": "eyes,” that",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0065",
+  "find": "sins.” 168",
+  "replace": "sins.”",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0066",
+  "find": "169 The",
+  "replace": "The",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0066",
+  "find": "day.” 170 That",
+  "replace": "day.” That",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0067",
+  "find": "soul.171",
+  "replace": "soul.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0067",
+  "find": "172 for",
+  "replace": "for",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0067",
+  "find": "things?” 173 This",
+  "replace": "things?” This",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0068",
+  "find": "174 Woe,",
+  "replace": "Woe,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0068",
+  "find": "Christ.” 175 On",
+  "replace": "Christ.” On",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0068",
+  "find": "ungrateful.” 176",
+  "replace": "ungrateful.”",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0069",
+  "find": "177 Just",
+  "replace": "Just",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0069",
+  "find": "wax.” 178 Put",
+  "replace": "wax.” Put",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0069",
+  "find": "your 8o",
+  "replace": "your",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0070",
+  "find": "179 It",
+  "replace": "It",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0070",
+  "find": "Order 180 there",
+  "replace": "Order there",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0070",
+  "find": "Christ.” CHAPTER",
+  "replace": "Christ.”\n\nCHAPTER",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0070",
+  "find": "God",
+  "replace": "GOD",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0071",
+  "find": "virtue,” 181 you",
+  "replace": "virtue,” you",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0071",
+  "find": "182 “As",
+  "replace": "“As",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0071",
+  "find": "face” 183 with",
+  "replace": "face” with",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0071",
+  "find": "184 Commenting",
+  "replace": "Commenting",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0071",
+  "find": "charity,” 185 Peter",
+  "replace": "charity,” Peter",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0071",
+  "find": "186 Elsewhere",
+  "replace": "Elsewhere",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0071",
+  "find": "God.” 187",
+  "replace": "God.”",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0072",
+  "find": "mind.” 188 Think",
+  "replace": "mind.” Think",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0072",
+  "find": "'‘To",
+  "replace": "“To",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0072",
+  "find": "heart.” 189",
+  "replace": "heart.”",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0073",
+  "find": "190 If",
+  "replace": "If",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0074",
+  "find": "desires.” 191 To",
+  "replace": "desires.” To",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0074",
+  "find": "mind.” 192 CHAPTER",
+  "replace": "mind.”\n\nCHAPTER",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0075",
+  "find": "193 Hence",
+  "replace": "Hence",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0075",
+  "find": "praise.” 194 It",
+  "replace": "praise.” It",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0075",
+  "find": "195 It",
+  "replace": "It",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0075",
+  "find": "196 “What",
+  "replace": "“What",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0075",
+  "find": "die?”197",
+  "replace": "die?”",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0075",
+  "find": "your virtuous habits",
+  "replace": "your virtuous habits.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0076",
+  "find": "tuous habits. Make",
+  "replace": "Make",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0076",
+  "find": "198 What",
+  "replace": "What",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0076",
+  "find": "possibilities.199",
+  "replace": "possibilities.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0076",
+  "find": "200 “Arise",
+  "replace": "“Arise",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0076",
+  "find": "201 to",
+  "replace": "to",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0076",
+  "find": "202 “Everything",
+  "replace": "“Everything",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0076",
+  "find": "prepared,” 203 the",
+  "replace": "prepared,” the",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0076",
+  "find": "you.204",
+  "replace": "you.",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0077",
+  "find": "205 Ah,",
+  "replace": "Ah,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0078",
+  "find": "206 Oh,",
+  "replace": "Oh,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0078",
+  "find": "poor! 207 Oh,",
+  "replace": "poor! Oh,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0078",
+  "find": "forever.” 208 With",
+  "replace": "forever.” With",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0078",
+  "find": "will.” 209 Such,",
+  "replace": "will.” Such,",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0079",
+  "find": "need.” 210",
+  "replace": "need.”",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0080",
+  "find": "211 If",
+  "replace": "If",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0080",
+  "find": "212 Is",
+  "replace": "Is",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0080",
+  "find": "213 Would",
+  "replace": "Would",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0080",
+  "find": "God.’ 214 Do",
+  "replace": "God.’ Do",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0080",
+  "find": "215 ‘They",
+  "replace": "‘They",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0080",
+  "find": "God.’ 216 Where",
+  "replace": "God.’ Where",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0080",
+  "find": "Christ.’” 217",
+  "replace": "Christ.’”",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0081",
+  "find": "218 to",
+  "replace": "to",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0081",
+  "find": "bliss.” 219 What",
+  "replace": "bliss.” What",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0081",
+  "find": "220 Sigh",
+  "replace": "Sigh",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0004",
+  "find": "Seraph — to",
+  "replace": "Seraph—to",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0007",
+  "find": "comparison, — Bonaventure",
+  "replace": "comparison,—Bonaventure",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0017",
+  "find": "theology, — a",
+  "replace": "theology,—a",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0027",
+  "find": "Bernard: — “If",
+  "replace": "Bernard:—“If",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0027",
+  "find": "are, — and",
+  "replace": "are,—and",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0037",
+  "find": "hospitality — for",
+  "replace": "hospitality—for",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0037",
+  "find": "pleasure — He",
+  "replace": "pleasure—He",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0050",
+  "find": "good — opportunities",
+  "replace": "good—opportunities",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0061",
+  "find": "Calvary — a",
+  "replace": "Calvary—a",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0075",
+  "find": "works — and",
+  "replace": "works—and",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0075",
+  "find": "so — be",
+  "replace": "so—be",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0079",
+  "find": "body — good",
+  "replace": "body—good",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0002",
+  "find": "me. Let",
+  "replace": "me.\n\nLet",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0040",
+  "find": "you.” Since",
+  "replace": "you.”\n\nSince",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0048",
+  "find": "hearer.” It",
+  "replace": "hearer.”\n\nIt",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0054",
+  "find": "most recesses",
+  "replace": "recesses",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0064",
+  "find": "goodness.” Consider",
+  "replace": "goodness.”\n\nConsider",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0075",
+  "find": "fulfilment filment of",
+  "replace": "fulfilment of",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ },
+ {
+  "passage": "0078",
+  "find": "table. There",
+  "replace": "table.\n\nThere",
+  "why": "a note call, and the page’s notes and heads, which are not the text"
+ }
+]

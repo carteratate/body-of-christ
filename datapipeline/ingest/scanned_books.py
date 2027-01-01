@@ -307,6 +307,14 @@ TERESA_POEMS = Book(
     "Zimmerman (London: Thomas Baker, 1913), the Poems, Internet Archive scan, OCR checked against "
     "the page images (5.6c)", date_display="by 1582", notes=TERESA_POEMS_NOTE)
 
+BONAVENTURE_HOLINESS = Book(
+    "herder-bonaventure-holiness-of-life", "holinessoflifebe00bona", "holiness-of-life",
+    "Holiness of Life", "Bonaventure", 1260, "treatise",
+    "Holiness of Life, being St. Bonaventure's treatise De Perfectione Vitae ad Sorores, Englished "
+    "by Laurence Costello, edited by Father Wilfrid (St. Louis and London: B. Herder, 1923), "
+    "Internet Archive scan, OCR checked against the page images (5.6c)",
+    date_display="about 1260")
+
 LITTLE_FLOWERS = Book(
     "kegan-little-flowers", "littleflowersofs00unse", "little-flowers",
     "The Little Flowers of Saint Francis", "Anonymous", 1390, "other",
@@ -427,7 +435,7 @@ BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, C
                            NEWMAN_NORFOLK, NEWMAN_MIXED, NEWMAN_MEDITATIONS, CONTRA_GENTILES_4,
                            BELLARMINE_SEVEN_WORDS, BERNARD_SEASONS,
                            TERESA_EXCLAMATIONS, TERESA_CONCEPTIONS, TERESA_MAXIMS,
-                           TERESA_POEMS)
+                           TERESA_POEMS, BONAVENTURE_HOLINESS)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
