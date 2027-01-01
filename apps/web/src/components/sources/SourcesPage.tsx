@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { memo, useCallback, useDeferredValue, useEffect, useId, useMemo, useRef, useState, startTransition, type ReactNode } from "react";
 import { ExternalLink } from "lucide-react";
 import { useAppContext } from "@/components/layout/AppShell";
 import { useGuestGate } from "@/components/layout/guestGate";
@@ -22,11 +22,15 @@ import { DOUAY_RHEIMS, translationName } from "@/lib/bible-translations";
 import { certaintyTag, formatAttribution, formatDate, formatTranslation } from "@/lib/attribution";
 import { heldCountLabel } from "@/lib/held-texts";
 import { buildLibraryIndex, searchLibrary } from "@/lib/library-search";
+import { whenIdle } from "@/lib/whenIdle";
+import { useGrowingCount } from "@/lib/useGrowingCount";
 import { useLibrarySearchAnalytics } from "@/lib/useLibrarySearchAnalytics";
 
 // Continue Reading lists the most recent reading places the API returns, the first
 // two until the person asks for the rest.
 const PROGRESS_LIMIT = 6;
+// Rows drawn with the page, enough for a tall screen, and then at a time (useGrowingCount).
+const ROWS = { first: 30, step: 40 };
 const PROGRESS_COLLAPSED = 2;
 
 // The Library's search and collection, kept for the tab so they are still there on
@@ -257,7 +261,7 @@ function vat2Year(d: SourceDocument): number {
   return typeof m === "number" ? m : (d.year ?? 0);
 }
 
-function CouncilsSection({ docs, opener }: { docs: SourceDocument[]; opener: DocOpener }) {
+function CouncilsSection({ docs, limit, opener }: { docs: SourceDocument[]; limit: number; opener: DocOpener }) {
   const [vat2Open, setVat2Open] = useState(false);
 
   // The re-ingest stores Vatican II documents with metadata.council === "Second
@@ -289,7 +293,7 @@ function CouncilsSection({ docs, opener }: { docs: SourceDocument[]; opener: Doc
     <section>
       <SectionHeader collectionKey="councils" docs={docs} count={councilCount} noun="council" />
       <ul className="space-y-1.5">
-        {entries.map((entry) => {
+        {entries.slice(0, limit).map((entry) => {
           if (entry.kind === "vatican2") {
             return (
               <ExpandableGroup
@@ -304,34 +308,37 @@ function CouncilsSection({ docs, opener }: { docs: SourceDocument[]; opener: Doc
               />
             );
           }
-          const d = entry.doc;
-          const num = d.metadata?.council_number as number | undefined;
-          return (
-            <li key={d.id}>
-              <DocLink
-                doc={d}
-                opener={opener}
-                className={`w-full flex items-start justify-between gap-4 px-3 py-2 rounded bg-brand-surface text-left ${LIFT}`}
-              >
-                <div className="min-w-0">
-                  <span className="text-brand-primary text-sm">{d.title}<SourceMark doc={d} /></span>
-                  <span className="text-brand-muted text-xs ml-2">
-                    {num ? `#${num} · ` : ""}{d.year}
-                  </span>
-                  <HeldCount doc={d} />
-                  <ExcerptNotes doc={d} />
-                </div>
-                <span className="shrink-0 text-xs text-brand-muted whitespace-nowrap mt-0.5">
-                  {d.chunk_count.toLocaleString()} passages
-                </span>
-              </DocLink>
-            </li>
-          );
+          return <CouncilRow key={entry.doc.id} doc={entry.doc} opener={opener} />;
         })}
       </ul>
     </section>
   );
 }
+
+const CouncilRow = memo(function CouncilRow({ doc: d, opener }: { doc: SourceDocument; opener: DocOpener }) {
+  const num = d.metadata?.council_number as number | undefined;
+  return (
+    <li>
+      <DocLink
+        doc={d}
+        opener={opener}
+        className={`w-full flex items-start justify-between gap-4 px-3 py-2 rounded bg-brand-surface text-left ${LIFT}`}
+      >
+        <div className="min-w-0">
+          <span className="text-brand-primary text-sm">{d.title}<SourceMark doc={d} /></span>
+          <span className="text-brand-muted text-xs ml-2">
+            {num ? `#${num} · ` : ""}{d.year}
+          </span>
+          <HeldCount doc={d} />
+          <ExcerptNotes doc={d} />
+        </div>
+        <span className="shrink-0 text-xs text-brand-muted whitespace-nowrap mt-0.5">
+          {d.chunk_count.toLocaleString()} passages
+        </span>
+      </DocLink>
+    </li>
+  );
+});
 
 /**
  * An excerpt-only document's own notes on its row (4.4): its overview answers 403, so
@@ -342,7 +349,7 @@ function ExcerptNotes({ doc }: { doc: SourceDocument }) {
   return notes ? <OverviewNotes notes={notes} className="mt-1 text-xs" /> : null;
 }
 
-function DocRow({ doc, opener, nameBible = false }: {
+const DocRow = memo(function DocRow({ doc, opener, nameBible = false }: {
   doc: SourceDocument;
   opener: DocOpener;
   /** Two Bibles are listed, so a book's row names its own in words, not by its code. */
@@ -380,14 +387,14 @@ function DocRow({ doc, opener, nameBible = false }: {
       </DocLink>
     </li>
   );
-}
+});
 
-function GenericSection({ collectionKey, docs, opener }: { collectionKey: string; docs: SourceDocument[]; opener: DocOpener }) {
+function GenericSection({ collectionKey, docs, limit, opener }: { collectionKey: string; docs: SourceDocument[]; limit: number; opener: DocOpener }) {
   return (
     <section>
       <SectionHeader collectionKey={collectionKey} docs={docs} count={docs.length} noun="document" />
       <ul className="space-y-1.5">
-        {docs.map((doc) => (
+        {docs.slice(0, limit).map((doc) => (
           <DocRow key={doc.id} doc={doc} opener={opener} />
         ))}
       </ul>
@@ -398,11 +405,62 @@ function GenericSection({ collectionKey, docs, opener }: { collectionKey: string
 // One collection's section, as the full Library shows it. The unfiltered page and
 // the Collection drop-down both render through here, so they cannot drift apart
 // (issue #392).
-function CollectionSection({ collectionKey, docs, opener }: { collectionKey: string; docs: SourceDocument[]; opener: DocOpener }) {
+function CollectionSection({ collectionKey, docs, limit, opener }: { collectionKey: string; docs: SourceDocument[]; limit: number; opener: DocOpener }) {
   if (collectionKey === "bible") return <BibleSection docs={docs} opener={opener} />;
-  if (collectionKey === "councils") return <CouncilsSection docs={docs} opener={opener} />;
-  return <GenericSection collectionKey={collectionKey} docs={docs} opener={opener} />;
+  if (collectionKey === "councils") return <CouncilsSection docs={docs} limit={limit} opener={opener} />;
+  return <GenericSection collectionKey={collectionKey} docs={docs} limit={limit} opener={opener} />;
 }
+
+/** The documents themselves: sections by collection, or a text search's flat list. The first
+ *  screens come with the page and the rest just after (useGrowingCount); every heading
+ *  counts its whole section from the start. */
+const LibraryList = memo(function LibraryList({ docs, total, flat, collections, opener, nameBible }: {
+  docs: SourceDocument[];
+  /** How many documents the Library has in all. */
+  total: number;
+  flat: boolean;
+  collections: string[];
+  opener: DocOpener;
+  nameBible: boolean;
+}) {
+  const count = useGrowingCount(total, ROWS);
+  const sections = useMemo(() => {
+    if (flat) return [];
+    const byCollection = new Map<string, SourceDocument[]>();
+    for (const doc of docs) {
+      const own = byCollection.get(doc.collection);
+      if (own) own.push(doc);
+      else byCollection.set(doc.collection, [doc]);
+    }
+    // The Bible's books are in one closed row per translation, so they take up no rows.
+    let before = 0;
+    return collections.flatMap((key) => {
+      const own = byCollection.get(key);
+      if (!own) return [];
+      const section = { key, docs: own, before };
+      if (key !== "bible") before += own.length;
+      return [section];
+    });
+  }, [collections, docs, flat]);
+
+  if (flat) {
+    return (
+      <section>
+        <p className="mb-3 text-xs text-brand-muted">{docs.length} {docs.length === 1 ? "document" : "documents"}</p>
+        <ul className="space-y-1.5">
+          {docs.slice(0, count).map((doc) => <DocRow key={doc.id} doc={doc} opener={opener} nameBible={nameBible} />)}
+        </ul>
+      </section>
+    );
+  }
+  return (
+    <div className="space-y-8">
+      {sections.filter(({ before }) => before < count).map(({ key, docs: own, before }) => (
+        <CollectionSection key={key} collectionKey={key} docs={own} limit={count - before} opener={opener} />
+      ))}
+    </div>
+  );
+});
 
 export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
   const {
@@ -502,18 +560,26 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
     }
   }, [collection, isGuest, query]);
 
-  const searchIndex = useMemo(() => buildLibraryIndex(sources), [sources]);
-  const filteredSources = useMemo(() => (
-    query.trim()
-      ? searchLibrary(searchIndex, query, collection)
-      : sources.filter((source) => collection === "all" || source.collection === collection)
-  ), [collection, query, searchIndex, sources]);
-  useLibrarySearchAnalytics(query, filteredSources.length);
-  const filteredMode = query.trim().length > 0 || collection !== "all";
+  // What is typed shows at once; the documents found follow as soon as they are ready.
+  const shownQuery = useDeferredValue(query);
+  const shownCollection = useDeferredValue(collection);
   // The text search lists matching documents flat; the drop-down alone shows the
   // collection's own section.
-  const listMode = query.trim().length > 0;
-  const shownCollections = collection === "all" ? COLLECTIONS.map(({ key }) => key) : [collection];
+  const listMode = shownQuery.trim().length > 0;
+  const filteredMode = listMode || shownCollection !== "all";
+  // Built with the first search, or once the page has settled.
+  const [indexWanted, setIndexWanted] = useState(false);
+  useEffect(() => whenIdle(() => startTransition(() => setIndexWanted(true)), 5000, 2000), []);
+  const needsIndex = listMode || indexWanted;
+  const searchIndex = useMemo(() => (needsIndex ? buildLibraryIndex(sources) : null), [needsIndex, sources]);
+  const filteredSources = useMemo(() => (
+    listMode && searchIndex
+      ? searchLibrary(searchIndex, shownQuery, shownCollection)
+      : sources.filter((source) => shownCollection === "all" || source.collection === shownCollection)
+  ), [listMode, searchIndex, shownCollection, shownQuery, sources]);
+  useLibrarySearchAnalytics(shownQuery, filteredSources.length);
+  const shownCollections = useMemo(
+    () => (shownCollection === "all" ? COLLECTIONS.map(({ key }) => key) : [shownCollection]), [shownCollection]);
 
   const nonBibleSources = sources.filter((s) => s.collection !== "bible");
   const totalPassages = sources.reduce((sum, s) => sum + s.chunk_count, 0);
@@ -609,30 +675,22 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
         {!sourcesError && filteredMode && filteredSources.length === 0 && (
           <div className="py-12 text-center">
             <p className="text-sm text-brand-muted">
-              {query.trim() ? <>No documents match &ldquo;{query.trim()}&rdquo;{collection !== "all" && <> in {getCollectionMeta(collection)?.label ?? "this collection"}</>}.</> : "No Library documents match those filters."}
+              {shownQuery.trim() ? <>No documents match &ldquo;{shownQuery.trim()}&rdquo;{shownCollection !== "all" && <> in {getCollectionMeta(shownCollection)?.label ?? "this collection"}</>}.</> : "No Library documents match those filters."}
             </p>
-            {query.trim() && <p className="mt-1 text-sm text-brand-muted">Try a title, an author&apos;s name, or fewer words.</p>}
+            {shownQuery.trim() && <p className="mt-1 text-sm text-brand-muted">Try a title, an author&apos;s name, or fewer words.</p>}
             <button type="button" onClick={() => { setQuery(""); setCollection("all"); }} className="mt-3 text-sm text-brand-accent hover:underline">Clear filters</button>
           </div>
         )}
 
-        {!sourcesError && listMode && filteredSources.length > 0 && (
-          <section>
-            <p className="mb-3 text-xs text-brand-muted">{filteredSources.length} {filteredSources.length === 1 ? "document" : "documents"}</p>
-            <ul className="space-y-1.5">
-              {filteredSources.map((doc) => <DocRow key={doc.id} doc={doc} opener={opener} nameBible={bibles > 1} />)}
-            </ul>
-          </section>
-        )}
-
-        {!sourcesError && totalPassages > 0 && !listMode && filteredSources.length > 0 && (
-          <div className="space-y-8">
-            {shownCollections.map((key) => {
-              const docs = sources.filter((s) => s.collection === key);
-              if (docs.length === 0) return null;
-              return <CollectionSection key={key} collectionKey={key} docs={docs} opener={opener} />;
-            })}
-          </div>
+        {!sourcesError && totalPassages > 0 && filteredSources.length > 0 && (
+          <LibraryList
+            docs={filteredSources}
+            total={sources.length}
+            flat={listMode}
+            collections={shownCollections}
+            opener={opener}
+            nameBible={bibles > 1}
+          />
         )}
       </div>
     </div>
