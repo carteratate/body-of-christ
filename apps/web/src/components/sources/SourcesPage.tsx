@@ -439,11 +439,22 @@ const LibraryList = memo(function LibraryList({ docs, total, flat, collections, 
   const [settledRows, setSettledRows] = useState<typeof rows | null>(null);
   const settled = settledRows === rows;
   const whole = count >= total;
+  const list = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!whole) return;
+    const settle = () => {
+      // Not those on the screen or a screen away: nobody sees it when the rule starts to hold
+      // for a row in view, but the browser counts the row as having jumped.
+      const screen = window.innerHeight;
+      for (const row of list.current?.querySelectorAll("li") ?? []) {
+        const { top, bottom } = row.getBoundingClientRect();
+        row.toggleAttribute("data-near", bottom > -screen && top < 2 * screen);
+      }
+      setSettledRows(rows);
+    };
     let cancel: (() => void) | undefined;
     // From the next frame, which draws them.
-    const frame = requestAnimationFrame(() => { cancel = whenIdle(() => setSettledRows(rows), 1000, 200); });
+    const frame = requestAnimationFrame(() => { cancel = whenIdle(settle, 1000, 200); });
     return () => { cancelAnimationFrame(frame); cancel?.(); };
   }, [whole, rows]);
   const sections = useMemo(() => {
@@ -467,7 +478,7 @@ const LibraryList = memo(function LibraryList({ docs, total, flat, collections, 
 
   if (flat) {
     return (
-      <section data-rows={settled ? "settled" : ""}>
+      <section ref={list} data-rows={settled ? "settled" : ""}>
         <p className="mb-3 text-xs text-brand-muted">{docs.length} {docs.length === 1 ? "document" : "documents"}</p>
         <ul className="space-y-1.5">
           {docs.slice(0, count).map((doc) => <DocRow key={doc.id} doc={doc} opener={opener} nameBible={nameBible} />)}
@@ -476,7 +487,7 @@ const LibraryList = memo(function LibraryList({ docs, total, flat, collections, 
     );
   }
   return (
-    <div className="space-y-8" data-rows={settled ? "settled" : ""}>
+    <div ref={list} className="space-y-8" data-rows={settled ? "settled" : ""}>
       {sections.filter(({ before }) => before < count).map(({ key, docs: own, before }) => (
         <CollectionSection key={key} collectionKey={key} docs={own} limit={count - before} opener={opener} />
       ))}

@@ -91,7 +91,7 @@ const ready = (page, sel, from = 0) => page.evaluate(([s, f]) => window.__when(s
 async function visit(page, net, path, sel) {
   Object.assign(net, { js: 0, bytes: 0, n: 0, api: [] });
   await page.goto(BASE + path, { waitUntil: "commit" });
-  const main = await ready(page, sel); await page.waitForTimeout(900);
+  const main = await ready(page, sel); await page.waitForTimeout(2000); // work put off until the page is idle counts too
   const m = await page.evaluate(() => ({ lcp: __m.lcp, cls: __m.cls, long: Math.max(0, ...__m.tasks.map((t) => t[1])), tbt: __m.tasks.reduce((s, t) => s + Math.max(0, t[1] - 50), 0), dom: document.querySelectorAll("*").length, ttfb: performance.getEntriesByType("navigation")[0].responseStart, js0: performance.getEntriesByType("resource").filter((r) => /\.js/.test(r.name) && r.startTime < performance.getEntriesByType("navigation")[0].loadEventEnd).reduce((s, r) => s + r.encodedBodySize, 0) / 1024 }));
   return { main, ...m, js: net.js / 1024, kb: net.bytes / 1024, reqs: net.n, api: net.api.map((a) => a.join(" ")).join(", ") };
 }

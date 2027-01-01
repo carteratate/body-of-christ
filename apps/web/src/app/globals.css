@@ -143,7 +143,8 @@ html[data-theme="light"] .brand-logo-light {
 
 /* The Library's thousand rows on a touch screen: those off the screen are left out of the
    browser's work, which makes opening the menu and leaving the page quick. Each keeps the
-   height it was last drawn at, so nothing moves. Not where a pointer hovers, and not on a
+   height it was last drawn at, so nothing moves. Not those in view when it starts (SourcesPage
+   marks them), not where a pointer hovers, and not on a
    focused row: skipping also cuts off the raised row's shadow. Not in Safari (the only one
    with that font, or that property on a phone): its Find on Page misses skipped rows (WebKit bug 283846). */
 @supports not ((font: -apple-system-body) or (-webkit-touch-callout: none)) {
@@ -151,7 +152,7 @@ html[data-theme="light"] .brand-logo-light {
     [data-rows] li {
       contain-intrinsic-size: auto 4rem;
     }
-    [data-rows="settled"] li:not(:focus-within) {
+    [data-rows="settled"] li:not(:focus-within, [data-near]) {
       content-visibility: auto;
     }
   }
