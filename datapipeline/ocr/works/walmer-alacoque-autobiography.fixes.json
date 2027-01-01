@@ -4816,5 +4816,29 @@
   "find": "Yet, however great my faults may be, that",
   "replace": "111. The Divine Presence becomes very painful to her when she has in any way incurred His displeasure.\n\nYet, however great my faults may be, that",
   "why": "p. 123: the editors' numbered summary, printed in the side of the text beside this paragraph, set over it as its heading."
+ },
+ {
+  "passage": "0017",
+  "find": "I conld.",
+  "replace": "I could.",
+  "why": "pp. 32–33: the printer's slip \"conld\" corrected."
+ },
+ {
+  "passage": "0077",
+  "find": "chast-jsements",
+  "replace": "chastisements",
+  "why": "pp. 84–85: read on the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "or otherwise wise,",
+  "replace": "or otherwise,",
+  "why": "p. 87: read on the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "sufficiently orders ciently",
+  "replace": "sufficiently",
+  "why": "p. 97: read on the page image."
  }
 ]

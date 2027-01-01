@@ -765,6 +765,21 @@ def test_alcantara_golden_treatise():
     assert not re.search(r"[*†‡|^§¶\"«»\d]|“ | ”|\s—|—\s", text)
 
 
+def test_alacoque_autobiography():
+    doc = M.build_document(M.ALACOQUE_LIFE)
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The edition's 111 numbered summaries, printed in the side of the text, are its headings.
+    assert [int(n) for n in re.findall(r"^(\d{1,3})\. [A-Z“]", text, re.M)] == list(range(1, 112))
+    assert len({p.chapter_key for p in doc.passages}) == 105
+    assert doc.passages[0].content.split("\n\n")[1] == "LIVE ✠ JESUS!"
+    assert text.endswith("than over a soul in trouble and disquietude.")
+    # Words that stood beside a summary, and a note at a page's foot.
+    assert "I was now sent to one of my uncles whose daughter was a religious" in text
+    assert "both from my quick and sensitive nature as also from creatures and the devil" in text
+    assert "torn in the original" not in text
+    assert not re.search(r"[*†‡|^§¶\"«»]|“ | ”|\s—|—\s|[a-z]\d", text)
+
+
 def test_no_card_credits_an_anonymous_translation_to_a_translator():
     # An unnamed translation's line is named in `card_notes._TRANSLATIONS_AS_IS`; one left out of
     # it would read "Translated by Anonymous translation (…)".
