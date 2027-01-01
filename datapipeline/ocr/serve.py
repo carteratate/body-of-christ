@@ -17,7 +17,7 @@ from collections.abc import Callable
 from importlib import import_module
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, quote
+from urllib.parse import parse_qs, quote, urlsplit
 from urllib.request import urlopen
 
 from ocr.gate import evaluate, record, start_check, text_hash
@@ -197,6 +197,10 @@ def serve(workdirs: list[WorkDir], by: str, port: int) -> None:
             self._send(200, render(workdirs))
 
         def do_POST(self) -> None:
+            # Only this page's own buttons: a browser names the page a form was sent from.
+            if urlsplit(self.headers.get("Origin") or "").netloc != self.headers.get("Host"):
+                self._send(403, "Open this page and use its buttons.")
+                return
             length = int(self.headers.get("Content-Length", 0))
             form = parse_qs(self.rfile.read(length).decode(), keep_blank_values=True)
             work, _, passage = form["key"][0].partition("|")
