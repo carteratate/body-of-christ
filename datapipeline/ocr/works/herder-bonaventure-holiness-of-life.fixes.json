@@ -747,12 +747,6 @@
   "why": "'touch, ”' is printed 'touch,”': the name of God, a note sign or the quotation marks set as in the book."
  },
  {
-  "passage": "0070",
-  "find": "GOD",
-  "replace": "God",
-  "why": "'GOD' is printed 'God': the name of God, a note sign or the quotation marks set as in the book."
- },
- {
   "passage": "0076",
   "find": "life.’’",
   "replace": "life.”",
@@ -798,7 +792,7 @@
   "passage": "0001",
   "find": "God, Preface\n\nin",
   "replace": "God,",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the running head, read into the text"
  },
  {
   "passage": "0002",
@@ -894,7 +888,7 @@
   "passage": "0027",
   "find": "self.” 18 CHAPTER",
   "replace": "self.”\n\nCHAPTER",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print opens a paragraph here"
  },
  {
   "passage": "0028",
@@ -1146,7 +1140,7 @@
   "passage": "0035",
   "find": "proud. CHAPTER",
   "replace": "proud.\n\nCHAPTER",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print opens a paragraph here"
  },
  {
   "passage": "0036",
@@ -1170,7 +1164,7 @@
   "passage": "0037",
   "find": "‘'An",
   "replace": "“An",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "a quotation mark misread by the scan"
  },
  {
   "passage": "0037",
@@ -1344,7 +1338,7 @@
   "passage": "0043",
   "find": "Amen. CHAPTER",
   "replace": "Amen.\n\nCHAPTER",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print opens a paragraph here"
  },
  {
   "passage": "0044",
@@ -1482,7 +1476,7 @@
   "passage": "0048",
   "find": "peace.” 111 CHAPTER",
   "replace": "peace.”\n\nCHAPTER",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print opens a paragraph here"
  },
  {
   "passage": "0049",
@@ -1692,7 +1686,7 @@
   "passage": "0059",
   "find": "desires.” 143 CHAPTER",
   "replace": "desires.”\n\nCHAPTER",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print opens a paragraph here"
  },
  {
   "passage": "0059",
@@ -1926,13 +1920,7 @@
   "passage": "0070",
   "find": "Christ.” CHAPTER",
   "replace": "Christ.”\n\nCHAPTER",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
- },
- {
-  "passage": "0070",
-  "find": "God",
-  "replace": "GOD",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print opens a paragraph here"
  },
  {
   "passage": "0071",
@@ -1986,7 +1974,7 @@
   "passage": "0072",
   "find": "'‘To",
   "replace": "“To",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "a quotation mark misread by the scan"
  },
  {
   "passage": "0072",
@@ -2010,7 +1998,7 @@
   "passage": "0074",
   "find": "mind.” 192 CHAPTER",
   "replace": "mind.”\n\nCHAPTER",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print opens a paragraph here"
  },
  {
   "passage": "0075",
@@ -2046,13 +2034,13 @@
   "passage": "0075",
   "find": "your virtuous habits",
   "replace": "your virtuous habits.",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print has the full stop"
  },
  {
   "passage": "0076",
   "find": "tuous habits. Make",
   "replace": "Make",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the half of a broken word, given twice"
  },
  {
   "passage": "0076",
@@ -2196,114 +2184,132 @@
   "passage": "0004",
   "find": "Seraph — to",
   "replace": "Seraph—to",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print sets its dashes close"
  },
  {
   "passage": "0007",
   "find": "comparison, — Bonaventure",
   "replace": "comparison,—Bonaventure",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print sets its dashes close"
  },
  {
   "passage": "0017",
   "find": "theology, — a",
   "replace": "theology,—a",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print sets its dashes close"
  },
  {
   "passage": "0027",
   "find": "Bernard: — “If",
   "replace": "Bernard:—“If",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print sets its dashes close"
  },
  {
   "passage": "0027",
   "find": "are, — and",
   "replace": "are,—and",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print sets its dashes close"
  },
  {
   "passage": "0037",
   "find": "hospitality — for",
   "replace": "hospitality—for",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print sets its dashes close"
  },
  {
   "passage": "0037",
   "find": "pleasure — He",
   "replace": "pleasure—He",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print sets its dashes close"
  },
  {
   "passage": "0050",
   "find": "good — opportunities",
   "replace": "good—opportunities",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print sets its dashes close"
  },
  {
   "passage": "0061",
   "find": "Calvary — a",
   "replace": "Calvary—a",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print sets its dashes close"
  },
  {
   "passage": "0075",
   "find": "works — and",
   "replace": "works—and",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print sets its dashes close"
  },
  {
   "passage": "0075",
   "find": "so — be",
   "replace": "so—be",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print sets its dashes close"
  },
  {
   "passage": "0079",
   "find": "body — good",
   "replace": "body—good",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print sets its dashes close"
  },
  {
   "passage": "0002",
   "find": "me. Let",
   "replace": "me.\n\nLet",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print opens a paragraph here"
  },
  {
   "passage": "0040",
   "find": "you.” Since",
   "replace": "you.”\n\nSince",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print opens a paragraph here"
  },
  {
   "passage": "0048",
   "find": "hearer.” It",
   "replace": "hearer.”\n\nIt",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print opens a paragraph here"
  },
  {
   "passage": "0054",
   "find": "most recesses",
   "replace": "recesses",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the half of a broken word, given twice"
  },
  {
   "passage": "0064",
   "find": "goodness.” Consider",
   "replace": "goodness.”\n\nConsider",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print opens a paragraph here"
  },
  {
   "passage": "0075",
   "find": "fulfilment filment of",
   "replace": "fulfilment of",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the half of a broken word, given twice"
  },
  {
   "passage": "0078",
   "find": "table. There",
   "replace": "table.\n\nThere",
-  "why": "a note call, and the page’s notes and heads, which are not the text"
+  "why": "the print opens a paragraph here"
+ },
+ {
+  "passage": "0078",
+  "find": "taste, —and",
+  "replace": "taste,—and",
+  "why": "the print sets its dashes close"
+ },
+ {
+  "passage": "0071",
+  "find": "nothingnesss",
+  "replace": "nothingness",
+  "why": "a misprint of the print; corrected so readers and search find the word"
+ },
+ {
+  "passage": "0028",
+  "find": "To excel in virtue and yet",
+  "replace": "“To excel in virtue and yet",
+  "why": "the printer left out the opening quotation mark; corrected"
  }
 ]

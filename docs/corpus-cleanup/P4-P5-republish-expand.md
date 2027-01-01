@@ -2537,9 +2537,9 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - At merge: move the scan folder into the shared `sources/theologians/`.
 - **As built (Bonaventure's *Holiness of Life*, 1 Jan 2027; held for the books publish batch; stacked on Teresa's minor works; ordered by Carter 31 Dec 2026):**
   - Edition: *Holiness of Life, being St. Bonaventure's treatise De Perfectione Vitae ad Sorores*, Englished by Laurence Costello, edited by Father Wilfrid (St. Louis and London: B. Herder, 1923; imprimatur St. Louis, 19 March 1923), Internet Archive `holinessoflifebe00bona`.
-  - One document, his Preface and 8 chapters, 32 passages, 88,855 characters. Left out: the Archbishop of Birmingham's foreword, the editor's introduction, page-foot notes and the index.
-  - OCR work `herder-bonaventure-holiness-of-life`: AI readers (Opus) checked every printed line against its photograph, with planted errors among the lines; 386 tracked fixes, no model-correction step.
-  - Checks: a fresh AI checker compared 26 passages, 2 of them holding 6 planted errors, with the page images: all 6 found, and six slips of ours (two word-ends repeated at a page turn, four paragraphs run on at the top of a page), put right. The top of every page was then looked at for paragraph breaks, and one more was put right.
+  - One document, his Preface and 8 chapters, 32 passages, 88,854 characters. Left out: the Archbishop of Birmingham's foreword, the editor's introduction, page-foot notes and the index.
+  - OCR work `herder-bonaventure-holiness-of-life`: AI readers (Opus) checked every printed line against its photograph, with planted errors among the lines; 387 tracked fixes, no model-correction step.
+  - Checks: a fresh AI checker compared 26 passages, 2 of them holding 6 planted errors, with the page images: all 6 found, and six slips of ours (two word-ends repeated at a page turn, four paragraphs run on at the top of a page), put right. The top of every page was then looked at for paragraph breaks, and one more was put right. An independent AI review then read all 32 passages and compared every page (102) with its image: no misread, lost or doubled word; a space before a dash, a misprint and a missing opening quotation mark were put right.
   - At merge: move the scan folder into the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
