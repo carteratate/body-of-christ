@@ -107,7 +107,8 @@ def test_dots_are_one_ellipsis():
 
 # Prayers whose opening mark Fisher's printer never closed: each quotes a verse in marks of its own.
 LEFT_OPEN = ("“O my Lord God, behold", "“Good Lord, since Thy time is everlasting",
-             "“Blessed Lord, Thou in manner forgettest")
+             "“Blessed Lord, Thou in manner forgettest",
+             "“Henceforth, oh my sons, ye will no longer")
 
 
 @pytest.mark.parametrize("book", M.BOOKS, ids=lambda b: b.slug)
@@ -977,3 +978,24 @@ def test_newman_meditations_and_devotions():
     assert text.count("Counsellor of Popes") == 1
     # A slip in both printings, set right: "delight Thyself in in heaven".
     assert "delight Thyself in heaven" in text
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.ANGELA_CONSOLATION.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_angela_of_foligno_book_of_divine_consolation():
+    doc = M.build_document(M.ANGELA_CONSOLATION)
+    text = "\n\n".join(p.content for p in doc.passages)
+    keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages))
+    assert keys[:2] == ["1/conversion", "1/1"]
+    assert keys[2:41] == [f"2/{n}" for n in range(1, 40)]
+    assert keys[41:] == [
+        *(f"3/vision-{n}" for n in range(1, 11)), *(f"3/passion-{n}" for n in range(1, 8)),
+        *(f"3/altar-{n}" for n in range(1, 8)), "3/virgin-1", "3/virgin-2",
+        *(f"3/children-{n}" for n in range(1, 5)), "3/tribulations-1", "3/tribulations-2",
+        "3/salvation", "last-writing", "testament", "passing-away"]
+    # The scan lost most hyphens at the line's end, and read one line twice.
+    assert "the love and the enlightened knowledge of God shall be ever with thee" in text
+    assert "esteemed spiritual and be beloved of the spiritually minded" in text
+    assert not re.search(r"\b(?:where fore|there fore|under stand|be cause|him self)\b", text)
+    # The printer's closing lines, the translator's notes and their calls are left out.
+    assert not re.search(r"Here end|noted personage|[*†‡|^§¶\"«»<>\[\]]|“ | ”|\s—|— |[a-z;]\s?\d", text)

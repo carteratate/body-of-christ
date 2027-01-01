@@ -340,6 +340,16 @@ MONTFORT_SECRET = Book(
     "Art and Book Company, 1909), Internet Archive scan, OCR checked against the page images "
     "(5.6c)", date_display="by 1716")
 
+ANGELA_NOTE = ("Dictated to her confessor, the Franciscan friar Arnaldo, who wrote it down in Latin; the "
+               "account of her death is by her companions. Translated from an old Italian version, "
+               "which put the parts in another order.")
+ANGELA_CONSOLATION = Book(
+    "chatto-angela-divine-consolation", "divineconsolatio00angeuoft", "book-of-divine-consolation",
+    "The Book of Divine Consolation", "Angela of Foligno", 1309, "treatise",
+    "The Book of Divine Consolation of the Blessed Angela of Foligno, translated from the Italian "
+    "by Mary G. Steegmann (London: Chatto and Windus; New York: Duffield, 1909), Internet Archive "
+    "scan, OCR checked against the page images (5.6c)", date_display="by 1309", notes=ANGELA_NOTE)
+
 LITTLE_FLOWERS = Book(
     "kegan-little-flowers", "littleflowersofs00unse", "little-flowers",
     "The Little Flowers of Saint Francis", "Anonymous", 1390, "other",
@@ -461,7 +471,7 @@ BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, C
                            BELLARMINE_SEVEN_WORDS, BERNARD_SEASONS,
                            TERESA_EXCLAMATIONS, TERESA_CONCEPTIONS, TERESA_MAXIMS,
                            TERESA_POEMS, BONAVENTURE_HOLINESS, ALCANTARA_TREATISE,
-                           MONTFORT_SECRET)
+                           MONTFORT_SECRET, ANGELA_CONSOLATION)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close

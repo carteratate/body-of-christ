@@ -286,6 +286,11 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         "His words as others recorded them: the catechisms and homilies in Alfred Monnin's book, the "
         "exhortations in a French book of 1856. Monnin's introductions and his portrait of the saint "
         "are not included here."),
+    # 5.6c's Book of Divine Consolation (`ingest.scanned_books.ANGELA_NOTE`).
+    **_fact_as_is("overview", "authorship",
+        "Dictated to her confessor, the Franciscan friar Arnaldo, who wrote it down in Latin; the "
+        "account of her death is by her companions. Translated from an old Italian version, which put "
+        "the parts in another order."),
     # 5.6c's Dialogue of Catherine of Siena (`ingest.scanned_books.CATHERINE_NOTE`).
     **_fact_as_is("overview", "incomplete",
         "This edition leaves out a later group of chapters on God's providence, 135 to 153 in the "
