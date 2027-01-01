@@ -9,7 +9,7 @@ import uuid
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from fastapi.responses import StreamingResponse
 
-from app import corpus_lifecycle, corpus_schema, curated_examples
+from app import corpus_lifecycle, corpus_schema, curated_examples, recent_passages
 from app.config import settings
 from app.db import get_pool
 from app.footnotes import fetch_footnotes, has_footnotes
@@ -27,6 +27,7 @@ from app.models.search import (
     SearchResultsResponse,
     SearchSummary,
 )
+from app.models.text import RequestText
 from app.rag.constants import VALID_COLLECTIONS
 from app.rag.outcomes import CollectionOutcome, PersistedSearchOutcome
 from app.rag.pipeline import run_search_pipeline
@@ -129,6 +130,8 @@ async def search(
             user_id=user.user_id,
             search_plan=plan,
         ):
+            if event.get("type") == "chunk":
+                _remember_shown(user, [event["chunk_id"]])
             yield f"data: {json.dumps(event, default=str)}\n\n"
 
     return StreamingResponse(
@@ -136,6 +139,14 @@ async def search(
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )
+
+
+def _remember_shown(user: AuthUser, chunk_ids) -> None:
+    """Best-effort: it only lets the reader save what is on their screen."""
+    try:
+        recent_passages.remember(user.user_id, chunk_ids)
+    except Exception as exc:
+        logger.warning("shown passages not remembered (%s)", exc.__class__.__name__)
 
 
 def _encode_history_cursor(created_at: datetime.datetime, search_id: uuid.UUID) -> str:
@@ -151,8 +162,9 @@ def _decode_history_cursor(cursor: str) -> tuple[datetime.datetime, uuid.UUID]:
         created_at = datetime.datetime.fromisoformat(created_at_raw)
         if created_at.tzinfo is None:
             raise ValueError("cursor timestamp must include a timezone")
-        return created_at, uuid.UUID(search_id_raw)
-    except (ValueError, UnicodeDecodeError, binascii.Error) as exc:
+        # In UTC here, as the query sends it: a date at the edge of the calendar overflows.
+        return created_at.astimezone(datetime.timezone.utc), uuid.UUID(search_id_raw)
+    except (ValueError, OverflowError, UnicodeDecodeError, binascii.Error) as exc:
         raise HTTPException(status_code=422, detail="Invalid history cursor") from exc
 
 
@@ -178,7 +190,7 @@ def _question_slug(filters: dict | None) -> str | None:
 async def list_searches(
     limit: int = Query(default=50, ge=1, le=50),
     cursor: str | None = Query(default=None, max_length=256),
-    q: str | None = Query(default=None, min_length=1, max_length=200),
+    q: RequestText | None = Query(default=None, min_length=1, max_length=200),
     user: AuthUser = Depends(get_current_user),
 ) -> SearchHistoryResponse:
     """Return one cursor-paginated page of the user's search history."""
@@ -515,6 +527,15 @@ async def delete_search(
     search_uuid = parse_uuid(search_id, "search_id")
 
     pool = require_pool(get_pool())
+
+    # Its results may still be on screen, where each can be saved.
+    try:
+        rows = await pool.fetch(
+            """SELECT r.chunk_id FROM retrievals r JOIN searches s ON s.id = r.search_id
+               WHERE s.id = $1 AND s.user_id = $2""", search_uuid, user.user_id)
+        _remember_shown(user, [row["chunk_id"] for row in rows])
+    except Exception as exc:
+        logger.warning("delete_search: results not remembered (%s)", exc.__class__.__name__)
 
     try:
         result = await pool.execute(

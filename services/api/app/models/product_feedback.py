@@ -2,13 +2,15 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from app.models.text import RequestText
+
 
 class ProductFeedbackCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
     category: Literal["bug", "content", "feature", "general"]
-    message: str = Field(..., min_length=10, max_length=5000)
+    message: RequestText = Field(..., min_length=10, max_length=5000)
     contact_allowed: bool = False
-    route: Optional[str] = Field(default=None, min_length=1, max_length=200)
+    route: Optional[RequestText] = Field(default=None, min_length=1, max_length=200)
     viewport_width: Optional[int] = Field(default=None, ge=200, le=10000)
     viewport_height: Optional[int] = Field(default=None, ge=200, le=10000)
     search_id: Optional[str] = None

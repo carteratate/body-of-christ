@@ -3,6 +3,7 @@ from typing import Optional
 
 from app.models.corpus import PassageStatus, Redirect, Tombstone
 from app.models.search import Footnote, PassageHeading, PassageSource
+from app.models.text import RequestText
 
 
 class BookmarkCreate(BaseModel):
@@ -10,7 +11,7 @@ class BookmarkCreate(BaseModel):
 
 
 class BookmarkNoteUpdate(BaseModel):
-    note: Optional[str] = Field(None, max_length=3000)
+    note: Optional[RequestText] = Field(None, max_length=3000)
 
 
 class BookmarkSource(PassageSource):

@@ -9,6 +9,8 @@ from app.logging_setup import configure_logging
 configure_logging(settings.log_format)
 
 from fastapi import FastAPI
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
@@ -17,6 +19,7 @@ from starlette.responses import JSONResponse
 from app import corpus_schema
 from app.corpus_lifecycle import CorpusLifecycleError
 from app.db import close_pool, get_pool, init_pool
+from app.guest_identity import from_our_proxy
 from app.rag.api_keys import close_api_keys, init_api_keys, is_ready as hyde_is_ready
 from app.rag.steps.embed import close_embed, init_embed, is_ready as embed_is_ready
 from app.rag.steps.hyde_luna import close as close_hyde_luna, init as init_hyde_luna
@@ -137,14 +140,17 @@ async def lifespan(app: FastAPI):
             f"CORPUS_READ_SCHEMA is {settings.corpus_read_schema!r}: the API serves only "
             "the public schema"
         )
+    if not settings.internal_api_secret:
+        # Every route trusts the web server to be its only caller.
+        if settings.app_env == "production":
+            raise RuntimeError("INTERNAL_API_SECRET is required in production")
+        logger.warning("INTERNAL_API_SECRET is not set — all requests will bypass the secret check")
     try:
         await init_pool()
     except Exception as exc:
         logger.warning("DB pool init failed (%s); starting without DB", exc.__class__.__name__)
     # Which corpus-cleanup objects (0042) exist; re-read lazily every five minutes.
     await corpus_schema.current()
-    if not settings.internal_api_secret:
-        logger.warning("INTERNAL_API_SECRET is not set — all requests will bypass the secret check")
     init_embed()
     init_qdrant()
     # Whether search can filter on `searchable` yet (2.2b); re-read every five minutes.
@@ -188,7 +194,9 @@ async def lifespan(app: FastAPI):
     await close_pool()
 
 
-app = FastAPI(title="theocorpus-api", lifespan=lifespan)
+# A path with a stray slash at its end is not found, not redirected: behind the proxies the
+# redirect would name this server's own plain http address.
+app = FastAPI(title="theocorpus-api", lifespan=lifespan, redirect_slashes=False)
 
 
 @app.exception_handler(CorpusLifecycleError)
@@ -198,13 +206,30 @@ async def _corpus_lifecycle_error(request: Request, exc: CorpusLifecycleError) -
     return JSONResponse(status_code=exc.status_code, content=exc.body)
 
 
+@app.exception_handler(RequestValidationError)
+async def _invalid_request(request: Request, exc: RequestValidationError) -> JSONResponse:
+    """FastAPI's own 422. It repeats the value it refuses, which JSON may be unable to
+    carry (NaN, text that is not Unicode): then each error is sent without it."""
+    try:
+        return await request_validation_exception_handler(request, exc)
+    except Exception:
+        def text(value: object) -> str:
+            return str(value).encode("utf-8", "replace").decode("utf-8")
+
+        return JSONResponse(status_code=422, content={"detail": [
+            {"type": text(error.get("type")), "msg": text(error.get("msg")),
+             "loc": [part if isinstance(part, int) else text(part)
+                     for part in error.get("loc", ())]}
+            for error in exc.errors()]})
+
+
 class InternalSecretMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
         if request.url.path in ("/health", "/health/db", "/health/search"):
             return await call_next(request)
         if not settings.internal_api_secret:
             return await call_next(request)
-        if request.headers.get("x-internal-secret") != settings.internal_api_secret:
+        if not from_our_proxy(request):
             return JSONResponse(status_code=401, content={"detail": "Unauthorized"})
         return await call_next(request)
 

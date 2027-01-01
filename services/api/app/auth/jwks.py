@@ -1,10 +1,20 @@
+"""The keys Supabase signs sessions with, refreshed every `supabase_jwks_ttl_seconds`.
+
+A session signed by a key not in the cache asks for a refresh at once, since the key may be
+new, and at most once every 30 seconds. When a refresh fails the keys held stay in use."""
 import asyncio
+import logging
+import math
 import time
 from typing import Any
 
 import httpx
 
 from app.config import settings
+
+logger = logging.getLogger(__name__)
+
+_REFRESH_PAUSE_SECONDS = 30.0
 
 # { "jwks": <raw jwks dict>, "fetched_at": <monotonic float> }
 _cache: dict[str, Any] = {}
@@ -15,6 +25,22 @@ _lock = asyncio.Lock()
 # waited, and takes that fetch's outcome instead of fetching again.
 _generation = 0
 _last_error: Exception | None = None
+# When a refresh was last asked for by an unknown key, and when one last failed.
+_forced_at = -math.inf
+_failed_at = -math.inf
+
+
+class JwksUnavailable(RuntimeError):
+    """No key has been read yet, and reading them failed."""
+
+
+def _paused(since: float) -> bool:
+    return time.monotonic() - since < _REFRESH_PAUSE_SECONDS
+
+
+def last_refresh_failed() -> bool:
+    """Whether the keys held may be behind Supabase's."""
+    return _last_error is not None
 
 
 def _is_stale() -> bool:
@@ -28,36 +54,46 @@ async def _fetch_from_remote() -> dict[str, Any]:
     async with httpx.AsyncClient() as client:
         response = await client.get(url, timeout=10.0)
         response.raise_for_status()
-        return response.json()
+        keys = response.json()
+    if not isinstance(keys, dict) or not isinstance(keys.get("keys"), list) or not keys["keys"]:
+        raise ValueError("JWKS answer holds no keys")
+    return keys
+
+
+def _usable(force_refresh: bool) -> bool:
+    """Whether the keys held answer this call without a fetch."""
+    if not _cache:
+        return False
+    if force_refresh:
+        return _paused(_forced_at)
+    return not _is_stale() or _paused(_failed_at)
 
 
 async def get_jwks(force_refresh: bool = False) -> dict[str, Any]:
-    global _generation, _last_error
+    """The keys. Raises `JwksUnavailable` only when there are none to answer with."""
+    global _generation, _last_error, _forced_at, _failed_at
 
-    # Fast path: no lock needed if cache is warm and no forced refresh.
-    if not force_refresh and not _is_stale():
+    # Fast path: no lock needed.
+    if _usable(force_refresh):
         return _cache["jwks"]
 
     seen = _generation
     async with _lock:
-        # Re-check now that we hold the lock: another coroutine may have refreshed.
-        if not force_refresh and not _is_stale():
-            return _cache["jwks"]
-        if _generation != seen:
-            # A fetch finished while we waited. Share a failure rather than retrying in
-            # turn behind the lock; after a success, a forced refresh has its fresh keys.
-            if _last_error is not None:
-                raise _last_error
-            return _cache["jwks"]
-
-        try:
-            fresh = await _fetch_from_remote()
-        except Exception as exc:
-            _last_error = exc
+        # A fetch may have finished while we waited: take its outcome, good or bad, rather
+        # than fetch in turn behind the lock.
+        if _generation == seen and not _usable(force_refresh):
+            try:
+                fresh = await _fetch_from_remote()
+            except Exception as exc:
+                logger.warning("JWKS refresh failed (%s)", exc.__class__.__name__)
+                _last_error, _failed_at = exc, time.monotonic()
+            else:
+                _cache["jwks"] = fresh
+                _cache["fetched_at"] = time.monotonic()
+                _last_error, _failed_at = None, -math.inf
+            if force_refresh:
+                _forced_at = time.monotonic()
             _generation += 1
-            raise
-        _cache["jwks"] = fresh
-        _cache["fetched_at"] = time.monotonic()
-        _last_error = None
-        _generation += 1
-        return fresh
+        if not _cache:
+            raise JwksUnavailable from _last_error
+        return _cache["jwks"]

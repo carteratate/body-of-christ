@@ -138,3 +138,9 @@ def document_ids() -> frozenset[str]:
     """Every document a question names: the only documents the guest reader exception
     covers."""
     return frozenset(p.document_id for e in examples().values() for p in e.passages)
+
+
+@lru_cache(maxsize=1)
+def passage_ids() -> frozenset[uuid.UUID]:
+    """Every passage a question page names."""
+    return frozenset(uuid.UUID(p.chunk_id) for e in examples().values() for p in e.passages)

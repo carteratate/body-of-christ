@@ -37,6 +37,12 @@ def test_sources_returns_real_document_ids():
 
 # ── The public Library (pre-outreach sprint, workstream 2) ──────────────────────────
 
+def _public_library() -> sources.PublicLibraryResponse:
+    """`GET /v1/library`, read back from the bytes it sends."""
+    return sources.PublicLibraryResponse.model_validate_json(
+        bytes(asyncio.run(sources.get_public_library()).body))
+
+
 _FULL_METADATA = {
     "council": "Second Vatican Council", "council_number": 21, "document_type": "constitution", "year": 1964,
     "pope": "Pope Paul VI", "genre": "dogmatic-constitution", "form": None,
@@ -90,7 +96,7 @@ def test_public_library_does_not_serve_a_cached_list_read_without_the_filter(mon
         monkeypatch.setattr(corpus_schema, "_cached", corpus_schema.LEGACY)
         asyncio.run(get_sources(user=AuthUser(user_id="u", email=None)))  # cached, unfiltered
         monkeypatch.setattr(corpus_schema, "_cached", dataclasses.replace(corpus_schema.LEGACY, retired=True))
-        resp = asyncio.run(sources.get_public_library())
+        resp = _public_library()
     assert resp.sources
     assert "retired_at IS NULL" in pool.conn.fetch.await_args_list[2].args[0]
 
@@ -108,7 +114,7 @@ def test_public_library_sends_only_the_public_metadata():
     pool = FakePool()
     pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}]]
     with _fresh_public(pool):
-        resp = asyncio.run(sources.get_public_library())
+        resp = _public_library()
     by_id = {s.id: s for s in resp.sources}
     lg = by_id["d-lg"]
     assert set(lg.metadata) <= sources.PUBLIC_METADATA_KEYS
@@ -150,9 +156,9 @@ def test_public_library_does_not_reach_the_database_while_fresh():
     pool = FakePool()
     pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}]]
     with _fresh_public(pool):
-        first = asyncio.run(sources.get_public_library())
+        first = _public_library()
         pool.conn.fetch.side_effect = AssertionError("no query while the public list is fresh")
-        second = asyncio.run(sources.get_public_library())
+        second = _public_library()
     assert first == second
     assert len(pool.acquire_timeouts) == 1
 
@@ -178,7 +184,7 @@ def test_public_library_refuses_a_catalogue_read_without_the_retirement_filter(m
     pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}]]
     with _fresh_public(pool):
         with pytest.raises(HTTPException) as err:
-            asyncio.run(sources.get_public_library())
+            _public_library()
     assert err.value.status_code == 503
     assert "retired_at" not in pool.conn.fetch.await_args_list[0].args[0]
 
@@ -192,7 +198,7 @@ def test_public_library_refuses_when_reader_access_cannot_be_read(error):
     pool.conn.fetch.side_effect = [_rows(), error]
     with _fresh_public(pool):
         with pytest.raises(HTTPException) as err:
-            asyncio.run(sources.get_public_library())
+            _public_library()
     assert err.value.status_code == 503
 
 
@@ -202,7 +208,7 @@ def test_public_library_marks_only_public_domain_full_text_documents_open_to_gue
     pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}]]
     ids = [r["id"] for r in _rows()]
     with _fresh_public(pool), patch.object(public_domain, "document_ids", return_value=frozenset(ids)):
-        resp = asyncio.run(sources.get_public_library())
+        resp = _public_library()
     for s in resp.sources:
         # Listed as public domain, yet only the full-text ones open; d-ccc is excerpt-only.
         assert s.open_to_guests == (s.reader_access == "full"), s.id
@@ -211,7 +217,7 @@ def test_public_library_marks_only_public_domain_full_text_documents_open_to_gue
     with _fresh_public(pool):
         pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}]]
         with patch.object(public_domain, "document_ids", return_value=frozenset()):
-            assert not any(s.open_to_guests for s in asyncio.run(sources.get_public_library()).sources)
+            assert not any(s.open_to_guests for s in _public_library().sources)
 
 
 def test_signed_in_library_can_leave_out_the_metadata_no_page_reads():
@@ -226,3 +232,43 @@ def test_signed_in_library_can_leave_out_the_metadata_no_page_reads():
         assert trimmed.model_dump(exclude={"metadata"}) == whole.model_dump(exclude={"metadata"})
     # The cached list itself is untouched.
     assert "source_file" in next(s for s in full.sources if s.id == "d-lg").metadata
+
+
+def test_public_library_is_built_once_and_again_as_soon_as_a_document_closes():
+    from tests.helpers import route_client
+
+    pool = FakePool()
+    pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}], [{"id": "d-ccc"}],
+                                   [{"id": "d-ccc"}, {"id": "d-lg"}]]
+    builds = []
+    build = sources._public_library
+    client = route_client(sources.router, user_id=None)
+    with _fresh_public(pool), patch.object(
+            sources, "_public_library", lambda library: builds.append(1) or build(library)):
+        first = client.get("/v1/library")
+        assert first.headers["content-type"] == "application/json"
+        assert first.headers["cache-control"] == "private, no-cache"
+        # Exactly what FastAPI would have sent from the model.
+        assert first.json() == build(asyncio.run(sources._library(public=True))).model_dump(mode="json")
+        again = client.get("/v1/library", headers={"if-none-match": first.headers["etag"]})
+        assert (again.status_code, again.content) == (304, b"")
+        sources._public_excerpt_ts -= sources._PUBLIC_EXCERPT_TTL  # a minute later: unchanged
+        assert client.get("/v1/library").content == first.content
+        assert len(builds) == 1
+        sources._public_excerpt_ts -= sources._PUBLIC_EXCERPT_TTL  # and then one has closed
+        closed = client.get("/v1/library", headers={"if-none-match": first.headers["etag"]})
+    assert closed.status_code == 200 and closed.headers["etag"] != first.headers["etag"]
+    assert {s["id"] for s in closed.json()["sources"] if s["reader_access"] == "excerpt"} == {
+        "d-ccc", "d-lg"}
+    assert len(builds) == 2
+
+
+def test_public_library_that_cannot_be_checked_is_refused_though_one_was_built():
+    pool = FakePool()
+    pool.conn.fetch.side_effect = [_rows(), [], RuntimeError("db down")]
+    with _fresh_public(pool):
+        _public_library()
+        sources._public_excerpt_ts -= sources._PUBLIC_EXCERPT_TTL
+        with pytest.raises(HTTPException) as err:
+            _public_library()
+    assert err.value.status_code == 503

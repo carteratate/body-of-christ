@@ -789,3 +789,67 @@ async def test_notices_and_redirects_survive_deleting_retired_rows(db, cluster):
             DELETE FROM corpus_tombstones WHERE id IN ('{p_cut}', '{gone_doc}');
             DELETE FROM chunks WHERE id = '{p_hop}';
         """)
+
+
+# --- chapter sizes ----------------------------------------------------------------------
+
+async def test_chapter_sizes_are_measured_once_until_the_library_changes(cluster, monkeypatch):
+    """Kept for a minute, but a publish shows at once, and a book that closes or is removed
+    is refused at once although its measurement is kept."""
+    from app.routes import documents
+    from tests.helpers import guest_request
+
+    monkeypatch.setattr(documents, "_sizes_kept", type(documents._sizes_kept)())
+
+    async def sizes() -> dict[str, int]:
+        answer = await documents.get_chapter_sizes(LIVE, guest_request(None))
+        return {c.chapter_key: c.characters for c in answer.chapters}
+
+    with corpus_cluster("tc-sizes-", USER_TABLES, SEED) as own:
+        async with _pool_on(own) as pool:
+            before = await sizes()
+            assert before == {"c1": len("first text") + len("returning text"),
+                              "c2": len("renumbered text")}
+            await pool.execute("UPDATE chunks SET content = 'longer first text' WHERE id = $1", P_CURRENT)
+            assert await sizes() == before                       # kept
+            for key, (at, measured) in list(documents._sizes_kept.items()):
+                documents._sizes_kept[key] = (at - documents._SIZES_KEPT_SECONDS, measured)
+            assert (await sizes())["c1"] == before["c1"] + 7     # for a minute
+
+            async with pool.acquire() as conn, conn.transaction():
+                await conn.execute("UPDATE chunks SET retired_at = now(), "
+                                   "position = -1000050 WHERE id = $1", P_NEW)
+                await conn.execute("UPDATE corpus_publishes SET applied_at = now() WHERE id = 'rel-1'")
+            assert "c2" not in await sizes()                     # a publish shows at once
+
+            await pool.execute("UPDATE documents SET reader_access = 'excerpt' WHERE id = $1", LIVE)
+            with pytest.raises(HTTPException) as closed:
+                await sizes()
+            assert closed.value.status_code == 403
+            await pool.execute("UPDATE documents SET reader_access = 'full', retired_at = now() "
+                               "WHERE id = $1", LIVE)
+            await pool.execute("DELETE FROM corpus_redirects WHERE new_document_id = $1", LIVE)
+            await pool.execute(
+                """INSERT INTO corpus_tombstones (entity, id, document_id, retired_at, publish_id,
+                       removal_key, rule, reason_code, public_reason, snapshot)
+                   VALUES ('document', $1, $1, now(), 'rel-1', 'rm-9', 'other', 'rule-a', 'Gone.', '{}')""",
+                LIVE)
+            with pytest.raises(CorpusLifecycleError) as removed:
+                await sizes()
+            assert removed.value.status_code == 410
+
+
+async def test_chapter_sizes_kept_are_few(monkeypatch):
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+
+    from app import corpus_schema
+    from app.routes import documents
+
+    monkeypatch.setattr(documents, "_sizes_kept", type(documents._sizes_kept)())
+    monkeypatch.setattr(documents, "_MOST_SIZES_KEPT", 3)
+    schema = corpus_schema.CorpusSchema(True, True, True, True, True, True)
+    conn = SimpleNamespace(fetchval=AsyncMock(return_value=1), fetch=AsyncMock(return_value=[]))
+    for n in range(5):
+        await documents._chapter_sizes(conn, n, schema)
+    assert [key[0] for key in documents._sizes_kept] == [2, 3, 4]

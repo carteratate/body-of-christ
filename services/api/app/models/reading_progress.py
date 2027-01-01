@@ -2,11 +2,12 @@ from pydantic import BaseModel, Field
 from typing import Literal, Optional
 
 from app.models.corpus import Tombstone
+from app.models.text import RequestText
 
 
 class ReadingProgressUpdate(BaseModel):
-    chapter_key: str = Field(..., min_length=1, max_length=500)
-    anchor: Optional[str] = Field(default=None, min_length=1, max_length=500)
+    chapter_key: RequestText = Field(..., min_length=1, max_length=500)
+    anchor: Optional[RequestText] = Field(default=None, min_length=1, max_length=500)
 
 
 class ReadingProgressItem(BaseModel):
