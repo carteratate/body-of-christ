@@ -690,7 +690,8 @@ def test_teresa_minor_works():
     texts = {}
     for book, keys in ((M.TERESA_EXCLAMATIONS, [str(n) for n in range(1, 17)]),
                        (M.TERESA_CONCEPTIONS, ["introduction", *(str(n) for n in range(1, 8))]),
-                       (M.TERESA_MAXIMS, ["maxims"])):
+                       (M.TERESA_MAXIMS, ["maxims"]),
+                       (M.TERESA_POEMS, [*(str(n) for n in range(1, 35)), "prayer"])):
         doc = M.build_document(book)
         assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == keys
         texts[book.slug] = text = "\n\n".join(p.content for p in doc.passages)
@@ -704,6 +705,12 @@ def test_teresa_minor_works():
     assert "Peace proceeding from laxity" not in conceptions and "Migne" not in conceptions
     numbers = [int(n) for n in re.findall(r"(?m)^(\d+)\. ", texts["maxims"])]
     assert numbers == list(range(1, 70))
+    # Verse keeps its lines and stanzas; a speaker's dash opens its line.
+    poems = texts["poems"]
+    assert "Draws near" not in poems and "so clear!\n—Angels, for the Dawn draws near.\n\nHark!" in poems
+    assert "—God and my happy destiny!" in poems           # lost at the foot of p. 28
+    # Poems 35 and 36 are not hers.
+    assert "I am not moved, my God" not in poems and "Jesus of Nazareth" not in poems
 
 
 def test_no_card_credits_an_anonymous_translation_to_a_translator():

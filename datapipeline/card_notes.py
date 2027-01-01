@@ -280,6 +280,11 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     **_fact_as_is("overview", "incomplete",
         "This edition leaves out a later group of chapters on God's providence, 135 to 153 in the "
         "usual numbering. Its chapters 135 to 148, on obedience, are the usual 154 to 167."),
+    # 5.6c's Poems of St. Teresa (`ingest.scanned_books.TERESA_POEMS_NOTE`).
+    **_fact_as_is("overview", None,
+        "Not every poem here is certainly Teresa's. The 1913 editor, Benedict Zimmerman, is sure of "
+        "Poems 1 to 4, 6, 8, 10, 13, 14, 20, 22 and 25, and almost sure of 12 and 21. He leaves some "
+        "of the others open."),
     # 5.6c's Revelations of St. Bridget (`ingest.scanned_books.BRIDGET_NOTE`).
     "Extracts, chosen from her collected revelations for what they say of the life and Passion "
     "of Christ and the life of his Mother. They are private revelations: the Church permits them "

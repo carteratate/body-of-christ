@@ -295,6 +295,18 @@ TERESA_MAXIMS = Book(
     "Zimmerman (London: Thomas Baker, 1913), the Maxims, Internet Archive scan, OCR checked against "
     "the page images (5.6c)")
 
+# The 1913 edition prints 36 poems. Its editor calls 35, the "Sonnet to Jesus Crucified", not hers, and
+# 36 is Isabel of Jesus's: both are left out. The rest of what he says is the note.
+TERESA_POEMS_NOTE = ("Not every poem here is certainly Teresa's. The 1913 editor, Benedict Zimmerman, "
+                     "is sure of Poems 1 to 4, 6, 8, 10, 13, 14, 20, 22 and 25, and almost sure of 12 "
+                     "and 21. He leaves some of the others open.")
+TERESA_POEMS = Book(
+    "baker-teresa-poems", "minorworksofstte00tere_0", "poems",
+    "Poems of St. Teresa", "Teresa of Avila", 1582, "poem",
+    "Minor Works of St. Teresa, translated by the Benedictines of Stanbrook, revised by Benedict "
+    "Zimmerman (London: Thomas Baker, 1913), the Poems, Internet Archive scan, OCR checked against "
+    "the page images (5.6c)", date_display="by 1582", notes=TERESA_POEMS_NOTE)
+
 LITTLE_FLOWERS = Book(
     "kegan-little-flowers", "littleflowersofs00unse", "little-flowers",
     "The Little Flowers of Saint Francis", "Anonymous", 1390, "other",
@@ -414,7 +426,8 @@ BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, C
                            SCUPOLI_COMBAT, BONILLA_PEACE, FISHER_PSALMS,
                            NEWMAN_NORFOLK, NEWMAN_MIXED, NEWMAN_MEDITATIONS, CONTRA_GENTILES_4,
                            BELLARMINE_SEVEN_WORDS, BERNARD_SEASONS,
-                           TERESA_EXCLAMATIONS, TERESA_CONCEPTIONS, TERESA_MAXIMS)
+                           TERESA_EXCLAMATIONS, TERESA_CONCEPTIONS, TERESA_MAXIMS,
+                           TERESA_POEMS)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close

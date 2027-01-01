@@ -1,0 +1,555 @@
+[
+ {
+  "kind": "group",
+  "level": 1,
+  "paras": [
+   "POEMS."
+  ],
+  "show": [
+   "Poems"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1",
+  "level": 2,
+  "label": "Poem 1. Self-Oblation",
+  "short": "Poem 1",
+  "paras": [
+   "POEM 1.",
+   "SELF-OBLATION."
+  ],
+  "show": [
+   "Poem 1",
+   "Self-Oblation"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2",
+  "level": 2,
+  "label": "Poem 2. The Soul’s Desire",
+  "short": "Poem 2",
+  "paras": [
+   "POEM 2.",
+   "THE SOUL’S DESIRE."
+  ],
+  "show": [
+   "Poem 2",
+   "The Soul’s Desire"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3",
+  "level": 2,
+  "label": "Poem 3. The Soul’s Desire, Second Version",
+  "short": "Poem 3",
+  "paras": [
+   "POEM 3.",
+   "THE SOUL’S DESIRE.",
+   "SECOND VERSION."
+  ],
+  "show": [
+   "Poem 3",
+   "The Soul’s Desire",
+   "Second Version"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "4",
+  "level": 2,
+  "label": "Poem 4. The Soul’s Exile",
+  "short": "Poem 4",
+  "paras": [
+   "POEM 4.",
+   "THE SOUL’S EXILE."
+  ],
+  "show": [
+   "Poem 4",
+   "The Soul’s Exile"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5",
+  "level": 2,
+  "label": "Poem 5. Self-Surrender",
+  "short": "Poem 5",
+  "paras": [
+   "POEM 5.",
+   "SELF-SURRENDER."
+  ],
+  "show": [
+   "Poem 5",
+   "Self-Surrender"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "6",
+  "level": 2,
+  "label": "Poem 6. Divine Beauty",
+  "short": "Poem 6",
+  "paras": [
+   "POEM 6.",
+   "DIVINE BEAUTY."
+  ],
+  "show": [
+   "Poem 6",
+   "Divine Beauty"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "7",
+  "level": 2,
+  "label": "Poem 7. The Compact",
+  "short": "Poem 7",
+  "paras": [
+   "POEM 7.",
+   "THE COMPACT."
+  ],
+  "show": [
+   "Poem 7",
+   "The Compact"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "8",
+  "level": 2,
+  "label": "Poem 8. On the Transverberation of the Saint’s Heart",
+  "short": "Poem 8",
+  "paras": [
+   "POEM 8.",
+   "ON THE TRANSVERBERATION OF THE SAINT’S HEART."
+  ],
+  "show": [
+   "Poem 8",
+   "On the Transverberation of the Saint’s Heart"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "9",
+  "level": 2,
+  "label": "Poem 9. Aspirations",
+  "short": "Poem 9",
+  "paras": [
+   "POEM 9.",
+   "ASPIRATIONS."
+  ],
+  "show": [
+   "Poem 9",
+   "Aspirations"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "10",
+  "level": 2,
+  "label": "Poem 10. Soul, Thou Must Seek Thyself in Me, and Seek for Me in Thee",
+  "short": "Poem 10",
+  "paras": [
+   "POEM 10.",
+   "“SOUL, THOU MUST SEEK THYSELF IN ME, AND SEEK FOR ME IN THEE.”"
+  ],
+  "show": [
+   "Poem 10",
+   "“Soul, Thou Must Seek Thyself in Me, and Seek for Me in Thee.”"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "11",
+  "level": 2,
+  "label": "Poem 11. The Dying Saint to Her Crucifix",
+  "short": "Poem 11",
+  "paras": [
+   "POEM 11.",
+   "THE DYING SAINT TO HER CRUCIFIX."
+  ],
+  "show": [
+   "Poem 11",
+   "The Dying Saint to Her Crucifix"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "12",
+  "level": 2,
+  "label": "Poem 12. Nuns of Carmel",
+  "short": "Poem 12",
+  "paras": [
+   "POEM 12.",
+   "NUNS OF CARMEL."
+  ],
+  "show": [
+   "Poem 12",
+   "Nuns of Carmel"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "13",
+  "level": 2,
+  "label": "Poem 13. The Wise Virgin",
+  "short": "Poem 13",
+  "paras": [
+   "POEM 13.",
+   "THE WISE VIRGIN.",
+   "WRITTEN FOR THE VEILING OF SISTER ISABEL OF THE ANGELS."
+  ],
+  "show": [
+   "Poem 13",
+   "The Wise Virgin",
+   "Written for the Veiling of Sister Isabel of the Angels"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "14",
+  "level": 2,
+  "label": "Poem 14. The Refrain of a Song for a Clothing",
+  "short": "Poem 14",
+  "paras": [
+   "POEM 14.",
+   "THE REFRAIN OF A SONG FOR A CLOTHING."
+  ],
+  "show": [
+   "Poem 14",
+   "The Refrain of a Song for a Clothing"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "15",
+  "level": 2,
+  "label": "Poem 15. The Holocaust",
+  "short": "Poem 15",
+  "paras": [
+   "POEM 15.",
+   "THE HOLOCAUST.",
+   "WRITTEN FOR THE PROFESSION OF SISTER ISABEL OF THE ANGELS."
+  ],
+  "show": [
+   "Poem 15",
+   "The Holocaust",
+   "Written for the Profession of Sister Isabel of the Angels"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "16",
+  "level": 2,
+  "label": "Poem 16. The Bride of Christ",
+  "short": "Poem 16",
+  "paras": [
+   "POEM 16.",
+   "THE BRIDE OF CHRIST.",
+   "A PROFESSION SONG."
+  ],
+  "show": [
+   "Poem 16",
+   "The Bride of Christ",
+   "A Profession Song"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "17",
+  "level": 2,
+  "label": "Poem 17. The Shepherd’s Bridals",
+  "short": "Poem 17",
+  "paras": [
+   "POEM 17.",
+   "THE SHEPHERD’S BRIDALS.",
+   "A PROFESSION SONG."
+  ],
+  "show": [
+   "Poem 17",
+   "The Shepherd’s Bridals",
+   "A Profession Song"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "18",
+  "level": 2,
+  "label": "Poem 18. The Cloister",
+  "short": "Poem 18",
+  "paras": [
+   "POEM 18.",
+   "THE CLOISTER.",
+   "A PROFESSION SONG."
+  ],
+  "show": [
+   "Poem 18",
+   "The Cloister",
+   "A Profession Song"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "19",
+  "level": 2,
+  "label": "Poem 19. The Standard of the Holy Cross",
+  "short": "Poem 19",
+  "paras": [
+   "POEM 19.",
+   "THE STANDARD OF THE HOLY CROSS.",
+   "A PROFESSION SONG."
+  ],
+  "show": [
+   "Poem 19",
+   "The Standard of the Holy Cross",
+   "A Profession Song"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "20",
+  "level": 2,
+  "label": "Poem 20. Greeting to the Cross",
+  "short": "Poem 20",
+  "paras": [
+   "POEM 20.",
+   "GREETING TO THE CROSS."
+  ],
+  "show": [
+   "Poem 20",
+   "Greeting to the Cross"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "21",
+  "level": 2,
+  "label": "Poem 21. Processional for the Feast of the Holy Cross",
+  "short": "Poem 21",
+  "paras": [
+   "POEM 21.",
+   "PROCESSIONAL FOR THE FEAST OF THE HOLY CROSS."
+  ],
+  "show": [
+   "Poem 21",
+   "Processional for the Feast of the Holy Cross"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "22",
+  "level": 2,
+  "label": "Poem 22. The Lamb of God",
+  "short": "Poem 22",
+  "paras": [
+   "POEM 22.",
+   "THE LAMB OF GOD.",
+   "A SHEPHERD’S CAROL."
+  ],
+  "show": [
+   "Poem 22",
+   "The Lamb of God",
+   "A Shepherd’s Carol"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "23",
+  "level": 2,
+  "label": "Poem 23. The Angels’ Summons to the Shepherds",
+  "short": "Poem 23",
+  "paras": [
+   "POEM 23.",
+   "THE ANGELS’ SUMMONS TO THE SHEPHERDS."
+  ],
+  "show": [
+   "Poem 23",
+   "The Angels’ Summons to the Shepherds"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "24",
+  "level": 2,
+  "label": "Poem 24. The Shepherds at the Crib",
+  "short": "Poem 24",
+  "paras": [
+   "POEM 24.",
+   "THE SHEPHERDS AT THE CRIB."
+  ],
+  "show": [
+   "Poem 24",
+   "The Shepherds at the Crib"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "25",
+  "level": 2,
+  "label": "Poem 25. Christmas Day",
+  "short": "Poem 25",
+  "paras": [
+   "POEM 25.",
+   "CHRISTMAS DAY.",
+   "SHEPHERDS’ CAROL."
+  ],
+  "show": [
+   "Poem 25",
+   "Christmas Day",
+   "Shepherds’ Carol"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "26",
+  "level": 2,
+  "label": "Poem 26. The Shepherds’ Carol for the Circumcision",
+  "short": "Poem 26",
+  "paras": [
+   "POEM 26.",
+   "THE SHEPHERDS’ CAROL FOR THE CIRCUMCISION."
+  ],
+  "show": [
+   "Poem 26",
+   "The Shepherds’ Carol for the Circumcision"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "27",
+  "level": 2,
+  "label": "Poem 27. Shepherds’ Carol for the Circumcision",
+  "short": "Poem 27",
+  "paras": [
+   "POEM 27.",
+   "SHEPHERDS’ CAROL FOR THE CIRCUMCISION."
+  ],
+  "show": [
+   "Poem 27",
+   "Shepherds’ Carol for the Circumcision"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "28",
+  "level": 2,
+  "label": "Poem 28. The Shepherd and the Three Kings",
+  "short": "Poem 28",
+  "paras": [
+   "POEM 28.",
+   "THE SHEPHERD AND THE THREE KINGS.",
+   "A CAROL FOR THE EPIPHANY."
+  ],
+  "show": [
+   "Poem 28",
+   "The Shepherd and the Three Kings",
+   "A Carol for the Epiphany"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "29",
+  "level": 2,
+  "label": "Poem 29. Poem to St. Andrew",
+  "short": "Poem 29",
+  "paras": [
+   "POEM 29.",
+   "POEM TO ST. ANDREW."
+  ],
+  "show": [
+   "Poem 29",
+   "Poem to St. Andrew"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "30",
+  "level": 2,
+  "label": "Poem 30. To Saint Catherine the Martyr",
+  "short": "Poem 30",
+  "paras": [
+   "POEM 30.",
+   "TO SAINT CATHERINE THE MARTYR."
+  ],
+  "show": [
+   "Poem 30",
+   "To Saint Catherine the Martyr"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "31",
+  "level": 2,
+  "label": "Poem 31. Saint Hilarion",
+  "short": "Poem 31",
+  "paras": [
+   "POEM 31.",
+   "SAINT HILARION."
+  ],
+  "show": [
+   "Poem 31",
+   "Saint Hilarion"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "32",
+  "level": 2,
+  "label": "Poem 32. Rhymed Maxims",
+  "short": "Poem 32",
+  "paras": [
+   "POEM 32.",
+   "RHYMED MAXIMS."
+  ],
+  "show": [
+   "Poem 32",
+   "Rhymed Maxims"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "33",
+  "level": 2,
+  "label": "Poem 33. Saint Teresa’s Bookmark",
+  "short": "Poem 33",
+  "paras": [
+   "POEM 33.",
+   "SAINT TERESA’S BOOKMARK."
+  ],
+  "show": [
+   "Poem 33",
+   "Saint Teresa’s Bookmark"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "34",
+  "level": 2,
+  "label": "Poem 34. The Soul’s Detachment",
+  "short": "Poem 34",
+  "paras": [
+   "POEM 34.",
+   "THE SOUL’S DETACHMENT."
+  ],
+  "show": [
+   "Poem 34",
+   "The Soul’s Detachment"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "prayer",
+  "level": 2,
+  "label": "Prayer of St. Teresa",
+  "short": "Prayer of St. Teresa",
+  "paras": [
+   "PRAYER OF ST. TERESA."
+  ],
+  "show": [
+   "Prayer of St. Teresa"
+  ]
+ }
+]
