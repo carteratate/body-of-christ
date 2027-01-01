@@ -1744,5 +1744,11 @@
   "find": "my brethren,that",
   "replace": "my brethren, that",
   "why": "pp. 302–303: read on the page image."
+ },
+ {
+  "passage": "0133",
+  "find": "apostate, sorceress,Beelzebub,",
+  "replace": "apostate, sorceress, Beelzebub,",
+  "why": "pp. 166–168: read on the page image."
  }
 ]

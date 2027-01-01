@@ -8504,8 +8504,8 @@
  {
   "passage": "0277",
   "find": "\nV_T Eternal",
-  "replace": "\nMy Eternal",
-  "why": "pp. 423–424: read on the page image; layout and headings as printed."
+  "replace": "\nEternal",
+  "why": "p. 423: the foot of the large capital G, misread as letters; read on the page image."
  },
  {
   "passage": "0277",
@@ -9194,12 +9194,6 @@
   "why": "pp. 87–92: points open the paragraph in the print."
  },
  {
-  "passage": "0070",
-  "find": "wast",
-  "replace": "was",
-  "why": "p. 105: a line-by-line reading against the page image: 'wast' is printed 'was'."
- },
- {
   "passage": "0079",
   "find": "Contrition.",
   "replace": "Contrition",
@@ -9337,22 +9331,10 @@
   "why": "p. 293: a line-by-line reading against the page image: 'attingens a' is printed 'attingens à'."
  },
  {
-  "passage": "0154",
-  "find": "I.",
-  "replace": "I",
-  "why": "p. 299: a line-by-line reading against the page image: 'I.' is printed 'I'."
- },
- {
   "passage": "0155",
   "find": "Strange",
   "replace": "strange",
   "why": "p. 300: a line-by-line reading against the page image: 'Strange' is printed 'strange'."
- },
- {
-  "passage": "0159",
-  "find": "II.",
-  "replace": "II",
-  "why": "p. 304: a line-by-line reading against the page image: 'II.' is printed 'II'."
  },
  {
   "passage": "0161",
@@ -9385,34 +9367,16 @@
   "why": "p. 323: a line-by-line reading against the page image: 'Thursday.' is printed 'Thursday'."
  },
  {
-  "passage": "0182",
-  "find": "III.",
-  "replace": "III",
-  "why": "p. 327: a line-by-line reading against the page image: 'III.' is printed 'III'."
- },
- {
   "passage": "0185",
   "find": "hour;",
   "replace": "hour.",
   "why": "p. 329: a line-by-line reading against the page image: 'hour;' is printed 'hour.'."
  },
  {
-  "passage": "0188",
-  "find": "IV.",
-  "replace": "IV",
-  "why": "p. 333: a line-by-line reading against the page image: 'IV.' is printed 'IV'."
- },
- {
   "passage": "0200",
   "find": "slave,",
   "replace": "slave.",
   "why": "p. 344: a line-by-line reading against the page image: 'slave,' is printed 'slave.'."
- },
- {
-  "passage": "0202",
-  "find": "V.",
-  "replace": "V",
-  "why": "p. 347: a line-by-line reading against the page image: 'V.' is printed 'V'."
  },
  {
   "passage": "0209",
@@ -9495,5 +9459,119 @@
   "find": "sedentes in tenebris et umbra",
   "replace": "sedentes in tenebris et umbrâ",
   "why": "pp. 293–299: read on the page image."
+ },
+ {
+  "passage": "0218",
+  "find": "overabound",
+  "replace": "over-abound",
+  "why": "p. 362: a line-by-line reading against the page image: 'overabound' is printed 'over-abound'."
+ },
+ {
+  "passage": "0235",
+  "find": "give me",
+  "replace": "give me,",
+  "why": "p. 380: a line-by-line reading against the page image: 'give me' is printed 'give me,'."
+ },
+ {
+  "passage": "0235",
+  "find": "knowest.",
+  "replace": "knowest,",
+  "why": "p. 380: a line-by-line reading against the page image: 'knowest.' is printed 'knowest,'."
+ },
+ {
+  "passage": "0247",
+  "find": "earnest",
+  "replace": "camest",
+  "why": "p. 391: a line-by-line reading against the page image: 'earnest' is printed 'camest'."
+ },
+ {
+  "passage": "0258",
+  "find": "held.",
+  "replace": "held,",
+  "why": "p. 401: a line-by-line reading against the page image: 'held.' is printed 'held,'."
+ },
+ {
+  "passage": "0263",
+  "find": "world.",
+  "replace": "world,",
+  "why": "p. 406: a line-by-line reading against the page image: 'world.' is printed 'world,'."
+ },
+ {
+  "passage": "0284",
+  "find": "med —",
+  "replace": "meâ—",
+  "why": "p. 430: a line-by-line reading against the page image: 'med —' is printed 'meâ—'."
+ },
+ {
+  "passage": "0285",
+  "find": "earthly",
+  "replace": "earthly,",
+  "why": "p. 432: a line-by-line reading against the page image: 'earthly' is printed 'earthly,'."
+ },
+ {
+  "passage": "0288",
+  "find": "\"umbra\"",
+  "replace": "'umbra'",
+  "why": "p. 439: a line-by-line reading against the page image: '\"umbra\"' is printed \"'umbra'\"."
+ },
+ {
+  "passage": "0220",
+  "continues": true,
+  "why": "p. 363: the sentence runs on (the clean-up cut it at the large capital)."
+ },
+ {
+  "passage": "0238",
+  "continues": true,
+  "why": "p. 382: the sentence runs on (the clean-up cut it at the large capital)."
+ },
+ {
+  "passage": "0242",
+  "continues": true,
+  "why": "p. 387: the sentence runs on (the clean-up cut it at the large capital)."
+ },
+ {
+  "passage": "0245",
+  "continues": true,
+  "why": "p. 389: the sentence runs on (the clean-up cut it at the large capital)."
+ },
+ {
+  "passage": "0251",
+  "continues": true,
+  "why": "p. 393: the sentence runs on (the clean-up cut it at the large capital)."
+ },
+ {
+  "passage": "0253",
+  "continues": true,
+  "why": "p. 396: the sentence runs on (the clean-up cut it at the large capital)."
+ },
+ {
+  "passage": "0226",
+  "find": "yesterday and to day",
+  "replace": "yesterday and to-day",
+  "why": "pp. 369–370: the hyphen printed only in part; read on the page image."
+ },
+ {
+  "passage": "0270",
+  "find": "power to ruffle it, but",
+  "replace": "power to ruffle it; but",
+  "why": "pp. 412–414: read on the page image."
+ },
+ {
+  "passage": "0277",
+  "find": "is all in all.\n\nEternal Lord,",
+  "replace": "is all in all. Eternal Lord,",
+  "why": "pp. 423–424: the print has no paragraph here; read on the page image."
+ },
+ {
+  "passage": "0278",
+  "find": "conclusions of today",
+  "replace": "conclusions of to-day",
+  "why": "pp. 424–425: the print's hyphen, lost at the line's end."
+ },
+ {
+  "passage": "0284",
+  "find": "except where all are present.",
+  "replace": "except where all are at present.",
+  "why": "pp. 430–431: read on the page image."
  }
 ]
