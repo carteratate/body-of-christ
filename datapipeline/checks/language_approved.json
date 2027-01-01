@@ -27927,7 +27927,7 @@
   "language": "la",
   "words": 25,
   "starts": "die visitationis et calamitatis de longe",
-  "sha1": "4a4a83463737bf372a7488334be06ee9144e962c"
+  "sha1": "08caf968f0ad1631aab5ee707292ffc8a9154e5f"
  },
  {
   "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
@@ -27936,8 +27936,8 @@
   "title": "A Golden Treatise of Mental Prayer",
   "language": "la",
   "words": 13,
-  "starts": "vineyard quid est quod debui uttra",
-  "sha1": "4e573690535a956a0a24122496b3952b5eb83870"
+  "starts": "vineyard quid est quod debui ultra",
+  "sha1": "ee549c1f45dfee8bca5dbc8cbd70ac2d8d9f6313"
  },
  {
   "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
@@ -27995,9 +27995,9 @@
   "collection": "medieval",
   "title": "A Golden Treatise of Mental Prayer",
   "language": "la",
-  "words": 7,
-  "starts": "father pater mi si possible est",
-  "sha1": "02e950e9e08a9c72ec9ed36add99239b9ac42348"
+  "words": 10,
+  "starts": "calix iste verumtamen non sicut ego",
+  "sha1": "8f1947f84cab04edde17e1c3ae0df292658c7010"
  },
  {
   "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
@@ -28005,9 +28005,9 @@
   "collection": "medieval",
   "title": "A Golden Treatise of Mental Prayer",
   "language": "la",
-  "words": 10,
-  "starts": "calix iste verumtamen non sicut ego",
-  "sha1": "8f1947f84cab04edde17e1c3ae0df292658c7010"
+  "words": 7,
+  "starts": "father pater mi si possibile est",
+  "sha1": "b9c8d8d36ca394332cb9032456ab929385b60bcf"
  },
  {
   "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
@@ -28041,7 +28041,7 @@
  },
  {
   "document_id": "eb453d52-c44f-5e8a-b906-46f0c389a0da",
-  "anchor": "golden-treatise-of-mental-prayer/1-4/from-p7-2",
+  "anchor": "golden-treatise-of-mental-prayer/1-4/from-p4-2",
   "collection": "medieval",
   "title": "A Golden Treatise of Mental Prayer",
   "language": "la",
