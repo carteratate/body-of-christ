@@ -765,6 +765,23 @@ def test_alcantara_golden_treatise():
     assert not re.search(r"[*†‡|^§¶\"«»\d]|“ | ”|\s—|—\s", text)
 
 
+def test_paul_of_the_cross_flowers_of_the_passion():
+    doc = M.build_document(M.PAUL_CROSS_FLOWERS)
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in doc.passages)) == [
+        str(n) for n in range(1, 33)]
+    # Titles in black letter, which the scan misread or lost, and the summary's eighteen parts.
+    labels = {p.chapter_label for p in doc.passages}
+    assert {"The Passion and Hope", "The Passion and Charity towards God"} <= labels
+    assert re.findall(r"^([IVX]+)\. [A-Z][A-Za-z ]+$", text, re.M) == (
+        "I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII".split())
+    # Thoughts the scan took for page-foot notes, and a true note.
+    assert "I would fain say much, but in order" in text
+    assert "6. After dinner take some recreation in company with others" in text
+    assert "miraculously recovered" not in text
+    assert not re.search(r"[*†‡|^§¶\"«»<>]|“ | ”|\s—|— |no paragraph|[a-z]\d", text)
+
+
 def test_no_card_credits_an_anonymous_translation_to_a_translator():
     # An unnamed translation's line is named in `card_notes._TRANSLATIONS_AS_IS`; one left out of
     # it would read "Translated by Anonymous translation (…)".

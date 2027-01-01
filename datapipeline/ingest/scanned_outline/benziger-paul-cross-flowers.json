@@ -1,0 +1,618 @@
+[
+ {
+  "kind": "drop",
+  "paras": [
+   "FLOWERS OF THE PASSION."
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1",
+  "level": 1,
+  "label": "The Passion and the Way of Perfection",
+  "short": "The Passion and the Way of Perfection",
+  "paras": [
+   "The Passion and the Way of Perfection."
+  ],
+  "show": [
+   "The Passion and the Way of Perfection"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2",
+  "level": 1,
+  "label": "The Passion and the Crucifix",
+  "short": "The Passion and the Crucifix",
+  "paras": [
+   "The Passion and the Crucifix."
+  ],
+  "show": [
+   "The Passion and the Crucifix"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "PSALM OF LOVE."
+  ],
+  "show": [
+   "Psalm of Love"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3",
+  "level": 1,
+  "label": "The Passion and the Holy Eucharist",
+  "short": "The Passion and the Holy Eucharist",
+  "paras": [
+   "The Passion and the Holy Eucharist."
+  ],
+  "show": [
+   "The Passion and the Holy Eucharist"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "4",
+  "level": 1,
+  "label": "The Passion and Spiritual Infancy",
+  "short": "The Passion and Spiritual Infancy",
+  "paras": [
+   "The Passion and Spiritual Infancy."
+  ],
+  "show": [
+   "The Passion and Spiritual Infancy"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5",
+  "level": 1,
+  "label": "The Passion and the Virgin Mary",
+  "short": "The Passion and the Virgin Mary",
+  "paras": [
+   "The Passion and the Virgin Mary."
+  ],
+  "show": [
+   "The Passion and the Virgin Mary"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "6",
+  "level": 1,
+  "label": "The Passion and Prayer, I",
+  "short": "The Passion and Prayer, I",
+  "paras": [
+   "The Passion and Prayer.",
+   "I."
+  ],
+  "show": [
+   "The Passion and Prayer",
+   "I"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "7",
+  "level": 1,
+  "label": "The Passion and Prayer, II",
+  "short": "The Passion and Prayer, II",
+  "paras": [
+   "The Passion and Prayer.",
+   "II."
+  ],
+  "show": [
+   "The Passion and Prayer",
+   "II"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "8",
+  "level": 1,
+  "label": "The Passion and the Presence of God",
+  "short": "The Passion and the Presence of God",
+  "paras": [
+   "The Passion and the Presence of God."
+  ],
+  "show": [
+   "The Passion and the Presence of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "9",
+  "level": 1,
+  "label": "The Passion and Sin",
+  "short": "The Passion and Sin",
+  "paras": [
+   "The Passion and Sin."
+  ],
+  "show": [
+   "The Passion and Sin"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "10",
+  "level": 1,
+  "label": "The Passion and Heaven",
+  "short": "The Passion and Heaven",
+  "paras": [
+   "The Passion and Heaven."
+  ],
+  "show": [
+   "The Passion and Heaven"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "11",
+  "level": 1,
+  "label": "The Passion and Faith",
+  "short": "The Passion and Faith",
+  "paras": [
+   "The Passion and Faith."
+  ],
+  "show": [
+   "The Passion and Faith"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "12",
+  "level": 1,
+  "label": "The Passion and Hope",
+  "short": "The Passion and Hope",
+  "paras": [
+   "The Passion and Hope."
+  ],
+  "show": [
+   "The Passion and Hope"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "13",
+  "level": 1,
+  "label": "The Passion and Charity towards God",
+  "short": "The Passion and Charity towards God",
+  "paras": [
+   "The Passion and Charity towards God."
+  ],
+  "show": [
+   "The Passion and Charity towards God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "14",
+  "level": 1,
+  "label": "The Passion and the Love of Our Neighbor",
+  "short": "The Passion and the Love of Our Neighbor",
+  "paras": [
+   "The Passion and the Love of Our Neighbor."
+  ],
+  "show": [
+   "The Passion and the Love of Our Neighbor"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "15",
+  "level": 1,
+  "label": "The Passion and Poverty",
+  "short": "The Passion and Poverty",
+  "paras": [
+   "The Passion and Poverty."
+  ],
+  "show": [
+   "The Passion and Poverty"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "16",
+  "level": 1,
+  "label": "The Passion and Chastity",
+  "short": "The Passion and Chastity",
+  "paras": [
+   "The Passion and Chastity."
+  ],
+  "show": [
+   "The Passion and Chastity"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "17",
+  "level": 1,
+  "label": "The Passion and Obedience",
+  "short": "The Passion and Obedience",
+  "paras": [
+   "The Passion and Obedience."
+  ],
+  "show": [
+   "The Passion and Obedience"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "18",
+  "level": 1,
+  "label": "The Passion and Mortification",
+  "short": "The Passion and Mortification",
+  "paras": [
+   "The Passion and Mortification."
+  ],
+  "show": [
+   "The Passion and Mortification"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "19",
+  "level": 1,
+  "label": "The Passion and Humility",
+  "short": "The Passion and Humility",
+  "paras": [
+   "The Passion and Humility."
+  ],
+  "show": [
+   "The Passion and Humility"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "20",
+  "level": 1,
+  "label": "The Passion and the Holy Will of God",
+  "short": "The Passion and the Holy Will of God",
+  "paras": [
+   "The Passion and the Holy Will of God."
+  ],
+  "show": [
+   "The Passion and the Holy Will of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "21",
+  "level": 1,
+  "label": "The Passion and Confidence in God",
+  "short": "The Passion and Confidence in God",
+  "paras": [
+   "The Passion and Confidence in God."
+  ],
+  "show": [
+   "The Passion and Confidence in God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "22",
+  "level": 1,
+  "label": "The Passion and Sufferings",
+  "short": "The Passion and Sufferings",
+  "paras": [
+   "The Passion and Sufferings."
+  ],
+  "show": [
+   "The Passion and Sufferings"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "23",
+  "level": 1,
+  "label": "The Passion and the Trials of the Soul",
+  "short": "The Passion and the Trials of the Soul",
+  "paras": [
+   "The Passion and the Trials of the Soul."
+  ],
+  "show": [
+   "The Passion and the Trials of the Soul"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "24",
+  "level": 1,
+  "label": "The Passion and Sickness",
+  "short": "The Passion and Sickness",
+  "paras": [
+   "The Passion and Sickness."
+  ],
+  "show": [
+   "The Passion and Sickness"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "25",
+  "level": 1,
+  "label": "The Passion and Interior Solitude",
+  "short": "The Passion and Interior Solitude",
+  "paras": [
+   "The Passion and Interior Solitude."
+  ],
+  "show": [
+   "The Passion and Interior Solitude"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "26",
+  "level": 1,
+  "label": "The Passion and Perfect Detachment",
+  "short": "The Passion and Perfect Detachment",
+  "paras": [
+   "The Passion and Perfect Detachment."
+  ],
+  "show": [
+   "The Passion and Perfect Detachment"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "27",
+  "level": 1,
+  "label": "The Passion and the Sacred Heart of Jesus",
+  "short": "The Passion and the Sacred Heart of Jesus",
+  "paras": [
+   "The Passion and the Sacred Heart of Jesus."
+  ],
+  "show": [
+   "The Passion and the Sacred Heart of Jesus"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "28",
+  "level": 1,
+  "label": "The Passion and Peace of Heart",
+  "short": "The Passion and Peace of Heart",
+  "paras": [
+   "The Passion and Peace of Heart."
+  ],
+  "show": [
+   "The Passion and Peace of Heart"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "29",
+  "level": 1,
+  "label": "The Passion and Illusions",
+  "short": "The Passion and Illusions",
+  "paras": [
+   "The Passion and Illusions."
+  ],
+  "show": [
+   "The Passion and Illusions"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "30",
+  "level": 1,
+  "label": "The Passion and the Practices of a Christian Life",
+  "short": "The Passion and the Practices of a Christian Life",
+  "paras": [
+   "The Passion and the Practices of a Christian Life."
+  ],
+  "show": [
+   "The Passion and the Practices of a Christian Life"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "31",
+  "level": 1,
+  "label": "The Passion and the Rule of Life",
+  "short": "The Passion and the Rule of Life",
+  "paras": [
+   "The Passion and the Rule of Life."
+  ],
+  "show": [
+   "The Passion and the Rule of Life"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "32",
+  "level": 1,
+  "label": "Summary of Christian Perfection",
+  "short": "Summary of Christian Perfection",
+  "paras": [
+   "Summary of Christian Perfection."
+  ],
+  "show": [
+   "Summary of Christian Perfection"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "I. Passion of Jesus Christ."
+  ],
+  "show": [
+   "I. Passion of Jesus Christ"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "II. The Eucharist."
+  ],
+  "show": [
+   "II. The Eucharist"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "III. Prayer."
+  ],
+  "show": [
+   "III. Prayer"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "IV. The Presence of God."
+  ],
+  "show": [
+   "IV. The Presence of God"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "V. Sin."
+  ],
+  "show": [
+   "V. Sin"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "VI. Faith."
+  ],
+  "show": [
+   "VI. Faith"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "VII. Hope."
+  ],
+  "show": [
+   "VII. Hope"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "VIII. Charity towards God."
+  ],
+  "show": [
+   "VIII. Charity towards God"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "IX. Charity towards Our Neighbor."
+  ],
+  "show": [
+   "IX. Charity towards Our Neighbor"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "X. Poverty."
+  ],
+  "show": [
+   "X. Poverty"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XI. Chastity."
+  ],
+  "show": [
+   "XI. Chastity"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XII. Obedience."
+  ],
+  "show": [
+   "XII. Obedience"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XIII. Humility."
+  ],
+  "show": [
+   "XIII. Humility"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XIV. The Will of God."
+  ],
+  "show": [
+   "XIV. The Will of God"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XV. Confidence in God."
+  ],
+  "show": [
+   "XV. Confidence in God"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XVI. Love of Sufferings."
+  ],
+  "show": [
+   "XVI. Love of Sufferings"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XVII. Detachment from Self."
+  ],
+  "show": [
+   "XVII. Detachment from Self"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "XVIII. Death."
+  ],
+  "show": [
+   "XVIII. Death"
+  ]
+ }
+]

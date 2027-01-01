@@ -340,6 +340,16 @@ MONTFORT_SECRET = Book(
     "Art and Book Company, 1909), Internet Archive scan, OCR checked against the page images "
     "(5.6c)", date_display="by 1716")
 
+PAUL_CROSS_FLOWERS_NOTE = ("A selection of passages from the letters of St Paul of the Cross, "
+                           "translated from a French collection.")
+PAUL_CROSS_FLOWERS = Book(
+    "benziger-paul-cross-flowers", "FlowersOfThePassion", "flowers-of-the-passion",
+    "Flowers of the Passion", "Paul of the Cross", 1775, "letter",
+    "Flowers of the Passion: Thoughts of St. Paul of the Cross, gathered from his letters by "
+    "Louis Th. de Jésus-Agonisant, translated by Ella A. Mulligan (New York: Benziger Brothers, "
+    "1893), Internet Archive scan, OCR checked against the page images (5.6c)",
+    date_display="by 1775", notes=PAUL_CROSS_FLOWERS_NOTE)
+
 LITTLE_FLOWERS = Book(
     "kegan-little-flowers", "littleflowersofs00unse", "little-flowers",
     "The Little Flowers of Saint Francis", "Anonymous", 1390, "other",
@@ -461,7 +471,7 @@ BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, C
                            BELLARMINE_SEVEN_WORDS, BERNARD_SEASONS,
                            TERESA_EXCLAMATIONS, TERESA_CONCEPTIONS, TERESA_MAXIMS,
                            TERESA_POEMS, BONAVENTURE_HOLINESS, ALCANTARA_TREATISE,
-                           MONTFORT_SECRET)
+                           MONTFORT_SECRET, PAUL_CROSS_FLOWERS)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
