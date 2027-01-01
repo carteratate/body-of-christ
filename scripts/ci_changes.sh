@@ -3,7 +3,7 @@
 # Prints `web=`, `tests=`, `evaltests=`, `image=`, `evaldash=` and `pydeps=` (each true or false)
 # for $GITHUB_OUTPUT.
 #
-#   web    the web job: apps/web/, plus the four files outside it that web tests read
+#   web    the web job: apps/web/, the size check it runs (scripts/check_page_size.mjs), plus the four files outside it that web tests read
 #          (src/lib/collection-scopes.test.ts reads datapipeline/registry/works.json;
 #          src/lib/collections.test.ts reads services/api/app/rag/constants.py;
 #          src/lib/questions.test.ts reads services/api/app/curated_examples.json;
@@ -36,7 +36,7 @@ pydeps=false
 while IFS= read -r path; do
   [ -z "$path" ] && continue
   case "$path" in
-    apps/web/*|datapipeline/registry/works.json|services/api/app/rag/constants.py|services/api/app/curated_examples.json|services/api/theoeval/suites/fresh_visitor.json|.github/*|scripts/ci_changes.sh)
+    apps/web/*|datapipeline/registry/works.json|services/api/app/rag/constants.py|services/api/app/curated_examples.json|services/api/theoeval/suites/fresh_visitor.json|.github/*|scripts/ci_changes.sh|scripts/check_page_size.mjs)
       web=true ;;
   esac
   case "$path" in
