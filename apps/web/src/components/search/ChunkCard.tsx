@@ -8,6 +8,7 @@ import { useSearchParams } from "next/navigation";
 import {
   addBookmark,
   removeBookmark,
+  saveFailureMessage,
   submitLabel,
   type ChunkResult,
 } from "@/lib/api";
@@ -302,9 +303,9 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
         trackPassageSaved({ collection, rank: index + 1, isGuest: false, example });
         showToast("Saved to your passages");
       }
-    } catch {
+    } catch (error) {
       setBookmarkForChunk(chunk_id, previousId);
-      showToast("Couldn't save. Try again.", "error");
+      showToast(saveFailureMessage(error), "error");
     } finally {
       setBookmarkPending(false);
     }

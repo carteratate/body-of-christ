@@ -65,7 +65,7 @@ async function read<T>(path: string): Promise<T | null> {
   await takeTurn();
   try {
     const res = await fetch(`${apiUrl}${path}`, {
-      headers, cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS),
+      headers, cache: "no-store", redirect: "error", signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     // 403: no longer readable; 410: removed. A 401 is not an answer about the document.
     if (res.status === 403 || res.status === 404 || res.status === 410) return null;

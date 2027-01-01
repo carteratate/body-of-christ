@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { claimGuestSession, getBookmarkIds, getPreferences, getSearchHistoryPage, getSources, GuestClaimHttpError, type Preferences, type SearchSummaryV2, type SourceDocument } from "@/lib/api";
 import { clearGuestSession, getGuestPreferenceDraft, getGuestSavedChunkIds, peekGuestSessionToken } from "@/lib/trial";
 import { clearFeedbackContext } from "@/lib/feedbackContext";
+import { claimLibraryFilter, clearLibraryFilter } from "@/lib/library-filter";
 import { trackGuestClaim } from "@/lib/analytics";
 import { whenIdle } from "@/lib/whenIdle";
 import { claimMovedWork } from "@/lib/analytics-rules";
@@ -20,7 +21,7 @@ import { AppContext } from "./AppContext";
 import { PageCover } from "./PendingPage";
 import { ShellFrame } from "./ShellFrame";
 import { Sidebar } from "./Sidebar";
-import { refuseSession } from "./useHasSession";
+import { hasSession, refuseSession } from "./useHasSession";
 import { useMobileNavigationDrawer } from "./useMobileNavigationDrawer";
 import { DestinationPageSkeleton } from "@/components/common/PageSkeletons";
 import { PageErrorState } from "@/components/common/PageStates";
@@ -353,6 +354,7 @@ export function AppShell({ missing = false, children }: {
       if (error) throw error;
       const initialUserId = data.session?.user.id ?? null;
       authUserIdRef.current = initialUserId;
+      if (initialUserId) claimLibraryFilter(initialUserId);
       setUserId(initialUserId);
       const t = data.session?.access_token ?? null;
       setToken(t);
@@ -419,11 +421,15 @@ export function AppShell({ missing = false, children }: {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
+      // Supabase could not renew the session, and its cookies are still here: the check above
+      // has offered to try again, and nobody has signed out.
+      if (event === "INITIAL_SESSION" && !session && hasSession()) return;
       const nextUserId = session?.user.id ?? null;
       if (authUserIdRef.current !== null && authUserIdRef.current !== nextUserId) {
         guestTransferAbortRef.current?.abort();
         guestTransferPromiseRef.current = null;
         clearFeedbackContext();
+        clearLibraryFilter();
         userResourceGeneration.current += 1;
         searchHistoryRequestGeneration.current += 1;
         stopSearchDefaults();
@@ -456,6 +462,7 @@ export function AppShell({ missing = false, children }: {
       setToken(t);
       if (event === "SIGNED_OUT" || !session) {
         clearFeedbackContext();
+        if (event === "SIGNED_OUT") clearLibraryFilter();
         const recoveryTarget = authRecoveryTargetRef.current;
         authRecoveryTargetRef.current = null;
         if (recoveryTarget) window.location.replace(recoveryTarget);

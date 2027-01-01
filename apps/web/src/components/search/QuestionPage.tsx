@@ -6,7 +6,7 @@ import { IntentLink, Toast, useToast } from "@/components/common";
 import { QuestionPageSkeleton } from "@/components/common/PageSkeletons";
 import { useAppContext } from "@/components/layout/AppContext";
 import { useGuestGate } from "@/components/layout/guestGate";
-import { addBookmark, getQuestion, recordQuestionVisit, type QuestionContent } from "@/lib/api";
+import { addBookmark, getQuestion, recordQuestionVisit, saveFailureMessage, type QuestionContent } from "@/lib/api";
 import { trackPassageSaved, trackQuestionSearchStarted, trackQuestionViewed } from "@/lib/analytics";
 import { canonicalCollectionKey } from "@/lib/collections";
 import { GOLD_LIFT } from "@/lib/lift";
@@ -146,7 +146,7 @@ function QuestionResults({ question, isGuest }: { question: QuestionContent; isG
         });
         showToast("Saved to your passages");
       })
-      .catch(() => showToast("Couldn't save. Try again.", "error"));
+      .catch((error) => showToast(saveFailureMessage(error), "error"));
   }, [isGuest, question.results, setBookmarkForChunk, showToast, token]);
 
   return (

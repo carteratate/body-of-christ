@@ -3,8 +3,10 @@
 import { GOLD_LIFT } from "@/lib/lift";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import type { User } from "@supabase/supabase-js";
 import { PasswordResetSkeleton } from "@/components/common/PageSkeletons";
 import { createClient } from "@/lib/supabase/client";
+import { linkDidNotWork, madeByResetLink } from "@/lib/supabase/recovery";
 
 export default function UpdatePasswordPage() {
   const router = useRouter();
@@ -16,41 +18,42 @@ export default function UpdatePasswordPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
-  const didRecover = useRef(false);
+  // Whose password the form sets: the account the reset link was sent to, and no other that
+  // happens to be signed in here.
+  const accountRef = useRef<User | null>(null);
+  const [address, setAddress] = useState("");
 
   useEffect(() => {
-    // createBrowserClient clears ?code= from the URL synchronously on init,
-    // before useEffect runs — so we cannot use URL params to detect recovery.
-    // Instead: any session found on this page came from a reset link (nothing
-    // else navigates here), so treat any session as a valid recovery.
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if ((event === "SIGNED_IN" || event === "PASSWORD_RECOVERY") && session) {
-        didRecover.current = true;
-        setVerificationFailed(false);
-        setReady(true);
-      }
-    });
+    function open(user: User) {
+      accountRef.current = user;
+      setAddress(user.email ?? "");
+      setVerificationFailed(false);
+      setReady(true);
+    }
+    function refuse() {
+      accountRef.current = null;
+      setReady(false);
+      setVerificationFailed(true);
+    }
 
-    // Fallback: exchange may have completed before listener registered
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session && !didRecover.current) {
-        didRecover.current = true;
-        setVerificationFailed(false);
-        setReady(true);
-      }
-    }).catch(() => {
-      if (!didRecover.current) setVerificationFailed(true);
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY" && session) open(session.user);
+      else if (event === "INITIAL_SESSION") {
+        // The link may have worked before this listener was there, or before a reload.
+        if (session && !linkDidNotWork(window.location) && madeByResetLink(session.access_token)) open(session.user);
+        else if (!accountRef.current) refuse();
+      } else if (accountRef.current && session?.user.id !== accountRef.current.id) refuse();
     });
 
     const timeout = setTimeout(() => {
-      if (!didRecover.current) setVerificationFailed(true);
+      if (!accountRef.current) setVerificationFailed(true);
     }, 5000);
 
     return () => {
       subscription.unsubscribe();
       clearTimeout(timeout);
     };
-  }, [supabase, router]);
+  }, [supabase]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -67,6 +70,13 @@ export default function UpdatePasswordPage() {
 
     setLoading(true);
     try {
+      // Another tab may have signed in to another account since.
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session || session.user.id !== accountRef.current?.id) {
+        setReady(false);
+        setVerificationFailed(true);
+        return;
+      }
       const { error: updateError } = await supabase.auth.updateUser({ password });
 
       if (updateError) {
@@ -92,7 +102,7 @@ export default function UpdatePasswordPage() {
       <div className="flex min-h-full items-center justify-center bg-brand-bg px-4">
         <div className="w-full max-w-sm rounded-xl border border-brand-muted/20 bg-brand-surface p-6 text-center">
           <h1 className="font-brand text-xl font-semibold text-brand-primary">This reset link can&apos;t be used</h1>
-          <p className="mt-3 text-sm leading-6 text-brand-muted">It may have expired or already been used. Request a new password reset email to continue.</p>
+          <p className="mt-3 text-sm leading-6 text-brand-muted">It may have expired or already been used, or been opened in a different browser from the one you asked in. Request a new password reset email to continue.</p>
           <a href="/login" className={`mt-6 inline-block rounded-md bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-bg ${GOLD_LIFT}`}>Go to sign in</a>
         </div>
       </div>
@@ -107,6 +117,7 @@ export default function UpdatePasswordPage() {
             TheoCorpus
           </h1>
           <p className="mt-2 text-sm text-brand-muted">Set your new password</p>
+          {address && <p className="mt-1 break-words text-sm text-brand-primary">for {address}</p>}
         </div>
 
         <div className="rounded-xl border border-brand-surface bg-brand-surface p-6">

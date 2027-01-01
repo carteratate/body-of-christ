@@ -133,6 +133,55 @@ describe("middleware with real Supabase clients", () => {
     expect(response.headers.get("set-cookie") ?? "").toMatch(new RegExp(`${COOKIE}=;.*Max-Age=0`));
   });
 
+  it("keeps the session of a reader Supabase is too busy to renew", async () => {
+    refreshResponse = () => json({ code: "over_request_rate_limit", message: "Request rate limit reached" }, 429);
+    const cookie = sessionCookie(await session(-10, "refresh-1"));
+    for (const path of ["/history", "/login", "/"]) {
+      const response = await run(path, cookie);
+      expect(calls, path).toContain("/auth/v1/token?grant_type=refresh_token");
+      expect(location(response), path).toBeNull();
+      expect(response.headers.get("set-cookie"), path).toBeNull();
+      // The page behind it is asked with the session too.
+      expect(response.headers.get("x-middleware-request-cookie"), path).toBe(cookie);
+    }
+    // And the next request can renew it.
+    const rotated = await session(3600, "refresh-2");
+    refreshResponse = () => json(rotated);
+    expect((await run("/history", cookie)).headers.get("set-cookie") ?? "").toContain(`${COOKIE}=base64-`);
+  });
+
+  it("writes a renewed session whole even when its new token cannot be checked", async () => {
+    const old = sessionCookie(await session(-10, "refresh-1"));
+    kid = "key-after-renewal";
+    const rotated = await session(3600, "refresh-2");
+    refreshResponse = () => json(rotated);
+    jwksResponse = () => json({ message: "boom" }, 429);
+    // The old session was kept in two parts; the new one fits in one.
+    const response = await run("/history", old.replace(`${COOKIE}=`, `${COOKIE}.0=`) + `; ${COOKIE}.2=stale`);
+    expect(location(response)).toBeNull();
+    const setCookie = response.headers.getSetCookie();
+    expect(setCookie.some((cookie) => cookie.startsWith(`${COOKIE}=base64-`))).toBe(true);
+    expect(setCookie.filter((cookie) => /=;.*Max-Age=0/.test(cookie)).map((cookie) => cookie.split("=")[0]).sort()).toEqual([`${COOKIE}.0`, `${COOKIE}.2`]);
+  });
+
+  it("asks Supabase to renew only a session this project signed", async () => {
+    const due = await session(-10, "refresh-1");
+    const [header, body] = due.access_token.split(".");
+    const own = base64url(JSON.stringify({ alg: "ES256", kid, typ: "JWT" }));
+    for (const access_token of [
+      "x", "", `${header}.${body}.${base64url(new Uint8Array(64))}`,
+      `${base64url(JSON.stringify({ alg: "HS256", typ: "JWT" }))}.${body}.${base64url("x")}`,
+      `${base64url(JSON.stringify({ alg: "RS256", kid, typ: "JWT" }))}.${body}.${base64url("x")}`,
+      `${own}.${base64url("{}")}.${base64url(new Uint8Array(64))}`,
+    ]) {
+      const response = await run("/history", sessionCookie({ ...due, access_token }));
+      // The page's own code finds out what it is.
+      expect(location(response), access_token).toBeNull();
+      expect(response.headers.get("set-cookie"), access_token).toBeNull();
+    }
+    expect(calls.filter((call) => call.startsWith("/auth/v1/token"))).toEqual([]);
+  });
+
   it("lets a request through when the refresh cannot reach Supabase", async () => {
     refreshResponse = () => { throw new TypeError("fetch failed"); };
     const cookie = sessionCookie(await session(-10, "refresh-1"));

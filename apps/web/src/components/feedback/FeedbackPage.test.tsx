@@ -80,6 +80,8 @@ describe("FeedbackPage", () => {
     render(<FeedbackPage />);
 
     expect(screen.getByText(/This report is anonymous/)).toBeTruthy();
+    // Only a signed-in reader's request about an account is known to be theirs.
+    expect(screen.getByRole("link", { name: "sign in" }).getAttribute("href")).toBe("/login");
     expect(screen.queryByRole("checkbox")).toBeNull();
     await userEvent.type(screen.getByRole("textbox", { name: /Details/ }), "The guest reader stopped opening chapters.");
     await userEvent.click(screen.getByRole("button", { name: "Send feedback" }));

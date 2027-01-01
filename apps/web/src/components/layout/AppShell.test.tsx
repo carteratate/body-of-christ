@@ -3,8 +3,10 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppShell } from "./AppShell";
+import { hasSession } from "./useHasSession";
 import { useAppContext } from "./AppContext";
 import { GuestClaimHttpError, type SearchHistoryPage } from "@/lib/api";
+import { keepLibraryFilter, readLibraryFilter } from "@/lib/library-filter";
 import { stubMatchMedia } from "@/test/match-media";
 
 const state = vi.hoisted(() => ({
@@ -121,6 +123,47 @@ describe("a guest claim the API refuses", () => {
     await screen.findByRole("button", { name: "Retry transfer" });
     expect(state.claimGuestSession).toHaveBeenCalledTimes(2);
   });
+});
+
+it("keeps a reader whose session could not be renewed, and lets go of one who signed out", async () => {
+  document.cookie = "sb-test-auth-token=held; path=/";
+  window.history.replaceState(null, "", "/questions/why-pray");
+  state.getSession.mockResolvedValue({ data: { session: null }, error: new Error("busy") });
+  render(<AppShell><Probe /></AppShell>);
+  await screen.findByRole("button", { name: /try again/i });
+  act(() => state.authChange("INITIAL_SESSION", null));
+  expect(hasSession()).toBe(true);
+  act(() => state.authChange("SIGNED_OUT", null));
+  expect(hasSession()).toBe(false);
+  document.cookie = "sb-test-auth-token=; Max-Age=0; path=/";
+  window.history.replaceState(null, "", "/");
+});
+
+it("forgets what was typed in the Library when the reader signs out or another signs in", async () => {
+  for (const next of [null, { access_token: "token-2", user: { id: "user-2" } }]) {
+    keepLibraryFilter(false, { query: "on prayer", collection: "all" });
+    render(<AppShell><Probe /></AppShell>);
+    await screen.findByText(/^loaded/);
+    expect(readLibraryFilter(false)?.query).toBe("on prayer");
+    act(() => state.authChange(next ? "SIGNED_IN" : "SIGNED_OUT", next));
+    expect(readLibraryFilter(false)).toBeNull();
+    cleanup();
+  }
+});
+
+it("forgets another account's Library search when its session ended without a sign-out", async () => {
+  const open = async (id: string) => {
+    state.getSession.mockResolvedValue({ data: { session: { access_token: id, user: { id } } } });
+    render(<AppShell><Probe /></AppShell>);
+    await screen.findByText(/^loaded/);
+    cleanup();
+  };
+  await open("user-1");
+  keepLibraryFilter(false, { query: "on prayer", collection: "all" });
+  await open("user-1");
+  expect(readLibraryFilter(false)?.query).toBe("on prayer");
+  await open("user-2");
+  expect(readLibraryFilter(false)).toBeNull();
 });
 
 describe("search history", () => {

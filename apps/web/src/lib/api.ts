@@ -780,6 +780,14 @@ export function invalidateBookmarksCache(token?: string): void {
   bookmarksCacheGeneration += 1;
 }
 
+/** The account keeps as many passages as it can; the message says so, in the API's words. */
+export class SavedPassagesFullError extends Error {}
+
+/** What to tell a reader whose save did not go through. */
+export function saveFailureMessage(error: unknown): string {
+  return error instanceof SavedPassagesFullError ? error.message : "Couldn't save. Try again.";
+}
+
 export async function addBookmark(token: string, chunkId: string): Promise<{ id: string; created_at: string }> {
   invalidateBookmarksCache(token);
   return trackBookmarkMutation(token, (async () => {
@@ -788,6 +796,10 @@ export async function addBookmark(token: string, chunkId: string): Promise<{ id:
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
       body: JSON.stringify({ chunk_id: chunkId }),
     });
+    if (res.status === 409) {
+      const { detail } = await res.json().catch(() => ({})) as { detail?: unknown };
+      if (typeof detail === "string") throw new SavedPassagesFullError(detail);
+    }
     if (!res.ok) throw new Error(`API error ${res.status}`);
     return res.json() as Promise<{ id: string; chunk_id: string; created_at: string }>;
   })());
