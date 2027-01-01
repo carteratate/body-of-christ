@@ -2584,6 +2584,12 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - OCR work `anselm-grou-interior-souls`: AI readers (Opus) checked every printed line against its photograph, with planted errors among the lines; 1,077 tracked fixes, no model-correction step. About a dozen certain printer's slips ("amd", "tempations", "Gods allows") are corrected and recorded.
   - Checks: a fresh AI checker compared 70 passages, 5 of them holding 15 planted errors, with the page images: all 15 found, and one slip of ours (a dash for a semicolon), put right.
   - At merge: move the scan folder into the shared `sources/theologians/`.
+- **As built (Paul of the Cross's *Flowers of the Passion*, 1 Jan 2027; held for the books publish batch; stacked on Grou's *Manual for Interior Souls*; ordered by Carter 31 Dec 2026):**
+  - Edition: *Flowers of the Passion: Thoughts of St. Paul of the Cross*, gathered from his letters by Louis Th. de Jésus-Agonisant, translated from the French by Ella A. Mulligan (New York: Benziger, 1893; imprimatur 28 January 1893), Internet Archive `FlowersOfThePassion`, pp. 11–206. A selection, not whole letters, and the card says so. No English of the whole letters from before 1931 was found.
+  - One document, 32 sections, 52 passages, 126,640 characters. Left out: the introduction, the preface, two page-foot notes, the asterisks between the thoughts and the appendix of devotions.
+  - OCR work `benziger-paul-cross-flowers`: AI readers (Opus) checked every printed line against its photograph, with planted errors among the lines; 605 tracked fixes, no model-correction step. The chapter titles are in black letter, which the scan misread; each is written out from its photograph.
+  - Checks: a fresh AI checker compared 32 passages, 2 of them holding 6 planted errors, with the page images: all 6 found, and four slips of ours (three paragraph breaks, one stop for a comma), put right.
+  - At merge: move the scan folder into the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"

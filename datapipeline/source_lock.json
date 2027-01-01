@@ -12943,6 +12943,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/FlowersOfThePassion/FlowersOfThePassion_djvu.xml",
+  "sha256": "ede46909bc88751088033216dcc0acae97e07084630d7ce158d5dd42efa8b6fb",
+  "bytes": 3062050,
+  "url": "https://archive.org/download/FlowersOfThePassion/FlowersOfThePassion_djvu.xml",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/FlowersOfThePassion/FlowersOfThePassion_page_numbers.json",
+  "sha256": "46ce8e8bcd47b511523f9a0f0a448a51fa6e83e3ec0af13d27a7bdfb9e77f145",
+  "bytes": 45359,
+  "url": "https://archive.org/download/FlowersOfThePassion/FlowersOfThePassion_page_numbers.json",
+  "acquired": "2026-12-31",
+  "hashed_on": "2027-01-01",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/GodTheAuthorOfNature/GodTheAuthorOfNature_djvu.xml",
   "sha256": "62a554b9d986f561b90622e6dabdf3d4c5b83ebf2ba043e93fa74c2db904da83",
   "bytes": 6261143,

@@ -21075,6 +21075,24 @@
   "planned_for": null
  },
  {
+  "work": "Flowers of the Passion",
+  "author": "Paul of the Cross",
+  "collection": "medieval",
+  "source_path": "theologians/FlowersOfThePassion/",
+  "document_id": "86faa820-dd9f-5875-a705-637d98cd3d0c",
+  "edition": "Flowers of the Passion: Thoughts of St. Paul of the Cross, Founder of the Passionists, gathered from the letters of the saint by Rev. Louis Th. de Jésus-Agonisant, translated from the French by Ella A. Mulligan (New York: Benziger Brothers, 1893; imprimatur New York, 28 January 1893), pp. 11-206; Internet Archive scan FlowersOfThePassion",
+  "translator": "Ella A. Mulligan",
+  "first_published": 1893,
+  "source_url": "https://archive.org/details/FlowersOfThePassion",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by Ella A. Mulligan (1893)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "God, the Author of Nature and the Supernatural",
   "author": "Joseph Pohle, adapted by Arthur Preuss",
   "collection": "medieval",

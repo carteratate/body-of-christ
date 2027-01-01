@@ -87229,6 +87229,48 @@
   "card_translator": "Anonymous translation (Burns and Lambert, 1863)"
  },
  {
+  "work_id": "medieval/theologians-flowersofthepassion-flowers-of-the-passion",
+  "document_id": "86faa820-dd9f-5875-a705-637d98cd3d0c",
+  "collection": "medieval",
+  "source_key": "theologians/FlowersOfThePassion/flowers-of-the-passion",
+  "title": "Flowers of the Passion",
+  "author": "Paul of the Cross",
+  "frozen_on": "2027-01-01",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "letter",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1775,
+  "date_display": "by 1775",
+  "translation": "",
+  "source_credit": "Translated by Ella A. Mulligan (1893)",
+  "attribution_note": null,
+  "notes": "A selection of passages from the letters of St Paul of the Cross, translated from a French collection.",
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by Ella A. Mulligan (1893)"
+ },
+ {
   "work_id": "medieval/theologians-gardner-cell",
   "document_id": "03cb2d4b-b43c-5837-b0de-5bc91cfd6a7f",
   "collection": "medieval",
