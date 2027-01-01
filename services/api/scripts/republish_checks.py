@@ -680,6 +680,9 @@ BATCH_11_REJECTED = {
     "f39d2d4e-303c-54ec-bfcf-64b43ee86e41": ("Acts or Disputation Against Fortunatus the Manichaean", 38),
     "f73b220e-a193-520e-b797-7b498c09b1f4": ("Five Tomes against Nestorius", 45),
 }
+# Batch 18: the Quietist propositions Poulain prints in order to condemn them (#974;
+# Carter, 1 Jan 2027).
+GRACES_OF_INTERIOR_PRAYER = "3be5fd4c-914a-5a40-a643-f8afa1e1b363"
 TO_HIS_WIFE = "3717ce05-ad42-5ec3-b3ce-ff3964908e05"
 APPAREL_OF_WOMEN = "e73bb326-8ba6-5334-b79e-3a15c9892581"
 STROMATA = "3a68ef3f-b829-5e95-9eeb-f1ef299c4a38"
@@ -1497,13 +1500,14 @@ CHECKS: list[Check] = [
              ATHANASIUS_DISCOURSES: 1, ATHANASIUS_DEFENCE: 1, HISTORIA_ACEPHALA: 1,
              JEROME_LETTERS: 9, AGAINST_JOVINIANUS: 7, PERPETUAL_VIRGINITY: 3,
              AGAINST_JOHN_OF_JERUSALEM: 2,
-             SOCRATES_HISTORY: 2,
+             SOCRATES_HISTORY: 2, GRACES_OF_INTERIOR_PRAYER: 7,
              **{d: n for d, (_, n) in BATCH_11_REJECTED.items()}},
             at_least={SUMMA: 10_000},
             names={EXSURGE_DOMINE: "Exsurge Domine", SYLLABUS: "Syllabus",
                    CONSTANCE: "Constance", EPHESUS: "Ephesus", OCTAVIUS: "Octavius",
                    ARCHELAUS: "Acts of Archelaus", SUMMA: "Summa",
                    SOCRATES_HISTORY: "Socrates's History",
+                   GRACES_OF_INTERIOR_PRAYER: "The Graces of Interior Prayer",
                    ATHANASIUS_DE_SYNODIS: "De Synodis", ATHANASIUS_LETTERS: "Athanasius's Letters",
                    ATHANASIUS_DISCOURSES: "Discourses against the Arians",
                    ATHANASIUS_DEFENCE: "Defence against the Arians",
