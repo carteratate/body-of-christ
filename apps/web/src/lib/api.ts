@@ -49,6 +49,12 @@ async function askEarly(path: string, token: string, init: RequestInit): Promise
   return res && (res.ok || [403, 404, 410, 429].includes(res.status)) ? res : fetch(path, init);
 }
 
+export class ApiStatusError extends Error {
+  constructor(readonly status: number) {
+    super(`API error ${status}`);
+  }
+}
+
 /** A signed-in JSON call whose every failure status is the same "API error". Endpoints
  *  that read a status or an error body make their own request. */
 async function authedJson<T>(
@@ -66,7 +72,7 @@ async function authedJson<T>(
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     ...(signal ? { signal } : {}),
   });
-  if (!res.ok) throw new Error(`API error ${res.status}`);
+  if (!res.ok) throw new ApiStatusError(res.status);
   return res.json() as Promise<T>;
 }
 
@@ -846,6 +852,22 @@ export async function submitLabel(
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
     body: JSON.stringify({ chunk_id: chunkId, label, search_id: searchId }),
   });
+  if (!res.ok) throw new Error(`API error ${res.status}`);
+}
+
+export class WrongPasswordError extends Error {}
+
+/** Decide, once, about a password the account had before its first sign-in with Google:
+ *  keep it by entering it, or remove it. */
+export async function decideOnPassword(token: string, decision: { action: "keep"; password: string } | { action: "remove" }): Promise<void> {
+  const res = await fetch(`${API_URL}/v1/account/password`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+    body: JSON.stringify(decision),
+  });
+  if (res.status === 403) throw new WrongPasswordError();
+  // Removed from another device, which ended this session: loading the page again shows that.
+  if (res.status === 401) return;
   if (!res.ok) throw new Error(`API error ${res.status}`);
 }
 

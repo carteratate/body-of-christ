@@ -1,9 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
-import { claimGuestSession, getBookmarkIds, getPreferences, getSearchHistoryPage, getSources, GuestClaimHttpError, type Preferences, type SearchSummaryV2, type SourceDocument } from "@/lib/api";
+import { createClient, leaveEndedSession } from "@/lib/supabase/client";
+import { mustDecideOnPassword } from "@/lib/supabase/password-question";
+import { ApiStatusError, claimGuestSession, getBookmarkIds, getPreferences, getSearchHistoryPage, getSources, GuestClaimHttpError, type Preferences, type SearchSummaryV2, type SourceDocument } from "@/lib/api";
 import { clearGuestSession, getGuestPreferenceDraft, getGuestSavedChunkIds, peekGuestSessionToken } from "@/lib/trial";
 import { clearFeedbackContext } from "@/lib/feedbackContext";
 import { claimLibraryFilter, clearLibraryFilter } from "@/lib/library-filter";
@@ -23,7 +25,7 @@ import { ShellFrame } from "./ShellFrame";
 import { Sidebar } from "./Sidebar";
 import { hasSession, refuseSession } from "./useHasSession";
 import { useMobileNavigationDrawer } from "./useMobileNavigationDrawer";
-import { DestinationPageSkeleton } from "@/components/common/PageSkeletons";
+import { DestinationPageSkeleton, PasswordResetSkeleton } from "@/components/common/PageSkeletons";
 import { PageErrorState } from "@/components/common/PageStates";
 import {
   createSearchExperienceSlot,
@@ -32,14 +34,15 @@ import {
   resetSearchExperienceSlot,
 } from "@/lib/search-experience/useSearchPageExperience";
 
-async function getSessionWithTimeout(
-  client: ReturnType<typeof createClient>,
-  timeoutMs = 5000,
-) {
+const PasswordQuestion = dynamic(() => import("@/components/auth/PasswordQuestion").then((m) => m.PasswordQuestion), {
+  loading: () => <PasswordResetSkeleton />,
+});
+
+async function inTime<T>(answer: Promise<T>, timeoutMs = 5000): Promise<T> {
   let timeoutId: ReturnType<typeof setTimeout> | undefined;
   try {
     return await Promise.race([
-      client.auth.getSession(),
+      answer,
       new Promise<never>((_, reject) => {
         timeoutId = setTimeout(() => reject(new Error("Session check timed out")), timeoutMs);
       }),
@@ -48,6 +51,8 @@ async function getSessionWithTimeout(
     if (timeoutId !== undefined) clearTimeout(timeoutId);
   }
 }
+
+const getSessionWithTimeout = (client: ReturnType<typeof createClient>) => inTime(client.auth.getSession());
 
 /** Take a visitor without a session out of this frame. A question page and the Library are
  *  public, so there they go on as a guest; every other page asks them to sign in. */
@@ -81,6 +86,8 @@ export function AppShell({ missing = false, children }: {
   // Their preferences and first page of history have loaded too, or failed to.
   const [accountLoaded, setAccountLoaded] = useState(false);
   const [authResolutionError, setAuthResolutionError] = useState(false);
+  // The address of an account whose owner has yet to say whether its password is theirs.
+  const [passwordQuestion, setPasswordQuestion] = useState<string | null>(null);
   const [sources, setSources] = useState<SourceDocument[]>([]);
   const [sourcesLoading, setSourcesLoading] = useState(false);
   const [sourcesReady, setSourcesReady] = useState(false);
@@ -350,8 +357,18 @@ export function AppShell({ missing = false, children }: {
   useEffect(() => {
     const supabase = createClient();
 
-    getSessionWithTimeout(supabase).then(({ data, error }) => {
+    getSessionWithTimeout(supabase).then(async (checked) => {
+      // Asked before anything of the reader's goes into the account. What this browser keeps
+      // of the account can be an hour old, and the answer given elsewhere since.
+      if (mustDecideOnPassword(checked.data.session)) {
+        checked = await inTime(leaveEndedSession(supabase).then(() => supabase.auth.getSession())).catch(() => checked);
+      }
+      const { data, error } = checked;
       if (error) throw error;
+      if (data.session && mustDecideOnPassword(data.session)) {
+        setPasswordQuestion(data.session.user.email ?? "");
+        return;
+      }
       const initialUserId = data.session?.user.id ?? null;
       authUserIdRef.current = initialUserId;
       if (initialUserId) claimLibraryFilter(initialUserId);
@@ -389,7 +406,10 @@ export function AppShell({ missing = false, children }: {
             getPreferences(currentToken)
               // Any already here are newer: the transfer's own, perhaps changed since in Settings.
               .then((value) => { if (generation === userResourceGeneration.current) setPreferences((now) => now ?? value); })
-              .catch(() => { if (generation === userResourceGeneration.current) setPreferencesError(true); }),
+              .catch((error) => {
+                if (generation === userResourceGeneration.current) setPreferencesError(true);
+                if (error instanceof ApiStatusError && error.status === 401) void leaveEndedSession(supabase).catch(() => {});
+              }),
             loadSearchHistory(currentToken),
           ]);
         }).catch(() => {
@@ -507,6 +527,18 @@ export function AppShell({ missing = false, children }: {
     if (!cardStyle) return;
     setResultCardStyle(parseResultCardStyle(cardStyle));
   }, [preferences?.result_card_style]);
+
+  if (passwordQuestion !== null) {
+    return (
+      <PasswordQuestion email={passwordQuestion}
+        onAnswered={async () => {
+          // With the answer in it. If this fails, the next page load asks for it again.
+          await leaveEndedSession(createClient()).catch(() => {});
+          window.location.reload();
+        }}
+        onSignOut={() => signOutTo("/login")} />
+    );
+  }
 
   return (
     <AppContext.Provider value={{

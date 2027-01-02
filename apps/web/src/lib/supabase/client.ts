@@ -1,4 +1,5 @@
 import { createBrowserClient } from "@supabase/ssr";
+import { isAuthApiError } from "@supabase/supabase-js";
 
 /**
  * `fetch` for Supabase's client, for which "too many requests" on a renewal is a server that is
@@ -21,4 +22,11 @@ export function createClient() {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     { global: { fetch: patientFetch } },
   );
+}
+
+/** Sign out here if Supabase says the session is over, as when another device removed the
+ *  account's password: this browser's token can look good for an hour more. */
+export async function leaveEndedSession({ auth }: ReturnType<typeof createClient>): Promise<void> {
+  const { error } = await auth.refreshSession();
+  if (isAuthApiError(error)) await auth.signOut({ scope: "local" });
 }
