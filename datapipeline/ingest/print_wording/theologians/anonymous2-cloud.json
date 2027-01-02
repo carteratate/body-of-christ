@@ -1,0 +1,19 @@
+{
+ "source": "theologians/anonymous2-cloud.xml",
+ "fixes": [
+  {"paragraph": "x-p2", "find": "of this word, and how", "replace": "of this work, and how", "volume": "bookofcontemplat00unde", "leaf": 52, "read_from": "scan text"},
+  {"paragraph": "xi-p3", "find": "of this word all the", "replace": "of this work all the", "volume": "bookofcontemplat00unde", "leaf": 52, "read_from": "scan text"},
+  {"paragraph": "xii-p6", "find": "but Mistily, with", "replace": "but listily, with", "volume": "bookofcontemplat00unde", "leaf": 92, "read_from": "page image"},
+  {"paragraph": "xiv-p3", "find": "in this word treated by", "replace": "in this work treated by", "volume": "bookofcontemplat00unde", "leaf": 53, "read_from": "scan text"},
+  {"paragraph": "xviii-p3", "find": "of this word sin is", "replace": "of this work sin is", "volume": "bookofcontemplat00unde", "leaf": 54, "read_from": "scan text"},
+  {"paragraph": "xliii-p3", "find": "workers in the word of this", "replace": "workers in the work of this", "volume": "bookofcontemplat00unde", "leaf": 193, "read_from": "scan text"},
+  {"paragraph": "xlix-p3", "find": "of this word shall verily", "replace": "of this work shall verily", "volume": "bookofcontemplat00unde", "leaf": 59, "read_from": "scan text"},
+  {"paragraph": "lii-p5", "find": "the more Mistily, the", "replace": "the more listily, the", "volume": "thecloudofunknowingbamccann", "leaf": 169, "read_from": "page image"},
+  {"paragraph": "lv-p3", "find": "sounds and comfort and sweetness", "replace": "sounds and comforts and sweetness", "volume": "bookofcontemplat00unde", "leaf": 60, "read_from": "scan text"},
+  {"paragraph": "lx-p3", "find": "Virtue of this word a man", "replace": "Virtue of this work a man", "volume": "bookofcontemplat00unde", "leaf": 247, "read_from": "scan text"},
+  {"paragraph": "lxvi-p6", "find": "that Doeth by it", "replace": "that liveth by it", "volume": "bookofcontemplat00unde", "leaf": 271, "read_from": "page image"},
+  {"paragraph": "lxvii-p8", "find": "as be an other beasts,", "replace": "as be all other beasts,", "volume": "bookofcontemplat00unde", "leaf": 274, "read_from": "page image"},
+  {"paragraph": "lxxiv-p3", "find": "calleth the word of this", "replace": "calleth the work of this", "volume": "bookofcontemplat00unde", "leaf": 64, "read_from": "scan text"},
+  {"paragraph": "lxxiv-p7", "find": "in comparison or this nowhere", "replace": "in comparison of this nowhere", "volume": "bookofcontemplat00unde", "leaf": 294, "read_from": "scan text"}
+ ]
+}

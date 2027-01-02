@@ -1,0 +1,9 @@
+{
+ "source": "theologians/therese-autobio.xml",
+ "fixes": [
+  {"paragraph": "xxi-p55", "find": "in thy peace. For it", "replace": "in thy place. For it", "volume": "storyofsoulautob0000stth_z3o8", "leaf": 94, "read_from": "page image"},
+  {"paragraph": "xxi-p81", "find": "you a braver soldier, never grumblng\nat", "replace": "you a brave soldier, never grumbling\nat", "volume": "storyofsoulautob0000stth_z3o8", "leaf": 96, "read_from": "page image"},
+  {"paragraph": "xxi-p212", "find": "While deeper then before Doth", "replace": "While deeper than before Doth", "volume": "storyofsoulautob0000stth_z3o8", "leaf": 104, "read_from": "page image"},
+  {"paragraph": "xxv.iii-p2", "find": "little arms outstreteched, and say;", "replace": "little arms outstretched, and say;", "volume": "storyofsoulautob0000stth_z3o8", "leaf": 124, "read_from": "page image"}
+ ]
+}

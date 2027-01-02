@@ -5,6 +5,8 @@ from copy import deepcopy
 from xml.etree.ElementTree import tostring as et_tostring  # serialization only — no parsing
 import defusedxml.ElementTree as ET  # safe parsing: blocks XXE and billion-laughs attacks
 
+from ingest import print_wording
+
 
 def _strip_tags(text: str) -> str:
     """Remove XML/HTML tags and collapse whitespace."""
@@ -391,7 +393,8 @@ def iter_chapters(work_root, parent_map, skip=None, front_matter=_cf_skippable):
 
 def read_thml(path: str, errors: str = "replace"):
     """A ThML file's root element, without its DOCTYPE. `errors` says what a byte that is
-    not UTF-8 does: "replace" reads on, "strict" stops the build."""
+    not UTF-8 does: "replace" reads on, "strict" stops the build. The slips of a website's copy
+    are put right from the printed edition here (`print_wording`)."""
     with open(path, encoding="utf-8", errors=errors) as f:
-        text = f.read()
+        text = print_wording.correct(f.read(), print_wording.fixes_for(path), path)
     return ET.fromstring(re.sub(r"<!DOCTYPE[^>]*(?:>|\[.*?\]>)", "", text, flags=re.DOTALL))

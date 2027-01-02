@@ -1,0 +1,19 @@
+{
+ "source": "church-fathers/anf09.xml",
+ "fixes": [
+  {"paragraph": "vi.ii-p24", "find": "feet, and his doom, saying at the", "replace": "feet, and his doors, saying at the", "volume": "antenicenefather0009unse_h2o1", "leaf": 163, "read_from": "page image"},
+  {"paragraph": "ix.iii.i-p25", "find": "of promise, the oak", "replace": "of promise, at the oak", "volume": "antenicenefather0009unse_h2o1", "leaf": 210, "read_from": "scan text"},
+  {"paragraph": "xii.iv.xv-p2", "find": "Him with their month, and lied", "replace": "Him with their mouth, and lied", "volume": "antenicenefather0009unse_h2o1", "leaf": 242, "read_from": "page image"},
+  {"paragraph": "xii.iv.xxv-p2", "find": "of the deed bird, brings", "replace": "of the dead bird, brings", "volume": "antenicenefather0009unse_h2o1", "leaf": 246, "read_from": "scan text"},
+  {"paragraph": "xii.iv.xlv-p2", "find": "Azarias, and Michael shut up in", "replace": "Azarias, and Mishael shut up in", "volume": "antenicenefather0009unse_h2o1", "leaf": 252, "read_from": "scan text"},
+  {"paragraph": "xii.iv.li-p2", "find": "committed.  And these who have", "replace": "committed.  And those who have", "volume": "antenicenefather0009unse_h2o1", "leaf": 253, "read_from": "scan text"},
+  {"paragraph": "xii.vi.xiv-p2", "find": "order to save you.", "replace": "order to save us.", "volume": "antenicenefather0009unse_h2o1", "leaf": 264, "read_from": "page image"},
+  {"paragraph": "xv.iii.i.xi-p2", "find": "in addition to time is the way", "replace": "in addition to these is the way", "volume": "antenicenefather0009unse_h2o1", "leaf": 311, "read_from": "page image"},
+  {"paragraph": "xv.iii.i.xxiii-p2", "find": "out of this root, and", "replace": "out of his root, and", "volume": "antenicenefather0009unse_h2o1", "leaf": 319, "read_from": "scan text"},
+  {"paragraph": "xv.iii.v.xxxiii-p2", "find": "of a bin\nof wine", "replace": "of a hin\nof wine", "volume": "antenicenefather0009unse_h2o1", "leaf": 385, "read_from": "scan text"},
+  {"paragraph": "xv.iii.vi.xxvi-p2", "find": "Gentiles and shall eat the", "replace": "Gentiles and shalt eat the", "volume": "antenicenefather0009unse_h2o1", "leaf": 415, "read_from": "scan text"},
+  {"paragraph": "xvi.ii.iv.iii-p2", "find": "and He look the five", "replace": "and He took the five", "volume": "antenicenefather0009unse_h2o1", "leaf": 441, "read_from": "scan text"},
+  {"paragraph": "xvi.ii.iv.xiv-p2", "find": "out into the drought,”", "replace": "out into the draught,”", "volume": "antenicenefather0009unse_h2o1", "leaf": 452, "read_from": "page image"},
+  {"paragraph": "xvi.ii.vii.xi-p2", "find": "one of these\nunder the", "replace": "one of those\nunder the", "volume": "antenicenefather0009unse_h2o1", "leaf": 510, "read_from": "scan text"}
+ ]
+}

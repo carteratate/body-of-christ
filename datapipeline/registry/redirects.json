@@ -2714,6 +2714,96 @@
   "added_by": "1-clement"
  },
  {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "old_passage_id": "02b7e4b7-c04a-5e0b-8456-ef037213b833",
+  "old_anchor": "vi/from-p45",
+  "new_passage_id": "59808b13-47db-5a51-9c28-1ec609fc0470",
+  "new_anchor": "vi/from-p44",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "old_passage_id": "a0864b7b-855f-50ff-b147-fd9c471b17fa",
+  "old_anchor": "xi/from-p102",
+  "new_passage_id": "d159fee4-b3fa-5f0c-96d1-f8baf9bf111c",
+  "new_anchor": "xi/from-p101",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "old_passage_id": "9331b2f4-e61c-5cc6-a147-1036a92843ac",
+  "old_anchor": "xiv/from-p107",
+  "new_passage_id": "b6a9d56b-eb16-5221-9278-11fe7b1d90d6",
+  "new_anchor": "xiv/from-p106",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "old_passage_id": "2a0ae394-3e75-560e-83d6-a2549a77c9dc",
+  "old_anchor": "xiv/from-p144",
+  "new_passage_id": "a12cefa7-619e-5ba6-bb3d-c5d39a5165d7",
+  "new_anchor": "xiv/from-p140",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "old_passage_id": "297f774d-8698-501e-ba45-43321f017e3d",
+  "old_anchor": "xiv/from-p166",
+  "new_passage_id": "8bc62108-5fdf-5800-8edb-d68fe38171d5",
+  "new_anchor": "xiv/from-p160",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "old_passage_id": "68123fad-e65a-5c88-adfc-050fc5baba1c",
+  "old_anchor": "xiv/from-p194",
+  "new_passage_id": "42e2c5a2-8baa-5a56-980e-72de1300e580",
+  "new_anchor": "xiv/from-p189",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "old_passage_id": "3b2196e8-6a20-5325-80d4-43823ce83cc9",
+  "old_anchor": "xiv/from-p219",
+  "new_passage_id": "be8a742e-46ed-5ac2-a3b3-5be3ea23e46f",
+  "new_anchor": "xiv/from-p214",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "old_passage_id": "ab1f3c7e-56d5-585e-bddc-548882404709",
+  "old_anchor": "xiv/from-p70",
+  "new_passage_id": "6be57823-44a7-5502-9ca9-0ac77ed33135",
+  "new_anchor": "xiv/from-p69",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+  "old_passage_id": "9302071b-9b7e-546d-9273-d39f0796b8a0",
+  "old_anchor": "xiv/from-p93",
+  "new_passage_id": "fe1397f5-d155-5dc8-813d-fc5f85ec921c",
+  "new_anchor": "xiv/from-p91",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
   "document_id": "12ffdbe3-6498-55b7-bef6-afbf368461ea",
   "old_passage_id": "55594891-5164-5b54-aec8-8ad0e9aa89a4",
   "old_anchor": "psalms/105/1/from-105-28-2",
@@ -2924,6 +3014,16 @@
   "kind": "merged",
   "reason": "its opening unit no longer opens a piece",
   "added_by": "1.10c"
+ },
+ {
+  "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+  "old_passage_id": "14760d81-e732-557f-949c-ce4595916989",
+  "old_anchor": "vii.1.CXXXVII/from-p27",
+  "new_passage_id": "d5748ea2-1bba-5022-bdd6-503c7889c784",
+  "new_anchor": "vii.1.CXXXVII/from-p26",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
  },
  {
   "document_id": "18eaa7ff-402d-56bd-9549-8d12c10d29fc",
@@ -7122,6 +7222,16 @@
   "kind": "merged",
   "reason": "its opening unit no longer opens a piece",
   "added_by": "1.10b"
+ },
+ {
+  "document_id": "3ca837b4-875b-5298-bbb7-80cae21d530e",
+  "old_passage_id": "1b65b485-2ae1-540f-b85b-18a88c101b34",
+  "old_anchor": "v.xxxii/from-p72",
+  "new_passage_id": "88f47675-e2c5-5828-822d-2ed2bef06e10",
+  "new_anchor": "v.xxxii/from-p63",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
  },
  {
   "document_id": "3f1d7ed1-b5cd-539a-a446-8d4eab61dbd4",
@@ -12378,6 +12488,26 @@
   "added_by": "1.2c"
  },
  {
+  "document_id": "7358e7bf-9c55-5f34-8eca-73fa7b65c095",
+  "old_passage_id": "8c9bdac8-d8d7-52cf-98ee-c63243d6dba6",
+  "old_anchor": "iv.xxxiii/from-p10",
+  "new_passage_id": "861f2eb7-b06a-551e-a4c7-061f281cd0e1",
+  "new_anchor": "iv.xxxiii-s1",
+  "kind": "merged",
+  "reason": "its text now lies in the chapter the print opens there",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "7358e7bf-9c55-5f34-8eca-73fa7b65c095",
+  "old_passage_id": "33c69a6a-b91e-5a16-802d-4efa6a0c8753",
+  "old_anchor": "iv.xxxiii/from-p17",
+  "new_passage_id": "e7c5c66a-9777-57b8-ab93-33a568e90426",
+  "new_anchor": "iv.xxxiii-s1/from-iv.xxxiii-p17",
+  "kind": "merged",
+  "reason": "its text now lies in the chapter the print opens there",
+  "added_by": "ccel-wording"
+ },
+ {
   "document_id": "756cdf3e-f9fa-594d-9f86-0b776413abf4",
   "old_passage_id": "10ded958-3638-5353-9dde-7fbafeda49d1",
   "old_anchor": "evangelii-gaudium/288/from-e519-2",
@@ -16190,6 +16320,36 @@
   "kind": "merged",
   "reason": "its opening unit no longer opens a piece",
   "added_by": "1.10b"
+ },
+ {
+  "document_id": "9fcee0c7-2569-5831-9d00-17a8e6683ecf",
+  "old_passage_id": "787e2d23-7ddf-5032-a1dc-acd5ffe447a5",
+  "old_anchor": "v.xii/from-p39",
+  "new_passage_id": "5981f843-667a-5419-a69b-d93d245533d7",
+  "new_anchor": "v.xii/from-p37",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "9fcee0c7-2569-5831-9d00-17a8e6683ecf",
+  "old_passage_id": "2b88dcbc-9f5e-5746-95e9-7d132c3ecee2",
+  "old_anchor": "v.xii/from-p51",
+  "new_passage_id": "05411fbd-fa3c-55bc-a1d1-76a80d8cac48",
+  "new_anchor": "v.xii/from-p48",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "9fcee0c7-2569-5831-9d00-17a8e6683ecf",
+  "old_passage_id": "fc87615b-c864-5a03-8fae-d5be935e4592",
+  "old_anchor": "v.xxv/from-p20",
+  "new_passage_id": "90cd8edc-ddfc-54c1-a770-c494e5affd70",
+  "new_anchor": "v.xxv/from-p19",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
  },
  {
   "document_id": "a1f27f39-1821-5eb8-b17f-fc9bd994c776",
@@ -23453,6 +23613,86 @@
  },
  {
   "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "a02b050f-eb98-50cb-ad49-66f85ac3a7f7",
+  "old_anchor": "iii.IV_1/from-p104",
+  "new_passage_id": "e2692d76-8b8b-5545-93be-d52669b51dd2",
+  "new_anchor": "iii.IV_1/from-p99",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "3f7473c3-338e-5a75-be6c-1b3c0a54872d",
+  "old_anchor": "iii.IV_1/from-p115",
+  "new_passage_id": "408bbfed-8c50-59c2-9cbc-9e9cf66b31e1",
+  "new_anchor": "iii.IV_1/from-p106",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "0a651782-5bf4-564d-9186-bd530c234c85",
+  "old_anchor": "iii.IV_1/from-p126",
+  "new_passage_id": "a5326d9e-d41a-5585-a432-3d9b56d884d6",
+  "new_anchor": "iii.IV_1/from-p120",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "de5c7e6d-b265-5cdb-9df6-06940128cfb1",
+  "old_anchor": "iii.IV_1/from-p66",
+  "new_passage_id": "0aff1759-4c3e-5757-9970-fd2eed21e9a4",
+  "new_anchor": "iii.IV_1/from-p63",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "bc93d0b6-f251-5379-bc8d-397eb60692e9",
+  "old_anchor": "iii.IV_1/from-p77",
+  "new_passage_id": "cef78d2a-51a6-545f-9fed-1c92ba5abe16",
+  "new_anchor": "iii.IV_1/from-p71",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "e9ff2405-b9a5-5f25-88a3-6e39bcdcd217",
+  "old_anchor": "iii.IV_1/from-p88",
+  "new_passage_id": "76ccae38-b25c-5916-a030-b5de2059a9a1",
+  "new_anchor": "iii.IV_1/from-p82",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "0508d98a-0a10-50fa-8d8d-531e59011f41",
+  "old_anchor": "iii.IV_1/from-p93",
+  "new_passage_id": "8f728f29-8406-56d8-9edd-030738d52935",
+  "new_anchor": "iii.IV_1/from-p91",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "0019247e-ed84-53f3-ac10-82a5ab738fb4",
+  "old_anchor": "iii.IV_1/from-p98",
+  "new_passage_id": "9f39d921-0372-5666-b46e-bdd5938b26f4",
+  "new_anchor": "iii.IV_1/from-p97",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
   "old_passage_id": "f0abe530-f054-54e7-8d46-f53de9a869f6",
   "old_anchor": "iii.LII/from-p117",
   "new_passage_id": "84d83c21-3f3b-5694-b144-d20a386da91c",
@@ -23570,6 +23810,36 @@
   "kind": "moved",
   "reason": "its text is Homily LIII's, which CCEL's transcription ran on under Homily LII; it now stands under Homily LIII",
   "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "3384b150-c029-5f6a-b954-e3c6ff506590",
+  "old_anchor": "iii.LIV/from-p111",
+  "new_passage_id": "bbade5f4-cd7a-581f-bc18-90210ef3fa86",
+  "new_anchor": "iii.LIV/from-p108",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "2aaaf75b-ddf0-5058-b9fd-f54c857b1067",
+  "old_anchor": "iii.LIV/from-p125",
+  "new_passage_id": "68efe397-f105-5639-b6ff-66d0c4dfd2e1",
+  "new_anchor": "iii.LIV/from-p122",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "ad7ea4de-35ca-5a7f-a2fa-e91bec950515",
+  "old_anchor": "iii.LIV/from-p99",
+  "new_passage_id": "f5f950f3-2c8d-5723-8b3e-e0ba03195864",
+  "new_anchor": "iii.LIV/from-p95",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
  },
  {
   "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
@@ -23710,6 +23980,226 @@
   "kind": "moved",
   "reason": "its text is Homily LXXIX's, which CCEL's transcription ran on under Homily LXXVIII; it now stands under Homily LXXIX",
   "added_by": "5.6a"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "db524e43-cd16-587f-b97b-1340269c74ec",
+  "old_anchor": "iii.LXXVIII/from-p27",
+  "new_passage_id": "91a5e197-2711-5d52-bef9-419922cdcc46",
+  "new_anchor": "iii.LXXVIII/from-p23-s2",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "66cbad79-8332-5cf4-a48d-68a1b02c1197",
+  "old_anchor": "iii.LXXVIII/from-p41",
+  "new_passage_id": "af09863f-6c10-5d2d-b7e2-69441d9b4764",
+  "new_anchor": "iii.LXXVIII/from-p34",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "9f72d8be-af88-5385-9bd3-c66b9170253d",
+  "old_anchor": "iii.LXXVIII/from-p56",
+  "new_passage_id": "47e77e72-4358-5c33-a98d-12598f074a28",
+  "new_anchor": "iii.LXXVIII/from-p47",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "8f8d07a6-6eff-5bd3-a370-f10f75301078",
+  "old_anchor": "iii.LXXVIII/from-p71",
+  "new_passage_id": "90cdf72c-3dfd-57d4-b67c-3ca7b30b10aa",
+  "new_anchor": "iii.LXXVIII/from-p64",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "29c36758-9633-5921-98e6-3ba8b07d6ffe",
+  "old_anchor": "iii.LXXVIII/from-p79",
+  "new_passage_id": "0eec657b-b618-5a5e-80fb-14ef7b9f76c7",
+  "new_anchor": "iii.LXXVIII/from-p74",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "220d76d4-da66-5501-a104-6c882d58f817",
+  "old_anchor": "iii.LXXVIII/from-p88",
+  "new_passage_id": "cc8f3609-3238-51ac-b35e-d929e12976ef",
+  "new_anchor": "iii.LXXVIII/from-p83",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "e6c45236-7641-5e95-bcf9-8379dff73799",
+  "old_anchor": "iii.VIII/from-p49",
+  "new_passage_id": "affd3eac-9520-5ab3-b7bf-ef9e881c0bde",
+  "new_anchor": "iii.VIII/from-p45",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "fcf4025c-cf66-5a53-bf1b-cfa2a2b42e3e",
+  "old_anchor": "iii.VI_1/from-p49",
+  "new_passage_id": "8be43094-052d-5d63-b38c-280f716c2b21",
+  "new_anchor": "iii.VI_1/from-p43-s3",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "358527a0-1529-5f43-9657-f782ebd7c214",
+  "old_anchor": "iii.VI_1/from-p60",
+  "new_passage_id": "66108bc5-472c-5eb8-8bf5-ccd99bbac6c7",
+  "new_anchor": "iii.VI_1/from-p53",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "e51cb3a2-d1a6-5f16-97d2-33713ae1175c",
+  "old_anchor": "iii.XLIX/from-p31",
+  "new_passage_id": "98d83df2-0c57-53cf-8163-35890bf38d45",
+  "new_anchor": "iii.XLIX/from-p22",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "7228141b-6460-5a89-a243-4d86bde6fd44",
+  "old_anchor": "iii.XLIX/from-p43",
+  "new_passage_id": "2a7de010-78eb-5849-afe4-9497664dac51",
+  "new_anchor": "iii.XLIX/from-p40",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "a8ac7596-6897-5fef-a6c3-5e03a32ea0a5",
+  "old_anchor": "iii.XLIX/from-p66",
+  "new_passage_id": "a11c2380-94c3-5dd3-8f8e-f0561c4f1d16",
+  "new_anchor": "iii.XLIX/from-p61",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "91605ced-0864-50b7-8e8c-e8a8c4af2432",
+  "old_anchor": "iii.XLIX/from-p82",
+  "new_passage_id": "8c6056da-5969-57f6-8ddf-056943fdbfde",
+  "new_anchor": "iii.XLIX/from-p77",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "de79d9cb-2717-5ac6-b8ed-2ace541f86df",
+  "old_anchor": "iii.XLVIII/from-p101",
+  "new_passage_id": "ff37ddaa-f6d4-532d-a64e-632512f89a7e",
+  "new_anchor": "iii.XLVIII/from-p96",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "eb3e2d80-cb56-5075-b555-7b6da2943617",
+  "old_anchor": "iii.XLVIII/from-p79",
+  "new_passage_id": "0eb6c660-ba06-5147-b474-d44293900868",
+  "new_anchor": "iii.XLVIII/from-p72",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "3340043d-f674-52d3-bd0b-984719168211",
+  "old_anchor": "iii.XLVIII/from-p93",
+  "new_passage_id": "43a57adf-f5de-5c86-b6cd-75963cc76de2",
+  "new_anchor": "iii.XLVIII/from-p82",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "32c75397-25df-5e87-a4e0-432d16092002",
+  "old_anchor": "iii.XVIII/from-p77",
+  "new_passage_id": "079a0ccf-5742-56a0-a9b8-c71826a95c56",
+  "new_anchor": "iii.XVIII/from-p66",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "ea67fce6-4439-50c0-8961-740e6914fad1",
+  "old_anchor": "iii.XXIV/from-p17",
+  "new_passage_id": "f12ff6e6-46cc-5097-802b-a03eb9f920ea",
+  "new_anchor": "iii.XXIV/from-p6-s8",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "36af8595-6715-5802-b9a8-5d296c8d5c1b",
+  "old_anchor": "iii.XXX/from-p100",
+  "new_passage_id": "be2430ed-cf79-56be-a46b-9112aad0c049",
+  "new_anchor": "iii.XXX/from-p98",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "8c323e63-91d7-5704-93d4-a0b76d57e25d",
+  "old_anchor": "iii.iv/from-p19",
+  "new_passage_id": "a147692a-1b3b-5dc2-ac81-445dd063de62",
+  "new_anchor": "iii.iv",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "1a47863d-1dc7-58a9-b74a-26e5c20a90b5",
+  "old_anchor": "iii.iv/from-p31",
+  "new_passage_id": "594e2070-8e48-535a-8e1a-20acc60492df",
+  "new_anchor": "iii.iv/from-p30",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
+ },
+ {
+  "document_id": "e021db8b-91c1-5606-b4c5-b86d0041da30",
+  "old_passage_id": "27d39e1b-175b-572b-83f3-9f38cf0a6f2d",
+  "old_anchor": "iii.iv/from-p51",
+  "new_passage_id": "f8e41c14-4c73-5614-af02-f0173251f492",
+  "new_anchor": "iii.iv/from-p50",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "ccel-wording"
  },
  {
   "document_id": "e33e591b-9e2e-5059-974f-28c8e4ab6aae",

@@ -1,0 +1,6 @@
+{
+ "source": "theologians/desales-devout_life.xml",
+ "fixes": [
+  {"paragraph": "v.xxiii-p11", "find": "the Sun, risinig upon the", "replace": "the Sun, rising upon the", "volume": "introduction-to-the-devout-life-by-saint-francis-de-sales", "leaf": 191, "read_from": "scan text"}
+ ]
+}

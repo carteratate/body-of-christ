@@ -1,0 +1,19 @@
+{
+ "source": "church-fathers/dionysius-works.xml",
+ "fixes": [
+  {"paragraph": "i.ii.ix-p3", "find": "of all, arid \nthe same,", "replace": "of all, and \nthe same,", "volume": "worksofdionysius00dionuoft", "leaf": 123, "read_from": "scan text"},
+  {"paragraph": "i.ii.ix-p13", "find": "to a soft of footprint", "replace": "to a sort of footprint", "volume": "worksofdionysius00dionuoft", "leaf": 127, "read_from": "scan text"},
+  {"paragraph": "i.ii.xi-p3", "find": "become intermingled \nm each other,", "replace": "become intermingled \nin each other,", "volume": "worksofdionysius00dionuoft", "leaf": 134, "read_from": "scan text"},
+  {"paragraph": "i.iv.viii-p5", "find": "even if same civil Governor", "replace": "even if some civil Governor", "volume": "worksofdionysius00dionuoft", "leaf": 176, "read_from": "scan text"},
+  {"paragraph": "i.iv.viii-p15", "find": "on the \ncheek, rustiest upon that man,", "replace": "on the \ncheek, rushest upon that man,", "volume": "worksofdionysius00dionuoft", "leaf": 183, "read_from": "page image"},
+  {"paragraph": "i.iv.x-p2", "find": "that you ate sensible of", "replace": "that you are sensible of", "volume": "worksofdionysius00dionuoft", "leaf": 200, "read_from": "scan text"},
+  {"paragraph": "i.vi-p2", "find": "with St, Paul—Philo, for his description of the Therapeutse", "replace": "with St. Paul—Philo, for his description of the Therapeutæ", "volume": "worksofdionysius00dionuoft", "leaf": 223, "read_from": "page image"},
+  {"paragraph": "iii.i.iv-p3", "find": "other Apostles. \nPhptius records that", "replace": "other Apostles. \nPhotius records that", "volume": "worksofdionysius00dionuoft", "leaf": 235, "read_from": "scan text"},
+  {"paragraph": "iii.ii.ii-p11", "find": "identities being denned, not in", "replace": "identities being defined, not in", "volume": "worksofdionysius00dionuoft", "leaf": 260, "read_from": "scan text"},
+  {"paragraph": "iii.ii.xv-p32", "find": "strong, and wanness, and agility, and", "replace": "strong, and wariness, and agility, and", "volume": "worksofdionysius00dionuoft", "leaf": 313, "read_from": "page image"},
+  {"paragraph": "iii.iii.iii-p2", "find": "an appellation \npropel to it,", "replace": "an appellation \nproper to it,", "volume": "worksofdionysius00dionuoft", "leaf": 338, "read_from": "scan text"},
+  {"paragraph": "iii.iii.iii-p20", "find": "and thus tp have given", "replace": "and thus to have given", "volume": "worksofdionysius00dionuoft", "leaf": 349, "read_from": "scan text"},
+  {"paragraph": "iii.iii.v-p5", "find": "these, reverently conduces to the", "replace": "these, reverently conducts to the", "volume": "worksofdionysius00dionuoft", "leaf": 374, "read_from": "scan text"},
+  {"paragraph": "iii.iii.v-p37", "find": "And the Hierarchy bending both", "replace": "And the Hierarch bending both", "volume": "worksofdionysius00dionuoft", "leaf": 386, "read_from": "scan text"}
+ ]
+}

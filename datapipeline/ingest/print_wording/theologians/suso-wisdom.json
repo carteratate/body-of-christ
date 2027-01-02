@@ -1,0 +1,7 @@
+{
+ "source": "theologians/suso-wisdom.xml",
+ "fixes": [
+  {"paragraph": "ii.iv-p4", "find": "wrote his mediations down, and wrote them in German, because he had so received them from God. Accordingly, he", "replace": "wrote his meditations down, and wrote them in German, because he had so received them from God. Accordingly, he", "volume": "littlebookofeter00seusiala", "leaf": 24, "read_from": "scan text"},
+  {"paragraph": "iv.xix-p2", "find": "motherly love did I receive", "replace": "motherly love did I not receive", "volume": "littlebookofeter00seusiala", "leaf": 110, "read_from": "page image"}
+ ]
+}

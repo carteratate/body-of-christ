@@ -1,0 +1,6 @@
+{
+ "source": "theologians/teresa-castle2.xml",
+ "fixes": [
+  {"paragraph": "xi.iii-p12", "find": "through no a\nLion of its", "replace": "through no action of its", "volume": "stteresaofavilat0000stte", "leaf": 104, "read_from": "page image"}
+ ]
+}

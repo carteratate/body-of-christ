@@ -1,9 +1,273 @@
 {
  "about": "Every source file copied from a website that typed it from a printed book, and whether its words have been compared with a scan of the print (scripts/compare_print.py). A website's own slips (words mistyped, lines skipped or copied twice) pass every other check: the Summa had about a thousand until 1 Jan 2027. 'compared' names each file's comparison; 'not_yet' is the backlog from before the rule, which only shrinks. tests/test_print_comparison.py refuses a source in neither.",
  "compared": {
+  "church-fathers/anf03.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/anf09.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/apostolic fathers.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/bede-history.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/city-of-god.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/confessions.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/dionysius-works.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/irenaeus-demonstr.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf101.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf104.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf105.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf106.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf107.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf108.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf109.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf110.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf111.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf112.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf113.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf114.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf202.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf203.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf204.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf205.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf206.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf207.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf208.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf209.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf210.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf211.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf212.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/npnf213.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/on-the-holy-trinity.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/second-century.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/third-century-2.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/third-century-3.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/third-century.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "church-fathers/third-fourth-century.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "medieval/on-loving-god.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "medieval/proslogium-monologium-and-cur-deus-homo.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
   "summa/summa.xml": {
    "date": "2027-01-01",
    "report": "docs/research/R10-summa-wording.md"
+  },
+  "theologians/anonymous2-cloud.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/anselm-devotions.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/aquinas-catena1.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/aquinas-catena2.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/bernard-letters.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/catherine_g-life.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/chesterton-everlasting.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/desales-devout_life.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/desales-love.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/gardner-cell.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/hilton-ladder.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/hilton-treatise.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/ignatius-autobiography.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/ignatius-exercises.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/julian-revelations.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/manning-grounds.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/pascal-pensees.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/rolle-fire.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/ruysbroeck-adornment.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/suso-susolife.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/suso-wisdom.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/tauler-inner_way.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/teresa-castle2.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/teresa-life.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/therese-autobio.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
+  },
+  "theologians/therese-poems.xml": {
+   "date": "2027-01-01",
+   "report": "docs/research/R11-ccel-wording.md"
   }
  },
  "not_yet": [
@@ -12,44 +276,6 @@
   "canon-law/overrides.json",
   "catechism/ccc.json",
   "catechism/us-edition/ccc-us.json",
-  "church-fathers/anf03.xml",
-  "church-fathers/anf09.xml",
-  "church-fathers/apostolic fathers.xml",
-  "church-fathers/bede-history.xml",
-  "church-fathers/city-of-god.xml",
-  "church-fathers/confessions.xml",
-  "church-fathers/dionysius-works.xml",
-  "church-fathers/irenaeus-demonstr.xml",
-  "church-fathers/npnf101.xml",
-  "church-fathers/npnf104.xml",
-  "church-fathers/npnf105.xml",
-  "church-fathers/npnf106.xml",
-  "church-fathers/npnf107.xml",
-  "church-fathers/npnf108.xml",
-  "church-fathers/npnf109.xml",
-  "church-fathers/npnf110.xml",
-  "church-fathers/npnf111.xml",
-  "church-fathers/npnf112.xml",
-  "church-fathers/npnf113.xml",
-  "church-fathers/npnf114.xml",
-  "church-fathers/npnf202.xml",
-  "church-fathers/npnf203.xml",
-  "church-fathers/npnf204.xml",
-  "church-fathers/npnf205.xml",
-  "church-fathers/npnf206.xml",
-  "church-fathers/npnf207.xml",
-  "church-fathers/npnf208.xml",
-  "church-fathers/npnf209.xml",
-  "church-fathers/npnf210.xml",
-  "church-fathers/npnf211.xml",
-  "church-fathers/npnf212.xml",
-  "church-fathers/npnf213.xml",
-  "church-fathers/on-the-holy-trinity.xml",
-  "church-fathers/second-century.xml",
-  "church-fathers/third-century-2.xml",
-  "church-fathers/third-century-3.xml",
-  "church-fathers/third-century.xml",
-  "church-fathers/third-fourth-century.xml",
   "councils/ecum-01-council-of-nicaea.html",
   "councils/ecum-02-first-council-of-constantinople.html",
   "councils/ecum-03-council-of-ephesus.html",
@@ -156,30 +382,11 @@
   "encyclicals/wikisource-catholic-magazine-and-review-v3/gregory-xvi-encyclical-letter.html",
   "medieval/consolation-of-philosophy.xml",
   "medieval/imitation-of-christ.xml",
-  "medieval/on-loving-god.xml",
-  "medieval/proslogium-monologium-and-cur-deus-homo.xml",
   "papal-documents/exsurge-domine.html",
   "papal-documents/sublimis-deus.html",
   "papal-documents/unam-sanctam.html",
-  "theologians/anonymous2-cloud.xml",
-  "theologians/anselm-devotions.xml",
-  "theologians/aquinas-catena1.xml",
-  "theologians/aquinas-catena2.xml",
-  "theologians/bernard-letters.xml",
-  "theologians/catherine_g-life.xml",
-  "theologians/chesterton-everlasting.xml",
-  "theologians/desales-devout_life.xml",
-  "theologians/desales-love.xml",
-  "theologians/gardner-cell.xml",
-  "theologians/hilton-ladder.xml",
-  "theologians/hilton-treatise.xml",
   "theologians/hopkins-1918/page-110.wiki",
   "theologians/hopkins-1918/page-111.wiki",
-  "theologians/ignatius-autobiography.xml",
-  "theologians/ignatius-exercises.xml",
-  "theologians/julian-revelations.xml",
-  "theologians/manning-grounds.xml",
-  "theologians/pascal-pensees.xml",
   "theologians/pg13133.txt",
   "theologians/pg13672.txt",
   "theologians/pg13871.txt",
@@ -211,15 +418,6 @@
   "theologians/pg76305.txt",
   "theologians/pg78085.txt",
   "theologians/pg8103.txt",
-  "theologians/pg8442.txt",
-  "theologians/rolle-fire.xml",
-  "theologians/ruysbroeck-adornment.xml",
-  "theologians/suso-susolife.xml",
-  "theologians/suso-wisdom.xml",
-  "theologians/tauler-inner_way.xml",
-  "theologians/teresa-castle2.xml",
-  "theologians/teresa-life.xml",
-  "theologians/therese-autobio.xml",
-  "theologians/therese-poems.xml"
+  "theologians/pg8442.txt"
  ]
 }

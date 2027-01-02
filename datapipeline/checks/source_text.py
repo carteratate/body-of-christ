@@ -47,6 +47,7 @@ from ingest.church_fathers import (_NPNF_CARRIED, _ORDER_MARKED, _REPLACED_WORKS
 from ingest.editorial import (_LEAD_MAX_CHARS, CHAPTER_TITLE_LINE, CHAPTER_TITLE_WORKS,
                               PLAIN_CALLERS)
 from ingest.editorial_keep import kept_quotes, quoted_text
+from ingest.print_wording import correct, fixes_for
 from ingest.stromata_chadwick import BOOK as _CHADWICK_BOOK
 from ingest.stromata_chadwick import SOURCE_FILE as _CHADWICK_FILE
 
@@ -118,7 +119,7 @@ def _thml_raw(el, skip_notes: bool) -> str:
 
 def _read_thml(path: str):
     with open(path, encoding="utf-8", errors="replace") as f:
-        xml = f.read()
+        xml = correct(f.read(), fixes_for(path), path)
     xml = re.sub(r"<!DOCTYPE[^>]*(?:>|\[.*?\]>)", "", xml, flags=re.DOTALL)
     return ET.fromstring(xml)
 

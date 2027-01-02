@@ -1,0 +1,10 @@
+{
+ "source": "church-fathers/irenaeus-demonstr.xml",
+ "fixes": [
+  {"paragraph": "iii.ii-p5", "find": "shall spring rip from the", "replace": "shall spring up from the", "volume": "stirenusdemons00irenuoft", "leaf": 20, "read_from": "scan text"},
+  {"paragraph": "iii.iii-p35", "find": "the Holy Sprit, the inspirer", "replace": "the Holy Spirit, the inspirer", "volume": "stirenusdemons00irenuoft", "leaf": 55, "read_from": "scan text"},
+  {"paragraph": "iii.iii-p35", "find": "Then the voce of the", "replace": "Then the voice of the", "volume": "stirenusdemons00irenuoft", "leaf": 55, "read_from": "scan text"},
+  {"paragraph": "iv-p8", "find": "thy hardness and penitent heart \nthou treasurest", "replace": "thy hardness and impenitent heart \nthou treasurest", "volume": "stirenusdemons00irenuoft", "leaf": 90, "read_from": "page image"},
+  {"paragraph": "iv-p48", "find": "before the sun&amp;gt;", "replace": "before the sun", "volume": "stirenusdemons00irenuoft", "leaf": 121, "read_from": "page image"}
+ ]
+}

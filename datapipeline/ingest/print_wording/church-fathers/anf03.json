@@ -1,0 +1,33 @@
+{
+ "source": "church-fathers/anf03.xml",
+ "fixes": [
+  {"paragraph": "iii-p4", "find": "of the AmericaHærn Revisers of", "replace": "of the American Revisers of", "volume": "antenicenefather03robe", "leaf": 10, "read_from": "scan text"},
+  {"paragraph": "iv.iii.ii-p2", "find": "which without him denial you", "replace": "which without his denial you", "volume": "antenicenefather03robe", "leaf": 32, "read_from": "scan text"},
+  {"paragraph": "iv.iii.xlviii-p2", "find": "gain acceptance for and work in", "replace": "gain acceptance for it, and work in", "volume": "antenicenefather03robe", "leaf": 66, "read_from": "page image"},
+  {"paragraph": "iv.iv.vii-p2", "find": "the Jews lay\nbrands on Christ; these", "replace": "the Jews lay\nhands on Christ; these", "volume": "antenicenefather03robe", "leaf": 77, "read_from": "page image"},
+  {"paragraph": "iv.iv.xv-p2", "find": "who is honour in God’s", "replace": "who is honoured in God’s", "volume": "antenicenefather03robe", "leaf": 83, "read_from": "scan text"},
+  {"paragraph": "iv.iv.xxi-p2", "find": "God even, but dearly to", "replace": "God even, but clearly to", "volume": "antenicenefather03robe", "leaf": 87, "read_from": "page image"},
+  {"paragraph": "iv.v.vi-p2", "find": "as of two sons, sacred and funereal,", "replace": "as of two sorts, sacred and funereal,", "volume": "antenicenefather03robe", "leaf": 95, "read_from": "page image"},
+  {"paragraph": "iv.viii.ii.vii-p2", "find": "an especial mount of care", "replace": "an especial amount of care", "volume": "antenicenefather03robe", "leaf": 148, "read_from": "scan text"},
+  {"paragraph": "iv.viii.ii.xiv-p2", "find": "Socrates of Argon has related;", "replace": "Socrates of Argos has related;", "volume": "antenicenefather03robe", "leaf": 157, "read_from": "scan text"},
+  {"paragraph": "iv.viii.ii.xvi-p2", "find": "made the discover, the inventor", "replace": "made the discovery, the inventor", "volume": "antenicenefather03robe", "leaf": 158, "read_from": "scan text"},
+  {"paragraph": "iv.ix.x-p51", "find": "have been affected by means", "replace": "have been effected by means", "volume": "antenicenefather03robe", "leaf": 179, "read_from": "scan text"},
+  {"paragraph": "iv.xi.xiii-p2", "find": "other,\nso that with", "replace": "other,\nso that that with", "volume": "antenicenefather03robeuoft", "leaf": 205, "read_from": "scan text"},
+  {"paragraph": "iv.xi.xvi-p2", "find": "as “the sewer of tares,”", "replace": "as “the sower of tares,”", "volume": "antenicenefather03robe", "leaf": 208, "read_from": "scan text"},
+  {"paragraph": "iv.xi.xx-p2", "find": "of men’s maunders, it was", "replace": "of men’s manners, it was", "volume": "antenicenefather03robe", "leaf": 214, "read_from": "scan text"},
+  {"paragraph": "v.iv.iv.ii-p2", "find": "foundations of\npro-arrangement and fore-announcement.", "replace": "foundations of\npre-arrangement and fore-announcement.", "volume": "antenicenefather03robe", "leaf": 335, "read_from": "scan text"},
+  {"paragraph": "v.iv.v.xii-p2", "find": "hand, He requires, “Is it", "replace": "hand, He inquires, “Is it", "volume": "antenicenefather03robe", "leaf": 376, "read_from": "scan text"},
+  {"paragraph": "v.iv.v.xxiii-p2", "find": "of the\ndisciple, against whom", "replace": "of the\ndisciples, against whom", "volume": "antenicenefather03robe", "leaf": 398, "read_from": "scan text"},
+  {"paragraph": "v.v.xxxvi-p2", "find": "declares that Matter partly corporeal and partly", "replace": "declares that Matter is partly corporeal and partly", "volume": "antenicenefather03robe", "leaf": 510, "read_from": "page image"},
+  {"paragraph": "v.viii.xxxiv-p2", "find": "the ground that is", "replace": "the ground that that is", "volume": "antenicenefather03robe", "leaf": 582, "read_from": "scan text"},
+  {"paragraph": "vi.ii.v-p3", "find": "good and evil,\noften an affront to", "replace": "good and evil,\noffers an affront to", "volume": "antenicenefather03robe", "leaf": 673, "read_from": "page image"},
+  {"paragraph": "vi.ii.x-p2", "find": "itself in\nsome son exhorts the man,", "replace": "itself in\nsome sort exhorts the man,", "volume": "antenicenefather03robe", "leaf": 677, "read_from": "page image"},
+  {"paragraph": "vi.ii.xi-p2", "find": "pin for panning the hair,", "replace": "pin for parting the hair,", "volume": "antenicenefather03robe", "leaf": 678, "read_from": "scan text"},
+  {"paragraph": "vi.iii.xii-p11", "find": "little ship, were sprinkled", "replace": "little ship, they were sprinkled", "volume": "antenicenefather03robe", "leaf": 688, "read_from": "scan text"},
+  {"paragraph": "vi.iv.xxii-p2", "find": "sex\ngenerally; “woman,” hereby a class of", "replace": "sex\ngenerally; “woman,” whereby a class of", "volume": "antenicenefather03robe", "leaf": 700, "read_from": "page image"},
+  {"paragraph": "vi.v.iv-p2", "find": "spirit hold convene with the", "replace": "spirit hold converse with the", "volume": "antenicenefather03robe", "leaf": 708, "read_from": "scan text"},
+  {"paragraph": "vi.vi.iii-p3", "find": "be sought for bodily\nendurance.", "replace": "be sought for than bodily\nendurance.", "volume": "antenicenefather03robe", "leaf": 713, "read_from": "page image"},
+  {"paragraph": "vi.vi.iii-p3", "find": "I obtained for my", "replace": "I obtained leave for my", "volume": "antenicenefather03robe", "leaf": 713, "read_from": "scan text"},
+  {"paragraph": "vi.vi.vi-p4", "find": "near to place, the", "replace": "near to a place, the", "volume": "antenicenefather03robe", "leaf": 716, "read_from": "scan text"}
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "source": "theologians/therese-poems.xml",
+ "fixes": [
+  {"paragraph": "v-p16", "find": "lives tell of the", "replace": "lives tell us of the", "volume": "poemsofsrteresac00thrs", "leaf": 21, "read_from": "page image"}
+ ]
+}

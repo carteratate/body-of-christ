@@ -15,7 +15,7 @@ from compare_print import Scan, places, same_reading, scan_words  # noqa: E402
 # See, the World English Bible) and scans, whose OCR is proofread on its own path (ocr/).
 _NOT_COPIES = {"vatican.va", "archive.org", "ebible.org"}
 # The sources from before the rule (1 Jan 2027) still to be compared. Lower it as they are.
-_BACKLOG = 214
+_BACKLOG = 148
 
 
 def _load(name: str):

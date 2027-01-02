@@ -127,7 +127,7 @@ KEPT_QUOTES: tuple[KeptQuote, ...] = (
               'I Wrote again to the same', 'your letters, dearly beloved brother Valentine.”',
               "Retractations II.67", "Retractations"),
     KeptQuote("npnf105.xml", "xvi.vi.i", "xvi.vi.i-p4", "xvi.vi.i-p4",
-              "I Wrote a treatise, under the title", "in excess of his loquacious powers.",
+              "I Wrote a treatise, under the title", "in the excess of his loquacious powers.",
               "Unfinished Work Against Julian, Preface", "Unfinished Work Against Julian",
               slug="unfinished-work"),
     KeptQuote("npnf105.xml", "xvi.vi.i", "xvi.vi.i-p8", "xvi.vi.i-p8",
