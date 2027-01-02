@@ -3,50 +3,38 @@
   "reason": "Live writes only for a collection and release listed below, added in a reviewed PR. See docs/2026-09-28-corpus-cleanup-plan.md, D2 and D7.",
   "approved_applies": [
     {
+      "collection": "church-fathers",
+      "release": "ccel-wording-2027-01",
+      "steps": [
+        "stage",
+        "apply",
+        "rollback"
+      ],
+      "reason": "Wording slips in the books copied from CCEL put right from the printed editions, and lost text put back (#989). Carter approved the merge, the stage and the apply on 2 Jan 2027, with the two saved search results it moves.",
+      "approved_by": "Carter",
+      "pr": 0
+    },
+    {
       "collection": "theologians",
-      "release": "batch-18-2027-01",
+      "release": "ccel-wording-2027-01",
       "steps": [
         "stage",
         "apply",
         "rollback"
       ],
-      "reason": "The books finished from scans (#952 to #978: 20 new Theology & Spirituality works, the Baltimore Catechism No. 3 and the Catechism of Pius X) and the Summa's wording put right from the printed edition (#979). Carter approved the merge, the stage and the apply on 1 Jan 2027.",
+      "reason": "Wording slips in the books copied from CCEL put right from the printed editions, and lost text put back (#989). Carter approved the merge, the stage and the apply on 2 Jan 2027, with the two saved search results it moves.",
       "approved_by": "Carter",
-      "pr": 980
-    },
-    {
-      "collection": "catechism",
-      "release": "batch-18-2027-01",
-      "steps": [
-        "stage",
-        "apply",
-        "rollback"
-      ],
-      "reason": "The books finished from scans (#952 to #978: 20 new Theology & Spirituality works, the Baltimore Catechism No. 3 and the Catechism of Pius X) and the Summa's wording put right from the printed edition (#979). Carter approved the merge, the stage and the apply on 1 Jan 2027.",
-      "approved_by": "Carter",
-      "pr": 980
-    },
-    {
-      "collection": "summa",
-      "release": "batch-18-2027-01",
-      "steps": [
-        "stage",
-        "apply",
-        "rollback"
-      ],
-      "reason": "The books finished from scans (#952 to #978: 20 new Theology & Spirituality works, the Baltimore Catechism No. 3 and the Catechism of Pius X) and the Summa's wording put right from the printed edition (#979). Carter approved the merge, the stage and the apply on 1 Jan 2027.",
-      "approved_by": "Carter",
-      "pr": 980
+      "pr": 0
     },
     {
       "collection": "all",
-      "release": "batch-18-2027-01",
+      "release": "ccel-wording-2027-01",
       "steps": [
         "apply"
       ],
-      "reason": "Only to delete the Qdrant collection this publish replaces, chunks-douay-rheims-2026-12, once its live checks pass (Carter's standing decision, 23 Nov 2026). The Douay-Rheims entries are removed here: it is live.",
+      "reason": "Only to delete the Qdrant collection this publish replaces, chunks-batch-18-2027-01, once its live checks pass (Carter's standing decision, 23 Nov 2026). Batch 18's entries are removed here: it is live.",
       "approved_by": "Carter",
-      "pr": 980
+      "pr": 0
     }
   ]
 }
