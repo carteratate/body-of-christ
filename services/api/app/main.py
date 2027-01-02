@@ -17,6 +17,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse
 
 from app import corpus_schema
+from app.auth import closed_sessions
 from app.corpus_lifecycle import CorpusLifecycleError
 from app.db import close_pool, get_pool, init_pool
 from app.guest_identity import from_our_proxy
@@ -41,6 +42,7 @@ from app.rag.qdrant_client import (
 from app.routes.bookmarks import router as bookmarks_router
 from app.routes.documents import router as documents_router
 from app.routes.labels import router as labels_router
+from app.routes.account import router as account_router
 from app.routes.me import router as me_router
 from app.routes.preferences import router as preferences_router
 from app.routes.search import router as search_router
@@ -113,8 +115,10 @@ async def _live_search_readiness() -> tuple[dict[str, bool], dict[str, str | Non
 
 
 async def _db_keepalive() -> None:
-    """Ping the DB every 90s to keep the asyncpg connection pool warm."""
+    """Ping the DB every 90s to keep the asyncpg connection pool warm, and learn of the
+    sessions other processes closed: at once, and then each time."""
     while True:
+        await closed_sessions.load()
         await asyncio.sleep(90)
         pool = get_pool()
         if pool is not None:
@@ -245,6 +249,7 @@ app.add_middleware(
 )
 
 app.include_router(me_router, prefix="/v1")
+app.include_router(account_router, prefix="/v1")
 app.include_router(search_router, prefix="/v1")
 app.include_router(documents_router, prefix="/v1")
 app.include_router(bookmarks_router, prefix="/v1")

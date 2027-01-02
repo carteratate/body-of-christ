@@ -5,6 +5,7 @@ import jwt
 from fastapi import HTTPException
 from jwt.algorithms import ECAlgorithm, RSAAlgorithm
 
+from app.auth import closed_sessions
 from app.auth.jwks import JwksUnavailable, get_jwks, last_refresh_failed
 from app.config import settings
 from app.models.auth import AuthUser
@@ -36,7 +37,8 @@ def _public_key_from_jwk(jwk: dict[str, Any]) -> Any:
     raise HTTPException(status_code=401, detail="Unsupported signing key type")
 
 
-async def verify_supabase_jwt(token: str) -> AuthUser:
+async def verified_claims(token: str) -> dict[str, Any]:
+    """What `token` says, once its signature, age and session have been checked."""
     try:
         header = jwt.get_unverified_header(token)
     except jwt.PyJWTError:
@@ -92,9 +94,15 @@ async def verify_supabase_jwt(token: str) -> AuthUser:
     user_id: str | None = payload.get("sub")
     if not user_id:
         raise HTTPException(status_code=401, detail="Token missing sub")
+    if closed_sessions.is_closed(payload):
+        raise HTTPException(status_code=401, detail="Session ended")
+    return payload
 
+
+async def verify_supabase_jwt(token: str) -> AuthUser:
+    payload = await verified_claims(token)
     return AuthUser(
-        user_id=user_id,
+        user_id=payload["sub"],
         email=payload.get("email"),
         role=payload.get("role"),
     )
