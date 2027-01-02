@@ -12,7 +12,7 @@
       ],
       "reason": "Wording slips in the books copied from CCEL put right from the printed editions, and lost text put back (#989). Carter approved the merge, the stage and the apply on 2 Jan 2027, with the two saved search results it moves.",
       "approved_by": "Carter",
-      "pr": 0
+      "pr": 990
     },
     {
       "collection": "theologians",
@@ -24,7 +24,7 @@
       ],
       "reason": "Wording slips in the books copied from CCEL put right from the printed editions, and lost text put back (#989). Carter approved the merge, the stage and the apply on 2 Jan 2027, with the two saved search results it moves.",
       "approved_by": "Carter",
-      "pr": 0
+      "pr": 990
     },
     {
       "collection": "all",
@@ -34,7 +34,7 @@
       ],
       "reason": "Only to delete the Qdrant collection this publish replaces, chunks-batch-18-2027-01, once its live checks pass (Carter's standing decision, 23 Nov 2026). Batch 18's entries are removed here: it is live.",
       "approved_by": "Carter",
-      "pr": 0
+      "pr": 990
     }
   ]
 }
