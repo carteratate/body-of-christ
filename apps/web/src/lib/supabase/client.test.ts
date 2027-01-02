@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { createClient } from "./client";
+import { createClient, leaveEndedSession } from "./client";
 
 const COOKIE = "sb-test-auth-token";
 
@@ -42,4 +42,19 @@ it("does not keep someone signing in waiting for the old session", async () => {
   window.history.replaceState(null, "", "/login");
   expect(await afterRenewal(429)).toMatchObject({ failed: true, asked: 1 });
   window.history.replaceState(null, "", "/");
+});
+
+it("leaves a session only when Supabase says it is over", async () => {
+  for (const [status, kept] of [[400, false], [503, true], [200, true]] as const) {
+    const session = { access_token: "a.b.c", refresh_token: `l-${status}`, token_type: "bearer", expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3000, user: { id: "u" } };
+    document.cookie = `${COOKIE}=base64-${Buffer.from(JSON.stringify(session)).toString("base64url")}; path=/`;
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json(status === 200 ? session : { code: "session_not_found", message: "x" }, { status })));
+    vi.useFakeTimers({ toFake: ["setTimeout"] });
+    const client = createClient();
+    let done = false;
+    void leaveEndedSession(client).finally(() => { done = true; });
+    while (!done) await vi.advanceTimersByTimeAsync(1_000);
+    await client.auth.stopAutoRefresh();
+    expect(document.cookie.includes(`${COOKIE}=base64-`)).toBe(kept);
+  }
 });

@@ -5,12 +5,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppShell } from "./AppShell";
 import { hasSession } from "./useHasSession";
 import { useAppContext } from "./AppContext";
-import { GuestClaimHttpError, type SearchHistoryPage } from "@/lib/api";
+import { ApiStatusError, GuestClaimHttpError, type SearchHistoryPage } from "@/lib/api";
 import { keepLibraryFilter, readLibraryFilter } from "@/lib/library-filter";
 import { stubMatchMedia } from "@/test/match-media";
 
 const state = vi.hoisted(() => ({
   getSession: vi.fn(),
+  leaveEndedSession: vi.fn(async () => {}),
   claimGuestSession: vi.fn(),
   getSearchHistoryPage: vi.fn(),
   getPreferences: vi.fn(),
@@ -26,7 +27,7 @@ const router = { prefetch: vi.fn() };
 vi.mock("next/navigation", () => ({ usePathname: () => state.pathname, useRouter: () => router }));
 vi.mock("./Sidebar", () => ({ Sidebar: () => null }));
 vi.mock("./MobileTopBar", () => ({ MobileTopBar: () => null }));
-vi.mock("@/components/common/PageSkeletons", () => ({ DestinationPageSkeleton: () => <p>skeleton</p> }));
+vi.mock("@/components/common/PageSkeletons", () => ({ DestinationPageSkeleton: () => <p>skeleton</p>, PasswordResetSkeleton: () => null }));
 vi.mock("@/lib/whenIdle", () => ({ whenIdle: (run: () => void) => { run(); return () => {}; } }));
 vi.mock("@/lib/analytics", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/analytics")>(),
@@ -37,6 +38,7 @@ vi.mock("@/lib/trial", async (importOriginal) => ({
   peekGuestSessionToken: () => state.guestToken,
 }));
 vi.mock("@/lib/supabase/client", () => ({
+  leaveEndedSession: state.leaveEndedSession,
   createClient: () => ({
     auth: {
       getSession: state.getSession,
@@ -86,6 +88,7 @@ beforeEach(() => {
   state.getSources.mockReset().mockResolvedValue([]);
   state.getBookmarkIds.mockReset().mockResolvedValue({});
   state.getSession.mockReset().mockResolvedValue(session("token-1"));
+  state.leaveEndedSession.mockClear();
   state.claimGuestSession.mockReset();
   state.getSearchHistoryPage.mockReset().mockResolvedValue(historyPage());
   state.prefetch.mockReset();
@@ -253,4 +256,39 @@ describe("what a page waits for", () => {
     await act(async () => {});
     expect(state.getSources).toHaveBeenCalledTimes(1);
   });
+});
+
+describe("an account whose password came before its owner", () => {
+  const undecided = (app_metadata = {}) => ({ data: { session: {
+    access_token: `h.${btoa(JSON.stringify({ iat: 1, amr: [{ method: "oauth", timestamp: 1 }] }))}.s`,
+    user: { id: "user-1", email: "anna@example.test", app_metadata, identities: [
+      { provider: "email", created_at: "2026-01-01T00:00:00Z" }, { provider: "google", created_at: "2026-02-01T00:00:00Z" }] },
+  } }, error: null });
+
+  it("asks before it loads the account or moves anything into it", async () => {
+    state.guestToken = "guest-token";
+    state.getSession.mockResolvedValue(undecided());
+    render(<AppShell><Probe /></AppShell>);
+    await screen.findByRole("heading", { name: "This account already has a password" });
+    expect(screen.queryByText(/^(loaded|stale)/)).toBeNull();
+    expect(state.claimGuestSession).not.toHaveBeenCalled();
+    expect(state.getPreferences).not.toHaveBeenCalled();
+  });
+
+  it("does not ask again when it was answered elsewhere since this browser last looked", async () => {
+    state.getSession.mockResolvedValue(undecided({ password_kept: true })).mockResolvedValueOnce(undecided());
+    render(<AppShell><Probe /></AppShell>);
+    await screen.findByText(/^loaded/);
+    expect(state.leaveEndedSession).toHaveBeenCalledOnce();
+  });
+});
+
+it("looks whether the session is over when the API refuses it, and only then", async () => {
+  for (const [status, times] of [[503, 0], [401, 1]]) {
+    state.getPreferences.mockRejectedValue(new ApiStatusError(status));
+    render(<AppShell><Probe /></AppShell>);
+    await screen.findByText(/^loaded/);
+    expect(state.leaveEndedSession).toHaveBeenCalledTimes(times);
+    cleanup();
+  }
 });
